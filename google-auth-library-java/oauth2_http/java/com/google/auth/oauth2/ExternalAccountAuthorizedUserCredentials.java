@@ -135,7 +135,7 @@ public class ExternalAccountAuthorizedUserCredentials extends GoogleCredentials 
    * providing it to any Google API or library. Providing an unvalidated credential configuration to
    * Google APIs can compromise the security of your systems and data. For more information, refer
    * to <a
-   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>.
+   * href="https://docs.cloud.google.com/docs/authentication/client-libraries#external-credentials">documentation</a>.
    *
    * @param credentialsStream the stream with the credential definition
    * @return the credential defined by the credentialsStream
@@ -154,7 +154,7 @@ public class ExternalAccountAuthorizedUserCredentials extends GoogleCredentials 
    * providing it to any Google API or library. Providing an unvalidated credential configuration to
    * Google APIs can compromise the security of your systems and data. For more information, refer
    * to <a
-   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>.
+   * href="https://docs.cloud.google.com/docs/authentication/client-libraries#external-credentials">documentation</a>.
    *
    * @param credentialsStream the stream with the credential definition
    * @param transportFactory the HTTP transport factory used to create the transport to get access
