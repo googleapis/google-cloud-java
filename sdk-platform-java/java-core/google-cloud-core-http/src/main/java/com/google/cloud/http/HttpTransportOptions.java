@@ -150,10 +150,22 @@ public class HttpTransportOptions implements TransportOptions {
   /**
    * Returns a request initializer responsible for initializing requests according to service
    * options.
+   *
+   * <p>The returned initializer validates that the resolved universe domain on {@code
+   * serviceOptions} matches the credentials' universe domain lazily on the first request, before
+   * attaching authorization headers or timeouts (skipping the credential domain check for {@link
+   * ApiKeyCredentials}). Once validation succeeds, the result is cached for subsequent requests
+   * made with the returned initializer; mismatches throw {@link UnauthenticatedException} and are
+   * not cached, and transient {@link IOException}s from credential universe domain lookup are
+   * retried on the next request.
+   *
+   * <p>Subclasses that override this method should delegate to {@code
+   * super.getHttpRequestInitializer(serviceOptions)} to preserve authentication, timeouts, headers,
+   * and universe domain validation.
    */
   public HttpRequestInitializer getHttpRequestInitializer(
       final ServiceOptions<?, ?> serviceOptions) {
-    Credentials scopedCredentials = serviceOptions.getScopedCredentials();
+    final Credentials scopedCredentials = serviceOptions.getScopedCredentials();
     final HttpRequestInitializer delegate =
         scopedCredentials != null && scopedCredentials != NoCredentials.getInstance()
             ? new HttpCredentialsAdapter(scopedCredentials)
@@ -164,52 +176,41 @@ public class HttpTransportOptions implements TransportOptions {
         serviceOptions.getMergedHeaderProvider(internalHeaderProvider);
 
     return new HttpRequestInitializer() {
-
-      /**
-       * Helper method to resolve the Universe Domain. First checks the user configuration from
-       * ServiceOptions, then the Environment Variable. If both haven't been set, resolve the value
-       * to be the Google Default Universe.
-       */
-      private String determineUniverseDomain() {
-        String universeDomain = serviceOptions.getUniverseDomain();
-        if (universeDomain == null) {
-          universeDomain = System.getenv(EndpointContext.GOOGLE_CLOUD_UNIVERSE_DOMAIN);
-        }
-        return universeDomain == null ? Credentials.GOOGLE_DEFAULT_UNIVERSE : universeDomain;
-      }
+      private volatile boolean universeDomainValidated;
 
       private void validateUniverseDomain() throws IOException {
-        // Default to the GDU. Override with value in the Credentials if needed
+        if (universeDomainValidated) {
+          return;
+        }
+        String configuredUniverseDomain = serviceOptions.determineUniverseDomain();
         String credentialsUniverseDomain = Credentials.GOOGLE_DEFAULT_UNIVERSE;
-
-        // delegate is always HttpCredentialsAdapter or null (NoCredentials)
         if (delegate != null) {
-          Credentials credentials = ((HttpCredentialsAdapter) delegate).getCredentials();
-          // API keys carry no universe domain metadata. Callers are responsible for ensuring the
-          // API key belongs to the configured universe domain.
-          if (credentials instanceof ApiKeyCredentials) {
+          if (scopedCredentials instanceof ApiKeyCredentials) {
+            universeDomainValidated = true;
             return;
           }
-          credentialsUniverseDomain = credentials.getUniverseDomain();
+          credentialsUniverseDomain = scopedCredentials.getUniverseDomain();
         }
 
-        String configuredUniverseDomain = determineUniverseDomain();
         if (!configuredUniverseDomain.equals(credentialsUniverseDomain)) {
+          String errorMessage =
+              String.format(
+                  EndpointContext.INVALID_UNIVERSE_DOMAIN_ERROR_TEMPLATE,
+                  configuredUniverseDomain,
+                  credentialsUniverseDomain);
           throw new UnauthenticatedException(
-              new Throwable(
-                  String.format(
-                      EndpointContext.INVALID_UNIVERSE_DOMAIN_ERROR_TEMPLATE,
-                      configuredUniverseDomain,
-                      credentialsUniverseDomain)),
+              errorMessage,
+              new Throwable(errorMessage),
               HttpJsonStatusCode.of(StatusCode.Code.UNAUTHENTICATED),
               false);
         }
+        universeDomainValidated = true;
       }
 
       @Override
       public void initialize(HttpRequest httpRequest) throws IOException {
+        // Validate before delegate.initialize() so tokens are never attached on a mismatch.
         validateUniverseDomain();
-
         if (delegate != null) {
           delegate.initialize(httpRequest);
         }
