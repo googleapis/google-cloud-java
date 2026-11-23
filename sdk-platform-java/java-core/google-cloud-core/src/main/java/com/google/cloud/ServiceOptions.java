@@ -44,6 +44,7 @@ import com.google.api.gax.tracing.ApiTracer;
 import com.google.api.gax.tracing.ApiTracerFactory;
 import com.google.auth.ApiKeyCredentials;
 import com.google.auth.Credentials;
+import com.google.auth.http.HttpTransportFactory;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.auth.oauth2.QuotaProjectIdProvider;
 import com.google.auth.oauth2.ServiceAccountCredentials;
@@ -87,6 +88,8 @@ public abstract class ServiceOptions<
   private static final String DEFAULT_HOST = "https://www.googleapis.com";
   private static final String LEGACY_PROJECT_ENV_NAME = "GCLOUD_PROJECT";
   private static final String PROJECT_ENV_NAME = "GOOGLE_CLOUD_PROJECT";
+  private static final String GRPC_EXECUTOR_FACTORY_CLASS_NAME =
+      "com.google.cloud.grpc.GrpcTransportOptions$ExecutorFactory";
 
   private static final RetrySettings DEFAULT_RETRY_SETTINGS =
       getDefaultRetrySettingsBuilder().build();
@@ -784,16 +787,57 @@ public abstract class ServiceOptions<
 
   private void readObject(ObjectInputStream input) throws IOException, ClassNotFoundException {
     input.defaultReadObject();
-    serviceFactory = newInstance(serviceFactoryClassName);
-    serviceRpcFactory = newInstance(serviceRpcFactoryClassName);
+    serviceFactory = newInstance(serviceFactoryClassName, ServiceFactory.class);
+    serviceRpcFactory = newInstance(serviceRpcFactoryClassName, ServiceRpcFactory.class);
+  }
+
+  /**
+   * @deprecated Use {@link #newInstance(String, Class)} instead to validate the expected type.
+   */
+  @Deprecated
+  @InternalApi
+  public static <T> T newInstance(String className) throws IOException, ClassNotFoundException {
+    ClassLoader classLoader = ServiceOptions.class.getClassLoader();
+    // Avoid running static initializers before verifying the class type.
+    Class<?> clazz = Class.forName(className, false, classLoader);
+    if (!isAllowedFactoryClass(clazz, classLoader)) {
+      throw new IOException("Class " + className + " is not an allowed factory type");
+    }
+    return instantiate(clazz);
+  }
+
+  @InternalApi
+  public static <T> T newInstance(String className, Class<?> expected)
+      throws IOException, ClassNotFoundException {
+    // Avoid running static initializers before verifying the class type.
+    Class<?> clazz = Class.forName(className, false, ServiceOptions.class.getClassLoader());
+    if (!expected.isAssignableFrom(clazz)) {
+      throw new IOException("Class " + className + " is not assignable to " + expected.getName());
+    }
+    return instantiate(clazz);
+  }
+
+  private static boolean isAllowedFactoryClass(Class<?> clazz, ClassLoader classLoader) {
+    if (ServiceFactory.class.isAssignableFrom(clazz)
+        || ServiceRpcFactory.class.isAssignableFrom(clazz)
+        || HttpTransportFactory.class.isAssignableFrom(clazz)) {
+      return true;
+    }
+    // google-cloud-core-grpc depends on google-cloud-core, so resolve ExecutorFactory by name.
+    try {
+      Class<?> executorFactory =
+          Class.forName(GRPC_EXECUTOR_FACTORY_CLASS_NAME, false, classLoader);
+      return executorFactory.isAssignableFrom(clazz);
+    } catch (ClassNotFoundException e) {
+      return false;
+    }
   }
 
   @SuppressWarnings("unchecked")
-  @InternalApi
-  public static <T> T newInstance(String className) throws IOException, ClassNotFoundException {
+  private static <T> T instantiate(Class<?> clazz) throws IOException {
     try {
-      return (T) Class.forName(className).newInstance();
-    } catch (InstantiationException | IllegalAccessException e) {
+      return (T) clazz.getDeclaredConstructor().newInstance();
+    } catch (ReflectiveOperationException e) {
       throw new IOException(e);
     }
   }
