@@ -18,9 +18,9 @@ package com.google.cloud.logging.v2.samples;
 
 // [START logging_v2_generated_LoggingServiceV2_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.logging.v2.LoggingClient;
 import com.google.cloud.logging.v2.LoggingSettings;
-import com.google.cloud.logging.v2.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -34,11 +34,14 @@ public class SyncCreateSetCredentialsProvider {
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
     // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     LoggingSettings loggingSettings =
         LoggingSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     LoggingClient loggingClient = LoggingClient.create(loggingSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    loggingClient.close();
   }
 }
 // [END logging_v2_generated_LoggingServiceV2_Create_SetCredentialsProvider_sync]

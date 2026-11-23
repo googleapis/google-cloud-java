@@ -36,6 +36,8 @@ public class SyncCreateUseHttpJsonTransport {
         ConnectionServiceSettings.newHttpJsonBuilder().build();
     ConnectionServiceClient connectionServiceClient =
         ConnectionServiceClient.create(connectionServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    connectionServiceClient.close();
   }
 }
 // [END apigeeconnect_v1_generated_ConnectionService_Create_UseHttpJsonTransport_sync]

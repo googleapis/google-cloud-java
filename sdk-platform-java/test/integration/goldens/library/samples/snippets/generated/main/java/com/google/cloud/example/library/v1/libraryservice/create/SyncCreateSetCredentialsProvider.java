@@ -18,9 +18,9 @@ package com.google.cloud.example.library.v1.samples;
 
 // [START example_v1_generated_LibraryService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.example.library.v1.LibraryServiceClient;
 import com.google.cloud.example.library.v1.LibraryServiceSettings;
-import com.google.cloud.example.library.v1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -34,11 +34,14 @@ public class SyncCreateSetCredentialsProvider {
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
     // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     LibraryServiceSettings libraryServiceSettings =
         LibraryServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     LibraryServiceClient libraryServiceClient = LibraryServiceClient.create(libraryServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    libraryServiceClient.close();
   }
 }
 // [END example_v1_generated_LibraryService_Create_SetCredentialsProvider_sync]

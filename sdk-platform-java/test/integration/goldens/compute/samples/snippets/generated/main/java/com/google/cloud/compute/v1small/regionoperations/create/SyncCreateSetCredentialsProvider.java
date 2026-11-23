@@ -18,9 +18,9 @@ package com.google.cloud.compute.v1small.samples;
 
 // [START compute_v1small_generated_RegionOperations_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.compute.v1small.RegionOperationsClient;
 import com.google.cloud.compute.v1small.RegionOperationsSettings;
-import com.google.cloud.compute.v1small.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -34,12 +34,15 @@ public class SyncCreateSetCredentialsProvider {
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
     // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     RegionOperationsSettings regionOperationsSettings =
         RegionOperationsSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     RegionOperationsClient regionOperationsClient =
         RegionOperationsClient.create(regionOperationsSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    regionOperationsClient.close();
   }
 }
 // [END compute_v1small_generated_RegionOperations_Create_SetCredentialsProvider_sync]

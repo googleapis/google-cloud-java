@@ -18,9 +18,9 @@ package com.google.cloud.compute.v1small.samples;
 
 // [START compute_v1small_generated_Addresses_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.compute.v1small.AddressesClient;
 import com.google.cloud.compute.v1small.AddressesSettings;
-import com.google.cloud.compute.v1small.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -34,11 +34,14 @@ public class SyncCreateSetCredentialsProvider {
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
     // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     AddressesSettings addressesSettings =
         AddressesSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     AddressesClient addressesClient = AddressesClient.create(addressesSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    addressesClient.close();
   }
 }
 // [END compute_v1small_generated_Addresses_Create_SetCredentialsProvider_sync]

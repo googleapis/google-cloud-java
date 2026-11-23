@@ -19,7 +19,6 @@ package com.google.cloud.logging.v2.samples;
 // [START logging_v2_generated_ConfigServiceV2_Create_SetEndpoint_sync]
 import com.google.cloud.logging.v2.ConfigClient;
 import com.google.cloud.logging.v2.ConfigSettings;
-import com.google.cloud.logging.v2.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -33,8 +32,11 @@ public class SyncCreateSetEndpoint {
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
     // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     ConfigSettings configSettings = ConfigSettings.newBuilder().setEndpoint(myEndpoint).build();
     ConfigClient configClient = ConfigClient.create(configSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    configClient.close();
   }
 }
 // [END logging_v2_generated_ConfigServiceV2_Create_SetEndpoint_sync]

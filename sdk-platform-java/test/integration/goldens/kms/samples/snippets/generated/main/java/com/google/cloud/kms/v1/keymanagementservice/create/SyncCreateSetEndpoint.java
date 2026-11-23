@@ -19,7 +19,6 @@ package com.google.cloud.kms.v1.samples;
 // [START cloudkms_v1_generated_KeyManagementService_Create_SetEndpoint_sync]
 import com.google.cloud.kms.v1.KeyManagementServiceClient;
 import com.google.cloud.kms.v1.KeyManagementServiceSettings;
-import com.google.cloud.kms.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -33,10 +32,13 @@ public class SyncCreateSetEndpoint {
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
     // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     KeyManagementServiceSettings keyManagementServiceSettings =
         KeyManagementServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     KeyManagementServiceClient keyManagementServiceClient =
         KeyManagementServiceClient.create(keyManagementServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    keyManagementServiceClient.close();
   }
 }
 // [END cloudkms_v1_generated_KeyManagementService_Create_SetEndpoint_sync]

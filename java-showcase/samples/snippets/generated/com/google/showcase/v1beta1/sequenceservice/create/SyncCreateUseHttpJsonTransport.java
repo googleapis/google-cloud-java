@@ -36,6 +36,8 @@ public class SyncCreateUseHttpJsonTransport {
         SequenceServiceSettings.newHttpJsonBuilder().build();
     SequenceServiceClient sequenceServiceClient =
         SequenceServiceClient.create(sequenceServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    sequenceServiceClient.close();
   }
 }
 // [END localhost7469_v1beta1_generated_SequenceService_Create_UseHttpJsonTransport_sync]
