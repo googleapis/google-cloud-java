@@ -236,6 +236,7 @@ final class DynamicChannelPoolPrimer implements GcpChannelPrimer {
         MoreExecutors.directExecutor());
   }
 
+  /** Creates a {@link ClientCall} with {@code headers}, {@code deadline}, and optional creds. */
   static <ReqT, RespT> ClientCall<ReqT, RespT> newClientCall(
       Channel channel,
       MethodDescriptor<ReqT, RespT> method,
@@ -266,6 +267,10 @@ final class DynamicChannelPoolPrimer implements GcpChannelPrimer {
     return newCallHeaders(metadataProvider, projectName, requestIdCreator, sessionName, "session=");
   }
 
+  /**
+   * Builds per-call metadata (resource-prefix, {@code x-goog-request-params}, and a fresh {@code
+   * x-goog-spanner-request-id}) for internal priming and fallback-probing RPCs.
+   */
   static Metadata newCallHeaders(
       SpannerMetadataProvider metadataProvider,
       String projectName,
@@ -286,10 +291,10 @@ final class DynamicChannelPoolPrimer implements GcpChannelPrimer {
     headers.put(
         SpannerMetadataProvider.REQUEST_PARAMS_HEADER_KEY,
         requestParamsPrefix + urlEncode(sessionName));
-    // The pool invokes prime() once per attempt, so every attempt gets a fresh request id with
-    // attempt number 1. The header is written directly and the request id is deliberately not set
-    // as a call option: the RequestIdInterceptor on the delegate channel only acts on the call
-    // option, so this never produces a duplicate header.
+    // Each priming or fallback-probing call invokes this once per attempt, so every attempt gets a
+    // fresh request id with attempt number 1. The header is written directly and the request id is
+    // deliberately not set as a call option: the RequestIdInterceptor on the delegate channel only
+    // acts on the call option, so this never produces a duplicate header.
     XGoogSpannerRequestId requestId = requestIdCreator.nextRequestId(REQUEST_ID_CHANNEL);
     requestId.incrementAttempt();
     headers.put(XGoogSpannerRequestId.REQUEST_ID_HEADER_KEY, requestId.getHeaderValue());
@@ -304,7 +309,7 @@ final class DynamicChannelPoolPrimer implements GcpChannelPrimer {
     }
   }
 
-  /** Merges the per-call headers of a priming RPC into the request headers of every call. */
+  /** Merges per-call headers of a priming or probing RPC into the request headers of every call. */
   private static final class AttachHeadersInterceptor implements ClientInterceptor {
     private final Metadata headers;
 

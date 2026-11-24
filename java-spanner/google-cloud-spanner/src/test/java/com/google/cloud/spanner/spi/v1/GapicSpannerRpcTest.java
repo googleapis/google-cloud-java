@@ -145,6 +145,7 @@ import java.net.InetSocketAddress;
 import java.net.URLEncoder;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
@@ -2966,7 +2967,8 @@ public class GapicSpannerRpcTest {
       assertEquals(counts.debugString(), 6, counts.gcpManagedChannels);
       assertEquals(counts.debugString(), 48, counts.channelRefs);
       assertNull(rpc.getFallbackProber());
-      GcpFallbackChannelOptions fallbackOptions = rpc.createFallbackChannelOptions(null, 1, null);
+      GcpFallbackChannelOptions fallbackOptions =
+          rpc.createFallbackChannelOptions(null, 1, null, /* enableRecoveryProbing= */ false);
       assertEquals(Duration.ofMinutes(3), fallbackOptions.getPeriod());
       assertFalse(fallbackOptions.isEnableRecovery());
       assertNull(fallbackOptions.getPrimaryProbingFunction());
@@ -2987,8 +2989,22 @@ public class GapicSpannerRpcTest {
           assumeTrue(
               "GCP fallback must be enabled for this DirectPath fallback test",
               options.isEnableGcpFallback());
+          assertNull(options.getBuiltInOpenTelemetry());
           GrpcGcpObjectCounts before = countGrpcGcpObjectsFromChannelz();
-          GapicSpannerRpc rpc = new GapicSpannerRpc(options);
+          List<Boolean> recordedEnableRecoveryProbing = new ArrayList<>();
+          GapicSpannerRpc rpc =
+              new GapicSpannerRpc(options) {
+                @Override
+                GcpFallbackChannelOptions createFallbackChannelOptions(
+                    GcpFallbackOpenTelemetry fallbackTelemetry,
+                    int minFailedCalls,
+                    @Nullable GcpFallbackState fallbackState,
+                    boolean enableRecoveryProbing) {
+                  recordedEnableRecoveryProbing.add(enableRecoveryProbing);
+                  return super.createFallbackChannelOptions(
+                      fallbackTelemetry, minFailedCalls, fallbackState, enableRecoveryProbing);
+                }
+              };
           try {
             GrpcGcpObjectCounts counts = countGrpcGcpObjectsFromChannelz().minus(before);
             assertEquals(counts.debugString(), 3, counts.gcpManagedChannels);
@@ -2996,16 +3012,26 @@ public class GapicSpannerRpcTest {
             assertEquals(3, new HashSet<>(rpc.getFallbackStates()).size());
             assertNull(rpc.getChannelPrimer());
             assertNotNull(rpc.getFallbackProber());
+            // Data pool gets recovery probing; instance-admin and database-admin pools do not.
+            assertEquals(Arrays.asList(true, false, false), recordedEnableRecoveryProbing);
 
             GcpFallbackChannelOptions fallbackOptions =
-                rpc.createFallbackChannelOptions(null, 1, new GcpFallbackState());
+                rpc.createFallbackChannelOptions(
+                    null, 1, new GcpFallbackState(), /* enableRecoveryProbing= */ true);
             assertEquals(Duration.ofMinutes(1), fallbackOptions.getPeriod());
             assertEquals(Duration.ofMinutes(1), fallbackOptions.getPrimaryProbingInterval());
             assertEquals(10, fallbackOptions.getMinPrimaryProbeSuccessCount());
-            assertEquals(
-                Duration.ofMinutes(10), fallbackOptions.getMinPrimaryProbeSuccessDuration());
+            assertEquals(Duration.ZERO, fallbackOptions.getMinPrimaryProbeSuccessDuration());
             assertTrue(fallbackOptions.isEnableRecovery());
             assertSame(rpc.getFallbackProber(), fallbackOptions.getPrimaryProbingFunction());
+
+            // Admin pools keep the slot model but stay on a 3m window with no GetSession probing.
+            GcpFallbackChannelOptions adminFallbackOptions =
+                rpc.createFallbackChannelOptions(
+                    null, 1, new GcpFallbackState(), /* enableRecoveryProbing= */ false);
+            assertEquals(Duration.ofMinutes(3), adminFallbackOptions.getPeriod());
+            assertFalse(adminFallbackOptions.isEnableRecovery());
+            assertNull(adminFallbackOptions.getPrimaryProbingFunction());
 
             // Session sources register/unregister for fallback probing even without DCP primer.
             SpannerRpc.ChannelPrimeSessionSource source =
@@ -3063,12 +3089,19 @@ public class GapicSpannerRpcTest {
             GrpcGcpObjectCounts counts = countGrpcGcpObjectsFromChannelz().minus(before);
             assertEquals(counts.debugString(), 0, counts.gcpManagedChannels);
             assertEquals(counts.debugString(), 0, counts.channelRefs);
+            assertNull(rpc.getChannelPrimer());
             assertNull(rpc.getFallbackProber());
             GcpFallbackChannelOptions fallbackOptions =
-                rpc.createFallbackChannelOptions(null, 1, null);
+                rpc.createFallbackChannelOptions(null, 1, null, /* enableRecoveryProbing= */ true);
             assertEquals(Duration.ofMinutes(3), fallbackOptions.getPeriod());
             assertFalse(fallbackOptions.isEnableRecovery());
             assertNull(fallbackOptions.getPrimaryProbingFunction());
+
+            SpannerRpc.ChannelPrimeSessionSource source =
+                () -> "projects/p/instances/i/databases/d/sessions/s";
+            rpc.registerChannelPrimeSessionSource(source);
+            assertTrue(rpc.getSessionRegistry().getSources().isEmpty());
+            rpc.unregisterChannelPrimeSessionSource(source);
           } finally {
             rpc.shutdown();
           }
@@ -3223,7 +3256,8 @@ public class GapicSpannerRpcTest {
     GcpFallbackChannelOptions createFallbackChannelOptions(
         GcpFallbackOpenTelemetry fallbackTelemetry,
         int minFailedCalls,
-        @Nullable GcpFallbackState fallbackState) {
+        @Nullable GcpFallbackState fallbackState,
+        boolean enableRecoveryProbing) {
       // Override default 1-minute period to 10ms for instant testing
       return GcpFallbackChannelOptions.newBuilder()
           .setSharedState(fallbackState)
@@ -3303,7 +3337,8 @@ public class GapicSpannerRpcTest {
     GcpFallbackChannelOptions createFallbackChannelOptions(
         GcpFallbackOpenTelemetry fallbackTelemetry,
         int minFailedCalls,
-        @Nullable GcpFallbackState fallbackState) {
+        @Nullable GcpFallbackState fallbackState,
+        boolean enableRecoveryProbing) {
       // Override default 1-minute period to 10ms for instant testing
       return GcpFallbackChannelOptions.newBuilder()
           .setSharedState(fallbackState)

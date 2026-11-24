@@ -25,6 +25,7 @@ import static org.junit.Assert.assertTrue;
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.api.gax.rpc.HeaderProvider;
 import com.google.cloud.NoCredentials;
+import com.google.cloud.grpc.GcpManagedChannelOptions.GcpChannelPoolOptions;
 import com.google.cloud.grpc.fallback.GcpFallbackChannelOptions;
 import com.google.cloud.grpc.fallback.GcpFallbackOpenTelemetry;
 import com.google.cloud.grpc.fallback.GcpFallbackState;
@@ -41,6 +42,7 @@ import com.google.common.collect.Range;
 import com.google.spanner.v1.SpannerGrpc;
 import io.grpc.Channel;
 import io.grpc.Grpc;
+import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
 import io.grpc.Metadata;
 import io.grpc.Server;
@@ -49,15 +51,19 @@ import io.grpc.ServerCallHandler;
 import io.grpc.ServerInterceptor;
 import io.grpc.ServerInterceptors;
 import io.grpc.Status;
+import io.grpc.netty.shaded.io.grpc.netty.NettyChannelBuilder;
 import io.grpc.netty.shaded.io.grpc.netty.NettyServerBuilder;
 import io.opentelemetry.api.OpenTelemetry;
+import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.sdk.OpenTelemetrySdk;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
+import io.opentelemetry.sdk.metrics.data.LongPointData;
 import io.opentelemetry.sdk.metrics.data.MetricData;
 import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -86,6 +92,7 @@ public class DirectPathFallbackRecoveryTest {
   private static final class PathRecorder implements ServerInterceptor {
     final CopyOnWriteArrayList<Integer> channelIds = new CopyOnWriteArrayList<>();
     final CopyOnWriteArrayList<Integer> remotePorts = new CopyOnWriteArrayList<>();
+    final CopyOnWriteArrayList<String> invalidHeaders = new CopyOnWriteArrayList<>();
     final AtomicBoolean failCalls = new AtomicBoolean(false);
     final AtomicInteger successfulGetSessions = new AtomicInteger(0);
 
@@ -107,11 +114,21 @@ public class DirectPathFallbackRecoveryTest {
           || SpannerGrpc.getBeginTransactionMethod().getFullMethodName().equals(method)
           || SpannerGrpc.getCommitMethod().getFullMethodName().equals(method)) {
         String requestId = headers.get(XGoogSpannerRequestId.REQUEST_ID_HEADER_KEY);
-        assertThat(requestId).isNotNull();
-        String[] parts = requestId.split("\\.");
-        assertThat(parts.length).isAtLeast(6);
+        if (requestId == null) {
+          invalidHeaders.add(method + ": missing request id");
+        } else {
+          String[] parts = requestId.split("\\.");
+          if (parts.length < 6) {
+            invalidHeaders.add(method + ": malformed request id " + requestId);
+          } else {
+            try {
+              channelIds.add(Integer.parseInt(parts[3]));
+            } catch (NumberFormatException e) {
+              invalidHeaders.add(method + ": non-integer channel id in " + requestId);
+            }
+          }
+        }
         SocketAddress addr = call.getAttributes().get(Grpc.TRANSPORT_ATTR_REMOTE_ADDR);
-        channelIds.add(Integer.parseInt(parts[3]));
         remotePorts.add(
             addr instanceof InetSocketAddress ? ((InetSocketAddress) addr).getPort() : -1);
       }
@@ -128,6 +145,7 @@ public class DirectPathFallbackRecoveryTest {
   private Server directPathServer;
   private Server cloudPathServer;
   private Spanner spanner;
+  private GapicSpannerRpc createdRpc;
   private final InMemoryMetricReader metricReader = InMemoryMetricReader.create();
   private final OpenTelemetry fallbackOpenTelemetry =
       OpenTelemetrySdk.builder()
@@ -167,12 +185,28 @@ public class DirectPathFallbackRecoveryTest {
         spanner.close();
         spanner = null;
       }
+      createdRpc = null;
+      if (directPathRecorder != null) {
+        assertThat(directPathRecorder.invalidHeaders).isEmpty();
+      }
+      if (cloudPathRecorder != null) {
+        assertThat(cloudPathRecorder.invalidHeaders).isEmpty();
+      }
     } finally {
       try {
-        for (Server server : new Server[] {directPathServer, cloudPathServer}) {
-          if (server != null) {
-            server.shutdownNow();
-            server.awaitTermination(5, TimeUnit.SECONDS);
+        if (directPathServer != null) {
+          directPathServer.shutdownNow();
+        }
+        if (cloudPathServer != null) {
+          cloudPathServer.shutdownNow();
+        }
+        try {
+          if (directPathServer != null) {
+            directPathServer.awaitTermination(5, TimeUnit.SECONDS);
+          }
+        } finally {
+          if (cloudPathServer != null) {
+            cloudPathServer.awaitTermination(5, TimeUnit.SECONDS);
           }
         }
       } finally {
@@ -211,56 +245,74 @@ public class DirectPathFallbackRecoveryTest {
             .setHost("http://" + dpEndpoint)
             .setChannelConfigurator(ManagedChannelBuilder::usePlaintext)
             .setEnableDirectAccess(true)
-            .setNumChannels(numChannels)
             .enableGrpcGcpExtension()
             .setCredentials(NoCredentials.getInstance());
     if (enableDynamicChannelPool) {
-      optionsBuilder.enableDynamicChannelPool();
+      optionsBuilder
+          .enableDynamicChannelPool()
+          .setGcpChannelPoolOptions(
+              GcpChannelPoolOptions.newBuilder()
+                  .setMinSize(1)
+                  .setInitSize(1)
+                  .setMaxSize(Math.max(2, numChannels))
+                  .build());
     } else {
-      optionsBuilder.disableDynamicChannelPool();
+      optionsBuilder.setNumChannels(numChannels).disableDynamicChannelPool();
     }
     spanner =
         optionsBuilder
             .setServiceRpcFactory(
-                spannerOptions ->
-                    new GapicSpannerRpc(spannerOptions) {
-                      @Override
-                      InstantiatingGrpcChannelProvider.Builder createBaseChannelProviderBuilder(
-                          SpannerOptions opts,
-                          HeaderProvider headerProvider,
-                          boolean isEnableDirectAccess) {
-                        return super.createBaseChannelProviderBuilder(
-                                opts, headerProvider, isEnableDirectAccess)
-                            .setEndpoint(isEnableDirectAccess ? dpEndpoint : cpEndpoint);
-                      }
+                spannerOptions -> {
+                  GapicSpannerRpc rpc =
+                      new GapicSpannerRpc(spannerOptions) {
+                        @Override
+                        InstantiatingGrpcChannelProvider.Builder createBaseChannelProviderBuilder(
+                            SpannerOptions opts,
+                            HeaderProvider headerProvider,
+                            boolean isEnableDirectAccess) {
+                          return super.createBaseChannelProviderBuilder(
+                                  opts, headerProvider, isEnableDirectAccess)
+                              .setEndpoint(isEnableDirectAccess ? dpEndpoint : cpEndpoint);
+                        }
 
-                      @Override
-                      OpenTelemetry getFallbackOpenTelemetry(SpannerOptions opts) {
-                        return fallbackOpenTelemetry;
-                      }
+                        @Override
+                        OpenTelemetry getFallbackOpenTelemetry(SpannerOptions opts) {
+                          return fallbackOpenTelemetry;
+                        }
 
-                      @Override
-                      GcpFallbackChannelOptions createFallbackChannelOptions(
-                          GcpFallbackOpenTelemetry fallbackTelemetry,
-                          int minFailedCalls,
-                          @Nullable GcpFallbackState fallbackState) {
-                        // Local Netty test servers run plaintext rather than ALTS.
-                        GcpFallbackProber prober =
-                            getFallbackProber().withDirectPathPredicate(attributes -> true);
-                        return GcpFallbackChannelOptions.newBuilder()
-                            .setSharedState(fallbackState)
-                            .setMinFailedCalls(minFailedCalls)
-                            .setPeriod(Duration.ofMillis(80))
-                            .setGcpFallbackOpenTelemetry(fallbackTelemetry)
-                            .setPrimaryProbingFunction(
-                                probeWrapper != null ? probeWrapper.apply(prober) : prober)
-                            .setPrimaryProbingInterval(probeInterval)
-                            .setMinPrimaryProbeSuccessCount(minProbeSuccesses)
-                            .setMinPrimaryProbeSuccessDuration(minProbeSuccessDuration)
-                            .setEnableRecovery(true)
-                            .build();
-                      }
-                    })
+                        @Override
+                        GcpFallbackChannelOptions createFallbackChannelOptions(
+                            GcpFallbackOpenTelemetry fallbackTelemetry,
+                            int minFailedCalls,
+                            @Nullable GcpFallbackState fallbackState,
+                            boolean enableRecoveryProbing) {
+                          if (!enableRecoveryProbing || getFallbackProber() == null) {
+                            return super.createFallbackChannelOptions(
+                                fallbackTelemetry,
+                                minFailedCalls,
+                                fallbackState,
+                                enableRecoveryProbing);
+                          }
+                          // Local Netty test servers run plaintext rather than ALTS.
+                          GcpFallbackProber prober =
+                              getFallbackProber().withDirectPathPredicate(attributes -> true);
+                          return GcpFallbackChannelOptions.newBuilder()
+                              .setSharedState(fallbackState)
+                              .setMinFailedCalls(minFailedCalls)
+                              .setPeriod(Duration.ofMillis(80))
+                              .setGcpFallbackOpenTelemetry(fallbackTelemetry)
+                              .setPrimaryProbingFunction(
+                                  probeWrapper != null ? probeWrapper.apply(prober) : prober)
+                              .setPrimaryProbingInterval(probeInterval)
+                              .setMinPrimaryProbeSuccessCount(minProbeSuccesses)
+                              .setMinPrimaryProbeSuccessDuration(minProbeSuccessDuration)
+                              .setEnableRecovery(true)
+                              .build();
+                        }
+                      };
+                  createdRpc = rpc;
+                  return rpc;
+                })
             .build()
             .getService();
     return spanner.getDatabaseClient(DatabaseId.of("test-project", "test-instance", "test-db"));
@@ -412,23 +464,33 @@ public class DirectPathFallbackRecoveryTest {
     assertChannelInvariantsOnPath(client, cloudPathRecorder, directPathRecorder, numChannels);
   }
 
+  /**
+   * Verifies that DCP and {@link DynamicChannelPoolPrimer} coexist with {@link GcpFallbackProber}
+   * on the shared {@link SessionSourceRegistry} through fallback and recovery.
+   */
   @Test
   public void dcpEnabledFallbackAndRecoveryWithGetSessionProbe() throws Exception {
-    int numChannels = 2;
+    int maxChannels = 3;
     DatabaseClient client =
         createClient(
-            numChannels,
+            maxChannels,
             /* enableDynamicChannelPool= */ true,
             Duration.ofMillis(50),
             2,
             Duration.ofMillis(50),
             null);
 
+    assertThat(spanner.getOptions().isDynamicChannelPoolEnabled()).isTrue();
+    assertThat(createdRpc.getChannelPrimer()).isNotNull();
+
     executeSingleUseSelect1(client);
+    assertThat(createdRpc.getChannelPrimer().getPrimeSessionName()).isNotNull();
     assertThat(directPathRecorder.channelIds).isNotEmpty();
     assertThat(cloudPathRecorder.channelIds).isEmpty();
 
     triggerFallbackAndWait(client);
+    executeSingleUseSelect1(client);
+
     directPathRecorder.failCalls.set(false);
     waitUntilQueriesMatch(
         "DCP-enabled slots recover to DirectPath via GetSession probes",
@@ -436,7 +498,7 @@ public class DirectPathFallbackRecoveryTest {
         12,
         false,
         () -> directPathRecorder.channelIds.size() == 12 && cloudPathRecorder.channelIds.isEmpty());
-    assertThat(directPathRecorder.successfulGetSessions.get()).isAtLeast(numChannels * 2);
+    assertThat(directPathRecorder.successfulGetSessions.get()).isAtLeast(2);
   }
 
   @Test
@@ -461,13 +523,51 @@ public class DirectPathFallbackRecoveryTest {
     // Every slot needs two consecutive passing probes to recover.
     assertThat(directPathRecorder.successfulGetSessions.get()).isAtLeast(numChannels * 2);
 
-    // eef.probe_result must stay unexported until its Monarch definition is in production.
+    // Verify both failover and recovery transitions are recorded in eef.fallback_count, and
+    // eef.probe_result stays unexported until its Cloud Monitoring metric definition is live.
+    List<MetricData> metrics = new ArrayList<>(metricReader.collectAllMetrics());
     List<String> metricNames =
-        metricReader.collectAllMetrics().stream()
-            .map(MetricData::getName)
-            .collect(Collectors.toList());
+        metrics.stream().map(MetricData::getName).collect(Collectors.toList());
     assertThat(metricNames).contains("eef.fallback_count");
     assertThat(metricNames.stream().noneMatch(name -> name.contains("probe_result"))).isTrue();
+    AttributeKey<String> fromKey = AttributeKey.stringKey("from_channel_name");
+    AttributeKey<String> toKey = AttributeKey.stringKey("to_channel_name");
+    long failovers = 0;
+    long recoveries = 0;
+    for (MetricData data : metrics) {
+      if (!"eef.fallback_count".equals(data.getName())) {
+        continue;
+      }
+      for (LongPointData point : data.getLongSumData().getPoints()) {
+        String from = point.getAttributes().get(fromKey);
+        String to = point.getAttributes().get(toKey);
+        if ("primary".equals(from) && "fallback".equals(to)) {
+          failovers += point.getValue();
+        } else if ("fallback".equals(from) && "primary".equals(to)) {
+          recoveries += point.getValue();
+        }
+      }
+    }
+    assertThat(failovers).isAtLeast(1L);
+    assertThat(recoveries).isAtLeast(1L);
+  }
+
+  @Test
+  public void defaultProberRejectsPlaintextNettyChannel() throws Exception {
+    DatabaseClient client = createClient(1, Duration.ofMinutes(5), 2, Duration.ZERO, null);
+    executeSingleUseSelect1(client);
+
+    ManagedChannel plaintextChannel =
+        NettyChannelBuilder.forAddress("localhost", directPathServer.getPort())
+            .usePlaintext()
+            .build();
+    try {
+      assertThat(createdRpc.getFallbackProber().apply(plaintextChannel))
+          .isEqualTo(GcpFallbackProber.RESULT_NOT_DIRECTPATH);
+    } finally {
+      plaintextChannel.shutdownNow();
+      plaintextChannel.awaitTermination(5, TimeUnit.SECONDS);
+    }
   }
 
   @Test
@@ -493,13 +593,29 @@ public class DirectPathFallbackRecoveryTest {
     triggerFallbackAndWait(client);
     directPathRecorder.failCalls.set(false);
 
-    // Slot 0 recovers to DirectPath while slot 1 stays held on CloudPath.
+    // One slot recovers to DirectPath while the other stays held on CloudPath.
+    BooleanSupplier splitAcrossTwoDistinctSlots =
+        () -> {
+          Set<Integer> dpIds = new HashSet<>(directPathRecorder.channelIds);
+          Set<Integer> cpIds = new HashSet<>(cloudPathRecorder.channelIds);
+          return dpIds.size() == 1 && cpIds.size() == 1 && !dpIds.equals(cpIds);
+        };
     waitUntilQueriesMatch(
-        "partial recovery (slot 0 on DirectPath, slot 1 on CloudPath)",
+        "partial recovery (one slot on DirectPath, one slot on CloudPath)",
         client,
         10,
         false,
-        () -> !directPathRecorder.channelIds.isEmpty() && !cloudPathRecorder.channelIds.isEmpty());
+        splitAcrossTwoDistinctSlots);
+    // Run one more batch while the second slot is still held to rule out straddling a single
+    // pool-wide recovery flip.
+    directPathRecorder.clearCalls();
+    cloudPathRecorder.clearCalls();
+    for (int i = 0; i < 10; i++) {
+      executeSingleUseSelect1(client);
+    }
+    assertTrue(
+        "Expected traffic to remain split across one DirectPath slot and one CloudPath slot",
+        splitAcrossTwoDistinctSlots.getAsBoolean());
 
     // DirectPath fails again during partial recovery -> recovered slot 0 re-enters fallback.
     directPathRecorder.failCalls.set(true);

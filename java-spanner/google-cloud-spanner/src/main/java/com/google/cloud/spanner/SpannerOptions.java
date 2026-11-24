@@ -3388,9 +3388,9 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
   /**
    * Returns whether experimental GCP fallback recovery behavior is enabled through the {@code
    * GOOGLE_SPANNER_EXPERIMENTAL_GCP_FALLBACK_RECOVERY} environment variable. When enabled (with
-   * DirectPath and GCP fallback enabled), fallback channels are wrapped in per-channel slots inside
-   * the pool with a 1-minute fallback evaluation window and periodic {@code GetSession} probing to
-   * recover back to DirectPath.
+   * DirectPath, GCP fallback, and the grpc-gcp extension enabled), fallback channels are wrapped in
+   * per-channel slots inside the pool, and data pools use a 1-minute fallback evaluation window
+   * with periodic {@code GetSession} probing to recover back to DirectPath.
    */
   @InternalApi
   public boolean isEnableGcpFallbackRecovery() {

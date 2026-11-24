@@ -37,21 +37,25 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 import java.util.function.Predicate;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.annotation.Nullable;
 
 /**
  * Probes a primary channel during DirectPath fallback recovery using {@code GetSession} and
- * verifies fail-closed that the transport is DirectPath ALTS ({@link
- * AltsContextUtil#check(Attributes)}, matching {@link HeaderInterceptor}).
+ * verifies that the transport uses DirectPath ALTS ({@link AltsContextUtil#check(Attributes)},
+ * matching {@link HeaderInterceptor}).
  *
- * <p>DirectPath-over-Interconnect negotiates TLS rather than ALTS, so probes intentionally fail
- * closed with {@link #RESULT_NOT_DIRECTPATH} and keep traffic on CloudPath after fallback.
+ * <p>DirectPath-over-Interconnect negotiates TLS rather than ALTS, so any non-ALTS peer is treated
+ * as non-DirectPath: the probe returns {@link #RESULT_NOT_DIRECTPATH} and keeps traffic on
+ * CloudPath after fallback.
  */
 final class GcpFallbackProber implements Function<Channel, String> {
+  private static final Logger logger = Logger.getLogger(GcpFallbackProber.class.getName());
   static final Duration DEFAULT_PROBE_DEADLINE = Duration.ofSeconds(5);
 
   static final String RESULT_SUCCESS = "";
-  static final String RESULT_WAITING_FOR_SESSION = "WAITING_FOR_REAL_SESSION";
+  static final String RESULT_WAITING_FOR_SESSION = "WAITING_FOR_SESSION";
   static final String RESULT_NOT_DIRECTPATH = "NOT_DIRECTPATH";
 
   private final SessionSourceRegistry sessionRegistry;
@@ -129,14 +133,17 @@ final class GcpFallbackProber implements Function<Channel, String> {
     }
 
     Deadline deadline = Deadline.after(rpcDeadline.toNanos(), TimeUnit.NANOSECONDS);
-    String lastFailure = RESULT_WAITING_FOR_SESSION;
+    String lastFailure = null;
     for (String sessionName : sessionNames) {
+      if (deadline.isExpired()) {
+        return Status.Code.DEADLINE_EXCEEDED.name();
+      }
       Metadata headers =
           DynamicChannelPoolPrimer.newCallHeaders(
               metadataProvider, projectName, requestIdCreator, sessionName, "name=");
       if (leaderAwareRoutingEnabled) {
-        // Send the same routing header as session creation and read-write traffic, so the probe
-        // takes the leader route rather than only the route of read-only traffic.
+        // Send the same routing header as session creation and read-write traffic so the probe
+        // takes the leader route when leader-aware routing is enabled.
         metadataProvider
             .newRouteToLeaderHeader()
             .forEach(
@@ -160,6 +167,9 @@ final class GcpFallbackProber implements Function<Channel, String> {
                 callCredentialsProvider);
         ClientCalls.blockingUnaryCall(
             call, GetSessionRequest.newBuilder().setName(sessionName).build());
+        return isDirectPathPredicate.test(call.getAttributes())
+            ? RESULT_SUCCESS
+            : RESULT_NOT_DIRECTPATH;
       } catch (StatusRuntimeException e) {
         Status.Code code = e.getStatus().getCode();
         lastFailure = code.name();
@@ -170,11 +180,12 @@ final class GcpFallbackProber implements Function<Channel, String> {
         }
         return lastFailure;
       } catch (RuntimeException e) {
-        return e.getClass().getSimpleName();
+        // Log at FINE with the stack trace; GcpFallbackChannel emits a deduplicated WARNING with
+        // the returned reason string so persistent failures do not spam logs on every probe.
+        logger.log(Level.FINE, "Primary channel recovery probe threw unexpectedly", e);
+        String simpleName = e.getClass().getSimpleName();
+        return simpleName.isEmpty() ? e.getClass().getName() : simpleName;
       }
-      return isDirectPathPredicate.test(call.getAttributes())
-          ? RESULT_SUCCESS
-          : RESULT_NOT_DIRECTPATH;
     }
     return lastFailure;
   }
