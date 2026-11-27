@@ -46,11 +46,8 @@ public class BuiltInMetricsCustomOpenTelemetryTest extends AbstractMockServerTes
   private static final Statement SELECT1 = Statement.of("SELECT 1");
 
   @After
-  public void resetGcmSingleton() {
+  public void resetEnvironment() {
     SpannerOptions.useDefaultEnvironment();
-    // Reset the process-wide Cloud Monitoring singleton so state cannot leak across tests sharing
-    // the JVM fork.
-    BuiltInMetricsProvider.INSTANCE.reset();
   }
 
   private Spanner createSpanner(MetricsProvider metricsProvider) {
@@ -153,17 +150,16 @@ public class BuiltInMetricsCustomOpenTelemetryTest extends AbstractMockServerTes
   @Test
   public void gcmSingletonIsNotInitializedByCustomOnlyClient() {
     // With the Cloud Monitoring sink disabled, a custom-sink client must not create or modify the
-    // process-wide Cloud Monitoring OpenTelemetry singleton (custom sink only, no GCM).
-    BuiltInMetricsProvider.INSTANCE.reset();
+    // Cloud Monitoring OpenTelemetry provider (custom sink only, no GCM).
     InMemoryMetricReader metricReader = InMemoryMetricReader.create();
-    try (Spanner spanner =
+    SpannerOptions options =
         spannerBuilder(CustomOpenTelemetryMetricsProvider.create(createOpenTelemetry(metricReader)))
             .setBuiltInMetricsEnabled(false)
-            .build()
-            .getService()) {
+            .build();
+    try (Spanner spanner = options.getService()) {
       executeSelect1(spanner);
+      assertNull(options.builtInMetricsProvider.getOpenTelemetry());
     }
-    assertNull(BuiltInMetricsProvider.INSTANCE.getOpenTelemetry());
   }
 
   @Test
@@ -175,34 +171,33 @@ public class BuiltInMetricsCustomOpenTelemetryTest extends AbstractMockServerTes
             return true;
           }
         });
-    BuiltInMetricsProvider.INSTANCE.reset();
 
     try {
       // Default provider with NoCredentials and built-in metrics enabled must not initialize GCM.
-      try (Spanner defaultSpanner =
+      SpannerOptions defaultOptions =
           spannerBuilder(DefaultMetricsProvider.INSTANCE)
               .setEmulatorHost(null)
               .setBuiltInMetricsEnabled(true)
-              .build()
-              .getService()) {
+              .build();
+      try (Spanner defaultSpanner = defaultOptions.getService()) {
         executeSelect1(defaultSpanner);
+        assertNull(defaultOptions.builtInMetricsProvider.getOpenTelemetry());
       }
-      assertNull(BuiltInMetricsProvider.INSTANCE.getOpenTelemetry());
 
       // Custom provider with NoCredentials and built-in metrics enabled still records custom
-      // metrics while leaving the GCM singleton uninitialized.
+      // metrics while leaving the GCM provider uninitialized.
       InMemoryMetricReader metricReader = InMemoryMetricReader.create();
       OpenTelemetrySdk customOpenTelemetry = createOpenTelemetry(metricReader);
       try {
-        try (Spanner customSpanner =
+        SpannerOptions customOptions =
             spannerBuilder(CustomOpenTelemetryMetricsProvider.create(customOpenTelemetry))
                 .setEmulatorHost(null)
                 .setBuiltInMetricsEnabled(true)
-                .build()
-                .getService()) {
+                .build();
+        try (Spanner customSpanner = customOptions.getService()) {
           executeSelect1(customSpanner);
+          assertNull(customOptions.builtInMetricsProvider.getOpenTelemetry());
         }
-        assertNull(BuiltInMetricsProvider.INSTANCE.getOpenTelemetry());
         assertNotNull(
             getMetric(
                 metricReader,
@@ -213,7 +208,6 @@ public class BuiltInMetricsCustomOpenTelemetryTest extends AbstractMockServerTes
         customOpenTelemetry.close();
       }
     } finally {
-      BuiltInMetricsProvider.INSTANCE.reset();
       SpannerOptions.useDefaultEnvironment();
     }
   }
@@ -231,7 +225,6 @@ public class BuiltInMetricsCustomOpenTelemetryTest extends AbstractMockServerTes
             return true;
           }
         });
-    BuiltInMetricsProvider.INSTANCE.reset();
     InMemoryMetricReader metricReader = InMemoryMetricReader.create();
     OpenTelemetrySdk customOpenTelemetry = createOpenTelemetry(metricReader);
     try {
@@ -250,12 +243,11 @@ public class BuiltInMetricsCustomOpenTelemetryTest extends AbstractMockServerTes
 
       try (Spanner spanner = options.getService()) {
         executeSelect1(spanner);
+        // Even with the NoCredentials guard lifted and gRPC built-in metrics enabled, the custom
+        // host must NOT initialize the GCM provider.
+        assertNull(options.builtInMetricsProvider.getOpenTelemetry());
+        assertNull(options.builtInMetricsProvider.getProjectId());
       }
-
-      // Even with the NoCredentials guard lifted and gRPC built-in metrics enabled, the custom host
-      // must NOT initialize the GCM singleton.
-      assertNull(BuiltInMetricsProvider.INSTANCE.getOpenTelemetry());
-      assertNull(BuiltInMetricsProvider.INSTANCE.getProjectId());
 
       // Caller-owned CustomOpenTelemetryMetricsProvider still records metrics end-to-end.
       assertNotNull(
@@ -266,7 +258,6 @@ public class BuiltInMetricsCustomOpenTelemetryTest extends AbstractMockServerTes
                   + BuiltInMetricsConstant.OPERATION_COUNT_NAME));
     } finally {
       customOpenTelemetry.close();
-      BuiltInMetricsProvider.INSTANCE.reset();
       SpannerOptions.useDefaultEnvironment();
       if (previousJmhEnabled == null) {
         System.clearProperty("jmh.enabled");

@@ -328,9 +328,8 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
   private final boolean enableGrpcGcpOtelMetrics;
   private final boolean enableChannelPoolBuiltInMetrics;
 
-  // Non-final so tests can observe the arguments passed to the process-wide metrics provider.
-  @VisibleForTesting
-  BuiltInMetricsProvider builtInMetricsProvider = BuiltInMetricsProvider.INSTANCE;
+  // Per-options metrics provider; non-final so tests can inject doubles or observe arguments.
+  @VisibleForTesting BuiltInMetricsProvider builtInMetricsProvider = new BuiltInMetricsProvider();
 
   /**
    * These are the default {@link QueryOptions} defined by the user on this {@link SpannerOptions}.
@@ -3228,6 +3227,16 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     }
   }
 
+  /** Closes the built-in metrics provider with the default bounded shutdown timeout. */
+  void closeBuiltInMetrics() {
+    this.builtInMetricsProvider.close();
+  }
+
+  /** Closes the built-in metrics provider, waiting at most {@code timeout} for the final flush. */
+  void closeBuiltInMetrics(long timeout, TimeUnit unit) {
+    this.builtInMetricsProvider.close(timeout, unit);
+  }
+
   public ApiTracerFactory getApiTracerFactory(boolean isAdminClient, boolean isEmulatorEnabled) {
     return createApiTracerFactory(isAdminClient, isEmulatorEnabled);
   }
@@ -3279,9 +3288,8 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
 
   /**
    * Records client metrics on the caller-provided OpenTelemetry with the custom-export namespace.
-   * This deliberately does not touch the process-wide BuiltInMetricsProvider singleton, so a client
-   * with a client-metrics sink can coexist with clients that export to Cloud Monitoring in the same
-   * JVM.
+   * Only reads this client's {@code client_name}/{@code client_uid} from its own {@link
+   * BuiltInMetricsProvider}, so it never creates the Cloud Monitoring exporter.
    */
   private ApiTracerFactory createCustomMetricsTracerFactory() {
     OpenTelemetry customOpenTelemetry =
@@ -3297,9 +3305,9 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
   }
 
   /**
-   * Records built-in metrics on the process-wide Cloud Monitoring OpenTelemetry with the reserved
-   * {@code spanner.googleapis.com} namespace. Returns {@code null} when the Cloud Monitoring
-   * OpenTelemetry could not be created.
+   * Records built-in metrics on this client's Cloud Monitoring OpenTelemetry (owned by its {@link
+   * BuiltInMetricsProvider}) with the reserved {@code spanner.googleapis.com} namespace. Returns
+   * {@code null} when the Cloud Monitoring OpenTelemetry could not be created.
    */
   private ApiTracerFactory createCloudMonitoringMetricsTracerFactory() {
     OpenTelemetry openTelemetry =
