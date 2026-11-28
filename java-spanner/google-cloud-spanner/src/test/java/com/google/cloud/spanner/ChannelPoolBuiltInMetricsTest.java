@@ -22,7 +22,6 @@ import com.google.api.MetricDescriptor;
 import com.google.api.gax.grpc.GrpcCallContext;
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.api.gax.rpc.ApiCallContext;
-import com.google.auth.Credentials;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.grpc.GcpManagedChannel;
 import com.google.cloud.spanner.SpannerOptions.CallContextConfigurator;
@@ -56,13 +55,21 @@ public class ChannelPoolBuiltInMetricsTest extends AbstractMockServerTest {
       BuiltInMetricsConstant.METER_NAME + "/channel_pool/channel_load";
   private static final int NUM_CHANNELS = 4;
 
+  private static class TestSpannerEnvironment implements SpannerOptions.SpannerEnvironment {
+    @SuppressWarnings("deprecation")
+    @Override
+    public String getMonitoringHost() {
+      return "monitoring.googleapis.com:443";
+    }
+  }
+
   private String previousJmhEnabled;
   private InMemoryMetricReader builtInReader;
   private OpenTelemetrySdk builtInOpenTelemetry;
 
   @Before
   public void setUp() {
-    SpannerOptions.useEnvironment(new SpannerOptions.SpannerEnvironment() {});
+    SpannerOptions.useEnvironment(new TestSpannerEnvironment());
     previousJmhEnabled = System.getProperty("jmh.enabled");
     System.setProperty("jmh.enabled", "true");
     builtInReader = InMemoryMetricReader.create();
@@ -172,7 +179,7 @@ public class ChannelPoolBuiltInMetricsTest extends AbstractMockServerTest {
 
   @Test
   public void directPathFallbackReportsOneDataPoolPerLane() {
-    SpannerOptions.useEnvironment(new SpannerOptions.SpannerEnvironment() {});
+    SpannerOptions.useEnvironment(new TestSpannerEnvironment());
     GapicSpannerRpc rpc = new GapicSpannerRpc(createDirectPathFallbackOptions());
     try {
       List<LongPointData> active = activeChannelCountPoints();
@@ -198,7 +205,7 @@ public class ChannelPoolBuiltInMetricsTest extends AbstractMockServerTest {
   @Test
   public void directPathFallbackRecoveryReportsOneDataPoolWithoutLane() {
     SpannerOptions.useEnvironment(
-        new SpannerOptions.SpannerEnvironment() {
+        new TestSpannerEnvironment() {
           @Override
           public boolean isEnableGcpFallbackRecovery() {
             return true;
@@ -218,7 +225,7 @@ public class ChannelPoolBuiltInMetricsTest extends AbstractMockServerTest {
   @Test
   public void channelPoolMetricsAreNotReportedWhenDisabledWithEnvironmentVariable() {
     SpannerOptions.useEnvironment(
-        new SpannerOptions.SpannerEnvironment() {
+        new TestSpannerEnvironment() {
           @Override
           public boolean isEnableChannelPoolBuiltInMetrics() {
             return false;
@@ -359,7 +366,6 @@ public class ChannelPoolBuiltInMetricsTest extends AbstractMockServerTest {
             SpannerOptions.newBuilder()
                 .setProjectId("my-project")
                 .setHost(String.format("http://localhost:%d", getPort()))
-                .setUniverseDomain(Credentials.GOOGLE_DEFAULT_UNIVERSE)
                 .setChannelConfigurator(ManagedChannelBuilder::usePlaintext)
                 .setCredentials(NoCredentials.getInstance())
                 .enableGrpcGcpExtension()
@@ -382,7 +388,7 @@ public class ChannelPoolBuiltInMetricsTest extends AbstractMockServerTest {
   @Test
   public void directPathWithoutFallbackReportsDirectPathLane() {
     SpannerOptions.useEnvironment(
-        new SpannerOptions.SpannerEnvironment() {
+        new TestSpannerEnvironment() {
           @Override
           public boolean isEnableGcpFallback() {
             return false;
@@ -437,7 +443,6 @@ public class ChannelPoolBuiltInMetricsTest extends AbstractMockServerTest {
     return SpannerOptions.newBuilder()
         .setProjectId("my-project")
         .setHost(String.format("http://localhost:%d", getPort()))
-        .setUniverseDomain(Credentials.GOOGLE_DEFAULT_UNIVERSE)
         .setChannelConfigurator(ManagedChannelBuilder::usePlaintext)
         .setCredentials(NoCredentials.getInstance())
         .enableGrpcGcpExtension()
@@ -451,7 +456,6 @@ public class ChannelPoolBuiltInMetricsTest extends AbstractMockServerTest {
             .setProjectId("my-project")
             .setEnableDirectAccess(true)
             .setHost("http://localhost:1")
-            .setUniverseDomain(Credentials.GOOGLE_DEFAULT_UNIVERSE)
             .setCredentials(NoCredentials.getInstance())
             .enableGrpcGcpExtension()
             .disableDynamicChannelPool()
