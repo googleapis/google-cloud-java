@@ -39,7 +39,6 @@ import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.gax.rpc.ApiCallContext;
 import com.google.api.gax.rpc.FixedTransportChannelProvider;
 import com.google.api.gax.rpc.ServerStreamingCallSettings;
-import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.api.gax.rpc.UnaryCallSettings;
 import com.google.auth.ApiKeyCredentials;
 import com.google.auth.Credentials;
@@ -4212,7 +4211,7 @@ public class SpannerOptionsTest {
     SpannerOptions customChannelProviderWithEmulator =
         SpannerOptions.newBuilder()
             .setProjectId("test-project")
-            .setChannelProvider(mock(TransportChannelProvider.class))
+            .setChannelProvider(InstantiatingGrpcChannelProvider.newBuilder().build())
             .setEmulatorHost("localhost:9010")
             .setCallCredentialsProvider(provider)
             .build();

@@ -1924,8 +1924,9 @@ public class SpannerPoolTest {
         ConnectionOptions.newBuilder()
             .setUri("cloudspanner:/projects/p/instances/i/databases/d")
             .setCredentials(realCreds)
-            .setConfigurator(builder ->
-                builder.setEmulatorHost("localhost:9010").setCallCredentialsProvider(provider))
+            .setConfigurator(
+                builder ->
+                    builder.setEmulatorHost("localhost:9010").setCallCredentialsProvider(provider))
             .build();
     try (Spanner spanner =
         SpannerPool.INSTANCE.createSpanner(
