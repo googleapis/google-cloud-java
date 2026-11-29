@@ -52,6 +52,7 @@ import com.google.cloud.grpc.GcpChannelPrimer;
 import com.google.cloud.grpc.GcpManagedChannelOptions.GcpChannelPoolOptions;
 import com.google.cloud.spanner.SpannerOptions.Builder.DefaultReadWriteTransactionOptions;
 import com.google.cloud.spanner.SpannerOptions.CallContextConfigurator;
+import com.google.cloud.spanner.SpannerOptions.CallCredentialsProvider;
 import com.google.cloud.spanner.SpannerOptions.FixedCloseableExecutorProvider;
 import com.google.cloud.spanner.SpannerOptions.SpannerCallContextTimeoutConfigurator;
 import com.google.cloud.spanner.admin.database.v1.stub.DatabaseAdminStubSettings;
@@ -80,8 +81,10 @@ import com.google.spanner.v1.ReadRequest;
 import com.google.spanner.v1.RollbackRequest;
 import com.google.spanner.v1.SpannerGrpc;
 import com.google.spanner.v1.TransactionOptions.IsolationLevel;
+import io.grpc.CallCredentials;
 import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
+import io.grpc.Metadata;
 import io.grpc.MethodDescriptor;
 import io.grpc.inprocess.InProcessChannelBuilder;
 import io.grpc.netty.shaded.io.netty.handler.ssl.util.SelfSignedCertificate;
@@ -99,6 +102,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Callable;
+import java.util.concurrent.Executor;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.logging.Handler;
 import java.util.logging.Level;
@@ -111,6 +115,7 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
+import org.mockito.InOrder;
 import org.mockito.Mockito;
 
 /** Unit tests for {@link com.google.cloud.spanner.SpannerOptions}. */
@@ -4102,5 +4107,336 @@ public class SpannerOptionsTest {
             return universeDomain;
           }
         });
+  }
+
+  private static CallCredentialsProvider createTestCallCredentialsProvider() {
+    CallCredentials callCredentials =
+        new CallCredentials() {
+          @Override
+          public void applyRequestMetadata(
+              RequestInfo requestInfo, Executor appExecutor, MetadataApplier applier) {
+            Metadata headers = new Metadata();
+            headers.put(
+                Metadata.Key.of("authorization", Metadata.ASCII_STRING_MARSHALLER),
+                "Bearer test-call-credentials-token");
+            applier.apply(headers);
+          }
+
+          @Override
+          public void thisUsesUnstableApi() {}
+        };
+    return () -> callCredentials;
+  }
+
+  @Test
+  public void testCallCredentialsProviderUnsetAndExplicitNull() {
+    CallCredentialsProvider provider = createTestCallCredentialsProvider();
+    SpannerOptions unset =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .setEmulatorHost(null)
+            .build();
+    assertNull(unset.getCallCredentialsProvider());
+
+    SpannerOptions explicitNull =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .setEmulatorHost(null)
+            .setCallCredentialsProvider(provider)
+            .setCallCredentialsProvider(null)
+            .build();
+    assertNull(explicitNull.getCallCredentialsProvider());
+  }
+
+  @Test
+  public void testUsePlainTextClearsCallCredentialsProviderInAnyOrder() {
+    CallCredentialsProvider provider = createTestCallCredentialsProvider();
+
+    SpannerOptions providerThenPlainText =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setHost("http://localhost:8080")
+            .setCallCredentialsProvider(provider)
+            .usePlainText()
+            .build();
+    assertNull(providerThenPlainText.getCallCredentialsProvider());
+    assertEquals(NoCredentials.getInstance(), providerThenPlainText.getCredentials());
+    assertTrue(providerThenPlainText.isUsePlainText());
+
+    SpannerOptions plainTextThenProvider =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setHost("http://localhost:8080")
+            .usePlainText()
+            .setCallCredentialsProvider(provider)
+            .build();
+    assertNull(plainTextThenProvider.getCallCredentialsProvider());
+    assertEquals(NoCredentials.getInstance(), plainTextThenProvider.getCredentials());
+    assertTrue(plainTextThenProvider.isUsePlainText());
+
+    SpannerOptions rebuiltPlainText =
+        plainTextThenProvider.toBuilder().setCallCredentialsProvider(provider).build();
+    assertNull(rebuiltPlainText.getCallCredentialsProvider());
+    assertTrue(rebuiltPlainText.isUsePlainText());
+  }
+
+  @Test
+  public void testEmulatorModeClearsCallCredentialsProviderInAnyOrder() {
+    CallCredentialsProvider provider = createTestCallCredentialsProvider();
+
+    SpannerOptions providerThenEmulator =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setCallCredentialsProvider(provider)
+            .setEmulatorHost("localhost:9010")
+            .build();
+    assertNull(providerThenEmulator.getCallCredentialsProvider());
+    assertEquals(NoCredentials.getInstance(), providerThenEmulator.getCredentials());
+    assertEquals("http://localhost:9010", providerThenEmulator.getHost());
+    ManagedChannelBuilder<?> mockBuilder = mock(ManagedChannelBuilder.class);
+    providerThenEmulator.getChannelConfigurator().apply(mockBuilder);
+    Mockito.verify(mockBuilder).usePlaintext();
+
+    SpannerOptions emulatorThenProvider =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setEmulatorHost("http://localhost:9010")
+            .setCallCredentialsProvider(provider)
+            .build();
+    assertNull(emulatorThenProvider.getCallCredentialsProvider());
+    assertEquals(NoCredentials.getInstance(), emulatorThenProvider.getCredentials());
+    assertEquals("http://localhost:9010", emulatorThenProvider.getHost());
+
+    SpannerOptions customChannelProviderWithEmulator =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setChannelProvider(mock(TransportChannelProvider.class))
+            .setEmulatorHost("localhost:9010")
+            .setCallCredentialsProvider(provider)
+            .build();
+    assertNull(customChannelProviderWithEmulator.getCallCredentialsProvider());
+  }
+
+  @Test
+  public void testSubclassConstructorClearsCallCredentialsProviderWithoutDowngradingTls() {
+    CallCredentialsProvider provider = createTestCallCredentialsProvider();
+    Credentials realCreds = GoogleCredentials.create(new AccessToken("test-token", null));
+
+    SpannerOptions plainTextSubclass =
+        new TestSpannerOptions(
+            SpannerOptions.newBuilder()
+                .setProjectId("test-project")
+                .setHost("http://localhost:8080")
+                .usePlainText()
+                .setCallCredentialsProvider(provider));
+    assertNull(plainTextSubclass.getCallCredentialsProvider());
+
+    SpannerOptions emulatorSubclassWithoutScheme =
+        new TestSpannerOptions(
+            SpannerOptions.newBuilder()
+                .setProjectId("test-project")
+                .setCredentials(realCreds)
+                .setEmulatorHost("localhost:9010")
+                .setCallCredentialsProvider(provider));
+    assertNull(emulatorSubclassWithoutScheme.getCallCredentialsProvider());
+    assertNull(emulatorSubclassWithoutScheme.getChannelConfigurator());
+    assertSame(realCreds, emulatorSubclassWithoutScheme.getCredentials());
+
+    @SuppressWarnings("rawtypes")
+    ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder> customConfigurator = b -> b;
+    SpannerOptions emulatorSubclassWithScheme =
+        new TestSpannerOptions(
+            SpannerOptions.newBuilder()
+                .setProjectId("test-project")
+                .setCredentials(realCreds)
+                .setChannelConfigurator(customConfigurator)
+                .setEmulatorHost("http://localhost:9010")
+                .setCallCredentialsProvider(provider));
+    assertNull(emulatorSubclassWithScheme.getCallCredentialsProvider());
+    assertSame(customConfigurator, emulatorSubclassWithScheme.getChannelConfigurator());
+    assertSame(realCreds, emulatorSubclassWithScheme.getCredentials());
+  }
+
+  @Test
+  public void testEmulatorBuilderReuseAndToBuilderPreserveTlsAndCallCredentialsProvider() {
+    CallCredentialsProvider provider = createTestCallCredentialsProvider();
+    Credentials realCreds = GoogleCredentials.create(new AccessToken("test-token", null));
+
+    SpannerOptions.Builder builder =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setCredentials(realCreds)
+            .setCallCredentialsProvider(provider)
+            .setEmulatorHost("localhost:9010");
+    SpannerOptions emulatorOptions = builder.build();
+    assertNull(emulatorOptions.getCallCredentialsProvider());
+    assertEquals(NoCredentials.getInstance(), emulatorOptions.getCredentials());
+    assertEquals("http://localhost:9010", emulatorOptions.getHost());
+    ManagedChannelBuilder<?> emulatorMockBuilder = mock(ManagedChannelBuilder.class);
+    emulatorOptions.getChannelConfigurator().apply(emulatorMockBuilder);
+    Mockito.verify(emulatorMockBuilder).usePlaintext();
+
+    // Reusing the builder after clearing emulatorHost restores TLS, original credentials, and
+    // CallCredentialsProvider.
+    SpannerOptions tlsReused = builder.setEmulatorHost(null).build();
+    assertSame(provider, tlsReused.getCallCredentialsProvider());
+    assertSame(realCreds, tlsReused.getCredentials());
+    assertNull(tlsReused.getChannelConfigurator());
+    assertEquals("https://spanner.googleapis.com", tlsReused.getHost());
+
+    // toBuilder() without clearing emulatorHost stays on plaintext with null provider.
+    SpannerOptions emulatorRoundTrip = emulatorOptions.toBuilder().build();
+    assertNull(emulatorRoundTrip.getCallCredentialsProvider());
+    assertEquals("http://localhost:9010", emulatorRoundTrip.getHost());
+    ManagedChannelBuilder<?> roundTripMockBuilder = mock(ManagedChannelBuilder.class);
+    emulatorRoundTrip.getChannelConfigurator().apply(roundTripMockBuilder);
+    Mockito.verify(roundTripMockBuilder).usePlaintext();
+
+    // toBuilder() clearing emulatorHost restores TLS and preserves CallCredentialsProvider.
+    SpannerOptions clearedRoundTrip =
+        emulatorOptions.toBuilder()
+            .setEmulatorHost(null)
+            .setCredentials(realCreds)
+            .setCallCredentialsProvider(provider)
+            .build();
+    assertSame(provider, clearedRoundTrip.getCallCredentialsProvider());
+    assertSame(realCreds, clearedRoundTrip.getCredentials());
+    assertNull(clearedRoundTrip.getChannelConfigurator());
+    assertEquals("https://spanner.googleapis.com", clearedRoundTrip.getHost());
+
+    // Explicit setHost() clears emulatorHost and preserves CallCredentialsProvider.
+    SpannerOptions hostOverridesEmulator =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setCredentials(realCreds)
+            .setEmulatorHost("localhost:9010")
+            .setHost("https://custom.example:443")
+            .setCallCredentialsProvider(provider)
+            .build();
+    assertSame(provider, hostOverridesEmulator.getCallCredentialsProvider());
+    assertNull(hostOverridesEmulator.getChannelConfigurator());
+  }
+
+  @Test
+  public void testOmniCallCredentialsProviderPreservedOnTlsAndClearedOnPlainText() {
+    CallCredentialsProvider provider = createTestCallCredentialsProvider();
+
+    SpannerOptions tlsOmni =
+        SpannerOptions.newBuilder()
+            .setType(SpannerOptions.InstanceType.OMNI)
+            .setHost("https://omni.example:15000")
+            .setCredentials(NoCredentials.getInstance())
+            .setEmulatorHost("localhost:9010")
+            .setCallCredentialsProvider(provider)
+            .build();
+    assertSame(provider, tlsOmni.getCallCredentialsProvider());
+
+    SpannerOptions plainTextOmniAfter =
+        SpannerOptions.newBuilder()
+            .setType(SpannerOptions.InstanceType.OMNI)
+            .setHost("localhost:8080")
+            .setCallCredentialsProvider(provider)
+            .usePlainText()
+            .build();
+    assertNull(plainTextOmniAfter.getCallCredentialsProvider());
+
+    SpannerOptions plainTextOmniBefore =
+        SpannerOptions.newBuilder()
+            .setType(SpannerOptions.InstanceType.OMNI)
+            .setHost("localhost:8080")
+            .usePlainText()
+            .setCallCredentialsProvider(provider)
+            .build();
+    assertNull(plainTextOmniBefore.getCallCredentialsProvider());
+  }
+
+  @Test
+  public void testUsePlainTextSurvivesEmulatorToBuilderRoundTrip() {
+    SpannerOptions emulatorPlainText =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .usePlainText()
+            .setEmulatorHost("localhost:9010")
+            .build();
+
+    SpannerOptions rebuilt = emulatorPlainText.toBuilder().setHost("http://localhost:9010").build();
+
+    assertTrue(rebuilt.isUsePlainText());
+    assertNull(rebuilt.getCallCredentialsProvider());
+    assertNotNull(rebuilt.getChannelConfigurator());
+    ManagedChannelBuilder<?> mockBuilder = mock(ManagedChannelBuilder.class);
+    rebuilt.getChannelConfigurator().apply(mockBuilder);
+    Mockito.verify(mockBuilder).usePlaintext();
+  }
+
+  @Test
+  public void testEmulatorBuildFailureRestoresBuilderCredentials() {
+    Credentials realCreds = GoogleCredentials.create(new AccessToken("test-token", null));
+    SpannerOptions.Builder builder =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setCredentials(realCreds)
+            .setEmulatorHost("localhost:9010")
+            .setNumChannels(SpannerOptions.MAX_CHANNELS + 1);
+    IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, builder::build);
+    assertThat(ex.getMessage()).contains("Number of channels must fall in the range");
+
+    SpannerOptions reused = builder.setNumChannels(4).setEmulatorHost(null).build();
+    assertSame(realCreds, reused.getCredentials());
+  }
+
+  @Test
+  public void testEmulatorModeWrapsExistingChannelConfiguratorWithUsePlaintext() {
+    @SuppressWarnings("rawtypes")
+    ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder> customConfigurator =
+        builder -> builder.maxInboundMessageSize(1024);
+
+    SpannerOptions emulatorOptions =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setChannelConfigurator(customConfigurator)
+            .setEmulatorHost("localhost:9010")
+            .build();
+
+    assertNotNull(emulatorOptions.getChannelConfigurator());
+    ManagedChannelBuilder<?> emulatorMockBuilder =
+        mock(ManagedChannelBuilder.class, Mockito.RETURNS_SELF);
+    emulatorOptions.getChannelConfigurator().apply(emulatorMockBuilder);
+    InOrder inOrder = Mockito.inOrder(emulatorMockBuilder);
+    inOrder.verify(emulatorMockBuilder).maxInboundMessageSize(1024);
+    inOrder.verify(emulatorMockBuilder).usePlaintext();
+
+    // Even if a user configurator calls useTransportSecurity(), usePlaintext() must run last so
+    // emulator connections stay on plaintext.
+    @SuppressWarnings("rawtypes")
+    ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder> tlsConfigurator =
+        ManagedChannelBuilder::useTransportSecurity;
+    SpannerOptions emulatorOverTlsConfigurator =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setChannelConfigurator(tlsConfigurator)
+            .setEmulatorHost("localhost:9010")
+            .build();
+    ManagedChannelBuilder<?> tlsMockBuilder =
+        mock(ManagedChannelBuilder.class, Mockito.RETURNS_SELF);
+    emulatorOverTlsConfigurator.getChannelConfigurator().apply(tlsMockBuilder);
+    InOrder tlsOrder = Mockito.inOrder(tlsMockBuilder);
+    tlsOrder.verify(tlsMockBuilder).useTransportSecurity();
+    tlsOrder.verify(tlsMockBuilder).usePlaintext();
+
+    // toBuilder().build() with emulatorHost still set re-wraps without double-wrapping.
+    SpannerOptions emulatorRoundTrip = emulatorOptions.toBuilder().build();
+    ManagedChannelBuilder<?> roundTripMockBuilder =
+        mock(ManagedChannelBuilder.class, Mockito.RETURNS_SELF);
+    emulatorRoundTrip.getChannelConfigurator().apply(roundTripMockBuilder);
+    Mockito.verify(roundTripMockBuilder, Mockito.times(1)).maxInboundMessageSize(1024);
+    Mockito.verify(roundTripMockBuilder, Mockito.times(1)).usePlaintext();
+
+    // Clearing emulatorHost via toBuilder() unwraps the emulator wrapper and restores the user's
+    // original configurator without usePlaintext().
+    SpannerOptions tlsRoundTrip = emulatorOptions.toBuilder().setEmulatorHost(null).build();
+    assertSame(customConfigurator, tlsRoundTrip.getChannelConfigurator());
   }
 }

@@ -47,6 +47,7 @@ import com.google.cloud.spanner.SessionPoolOptions;
 import com.google.cloud.spanner.Spanner;
 import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.SpannerOptions;
+import com.google.cloud.spanner.SpannerOptions.CallCredentialsProvider;
 import com.google.cloud.spanner.connection.ConnectionImpl.LeakedConnectionException;
 import com.google.cloud.spanner.connection.ConnectionOptions.StartupPropertyPolicy;
 import com.google.cloud.spanner.connection.SpannerPool.CheckAndCloseSpannersMode;
@@ -58,6 +59,8 @@ import com.google.common.base.Ticker;
 import com.google.common.io.BaseEncoding;
 import com.google.common.io.Files;
 import com.google.common.testing.FakeTicker;
+import io.grpc.CallCredentials;
+import io.grpc.Metadata;
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.sdk.OpenTelemetrySdk;
 import java.io.ByteArrayOutputStream;
@@ -66,6 +69,7 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.ConsoleHandler;
 import java.util.logging.Handler;
@@ -1880,6 +1884,55 @@ public class SpannerPoolTest {
             ConnectionOptions.ENABLE_CHANNEL_PROVIDER_SYSTEM_PROPERTY,
             previousEnableChannelProvider);
       }
+    }
+  }
+
+  @Test
+  public void testConfiguratorCallCredentialsProviderClearedUnderUsePlainTextAndEmulator() {
+    CallCredentials callCredentials =
+        new CallCredentials() {
+          @Override
+          public void applyRequestMetadata(
+              RequestInfo requestInfo, Executor appExecutor, MetadataApplier applier) {
+            Metadata headers = new Metadata();
+            headers.put(
+                Metadata.Key.of("authorization", Metadata.ASCII_STRING_MARSHALLER),
+                "Bearer leaked-pool-token");
+            applier.apply(headers);
+          }
+
+          @Override
+          public void thisUsesUnstableApi() {}
+        };
+    CallCredentialsProvider provider = () -> callCredentials;
+
+    ConnectionOptions plainTextOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(
+                "cloudspanner://localhost:9010/projects/p/instances/i/databases/d"
+                    + ";usePlainText=true")
+            .setConfigurator(builder -> builder.setCallCredentialsProvider(provider))
+            .build();
+    try (Spanner spanner =
+        SpannerPool.INSTANCE.createSpanner(SpannerPoolKey.of(plainTextOptions), plainTextOptions)) {
+      assertTrue(spanner.getOptions().isUsePlainText());
+      assertNull(spanner.getOptions().getCallCredentialsProvider());
+    }
+
+    Credentials realCreds = GoogleCredentials.create(new AccessToken("test-token", null));
+    ConnectionOptions tlsWithEmulatorConfigurator =
+        ConnectionOptions.newBuilder()
+            .setUri("cloudspanner:/projects/p/instances/i/databases/d")
+            .setCredentials(realCreds)
+            .setConfigurator(builder ->
+                builder.setEmulatorHost("localhost:9010").setCallCredentialsProvider(provider))
+            .build();
+    try (Spanner spanner =
+        SpannerPool.INSTANCE.createSpanner(
+            SpannerPoolKey.of(tlsWithEmulatorConfigurator), tlsWithEmulatorConfigurator)) {
+      assertNull(spanner.getOptions().getChannelConfigurator());
+      assertSame(realCreds, spanner.getOptions().getCredentials());
+      assertNull(spanner.getOptions().getCallCredentialsProvider());
     }
   }
 }

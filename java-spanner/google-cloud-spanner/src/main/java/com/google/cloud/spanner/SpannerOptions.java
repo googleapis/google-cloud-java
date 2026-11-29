@@ -148,6 +148,12 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
   public static final String SPANNER_OMNI_PROJECT_ID = "default";
   public static final String DEFAULT_SPANNER_OMNI_INSTANCE_ID = "default";
 
+  /** Returns {@code true} if an emulator host is configured for a non-Omni Spanner instance. */
+  private static boolean isEmulatorConfigured(
+      @Nullable String emulatorHost, InstanceType instanceType) {
+    return emulatorHost != null && instanceType != InstanceType.OMNI;
+  }
+
   static final ImmutableSet<String> SCOPES =
       ImmutableSet.of(
           "https://www.googleapis.com/auth/spanner.admin",
@@ -1087,7 +1093,12 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
       }
       this.mergedQueryOptions = ImmutableMap.copyOf(merged);
     }
-    callCredentialsProvider = builder.callCredentialsProvider;
+    // Always clear per-call credentials when plaintext or emulator mode is active, regardless of
+    // builder call order, to avoid sending credentials in cleartext.
+    callCredentialsProvider =
+        (builder.usePlainText || isEmulatorConfigured(builder.emulatorHost, builder.instanceType))
+            ? null
+            : builder.callCredentialsProvider;
     callContextConfigurator = builder.callContextConfigurator;
     asyncExecutorProvider = builder.asyncExecutorProvider;
     compressorName = builder.compressorName;
@@ -1786,7 +1797,11 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
       this.compressorName = options.compressorName;
       this.channelProvider = options.channelProvider;
       this.channelEndpointCacheFactory = options.channelEndpointCacheFactory;
-      this.channelConfigurator = options.channelConfigurator;
+      this.channelConfigurator =
+          options.channelConfigurator instanceof EmulatorPlainTextChannelConfigurator
+              ? ((EmulatorPlainTextChannelConfigurator) options.channelConfigurator)
+                  .getUserConfigurator()
+              : options.channelConfigurator;
       this.interceptorProvider = options.interceptorProvider;
       this.enableDirectAccess = options.enableDirectAccess;
       this.enableGcpFallback = options.enableGcpFallback;
@@ -2175,6 +2190,14 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     /**
      * Sets a {@link CallCredentialsProvider} that can deliver {@link CallCredentials} to use on a
      * per-gRPC basis.
+     *
+     * <p>Per-call credentials configured here are automatically cleared regardless of builder call
+     * order when {@link #usePlainText()} or emulator mode ({@link #setEmulatorHost(String)} or
+     * {@code SPANNER_EMULATOR_HOST}) is active to avoid transmitting credentials in cleartext.
+     * Callers that intentionally pair plaintext transport with per-call credentials (for example,
+     * against a local TLS-terminating proxy) can configure {@link
+     * #setChannelConfigurator(ApiFunction)} with {@code ManagedChannelBuilder::usePlaintext}
+     * directly.
      */
     public Builder setCallCredentialsProvider(CallCredentialsProvider callCredentialsProvider) {
       this.callCredentialsProvider = callCredentialsProvider;
@@ -2564,9 +2587,9 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     }
 
     /**
-     * {@code usePlainText} will configure the transport to use plaintext (no TLS) and will set
-     * credentials to {@link com.google.cloud.NoCredentials} to avoid sending authentication over an
-     * unsecured channel.
+     * {@code usePlainText} will configure the transport to use plaintext (no TLS), set credentials
+     * to {@link com.google.cloud.NoCredentials}, and clear any {@link CallCredentialsProvider}
+     * (regardless of builder call order) to avoid sending authentication over an unsecured channel.
      */
     public Builder usePlainText() {
       this.usePlainText = true;
@@ -2818,15 +2841,21 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     @SuppressWarnings("rawtypes")
     @VisibleForTesting
     SpannerOptions build(boolean clearConfiguredHost) {
-      // Set the host if emulator has been set.
-      if (emulatorHost != null && this.instanceType != InstanceType.OMNI) {
-        if (!emulatorHost.startsWith("http")) {
-          emulatorHost = "http://" + emulatorHost;
-        }
-        super.setHost(emulatorHost);
-        // Channels are secure by default (via SSL/TLS). For the example we disable TLS to avoid
-        // needing certificates.
-        this.setChannelConfigurator(ManagedChannelBuilder::usePlaintext);
+      // Apply emulator host, plaintext configurator, and NoCredentials for this build only;
+      // channelConfigurator and credentials are restored in finally so builder reuse after clearing
+      // emulatorHost preserves TLS and original settings.
+      boolean isEmulator = isEmulatorConfigured(this.emulatorHost, this.instanceType);
+      Credentials originalCredentials = this.credentials;
+      ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder> originalChannelConfigurator =
+          this.channelConfigurator;
+      if (isEmulator) {
+        String effectiveEmulatorHost =
+            emulatorHost.startsWith("http") ? emulatorHost : "http://" + emulatorHost;
+        super.setHost(effectiveEmulatorHost);
+        // Channels are secure by default (via SSL/TLS). Wrap any user channelConfigurator so custom
+        // channel settings are preserved while usePlaintext() is always applied last.
+        this.setChannelConfigurator(
+            new EmulatorPlainTextChannelConfigurator(originalChannelConfigurator));
         // As we are using plain text, we should never send any credentials.
         this.setCredentials(NoCredentials.getInstance());
       } else {
@@ -2842,7 +2871,16 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
           activeTracingFramework = TracingFramework.OPEN_CENSUS;
         }
       }
-      return new SpannerOptions(this, clearConfiguredHost);
+      try {
+        return new SpannerOptions(this, clearConfiguredHost);
+      } finally {
+        if (isEmulator) {
+          // Restore protected field directly because ServiceOptions.Builder.setCredentials rejects
+          // null.
+          this.credentials = originalCredentials;
+          this.channelConfigurator = originalChannelConfigurator;
+        }
+      }
     }
   }
 
@@ -3013,6 +3051,33 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
         ((NettyChannelBuilder) channelBuilder).sslContext(sslContext);
       }
       return channelBuilder;
+    }
+  }
+
+  /**
+   * Wraps an optional user-provided {@code channelConfigurator} so emulator builds preserve custom
+   * channel settings while always applying {@link ManagedChannelBuilder#usePlaintext()} last.
+   */
+  @SuppressWarnings("rawtypes")
+  private static class EmulatorPlainTextChannelConfigurator
+      implements ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder> {
+    private final ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder> userConfigurator;
+
+    EmulatorPlainTextChannelConfigurator(
+        ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder> userConfigurator) {
+      this.userConfigurator = userConfigurator;
+    }
+
+    ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder> getUserConfigurator() {
+      return userConfigurator;
+    }
+
+    @Override
+    public ManagedChannelBuilder apply(ManagedChannelBuilder channelBuilder) {
+      if (userConfigurator != null) {
+        channelBuilder = userConfigurator.apply(channelBuilder);
+      }
+      return channelBuilder.usePlaintext();
     }
   }
 

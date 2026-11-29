@@ -68,6 +68,7 @@ import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.SpannerExceptionFactory;
 import com.google.cloud.spanner.SpannerOptions;
 import com.google.cloud.spanner.SpannerOptions.CallContextConfigurator;
+import com.google.cloud.spanner.SpannerOptions.CallCredentialsProvider;
 import com.google.cloud.spanner.SpannerOptions.SpannerCallContextTimeoutConfigurator;
 import com.google.cloud.spanner.SpannerOptionsHelper;
 import com.google.cloud.spanner.Statement;
@@ -82,6 +83,9 @@ import com.google.protobuf.ListValue;
 import com.google.rpc.ErrorInfo;
 import com.google.spanner.admin.database.v1.DatabaseAdminGrpc;
 import com.google.spanner.admin.database.v1.ListDatabaseRolesRequest;
+import com.google.spanner.admin.instance.v1.InstanceAdminGrpc;
+import com.google.spanner.admin.instance.v1.ListInstanceConfigsRequest;
+import com.google.spanner.admin.instance.v1.ListInstanceConfigsResponse;
 import com.google.spanner.v1.BeginTransactionRequest;
 import com.google.spanner.v1.CommitRequest;
 import com.google.spanner.v1.CreateSessionRequest;
@@ -97,6 +101,7 @@ import com.google.spanner.v1.StructType.Field;
 import com.google.spanner.v1.TransactionOptions;
 import com.google.spanner.v1.TransactionSelector;
 import com.google.spanner.v1.TypeCode;
+import io.grpc.CallCredentials;
 import io.grpc.CallOptions;
 import io.grpc.Context;
 import io.grpc.Contexts;
@@ -110,6 +115,7 @@ import io.grpc.ServerCall;
 import io.grpc.ServerCallHandler;
 import io.grpc.ServerInterceptor;
 import io.grpc.Status;
+import io.grpc.stub.StreamObserver;
 import io.grpc.auth.MoreCallCredentials;
 import io.grpc.netty.shaded.io.grpc.netty.NettyChannelBuilder;
 import io.grpc.netty.shaded.io.grpc.netty.NettyServerBuilder;
@@ -3356,5 +3362,240 @@ public class GapicSpannerRpcTest {
 
   private boolean hasValue(MetricData metricData) {
     return metricData.getLongSumData().getPoints().stream().anyMatch(point -> point.getValue() > 0);
+  }
+
+  private static CallCredentials createPlainTextPermissiveCallCredentials(String token) {
+    return new CallCredentials() {
+      @Override
+      public void applyRequestMetadata(
+          RequestInfo requestInfo, Executor appExecutor, MetadataApplier applier) {
+        Metadata headers = new Metadata();
+        headers.put(
+            Metadata.Key.of("authorization", Metadata.ASCII_STRING_MARSHALLER), "Bearer " + token);
+        applier.apply(headers);
+      }
+
+      @Override
+      public void thisUsesUnstableApi() {}
+    };
+  }
+
+  private static Server startIsolatedPlainTextServer(
+      MockSpannerServiceImpl localMockSpanner, List<Metadata> capturedHeaders) throws IOException {
+    InstanceAdminGrpc.InstanceAdminImplBase mockInstanceAdmin =
+        new InstanceAdminGrpc.InstanceAdminImplBase() {
+          @Override
+          public void listInstanceConfigs(
+              ListInstanceConfigsRequest request,
+              StreamObserver<ListInstanceConfigsResponse> responseObserver) {
+            responseObserver.onNext(ListInstanceConfigsResponse.getDefaultInstance());
+            responseObserver.onCompleted();
+          }
+        };
+    return NettyServerBuilder.forAddress(new InetSocketAddress("localhost", 0))
+        .addService(localMockSpanner)
+        .addService(mockInstanceAdmin)
+        .intercept(
+            new ServerInterceptor() {
+              @Override
+              public <ReqT, RespT> ServerCall.Listener<ReqT> interceptCall(
+                  ServerCall<ReqT, RespT> call,
+                  Metadata headers,
+                  ServerCallHandler<ReqT, RespT> next) {
+                Metadata copy = new Metadata();
+                copy.merge(headers);
+                capturedHeaders.add(copy);
+                return next.startCall(call, headers);
+              }
+            })
+        .build()
+        .start();
+  }
+
+  @Test
+  public void testUsePlainTextDoesNotSendCallCredentialsProviderOverWire() throws Exception {
+    MockSpannerServiceImpl localMockSpanner = new MockSpannerServiceImpl();
+    List<Metadata> capturedHeaders = new CopyOnWriteArrayList<>();
+    Server localServer = startIsolatedPlainTextServer(localMockSpanner, capturedHeaders);
+    try {
+      String endpoint = "localhost:" + localServer.getPort();
+      AtomicInteger providerInvocations = new AtomicInteger();
+      CallCredentials leakyCreds = createPlainTextPermissiveCallCredentials("leaked-secret-token");
+      CallCredentialsProvider provider =
+          () -> {
+            providerInvocations.incrementAndGet();
+            return leakyCreds;
+          };
+
+      SpannerOptions[] variants =
+          new SpannerOptions[] {
+            SpannerOptions.newBuilder()
+                .setProjectId("[PROJECT]")
+                .setHost("http://" + endpoint)
+                .setEnableDirectAccess(false)
+                .setCallCredentialsProvider(provider)
+                .usePlainText()
+                .build(),
+            SpannerOptions.newBuilder()
+                .setProjectId("[PROJECT]")
+                .setHost("http://" + endpoint)
+                .setEnableDirectAccess(false)
+                .usePlainText()
+                .setCallCredentialsProvider(provider)
+                .build()
+          };
+
+      Metadata.Key<String> authKey =
+          Metadata.Key.of("authorization", Metadata.ASCII_STRING_MARSHALLER);
+      for (SpannerOptions options : variants) {
+        capturedHeaders.clear();
+        GapicSpannerRpc rpc = new GapicSpannerRpc(options);
+        try {
+          Session session =
+              rpc.createSession(
+                  "projects/[PROJECT]/instances/[INSTANCE]/databases/[DATABASE]",
+                  /* labels= */ null,
+                  /* databaseRole= */ null,
+                  /* options= */ null);
+          assertNotNull(session);
+        } finally {
+          rpc.shutdown();
+        }
+        assertEquals(0, providerInvocations.get());
+        assertFalse(capturedHeaders.isEmpty());
+        for (Metadata headers : capturedHeaders) {
+          assertNull("Authorization header must not be sent over plaintext", headers.get(authKey));
+        }
+      }
+    } finally {
+      localServer.shutdownNow();
+      localServer.awaitTermination(5, TimeUnit.SECONDS);
+    }
+  }
+
+  @Test
+  public void testEmulatorHostDoesNotSendCallCredentialsProviderOverWire() throws Exception {
+    MockSpannerServiceImpl localMockSpanner = new MockSpannerServiceImpl();
+    List<Metadata> capturedHeaders = new CopyOnWriteArrayList<>();
+    Server localServer = startIsolatedPlainTextServer(localMockSpanner, capturedHeaders);
+    try {
+      String endpoint = "localhost:" + localServer.getPort();
+      AtomicInteger providerInvocations = new AtomicInteger();
+      CallCredentials leakyCreds =
+          createPlainTextPermissiveCallCredentials("leaked-emulator-token");
+      CallCredentialsProvider provider =
+          () -> {
+            providerInvocations.incrementAndGet();
+            return leakyCreds;
+          };
+
+      SpannerOptions options =
+          SpannerOptions.newBuilder()
+              .setProjectId("[PROJECT]")
+              .setEnableDirectAccess(false)
+              .setEmulatorHost(endpoint)
+              .setCallCredentialsProvider(provider)
+              .build();
+      GapicSpannerRpc rpc = new GapicSpannerRpc(options);
+      try {
+        Session session =
+            rpc.createSession(
+                "projects/[PROJECT]/instances/[INSTANCE]/databases/[DATABASE]",
+                /* labels= */ null,
+                /* databaseRole= */ null,
+                /* options= */ null);
+        assertNotNull(session);
+      } finally {
+        rpc.shutdown();
+      }
+
+      Metadata.Key<String> authKey =
+          Metadata.Key.of("authorization", Metadata.ASCII_STRING_MARSHALLER);
+      assertEquals(0, providerInvocations.get());
+      // Expect at least checkEmulatorConnection (ListInstanceConfigs) + CreateSession.
+      assertTrue(capturedHeaders.size() >= 2);
+      for (Metadata headers : capturedHeaders) {
+        assertNull("Authorization header must not be sent to emulator", headers.get(authKey));
+      }
+    } finally {
+      localServer.shutdownNow();
+      localServer.awaitTermination(5, TimeUnit.SECONDS);
+    }
+  }
+
+  @Test
+  public void testDynamicChannelPoolPrimerDoesNotSendCallCredentialsOnPlainTextOrEmulator()
+      throws Exception {
+    MockSpannerServiceImpl localMockSpanner = new MockSpannerServiceImpl();
+    localMockSpanner.putStatementResult(
+        StatementResult.query(Statement.of(DynamicChannelPoolPrimer.PRIME_SQL), SELECT1_RESULTSET));
+    List<Metadata> capturedHeaders = new CopyOnWriteArrayList<>();
+    Server localServer = startIsolatedPlainTextServer(localMockSpanner, capturedHeaders);
+    try {
+      String endpoint = "localhost:" + localServer.getPort();
+      AtomicInteger providerInvocations = new AtomicInteger();
+      CallCredentials leakyCreds = createPlainTextPermissiveCallCredentials("leaked-primer-token");
+      CallCredentialsProvider provider =
+          () -> {
+            providerInvocations.incrementAndGet();
+            return leakyCreds;
+          };
+
+      SpannerOptions[] variants =
+          new SpannerOptions[] {
+            SpannerOptions.newBuilder()
+                .setProjectId("[PROJECT]")
+                .setHost("http://" + endpoint)
+                .setEnableDirectAccess(false)
+                .enableDynamicChannelPool()
+                .usePlainText()
+                .setCallCredentialsProvider(provider)
+                .build(),
+            SpannerOptions.newBuilder()
+                .setProjectId("[PROJECT]")
+                .setEnableDirectAccess(false)
+                .enableDynamicChannelPool()
+                .setEmulatorHost(endpoint)
+                .setCallCredentialsProvider(provider)
+                .build()
+          };
+
+      Metadata.Key<String> authKey =
+          Metadata.Key.of("authorization", Metadata.ASCII_STRING_MARSHALLER);
+      for (SpannerOptions options : variants) {
+        capturedHeaders.clear();
+        GapicSpannerRpc rpc = new GapicSpannerRpc(options);
+        ManagedChannel channel =
+            NettyChannelBuilder.forAddress("localhost", localServer.getPort())
+                .usePlaintext()
+                .build();
+        try {
+          Session session =
+              rpc.createSession(
+                  "projects/[PROJECT]/instances/[INSTANCE]/databases/[DATABASE]",
+                  /* labels= */ null,
+                  /* databaseRole= */ null,
+                  /* options= */ null);
+          capturedHeaders.clear();
+          DynamicChannelPoolPrimer primer = rpc.getChannelPrimer();
+          assertNotNull(primer);
+          primer.registerPrimeSessionSource(session::getName);
+          primer.prime(channel).get(10, TimeUnit.SECONDS);
+        } finally {
+          channel.shutdownNow();
+          channel.awaitTermination(5, TimeUnit.SECONDS);
+          rpc.shutdown();
+        }
+        assertEquals(0, providerInvocations.get());
+        assertFalse(capturedHeaders.isEmpty());
+        for (Metadata headers : capturedHeaders) {
+          assertNull(
+              "Authorization header must not be sent during channel priming", headers.get(authKey));
+        }
+      }
+    } finally {
+      localServer.shutdownNow();
+      localServer.awaitTermination(5, TimeUnit.SECONDS);
+    }
   }
 }
