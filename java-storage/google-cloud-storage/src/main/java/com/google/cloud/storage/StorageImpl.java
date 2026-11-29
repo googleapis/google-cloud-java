@@ -927,11 +927,10 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
             ? constructResourceUriPath(bucketName, escapedBlobName, optionMap)
             : constructResourceUriPath("", escapedBlobName, optionMap);
 
-    URI path = URI.create(stPath);
     // For V2 signing, even if we don't specify the bucket in the URI path, we still need the
     // canonical resource string that we'll sign to include the bucket.
-    URI pathForSigning =
-        isV2 ? URI.create(constructResourceUriPath(bucketName, escapedBlobName, optionMap)) : path;
+    String pathForSigning =
+        isV2 ? constructResourceUriPath(bucketName, escapedBlobName, optionMap) : stPath;
 
     try {
       SignatureInfo signatureInfo =
@@ -940,7 +939,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
       String unsignedPayload = signatureInfo.constructUnsignedPayload();
       byte[] signatureBytes = credentials.sign(unsignedPayload.getBytes(UTF_8));
       StringBuilder stBuilder = new StringBuilder();
-      stBuilder.append(storageXmlHostName).append(path);
+      stBuilder.append(storageXmlHostName).append(stPath);
 
       if (isV4) {
         BaseEncoding encoding = BaseEncoding.base16().lowerCase();
@@ -1114,9 +1113,6 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
       if (Strings.isNullOrEmpty(escapedBlobName)) {
         return PATH_DELIMITER;
       }
-      if (escapedBlobName.startsWith(PATH_DELIMITER)) {
-        return escapedBlobName;
-      }
       return PATH_DELIMITER + escapedBlobName;
     }
 
@@ -1166,7 +1162,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
    * @param optionMap the option map
    * @param blobInfo the blob info
    * @param expiration the expiration in seconds
-   * @param path the resource URI
+   * @param path the resource URI path
    * @param accountEmail the account email
    * @return signature info
    */
@@ -1174,7 +1170,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
       Map<SignUrlOption.Option, Object> optionMap,
       BlobInfo blobInfo,
       long expiration,
-      URI path,
+      String path,
       String accountEmail) {
 
     HttpMethod httpVerb =
@@ -1183,7 +1179,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
             : HttpMethod.GET;
 
     SignatureInfo.Builder signatureInfoBuilder =
-        new SignatureInfo.Builder(httpVerb, expiration, path);
+        SignatureInfo.Builder.fromCanonicalizedResourceString(httpVerb, expiration, path);
 
     if (firstNonNull((Boolean) optionMap.get(SignUrlOption.Option.MD5), false)) {
       checkArgument(blobInfo.getMd5() != null, "Blob is missing a value for md5");
