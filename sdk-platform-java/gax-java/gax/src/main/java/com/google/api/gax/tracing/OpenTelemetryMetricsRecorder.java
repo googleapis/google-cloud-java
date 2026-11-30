@@ -92,7 +92,8 @@ public class OpenTelemetryMetricsRecorder implements MetricsRecorder {
         meter
             .histogramBuilder(serviceName + "/operation_latency")
             .setDescription(
-                "Total time until final operation success or failure, including retries and backoff.")
+                "Total time until final operation success or failure, including retries and"
+                    + " backoff.")
             .setUnit("ms")
             .build();
     this.attemptCountRecorder =
