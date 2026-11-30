@@ -54,6 +54,7 @@ public class RowMutationEntryBatcherIT {
     TableId tableId = testEnvRule.env().getTableId();
     String family = testEnvRule.env().getFamilyId();
     String rowPrefix = UUID.randomUUID().toString();
+    long timestampMicros = System.currentTimeMillis() * 1_000;
 
     try (Batcher<RowMutationEntry, Void> batcher = client.newBulkMutationBatcher(tableId)) {
       for (int i = 0; i < 10; i++) {
@@ -61,7 +62,7 @@ public class RowMutationEntryBatcherIT {
         ApiFuture<Void> ignored =
             batcher.add(
                 RowMutationEntry.create(rowPrefix + "-" + i)
-                    .setCell(family, "qualifier", 10_000L, "value-" + i));
+                    .setCell(family, "qualifier", timestampMicros, "value-" + i));
       }
     }
 
@@ -74,7 +75,7 @@ public class RowMutationEntryBatcherIT {
                   RowCell.create(
                       family,
                       ByteString.copyFromUtf8("qualifier"),
-                      10_000L,
+                      timestampMicros,
                       ImmutableList.<String>of(),
                       ByteString.copyFromUtf8("value-" + i)))));
     }
@@ -96,6 +97,7 @@ public class RowMutationEntryBatcherIT {
     TableId tableId = testEnvRule.env().getTableId();
     String family = testEnvRule.env().getFamilyId();
     String rowPrefix = AUTHORIZED_VIEW_ROW_PREFIX + UUID.randomUUID();
+    long timestampMicros = System.currentTimeMillis() * 1_000;
 
     try (Batcher<RowMutationEntry, Void> batcher =
         client.newBulkMutationBatcher(authorizedViewId)) {
@@ -104,7 +106,8 @@ public class RowMutationEntryBatcherIT {
         ApiFuture<Void> ignored =
             batcher.add(
                 RowMutationEntry.create(rowPrefix + "-" + i)
-                    .setCell(family, AUTHORIZED_VIEW_COLUMN_QUALIFIER, 10_000L, "value-" + i));
+                    .setCell(
+                        family, AUTHORIZED_VIEW_COLUMN_QUALIFIER, timestampMicros, "value-" + i));
       }
     }
 
@@ -117,7 +120,7 @@ public class RowMutationEntryBatcherIT {
                   RowCell.create(
                       family,
                       ByteString.copyFromUtf8(AUTHORIZED_VIEW_COLUMN_QUALIFIER),
-                      10_000L,
+                      timestampMicros,
                       ImmutableList.<String>of(),
                       ByteString.copyFromUtf8("value-" + i)))));
     }
@@ -134,7 +137,7 @@ public class RowMutationEntryBatcherIT {
         ApiFuture<Void> ignored =
             batcher.add(
                 RowMutationEntry.create(rowKeyOutsideAuthorizedView)
-                    .setCell(family, AUTHORIZED_VIEW_COLUMN_QUALIFIER, 10_000L, "value"));
+                    .setCell(family, AUTHORIZED_VIEW_COLUMN_QUALIFIER, timestampMicros, "value"));
       }
       fail("Should not be able to apply bulk mutation on rows outside authorized view");
     } catch (Exception e) {

@@ -147,13 +147,16 @@ else
   if ! echo "${EXISTING_FAMILIES}" | grep -qx "${FAMILY}"; then
     echo "Creating column family ${FAMILY} on ${TABLE_ID}..."
     call_cbt createfamily "${TABLE_ID}" "${FAMILY}"
-    call_cbt setgcpolicy "${TABLE_ID}" "${FAMILY}" maxversions=1 or maxage=1h
   fi
+  echo "Ensuring GC policy on ${FAMILY} (${TABLE_ID})..."
+  call_cbt setgcpolicy "${TABLE_ID}" "${FAMILY}" maxversions=1 or maxage=1h
+
   if ! echo "${EXISTING_FAMILIES}" | grep -qx "${HISTORY_FAMILY}"; then
     echo "Creating column family ${HISTORY_FAMILY} on ${TABLE_ID}..."
     call_cbt createfamily "${TABLE_ID}" "${HISTORY_FAMILY}"
-    call_cbt setgcpolicy "${TABLE_ID}" "${HISTORY_FAMILY}" maxversions=10 or maxage=1h
   fi
+  echo "Ensuring GC policy on ${HISTORY_FAMILY} (${TABLE_ID})..."
+  call_cbt setgcpolicy "${TABLE_ID}" "${HISTORY_FAMILY}" maxversions=10 or maxage=1h
 fi
 
 # 3. Ensure that the shared AuthorizedView exists on <table-id>.
