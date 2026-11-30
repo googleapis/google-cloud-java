@@ -63,7 +63,7 @@ jobs:
     - run: java -version
     - name: Install modules locally
       run: |
-        mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true -T 1C \
+        mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true -T 1C -fae \
           || mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true
     - run: .kokoro/dependencies.sh
 
@@ -83,7 +83,7 @@ jobs:
     - run: java -version
     - name: Install modules locally
       run: |
-        mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true -T 1C \
+        mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true -T 1C -fae \
           || mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true
     - name: Install BOMs
       run: |
@@ -115,7 +115,7 @@ jobs:
     - run: java -version
     - name: Install modules locally
       run: |
-        mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true -T 1C \
+        mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true -T 1C -fae \
           || mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true
     - name: Install BOMs
       run: |
