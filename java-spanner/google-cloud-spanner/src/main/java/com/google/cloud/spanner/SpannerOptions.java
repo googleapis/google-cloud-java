@@ -1410,11 +1410,6 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     }
 
     @Nullable
-    default String getGoogleCloudUniverseDomain() {
-      return null;
-    }
-
-    @Nullable
     default String getOtelServiceName() {
       return null;
     }
@@ -1476,7 +1471,6 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     private static final String SPANNER_ENABLE_BUILTIN_TRACING = "SPANNER_ENABLE_BUILTIN_TRACING";
     private static final String SPANNER_BUILTIN_TRACING_SAMPLING_RATE =
         "SPANNER_BUILTIN_TRACING_SAMPLING_RATE";
-    private static final String GOOGLE_CLOUD_UNIVERSE_DOMAIN = "GOOGLE_CLOUD_UNIVERSE_DOMAIN";
     private static final String OTEL_SERVICE_NAME = "OTEL_SERVICE_NAME";
     private static final String SPANNER_DISABLE_BUILTIN_METRICS = "SPANNER_DISABLE_BUILTIN_METRICS";
     private static final String SPANNER_DISABLE_DIRECT_ACCESS_GRPC_BUILTIN_METRICS =
@@ -1566,11 +1560,6 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     @Override
     public String getBuiltInTracingSamplingRate() {
       return System.getenv(SPANNER_BUILTIN_TRACING_SAMPLING_RATE);
-    }
-
-    @Override
-    public String getGoogleCloudUniverseDomain() {
-      return System.getenv(GOOGLE_CLOUD_UNIVERSE_DOMAIN);
     }
 
     @Override
@@ -3392,24 +3381,11 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     if (credentials == null || credentials instanceof NoCredentials) {
       return "a client without credentials";
     }
-    String universeDomain =
-        resolveBuiltInTracingUniverseDomain(
-            getUniverseDomain(), environment.getGoogleCloudUniverseDomain());
+    String universeDomain = getResolvedUniverseDomain();
     if (!GOOGLE_DEFAULT_UNIVERSE.equals(universeDomain)) {
       return "universe domain " + universeDomain;
     }
     return null;
-  }
-
-  @VisibleForTesting
-  static String resolveBuiltInTracingUniverseDomain(
-      @Nullable String configuredUniverseDomain, @Nullable String environmentUniverseDomain) {
-    if (!Strings.isNullOrEmpty(configuredUniverseDomain)) {
-      return configuredUniverseDomain;
-    }
-    return Strings.isNullOrEmpty(environmentUniverseDomain)
-        ? GOOGLE_DEFAULT_UNIVERSE
-        : environmentUniverseDomain;
   }
 
   private boolean isTracingEnabled(OpenTelemetry openTelemetry) {

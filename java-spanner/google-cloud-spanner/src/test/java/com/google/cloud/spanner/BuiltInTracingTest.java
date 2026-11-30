@@ -266,7 +266,7 @@ public class BuiltInTracingTest {
     SpannerOptions.useEnvironment(
         new SpannerOptions.SpannerEnvironment() {
           @Override
-          public String getGoogleCloudUniverseDomain() {
+          public String getUniverseDomain() {
             return "example.com";
           }
         });
@@ -1282,21 +1282,6 @@ public class BuiltInTracingTest {
             .build();
 
     assertBuiltInTracingIsNotUsed(options, "universe domain example.com");
-  }
-
-  @Test
-  public void universeDomainOfTheEnvironmentIsUsedWhenNotSetInTheOptions() {
-    assertEquals("googleapis.com", SpannerOptions.resolveBuiltInTracingUniverseDomain(null, null));
-    assertEquals("googleapis.com", SpannerOptions.resolveBuiltInTracingUniverseDomain("", ""));
-    assertEquals(
-        "example.com", SpannerOptions.resolveBuiltInTracingUniverseDomain(null, "example.com"));
-    assertEquals(
-        "example.com", SpannerOptions.resolveBuiltInTracingUniverseDomain("", "example.com"));
-    assertEquals(
-        "googleapis.com",
-        SpannerOptions.resolveBuiltInTracingUniverseDomain("googleapis.com", "example.com"));
-    assertEquals(
-        "example.com", SpannerOptions.resolveBuiltInTracingUniverseDomain("example.com", null));
   }
 
   @Test
