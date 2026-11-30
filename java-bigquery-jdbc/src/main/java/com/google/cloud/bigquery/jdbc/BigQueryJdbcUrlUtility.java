@@ -709,22 +709,22 @@ final class BigQueryJdbcUrlUtility {
   static {
     Map<String, String> map = new HashMap<>();
     for (BigQueryConnectionProperty p : VALID_PROPERTIES) {
-      map.put(p.getName().toUpperCase(), p.getName());
+      map.put(p.getName().toUpperCase(Locale.ROOT), p.getName());
     }
     for (BigQueryConnectionProperty p : AUTH_PROPERTIES) {
-      map.put(p.getName().toUpperCase(), p.getName());
+      map.put(p.getName().toUpperCase(Locale.ROOT), p.getName());
     }
     for (BigQueryConnectionProperty p : PROXY_PROPERTIES) {
-      map.put(p.getName().toUpperCase(), p.getName());
+      map.put(p.getName().toUpperCase(Locale.ROOT), p.getName());
     }
     for (String p : OVERRIDE_PROPERTIES) {
-      map.put(p.toUpperCase(), p);
+      map.put(p.toUpperCase(Locale.ROOT), p);
     }
     for (String p : BYOID_PROPERTIES) {
-      map.put(p.toUpperCase(), p);
+      map.put(p.toUpperCase(Locale.ROOT), p);
     }
     for (String p : NETWORK_PROPERTIES) {
-      map.put(p.toUpperCase(), p);
+      map.put(p.toUpperCase(Locale.ROOT), p);
     }
     PROPERTY_NAME_MAP = Collections.unmodifiableMap(map);
   }
@@ -740,8 +740,8 @@ final class BigQueryJdbcUrlUtility {
    */
   static String parseUriProperty(String uri, String property) {
     Map<String, String> map = parseUrl(uri);
-    if (PROPERTY_NAME_MAP.containsKey(property.toUpperCase())) {
-      return map.get(PROPERTY_NAME_MAP.get(property.toUpperCase()));
+    if (PROPERTY_NAME_MAP.containsKey(property.toUpperCase(Locale.ROOT))) {
+      return map.get(PROPERTY_NAME_MAP.get(property.toUpperCase(Locale.ROOT)));
     }
     return map.get(property);
   }
@@ -877,6 +877,12 @@ final class BigQueryJdbcUrlUtility {
           sanitizedUrlPrefix.startsWith("bigquery:")
               ? "jdbc:" + sanitizedUrlPrefix
               : sanitizedUrlPrefix;
+      if (normalizedUrlPrefix.indexOf('=') >= 0
+          || normalizedUrlPrefix.indexOf('?') >= 0
+          || normalizedUrlPrefix.indexOf('@') >= 0) {
+        // A well-formed prefix is scheme://host[:port]; anything else may carry a credential.
+        normalizedUrlPrefix = "jdbc:bigquery:";
+      }
       if (allowlistedDisplayProperties.isEmpty()) {
         return normalizedUrlPrefix;
       }
@@ -911,6 +917,9 @@ final class BigQueryJdbcUrlUtility {
         (trimmedToken.startsWith("(") && trimmedToken.endsWith(")") && trimmedToken.length() >= 2)
             ? trimmedToken.substring(1, trimmedToken.length() - 1).trim()
             : trimmedToken;
+    if (!unwrappedToken.equals(BigQueryConnection.sanitizeForLog(unwrappedToken))) {
+      return null; // control characters must never reach the user-agent header
+    }
     if (unwrappedToken.toUpperCase(Locale.ROOT).startsWith("GPN:")) {
       return " (" + unwrappedToken + ")";
     }
@@ -975,7 +984,7 @@ final class BigQueryJdbcUrlUtility {
         if (BigQueryConnection.isSafeToLogProperty(PARTNER_TOKEN_PROPERTY_NAME)) {
           allowlistedDisplayProperties.put(
               PARTNER_TOKEN_PROPERTY_NAME,
-              BigQueryConnection.sanitizeForLog(formattedPartnerToken.trim()));
+              BigQueryConnection.sanitizeForLog(encodedPartnerToken.trim()));
         }
       } else {
         canonicalProperties.remove(PARTNER_TOKEN_PROPERTY_NAME);
@@ -1004,7 +1013,7 @@ final class BigQueryJdbcUrlUtility {
       segmentPosition++;
 
       int equalsIndex = segment.indexOf('=');
-      if (equalsIndex <= 0) {
+      if (equalsIndex <= 0 || segment.substring(0, equalsIndex).trim().isEmpty()) {
         malformedSegmentPositions.add(segmentPosition);
         continue;
       }
@@ -1231,8 +1240,8 @@ final class BigQueryJdbcUrlUtility {
     for (String keyValuePair : Splitter.on(",").split(propertiesString)) {
       List<String> keyValueParts = Splitter.on("=").limit(2).splitToList(keyValuePair);
       if (keyValueParts.size() == 2) {
-        String entryKey = keyValueParts.get(0);
-        if (entryKey.trim().isEmpty()) {
+        String entryKey = keyValueParts.get(0).trim();
+        if (entryKey.isEmpty()) {
           throw new BigQueryJdbcRuntimeException(
               String.format("Invalid empty key in %s.", propertyName));
         }
