@@ -16,8 +16,11 @@
 package com.google.cloud.bigtable.data.v2.internal.csm;
 
 import com.google.api.gax.grpc.GaxGrpcProperties;
+import com.google.api.gax.tracing.ApiTracer;
 import com.google.api.gax.tracing.ApiTracerFactory;
 import com.google.api.gax.tracing.ApiTracerFactory.OperationType;
+import com.google.api.gax.tracing.BaseApiTracer;
+import com.google.api.gax.tracing.BaseApiTracerFactory;
 import com.google.api.gax.tracing.OpencensusTracerFactory;
 import com.google.api.gax.tracing.SpanName;
 import com.google.auth.Credentials;
@@ -206,30 +209,37 @@ public class MetricsImpl implements Metrics, Closeable {
   @Override
   public VRpcTracer newTableTracer(
       SessionPoolInfo poolInfo, VRpcDescriptor descriptor, Deadline deadline) {
-    if (internalRecorder == null) {
-      return new NoopVrpcTracer();
-    }
     ImmutableList.Builder<VRpcTracer> builder = ImmutableList.builder();
-    builder.add(
-        new VRpcTracerImpl(
-            internalRecorder, poolInfo, descriptor.getMethodInfo(), deadline, enableCustomMetric));
+    if (internalRecorder != null) {
+      builder.add(
+          new VRpcTracerImpl(
+              internalRecorder,
+              poolInfo,
+              descriptor.getMethodInfo(),
+              deadline,
+              enableCustomMetric));
+    }
     if (userRecorder != null) {
       builder.add(new VRpcTracerImpl(userRecorder, poolInfo, descriptor.getMethodInfo(), deadline));
     }
-    if (userTracerFactory != null) {
+    if (!BaseApiTracerFactory.getInstance().equals(userTracerFactory)) {
       List<String> nameStrings = Splitter.on('.').splitToList(descriptor.getMethodInfo().getName());
-      builder.add(
-          new UserApiVRpcTracer(
-              userTracerFactory.newTracer(
-                  null,
-                  SpanName.of(nameStrings.get(0), nameStrings.get(1)),
-                  descriptor.getMethodInfo().getStreaming()
-                      ? OperationType.ServerStreaming
-                      : OperationType.Unary),
-              poolInfo,
-              descriptor));
+      ApiTracer userTracer =
+          userTracerFactory.newTracer(
+              null,
+              SpanName.of(nameStrings.get(0), nameStrings.get(1)),
+              descriptor.getMethodInfo().getStreaming()
+                  ? OperationType.ServerStreaming
+                  : OperationType.Unary);
+      if (userTracer != null && !BaseApiTracer.getInstance().equals(userTracer)) {
+        builder.add(new UserApiVRpcTracer(userTracer, poolInfo, descriptor));
+      }
     }
-    return new CompositeVRpcTracer(builder.build());
+    ImmutableList<VRpcTracer> tracers = builder.build();
+    if (tracers.isEmpty()) {
+      return NoopVrpcTracer.INSTANCE;
+    }
+    return new CompositeVRpcTracer(tracers);
   }
 
   @Override
