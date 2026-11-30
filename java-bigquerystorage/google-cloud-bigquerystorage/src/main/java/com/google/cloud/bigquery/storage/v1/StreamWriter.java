@@ -1103,26 +1103,31 @@ public class StreamWriter implements AutoCloseable {
     }
 
     /**
-     * Sets the maximum duration to keep re-establishing the bidirectional stream connection after
-     * connection-level retryable errors (default 5 minutes). Setting {@link Duration#ZERO} allows
-     * unlimited reconnect retries.
+     * Sets the maximum duration to keep retrying when the underlying bidirectional gRPC stream
+     * connection closes or fails to connect due to a retryable error (default 5 minutes). Setting
+     * {@link Duration#ZERO} allows unlimited reconnect retries.
      *
-     * <p>Connection-level reconnects are enabled by default and retry on {@code ABORTED}, {@code
-     * UNAVAILABLE}, {@code CANCELLED}, {@code INTERNAL}, {@code DEADLINE_EXCEEDED}, and {@code
-     * UNKNOWN} (excluding {@code RESOURCE_EXHAUSTED}). Idle stream closures also reconnect without
-     * counting against this duration, and the retry window resets once the connection receives a
-     * response callback.
+     * <p>When the bidirectional gRPC connection terminates (for example, due to a server restart,
+     * network drop, or idle timeout), the writer automatically opens a new connection and re-sends
+     * any in-flight append requests. These connection-level reconnects are enabled by default and
+     * retry on {@code ABORTED}, {@code UNAVAILABLE}, {@code CANCELLED}, {@code INTERNAL}, {@code
+     * DEADLINE_EXCEEDED}, and {@code UNKNOWN} (excluding {@code RESOURCE_EXHAUSTED}). Idle stream
+     * closures also reconnect without counting against this duration, and the retry window resets
+     * once the connection receives a response callback.
      *
-     * <p>This setting applies only to connection-level stream reconnects and does not govern
-     * request-level in-stream retries, which are configured separately via {@link
+     * <p>This setting applies only when the gRPC connection itself fails or closes. It does not
+     * retry individual append batches rejected in {@link AppendRowsResponse#getError()} while the
+     * connection stays open, which are configured separately via {@link
      * #setRetrySettings(RetrySettings)}. See <a
      * href="https://docs.cloud.google.com/bigquery/docs/write-api-grpc#connections">Storage Write
-     * API connections</a> for how connections close and automatically reconnect, and <a
+     * API connections</a> for how connections close and automatically reconnect, <a
      * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.rpc#google.rpc.Code">google.rpc.Code</a>
-     * for gRPC status code definitions.
+     * for gRPC status code definitions, and <a
+     * href="https://github.com/googleapis/google-cloud-java/blob/main/java-bigquerystorage/google-cloud-bigquerystorage/src/main/java/com/google/cloud/bigquery/storage/v1/ConnectionWorker.java">ConnectionWorker.java</a>
+     * for the client-library implementation of the retryable status code list.
      *
-     * @param maxRetryDuration maximum duration for connection-level reconnect retries, or {@link
-     *     Duration#ZERO} for unlimited retries
+     * @param maxRetryDuration maximum duration for re-establishing the gRPC connection on retryable
+     *     errors, or {@link Duration#ZERO} for unlimited retries
      * @return this builder
      */
     public Builder setMaxRetryDuration(java.time.Duration maxRetryDuration) {
@@ -1180,7 +1185,9 @@ public class StreamWriter implements AutoCloseable {
     }
 
     /**
-     * Enables client-library automatic retries on request-level errors (disabled by default).
+     * Enables client-library automatic retries for individual append requests that BigQuery rejects
+     * in {@link AppendRowsResponse#getError()} while the bidirectional gRPC connection remains open
+     * (disabled by default).
      *
      * <p>Immediate retry codes: {@code ABORTED}, {@code UNAVAILABLE}, {@code CANCELLED}, {@code
      * DEADLINE_EXCEEDED}, {@code UNKNOWN}, and {@code INTERNAL} on application-created streams.
@@ -1189,15 +1196,20 @@ public class StreamWriter implements AutoCloseable {
      * _default} stream.
      *
      * <p>Note that {@link RetrySettings#getMaxAttempts()} sets the maximum number of retry attempts
-     * rather than total send attempts ({@code 0} disables retries). Connection-level stream
-     * reconnects are separate and enabled by default. See {@link
-     * #setMaxRetryDuration(java.time.Duration)} for connection-level retry codes and duration, <a
+     * rather than total send attempts ({@code 0} disables retries). This is separate from automatic
+     * reconnection when the underlying gRPC connection itself closes or fails to connect, which is
+     * enabled by default. See {@link #setMaxRetryDuration(java.time.Duration)} for connection-level
+     * reconnect retries, <a
+     * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1#google.cloud.bigquery.storage.v1.AppendRowsResponse">AppendRowsResponse</a>
+     * for per-request errors returned on an open connection, <a
      * href="https://docs.cloud.google.com/java/docs/client-retries">Configure client-side
      * retries</a> for {@link RetrySettings} backoff delay parameters, <a
      * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.rpc#google.rpc.Code">google.rpc.Code</a>
-     * for gRPC status code definitions, and <a
+     * for gRPC status code definitions, <a
      * href="https://docs.cloud.google.com/bigquery/docs/write-api-grpc#connections">Storage Write
-     * API connections</a> for how connections handle errors and reconnect.
+     * API connections</a> for how connections handle errors and reconnect, and <a
+     * href="https://github.com/googleapis/google-cloud-java/blob/main/java-bigquerystorage/google-cloud-bigquerystorage/src/main/java/com/google/cloud/bigquery/storage/v1/ConnectionWorker.java">ConnectionWorker.java</a>
+     * for the client-library implementation of the retryable status code and backoff rules.
      *
      * <p>Example:
      *
@@ -1211,7 +1223,8 @@ public class StreamWriter implements AutoCloseable {
      *         .build();
      * }</pre>
      *
-     * @param retrySettings the retry settings to apply to request-level retries
+     * @param retrySettings the retry settings to apply to per-request {@link
+     *     AppendRowsResponse#getError()} retries
      * @return this builder
      */
     public Builder setRetrySettings(RetrySettings retrySettings) {

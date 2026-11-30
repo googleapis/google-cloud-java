@@ -722,17 +722,25 @@ public class SchemaAwareStreamWriter<T> implements AutoCloseable {
     }
 
     /**
-     * Sets the {@link RetrySettings} to use for request-level in-stream error retries (disabled by
-     * default). Delegates to {@link StreamWriter.Builder#setRetrySettings(RetrySettings)}, which
-     * documents the immediate and backoff retry status codes and {@link
-     * RetrySettings#getMaxAttempts()} semantics. Connection-level stream reconnects are separate
-     * and enabled by default. See {@link
-     * StreamWriter.Builder#setMaxRetryDuration(java.time.Duration)} for connection-level retry
-     * codes and duration, and <a
-     * href="https://docs.cloud.google.com/bigquery/docs/write-api-grpc#connections">Storage Write
-     * API connections</a> for how connections handle errors and reconnect.
+     * Enables client-library automatic retries for individual append requests that BigQuery rejects
+     * in {@link AppendRowsResponse#getError()} while the bidirectional gRPC connection remains open
+     * (disabled by default). Delegates to {@link
+     * StreamWriter.Builder#setRetrySettings(RetrySettings)}, which documents the immediate and
+     * backoff retry status codes and {@link RetrySettings#getMaxAttempts()} semantics.
      *
-     * @param retrySettings the retry settings to apply to request-level retries
+     * <p>This is separate from automatic reconnection when the underlying gRPC connection itself
+     * closes or fails to connect, which is enabled by default. See {@link
+     * StreamWriter.Builder#setMaxRetryDuration(java.time.Duration)} for connection-level reconnect
+     * retries, <a
+     * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1#google.cloud.bigquery.storage.v1.AppendRowsResponse">AppendRowsResponse</a>
+     * for per-request errors returned on an open connection, <a
+     * href="https://docs.cloud.google.com/bigquery/docs/write-api-grpc#connections">Storage Write
+     * API connections</a> for how connections handle errors and reconnect, and <a
+     * href="https://github.com/googleapis/google-cloud-java/blob/main/java-bigquerystorage/google-cloud-bigquerystorage/src/main/java/com/google/cloud/bigquery/storage/v1/ConnectionWorker.java">ConnectionWorker.java</a>
+     * for the client-library implementation of the retryable status code and backoff rules.
+     *
+     * @param retrySettings the retry settings to apply to per-request {@link
+     *     AppendRowsResponse#getError()} retries
      * @return this builder
      */
     public Builder setRetrySettings(RetrySettings retrySettings) {

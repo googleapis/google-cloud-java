@@ -437,7 +437,9 @@ public class JsonStreamWriter implements AutoCloseable {
     }
 
     /**
-     * Enables client-library automatic retries on request-level errors (disabled by default).
+     * Enables client-library automatic retries for individual append requests that BigQuery rejects
+     * in {@link AppendRowsResponse#getError()} while the bidirectional gRPC connection remains open
+     * (disabled by default).
      *
      * <p>Immediate retry codes: {@code ABORTED}, {@code UNAVAILABLE}, {@code CANCELLED}, {@code
      * DEADLINE_EXCEEDED}, {@code UNKNOWN}, and {@code INTERNAL} on application-created streams.
@@ -446,16 +448,20 @@ public class JsonStreamWriter implements AutoCloseable {
      * _default} stream.
      *
      * <p>Note that {@link RetrySettings#getMaxAttempts()} sets the maximum number of retry attempts
-     * rather than total send attempts ({@code 0} disables retries). Connection-level stream
-     * reconnects are separate and enabled by default. See {@link
-     * StreamWriter.Builder#setMaxRetryDuration(java.time.Duration)} for connection-level retry
-     * codes and duration, <a
+     * rather than total send attempts ({@code 0} disables retries). This is separate from automatic
+     * reconnection when the underlying gRPC connection itself closes or fails to connect, which is
+     * enabled by default. See {@link StreamWriter.Builder#setMaxRetryDuration(java.time.Duration)}
+     * for connection-level reconnect retries, <a
+     * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1#google.cloud.bigquery.storage.v1.AppendRowsResponse">AppendRowsResponse</a>
+     * for per-request errors returned on an open connection, <a
      * href="https://docs.cloud.google.com/java/docs/client-retries">Configure client-side
      * retries</a> for {@link RetrySettings} backoff delay parameters, <a
      * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.rpc#google.rpc.Code">google.rpc.Code</a>
-     * for gRPC status code definitions, and <a
+     * for gRPC status code definitions, <a
      * href="https://docs.cloud.google.com/bigquery/docs/write-api-grpc#connections">Storage Write
-     * API connections</a> for how connections handle errors and reconnect.
+     * API connections</a> for how connections handle errors and reconnect, and <a
+     * href="https://github.com/googleapis/google-cloud-java/blob/main/java-bigquerystorage/google-cloud-bigquerystorage/src/main/java/com/google/cloud/bigquery/storage/v1/ConnectionWorker.java">ConnectionWorker.java</a>
+     * for the client-library implementation of the retryable status code and backoff rules.
      *
      * <p>Example:
      *
@@ -469,7 +475,8 @@ public class JsonStreamWriter implements AutoCloseable {
      *         .build();
      * }</pre>
      *
-     * @param retrySettings the retry settings to apply to request-level retries
+     * @param retrySettings the retry settings to apply to per-request {@link
+     *     AppendRowsResponse#getError()} retries
      * @return this builder
      */
     public Builder setRetrySettings(RetrySettings retrySettings) {
