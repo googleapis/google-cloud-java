@@ -20,6 +20,7 @@ import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
@@ -31,6 +32,8 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.withSettings;
 
+import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
+import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.auth.Credentials;
 import com.google.auth.oauth2.AccessToken;
 import com.google.auth.oauth2.GoogleCredentials;
@@ -49,6 +52,7 @@ import com.google.cloud.spanner.connection.SpannerPool.CheckAndCloseSpannersMode
 import com.google.cloud.spanner.connection.SpannerPool.CredentialsKey;
 import com.google.cloud.spanner.connection.SpannerPool.SpannerPoolKey;
 import com.google.cloud.spanner.omni.SpannerOmniCredentials;
+import com.google.cloud.spanner.v1.SpannerSettings;
 import com.google.common.base.Ticker;
 import com.google.common.io.BaseEncoding;
 import com.google.common.io.Files;
@@ -59,6 +63,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.ConsoleHandler;
 import java.util.logging.Handler;
@@ -1428,5 +1434,385 @@ public class SpannerPoolTest {
     } finally {
       SpannerOptions.useDefaultEnvironment();
     }
+  }
+
+  public static final class AlternateTestChannelProvider
+      implements ConnectionOptions.ExternalChannelProvider {
+    static final String ENDPOINT = "alternate.example.test:443";
+
+    @Override
+    public TransportChannelProvider getChannelProvider(String host, int port) {
+      return SpannerSettings.defaultGrpcTransportProviderBuilder().setEndpoint(ENDPOINT).build();
+    }
+  }
+
+  @Test
+  public void testSpannerPoolKeyChannelProvider() throws Throwable {
+    ConnectionOptionsTest.runWithSystemPropertyEnabled(
+        ConnectionOptions.ENABLE_CHANNEL_PROVIDER_SYSTEM_PROPERTY,
+        () -> {
+          ConnectionOptions omitted =
+              ConnectionOptions.newBuilder()
+                  .setUri(URI + "?usePlainText=true")
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          ConnectionOptions empty =
+              ConnectionOptions.newBuilder()
+                  .setUri(URI + "?usePlainText=true;channelProvider=")
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          ConnectionOptions providerA =
+              ConnectionOptions.newBuilder()
+                  .setUri(
+                      URI
+                          + "?usePlainText=true;channelProvider="
+                          + TestChannelProvider.class.getName())
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          ConnectionOptions providerADuplicate =
+              ConnectionOptions.newBuilder()
+                  .setUri(
+                      URI
+                          + "?usePlainText=true;channelProvider="
+                          + TestChannelProvider.class.getName())
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          ConnectionOptions providerB =
+              ConnectionOptions.newBuilder()
+                  .setUri(
+                      URI
+                          + "?usePlainText=true;channelProvider="
+                          + AlternateTestChannelProvider.class.getName())
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+
+          SpannerPoolKey omittedKey = SpannerPoolKey.of(omitted);
+          SpannerPoolKey emptyKey = SpannerPoolKey.of(empty);
+          SpannerPoolKey providerAKey = SpannerPoolKey.of(providerA);
+          SpannerPoolKey providerADuplicateKey = SpannerPoolKey.of(providerADuplicate);
+          SpannerPoolKey providerBKey = SpannerPoolKey.of(providerB);
+
+          assertEquals(omittedKey, emptyKey);
+          assertEquals(omittedKey.hashCode(), emptyKey.hashCode());
+          assertNotEquals(omittedKey, providerAKey);
+          assertNotEquals(omittedKey, providerBKey);
+          assertNotEquals(providerAKey, providerBKey);
+          assertEquals(providerAKey, providerADuplicateKey);
+          assertEquals(providerAKey.hashCode(), providerADuplicateKey.hashCode());
+        });
+  }
+
+  @Test
+  public void testSpannerPoolKeyChannelProviderProgrammaticAndCaseInsensitive() throws Throwable {
+    ConnectionOptionsTest.runWithSystemPropertyEnabled(
+        ConnectionOptions.ENABLE_CHANNEL_PROVIDER_SYSTEM_PROPERTY,
+        () -> {
+          ConnectionOptions omitted =
+              ConnectionOptions.newBuilder()
+                  .setUri(URI + "?usePlainText=true")
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          ConnectionOptions lowercaseUri =
+              ConnectionOptions.newBuilder()
+                  .setUri(
+                      URI
+                          + "?usePlainText=true;channelprovider="
+                          + TestChannelProvider.class.getName())
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          ConnectionOptions programmatic =
+              ConnectionOptions.newBuilder()
+                  .setUri(URI + "?usePlainText=true")
+                  .setConnectionPropertyValue(
+                      ConnectionPropertyValue.of(
+                          ConnectionProperties.CHANNEL_PROVIDER,
+                          TestChannelProvider.class.getName()))
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          ConnectionOptions overrideToNull =
+              ConnectionOptions.newBuilder()
+                  .setUri(
+                      URI
+                          + "?usePlainText=true;channelProvider="
+                          + TestChannelProvider.class.getName())
+                  .setConnectionPropertyValue(
+                      ConnectionPropertyValue.of(ConnectionProperties.CHANNEL_PROVIDER, null))
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          ConnectionOptions overrideToEmpty =
+              ConnectionOptions.newBuilder()
+                  .setUri(
+                      URI
+                          + "?usePlainText=true;channelProvider="
+                          + TestChannelProvider.class.getName())
+                  .setConnectionPropertyValue(
+                      ConnectionPropertyValue.of(ConnectionProperties.CHANNEL_PROVIDER, ""))
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+
+          SpannerPoolKey omittedKey = SpannerPoolKey.of(omitted);
+          SpannerPoolKey lowercaseUriKey = SpannerPoolKey.of(lowercaseUri);
+          SpannerPoolKey programmaticKey = SpannerPoolKey.of(programmatic);
+          SpannerPoolKey overrideToNullKey = SpannerPoolKey.of(overrideToNull);
+          SpannerPoolKey overrideToEmptyKey = SpannerPoolKey.of(overrideToEmpty);
+
+          assertNotEquals(omittedKey, programmaticKey);
+          assertEquals(lowercaseUriKey, programmaticKey);
+          assertEquals(lowercaseUriKey.hashCode(), programmaticKey.hashCode());
+          assertEquals(omittedKey, overrideToNullKey);
+          assertEquals(omittedKey.hashCode(), overrideToNullKey.hashCode());
+          assertEquals(omittedKey, overrideToEmptyKey);
+          assertEquals(omittedKey.hashCode(), overrideToEmptyKey.hashCode());
+        });
+  }
+
+  @Test
+  public void testGetSpannerIsolatesChannelProvidersEndToEnd() throws Throwable {
+    ConnectionOptionsTest.runWithSystemPropertyEnabled(
+        ConnectionOptions.ENABLE_CHANNEL_PROVIDER_SYSTEM_PROPERTY,
+        () -> {
+          SpannerPool pool = new SpannerPool(Ticker.systemTicker());
+          ConnectionOptions defaultOptions =
+              ConnectionOptions.newBuilder()
+                  .setUri(URI + "?usePlainText=true")
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          ConnectionOptions providerAOptions =
+              ConnectionOptions.newBuilder()
+                  .setUri(
+                      URI
+                          + "?usePlainText=true;channelProvider="
+                          + TestChannelProvider.class.getName())
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          ConnectionOptions providerADuplicateOptions =
+              ConnectionOptions.newBuilder()
+                  .setUri(
+                      URI
+                          + "?usePlainText=true;channelProvider="
+                          + TestChannelProvider.class.getName())
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          ConnectionOptions providerBOptions =
+              ConnectionOptions.newBuilder()
+                  .setUri(
+                      URI
+                          + "?usePlainText=true;channelProvider="
+                          + AlternateTestChannelProvider.class.getName())
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+
+          ConnectionImpl connDefault = mock(ConnectionImpl.class);
+          ConnectionImpl connA1 = mock(ConnectionImpl.class);
+          ConnectionImpl connA2 = mock(ConnectionImpl.class);
+          ConnectionImpl connB = mock(ConnectionImpl.class);
+          List<Runnable> deregisterActions = new ArrayList<>();
+          try {
+            Spanner spannerDefault = pool.getSpanner(defaultOptions, connDefault);
+            deregisterActions.add(() -> pool.removeConnection(defaultOptions, connDefault));
+
+            Spanner spannerA1 = pool.getSpanner(providerAOptions, connA1);
+            deregisterActions.add(() -> pool.removeConnection(providerAOptions, connA1));
+
+            Spanner spannerA2 = pool.getSpanner(providerADuplicateOptions, connA2);
+            deregisterActions.add(() -> pool.removeConnection(providerADuplicateOptions, connA2));
+
+            Spanner spannerB = pool.getSpanner(providerBOptions, connB);
+            deregisterActions.add(() -> pool.removeConnection(providerBOptions, connB));
+
+            assertNotSame(spannerDefault, spannerA1);
+            assertNotSame(spannerDefault, spannerB);
+            assertNotSame(spannerA1, spannerB);
+            assertSame(spannerA1, spannerA2);
+
+            TransportChannelProvider channelA = spannerA1.getOptions().getChannelProvider();
+            TransportChannelProvider channelB = spannerB.getOptions().getChannelProvider();
+            assertTrue(channelA instanceof InstantiatingGrpcChannelProvider);
+            assertTrue(channelB instanceof InstantiatingGrpcChannelProvider);
+            assertEquals(
+                "spanner.googleapis.com:443",
+                ((InstantiatingGrpcChannelProvider) channelA).getEndpoint());
+            assertEquals(
+                AlternateTestChannelProvider.ENDPOINT,
+                ((InstantiatingGrpcChannelProvider) channelB).getEndpoint());
+            assertNull(spannerDefault.getOptions().getChannelProvider());
+          } finally {
+            for (Runnable action : deregisterActions) {
+              action.run();
+            }
+            pool.checkAndCloseSpanners(CheckAndCloseSpannersMode.ERROR);
+          }
+        });
+  }
+
+  @Test
+  public void testRemoveAndCloseSpannerWithChannelProviderAfterPropertyUnset() throws Throwable {
+    SpannerPool pool = new SpannerPool(Ticker.systemTicker());
+    ConnectionImpl connA = mock(ConnectionImpl.class);
+    ConnectionImpl connB = mock(ConnectionImpl.class);
+    final ConnectionOptions[] optionsHolder = new ConnectionOptions[2];
+    final Spanner[] spannersHolder = new Spanner[2];
+    try {
+      ConnectionOptionsTest.runWithSystemPropertyEnabled(
+          ConnectionOptions.ENABLE_CHANNEL_PROVIDER_SYSTEM_PROPERTY,
+          () -> {
+            optionsHolder[0] =
+                ConnectionOptions.newBuilder()
+                    .setUri(
+                        URI
+                            + "?usePlainText=true;channelProvider="
+                            + TestChannelProvider.class.getName())
+                    .setCredentials(NoCredentials.getInstance())
+                    .build();
+            optionsHolder[1] =
+                ConnectionOptions.newBuilder()
+                    .setUri(
+                        URI
+                            + "?usePlainText=true;channelProvider="
+                            + AlternateTestChannelProvider.class.getName())
+                    .setCredentials(NoCredentials.getInstance())
+                    .build();
+            spannersHolder[0] = pool.getSpanner(optionsHolder[0], connA);
+            spannersHolder[1] = pool.getSpanner(optionsHolder[1], connB);
+          });
+
+      assertNotSame(spannersHolder[0], spannersHolder[1]);
+
+      List<Spanner> closedSpanners = new ArrayList<>();
+      ConnectionOptionsTest.runWithSystemPropertyDisabled(
+          ConnectionOptions.ENABLE_CHANNEL_PROVIDER_SYSTEM_PROPERTY,
+          () -> {
+            pool.removeConnection(optionsHolder[0], connA);
+            pool.removeConnection(optionsHolder[1], connB);
+            pool.checkAndCloseSpanners(
+                CheckAndCloseSpannersMode.ERROR,
+                spanner -> {
+                  closedSpanners.add(spanner);
+                  spanner.close();
+                  return null;
+                });
+          });
+
+      assertEquals(2, closedSpanners.size());
+      assertTrue(closedSpanners.contains(spannersHolder[0]));
+      assertTrue(closedSpanners.contains(spannersHolder[1]));
+    } finally {
+      pool.checkAndCloseSpanners(CheckAndCloseSpannersMode.WARN);
+    }
+  }
+
+  @Test
+  public void testGetSpannerInvalidChannelProviderDoesNotReuseDefaultOrPoisonPool()
+      throws Throwable {
+    ConnectionOptionsTest.runWithSystemPropertyEnabled(
+        ConnectionOptions.ENABLE_CHANNEL_PROVIDER_SYSTEM_PROPERTY,
+        () -> {
+          SpannerPool pool = new SpannerPool(Ticker.systemTicker());
+          ConnectionOptions defaultOptions =
+              ConnectionOptions.newBuilder()
+                  .setUri(URI + "?usePlainText=true")
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          ConnectionOptions invalidClassOptions =
+              ConnectionOptions.newBuilder()
+                  .setUri(
+                      URI
+                          + "?usePlainText=true;channelProvider=com.google.cloud.spanner.connection.NonExistentChannelProvider")
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          ConnectionOptions whitespaceOptions =
+              ConnectionOptions.newBuilder()
+                  .setUri(URI + "?usePlainText=true;channelProvider=   ")
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+
+          ConnectionImpl connDefault1 = mock(ConnectionImpl.class);
+          ConnectionImpl connDefault2 = mock(ConnectionImpl.class);
+          ConnectionImpl connInvalid = mock(ConnectionImpl.class);
+          ConnectionImpl connWhitespace = mock(ConnectionImpl.class);
+          List<Runnable> deregisterActions = new ArrayList<>();
+          try {
+            Spanner defaultSpanner = pool.getSpanner(defaultOptions, connDefault1);
+            deregisterActions.add(() -> pool.removeConnection(defaultOptions, connDefault1));
+
+            SpannerException invalidClassError =
+                assertThrows(
+                    SpannerException.class,
+                    () -> pool.getSpanner(invalidClassOptions, connInvalid));
+            assertEquals(ErrorCode.INVALID_ARGUMENT, invalidClassError.getErrorCode());
+            assertTrue(
+                invalidClassError.getMessage(),
+                invalidClassError
+                    .getMessage()
+                    .contains("Unknown or invalid ExternalChannelProvider class name"));
+
+            SpannerException whitespaceError =
+                assertThrows(
+                    SpannerException.class,
+                    () -> pool.getSpanner(whitespaceOptions, connWhitespace));
+            assertEquals(ErrorCode.INVALID_ARGUMENT, whitespaceError.getErrorCode());
+            assertTrue(
+                whitespaceError.getMessage(),
+                whitespaceError
+                    .getMessage()
+                    .contains("Unknown or invalid ExternalChannelProvider class name"));
+
+            // A second attempt must fail again: the failed key must not have been cached.
+            SpannerException secondInvalidClassError =
+                assertThrows(
+                    SpannerException.class,
+                    () -> pool.getSpanner(invalidClassOptions, connInvalid));
+            assertEquals(ErrorCode.INVALID_ARGUMENT, secondInvalidClassError.getErrorCode());
+
+            Spanner defaultSpannerAgain = pool.getSpanner(defaultOptions, connDefault2);
+            deregisterActions.add(() -> pool.removeConnection(defaultOptions, connDefault2));
+            assertSame(defaultSpanner, defaultSpannerAgain);
+          } finally {
+            for (Runnable action : deregisterActions) {
+              action.run();
+            }
+            pool.checkAndCloseSpanners(CheckAndCloseSpannersMode.ERROR);
+          }
+        });
+  }
+
+  @Test
+  public void testSpannerPoolKeyGrpcInterceptorProviderEmptyNormalization() throws Throwable {
+    ConnectionOptions omitted =
+        ConnectionOptions.newBuilder()
+            .setUri(URI + "?usePlainText=true")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    ConnectionOptions empty =
+        ConnectionOptions.newBuilder()
+            .setUri(URI + "?usePlainText=true;grpc_interceptor_provider=")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+
+    SpannerPoolKey omittedKey = SpannerPoolKey.of(omitted);
+    SpannerPoolKey emptyKey = SpannerPoolKey.of(empty);
+    assertEquals(omittedKey, emptyKey);
+    assertEquals(omittedKey.hashCode(), emptyKey.hashCode());
+
+    ConnectionOptionsTest.runWithSystemPropertyEnabled(
+        ConnectionOptions.ENABLE_GRPC_INTERCEPTOR_PROVIDER_SYSTEM_PROPERTY,
+        () -> {
+          ConnectionOptions explicit =
+              ConnectionOptions.newBuilder()
+                  .setUri(
+                      URI
+                          + "?usePlainText=true;grpc_interceptor_provider="
+                          + GrpcInterceptorProviderTest.TestGrpcInterceptorProvider.class.getName())
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          ConnectionOptions whitespace =
+              ConnectionOptions.newBuilder()
+                  .setUri(URI + "?usePlainText=true;grpc_interceptor_provider=   ")
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+
+          assertNotEquals(omittedKey, SpannerPoolKey.of(explicit));
+          assertNotEquals(omittedKey, SpannerPoolKey.of(whitespace));
+        });
   }
 }
