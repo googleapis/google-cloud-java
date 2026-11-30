@@ -25,7 +25,6 @@ import com.google.common.collect.ImmutableSet;
 import io.opentelemetry.api.OpenTelemetry;
 import java.io.PrintWriter;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Map;
 import java.util.Properties;
@@ -124,12 +123,10 @@ public class DataSource implements javax.sql.DataSource {
   private String privateServiceConnect;
   private Long connectionPoolSize;
   private Long listenerPoolSize;
-  private boolean enableGcpTraceExporter =
-      BigQueryJdbcUrlUtility.DEFAULT_ENABLE_GCP_TRACE_EXPORTER_VALUE;
-  private boolean enableGcpLogExporter =
-      BigQueryJdbcUrlUtility.DEFAULT_ENABLE_GCP_LOG_EXPORTER_VALUE;
+  private Boolean enableGcpTraceExporter;
+  private Boolean enableGcpLogExporter;
   private OpenTelemetry customOpenTelemetry;
-  private boolean useGlobalOpenTelemetry = BigQueryJdbcUrlUtility.DEFAULT_USE_GLOBAL_OTEL_VALUE;
+  private Boolean useGlobalOpenTelemetry;
   private Boolean enableDiagnosticTelemetry;
   private Boolean enableGraphMetadata;
 
@@ -254,7 +251,10 @@ public class DataSource implements javax.sql.DataSource {
           .put(
               BigQueryJdbcUrlUtility.MAX_RESULTS_PROPERTY_NAME,
               (ds, val) -> ds.setMaxResults(Long.parseLong(val)))
-          .put(BigQueryJdbcUrlUtility.PARTNER_TOKEN_PROPERTY_NAME, DataSource::setPartnerToken)
+          .put(
+              BigQueryJdbcUrlUtility.PARTNER_TOKEN_PROPERTY_NAME,
+              (ds, val) ->
+                  ds.setPartnerToken(BigQueryJdbcUrlUtility.formatPartnerTokenHeaderValue(val)))
           .put(
               BigQueryJdbcUrlUtility.ENABLE_WRITE_API_PROPERTY_NAME,
               (ds, val) ->
@@ -406,17 +406,26 @@ public class DataSource implements javax.sql.DataSource {
           .build();
 
   public static DataSource fromUrl(String url) {
+    return fromCanonicalProperties(url, BigQueryJdbcUrlUtility.parseUrl(url));
+  }
+
+  /**
+   * Builds a {@link DataSource} from already-validated canonical property names (keys from {@link
+   * BigQueryJdbcUrlUtility#PROPERTY_NAME_MAP}) and decoded string values.
+   */
+  static DataSource fromCanonicalProperties(
+      String connectionUrl, Map<String, String> canonicalProperties) {
     DataSource dataSource = new DataSource();
-    dataSource.setURL(url);
-    Map<String, String> properties = BigQueryJdbcUrlUtility.parseUrl(url);
-    for (Map.Entry<String, String> entry : properties.entrySet()) {
-      BiConsumer<DataSource, String> setter = PROPERTY_SETTERS.get(entry.getKey());
-      if (setter != null) {
+    dataSource.setURL(connectionUrl);
+    for (Map.Entry<String, String> propertyEntry : canonicalProperties.entrySet()) {
+      BiConsumer<DataSource, String> propertySetter = PROPERTY_SETTERS.get(propertyEntry.getKey());
+      if (propertySetter != null) {
         try {
-          setter.accept(dataSource, entry.getValue());
+          propertySetter.accept(dataSource, propertyEntry.getValue());
         } catch (NumberFormatException e) {
           throw new BigQueryJdbcRuntimeException(
-              String.format("Invalid value for %s. It must be a valid integer.", entry.getKey()),
+              String.format(
+                  "Invalid value for %s. It must be a valid integer.", propertyEntry.getKey()),
               e);
         }
       }
@@ -452,19 +461,284 @@ public class DataSource implements javax.sql.DataSource {
 
   @Override
   public Connection getConnection() throws SQLException {
-    if (getURL() == null) {
+    String connectionUrl = getURL();
+    if (connectionUrl == null) {
       throw new BigQueryJdbcException(
           "Connection URL is null. Please specify a valid Connection URL to get Connection.");
     }
-    if (!BigQueryDriver.getRegisteredDriver().acceptsURL(getURL())) {
+    if (!BigQueryDriver.getRegisteredDriver().acceptsURL(connectionUrl)) {
       throw new BigQueryJdbcException(
-          "The URL " + getURL() + " is invalid. Please specify a valid Connection URL. ");
+          "The connection URL is invalid. Please specify a valid Connection URL starting with"
+              + " 'jdbc:bigquery:'.");
     }
-    Properties props = createProperties();
+    return BigQueryDriver.getRegisteredDriver()
+        .connectWithDataSource(connectionUrl, snapshotConfiguredFields());
+  }
+
+  /** Returns an unshared snapshot of all explicitly configured JavaBean fields on this instance. */
+  DataSource snapshotConfiguredFields() {
+    DataSource configuredSnapshot = new DataSource();
+    applyConfiguredFieldsTo(configuredSnapshot);
+    // Preserve the unformatted partnerToken on the snapshot so an explicit non-GPN token (e.g.
+    // "(env)") still clears any URL-supplied PartnerToken when applied onto the URL-parsed
+    // DataSource.
+    configuredSnapshot.partnerToken = this.partnerToken;
+    return configuredSnapshot;
+  }
+
+  /**
+   * Copies every non-null field configured on this {@link DataSource} onto {@code
+   * targetDataSource}, preserving typed {@link Map} values and explicit {@code false} flags without
+   * serializing back into a flat URL string.
+   */
+  void applyConfiguredFieldsTo(DataSource targetDataSource) {
+    if (this.projectId != null) {
+      targetDataSource.projectId = this.projectId;
+    }
+    if (this.defaultDataset != null) {
+      targetDataSource.defaultDataset = this.defaultDataset;
+    }
+    if (this.location != null) {
+      targetDataSource.location = this.location;
+    }
+    if (this.userAgent != null) {
+      targetDataSource.userAgent = this.userAgent;
+    }
+    if (this.enableHighThroughputAPI != null) {
+      targetDataSource.enableHighThroughputAPI = this.enableHighThroughputAPI;
+    }
+    if (this.highThroughputMinTableSize != null) {
+      targetDataSource.highThroughputMinTableSize = this.highThroughputMinTableSize;
+    }
+    if (this.highThroughputActivationRatio != null) {
+      targetDataSource.highThroughputActivationRatio = this.highThroughputActivationRatio;
+    }
+    if (this.unsupportedHTAPIFallback != null) {
+      targetDataSource.unsupportedHTAPIFallback = this.unsupportedHTAPIFallback;
+    }
+    if (this.kmsKeyName != null) {
+      targetDataSource.kmsKeyName = this.kmsKeyName;
+    }
+    if (this.queryProperties != null) {
+      targetDataSource.queryProperties = this.queryProperties;
+    }
+    if (this.logLevel != null) {
+      targetDataSource.logLevel = this.logLevel;
+    }
+    if (this.enableSession != null) {
+      targetDataSource.enableSession = this.enableSession;
+    }
+    if (this.enableTimestampPicos != null) {
+      targetDataSource.enableTimestampPicos = this.enableTimestampPicos;
+    }
+    if (this.logPath != null) {
+      targetDataSource.logPath = this.logPath;
+    }
+    if (this.gcpTelemetryProjectId != null) {
+      targetDataSource.gcpTelemetryProjectId = this.gcpTelemetryProjectId;
+    }
+    if (this.gcpTelemetryCredentials != null) {
+      targetDataSource.gcpTelemetryCredentials = this.gcpTelemetryCredentials;
+    }
+    if (this.oAuthType != null) {
+      targetDataSource.oAuthType = this.oAuthType;
+    }
+    if (this.oAuthServiceAcctEmail != null) {
+      targetDataSource.oAuthServiceAcctEmail = this.oAuthServiceAcctEmail;
+    }
+    if (this.oAuthPvtKeyPath != null) {
+      targetDataSource.oAuthPvtKeyPath = this.oAuthPvtKeyPath;
+    }
+    if (this.oAuthPvtKey != null) {
+      targetDataSource.oAuthPvtKey = this.oAuthPvtKey;
+    }
+    if (this.oAuthAccessToken != null) {
+      targetDataSource.oAuthAccessToken = this.oAuthAccessToken;
+    }
+    if (this.oAuthAccessTokenReadonly != null) {
+      targetDataSource.oAuthAccessTokenReadonly = this.oAuthAccessTokenReadonly;
+    }
+    if (this.oAuthRefreshToken != null) {
+      targetDataSource.oAuthRefreshToken = this.oAuthRefreshToken;
+    }
+    if (this.useQueryCache != null) {
+      targetDataSource.useQueryCache = this.useQueryCache;
+    }
+    if (this.queryDialect != null) {
+      targetDataSource.queryDialect = this.queryDialect;
+    }
+    if (this.allowLargeResults != null) {
+      targetDataSource.allowLargeResults = this.allowLargeResults;
+    }
+    if (this.destinationTable != null) {
+      targetDataSource.destinationTable = this.destinationTable;
+    }
+    if (this.destinationDataset != null) {
+      targetDataSource.destinationDataset = this.destinationDataset;
+    }
+    if (this.destinationDatasetExpirationTime != null) {
+      targetDataSource.destinationDatasetExpirationTime = this.destinationDatasetExpirationTime;
+    }
+    if (this.universeDomain != null) {
+      targetDataSource.universeDomain = this.universeDomain;
+    }
+    if (this.proxyHost != null) {
+      targetDataSource.proxyHost = this.proxyHost;
+    }
+    if (this.proxyPort != null) {
+      targetDataSource.proxyPort = this.proxyPort;
+    }
+    if (this.proxyUid != null) {
+      targetDataSource.proxyUid = this.proxyUid;
+    }
+    if (this.proxyPwd != null) {
+      targetDataSource.proxyPwd = this.proxyPwd;
+    }
+    if (this.oAuthClientId != null) {
+      targetDataSource.oAuthClientId = this.oAuthClientId;
+    }
+    if (this.oAuthClientSecret != null) {
+      targetDataSource.oAuthClientSecret = this.oAuthClientSecret;
+    }
+    if (this.jobCreationMode != null) {
+      targetDataSource.jobCreationMode = this.jobCreationMode;
+    }
+    if (this.maxResults != null) {
+      targetDataSource.maxResults = this.maxResults;
+    }
+    if (this.partnerToken != null && !this.partnerToken.isEmpty()) {
+      targetDataSource.partnerToken =
+          BigQueryJdbcUrlUtility.formatPartnerTokenHeaderValue(this.partnerToken);
+    }
+    if (this.enableWriteAPI != null) {
+      targetDataSource.enableWriteAPI = this.enableWriteAPI;
+    }
+    if (this.additionalProjects != null) {
+      targetDataSource.additionalProjects = this.additionalProjects;
+    }
+    if (this.filterTablesOnDefaultDataset != null) {
+      targetDataSource.filterTablesOnDefaultDataset = this.filterTablesOnDefaultDataset;
+    }
+    if (this.enableProjectDiscovery != null) {
+      targetDataSource.enableProjectDiscovery = this.enableProjectDiscovery;
+    }
+    if (this.requestGoogleDriveScope != null) {
+      targetDataSource.requestGoogleDriveScope = this.requestGoogleDriveScope;
+    }
+    if (this.metadataFetchThreadCount != null) {
+      targetDataSource.metadataFetchThreadCount = this.metadataFetchThreadCount;
+    }
+    if (this.sslTrustStorePath != null) {
+      targetDataSource.sslTrustStorePath = this.sslTrustStorePath;
+    }
+    if (this.sslTrustStorePassword != null) {
+      targetDataSource.sslTrustStorePassword = this.sslTrustStorePassword;
+    }
+    if (this.sslTrustStoreType != null) {
+      targetDataSource.sslTrustStoreType = this.sslTrustStoreType;
+    }
+    if (this.sslTrustStoreProvider != null) {
+      targetDataSource.sslTrustStoreProvider = this.sslTrustStoreProvider;
+    }
+    if (this.labels != null) {
+      targetDataSource.labels = this.labels;
+    }
+    if (this.requestReason != null) {
+      targetDataSource.requestReason = this.requestReason;
+    }
+    if (this.timeout != null) {
+      targetDataSource.timeout = this.timeout;
+    }
+    if (this.jobTimeout != null) {
+      targetDataSource.jobTimeout = this.jobTimeout;
+    }
+    if (this.retryInitialDelay != null) {
+      targetDataSource.retryInitialDelay = this.retryInitialDelay;
+    }
+    if (this.retryMaxDelay != null) {
+      targetDataSource.retryMaxDelay = this.retryMaxDelay;
+    }
+    if (this.httpConnectTimeout != null) {
+      targetDataSource.httpConnectTimeout = this.httpConnectTimeout;
+    }
+    if (this.httpReadTimeout != null) {
+      targetDataSource.httpReadTimeout = this.httpReadTimeout;
+    }
+    if (this.maximumBytesBilled != null) {
+      targetDataSource.maximumBytesBilled = this.maximumBytesBilled;
+    }
+    if (this.swaActivationRowCount != null) {
+      targetDataSource.swaActivationRowCount = this.swaActivationRowCount;
+    }
+    if (this.swaAppendRowCount != null) {
+      targetDataSource.swaAppendRowCount = this.swaAppendRowCount;
+    }
+    if (this.oAuthP12Password != null) {
+      targetDataSource.oAuthP12Password = this.oAuthP12Password;
+    }
+    if (this.oAuthSAImpersonationEmail != null) {
+      targetDataSource.oAuthSAImpersonationEmail = this.oAuthSAImpersonationEmail;
+    }
+    if (this.oAuthSAImpersonationChain != null) {
+      targetDataSource.oAuthSAImpersonationChain = this.oAuthSAImpersonationChain;
+    }
+    if (this.oAuthSAImpersonationScopes != null) {
+      targetDataSource.oAuthSAImpersonationScopes = this.oAuthSAImpersonationScopes;
+    }
+    if (this.oAuthSAImpersonationTokenLifetime != null) {
+      targetDataSource.oAuthSAImpersonationTokenLifetime = this.oAuthSAImpersonationTokenLifetime;
+    }
+    if (this.oAuth2TokenUri != null) {
+      targetDataSource.oAuth2TokenUri = this.oAuth2TokenUri;
+    }
+    if (this.byoidAudienceUri != null) {
+      targetDataSource.byoidAudienceUri = this.byoidAudienceUri;
+    }
+    if (this.byoidCredentialSource != null) {
+      targetDataSource.byoidCredentialSource = this.byoidCredentialSource;
+    }
+    if (this.byoidPoolUserProject != null) {
+      targetDataSource.byoidPoolUserProject = this.byoidPoolUserProject;
+    }
+    if (this.byoidSAImpersonationUri != null) {
+      targetDataSource.byoidSAImpersonationUri = this.byoidSAImpersonationUri;
+    }
+    if (this.byoidSubjectTokenType != null) {
+      targetDataSource.byoidSubjectTokenType = this.byoidSubjectTokenType;
+    }
+    if (this.byoidTokenUri != null) {
+      targetDataSource.byoidTokenUri = this.byoidTokenUri;
+    }
+    if (this.endpointOverrides != null) {
+      targetDataSource.endpointOverrides = this.endpointOverrides;
+    }
+    if (this.privateServiceConnect != null) {
+      targetDataSource.privateServiceConnect = this.privateServiceConnect;
+    }
+    if (this.connectionPoolSize != null) {
+      targetDataSource.connectionPoolSize = this.connectionPoolSize;
+    }
+    if (this.listenerPoolSize != null) {
+      targetDataSource.listenerPoolSize = this.listenerPoolSize;
+    }
+    if (this.enableGcpTraceExporter != null) {
+      targetDataSource.enableGcpTraceExporter = this.enableGcpTraceExporter;
+    }
+    if (this.enableGcpLogExporter != null) {
+      targetDataSource.enableGcpLogExporter = this.enableGcpLogExporter;
+    }
     if (this.customOpenTelemetry != null) {
-      props.put("customOpenTelemetry", this.customOpenTelemetry);
+      targetDataSource.customOpenTelemetry = this.customOpenTelemetry;
     }
-    return DriverManager.getConnection(getURL(), props);
+    if (this.useGlobalOpenTelemetry != null) {
+      targetDataSource.useGlobalOpenTelemetry = this.useGlobalOpenTelemetry;
+    }
+    if (this.enableDiagnosticTelemetry != null) {
+      targetDataSource.enableDiagnosticTelemetry = this.enableDiagnosticTelemetry;
+    }
+    if (this.enableGraphMetadata != null) {
+      targetDataSource.enableGraphMetadata = this.enableGraphMetadata;
+    }
   }
 
   Properties createProperties() {
@@ -730,17 +1004,17 @@ public class DataSource implements javax.sql.DataSource {
           BigQueryJdbcUrlUtility.LISTENER_POOL_SIZE_PROPERTY_NAME,
           String.valueOf(this.listenerPoolSize));
     }
-    if (this.enableGcpTraceExporter) {
+    if (this.enableGcpTraceExporter != null) {
       connectionProperties.setProperty(
           BigQueryJdbcUrlUtility.ENABLE_GCP_TRACE_EXPORTER_PROPERTY_NAME,
           String.valueOf(this.enableGcpTraceExporter));
     }
-    if (this.enableGcpLogExporter) {
+    if (this.enableGcpLogExporter != null) {
       connectionProperties.setProperty(
           BigQueryJdbcUrlUtility.ENABLE_GCP_LOG_EXPORTER_PROPERTY_NAME,
           String.valueOf(this.enableGcpLogExporter));
     }
-    if (this.useGlobalOpenTelemetry) {
+    if (this.useGlobalOpenTelemetry != null) {
       connectionProperties.setProperty(
           BigQueryJdbcUrlUtility.USE_GLOBAL_OTEL_PROPERTY_NAME,
           String.valueOf(this.useGlobalOpenTelemetry));
@@ -750,9 +1024,11 @@ public class DataSource implements javax.sql.DataSource {
           BigQueryJdbcUrlUtility.ENABLE_GRAPH_METADATA_PROPERTY_NAME,
           String.valueOf(this.enableGraphMetadata));
     }
-    connectionProperties.setProperty(
-        BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME,
-        String.valueOf(getEnableDiagnosticTelemetry()));
+    if (this.enableDiagnosticTelemetry != null) {
+      connectionProperties.setProperty(
+          BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME,
+          String.valueOf(this.enableDiagnosticTelemetry));
+    }
     return connectionProperties;
   }
 
@@ -887,7 +1163,9 @@ public class DataSource implements javax.sql.DataSource {
   }
 
   public boolean getEnableGcpTraceExporter() {
-    return enableGcpTraceExporter;
+    return enableGcpTraceExporter != null
+        ? enableGcpTraceExporter
+        : BigQueryJdbcUrlUtility.DEFAULT_ENABLE_GCP_TRACE_EXPORTER_VALUE;
   }
 
   public void setEnableGcpTraceExporter(boolean enableGcpTraceExporter) {
@@ -895,6 +1173,16 @@ public class DataSource implements javax.sql.DataSource {
   }
 
   public boolean getEnableGcpLogExporter() {
+    return enableGcpLogExporter != null
+        ? enableGcpLogExporter
+        : BigQueryJdbcUrlUtility.DEFAULT_ENABLE_GCP_LOG_EXPORTER_VALUE;
+  }
+
+  /**
+   * Returns the boxed value set via {@link #setEnableGcpLogExporter(boolean)}, or {@code null} when
+   * unset so URL parameters or defaults apply.
+   */
+  Boolean getConfiguredEnableGcpLogExporter() {
     return enableGcpLogExporter;
   }
 
@@ -911,7 +1199,9 @@ public class DataSource implements javax.sql.DataSource {
   }
 
   public boolean getUseGlobalOpenTelemetry() {
-    return useGlobalOpenTelemetry;
+    return useGlobalOpenTelemetry != null
+        ? useGlobalOpenTelemetry
+        : BigQueryJdbcUrlUtility.DEFAULT_USE_GLOBAL_OTEL_VALUE;
   }
 
   public void setUseGlobalOpenTelemetry(boolean useGlobalOpenTelemetry) {
@@ -1627,6 +1917,14 @@ public class DataSource implements javax.sql.DataSource {
       return this.enableDiagnosticTelemetry;
     }
     return TelemetryPropertyUtility.DEFAULT_ENABLE_DIAGNOSTIC_TELEMETRY_VALUE;
+  }
+
+  /**
+   * Returns the boxed value set via {@link #setEnableDiagnosticTelemetry(Boolean)}, or {@code null}
+   * when unset so URL parameters or defaults apply.
+   */
+  Boolean getConfiguredEnableDiagnosticTelemetry() {
+    return this.enableDiagnosticTelemetry;
   }
 
   public void setEnableDiagnosticTelemetry(Boolean enableDiagnosticTelemetry) {
