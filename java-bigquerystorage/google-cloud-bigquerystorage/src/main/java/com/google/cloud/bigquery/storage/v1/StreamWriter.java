@@ -1102,9 +1102,28 @@ public class StreamWriter implements AutoCloseable {
       return this;
     }
 
-    /*
-     * Max duration to retry on retryable errors. Default is 5 minutes. You can allow unlimited
-     * retry by setting the value to be 0.
+    /**
+     * Sets the maximum duration to keep re-establishing the bidirectional stream connection after
+     * connection-level retryable errors (default 5 minutes). Setting {@link Duration#ZERO} allows
+     * unlimited reconnect retries.
+     *
+     * <p>Connection-level reconnects are enabled by default and retry on {@code ABORTED}, {@code
+     * UNAVAILABLE}, {@code CANCELLED}, {@code INTERNAL}, {@code DEADLINE_EXCEEDED}, and {@code
+     * UNKNOWN} (excluding {@code RESOURCE_EXHAUSTED}). Idle stream closures also reconnect without
+     * counting against this duration, and the retry window resets once the connection receives a
+     * response callback.
+     *
+     * <p>This setting applies only to connection-level stream reconnects and does not govern
+     * request-level in-stream retries, which are configured separately via {@link
+     * #setRetrySettings(RetrySettings)}. See <a
+     * href="https://docs.cloud.google.com/bigquery/docs/write-api-grpc#connections">Storage Write
+     * API connections</a> for how connections close and automatically reconnect, and <a
+     * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.rpc#google.rpc.Code">google.rpc.Code</a>
+     * for gRPC status code definitions.
+     *
+     * @param maxRetryDuration maximum duration for connection-level reconnect retries, or {@link
+     *     Duration#ZERO} for unlimited retries
+     * @return this builder
      */
     public Builder setMaxRetryDuration(java.time.Duration maxRetryDuration) {
       this.maxRetryDuration = maxRetryDuration;
@@ -1170,7 +1189,9 @@ public class StreamWriter implements AutoCloseable {
      * _default} stream.
      *
      * <p>Note that {@link RetrySettings#getMaxAttempts()} sets the maximum number of retry attempts
-     * rather than total send attempts ({@code 0} disables retries). See <a
+     * rather than total send attempts ({@code 0} disables retries). Connection-level stream
+     * reconnects are separate and enabled by default. See {@link
+     * #setMaxRetryDuration(java.time.Duration)} for connection-level retry codes and duration, <a
      * href="https://docs.cloud.google.com/java/docs/client-retries">Configure client-side
      * retries</a> for {@link RetrySettings} backoff delay parameters, <a
      * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.rpc#google.rpc.Code">google.rpc.Code</a>
@@ -1190,8 +1211,8 @@ public class StreamWriter implements AutoCloseable {
      *         .build();
      * }</pre>
      *
-     * @param retrySettings
-     * @return
+     * @param retrySettings the retry settings to apply to request-level retries
+     * @return this builder
      */
     public Builder setRetrySettings(RetrySettings retrySettings) {
       this.retrySettings = retrySettings;

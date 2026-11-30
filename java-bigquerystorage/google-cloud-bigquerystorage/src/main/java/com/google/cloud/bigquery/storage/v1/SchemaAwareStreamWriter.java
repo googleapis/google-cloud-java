@@ -722,10 +722,18 @@ public class SchemaAwareStreamWriter<T> implements AutoCloseable {
     }
 
     /**
-     * Sets the RetrySettings to use for in-stream error retry.
+     * Sets the {@link RetrySettings} to use for request-level in-stream error retries (disabled by
+     * default). Delegates to {@link StreamWriter.Builder#setRetrySettings(RetrySettings)}, which
+     * documents the immediate and backoff retry status codes and {@link
+     * RetrySettings#getMaxAttempts()} semantics. Connection-level stream reconnects are separate
+     * and enabled by default. See {@link
+     * StreamWriter.Builder#setMaxRetryDuration(java.time.Duration)} for connection-level retry
+     * codes and duration, and <a
+     * href="https://docs.cloud.google.com/bigquery/docs/write-api-grpc#connections">Storage Write
+     * API connections</a> for how connections handle errors and reconnect.
      *
-     * @param retrySettings
-     * @return Builder
+     * @param retrySettings the retry settings to apply to request-level retries
+     * @return this builder
      */
     public Builder setRetrySettings(RetrySettings retrySettings) {
       this.retrySettings = retrySettings;

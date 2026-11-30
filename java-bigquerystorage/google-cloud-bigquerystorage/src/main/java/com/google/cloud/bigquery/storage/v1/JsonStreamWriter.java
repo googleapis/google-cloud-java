@@ -446,7 +446,10 @@ public class JsonStreamWriter implements AutoCloseable {
      * _default} stream.
      *
      * <p>Note that {@link RetrySettings#getMaxAttempts()} sets the maximum number of retry attempts
-     * rather than total send attempts ({@code 0} disables retries). See <a
+     * rather than total send attempts ({@code 0} disables retries). Connection-level stream
+     * reconnects are separate and enabled by default. See {@link
+     * StreamWriter.Builder#setMaxRetryDuration(java.time.Duration)} for connection-level retry
+     * codes and duration, <a
      * href="https://docs.cloud.google.com/java/docs/client-retries">Configure client-side
      * retries</a> for {@link RetrySettings} backoff delay parameters, <a
      * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.rpc#google.rpc.Code">google.rpc.Code</a>
@@ -466,8 +469,8 @@ public class JsonStreamWriter implements AutoCloseable {
      *         .build();
      * }</pre>
      *
-     * @param retrySettings
-     * @return
+     * @param retrySettings the retry settings to apply to request-level retries
+     * @return this builder
      */
     public Builder setRetrySettings(RetrySettings retrySettings) {
       this.schemaAwareStreamWriterBuilder.setRetrySettings(retrySettings);
