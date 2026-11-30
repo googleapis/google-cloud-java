@@ -222,6 +222,7 @@ public class MetricsImpl implements Metrics, Closeable {
     if (userRecorder != null) {
       builder.add(new VRpcTracerImpl(userRecorder, poolInfo, descriptor.getMethodInfo(), deadline));
     }
+    // Check if the end user set a custom tracer factory
     if (!BaseApiTracerFactory.getInstance().equals(userTracerFactory)) {
       List<String> nameStrings = Splitter.on('.').splitToList(descriptor.getMethodInfo().getName());
       ApiTracer userTracer =
