@@ -200,6 +200,18 @@ function setup_application_credentials() {
   fi
 }
 
+function destroy_cloud() {
+  echo "Exiting via destroy()"
+
+  ## Get the directory of the build script
+  local destroyScriptDir
+  destroyScriptDir=$(realpath "$(dirname "${BASH_SOURCE[0]}")")
+  ## cd to the parent directory, i.e. the root of the git repo
+  cd "${destroyScriptDir}/.."
+
+  time source ./.cloud/helpers/destroy.sh
+}
+
 function setup_cloud() {
   gcloud config set project "$GOOGLE_CLOUD_PROJECT"
 
@@ -211,17 +223,17 @@ function setup_cloud() {
 
   destroy() {
     arguments=$?
-    echo "Exiting via destroy()"
-
-    ## Get the directory of the build script
-    scriptDir=$(realpath $(dirname "${BASH_SOURCE[0]}"))
-    ## cd to the parent directory, i.e. the root of the git repo
-    cd ${scriptDir}/..
-
-    time source ./.cloud/helpers/destroy.sh
+    destroy_cloud
     exit $arguments
   }
-  trap destroy EXIT
+  # When a caller (such as .kokoro/build.sh) manages its own EXIT trap and sets
+  # SETUP_CLOUD_DEFER_TRAP=true, record that destroy_cloud must run instead of
+  # overwriting the caller's EXIT trap.
+  if [[ "${SETUP_CLOUD_DEFER_TRAP:-false}" == "true" ]]; then
+    SETUP_CLOUD_DESTROY_REGISTERED="true"
+  else
+    trap destroy EXIT
+  fi
 }
 
 # Prints "true" if this pull pull request is made by Release Please
@@ -453,6 +465,7 @@ function run_integration_tests() {
   parse_all_submodules "$1"
   printf "Running integration tests for submodules:\n%s\n" "$all_submodules"
 
+  RETURN_CODE=0
   mvn verify -Penable-integration-tests -Pquick-build --projects "$all_submodules" \
     ${INTEGRATION_TEST_ARGS} \
     -B -ntp -fae \
@@ -463,9 +476,8 @@ function run_integration_tests() {
     -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
     -DskipUnitTests=true \
     -Dmaven.wagon.http.retryHandler.count=5 \
-    -T 1C
+    -T 1C || RETURN_CODE=$?
 
-  RETURN_CODE=$?
   printf "Finished integration tests for modules:\n%s\n" "$1"
 }
 
@@ -474,14 +486,14 @@ function run_graalvm_tests() {
   parse_all_submodules "$1"
   printf "Running GraalVM ITs for submodules:\n%s\n" "$all_submodules"
 
+  RETURN_CODE=0
   mvn test -Pnative -Pquick-build --projects "$all_submodules" \
     ${INTEGRATION_TEST_ARGS} \
     -B -ntp -fae \
     -DtrimStackTrace=false \
     -Dorg.slf4j.simpleLogger.showDateTime=true \
-    -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS
+    -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS || RETURN_CODE=$?
 
-  RETURN_CODE=$?
   printf "Finished GraalVM ITs for modules:\n%s\n" "$1"
 }
 
