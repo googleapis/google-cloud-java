@@ -200,7 +200,8 @@ public class Metric extends MetricInfo {
   }
 
   /**
-   * Updates current metric. If the metric does not exist, it is created.
+   * Updates current metric. If the metric does not exist, it is created (see <a
+   * href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/projects.metrics/update">metrics.update</a>).
    *
    * <p>Example of updating the metric's information.
    *
@@ -219,8 +220,9 @@ public class Metric extends MetricInfo {
   }
 
   /**
-   * Sends a request to update current metric. If the metric does not exist, it is created. This
-   * method returns an {@code ApiFuture} object to consume the result. {@link ApiFuture#get()}
+   * Sends a request to update current metric. If the metric does not exist, it is created (see <a
+   * href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/projects.metrics/update">metrics.update</a>).
+   * This method returns an {@code ApiFuture} object to consume the result. {@link ApiFuture#get()}
    * returns a {@code Metric} object with updated information, or throws {@link
    * java.util.concurrent.ExecutionException} wrapping a {@link LoggingException} upon failure.
    *

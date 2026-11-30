@@ -214,7 +214,9 @@ public class Sink extends SinkInfo {
   }
 
   /**
-   * Updates current sink. If the sink does not exist, it is created.
+   * Updates this sink. Unlike {@link Metric#update()}, this method does not create the sink if it
+   * does not exist and throws {@link LoggingException} instead (see <a
+   * href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/projects.sinks/update">sinks.update</a>).
    *
    * <p>Example of updating the sink's information.
    *
@@ -226,17 +228,20 @@ public class Sink extends SinkInfo {
    * }</pre>
    *
    * @return a {@code Sink} object with updated information
-   * @throws LoggingException upon failure
+   * @throws LoggingException upon failure (including if the sink does not exist)
    */
   public Sink update() {
     return logging.update(this);
   }
 
   /**
-   * Sends a request to update current sink. If the sink does not exist, it is created. This method
-   * returns an {@code ApiFuture} object to consume the result. {@link ApiFuture#get()} returns a
-   * {@code Sink} object with updated information, or throws {@link
-   * java.util.concurrent.ExecutionException} wrapping a {@link LoggingException} upon failure.
+   * Sends a request to update this sink (see <a
+   * href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/projects.sinks/update">sinks.update</a>).
+   * Unlike {@link Metric#updateAsync()}, this method does not create the sink if it does not exist.
+   * This method returns an {@code ApiFuture} object to consume the result. {@link ApiFuture#get()}
+   * returns a {@code Sink} object with updated information, or throws {@link
+   * java.util.concurrent.ExecutionException} wrapping a {@link LoggingException} upon failure
+   * (including if the sink does not exist).
    *
    * <p>Example of asynchronously updating the sink's information.
    *
