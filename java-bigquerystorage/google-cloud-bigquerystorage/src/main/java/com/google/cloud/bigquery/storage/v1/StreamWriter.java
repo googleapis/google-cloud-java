@@ -999,9 +999,17 @@ public class StreamWriter implements AutoCloseable {
      * might be splitted into multiple connections if needed. Different tables' traffic can also be
      * multiplexed within the same connection.
      *
-     * <p>Each connection pool has an upper limit (default 20) and lower limit (default 2) for the
-     * number of active connections. This parameter can be tuned via {@link
-     * ConnectionWorkerPool#setOptions(ConnectionWorkerPool.Settings)}.
+     * <p>Connection pooling is supported only for the {@code _default} stream. Enabling it on an
+     * application-created stream throws {@link IllegalArgumentException}. Each pool scales active
+     * connections between a lower limit (default 2, configured via {@link
+     * ConnectionWorkerPool.Settings.Builder#setMinConnectionsPerRegion(int)}) and an upper limit
+     * (default 20, configured via {@link
+     * ConnectionWorkerPool.Settings.Builder#setMaxConnectionsPerRegion(int)}), tuned through {@link
+     * ConnectionWorkerPool#setOptions(ConnectionWorkerPool.Settings)}. See <a
+     * href="https://docs.cloud.google.com/bigquery/docs/write-api-streaming#use_multiplexing">Use
+     * multiplexing</a> for enabling connection pooling on default streams in Java, and <a
+     * href="https://docs.cloud.google.com/bigquery/docs/write-api-best-practices#connection_pool_management">Connection
+     * pool management</a> for multiplexing guidance and per-project concurrent connection limits.
      *
      * <p>Example:
      *
@@ -1153,11 +1161,22 @@ public class StreamWriter implements AutoCloseable {
     }
 
     /**
-     * Enable client lib automatic retries on request level errors.
+     * Enables client-library automatic retries on request-level errors (disabled by default).
      *
-     * <p>Immediate Retry codes: ABORTED, UNAVAILABLE, CANCELLED, INTERNAL, DEADLINE_EXCEEDED.
+     * <p>Immediate retry codes: {@code ABORTED}, {@code UNAVAILABLE}, {@code CANCELLED}, {@code
+     * DEADLINE_EXCEEDED}, {@code UNKNOWN}, and {@code INTERNAL} on application-created streams.
      *
-     * <p>Backoff Retry code: RESOURCE_EXHAUSTED.
+     * <p>Backoff retry codes: {@code RESOURCE_EXHAUSTED}, and {@code INTERNAL} on the {@code
+     * _default} stream.
+     *
+     * <p>Note that {@link RetrySettings#getMaxAttempts()} sets the maximum number of retry attempts
+     * rather than total send attempts ({@code 0} disables retries). See <a
+     * href="https://docs.cloud.google.com/java/docs/client-retries">Configure client-side
+     * retries</a> for {@link RetrySettings} backoff delay parameters, <a
+     * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.rpc#google.rpc.Code">google.rpc.Code</a>
+     * for gRPC status code definitions, and <a
+     * href="https://docs.cloud.google.com/bigquery/docs/write-api-grpc#connections">Storage Write
+     * API connections</a> for how connections handle errors and reconnect.
      *
      * <p>Example:
      *
@@ -1166,7 +1185,7 @@ public class StreamWriter implements AutoCloseable {
      *     RetrySettings.newBuilder()
      *         .setInitialRetryDelayDuration(java.time.Duration.ofMillis(500)) // applies to backoff retry
      *         .setRetryDelayMultiplier(1.1) // applies to backoff retry
-     *         .setMaxAttempts(5) // applies to both retries
+     *         .setMaxAttempts(5) // applies to both immediate and backoff retries (up to 5 retries)
      *         .setMaxRetryDelayDuration(java.time.Duration.ofMinutes(1)) // applies to backoff retry
      *         .build();
      * }</pre>

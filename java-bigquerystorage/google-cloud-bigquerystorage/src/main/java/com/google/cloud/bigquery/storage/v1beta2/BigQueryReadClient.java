@@ -156,8 +156,12 @@ public class BigQueryReadClient implements BackgroundResource {
    * limits are enforced based on the number of pre-filtered rows, so some filters can lead to
    * lopsided assignments.
    *
-   * <p>Read sessions automatically expire 24 hours after they are created and do not require manual
-   * clean-up by the caller.
+   * <p>Read sessions automatically expire 6 hours after they are created and do not require manual
+   * clean-up by the caller. See the <a
+   * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1beta2#google.cloud.bigquery.storage.v1beta2.BigQueryRead.CreateReadSession">CreateReadSession
+   * RPC reference</a> for the 6-hour session expiration behavior and RPC fields, and <a
+   * href="https://docs.cloud.google.com/bigquery/docs/reference/storage#create_a_session">Create a
+   * session</a> for how read sessions and their expiration window are initialized.
    *
    * <p>Sample code:
    *
@@ -209,8 +213,12 @@ public class BigQueryReadClient implements BackgroundResource {
    * limits are enforced based on the number of pre-filtered rows, so some filters can lead to
    * lopsided assignments.
    *
-   * <p>Read sessions automatically expire 24 hours after they are created and do not require manual
-   * clean-up by the caller.
+   * <p>Read sessions automatically expire 6 hours after they are created and do not require manual
+   * clean-up by the caller. See the <a
+   * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1beta2#google.cloud.bigquery.storage.v1beta2.BigQueryRead.CreateReadSession">CreateReadSession
+   * RPC reference</a> for the 6-hour session expiration behavior and RPC fields, and <a
+   * href="https://docs.cloud.google.com/bigquery/docs/reference/storage#create_a_session">Create a
+   * session</a> for how read sessions and their expiration window are initialized.
    *
    * <p>Sample code:
    *
@@ -243,8 +251,12 @@ public class BigQueryReadClient implements BackgroundResource {
    * limits are enforced based on the number of pre-filtered rows, so some filters can lead to
    * lopsided assignments.
    *
-   * <p>Read sessions automatically expire 24 hours after they are created and do not require manual
-   * clean-up by the caller.
+   * <p>Read sessions automatically expire 6 hours after they are created and do not require manual
+   * clean-up by the caller. See the <a
+   * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1beta2#google.cloud.bigquery.storage.v1beta2.BigQueryRead.CreateReadSession">CreateReadSession
+   * RPC reference</a> for the 6-hour session expiration behavior and RPC fields, and <a
+   * href="https://docs.cloud.google.com/bigquery/docs/reference/storage#create_a_session">Create a
+   * session</a> for how read sessions and their expiration window are initialized.
    *
    * <p>Sample code:
    *
