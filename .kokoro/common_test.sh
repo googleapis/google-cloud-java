@@ -560,6 +560,183 @@ function test_cleanup_non_report_targets {
   done
 }
 
+# Test has_maven_project_filter accurately detects -pl and --projects flags
+# without false positives from property values or empty arguments.
+function test_has_maven_project_filter {
+  if has_maven_project_filter ""; then
+    echo "has_maven_project_filter should return false for empty args"
+    exit 1
+  fi
+  if has_maven_project_filter "-P bigtable-emulator-it"; then
+    echo "has_maven_project_filter should return false without -pl/--projects"
+    exit 1
+  fi
+  if has_maven_project_filter "-P bigtable-prod-it -Dbigtable.project=gcloud-devel -Dfoo=-pl -Dit.test=IT*"; then
+    echo "has_maven_project_filter should return false when -pl only appears inside a property value"
+    exit 1
+  fi
+  if ! has_maven_project_filter "-pl google-cloud-bigtable -P bigtable-prod-it"; then
+    echo "has_maven_project_filter failed to detect '-pl <module>'"
+    exit 1
+  fi
+  if ! has_maven_project_filter "-P bigtable-prod-it -pl=google-cloud-bigtable"; then
+    echo "has_maven_project_filter failed to detect '-pl=<module>'"
+    exit 1
+  fi
+  if ! has_maven_project_filter "--projects google-cloud-bigtable"; then
+    echo "has_maven_project_filter failed to detect '--projects <module>'"
+    exit 1
+  fi
+  if ! has_maven_project_filter "--projects=google-cloud-bigtable"; then
+    echo "has_maven_project_filter failed to detect '--projects=<module>'"
+    exit 1
+  fi
+}
+
+# Test build_upstream_deps_list computes the exact monorepo upstream dependency
+# list for install_upstream_deps without including the target module itself or
+# unconditionally pulling in grpc-gcp-java.
+function test_build_upstream_deps_list {
+  pushd "${scriptDir}/.." >/dev/null
+
+  # 1. java-bigtable: excludes java-bigtable/* and grpc-gcp-java, includes core deps.
+  local bt_deps
+  bt_deps=$(build_upstream_deps_list "java-bigtable")
+  if [[ ",${bt_deps}," == *",java-bigtable"* ]]; then
+    echo "build_upstream_deps_list for java-bigtable should exclude java-bigtable: got ${bt_deps}"
+    exit 1
+  fi
+  if [[ ",${bt_deps}," == *",grpc-gcp-java,"* ]]; then
+    echo "build_upstream_deps_list for java-bigtable should exclude grpc-gcp-java: got ${bt_deps}"
+    exit 1
+  fi
+  if [[ ",${bt_deps}," != *",java-monitoring/google-cloud-monitoring,"* ]] || \
+     [[ ",${bt_deps}," != *",sdk-platform-java/gax-java/gax,"* ]] || \
+     [[ ",${bt_deps}," != *",google-auth-library-java/oauth2_http,"* ]] || \
+     [[ ",${bt_deps}," != *",gapic-libraries-bom,"* ]]; then
+    echo "build_upstream_deps_list for java-bigtable missing core deps: got ${bt_deps}"
+    exit 1
+  fi
+
+  # 2. java-spanner: includes grpc-gcp-java, excludes java-spanner/*.
+  local spanner_deps
+  spanner_deps=$(build_upstream_deps_list "java-spanner")
+  if [[ ",${spanner_deps}," != *",grpc-gcp-java,"* ]]; then
+    echo "build_upstream_deps_list for java-spanner should include grpc-gcp-java: got ${spanner_deps}"
+    exit 1
+  fi
+  if [[ ",${spanner_deps}," == *",java-spanner"* ]]; then
+    echo "build_upstream_deps_list for java-spanner should exclude java-spanner: got ${spanner_deps}"
+    exit 1
+  fi
+
+  # 3. java-bigquery: includes java-bigquerystorage submodules, excludes java-bigquery/* and grpc-gcp-java.
+  local bq_deps
+  bq_deps=$(build_upstream_deps_list "java-bigquery")
+  if [[ ",${bq_deps}," != *",java-bigquerystorage/google-cloud-bigquerystorage,"* ]]; then
+    echo "build_upstream_deps_list for java-bigquery should include java-bigquerystorage submodules: got ${bq_deps}"
+    exit 1
+  fi
+  if [[ ",${bq_deps}," == *",java-bigquery/"* || ",${bq_deps}," == *",java-bigquery,"* ]]; then
+    echo "build_upstream_deps_list for java-bigquery should exclude java-bigquery: got ${bq_deps}"
+    exit 1
+  fi
+  if [[ ",${bq_deps}," == *",grpc-gcp-java,"* ]]; then
+    echo "build_upstream_deps_list for java-bigquery should exclude grpc-gcp-java: got ${bq_deps}"
+    exit 1
+  fi
+
+  # 4. java-spanner-jdbc: includes java-spanner submodules and grpc-gcp-java, excludes java-spanner-jdbc.
+  local spanner_jdbc_deps
+  spanner_jdbc_deps=$(build_upstream_deps_list "java-spanner-jdbc")
+  if [[ ",${spanner_jdbc_deps}," != *",java-spanner/google-cloud-spanner,"* ]] || \
+     [[ ",${spanner_jdbc_deps}," != *",grpc-gcp-java,"* ]]; then
+    echo "build_upstream_deps_list for java-spanner-jdbc should include java-spanner submodules and grpc-gcp-java: got ${spanner_jdbc_deps}"
+    exit 1
+  fi
+  if [[ ",${spanner_jdbc_deps}," == *",java-spanner-jdbc"* ]]; then
+    echo "build_upstream_deps_list for java-spanner-jdbc should exclude java-spanner-jdbc: got ${spanner_jdbc_deps}"
+    exit 1
+  fi
+
+  # 5. Self-exclusion: target module in core_always_install_deps is excluded from its own upstream list.
+  local monitoring_deps
+  monitoring_deps=$(build_upstream_deps_list "java-monitoring")
+  if [[ ",${monitoring_deps}," == *",java-monitoring"* ]]; then
+    echo "build_upstream_deps_list for java-monitoring should exclude java-monitoring: got ${monitoring_deps}"
+    exit 1
+  fi
+  if [[ ",${monitoring_deps}," != *",sdk-platform-java/gax-java/gax,"* ]]; then
+    echo "build_upstream_deps_list for java-monitoring missing core deps: got ${monitoring_deps}"
+    exit 1
+  fi
+
+  popd >/dev/null
+}
+
+# Test that install_modules preserves its exact existing behavior (including
+# target submodules and grpc-gcp-java) and install_upstream_deps passes
+# -P=-clirr-compatibility-check without target submodules or grpc-gcp-java.
+function test_install_modules_and_upstream_deps {
+  pushd "${scriptDir}/.." >/dev/null
+
+  local captured_args
+  captured_args=$(
+    function mvn() {
+      printf 'MVN_ARG:%s\n' "$@" >&3
+    }
+    exec 3>&1
+    install_modules "java-bigtable" >/dev/null
+  )
+  if ! grep -q '^MVN_ARG:.*java-bigtable/google-cloud-bigtable' <<< "${captured_args}"; then
+    echo "install_modules should still include java-bigtable submodules"
+    exit 1
+  fi
+  if ! grep -q '^MVN_ARG:.*grpc-gcp-java' <<< "${captured_args}"; then
+    echo "install_modules should still include grpc-gcp-java for backward compatibility"
+    exit 1
+  fi
+  if ! grep -q '^MVN_ARG:--also-make$' <<< "${captured_args}"; then
+    echo "install_modules should pass --also-make"
+    exit 1
+  fi
+  if grep -q '^MVN_ARG:-P=-clirr-compatibility-check$' <<< "${captured_args}"; then
+    echo "install_modules should preserve existing flags without -P=-clirr-compatibility-check"
+    exit 1
+  fi
+
+  local upstream_args
+  upstream_args=$(
+    function mvn() {
+      printf 'MVN_ARG:%s\n' "$@" >&3
+    }
+    exec 3>&1
+    install_upstream_deps "java-bigtable" >/dev/null
+  )
+  if grep -q '^MVN_ARG:.*java-bigtable' <<< "${upstream_args}"; then
+    echo "install_upstream_deps should not include java-bigtable submodules"
+    exit 1
+  fi
+  if grep -q '^MVN_ARG:.*grpc-gcp-java' <<< "${upstream_args}"; then
+    echo "install_upstream_deps for java-bigtable should not include grpc-gcp-java"
+    exit 1
+  fi
+  if ! grep -q '^MVN_ARG:-P=-clirr-compatibility-check$' <<< "${upstream_args}"; then
+    echo "install_upstream_deps should pass -P=-clirr-compatibility-check"
+    exit 1
+  fi
+  if ! grep -q '^MVN_ARG:-Dgcloud.download.skip=true$' <<< "${upstream_args}"; then
+    echo "install_upstream_deps should pass -Dgcloud.download.skip=true"
+    exit 1
+  fi
+  if ! grep -q '^MVN_ARG:--also-make$' <<< "${upstream_args}"; then
+    echo "install_upstream_deps should pass --also-make"
+    exit 1
+  fi
+
+  popd >/dev/null
+}
+
 test_find_all_poms_with_versioned_dependency
 test_update_pom_dependency
 test_parse_pom_version
@@ -572,3 +749,6 @@ test_is_upstream_module_modified
 test_generate_modified_modules_list
 test_graalvm_nightly_modules
 test_cleanup_non_report_targets
+test_has_maven_project_filter
+test_build_upstream_deps_list
+test_install_modules_and_upstream_deps

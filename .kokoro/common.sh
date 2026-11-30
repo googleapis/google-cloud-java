@@ -570,6 +570,129 @@ function generate_graalvm_nightly_modules_list() {
   module_list="${graalvm_nightly_modules[*]}"
 }
 
+# Shared core monorepo dependencies installed before building client modules.
+# Module-specific upstream dependencies such as grpc-gcp-java (required for
+# java-spanner and java-spanner-jdbc) are declared in get_upstream_modules.
+core_always_install_deps=(
+  'java-monitoring/google-cloud-monitoring'
+  'java-monitoring/google-cloud-monitoring-bom'
+  'java-kms/google-cloud-kms'
+  'java-kms/proto-google-cloud-kms-v1'
+  'java-kms/grpc-google-cloud-kms-v1'
+  'google-auth-library-java/appengine'
+  'google-auth-library-java/bom'
+  'google-auth-library-java/cab-token-generator'
+  'google-auth-library-java/credentials'
+  'google-auth-library-java/oauth2_http'
+  'java-common-protos/grpc-google-common-protos'
+  'java-common-protos/proto-google-common-protos'
+  'java-iam/grpc-google-iam-v1'
+  'java-iam/grpc-google-iam-v2'
+  'java-iam/grpc-google-iam-v2beta'
+  'java-iam/grpc-google-iam-v3'
+  'java-iam/grpc-google-iam-v3beta'
+  'java-iam/proto-google-iam-v1'
+  'java-iam/proto-google-iam-v2'
+  'java-iam/proto-google-iam-v2beta'
+  'java-iam/proto-google-iam-v3'
+  'java-iam/proto-google-iam-v3beta'
+  'gapic-libraries-bom'
+  # Required upstream dependency for gax-java, google-cloud-core, and all client libraries
+  'sdk-platform-java/api-common-java'
+  'sdk-platform-java/java-shared-dependencies'
+  'sdk-platform-java/java-shared-dependencies/first-party-dependencies'
+  'sdk-platform-java/java-shared-dependencies/third-party-dependencies'
+  'sdk-platform-java/gapic-generator-java-bom'
+  'sdk-platform-java/java-core/google-cloud-core-bom'
+  'sdk-platform-java/java-core/google-cloud-core'
+  'sdk-platform-java/java-core/google-cloud-core-grpc'
+  'sdk-platform-java/java-core/google-cloud-core-http'
+  'sdk-platform-java/gax-java/gax-bom'
+  'sdk-platform-java/gax-java/gax'
+  'sdk-platform-java/gax-java/gax-grpc'
+  'sdk-platform-java/gax-java/gax-httpjson'
+)
+
+# Returns 0 if the given Maven argument string restricts the reactor via
+# -pl or --projects, or 1 otherwise.
+function has_maven_project_filter() {
+  local args="$1"
+  local -a tokens=()
+  read -r -a tokens <<< "${args}"
+  local token
+  for token in "${tokens[@]}"; do
+    case "${token}" in
+      -pl|-pl=*|--projects|--projects=*)
+        return 0
+        ;;
+    esac
+  done
+  return 1
+}
+
+# Builds the comma-delimited Maven --projects list of monorepo upstream
+# dependencies required by the given module ($1), without including the module
+# itself. Combines core_always_install_deps (excluding grpc-gcp-java and any
+# entries belonging to the target module) with any module-specific upstream
+# dependencies from get_upstream_modules (expanded via parse_all_submodules).
+function build_upstream_deps_list() {
+  local target_module="$1"
+  local -a deps_list=()
+  local dep
+
+  for dep in "${core_always_install_deps[@]}"; do
+    if [[ -n "${target_module}" && ("${dep}" == "${target_module}" || "${dep}" == "${target_module}/"*) ]]; then
+      continue
+    fi
+    deps_list+=("${dep}")
+  done
+
+  local upstream_modules
+  upstream_modules=$(get_upstream_modules "${target_module}")
+  if [[ -n "${upstream_modules}" ]]; then
+    local -a upstream_array=()
+    read -r -a upstream_array <<< "${upstream_modules}"
+    local upstream_csv="${upstream_array[0]}"
+    local idx
+    for ((idx = 1; idx < ${#upstream_array[@]}; idx++)); do
+      upstream_csv+=",${upstream_array[idx]}"
+    done
+    parse_all_submodules "${upstream_csv}"
+    if [[ -n "${all_submodules}" ]]; then
+      deps_list+=("${all_submodules}")
+    fi
+  fi
+
+  local IFS=,
+  echo "${deps_list[*]}"
+}
+
+# Installs only the monorepo upstream dependencies needed to build and test
+# the given module ($1), without compiling the module itself.
+# Deactivates clirr-compatibility-check so clirr:check does not fork a
+# duplicate compile lifecycle even when -Pquick-build sets <clirr.skip>true</clirr.skip>.
+function install_upstream_deps() {
+  local target_module="$1"
+  local upstream_deps
+  upstream_deps=$(build_upstream_deps_list "${target_module}")
+  printf "Installing upstream dependencies for %s:\n%s\n" "${target_module}" "${upstream_deps}"
+
+  retry_with_backoff 3 10 \
+    mvn install --projects "${upstream_deps}" --also-make \
+      -B -ntp \
+      -U \
+      -Pquick-build \
+      -P=-clirr-compatibility-check \
+      -DtrimStackTrace=false \
+      -Dorg.slf4j.simpleLogger.showDateTime=true \
+      -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
+      -DskipTests=true \
+      -Dmaven.javadoc.skip=true \
+      -Dgcloud.download.skip=true \
+      -Dmaven.wagon.http.retryHandler.count=5 \
+      -T 1C
+}
+
 function install_modules() {
   if [ -z "$1" ]; then
     retry_with_backoff 3 10 \
@@ -591,43 +714,7 @@ function install_modules() {
     always_install_deps_list=(
       # Required upstream dependency for java-spanner and java-spanner-jdbc
       'grpc-gcp-java'
-      'java-monitoring/google-cloud-monitoring'
-      'java-monitoring/google-cloud-monitoring-bom'
-      'java-kms/google-cloud-kms'
-      'java-kms/proto-google-cloud-kms-v1'
-      'java-kms/grpc-google-cloud-kms-v1'
-      'google-auth-library-java/appengine'
-      'google-auth-library-java/bom'
-      'google-auth-library-java/cab-token-generator'
-      'google-auth-library-java/credentials'
-      'google-auth-library-java/oauth2_http'
-      'java-common-protos/grpc-google-common-protos'
-      'java-common-protos/proto-google-common-protos'
-      'java-iam/grpc-google-iam-v1'
-      'java-iam/grpc-google-iam-v2'
-      'java-iam/grpc-google-iam-v2beta'
-      'java-iam/grpc-google-iam-v3'
-      'java-iam/grpc-google-iam-v3beta'
-      'java-iam/proto-google-iam-v1'
-      'java-iam/proto-google-iam-v2'
-      'java-iam/proto-google-iam-v2beta'
-      'java-iam/proto-google-iam-v3'
-      'java-iam/proto-google-iam-v3beta'
-      'gapic-libraries-bom'
-      # Required upstream dependency for gax-java, google-cloud-core, and all client libraries
-      'sdk-platform-java/api-common-java'
-      'sdk-platform-java/java-shared-dependencies'
-      'sdk-platform-java/java-shared-dependencies/first-party-dependencies'
-      'sdk-platform-java/java-shared-dependencies/third-party-dependencies'
-      'sdk-platform-java/gapic-generator-java-bom'
-      'sdk-platform-java/java-core/google-cloud-core-bom'
-      'sdk-platform-java/java-core/google-cloud-core'
-      'sdk-platform-java/java-core/google-cloud-core-grpc'
-      'sdk-platform-java/java-core/google-cloud-core-http'
-      'sdk-platform-java/gax-java/gax-bom'
-      'sdk-platform-java/gax-java/gax'
-      'sdk-platform-java/gax-java/gax-grpc'
-      'sdk-platform-java/gax-java/gax-httpjson'
+      "${core_always_install_deps[@]}"
     )
     # Join dependencies into comma-delimited string without subshell:
     local IFS=,
