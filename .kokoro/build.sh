@@ -284,12 +284,17 @@ case ${JOB_TYPE} in
                     # - samples are handwritten by developers
                     # - benchmarks are handwritten by developers
                     # - proto-*/grpc-* are generated code and should use the compiler format
+                    # - monolithic java-grafeas, proto-data-manager-*, proto-admin-*, and proto-ad-manager-* contain protoc-generated code
                     # - *-bom/parents are POM-only and contain no Java source
                     if [[ "${dir}" != *"samples"* ]] && \
                        [[ "${dir}" != *"java-showcase"* ]] && \
                        [[ "$(basename "${dir}")" != *"benchmark"* ]] && \
                        [[ "$(basename "${dir}")" != "proto-google-"* ]] && \
+                       [[ "$(basename "${dir}")" != "proto-data-manager-"* ]] && \
+                       [[ "$(basename "${dir}")" != "proto-admin-"* ]] && \
+                       [[ "$(basename "${dir}")" != "proto-ad-manager-"* ]] && \
                        [[ "$(basename "${dir}")" != "grpc-google-"* ]] && \
+                       [[ "$(basename "${dir}")" != "java-grafeas" ]] && \
                        [[ "$(basename "${dir}")" != *"-bom" ]] && \
                        [[ "$(basename "${dir}")" != "google-cloud-pom-parent" ]] && \
                        [[ "$(basename "${dir}")" != "dependency-analyzer" ]] && \
