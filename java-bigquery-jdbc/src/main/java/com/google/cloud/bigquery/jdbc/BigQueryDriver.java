@@ -155,8 +155,9 @@ public class BigQueryDriver implements Driver {
       return new ValidatedConnectionProperties(
           Collections.emptyMap(), Collections.emptyList(), null);
     }
+    Properties propertiesSnapshot = (Properties) callerProperties.clone();
     OpenTelemetry customOpenTelemetry = null;
-    Object customOpenTelemetryValue = callerProperties.get("customOpenTelemetry");
+    Object customOpenTelemetryValue = propertiesSnapshot.get("customOpenTelemetry");
     if (customOpenTelemetryValue instanceof OpenTelemetry) {
       customOpenTelemetry = (OpenTelemetry) customOpenTelemetryValue;
     }
@@ -164,22 +165,23 @@ public class BigQueryDriver implements Driver {
     Map<String, String> canonicalProperties = new LinkedHashMap<>();
     List<String> unknownPropertyKeys = new ArrayList<>();
 
-    // Pass 1: record inherited String defaults that are not directly shadowed in callerProperties.
-    for (String defaultPropertyKey : callerProperties.stringPropertyNames()) {
+    // Pass 1: record inherited String defaults that are not directly shadowed in
+    // propertiesSnapshot.
+    for (String defaultPropertyKey : propertiesSnapshot.stringPropertyNames()) {
       if ("customOpenTelemetry".equals(defaultPropertyKey)
-          || callerProperties.containsKey(defaultPropertyKey)) {
+          || propertiesSnapshot.containsKey(defaultPropertyKey)) {
         continue;
       }
       String validatedPropertyKey = BigQueryJdbcUrlUtility.validatePropertyKey(defaultPropertyKey);
-      String defaultPropertyValue = callerProperties.getProperty(defaultPropertyKey);
+      String defaultPropertyValue = propertiesSnapshot.getProperty(defaultPropertyKey);
       recordValidatedProperty(
           validatedPropertyKey, defaultPropertyValue, canonicalProperties, unknownPropertyKeys);
     }
 
-    // Pass 2: overlay direct entries from callerProperties (both String and non-String values) so
+    // Pass 2: overlay direct entries from propertiesSnapshot (both String and non-String values) so
     // direct entries always win deterministically over inherited defaults, including case-variant
     // keys.
-    for (Map.Entry<Object, Object> directPropertyEntry : callerProperties.entrySet()) {
+    for (Map.Entry<Object, Object> directPropertyEntry : propertiesSnapshot.entrySet()) {
       Object directKeyObject = directPropertyEntry.getKey();
       Object directValueObject = directPropertyEntry.getValue();
       if ("customOpenTelemetry".equals(directKeyObject)) {
@@ -221,12 +223,27 @@ public class BigQueryDriver implements Driver {
     }
   }
 
+  private static boolean isTelemetryOptOut(String value) {
+    if (value == null) {
+      return false;
+    }
+    if ("false".equalsIgnoreCase(value)) {
+      return true;
+    }
+    try {
+      return Integer.parseInt(value) == 0;
+    } catch (NumberFormatException ignored) {
+      return false;
+    }
+  }
+
   /**
    * Resolves a pre-connect ("bootstrap") setting—one of the four logging/telemetry properties
    * ({@code EnableDiagnosticTelemetry}, {@code LogLevel}, {@code LogPath}, {@code
    * enableGcpLogExporter}) that must be read before the pre-connect logger opens and before Phase 2
    * URL validation throws—applying strict precedence: {@code DataSource} setter &gt; caller {@link
-   * Properties} &gt; URL parameter (last-wins).
+   * Properties} &gt; URL parameter (last-wins). For {@code EnableDiagnosticTelemetry}, callers
+   * check {@link #isTelemetryOptOut(String)} across all sources first so an opt-out always wins.
    */
   private static String resolvePreConnectProperty(
       String canonicalPropertyName,
@@ -308,12 +325,26 @@ public class BigQueryDriver implements Driver {
                   && dataSourceOverrides.getConfiguredEnableDiagnosticTelemetry() != null
               ? String.valueOf(dataSourceOverrides.getConfiguredEnableDiagnosticTelemetry())
               : null;
+      String propertiesTelemetryFlag =
+          propertiesOverrides != null
+              ? propertiesOverrides.canonicalProperties.get(
+                  BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME)
+              : null;
+      String urlTelemetryFlag =
+          parsedUrl.getPreConnectProperty(
+              BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME);
+      boolean telemetryOptOut =
+          isTelemetryOptOut(dataSourceTelemetryFlag)
+              || isTelemetryOptOut(propertiesTelemetryFlag)
+              || isTelemetryOptOut(urlTelemetryFlag);
       String diagnosticTelemetrySetting =
-          resolvePreConnectProperty(
-              BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME,
-              dataSourceTelemetryFlag,
-              propertiesOverrides,
-              parsedUrl);
+          telemetryOptOut
+              ? "false"
+              : resolvePreConnectProperty(
+                  BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME,
+                  dataSourceTelemetryFlag,
+                  propertiesOverrides,
+                  parsedUrl);
       Properties telemetryProperties = new Properties();
       if (diagnosticTelemetrySetting != null) {
         telemetryProperties.setProperty(
@@ -408,6 +439,9 @@ public class BigQueryDriver implements Driver {
             if (propertiesOverrides != null && propertiesOverrides.customOpenTelemetry != null) {
               resolvedDataSource.setCustomOpenTelemetry(propertiesOverrides.customOpenTelemetry);
             }
+          }
+          if (telemetryOptOut) {
+            resolvedDataSource.setEnableDiagnosticTelemetry(false);
           }
         } catch (BigQueryJdbcRuntimeException | IllegalArgumentException e) {
           LOG.log(Level.SEVERE, "Failed to parse connection URL", e);
