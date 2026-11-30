@@ -209,23 +209,26 @@ public final class BigtableDataSettings {
   }
 
   /**
-   * Register built in metrics.
+   * Register built-in metrics.
    *
-   * @deprecated This is a no-op that doesn't do anything. Builtin metrics are enabled by default
-   *     now. Please refer to {@link
-   *     BigtableDataSettings.Builder#setMetricsProvider(MetricsProvider)} on how to enable or
-   *     disable built-in metrics.
+   * @deprecated This is a no-op. Built-in Cloud Monitoring metrics are enabled by default. Call
+   *     {@link BigtableDataSettings.Builder#disableInternalMetrics()} to disable built-in Cloud
+   *     Monitoring export, or {@link
+   *     BigtableDataSettings.Builder#setMetricsProvider(MetricsProvider)} to configure a
+   *     caller-owned OpenTelemetry destination.
    */
   @Deprecated
   public static void enableBuiltinMetrics() throws IOException {}
 
   /**
-   * Register built in metrics with credentials. The credentials need to have metric write access
+   * Register built-in metrics with credentials. The credentials need to have metric write access
    * for all the projects you're publishing to.
    *
-   * @deprecated This is a no-op that doesn't do anything. Builtin metrics are enabled by default
-   *     now. Please refer {@link BigtableDataSettings.Builder#setMetricsProvider(MetricsProvider)}
-   *     on how to enable or disable built-in metrics.
+   * @deprecated Built-in Cloud Monitoring metrics are enabled by default using the client's
+   *     configured credentials. Call {@link BigtableDataSettings.Builder#disableInternalMetrics()}
+   *     to disable built-in Cloud Monitoring export, or {@link
+   *     BigtableDataSettings.Builder#setMetricsProvider(MetricsProvider)} to configure a
+   *     caller-owned OpenTelemetry destination.
    */
   @Deprecated
   public static void enableBuiltinMetrics(Credentials credentials) throws IOException {
@@ -300,12 +303,23 @@ public final class BigtableDataSettings {
     return stubSettings.bulkMutateRowsSettings().isServerInitiatedFlowControlEnabled();
   }
 
-  /** Gets the {@link MetricsProvider}. * */
+  /**
+   * Gets the {@link MetricsProvider} used to configure caller-owned OpenTelemetry client-side
+   * metrics export.
+   */
   public MetricsProvider getMetricsProvider() {
     return stubSettings.getMetricsProvider();
   }
 
-  /** Checks if internal metrics are enabled */
+  /**
+   * Returns whether built-in Cloud Monitoring client-side metrics export ({@code
+   * bigtable.googleapis.com/internal/client/*}) is enabled.
+   *
+   * <p>Built-in Cloud Monitoring export is enabled by default (except for emulator settings created
+   * via {@link #newBuilderForEmulator(String, int)}) and can be disabled with {@link
+   * Builder#disableInternalMetrics()}. This setting is independent of caller-owned OpenTelemetry
+   * export configured via {@link Builder#setMetricsProvider(MetricsProvider)}.
+   */
   public boolean areInternalMetricsEnabled() {
     return stubSettings.areInternalMetricsEnabled();
   }
@@ -560,34 +574,61 @@ public final class BigtableDataSettings {
     }
 
     /**
-     * Sets the {@link MetricsProvider}.
+     * Sets the {@link MetricsProvider} that controls client-side metrics export to a caller-owned
+     * OpenTelemetry destination.
      *
      * <p>By default, this is set to {@link
-     * com.google.cloud.bigtable.data.v2.stub.metrics.DefaultMetricsProvider#INSTANCE} which will
-     * collect and export client side metrics.
+     * com.google.cloud.bigtable.data.v2.stub.metrics.DefaultMetricsProvider#INSTANCE}, which does
+     * not configure a caller-owned OpenTelemetry destination. Use {@link
+     * com.google.cloud.bigtable.data.v2.stub.metrics.CustomOpenTelemetryMetricsProvider#create(io.opentelemetry.api.OpenTelemetry)}
+     * to record client-side metrics on a caller-owned OpenTelemetry instance, or {@link
+     * NoopMetricsProvider#INSTANCE} to explicitly disable caller-owned metrics export (for example,
+     * to override a previously configured {@code CustomOpenTelemetryMetricsProvider} via {@link
+     * BigtableDataSettings#toBuilder()}).
      *
-     * <p>To disable client side metrics, set it to {@link
-     * com.google.cloud.bigtable.data.v2.stub.metrics.NoopMetricsProvider#INSTANCE}.
-     *
-     * <p>To use a custom OpenTelemetry instance, refer to {@link
-     * com.google.cloud.bigtable.data.v2.stub.metrics.CustomOpenTelemetryMetricsProvider} on how to
-     * set it up.
+     * <p>This setting is independent of built-in Cloud Monitoring export ({@code
+     * bigtable.googleapis.com/internal/client/*}), which is enabled by default and controlled
+     * separately by {@link #disableInternalMetrics()}. Neither {@link
+     * com.google.cloud.bigtable.data.v2.stub.metrics.DefaultMetricsProvider#INSTANCE} nor {@link
+     * NoopMetricsProvider#INSTANCE} disables built-in Cloud Monitoring export, and a {@link
+     * com.google.cloud.bigtable.data.v2.stub.metrics.CustomOpenTelemetryMetricsProvider} continues
+     * recording even when {@link #disableInternalMetrics()} is called.
      */
     public Builder setMetricsProvider(MetricsProvider metricsProvider) {
       stubSettings.setMetricsProvider(metricsProvider);
       return this;
     }
 
-    /** Gets the {@link MetricsProvider}. */
+    /**
+     * Gets the {@link MetricsProvider} used to configure caller-owned OpenTelemetry client-side
+     * metrics export.
+     */
     public MetricsProvider getMetricsProvider() {
       return stubSettings.getMetricsProvider();
     }
 
+    /**
+     * Disables built-in Cloud Monitoring client-side metrics export ({@code
+     * bigtable.googleapis.com/internal/client/*}).
+     *
+     * <p>Built-in Cloud Monitoring export is enabled by default to publish client-side telemetry to
+     * Cloud Monitoring. This setting is independent of caller-owned OpenTelemetry export configured
+     * via {@link #setMetricsProvider(MetricsProvider)}; calling this method does not disable a
+     * {@link com.google.cloud.bigtable.data.v2.stub.metrics.CustomOpenTelemetryMetricsProvider}.
+     */
     public Builder disableInternalMetrics() {
       stubSettings.disableInternalMetrics();
       return this;
     }
 
+    /**
+     * Returns whether built-in Cloud Monitoring client-side metrics export ({@code
+     * bigtable.googleapis.com/internal/client/*}) is enabled on this builder.
+     *
+     * <p>Built-in Cloud Monitoring export is enabled by default and disabled by {@link
+     * #disableInternalMetrics()}. This setting is independent of caller-owned OpenTelemetry export
+     * configured via {@link #setMetricsProvider(MetricsProvider)}.
+     */
     public boolean areInternalMetricsEnabled() {
       return stubSettings.areInternalMetricsEnabled();
     }
