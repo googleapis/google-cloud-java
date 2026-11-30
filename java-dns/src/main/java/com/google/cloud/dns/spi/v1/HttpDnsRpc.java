@@ -187,11 +187,14 @@ public class HttpDnsRpc implements DnsRpc {
     HttpTransportOptions transportOptions = (HttpTransportOptions) options.getTransportOptions();
     HttpTransport transport = transportOptions.getHttpTransportFactory().create();
     HttpRequestInitializer initializer = transportOptions.getHttpRequestInitializer(options);
-    this.dns =
+    Dns.Builder dnsBuilder =
         new Dns.Builder(transport, new JacksonFactory(), initializer)
-            .setRootUrl(options.getHost())
             .setApplicationName(options.getApplicationName())
-            .build();
+            .setUniverseDomain(options.determineUniverseDomain());
+    if (options.hasExplicitHost()) {
+      dnsBuilder.setRootUrl(options.getHost());
+    }
+    this.dns = dnsBuilder.build();
     this.options = options;
   }
 

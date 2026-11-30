@@ -107,6 +107,11 @@ public class DnsOptions extends ServiceOptions<Dns, DnsOptions> {
     return SCOPES;
   }
 
+  @Override
+  protected String getDefaultHost() {
+    return com.google.api.services.dns.Dns.DEFAULT_BASE_URL;
+  }
+
   protected DnsRpc getDnsRpcV1() {
     return (DnsRpc) getRpc();
   }
@@ -118,7 +123,7 @@ public class DnsOptions extends ServiceOptions<Dns, DnsOptions> {
   }
 
   public static Builder newBuilder() {
-    return new Builder().setHost(com.google.api.services.dns.Dns.DEFAULT_BASE_URL);
+    return new Builder();
   }
 
   /**
