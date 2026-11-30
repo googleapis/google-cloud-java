@@ -46,11 +46,14 @@ public class HttpTranslateRpc implements TranslateRpc {
     HttpTransport transport = transportOptions.getHttpTransportFactory().create();
     HttpRequestInitializer initializer = transportOptions.getHttpRequestInitializer(options);
     this.options = options;
-    translate =
+    Translate.Builder translateBuilder =
         new Translate.Builder(transport, new JacksonFactory(), initializer)
-            .setRootUrl(options.getHost())
-            .setApplicationName(options.getApplicationName())
-            .build();
+            .setApplicationName(options.getApplicationName());
+    translateBuilder.setUniverseDomain(options.determineUniverseDomain());
+    if (options.hasExplicitHost()) {
+      translateBuilder.setRootUrl(options.getHost());
+    }
+    translate = translateBuilder.build();
   }
 
   private static TranslateException translate(IOException exception) {
