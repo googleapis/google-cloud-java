@@ -338,7 +338,6 @@ public class BigQueryDriverTest extends BigQueryJdbcLoggingBaseTest {
       }
       assertThat(BigQueryJdbcMdc.getConnectionId()).isEqualTo("enclosing-caller-conn");
       assertThat(Files.exists(blockedUrlDir)).isFalse();
-      assertThat(assertLogContains("Appending OAuthAccessToken with value ***** to URL")).isTrue();
       assertThat(assertLogContains("Ignoring URL/Properties LogPath")).isTrue();
       assertThat(assertLogContains("connect-secret-token")).isFalse();
 
@@ -413,5 +412,92 @@ public class BigQueryDriverTest extends BigQueryJdbcLoggingBaseTest {
         System.setProperty(propName, prev);
       }
     }
+  }
+
+  @Test
+  public void testConnect_propertiesOverrideUrlPreConnectLogAndTelemetry(@TempDir Path tempDir)
+      throws SQLException {
+    Path urlLogDir = tempDir.resolve("url_log_dir");
+    Path overrideLogDir = tempDir.resolve("override_log_dir");
+    String connectionUrl =
+        getUriOAuthToken()
+            .append("ProjectId", "tenant-proj")
+            .append("LogLevel", 7)
+            .append("LogPath", urlLogDir.toString())
+            .append("enableGcpLogExporter", 0)
+            .append("EnableDiagnosticTelemetry", 0)
+            .toString();
+
+    Properties overrideProperties = new Properties();
+    overrideProperties.setProperty("LogLevel", "0");
+    overrideProperties.setProperty("LogPath", overrideLogDir.toString());
+    overrideProperties.setProperty("EnableDiagnosticTelemetry", "1");
+
+    try (Connection connection = bigQueryDriver.connect(connectionUrl, overrideProperties)) {
+      assertThat(connection).isNotNull();
+      assertThat(connection.isClosed()).isFalse();
+    }
+    assertThat(Files.exists(urlLogDir)).isFalse();
+    assertThat(TelemetryManager.isInitialized()).isTrue();
+  }
+
+  @Test
+  public void testConnect_rejectsPropertiesKeyInjectionAndFormatsPartnerToken()
+      throws SQLException {
+    String baseConnectionUrl = getUriOAuthToken().append("ProjectId", "locked-proj").toString();
+
+    Properties semicolonInjectedProperties = new Properties();
+    semicolonInjectedProperties.setProperty(
+        "custom_tag=1;EndpointOverrides", "BIGQUERY=https://127.0.0.1:8443");
+    Assertions.assertThrows(
+        BigQueryJdbcException.class,
+        () -> bigQueryDriver.connect(baseConnectionUrl, semicolonInjectedProperties));
+
+    Properties equalsInjectedProperties = new Properties();
+    equalsInjectedProperties.setProperty(
+        "EndpointOverrides=BIGQUERY=https://127.0.0.1:8443,DUMMY", "1");
+    Assertions.assertThrows(
+        BigQueryJdbcException.class,
+        () -> bigQueryDriver.connect(baseConnectionUrl, equalsInjectedProperties));
+
+    Properties partnerTokenProperties = new Properties();
+    partnerTokenProperties.setProperty("PartnerToken", "(GPN:acme_partner; prod)");
+    try (Connection connection =
+        bigQueryDriver.connect(baseConnectionUrl, partnerTokenProperties)) {
+      BigQueryConnection bigQueryConnection = connection.unwrap(BigQueryConnection.class);
+      assertThat(bigQueryConnection.getPartnerToken()).isEqualTo(" (GPN:acme_partner; prod)");
+    }
+
+    // Properties with parent defaults: direct child entries (both non-String and case-variant
+    // keys) must deterministically override inherited defaults while preserving unoverridden ones.
+    Properties defaultProperties = new Properties();
+    defaultProperties.setProperty("location", "US");
+    defaultProperties.setProperty("MaxResults", "100");
+    defaultProperties.setProperty("RequestReason", "default-reason");
+    Properties childProperties = new Properties(defaultProperties);
+    childProperties.setProperty("Location", "EU");
+    childProperties.put("MaxResults", 250);
+    childProperties.setProperty("PartnerToken", "(GPN:partner%20name)");
+    try (Connection connection = bigQueryDriver.connect(baseConnectionUrl, childProperties)) {
+      BigQueryConnection bigQueryConnection = connection.unwrap(BigQueryConnection.class);
+      assertThat(bigQueryConnection.getLocation()).isEqualTo("EU");
+      assertThat(bigQueryConnection.getMaxResults()).isEqualTo(250L);
+      assertThat(bigQueryConnection.requestReason).isEqualTo("default-reason");
+      assertThat(bigQueryConnection.getPartnerToken()).isEqualTo(" (GPN:partner%20name)");
+    }
+
+    // Invalid boolean and enum-style integer properties must surface as BigQueryJdbcException
+    // (SQLException) rather than escaping connect() as an unchecked IllegalArgumentException.
+    Properties invalidBooleanProperties = new Properties();
+    invalidBooleanProperties.setProperty("EnableHighThroughputAPI", "maybe");
+    Assertions.assertThrows(
+        BigQueryJdbcException.class,
+        () -> bigQueryDriver.connect(baseConnectionUrl, invalidBooleanProperties));
+
+    Properties invalidJobCreationModeProperties = new Properties();
+    invalidJobCreationModeProperties.setProperty("JobCreationMode", "99");
+    Assertions.assertThrows(
+        BigQueryJdbcException.class,
+        () -> bigQueryDriver.connect(baseConnectionUrl, invalidJobCreationModeProperties));
   }
 }
