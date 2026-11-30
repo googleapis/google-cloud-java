@@ -40,6 +40,7 @@ jobs:
         filters: |
           library:
             - 'java-cloud-bom/**'
+            - '.github/workflows/java-cloud-bom-ci.yaml'
             - 'sdk-platform-java/**'
             - 'google-auth-library-java/**'
             - 'java-shared-config/**'
@@ -61,7 +62,7 @@ jobs:
         cache: 'maven'
     - run: java -version
     - name: Install modules locally
-      run: mvn install -B -ntp -Pquick-build -DskipTests=true -T 1C
+      run: mvn install -B -ntp -Pquick-build -DskipTests=true -T 1C -Dmaven.compiler.fork=true
     - run: .kokoro/dependencies.sh
 
   bom-content-test:
@@ -79,7 +80,7 @@ jobs:
         cache: maven
     - run: java -version
     - name: Install modules locally
-      run: mvn install -B -ntp -Pquick-build -DskipTests=true -T 1C
+      run: mvn install -B -ntp -Pquick-build -DskipTests=true -T 1C -Dmaven.compiler.fork=true
     - name: Install BOMs
       run: |
         mvn -B -V -ntp install -f java-cloud-bom/pom.xml -DskipTests
@@ -109,7 +110,7 @@ jobs:
         cache: maven
     - run: java -version
     - name: Install modules locally
-      run: mvn install -B -ntp -Pquick-build -DskipTests=true -T 1C
+      run: mvn install -B -ntp -Pquick-build -DskipTests=true -T 1C -Dmaven.compiler.fork=true
     - name: Install BOMs
       run: |
         mvn -B -V -ntp install -f java-cloud-bom/pom.xml -DskipTests
