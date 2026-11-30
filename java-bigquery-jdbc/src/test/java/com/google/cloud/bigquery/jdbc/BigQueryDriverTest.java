@@ -429,7 +429,7 @@ public class BigQueryDriverTest extends BigQueryJdbcLoggingBaseTest {
             .toString();
 
     Properties overrideProperties = new Properties();
-    overrideProperties.setProperty("LogLevel", "0");
+    overrideProperties.setProperty("LogLevel", "3");
     overrideProperties.setProperty("LogPath", overrideLogDir.toString());
     overrideProperties.setProperty("EnableDiagnosticTelemetry", "1");
 
@@ -437,8 +437,62 @@ public class BigQueryDriverTest extends BigQueryJdbcLoggingBaseTest {
       assertThat(connection).isNotNull();
       assertThat(connection.isClosed()).isFalse();
     }
+    assertThat(Files.exists(overrideLogDir)).isTrue();
     assertThat(Files.exists(urlLogDir)).isFalse();
-    assertThat(TelemetryManager.isInitialized()).isTrue();
+    // Telemetry opt-out in URL must always win over Properties trying to re-enable it.
+    assertThat(TelemetryManager.isInitialized()).isFalse();
+
+    // Telemetry opt-out in Properties must also win over URL enabling it.
+    TelemetryTestUtils.reset();
+    String urlTelemetryEnabled =
+        getUriOAuthToken()
+            .append("ProjectId", "tenant-proj")
+            .append("EnableDiagnosticTelemetry", 1)
+            .toString();
+    Properties optOutProperties = new Properties();
+    optOutProperties.setProperty("EnableDiagnosticTelemetry", "0");
+    try (Connection connection = bigQueryDriver.connect(urlTelemetryEnabled, optOutProperties)) {
+      assertThat(connection).isNotNull();
+      assertThat(connection.isClosed()).isFalse();
+    }
+    assertThat(TelemetryManager.isInitialized()).isFalse();
+  }
+
+  @Test
+  public void testDataSourceLogPathOverridesUrl(@TempDir Path tempDir) throws SQLException {
+    Path urlLogDir = tempDir.resolve("url_log_dir");
+    Path setterLogDir = tempDir.resolve("setter_log_dir");
+    DataSource dataSource = new DataSource();
+    dataSource.setURL(
+        getUriOAuthToken()
+            .append("ProjectId", "tenant-proj")
+            .append("LogLevel", 3)
+            .append("LogPath", urlLogDir.toString())
+            .append("EnableDiagnosticTelemetry", 0)
+            .toString());
+    dataSource.setLogPath(setterLogDir.toString());
+    dataSource.setEnableDiagnosticTelemetry(true);
+    try (Connection connection = dataSource.getConnection()) {
+      assertThat(connection.isClosed()).isFalse();
+    }
+    assertThat(Files.exists(setterLogDir)).isTrue();
+    assertThat(Files.exists(urlLogDir)).isFalse();
+    // Telemetry opt-out in URL must always win over DataSource setter trying to re-enable it.
+    assertThat(TelemetryManager.isInitialized()).isFalse();
+
+    // Telemetry opt-out on DataSource setter must also win over URL enabling it.
+    TelemetryTestUtils.reset();
+    DataSource optOutDataSource = new DataSource();
+    optOutDataSource.setURL(
+        getUriOAuthToken()
+            .append("ProjectId", "tenant-proj")
+            .append("EnableDiagnosticTelemetry", 1)
+            .toString());
+    optOutDataSource.setEnableDiagnosticTelemetry(false);
+    try (Connection connection = optOutDataSource.getConnection()) {
+      assertThat(connection.isClosed()).isFalse();
+    }
+    assertThat(TelemetryManager.isInitialized()).isFalse();
   }
 
   @Test
