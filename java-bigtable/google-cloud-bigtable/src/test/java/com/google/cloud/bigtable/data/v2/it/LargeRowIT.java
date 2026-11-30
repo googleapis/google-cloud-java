@@ -141,6 +141,8 @@ public class LargeRowIT {
     String r4 = prefix + "r4";
     String r5 = prefix + "r5";
     String r6 = prefix + "r6";
+    // Bound scans to this test's key prefix so they stay isolated from concurrent Data ITs on the
+    // shared table. Unbounded start/end resumption is covered by ReadRowsRetryTest.
     String rangeStart = prefix;
     String rangeEnd = prefix + "~";
     rowsToDelete = ImmutableList.of(r1, r2, r3, r4, r5, r6);

@@ -207,19 +207,24 @@ public class ReadIT {
 
     Row row = null;
     long[] backoffSeconds = {1, 2, 5, 10, 15, 30, 30};
-    for (long backoff : backoffSeconds) {
+    for (int i = 0; ; i++) {
       List<Row> rows =
           Lists.newArrayList(dataClient.readRows(Query.create(materializedViewId).rowKey(rowKey)));
       if (!rows.isEmpty()) {
         row = rows.get(0);
         break;
       }
-      Thread.sleep(backoff * 1000);
+      if (i >= backoffSeconds.length) {
+        break;
+      }
+      Thread.sleep(backoffSeconds[i] * 1000);
     }
 
     assertThat(row).isNotNull();
     assertThat(row.getKey()).isEqualTo(ByteString.copyFromUtf8(rowKey));
-    assertThat(row.getCells().get(0).getValue()).isEqualTo(ByteString.copyFromUtf8("value"));
+    List<RowCell> cells = row.getCells("default", "column");
+    assertThat(cells).hasSize(1);
+    assertThat(cells.get(0).getValue()).isEqualTo(ByteString.copyFromUtf8("value"));
   }
 
   @Test
