@@ -62,7 +62,9 @@ jobs:
         cache: 'maven'
     - run: java -version
     - name: Install modules locally
-      run: mvn install -B -ntp -Pquick-build -DskipTests=true -T 1C -Dmaven.compiler.fork=true
+      run: |
+        mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true -T 1C \
+          || mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true
     - run: .kokoro/dependencies.sh
 
   bom-content-test:
@@ -80,7 +82,9 @@ jobs:
         cache: maven
     - run: java -version
     - name: Install modules locally
-      run: mvn install -B -ntp -Pquick-build -DskipTests=true -T 1C -Dmaven.compiler.fork=true
+      run: |
+        mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true -T 1C \
+          || mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true
     - name: Install BOMs
       run: |
         mvn -B -V -ntp install -f java-cloud-bom/pom.xml -DskipTests
@@ -110,7 +114,9 @@ jobs:
         cache: maven
     - run: java -version
     - name: Install modules locally
-      run: mvn install -B -ntp -Pquick-build -DskipTests=true -T 1C -Dmaven.compiler.fork=true
+      run: |
+        mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true -T 1C \
+          || mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true
     - name: Install BOMs
       run: |
         mvn -B -V -ntp install -f java-cloud-bom/pom.xml -DskipTests
