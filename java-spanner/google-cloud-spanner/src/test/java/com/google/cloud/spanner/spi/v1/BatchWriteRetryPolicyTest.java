@@ -434,7 +434,7 @@ public class BatchWriteRetryPolicyTest {
   }
 
   @Test
-  public void zeroAndSubMillisecondRetryInfoFallBackToBackoff() {
+  public void zeroRetryInfoFallsBackToBackoffAndSubMillisecondIsPreserved() {
     FakeClock clock = new FakeClock();
     BatchWriteRetryPolicy policy =
         new BatchWriteRetryPolicy(defaultSettings(), DEFAULT_CODES, clock, () -> 1.0);
@@ -447,6 +447,17 @@ public class BatchWriteRetryPolicyTest {
     assertNull(StreamingRetryHelper.extractServerRetryDelay(zeroError));
     assertEquals(Duration.ofMillis(100), policy.computeNextRetryDelay(zeroError, 1));
 
+    Metadata oneNanoTrailers = new Metadata();
+    oneNanoTrailers.put(
+        key,
+        RetryInfo.newBuilder()
+            .setRetryDelay(com.google.protobuf.Duration.newBuilder().setNanos(1).build())
+            .build());
+    StatusRuntimeException oneNanoError =
+        Status.UNAVAILABLE.withDescription("1ns delay").asRuntimeException(oneNanoTrailers);
+    assertEquals(Duration.ofNanos(1), StreamingRetryHelper.extractServerRetryDelay(oneNanoError));
+    assertEquals(Duration.ofNanos(1), policy.computeNextRetryDelay(oneNanoError, 1));
+
     Metadata subMsTrailers = new Metadata();
     subMsTrailers.put(
         key,
@@ -455,8 +466,9 @@ public class BatchWriteRetryPolicyTest {
             .build());
     StatusRuntimeException subMsError =
         Status.UNAVAILABLE.withDescription("sub-ms delay").asRuntimeException(subMsTrailers);
-    assertNull(StreamingRetryHelper.extractServerRetryDelay(subMsError));
-    assertEquals(Duration.ofMillis(100), policy.computeNextRetryDelay(subMsError, 1));
+    assertEquals(
+        Duration.ofNanos(500_000), StreamingRetryHelper.extractServerRetryDelay(subMsError));
+    assertEquals(Duration.ofNanos(500_000), policy.computeNextRetryDelay(subMsError, 1));
   }
 
   @Test

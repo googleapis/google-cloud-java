@@ -136,7 +136,7 @@ public class StreamingRetryHelperTest {
     assertNull(StreamingRetryHelper.extractServerRetryDelay(null));
     assertNull(StreamingRetryHelper.extractRawServerRetryDelay(null, null));
 
-    // Zero, sub-millisecond, and negative delays return null for streaming retries while
+    // Zero and negative delays return null for streaming retries while
     // extractRawServerRetryDelay preserves valid protobuf durations.
     StatusRuntimeException zero = statusWithRetryInfo(0L, 0);
     assertNull(StreamingRetryHelper.extractServerRetryDelay(zero));
@@ -144,19 +144,19 @@ public class StreamingRetryHelperTest {
         com.google.protobuf.Duration.getDefaultInstance(),
         StreamingRetryHelper.extractRawServerRetryDelay(zero, null));
 
-    StatusRuntimeException subMs = statusWithRetryInfo(0L, 999_999);
-    assertNull(StreamingRetryHelper.extractServerRetryDelay(subMs));
-    assertEquals(
-        com.google.protobuf.Duration.newBuilder().setNanos(999_999).build(),
-        StreamingRetryHelper.extractRawServerRetryDelay(subMs, null));
-
     StatusRuntimeException negative = statusWithRetryInfo(-1L, 0);
     assertNull(StreamingRetryHelper.extractServerRetryDelay(negative));
     assertEquals(
         com.google.protobuf.Duration.newBuilder().setSeconds(-1L).build(),
         StreamingRetryHelper.extractRawServerRetryDelay(negative, null));
 
-    // Exact 1ms boundary and multi-second values succeed.
+    // Positive sub-millisecond (including 1ns), 1ms, and multi-second values succeed.
+    assertEquals(
+        Duration.ofNanos(1L),
+        StreamingRetryHelper.extractServerRetryDelay(statusWithRetryInfo(0L, 1)));
+    assertEquals(
+        Duration.ofNanos(500_000L),
+        StreamingRetryHelper.extractServerRetryDelay(statusWithRetryInfo(0L, 500_000)));
     assertEquals(
         Duration.ofMillis(1L),
         StreamingRetryHelper.extractServerRetryDelay(statusWithRetryInfo(0L, 1_000_000)));
@@ -297,7 +297,15 @@ public class StreamingRetryHelperTest {
             .setMaxRetryDelayDuration(Duration.ofSeconds(10L))
             .build();
 
-    // Server delay within cap honored verbatim; above cap clamped to maxRetryDelay.
+    // Server delay within cap honored verbatim; below minDelay floored; above cap clamped.
+    assertEquals(
+        Duration.ofNanos(1L),
+        StreamingRetryHelper.computeRetryDelay(
+            settings, statusWithRetryInfo(0L, 1), 1, () -> 0.0, Duration.ZERO));
+    assertEquals(
+        ONE_MILLI,
+        StreamingRetryHelper.computeRetryDelay(
+            settings, statusWithRetryInfo(0L, 500_000), 1, () -> 0.0, ONE_MILLI));
     assertEquals(
         Duration.ofMillis(345L),
         StreamingRetryHelper.computeRetryDelay(

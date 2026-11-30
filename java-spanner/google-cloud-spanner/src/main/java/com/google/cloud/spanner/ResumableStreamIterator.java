@@ -61,10 +61,10 @@ import org.jspecify.annotations.Nullable;
  * regularly makes progress is not terminated by an occasional transient error. The default settings
  * have no maximum number of attempts or total timeout. Setting maxAttempts to 1 disables streaming
  * retries. Positive server-supplied retry delays are capped at {@link
- * RetrySettings#getMaxRetryDelayDuration()} (defaulting to 32s when unset or non-positive), and
- * missing or non-positive server retry delays fall back to exponential backoff. Malformed or
- * sub-millisecond server retry delays are ignored. Client backoff applies [0.5x, 1.0x] jitter, so a
- * delay never exceeds the effective max retry delay.
+ * RetrySettings#getMaxRetryDelayDuration()} (defaulting to 32s when unset or non-positive) and
+ * floored at 1ms, and missing, malformed, or non-positive server retry delays fall back to
+ * exponential backoff. Client backoff applies [0.5x, 1.0x] jitter, so a delay never exceeds the
+ * effective max retry delay.
  *
  * <p>These limits bound the number of streams that this iterator starts. Each (re)started stream is
  * a call through the underlying GAX callable, and GAX applies the same {@link RetrySettings} to
@@ -429,8 +429,8 @@ abstract class ResumableStreamIterator extends AbstractIterator<PartialResultSet
           spannerException);
       throw spannerException;
     }
-    // Determine the retry delay: clamp any positive server-supplied retry delay (>= 1ms) to the
-    // effective max retry delay, or fall back to exponential backoff when absent, malformed, or
+    // Determine the retry delay: clamp any positive server-supplied retry delay to [1ms,
+    // effectiveMaxRetryDelay], or fall back to exponential backoff when absent, malformed, or
     // non-positive.
     Duration delay =
         StreamingRetryHelper.computeRetryDelay(

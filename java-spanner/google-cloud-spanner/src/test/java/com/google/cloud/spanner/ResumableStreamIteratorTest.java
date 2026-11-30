@@ -621,8 +621,8 @@ public class ResumableStreamIteratorTest {
     assertThat(delayMillis).isAtLeast(5L);
     assertThat(delayMillis).isAtMost(15L);
 
-    // Positive sub-millisecond RetryInfo truncates to 0L in Durations.toMillis and must also use
-    // exponential backoff rather than spinning at zero delay.
+    // Positive sub-millisecond RetryInfo is honored and floored at 1ms rather than spinning at
+    // zero delay or falling back to exponential backoff.
     initWithLimit(Integer.MAX_VALUE);
     SpannerException subMillisecondException =
         new RetryableException(
@@ -630,10 +630,7 @@ public class ResumableStreamIteratorTest {
             "sub-millisecond delay",
             statusWithRetryInfo(errorCodeParameter, 0L, 500_000));
     assertEquals(0L, subMillisecondException.getRetryDelayInMillis());
-    long subMsBackoff =
-        resumableStreamIterator.checkRetryBudgetAndGetDelay(subMillisecondException);
-    assertThat(subMsBackoff).isAtLeast(5L);
-    assertThat(subMsBackoff).isAtMost(15L);
+    assertEquals(1L, resumableStreamIterator.checkRetryBudgetAndGetDelay(subMillisecondException));
 
     List<Long> recordedSleeps = new ArrayList<>();
     initWithRecordingBackoffSleep(defaultTestRetrySettings(), recordedSleeps);

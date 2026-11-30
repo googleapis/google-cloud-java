@@ -44,7 +44,6 @@ public final class StreamingRetryHelper {
   /** Default upper bound for retry delays when {@code maxRetryDelayDuration} is unset. */
   static final Duration DEFAULT_MAX_RETRY_DELAY = Duration.ofSeconds(32L);
 
-  private static final int NANOS_PER_MILLI = 1_000_000;
   private static final Metadata.Key<RetryInfo> KEY_RETRY_INFO =
       ProtoUtils.keyForProto(RetryInfo.getDefaultInstance());
 
@@ -128,15 +127,15 @@ public final class StreamingRetryHelper {
   }
 
   /**
-   * Extracts a positive server-supplied retry delay of at least 1 millisecond from {@code error},
-   * returning {@code null} when absent, malformed, non-positive, or sub-millisecond.
+   * Extracts any positive server-supplied retry delay ({@code > 0}) from {@code error}, returning
+   * {@code null} when absent, malformed, zero, or negative.
    */
   @VisibleForTesting
   public static @Nullable Duration extractServerRetryDelay(@Nullable Throwable error) {
     com.google.protobuf.Duration rawDelay = extractRawServerRetryDelay(error, null);
     if (rawDelay != null
         && (rawDelay.getSeconds() > 0L
-            || (rawDelay.getSeconds() == 0L && rawDelay.getNanos() >= NANOS_PER_MILLI))) {
+            || (rawDelay.getSeconds() == 0L && rawDelay.getNanos() > 0))) {
       return Duration.ofSeconds(rawDelay.getSeconds(), rawDelay.getNanos());
     }
     return null;
@@ -157,9 +156,9 @@ public final class StreamingRetryHelper {
   }
 
   /**
-   * Computes the next retry delay by clamping any valid server-supplied {@code RetryInfo} delay
-   * ({@code >= 1ms}) to {@link #effectiveMaxRetryDelay(RetrySettings, Duration)}, or falling back
-   * to stateless exponential backoff with {@code [0.5x, 1.0x]} full-band jitter.
+   * Computes the next retry delay by clamping any positive server-supplied {@code RetryInfo} delay
+   * to {@code [minDelay, effectiveMaxRetryDelay]}, or falling back to stateless exponential backoff
+   * with {@code [0.5x, 1.0x]} full-band jitter.
    *
    * <p>When {@code initialRetryDelayDuration} is non-positive, returns {@link Duration#ZERO} if
    * {@code minDelay} is zero (preserving explicit zero-delay configurations), or uses {@code
@@ -175,6 +174,9 @@ public final class StreamingRetryHelper {
     Duration effectiveMaxDelay = effectiveMaxRetryDelay(retrySettings, minDelay);
     Duration serverRetryDelay = extractServerRetryDelay(error);
     if (serverRetryDelay != null) {
+      if (serverRetryDelay.compareTo(minDelay) < 0) {
+        return minDelay;
+      }
       return serverRetryDelay.compareTo(effectiveMaxDelay) > 0
           ? effectiveMaxDelay
           : serverRetryDelay;
@@ -196,9 +198,8 @@ public final class StreamingRetryHelper {
 
     double unclamped = initialNanos * Math.pow(multiplier, Math.max(0, completedAttempts - 1));
     double capped = Math.min(maxNanos, unclamped);
-    // [0.5x, 1.0x] full-band jitter so delay never exceeds effectiveMaxDelay.
-    // initialDelay <= effectiveMaxDelay holds because RetrySettings.Builder rejects max < initial
-    // and minDelay floors both values.
+    // Apply jitter in [0.5, 1.0] of the capped delay so retries spread out
+    // without ever exceeding effectiveMaxDelay.
     double rawRandom = jitterRandom.getAsDouble();
     double clampedRandom =
         Double.isFinite(rawRandom) ? Math.min(1.0, Math.max(0.0, rawRandom)) : 1.0;
