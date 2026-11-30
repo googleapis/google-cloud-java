@@ -138,11 +138,14 @@ public class HttpResourceManagerRpc implements ResourceManagerRpc {
     HttpTransportOptions transportOptions = (HttpTransportOptions) options.getTransportOptions();
     HttpTransport transport = transportOptions.getHttpTransportFactory().create();
     HttpRequestInitializer initializer = transportOptions.getHttpRequestInitializer(options);
-    resourceManager =
+    CloudResourceManager.Builder resourceManagerBuilder =
         new CloudResourceManager.Builder(transport, JSON_FACTORY, initializer)
-            .setRootUrl(options.getHost())
             .setApplicationName(options.getApplicationName())
-            .build();
+            .setUniverseDomain(options.determineUniverseDomain());
+    if (options.hasExplicitHost()) {
+      resourceManagerBuilder.setRootUrl(options.getHost());
+    }
+    resourceManager = resourceManagerBuilder.build();
     clock = options.getClock();
   }
 
