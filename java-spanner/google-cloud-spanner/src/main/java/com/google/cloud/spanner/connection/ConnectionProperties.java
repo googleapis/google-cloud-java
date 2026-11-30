@@ -137,6 +137,7 @@ import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.Au
 import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.BooleanConverter;
 import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.ConnectionStateTypeConverter;
 import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.DdlInTransactionModeConverter;
+import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.DefaultSequenceKindConverter;
 import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.DialectConverter;
 import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.DurationConverter;
 import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.InstanceTypeConverter;
@@ -862,7 +863,7 @@ public class ConnectionProperties {
               + "This property is only used when a DDL statement that requires a default "
               + "sequence kind is executed on this connection.",
           DEFAULT_DEFAULT_SEQUENCE_KIND,
-          StringValueConverter.INSTANCE,
+          DefaultSequenceKindConverter.INSTANCE,
           Context.USER);
   public static final ConnectionProperty<Duration> MAX_COMMIT_DELAY =
       createNullable(

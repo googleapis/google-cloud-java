@@ -29,6 +29,7 @@ import static org.junit.Assert.assertTrue;
 import com.google.cloud.spanner.Dialect;
 import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.SpannerException;
+import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.DefaultSequenceKindConverter;
 import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.DialectConverter;
 import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.NonNegativeIntegerConverter;
 import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.StringValueConverter;
@@ -480,5 +481,98 @@ public class ConnectionPropertyTest {
             SpannerException.class,
             () -> ConnectionPropertyValue.of(restrictedDialect, Dialect.POSTGRESQL));
     assertEquals(ErrorCode.INVALID_ARGUMENT, disallowedDialect.getErrorCode());
+  }
+
+  @Test
+  public void testDefaultSequenceKindConverter() {
+    assertEquals(String.class, DefaultSequenceKindConverter.INSTANCE.getParameterClass());
+
+    for (String valid :
+        new String[] {"", "bit_reversed_positive", "BIT_REVERSED_POSITIVE", "Custom_Kind"}) {
+      assertEquals(valid, DefaultSequenceKindConverter.INSTANCE.convert(valid));
+      assertTrue(DefaultSequenceKindConverter.INSTANCE.isValid(valid));
+      assertTrue(DefaultSequenceKindConverter.isValidValue(valid));
+    }
+
+    assertNull(DefaultSequenceKindConverter.INSTANCE.convert(null));
+    assertFalse(DefaultSequenceKindConverter.INSTANCE.isValid(null));
+    assertFalse(DefaultSequenceKindConverter.isValidValue(null));
+
+    for (String invalid :
+        new String[] {
+          " ",
+          " bit_reversed_positive ",
+          "kind1",
+          "bit-reversed",
+          "bit_reversed_positivé",
+          "bit_reversed_positive\n",
+          "bit_reversed_positive', enable_drop_protection=false, version_retention_period='1h",
+          "bit_reversed_positive'; drop table t"
+        }) {
+      assertNull(
+          "Expected invalid value to fail convert: " + invalid,
+          DefaultSequenceKindConverter.INSTANCE.convert(invalid));
+      assertFalse(
+          "Expected invalid value to fail isValid: " + invalid,
+          DefaultSequenceKindConverter.INSTANCE.isValid(invalid));
+      assertFalse(
+          "Expected invalid value to fail isValidValue: " + invalid,
+          DefaultSequenceKindConverter.isValidValue(invalid));
+    }
+  }
+
+  @Test
+  public void testDefaultSequenceKindProperty() {
+    assertTrue(ConnectionProperties.DEFAULT_SEQUENCE_KIND.isNullAllowed());
+    assertNull(ConnectionProperties.DEFAULT_SEQUENCE_KIND.getValidValues());
+    assertEquals(
+        "",
+        Objects.requireNonNull(ConnectionProperties.DEFAULT_SEQUENCE_KIND.convert("")).getValue());
+    assertEquals(
+        "bit_reversed_positive",
+        Objects.requireNonNull(
+                ConnectionProperties.DEFAULT_SEQUENCE_KIND.convert("bit_reversed_positive"))
+            .getValue());
+    assertEquals(
+        "BIT_REVERSED_POSITIVE",
+        Objects.requireNonNull(
+                ConnectionProperties.DEFAULT_SEQUENCE_KIND.convert("BIT_REVERSED_POSITIVE"))
+            .getValue());
+
+    assertNull(
+        ConnectionPropertyValue.of(ConnectionProperties.DEFAULT_SEQUENCE_KIND, null).getValue());
+    assertEquals(
+        "", ConnectionPropertyValue.of(ConnectionProperties.DEFAULT_SEQUENCE_KIND, "").getValue());
+    assertEquals(
+        "bit_reversed_positive",
+        ConnectionPropertyValue.of(
+                ConnectionProperties.DEFAULT_SEQUENCE_KIND, "bit_reversed_positive")
+            .getValue());
+    assertEquals(
+        "BIT_REVERSED_POSITIVE",
+        ConnectionPropertyValue.of(
+                ConnectionProperties.DEFAULT_SEQUENCE_KIND, "BIT_REVERSED_POSITIVE")
+            .getValue());
+
+    for (String invalid :
+        new String[] {
+          " ",
+          "kind1",
+          "bit_reversed_positivé",
+          "bit_reversed_positive', enable_drop_protection=false"
+        }) {
+      SpannerException ofException =
+          assertThrows(
+              SpannerException.class,
+              () ->
+                  ConnectionPropertyValue.of(ConnectionProperties.DEFAULT_SEQUENCE_KIND, invalid));
+      assertEquals(ErrorCode.INVALID_ARGUMENT, ofException.getErrorCode());
+
+      SpannerException convertException =
+          assertThrows(
+              SpannerException.class,
+              () -> ConnectionProperties.DEFAULT_SEQUENCE_KIND.convert(invalid));
+      assertEquals(ErrorCode.INVALID_ARGUMENT, convertException.getErrorCode());
+    }
   }
 }

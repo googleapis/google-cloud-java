@@ -25,6 +25,7 @@ import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.MissingDefaultSequenceKindException;
 import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.SpannerExceptionFactory;
+import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.DefaultSequenceKindConverter;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Strings;
 import com.google.spanner.admin.database.v1.CreateDatabaseMetadata;
@@ -35,6 +36,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
@@ -42,6 +44,8 @@ import java.util.stream.Collectors;
  * DDL statements, i.e. DdlBatchTransaction and SingleUseTransaction.
  */
 class DdlClient {
+  private static final Pattern VALID_DATABASE_NAME_PATTERN =
+      Pattern.compile("\\A[a-zA-Z0-9_-]+\\z");
   private final DatabaseAdminClient dbAdminClient;
   private final Supplier<Dialect> dialectSupplier;
   private final String projectId;
@@ -85,6 +89,8 @@ class DdlClient {
     Builder setDatabaseName(String name) {
       Preconditions.checkArgument(
           !Strings.isNullOrEmpty(name), "Empty database name is not allowed");
+      Preconditions.checkArgument(
+          VALID_DATABASE_NAME_PATTERN.matcher(name).matches(), "Invalid database name: %s", name);
       this.databaseName = name;
       return this;
     }
@@ -189,6 +195,10 @@ class DdlClient {
   }
 
   private void setDefaultSequenceKind(String defaultSequenceKind, Dialect dialect) {
+    if (!DefaultSequenceKindConverter.isValidValue(defaultSequenceKind)) {
+      throw SpannerExceptionFactory.newSpannerException(
+          ErrorCode.INVALID_ARGUMENT, "Invalid default sequence kind: " + defaultSequenceKind);
+    }
     String ddl =
         dialect == Dialect.POSTGRESQL
             ? "alter database \"%s\" set spanner.default_sequence_kind = '%s'"
