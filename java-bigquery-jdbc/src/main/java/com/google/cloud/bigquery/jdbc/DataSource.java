@@ -19,15 +19,14 @@ package com.google.cloud.bigquery.jdbc;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryPropertyUtility;
-import com.google.common.base.Joiner;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import io.opentelemetry.api.OpenTelemetry;
 import java.io.PrintWriter;
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.Properties;
 import java.util.function.BiConsumer;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
@@ -741,302 +740,296 @@ public class DataSource implements javax.sql.DataSource {
     }
   }
 
-  Properties createProperties() {
-    Properties connectionProperties = new Properties();
-    if (this.projectId != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.PROJECT_ID_PROPERTY_NAME, this.projectId);
-    }
-    if (this.defaultDataset != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.DEFAULT_DATASET_PROPERTY_NAME, this.defaultDataset);
-    }
-    if (this.location != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.LOCATION_PROPERTY_NAME, this.location);
-    }
-    if (this.enableHighThroughputAPI != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.ENABLE_HTAPI_PROPERTY_NAME,
-          String.valueOf(this.enableHighThroughputAPI));
-    }
-    if (this.unsupportedHTAPIFallback != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.UNSUPPORTED_HTAPI_FALLBACK_PROPERTY_NAME,
-          String.valueOf(this.unsupportedHTAPIFallback));
-    }
-    if (this.highThroughputMinTableSize != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.HTAPI_MIN_TABLE_SIZE_PROPERTY_NAME,
-          String.valueOf(this.highThroughputMinTableSize));
-    }
-    if (this.highThroughputActivationRatio != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.HTAPI_ACTIVATION_RATIO_PROPERTY_NAME,
-          String.valueOf(this.highThroughputActivationRatio));
-    }
-    if (this.kmsKeyName != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.KMS_KEY_NAME_PROPERTY_NAME, this.kmsKeyName);
-    }
-    if (this.queryProperties != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.QUERY_PROPERTIES_NAME, serializeMap(this.queryProperties));
-    }
-    if (this.enableSession != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.ENABLE_SESSION_PROPERTY_NAME, String.valueOf(this.enableSession));
-    }
-    if (this.enableTimestampPicos != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.ENABLE_TIMESTAMP_PICOS_PROPERTY_NAME,
-          String.valueOf(this.enableTimestampPicos));
-    }
-    if (this.logLevel != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.LOG_LEVEL_PROPERTY_NAME, this.logLevel);
-    }
-    if (this.logPath != null) {
-      connectionProperties.setProperty(BigQueryJdbcUrlUtility.LOG_PATH_PROPERTY_NAME, this.logPath);
-    }
-    if (this.oAuthType != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.OAUTH_TYPE_PROPERTY_NAME, String.valueOf(this.oAuthType));
-    }
-    if (this.oAuthServiceAcctEmail != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.OAUTH_SA_EMAIL_PROPERTY_NAME, this.oAuthServiceAcctEmail);
-    }
-    if (this.oAuthPvtKeyPath != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.OAUTH_PVT_KEY_PATH_PROPERTY_NAME, this.oAuthPvtKeyPath);
-    }
-    if (this.oAuthPvtKey != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.OAUTH_PVT_KEY_PROPERTY_NAME, this.oAuthPvtKey);
-    }
-    if (this.oAuthAccessToken != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.OAUTH_ACCESS_TOKEN_PROPERTY_NAME, this.oAuthAccessToken);
-    }
-    if (this.oAuthAccessTokenReadonly != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.OAUTH_ACCESS_TOKEN_READONLY_PROPERTY_NAME,
-          String.valueOf(this.oAuthAccessTokenReadonly));
-    }
-    if (this.oAuthRefreshToken != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.OAUTH_REFRESH_TOKEN_PROPERTY_NAME, this.oAuthRefreshToken);
-    }
-    if (this.useQueryCache != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.USE_QUERY_CACHE_PROPERTY_NAME, String.valueOf(this.useQueryCache));
-    }
-    if (this.queryDialect != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.QUERY_DIALECT_PROPERTY_NAME, this.queryDialect);
-    }
-    if (this.allowLargeResults != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.ALLOW_LARGE_RESULTS_PROPERTY_NAME,
-          String.valueOf(this.allowLargeResults));
-    }
-    if (this.destinationTable != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.LARGE_RESULTS_TABLE_PROPERTY_NAME, this.destinationTable);
-    }
-    if (this.destinationDataset != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.LARGE_RESULTS_DATASET_PROPERTY_NAME, this.destinationDataset);
-    }
-    if (this.destinationDatasetExpirationTime != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.DESTINATION_DATASET_EXPIRATION_TIME_PROPERTY_NAME,
-          String.valueOf(this.destinationDatasetExpirationTime));
-    }
-    if (this.universeDomain != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.UNIVERSE_DOMAIN_OVERRIDE_PROPERTY_NAME, this.universeDomain);
-    }
-    if (this.proxyHost != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME, this.proxyHost);
-    }
-    if (this.proxyPort != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME, this.proxyPort);
-    }
-    if (this.proxyUid != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.PROXY_USER_ID_PROPERTY_NAME, this.proxyUid);
-    }
-    if (this.proxyPwd != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME, this.proxyPwd);
-    }
-    if (this.oAuthClientId != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.OAUTH_CLIENT_ID_PROPERTY_NAME, this.oAuthClientId);
-    }
-    if (this.oAuthClientSecret != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.OAUTH_CLIENT_SECRET_PROPERTY_NAME, this.oAuthClientSecret);
-    }
-    if (this.jobCreationMode != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.JOB_CREATION_MODE_PROPERTY_NAME,
-          String.valueOf(this.jobCreationMode));
-    }
-    if (this.maxResults != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.MAX_RESULTS_PROPERTY_NAME, String.valueOf(this.maxResults));
-    }
+  /**
+   * Returns a sanitized, masked view of all explicitly configured properties for {@code
+   * Level.CONFIG} diagnostic logging, applying {@link BigQueryConnection#maskPropertyValue(String,
+   * Object)} to every entry without flattening maps into URL syntax.
+   */
+  Map<String, String> toMaskedLogMap() {
+    Map<String, String> maskedProperties = new LinkedHashMap<>();
+    putMaskedProperty(
+        maskedProperties, BigQueryJdbcUrlUtility.PROJECT_ID_PROPERTY_NAME, this.projectId);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.DEFAULT_DATASET_PROPERTY_NAME,
+        this.defaultDataset);
+    putMaskedProperty(
+        maskedProperties, BigQueryJdbcUrlUtility.LOCATION_PROPERTY_NAME, this.location);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.ENABLE_HTAPI_PROPERTY_NAME,
+        this.enableHighThroughputAPI);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.UNSUPPORTED_HTAPI_FALLBACK_PROPERTY_NAME,
+        this.unsupportedHTAPIFallback);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.HTAPI_MIN_TABLE_SIZE_PROPERTY_NAME,
+        this.highThroughputMinTableSize);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.HTAPI_ACTIVATION_RATIO_PROPERTY_NAME,
+        this.highThroughputActivationRatio);
+    putMaskedProperty(
+        maskedProperties, BigQueryJdbcUrlUtility.KMS_KEY_NAME_PROPERTY_NAME, this.kmsKeyName);
+    putMaskedProperty(
+        maskedProperties, BigQueryJdbcUrlUtility.QUERY_PROPERTIES_NAME, this.queryProperties);
+    putMaskedProperty(
+        maskedProperties, BigQueryJdbcUrlUtility.ENABLE_SESSION_PROPERTY_NAME, this.enableSession);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.ENABLE_TIMESTAMP_PICOS_PROPERTY_NAME,
+        this.enableTimestampPicos);
+    putMaskedProperty(
+        maskedProperties, BigQueryJdbcUrlUtility.LOG_LEVEL_PROPERTY_NAME, this.logLevel);
+    putMaskedProperty(
+        maskedProperties, BigQueryJdbcUrlUtility.LOG_PATH_PROPERTY_NAME, this.logPath);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.GCP_TELEMETRY_PROJECT_ID_PROPERTY_NAME,
+        this.gcpTelemetryProjectId);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.GCP_TELEMETRY_CREDENTIALS_PROPERTY_NAME,
+        this.gcpTelemetryCredentials);
+    putMaskedProperty(
+        maskedProperties, BigQueryJdbcUrlUtility.OAUTH_TYPE_PROPERTY_NAME, this.oAuthType);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.OAUTH_SA_EMAIL_PROPERTY_NAME,
+        this.oAuthServiceAcctEmail);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.OAUTH_PVT_KEY_PATH_PROPERTY_NAME,
+        this.oAuthPvtKeyPath);
+    putMaskedProperty(
+        maskedProperties, BigQueryJdbcUrlUtility.OAUTH_PVT_KEY_PROPERTY_NAME, this.oAuthPvtKey);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.OAUTH_ACCESS_TOKEN_PROPERTY_NAME,
+        this.oAuthAccessToken);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.OAUTH_ACCESS_TOKEN_READONLY_PROPERTY_NAME,
+        this.oAuthAccessTokenReadonly);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.OAUTH_REFRESH_TOKEN_PROPERTY_NAME,
+        this.oAuthRefreshToken);
+    putMaskedProperty(
+        maskedProperties, BigQueryJdbcUrlUtility.USE_QUERY_CACHE_PROPERTY_NAME, this.useQueryCache);
+    putMaskedProperty(
+        maskedProperties, BigQueryJdbcUrlUtility.QUERY_DIALECT_PROPERTY_NAME, this.queryDialect);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.ALLOW_LARGE_RESULTS_PROPERTY_NAME,
+        this.allowLargeResults);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.LARGE_RESULTS_TABLE_PROPERTY_NAME,
+        this.destinationTable);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.LARGE_RESULTS_DATASET_PROPERTY_NAME,
+        this.destinationDataset);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.DESTINATION_DATASET_EXPIRATION_TIME_PROPERTY_NAME,
+        this.destinationDatasetExpirationTime);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.UNIVERSE_DOMAIN_OVERRIDE_PROPERTY_NAME,
+        this.universeDomain);
+    putMaskedProperty(
+        maskedProperties, BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME, this.proxyHost);
+    putMaskedProperty(
+        maskedProperties, BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME, this.proxyPort);
+    putMaskedProperty(
+        maskedProperties, BigQueryJdbcUrlUtility.PROXY_USER_ID_PROPERTY_NAME, this.proxyUid);
+    putMaskedProperty(
+        maskedProperties, BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME, this.proxyPwd);
+    putMaskedProperty(
+        maskedProperties, BigQueryJdbcUrlUtility.OAUTH_CLIENT_ID_PROPERTY_NAME, this.oAuthClientId);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.OAUTH_CLIENT_SECRET_PROPERTY_NAME,
+        this.oAuthClientSecret);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.JOB_CREATION_MODE_PROPERTY_NAME,
+        this.jobCreationMode);
+    putMaskedProperty(
+        maskedProperties, BigQueryJdbcUrlUtility.MAX_RESULTS_PROPERTY_NAME, this.maxResults);
     if (this.partnerToken != null && !this.partnerToken.isEmpty()) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.PARTNER_TOKEN_PROPERTY_NAME, this.partnerToken);
+      putMaskedProperty(
+          maskedProperties, BigQueryJdbcUrlUtility.PARTNER_TOKEN_PROPERTY_NAME, this.partnerToken);
     }
-    if (this.enableWriteAPI != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.ENABLE_WRITE_API_PROPERTY_NAME,
-          String.valueOf(this.enableWriteAPI));
-    }
-    if (this.additionalProjects != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.ADDITIONAL_PROJECTS_PROPERTY_NAME, this.additionalProjects);
-    }
-    if (this.filterTablesOnDefaultDataset != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.FILTER_TABLES_ON_DEFAULT_DATASET_PROPERTY_NAME,
-          String.valueOf(this.filterTablesOnDefaultDataset));
-    }
-    if (this.enableProjectDiscovery != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.ENABLE_PROJECT_DISCOVERY_PROPERTY_NAME,
-          String.valueOf(this.enableProjectDiscovery));
-    }
-    if (this.requestGoogleDriveScope != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.REQUEST_GOOGLE_DRIVE_SCOPE_PROPERTY_NAME,
-          String.valueOf(this.requestGoogleDriveScope));
-    }
-    if (this.metadataFetchThreadCount != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.METADATA_FETCH_THREAD_COUNT_PROPERTY_NAME,
-          String.valueOf(this.metadataFetchThreadCount));
-    }
-
-    if (this.sslTrustStorePath != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.SSL_TRUST_STORE_PROPERTY_NAME,
-          String.valueOf(this.sslTrustStorePath));
-    }
-    if (this.sslTrustStorePassword != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.SSL_TRUST_STORE_PWD_PROPERTY_NAME,
-          String.valueOf(this.sslTrustStorePassword));
-    }
-    if (this.sslTrustStoreType != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.SSL_TRUST_STORE_TYPE_PROPERTY_NAME, this.sslTrustStoreType);
-    }
-    if (this.sslTrustStoreProvider != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.SSL_TRUST_STORE_PROVIDER_PROPERTY_NAME,
-          this.sslTrustStoreProvider);
-    }
-    if (this.labels != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.LABELS_PROPERTY_NAME, serializeMap(this.labels));
-    }
-    if (this.requestReason != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.REQUEST_REASON_PROPERTY_NAME, this.requestReason);
-    }
-    if (this.timeout != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.RETRY_TIMEOUT_IN_SECS_PROPERTY_NAME, String.valueOf(this.timeout));
-    }
-    if (this.jobTimeout != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.JOB_TIMEOUT_PROPERTY_NAME, String.valueOf(this.jobTimeout));
-    }
-    if (this.retryInitialDelay != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.RETRY_INITIAL_DELAY_PROPERTY_NAME,
-          String.valueOf(this.retryInitialDelay));
-    }
-    if (this.retryMaxDelay != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.RETRY_MAX_DELAY_PROPERTY_NAME, String.valueOf(this.retryMaxDelay));
-    }
-    if (this.httpConnectTimeout != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.HTTP_CONNECT_TIMEOUT_PROPERTY_NAME,
-          String.valueOf(this.httpConnectTimeout));
-    }
-    if (this.httpReadTimeout != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.HTTP_READ_TIMEOUT_PROPERTY_NAME,
-          String.valueOf(this.httpReadTimeout));
-    }
-    if (this.maximumBytesBilled != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.MAX_BYTES_BILLED_PROPERTY_NAME,
-          String.valueOf(this.maximumBytesBilled));
-    }
-    if (this.swaActivationRowCount != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.SWA_ACTIVATION_ROW_COUNT_PROPERTY_NAME,
-          String.valueOf(this.swaActivationRowCount));
-    }
-    if (this.swaAppendRowCount != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.SWA_APPEND_ROW_COUNT_PROPERTY_NAME,
-          String.valueOf(this.swaAppendRowCount));
-    }
-    if (this.connectionPoolSize != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.CONNECTION_POOL_SIZE_PROPERTY_NAME,
-          String.valueOf(this.connectionPoolSize));
-    }
-    if (this.listenerPoolSize != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.LISTENER_POOL_SIZE_PROPERTY_NAME,
-          String.valueOf(this.listenerPoolSize));
-    }
-    if (this.enableGcpTraceExporter != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.ENABLE_GCP_TRACE_EXPORTER_PROPERTY_NAME,
-          String.valueOf(this.enableGcpTraceExporter));
-    }
-    if (this.enableGcpLogExporter != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.ENABLE_GCP_LOG_EXPORTER_PROPERTY_NAME,
-          String.valueOf(this.enableGcpLogExporter));
-    }
-    if (this.useGlobalOpenTelemetry != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.USE_GLOBAL_OTEL_PROPERTY_NAME,
-          String.valueOf(this.useGlobalOpenTelemetry));
-    }
-    if (this.enableGraphMetadata != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.ENABLE_GRAPH_METADATA_PROPERTY_NAME,
-          String.valueOf(this.enableGraphMetadata));
-    }
-    if (this.enableDiagnosticTelemetry != null) {
-      connectionProperties.setProperty(
-          BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME,
-          String.valueOf(this.enableDiagnosticTelemetry));
-    }
-    return connectionProperties;
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.ENABLE_WRITE_API_PROPERTY_NAME,
+        this.enableWriteAPI);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.ADDITIONAL_PROJECTS_PROPERTY_NAME,
+        this.additionalProjects);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.FILTER_TABLES_ON_DEFAULT_DATASET_PROPERTY_NAME,
+        this.filterTablesOnDefaultDataset);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.ENABLE_PROJECT_DISCOVERY_PROPERTY_NAME,
+        this.enableProjectDiscovery);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.REQUEST_GOOGLE_DRIVE_SCOPE_PROPERTY_NAME,
+        this.requestGoogleDriveScope);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.METADATA_FETCH_THREAD_COUNT_PROPERTY_NAME,
+        this.metadataFetchThreadCount);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.SSL_TRUST_STORE_PROPERTY_NAME,
+        this.sslTrustStorePath);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.SSL_TRUST_STORE_PWD_PROPERTY_NAME,
+        this.sslTrustStorePassword);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.SSL_TRUST_STORE_TYPE_PROPERTY_NAME,
+        this.sslTrustStoreType);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.SSL_TRUST_STORE_PROVIDER_PROPERTY_NAME,
+        this.sslTrustStoreProvider);
+    putMaskedProperty(maskedProperties, BigQueryJdbcUrlUtility.LABELS_PROPERTY_NAME, this.labels);
+    putMaskedProperty(
+        maskedProperties, BigQueryJdbcUrlUtility.REQUEST_REASON_PROPERTY_NAME, this.requestReason);
+    putMaskedProperty(
+        maskedProperties, BigQueryJdbcUrlUtility.RETRY_TIMEOUT_IN_SECS_PROPERTY_NAME, this.timeout);
+    putMaskedProperty(
+        maskedProperties, BigQueryJdbcUrlUtility.JOB_TIMEOUT_PROPERTY_NAME, this.jobTimeout);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.RETRY_INITIAL_DELAY_PROPERTY_NAME,
+        this.retryInitialDelay);
+    putMaskedProperty(
+        maskedProperties, BigQueryJdbcUrlUtility.RETRY_MAX_DELAY_PROPERTY_NAME, this.retryMaxDelay);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.HTTP_CONNECT_TIMEOUT_PROPERTY_NAME,
+        this.httpConnectTimeout);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.HTTP_READ_TIMEOUT_PROPERTY_NAME,
+        this.httpReadTimeout);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.MAX_BYTES_BILLED_PROPERTY_NAME,
+        this.maximumBytesBilled);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.SWA_ACTIVATION_ROW_COUNT_PROPERTY_NAME,
+        this.swaActivationRowCount);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.SWA_APPEND_ROW_COUNT_PROPERTY_NAME,
+        this.swaAppendRowCount);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.OAUTH_P12_PASSWORD_PROPERTY_NAME,
+        this.oAuthP12Password);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.OAUTH_SA_IMPERSONATION_EMAIL_PROPERTY_NAME,
+        this.oAuthSAImpersonationEmail);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.OAUTH_SA_IMPERSONATION_CHAIN_PROPERTY_NAME,
+        this.oAuthSAImpersonationChain);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.OAUTH_SA_IMPERSONATION_SCOPES_PROPERTY_NAME,
+        this.oAuthSAImpersonationScopes);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.OAUTH_SA_IMPERSONATION_TOKEN_LIFETIME_PROPERTY_NAME,
+        this.oAuthSAImpersonationTokenLifetime);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.OAUTH2_TOKEN_URI_PROPERTY_NAME,
+        this.oAuth2TokenUri);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.BYOID_AUDIENCE_URI_PROPERTY_NAME,
+        this.byoidAudienceUri);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.BYOID_CREDENTIAL_SOURCE_PROPERTY_NAME,
+        this.byoidCredentialSource);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.BYOID_POOL_USER_PROJECT_PROPERTY_NAME,
+        this.byoidPoolUserProject);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.BYOID_SA_IMPERSONATION_URI_PROPERTY_NAME,
+        this.byoidSAImpersonationUri);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.BYOID_SUBJECT_TOKEN_TYPE_PROPERTY_NAME,
+        this.byoidSubjectTokenType);
+    putMaskedProperty(
+        maskedProperties, BigQueryJdbcUrlUtility.BYOID_TOKEN_URI_PROPERTY_NAME, this.byoidTokenUri);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.ENDPOINT_OVERRIDES_PROPERTY_NAME,
+        this.endpointOverrides);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.PRIVATE_SERVICE_CONNECT_PROPERTY_NAME,
+        this.privateServiceConnect);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.CONNECTION_POOL_SIZE_PROPERTY_NAME,
+        this.connectionPoolSize);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.LISTENER_POOL_SIZE_PROPERTY_NAME,
+        this.listenerPoolSize);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.ENABLE_GCP_TRACE_EXPORTER_PROPERTY_NAME,
+        this.enableGcpTraceExporter);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.ENABLE_GCP_LOG_EXPORTER_PROPERTY_NAME,
+        this.enableGcpLogExporter);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.USE_GLOBAL_OTEL_PROPERTY_NAME,
+        this.useGlobalOpenTelemetry);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.ENABLE_GRAPH_METADATA_PROPERTY_NAME,
+        this.enableGraphMetadata);
+    putMaskedProperty(
+        maskedProperties,
+        BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME,
+        this.enableDiagnosticTelemetry);
+    return maskedProperties;
   }
 
-  private String serializeMap(Map<String, String> map) {
-    if (map == null || map.isEmpty()) {
-      return "";
+  private static void putMaskedProperty(
+      Map<String, String> maskedProperties, String propertyName, Object propertyValue) {
+    if (propertyValue != null) {
+      maskedProperties.put(
+          BigQueryConnection.sanitizeForLog(propertyName),
+          BigQueryConnection.maskPropertyValue(propertyName, propertyValue));
     }
-    return Joiner.on(",").withKeyValueSeparator("=").join(map);
   }
 
   @Override

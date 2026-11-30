@@ -107,16 +107,14 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
   }
 
   @Test
-  public void testAppendPropertiesToURL() {
-    String url =
-        "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;"
-            + "ProjectId=MyBigQueryProject;"
-            + "OAuthAccessToken=RedactedToken";
-    Properties properties = new Properties();
-    properties.setProperty("OAuthType", "3");
+  public void
+      testValidateAndCanonicalizeProperties_preservesDiscretePropertiesWithoutUrlMutation() {
+    Properties callerProperties = new Properties();
+    callerProperties.setProperty("OAuthType", "3");
 
-    String updatedUrl = BigQueryJdbcUrlUtility.appendPropertiesToURL(url, null, properties);
-    assertThat(updatedUrl.contains("OAuthType=3"));
+    BigQueryDriver.ValidatedConnectionProperties validatedProperties =
+        BigQueryDriver.validateAndCanonicalizeProperties(callerProperties);
+    assertThat(validatedProperties.canonicalProperties.get("OAuthType")).isEqualTo("3");
   }
 
   @Test
@@ -205,18 +203,18 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
   }
 
   @Test
-  public void testAppendPropertiesToURL_propertyWithSemicolon_isEscaped() throws Exception {
-    String url = "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;";
-    Properties properties = new Properties();
-    String complexValue = "value;ExtraProperty=injection";
-    properties.setProperty("ProjectId", complexValue);
+  public void
+      testValidateAndCanonicalizeProperties_propertyWithSemicolon_doesNotInjectSiblingProperty() {
+    Properties callerProperties = new Properties();
+    String valueWithSemicolon = "value;ExtraProperty=injection";
+    callerProperties.setProperty("ProjectId", valueWithSemicolon);
 
-    String updatedUrl = BigQueryJdbcUrlUtility.appendPropertiesToURL(url, null, properties);
+    BigQueryDriver.ValidatedConnectionProperties validatedProperties =
+        BigQueryDriver.validateAndCanonicalizeProperties(callerProperties);
 
-    Map<String, String> parsedProperties = BigQueryJdbcUrlUtility.parseUrl(updatedUrl);
-
-    assertThat(parsedProperties.get("ProjectId")).isEqualTo(complexValue);
-    assertFalse(parsedProperties.containsKey("ExtraProperty"));
+    assertThat(validatedProperties.canonicalProperties.get("ProjectId"))
+        .isEqualTo(valueWithSemicolon);
+    assertFalse(validatedProperties.canonicalProperties.containsKey("ExtraProperty"));
   }
 
   @Test
@@ -389,9 +387,7 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
 
     DataSource ds = DataSource.fromUrl(url);
     assertThat(ds.getEnableDiagnosticTelemetry()).isFalse();
-
-    Properties props = ds.createProperties();
-    assertThat(props.getProperty("EnableDiagnosticTelemetry")).isEqualTo("false");
+    assertThat(ds.toMaskedLogMap().get("EnableDiagnosticTelemetry")).isEqualTo("false");
 
     String urlWithoutTelemetry =
         "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;ProjectId=MyBigQueryProject";
@@ -411,9 +407,7 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
 
     DataSource ds = DataSource.fromUrl(url);
     assertThat(ds.getEnableGraphMetadata()).isTrue();
-
-    Properties props = ds.createProperties();
-    assertThat(props.getProperty("EnableGraphMetadata")).isEqualTo("true");
+    assertThat(ds.toMaskedLogMap().get("EnableGraphMetadata")).isEqualTo("true");
 
     String urlWithoutGraph =
         "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;ProjectId=MyBigQueryProject";
@@ -437,42 +431,29 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
         "BYOID_CredentialSource",
         "CustomSecretProperty"
       })
-  public void testAppendPropertiesToURL_masksSensitivePropertiesAtFinest(String secretKey) {
-    capturedLogs.clear();
-    String baseUrl = "bigquery://https://www.googleapis.com/bigquery/v2:443";
-    Properties props = new Properties();
+  public void testMaskPropertyValue_masksSensitiveProperties(String secretKey) {
     String rawSecret = "super-secret-value-98765";
-    props.setProperty(secretKey, rawSecret);
-    props.setProperty("ProjectId", "visible-project");
-
-    String updated = BigQueryJdbcUrlUtility.appendPropertiesToURL(baseUrl, "TestCaller", props);
-
-    assertThat(updated).contains(secretKey + "=" + rawSecret);
-    assertThat(assertLogContains("Appending " + secretKey + " with value ***** to URL")).isTrue();
-    assertThat(assertLogContains("Appending ProjectId with value visible-project to URL")).isTrue();
-    assertThat(assertLogContains(rawSecret)).isFalse();
+    assertThat(BigQueryConnection.maskPropertyValue(secretKey, rawSecret)).isEqualTo("*****");
+    assertThat(BigQueryConnection.maskPropertyValue("ProjectId", "visible-project"))
+        .isEqualTo("visible-project");
   }
 
   @Test
-  public void testAppendPropertiesToURL_handlesNullAndNonStringProperties() {
-    String baseUrl = "bigquery://https://www.googleapis.com/bigquery/v2:443";
-    assertThat(BigQueryJdbcUrlUtility.appendPropertiesToURL(baseUrl, "Caller", null))
-        .isEqualTo(baseUrl);
-    assertThat(BigQueryJdbcUrlUtility.appendPropertiesToURL(baseUrl, "Caller", new Properties()))
-        .isEqualTo(baseUrl);
+  public void testValidateAndCanonicalizeProperties_handlesNullAndNonStringProperties() {
+    assertThat(BigQueryDriver.validateAndCanonicalizeProperties(null).canonicalProperties)
+        .isEmpty();
+    assertThat(
+            BigQueryDriver.validateAndCanonicalizeProperties(new Properties()).canonicalProperties)
+        .isEmpty();
 
-    Properties nonStringProps = new Properties();
-    nonStringProps.put("MaxResults", 500);
-    nonStringProps.put("OAuthAccessToken", 123456);
-    capturedLogs.clear();
+    Properties nonStringProperties = new Properties();
+    nonStringProperties.put("MaxResults", 500);
+    nonStringProperties.put("OAuthAccessToken", 123456);
 
-    String updated =
-        BigQueryJdbcUrlUtility.appendPropertiesToURL(baseUrl, "Caller", nonStringProps);
-    assertThat(updated).contains("MaxResults=500");
-    assertThat(updated).contains("OAuthAccessToken=123456");
-    assertThat(assertLogContains("Appending MaxResults with value 500 to URL")).isTrue();
-    assertThat(assertLogContains("Appending OAuthAccessToken with value ***** to URL")).isTrue();
-    assertThat(assertLogContains("123456")).isFalse();
+    BigQueryDriver.ValidatedConnectionProperties validatedProperties =
+        BigQueryDriver.validateAndCanonicalizeProperties(nonStringProperties);
+    assertThat(validatedProperties.canonicalProperties.get("MaxResults")).isEqualTo("500");
+    assertThat(validatedProperties.canonicalProperties.get("OAuthAccessToken")).isEqualTo("123456");
     assertThat(BigQueryConnection.maskPropertyValue(null, "secret")).isEqualTo("*****");
     assertThat(BigQueryConnection.maskPropertyValue("ProjectId", null)).isNull();
   }
@@ -480,8 +461,8 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
   @Test
   public void testSanitizeControlCharactersAndCaseInsensitiveSafeProperties() {
     assertThat(BigQueryConnection.sanitizeForLog(null)).isNull();
-    String clean = "my-clean-project-123";
-    assertThat(BigQueryConnection.sanitizeForLog(clean)).isSameInstanceAs(clean);
+    String cleanValue = "my-clean-project-123";
+    assertThat(BigQueryConnection.sanitizeForLog(cleanValue)).isSameInstanceAs(cleanValue);
     assertThat(BigQueryConnection.sanitizeForLog("proj\r\nFORGED\t\u007f"))
         .isEqualTo("proj??FORGED??");
 
@@ -491,21 +472,15 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
     assertThat(BigQueryConnection.maskPropertyValue("oauthaccesstoken", "tok\nen"))
         .isEqualTo("*****");
 
-    capturedLogs.clear();
-    String baseUrl = "bigquery://https://www.googleapis.com/bigquery/v2:443";
-    Properties props = new Properties();
-    props.setProperty("ProjectId", "proj\r\nFAKE_LOG_ENTRY");
-    props.setProperty("CustomUnknownKey", "secret-val");
-
-    String updated = BigQueryJdbcUrlUtility.appendPropertiesToURL(baseUrl, "Caller", props);
-
-    assertThat(updated).contains("ProjectId=proj%0D%0AFAKE_LOG_ENTRY");
-    assertThat(assertLogContains("Appending ProjectId with value proj??FAKE_LOG_ENTRY to URL"))
-        .isTrue();
-    assertThat(assertLogContains("Appending CustomUnknownKey with value ***** to URL")).isTrue();
-    for (LogRecord rec : capturedLogs) {
-      assertThat(rec.getMessage()).doesNotContain("\n");
-      assertThat(rec.getMessage()).doesNotContain("\r");
+    DataSource dataSource = new DataSource();
+    dataSource.setProjectId("proj\r\nFAKE_LOG_ENTRY");
+    dataSource.setOAuthAccessToken("secret-val");
+    Map<String, String> maskedProperties = dataSource.toMaskedLogMap();
+    assertThat(maskedProperties.get("ProjectId")).isEqualTo("proj??FAKE_LOG_ENTRY");
+    assertThat(maskedProperties.get("OAuthAccessToken")).isEqualTo("*****");
+    for (String maskedValue : maskedProperties.values()) {
+      assertThat(maskedValue).doesNotContain("\n");
+      assertThat(maskedValue).doesNotContain("\r");
     }
 
     // Control characters inside property keys are rejected outright.
@@ -513,8 +488,7 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
     controlKeyProperties.setProperty("Custom\nKey", "secret-val");
     assertThrows(
         BigQueryJdbcRuntimeException.class,
-        () ->
-            BigQueryJdbcUrlUtility.appendPropertiesToURL(baseUrl, "Caller", controlKeyProperties));
+        () -> BigQueryDriver.validateAndCanonicalizeProperties(controlKeyProperties));
   }
 
   @ParameterizedTest
@@ -529,14 +503,15 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
         "TrailingSpace ",
         ""
       })
-  public void testAppendPropertiesToURL_rejectsInvalidPropertyKeys(String invalidKey) {
-    String baseUrl = "bigquery://https://www.googleapis.com/bigquery/v2:443;ProjectId=locked";
-    Properties invalidProperties = new Properties();
-    invalidProperties.setProperty(invalidKey, "val");
-
+  public void testValidatePropertyKey_rejectsInvalidPropertyKeys(String invalidKey) {
     assertThrows(
         BigQueryJdbcRuntimeException.class,
-        () -> BigQueryJdbcUrlUtility.appendPropertiesToURL(baseUrl, "Caller", invalidProperties));
+        () -> BigQueryJdbcUrlUtility.validatePropertyKey(invalidKey));
+    Properties invalidProperties = new Properties();
+    invalidProperties.setProperty(invalidKey, "val");
+    assertThrows(
+        BigQueryJdbcRuntimeException.class,
+        () -> BigQueryDriver.validateAndCanonicalizeProperties(invalidProperties));
   }
 
   @Test

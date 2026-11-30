@@ -346,15 +346,12 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
     ExecutorService createdQueryExecutor = null;
     ExecutorService createdMetadataExecutor = null;
     try (BigQueryJdbcMdc.MdcCloseable mdc = BigQueryJdbcMdc.registerInstance(this.connectionId)) {
-      this.connectionUrl = url;
+      // Omit non-allowlisted URL parameters so DatabaseMetaData.getURL() never exposes plaintext
+      // secrets regardless of whether the connection was created via Driver, DataSource, or direct
+      // constructor.
+      this.connectionUrl = BigQueryJdbcUrlUtility.sanitizeUrlForDisplay(url);
       if (LOG.isLoggable(Level.CONFIG)) {
-        Properties connectionProps = ds.createProperties();
-        Properties maskedProps = new Properties();
-        for (String name : connectionProps.stringPropertyNames()) {
-          maskedProps.setProperty(
-              sanitizeForLog(name), maskPropertyValue(name, connectionProps.getProperty(name)));
-        }
-        LOG.config("Connection properties: %s", maskedProps.toString());
+        LOG.config("Connection properties: %s", ds.toMaskedLogMap().toString());
       }
       this.openStatements = ConcurrentHashMap.newKeySet();
       this.autoCommit = true;
@@ -765,6 +762,9 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
     return this.location;
   }
 
+  // Public signature intentionally kept unchanged for G01 to preserve API/binary compatibility
+  // (api-lifecycle) and existing integration test callers (ITPSCBigQueryTest,
+  // ITUniverseDomainBigQueryTest).
   public Map<String, String> getAuthProperties() throws BigQueryJdbcException {
     checkClosed();
     return this.authProperties;
