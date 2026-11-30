@@ -26,6 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
@@ -67,6 +68,8 @@ import com.google.cloud.bigquery.TableId;
 import com.google.cloud.bigquery.TableResult;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.jdbc.BigQueryStatement.JobIdWrapper;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.DriverFeature;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
 import com.google.cloud.bigquery.spi.BigQueryRpcFactory;
 import com.google.cloud.bigquery.storage.v1.ArrowRecordBatch;
 import com.google.cloud.bigquery.storage.v1.ArrowSchema;
@@ -125,6 +128,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
+import org.mockito.MockedStatic;
 import org.mockito.Mockito;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
@@ -1104,7 +1108,7 @@ public class BigQueryStatementTest {
 
     // Create PreparedStatement
     BigQueryPreparedStatement preparedStatement =
-        new BigQueryPreparedStatement(bigQueryConnection, query);
+        new BigQueryPreparedStatement(bigQueryConnection, query, false);
     BigQueryPreparedStatement preparedStatementSpy = Mockito.spy(preparedStatement);
 
     TableResult result = Mockito.mock(TableResult.class);
@@ -1144,7 +1148,7 @@ public class BigQueryStatementTest {
 
     // Create PreparedStatement
     BigQueryPreparedStatement preparedStatement =
-        new BigQueryPreparedStatement(bigQueryConnection, query);
+        new BigQueryPreparedStatement(bigQueryConnection, query, false);
     BigQueryPreparedStatement preparedStatementSpy = Mockito.spy(preparedStatement);
 
     TableResult result = Mockito.mock(TableResult.class);
@@ -1886,5 +1890,79 @@ public class BigQueryStatementTest {
     QueryStatistics stats = childJob.getStatistics();
     doReturn(mock(ScriptStatistics.class)).when(stats).getScriptStatistics();
     return childJob;
+  }
+
+  @Test
+  public void testClose_doesNotRecordStatementCancelFeature() throws SQLException {
+    // close() cancels jobs as housekeeping; that must not count as a user-initiated cancel.
+    assertFeatureRecorded(
+        () -> bigQueryStatement.close(), DriverFeature.DRIVER_FEATURE_STATEMENT_CANCEL, 0);
+  }
+
+  @Test
+  public void testCancel_recordsStatementCancelFeatureOnce() throws SQLException {
+    assertFeatureRecorded(
+        () -> {
+          bigQueryStatement.cancel();
+          bigQueryStatement.cancel();
+        },
+        DriverFeature.DRIVER_FEATURE_STATEMENT_CANCEL,
+        1);
+  }
+
+  @Test
+  public void testInternalStatement_recordsNoTelemetryForExecutionOrCancel() throws Exception {
+    // Statements the driver creates for itself (isValid, metadata queries) must not be reported
+    // as user activity: no StatementExecution, no feature usage.
+    TableResult tableResultMock = setupMockQueryResults(null, StatementType.SELECT, null);
+    BigQueryStatement internalStatement = new BigQueryStatement(bigQueryConnection, false);
+    BigQueryStatement internalSpy = Mockito.spy(internalStatement);
+    doReturn(mock(BigQueryJsonResultSet.class))
+        .when(internalSpy)
+        .processJsonResultSet(eq(tableResultMock), any());
+
+    // CALLS_REAL_METHODS keeps TelemetryManager's pure helpers (toStatementType etc.) working;
+    // the record* methods are no-ops without an initialized instance but are still counted.
+    try (MockedStatic<TelemetryManager> telemetry =
+        Mockito.mockStatic(TelemetryManager.class, Mockito.CALLS_REAL_METHODS)) {
+      internalSpy.executeQuery("SELECT 1");
+      internalSpy.cancel();
+      telemetry.verify(
+          () -> TelemetryManager.recordStatementExecution(any(), anyLong()), Mockito.never());
+      telemetry.verify(() -> TelemetryManager.recordFeatureUsage(any()), Mockito.never());
+      telemetry.verify(() -> TelemetryManager.recordFeatureUsage(any(), any()), Mockito.never());
+    }
+  }
+
+  @Test
+  public void testUserStatement_recordsExecution() throws Exception {
+    // Control for the test above: the same flow on a regular statement does reach the batcher.
+    TableResult tableResultMock = setupMockQueryResults(null, StatementType.SELECT, null);
+    BigQueryStatement userSpy = Mockito.spy(new BigQueryStatement(bigQueryConnection));
+    doReturn(mock(BigQueryJsonResultSet.class))
+        .when(userSpy)
+        .processJsonResultSet(eq(tableResultMock), any());
+
+    try (MockedStatic<TelemetryManager> telemetry =
+        Mockito.mockStatic(TelemetryManager.class, Mockito.CALLS_REAL_METHODS)) {
+      userSpy.executeQuery("SELECT 1");
+      telemetry.verify(
+          () -> TelemetryManager.recordStatementExecution(any(), anyLong()), Mockito.times(1));
+    }
+  }
+
+  /** Runs {@code action} and asserts how many times {@code feature} was recorded by it. */
+  private static void assertFeatureRecorded(
+      SqlRunnable action, DriverFeature feature, int expectedCount) throws SQLException {
+    try (MockedStatic<TelemetryManager> telemetry = Mockito.mockStatic(TelemetryManager.class)) {
+      action.run();
+      telemetry.verify(
+          () -> TelemetryManager.recordFeatureUsage(feature), Mockito.times(expectedCount));
+    }
+  }
+
+  @FunctionalInterface
+  private interface SqlRunnable {
+    void run() throws SQLException;
   }
 }
