@@ -1148,14 +1148,7 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    * {@link EntryListOption#pageToken(String)} to specify the page token from which to start listing
    * entries. Use {@link EntryListOption#sortOrder(SortingField, SortingOrder)} to sort log entries
    * according to your preferred order (default is most-recent last). Use {@link
-   * EntryListOption#filter(String)} to filter listed log entries. When no {@code timestamp} filter
-   * is specified, this client automatically applies a 24-hour lookback filter (see the <a
-   * href="https://docs.cloud.google.com/java/docs/reference/google-cloud-logging/latest/history#200httpswwwgithubcomgoogleapisjava-loggingcomparev11012v200-2020-11-11">2.0.0
-   * release notes</a> and {@code gcloud logging read} <a
-   * href="https://docs.cloud.google.com/sdk/gcloud/reference/logging/read#--freshness">--freshness=1d</a>,
-   * whereas the underlying {@code entries.list} API <a
-   * href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/entries/list#body.request_body.FIELDS.filter">filter
-   * parameter</a> applies no default time range when empty).
+   * EntryListOption#filter(String)} to filter listed log entries.
    *
    * <p>Example of listing log entries for a specific log.
    *
@@ -1182,14 +1175,7 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    * EntryListOption#pageToken(String)} to specify the page token from which to start listing
    * entries. Use {@link EntryListOption#sortOrder(SortingField, SortingOrder)} to sort log entries
    * according to your preferred order (default is most-recent last). Use {@link
-   * EntryListOption#filter(String)} to filter listed log entries. When no {@code timestamp} filter
-   * is specified, this client automatically applies a 24-hour lookback filter (see the <a
-   * href="https://docs.cloud.google.com/java/docs/reference/google-cloud-logging/latest/history#200httpswwwgithubcomgoogleapisjava-loggingcomparev11012v200-2020-11-11">2.0.0
-   * release notes</a> and {@code gcloud logging read} <a
-   * href="https://docs.cloud.google.com/sdk/gcloud/reference/logging/read#--freshness">--freshness=1d</a>,
-   * whereas the underlying {@code entries.list} API <a
-   * href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/entries/list#body.request_body.FIELDS.filter">filter
-   * parameter</a> applies no default time range when empty).
+   * EntryListOption#filter(String)} to filter listed log entries.
    *
    * <p>Example of asynchronously listing log entries for a specific log.
    *
