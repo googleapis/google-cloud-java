@@ -579,6 +579,13 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
                 "dataset_project_id=tenant_a,dataset_project_id=tenant_b",
                 "QueryProperties",
                 "Test"));
+    assertThrows(
+        BigQueryJdbcRuntimeException.class,
+        () ->
+            BigQueryJdbcUrlUtility.parsePropertiesMapFromValue(
+                "dataset_project_id=tenant_a, dataset_project_id=tenant_b",
+                "QueryProperties",
+                "Test"));
 
     // Case-variant duplicates must still pass through so BigQueryConnection can raise its
     // specific case-insensitive session_id duplicate SQLException.
@@ -618,6 +625,11 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
     BigQueryJdbcRuntimeException malformedSegmentException =
         assertThrows(BigQueryJdbcRuntimeException.class, parsedUrl::validateAndGetProperties);
     assertThat(malformedSegmentException.getMessage()).doesNotContain("MalformedNoEquals");
+    assertThrows(
+        BigQueryJdbcRuntimeException.class,
+        () ->
+            BigQueryJdbcUrlUtility.parseUrl(
+                "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;   =value"));
 
     // Invalid percent-escape inside a secret must not throw in Phase 1 or echo the secret in
     // Phase 2.
@@ -649,12 +661,17 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
         .isEqualTo(
             "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;"
                 + "PartnerToken=(GPN:acme; prod);ProjectId=p2;OAuthType=2");
+    assertThat(
+            BigQueryJdbcUrlUtility.sanitizeUrlForDisplay(
+                "jdbc:bigquery://h?OAuthAccessToken=x;ProjectId=p"))
+        .isEqualTo("jdbc:bigquery:;ProjectId=p");
   }
 
   @Test
   public void testFormatPartnerTokenHeaderValue_doesNotDoubleDecodeAndPreservesLiteralPercent() {
     assertNull(BigQueryJdbcUrlUtility.formatPartnerTokenHeaderValue(null));
     assertNull(BigQueryJdbcUrlUtility.formatPartnerTokenHeaderValue("(env)"));
+    assertNull(BigQueryJdbcUrlUtility.formatPartnerTokenHeaderValue("(GPN:a\r\nX-Evil: 1)"));
     assertThat(BigQueryJdbcUrlUtility.formatPartnerTokenHeaderValue("(GPN:partner; prod)"))
         .isEqualTo(" (GPN:partner; prod)");
     // Discrete Properties/DataSource inputs are already unencoded and must preserve literal '%xx'.
@@ -671,6 +688,12 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
             .get(BigQueryJdbcUrlUtility.PARTNER_TOKEN_PROPERTY_NAME);
     assertThat(parsedPartnerToken).isEqualTo(" (GPN:partner%20name;prod)");
     assertThat(BigQueryJdbcUrlUtility.formatPartnerTokenHeaderValue(parsedPartnerToken))
+        .isEqualTo(" (GPN:partner%20name;prod)");
+    assertThat(
+            BigQueryJdbcUrlUtility.parseConnectionUrl(
+                    BigQueryJdbcUrlUtility.sanitizeUrlForDisplay(encodedPartnerTokenUrl))
+                .validateAndGetProperties()
+                .get(BigQueryJdbcUrlUtility.PARTNER_TOKEN_PROPERTY_NAME))
         .isEqualTo(" (GPN:partner%20name;prod)");
   }
 
@@ -699,7 +722,9 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
       boolean isAllowlisted = BigQueryConnection.isSafeToLogProperty(canonicalPropertyName);
       boolean isExpectedNonAllowlisted =
           expectedNonAllowlistedProperties.contains(canonicalPropertyName);
-      assertThat(isAllowlisted ^ isExpectedNonAllowlisted).isTrue();
+      assertFalse(
+          isAllowlisted == isExpectedNonAllowlisted,
+          "Unclassified property: " + canonicalPropertyName);
     }
     assertFalse(BigQueryConnection.isSafeToLogProperty(null));
     assertFalse(BigQueryConnection.isSafeToLogProperty("UnknownCustomSecret"));
