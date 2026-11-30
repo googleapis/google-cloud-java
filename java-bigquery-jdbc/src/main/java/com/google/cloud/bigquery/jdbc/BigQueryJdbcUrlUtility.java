@@ -67,6 +67,8 @@ final class BigQueryJdbcUrlUtility {
   static final String DEFAULT_QUERY_DIALECT_VALUE = "SQL";
   static final String UNIVERSE_DOMAIN_OVERRIDE_PROPERTY_NAME = "universeDomain";
   static final String DEFAULT_UNIVERSE_DOMAIN_VALUE = "googleapis.com";
+  static final String GOOGLE_CLOUD_UNIVERSE_DOMAIN_ENV_VAR = "GOOGLE_CLOUD_UNIVERSE_DOMAIN";
+  private static final String STS_TOKEN_URI_FORMAT = "https://sts.%s/v1/token";
   static final String PROJECT_ID_PROPERTY_NAME = "ProjectId";
   static final String DEFAULT_DATASET_PROPERTY_NAME = "DefaultDataset";
   static final String OAUTH_TYPE_PROPERTY_NAME = "OAuthType";
@@ -123,6 +125,8 @@ final class BigQueryJdbcUrlUtility {
   static final String LOG_PATH_PROPERTY_NAME = "LogPath";
   static final String LOG_LEVEL_ENV_VAR = "BIGQUERY_JDBC_LOG_LEVEL";
   static final String LOG_PATH_ENV_VAR = "BIGQUERY_JDBC_LOG_PATH";
+  static final String ALLOW_URL_LOG_PATH_SYSTEM_PROPERTY =
+      "com.google.cloud.bigquery.jdbc.allowUrlLogPath";
   static final String ENABLE_SESSION_PROPERTY_NAME = "EnableSession";
   static final String ENABLE_TIMESTAMP_PICOS_PROPERTY_NAME = "EnableTimestampPicos";
   static final boolean DEFAULT_ENABLE_TIMESTAMP_PICOS_VALUE = false;
@@ -834,7 +838,8 @@ final class BigQueryJdbcUrlUtility {
           throw new BigQueryJdbcRuntimeException(
               String.format("Wrong value or unknown setting: %s", safeRef));
         } else {
-          LOG.warning("Wrong value or unknown setting: %s", safeRef);
+          LOG.warning(
+              "Wrong value or unknown setting: %s", BigQueryConnection.sanitizeForLog(safeRef));
           continue;
         }
       }
@@ -845,6 +850,33 @@ final class BigQueryJdbcUrlUtility {
     return Collections.unmodifiableMap(map);
   }
 
+  static boolean isUrlLogPathAllowed() {
+    try {
+      String prop = System.getProperty(ALLOW_URL_LOG_PATH_SYSTEM_PROPERTY);
+      if (prop == null) {
+        return true;
+      }
+      String trimmed = prop.trim();
+      return trimmed.isEmpty() || "true".equalsIgnoreCase(trimmed) || "1".equals(trimmed);
+    } catch (SecurityException e) {
+      return true;
+    }
+  }
+
+  static String resolveEffectiveLogPath(
+      String urlLogPath, String envLogPath, boolean allowDefaultFallback) {
+    if (!isUrlLogPathAllowed()) {
+      return envLogPath;
+    }
+    if (urlLogPath != null) {
+      return urlLogPath;
+    }
+    if (envLogPath != null) {
+      return envLogPath;
+    }
+    return allowDefaultFallback ? DEFAULT_LOG_PATH : null;
+  }
+
   /**
    * Appends the given properties to the given URL.
    *
@@ -853,16 +885,28 @@ final class BigQueryJdbcUrlUtility {
    * @return The string value of the updated URL.
    */
   static String appendPropertiesToURL(String url, String callerClassName, Properties properties) {
-    LOG.finest("++enter++  " + callerClassName);
+    LOG.finest(() -> "++enter++  " + callerClassName);
+    if (properties == null || properties.isEmpty()) {
+      return url;
+    }
     StringBuilder urlBuilder = new StringBuilder(url);
     for (Entry<Object, Object> entry : properties.entrySet()) {
-      if (entry.getValue() != null && !"".equals(entry.getValue())) {
-        LOG.finest("Appending %s with value %s to URL", entry.getKey(), entry.getValue());
-        String encodedValue =
-            UrlEscapers.urlFormParameterEscaper()
-                .escape((String) entry.getValue())
-                .replace("+", "%20");
-        urlBuilder.append(";").append(entry.getKey()).append("=").append(encodedValue);
+      Object rawKey = entry.getKey();
+      Object rawValue = entry.getValue();
+      if (rawKey != null && rawValue != null) {
+        String key = String.valueOf(rawKey);
+        String valueStr = String.valueOf(rawValue);
+        if (!valueStr.isEmpty()) {
+          LOG.finest(
+              () ->
+                  String.format(
+                      "Appending %s with value %s to URL",
+                      BigQueryConnection.sanitizeForLog(key),
+                      BigQueryConnection.maskPropertyValue(key, valueStr)));
+          String encodedValue =
+              UrlEscapers.urlFormParameterEscaper().escape(valueStr).replace("+", "%20");
+          urlBuilder.append(";").append(key).append("=").append(encodedValue);
+        }
       }
     }
     return urlBuilder.toString();
@@ -972,5 +1016,43 @@ final class BigQueryJdbcUrlUtility {
     }
 
     return DatasetId.of(trimmed);
+  }
+
+  /**
+   * Reads {@code GOOGLE_CLOUD_UNIVERSE_DOMAIN} from the environment. Returns {@code null} when the
+   * variable is unset, or {@code googleapis.com} when set to an empty/whitespace string so callers
+   * override GAX EndpointContext's raw {@code System.getenv} read instead of producing an empty
+   * host.
+   */
+  static String getEnvUniverseDomain() {
+    return resolveEnvUniverseDomain(readRawEnvUniverseDomain());
+  }
+
+  static String readRawEnvUniverseDomain() {
+    return System.getenv(GOOGLE_CLOUD_UNIVERSE_DOMAIN_ENV_VAR);
+  }
+
+  static String resolveEnvUniverseDomain(String rawEnvValue) {
+    if (rawEnvValue == null) {
+      return null;
+    }
+    String trimmed = rawEnvValue.trim();
+    return trimmed.isEmpty() ? DEFAULT_UNIVERSE_DOMAIN_VALUE : trimmed;
+  }
+
+  /** Trims a universe domain string and normalizes empty/whitespace values to {@code null}. */
+  static String normalizeUniverseDomain(String universeDomain) {
+    if (universeDomain == null) {
+      return null;
+    }
+    String trimmed = universeDomain.trim();
+    return trimmed.isEmpty() ? null : trimmed;
+  }
+
+  /** Derives the Security Token Service (STS) token URI from the resolved universe domain. */
+  static String formatByoidTokenUri(String universeDomain) {
+    String normalized = normalizeUniverseDomain(universeDomain);
+    String domain = normalized != null ? normalized : DEFAULT_UNIVERSE_DOMAIN_VALUE;
+    return String.format(STS_TOKEN_URI_FORMAT, domain);
   }
 }
