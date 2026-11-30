@@ -155,6 +155,19 @@ public class BigQueryDriverTest extends BigQueryJdbcLoggingBaseTest {
 
     assertThat(connection).isNotNull();
     assertThat(connection.isClosed()).isFalse();
+
+    // Non-OpenTelemetry value records a warning key; empty string is ignored like other properties.
+    Properties wrongTypeProps = new Properties();
+    wrongTypeProps.setProperty("customOpenTelemetry", "not-an-otel-instance");
+    BigQueryDriver.ValidatedConnectionProperties wrongTypeValidated =
+        BigQueryDriver.validateAndCanonicalizeProperties(wrongTypeProps);
+    assertThat(wrongTypeValidated.customOpenTelemetry).isNull();
+    assertThat(wrongTypeValidated.unknownPropertyKeys).containsExactly("customOpenTelemetry");
+
+    Properties emptyOtelProps = new Properties();
+    emptyOtelProps.setProperty("customOpenTelemetry", "");
+    assertThat(BigQueryDriver.validateAndCanonicalizeProperties(emptyOtelProps).unknownPropertyKeys)
+        .isEmpty();
   }
 
   @Test
