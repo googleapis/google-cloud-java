@@ -20,6 +20,7 @@ import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
@@ -31,6 +32,8 @@ import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.withSettings;
 
 import com.google.auth.Credentials;
+import com.google.auth.oauth2.AccessToken;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.spanner.BatchClient;
 import com.google.cloud.spanner.DatabaseClient;
@@ -41,6 +44,7 @@ import com.google.cloud.spanner.Spanner;
 import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.SpannerOptions;
 import com.google.cloud.spanner.connection.ConnectionImpl.LeakedConnectionException;
+import com.google.cloud.spanner.connection.ConnectionOptions.StartupPropertyPolicy;
 import com.google.cloud.spanner.connection.SpannerPool.CheckAndCloseSpannersMode;
 import com.google.cloud.spanner.connection.SpannerPool.CredentialsKey;
 import com.google.cloud.spanner.connection.SpannerPool.SpannerPoolKey;
@@ -1275,5 +1279,154 @@ public class SpannerPoolTest {
 
     assertEquals(defaultKey, keyWithNullProvider);
     assertEquals(defaultKey.hashCode(), keyWithNullProvider.hashCode());
+  }
+
+  @Test
+  public void testSpannerPoolKeyReuseWithStartupPropertyPolicyReject() {
+    ConnectionOptions optionsA =
+        ConnectionOptions.newBuilder()
+            .setStartupPropertyPolicy(StartupPropertyPolicy.REJECT)
+            .setUri(URI + "?autocommit=true;readonly=false;maxPartitions=10;optimizerVersion=1")
+            .setConnectionPropertyValue(
+                ConnectionPropertyValue.of(ConnectionProperties.DIALECT, Dialect.POSTGRESQL))
+            .setConnectionPropertyValue(
+                ConnectionPropertyValue.of(ConnectionProperties.USE_PLAIN_TEXT, true))
+            .setConnectionPropertyValue(
+                ConnectionPropertyValue.of(ConnectionProperties.ENDPOINT, "localhost:9010"))
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    ConnectionOptions optionsB =
+        ConnectionOptions.newBuilder()
+            .setStartupPropertyPolicy(StartupPropertyPolicy.REJECT)
+            .setUri(URI + "?autocommit=false;readonly=true;maxPartitions=20;optimizerVersion=2")
+            .setConnectionPropertyValue(
+                ConnectionPropertyValue.of(ConnectionProperties.DIALECT, Dialect.POSTGRESQL))
+            .setConnectionPropertyValue(
+                ConnectionPropertyValue.of(ConnectionProperties.USE_PLAIN_TEXT, true))
+            .setConnectionPropertyValue(
+                ConnectionPropertyValue.of(ConnectionProperties.ENDPOINT, "localhost:9010"))
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+
+    SpannerPoolKey keyA = SpannerPoolKey.of(optionsA);
+    SpannerPoolKey keyB = SpannerPoolKey.of(optionsB);
+    assertEquals(keyA, keyB);
+    assertEquals(keyA.hashCode(), keyB.hashCode());
+
+    SpannerPool pool = createSubjectAndMocks();
+    Spanner spannerA = pool.getSpanner(optionsA, connection1);
+    Spanner spannerB = pool.getSpanner(optionsB, connection2);
+    assertSame(spannerA, spannerB);
+
+    pool.removeConnection(optionsA, connection1);
+    pool.removeConnection(optionsB, connection2);
+    pool.checkAndCloseSpanners(CheckAndCloseSpannersMode.ERROR);
+  }
+
+  @Test
+  public void testSpannerPoolKeyUniverseDomain() {
+    ConnectionOptions omitted =
+        ConnectionOptions.newBuilder()
+            .setUri(URI)
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    ConnectionOptions empty =
+        ConnectionOptions.newBuilder()
+            .setUri(URI + "?universeDomain=")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    ConnectionOptions explicitGdu =
+        ConnectionOptions.newBuilder()
+            .setUri(URI + "?universeDomain=googleapis.com")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    ConnectionOptions explicitCustom =
+        ConnectionOptions.newBuilder()
+            .setUri(URI + "?universeDomain=custom.example")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+
+    SpannerPoolKey omittedKey = SpannerPoolKey.of(omitted);
+    SpannerPoolKey emptyKey = SpannerPoolKey.of(empty);
+    SpannerPoolKey explicitGduKey = SpannerPoolKey.of(explicitGdu);
+    SpannerPoolKey explicitCustomKey = SpannerPoolKey.of(explicitCustom);
+
+    // Omitted and explicit empty universeDomain both normalize to null and share one pool key.
+    assertEquals(omittedKey, emptyKey);
+    assertEquals(omittedKey.hashCode(), emptyKey.hashCode());
+
+    // Explicit universeDomain values must remain distinct from unset/empty and from each other.
+    assertNotEquals(omittedKey, explicitGduKey);
+    assertNotEquals(omittedKey, explicitCustomKey);
+    assertNotEquals(explicitGduKey, explicitCustomKey);
+  }
+
+  @Test
+  public void testEndpointOnlyJdbcUrlDisablesBuiltInMetrics() {
+    SpannerOptions.useEnvironment(new SpannerOptions.SpannerEnvironment() {});
+    try {
+      ConnectionOptions endpointOnly =
+          ConnectionOptions.newBuilder()
+              .setUri("cloudspanner://spanner.tpc.example/projects/p/instances/i/databases/d")
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      try (Spanner spanner =
+          SpannerPool.INSTANCE.createSpanner(SpannerPoolKey.of(endpointOnly), endpointOnly)) {
+        assertFalse(spanner.getOptions().isEnableBuiltInMetrics());
+      }
+
+      ConnectionOptions withUniverseDomain =
+          ConnectionOptions.newBuilder()
+              .setUri(
+                  "cloudspanner://spanner.tpc.example/projects/p/instances/i/databases/d"
+                      + ";universeDomain=tpc.example")
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      try (Spanner spanner =
+          SpannerPool.INSTANCE.createSpanner(
+              SpannerPoolKey.of(withUniverseDomain), withUniverseDomain)) {
+        assertTrue(spanner.getOptions().isEnableBuiltInMetrics());
+      }
+
+      ConnectionOptions defaultHost =
+          ConnectionOptions.newBuilder()
+              .setUri("cloudspanner:/projects/p/instances/i/databases/d")
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      try (Spanner spanner =
+          SpannerPool.INSTANCE.createSpanner(SpannerPoolKey.of(defaultHost), defaultHost)) {
+        assertTrue(spanner.getOptions().isEnableBuiltInMetrics());
+      }
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testEndpointPropertyWithCredentialsDisablesBuiltInMetrics() {
+    SpannerOptions.useEnvironment(
+        new SpannerOptions.SpannerEnvironment() {
+          @Override
+          public boolean isEnableGRPCBuiltInMetrics() {
+            return true;
+          }
+        });
+    try {
+      ConnectionOptions endpointPropertyOnly =
+          ConnectionOptions.newBuilder()
+              .setUri(
+                  "cloudspanner:/projects/p/instances/i/databases/d"
+                      + "?endpoint=spanner.tpc.example:443")
+              .setCredentials(GoogleCredentials.create(new AccessToken("test-token", null)))
+              .build();
+      try (Spanner spanner =
+          SpannerPool.INSTANCE.createSpanner(
+              SpannerPoolKey.of(endpointPropertyOnly), endpointPropertyOnly)) {
+        assertFalse(spanner.getOptions().isEnableBuiltInMetrics());
+        assertNull(spanner.getOptions().getBuiltInOpenTelemetry());
+      }
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
   }
 }
