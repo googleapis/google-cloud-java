@@ -53,6 +53,7 @@ public class BulkReadIT {
     String family = testEnvRule.env().getFamilyId();
     String rowPrefix = UUID.randomUUID().toString();
     int numRows = 10;
+    long timestampMicros = System.currentTimeMillis() * 1_000;
 
     BulkMutation bulkMutation = BulkMutation.create(testEnvRule.env().getTableId());
     List<Row> expectedRows = new ArrayList<>();
@@ -60,7 +61,7 @@ public class BulkReadIT {
     for (int i = 0; i < numRows; i++) {
       bulkMutation.add(
           RowMutationEntry.create(rowPrefix + "-" + i)
-              .setCell(family, "qualifier", 10_000L, "value-" + i));
+              .setCell(family, "qualifier", timestampMicros, "value-" + i));
       expectedRows.add(
           Row.create(
               ByteString.copyFromUtf8(rowPrefix + "-" + i),
@@ -68,7 +69,7 @@ public class BulkReadIT {
                   RowCell.create(
                       family,
                       ByteString.copyFromUtf8("qualifier"),
-                      10_000L,
+                      timestampMicros,
                       ImmutableList.<String>of(),
                       ByteString.copyFromUtf8("value-" + i)))));
     }
@@ -121,6 +122,7 @@ public class BulkReadIT {
     String family = testEnvRule.env().getFamilyId();
     String rowPrefix = AUTHORIZED_VIEW_ROW_PREFIX + UUID.randomUUID();
     int numRows = 10;
+    long timestampMicros = System.currentTimeMillis() * 1_000;
 
     BulkMutation bulkMutation = BulkMutation.create(testEnvRule.env().getTableId());
     List<Row> expectedRows = new ArrayList<>();
@@ -128,7 +130,7 @@ public class BulkReadIT {
     for (int i = 0; i < numRows; i++) {
       bulkMutation.add(
           RowMutationEntry.create(rowPrefix + "-" + i)
-              .setCell(family, AUTHORIZED_VIEW_COLUMN_QUALIFIER, 10_000L, "value-" + i));
+              .setCell(family, AUTHORIZED_VIEW_COLUMN_QUALIFIER, timestampMicros, "value-" + i));
       expectedRows.add(
           Row.create(
               ByteString.copyFromUtf8(rowPrefix + "-" + i),
@@ -136,7 +138,7 @@ public class BulkReadIT {
                   RowCell.create(
                       family,
                       ByteString.copyFromUtf8(AUTHORIZED_VIEW_COLUMN_QUALIFIER),
-                      10_000L,
+                      timestampMicros,
                       ImmutableList.<String>of(),
                       ByteString.copyFromUtf8("value-" + i)))));
     }
@@ -144,7 +146,7 @@ public class BulkReadIT {
     String rowPrefixForRowOutsideAuthorizedView = rowPrefix + numRows;
     bulkMutation.add(
         RowMutationEntry.create(rowPrefixForRowOutsideAuthorizedView)
-            .setCell(family, "outside-authorized-view", 10_000L, "test-value"));
+            .setCell(family, "outside-authorized-view", timestampMicros, "test-value"));
     client.bulkMutateRows(bulkMutation);
 
     try (Batcher<ByteString, Row> batcher = client.newBulkReadRowsBatcher(authorizedViewId)) {
