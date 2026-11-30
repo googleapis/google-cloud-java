@@ -9,7 +9,7 @@ This directory in `google-cloud-java` contains the foundational modules for buil
 - **[api-common-java](./api-common-java/README.md)**: foundational types and utilities for Google APIs
   (stability annotations, `ApiFuture`, path templates, and resource names).
 - **[java-core](./java-core/README.md)**: shared core library for handwritten Google Cloud Java client libraries.
-- **[java-showcase-3.25.8](./java-showcase-3.25.8/README.md)**: demonstration of the generated client
+- **[java-showcase](../java-showcase/README.md)**: demonstration of the generated client
   library for the "Showcase" API.
 - **[gapic-generator-java-bom](./gapic-generator-java-bom)**: the Bill of Materials for the libraries
   produced from this directory. This is used by [java-shared-dependencies](./java-shared-dependencies/first-party-dependencies/pom.xml).
