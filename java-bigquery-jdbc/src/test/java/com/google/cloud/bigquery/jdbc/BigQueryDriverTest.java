@@ -96,7 +96,7 @@ public class BigQueryDriverTest extends BigQueryJdbcLoggingBaseTest {
   }
 
   @Test
-  public void testGetPropertyInfoReturnsValidProperties() {
+  public void testGetPropertyInfoReturnsValidProperties() throws SQLException {
     DriverPropertyInfo[] res =
         bigQueryDriver.getPropertyInfo(
             "jdbc:bigquery:https://google.com:8080;projectId=123456;OAuthType=3", new Properties());
@@ -556,7 +556,7 @@ public class BigQueryDriverTest extends BigQueryJdbcLoggingBaseTest {
   }
 
   @Test
-  public void testGetPropertyInfo_returnsNullForSecretsAndHandlesInvalidUrls() {
+  public void testGetPropertyInfo_returnsNullForSecretsAndHandlesInvalidUrls() throws SQLException {
     String connectionUrl =
         "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;"
             + "ProjectId=visible-proj;OAuthType=2;Location=US";
@@ -610,7 +610,7 @@ public class BigQueryDriverTest extends BigQueryJdbcLoggingBaseTest {
     injectedKeyProperties.setProperty(
         "custom=1;EndpointOverrides", "BIGQUERY=https://127.0.0.1:8443");
     Assertions.assertThrows(
-        BigQueryJdbcRuntimeException.class,
+        BigQueryJdbcException.class,
         () -> bigQueryDriver.getPropertyInfo(connectionUrl, injectedKeyProperties));
   }
 }

@@ -286,6 +286,18 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 | `gcpTelemetryCredentials` | `null` | File path or raw JSON credentials string for OpenTelemetry GCP exporters. |
 | `useGlobalOpenTelemetry` | `false` | Instructs the driver to register with the global OpenTelemetry instance (`GlobalOpenTelemetry`) in the JVM environment. |
 
+### Configuration precedence and credential handling
+
+- When a property is set in more than one place, `DataSource` setters win over
+  `Properties`, which win over the JDBC URL. An explicit
+  `EnableDiagnosticTelemetry` opt-out (`0` or `false`) in any source always wins.
+- `DatabaseMetaData.getURL()` omits credentials and unknown properties, so it
+  cannot be used to open a second connection.
+- `Driver.getPropertyInfo()` returns `null` as the value of credential properties.
+- `Labels` and `QueryProperties` reject duplicate or empty keys.
+- `Properties` keys must not contain `;`, `=`, control characters, or leading or
+  trailing spaces.
+
 ---
 
 ## 5. Data Type Mapping Reference

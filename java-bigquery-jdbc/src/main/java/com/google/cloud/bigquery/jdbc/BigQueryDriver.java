@@ -505,10 +505,19 @@ public class BigQueryDriver implements Driver {
    * @param url the BigQuery connection URL
    * @param info a proposed list BigQuery connection properties
    * @return an array of {@code DriverPropertyInfo} objects describing possible properties.
+   * @throws SQLException if the connection URL or properties cannot be parsed
    * @see Driver#getPropertyInfo(String, Properties)
    */
   @Override
-  public DriverPropertyInfo[] getPropertyInfo(String url, Properties info) {
+  public DriverPropertyInfo[] getPropertyInfo(String url, Properties info) throws SQLException {
+    try {
+      return describeProperties(url, info);
+    } catch (BigQueryJdbcRuntimeException | IllegalArgumentException e) {
+      throw new BigQueryJdbcException("Failed to parse connection URL properties", e);
+    }
+  }
+
+  private DriverPropertyInfo[] describeProperties(String url, Properties info) {
     LOG.finest("++enter++");
     if (url == null || !url.startsWith("jdbc:bigquery:")) {
       return new DriverPropertyInfo[0];
