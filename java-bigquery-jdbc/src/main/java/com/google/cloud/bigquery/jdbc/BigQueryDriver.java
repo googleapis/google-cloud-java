@@ -157,14 +157,15 @@ public class BigQueryDriver implements Driver {
           Collections.emptyMap(), Collections.emptyList(), null);
     }
     Properties propertiesSnapshot = (Properties) callerProperties.clone();
+    Map<String, String> canonicalProperties = new LinkedHashMap<>();
+    List<String> unknownPropertyKeys = new ArrayList<>();
     OpenTelemetry customOpenTelemetry = null;
     Object customOpenTelemetryValue = propertiesSnapshot.get("customOpenTelemetry");
     if (customOpenTelemetryValue instanceof OpenTelemetry) {
       customOpenTelemetry = (OpenTelemetry) customOpenTelemetryValue;
+    } else if (customOpenTelemetryValue != null && !"".equals(customOpenTelemetryValue)) {
+      unknownPropertyKeys.add("customOpenTelemetry");
     }
-
-    Map<String, String> canonicalProperties = new LinkedHashMap<>();
-    List<String> unknownPropertyKeys = new ArrayList<>();
 
     // Pass 1: record inherited String defaults that are not directly shadowed in
     // propertiesSnapshot.
