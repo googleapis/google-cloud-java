@@ -1266,4 +1266,57 @@ public class AsyncResultSetImplLifecycleAndConcurrencyTest {
       assertEquals(1, failingStartCalls.get());
     }
   }
+
+  @Test(timeout = 60_000)
+  public void testCancelAfterCallbackDoneWhileProducerStillRunningPreservesDoneState()
+      throws Exception {
+    CountDownLatch producerInRow2Latch = new CountDownLatch(1);
+    CountDownLatch releaseProducerLatch = new CountDownLatch(1);
+    CountDownLatch callbackInvokedLatch = new CountDownLatch(1);
+    ExecutorService callbackExecutor = Executors.newSingleThreadExecutor();
+    ResultSet slowRow2Delegate = mock(ResultSet.class);
+    AtomicInteger nextCalls = new AtomicInteger();
+    when(slowRow2Delegate.next())
+        .thenAnswer(
+            invocation -> {
+              if (nextCalls.incrementAndGet() == 1) {
+                return true;
+              }
+              producerInRow2Latch.countDown();
+              assertTrue(releaseProducerLatch.await(30, TimeUnit.SECONDS));
+              return false;
+            });
+    when(slowRow2Delegate.getCurrentRowAsStruct())
+        .thenReturn(Struct.newBuilder().set("id").to(1L).build());
+
+    try (AsyncResultSetImpl resultSet =
+        new AsyncResultSetImpl(simpleProvider, slowRow2Delegate, 4)) {
+      ApiFuture<Void> future =
+          resultSet.setCallback(
+              callbackExecutor,
+              cursor -> {
+                assertEquals(CursorState.OK, cursor.tryNext());
+                assertEquals(1L, cursor.getLong(0));
+                callbackInvokedLatch.countDown();
+                return CallbackResponse.DONE;
+              });
+
+      assertTrue(producerInRow2Latch.await(30, TimeUnit.SECONDS));
+      assertTrue(callbackInvokedLatch.await(30, TimeUnit.SECONDS));
+      callbackExecutor.submit(() -> null).get(30, TimeUnit.SECONDS);
+
+      assertEquals(AsyncResultSetImpl.State.DONE, resultSet.getState());
+      assertFalse(future.isDone());
+
+      resultSet.cancel();
+      assertEquals(AsyncResultSetImpl.State.DONE, resultSet.getState());
+
+      releaseProducerLatch.countDown();
+      assertNull(future.get(30, TimeUnit.SECONDS));
+      assertEquals(AsyncResultSetImpl.State.DONE, resultSet.getState());
+    } finally {
+      releaseProducerLatch.countDown();
+      callbackExecutor.shutdownNow();
+    }
+  }
 }

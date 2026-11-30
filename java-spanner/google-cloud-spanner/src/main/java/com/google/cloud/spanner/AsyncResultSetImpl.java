@@ -973,7 +973,7 @@ class AsyncResultSetImpl extends ForwardingStructReader
       Preconditions.checkState(
           state != State.INITIALIZED && state != State.SYNC,
           "cannot cancel a result set without a callback");
-      if (completed) {
+      if (completed || state == State.DONE || cursorReturnedDoneOrException) {
         return;
       }
       if (cancelledException == null) {
@@ -981,9 +981,7 @@ class AsyncResultSetImpl extends ForwardingStructReader
             SpannerExceptionFactory.newSpannerException(
                 ErrorCode.CANCELLED, "This AsyncResultSet has been cancelled");
       }
-      if (!cursorReturnedDoneOrException) {
-        executionException = null;
-      }
+      executionException = null;
       state = State.CANCELLED;
     }
     closeDelegateResultSet();

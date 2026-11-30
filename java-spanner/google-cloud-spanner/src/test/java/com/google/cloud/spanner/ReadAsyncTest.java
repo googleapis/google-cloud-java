@@ -52,6 +52,7 @@ import java.util.List;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.ConcurrentLinkedDeque;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
@@ -622,6 +623,87 @@ public class ReadAsyncTest {
     }
     assertTrue(assertedOnDone.get());
     assertEquals(expectedValues, actualValues);
+  }
+
+  @Test(timeout = 60_000)
+  public void cancelAfterCursorStateDonePreservesSuccess() throws Exception {
+    List<String> actualValues = Collections.synchronizedList(new ArrayList<>());
+    CountDownLatch doneObservedLatch = new CountDownLatch(1);
+    CountDownLatch cancelCalledLatch = new CountDownLatch(1);
+    try (AsyncResultSet resultSet =
+        client.singleUse().executeQueryAsync(READ_MULTIPLE_KEY_VALUE_STATEMENT)) {
+      ApiFuture<Void> finished =
+          resultSet.setCallback(
+              executor,
+              cursor -> {
+                while (true) {
+                  switch (cursor.tryNext()) {
+                    case OK:
+                      actualValues.add(cursor.getString("Value"));
+                      break;
+                    case NOT_READY:
+                      return CallbackResponse.CONTINUE;
+                    case DONE:
+                      doneObservedLatch.countDown();
+                      try {
+                        assertTrue(cancelCalledLatch.await(30, TimeUnit.SECONDS));
+                      } catch (InterruptedException interruptedException) {
+                        Thread.currentThread().interrupt();
+                        throw new RuntimeException(interruptedException);
+                      }
+                      assertEquals(READ_TABLE_TYPE, cursor.getType());
+                      return CallbackResponse.DONE;
+                  }
+                }
+              });
+
+      assertTrue(doneObservedLatch.await(30, TimeUnit.SECONDS));
+      resultSet.cancel();
+      cancelCalledLatch.countDown();
+      assertNull(finished.get(30, TimeUnit.SECONDS));
+    } finally {
+      cancelCalledLatch.countDown();
+    }
+    assertEquals(Arrays.asList("v1", "v2", "v3"), actualValues);
+  }
+
+  @Test(timeout = 60_000)
+  public void cancelAfterCursorExceptionPreservesOriginalError() throws Exception {
+    Statement failingStatement = Statement.of("SELECT * FROM MissingTable");
+    mockSpanner.putStatementResult(
+        StatementResult.exception(
+            failingStatement,
+            Status.INVALID_ARGUMENT.withDescription("missing table").asRuntimeException()));
+    CountDownLatch exceptionObservedLatch = new CountDownLatch(1);
+    CountDownLatch cancelCalledLatch = new CountDownLatch(1);
+    try (AsyncResultSet resultSet = client.singleUse().executeQueryAsync(failingStatement)) {
+      ApiFuture<Void> finished =
+          resultSet.setCallback(
+              executor,
+              cursor -> {
+                SpannerException thrown = assertThrows(SpannerException.class, cursor::tryNext);
+                assertEquals(ErrorCode.INVALID_ARGUMENT, thrown.getErrorCode());
+                exceptionObservedLatch.countDown();
+                try {
+                  assertTrue(cancelCalledLatch.await(30, TimeUnit.SECONDS));
+                } catch (InterruptedException interruptedException) {
+                  Thread.currentThread().interrupt();
+                  throw new RuntimeException(interruptedException);
+                }
+                return CallbackResponse.DONE;
+              });
+
+      assertTrue(exceptionObservedLatch.await(30, TimeUnit.SECONDS));
+      resultSet.cancel();
+      cancelCalledLatch.countDown();
+      ExecutionException executionException =
+          assertThrows(ExecutionException.class, () -> finished.get(30, TimeUnit.SECONDS));
+      assertEquals(
+          ErrorCode.INVALID_ARGUMENT,
+          ((SpannerException) executionException.getCause()).getErrorCode());
+    } finally {
+      cancelCalledLatch.countDown();
+    }
   }
 
   private Spanner createSingleThreadSpanner(
