@@ -134,7 +134,7 @@ class ErrorTypeUtilTest {
             ErrorTypeUtil.extractErrorType(
                 new DeadlineExceededException(
                     "timeout", null, new FakeStatusCode(StatusCode.Code.DEADLINE_EXCEEDED), false)))
-        .isEqualTo(StatusCode.Code.DEADLINE_EXCEEDED.toString());
+        .isEqualTo(ErrorTypeUtil.ErrorType.CLIENT_TIMEOUT.toString());
   }
 
   @Test
