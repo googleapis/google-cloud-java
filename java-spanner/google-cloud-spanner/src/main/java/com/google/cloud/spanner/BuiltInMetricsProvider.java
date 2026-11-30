@@ -81,7 +81,8 @@ class BuiltInMetricsProvider {
   private static final Object PID_AND_HOST_LOCK = new Object();
   private static volatile String cachedPidAndHost;
 
-  private static String location;
+  private static final Object LOCATION_LOCK = new Object();
+  private static volatile String location;
 
   private static final String default_location = "global";
 
@@ -444,22 +445,49 @@ class BuiltInMetricsProvider {
   }
 
   static String detectClientLocation() {
-    if (location == null) {
-      location = default_location;
-      if (quickCheckIsRunningOnGcp()) {
-        Attributes detectedResourceAttributes = new GCPResourceProvider().getAttributes();
-        // All platform except GKE uses "cloud.region" for region attribute.
-        // GKE could either use "cloud.region" or "cloud.availability_zone" for region attribute.
-        String region = detectedResourceAttributes.get(AttributeKey.stringKey("cloud.region"));
-        String gkeZonalClusterLocation =
-            detectedResourceAttributes.get(AttributeKey.stringKey("cloud.availability_zone"));
-        if (region == null && gkeZonalClusterLocation != null) {
-          region = gkeZonalClusterLocation;
-        }
-        location = region == null ? location : region;
-      }
+    return detectClientLocation(BuiltInMetricsProvider::resolveGcpLocation);
+  }
+
+  /**
+   * Resolves and caches the client's GCP location once per JVM, ensuring concurrent clients wait
+   * for the first resolution to complete instead of observing an intermediate default value.
+   */
+  @VisibleForTesting
+  static String detectClientLocation(Supplier<String> locationResolver) {
+    String cachedLocation = location;
+    if (cachedLocation != null) {
+      return cachedLocation;
     }
-    return location;
+    synchronized (LOCATION_LOCK) {
+      if (location == null) {
+        String resolved = locationResolver.get();
+        location = resolved == null ? default_location : resolved;
+      }
+      return location;
+    }
+  }
+
+  private static String resolveGcpLocation() {
+    if (!quickCheckIsRunningOnGcp()) {
+      return default_location;
+    }
+    Attributes detectedResourceAttributes = new GCPResourceProvider().getAttributes();
+    // All platform except GKE uses "cloud.region" for region attribute.
+    // GKE could either use "cloud.region" or "cloud.availability_zone" for region attribute.
+    String region = detectedResourceAttributes.get(AttributeKey.stringKey("cloud.region"));
+    String gkeZonalClusterLocation =
+        detectedResourceAttributes.get(AttributeKey.stringKey("cloud.availability_zone"));
+    if (region == null && gkeZonalClusterLocation != null) {
+      region = gkeZonalClusterLocation;
+    }
+    return region == null ? default_location : region;
+  }
+
+  @VisibleForTesting
+  static void resetLocationForTesting() {
+    synchronized (LOCATION_LOCK) {
+      location = null;
+    }
   }
 
   /**

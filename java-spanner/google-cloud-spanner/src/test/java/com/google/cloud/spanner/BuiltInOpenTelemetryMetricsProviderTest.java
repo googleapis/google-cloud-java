@@ -48,6 +48,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Supplier;
 import javax.annotation.Nullable;
@@ -583,6 +584,66 @@ public class BuiltInOpenTelemetryMetricsProviderTest {
       blockingExportResult.succeed();
       blockingShutdownResult.succeed();
       provider.reset();
+    }
+  }
+
+  @Test
+  public void testConcurrentDetectClientLocationWaitsForFirstResolution() throws Exception {
+    BuiltInMetricsProvider.resetLocationForTesting();
+    CountDownLatch resolverEntered = new CountDownLatch(1);
+    CountDownLatch allowResolve = new CountDownLatch(1);
+    CountDownLatch secondThreadStarted = new CountDownLatch(1);
+    AtomicInteger resolutionCalls = new AtomicInteger();
+    AtomicReference<String> firstResult = new AtomicReference<>();
+    AtomicReference<String> secondResult = new AtomicReference<>();
+
+    Thread firstThread =
+        new Thread(
+            () ->
+                firstResult.set(
+                    BuiltInMetricsProvider.detectClientLocation(
+                        () -> {
+                          resolutionCalls.incrementAndGet();
+                          resolverEntered.countDown();
+                          try {
+                            assertTrue(allowResolve.await(5L, TimeUnit.SECONDS));
+                          } catch (InterruptedException e) {
+                            Thread.currentThread().interrupt();
+                          }
+                          return "us-central1";
+                        })));
+    Thread secondThread =
+        new Thread(
+            () -> {
+              secondThreadStarted.countDown();
+              secondResult.set(
+                  BuiltInMetricsProvider.detectClientLocation(() -> "unexpected-fallback"));
+            });
+    try {
+      firstThread.start();
+      assertTrue(resolverEntered.await(5L, TimeUnit.SECONDS));
+
+      secondThread.start();
+      assertTrue(secondThreadStarted.await(5L, TimeUnit.SECONDS));
+      long waitStartNanos = System.nanoTime();
+      while (secondThread.getState() != Thread.State.BLOCKED
+          && TimeUnit.NANOSECONDS.toSeconds(System.nanoTime() - waitStartNanos) < 5L) {
+        Thread.yield();
+      }
+      assertEquals(Thread.State.BLOCKED, secondThread.getState());
+
+      allowResolve.countDown();
+      firstThread.join(5000L);
+      secondThread.join(5000L);
+      assertFalse(firstThread.isAlive());
+      assertFalse(secondThread.isAlive());
+
+      assertEquals(1, resolutionCalls.get());
+      assertEquals("us-central1", firstResult.get());
+      assertEquals("us-central1", secondResult.get());
+    } finally {
+      allowResolve.countDown();
+      BuiltInMetricsProvider.resetLocationForTesting();
     }
   }
 
