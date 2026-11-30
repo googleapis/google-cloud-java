@@ -43,7 +43,9 @@ import java.io.IOException;
 import java.util.List;
 
 /**
- * Settings class to configure an instance of {@link BigQueryStorageClient}.
+ * Settings class to configure an instance of {@link BigQueryStorageClient}. For new applications,
+ * prefer the stable {@link com.google.cloud.bigquery.storage.v1.BigQueryReadSettings} in {@code
+ * v1}.
  *
  * <p>The default instance has everything set to sensible defaults:
  *
@@ -56,20 +58,26 @@ import java.util.List;
  *
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object. For
- * example, to set the total timeout of createReadSession to 30 seconds:
+ * example, to set a 30-second total timeout (with 10-second per-attempt RPC timeouts) for {@code
+ * createReadSession} (note that the default is 10 minutes because preparing a read session for
+ * large tables or views can take several minutes):
  *
  * <pre>{@code
  * BigQueryStorageSettings.Builder settingsBuilder = BigQueryStorageSettings.newBuilder();
- * settingsBuilder
- *     .createReadSessionSettings()
- *     .setRetrySettings(
- *         settingsBuilder
- *             .createReadSessionSettings()
- *             .getRetrySettings()
- *             .toBuilder()
- *             .setTotalTimeoutDuration(java.time.Duration.ofSeconds(30))
- *             .build());
+ * RetrySettings retrySettings =
+ *     settingsBuilder
+ *         .createReadSessionSettings()
+ *         .getRetrySettings()
+ *         .toBuilder()
+ *         .setInitialRpcTimeoutDuration(java.time.Duration.ofSeconds(10))
+ *         .setMaxRpcTimeoutDuration(java.time.Duration.ofSeconds(10))
+ *         .setTotalTimeoutDuration(java.time.Duration.ofSeconds(30))
+ *         .build();
+ * settingsBuilder.createReadSessionSettings().setRetrySettings(retrySettings);
  * BigQueryStorageSettings settings = settingsBuilder.build();
+ * try (BigQueryStorageClient client = BigQueryStorageClient.create(settings)) {
+ *   // Use client to create read sessions and read rows.
+ * }
  * }</pre>
  */
 @BetaApi

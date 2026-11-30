@@ -813,12 +813,10 @@ public class StreamWriter implements AutoCloseable {
   }
 
   /**
-   * Sets the maximum time a request is allowed to wait in the request waiting queue. Under rare
-   * conditions, an append request may wait indefinitely for a callback when the underlying network
-   * layer does not detect a broken connection. The default timeout is 5 minutes (lowered from 15
-   * minutes in <a
-   * href="https://github.com/googleapis/java-bigquerystorage/pull/2084">java-bigquerystorage#2084</a>);
-   * when exceeded, the connection closes with {@link
+   * Sets the maximum time a request is allowed to wait for a response callback after being sent.
+   * Under rare conditions, an append request may wait indefinitely for a callback when the
+   * underlying network layer does not detect a broken connection. The default timeout is 5 minutes.
+   * When exceeded, the connection closes with {@link
    * Exceptions.MaximumRequestCallbackWaitTimeExceededException}. See <a
    * href="https://docs.cloud.google.com/bigquery/docs/write-api-grpc#connections">Storage Write API
    * connections</a> for how client connections handle failures and reconnect.
@@ -994,35 +992,54 @@ public class StreamWriter implements AutoCloseable {
     }
 
     /**
-     * Enables a static shared bidi-streaming connection pool that would dynamically scale up
-     * connections based on backlog within each individual connection. A single table's traffic
-     * might be splitted into multiple connections if needed. Different tables' traffic can also be
-     * multiplexed within the same connection.
+     * Enables connection multiplexing across a shared, auto-scaling pool of gRPC connections.
+     * Writers in the same region share connections across tables when load is light and scale up to
+     * multiple connections when backlog grows, which reduces connection overhead when writing to
+     * many tables.
      *
-     * <p>Connection pooling is supported only for the {@code _default} stream. Enabling it on an
-     * application-created stream throws {@link IllegalArgumentException}. Each pool scales active
-     * connections between a lower limit (default 2, configured via {@link
-     * ConnectionWorkerPool.Settings.Builder#setMinConnectionsPerRegion(int)}) and an upper limit
-     * (default 20, configured via {@link
-     * ConnectionWorkerPool.Settings.Builder#setMaxConnectionsPerRegion(int)}), tuned through {@link
-     * ConnectionWorkerPool#setOptions(ConnectionWorkerPool.Settings)}. See <a
-     * href="https://docs.cloud.google.com/bigquery/docs/write-api-streaming#use_multiplexing">Use
-     * multiplexing</a> for enabling connection pooling on default streams in Java, and <a
-     * href="https://docs.cloud.google.com/bigquery/docs/write-api-best-practices#connection_pool_management">Connection
-     * pool management</a> for multiplexing guidance and per-project concurrent connection limits.
+     * <p>Requirements and limits:
+     *
+     * <ul>
+     *   <li>Supported only for the built-in {@code _default} stream (for example, from {@link
+     *       StreamWriter#getDefaultStreamName(TableName)}). Calling {@link #build()} with
+     *       connection pooling enabled on an application-created stream throws {@link
+     *       IllegalArgumentException}.
+     *   <li>Each regional pool scales between a minimum of 2 and a maximum of 20 active connections
+     *       by default. To change these limits, call {@link
+     *       ConnectionWorkerPool#setOptions(ConnectionWorkerPool.Settings)} with {@link
+     *       ConnectionWorkerPool.Settings.Builder#setMinConnectionsPerRegion(int)} and {@link
+     *       ConnectionWorkerPool.Settings.Builder#setMaxConnectionsPerRegion(int)} before building
+     *       the first pooled writer.
+     *   <li>Connection-level settings (such as {@code retrySettings}, {@code maxRetryDuration}, and
+     *       inflight limits) are locked in by the first writer that creates the pool for a region.
+     * </ul>
      *
      * <p>Example:
      *
      * <pre>{@code
+     * // Optional: configure process-wide pool limits before creating the first pooled writer.
      * ConnectionWorkerPool.setOptions(
      *     ConnectionWorkerPool.Settings.builder()
      *         .setMinConnectionsPerRegion(4)
      *         .setMaxConnectionsPerRegion(10)
      *         .build());
+     *
+     * StreamWriter writer =
+     *     StreamWriter.newBuilder(StreamWriter.getDefaultStreamName(tableName), client)
+     *         .setWriterSchema(protoSchema)
+     *         .setEnableConnectionPool(true)
+     *         .build();
      * }</pre>
      *
-     * @param enableConnectionPool
-     * @return Builder
+     * <p>See <a
+     * href="https://docs.cloud.google.com/bigquery/docs/write-api-streaming#use_multiplexing">Use
+     * multiplexing</a> and <a
+     * href="https://docs.cloud.google.com/bigquery/docs/write-api-best-practices#connection_pool_management">
+     * Connection pool management</a>.
+     *
+     * @param enableConnectionPool {@code true} to share connections via {@link
+     *     ConnectionWorkerPool} on the {@code _default} stream
+     * @return this builder
      */
     public Builder setEnableConnectionPool(boolean enableConnectionPool) {
       this.enableConnectionPool = enableConnectionPool;
@@ -1103,31 +1120,39 @@ public class StreamWriter implements AutoCloseable {
     }
 
     /**
-     * Sets the maximum duration to keep retrying when the underlying bidirectional gRPC stream
-     * connection closes or fails to connect due to a retryable error (default 5 minutes). Setting
-     * {@link Duration#ZERO} allows unlimited reconnect retries.
+     * Sets how long this writer keeps trying to reconnect after its underlying gRPC connection
+     * drops or fails to open due to a transient error. Defaults to 5 minutes.
      *
-     * <p>When the bidirectional gRPC connection terminates (for example, due to a server restart,
-     * network drop, or idle timeout), the writer automatically opens a new connection and re-sends
-     * any in-flight append requests. These connection-level reconnects are enabled by default and
-     * retry on {@code ABORTED}, {@code UNAVAILABLE}, {@code CANCELLED}, {@code INTERNAL}, {@code
-     * DEADLINE_EXCEEDED}, and {@code UNKNOWN} (excluding {@code RESOURCE_EXHAUSTED}). Idle stream
-     * closures also reconnect without counting against this duration, and the retry window resets
-     * once the connection receives a response callback.
+     * <p>Passing {@link Duration#ZERO} enables unlimited reconnect retries (it does not disable
+     * retries).
      *
-     * <p>This setting applies only when the gRPC connection itself fails or closes. It does not
-     * retry individual append batches rejected in {@link AppendRowsResponse#getError()} while the
-     * connection stays open, which are configured separately via {@link
-     * #setRetrySettings(RetrySettings)}. See <a
-     * href="https://docs.cloud.google.com/bigquery/docs/write-api-grpc#connections">Storage Write
-     * API connections</a> for how connections close and automatically reconnect, <a
-     * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.rpc#google.rpc.Code">google.rpc.Code</a>
-     * for gRPC status code definitions, and <a
-     * href="https://github.com/googleapis/google-cloud-java/blob/main/java-bigquerystorage/google-cloud-bigquerystorage/src/main/java/com/google/cloud/bigquery/storage/v1/ConnectionWorker.java">ConnectionWorker.java</a>
-     * for the client-library implementation of the retryable status code list.
+     * <p>How automatic reconnection works:
      *
-     * @param maxRetryDuration maximum duration for re-establishing the gRPC connection on retryable
-     *     errors, or {@link Duration#ZERO} for unlimited retries
+     * <ul>
+     *   <li>Enabled by default. If the connection closes due to a server restart, network drop, or
+     *       idle timeout, the writer reconnects automatically (re-sending any in-flight batches, or
+     *       reconnecting on the next append if idle).
+     *   <li>Retried status codes: {@code ABORTED}, {@code UNAVAILABLE}, {@code CANCELLED}, {@code
+     *       INTERNAL}, {@code DEADLINE_EXCEEDED}, and {@code UNKNOWN}. {@code RESOURCE_EXHAUSTED}
+     *       is not retried at the connection level.
+     *   <li>The retry clock resets once the reconnected stream receives a response from BigQuery.
+     *       Idle connection closures reconnect without counting against this duration.
+     *   <li>When {@link #setEnableConnectionPool(boolean)} is enabled, this value is taken from the
+     *       first writer that initializes the shared pool for that region and ignored on later
+     *       writers.
+     * </ul>
+     *
+     * <p>This setting covers only broken connections. It does not retry individual append requests
+     * that BigQuery rejects while the connection stays open. To retry per-request errors, configure
+     * {@link #setRetrySettings(RetrySettings)}.
+     *
+     * <p>See <a href="https://docs.cloud.google.com/bigquery/docs/write-api-grpc#connections">
+     * Storage Write API connections</a> and <a
+     * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.rpc#google.rpc.Code">
+     * google.rpc.Code</a>.
+     *
+     * @param maxRetryDuration maximum duration to keep reconnecting on retryable connection errors,
+     *     or {@link Duration#ZERO} for unlimited retries
      * @return this builder
      */
     public Builder setMaxRetryDuration(java.time.Duration maxRetryDuration) {
@@ -1185,46 +1210,75 @@ public class StreamWriter implements AutoCloseable {
     }
 
     /**
-     * Enables client-library automatic retries for individual append requests that BigQuery rejects
-     * in {@link AppendRowsResponse#getError()} while the bidirectional gRPC connection remains open
-     * (disabled by default).
+     * Enables automatic retries for individual append requests that BigQuery rejects with a
+     * transient error while the gRPC connection stays open (disabled by default). Without this
+     * setting, those per-request errors fail the {@link ApiFuture} returned by {@code append(...)}
+     * immediately.
      *
-     * <p>Immediate retry codes: {@code ABORTED}, {@code UNAVAILABLE}, {@code CANCELLED}, {@code
-     * DEADLINE_EXCEEDED}, {@code UNKNOWN}, and {@code INTERNAL} on application-created streams.
+     * <p>How retried status codes are handled:
      *
-     * <p>Backoff retry codes: {@code RESOURCE_EXHAUSTED}, and {@code INTERNAL} on the {@code
-     * _default} stream.
+     * <ul>
+     *   <li>Retried immediately: {@code ABORTED}, {@code UNAVAILABLE}, {@code CANCELLED}, {@code
+     *       DEADLINE_EXCEEDED}, {@code UNKNOWN}, and {@code INTERNAL} on application-created
+     *       streams (streams created via {@link
+     *       BigQueryWriteClient#createWriteStream(CreateWriteStreamRequest)}).
+     *   <li>Retried with exponential backoff: {@code RESOURCE_EXHAUSTED}, and {@code INTERNAL} on
+     *       the built-in {@code _default} stream.
+     * </ul>
      *
-     * <p>Note that {@link RetrySettings#getMaxAttempts()} sets the maximum number of retry attempts
-     * rather than total send attempts ({@code 0} disables retries). This is separate from automatic
-     * reconnection when the underlying gRPC connection itself closes or fails to connect, which is
-     * enabled by default. See {@link #setMaxRetryDuration(java.time.Duration)} for connection-level
-     * reconnect retries, <a
-     * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1#google.cloud.bigquery.storage.v1.AppendRowsResponse">AppendRowsResponse</a>
-     * for per-request errors returned on an open connection, <a
-     * href="https://docs.cloud.google.com/java/docs/client-retries">Configure client-side
-     * retries</a> for {@link RetrySettings} backoff delay parameters, <a
-     * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.rpc#google.rpc.Code">google.rpc.Code</a>
-     * for gRPC status code definitions, <a
-     * href="https://docs.cloud.google.com/bigquery/docs/write-api-grpc#connections">Storage Write
-     * API connections</a> for how connections handle errors and reconnect, and <a
-     * href="https://github.com/googleapis/google-cloud-java/blob/main/java-bigquerystorage/google-cloud-bigquerystorage/src/main/java/com/google/cloud/bigquery/storage/v1/ConnectionWorker.java">ConnectionWorker.java</a>
-     * for the client-library implementation of the retryable status code and backoff rules.
+     * <p>Supported {@link RetrySettings} fields:
+     *
+     * <ul>
+     *   <li>{@link RetrySettings.Builder#setMaxAttempts(int)}: maximum number of retry attempts
+     *       after the initial send (applied to both immediate and backoff retries, and {@code 0}
+     *       disables retries).
+     *   <li>{@link RetrySettings.Builder#setInitialRetryDelayDuration(java.time.Duration)}, {@link
+     *       RetrySettings.Builder#setRetryDelayMultiplier(double)}, and {@link
+     *       RetrySettings.Builder#setMaxRetryDelayDuration(java.time.Duration)}: control
+     *       exponential backoff delays for backoff retry codes.
+     *   <li>Timeout fields on {@link RetrySettings} are ignored. Because append requests are sent
+     *       over a long-lived bidirectional gRPC stream rather than separate unary RPCs, per-RPC
+     *       timeout settings ({@code initialRpcTimeoutDuration}, {@code maxRpcTimeoutDuration},
+     *       {@code rpcTimeoutMultiplier}) do not apply (hung callbacks are bounded separately via
+     *       {@link StreamWriter#setMaxRequestCallbackWaitTime(java.time.Duration)}). In-stream
+     *       retries are bounded only by {@code maxAttempts}, so {@code totalTimeoutDuration} is
+     *       also ignored and setting {@code maxAttempts} to {@code 0} disables retries even when
+     *       {@code totalTimeoutDuration} is set.
+     * </ul>
+     *
+     * <p>This setting is separate from automatic reconnection when the underlying gRPC connection
+     * closes or fails to connect, which is enabled by default and configured via {@link
+     * #setMaxRetryDuration(java.time.Duration)}. When {@link #setEnableConnectionPool(boolean)} is
+     * enabled, these retry settings are taken from the first writer that initializes the shared
+     * pool for that region.
      *
      * <p>Example:
      *
      * <pre>{@code
      * RetrySettings retrySettings =
      *     RetrySettings.newBuilder()
-     *         .setInitialRetryDelayDuration(java.time.Duration.ofMillis(500)) // applies to backoff retry
-     *         .setRetryDelayMultiplier(1.1) // applies to backoff retry
-     *         .setMaxAttempts(5) // applies to both immediate and backoff retries (up to 5 retries)
-     *         .setMaxRetryDelayDuration(java.time.Duration.ofMinutes(1)) // applies to backoff retry
+     *         .setInitialRetryDelayDuration(java.time.Duration.ofMillis(500))
+     *         .setRetryDelayMultiplier(1.1)
+     *         .setMaxRetryDelayDuration(java.time.Duration.ofMinutes(1))
+     *         .setMaxAttempts(5) // up to 5 retries (6 total sends)
+     *         .build();
+     * StreamWriter writer =
+     *     StreamWriter.newBuilder(streamName, client)
+     *         .setWriterSchema(protoSchema)
+     *         .setRetrySettings(retrySettings)
      *         .build();
      * }</pre>
      *
-     * @param retrySettings the retry settings to apply to per-request {@link
-     *     AppendRowsResponse#getError()} retries
+     * <p>See <a
+     * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1#google.cloud.bigquery.storage.v1.AppendRowsResponse">
+     * AppendRowsResponse</a>, <a
+     * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.rpc#google.rpc.Code">
+     * google.rpc.Code</a>, and <a
+     * href="https://docs.cloud.google.com/bigquery/docs/write-api-grpc#connections">Storage Write
+     * API connections</a>.
+     *
+     * @param retrySettings retry configuration for per-request transient errors, or {@code null} to
+     *     disable per-request retries
      * @return this builder
      */
     public Builder setRetrySettings(RetrySettings retrySettings) {
