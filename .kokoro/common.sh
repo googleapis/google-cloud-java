@@ -757,3 +757,41 @@ function install_repo_modules {
   mvn -q -B -ntp install ${projects_arg} \
     -Dcheckstyle.skip -Dfmt.skip -DskipTests -T 1C
 }
+
+# Removes non-report Maven build artifacts from **/target/ directories while
+# preserving Kokoro/Sponge log files (*sponge_log.xml and *sponge_log.txt)
+# and pruning any directories left empty underneath target/ (including target/
+# itself if empty).
+#
+# Kokoro's artifact collection rsyncs the entire workspace delta from the VM
+# before filtering by define_artifacts, so stripping compiled .class/.jar and
+# generated files from target/ avoids transferring hundreds of MBs of build
+# outputs back to the host.
+#
+# Optional $1: root directory to scan (defaults to '.').
+function cleanup_non_report_targets() {
+  local root_dir="${1:-.}"
+  if [[ ! -d "${root_dir}" ]]; then
+    return 0
+  fi
+
+  local start_seconds="${SECONDS}"
+  local cleaned_dirs=0
+  local target_dir
+
+  while IFS= read -r -d '' target_dir; do
+    cleaned_dirs=$((cleaned_dirs + 1))
+    find "${target_dir}" ! -type d \
+      ! -name '*sponge_log.xml' \
+      ! -name '*sponge_log.txt' \
+      -delete 2>/dev/null || true
+    find "${target_dir}" -depth -type d -empty -delete 2>/dev/null || true
+  done < <(
+    find -H "${root_dir}" -mindepth 1 \
+      \( -name .git -o -name target \) -prune \
+      -name target -type d -print0 2>/dev/null || true
+  )
+
+  local elapsed=$((SECONDS - start_seconds))
+  echo "Cleaned non-report artifacts from ${cleaned_dirs} target directory(ies) in ${elapsed}s"
+}
