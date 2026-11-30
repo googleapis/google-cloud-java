@@ -21,10 +21,21 @@ import com.google.cloud.bigtable.data.v2.internal.dp.DirectAccessInvestigator;
 import com.google.common.base.MoreObjects;
 
 /**
- * Set {@link
- * com.google.cloud.bigtable.data.v2.BigtableDataSettings.Builder#setMetricsProvider(MetricsProvider)},
- * to {@link NoopMetricsProvider#INSTANCE} to disable collecting and export of <a
- * href="https://cloud.google.com/bigtable/docs/client-side-metrics">client side metrics</a>.
+ * A {@link MetricsProvider} that disables caller-owned <a
+ * href="https://cloud.google.com/bigtable/docs/client-side-metrics">client-side metrics</a> export
+ * (for example, to override a previously configured {@link CustomOpenTelemetryMetricsProvider} when
+ * using {@link com.google.cloud.bigtable.data.v2.BigtableDataSettings#toBuilder()}).
+ *
+ * <p>Setting {@link
+ * com.google.cloud.bigtable.data.v2.BigtableDataSettings.Builder#setMetricsProvider(MetricsProvider)}
+ * or {@link
+ * com.google.cloud.bigtable.data.v2.stub.EnhancedBigtableStubSettings.Builder#setMetricsProvider(MetricsProvider)}
+ * to {@link NoopMetricsProvider#INSTANCE} does <strong>not</strong> disable built-in Cloud
+ * Monitoring export ({@code bigtable.googleapis.com/internal/client/*}). To disable built-in Cloud
+ * Monitoring export, call {@link
+ * com.google.cloud.bigtable.data.v2.BigtableDataSettings.Builder#disableInternalMetrics()} or
+ * {@link
+ * com.google.cloud.bigtable.data.v2.stub.EnhancedBigtableStubSettings.Builder#disableInternalMetrics()}.
  */
 public final class NoopMetricsProvider implements MetricsProvider {
 
