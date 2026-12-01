@@ -16,9 +16,7 @@
 
 package com.google.cloud.bigquery.jdbc;
 
-import com.google.cloud.logging.LogEntry;
-import com.google.cloud.logging.Logging;
-import com.google.cloud.logging.Payload;
+import com.google.logging.type.LogSeverity;
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.baggage.Baggage;
 import io.opentelemetry.api.common.AttributeKey;
@@ -31,7 +29,6 @@ import io.opentelemetry.context.Context;
 import java.text.MessageFormat;
 import java.time.Instant;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.logging.ErrorManager;
 import java.util.logging.Handler;
 import java.util.logging.Level;
@@ -88,8 +85,8 @@ public class OpenTelemetryJulHandler extends Handler {
         return;
       }
 
-      if (config.useDirectGcpLogging && config.loggingClient != null) {
-        publishToGcp(record, connectionId, config.loggingClient);
+      if (config.useDirectGcpLogging && config.gcpLogWriter != null) {
+        publishToGcp(record, connectionId, config.gcpLogWriter);
       } else if (config.openTelemetry != null) {
         publishToOTel(record, connectionId, config.openTelemetry);
       }
@@ -99,7 +96,7 @@ public class OpenTelemetryJulHandler extends Handler {
     }
   }
 
-  private void publishToGcp(LogRecord record, String connectionId, Logging loggingClient) {
+  private void publishToGcp(LogRecord record, String connectionId, GcpLogWriter logWriter) {
     Context context = Context.current();
     SpanContext spanContext = Span.fromContext(context).getSpanContext();
     String traceId = spanContext.isValid() ? spanContext.getTraceId() : null;
@@ -113,32 +110,27 @@ public class OpenTelemetryJulHandler extends Handler {
     }
 
     String formatted = formatMessage(record);
-    LogEntry.Builder builder =
-        LogEntry.newBuilder(Payload.StringPayload.of(formatted != null ? formatted : ""))
-            .setSeverity(mapGcpSeverity(record.getLevel()))
-            .setTimestamp(Instant.ofEpochMilli(record.getMillis()))
-            .setLogName(logId);
-
-    if (traceId != null) {
-      builder.setTrace(traceId);
-    }
-    if (spanId != null) {
-      builder.setSpanId(spanId);
-    }
-    if (connectionId != null) {
-      builder.addLabel(BigQueryJdbcOpenTelemetry.CONNECTION_ID_BAGGAGE_KEY, connectionId);
-    }
-
-    loggingClient.write(Collections.singleton(builder.build()));
+    logWriter.write(
+        logId,
+        mapGcpSeverity(record.getLevel()),
+        Instant.ofEpochMilli(record.getMillis()),
+        formatted != null ? formatted : "",
+        traceId,
+        spanId,
+        connectionId);
   }
 
-  private com.google.cloud.logging.Severity mapGcpSeverity(Level level) {
-    if (level == Level.SEVERE) return com.google.cloud.logging.Severity.ERROR;
-    if (level == Level.WARNING) return com.google.cloud.logging.Severity.WARNING;
-    if (level == Level.INFO) return com.google.cloud.logging.Severity.INFO;
-    if (level == Level.CONFIG) return com.google.cloud.logging.Severity.INFO;
-    if (level == Level.FINE) return com.google.cloud.logging.Severity.DEBUG;
-    return com.google.cloud.logging.Severity.DEBUG;
+  private LogSeverity mapGcpSeverity(Level level) {
+    if (level == Level.SEVERE) {
+      return LogSeverity.ERROR;
+    }
+    if (level == Level.WARNING) {
+      return LogSeverity.WARNING;
+    }
+    if (level == Level.INFO || level == Level.CONFIG) {
+      return LogSeverity.INFO;
+    }
+    return LogSeverity.DEBUG;
   }
 
   private void publishToOTel(LogRecord record, String connectionId, OpenTelemetry openTelemetry) {
@@ -217,9 +209,9 @@ public class OpenTelemetryJulHandler extends Handler {
   public void flush() {
     for (BigQueryJdbcOpenTelemetry.TelemetryConfig config :
         BigQueryJdbcOpenTelemetry.getRegisteredConfigs()) {
-      if (config.useDirectGcpLogging && config.loggingClient != null) {
+      if (config.useDirectGcpLogging && config.gcpLogWriter != null) {
         try {
-          config.loggingClient.flush();
+          config.gcpLogWriter.flush();
         } catch (Exception e) {
           reportError("Error flushing log to OpenTelemetry/GCP", e, ErrorManager.FLUSH_FAILURE);
         }
