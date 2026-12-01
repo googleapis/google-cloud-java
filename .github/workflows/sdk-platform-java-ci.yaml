@@ -174,7 +174,19 @@ jobs:
           java-version: ${{ matrix.java }}
           distribution: temurin
           cache: maven
-      - run: bazelisk version
+      - name: Cache Bazel repository downloads
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.cache/bazel-repo
+            ~/.cache/bazelisk
+          key: bazel-repo-${{ runner.os }}-${{ hashFiles('.bazeliskrc', 'MODULE.bazel', 'MODULE.bazel.lock', 'WORKSPACE', '**/*.bzl') }}
+          restore-keys: |
+            bazel-repo-${{ runner.os }}-
+      - shell: bash
+        run: |
+          source .kokoro/common.sh
+          retry_with_backoff 3 10 bazelisk version
       - name: Install all modules
         shell: bash
         run: .kokoro/build.sh
@@ -182,8 +194,11 @@ jobs:
           BUILD_SUBDIR: sdk-platform-java
           JOB_TYPE: install
       - name: Integration Tests
+        shell: bash
         run: |
-          bazelisk --batch test //sdk-platform-java/test/integration/... --test_output=errors
+          source .kokoro/common.sh
+          retry_with_backoff 3 10 bazelisk --batch fetch --repository_cache="${HOME}/.cache/bazel-repo" //sdk-platform-java/test/integration/...
+          bazelisk --batch test --repository_cache="${HOME}/.cache/bazel-repo" //sdk-platform-java/test/integration/... --test_output=errors
 
   # JDK 24+ permanently disables Security Manager. Bazel's default test runner tries to install it.
   # We must explicitly disable this behavior using shouldInstallTestSecurityManager=false.
@@ -204,7 +219,19 @@ jobs:
           java-version: ${{ matrix.java }}
           distribution: temurin
           cache: maven
-      - run: bazelisk version
+      - name: Cache Bazel repository downloads
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.cache/bazel-repo
+            ~/.cache/bazelisk
+          key: bazel-repo-${{ runner.os }}-${{ hashFiles('.bazeliskrc', 'MODULE.bazel', 'MODULE.bazel.lock', 'WORKSPACE', '**/*.bzl') }}
+          restore-keys: |
+            bazel-repo-${{ runner.os }}-
+      - shell: bash
+        run: |
+          source .kokoro/common.sh
+          retry_with_backoff 3 10 bazelisk version
       - name: Install all modules
         shell: bash
         run: .kokoro/build.sh
@@ -212,8 +239,11 @@ jobs:
           BUILD_SUBDIR: sdk-platform-java
           JOB_TYPE: install
       - name: Integration Tests
+        shell: bash
         run: |
-          bazelisk --batch test //sdk-platform-java/test/integration/... --jvmopt=-Dcom.google.testing.junit.runner.shouldInstallTestSecurityManager=false
+          source .kokoro/common.sh
+          retry_with_backoff 3 10 bazelisk --batch fetch --repository_cache="${HOME}/.cache/bazel-repo" //sdk-platform-java/test/integration/...
+          bazelisk --batch test --repository_cache="${HOME}/.cache/bazel-repo" //sdk-platform-java/test/integration/... --jvmopt=-Dcom.google.testing.junit.runner.shouldInstallTestSecurityManager=false
 
   self-service:
     needs: filter
@@ -232,7 +262,19 @@ jobs:
           java-version: ${{ matrix.java }}
           distribution: temurin
           cache: maven
-      - run: bazelisk version
+      - name: Cache Bazel repository downloads
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.cache/bazel-repo
+            ~/.cache/bazelisk
+          key: bazel-repo-${{ runner.os }}-${{ hashFiles('.bazeliskrc', 'MODULE.bazel', 'MODULE.bazel.lock', 'WORKSPACE', '**/*.bzl') }}
+          restore-keys: |
+            bazel-repo-${{ runner.os }}-
+      - shell: bash
+        run: |
+          source .kokoro/common.sh
+          retry_with_backoff 3 10 bazelisk version
       - name: Install all modules using Java 11
         shell: bash
         run: .kokoro/build.sh
@@ -240,19 +282,25 @@ jobs:
           BUILD_SUBDIR: sdk-platform-java
           JOB_TYPE: install
       - name: Gradle Build Generated Storage Client Library
+        shell: bash
         run: |
+          source .kokoro/common.sh
           echo "Building Storage lib from generated source..."
           mkdir /tmp/java-storage
-          bazelisk --batch build @com_google_googleapis//google/storage/v2:google-cloud-storage-v2-java
+          retry_with_backoff 3 10 bazelisk --batch fetch --repository_cache="${HOME}/.cache/bazel-repo" @com_google_googleapis//google/storage/v2:google-cloud-storage-v2-java
+          bazelisk --batch build --repository_cache="${HOME}/.cache/bazel-repo" @com_google_googleapis//google/storage/v2:google-cloud-storage-v2-java
           tar zxvf bazel-bin/external/com_google_googleapis/google/storage/v2/google-cloud-storage-v2-java.tar.gz -C /tmp/java-storage
           pushd /tmp/java-storage/google-cloud-storage-v2-java
           ./gradlew clean build publishToMavenLocal sourcesJar allJars
           popd
       - name: Gradle Build Generated Compute Client Library
+        shell: bash
         run: |
+          source .kokoro/common.sh
           echo "Building Compute lib from generated source..."
           mkdir /tmp/java-compute
-          bazelisk --batch build @com_google_googleapis//google/cloud/compute/v1small:google-cloud-compute-small-v1-java
+          retry_with_backoff 3 10 bazelisk --batch fetch --repository_cache="${HOME}/.cache/bazel-repo" @com_google_googleapis//google/cloud/compute/v1small:google-cloud-compute-small-v1-java
+          bazelisk --batch build --repository_cache="${HOME}/.cache/bazel-repo" @com_google_googleapis//google/cloud/compute/v1small:google-cloud-compute-small-v1-java
           tar zxvf bazel-bin/external/com_google_googleapis/google/cloud/compute/v1small/google-cloud-compute-small-v1-java.tar.gz -C /tmp/java-compute
           pushd /tmp/java-compute/google-cloud-compute-small-v1-java
           ./gradlew clean build publishToMavenLocal sourcesJar allJars
@@ -273,6 +321,15 @@ jobs:
           java-version: 11
           distribution: temurin
           cache: maven
+      - name: Cache Bazel repository downloads
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.cache/bazel-repo
+            ~/.cache/bazelisk
+          key: bazel-repo-${{ runner.os }}-${{ hashFiles('.bazeliskrc', 'MODULE.bazel', 'MODULE.bazel.lock', 'WORKSPACE', '**/*.bzl') }}
+          restore-keys: |
+            bazel-repo-${{ runner.os }}-
       - name: Install all modules using Java 11
         shell: bash
         run: .kokoro/build.sh
@@ -289,24 +346,36 @@ jobs:
         run: |
           mvn -V -B -ntp surefire:test --projects 'gapic-generator-java'
         working-directory: sdk-platform-java
-      - run: bazelisk version
+      - shell: bash
+        run: |
+          source .kokoro/common.sh
+          retry_with_backoff 3 10 bazelisk version
       - name: Integration Tests
+        shell: bash
         run: |
-          bazelisk --batch test //sdk-platform-java/test/integration/...
+          source .kokoro/common.sh
+          retry_with_backoff 3 10 bazelisk --batch fetch --repository_cache="${HOME}/.cache/bazel-repo" //sdk-platform-java/test/integration/...
+          bazelisk --batch test --repository_cache="${HOME}/.cache/bazel-repo" //sdk-platform-java/test/integration/...
       - name: Gradle Build Generated Storage Client Library
+        shell: bash
         run: |
+          source .kokoro/common.sh
           echo "Building Storage lib from generated source..."
           mkdir /tmp/java-storage
-          bazelisk --batch build @com_google_googleapis//google/storage/v2:google-cloud-storage-v2-java
+          retry_with_backoff 3 10 bazelisk --batch fetch --repository_cache="${HOME}/.cache/bazel-repo" @com_google_googleapis//google/storage/v2:google-cloud-storage-v2-java
+          bazelisk --batch build --repository_cache="${HOME}/.cache/bazel-repo" @com_google_googleapis//google/storage/v2:google-cloud-storage-v2-java
           tar zxvf bazel-bin/external/com_google_googleapis/google/storage/v2/google-cloud-storage-v2-java.tar.gz -C /tmp/java-storage
           pushd /tmp/java-storage/google-cloud-storage-v2-java
           ./gradlew clean build publishToMavenLocal sourcesJar allJars
           popd
       - name: Gradle Build Generated Compute Client Library
+        shell: bash
         run: |
+          source .kokoro/common.sh
           echo "Building Compute lib from generated source..."
           mkdir /tmp/java-compute
-          bazelisk --batch build @com_google_googleapis//google/cloud/compute/v1small:google-cloud-compute-small-v1-java
+          retry_with_backoff 3 10 bazelisk --batch fetch --repository_cache="${HOME}/.cache/bazel-repo" @com_google_googleapis//google/cloud/compute/v1small:google-cloud-compute-small-v1-java
+          bazelisk --batch build --repository_cache="${HOME}/.cache/bazel-repo" @com_google_googleapis//google/cloud/compute/v1small:google-cloud-compute-small-v1-java
           tar zxvf bazel-bin/external/com_google_googleapis/google/cloud/compute/v1small/google-cloud-compute-small-v1-java.tar.gz -C /tmp/java-compute
           pushd /tmp/java-compute/google-cloud-compute-small-v1-java
           ./gradlew clean build publishToMavenLocal sourcesJar allJars
