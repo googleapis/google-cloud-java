@@ -381,7 +381,7 @@ if [[ "${ENABLE_FLAKYBOT}" == "true" ]]; then
 fi
 
 if [[ "${CLEANUP_TARGET_DIRS}" == "true" ]]; then
-  cleanup_non_report_targets "${scriptDir}/.."
+  cleanup_non_report_targets "${scriptDir:?}/.."
 fi
 
 echo "exiting with ${RETURN_CODE}"

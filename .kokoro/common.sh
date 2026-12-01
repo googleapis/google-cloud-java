@@ -770,9 +770,23 @@ function install_repo_modules {
 #
 # Optional $1: root directory to scan (defaults to '.').
 function cleanup_non_report_targets() {
-  local root_dir="${1:-.}"
+  local root_dir="."
+  if [[ $# -gt 0 ]]; then
+    root_dir="$1"
+  fi
+  if [[ -z "${root_dir}" ]]; then
+    echo "Refusing to clean target directories: empty root path" >&2
+    return 1
+  fi
   if [[ ! -d "${root_dir}" ]]; then
     return 0
+  fi
+
+  local resolved_root
+  resolved_root=$(realpath "${root_dir}")
+  if [[ -z "${resolved_root}" || "${resolved_root}" == "/" ]]; then
+    echo "Refusing to clean target directories under root path: ${root_dir}" >&2
+    return 1
   fi
 
   local start_seconds="${SECONDS}"
@@ -787,7 +801,7 @@ function cleanup_non_report_targets() {
       -delete 2>/dev/null || true
     find "${target_dir}" -depth -type d -empty -delete 2>/dev/null || true
   done < <(
-    find -H "${root_dir}" -mindepth 1 \
+    find -H "${resolved_root}" -mindepth 1 \
       \( -name .git -o -name target \) -prune \
       -name target -type d -print0 2>/dev/null || true
   )

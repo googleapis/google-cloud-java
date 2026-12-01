@@ -549,6 +549,15 @@ function test_cleanup_non_report_targets {
     exit 1
   fi
   rm -rf "${empty_root}"
+
+  # Verify root and empty paths are refused safely
+  local unsafe_root
+  for unsafe_root in "" "/" "/.."; do
+    if (cleanup_non_report_targets "${unsafe_root}") >/dev/null 2>&1; then
+      echo "cleanup_non_report_targets should refuse unsafe root '${unsafe_root}'"
+      exit 1
+    fi
+  done
 }
 
 test_find_all_poms_with_versioned_dependency
