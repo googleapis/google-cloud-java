@@ -861,11 +861,15 @@ public final class GrpcStorageOptions extends StorageOptions
       String universeDomain =
           MoreObjects.firstNonNull(
               resolveBuilderUniverseDomain(), Credentials.GOOGLE_DEFAULT_UNIVERSE);
+      String resolvedHost = "https://storage." + universeDomain;
+      if (!isHostManuallySet()) {
+        setResolvedHostInternal(resolvedHost);
+        return new GrpcStorageOptions(this, defaults());
+      }
       GrpcStorageOptions options = new GrpcStorageOptions(this, defaults());
-      // Use the storage host for the resolved universe domain unless setHost() set a custom host;
-      // the former default host literal counts as unset.
-      if (!isHostManuallySet() || DEFAULT_HOST.equals(options.getHost())) {
-        setResolvedHostInternal("https://storage." + universeDomain);
+      // The former default host literal counts as unset.
+      if (DEFAULT_HOST.equals(options.getHost())) {
+        setResolvedHostInternal(resolvedHost);
         return new GrpcStorageOptions(this, defaults());
       }
       return options;

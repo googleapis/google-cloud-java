@@ -60,6 +60,25 @@ public final class GrpcStorageUniverseDomainTest {
     StorageSettings settings = grpcOptions.getStorageSettings();
     assertThat(settings.getEndpoint()).isEqualTo("storage.custom.example.com:443");
     assertThat(settings.getUniverseDomain()).isEqualTo(CUSTOM_UNIVERSE);
+
+    Credentials explicitCreds =
+        GoogleCredentials.newBuilder()
+            .setAccessToken(new AccessToken("test-token", null))
+            .setUniverseDomain("explicit.example.com")
+            .build();
+    GrpcStorageOptions explicitOptions =
+        StorageOptions.grpc()
+            .setProjectId("test-proj")
+            .setCredentials(explicitCreds)
+            .setUniverseDomain("explicit.example.com")
+            .setEnableGrpcClientMetrics(false)
+            .build();
+    assertThat(explicitOptions.getUniverseDomain()).isEqualTo("explicit.example.com");
+    assertThat(explicitOptions.getHost()).isEqualTo("https://storage.explicit.example.com");
+
+    StorageSettings explicitSettings = explicitOptions.getStorageSettings();
+    assertThat(explicitSettings.getEndpoint()).isEqualTo("storage.explicit.example.com:443");
+    assertThat(explicitSettings.getUniverseDomain()).isEqualTo("explicit.example.com");
   }
 
   @Test
@@ -71,6 +90,10 @@ public final class GrpcStorageUniverseDomainTest {
             .setUniverseDomain("explicit.example.com")
             .build();
     assertThat(customHostGrpc.getHost()).isEqualTo("http://localhost:8080");
+
+    GrpcStorageOptions rebuiltCustomHostGrpc =
+        customHostGrpc.toBuilder().setUniverseDomain("other.example.com").build();
+    assertThat(rebuiltCustomHostGrpc.getHost()).isEqualTo("http://localhost:8080");
 
     GrpcStorageOptions defaultHostGrpc =
         StorageOptions.grpc()
