@@ -45,6 +45,7 @@ jobs:
         filters: |
           library:
             - 'java-cloud-bom/**'
+            - '.github/workflows/java-cloud-bom-ci.yaml'
             - 'sdk-platform-java/**'
             - 'google-auth-library-java/**'
             - 'java-shared-config/**'
@@ -66,7 +67,13 @@ jobs:
         cache: 'maven'
     - run: java -version
     - name: Install modules locally
-      run: mvn install -B -ntp -Pquick-build -DskipTests=true -T 1C
+      # Parallel in-process javac (-T 1C) intermittently hits type-inference races across
+      # generated grpc-* modules. Use -fae so independent modules still finish in parallel,
+      # then fall back to a single-threaded install (Maven skips already-compiled modules).
+      # -Dmaven.javadoc.skip=true avoids unnecessary javadoc generation during local install.
+      run: |
+        mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true -T 1C -fae \
+          || mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true
     - run: .kokoro/dependencies.sh
 
   bom-content-test:
@@ -84,7 +91,13 @@ jobs:
         cache: maven
     - run: java -version
     - name: Install modules locally
-      run: mvn install -B -ntp -Pquick-build -DskipTests=true -T 1C
+      # Parallel in-process javac (-T 1C) intermittently hits type-inference races across
+      # generated grpc-* modules. Use -fae so independent modules still finish in parallel,
+      # then fall back to a single-threaded install (Maven skips already-compiled modules).
+      # -Dmaven.javadoc.skip=true avoids unnecessary javadoc generation during local install.
+      run: |
+        mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true -T 1C -fae \
+          || mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true
     - name: Install BOMs
       run: |
         mvn -B -V -ntp install -f java-cloud-bom/pom.xml -DskipTests
@@ -114,7 +127,13 @@ jobs:
         cache: maven
     - run: java -version
     - name: Install modules locally
-      run: mvn install -B -ntp -Pquick-build -DskipTests=true -T 1C
+      # Parallel in-process javac (-T 1C) intermittently hits type-inference races across
+      # generated grpc-* modules. Use -fae so independent modules still finish in parallel,
+      # then fall back to a single-threaded install (Maven skips already-compiled modules).
+      # -Dmaven.javadoc.skip=true avoids unnecessary javadoc generation during local install.
+      run: |
+        mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true -T 1C -fae \
+          || mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true
     - name: Install BOMs
       run: |
         mvn -B -V -ntp install -f java-cloud-bom/pom.xml -DskipTests
