@@ -206,6 +206,27 @@ public final class ITFastOpenFakeTest {
   }
 
   @Test
+  public void close_withAnUnclaimedByteStringFastOpenRead_closesTheSession() throws Exception {
+    ReadAsFutureByteString read10To20 =
+        ReadProjectionConfigs.asFutureByteString().withRangeSpec(RangeSpec.of(10, 10));
+    FakeStorage server =
+        fakeServer(ImmutableMap.of(OPEN_WITH_READ_OF_10_TO_20, metadataAndBytes(1, 10, 10)));
+
+    try (FakeServer fakeServer = FakeServer.of(server);
+        Storage storage = fakeServer.getGrpcStorageOptions().getService()) {
+      StorageDataClient dataClient = maybeGetStorageDataClient(storage);
+
+      ObjectReadSession session =
+          dataClient.readSession(OPEN, CTX, ImmutableList.of(read10To20)).get(5, SECONDS);
+      session.close();
+
+      assertThrows(IllegalStateException.class, () -> session.readAs(read10To20));
+    }
+
+    assertThat(requestsReceived).containsExactly(OPEN_WITH_READ_OF_10_TO_20);
+  }
+
+  @Test
   public void close_withAnUnclaimedChannelFastOpenRead_doesNotHang() throws Exception {
     BidiReadObjectRequest openWithWholeObjectRead =
         OPEN.toBuilder().addReadRanges(getReadRange(1, 0, 0)).build();
