@@ -694,6 +694,31 @@ class ExternalAccountCredentialsTest extends BaseSerializationTest {
   }
 
   @Test
+  void toBuilder_nonDefaultUniverse_withoutSetUniverseDomain_preservesDefaultTokenUrl() {
+    HashMap<String, Object> credentialSource = new HashMap<>();
+    credentialSource.put("file", "file");
+
+    IdentityPoolCredentials customUniverseCredentials =
+        IdentityPoolCredentials.newBuilder()
+            .setHttpTransportFactory(transportFactory)
+            .setAudience(
+                "//iam.googleapis.com/locations/global/workforcePools/pool/providers/provider")
+            .setSubjectTokenType("subjectTokenType")
+            .setCredentialSource(new TestCredentialSource(credentialSource))
+            .setUniverseDomain("testdomain.org")
+            .build();
+
+    assertEquals("https://sts.testdomain.org/v1/token", customUniverseCredentials.getTokenUrl());
+
+    // Plain toBuilder().build() clears tokenUrl to null when it matches the universe default and
+    // must reconstruct the same non-default STS URL when universeDomain is unchanged.
+    IdentityPoolCredentials rebuilt = customUniverseCredentials.toBuilder().build();
+
+    assertEquals("testdomain.org", rebuilt.getUniverseDomain());
+    assertEquals("https://sts.testdomain.org/v1/token", rebuilt.getTokenUrl());
+  }
+
+  @Test
   void toBuilder_setUniverseDomain_updatesDefaultTokenUrlForAws() {
     Map<String, Object> awsSourceMap = new HashMap<>();
     awsSourceMap.put("environment_id", "aws1");

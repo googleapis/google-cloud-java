@@ -835,9 +835,9 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
       // Built credentials always have tokenUrl populated, either with a custom override or with the
       // default STS URL for credentials.getUniverseDomain() (from builder defaults or gcloud JSON).
       // Clear tokenUrl to null when it equals that universe default so the configured
-      // universeDomain
-      // on toBuilder() can recompute it. Any non-default tokenUrl (e.g. mTLS STS or proxy) stays
-      // non-null and keeps priority over universeDomain, as do explicit setTokenUrl() calls.
+      // universeDomain on toBuilder() can recompute it. Any non-default tokenUrl (e.g. mTLS STS or
+      // proxy) stays non-null and keeps priority over universeDomain, as do explicit setTokenUrl()
+      // calls.
       this.tokenUrl =
           defaultTokenUrlForUniverse(credentials.getUniverseDomain()).equals(credentials.tokenUrl)
               ? null
