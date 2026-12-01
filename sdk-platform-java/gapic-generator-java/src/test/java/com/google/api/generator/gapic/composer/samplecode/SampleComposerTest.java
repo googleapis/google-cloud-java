@@ -49,10 +49,12 @@ class SampleComposerTest {
     String sampleResult = writeSample(SampleComposer.composeInlineSample(sampleBody));
     String expected =
         LineFormatter.lines(
-            "// This snippet has been automatically generated and should be regarded as a code template only.\n",
+            "// This snippet has been automatically generated and should be regarded as a code"
+                + " template only.\n",
             "// It will require modifications to work:\n",
             "// - It may require correct/in-range values for request initialization.\n",
-            "// - It may require specifying regional endpoints when creating the service client as shown in\n",
+            "// - It may require specifying regional endpoints when creating the service client as"
+                + " shown in\n",
             "// https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\n",
             "System.out.println(\"testing\");");
 
@@ -82,12 +84,16 @@ class SampleComposerTest {
             "    syncCreateExecutableSampleEmptyStatementSample();\n",
             "  }\n",
             "\n",
-            "  public static void syncCreateExecutableSampleEmptyStatementSample() throws Exception {\n",
-            "    // This snippet has been automatically generated and should be regarded as a code template only.\n",
+            "  public static void syncCreateExecutableSampleEmptyStatementSample() throws Exception"
+                + " {\n",
+            "    // This snippet has been automatically generated and should be regarded as a code"
+                + " template only.\n",
             "    // It will require modifications to work:\n",
             "    // - It may require correct/in-range values for request initialization.\n",
-            "    // - It may require specifying regional endpoints when creating the service client as shown in\n",
-            "    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\n",
+            "    // - It may require specifying regional endpoints when creating the service client"
+                + " as shown in\n",
+            "    //"
+                + " https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\n",
             "  }\n",
             "}\n",
             "// [END apiname_generated_Echo_CreateExecutableSample_EmptyStatementSample_sync]\n");
@@ -122,11 +128,14 @@ class SampleComposerTest {
             "  }\n",
             "\n",
             "  public static void syncCreateExecutableSampleMethodArgsNoVar() throws Exception {\n",
-            "    // This snippet has been automatically generated and should be regarded as a code template only.\n",
+            "    // This snippet has been automatically generated and should be regarded as a code"
+                + " template only.\n",
             "    // It will require modifications to work:\n",
             "    // - It may require correct/in-range values for request initialization.\n",
-            "    // - It may require specifying regional endpoints when creating the service client as shown in\n",
-            "    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\n",
+            "    // - It may require specifying regional endpoints when creating the service client"
+                + " as shown in\n",
+            "    //"
+                + " https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\n",
             "    System.out.println(\"Testing CreateExecutableSampleMethodArgsNoVar\");\n",
             "  }\n",
             "}\n",
@@ -171,11 +180,14 @@ class SampleComposerTest {
             "  }\n",
             "\n",
             "  public static void syncCreateExecutableSample(String content) throws Exception {\n",
-            "    // This snippet has been automatically generated and should be regarded as a code template only.\n",
+            "    // This snippet has been automatically generated and should be regarded as a code"
+                + " template only.\n",
             "    // It will require modifications to work:\n",
             "    // - It may require correct/in-range values for request initialization.\n",
-            "    // - It may require specifying regional endpoints when creating the service client as shown in\n",
-            "    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\n",
+            "    // - It may require specifying regional endpoints when creating the service client"
+                + " as shown in\n",
+            "    //"
+                + " https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\n",
             "    System.out.println(content);\n",
             "  }\n",
             "}\n",
@@ -248,7 +260,8 @@ class SampleComposerTest {
         LineFormatter.lines(
             "package com.google.example;\n",
             "\n",
-            "// [START apiname_generated_Echo_CreateExecutableSample_MethodMultipleStatements_sync]\n",
+            "// [START"
+                + " apiname_generated_Echo_CreateExecutableSample_MethodMultipleStatements_sync]\n",
             "public class SyncCreateExecutableSampleMethodMultipleStatements {\n",
             "\n",
             "  public static void main(String[] args) throws Exception {\n",
@@ -260,17 +273,21 @@ class SampleComposerTest {
             "\n",
             "  public static void syncCreateExecutableSampleMethodMultipleStatements(\n",
             "      String content, int num, Object thing) throws Exception {\n",
-            "    // This snippet has been automatically generated and should be regarded as a code template only.\n",
+            "    // This snippet has been automatically generated and should be regarded as a code"
+                + " template only.\n",
             "    // It will require modifications to work:\n",
             "    // - It may require correct/in-range values for request initialization.\n",
-            "    // - It may require specifying regional endpoints when creating the service client as shown in\n",
-            "    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\n",
+            "    // - It may require specifying regional endpoints when creating the service client"
+                + " as shown in\n",
+            "    //"
+                + " https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\n",
             "    System.out.println(content);\n",
             "    System.out.println(num);\n",
             "    System.out.println(thing.response());\n",
             "  }\n",
             "}\n",
-            "// [END apiname_generated_Echo_CreateExecutableSample_MethodMultipleStatements_sync]\n");
+            "// [END"
+                + " apiname_generated_Echo_CreateExecutableSample_MethodMultipleStatements_sync]\n");
     assertEquals(expected, sampleResult);
   }
 
