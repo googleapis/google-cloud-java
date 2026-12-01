@@ -1580,7 +1580,8 @@ public class BigQueryStatementTest {
     assertNotNull(marker);
     assertNotNull(
         marker.getException(),
-        "Stopping early due to worker shutdown must enqueue an error marker rather than normal end-of-stream");
+        "Stopping early due to worker shutdown must enqueue an error marker rather than normal"
+            + " end-of-stream");
   }
 
   private static FieldValueList createTestRow(boolean first, long second) {
