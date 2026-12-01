@@ -99,6 +99,7 @@ import com.google.common.base.Preconditions;
 import com.google.common.base.Strings;
 import com.google.common.base.Suppliers;
 import com.google.common.collect.ImmutableMap;
+import com.google.common.collect.ImmutableSet;
 import com.google.common.hash.Hashing;
 import com.google.crypto.tink.util.SecretBytes;
 import io.grpc.Deadline;
@@ -399,6 +400,18 @@ public class ConnectionOptions {
   public static final String AUTO_BATCH_DML_UPDATE_COUNT_VERIFICATION_PROPERTY_NAME =
       "auto_batch_dml_update_count_verification";
   public static final String BATCH_DML_UPDATE_COUNT_PROPERTY_NAME = "batch_dml_update_count";
+
+  private static final String REDACTED_VALUE = "REDACTED";
+
+  // Built from ConnectionOptions' own compile-time constants rather than ConnectionProperties
+  // fields because ConnectionProperties.<clinit> reads non-constant ConnectionOptions statics
+  // (such as DEFAULT_CLIENT_CERTIFICATE = null), so referencing ConnectionProperties here would
+  // create a class-initialization cycle.
+  private static final ImmutableSet<String> SENSITIVE_URI_PROPERTIES =
+      ImmutableSet.of(
+          OAUTH_TOKEN_PROPERTY_NAME.toLowerCase(Locale.ENGLISH),
+          ENCODED_CREDENTIALS_PROPERTY_NAME.toLowerCase(Locale.ENGLISH),
+          PASSWORD_PROPERTY_NAME.toLowerCase(Locale.ENGLISH));
 
   private static final String GUARDED_CONNECTION_PROPERTY_ERROR_MESSAGE =
       "%s can only be used if the system property %s has been set to true. "
@@ -812,8 +825,9 @@ public class ConnectionOptions {
     } else {
       matcher = Builder.SPANNER_URI_PATTERN.matcher(builder.uri);
     }
+    String sanitizedUri = redactUri(builder.uri);
     Preconditions.checkArgument(
-        matcher.find(), String.format("Invalid connection URI specified: %s", builder.uri));
+        matcher.find(), "Invalid connection URI specified: %s", sanitizedUri);
 
     ParsedUriProperties parsedProperties = parseUriProperties(builder.uri);
     this.warnings =
@@ -826,7 +840,7 @@ public class ConnectionOptions {
             .putAll(urlPropertyValues)
             .putAll(builder.connectionPropertyValues)
             .buildKeepingLast();
-    this.uri = builder.uri;
+    this.uri = sanitizedUri;
     this.typeExplicitlySet =
         urlPropertyValues.containsKey(TYPE.getKey())
             || builder.connectionPropertyValues.containsKey(TYPE.getKey());
@@ -915,23 +929,11 @@ public class ConnectionOptions {
       oAuthTokenHash =
           "oauth:" + Hashing.sha256().hashString(oAuthToken, StandardCharsets.UTF_8).toString();
       this.credentials = new GoogleCredentials(new AccessToken(oAuthToken, null));
-      // Clear the OAuth token from the initial connection state to allow it to be GC'd.
-      this.initialConnectionState.setValue(
-          OAUTH_TOKEN,
-          /* value= */ null,
-          ConnectionProperty.Context.STARTUP,
-          /* inTransaction= */ false);
     } else if (isSpannerOmniPattern || isSpannerOmni()) {
       if (!Strings.isNullOrEmpty(username) && !Strings.isNullOrEmpty(password)) {
         SecretBytes secretBytes =
             SpannerOmniCredentials.convertToSecretBytes(password.toCharArray());
         this.credentials = new SpannerOmniCredentials(username, secretBytes, this.host);
-        // Clear the password from the initial connection state to allow it to be GC'd.
-        this.initialConnectionState.setValue(
-            ConnectionProperties.PASSWORD,
-            DEFAULT_PASSWORD,
-            ConnectionProperty.Context.STARTUP,
-            /* inTransaction= */ false);
       } else if (defaultSpannerOmniCredentials != null) {
         this.credentials = defaultSpannerOmniCredentials;
       } else {
@@ -954,12 +956,6 @@ public class ConnectionOptions {
           "encoded:"
               + Hashing.sha256().hashString(encodedCredentials, StandardCharsets.UTF_8).toString();
       this.credentials = getCredentialsService().decodeCredentials(encodedCredentials);
-      // Clear the encoded credentials from the initial connection state to allow it to be GC'd.
-      this.initialConnectionState.setValue(
-          ENCODED_CREDENTIALS,
-          /* value= */ null,
-          ConnectionProperty.Context.STARTUP,
-          /* inTransaction= */ false);
     } else {
       this.credentials =
           getCredentialsService()
@@ -967,6 +963,12 @@ public class ConnectionOptions {
     }
     this.oAuthTokenHash = oAuthTokenHash;
     this.encodedCredentialsHash = encodedCredentialsHash;
+    // Clear sensitive credential properties (including reset values) from initial connection state
+    // unconditionally across all branches so raw secrets cannot remain on the heap or be copied
+    // into ConnectionImpl instances.
+    this.initialConnectionState.clearValue(OAUTH_TOKEN);
+    this.initialConnectionState.clearValue(ConnectionProperties.PASSWORD);
+    this.initialConnectionState.clearValue(ENCODED_CREDENTIALS);
 
     if (getInitialConnectionPropertyValue(MIN_SESSIONS) != null
         || getInitialConnectionPropertyValue(MAX_SESSIONS) != null
@@ -1153,6 +1155,68 @@ public class ConnectionOptions {
     return -1;
   }
 
+  /**
+   * Returns a sanitized copy of {@code uri} with sensitive query parameter values ({@code
+   * oauthToken}, {@code encodedCredentials}, {@code password}) and malformed valueless segments
+   * replaced with {@value #REDACTED_VALUE}. Returns {@code uri} unchanged without allocating a
+   * {@link StringBuilder} when no sensitive or malformed segments are present.
+   */
+  @VisibleForTesting
+  @Nullable
+  static String redactUri(@Nullable String uri) {
+    if (Strings.isNullOrEmpty(uri)) {
+      return uri;
+    }
+    int startIndex = findNextPropertyDelimiterIndex(uri, 0);
+    if (startIndex < 0 || startIndex + 1 >= uri.length()) {
+      return uri;
+    }
+    StringBuilder sanitized = null;
+    int copiedUpTo = 0;
+    int index = startIndex + 1;
+    int length = uri.length();
+    while (index < length) {
+      int end = findNextPropertyDelimiterIndex(uri, index);
+      if (end < 0) {
+        end = length;
+      }
+      if (end > index) {
+        int equalsIndex = -1;
+        for (int i = index; i < end; i++) {
+          if (uri.charAt(i) == '=') {
+            equalsIndex = i;
+            break;
+          }
+        }
+        int redactFrom = -1;
+        if (equalsIndex > index) {
+          String normalizedKey =
+              uri.substring(index, equalsIndex).trim().toLowerCase(Locale.ENGLISH);
+          if (SENSITIVE_URI_PROPERTIES.contains(normalizedKey)) {
+            redactFrom = equalsIndex + 1;
+          }
+        } else {
+          // Redact malformed segments (missing '=' or empty key) because they may contain the tail
+          // of a secret value that included an unescaped ';' or '?' delimiter.
+          redactFrom = index;
+        }
+        if (redactFrom >= 0) {
+          if (sanitized == null) {
+            sanitized = new StringBuilder(length);
+          }
+          sanitized.append(uri, copiedUpTo, redactFrom).append(REDACTED_VALUE);
+          copiedUpTo = end;
+        }
+      }
+      index = end + 1;
+    }
+    if (sanitized == null) {
+      return uri;
+    }
+    sanitized.append(uri, copiedUpTo, length);
+    return sanitized.toString();
+  }
+
   @VisibleForTesting
   static String parseUriProperty(String uri, String property) {
     return parseUriProperties(uri).getValue(property);
@@ -1188,7 +1252,9 @@ public class ConnectionOptions {
         } else {
           invalidProperties.append(", ");
         }
-        invalidProperties.append(property);
+        // Omit raw text of malformed tokens (missing '=' or empty key) because they may contain
+        // the tail of a secret value that included an unescaped ';' or '?' delimiter.
+        invalidProperties.append(token.getValue() == null ? REDACTED_VALUE : property);
       } else if (startupPropertyPolicy == StartupPropertyPolicy.REJECT
           && connectionProperty.getContext() == Context.STARTUP) {
         if (startupPropertiesInUri == null) {
@@ -1244,7 +1310,11 @@ public class ConnectionOptions {
     return new ConnectionImpl(this);
   }
 
-  /** The URI of this {@link ConnectionOptions} */
+  /**
+   * The sanitized URI of this {@link ConnectionOptions}, with sensitive query parameter values
+   * ({@code oauthToken}, {@code encodedCredentials}, {@code password}) and malformed valueless
+   * segments replaced with {@code REDACTED}.
+   */
   public String getUri() {
     return uri;
   }

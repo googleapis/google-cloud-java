@@ -284,6 +284,40 @@ public class SpannerPoolTest {
   }
 
   @Test
+  public void testRemoveConnectionLogsRedactedUri() {
+    attachLogCapturer();
+    try {
+      SpannerPool pool = createSubjectAndMocks();
+      ConnectionOptions oauthOptions =
+          ConnectionOptions.newBuilder()
+              .setUri(URI + "?oauthToken=super-secret-oauth-token;autocommit=false")
+              .build();
+      ConnectionOptions omniOptions =
+          ConnectionOptions.newBuilder()
+              .setUri(
+                  "spanner://localhost:15000/projects/default/instances/default/databases/db"
+                      + ";usePlainText=true;type=omni;username=test_user;password=super-secret-omni-pass")
+              .build();
+
+      // Trigger "There is no Spanner registered for ConnectionOptions" warning.
+      pool.removeConnection(oauthOptions, connection1);
+      // Trigger "There are no connections registered for ConnectionOptions" warning.
+      pool.getSpanner(omniOptions, connection1);
+      pool.removeConnection(omniOptions, connection2);
+
+      String capturedLog = getTestCapturedLog();
+      assertTrue(capturedLog.contains("There is no Spanner registered for ConnectionOptions"));
+      assertTrue(capturedLog.contains("oauthToken=REDACTED"));
+      assertFalse(capturedLog.contains("super-secret-oauth-token"));
+      assertTrue(capturedLog.contains("There are no connections registered for ConnectionOptions"));
+      assertTrue(capturedLog.contains("password=REDACTED"));
+      assertFalse(capturedLog.contains("super-secret-omni-pass"));
+    } finally {
+      log.removeHandler(customLogHandler);
+    }
+  }
+
+  @Test
   public void testCloseSpanner() {
     attachLogCapturer();
     SpannerPool pool = createSubjectAndMocks();

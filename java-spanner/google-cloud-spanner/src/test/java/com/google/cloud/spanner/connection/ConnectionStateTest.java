@@ -18,6 +18,9 @@ package com.google.cloud.spanner.connection;
 
 import static com.google.cloud.spanner.connection.ConnectionProperties.AUTOCOMMIT_DML_MODE;
 import static com.google.cloud.spanner.connection.ConnectionProperties.CONNECTION_STATE_TYPE;
+import static com.google.cloud.spanner.connection.ConnectionProperties.ENCODED_CREDENTIALS;
+import static com.google.cloud.spanner.connection.ConnectionProperties.OAUTH_TOKEN;
+import static com.google.cloud.spanner.connection.ConnectionProperties.PASSWORD;
 import static com.google.cloud.spanner.connection.ConnectionProperties.READONLY;
 import static com.google.cloud.spanner.connection.ConnectionProperties.RETRY_ABORTS_INTERNALLY;
 import static org.junit.Assert.assertEquals;
@@ -29,6 +32,7 @@ import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.connection.ConnectionProperty.Context;
 import com.google.cloud.spanner.connection.ConnectionState.Type;
+import com.google.common.collect.ImmutableMap;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
@@ -263,5 +267,39 @@ public class ConnectionStateTest {
     // Resetting the property should reset it to the value that was set in the connection URL.
     state.resetValue(RETRY_ABORTS_INTERNALLY, Context.USER, /* inTransaction= */ false);
     assertEquals(false, state.getValue(RETRY_ABORTS_INTERNALLY).getValue());
+  }
+
+  @Test
+  public void testClearValueResetsCurrentAndResetValues() {
+    ConnectionState state =
+        new ConnectionState(
+            ImmutableMap.<String, ConnectionPropertyValue<?>>of(
+                CONNECTION_STATE_TYPE.getKey(),
+                ConnectionPropertyValue.of(CONNECTION_STATE_TYPE, connectionStateType),
+                OAUTH_TOKEN.getKey(),
+                ConnectionPropertyValue.of(OAUTH_TOKEN, "secret-token"),
+                ENCODED_CREDENTIALS.getKey(),
+                ConnectionPropertyValue.of(ENCODED_CREDENTIALS, "secret-encoded"),
+                PASSWORD.getKey(),
+                ConnectionPropertyValue.of(PASSWORD, "secret-password")));
+
+    state.clearValue(OAUTH_TOKEN);
+    state.clearValue(ENCODED_CREDENTIALS);
+    state.clearValue(PASSWORD);
+
+    assertNull(state.getValue(OAUTH_TOKEN).getValue());
+    assertNull(state.getValue(OAUTH_TOKEN).getResetValue());
+    assertNull(state.getValue(ENCODED_CREDENTIALS).getValue());
+    assertNull(state.getValue(ENCODED_CREDENTIALS).getResetValue());
+    assertEquals("", state.getValue(PASSWORD).getValue());
+    assertEquals("", state.getValue(PASSWORD).getResetValue());
+
+    state.resetValue(OAUTH_TOKEN, Context.STARTUP, /* inTransaction= */ false);
+    state.resetValue(ENCODED_CREDENTIALS, Context.STARTUP, /* inTransaction= */ false);
+    state.resetValue(PASSWORD, Context.STARTUP, /* inTransaction= */ false);
+
+    assertNull(state.getValue(OAUTH_TOKEN).getValue());
+    assertNull(state.getValue(ENCODED_CREDENTIALS).getValue());
+    assertEquals("", state.getValue(PASSWORD).getValue());
   }
 }
