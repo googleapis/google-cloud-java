@@ -41,6 +41,7 @@ import com.google.cloud.bigtable.data.v2.stub.EnhancedBigtableStubSettings;
 import com.google.cloud.bigtable.testproxy.CbtTestProxy.CbtClient;
 import com.google.common.collect.ImmutableList;
 import com.google.protobuf.ByteString;
+import com.google.protobuf.util.Durations;
 import com.google.rpc.Code;
 import io.grpc.stub.StreamObserver;
 import java.time.Duration;
@@ -177,15 +178,36 @@ public class CbtTestProxyTest {
 
   @Test
   public void testClientLevelPerOperationTimeoutAppliedPerCall() {
-    assertAllOperationsTimeout(Optional.empty(), Optional.empty());
+    assertAllOperationsTimeout(Optional.empty(), Optional.empty(), Optional.empty());
     assertAllOperationsTimeout(
-        Optional.of(Duration.ofMillis(50)), Optional.of(Duration.ofMillis(50)));
+        Optional.of(Duration.ofMillis(50)), Optional.empty(), Optional.of(Duration.ofMillis(50)));
     assertAllOperationsTimeout(
-        Optional.of(Duration.ofMinutes(10)), Optional.of(Duration.ofMinutes(10)));
+        Optional.of(Duration.ofMinutes(10)), Optional.empty(), Optional.of(Duration.ofMinutes(10)));
+  }
+
+  @Test
+  public void testPerOperationTimeoutSupersedesClientTimeout() {
+    // Longer request timeout supersedes shorter client timeout without inheriting its RPC clamping.
+    assertAllOperationsTimeout(
+        Optional.of(Duration.ofMillis(50)),
+        Optional.of(Durations.fromMinutes(10)),
+        Optional.of(Duration.ofMinutes(10)));
+    // Shorter request timeout supersedes longer client timeout and clamps RPC timeouts.
+    assertAllOperationsTimeout(
+        Optional.of(Duration.ofMinutes(10)),
+        Optional.of(Durations.fromMillis(50)),
+        Optional.of(Duration.ofMillis(50)));
+    // Non-positive request timeout falls back to the client timeout.
+    assertAllOperationsTimeout(
+        Optional.of(Duration.ofMillis(50)),
+        Optional.of(Durations.ZERO),
+        Optional.of(Duration.ofMillis(50)));
   }
 
   private void assertAllOperationsTimeout(
-      Optional<Duration> clientTimeout, Optional<Duration> expectedTimeout) {
+      Optional<Duration> clientTimeout,
+      Optional<com.google.protobuf.Duration> requestTimeout,
+      Optional<Duration> expectedTimeout) {
     proxy.idClientMap.put(CLIENT_ID, CbtClient.create(settings, mockDataClient, clientTimeout));
     AtomicReference<ApiCallContext> captured = new AtomicReference<>();
     when(mockDataClient.readRowCallable()).thenReturn(recordingUnary(null, captured));
@@ -211,6 +233,7 @@ public class CbtTestProxyTest {
 
     ReadRowRequest.Builder readRow =
         ReadRowRequest.newBuilder().setClientId(CLIENT_ID).setTableName(TABLE_NAME).setRowKey("r");
+    requestTimeout.ifPresent(readRow::setPerOperationTimeout);
     proxy.readRow(readRow.build(), noopObserver());
     assertTimeout(captured, stub.readRowSettings().getRetrySettings(), expectedTimeout);
 
@@ -219,6 +242,7 @@ public class CbtTestProxyTest {
             .setClientId(CLIENT_ID)
             .setRequest(
                 com.google.bigtable.v2.ReadRowsRequest.newBuilder().setTableName(TABLE_NAME));
+    requestTimeout.ifPresent(readRows::setPerOperationTimeout);
     proxy.readRows(readRows.build(), noopObserver());
     assertTimeout(captured, stub.readRowsSettings().getRetrySettings(), expectedTimeout);
 
@@ -230,6 +254,7 @@ public class CbtTestProxyTest {
                     .setTableName(TABLE_NAME)
                     .setRowKey(rowKey)
                     .addMutations(setCell));
+    requestTimeout.ifPresent(mutateRow::setPerOperationTimeout);
     proxy.mutateRow(mutateRow.build(), noopObserver());
     assertTimeout(captured, stub.mutateRowSettings().getRetrySettings(), expectedTimeout);
 
@@ -243,6 +268,7 @@ public class CbtTestProxyTest {
                         com.google.bigtable.v2.MutateRowsRequest.Entry.newBuilder()
                             .setRowKey(rowKey)
                             .addMutations(setCell)));
+    requestTimeout.ifPresent(mutateRows::setPerOperationTimeout);
     proxy.bulkMutateRows(mutateRows.build(), noopObserver());
     assertTimeout(captured, stub.bulkMutateRowsSettings().getRetrySettings(), expectedTimeout);
 
@@ -251,6 +277,7 @@ public class CbtTestProxyTest {
             .setClientId(CLIENT_ID)
             .setRequest(
                 com.google.bigtable.v2.SampleRowKeysRequest.newBuilder().setTableName(TABLE_NAME));
+    requestTimeout.ifPresent(sampleKeys::setPerOperationTimeout);
     proxy.sampleRowKeys(sampleKeys.build(), noopObserver());
     assertTimeout(captured, stub.sampleRowKeysSettings().getRetrySettings(), expectedTimeout);
 
@@ -262,6 +289,7 @@ public class CbtTestProxyTest {
                     .setTableName(TABLE_NAME)
                     .setRowKey(rowKey)
                     .addTrueMutations(setCell));
+    requestTimeout.ifPresent(checkAndMutate::setPerOperationTimeout);
     proxy.checkAndMutateRow(checkAndMutate.build(), noopObserver());
     assertTimeout(captured, stub.checkAndMutateRowSettings().getRetrySettings(), expectedTimeout);
 
@@ -277,6 +305,7 @@ public class CbtTestProxyTest {
                             .setFamilyName("cf")
                             .setColumnQualifier(ByteString.copyFromUtf8("q"))
                             .setAppendValue(ByteString.copyFromUtf8("v"))));
+    requestTimeout.ifPresent(rmw::setPerOperationTimeout);
     proxy.readModifyWriteRow(rmw.build(), noopObserver());
     assertTimeout(captured, stub.readModifyWriteRowSettings().getRetrySettings(), expectedTimeout);
   }
