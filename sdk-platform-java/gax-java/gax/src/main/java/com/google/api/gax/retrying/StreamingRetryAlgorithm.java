@@ -53,8 +53,8 @@ public final class StreamingRetryAlgorithm<ResponseT> extends RetryAlgorithm<Res
    * #StreamingRetryAlgorithm(ResultRetryAlgorithmWithContext, TimedRetryAlgorithmWithContext)} to
    * create an instance that will respect the {@link RetryingContext}.
    *
-   * @deprecated use {@link #StreamingRetryAlgorithm(ResultRetryAlgorithmWithContext,
-   *     TimedRetryAlgorithmWithContext)} instead
+   * @deprecated Use the context-aware constructor {@code
+   *     StreamingRetryAlgorithm(ResultRetryAlgorithmWithContext, TimedRetryAlgorithmWithContext)}
    */
   @Deprecated
   public StreamingRetryAlgorithm(

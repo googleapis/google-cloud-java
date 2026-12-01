@@ -51,8 +51,8 @@ public final class ApiFutures {
    *
    * @param future The future attach the callback to
    * @param callback The callback to invoke when future is completed
-   * @deprecated Use {@linkplain #addCallback(ApiFuture, ApiFutureCallback, Executor) the overload
-   *     that requires an executor}. For identical behavior, pass {@link
+   * @deprecated Use {@code addCallback(ApiFuture, ApiFutureCallback, Executor)}, the overload that
+   *     requires an executor. For identical behavior, pass {@link
    *     com.google.common.util.concurrent.MoreExecutors#directExecutor}, but consider whether
    *     another executor would be safer.
    */
@@ -102,8 +102,8 @@ public final class ApiFutures {
    *     type
    * @return A future whose result is taken either from the given {@code input} or by the {@code
    *     callback}
-   * @deprecated Use {@linkplain #catching(ApiFuture, Class, ApiFunction, Executor) the overload
-   *     that requires an executor}. For identical behavior, pass {@link
+   * @deprecated Use {@code catching(ApiFuture, Class, ApiFunction, Executor)}, the overload that
+   *     requires an executor. For identical behavior, pass {@link
    *     com.google.common.util.concurrent.MoreExecutors#directExecutor}, but consider whether
    *     another executor would be safer.
    */
@@ -228,8 +228,8 @@ public final class ApiFutures {
    * @param function A Function to transform the results of the provided future to the results of
    *     the returned future
    * @return A future that holds result of the transformation
-   * @deprecated Use {@linkplain #transform(ApiFuture, ApiFunction, Executor) the overload that
-   *     requires an executor}. For identical behavior, pass {@link
+   * @deprecated Use {@code transform(ApiFuture, ApiFunction, Executor)}, the overload that requires
+   *     an executor. For identical behavior, pass {@link
    *     com.google.common.util.concurrent.MoreExecutors#directExecutor}, but consider whether
    *     another executor would be safer.
    */

@@ -51,20 +51,19 @@ public interface TimedRetryAlgorithm {
   TimedAttemptSettings createFirstAttempt();
 
   /**
-   * Same as {@link TimedRetryAlgorithmWithContext#createNextAttempt(RetryingContext,
-   * TimedAttemptSettings)}, but without a {@link RetryingContext}.
+   * Same as {@link TimedRetryAlgorithmWithContext#createNextAttempt}, but without a {@link
+   * RetryingContext}.
    *
-   * <p>Use {@link TimedRetryAlgorithmWithContext#createNextAttempt(RetryingContext,
-   * TimedAttemptSettings)} instead of this method when possible.
+   * <p>Use {@link TimedRetryAlgorithmWithContext#createNextAttempt} instead of this method when
+   * possible.
    */
   TimedAttemptSettings createNextAttempt(TimedAttemptSettings prevSettings);
 
   /**
-   * Same as {@link TimedRetryAlgorithmWithContext#shouldRetry(RetryingContext,
-   * TimedAttemptSettings)}, but without a {@link RetryingContext}.
+   * Same as {@link TimedRetryAlgorithmWithContext#shouldRetry}, but without a {@link
+   * RetryingContext}.
    *
-   * <p>Use {@link TimedRetryAlgorithmWithContext#shouldRetry(RetryingContext,
-   * TimedAttemptSettings)} instead of this method when possible.
+   * <p>Use {@link TimedRetryAlgorithmWithContext#shouldRetry} instead of this method when possible.
    */
   boolean shouldRetry(TimedAttemptSettings nextAttemptSettings) throws CancellationException;
 }

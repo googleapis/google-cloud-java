@@ -63,8 +63,8 @@ public class RetryAlgorithm<ResponseT> {
    *
    * @param resultAlgorithm result algorithm to use
    * @param timedAlgorithm timed algorithm to use
-   * @deprecated use {@link RetryAlgorithm#RetryAlgorithm(ResultRetryAlgorithmWithContext,
-   *     TimedRetryAlgorithmWithContext)} instead
+   * @deprecated Ignores {@link RetryingContext}. Instead, use {@code
+   *     RetryAlgorithm(ResultRetryAlgorithmWithContext, TimedRetryAlgorithmWithContext)}.
    */
   @Deprecated
   public RetryAlgorithm(
@@ -127,8 +127,8 @@ public class RetryAlgorithm<ResponseT> {
    *     thrown instead
    * @param previousSettings previous attempt settings
    * @return next attempt settings, can be {@code null}, if no there should be no new attempt
-   * @deprecated use {@link #createNextAttempt(RetryingContext, Throwable, Object,
-   *     TimedAttemptSettings)} instead
+   * @deprecated Ignores {@link RetryingContext}. Instead, use {@link
+   *     #createNextAttempt(RetryingContext, Throwable, Object, TimedAttemptSettings)}.
    */
   @Deprecated
   public TimedAttemptSettings createNextAttempt(
