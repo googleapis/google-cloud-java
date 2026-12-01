@@ -18,6 +18,7 @@ package com.google.cloud.spanner.connection;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
@@ -25,6 +26,7 @@ import static org.mockito.Mockito.when;
 
 import com.google.cloud.spanner.Dialect;
 import com.google.cloud.spanner.ErrorCode;
+import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.SpannerExceptionFactory;
 import com.google.cloud.spanner.Statement;
 import com.google.cloud.spanner.connection.AbstractStatementParser.ParsedStatement;
@@ -426,5 +428,120 @@ public class ClientSideStatementsTest extends AbstractSqlScriptTest {
           + statement.substring(statement.lastIndexOf(' ') + 1);
     }
     return statement + replacement;
+  }
+
+  @Test
+  public void testPartitionStatementsWithLeadingComments() {
+    AbstractStatementParser parser = AbstractStatementParser.getInstance(dialect);
+    String[] commentPrefixes =
+        dialect == Dialect.POSTGRESQL
+            ? new String[] {
+              "/* comment */ ",
+              "-- single line comment\n",
+              "/* outer /* nested */ */ ",
+              "/* c1 */ -- c2\n "
+            }
+            : new String[] {
+              "/* comment */ ",
+              "-- single line comment\n",
+              "# hash comment\n",
+              "/* c1 */ -- c2\n # c3\n "
+            };
+
+    for (String prefix : commentPrefixes) {
+      ConnectionStatementExecutor executor = mock(ConnectionStatementExecutor.class);
+
+      // PARTITION <sql>
+      Statement partitionInput =
+          Statement.newBuilder(prefix + "partition select * from foo where id=@id")
+              .bind("id")
+              .to(1L)
+              .build();
+      ParsedStatement parsedPartition = parser.parse(partitionInput);
+      assertEquals(ClientSideStatementType.PARTITION, parsedPartition.getClientSideStatementType());
+      parsedPartition.getClientSideStatement().execute(executor, parsedPartition);
+      verify(executor)
+          .statementPartition(
+              Statement.newBuilder("select * from foo where id=@id").bind("id").to(1L).build());
+
+      // PARTITION (<sql>)
+      ParsedStatement parsedParenPartition =
+          parser.parse(Statement.of(prefix + "partition(select * from foo)"));
+      assertEquals(
+          ClientSideStatementType.PARTITION, parsedParenPartition.getClientSideStatementType());
+      parsedParenPartition.getClientSideStatement().execute(executor, parsedParenPartition);
+      verify(executor).statementPartition(Statement.of("(select * from foo)"));
+
+      // RUN PARTITION '<id>'
+      ParsedStatement parsedRunPartitionLiteral =
+          parser.parse(Statement.of(prefix + "run partition 'my-partition-id'"));
+      assertEquals(
+          ClientSideStatementType.RUN_PARTITION,
+          parsedRunPartitionLiteral.getClientSideStatementType());
+      parsedRunPartitionLiteral
+          .getClientSideStatement()
+          .execute(executor, parsedRunPartitionLiteral);
+      verify(executor).statementRunPartition("my-partition-id");
+
+      // RUN PARTITION with query parameter
+      ParsedStatement parsedRunPartitionParam =
+          parser.parse(
+              Statement.newBuilder(prefix + "run partition")
+                  .bind("p1")
+                  .to("param-partition-id")
+                  .build());
+      assertEquals(
+          ClientSideStatementType.RUN_PARTITION,
+          parsedRunPartitionParam.getClientSideStatementType());
+      parsedRunPartitionParam.getClientSideStatement().execute(executor, parsedRunPartitionParam);
+      verify(executor).statementRunPartition("param-partition-id");
+
+      // RUN PARTITIONED QUERY <sql>
+      Statement runPartitionedQueryInput =
+          Statement.newBuilder(prefix + "run partitioned query select * from foo where id=@id")
+              .bind("id")
+              .to(2L)
+              .build();
+      ParsedStatement parsedRunPartitionedQuery = parser.parse(runPartitionedQueryInput);
+      assertEquals(
+          ClientSideStatementType.RUN_PARTITIONED_QUERY,
+          parsedRunPartitionedQuery.getClientSideStatementType());
+      parsedRunPartitionedQuery
+          .getClientSideStatement()
+          .execute(executor, parsedRunPartitionedQuery);
+      verify(executor)
+          .statementRunPartitionedQuery(
+              Statement.newBuilder("select * from foo where id=@id").bind("id").to(2L).build());
+
+      // RUN PARTITIONED QUERY(<sql>)
+      ParsedStatement parsedParenRunPartitionedQuery =
+          parser.parse(Statement.of(prefix + "run partitioned query(select * from foo)"));
+      assertEquals(
+          ClientSideStatementType.RUN_PARTITIONED_QUERY,
+          parsedParenRunPartitionedQuery.getClientSideStatementType());
+      parsedParenRunPartitionedQuery
+          .getClientSideStatement()
+          .execute(executor, parsedParenRunPartitionedQuery);
+      verify(executor).statementRunPartitionedQuery(Statement.of("(select * from foo)"));
+    }
+  }
+
+  @Test
+  public void testRunPartitionExecutorFailsClosedOnNonMatchingSql() throws Exception {
+    AbstractStatementParser parser = AbstractStatementParser.getInstance(dialect);
+    ClientSideStatementImpl runPartitionStatement =
+        parser.getClientSideStatements().stream()
+            .filter(s -> s.getStatementType() == ClientSideStatementType.RUN_PARTITION)
+            .findFirst()
+            .orElseThrow(AssertionError::new);
+    ClientSideStatementRunPartitionExecutor executor =
+        new ClientSideStatementRunPartitionExecutor(runPartitionStatement);
+
+    ParsedStatement nonMatchingWithParam =
+        parser.parse(Statement.newBuilder("SELECT 1").bind("p1").to("injected-partition").build());
+    SpannerException exception =
+        assertThrows(
+            SpannerException.class, () -> executor.getParameterValue(nonMatchingWithParam));
+    assertEquals(ErrorCode.INVALID_ARGUMENT, exception.getErrorCode());
   }
 }
