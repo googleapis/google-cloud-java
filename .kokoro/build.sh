@@ -385,5 +385,9 @@ if [[ "${ENABLE_FLAKYBOT}" == "true" ]]; then
   ${KOKORO_GFILE_DIR}/linux_amd64/flakybot -repo=googleapis/google-cloud-java
 fi
 
+if [[ "${CLEANUP_TARGET_DIRS}" == "true" ]]; then
+  cleanup_non_report_targets "${scriptDir:?}/.."
+fi
+
 echo "exiting with ${RETURN_CODE}"
 exit ${RETURN_CODE}
