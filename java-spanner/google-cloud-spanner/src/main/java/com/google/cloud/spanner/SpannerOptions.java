@@ -36,6 +36,8 @@ import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.api.gax.tracing.ApiTracerFactory;
 import com.google.api.gax.tracing.BaseApiTracerFactory;
 import com.google.api.gax.tracing.OpencensusTracerFactory;
+import com.google.auth.ApiKeyCredentials;
+import com.google.auth.Credentials;
 import com.google.auth.oauth2.AccessToken;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.NoCredentials;
@@ -63,6 +65,7 @@ import com.google.cloud.spanner.spi.v1.SpannerRpc;
 import com.google.cloud.spanner.v1.SpannerSettings;
 import com.google.cloud.spanner.v1.stub.SpannerStubSettings;
 import com.google.common.annotations.VisibleForTesting;
+import com.google.common.base.Ascii;
 import com.google.common.base.MoreObjects;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Strings;
@@ -116,8 +119,9 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.regex.Pattern;
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /** Options for the Cloud Spanner service. */
 public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
@@ -135,6 +139,12 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
   private static final String API_SHORT_NAME = "Spanner";
   private static final String SPANNER_SERVICE_NAME = "spanner";
   private static final String GOOGLE_DEFAULT_UNIVERSE = "googleapis.com";
+  private static final String GOOGLE_CLOUD_UNIVERSE_DOMAIN_ENV_VAR = "GOOGLE_CLOUD_UNIVERSE_DOMAIN";
+  private static final int MAX_DNS_HOSTNAME_LENGTH = 253;
+  private static final Pattern VALID_UNIVERSE_DOMAIN_PATTERN =
+      Pattern.compile(
+          "^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?"
+              + "(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$");
   public static final String SPANNER_OMNI_PROJECT_ID = "default";
   public static final String DEFAULT_SPANNER_OMNI_INSTANCE_ID = "default";
 
@@ -317,7 +327,9 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
   private final boolean trackTransactionStarter;
   private final boolean enableGrpcGcpOtelMetrics;
   private final boolean enableChannelPoolBuiltInMetrics;
-  private final BuiltInMetricsProvider builtInMetricsProvider = BuiltInMetricsProvider.INSTANCE;
+
+  // Per-options metrics provider; non-final so tests can inject doubles or observe arguments.
+  @VisibleForTesting BuiltInMetricsProvider builtInMetricsProvider = new BuiltInMetricsProvider();
 
   /**
    * These are the default {@link QueryOptions} defined by the user on this {@link SpannerOptions}.
@@ -339,6 +351,7 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
   private final CallContextConfigurator callContextConfigurator;
   private final CloseableExecutorProvider asyncExecutorProvider;
   private final String compressorName;
+  private final String configuredHost;
   private final String emulatorHost;
   private final boolean leaderAwareRoutingEnabled;
   private final boolean enableDirectAccess;
@@ -453,8 +466,7 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
      *     ApiCallContext}. If <code>null</code> is returned, no changes to the default {@link
      *     ApiCallContext} will be made.
      */
-    @Nullable
-    <ReqT, RespT> ApiCallContext configure(
+    @Nullable <ReqT, RespT> ApiCallContext configure(
         ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method);
   }
 
@@ -500,6 +512,12 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
       @Override
       <ReqT, RespT> boolean isMethod(ReqT request, MethodDescriptor<ReqT, RespT> method) {
         return method == SpannerGrpc.getExecuteBatchDmlMethod();
+      }
+    },
+    BATCH_WRITE {
+      @Override
+      <ReqT, RespT> boolean isMethod(ReqT request, MethodDescriptor<ReqT, RespT> method) {
+        return method == SpannerGrpc.getBatchWriteMethod();
       }
     },
 
@@ -571,6 +589,7 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     private Duration executeQueryTimeout;
     private Duration executeUpdateTimeout;
     private Duration batchUpdateTimeout;
+    private Duration batchWriteTimeout;
     private Duration readTimeout;
 
     private Duration partitionQueryTimeout;
@@ -595,6 +614,12 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
           return batchUpdateTimeout == null
               ? null
               : callContext.withTimeoutDuration(batchUpdateTimeout);
+        case BATCH_WRITE:
+          return batchWriteTimeout == null
+              ? null
+              : callContext
+                  .withTimeoutDuration(batchWriteTimeout)
+                  .withStreamWaitTimeoutDuration(batchWriteTimeout);
         case COMMIT:
           return commitTimeout == null ? null : callContext.withTimeoutDuration(commitTimeout);
         case EXECUTE_QUERY:
@@ -811,6 +836,16 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
       this.partitionReadTimeout = partitionReadTimeout;
       return this;
     }
+
+    public Duration getBatchWriteTimeoutDuration() {
+      return batchWriteTimeout;
+    }
+
+    public SpannerCallContextTimeoutConfigurator withBatchWriteTimeoutDuration(
+        Duration batchWriteTimeout) {
+      this.batchWriteTimeout = batchWriteTimeout;
+      return this;
+    }
   }
 
   /** Default implementation of {@code SpannerFactory}. */
@@ -934,6 +969,11 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
   }
 
   protected SpannerOptions(Builder builder) {
+    this(builder, /* clearConfiguredHost= */ false);
+  }
+
+  @VisibleForTesting
+  SpannerOptions(Builder builder, boolean clearConfiguredHost) {
     super(
         SpannerFactory.class,
         SpannerRpcFactory.class,
@@ -978,18 +1018,20 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     databaseRole = builder.databaseRole;
     sessionLabels = builder.sessionLabels;
     try {
-      String resolvedUniversalDomain = getResolvedUniverseDomain();
+      // Resolve and validate the universe domain explicitly so validation does not rely solely on
+      // ServiceOptions eagerly evaluating getDefaultHost().
+      String resolvedUniverseDomain = getResolvedUniverseDomain();
       spannerStubSettings =
-          builder.spannerStubSettingsBuilder.setUniverseDomain(resolvedUniversalDomain).build();
+          builder.spannerStubSettingsBuilder.setUniverseDomain(resolvedUniverseDomain).build();
       instanceAdminStubSettings =
           builder
               .instanceAdminStubSettingsBuilder
-              .setUniverseDomain(resolvedUniversalDomain)
+              .setUniverseDomain(resolvedUniverseDomain)
               .build();
       databaseAdminStubSettings =
           builder
               .databaseAdminStubSettingsBuilder
-              .setUniverseDomain(resolvedUniversalDomain)
+              .setUniverseDomain(resolvedUniverseDomain)
               .build();
     } catch (IOException e) {
       throw SpannerExceptionFactory.newSpannerException(e);
@@ -1049,6 +1091,7 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     callContextConfigurator = builder.callContextConfigurator;
     asyncExecutorProvider = builder.asyncExecutorProvider;
     compressorName = builder.compressorName;
+    configuredHost = clearConfiguredHost ? null : builder.host;
     emulatorHost = builder.emulatorHost;
     leaderAwareRoutingEnabled = builder.leaderAwareRoutingEnabled;
     enableDirectAccess = builder.enableDirectAccess;
@@ -1075,6 +1118,26 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
         resolved = NoopMetricsProvider.INSTANCE;
       }
       enableBuiltInMetrics = false;
+    } else if (isEmulatorEnabled()) {
+      // The emulator has no Cloud Monitoring sink; report GCM as off so isEnableBuiltInMetrics()
+      // is truthful.
+      enableBuiltInMetrics = false;
+    } else if (builder.enableBuiltInMetrics
+        && !isDefaultUniverseHost(configuredHost)
+        && isBlank(getUniverseDomain())
+        && isBlank(environment.getUniverseDomain())
+        && isBlank(builder.monitoringHost)) {
+      // Fail closed for custom non-default hosts without an explicit metrics target so default-on
+      // Cloud Monitoring export never leaks credentials or telemetry to monitoring.googleapis.com.
+      enableBuiltInMetrics = false;
+      if (!builder.usePlainText) {
+        logger.log(
+            Level.WARNING,
+            "Disabling built-in Cloud Monitoring metrics because custom host {0} is configured"
+                + " without an explicit universeDomain, GOOGLE_CLOUD_UNIVERSE_DOMAIN, or"
+                + " monitoringHost.",
+            configuredHost);
+      }
     } else {
       enableBuiltInMetrics = builder.enableBuiltInMetrics;
     }
@@ -1100,9 +1163,96 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     autoTaggingTracerLimit = builder.autoTaggingTracerLimit;
   }
 
-  private String getResolvedUniverseDomain() {
-    String universeDomain = getUniverseDomain();
-    return Strings.isNullOrEmpty(universeDomain) ? GOOGLE_DEFAULT_UNIVERSE : universeDomain;
+  /**
+   * Returns {@code true} if {@code host} is unset (meaning the default endpoint will be used) or is
+   * a valid URL targeting a subdomain of {@code googleapis.com} (for example, {@code
+   * https://spanner.googleapis.com}).
+   *
+   * <p>Returns {@code false} for any custom host, bare {@code googleapis.com}, or URL without a
+   * valid scheme/hostname (for example, {@code spanner.googleapis.com:443}), so built-in Cloud
+   * Monitoring export is safely disabled unless a monitoring target is explicitly configured.
+   */
+  private static boolean isDefaultUniverseHost(@Nullable String host) {
+    if (Strings.isNullOrEmpty(host)) {
+      return true;
+    }
+    try {
+      String normalized = Ascii.toLowerCase(new URL(host).getHost());
+      String defaultUniverseSuffix = "." + GOOGLE_DEFAULT_UNIVERSE;
+      return normalized.length() > defaultUniverseSuffix.length()
+          && normalized.endsWith(defaultUniverseSuffix);
+    } catch (MalformedURLException e) {
+      return false;
+    }
+  }
+
+  /** Returns {@code true} if {@code value} is null or contains only whitespace characters. */
+  private static boolean isBlank(@Nullable String value) {
+    return value == null || value.trim().isEmpty();
+  }
+
+  /**
+   * Validates that a non-empty universe domain is a valid RFC 1123 DNS domain name so it cannot
+   * inject URL components (such as userinfo, port, path, query, or fragment) into constructed
+   * endpoint URLs.
+   */
+  @InternalApi
+  public static void validateUniverseDomain(@Nullable String universeDomain) {
+    if (Strings.isNullOrEmpty(universeDomain)) {
+      return;
+    }
+    Preconditions.checkArgument(
+        SPANNER_SERVICE_NAME.length() + 1 + universeDomain.length() <= MAX_DNS_HOSTNAME_LENGTH
+            && VALID_UNIVERSE_DOMAIN_PATTERN.matcher(universeDomain).matches(),
+        "Invalid universe domain: %s",
+        universeDomain);
+  }
+
+  /**
+   * Resolves the effective universe domain using the precedence: explicit configuration, then
+   * {@link SpannerEnvironment#getUniverseDomain()} ({@code GOOGLE_CLOUD_UNIVERSE_DOMAIN}), then
+   * {@code "googleapis.com"}. Validates any non-empty domain against RFC 1123 hostname constraints.
+   */
+  @InternalApi
+  public static String resolveUniverseDomain(@Nullable String configuredUniverseDomain) {
+    return resolveUniverseDomain(configuredUniverseDomain, environment.getUniverseDomain());
+  }
+
+  @VisibleForTesting
+  static String resolveUniverseDomain(
+      @Nullable String configuredUniverseDomain, @Nullable String envUniverseDomain) {
+    String universeDomain =
+        !Strings.isNullOrEmpty(configuredUniverseDomain)
+            ? configuredUniverseDomain
+            : envUniverseDomain;
+    if (Strings.isNullOrEmpty(universeDomain)) {
+      return GOOGLE_DEFAULT_UNIVERSE;
+    }
+    validateUniverseDomain(universeDomain);
+    return universeDomain;
+  }
+
+  @VisibleForTesting
+  String getResolvedUniverseDomain() {
+    return resolveUniverseDomain(getUniverseDomain());
+  }
+
+  /**
+   * Validates that the credentials' universe domain matches the resolved universe domain (explicit
+   * configuration, {@code GOOGLE_CLOUD_UNIVERSE_DOMAIN}, or {@code "googleapis.com"}). Validation
+   * is skipped for {@link ApiKeyCredentials} because API keys carry no universe domain metadata.
+   */
+  @InternalApi
+  @Override
+  public boolean hasValidUniverseDomain() throws IOException {
+    Credentials credentials = getCredentials();
+    // API keys carry no universe domain metadata (mirrors ServiceOptions#hasValidUniverseDomain).
+    if (credentials instanceof ApiKeyCredentials) {
+      return true;
+    }
+    String credentialsUniverseDomain =
+        credentials != null ? credentials.getUniverseDomain() : GOOGLE_DEFAULT_UNIVERSE;
+    return getResolvedUniverseDomain().equals(credentialsUniverseDomain);
   }
 
   /** Returns the default {@link RequestOptions.ClientContext} for this {@link SpannerOptions}. */
@@ -1194,6 +1344,14 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     }
 
     default GoogleCredentials getDefaultSpannerOmniCredentials() {
+      return null;
+    }
+
+    /**
+     * Returns the universe domain configured in the environment (for example via {@code
+     * GOOGLE_CLOUD_UNIVERSE_DOMAIN}), or {@code null} if not set.
+     */
+    default @Nullable String getUniverseDomain() {
       return null;
     }
   }
@@ -1324,6 +1482,11 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     @Override
     public GoogleCredentials getDefaultSpannerOmniCredentials() {
       return getOAuthTokenFromFile(System.getenv(DEFAULT_SPANNER_OMNI_CREDENTIALS));
+    }
+
+    @Override
+    public @Nullable String getUniverseDomain() {
+      return System.getenv(GOOGLE_CLOUD_UNIVERSE_DOMAIN_ENV_VAR);
     }
   }
 
@@ -1538,7 +1701,19 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
 
     Builder(SpannerOptions options) {
       super(options);
-      this.host = options.getHost();
+      // Restore only an explicitly configured host (not a materialized default host), so
+      // subsequent setUniverseDomain() calls recompute the default host via getDefaultHost().
+      // Fallback preserves a custom host on options deserialized from older versions where
+      // configuredHost was not present.
+      this.host =
+          options.configuredHost != null
+              ? options.configuredHost
+              : (options.instanceType == InstanceType.OMNI
+                      || (options.emulatorHost == null
+                          && !Objects.equals(options.getHost(), options.getDefaultHost()))
+                  ? options.getHost()
+                  : null);
+      super.setHost(this.host);
       this.emulatorHost = options.emulatorHost;
       this.numChannels = options.numChannels;
       this.transportChannelExecutorThreadNameFormat =
@@ -2595,18 +2770,25 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     @SuppressWarnings("rawtypes")
     @Override
     public SpannerOptions build() {
-      // Set the host of emulator has been set.
+      return build(/* clearConfiguredHost= */ false);
+    }
+
+    @SuppressWarnings("rawtypes")
+    @VisibleForTesting
+    SpannerOptions build(boolean clearConfiguredHost) {
+      // Set the host if emulator has been set.
       if (emulatorHost != null && this.instanceType != InstanceType.OMNI) {
         if (!emulatorHost.startsWith("http")) {
           emulatorHost = "http://" + emulatorHost;
         }
-        this.host = emulatorHost;
-        super.setHost(this.host);
+        super.setHost(emulatorHost);
         // Channels are secure by default (via SSL/TLS). For the example we disable TLS to avoid
         // needing certificates.
         this.setChannelConfigurator(ManagedChannelBuilder::usePlaintext);
         // As we are using plain text, we should never send any credentials.
         this.setCredentials(NoCredentials.getInstance());
+      } else {
+        super.setHost(this.host);
       }
       if (this.numChannels == null) {
         this.numChannels =
@@ -2618,7 +2800,7 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
           activeTracingFramework = TracingFramework.OPEN_CENSUS;
         }
       }
-      return new SpannerOptions(this);
+      return new SpannerOptions(this, clearConfiguredHost);
     }
   }
 
@@ -2912,7 +3094,8 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
         && System.getProperty("jmh.enabled").equals("true")) {
       return false;
     }
-    return Objects.equals(getCredentials(), NoCredentials.getInstance());
+    Credentials credentials = getCredentials();
+    return credentials == null || credentials instanceof NoCredentials;
   }
 
   public String getCompressorName() {
@@ -2969,11 +3152,19 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     return createApiTracerFactory(false, false);
   }
 
-  /** Returns the internal OpenTelemetry instance used for built-in metrics. */
+  /**
+   * Returns the internal OpenTelemetry instance used for built-in metrics, or {@code null} when
+   * Cloud Monitoring built-in metrics are disabled, no credentials are configured, or it could not
+   * be initialized.
+   */
   @InternalApi
+  @Nullable
   public OpenTelemetry getBuiltInOpenTelemetry() {
+    if (!isEnableBuiltInMetrics() || usesNoCredentials()) {
+      return null;
+    }
     return this.builtInMetricsProvider.getOrCreateOpenTelemetry(
-        this.getProjectId(), getCredentials(), this.monitoringHost, getUniverseDomain());
+        this.getProjectId(), getCredentials(), this.monitoringHost, getResolvedUniverseDomain());
   }
 
   /**
@@ -2991,10 +3182,10 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
 
   /**
    * Wires gRPC-layer built-in metrics into the given channel provider builder for each active
-   * metrics sink: the Cloud Monitoring (GCM) sink when {@link #isEnableBuiltInMetrics()} is true,
-   * and the caller-owned OpenTelemetry sink when a {@link CustomOpenTelemetryMetricsProvider} is
-   * configured. Does nothing when {@code isEmulatorEnabled} is true or gRPC built-in metrics are
-   * disabled via the environment.
+   * metrics sink: the Cloud Monitoring (GCM) sink when {@link #isEnableBuiltInMetrics()} is true
+   * and credentials are configured, and the caller-owned OpenTelemetry sink when a {@link
+   * CustomOpenTelemetryMetricsProvider} is configured. Does nothing when {@code isEmulatorEnabled}
+   * is true or gRPC built-in metrics are disabled via the environment.
    */
   @InternalApi
   public void enablegRPCMetrics(
@@ -3007,13 +3198,13 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     // records each instrument once per GrpcOpenTelemetry instance, so wiring two instances onto one
     // channel does not double-count attempt/operation metrics (verified by
     // GrpcMetricsDualWireTest).
-    if (isEnableBuiltInMetrics()) {
+    if (isEnableBuiltInMetrics() && !usesNoCredentials()) {
       this.builtInMetricsProvider.enableGrpcMetrics(
           channelProviderBuilder,
           this.getProjectId(),
           getCredentials(),
           this.monitoringHost,
-          getUniverseDomain());
+          getResolvedUniverseDomain());
     }
     if (usesCustomMetricsProvider()) {
       OpenTelemetry customOpenTelemetry =
@@ -3034,6 +3225,16 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     if (isEnableBuiltInMetrics() && !usesNoCredentials()) {
       this.builtInMetricsProvider.setProjectIdIfAbsent(databaseId.getInstanceId().getProject());
     }
+  }
+
+  /** Closes the built-in metrics provider with the default bounded shutdown timeout. */
+  void closeBuiltInMetrics() {
+    this.builtInMetricsProvider.close();
+  }
+
+  /** Closes the built-in metrics provider, waiting at most {@code timeout} for the final flush. */
+  void closeBuiltInMetrics(long timeout, TimeUnit unit) {
+    this.builtInMetricsProvider.close(timeout, unit);
   }
 
   public ApiTracerFactory getApiTracerFactory(boolean isAdminClient, boolean isEmulatorEnabled) {
@@ -3087,9 +3288,8 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
 
   /**
    * Records client metrics on the caller-provided OpenTelemetry with the custom-export namespace.
-   * This deliberately does not touch the process-wide BuiltInMetricsProvider singleton, so a client
-   * with a client-metrics sink can coexist with clients that export to Cloud Monitoring in the same
-   * JVM.
+   * Only reads this client's {@code client_name}/{@code client_uid} from its own {@link
+   * BuiltInMetricsProvider}, so it never creates the Cloud Monitoring exporter.
    */
   private ApiTracerFactory createCustomMetricsTracerFactory() {
     OpenTelemetry customOpenTelemetry =
@@ -3105,14 +3305,17 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
   }
 
   /**
-   * Records built-in metrics on the process-wide Cloud Monitoring OpenTelemetry with the reserved
-   * {@code spanner.googleapis.com} namespace. Returns {@code null} when the Cloud Monitoring
-   * OpenTelemetry could not be created.
+   * Records built-in metrics on this client's Cloud Monitoring OpenTelemetry (owned by its {@link
+   * BuiltInMetricsProvider}) with the reserved {@code spanner.googleapis.com} namespace. Returns
+   * {@code null} when the Cloud Monitoring OpenTelemetry could not be created.
    */
   private ApiTracerFactory createCloudMonitoringMetricsTracerFactory() {
     OpenTelemetry openTelemetry =
         this.builtInMetricsProvider.getOrCreateOpenTelemetry(
-            this.getProjectId(), getCredentials(), this.monitoringHost, getUniverseDomain());
+            this.getProjectId(),
+            getCredentials(),
+            this.monitoringHost,
+            getResolvedUniverseDomain());
 
     return openTelemetry != null
         ? new BuiltInMetricsTracerFactory(
@@ -3144,9 +3347,13 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
 
   /**
    * Returns true if built-in metrics are exported to the default Cloud Monitoring (GCM)
-   * destination. Always false for {@link InstanceType#OMNI} clients, where the GCM sink is
-   * unavailable. This flag does not affect a caller-owned client-metrics destination configured
-   * with {@link Builder#setClientMetricsProvider(MetricsProvider)}.
+   * destination. Always false for {@link InstanceType#OMNI} clients and when the emulator is
+   * enabled, where the GCM sink is unavailable, and automatically disabled when a custom non-{@code
+   * *.googleapis.com} host (including a scheme-less host) is configured via {@link
+   * Builder#setHost(String)} without an explicit {@code universeDomain}, {@code
+   * GOOGLE_CLOUD_UNIVERSE_DOMAIN}, or {@code monitoringHost}. This flag does not affect a
+   * caller-owned client-metrics destination configured with {@link
+   * Builder#setClientMetricsProvider(MetricsProvider)}.
    */
   public boolean isEnableBuiltInMetrics() {
     return enableBuiltInMetrics;
@@ -3255,11 +3462,7 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
 
   @Override
   protected String getDefaultHost() {
-    String universeDomain = getUniverseDomain();
-    if (Strings.isNullOrEmpty(universeDomain)) {
-      universeDomain = GOOGLE_DEFAULT_UNIVERSE;
-    }
-    return String.format("https://%s.%s", SPANNER_SERVICE_NAME, universeDomain);
+    return String.format("https://%s.%s", SPANNER_SERVICE_NAME, getResolvedUniverseDomain());
   }
 
   private static class SpannerDefaults implements ServiceDefaults<Spanner, SpannerOptions> {

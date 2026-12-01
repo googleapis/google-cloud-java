@@ -107,8 +107,7 @@ class IamUtils {
    * The credentials, transport and endpoint domain to use for one IAM Credentials call.
    *
    * <p>{@link #endpointDomain} is the value to substitute into the {@code IAM_*_ENDPOINT_FORMAT}
-   * templates (and to pass as the universe domain argument of {@link #sign} and {@link
-   * #getIdToken}): the universe domain, or {@code mtls.<universe domain>} for the mTLS endpoint.
+   * templates: the universe domain, or {@code mtls.<universe domain>} for the mTLS endpoint.
    */
   static final class IamCallTarget {
     final Credentials credentials;
@@ -302,7 +301,7 @@ class IamUtils {
   /**
    * Returns a signature for the provided bytes.
    *
-   * @param serviceAccountEmail the email address for the service account used for signing
+   * @param signBlobUrl the IAM signBlob endpoint for the service account used for signing
    * @param credentials credentials required for making the IAM call
    * @param transport transport used for building the HTTP request
    * @param toSign bytes to sign
@@ -311,9 +310,8 @@ class IamUtils {
    * @throws ServiceAccountSigner.SigningException if signing fails
    */
   static byte[] sign(
-      String serviceAccountEmail,
+      String signBlobUrl,
       Credentials credentials,
-      String universeDomain,
       HttpTransport transport,
       byte[] toSign,
       Map<String, ?> additionalFields) {
@@ -322,13 +320,7 @@ class IamUtils {
         transport.createRequestFactory(new HttpCredentialsAdapter(credentials));
     String signature;
     try {
-      signature =
-          getSignature(
-              serviceAccountEmail,
-              universeDomain,
-              base64.encode(toSign),
-              additionalFields,
-              factory);
+      signature = getSignature(signBlobUrl, base64.encode(toSign), additionalFields, factory);
     } catch (IOException ex) {
       throw new ServiceAccountSigner.SigningException("Failed to sign the provided bytes", ex);
     }
@@ -336,14 +328,8 @@ class IamUtils {
   }
 
   private static String getSignature(
-      String serviceAccountEmail,
-      String universeDomain,
-      String bytes,
-      Map<String, ?> additionalFields,
-      HttpRequestFactory factory)
+      String signBlobUrl, String bytes, Map<String, ?> additionalFields, HttpRequestFactory factory)
       throws IOException {
-    String signBlobUrl =
-        String.format(IAM_SIGN_BLOB_ENDPOINT_FORMAT, universeDomain, serviceAccountEmail);
     GenericUrl genericUrl = new GenericUrl(signBlobUrl);
 
     GenericData signRequest = new GenericData();
@@ -472,14 +458,13 @@ class IamUtils {
     IamCallTarget target = resolveCallTarget(authCredentials, transportFactory, universeDomain);
     HttpResponse response =
         executeIdTokenRequest(
-            serviceAccountEmail,
+            String.format(IAM_ID_TOKEN_ENDPOINT_FORMAT, target.endpointDomain, serviceAccountEmail),
             target.credentials,
             target.transportFactory.create(),
             targetAudience,
             includeEmail,
             additionalFields,
             credentialTypeForMetrics,
-            target.endpointDomain,
             /* disableAdapterRetry= */ target.usesMtls());
     if (target.usesMtls() && response.getStatusCode() == HttpStatusCodes.STATUS_CODE_UNAUTHORIZED) {
       IamCallTarget retryTarget =
@@ -492,14 +477,14 @@ class IamUtils {
         }
         response =
             executeIdTokenRequest(
-                serviceAccountEmail,
+                String.format(
+                    IAM_ID_TOKEN_ENDPOINT_FORMAT, retryTarget.endpointDomain, serviceAccountEmail),
                 retryTarget.credentials,
                 retryTarget.transportFactory.create(),
                 targetAudience,
                 includeEmail,
                 additionalFields,
                 credentialTypeForMetrics,
-                retryTarget.endpointDomain,
                 /* disableAdapterRetry= */ true);
       }
     }
@@ -509,7 +494,8 @@ class IamUtils {
   /**
    * Returns an IdToken issued to the serviceAccount with a specified targetAudience
    *
-   * @param serviceAccountEmail the email address for the service account to get an ID Token for
+   * @param idTokenUrl the IAM generateIdToken endpoint for the service account to get an ID Token
+   *     for
    * @param credentials credentials required for making the IAM call
    * @param transport transport used for building the HTTP request
    * @param targetAudience the audience the issued ID token should include
@@ -521,42 +507,37 @@ class IamUtils {
    *     href="https://cloud.google.com/iam/credentials/reference/rest/v1/projects.serviceAccounts/generateIdToken">...</a>
    */
   static IdToken getIdToken(
-      String serviceAccountEmail,
+      String idTokenUrl,
       Credentials credentials,
       HttpTransport transport,
       String targetAudience,
       boolean includeEmail,
       Map<String, ?> additionalFields,
-      CredentialTypeForMetrics credentialTypeForMetrics,
-      String universeDomain)
+      CredentialTypeForMetrics credentialTypeForMetrics)
       throws IOException {
     HttpResponse response =
         executeIdTokenRequest(
-            serviceAccountEmail,
+            idTokenUrl,
             credentials,
             transport,
             targetAudience,
             includeEmail,
             additionalFields,
             credentialTypeForMetrics,
-            universeDomain,
             /* disableAdapterRetry= */ credentials instanceof PinnedTokenCredentials);
     return parseIdTokenResponse(response);
   }
 
   private static HttpResponse executeIdTokenRequest(
-      String serviceAccountEmail,
+      String idTokenUrl,
       Credentials credentials,
       HttpTransport transport,
       String targetAudience,
       boolean includeEmail,
       Map<String, ?> additionalFields,
       CredentialTypeForMetrics credentialTypeForMetrics,
-      String universeDomain,
       boolean disableAdapterRetry)
       throws IOException {
-    String idTokenUrl =
-        String.format(IAM_ID_TOKEN_ENDPOINT_FORMAT, universeDomain, serviceAccountEmail);
     GenericUrl genericUrl = new GenericUrl(idTokenUrl);
 
     GenericData idTokenRequest = new GenericData();

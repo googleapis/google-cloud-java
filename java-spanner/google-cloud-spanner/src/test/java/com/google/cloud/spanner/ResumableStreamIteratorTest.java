@@ -71,6 +71,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.DoubleSupplier;
 import java.util.function.LongSupplier;
 import org.jspecify.annotations.Nullable;
 import org.junit.After;
@@ -105,14 +106,16 @@ public class ResumableStreamIteratorTest {
   }
 
   private static StatusRuntimeException statusWithRetryInfo(ErrorCode code) {
+    return statusWithRetryInfo(code, 0L, (int) TimeUnit.MILLISECONDS.toNanos(1L));
+  }
+
+  private static StatusRuntimeException statusWithRetryInfo(
+      ErrorCode code, long seconds, int nanos) {
     Metadata.Key<RetryInfo> key = ProtoUtils.keyForProto(RetryInfo.getDefaultInstance());
     Metadata trailers = new Metadata();
     RetryInfo retryInfo =
         RetryInfo.newBuilder()
-            .setRetryDelay(
-                Duration.newBuilder()
-                    .setNanos((int) TimeUnit.MILLISECONDS.toNanos(1L))
-                    .setSeconds(0L))
+            .setRetryDelay(Duration.newBuilder().setSeconds(seconds).setNanos(nanos))
             .build();
     trailers.put(key, retryInfo);
     return code.getGrpcStatus().asRuntimeException(trailers);
@@ -177,6 +180,7 @@ public class ResumableStreamIteratorTest {
   Starter starter = Mockito.mock(Starter.class);
   ResumableStreamIterator resumableStreamIterator;
   private LongSupplier nanoTime = System::nanoTime;
+  private DoubleSupplier jitterRandom = () -> 1.0;
 
   @Before
   public void setUp() {
@@ -190,13 +194,15 @@ public class ResumableStreamIteratorTest {
     SpannerOptions.resetActiveTracingFramework();
   }
 
+  private static RetrySettings defaultTestRetrySettings() {
+    return RetrySettings.newBuilder()
+        .setInitialRetryDelayDuration(java.time.Duration.ofMillis(10))
+        .setMaxRetryDelayDuration(java.time.Duration.ofSeconds(32))
+        .build();
+  }
+
   private void initWithLimit(int maxBufferSize) {
-    initWithLimitAndRetrySettings(
-        maxBufferSize,
-        RetrySettings.newBuilder()
-            .setInitialRetryDelayDuration(java.time.Duration.ofMillis(10))
-            .setMaxRetryDelayDuration(java.time.Duration.ofMillis(1000))
-            .build());
+    initWithLimitAndRetrySettings(maxBufferSize, defaultTestRetrySettings());
   }
 
   private void initWithLimitAndRetrySettings(int maxBufferSize, RetrySettings retrySettings) {
@@ -206,12 +212,29 @@ public class ResumableStreamIteratorTest {
         new TraceWrapper(Tracing.getTracer(), OpenTelemetry.noop().getTracer(""), false));
   }
 
+  private void initWithRecordingBackoffSleep(
+      RetrySettings retrySettings, List<Long> recordedSleeps) {
+    initWithLimitAndRetrySettings(
+        Integer.MAX_VALUE,
+        retrySettings,
+        new TraceWrapper(Tracing.getTracer(), OpenTelemetry.noop().getTracer(""), false),
+        recordedSleeps);
+  }
+
   private static OpenTelemetrySpan mockOpenTelemetrySpan() {
     return new OpenTelemetrySpan(mock(io.opentelemetry.api.trace.Span.class));
   }
 
   private void initWithLimitAndRetrySettings(
       int maxBufferSize, RetrySettings retrySettings, TraceWrapper tracer) {
+    initWithLimitAndRetrySettings(maxBufferSize, retrySettings, tracer, null);
+  }
+
+  private void initWithLimitAndRetrySettings(
+      int maxBufferSize,
+      RetrySettings retrySettings,
+      TraceWrapper tracer,
+      @Nullable List<Long> recordedSleeps) {
     resumableStreamIterator =
         new ResumableStreamIterator(
             maxBufferSize,
@@ -225,6 +248,20 @@ public class ResumableStreamIteratorTest {
           @Override
           long nanoTime() {
             return nanoTime.getAsLong();
+          }
+
+          @Override
+          double nextJitterRandom() {
+            return jitterRandom.getAsDouble();
+          }
+
+          @Override
+          void backoffSleep(Context context, long backoffMillis) throws SpannerException {
+            if (recordedSleeps != null) {
+              recordedSleeps.add(backoffMillis);
+            } else {
+              super.backoffSleep(context, backoffMillis);
+            }
           }
 
           @Override
@@ -527,20 +564,11 @@ public class ResumableStreamIteratorTest {
         RetrySettings.newBuilder()
             .setTotalTimeoutDuration(java.time.Duration.ofMillis(timeoutMillis))
             .build());
-    SpannerException exception =
-        Mockito.spy(new RetryableException(errorCodeParameter, "failed by test"));
-    when(exception.getRetryDelayInMillis()).thenReturn(0L);
+    SpannerException exception = new RetryableException(errorCodeParameter, "failed by test");
     nanoTime = () -> 0L;
-    assertEquals(0L, resumableStreamIterator.checkRetryBudgetAndGetDelay(exception));
+    assertEquals(1L, resumableStreamIterator.checkRetryBudgetAndGetDelay(exception));
     nanoTime = () -> TimeUnit.MILLISECONDS.toNanos(elapsedMillis);
-    when(exception.getRetryDelayInMillis()).thenReturn(delayMillis);
-    try {
-      assertEquals(delayMillis, resumableStreamIterator.checkRetryBudgetAndGetDelay(exception));
-      return false;
-    } catch (SpannerException e) {
-      assertThat(e).isSameInstanceAs(exception);
-      return true;
-    }
+    return resumableStreamIterator.totalTimeoutExceeded(java.time.Duration.ofMillis(delayMillis));
   }
 
   @Test
@@ -565,16 +593,379 @@ public class ResumableStreamIteratorTest {
   public void rawGapicSettings_useConfiguredTimeoutWithoutSpecialCase() {
     RetrySettings settings =
         SpannerStubSettings.newBuilder().executeStreamingSqlSettings().getRetrySettings();
+    long totalTimeoutMillis = settings.getTotalTimeoutDuration().toMillis();
     initWithLimitAndRetrySettings(Integer.MAX_VALUE, settings);
     SpannerException exception =
-        Mockito.spy(new RetryableException(errorCodeParameter, "failed by test"));
-    when(exception.getRetryDelayInMillis())
-        .thenReturn(settings.getTotalTimeoutDuration().toMillis());
+        new RetryableException(
+            errorCodeParameter,
+            "failed by test",
+            statusWithRetryInfo(
+                errorCodeParameter, TimeUnit.MILLISECONDS.toSeconds(totalTimeoutMillis), 0));
+    nanoTime = () -> 0L;
+    assertEquals(32_000L, resumableStreamIterator.checkRetryBudgetAndGetDelay(exception));
+    nanoTime = () -> TimeUnit.MILLISECONDS.toNanos(totalTimeoutMillis - 32_000L);
     assertThat(
             assertThrows(
                 SpannerException.class,
                 () -> resumableStreamIterator.checkRetryBudgetAndGetDelay(exception)))
         .isSameInstanceAs(exception);
+  }
+
+  @Test
+  public void retryInfoWithZeroDelay_fallsBackToExponentialBackoff() {
+    SpannerException zeroDelayException =
+        new RetryableException(
+            errorCodeParameter, "zero delay", statusWithRetryInfo(errorCodeParameter, 0L, 0));
+    assertEquals(0L, zeroDelayException.getRetryDelayInMillis());
+    long delayMillis = resumableStreamIterator.checkRetryBudgetAndGetDelay(zeroDelayException);
+    assertThat(delayMillis).isAtLeast(5L);
+    assertThat(delayMillis).isAtMost(15L);
+
+    // Positive sub-millisecond RetryInfo is honored and floored at 1ms rather than spinning at
+    // zero delay or falling back to exponential backoff.
+    initWithLimit(Integer.MAX_VALUE);
+    SpannerException subMillisecondException =
+        new RetryableException(
+            errorCodeParameter,
+            "sub-millisecond delay",
+            statusWithRetryInfo(errorCodeParameter, 0L, 500_000));
+    assertEquals(0L, subMillisecondException.getRetryDelayInMillis());
+    assertEquals(1L, resumableStreamIterator.checkRetryBudgetAndGetDelay(subMillisecondException));
+
+    List<Long> recordedSleeps = new ArrayList<>();
+    initWithRecordingBackoffSleep(defaultTestRetrySettings(), recordedSleeps);
+    ResultSetStream s1 = Mockito.mock(ResultSetStream.class);
+    Mockito.when(starter.startStream(null, null)).thenReturn(new ResultSetIterator(s1));
+    Mockito.when(s1.next())
+        .thenReturn(resultSet(ByteString.copyFromUtf8("r1"), "a"))
+        .thenThrow(zeroDelayException);
+
+    ResultSetStream s2 = Mockito.mock(ResultSetStream.class);
+    Mockito.when(starter.startStream(ByteString.copyFromUtf8("r1"), null))
+        .thenReturn(new ResultSetIterator(s2));
+    Mockito.when(s2.next())
+        .thenReturn(resultSet(ByteString.copyFromUtf8("r2"), "b"))
+        .thenReturn(null);
+    assertThat(consume(resumableStreamIterator)).containsExactly("a", "b").inOrder();
+    assertThat(recordedSleeps).hasSize(1);
+    assertThat(recordedSleeps.get(0)).isAtLeast(5L);
+    assertThat(recordedSleeps.get(0)).isAtMost(15L);
+  }
+
+  @Test
+  public void retryInfoWithNegativeDelays_fallsBackToExponentialBackoff() {
+    SpannerException minusOneMsException =
+        new RetryableException(
+            errorCodeParameter,
+            "-1ms delay",
+            statusWithRetryInfo(errorCodeParameter, 0L, (int) -TimeUnit.MILLISECONDS.toNanos(1L)));
+    SpannerException minusTwoMsException =
+        new RetryableException(
+            errorCodeParameter,
+            "-2ms delay",
+            statusWithRetryInfo(errorCodeParameter, 0L, (int) -TimeUnit.MILLISECONDS.toNanos(2L)));
+    SpannerException minusFiveSecException =
+        new RetryableException(
+            errorCodeParameter, "-5s delay", statusWithRetryInfo(errorCodeParameter, -5L, 0));
+    assertEquals(-1L, minusOneMsException.getRetryDelayInMillis());
+    assertEquals(-2L, minusTwoMsException.getRetryDelayInMillis());
+    assertEquals(-5000L, minusFiveSecException.getRetryDelayInMillis());
+
+    for (SpannerException exception :
+        ImmutableList.of(minusOneMsException, minusTwoMsException, minusFiveSecException)) {
+      initWithLimit(Integer.MAX_VALUE);
+      long delayMillis = resumableStreamIterator.checkRetryBudgetAndGetDelay(exception);
+      assertThat(delayMillis).isAtLeast(5L);
+      assertThat(delayMillis).isAtMost(15L);
+    }
+
+    List<Long> recordedSleeps = new ArrayList<>();
+    initWithRecordingBackoffSleep(defaultTestRetrySettings(), recordedSleeps);
+    ResultSetStream s1 = Mockito.mock(ResultSetStream.class);
+    Mockito.when(starter.startStream(null, null)).thenReturn(new ResultSetIterator(s1));
+    Mockito.when(s1.next())
+        .thenReturn(resultSet(ByteString.copyFromUtf8("r1"), "a"))
+        .thenThrow(minusFiveSecException);
+
+    ResultSetStream s2 = Mockito.mock(ResultSetStream.class);
+    Mockito.when(starter.startStream(ByteString.copyFromUtf8("r1"), null))
+        .thenReturn(new ResultSetIterator(s2));
+    Mockito.when(s2.next())
+        .thenReturn(resultSet(ByteString.copyFromUtf8("r2"), "b"))
+        .thenReturn(null);
+    assertThat(consume(resumableStreamIterator)).containsExactly("a", "b").inOrder();
+    assertThat(recordedSleeps).hasSize(1);
+    assertThat(recordedSleeps.get(0)).isAtLeast(5L);
+    assertThat(recordedSleeps.get(0)).isAtMost(15L);
+  }
+
+  @Test
+  public void retryInfoWithMultiHourDelay_clampedToConfiguredMaxRetryDelay() {
+    RetrySettings settings =
+        RetrySettings.newBuilder()
+            .setInitialRetryDelayDuration(java.time.Duration.ofMillis(10L))
+            .setMaxRetryDelayDuration(java.time.Duration.ofMillis(250L))
+            .build();
+    initWithLimitAndRetrySettings(Integer.MAX_VALUE, settings);
+    SpannerException threeHourException =
+        new RetryableException(
+            errorCodeParameter,
+            "3h delay",
+            statusWithRetryInfo(errorCodeParameter, TimeUnit.HOURS.toSeconds(3L), 0));
+    assertEquals(TimeUnit.HOURS.toMillis(3L), threeHourException.getRetryDelayInMillis());
+    assertEquals(250L, resumableStreamIterator.checkRetryBudgetAndGetDelay(threeHourException));
+
+    List<Long> recordedSleeps = new ArrayList<>();
+    initWithRecordingBackoffSleep(settings, recordedSleeps);
+    ResultSetStream s1 = Mockito.mock(ResultSetStream.class);
+    Mockito.when(starter.startStream(null, null)).thenReturn(new ResultSetIterator(s1));
+    Mockito.when(s1.next())
+        .thenReturn(resultSet(ByteString.copyFromUtf8("r1"), "a"))
+        .thenThrow(threeHourException);
+
+    ResultSetStream s2 = Mockito.mock(ResultSetStream.class);
+    Mockito.when(starter.startStream(ByteString.copyFromUtf8("r1"), null))
+        .thenReturn(new ResultSetIterator(s2));
+    Mockito.when(s2.next())
+        .thenReturn(resultSet(ByteString.copyFromUtf8("r2"), "b"))
+        .thenReturn(null);
+
+    assertThat(consume(resumableStreamIterator)).containsExactly("a", "b").inOrder();
+    assertThat(recordedSleeps).containsExactly(250L);
+  }
+
+  @Test
+  public void retryInfoWithMultiHourDelayAndUnsetMaxRetryDelay_clampedToDefaultCap() {
+    RetrySettings unsetSettings = RetrySettings.newBuilder().build();
+    assertTrue(unsetSettings.getMaxRetryDelayDuration().isZero());
+    assertTrue(unsetSettings.getTotalTimeoutDuration().isZero());
+    initWithLimitAndRetrySettings(Integer.MAX_VALUE, unsetSettings);
+
+    SpannerException threeHourException =
+        new RetryableException(
+            errorCodeParameter,
+            "3h delay",
+            statusWithRetryInfo(errorCodeParameter, TimeUnit.HOURS.toSeconds(3L), 0));
+    assertEquals(32_000L, resumableStreamIterator.checkRetryBudgetAndGetDelay(threeHourException));
+
+    List<Long> recordedSleeps = new ArrayList<>();
+    initWithRecordingBackoffSleep(unsetSettings, recordedSleeps);
+    ResultSetStream s1 = Mockito.mock(ResultSetStream.class);
+    Mockito.when(starter.startStream(null, null)).thenReturn(new ResultSetIterator(s1));
+    Mockito.when(s1.next())
+        .thenReturn(resultSet(ByteString.copyFromUtf8("r1"), "a"))
+        .thenThrow(threeHourException);
+
+    ResultSetStream s2 = Mockito.mock(ResultSetStream.class);
+    Mockito.when(starter.startStream(ByteString.copyFromUtf8("r1"), null))
+        .thenReturn(new ResultSetIterator(s2));
+    Mockito.when(s2.next())
+        .thenReturn(resultSet(ByteString.copyFromUtf8("r2"), "b"))
+        .thenReturn(null);
+
+    assertThat(consume(resumableStreamIterator)).containsExactly("a", "b").inOrder();
+    assertThat(recordedSleeps).containsExactly(32_000L);
+  }
+
+  @Test
+  public void retryInfoWithinMaxRetryDelay_honorsServerDelayAndChecksTotalTimeout() {
+    SpannerException fiveSecondException =
+        new RetryableException(
+            errorCodeParameter, "5s delay", statusWithRetryInfo(errorCodeParameter, 5L, 0));
+    assertEquals(5_000L, fiveSecondException.getRetryDelayInMillis());
+    assertEquals(5_000L, resumableStreamIterator.checkRetryBudgetAndGetDelay(fiveSecondException));
+
+    // Clamping occurs before totalTimeoutExceeded: a 3-hour server delay clamped to 250ms fits in
+    // a 1000ms total timeout at t=0, then throws immediately once remaining budget drops to 250ms.
+    initWithLimitAndRetrySettings(
+        Integer.MAX_VALUE,
+        RetrySettings.newBuilder()
+            .setInitialRetryDelayDuration(java.time.Duration.ofMillis(10L))
+            .setMaxRetryDelayDuration(java.time.Duration.ofMillis(250L))
+            .setTotalTimeoutDuration(java.time.Duration.ofMillis(1000L))
+            .build());
+    SpannerException threeHourException =
+        new RetryableException(
+            errorCodeParameter,
+            "3h delay",
+            statusWithRetryInfo(errorCodeParameter, TimeUnit.HOURS.toSeconds(3L), 0));
+    nanoTime = () -> 0L;
+    assertEquals(250L, resumableStreamIterator.checkRetryBudgetAndGetDelay(threeHourException));
+    nanoTime = () -> TimeUnit.MILLISECONDS.toNanos(750L);
+    assertThat(
+            assertThrows(
+                SpannerException.class,
+                () -> resumableStreamIterator.checkRetryBudgetAndGetDelay(threeHourException)))
+        .isSameInstanceAs(threeHourException);
+  }
+
+  @Test
+  public void nonPositiveRetryInfo_floorsMinimumBackoffToOneMs() {
+    SpannerException zeroDelayException =
+        new RetryableException(
+            errorCodeParameter, "zero delay", statusWithRetryInfo(errorCodeParameter, 0L, 0));
+    SpannerException absentDelayException =
+        new RetryableException(
+            errorCodeParameter,
+            "absent delay",
+            errorCodeParameter.getGrpcStatus().asRuntimeException());
+
+    initWithLimitAndRetrySettings(Integer.MAX_VALUE, RetrySettings.newBuilder().build());
+    jitterRandom = () -> 0.0;
+    assertEquals(1L, resumableStreamIterator.checkRetryBudgetAndGetDelay(zeroDelayException));
+    assertEquals(1L, resumableStreamIterator.checkRetryBudgetAndGetDelay(absentDelayException));
+
+    initWithLimitAndRetrySettings(
+        Integer.MAX_VALUE,
+        RetrySettings.newBuilder()
+            .setInitialRetryDelayDuration(java.time.Duration.ofMillis(1L))
+            .setMaxRetryDelayDuration(java.time.Duration.ofMillis(1L))
+            .build());
+    for (int i = 0; i < 100; i++) {
+      assertThat(resumableStreamIterator.checkRetryBudgetAndGetDelay(zeroDelayException))
+          .isAtLeast(1L);
+    }
+  }
+
+  @Test
+  public void effectiveMaxRetryDelayAndBackoff_handleSubMillisecondAndOverflowingDurations() {
+    SpannerException twoHundredMsException =
+        new RetryableException(
+            errorCodeParameter,
+            "200ms delay",
+            statusWithRetryInfo(errorCodeParameter, 0L, (int) TimeUnit.MILLISECONDS.toNanos(200L)));
+    SpannerException zeroDelayException =
+        new RetryableException(
+            errorCodeParameter, "zero delay", statusWithRetryInfo(errorCodeParameter, 0L, 0));
+
+    RetrySettings subMsSettings =
+        RetrySettings.newBuilder()
+            .setInitialRetryDelayDuration(java.time.Duration.ofNanos(500_000L))
+            .setMaxRetryDelayDuration(java.time.Duration.ofNanos(500_000L))
+            .build();
+    initWithLimitAndRetrySettings(Integer.MAX_VALUE, subMsSettings);
+    assertEquals(1L, resumableStreamIterator.checkRetryBudgetAndGetDelay(twoHundredMsException));
+    assertThat(resumableStreamIterator.checkRetryBudgetAndGetDelay(zeroDelayException))
+        .isAtLeast(1L);
+
+    RetrySettings overflowMaxSettings =
+        RetrySettings.newBuilder()
+            .setInitialRetryDelayDuration(java.time.Duration.ofMillis(10L))
+            .setMaxRetryDelayDuration(java.time.Duration.ofSeconds(Long.MAX_VALUE))
+            .build();
+    initWithLimitAndRetrySettings(Integer.MAX_VALUE, overflowMaxSettings);
+    assertEquals(200L, resumableStreamIterator.checkRetryBudgetAndGetDelay(twoHundredMsException));
+    long backoffDelay = resumableStreamIterator.checkRetryBudgetAndGetDelay(zeroDelayException);
+    assertThat(backoffDelay).isAtLeast(5L);
+    assertThat(backoffDelay).isAtMost(10L);
+
+    RetrySettings overflowInitialAndMaxSettings =
+        RetrySettings.newBuilder()
+            .setInitialRetryDelayDuration(java.time.Duration.ofMillis(Long.MAX_VALUE))
+            .setMaxRetryDelayDuration(java.time.Duration.ofSeconds(Long.MAX_VALUE))
+            .build();
+    initWithLimitAndRetrySettings(Integer.MAX_VALUE, overflowInitialAndMaxSettings);
+    assertThat(resumableStreamIterator.checkRetryBudgetAndGetDelay(zeroDelayException))
+        .isAtLeast(1L);
+  }
+
+  @Test
+  public void unsetMaxRetryDelayUsesDefaultCeilingForClientBackoff() {
+    initWithLimitAndRetrySettings(
+        Integer.MAX_VALUE, RetrySettings.newBuilder().setRetryDelayMultiplier(10.0).build());
+    SpannerException absentDelayException =
+        new RetryableException(
+            errorCodeParameter,
+            "absent delay",
+            errorCodeParameter.getGrpcStatus().asRuntimeException());
+    long maxObserved = 0L;
+    for (int i = 0; i < 6; i++) {
+      long delayMillis = resumableStreamIterator.checkRetryBudgetAndGetDelay(absentDelayException);
+      assertThat(delayMillis).isAtLeast(1L);
+      assertThat(delayMillis).isAtMost(32_000L);
+      maxObserved = Math.max(maxObserved, delayMillis);
+    }
+    // Intervals 1, 10, 100, 1000, 10000, 32000 ([0.5x, 1.0x] jitter): the 32s ceiling is reached.
+    assertThat(maxObserved).isAtLeast(16_000L);
+  }
+
+  @Test
+  public void corruptRetryInfoTrailerFallsBackToBackoff() {
+    Metadata badTrailers = new Metadata();
+    badTrailers.put(
+        Metadata.Key.of("google.rpc.retryinfo-bin", Metadata.BINARY_BYTE_MARSHALLER),
+        new byte[] {(byte) 0xFF, (byte) 0xFF, (byte) 0xFF});
+    StatusRuntimeException corruptError =
+        Status.UNAVAILABLE.withDescription("corrupt").asRuntimeException(badTrailers);
+    SpannerException spannerException = SpannerExceptionFactory.newSpannerException(corruptError);
+    jitterRandom = () -> 1.0;
+    long delayMillis = resumableStreamIterator.checkRetryBudgetAndGetDelay(spannerException);
+    assertThat(delayMillis).isAtLeast(5L);
+    assertThat(delayMillis).isAtMost(10L);
+  }
+
+  @Test
+  public void totalTimeoutHandlesSubMillisecondAndOverflow() {
+    // Positive sub-millisecond totalTimeout must be enforced rather than truncated to 0
+    // (unlimited).
+    initWithLimitAndRetrySettings(
+        Integer.MAX_VALUE,
+        RetrySettings.newBuilder()
+            .setTotalTimeoutDuration(java.time.Duration.ofNanos(500_000L))
+            .build());
+    SpannerException exception = new RetryableException(errorCodeParameter, "failed by test");
+    nanoTime = () -> 0L;
+    assertThat(
+            assertThrows(
+                SpannerException.class,
+                () -> resumableStreamIterator.checkRetryBudgetAndGetDelay(exception)))
+        .isSameInstanceAs(exception);
+
+    // Maximum buildable totalTimeoutDuration must not overflow.
+    initWithLimitAndRetrySettings(
+        Integer.MAX_VALUE,
+        RetrySettings.newBuilder()
+            .setTotalTimeoutDuration(java.time.Duration.ofMillis(Long.MAX_VALUE))
+            .build());
+    nanoTime = () -> 0L;
+    assertEquals(1L, resumableStreamIterator.checkRetryBudgetAndGetDelay(exception));
+  }
+
+  @Test
+  public void backoffRespectsDeterministicJitterBoundsAndFloor() {
+    SpannerException absentDelayException =
+        new RetryableException(
+            errorCodeParameter,
+            "absent delay",
+            errorCodeParameter.getGrpcStatus().asRuntimeException());
+
+    // [0.5x, 1.0x] jitter: 0.0 -> 50ms, 1.0 -> 100ms, capped strictly at 250ms maxRetryDelay.
+    RetrySettings bounded =
+        RetrySettings.newBuilder()
+            .setInitialRetryDelayDuration(java.time.Duration.ofMillis(100L))
+            .setRetryDelayMultiplier(2.0)
+            .setMaxRetryDelayDuration(java.time.Duration.ofMillis(250L))
+            .build();
+    initWithLimitAndRetrySettings(Integer.MAX_VALUE, bounded);
+    jitterRandom = () -> 0.0;
+    assertEquals(50L, resumableStreamIterator.checkRetryBudgetAndGetDelay(absentDelayException));
+    jitterRandom = () -> 1.0;
+    assertEquals(200L, resumableStreamIterator.checkRetryBudgetAndGetDelay(absentDelayException));
+    assertEquals(250L, resumableStreamIterator.checkRetryBudgetAndGetDelay(absentDelayException));
+
+    // Unset initialRetryDelay and maxRetryDelay: floored at 1ms on attempt 1, capped at 32s.
+    initWithLimitAndRetrySettings(
+        Integer.MAX_VALUE, RetrySettings.newBuilder().setRetryDelayMultiplier(10.0).build());
+    jitterRandom = () -> 0.0;
+    assertEquals(1L, resumableStreamIterator.checkRetryBudgetAndGetDelay(absentDelayException));
+    jitterRandom = () -> 1.0;
+    assertEquals(10L, resumableStreamIterator.checkRetryBudgetAndGetDelay(absentDelayException));
+    assertEquals(100L, resumableStreamIterator.checkRetryBudgetAndGetDelay(absentDelayException));
+    assertEquals(1_000L, resumableStreamIterator.checkRetryBudgetAndGetDelay(absentDelayException));
+    assertEquals(
+        10_000L, resumableStreamIterator.checkRetryBudgetAndGetDelay(absentDelayException));
+    assertEquals(
+        32_000L, resumableStreamIterator.checkRetryBudgetAndGetDelay(absentDelayException));
   }
 
   @Test(timeout = 60000L)
