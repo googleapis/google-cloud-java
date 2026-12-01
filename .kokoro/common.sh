@@ -74,6 +74,9 @@ function retry_with_backoff {
 
   # failure
   if [[ ${attempts_left} -gt 0 ]]; then
+    if [[ "${command[0]}" == "mvn" && -d "${HOME}/.m2/repository" ]]; then
+      find "${HOME}/.m2/repository" -name '*.lastUpdated' -delete || true
+    fi
     echo "failure (${exit_code}), sleeping ${sleep_seconds}..."
     sleep ${sleep_seconds}
     new_attempts=$((${attempts_left} - 1))
@@ -570,7 +573,6 @@ function install_modules() {
     retry_with_backoff 3 10 \
       mvn install \
         -B -ntp \
-        -U \
         -Pquick-build \
         -DtrimStackTrace=false \
         -Dorg.slf4j.simpleLogger.showDateTime=true \
@@ -649,7 +651,6 @@ function install_modules() {
     retry_with_backoff 3 10 \
       mvn install --projects "$all_submodules,$always_install_deps" --also-make \
         -B -ntp \
-        -U \
         -Pquick-build \
         -DtrimStackTrace=false \
         -Dorg.slf4j.simpleLogger.showDateTime=true \

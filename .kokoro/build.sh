@@ -64,7 +64,6 @@ case ${JOB_TYPE} in
     retry_with_backoff 3 10 \
       mvn ${MAVEN_GOAL} \
         -B -ntp \
-        -U \
         -Pquick-build \
         -Dorg.slf4j.simpleLogger.showDateTime=true \
         -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
@@ -90,7 +89,6 @@ case ${JOB_TYPE} in
       retry_with_backoff 3 10 \
         mvn install \
           -B -ntp \
-          -U \
           -Pquick-build \
           -Dorg.slf4j.simpleLogger.showDateTime=true \
           -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \

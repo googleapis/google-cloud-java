@@ -315,7 +315,6 @@ jobs:
       run: |
         mvn test \
           -B -ntp \
-          -U \
           -Pquick-build \
           -Dorg.slf4j.simpleLogger.showDateTime=true \
           -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
