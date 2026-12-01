@@ -125,8 +125,17 @@ final class ObjectReadSessionImpl implements ObjectReadSession {
       open = false;
       // close fast open reads nobody asked for before the stream: an unread channel read holds the
       // stream's thread, and a completed read is out of the state, so stream.close() can't reach it
-      GrpcUtils.closeAll(fastOpenReads.values());
-      fastOpenReads.clear();
+      List<ObjectReadSessionStreamRead<?>> unclaimed = new ArrayList<>(fastOpenReads.size());
+      fastOpenReads
+          .keySet()
+          .forEach(
+              k -> {
+                ObjectReadSessionStreamRead<?> read = fastOpenReads.remove(k);
+                if (read != null) {
+                  unclaimed.add(read);
+                }
+              });
+      GrpcUtils.closeAll(unclaimed);
       List<ApiFuture<Void>> closing =
           children.drainEntries((subStream, subStreamState) -> subStream.closeAsync());
       stream.close();
