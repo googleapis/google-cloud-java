@@ -84,7 +84,7 @@ import org.jspecify.annotations.Nullable;
  * <p>Fetches access tokens from the Google Compute Engine metadata server. When a workload
  * certificate for an agent identity is available, requests certificate-bound access tokens and ID
  * tokens by default (see {@code IdTokenProvider.Option.DISABLE_BOUND_ID_TOKEN} and the <a
- * href="https://cloud.google.com/java/getting-started/getting-started-with-google-auth-library#certificate-bound-tokens-for-agent-identities">Google
+ * href="https://docs.cloud.google.com/java/getting-started/getting-started-with-google-auth-library#certificate-bound-tokens-for-agent-identities">Google
  * Auth Library guide</a>).
  *
  * <p>These credentials use the IAM API to sign data. See {@link #sign(byte[])} for more details.
@@ -879,7 +879,7 @@ public class ComputeEngineCredentials extends GoogleCredentials
    * @return signed bytes
    * @throws SigningException if the attempt to sign the provided bytes failed
    * @see <a
-   *     href="https://cloud.google.com/iam/credentials/reference/rest/v1/projects.serviceAccounts/signBlob">Blob
+   *     href="https://docs.cloud.google.com/iam/docs/reference/credentials/rest/v1/projects.serviceAccounts/signBlob">Blob
    *     Signing</a>
    */
   @Override
