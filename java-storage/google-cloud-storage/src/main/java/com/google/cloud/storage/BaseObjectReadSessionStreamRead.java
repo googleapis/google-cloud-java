@@ -182,7 +182,7 @@ abstract class BaseObjectReadSessionStreamRead<Projection>
 
     @Override
     public boolean acceptingBytes() {
-      return !complete.isDone() && !tombstoned;
+      return !closed && !complete.isDone() && !tombstoned;
     }
 
     @Override
@@ -190,6 +190,9 @@ abstract class BaseObjectReadSessionStreamRead<Projection>
       retryContext.reset();
       int size = childRef.byteString().size();
       childRefs.add(childRef);
+      if (closed) {
+        drainChildRefs();
+      }
       readOffset.addAndGet(size);
     }
 
@@ -216,8 +219,20 @@ abstract class BaseObjectReadSessionStreamRead<Projection>
       if (!closed) {
         retryContext.reset();
         closed = true;
-        GrpcUtils.closeAll(childRefs);
+        drainChildRefs();
       }
+    }
+
+    private void drainChildRefs() throws IOException {
+      List<ChildRef> drained;
+      synchronized (childRefs) {
+        if (childRefs.isEmpty()) {
+          return;
+        }
+        drained = new ArrayList<>(childRefs);
+        childRefs.clear();
+      }
+      GrpcUtils.closeAll(drained);
     }
 
     @Override
