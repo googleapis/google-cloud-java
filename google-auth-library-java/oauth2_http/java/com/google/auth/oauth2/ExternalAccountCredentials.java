@@ -843,6 +843,8 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
               ? null
               : credentials.tokenUrl;
       this.tokenInfoUrl = credentials.tokenInfoUrl;
+      // Intentionally preserved verbatim as an explicit full-URL override (consistent with
+      // ImpersonatedCredentials.iamEndpointOverride and sibling auth libraries).
       this.serviceAccountImpersonationUrl = credentials.serviceAccountImpersonationUrl;
       this.targetServiceAccountEmail = credentials.targetServiceAccountEmail;
       this.credentialSource = credentials.credentialSource;

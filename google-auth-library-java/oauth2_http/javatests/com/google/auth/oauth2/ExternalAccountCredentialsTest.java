@@ -669,6 +669,16 @@ class ExternalAccountCredentialsTest extends BaseSerializationTest {
   }
 
   @Test
+  void toBuilder_withoutSetUniverseDomain_preservesDefaultTokenUrl() {
+    IdentityPoolCredentials gduCredentials = newIdentityPoolBuilder().build();
+
+    IdentityPoolCredentials rebuilt = gduCredentials.toBuilder().build();
+
+    assertEquals(GOOGLE_DEFAULT_UNIVERSE, rebuilt.getUniverseDomain());
+    assertEquals(STS_URL, rebuilt.getTokenUrl());
+  }
+
+  @Test
   void toBuilder_nonDefaultUniverse_withoutSetUniverseDomain_preservesDefaultTokenUrl() {
     GenericJson nonDefaultJson = buildJsonIdentityPoolCredential();
     nonDefaultJson.put("universe_domain", "testdomain.org");
