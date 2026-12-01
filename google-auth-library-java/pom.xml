@@ -75,18 +75,18 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.google.http.version>2.2.0</project.google.http.version>
     <project.junit.version>5.11.4</project.junit.version>
-    <project.guava.version>33.7.2-jre</project.guava.version>
+    <project.guava.version>33.8.0-jre</project.guava.version>
     <project.appengine.version>2.0.33</project.appengine.version>
     <project.findbugs.version>3.0.2</project.findbugs.version>
     <deploy.autorelease>false</deploy.autorelease>
-    <project.error-prone.version>2.50.0</project.error-prone.version>
+    <project.error-prone.version>2.52.0</project.error-prone.version>
     <project.protobuf.version>4.33.6</project.protobuf.version>
     <project.cel.version>0.9.0-proto3</project.cel.version>
     <project.tink.version>1.15.0</project.tink.version>
     <project.slf4j.version>2.0.17</project.slf4j.version>
     <project.gson.version>2.14.0</project.gson.version>
     <project.api-common.version>2.75.0</project.api-common.version><!-- {x-version-update:api-common:current} -->
-    <project.commons-codec.version>1.18.0</project.commons-codec.version>
+    <project.commons-codec.version>1.23.0</project.commons-codec.version>
     <surefire.version>3.5.2</surefire.version>
     <clirr.skip>true</clirr.skip>
     <project.jspecify.version>1.0.1</project.jspecify.version>

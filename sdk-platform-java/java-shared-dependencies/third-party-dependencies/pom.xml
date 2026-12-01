@@ -28,7 +28,7 @@
     <opencensus.version>0.31.1</opencensus.version>
     <findbugs.version>3.0.2</findbugs.version>
     <jackson.version>2.22.4</jackson.version>
-    <codec.version>1.18.0</codec.version>
+    <codec.version>1.23.0</codec.version>
     <httpcomponents.httpcore.version>4.4.16</httpcomponents.httpcore.version>
     <httpcomponents.httpclient.version>4.5.14</httpcomponents.httpclient.version>
     <apache-httpclient-5.version>5.3.1</apache-httpclient-5.version>
