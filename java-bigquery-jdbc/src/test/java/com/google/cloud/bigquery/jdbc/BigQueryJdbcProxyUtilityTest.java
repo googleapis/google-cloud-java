@@ -17,9 +17,11 @@
 package com.google.cloud.bigquery.jdbc;
 
 import static com.google.common.truth.Truth.assertThat;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.api.client.http.GenericUrl;
 import com.google.api.client.http.HttpResponse;
@@ -144,6 +146,55 @@ public class BigQueryJdbcProxyUtilityTest {
                     + "ProxyPort=3128;"
                     + "ProxyUid=fahmz;",
                 null));
+  }
+
+  @Test
+  public void testBlankHostThrowsIllegalArgument() {
+    assertThrows(
+        IllegalArgumentException.class,
+        () ->
+            BigQueryJdbcProxyUtility.parseProxyProperties(
+                "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;"
+                    + "ProjectId=MyBigQueryProject;OAuthType=3;"
+                    + "ProxyHost=   ;"
+                    + "ProxyPort=3128;",
+                null));
+  }
+
+  @Test
+  public void testHasProxyAndHasProxyAuth() {
+    assertFalse(BigQueryJdbcProxyUtility.hasProxy(null));
+    assertFalse(BigQueryJdbcProxyUtility.hasProxy(Collections.emptyMap()));
+    assertFalse(BigQueryJdbcProxyUtility.hasProxyAuth(null));
+    assertFalse(BigQueryJdbcProxyUtility.hasProxyAuth(Collections.emptyMap()));
+
+    Map<String, String> hostOnly = new HashMap<>();
+    hostOnly.put(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME, "127.0.0.1");
+    assertFalse(BigQueryJdbcProxyUtility.hasProxy(hostOnly));
+
+    Map<String, String> proxyOnly = new HashMap<>();
+    proxyOnly.put(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME, "127.0.0.1");
+    proxyOnly.put(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME, "3128");
+    assertTrue(BigQueryJdbcProxyUtility.hasProxy(proxyOnly));
+    assertFalse(BigQueryJdbcProxyUtility.hasProxyAuth(proxyOnly));
+
+    Map<String, String> partialAuth = new HashMap<>(proxyOnly);
+    partialAuth.put(BigQueryJdbcUrlUtility.PROXY_USER_ID_PROPERTY_NAME, "user");
+    assertFalse(BigQueryJdbcProxyUtility.hasProxyAuth(partialAuth));
+
+    Map<String, String> fullAuth = new HashMap<>(partialAuth);
+    fullAuth.put(BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME, "pass");
+    assertTrue(BigQueryJdbcProxyUtility.hasProxyAuth(fullAuth));
+  }
+
+  @Test
+  public void testCreateSslConfig_usesDefaultJdkProvider() throws Exception {
+    String trustStorePath = getTestResourcePath("test_truststore_withpass.jks");
+    BigQueryJdbcProxyUtility.SslConfig sslConfig =
+        BigQueryJdbcProxyUtility.createSslConfig(trustStorePath, "testpassword", "JKS", null);
+    assertNotNull(sslConfig.sslContext);
+    assertNotNull(sslConfig.trustManager);
+    assertThat(sslConfig.sslContext.getProvider().getName()).isNotEqualTo("Conscrypt");
   }
 
   @Test
