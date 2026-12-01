@@ -35,9 +35,9 @@ fi
 
 RETURN_CODE=0
 
-# Ensure post-build log coercion, flakybot reporting, and setup_cloud()
-# teardown always run on both passing and failing builds (including set -e
-# exits), while preserving the build's exact exit code.
+# Ensure post-build coverage reporting, log coercion, flakybot reporting, and
+# setup_cloud() teardown always run on both passing and failing builds (relying
+# on set -e for fail-fast behavior), while preserving the exact exit code.
 FINALIZE_RAN="false"
 SETUP_CLOUD_DEFER_TRAP="true"
 function finalize_build() {
@@ -47,15 +47,19 @@ function finalize_build() {
   fi
   FINALIZE_RAN="true"
 
-  if [[ "${exit_code}" -eq 0 && "${RETURN_CODE:-0}" -ne 0 ]]; then
-    exit_code="${RETURN_CODE}"
-  fi
-
   # Prevent a post-build reporting/teardown error from skipping subsequent
   # steps or masking exit_code.
   set +e
 
   cd "${scriptDir}/.." || true
+
+  if [[ "${REPORT_COVERAGE}" == "true" ]]; then
+    local codecov_exit=0
+    bash "${KOKORO_GFILE_DIR}/codecov.sh" || codecov_exit=$?
+    if [[ "${exit_code}" -eq 0 && "${codecov_exit}" -ne 0 ]]; then
+      exit_code="${codecov_exit}"
+    fi
+  fi
 
   # fix output location of logs
   bash .kokoro/coerce_logs.sh || echo "Warning: coerce_logs.sh failed with exit code $?" >&2
@@ -114,7 +118,8 @@ case ${JOB_TYPE} in
         -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
         -Dmaven.wagon.http.retryHandler.count=5 \
         "${EXCLUDE_PROJECTS_OPTS[@]}" \
-        -T 1C || RETURN_CODE=$?
+        -T 1C
+    RETURN_CODE=$?
 
     if [[ -n "${BUILD_SUBDIR}" ]]
     then
@@ -139,7 +144,7 @@ case ${JOB_TYPE} in
           -Dmaven.wagon.http.retryHandler.count=5 \
           -DskipTests=true \
           --also-make \
-          -T 1C || RETURN_CODE=$?
+          -T 1C
     fi
     ;;
   integration)
@@ -233,7 +238,9 @@ case ${JOB_TYPE} in
           -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
           -DskipUnitTests=true \
           -Dmaven.wagon.http.retryHandler.count=5 \
-          ${SUREFIRE_JVM_OPT} || RETURN_CODE=$?
+          ${SUREFIRE_JVM_OPT}
+
+        RETURN_CODE=$?
       else
         mvn verify -Penable-integration-tests -Pquick-build \
           --also-make \
@@ -244,7 +251,9 @@ case ${JOB_TYPE} in
           -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
           -DskipUnitTests=true \
           -Dmaven.wagon.http.retryHandler.count=5 \
-          ${SUREFIRE_JVM_OPT} || RETURN_CODE=$?
+          ${SUREFIRE_JVM_OPT}
+
+        RETURN_CODE=$?
       fi
       popd
       printf "Finished integration tests for modules:\n%s\n" "${BUILD_SUBDIR}"
@@ -304,7 +313,9 @@ case ${JOB_TYPE} in
         -B -ntp -fae \
         -DtrimStackTrace=false \
         -Dorg.slf4j.simpleLogger.showDateTime=true \
-        -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS || RETURN_CODE=$?
+        -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS
+
+      RETURN_CODE=$?
       popd
       printf "Finished GraalVM ITs for modules:\n%s\n" "${BUILD_SUBDIR}"
     fi
@@ -412,14 +423,12 @@ case ${JOB_TYPE} in
       -T 1C \
       ${MODULE_FILTER} \
       -Dlint \
-      com.spotify.fmt:fmt-maven-plugin:check || RETURN_CODE=$?
-    if [[ "${RETURN_CODE}" -eq 0 ]]; then
-      mvn -B -ntp \
-        -T 1C \
-        ${MODULE_FILTER} \
-        -Dlint \
-        checkstyle:check@checkstyle || RETURN_CODE=$?
-    fi
+      com.spotify.fmt:fmt-maven-plugin:check
+    mvn -B -ntp \
+      -T 1C \
+      ${MODULE_FILTER} \
+      -Dlint \
+      checkstyle:check@checkstyle
 
     if [[ -n "${BUILD_SUBDIR}" ]]
     then
@@ -442,7 +451,8 @@ case ${JOB_TYPE} in
       -Dfmt.skip=true \
       -Denforcer.skip=true \
       -Dcheckstyle.skip=true \
-      clirr:check || RETURN_CODE=$?
+      clirr:check
+    RETURN_CODE=$?
     if [[ -n "${BUILD_SUBDIR}" ]]
     then
       echo "restoring directory"
@@ -453,14 +463,6 @@ case ${JOB_TYPE} in
 
 esac
 
-if [ "${REPORT_COVERAGE}" == "true" ]; then
-  codecov_exit=0
-  bash "${KOKORO_GFILE_DIR}/codecov.sh" || codecov_exit=$?
-  if [[ "${RETURN_CODE}" -eq 0 && "${codecov_exit}" -ne 0 ]]; then
-    RETURN_CODE="${codecov_exit}"
-  fi
-fi
-
-# Post-build log coercion, flakybot reporting, target cleanup, and
-# setup_cloud() teardown execute via the EXIT trap (finalize_build).
+# Post-build coverage reporting, log coercion, flakybot reporting, target
+# cleanup, and setup_cloud() teardown execute via the EXIT trap (finalize_build).
 exit "${RETURN_CODE}"
