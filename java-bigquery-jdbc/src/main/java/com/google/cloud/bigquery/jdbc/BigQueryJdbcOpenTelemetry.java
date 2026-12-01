@@ -43,6 +43,7 @@ import io.opentelemetry.exporter.otlp.trace.OtlpGrpcSpanExporter;
 import io.opentelemetry.exporter.otlp.trace.OtlpGrpcSpanExporterBuilder;
 import io.opentelemetry.sdk.OpenTelemetrySdk;
 import io.opentelemetry.sdk.autoconfigure.AutoConfiguredOpenTelemetrySdk;
+import io.opentelemetry.sdk.autoconfigure.AutoConfiguredOpenTelemetrySdkBuilder;
 import io.opentelemetry.sdk.common.export.ProxyOptions;
 import io.opentelemetry.sdk.resources.Resource;
 import io.opentelemetry.sdk.trace.export.SpanExporter;
@@ -81,6 +82,10 @@ class BigQueryJdbcOpenTelemetry {
 
   private static final String OTEL_TRACES_EXPORTER = "otel.traces.exporter";
   private static final String OTEL_EXPORTER_OTLP_ENDPOINT = "otel.exporter.otlp.endpoint";
+  private static final String OTEL_EXPORTER_OTLP_PROTOCOL = "otel.exporter.otlp.protocol";
+  private static final String OTEL_EXPORTER_OTLP_TRACES_PROTOCOL =
+      "otel.exporter.otlp.traces.protocol";
+  private static final String PROTOCOL_HTTP_PROTOBUF = "http/protobuf";
   private static final String OTEL_LOGS_EXPORTER = "otel.logs.exporter";
   private static final String OTEL_METRICS_EXPORTER = "otel.metrics.exporter";
   private static final String GOOGLE_CLOUD_PROJECT = "google.cloud.project";
@@ -107,6 +112,10 @@ class BigQueryJdbcOpenTelemetry {
     final String universeDomain;
     final Map<String, String> overrideProperties;
     final Map<String, String> proxyProperties;
+    final String sslTrustStorePath;
+    final String sslTrustStorePassword;
+    final String sslTrustStoreType;
+    final String sslTrustStoreProvider;
     final HttpTransportFactory httpTransportFactory;
 
     private TelemetryTransportConfig(Builder builder) {
@@ -115,6 +124,10 @@ class BigQueryJdbcOpenTelemetry {
           builder.overrideProperties != null ? builder.overrideProperties : Collections.emptyMap();
       this.proxyProperties =
           builder.proxyProperties != null ? builder.proxyProperties : Collections.emptyMap();
+      this.sslTrustStorePath = builder.sslTrustStorePath;
+      this.sslTrustStorePassword = builder.sslTrustStorePassword;
+      this.sslTrustStoreType = builder.sslTrustStoreType;
+      this.sslTrustStoreProvider = builder.sslTrustStoreProvider;
       this.httpTransportFactory = builder.httpTransportFactory;
     }
 
@@ -126,6 +139,10 @@ class BigQueryJdbcOpenTelemetry {
       private String universeDomain;
       private Map<String, String> overrideProperties;
       private Map<String, String> proxyProperties;
+      private String sslTrustStorePath;
+      private String sslTrustStorePassword;
+      private String sslTrustStoreType;
+      private String sslTrustStoreProvider;
       private HttpTransportFactory httpTransportFactory;
 
       Builder setUniverseDomain(String universeDomain) {
@@ -140,6 +157,14 @@ class BigQueryJdbcOpenTelemetry {
 
       Builder setProxyProperties(Map<String, String> proxyProperties) {
         this.proxyProperties = proxyProperties;
+        return this;
+      }
+
+      Builder setSslTrustStore(String path, String password, String type, String provider) {
+        this.sslTrustStorePath = path;
+        this.sslTrustStorePassword = password;
+        this.sslTrustStoreType = type;
+        this.sslTrustStoreProvider = provider;
         return this;
       }
 
@@ -528,6 +553,18 @@ class BigQueryJdbcOpenTelemetry {
       return OpenTelemetry.noop();
     }
 
+    boolean hasProxy = BigQueryJdbcProxyUtility.hasProxy(transportConfig.proxyProperties);
+    boolean hasSsl = transportConfig.sslTrustStorePath != null;
+
+    if (enableGcpTraceExporter
+        && hasProxy
+        && BigQueryJdbcProxyUtility.hasProxyAuth(transportConfig.proxyProperties)) {
+      throw new BigQueryJdbcRuntimeException(
+          "Built-in GCP OpenTelemetry trace exporter does not support authenticated HTTP proxies"
+              + " (ProxyUid/ProxyPwd). Disable enableGcpTraceExporter or provide a custom"
+              + " OpenTelemetry instance via DataSource.setCustomOpenTelemetry(...).");
+    }
+
     String validatedUniverse =
         enableGcpTraceExporter
             ? validateNormalizedUniverseDomain(transportConfig.universeDomain)
@@ -556,6 +593,7 @@ class BigQueryJdbcOpenTelemetry {
 
     final Credentials resolvedExporterCredentials;
     final ProxyOptions proxyOptions;
+    final BigQueryJdbcProxyUtility.SslConfig sslConfig;
     if (enableGcpTraceExporter) {
       resolvedExporterCredentials =
           resolveTelemetryCredentials(
@@ -564,10 +602,19 @@ class BigQueryJdbcOpenTelemetry {
               transportConfig,
               targetUniverseDomain,
               CLOUD_PLATFORM_SCOPE);
-      proxyOptions = createProxyOptions(transportConfig.proxyProperties);
+      proxyOptions = hasProxy ? createProxyOptions(transportConfig.proxyProperties) : null;
+      sslConfig =
+          hasSsl
+              ? BigQueryJdbcProxyUtility.createSslConfig(
+                  transportConfig.sslTrustStorePath,
+                  transportConfig.sslTrustStorePassword,
+                  transportConfig.sslTrustStoreType,
+                  transportConfig.sslTrustStoreProvider)
+              : null;
     } else {
       resolvedExporterCredentials = null;
       proxyOptions = null;
+      sslConfig = null;
     }
 
     Map<String, String> props = new HashMap<>();
@@ -595,7 +642,7 @@ class BigQueryJdbcOpenTelemetry {
     props.put(OTEL_SPAN_ATTRIBUTE_VALUE_LENGTH_LIMIT, DEFAULT_ATTRIBUTE_LENGTH_LIMIT);
     props.put(OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT, DEFAULT_ATTRIBUTE_LENGTH_LIMIT);
 
-    AutoConfiguredOpenTelemetrySdk autoConfigured =
+    AutoConfiguredOpenTelemetrySdkBuilder sdkBuilder =
         AutoConfiguredOpenTelemetrySdk.builder()
             .addPropertiesSupplier(() -> props)
             .addResourceCustomizer(
@@ -612,10 +659,20 @@ class BigQueryJdbcOpenTelemetry {
                         spanExporter,
                         gcpTelemetryProjectId,
                         resolvedExporterCredentials,
-                        proxyOptions))
-            .build();
+                        proxyOptions,
+                        sslConfig));
 
-    OpenTelemetrySdk newSdk = autoConfigured.getOpenTelemetrySdk();
+    if (enableGcpTraceExporter && hasProxy) {
+      sdkBuilder.addPropertiesCustomizer(
+          configProperties -> {
+            Map<String, String> protocolOverrides = new HashMap<>();
+            protocolOverrides.put(OTEL_EXPORTER_OTLP_PROTOCOL, PROTOCOL_HTTP_PROTOBUF);
+            protocolOverrides.put(OTEL_EXPORTER_OTLP_TRACES_PROTOCOL, PROTOCOL_HTTP_PROTOBUF);
+            return protocolOverrides;
+          });
+    }
+
+    OpenTelemetrySdk newSdk = sdkBuilder.build().getOpenTelemetrySdk();
 
     return sdkCache.compute(
             key,
@@ -635,7 +692,8 @@ class BigQueryJdbcOpenTelemetry {
       SpanExporter spanExporter,
       String gcpTelemetryProjectId,
       Credentials credentials,
-      ProxyOptions proxyOptions) {
+      ProxyOptions proxyOptions,
+      BigQueryJdbcProxyUtility.SslConfig sslConfig) {
     Supplier<Map<String, String>> headersSupplier =
         credentials != null ? () -> getAuthHeaders(credentials, gcpTelemetryProjectId) : null;
 
@@ -647,6 +705,9 @@ class BigQueryJdbcOpenTelemetry {
       if (proxyOptions != null) {
         httpBuilder.setProxy(proxyOptions);
       }
+      if (sslConfig != null) {
+        httpBuilder.setSslContext(sslConfig.sslContext, sslConfig.trustManager);
+      }
       SpanExporter customized = httpBuilder.build();
       spanExporter.shutdown();
       return customized;
@@ -656,6 +717,9 @@ class BigQueryJdbcOpenTelemetry {
       OtlpGrpcSpanExporterBuilder grpcBuilder = ((OtlpGrpcSpanExporter) spanExporter).toBuilder();
       if (headersSupplier != null) {
         grpcBuilder.setHeaders(headersSupplier);
+      }
+      if (sslConfig != null) {
+        grpcBuilder.setSslContext(sslConfig.sslContext, sslConfig.trustManager);
       }
       SpanExporter customized = grpcBuilder.build();
       spanExporter.shutdown();
@@ -720,23 +784,9 @@ class BigQueryJdbcOpenTelemetry {
   }
 
   private static ProxyOptions createProxyOptions(Map<String, String> proxyProperties) {
-    if (proxyProperties == null) {
-      return null;
-    }
-
-    final String host = proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME);
-    final String portStr = proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME);
-    if (host == null || host.isEmpty() || portStr == null || portStr.isEmpty()) {
-      return null;
-    }
-
-    int port;
-    try {
-      port = Integer.parseInt(portStr);
-    } catch (NumberFormatException e) {
-      throw new BigQueryJdbcRuntimeException("Invalid proxy port number: " + portStr, e);
-    }
-
+    String host = proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME);
+    int port =
+        Integer.parseInt(proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME));
     return ProxyOptions.create(InetSocketAddress.createUnresolved(host, port));
   }
 }

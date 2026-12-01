@@ -35,8 +35,25 @@ import com.google.auth.oauth2.ImpersonatedCredentials;
 import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
 import com.google.cloud.bigquery.jdbc.BigQueryJdbcOpenTelemetry.TelemetryTransportConfig;
+import com.google.cloud.bigquery.jdbc.utils.TestUtilities;
 import com.google.cloud.logging.Logging;
+import com.google.common.io.ByteStreams;
 import com.google.gson.JsonObject;
+import com.sun.net.httpserver.HttpHandler;
+import com.sun.net.httpserver.HttpsConfigurator;
+import com.sun.net.httpserver.HttpsServer;
+import io.grpc.Metadata;
+import io.grpc.MethodDescriptor;
+import io.grpc.Server;
+import io.grpc.ServerCall;
+import io.grpc.ServerCallHandler;
+import io.grpc.ServerInterceptor;
+import io.grpc.ServerInterceptors;
+import io.grpc.ServerServiceDefinition;
+import io.grpc.netty.shaded.io.grpc.netty.GrpcSslContexts;
+import io.grpc.netty.shaded.io.grpc.netty.NettyServerBuilder;
+import io.grpc.netty.shaded.io.netty.handler.ssl.SslContextBuilder;
+import io.grpc.stub.ServerCalls;
 import io.opentelemetry.api.GlobalOpenTelemetry;
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.trace.Span;
@@ -44,10 +61,13 @@ import io.opentelemetry.api.trace.Tracer;
 import io.opentelemetry.sdk.OpenTelemetrySdk;
 import io.opentelemetry.sdk.trace.export.SpanExporter;
 import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.InetAddress;
+import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.URI;
@@ -57,7 +77,12 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Function;
+import java.util.zip.GZIPInputStream;
+import javax.net.ssl.KeyManagerFactory;
+import javax.net.ssl.SSLContext;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
@@ -70,7 +95,13 @@ public class BigQueryJdbcOpenTelemetryTest {
 
   @AfterEach
   public void tearDown() {
+    System.clearProperty("otel.traces.exporter");
+    System.clearProperty("otel.exporter.otlp.endpoint");
+    System.clearProperty("otel.exporter.otlp.traces.endpoint");
     System.clearProperty("otel.exporter.otlp.protocol");
+    System.clearProperty("otel.exporter.otlp.traces.protocol");
+    System.clearProperty("otel.exporter.otlp.headers");
+    System.clearProperty("otel.exporter.otlp.compression");
   }
 
   private static JsonObject buildServiceAccountJson(String email, String universeDomain) {
@@ -91,11 +122,26 @@ public class BigQueryJdbcOpenTelemetryTest {
     ((OpenTelemetrySdk) otel).getSdkTracerProvider().forceFlush().join(10, TimeUnit.SECONDS);
   }
 
-  private static Map<String, String> proxyProperties(int port) {
+  private static Map<String, String> proxyProperties(int port, String proxyUid, String proxyPwd) {
     Map<String, String> props = new HashMap<>();
     props.put(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME, "127.0.0.1");
     props.put(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME, String.valueOf(port));
+    if (proxyUid != null) {
+      props.put(BigQueryJdbcUrlUtility.PROXY_USER_ID_PROPERTY_NAME, proxyUid);
+    }
+    if (proxyPwd != null) {
+      props.put(BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME, proxyPwd);
+    }
     return props;
+  }
+
+  private static HttpsServer startLocalhostHttpsServer(
+      SSLContext serverSslContext, String path, HttpHandler handler) throws IOException {
+    HttpsServer server = HttpsServer.create(new InetSocketAddress("localhost", 0), 0);
+    server.setHttpsConfigurator(new HttpsConfigurator(serverSslContext));
+    server.createContext(path, handler);
+    server.start();
+    return server;
   }
 
   private static final class CapturingConnectProxy implements AutoCloseable {
@@ -147,6 +193,92 @@ public class BigQueryJdbcOpenTelemetryTest {
     public void close() throws IOException {
       serverSocket.close();
     }
+  }
+
+  private static <ReqT, RespT> Server startLocalhostTlsGrpcServer(
+      String serviceName,
+      String fullMethodName,
+      Function<byte[], ReqT> requestParser,
+      Function<RespT, byte[]> responseSerializer,
+      Function<ReqT, RespT> handler,
+      ServerInterceptor interceptor)
+      throws Exception {
+    MethodDescriptor<ReqT, RespT> method =
+        MethodDescriptor.<ReqT, RespT>newBuilder()
+            .setType(MethodDescriptor.MethodType.UNARY)
+            .setFullMethodName(fullMethodName)
+            .setRequestMarshaller(
+                new MethodDescriptor.Marshaller<ReqT>() {
+                  @Override
+                  public InputStream stream(ReqT value) {
+                    throw new UnsupportedOperationException("Server does not serialize requests");
+                  }
+
+                  @Override
+                  public ReqT parse(InputStream stream) {
+                    try {
+                      return requestParser.apply(ByteStreams.toByteArray(stream));
+                    } catch (IOException e) {
+                      throw new RuntimeException(e);
+                    }
+                  }
+                })
+            .setResponseMarshaller(
+                new MethodDescriptor.Marshaller<RespT>() {
+                  @Override
+                  public InputStream stream(RespT value) {
+                    return new ByteArrayInputStream(responseSerializer.apply(value));
+                  }
+
+                  @Override
+                  public RespT parse(InputStream stream) {
+                    throw new UnsupportedOperationException("Server does not parse responses");
+                  }
+                })
+            .build();
+
+    ServerServiceDefinition serviceDefinition =
+        ServerServiceDefinition.builder(serviceName)
+            .addMethod(
+                method,
+                ServerCalls.asyncUnaryCall(
+                    (request, responseObserver) -> {
+                      responseObserver.onNext(handler.apply(request));
+                      responseObserver.onCompleted();
+                    }))
+            .build();
+
+    KeyManagerFactory kmf = TestUtilities.loadLocalhostKeyManagerFactory();
+    return NettyServerBuilder.forAddress(new InetSocketAddress("localhost", 0))
+        .sslContext(GrpcSslContexts.configure(SslContextBuilder.forServer(kmf)).build())
+        .addService(
+            interceptor != null
+                ? ServerInterceptors.intercept(serviceDefinition, interceptor)
+                : serviceDefinition)
+        .build()
+        .start();
+  }
+
+  private static Thread startConnectProxyThread(
+      ServerSocket proxyServer,
+      String expectedBasicAuth,
+      int targetPort,
+      AtomicInteger proxyAuthCount) {
+    Thread proxyThread =
+        new Thread(
+            () -> {
+              while (!proxyServer.isClosed()) {
+                try {
+                  Socket clientSocket = proxyServer.accept();
+                  handleConnectTunnel(clientSocket, expectedBasicAuth, targetPort, proxyAuthCount);
+                } catch (IOException ignored) {
+                  break;
+                }
+              }
+            });
+    proxyThread.setDaemon(true);
+    proxyThread.start();
+    return proxyThread;
   }
 
   @Test
@@ -314,7 +446,6 @@ public class BigQueryJdbcOpenTelemetryTest {
 
   @Test
   public void testGetOpenTelemetry_dialsUniverseDomainOtlpHostThroughProxy() throws Exception {
-    System.setProperty("otel.exporter.otlp.protocol", "http/protobuf");
     try (CapturingConnectProxy proxy = new CapturingConnectProxy()) {
       GoogleCredentials customCreds =
           GoogleCredentials.newBuilder()
@@ -324,7 +455,7 @@ public class BigQueryJdbcOpenTelemetryTest {
       TelemetryTransportConfig config =
           TelemetryTransportConfig.builder()
               .setUniverseDomain(CUSTOM_UNIVERSE)
-              .setProxyProperties(proxyProperties(proxy.getPort()))
+              .setProxyProperties(proxyProperties(proxy.getPort(), null, null))
               .build();
 
       OpenTelemetry otel =
@@ -504,6 +635,293 @@ public class BigQueryJdbcOpenTelemetryTest {
   }
 
   @Test
+  public void testGetOpenTelemetry_routesThroughUnauthenticatedProxyAndTrustStore()
+      throws Exception {
+    SSLContext serverSslContext = TestUtilities.createLocalhostServerSslContext();
+    AtomicInteger receivedSpans = new AtomicInteger(0);
+    AtomicReference<String> receivedAuthHeader = new AtomicReference<>();
+    AtomicReference<String> receivedProjectHeader = new AtomicReference<>();
+
+    HttpsServer otlpServer =
+        startLocalhostHttpsServer(
+            serverSslContext,
+            "/v1/traces",
+            exchange -> {
+              receivedAuthHeader.set(exchange.getRequestHeaders().getFirst("Authorization"));
+              receivedProjectHeader.set(
+                  exchange.getRequestHeaders().getFirst("x-goog-user-project"));
+              ByteStreams.toByteArray(exchange.getRequestBody());
+              receivedSpans.incrementAndGet();
+              exchange.sendResponseHeaders(200, 0);
+              exchange.close();
+            });
+
+    AtomicInteger proxyConnectCount = new AtomicInteger(0);
+
+    try (ServerSocket proxyServer = new ServerSocket(0, 4, InetAddress.getLoopbackAddress())) {
+      startConnectProxyThread(
+          proxyServer, null, otlpServer.getAddress().getPort(), proxyConnectCount);
+
+      System.setProperty(
+          "otel.exporter.otlp.endpoint", "https://localhost:" + otlpServer.getAddress().getPort());
+      String trustStorePath = TestUtilities.getTestResourcePath("localhost-truststore.jks");
+
+      GoogleCredentials creds =
+          GoogleCredentials.newBuilder()
+              .setAccessToken(new AccessToken("proxied-bearer-token", null))
+              .build();
+      TelemetryTransportConfig config =
+          TelemetryTransportConfig.builder()
+              .setProxyProperties(proxyProperties(proxyServer.getLocalPort(), null, null))
+              .setSslTrustStore(trustStorePath, "changeit", "JKS", null)
+              .build();
+
+      OpenTelemetry otel =
+          BigQueryJdbcOpenTelemetry.getOpenTelemetry(
+              false, true, false, null, null, "proxy-proj", creds, config);
+      try {
+        exportSingleSpanAndFlush(otel, "proxied-span");
+      } finally {
+        BigQueryJdbcOpenTelemetry.releaseSdk(otel);
+      }
+
+      assertTrue(proxyConnectCount.get() >= 1, "Expected proxied tunnel for OTLP export");
+      assertEquals(1, receivedSpans.get(), "Expected OTLP trace batch through proxy");
+      assertEquals("Bearer proxied-bearer-token", receivedAuthHeader.get());
+      assertEquals("proxy-proj", receivedProjectHeader.get());
+    } finally {
+      otlpServer.stop(0);
+    }
+  }
+
+  @Test
+  public void testGetOpenTelemetry_rejectsAuthenticatedProxyWhenTraceExporterEnabled() {
+    GoogleCredentials creds =
+        GoogleCredentials.newBuilder()
+            .setAccessToken(new AccessToken("auth-proxy-token", null))
+            .build();
+    TelemetryTransportConfig fullAuthProxyConfig =
+        TelemetryTransportConfig.builder()
+            .setProxyProperties(proxyProperties(3128, "proxy-user", "proxy-pass"))
+            .build();
+
+    BigQueryJdbcRuntimeException ex =
+        assertThrows(
+            BigQueryJdbcRuntimeException.class,
+            () ->
+                BigQueryJdbcOpenTelemetry.getOpenTelemetry(
+                    false, true, false, null, null, "auth-proxy-proj", creds, fullAuthProxyConfig));
+    assertThat(ex.getMessage()).contains("ProxyUid/ProxyPwd");
+    assertThat(ex.getMessage()).contains("setCustomOpenTelemetry");
+
+    // Log-only mode (enableGcpTraceExporter=false) is unaffected by authenticated proxies.
+    OpenTelemetry logOnlyOtel =
+        BigQueryJdbcOpenTelemetry.getOpenTelemetry(
+            false, false, true, null, null, "auth-proxy-proj", creds, fullAuthProxyConfig);
+    try {
+      assertThat(logOnlyOtel).isInstanceOf(OpenTelemetrySdk.class);
+    } finally {
+      BigQueryJdbcOpenTelemetry.releaseSdk(logOnlyOtel);
+    }
+
+    // Caller-supplied OpenTelemetry skips built-in exporter configuration.
+    OpenTelemetry customOtel = mock(OpenTelemetry.class);
+    assertThat(
+            BigQueryJdbcOpenTelemetry.getOpenTelemetry(
+                false,
+                true,
+                false,
+                customOtel,
+                null,
+                "auth-proxy-proj",
+                creds,
+                fullAuthProxyConfig))
+        .isSameInstanceAs(customOtel);
+  }
+
+  @Test
+  public void testGetOpenTelemetry_proxyForcesHttpWhilePreservingOtelHeadersAndCompression()
+      throws Exception {
+    SSLContext serverSslContext = TestUtilities.createLocalhostServerSslContext();
+    AtomicInteger receivedSpans = new AtomicInteger(0);
+    AtomicReference<String> receivedCustomHeader = new AtomicReference<>();
+    AtomicReference<String> receivedAuthHeader = new AtomicReference<>();
+    AtomicReference<String> receivedContentEncoding = new AtomicReference<>();
+    AtomicInteger decompressedPayloadSize = new AtomicInteger(0);
+
+    HttpsServer otlpServer =
+        startLocalhostHttpsServer(
+            serverSslContext,
+            "/v1/traces",
+            exchange -> {
+              receivedCustomHeader.set(exchange.getRequestHeaders().getFirst("x-otel-custom"));
+              receivedAuthHeader.set(exchange.getRequestHeaders().getFirst("Authorization"));
+              receivedContentEncoding.set(
+                  exchange.getRequestHeaders().getFirst("Content-Encoding"));
+              try (GZIPInputStream gzipIn = new GZIPInputStream(exchange.getRequestBody())) {
+                decompressedPayloadSize.set(ByteStreams.toByteArray(gzipIn).length);
+              }
+              receivedSpans.incrementAndGet();
+              exchange.sendResponseHeaders(200, 0);
+              exchange.close();
+            });
+
+    AtomicInteger proxyConnectCount = new AtomicInteger(0);
+
+    try (ServerSocket proxyServer = new ServerSocket(0, 4, InetAddress.getLoopbackAddress())) {
+      startConnectProxyThread(
+          proxyServer, null, otlpServer.getAddress().getPort(), proxyConnectCount);
+
+      // Explicitly force grpc via system property along with custom OTLP headers and gzip.
+      System.setProperty("otel.exporter.otlp.protocol", "grpc");
+      System.setProperty(
+          "otel.exporter.otlp.endpoint", "https://localhost:" + otlpServer.getAddress().getPort());
+      System.setProperty("otel.exporter.otlp.headers", "x-otel-custom=preserved-value");
+      System.setProperty("otel.exporter.otlp.compression", "gzip");
+
+      String trustStorePath = TestUtilities.getTestResourcePath("localhost-truststore.jks");
+      GoogleCredentials creds =
+          GoogleCredentials.newBuilder()
+              .setAccessToken(new AccessToken("gzip-token", null))
+              .build();
+      TelemetryTransportConfig config =
+          TelemetryTransportConfig.builder()
+              .setProxyProperties(proxyProperties(proxyServer.getLocalPort(), null, null))
+              .setSslTrustStore(trustStorePath, "changeit", "JKS", null)
+              .build();
+
+      OpenTelemetry otel =
+          BigQueryJdbcOpenTelemetry.getOpenTelemetry(
+              false, true, false, null, null, "gzip-proj", creds, config);
+      try {
+        exportSingleSpanAndFlush(otel, "gzip-proxied-span");
+      } finally {
+        BigQueryJdbcOpenTelemetry.releaseSdk(otel);
+      }
+
+      assertTrue(proxyConnectCount.get() >= 1);
+      assertEquals(1, receivedSpans.get());
+      assertEquals("preserved-value", receivedCustomHeader.get());
+      assertEquals("Bearer gzip-token", receivedAuthHeader.get());
+      assertEquals("gzip", receivedContentEncoding.get());
+      assertTrue(decompressedPayloadSize.get() > 0);
+    } finally {
+      otlpServer.stop(0);
+    }
+  }
+
+  @Test
+  public void testCustomizeSpanExporter_returnsNonOtlpExporterUnchanged() {
+    SpanExporter nonOtlpExporter = mock(SpanExporter.class);
+    SpanExporter result =
+        BigQueryJdbcOpenTelemetry.customizeSpanExporter(
+            nonOtlpExporter, "test-proj", null, null, null);
+    assertThat(result).isSameInstanceAs(nonOtlpExporter);
+    verify(nonOtlpExporter, never()).shutdown();
+  }
+
+  @Test
+  public void testGetOpenTelemetry_appliesCustomTrustStoreWithoutProxyOverHttp() throws Exception {
+    SSLContext serverSslContext = TestUtilities.createLocalhostServerSslContext();
+    AtomicInteger receivedSpans = new AtomicInteger(0);
+    HttpsServer otlpServer =
+        startLocalhostHttpsServer(
+            serverSslContext,
+            "/v1/traces",
+            exchange -> {
+              ByteStreams.toByteArray(exchange.getRequestBody());
+              receivedSpans.incrementAndGet();
+              exchange.sendResponseHeaders(200, 0);
+              exchange.close();
+            });
+    try {
+      System.setProperty("otel.exporter.otlp.protocol", "http/protobuf");
+      System.setProperty(
+          "otel.exporter.otlp.endpoint", "https://localhost:" + otlpServer.getAddress().getPort());
+      String trustStorePath = TestUtilities.getTestResourcePath("localhost-truststore.jks");
+      GoogleCredentials creds =
+          GoogleCredentials.newBuilder()
+              .setAccessToken(new AccessToken("direct-http-token", null))
+              .build();
+      TelemetryTransportConfig config =
+          TelemetryTransportConfig.builder()
+              .setSslTrustStore(trustStorePath, "changeit", "JKS", null)
+              .build();
+
+      OpenTelemetry otel =
+          BigQueryJdbcOpenTelemetry.getOpenTelemetry(
+              false, true, false, null, null, "direct-http-proj", creds, config);
+      try {
+        exportSingleSpanAndFlush(otel, "direct-http-tls-span");
+      } finally {
+        BigQueryJdbcOpenTelemetry.releaseSdk(otel);
+      }
+      assertEquals(1, receivedSpans.get(), "Expected direct TLS HTTP export using TrustStore");
+    } finally {
+      otlpServer.stop(0);
+    }
+  }
+
+  @Test
+  public void testGetOpenTelemetry_appliesCustomTrustStoreWithoutProxyOverGrpc() throws Exception {
+    AtomicInteger receivedGrpcExports = new AtomicInteger(0);
+    AtomicReference<String> receivedAuthHeader = new AtomicReference<>();
+    Metadata.Key<String> authKey =
+        Metadata.Key.of("authorization", Metadata.ASCII_STRING_MARSHALLER);
+    ServerInterceptor authInterceptor =
+        new ServerInterceptor() {
+          @Override
+          public <ReqT, RespT> ServerCall.Listener<ReqT> interceptCall(
+              ServerCall<ReqT, RespT> call, Metadata headers, ServerCallHandler<ReqT, RespT> next) {
+            receivedAuthHeader.set(headers.get(authKey));
+            return next.startCall(call, headers);
+          }
+        };
+
+    Server grpcServer =
+        startLocalhostTlsGrpcServer(
+            "opentelemetry.proto.collector.trace.v1.TraceService",
+            "opentelemetry.proto.collector.trace.v1.TraceService/Export",
+            bytes -> bytes,
+            bytes -> bytes,
+            req -> {
+              receivedGrpcExports.incrementAndGet();
+              return new byte[0];
+            },
+            authInterceptor);
+
+    try {
+      System.setProperty("otel.exporter.otlp.protocol", "grpc");
+      System.setProperty(
+          "otel.exporter.otlp.endpoint", "https://localhost:" + grpcServer.getPort());
+      String trustStorePath = TestUtilities.getTestResourcePath("localhost-truststore.jks");
+      GoogleCredentials creds =
+          GoogleCredentials.newBuilder()
+              .setAccessToken(new AccessToken("direct-grpc-token", null))
+              .build();
+      TelemetryTransportConfig config =
+          TelemetryTransportConfig.builder()
+              .setSslTrustStore(trustStorePath, "changeit", "JKS", null)
+              .build();
+
+      OpenTelemetry otel =
+          BigQueryJdbcOpenTelemetry.getOpenTelemetry(
+              false, true, false, null, null, "direct-grpc-proj", creds, config);
+      try {
+        exportSingleSpanAndFlush(otel, "direct-grpc-tls-span");
+      } finally {
+        BigQueryJdbcOpenTelemetry.releaseSdk(otel);
+      }
+
+      assertEquals(
+          1, receivedGrpcExports.get(), "Expected direct TLS gRPC export using TrustStore");
+      assertEquals("Bearer direct-grpc-token", receivedAuthHeader.get());
+    } finally {
+      grpcServer.shutdownNow();
+    }
+  }
+
+  @Test
   public void testResolveCredentialsFromString_propagatesOverridesAndTransportFactory()
       throws Exception {
     String customTokenUri = "https://oauth2.custom.internal/token";
@@ -539,12 +957,79 @@ public class BigQueryJdbcOpenTelemetryTest {
     assertThat(saDefault.toBuilder().getHttpTransportFactory()).isSameInstanceAs(factory);
   }
 
-  @Test
-  public void testCustomizeSpanExporter_returnsNonOtlpExporterUnchanged() {
-    SpanExporter nonOtlpExporter = mock(SpanExporter.class);
-    SpanExporter result =
-        BigQueryJdbcOpenTelemetry.customizeSpanExporter(nonOtlpExporter, "test-proj", null, null);
-    assertThat(result).isSameInstanceAs(nonOtlpExporter);
-    verify(nonOtlpExporter, never()).shutdown();
+  private static void handleConnectTunnel(
+      Socket clientSocket, String expectedBasicAuth, int targetPort, AtomicInteger proxyAuthCount) {
+    Thread tunnelThread =
+        new Thread(
+            () -> {
+              try (Socket client = clientSocket) {
+                BufferedReader reader =
+                    new BufferedReader(
+                        new InputStreamReader(client.getInputStream(), StandardCharsets.US_ASCII));
+                OutputStream clientOut = client.getOutputStream();
+
+                boolean authenticated = false;
+                while (true) {
+                  String requestLine = reader.readLine();
+                  if (requestLine == null) {
+                    return;
+                  }
+                  String proxyAuth = null;
+                  String line;
+                  while ((line = reader.readLine()) != null && !line.isEmpty()) {
+                    if (line.regionMatches(true, 0, "Proxy-Authorization:", 0, 20)) {
+                      proxyAuth = line.substring(20).trim();
+                    }
+                  }
+                  if (expectedBasicAuth == null || expectedBasicAuth.equals(proxyAuth)) {
+                    authenticated = true;
+                    break;
+                  }
+                  clientOut.write(
+                      ("HTTP/1.1 407 Proxy Authentication Required\r\n"
+                              + "Proxy-Authenticate: Basic realm=\"test\"\r\n"
+                              + "Content-Length: 0\r\n\r\n")
+                          .getBytes(StandardCharsets.US_ASCII));
+                  clientOut.flush();
+                }
+
+                if (!authenticated) {
+                  return;
+                }
+                proxyAuthCount.incrementAndGet();
+                try (Socket upstream = new Socket("127.0.0.1", targetPort)) {
+                  clientOut.write(
+                      "HTTP/1.1 200 Connection Established\r\n\r\n"
+                          .getBytes(StandardCharsets.US_ASCII));
+                  clientOut.flush();
+
+                  Thread c2u = new Thread(() -> pipeQuietly(client, upstream), "test-proxy-c2u");
+                  c2u.setDaemon(true);
+                  c2u.start();
+                  pipeQuietly(upstream, client);
+                  c2u.join(2000);
+                }
+              } catch (Exception ignored) {
+                // Tunnel closed
+              }
+            });
+    tunnelThread.setDaemon(true);
+    tunnelThread.start();
+  }
+
+  private static void pipeQuietly(Socket from, Socket to) {
+    try {
+      InputStream in = from.getInputStream();
+      OutputStream out = to.getOutputStream();
+      byte[] buf = new byte[4096];
+      int read;
+      while ((read = in.read(buf)) != -1) {
+        out.write(buf, 0, read);
+        out.flush();
+      }
+      to.shutdownOutput();
+    } catch (IOException ignored) {
+      // Expected on close
+    }
   }
 }
