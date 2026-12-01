@@ -16,6 +16,7 @@
 
 package com.google.cloud.bigquery.jdbc;
 
+import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.auth.Credentials;
 import com.google.auth.http.HttpTransportFactory;
 import com.google.auth.oauth2.ComputeEngineCredentials;
@@ -58,6 +59,7 @@ final class TelemetryTransportConfig {
   final String sslTrustStoreType;
   final String sslTrustStoreProvider;
   final HttpTransportFactory httpTransportFactory;
+  final TransportChannelProvider transportChannelProvider;
   final String otlpEndpointOverride;
 
   private TelemetryTransportConfig(Builder builder) {
@@ -73,6 +75,7 @@ final class TelemetryTransportConfig {
     this.sslTrustStoreType = builder.sslTrustStoreType;
     this.sslTrustStoreProvider = builder.sslTrustStoreProvider;
     this.httpTransportFactory = builder.httpTransportFactory;
+    this.transportChannelProvider = builder.transportChannelProvider;
     this.otlpEndpointOverride = builder.otlpEndpointOverride;
   }
 
@@ -273,6 +276,7 @@ final class TelemetryTransportConfig {
     private String sslTrustStoreType;
     private String sslTrustStoreProvider;
     private HttpTransportFactory httpTransportFactory;
+    private TransportChannelProvider transportChannelProvider;
     private String otlpEndpointOverride;
 
     Builder setProjectId(String projectId) {
@@ -320,6 +324,11 @@ final class TelemetryTransportConfig {
 
     Builder setHttpTransportFactory(HttpTransportFactory httpTransportFactory) {
       this.httpTransportFactory = httpTransportFactory;
+      return this;
+    }
+
+    Builder setTransportChannelProvider(TransportChannelProvider transportChannelProvider) {
+      this.transportChannelProvider = transportChannelProvider;
       return this;
     }
 

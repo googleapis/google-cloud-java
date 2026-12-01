@@ -1,0 +1,674 @@
+/*
+ * Copyright 2026 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.google.cloud.bigquery.jdbc;
+
+import static com.google.common.truth.Truth.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyBoolean;
+import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import com.google.api.MonitoredResource;
+import com.google.api.core.ApiFutures;
+import com.google.api.core.SettableApiFuture;
+import com.google.api.gax.batching.FlowController;
+import com.google.api.gax.rpc.FixedHeaderProvider;
+import com.google.api.gax.rpc.HeaderProvider;
+import com.google.api.gax.rpc.TransportChannelProvider;
+import com.google.api.gax.rpc.UnaryCallable;
+import com.google.auth.Credentials;
+import com.google.auth.oauth2.ComputeEngineCredentials;
+import com.google.auth.oauth2.GoogleCredentials;
+import com.google.auth.oauth2.ImpersonatedCredentials;
+import com.google.auth.oauth2.ServiceAccountCredentials;
+import com.google.cloud.bigquery.exception.BigQueryJdbcException;
+import com.google.cloud.bigquery.jdbc.utils.TestUtilities;
+import com.google.cloud.logging.v2.LoggingClient;
+import com.google.logging.type.LogSeverity;
+import com.google.logging.v2.LogEntry;
+import com.google.logging.v2.WriteLogEntriesRequest;
+import com.google.logging.v2.WriteLogEntriesResponse;
+import io.grpc.MethodDescriptor;
+import io.grpc.Server;
+import io.grpc.ServerInterceptors;
+import io.grpc.ServerServiceDefinition;
+import io.grpc.netty.shaded.io.grpc.netty.NettyServerBuilder;
+import io.grpc.protobuf.ProtoUtils;
+import io.grpc.stub.ServerCalls;
+import java.io.IOException;
+import java.net.InetSocketAddress;
+import java.net.URI;
+import java.time.Instant;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.logging.Level;
+import java.util.logging.LogRecord;
+import java.util.stream.Collectors;
+import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
+
+public class GcpLogWriterTest extends BigQueryJdbcLoggingBaseTest {
+
+  private static final MonitoredResource GLOBAL_RESOURCE = testResource("test-project");
+
+  private static MonitoredResource testResource(String projectId) {
+    return MonitoredResource.newBuilder()
+        .setType("global")
+        .putLabels("project_id", projectId)
+        .build();
+  }
+
+  @SuppressWarnings("unchecked")
+  private static UnaryCallable<WriteLogEntriesRequest, WriteLogEntriesResponse> mockCallable() {
+    return mock(UnaryCallable.class);
+  }
+
+  private static LoggingClient mockClient(
+      UnaryCallable<WriteLogEntriesRequest, WriteLogEntriesResponse> callable) {
+    LoggingClient client = mock(LoggingClient.class);
+    when(client.writeLogEntriesCallable()).thenReturn(callable);
+    return client;
+  }
+
+  private static GcpLogWriter newWriter(LoggingClient client, long flushTimeoutMillis) {
+    return new GcpLogWriter(client, "test-project", GLOBAL_RESOURCE, flushTimeoutMillis);
+  }
+
+  private List<String> warnings() {
+    return capturedLogs.stream()
+        .filter(r -> r.getLevel().intValue() >= Level.WARNING.intValue())
+        .map(LogRecord::getMessage)
+        .collect(Collectors.toList());
+  }
+
+  @Test
+  public void testWriteAfterClose_isNoOp_andDoubleCloseIsIdempotent() {
+    UnaryCallable<WriteLogEntriesRequest, WriteLogEntriesResponse> callable = mockCallable();
+    when(callable.futureCall(any()))
+        .thenReturn(ApiFutures.immediateFuture(WriteLogEntriesResponse.getDefaultInstance()));
+    LoggingClient client = mockClient(callable);
+
+    GcpLogWriter writer = newWriter(client, 6_000L);
+    writer.write(
+        "log-a", LogSeverity.INFO, Instant.now(), "before-close", null, null, false, "conn-1");
+    writer.close();
+    writer.close();
+    writer.write(
+        "log-a", LogSeverity.INFO, Instant.now(), "after-close", null, null, false, "conn-1");
+
+    verify(callable, times(1)).futureCall(any());
+    verify(client, times(1)).close();
+    verify(client, never()).shutdownNow();
+  }
+
+  @Test
+  public void testWrite_setsTraceSpanAndTraceSampled() {
+    UnaryCallable<WriteLogEntriesRequest, WriteLogEntriesResponse> callable = mockCallable();
+    when(callable.futureCall(any()))
+        .thenReturn(ApiFutures.immediateFuture(WriteLogEntriesResponse.getDefaultInstance()));
+    LoggingClient client = mockClient(callable);
+
+    GcpLogWriter writer = new GcpLogWriter(client, "my-proj", testResource("my-proj"), 6_000L);
+    writer.write(
+        "log-a",
+        LogSeverity.INFO,
+        Instant.ofEpochSecond(1_700_000_000L, 123),
+        "hello",
+        "0123456789abcdef0123456789abcdef",
+        "0123456789abcdef",
+        true,
+        "conn-42");
+    writer.close();
+
+    ArgumentCaptor<WriteLogEntriesRequest> captor =
+        ArgumentCaptor.forClass(WriteLogEntriesRequest.class);
+    verify(callable).futureCall(captor.capture());
+    LogEntry entry = captor.getValue().getEntries(0);
+    assertEquals("projects/my-proj/traces/0123456789abcdef0123456789abcdef", entry.getTrace());
+    assertEquals("0123456789abcdef", entry.getSpanId());
+    assertTrue(entry.getTraceSampled());
+    assertEquals("conn-42", entry.getLabelsMap().get("jdbc.connection_id"));
+  }
+
+  @Test
+  public void testWrite_guardsAgainstReentrantLogging() {
+    UnaryCallable<WriteLogEntriesRequest, WriteLogEntriesResponse> callable = mockCallable();
+    LoggingClient client = mockClient(callable);
+
+    AtomicReference<GcpLogWriter> writerRef = new AtomicReference<>();
+    AtomicInteger invocations = new AtomicInteger(0);
+    when(callable.futureCall(any()))
+        .thenAnswer(
+            invocation -> {
+              if (invocations.incrementAndGet() == 1) {
+                writerRef
+                    .get()
+                    .write(
+                        "log-a", LogSeverity.INFO, Instant.now(), "nested", null, null, false, "c");
+              }
+              return ApiFutures.immediateFuture(WriteLogEntriesResponse.getDefaultInstance());
+            });
+
+    GcpLogWriter writer = newWriter(client, 6_000L);
+    writerRef.set(writer);
+    try {
+      writer.write("log-a", LogSeverity.INFO, Instant.now(), "outer", null, null, false, "c1");
+      assertEquals(1, invocations.get(), "Re-entrant write must be skipped");
+    } finally {
+      writer.close();
+    }
+  }
+
+  @Test
+  public void testWrite_flowControlOverflowAndUnclosedRejectionDropWithoutThrowing() {
+    UnaryCallable<WriteLogEntriesRequest, WriteLogEntriesResponse> callable = mockCallable();
+    when(callable.futureCall(any()))
+        .thenThrow(
+            FlowController.FlowControlRuntimeException.fromFlowControlException(
+                new FlowController.MaxOutstandingElementCountReachedException(100L)))
+        .thenThrow(new RejectedExecutionException("pool busy"));
+    LoggingClient client = mockClient(callable);
+
+    GcpLogWriter writer = newWriter(client, 6_000L);
+    writer.write("log-a", LogSeverity.INFO, Instant.now(), "msg-1", null, null, false, "c1");
+    writer.write("log-a", LogSeverity.INFO, Instant.now(), "msg-2", null, null, false, "c1");
+    writer.close();
+
+    List<String> warningMessages = warnings();
+    assertEquals(2, warningMessages.size());
+    assertThat(warningMessages.get(1)).contains("2");
+  }
+
+  @Test
+  public void testClose_callsShutdownNowLogsAbortAndSuppressesPostCloseCancellationWarning() {
+    UnaryCallable<WriteLogEntriesRequest, WriteLogEntriesResponse> callable = mockCallable();
+    SettableApiFuture<WriteLogEntriesResponse> stalledFuture = SettableApiFuture.create();
+    when(callable.futureCall(any())).thenReturn(stalledFuture);
+    LoggingClient client = mockClient(callable);
+    doAnswer(
+            invocation -> {
+              stalledFuture.setException(new RuntimeException("cancelled by shutdownNow"));
+              return null;
+            })
+        .when(client)
+        .shutdownNow();
+
+    GcpLogWriter writer = newWriter(client, 50L);
+    writer.write(
+        "log-a", LogSeverity.WARNING, Instant.now(), "stalled", null, null, false, "conn-1");
+    writer.close();
+
+    verify(client, times(1)).shutdownNow();
+    verify(client, never()).close();
+
+    List<String> warningMessages = warnings();
+    assertEquals(1, warningMessages.size());
+    assertThat(warningMessages.get(0)).contains("aborting 1 pending write(s)");
+    assertThat(warningMessages.get(0)).doesNotContain("summarized on close");
+  }
+
+  @Test
+  public void testFlushAll_restoresInterruptFlagAndCloseCallsShutdownNow() {
+    UnaryCallable<WriteLogEntriesRequest, WriteLogEntriesResponse> callable = mockCallable();
+    when(callable.futureCall(any())).thenReturn(SettableApiFuture.create());
+    LoggingClient client = mockClient(callable);
+
+    GcpLogWriter writer = newWriter(client, 5_000L);
+    writer.write("log-a", LogSeverity.INFO, Instant.now(), "pending", null, null, false, "conn-1");
+
+    Thread.currentThread().interrupt();
+    try {
+      GcpLogWriter.flushAll(Collections.singletonList(writer), 5_000L);
+      assertTrue(Thread.currentThread().isInterrupted(), "flushAll() must restore interrupt flag");
+    } finally {
+      assertTrue(Thread.interrupted());
+    }
+
+    Thread.currentThread().interrupt();
+    try {
+      writer.close();
+      assertTrue(Thread.currentThread().isInterrupted(), "close() must restore interrupt flag");
+    } finally {
+      assertTrue(Thread.interrupted());
+    }
+    verify(client, times(1)).shutdownNow();
+  }
+
+  @Test
+  public void testConcurrentWriteAndClose_swallowsPostCloseRejection() throws Exception {
+    UnaryCallable<WriteLogEntriesRequest, WriteLogEntriesResponse> callable = mockCallable();
+    LoggingClient client = mockClient(callable);
+
+    CountDownLatch insideFutureCall = new CountDownLatch(1);
+    CountDownLatch closeCalled = new CountDownLatch(1);
+    when(callable.futureCall(any()))
+        .thenAnswer(
+            invocation -> {
+              insideFutureCall.countDown();
+              assertTrue(closeCalled.await(5, TimeUnit.SECONDS));
+              throw new RejectedExecutionException("executor shut down during close");
+            });
+    doAnswer(
+            invocation -> {
+              closeCalled.countDown();
+              return null;
+            })
+        .when(client)
+        .close();
+
+    GcpLogWriter writer = newWriter(client, 50L);
+    AtomicReference<Throwable> writerFailure = new AtomicReference<>();
+    Thread writerThread =
+        new Thread(
+            () -> {
+              try {
+                writer.write(
+                    "log-a", LogSeverity.INFO, Instant.now(), "msg", null, null, false, "c1");
+              } catch (Throwable t) {
+                writerFailure.set(t);
+              }
+            });
+    writerThread.start();
+    assertTrue(insideFutureCall.await(5, TimeUnit.SECONDS));
+
+    writer.close();
+    writerThread.join(5_000L);
+    assertFalse(writerThread.isAlive());
+    assertThat(writerFailure.get()).isNull();
+  }
+
+  @Test
+  public void testResolveLoggingProjectId_precedenceAndMissingProject() throws Exception {
+    String saJson =
+        BigQueryJdbcBaseTest.buildServiceAccountJson(
+                "sa@sa-project.iam.gserviceaccount.com", "sa-project", null)
+            .toString();
+    ServiceAccountCredentials sa =
+        (ServiceAccountCredentials)
+            TelemetryTransportConfig.resolveCredentialsFromString(
+                saJson, Collections.emptyMap(), null);
+
+    TelemetryTransportConfig trimmedConfig =
+        TelemetryTransportConfig.builder().setProjectId(" explicit-proj ").build();
+    TelemetryTransportConfig blankConfig =
+        TelemetryTransportConfig.builder().setProjectId("   ").build();
+    assertEquals(
+        "explicit-proj",
+        GcpLogWriter.resolveLoggingProjectId(trimmedConfig.projectId, sa, () -> "default-proj"));
+    assertEquals(
+        "sa-project",
+        GcpLogWriter.resolveLoggingProjectId(blankConfig.projectId, sa, () -> "default-proj"));
+    assertEquals(
+        "default-proj", GcpLogWriter.resolveLoggingProjectId(null, null, () -> "default-proj"));
+
+    BigQueryJdbcException ex =
+        assertThrows(
+            BigQueryJdbcException.class,
+            () -> GcpLogWriter.resolveLoggingProjectId(null, null, () -> null));
+    assertThat(ex.getMessage()).contains("project ID");
+  }
+
+  @Test
+  public void testWriteFailure_logsFirstErrorOnceAndSummarizesDroppedCountOnClose() {
+    UnaryCallable<WriteLogEntriesRequest, WriteLogEntriesResponse> callable = mockCallable();
+    when(callable.futureCall(any()))
+        .thenReturn(ApiFutures.immediateFailedFuture(new RuntimeException("PERMISSION_DENIED")));
+    LoggingClient client = mockClient(callable);
+
+    GcpLogWriter writer = newWriter(client, 6_000L);
+    writer.write("log-a", LogSeverity.INFO, Instant.now(), "msg-1", null, null, false, "conn-1");
+    writer.write("log-a", LogSeverity.INFO, Instant.now(), "msg-2", null, null, false, "conn-1");
+    writer.write("log-a", LogSeverity.INFO, Instant.now(), "msg-3", null, null, false, "conn-1");
+
+    List<String> warningsBeforeClose = warnings();
+    assertEquals(
+        1, warningsBeforeClose.size(), "Only the first async failure should log a warning");
+    assertThat(warningsBeforeClose.get(0)).contains("PERMISSION_DENIED");
+
+    writer.close();
+    List<String> warningsAfterClose = warnings();
+    assertEquals(2, warningsAfterClose.size(), "close() should summarize total dropped writes");
+    assertThat(warningsAfterClose.get(1)).contains("3");
+  }
+
+  @Test
+  public void testResolveMonitoredResource_detectsEnvironmentOnceAcrossProjects() {
+    GcpLogWriter.clearMonitoredResourceCacheForTest();
+    try {
+      AtomicInteger detections = new AtomicInteger(0);
+      MonitoredResource first =
+          GcpLogWriter.resolveMonitoredResource(
+              "proj-a",
+              () -> {
+                detections.incrementAndGet();
+                return MonitoredResource.newBuilder()
+                    .setType("gce_instance")
+                    .putLabels("project_id", "proj-a")
+                    .putLabels("zone", "us-central1-a")
+                    .build();
+              });
+      MonitoredResource second =
+          GcpLogWriter.resolveMonitoredResource(
+              "proj-a",
+              () -> {
+                detections.incrementAndGet();
+                return testResource("should-not-run");
+              });
+      MonitoredResource otherProject =
+          GcpLogWriter.resolveMonitoredResource(
+              "proj-b",
+              () -> {
+                detections.incrementAndGet();
+                return testResource("should-not-run");
+              });
+
+      assertSame(first, second);
+      assertEquals(1, detections.get(), "Environment detection should run only once");
+      assertEquals("gce_instance", otherProject.getType());
+      assertEquals("proj-b", otherProject.getLabelsMap().get("project_id"));
+      assertEquals("us-central1-a", otherProject.getLabelsMap().get("zone"));
+    } finally {
+      GcpLogWriter.clearMonitoredResourceCacheForTest();
+    }
+  }
+
+  @Test
+  public void testCreate_propagatesUniverseDomainHeaderProviderAndExplicitOverrides()
+      throws Exception {
+    String customUniverseSa =
+        BigQueryJdbcBaseTest.buildServiceAccountJson(
+                "sa@tpc-log.iam.gserviceaccount.com", "tpc-log", "apis-tpczero.goog")
+            .toString();
+    HeaderProvider headerProvider =
+        FixedHeaderProvider.create("user-agent", "jdbc-test", "x-goog-request-reason", "reason-1");
+    TelemetryTransportConfig customConfig =
+        TelemetryTransportConfig.builder()
+            .setProjectId("tpc-log")
+            .setTelemetryCredentials(customUniverseSa)
+            .setUniverseDomain("apis-tpczero.goog")
+            .setOverrideProperties(Collections.singletonMap("OAUTH2", "https://oauth.tpc/token"))
+            .build();
+
+    try (GcpLogWriter writer =
+        GcpLogWriter.create(headerProvider, customConfig, GcpLogWriterTest::testResource, 500L)) {
+      assertEquals(
+          "apis-tpczero.goog", writer.getLoggingClient().getSettings().getUniverseDomain());
+      assertThat(writer.getLoggingClient().getSettings().getHeaderProvider().getHeaders())
+          .containsEntry("user-agent", "jdbc-test");
+      assertThat(writer.getLoggingClient().getSettings().getHeaderProvider().getHeaders())
+          .containsEntry("x-goog-request-reason", "reason-1");
+      ServiceAccountCredentials resolved =
+          (ServiceAccountCredentials)
+              writer.getLoggingClient().getSettings().getCredentialsProvider().getCredentials();
+      assertEquals(URI.create("https://oauth.tpc/token"), resolved.getTokenServerUri());
+      assertThat(resolved.getScopes()).containsExactly(GcpLogWriter.LOGGING_WRITE_SCOPE);
+      assertEquals(
+          FlowController.LimitExceededBehavior.ThrowException,
+          writer
+              .getLoggingClient()
+              .getSettings()
+              .writeLogEntriesSettings()
+              .getBatchingSettings()
+              .getFlowControlSettings()
+              .getLimitExceededBehavior());
+    }
+
+    TelemetryTransportConfig defaultConfig =
+        TelemetryTransportConfig.builder()
+            .setProjectId("default-log")
+            .setFallbackCredentials(TestUtilities.createTokenCredentials("tok"))
+            .build();
+    try (GcpLogWriter writer =
+        GcpLogWriter.create(null, defaultConfig, GcpLogWriterTest::testResource, 500L)) {
+      assertEquals("googleapis.com", writer.getLoggingClient().getSettings().getUniverseDomain());
+    }
+  }
+
+  @Test
+  public void testCreate_rejectsInvalidAndMismatchedUniverseDomain() {
+    TelemetryTransportConfig invalidUniverse =
+        TelemetryTransportConfig.builder()
+            .setProjectId("proj")
+            .setFallbackCredentials(TestUtilities.createTokenCredentials("tok"))
+            .setUniverseDomain("bad/domain")
+            .build();
+    assertThrows(
+        BigQueryJdbcException.class,
+        () -> GcpLogWriter.create(null, invalidUniverse, GcpLogWriterTest::testResource, 500L));
+
+    String customUniverseSa =
+        BigQueryJdbcBaseTest.buildServiceAccountJson(
+                "sa@tpc.iam.gserviceaccount.com", "tpc", "apis-tpczero.goog")
+            .toString();
+    TelemetryTransportConfig mismatchedUniverse =
+        TelemetryTransportConfig.builder()
+            .setProjectId("tpc")
+            .setTelemetryCredentials(customUniverseSa)
+            .build();
+    BigQueryJdbcException mismatchEx =
+        assertThrows(
+            BigQueryJdbcException.class,
+            () ->
+                GcpLogWriter.create(
+                    null, mismatchedUniverse, GcpLogWriterTest::testResource, 500L));
+    assertThat(mismatchEx.getMessage()).contains("googleapis.com");
+    assertThat(mismatchEx.getMessage()).contains("apis-tpczero.goog");
+  }
+
+  @Test
+  public void testCreate_wrapsClientInitializationFailureAsCheckedSqlException() throws Exception {
+    TransportChannelProvider failingProvider = mock(TransportChannelProvider.class);
+    when(failingProvider.needsEndpoint()).thenReturn(false);
+    when(failingProvider.getTransportName()).thenReturn("grpc");
+    when(failingProvider.withUseS2A(anyBoolean())).thenReturn(failingProvider);
+    when(failingProvider.getTransportChannel()).thenThrow(new IOException("channel boom"));
+
+    TelemetryTransportConfig config =
+        TelemetryTransportConfig.builder()
+            .setProjectId("test-project")
+            .setFallbackCredentials(TestUtilities.createTokenCredentials("tok"))
+            .setTransportChannelProvider(failingProvider)
+            .build();
+
+    BigQueryJdbcException ex =
+        assertThrows(
+            BigQueryJdbcException.class,
+            () -> GcpLogWriter.create(null, config, GcpLogWriterTest::testResource, 500L));
+    assertThat(ex.getMessage()).contains("Failed to initialize Logging client");
+    assertThat(ex.getCause()).isInstanceOf(IOException.class);
+    assertThat(ex.getCause().getMessage()).contains("channel boom");
+  }
+
+  @Test
+  public void testCreate_derivesLoggingScopeOnlyWhenNeeded() throws Exception {
+    String saJson =
+        BigQueryJdbcBaseTest.buildServiceAccountJson(
+                "sa@scoped-project.iam.gserviceaccount.com", "scoped-project", null)
+            .toString();
+    ServiceAccountCredentials baseSa =
+        (ServiceAccountCredentials)
+            TelemetryTransportConfig.resolveCredentialsFromString(
+                saJson, Collections.emptyMap(), null);
+    ServiceAccountCredentials bqScoped =
+        (ServiceAccountCredentials)
+            baseSa.createScoped(
+                Collections.singletonList("https://www.googleapis.com/auth/bigquery"));
+
+    TelemetryTransportConfig bqConfig =
+        TelemetryTransportConfig.builder()
+            .setProjectId("scoped-project")
+            .setFallbackCredentials(bqScoped)
+            .build();
+    try (GcpLogWriter writer =
+        GcpLogWriter.create(null, bqConfig, GcpLogWriterTest::testResource, 500L)) {
+      ServiceAccountCredentials actual =
+          (ServiceAccountCredentials)
+              writer.getLoggingClient().getSettings().getCredentialsProvider().getCredentials();
+      assertThat(actual.getScopes()).containsExactly(GcpLogWriter.LOGGING_WRITE_SCOPE);
+      assertThat(bqScoped.getScopes()).containsExactly("https://www.googleapis.com/auth/bigquery");
+    }
+
+    ImpersonatedCredentials impersonatedBqOnly =
+        ImpersonatedCredentials.create(
+            baseSa,
+            "target@scoped-project.iam.gserviceaccount.com",
+            null,
+            Collections.singletonList("https://www.googleapis.com/auth/bigquery"),
+            3600);
+    TelemetryTransportConfig impersonatedConfig =
+        TelemetryTransportConfig.builder()
+            .setProjectId("scoped-project")
+            .setFallbackCredentials(impersonatedBqOnly)
+            .build();
+    try (GcpLogWriter writer =
+        GcpLogWriter.create(null, impersonatedConfig, GcpLogWriterTest::testResource, 500L)) {
+      Credentials actual =
+          writer.getLoggingClient().getSettings().getCredentialsProvider().getCredentials();
+      assertThat(actual).isInstanceOf(ImpersonatedCredentials.class);
+      assertNotSame(impersonatedBqOnly, actual);
+    }
+
+    // When impersonation scopes already include logging.write, skip re-scoping.
+    Map<String, String> sufficientAuthProps =
+        Collections.singletonMap(
+            BigQueryJdbcUrlUtility.OAUTH_SA_IMPERSONATION_SCOPES_PROPERTY_NAME,
+            "https://www.googleapis.com/auth/bigquery," + GcpLogWriter.LOGGING_WRITE_SCOPE);
+    assertSame(
+        impersonatedBqOnly,
+        TelemetryTransportConfig.ensureTelemetryScope(
+            impersonatedBqOnly, GcpLogWriter.LOGGING_WRITE_SCOPE, sufficientAuthProps));
+
+    ComputeEngineCredentials gceCreds = ComputeEngineCredentials.create();
+    assertSame(
+        gceCreds,
+        TelemetryTransportConfig.ensureTelemetryScope(
+            gceCreds, GcpLogWriter.LOGGING_WRITE_SCOPE, Collections.emptyMap()));
+  }
+
+  @Test
+  public void testCreate_routesThroughAuthenticatedProxyAndTrustStoreEndToEnd() throws Exception {
+    AtomicReference<WriteLogEntriesRequest> capturedRequest = new AtomicReference<>();
+    AtomicReference<String> capturedAuthHeader = new AtomicReference<>();
+    CountDownLatch receivedLatch = new CountDownLatch(1);
+
+    MethodDescriptor<WriteLogEntriesRequest, WriteLogEntriesResponse> writeMethod =
+        MethodDescriptor.<WriteLogEntriesRequest, WriteLogEntriesResponse>newBuilder()
+            .setType(MethodDescriptor.MethodType.UNARY)
+            .setFullMethodName("google.logging.v2.LoggingServiceV2/WriteLogEntries")
+            .setRequestMarshaller(
+                ProtoUtils.marshaller(WriteLogEntriesRequest.getDefaultInstance()))
+            .setResponseMarshaller(
+                ProtoUtils.marshaller(WriteLogEntriesResponse.getDefaultInstance()))
+            .build();
+
+    ServerServiceDefinition loggingService =
+        ServerServiceDefinition.builder("google.logging.v2.LoggingServiceV2")
+            .addMethod(
+                writeMethod,
+                ServerCalls.asyncUnaryCall(
+                    (request, responseObserver) -> {
+                      capturedRequest.set(request);
+                      receivedLatch.countDown();
+                      responseObserver.onNext(WriteLogEntriesResponse.getDefaultInstance());
+                      responseObserver.onCompleted();
+                    }))
+            .build();
+
+    Server grpcServer =
+        NettyServerBuilder.forAddress(new InetSocketAddress("localhost", 0))
+            .sslContext(TestUtilities.createLocalhostGrpcServerSslContext())
+            .addService(
+                ServerInterceptors.intercept(
+                    loggingService,
+                    TestUtilities.createAuthorizationCapturingInterceptor(capturedAuthHeader)))
+            .build()
+            .start();
+
+    try (TestUtilities.LoopbackConnectProxy proxy =
+        new TestUtilities.LoopbackConnectProxy("proxy-user", "proxy-pass")) {
+      String trustStorePath = TestUtilities.getTestResourcePath("localhost-truststore.jks");
+      Map<String, String> proxyProps = new HashMap<>();
+      proxyProps.put(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME, "127.0.0.1");
+      proxyProps.put(
+          BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME, String.valueOf(proxy.getPort()));
+      proxyProps.put(BigQueryJdbcUrlUtility.PROXY_USER_ID_PROPERTY_NAME, "proxy-user");
+      proxyProps.put(BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME, "proxy-pass");
+
+      TransportChannelProvider baseProvider =
+          BigQueryJdbcProxyUtility.getTransportChannelProvider(
+              proxyProps, trustStorePath, "changeit", "JKS", null, "Test");
+      TransportChannelProvider localhostProvider =
+          baseProvider.withEndpoint("localhost:" + grpcServer.getPort());
+
+      GoogleCredentials tokenCreds = TestUtilities.createTokenCredentials("logging-proxy-token");
+      TelemetryTransportConfig config =
+          TelemetryTransportConfig.builder()
+              .setProjectId("proxy-log-proj")
+              .setFallbackCredentials(tokenCreds)
+              .setProxyProperties(proxyProps)
+              .setSslTrustStore(trustStorePath, "changeit", "JKS", null)
+              .setTransportChannelProvider(localhostProvider)
+              .build();
+
+      try (GcpLogWriter writer =
+          GcpLogWriter.create(null, config, GcpLogWriterTest::testResource, 5_000L)) {
+        writer.write(
+            "test-log",
+            LogSeverity.INFO,
+            Instant.now(),
+            "proxied-gapic-log",
+            "0123456789abcdef0123456789abcdef",
+            "0123456789abcdef",
+            true,
+            "conn-proxy-1");
+        assertTrue(
+            receivedLatch.await(15, TimeUnit.SECONDS), "GAPIC log write should reach server");
+      }
+
+      assertTrue(proxy.getConnectCount() > 0, "GAPIC LoggingClient must tunnel through CONNECT");
+      assertEquals("Bearer logging-proxy-token", capturedAuthHeader.get());
+      assertNotNull(capturedRequest.get());
+      LogEntry entry = capturedRequest.get().getEntries(0);
+      assertEquals("proxied-gapic-log", entry.getTextPayload());
+      assertEquals(
+          "projects/proxy-log-proj/traces/0123456789abcdef0123456789abcdef", entry.getTrace());
+      assertTrue(entry.getTraceSampled());
+      assertEquals("conn-proxy-1", entry.getLabelsMap().get("jdbc.connection_id"));
+    } finally {
+      grpcServer.shutdownNow();
+      grpcServer.awaitTermination(5, TimeUnit.SECONDS);
+    }
+  }
+}
