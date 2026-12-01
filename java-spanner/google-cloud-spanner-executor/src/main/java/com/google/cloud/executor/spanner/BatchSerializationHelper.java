@@ -69,13 +69,12 @@ final class BatchSerializationHelper {
   static ByteString marshallBatchTransactionId(BatchTransactionId batchTransactionId)
       throws IOException {
     ByteString.Output output = ByteString.newOutput();
-    try (DataOutputStream dos = new DataOutputStream(output)) {
-      dos.writeByte(ENVELOPE_BATCH_TXN_ID);
-      writeLengthPrefixed(dos, batchTransactionId.getSessionId().getBytes(StandardCharsets.UTF_8));
-      writeLengthPrefixed(dos, batchTransactionId.getTransactionId().toByteArray());
-      dos.writeLong(batchTransactionId.getTimestamp().getSeconds());
-      dos.writeInt(batchTransactionId.getTimestamp().getNanos());
-    }
+    DataOutputStream dos = new DataOutputStream(output);
+    dos.writeByte(ENVELOPE_BATCH_TXN_ID);
+    writeLengthPrefixed(dos, batchTransactionId.getSessionId().getBytes(StandardCharsets.UTF_8));
+    writeLengthPrefixed(dos, batchTransactionId.getTransactionId().toByteArray());
+    dos.writeLong(batchTransactionId.getTimestamp().getSeconds());
+    dos.writeInt(batchTransactionId.getTimestamp().getNanos());
     return output.toByteString();
   }
 
@@ -88,7 +87,8 @@ final class BatchSerializationHelper {
       throw SpannerExceptionFactory.newSpannerException(
           ErrorCode.INVALID_ARGUMENT, "Invalid BatchTransactionId byte length");
     }
-    try (DataInputStream dis = new DataInputStream(input.newInput())) {
+    try {
+      DataInputStream dis = new DataInputStream(input.newInput());
       byte kind = dis.readByte();
       if (kind != ENVELOPE_BATCH_TXN_ID) {
         throw new IllegalArgumentException("Unexpected BatchTransactionId header: " + kind);
@@ -111,11 +111,10 @@ final class BatchSerializationHelper {
   private static ByteString marshallPartitionEnvelope(
       byte kind, ByteString partitionToken, byte[] actionBytes) throws IOException {
     ByteString.Output output = ByteString.newOutput();
-    try (DataOutputStream dos = new DataOutputStream(output)) {
-      dos.writeByte(kind);
-      writeLengthPrefixed(dos, partitionToken.toByteArray());
-      writeLengthPrefixed(dos, actionBytes);
-    }
+    DataOutputStream dos = new DataOutputStream(output);
+    dos.writeByte(kind);
+    writeLengthPrefixed(dos, partitionToken.toByteArray());
+    writeLengthPrefixed(dos, actionBytes);
     return output.toByteString();
   }
 
@@ -142,7 +141,8 @@ final class BatchSerializationHelper {
       throw SpannerExceptionFactory.newSpannerException(
           ErrorCode.INVALID_ARGUMENT, "Partition bytes must not be empty");
     }
-    try (DataInputStream dis = new DataInputStream(input.newInput())) {
+    try {
+      DataInputStream dis = new DataInputStream(input.newInput());
       byte kind = dis.readByte();
       if (kind != ENVELOPE_READ_PARTITION && kind != ENVELOPE_QUERY_PARTITION) {
         throw new IllegalArgumentException("Unknown Partition header: " + kind);
