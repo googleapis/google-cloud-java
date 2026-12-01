@@ -33,19 +33,13 @@ if [ -f "${KOKORO_GFILE_DIR}/secret_manager/java-bigqueryconnection-samples-secr
   source "${KOKORO_GFILE_DIR}/secret_manager/java-bigqueryconnection-samples-secrets"
 fi
 
-RETURN_CODE=0
-
 # Ensure post-build coverage reporting, log coercion, flakybot reporting, and
 # setup_cloud() teardown always run on both passing and failing builds (relying
 # on set -e for fail-fast behavior), while preserving the exact exit code.
-FINALIZE_RAN="false"
 SETUP_CLOUD_DEFER_TRAP="true"
+SETUP_CLOUD_DESTROY_REGISTERED="false"
 function finalize_build() {
   local exit_code=$?
-  if [[ "${FINALIZE_RAN}" == "true" ]]; then
-    return "${exit_code}"
-  fi
-  FINALIZE_RAN="true"
 
   # Prevent a post-build reporting/teardown error from skipping subsequent
   # steps or masking exit_code.
@@ -53,12 +47,9 @@ function finalize_build() {
 
   cd "${scriptDir}/.." || true
 
-  if [[ "${REPORT_COVERAGE}" == "true" ]]; then
-    local codecov_exit=0
-    bash "${KOKORO_GFILE_DIR}/codecov.sh" || codecov_exit=$?
-    if [[ "${exit_code}" -eq 0 && "${codecov_exit}" -ne 0 ]]; then
-      exit_code="${codecov_exit}"
-    fi
+  if [[ "${exit_code}" -eq 0 && "${REPORT_COVERAGE}" == "true" ]]; then
+    bash "${KOKORO_GFILE_DIR}/codecov.sh"
+    exit_code=$?
   fi
 
   # fix output location of logs
@@ -75,8 +66,19 @@ function finalize_build() {
       echo "Warning: cleanup_non_report_targets failed with exit code $?" >&2
   fi
 
-  if [[ "${SETUP_CLOUD_DESTROY_REGISTERED:-false}" == "true" ]]; then
-    destroy_cloud || echo "Warning: destroy_cloud failed with exit code $?" >&2
+  if [[ "${SETUP_CLOUD_DESTROY_REGISTERED}" == "true" ]]; then
+    # Run in a subshell outside || so bash does not suppress set -e inside
+    # .cloud/helpers/destroy.sh, and so destroy.sh's set -eo pipefail or
+    # explicit exit calls cannot leak into finalize_build.
+    local destroy_exit=0
+    ( set -eo pipefail; destroy_cloud )
+    destroy_exit=$?
+    if [[ "${destroy_exit}" -ne 0 ]]; then
+      echo "Warning: destroy_cloud failed with exit code ${destroy_exit}" >&2
+      if [[ "${exit_code}" -eq 0 ]]; then
+        exit_code="${destroy_exit}"
+      fi
+    fi
   fi
 
   echo "exiting with ${exit_code}"
@@ -119,7 +121,6 @@ case ${JOB_TYPE} in
         -Dmaven.wagon.http.retryHandler.count=5 \
         "${EXCLUDE_PROJECTS_OPTS[@]}" \
         -T 1C
-    RETURN_CODE=$?
 
     if [[ -n "${BUILD_SUBDIR}" ]]
     then
@@ -239,8 +240,6 @@ case ${JOB_TYPE} in
           -DskipUnitTests=true \
           -Dmaven.wagon.http.retryHandler.count=5 \
           ${SUREFIRE_JVM_OPT}
-
-        RETURN_CODE=$?
       else
         mvn verify -Penable-integration-tests -Pquick-build \
           --also-make \
@@ -252,8 +251,6 @@ case ${JOB_TYPE} in
           -DskipUnitTests=true \
           -Dmaven.wagon.http.retryHandler.count=5 \
           ${SUREFIRE_JVM_OPT}
-
-        RETURN_CODE=$?
       fi
       popd
       printf "Finished integration tests for modules:\n%s\n" "${BUILD_SUBDIR}"
@@ -315,7 +312,6 @@ case ${JOB_TYPE} in
         -Dorg.slf4j.simpleLogger.showDateTime=true \
         -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS
 
-      RETURN_CODE=$?
       popd
       printf "Finished GraalVM ITs for modules:\n%s\n" "${BUILD_SUBDIR}"
     fi
@@ -452,7 +448,6 @@ case ${JOB_TYPE} in
       -Denforcer.skip=true \
       -Dcheckstyle.skip=true \
       clirr:check
-    RETURN_CODE=$?
     if [[ -n "${BUILD_SUBDIR}" ]]
     then
       echo "restoring directory"
@@ -465,4 +460,4 @@ esac
 
 # Post-build coverage reporting, log coercion, flakybot reporting, target
 # cleanup, and setup_cloud() teardown execute via the EXIT trap (finalize_build).
-exit "${RETURN_CODE}"
+exit 0

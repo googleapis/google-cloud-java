@@ -725,116 +725,199 @@ function test_install_modules_and_upstream_deps {
   popd >/dev/null
 }
 
-# Test that .kokoro/build.sh runs coerce_logs.sh, flakybot, codecov.sh, and
-# setup_cloud() teardown even when mvn exits non-zero under set -eo pipefail,
-# while preserving the exact exit code and standalone setup_cloud() behavior.
+# Test that .kokoro/build.sh runs coerce_logs.sh, flakybot, codecov.sh (on
+# passing builds only), and setup_cloud() teardown under set -eo pipefail,
+# preserves exact exit codes even when hooks fail, does not swallow failing
+# destroy.sh (set -eo pipefail + trailing popd), and preserves standalone
+# setup_cloud() behavior.
 function test_build_sh_failure_exit_path {
-  local tmp_repo exit_code
-  tmp_repo=$(mktemp -d)
-  mkdir -p \
-    "${tmp_repo}/.kokoro" \
-    "${tmp_repo}/.cloud/helpers" \
-    "${tmp_repo}/mod-a/src/test/java" \
-    "${tmp_repo}/mock-bin" \
-    "${tmp_repo}/fake-home" \
-    "${tmp_repo}/gfile/linux_amd64"
+  (
+    local tmp_repo exit_code output
+    tmp_repo=$(mktemp -d)
+    trap 'rm -rf "${tmp_repo}"' EXIT
 
-  cp "${scriptDir}/build.sh" "${scriptDir}/common.sh" "${scriptDir}/coerce_logs.sh" "${tmp_repo}/.kokoro/"
-  echo "<settings/>" > "${tmp_repo}/settings.xml"
-  printf '<project>\n  <modules>\n    <module>mod-a</module>\n  </modules>\n</project>\n' > "${tmp_repo}/pom.xml"
-  printf '<project>\n  <artifactId>mod-a</artifactId>\n</project>\n' > "${tmp_repo}/mod-a/pom.xml"
-  touch "${tmp_repo}/mod-a/src/test/java/MyIT.java"
+    mkdir -p \
+      "${tmp_repo}/.kokoro" \
+      "${tmp_repo}/.cloud/helpers" \
+      "${tmp_repo}/mod-a/src/test/java" \
+      "${tmp_repo}/mock-bin" \
+      "${tmp_repo}/fake-home" \
+      "${tmp_repo}/gfile/linux_amd64"
 
-  cat > "${tmp_repo}/mock-bin/git" <<'EOF'
+    cp "${scriptDir}/build.sh" "${scriptDir}/common.sh" "${scriptDir}/coerce_logs.sh" "${tmp_repo}/.kokoro/"
+    echo "<settings/>" > "${tmp_repo}/settings.xml"
+    printf '<project>\n  <modules>\n    <module>mod-a</module>\n  </modules>\n</project>\n' > "${tmp_repo}/pom.xml"
+    printf '<project>\n  <artifactId>mod-a</artifactId>\n</project>\n' > "${tmp_repo}/mod-a/pom.xml"
+    touch "${tmp_repo}/mod-a/src/test/java/MyIT.java"
+
+    cat > "${tmp_repo}/mock-bin/git" <<'EOF'
 #!/bin/bash
 [[ "$1" == "diff" && "$2" == "--name-only" ]] && echo "mod-a/src/test/java/MyIT.java"
 exit 0
 EOF
-  printf '#!/bin/bash\nexit 0\n' > "${tmp_repo}/mock-bin/sleep"
-  printf '#!/bin/bash\nexit 0\n' > "${tmp_repo}/mock-bin/gcloud"
-  printf '#!/bin/bash\nexit 0\n' > "${tmp_repo}/mock-bin/terraform"
-  cat > "${tmp_repo}/mock-bin/mvn" <<'EOF'
+    printf '#!/bin/bash\nexit 0\n' > "${tmp_repo}/mock-bin/sleep"
+    printf '#!/bin/bash\nexit 0\n' > "${tmp_repo}/mock-bin/gcloud"
+    printf '#!/bin/bash\nexit 0\n' > "${tmp_repo}/mock-bin/terraform"
+    cat > "${tmp_repo}/mock-bin/mvn" <<'EOF'
 #!/bin/bash
 if [[ "$1" == "verify" ]]; then
   mkdir -p "${MOCK_REPO_ROOT}/mod-a/target/failsafe-reports"
-  touch "${MOCK_REPO_ROOT}/mod-a/target/failsafe-reports/TEST-MyIT-sponge_log.xml" \
-        "${MOCK_REPO_ROOT}/mod-a/target/failsafe-reports/MyIT-sponge_log.txt"
+  touch "${MOCK_REPO_ROOT}/mod-a/target/failsafe-reports/TEST-MyIT-sponge_log.xml"
+  if [[ "${MOCK_OMIT_TXT_LOG:-false}" != "true" ]]; then
+    touch "${MOCK_REPO_ROOT}/mod-a/target/failsafe-reports/MyIT-sponge_log.txt"
+  fi
   exit "${MOCK_MVN_VERIFY_EXIT:-0}"
 fi
 exit "${MOCK_MVN_INSTALL_EXIT:-0}"
 EOF
-  chmod +x "${tmp_repo}/mock-bin/"*
+    chmod +x "${tmp_repo}/mock-bin/"*
 
-  local helper
-  for helper in init plan apply populate-env; do
-    echo ":" > "${tmp_repo}/.cloud/helpers/${helper}.sh"
-  done
-  echo "touch \"${tmp_repo}/destroy.ran\"" > "${tmp_repo}/.cloud/helpers/destroy.sh"
-  echo "touch \"${tmp_repo}/codecov.ran\"" > "${tmp_repo}/gfile/codecov.sh"
-  cat > "${tmp_repo}/gfile/linux_amd64/flakybot" <<EOF
+    local helper
+    for helper in init plan apply populate-env; do
+      echo ":" > "${tmp_repo}/.cloud/helpers/${helper}.sh"
+    done
+    # Mirrors real .cloud/helpers/destroy.sh (set -eo pipefail + failing cmd + trailing popd)
+    cat > "${tmp_repo}/.cloud/helpers/destroy.sh" <<EOF
+set -eo pipefail
+pushd "${tmp_repo}" >/dev/null
+touch "${tmp_repo}/destroy.ran"
+if [[ "\${MOCK_DESTROY_EXIT:-0}" -ne 0 ]]; then
+  (exit "\${MOCK_DESTROY_EXIT}")
+fi
+popd >/dev/null
+EOF
+    cat > "${tmp_repo}/gfile/codecov.sh" <<EOF
+touch "${tmp_repo}/codecov.ran"
+exit "\${MOCK_CODECOV_EXIT:-0}"
+EOF
+    # Intentionally NOT chmod +x so build.sh's own chmod +x is verified.
+    cat > "${tmp_repo}/gfile/linux_amd64/flakybot" <<EOF
 #!/bin/bash
-[[ -f "${tmp_repo}/mod-a/target/failsafe-reports/test-job/MyIT/sponge_log.xml" ]] || exit 1
+if [[ "\${MOCK_REQUIRE_COERCED:-true}" == "true" ]]; then
+  [[ -f "${tmp_repo}/mod-a/target/failsafe-reports/test-job/MyIT/sponge_log.xml" ]] || exit 1
+fi
 touch "${tmp_repo}/flakybot.ran"
 EOF
-  chmod +x "${tmp_repo}/gfile/linux_amd64/flakybot"
 
-  # 1. Failing mvn verify still runs codecov, coerce_logs, flakybot and preserves exit code 1.
-  exit_code=0
-  (
-    unset GOOGLE_APPLICATION_CREDENTIALS TEST_ALL_MODULES INTEGRATION_TEST_ARGS SUREFIRE_JVM_OPT
-    export HOME="${tmp_repo}/fake-home" PATH="${tmp_repo}/mock-bin:${PATH}"
-    export KOKORO_GFILE_DIR="${tmp_repo}/gfile" KOKORO_JOB_NAME="prefix/test-job"
-    export JOB_TYPE="integration-single" BUILD_SUBDIR="mod-a"
-    export ENABLE_FLAKYBOT="true" REPORT_COVERAGE="true"
-    export MOCK_REPO_ROOT="${tmp_repo}" MOCK_MVN_VERIFY_EXIT="1"
-    bash "${tmp_repo}/.kokoro/build.sh"
-  ) >/dev/null 2>&1 || exit_code=$?
+    # 1. Failing mvn verify (exit 42): skips codecov.sh, runs coerce_logs + flakybot, preserves 42.
+    exit_code=0
+    (
+      unset GOOGLE_APPLICATION_CREDENTIALS TEST_ALL_MODULES INTEGRATION_TEST_ARGS SUREFIRE_JVM_OPT
+      export HOME="${tmp_repo}/fake-home" PATH="${tmp_repo}/mock-bin:${PATH}"
+      export KOKORO_GFILE_DIR="${tmp_repo}/gfile" KOKORO_JOB_NAME="prefix/test-job"
+      export JOB_TYPE="integration-single" BUILD_SUBDIR="mod-a"
+      export ENABLE_FLAKYBOT="true" REPORT_COVERAGE="true"
+      export MOCK_REPO_ROOT="${tmp_repo}" MOCK_MVN_VERIFY_EXIT="42"
+      bash "${tmp_repo}/.kokoro/build.sh"
+    ) >/dev/null 2>&1 || exit_code=$?
 
-  if [[ "${exit_code}" -ne 1 ]] || \
-     [[ ! -f "${tmp_repo}/codecov.ran" ]] || \
-     [[ ! -f "${tmp_repo}/flakybot.ran" ]] || \
-     [[ ! -f "${tmp_repo}/mod-a/target/failsafe-reports/test-job/MyIT/sponge_log.xml" ]]; then
-    echo "build.sh failing run did not preserve exit code or run post-build hooks (exit=${exit_code})"
-    rm -rf "${tmp_repo}"
-    exit 1
-  fi
+    if [[ "${exit_code}" -ne 42 ]] || \
+       [[ -f "${tmp_repo}/codecov.ran" ]] || \
+       [[ ! -f "${tmp_repo}/flakybot.ran" ]] || \
+       [[ ! -f "${tmp_repo}/mod-a/target/failsafe-reports/test-job/MyIT/sponge_log.xml" ]]; then
+      echo "build.sh failing run failed expectations (exit=${exit_code})"
+      exit 1
+    fi
 
-  # 2. JOB_TYPE=integration with setup_cloud() runs both coerce_logs and destroy.sh on failure.
-  rm -rf "${tmp_repo}/mod-a/target" "${tmp_repo}/destroy.ran"
-  exit_code=0
-  (
-    unset GOOGLE_APPLICATION_CREDENTIALS TEST_ALL_MODULES INTEGRATION_TEST_ARGS SUREFIRE_JVM_OPT \
-          ENABLE_FLAKYBOT REPORT_COVERAGE
-    export HOME="${tmp_repo}/fake-home" PATH="${tmp_repo}/mock-bin:${PATH}"
-    export KOKORO_GFILE_DIR="${tmp_repo}/gfile" KOKORO_JOB_NAME="prefix/test-job"
-    export GOOGLE_CLOUD_PROJECT="test-project" JOB_TYPE="integration"
-    export MOCK_REPO_ROOT="${tmp_repo}" MOCK_MVN_VERIFY_EXIT="1"
-    bash "${tmp_repo}/.kokoro/build.sh"
-  ) >/dev/null 2>&1 || exit_code=$?
+    # 2. Passing mvn verify + failing codecov.sh (exit 17): exits 17, still runs coerce_logs + flakybot.
+    rm -rf "${tmp_repo}/mod-a/target" "${tmp_repo}/codecov.ran" "${tmp_repo}/flakybot.ran"
+    exit_code=0
+    (
+      unset GOOGLE_APPLICATION_CREDENTIALS TEST_ALL_MODULES INTEGRATION_TEST_ARGS SUREFIRE_JVM_OPT
+      export HOME="${tmp_repo}/fake-home" PATH="${tmp_repo}/mock-bin:${PATH}"
+      export KOKORO_GFILE_DIR="${tmp_repo}/gfile" KOKORO_JOB_NAME="prefix/test-job"
+      export JOB_TYPE="integration-single" BUILD_SUBDIR="mod-a"
+      export ENABLE_FLAKYBOT="true" REPORT_COVERAGE="true"
+      export MOCK_REPO_ROOT="${tmp_repo}" MOCK_MVN_VERIFY_EXIT="0" MOCK_CODECOV_EXIT="17"
+      bash "${tmp_repo}/.kokoro/build.sh"
+    ) >/dev/null 2>&1 || exit_code=$?
 
-  if [[ "${exit_code}" -ne 1 ]] || \
-     [[ ! -f "${tmp_repo}/destroy.ran" ]] || \
-     [[ ! -f "${tmp_repo}/mod-a/target/failsafe-reports/test-job/MyIT/sponge_log.xml" ]]; then
-    echo "build.sh integration + setup_cloud failure missed destroy.sh or coerce_logs (exit=${exit_code})"
-    rm -rf "${tmp_repo}"
-    exit 1
-  fi
+    if [[ "${exit_code}" -ne 17 ]] || \
+       [[ ! -f "${tmp_repo}/codecov.ran" ]] || \
+       [[ ! -f "${tmp_repo}/flakybot.ran" ]]; then
+      echo "build.sh passing run + failing codecov.sh failed expectations (exit=${exit_code})"
+      exit 1
+    fi
 
-  # 3. Standalone setup_cloud() without SETUP_CLOUD_DEFER_TRAP still installs EXIT trap.
-  rm -f "${tmp_repo}/destroy.ran"
-  exit_code=0
-  (
-    unset SETUP_CLOUD_DEFER_TRAP SETUP_CLOUD_DESTROY_REGISTERED
-    export PATH="${tmp_repo}/mock-bin:${PATH}" GOOGLE_CLOUD_PROJECT="test-project"
-    cd "${tmp_repo}" && source "${tmp_repo}/.kokoro/common.sh" && setup_cloud "mod-a" && exit 3
-  ) >/dev/null 2>&1 || exit_code=$?
+    # 3. Failing mvn verify (exit 42) + failing coerce_logs.sh (missing .txt): still runs flakybot, preserves 42.
+    rm -rf "${tmp_repo}/mod-a/target" "${tmp_repo}/flakybot.ran"
+    exit_code=0
+    (
+      unset GOOGLE_APPLICATION_CREDENTIALS TEST_ALL_MODULES INTEGRATION_TEST_ARGS SUREFIRE_JVM_OPT REPORT_COVERAGE
+      export HOME="${tmp_repo}/fake-home" PATH="${tmp_repo}/mock-bin:${PATH}"
+      export KOKORO_GFILE_DIR="${tmp_repo}/gfile" KOKORO_JOB_NAME="prefix/test-job"
+      export JOB_TYPE="integration-single" BUILD_SUBDIR="mod-a" ENABLE_FLAKYBOT="true"
+      export MOCK_REPO_ROOT="${tmp_repo}" MOCK_MVN_VERIFY_EXIT="42"
+      export MOCK_OMIT_TXT_LOG="true" MOCK_REQUIRE_COERCED="false"
+      bash "${tmp_repo}/.kokoro/build.sh"
+    ) >/dev/null 2>&1 || exit_code=$?
 
-  if [[ "${exit_code}" -ne 3 ]] || [[ ! -f "${tmp_repo}/destroy.ran" ]]; then
-    echo "standalone setup_cloud() failed to run destroy.sh or preserve exit code (exit=${exit_code})"
-    rm -rf "${tmp_repo}"
-    exit 1
-  fi
-  rm -rf "${tmp_repo}"
+    if [[ "${exit_code}" -ne 42 ]] || [[ ! -f "${tmp_repo}/flakybot.ran" ]]; then
+      echo "build.sh failing run + failing coerce_logs.sh failed expectations (exit=${exit_code})"
+      exit 1
+    fi
+
+    # 4. JOB_TYPE=integration + setup_cloud() + failing destroy.sh (exit 9, with trailing popd):
+    #    4a. On failing mvn (exit 42): warns about destroy failure (9) and preserves 42.
+    rm -rf "${tmp_repo}/mod-a/target" "${tmp_repo}/destroy.ran"
+    exit_code=0
+    output=$(
+      unset GOOGLE_APPLICATION_CREDENTIALS TEST_ALL_MODULES INTEGRATION_TEST_ARGS SUREFIRE_JVM_OPT \
+            ENABLE_FLAKYBOT REPORT_COVERAGE
+      export HOME="${tmp_repo}/fake-home" PATH="${tmp_repo}/mock-bin:${PATH}"
+      export KOKORO_GFILE_DIR="${tmp_repo}/gfile" KOKORO_JOB_NAME="prefix/test-job"
+      export GOOGLE_CLOUD_PROJECT="test-project" JOB_TYPE="integration"
+      export MOCK_REPO_ROOT="${tmp_repo}" MOCK_MVN_VERIFY_EXIT="42" MOCK_DESTROY_EXIT="9"
+      bash "${tmp_repo}/.kokoro/build.sh" 2>&1
+    ) || exit_code=$?
+
+    if [[ "${exit_code}" -ne 42 ]] || \
+       [[ ! -f "${tmp_repo}/destroy.ran" ]] || \
+       [[ ! -f "${tmp_repo}/mod-a/target/failsafe-reports/test-job/MyIT/sponge_log.xml" ]] || \
+       [[ "${output}" != *"Warning: destroy_cloud failed with exit code 9"* ]]; then
+      echo "build.sh integration failure + failing destroy.sh failed expectations (exit=${exit_code})"
+      exit 1
+    fi
+
+    #    4b. On passing mvn (exit 0) + failing destroy.sh (exit 9): promotes 9 instead of exiting 0.
+    rm -rf "${tmp_repo}/mod-a/target" "${tmp_repo}/destroy.ran"
+    exit_code=0
+    output=$(
+      unset GOOGLE_APPLICATION_CREDENTIALS TEST_ALL_MODULES INTEGRATION_TEST_ARGS SUREFIRE_JVM_OPT \
+            ENABLE_FLAKYBOT REPORT_COVERAGE
+      export HOME="${tmp_repo}/fake-home" PATH="${tmp_repo}/mock-bin:${PATH}"
+      export KOKORO_GFILE_DIR="${tmp_repo}/gfile" KOKORO_JOB_NAME="prefix/test-job"
+      export GOOGLE_CLOUD_PROJECT="test-project" JOB_TYPE="integration"
+      export MOCK_REPO_ROOT="${tmp_repo}" MOCK_MVN_VERIFY_EXIT="0" MOCK_DESTROY_EXIT="9"
+      bash "${tmp_repo}/.kokoro/build.sh" 2>&1
+    ) || exit_code=$?
+
+    if [[ "${exit_code}" -ne 9 ]] || \
+       [[ ! -f "${tmp_repo}/destroy.ran" ]] || \
+       [[ "${output}" != *"Warning: destroy_cloud failed with exit code 9"* ]]; then
+      echo "build.sh passing run + failing destroy.sh should exit 9 (got exit=${exit_code})"
+      exit 1
+    fi
+
+    # 5. Standalone setup_cloud() under set -eo pipefail (simulating downstream-build.sh).
+    rm -f "${tmp_repo}/destroy.ran"
+    exit_code=0
+    (
+      set -eo pipefail
+      unset SETUP_CLOUD_DEFER_TRAP SETUP_CLOUD_DESTROY_REGISTERED
+      export PATH="${tmp_repo}/mock-bin:${PATH}" GOOGLE_CLOUD_PROJECT="test-project"
+      cd "${tmp_repo}"
+      source ./.kokoro/common.sh
+      setup_cloud "mod-a"
+      cd "${tmp_repo}/mod-a"
+      (exit 3)
+    ) >/dev/null 2>&1 || exit_code=$?
+
+    if [[ "${exit_code}" -ne 3 ]] || [[ ! -f "${tmp_repo}/destroy.ran" ]]; then
+      echo "standalone setup_cloud() failed to run destroy.sh or preserve exit code (exit=${exit_code})"
+      exit 1
+    fi
+  ) || exit 1
 }
 
 test_find_all_poms_with_versioned_dependency

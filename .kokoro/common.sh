@@ -203,11 +203,8 @@ function setup_application_credentials() {
 function destroy_cloud() {
   echo "Exiting via destroy()"
 
-  ## Get the directory of the build script
-  local destroyScriptDir
-  destroyScriptDir=$(realpath "$(dirname "${BASH_SOURCE[0]}")")
   ## cd to the parent directory, i.e. the root of the git repo
-  cd "${destroyScriptDir}/.."
+  cd "${commonScriptDir}/.." || return
 
   time source ./.cloud/helpers/destroy.sh
 }
