@@ -1585,9 +1585,14 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
             ? this.gcpTelemetryCredentials
             : resolveEffectiveCredentials());
 
+    boolean isApplicationDefaultCredentials =
+        BigQueryJdbcOAuthUtility.AuthType.APPLICATION_DEFAULT_CREDENTIALS
+            .name()
+            .equals(this.authProperties.get(BigQueryJdbcUrlUtility.OAUTH_TYPE_PROPERTY_NAME));
     BigQueryJdbcOpenTelemetry.TelemetryTransportConfig telemetryTransportConfig =
         BigQueryJdbcOpenTelemetry.TelemetryTransportConfig.builder()
             .setUniverseDomain(this.universeDomain)
+            .setApplicationDefaultCredentials(isApplicationDefaultCredentials)
             .setOverrideProperties(this.overrideProperties)
             .setProxyProperties(this.proxyProperties)
             .setSslTrustStore(
