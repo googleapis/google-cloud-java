@@ -44,6 +44,7 @@ import com.google.api.gax.rpc.ServerStreamingCallable;
 import com.google.api.gax.rpc.StatusCode;
 import com.google.cloud.ServiceOptions;
 import com.google.cloud.Tuple;
+import com.google.cloud.bigquery.Acl;
 import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.BigQuery.JobListOption;
 import com.google.cloud.bigquery.BigQuery.QueryResultsOption;
@@ -138,6 +139,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
+import org.mockito.InOrder;
 import org.mockito.MockedStatic;
 import org.mockito.Mockito;
 
@@ -1205,9 +1207,10 @@ public class BigQueryStatementTest {
   @Test
   public void testTemporaryDatasetCreationRespectsConnectionLocation()
       throws SQLException, InterruptedException {
-    // 1. Setup mock connection with location and destination dataset
+    // 1. Setup mock connection with location, owner email, and destination dataset
     doReturn("europe-west3").when(bigQueryConnection).getLocation();
     doReturn("temp_dataset").when(bigQueryConnection).getDestinationDataset();
+    doReturn("owner@project.iam.gserviceaccount.com").when(bigQueryConnection).resolveOwnerEmail();
 
     // Re-instantiate bigQueryStatement so it regenerates querySettings with these mocked connection
     // values
@@ -1234,11 +1237,16 @@ public class BigQueryStatementTest {
     // 5. Execute query
     statementSpy.executeQuery("SELECT 1");
 
-    // 6. Verify dataset was created with correct location
+    // 6. Verify dataset was created with correct location, 1h minimum TTL, and creator-only ACL
     verify(bigquery).create(datasetInfoCaptor.capture());
     DatasetInfo createdDatasetInfo = datasetInfoCaptor.getValue();
     assertEquals("temp_dataset", createdDatasetInfo.getDatasetId().getDataset());
     assertEquals("europe-west3", createdDatasetInfo.getLocation());
+    assertEquals(DEFAULT_DATASET_EXPIRATION_MS, createdDatasetInfo.getDefaultTableLifetime());
+    assertEquals(
+        Collections.singletonList(
+            Acl.of(new Acl.User("owner@project.iam.gserviceaccount.com"), Acl.Role.OWNER)),
+        createdDatasetInfo.getAcl());
   }
 
   @Test
@@ -2622,5 +2630,393 @@ public class BigQueryStatementTest {
           BigQueryJdbcSqlSyntaxErrorException.class, () -> stmt.executeQuery("SELECT BAD"));
     }
     verify(bigquery, never()).cancel(any(JobId.class));
+  }
+
+  private static Stream<Arguments> autoCreatedServiceAccountDatasetCases() {
+    return Stream.of(
+        Arguments.of(
+            BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+                .append("ProjectId", PROJECT)
+                .append("Location", "EU")
+                .append("LargeResultDataset", "auto_sa_dataset")
+                .toString(),
+            "auto_sa_dataset",
+            "EU",
+            "service@account",
+            DEFAULT_DATASET_EXPIRATION_MS),
+        Arguments.of(
+            BigQueryJdbcBaseTest.getUriOAuthToken()
+                .append("ProjectId", PROJECT)
+                .append(
+                    "ServiceAccountImpersonationEmail",
+                    "impersonated@project.iam.gserviceaccount.com")
+                .append("LargeResultDataset", "auto_impersonated_dataset")
+                .append("LargeResultsDatasetExpirationTime", "600000")
+                .toString(),
+            "auto_impersonated_dataset",
+            null,
+            "impersonated@project.iam.gserviceaccount.com",
+            DEFAULT_DATASET_EXPIRATION_MS),
+        Arguments.of(
+            BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+                .append("ProjectId", PROJECT)
+                .append("LargeResultDataset", "auto_sa_long_ttl_dataset")
+                .append("LargeResultsDatasetExpirationTime", "7200000")
+                .toString(),
+            "auto_sa_long_ttl_dataset",
+            null,
+            "service@account",
+            7_200_000L),
+        Arguments.of(
+            BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+                .append("ProjectId", PROJECT)
+                .append("QueryDialect", "BIG_QUERY")
+                .append("AllowLargeResults", 1)
+                .append("LargeResultTable", "explicit_legacy_table")
+                .toString(),
+            "_google_jdbc",
+            null,
+            "service@account",
+            DEFAULT_DATASET_EXPIRATION_MS));
+  }
+
+  @ParameterizedTest
+  @MethodSource("autoCreatedServiceAccountDatasetCases")
+  public void testAutoCreatedDataset_serviceAccountAtomicOwnerAclAndSubHourClamp(
+      String url,
+      String expectedDatasetName,
+      String expectedLocation,
+      String expectedOwnerEmail,
+      long expectedDatasetDefaultLifetimeMs)
+      throws Exception {
+    doReturn(null).when(bigquery).getDataset(eq(DatasetId.of(expectedDatasetName)));
+    setupMockLargeResultJobQuery(StatementType.SELECT, null);
+
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url);
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery("SELECT 1")) {
+      assertNotNull(rs);
+    }
+
+    ArgumentCaptor<DatasetInfo> datasetCaptor = ArgumentCaptor.forClass(DatasetInfo.class);
+    verify(bigquery).create(datasetCaptor.capture());
+    DatasetInfo createdDataset = datasetCaptor.getValue();
+    assertEquals(expectedDatasetName, createdDataset.getDatasetId().getDataset());
+    assertEquals(expectedLocation, createdDataset.getLocation());
+    assertEquals(expectedDatasetDefaultLifetimeMs, createdDataset.getDefaultTableLifetime());
+    assertEquals(
+        Collections.singletonList(Acl.of(new Acl.User(expectedOwnerEmail), Acl.Role.OWNER)),
+        createdDataset.getAcl());
+    verify(bigquery, never()).update(any(DatasetInfo.class));
+  }
+
+  @Test
+  public void testAutoCreatedDataset_nonServiceAccountStripsDefaultGroupAclsBeforeQuery()
+      throws Exception {
+    String datasetName = "auto_user_oauth_dataset";
+    String url =
+        BigQueryJdbcBaseTest.getUriOAuthToken()
+            .append("ProjectId", PROJECT)
+            .append("LargeResultDataset", datasetName)
+            .toString();
+    doReturn(null).when(bigquery).getDataset(eq(DatasetId.of(datasetName)));
+    Dataset serverCreatedDataset = mock(Dataset.class);
+    Acl creatorUserAcl = Acl.of(new Acl.User("alice@example.com"), Acl.Role.OWNER);
+    Acl explicitEmailGroupAcl = Acl.of(new Acl.Group("analysts@example.com"), Acl.Role.READER);
+    Acl creatorIamMemberAcl =
+        Acl.of(
+            new Acl.IamMember(
+                "principal://iam.googleapis.com/projects/123/locations/global/workloadIdentityPools/p/subject/sub"),
+            Acl.Role.OWNER);
+    doReturn(
+            Arrays.asList(
+                Acl.of(new Acl.Group("projectOwners"), Acl.Role.OWNER),
+                Acl.of(new Acl.Group("projectWriters"), Acl.Role.WRITER),
+                Acl.of(new Acl.Group("projectReaders"), Acl.Role.READER),
+                explicitEmailGroupAcl,
+                creatorUserAcl,
+                creatorIamMemberAcl))
+        .when(serverCreatedDataset)
+        .getAcl();
+    doReturn(serverCreatedDataset).when(bigquery).create(any(DatasetInfo.class));
+    setupMockLargeResultJobQuery(StatementType.SELECT, null);
+
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url);
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery("SELECT 1")) {
+      assertNotNull(rs);
+    }
+
+    InOrder inOrder = Mockito.inOrder(bigquery);
+    ArgumentCaptor<DatasetInfo> createCaptor = ArgumentCaptor.forClass(DatasetInfo.class);
+    ArgumentCaptor<DatasetInfo> updateCaptor = ArgumentCaptor.forClass(DatasetInfo.class);
+    inOrder.verify(bigquery).create(createCaptor.capture());
+    inOrder.verify(bigquery).update(updateCaptor.capture());
+    inOrder.verify(bigquery).queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
+
+    assertNull(createCaptor.getValue().getAcl());
+    assertEquals(
+        Arrays.asList(explicitEmailGroupAcl, creatorUserAcl, creatorIamMemberAcl),
+        updateCaptor.getValue().getAcl());
+  }
+
+  private static Stream<Arguments> nonServiceAccountPatchRollbackCases() {
+    return Stream.of(
+        Arguments.of(
+            "bq_500_with_rollback_delete_error",
+            new BigQueryException(500, "Failed to patch dataset ACL"),
+            new BigQueryException(503, "Rollback delete failed"),
+            "Failed to patch dataset ACL"),
+        Arguments.of(
+            "unexpected_runtime_exception_wrapped_as_jdbc_exception",
+            new IllegalStateException("Unexpected ACL patch failure"),
+            null,
+            "Unexpected ACL patch failure"));
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("nonServiceAccountPatchRollbackCases")
+  public void testAutoCreatedDataset_nonServiceAccountRollsBackEmptyDatasetAndWrapsError(
+      String caseName,
+      RuntimeException patchFailure,
+      RuntimeException rollbackDeleteFailure,
+      String expectedCauseMessage)
+      throws Exception {
+    String datasetName = "auto_user_rollback_" + caseName;
+    String url =
+        BigQueryJdbcBaseTest.getUriOAuthToken()
+            .append("ProjectId", PROJECT)
+            .append("LargeResultDataset", datasetName)
+            .toString();
+    Dataset serverCreatedDataset = mock(Dataset.class);
+    doReturn(
+            Arrays.asList(
+                Acl.of(Acl.Group.ofProjectReaders(), Acl.Role.READER),
+                Acl.of(new Acl.User("alice@example.com"), Acl.Role.OWNER)))
+        .when(serverCreatedDataset)
+        .getAcl();
+    doReturn(null).when(bigquery).getDataset(eq(DatasetId.of(datasetName)));
+    doReturn(serverCreatedDataset).when(bigquery).create(any(DatasetInfo.class));
+    doThrow(patchFailure).when(bigquery).update(any(DatasetInfo.class));
+    if (rollbackDeleteFailure != null) {
+      doThrow(rollbackDeleteFailure).when(bigquery).delete(eq(DatasetId.of(datasetName)));
+    } else {
+      doReturn(true).when(bigquery).delete(eq(DatasetId.of(datasetName)));
+    }
+
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url);
+        Statement stmt = conn.createStatement()) {
+      BigQueryJdbcException ex =
+          assertThrows(BigQueryJdbcException.class, () -> stmt.executeQuery("SELECT 1"));
+      assertThat(ex.getCause().getMessage()).contains(expectedCauseMessage);
+    }
+    verify(bigquery).delete(eq(DatasetId.of(datasetName)));
+    verify(bigquery, never()).queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
+  }
+
+  @Test
+  public void testAutoCreatedDataset_conflictRaceAndDatasetRpcErrors() throws Exception {
+    String datasetName = "conflict_dataset";
+    String url =
+        BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+            .append("ProjectId", PROJECT)
+            .append("LargeResultDataset", datasetName)
+            .toString();
+    setupMockLargeResultJobQuery(StatementType.SELECT, null);
+
+    // 1. 409 Conflict where reload succeeds -> proceeds with query.
+    Dataset reloadedWithTtl = mock(Dataset.class);
+    doReturn(DEFAULT_DATASET_EXPIRATION_MS).when(reloadedWithTtl).getDefaultTableLifetime();
+    Mockito.when(bigquery.getDataset(eq(DatasetId.of(datasetName))))
+        .thenReturn(null)
+        .thenReturn(reloadedWithTtl);
+    doThrow(new BigQueryException(409, "Already Exists"))
+        .when(bigquery)
+        .create(any(DatasetInfo.class));
+
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url);
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery("SELECT 1")) {
+      assertNotNull(rs);
+    }
+
+    // 2. Non-409 BigQueryException on dataset create -> wrapped as BigQueryJdbcException.
+    Mockito.reset(bigquery);
+    doReturn(null).when(bigquery).getDataset(eq(DatasetId.of(datasetName)));
+    doThrow(new BigQueryException(403, "Dataset create denied"))
+        .when(bigquery)
+        .create(any(DatasetInfo.class));
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url);
+        Statement stmt = conn.createStatement()) {
+      assertThrows(BigQueryJdbcException.class, () -> stmt.executeQuery("SELECT 1"));
+    }
+
+    // 3. BigQueryException on initial getDataset -> wrapped as BigQueryJdbcException.
+    Mockito.reset(bigquery);
+    doThrow(new BigQueryException(403, "Dataset get denied"))
+        .when(bigquery)
+        .getDataset(eq(DatasetId.of(datasetName)));
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url);
+        Statement stmt = conn.createStatement()) {
+      assertThrows(BigQueryJdbcException.class, () -> stmt.executeQuery("SELECT 1"));
+    }
+  }
+
+  private static Stream<Arguments> nonServiceAccountFailClosedAclCases() {
+    return Stream.of(
+        Arguments.of("null_dataset", false, null),
+        Arguments.of("null_acl", true, null),
+        Arguments.of("empty_acl", true, Collections.emptyList()),
+        Arguments.of(
+            "group_only_acl",
+            true,
+            Arrays.asList(
+                Acl.of(new Acl.Group("projectOwners"), Acl.Role.OWNER),
+                Acl.of(new Acl.Group("projectReaders"), Acl.Role.READER))),
+        Arguments.of(
+            "non_group_reader_without_owner",
+            true,
+            Arrays.asList(
+                Acl.of(Acl.Group.ofProjectOwners(), Acl.Role.OWNER),
+                Acl.of(new Acl.Group("analysts@example.com"), Acl.Role.READER))));
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("nonServiceAccountFailClosedAclCases")
+  public void testAutoCreatedDataset_nonServiceAccountFailsClosedWhenCreatorAclUnverifiable(
+      String caseName, boolean returnDataset, List<Acl> returnedAcl) throws Exception {
+    String datasetName = "auto_user_fail_closed_" + caseName;
+    String url =
+        BigQueryJdbcBaseTest.getUriOAuthToken()
+            .append("ProjectId", PROJECT)
+            .append("LargeResultDataset", datasetName)
+            .toString();
+    doReturn(null).when(bigquery).getDataset(eq(DatasetId.of(datasetName)));
+    Dataset createdDataset = null;
+    if (returnDataset) {
+      createdDataset = mock(Dataset.class);
+      doReturn(returnedAcl).when(createdDataset).getAcl();
+    }
+    doReturn(createdDataset).when(bigquery).create(any(DatasetInfo.class));
+
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url);
+        Statement stmt = conn.createStatement()) {
+      assertThrows(BigQueryJdbcException.class, () -> stmt.executeQuery("SELECT 1"));
+    }
+    verify(bigquery).delete(eq(DatasetId.of(datasetName)));
+    verify(bigquery, never()).update(any(DatasetInfo.class));
+    verify(bigquery, never()).queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
+  }
+
+  private static Stream<Arguments> nonServiceAccountConflictCases() {
+    Acl creatorAcl = Acl.of(new Acl.User("alice@example.com"), Acl.Role.OWNER);
+    return Stream.of(
+        Arguments.of(
+            "project_owners_and_reader_fails_closed",
+            Arrays.asList(
+                Acl.of(Acl.Group.ofProjectOwners(), Acl.Role.OWNER),
+                Acl.of(new Acl.Group("analysts@example.com"), Acl.Role.READER)),
+            false,
+            false),
+        Arguments.of(
+            "default_group_alongside_creator_fails_closed",
+            Arrays.asList(Acl.of(Acl.Group.ofProjectReaders(), Acl.Role.READER), creatorAcl),
+            false,
+            false),
+        Arguments.of(
+            "already_restricted_proceeds", Collections.singletonList(creatorAcl), false, true),
+        Arguments.of("reload_error_fails_closed", null, true, false));
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("nonServiceAccountConflictCases")
+  public void testAutoCreatedDataset_nonServiceAccountConflictBehavior(
+      String caseName, List<Acl> reloadedAcl, boolean reloadThrows, boolean expectSuccess)
+      throws Exception {
+    String datasetName = "conflict_user_" + caseName;
+    String url =
+        BigQueryJdbcBaseTest.getUriOAuthToken()
+            .append("ProjectId", PROJECT)
+            .append("LargeResultDataset", datasetName)
+            .toString();
+    setupMockLargeResultJobQuery(StatementType.SELECT, null);
+    doThrow(new BigQueryException(409, "Already Exists"))
+        .when(bigquery)
+        .create(any(DatasetInfo.class));
+
+    if (reloadThrows) {
+      Mockito.when(bigquery.getDataset(eq(DatasetId.of(datasetName))))
+          .thenReturn(null)
+          .thenThrow(new BigQueryException(503, "Reload failed"));
+    } else {
+      Dataset reloaded = mock(Dataset.class);
+      doReturn(DEFAULT_DATASET_EXPIRATION_MS).when(reloaded).getDefaultTableLifetime();
+      doReturn(reloadedAcl).when(reloaded).getAcl();
+      Mockito.when(bigquery.getDataset(eq(DatasetId.of(datasetName))))
+          .thenReturn(null)
+          .thenReturn(reloaded);
+    }
+
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url);
+        Statement stmt = conn.createStatement()) {
+      if (expectSuccess) {
+        try (ResultSet rs = stmt.executeQuery("SELECT 1")) {
+          assertNotNull(rs);
+        }
+        verify(bigquery, times(1)).queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
+      } else {
+        assertThrows(BigQueryJdbcException.class, () -> stmt.executeQuery("SELECT 1"));
+        verify(bigquery, never()).queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
+      }
+    }
+    verify(bigquery, never()).update(any(DatasetInfo.class));
+  }
+
+  @ParameterizedTest
+  @ValueSource(booleans = {true, false})
+  public void testAutoCreatedDataset_concurrentCancelDuringDatasetCheckAbortsWithoutSubmittingJob(
+      boolean datasetExists) throws Exception {
+    configureLargeResults(
+        SCRATCH_DATASET, null, DEFAULT_DATASET_EXPIRATION_MS, DEFAULT_DATASET_EXPIRATION_MS);
+    Dataset datasetWithTtl = mock(Dataset.class);
+    doReturn(DEFAULT_DATASET_EXPIRATION_MS).when(datasetWithTtl).getDefaultTableLifetime();
+
+    CountDownLatch enteredGetDataset = new CountDownLatch(1);
+    CountDownLatch cancelFinished = new CountDownLatch(1);
+    Mockito.doAnswer(
+            invocation -> {
+              enteredGetDataset.countDown();
+              assertTrue(cancelFinished.await(5, TimeUnit.SECONDS));
+              return datasetExists ? datasetWithTtl : null;
+            })
+        .when(bigquery)
+        .getDataset(eq(DatasetId.of(SCRATCH_DATASET)));
+
+    ExecutorService callerPool = Executors.newSingleThreadExecutor();
+    try (BigQueryStatement statement = new BigQueryStatement(bigQueryConnection)) {
+      Future<ResultSet> queryFuture = callerPool.submit(() -> statement.executeQuery("SELECT 1"));
+      assertTrue(enteredGetDataset.await(5, TimeUnit.SECONDS));
+
+      statement.cancel();
+      cancelFinished.countDown();
+
+      ExecutionException execEx =
+          assertThrows(ExecutionException.class, () -> queryFuture.get(5, TimeUnit.SECONDS));
+      assertThat(execEx.getCause()).isInstanceOf(BigQueryJdbcException.class);
+      assertEquals("Query was cancelled.", execEx.getCause().getMessage());
+      assertFalse(statement.isClosed());
+      verify(bigquery, never()).create(any(DatasetInfo.class));
+      verify(bigquery, never()).queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
+
+      // A subsequent execution on the same open Statement clears isCanceled and succeeds.
+      doReturn(datasetWithTtl).when(bigquery).getDataset(eq(DatasetId.of(SCRATCH_DATASET)));
+      setupMockLargeResultJobQuery(StatementType.SELECT, null);
+      try (ResultSet rs = statement.executeQuery("SELECT 2")) {
+        assertNotNull(rs);
+      }
+      verify(bigquery, times(1)).queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
+    } finally {
+      callerPool.shutdownNow();
+    }
   }
 }

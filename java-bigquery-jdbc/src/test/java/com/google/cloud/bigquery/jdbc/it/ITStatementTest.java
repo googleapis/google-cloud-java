@@ -27,6 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.api.gax.paging.Page;
 import com.google.cloud.ServiceOptions;
+import com.google.cloud.bigquery.Acl;
 import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.Dataset;
 import com.google.cloud.bigquery.DatasetId;
@@ -418,6 +419,10 @@ public class ITStatementTest extends ITBase {
       Dataset dataset = bigQuery.getDataset(DatasetId.of(tempDatasetName));
       assertNotNull(dataset);
       assertEquals(location, dataset.getLocation());
+      assertEquals(3_600_000L, dataset.getDefaultTableLifetime());
+      assertNotNull(dataset.getAcl());
+      assertTrue(dataset.getAcl().stream().anyMatch(acl -> Acl.Role.OWNER.equals(acl.getRole())));
+      assertTrue(dataset.getAcl().stream().noneMatch(acl -> acl.getEntity() instanceof Acl.Group));
 
       // Validate that the query results were written to a table in this dataset
       Page<Table> tables = dataset.list();

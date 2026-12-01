@@ -28,9 +28,7 @@ import com.google.cloud.bigquery.BigQuery.QueryResultsOption;
 import com.google.cloud.bigquery.BigQuery.TableDataListOption;
 import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.ConnectionProperty;
-import com.google.cloud.bigquery.Dataset;
 import com.google.cloud.bigquery.DatasetId;
-import com.google.cloud.bigquery.DatasetInfo;
 import com.google.cloud.bigquery.EncryptionConfiguration;
 import com.google.cloud.bigquery.FieldValueList;
 import com.google.cloud.bigquery.Job;
@@ -146,6 +144,7 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
   private final BigQuery bigQuery;
 
   final BigQuerySettings querySettings;
+  private final LargeResultDestinations largeResultDestinations;
 
   // Variables Required for the ReferenceQueue implementation
   static ReferenceQueue<BigQueryArrowResultSet> referenceQueueArrowRs = new ReferenceQueue<>();
@@ -211,6 +210,10 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     this.recordTelemetry = recordTelemetry;
     this.connectionId = connection.getConnectionId();
     this.bigQuery = connection.getBigQuery();
+    this.largeResultDestinations =
+        connection.getLargeResultDestinations() != null
+            ? connection.getLargeResultDestinations()
+            : new LargeResultDestinations();
     this.querySettings = generateBigQuerySettings();
   }
 
@@ -1925,18 +1928,13 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
   }
 
   private void checkIfDatasetExistElseCreate(String datasetName) throws BigQueryJdbcException {
-    Dataset dataset = bigQuery.getDataset(DatasetId.of(datasetName));
-    if (dataset == null) {
-      LOG.info("Creating a hidden dataset: %s ", datasetName);
-      DatasetInfo.Builder datasetInfoBuilder =
-          DatasetInfo.newBuilder(datasetName)
-              .setDefaultTableLifetime(this.querySettings.getDestinationDatasetExpirationTime());
-      String location = this.connection.getLocation();
-      if (location != null && !location.isEmpty()) {
-        datasetInfoBuilder.setLocation(location);
-      }
-      bigQuery.create(datasetInfoBuilder.build());
-    }
+    BigQueryConnection activeConn = requireOpenConnection();
+    this.largeResultDestinations.ensureDatasetExists(
+        this.bigQuery,
+        activeConn,
+        datasetName,
+        this.querySettings.getDestinationDatasetExpirationTime(),
+        this::checkNotClosedOrCanceled);
   }
 
   private String getDefaultDestinationTable() {

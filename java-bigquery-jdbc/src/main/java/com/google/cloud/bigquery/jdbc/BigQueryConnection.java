@@ -25,7 +25,9 @@ import com.google.api.gax.rpc.FixedHeaderProvider;
 import com.google.api.gax.rpc.HeaderProvider;
 import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.auth.Credentials;
+import com.google.auth.ServiceAccountSigner;
 import com.google.auth.http.HttpTransportFactory;
+import com.google.auth.oauth2.ExternalAccountCredentials;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.google.cloud.RetryOption;
@@ -217,6 +219,7 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
   String destinationTable;
   String destinationDataset;
   long destinationDatasetExpirationTime;
+  private final LargeResultDestinations largeResultDestinations = new LargeResultDestinations();
   String kmsKeyName;
   String universeDomain;
   Map<String, String> authProperties;
@@ -742,6 +745,10 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
     return this.destinationDatasetExpirationTime;
   }
 
+  LargeResultDestinations getLargeResultDestinations() {
+    return this.largeResultDestinations;
+  }
+
   String getKmsKeyName() {
     return this.kmsKeyName;
   }
@@ -754,6 +761,29 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
   public Map<String, String> getAuthProperties() throws BigQueryJdbcException {
     checkClosed();
     return this.authProperties;
+  }
+
+  /**
+   * Returns a service-account email suitable for {@code Acl.User} owner assignment when available,
+   * or {@code null} for credentials without an email (such as user OAuth, raw access tokens, or
+   * federated {@code principal://} IAM members, which strip default group ACLs post-create).
+   */
+  String resolveOwnerEmail() {
+    String email = null;
+    try {
+      if (this.credentials instanceof ServiceAccountSigner) {
+        email = ((ServiceAccountSigner) this.credentials).getAccount();
+      } else if (this.credentials instanceof ExternalAccountCredentials) {
+        email = ((ExternalAccountCredentials) this.credentials).getServiceAccountEmail();
+      }
+    } catch (RuntimeException ex) {
+      LOG.fine("Could not resolve account email from credentials: %s", ex.getMessage());
+    }
+    if (email == null) {
+      return null;
+    }
+    String trimmed = email.trim();
+    return trimmed.contains("@") ? trimmed : null;
   }
 
   long getMaxResults() {
