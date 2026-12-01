@@ -43,7 +43,6 @@ public class TranslateOptions extends ServiceOptions<Translate, TranslateOptions
   public static final String API_KEY_ENV_NAME = "GOOGLE_API_KEY";
 
   private static final String API_SHORT_NAME = "Translate";
-  private static final String DEFAULT_HOST = "https://translation.googleapis.com";
   private static final Set<String> SCOPES =
       ImmutableSet.of("https://www.googleapis.com/auth/cloud-platform");
 
@@ -219,7 +218,7 @@ public class TranslateOptions extends ServiceOptions<Translate, TranslateOptions
 
   @Override
   protected String getDefaultHost() {
-    return DEFAULT_HOST;
+    return "https://translation." + resolveUniverseDomain();
   }
 
   /** Returns the API key to be used to send requests. */
