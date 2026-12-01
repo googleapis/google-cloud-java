@@ -315,6 +315,7 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
 
     checkNotClosedOrCanceled();
     if (!isSingularResultSet()) {
+      closeCurrentResultSet(/* honorCloseOnCompletion= */ false);
       throw new BigQueryJdbcException(
           "Query returned more than one or didn't return any ResultSet.");
     }
@@ -663,6 +664,13 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
   }
 
   private void onResultSetClosedInternal(ResultSet closedResultSet) {
+    if (closedResultSet instanceof BigQueryBaseResultSet) {
+      TableId tempTableId = ((BigQueryBaseResultSet) closedResultSet).claimGeneratedTempTable();
+      if (tempTableId != null) {
+        this.largeResultDestinations.deleteTempTableAsync(
+            this.bigQuery, this.connectionId, tempTableId, false, 0L);
+      }
+    }
     boolean willCloseStatement =
         closedResultSet == this.currentResultSet
             && !this.isClosed
@@ -882,6 +890,10 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
 
     TableId executionTempTableId = tempTablePlan.tempTableId;
     boolean applyTempTableExpiration = tempTablePlan.needsTableExpiration;
+    boolean tempTableExpirationApplied = false;
+    boolean tempTableHandedToResultSet = false;
+    boolean jobSucceeded = false;
+    boolean terminalJobError = false;
     boolean executionStarted = false;
     BigQueryConnection conn = null;
 
@@ -901,12 +913,14 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
         resetStatementFields();
       }
       ExecuteResult executeResult = executeJob(jobConfiguration, conn);
+      jobSucceeded = true;
       checkNotClosedOrCanceled();
       if (executionTempTableId != null && applyTempTableExpiration) {
         this.largeResultDestinations.applyTempTableExpirationBestEffort(
             this.bigQuery,
             executionTempTableId,
             this.querySettings.getDestinationDatasetExpirationTime());
+        tempTableExpirationApplied = true;
         checkNotClosedOrCanceled();
       }
       StatementType statementType = getStatementType(executeResult);
@@ -920,6 +934,13 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
       boolean aborted;
       synchronized (cancelLock) {
         aborted = this.isClosed || this.isCanceled;
+        if (!aborted
+            && executionTempTableId != null
+            && this.currentResultSet instanceof BigQueryBaseResultSet) {
+          ((BigQueryBaseResultSet) this.currentResultSet)
+              .attachGeneratedTempTable(executionTempTableId);
+          tempTableHandedToResultSet = true;
+        }
       }
       if (aborted) {
         closeCurrentResultSet(/* honorCloseOnCompletion= */ false);
@@ -935,6 +956,9 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
       throw new BigQueryJdbcException("Interrupted during runQuery", ex);
     } catch (BigQueryException ex) {
       errorCode = TelemetryManager.extractErrorCode(ex);
+      if (!jobSucceeded && !this.isCanceled && isTerminalJobError(ex)) {
+        terminalJobError = true;
+      }
       if (isSyntaxError(ex)) {
         throw new BigQueryJdbcSqlSyntaxErrorException("BigQueryException during runQuery", ex);
       }
@@ -943,6 +967,17 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
       errorCode = TelemetryManager.extractErrorCode(ex);
       throw ex;
     } finally {
+      if (executionStarted
+          && executionTempTableId != null
+          && !tempTableHandedToResultSet
+          && !terminalJobError) {
+        this.largeResultDestinations.deleteTempTableAsync(
+            this.bigQuery,
+            this.connectionId,
+            executionTempTableId,
+            applyTempTableExpiration && !tempTableExpirationApplied,
+            this.querySettings.getDestinationDatasetExpirationTime());
+      }
       long durationMs = System.currentTimeMillis() - startTime;
 
       if (executionStarted) {

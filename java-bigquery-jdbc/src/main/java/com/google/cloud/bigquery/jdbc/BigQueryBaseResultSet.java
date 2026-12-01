@@ -26,6 +26,7 @@ import com.google.cloud.bigquery.JobId;
 import com.google.cloud.bigquery.JobStatistics.QueryStatistics;
 import com.google.cloud.bigquery.Schema;
 import com.google.cloud.bigquery.StandardSQLTypeName;
+import com.google.cloud.bigquery.TableId;
 import com.google.cloud.bigquery.exception.BigQueryConversionException;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.DriverFeature;
@@ -55,6 +56,7 @@ import java.sql.Timestamp;
 import java.time.ZoneId;
 import java.util.Calendar;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
 import javax.sql.rowset.serial.SerialBlob;
 import javax.sql.rowset.serial.SerialClob;
 
@@ -78,6 +80,7 @@ public abstract class BigQueryBaseResultSet extends BigQueryNoOpsResultSet
   private Job job;
   private SQLWarning warnings;
   private boolean warningsLoaded = false;
+  private final AtomicReference<TableId> generatedTempTableId = new AtomicReference<>();
 
   protected final SpanContext originalSpanContext;
 
@@ -152,6 +155,14 @@ public abstract class BigQueryBaseResultSet extends BigQueryNoOpsResultSet
 
   public String getQueryId() {
     return queryId;
+  }
+
+  void attachGeneratedTempTable(TableId tableId) {
+    this.generatedTempTableId.set(tableId);
+  }
+
+  TableId claimGeneratedTempTable() {
+    return this.generatedTempTableId.getAndSet(null);
   }
 
   @Override

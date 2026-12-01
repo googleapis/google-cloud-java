@@ -100,6 +100,7 @@ import io.opentelemetry.context.Scope;
 import io.opentelemetry.sdk.testing.junit5.OpenTelemetryExtension;
 import io.opentelemetry.sdk.trace.data.SpanData;
 import java.io.IOException;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -261,6 +262,9 @@ public class BigQueryStatementTest {
     doReturn(BigQueryConnection.SessionState.empty())
         .when(bigQueryConnection)
         .getSessionStateSnapshot();
+    doReturn(new LargeResultDestinations(Runnable::run))
+        .when(bigQueryConnection)
+        .getLargeResultDestinations();
 
     bigQueryStatement = new BigQueryStatement(bigQueryConnection);
     VectorSchemaRoot vectorSchemaRoot = getTestVectorSchemaRoot();
@@ -2083,7 +2087,7 @@ public class BigQueryStatementTest {
   }
 
   private BigQueryConnection createConnectionWithMockedBigQuery(String url) throws SQLException {
-    BigQueryConnection conn = new BigQueryConnection(url);
+    BigQueryConnection conn = new BigQueryConnection(url, DataSource.fromUrl(url), Runnable::run);
     conn.bigQuery = this.bigquery;
     return conn;
   }
@@ -2166,6 +2170,7 @@ public class BigQueryStatementTest {
     assertNotNull(jobIdCaptor.getValue().getJob());
     assertTrue(jobIdCaptor.getValue().getJob().startsWith("google-jdbc-"));
     verify(bigquery, never()).update(any(TableInfo.class));
+    verify(bigquery, never()).delete(any(TableId.class));
   }
 
   @Test
@@ -2628,20 +2633,25 @@ public class BigQueryStatementTest {
     configureLargeResults(
         SCRATCH_DATASET, null, DEFAULT_DATASET_EXPIRATION_MS, DEFAULT_DATASET_EXPIRATION_MS);
 
-    // 1. Non-terminal 503 during queryWithTimeout -> best-effort cancel using client JobId.
+    // 1. Non-terminal 503 during queryWithTimeout -> best-effort cancel using client JobId and
+    // best-effort temp table delete.
     doThrow(new BigQueryException(503, "Backend timeout"))
         .when(bigquery)
         .queryWithTimeout(any(QueryJobConfiguration.class), any(JobId.class), any());
     try (BigQueryStatement stmt = new BigQueryStatement(bigQueryConnection)) {
       assertThrows(BigQueryJdbcException.class, () -> stmt.executeQuery("SELECT 1"));
     }
+    ArgumentCaptor<QueryJobConfiguration> nonTerminalConfigCaptor =
+        ArgumentCaptor.forClass(QueryJobConfiguration.class);
     ArgumentCaptor<JobId> nonTerminalJobIdCaptor = ArgumentCaptor.forClass(JobId.class);
     verify(bigquery)
         .queryWithTimeout(
-            any(QueryJobConfiguration.class), nonTerminalJobIdCaptor.capture(), any());
+            nonTerminalConfigCaptor.capture(), nonTerminalJobIdCaptor.capture(), any());
     verify(bigquery, times(1)).cancel(eq(nonTerminalJobIdCaptor.getValue()));
+    verify(bigquery, times(1)).delete(eq(nonTerminalConfigCaptor.getValue().getDestinationTable()));
 
-    // 2. Terminal 400 during queryWithTimeout -> must NOT call bigquery.cancel(jobId).
+    // 2. Terminal 400 during queryWithTimeout -> must NOT call bigquery.cancel(jobId),
+    // tables.delete, or tables.update (table was never created).
     Mockito.clearInvocations(bigquery);
     doThrow(new BigQueryException(400, "Syntax error: invalid SQL"))
         .when(bigquery)
@@ -2651,6 +2661,8 @@ public class BigQueryStatementTest {
           BigQueryJdbcSqlSyntaxErrorException.class, () -> stmt.executeQuery("SELECT BAD"));
     }
     verify(bigquery, never()).cancel(any(JobId.class));
+    verify(bigquery, never()).delete(any(TableId.class));
+    verify(bigquery, never()).update(any(TableInfo.class));
   }
 
   private static Stream<Arguments> autoCreatedServiceAccountDatasetCases() {
@@ -3200,5 +3212,359 @@ public class BigQueryStatementTest {
       assertFalse(conn.getLargeResultDestinations().isTempTableUpdateForbidden());
     }
     verify(bigquery, times(2)).update(any(TableInfo.class));
+  }
+
+  @Test
+  public void testLargeResultDataset_deletesTempTableOnceAfterCancellingWorkerOnJsonAndArrowClose()
+      throws Exception {
+    configureLargeResults(
+        SCRATCH_DATASET, null, DEFAULT_DATASET_EXPIRATION_MS, DEFAULT_DATASET_EXPIRATION_MS);
+
+    // 1. JSON ResultSet: background page worker cancelled before tables.delete; double-close and
+    // Statement.close() delete at most once.
+    setupMockLargeResultJobQuery(StatementType.SELECT, null);
+    BigQueryStatement jsonStmtSpy = Mockito.spy(new BigQueryStatement(bigQueryConnection));
+    Future<?> jsonWorker = mock(Future.class);
+    doReturn(jsonWorker).when(jsonStmtSpy).runNextPageTaskAsync(any(), any(), any(), any(), any());
+
+    try (BigQueryStatement stmt = jsonStmtSpy) {
+      ResultSet rs = stmt.executeQuery("SELECT 1");
+      ArgumentCaptor<QueryJobConfiguration> configCaptor =
+          ArgumentCaptor.forClass(QueryJobConfiguration.class);
+      verify(bigquery).queryWithTimeout(configCaptor.capture(), any(), any());
+      TableId jsonTempTable = configCaptor.getValue().getDestinationTable();
+
+      verify(bigquery, never()).delete(any(TableId.class));
+      rs.close();
+      rs.close();
+      stmt.close();
+
+      InOrder jsonOrder = Mockito.inOrder(jsonWorker, bigquery);
+      jsonOrder.verify(jsonWorker).cancel(true);
+      jsonOrder.verify(bigquery, times(1)).delete(eq(jsonTempTable));
+    }
+
+    // 2. Arrow ResultSet: Storage Read API worker cancelled before tables.delete.
+    Mockito.clearInvocations(bigquery);
+    doReturn(true).when(bigQueryConnection).isEnableHighThroughputAPI();
+    doReturn(100).when(bigQueryConnection).getHighThroughputMinTableSize();
+    doReturn(2).when(bigQueryConnection).getHighThroughputActivationRatio();
+    doReturn(storageReadClient).when(bigQueryConnection).getBigQueryReadClient();
+
+    Job arrowJob = setupMockLargeResultJobQuery(StatementType.SELECT, null);
+    TableResult arrowTableResult = arrowJob.getQueryResults(QueryResultsOption.pageSize(1000L));
+    doReturn(Schema.of(fieldList)).when(arrowTableResult).getSchema();
+    doReturn(2000L).when(arrowTableResult).getTotalRows();
+    doReturn(500L).when(arrowTableResult).getRowsInPage();
+    doReturn(true).when(arrowTableResult).hasNextPage();
+
+    BigQueryStatement arrowStmtSpy = Mockito.spy(new BigQueryStatement(bigQueryConnection));
+    Future<?> arrowWorker = mock(Future.class);
+    ReadSession readSession =
+        ReadSession.newBuilder()
+            .setName("session-1")
+            .setArrowSchema(arrowSchema)
+            .addStreams(ReadStream.newBuilder().setName("stream-1"))
+            .build();
+    doReturn(TABLE_ID).when(arrowStmtSpy).getDestinationTable(any());
+    doReturn(readSession).when(arrowStmtSpy).getReadSession(any(CreateReadSessionRequest.class));
+    doReturn(arrowWorker).when(arrowStmtSpy).populateArrowBufferedQueue(any(), any(), any());
+
+    try (BigQueryStatement stmt = arrowStmtSpy) {
+      ResultSet rs = stmt.executeQuery("SELECT 2");
+      ArgumentCaptor<QueryJobConfiguration> configCaptor =
+          ArgumentCaptor.forClass(QueryJobConfiguration.class);
+      verify(bigquery).queryWithTimeout(configCaptor.capture(), any(), any());
+      TableId arrowTempTable = configCaptor.getValue().getDestinationTable();
+
+      verify(bigquery, never()).delete(any(TableId.class));
+      rs.close();
+      rs.close();
+
+      InOrder arrowOrder = Mockito.inOrder(arrowWorker, bigquery);
+      arrowOrder.verify(arrowWorker).cancel(true);
+      arrowOrder.verify(bigquery, times(1)).delete(eq(arrowTempTable));
+    }
+  }
+
+  @Test
+  public void
+      testLargeResultDataset_deletesTempTableOnReExecutionCloseOnCompletionNonSingularAndBatch()
+          throws Exception {
+    String url =
+        BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+            .append("ProjectId", PROJECT)
+            .append("LargeResultDataset", SCRATCH_DATASET)
+            .toString();
+    Dataset datasetWithTtl = mock(Dataset.class);
+    doReturn(DEFAULT_DATASET_EXPIRATION_MS).when(datasetWithTtl).getDefaultTableLifetime();
+    doReturn(datasetWithTtl).when(bigquery).getDataset(eq(DatasetId.of(SCRATCH_DATASET)));
+    setupMockLargeResultJobQuery(StatementType.SELECT, null);
+
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url)) {
+      // 1. Re-execution deletes prior ResultSet's temp table; closeOnCompletion deletes second
+      // temp table once and closes the statement.
+      Statement stmt = conn.createStatement();
+      ResultSet rs1 = stmt.executeQuery("SELECT 1");
+      ArgumentCaptor<QueryJobConfiguration> configCaptor =
+          ArgumentCaptor.forClass(QueryJobConfiguration.class);
+      verify(bigquery, times(1)).queryWithTimeout(configCaptor.capture(), any(), any());
+      TableId table1 = configCaptor.getValue().getDestinationTable();
+      verify(bigquery, never()).delete(any(TableId.class));
+
+      ResultSet rs2 = stmt.executeQuery("SELECT 2");
+      assertTrue(rs1.isClosed());
+      verify(bigquery, times(1)).delete(eq(table1));
+
+      verify(bigquery, times(2)).queryWithTimeout(configCaptor.capture(), any(), any());
+      TableId table2 = configCaptor.getAllValues().get(1).getDestinationTable();
+
+      stmt.closeOnCompletion();
+      rs2.close();
+      assertTrue(stmt.isClosed());
+      verify(bigquery, times(1)).delete(eq(table2));
+
+      // 2. Non-singular DML executeQuery deletes its generated temp table on unwind.
+      Mockito.clearInvocations(bigquery);
+      setupMockLargeResultJobQuery(StatementType.INSERT, 1L);
+      try (Statement dmlStmt = conn.createStatement()) {
+        assertThrows(
+            BigQueryJdbcException.class, () -> dmlStmt.executeQuery("INSERT INTO t VALUES (1)"));
+      }
+      ArgumentCaptor<QueryJobConfiguration> dmlConfigCaptor =
+          ArgumentCaptor.forClass(QueryJobConfiguration.class);
+      verify(bigquery).queryWithTimeout(dmlConfigCaptor.capture(), any(), any());
+      verify(bigquery, times(1)).delete(eq(dmlConfigCaptor.getValue().getDestinationTable()));
+
+      // 3. PreparedStatement.executeBatch() closes prior ResultSet and deletes its temp table.
+      Mockito.clearInvocations(bigquery);
+      setupMockLargeResultJobQuery(StatementType.SELECT, null);
+      try (PreparedStatement ps = conn.prepareStatement("SELECT 1")) {
+        ResultSet psRs = ps.executeQuery();
+        ArgumentCaptor<QueryJobConfiguration> psConfigCaptor =
+            ArgumentCaptor.forClass(QueryJobConfiguration.class);
+        verify(bigquery).queryWithTimeout(psConfigCaptor.capture(), any(), any());
+        TableId psTempTable = psConfigCaptor.getValue().getDestinationTable();
+        verify(bigquery, never()).delete(any(TableId.class));
+
+        ps.executeBatch();
+        assertTrue(psRs.isClosed());
+        verify(bigquery, times(1)).delete(eq(psTempTable));
+      }
+    }
+  }
+
+  @ParameterizedTest
+  @ValueSource(booleans = {true, false})
+  public void testLargeResultDataset_concurrentAbortDeletesOnUnwindWithExpirationFallback(
+      boolean closeStatement) throws Exception {
+    String url =
+        BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+            .append("ProjectId", PROJECT)
+            .append("LargeResultDataset", SCRATCH_DATASET)
+            .toString();
+    Dataset datasetWithoutTtl = mock(Dataset.class);
+    doReturn(null).when(datasetWithoutTtl).getDefaultTableLifetime();
+    doReturn(datasetWithoutTtl).when(bigquery).getDataset(eq(DatasetId.of(SCRATCH_DATASET)));
+
+    Job jobMock = setupMockLargeResultJobQuery(StatementType.SELECT, null);
+    TableResult completedResult = mock(TableResult.class);
+    doReturn(Schema.of()).when(completedResult).getSchema();
+    doReturn(StatementType.SELECT).when(completedResult).getStatementType();
+
+    CountDownLatch enteredGetQueryResults = new CountDownLatch(1);
+    CountDownLatch allowReturn = new CountDownLatch(1);
+    Mockito.when(jobMock.getQueryResults(any(QueryResultsOption.class)))
+        .thenAnswer(
+            invocation -> {
+              enteredGetQueryResults.countDown();
+              assertTrue(allowReturn.await(5, TimeUnit.SECONDS));
+              return completedResult;
+            });
+    doThrow(
+            new BigQueryException(
+                403, "Delete denied", new BigQueryError("accessDenied", "global", "Denied")))
+        .when(bigquery)
+        .delete(any(TableId.class));
+
+    ExecutorService callerPool = Executors.newSingleThreadExecutor();
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url);
+        Statement stmt = conn.createStatement()) {
+      Future<ResultSet> queryFuture = callerPool.submit(() -> stmt.executeQuery("SELECT 1"));
+      assertTrue(enteredGetQueryResults.await(5, TimeUnit.SECONDS));
+
+      if (closeStatement) {
+        stmt.close();
+      } else {
+        stmt.cancel();
+      }
+      // Must not delete temp table prematurely while getQueryResults is still running.
+      verify(bigquery, never()).delete(any(TableId.class));
+
+      allowReturn.countDown();
+      ExecutionException execEx =
+          assertThrows(ExecutionException.class, () -> queryFuture.get(5, TimeUnit.SECONDS));
+      assertThat(execEx.getCause()).isInstanceOf(BigQueryJdbcException.class);
+
+      ArgumentCaptor<QueryJobConfiguration> configCaptor =
+          ArgumentCaptor.forClass(QueryJobConfiguration.class);
+      verify(bigquery).queryWithTimeout(configCaptor.capture(), any(), any());
+      TableId tempTable = configCaptor.getValue().getDestinationTable();
+      verify(bigquery, times(1)).delete(eq(tempTable));
+      assertTrue(conn.getLargeResultDestinations().isTempTableDeleteForbidden());
+
+      // Delete failed with 403 on a no-TTL dataset before normal expiration ran -> fallback
+      // applies per-table expiration once.
+      ArgumentCaptor<TableInfo> updateCaptor = ArgumentCaptor.forClass(TableInfo.class);
+      verify(bigquery, times(1)).update(updateCaptor.capture());
+      assertEquals(tempTable, updateCaptor.getValue().getTableId());
+      assertNotNull(updateCaptor.getValue().getExpirationTime());
+    } finally {
+      callerPool.shutdownNow();
+    }
+  }
+
+  @Test
+  public void testLargeResultDataset_memoizes403OnDeleteAndResetsForReuse() throws Exception {
+    String url =
+        BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+            .append("ProjectId", PROJECT)
+            .append("LargeResultDataset", SCRATCH_DATASET)
+            .toString();
+    Dataset datasetWithTtl = mock(Dataset.class);
+    doReturn(DEFAULT_DATASET_EXPIRATION_MS).when(datasetWithTtl).getDefaultTableLifetime();
+    doReturn(datasetWithTtl).when(bigquery).getDataset(eq(DatasetId.of(SCRATCH_DATASET)));
+    setupMockLargeResultJobQuery(StatementType.SELECT, null);
+    doThrow(
+            new BigQueryException(
+                403, "Delete denied", new BigQueryError("accessDenied", "global", "Denied")))
+        .when(bigquery)
+        .delete(any(TableId.class));
+
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url)) {
+      try (Statement stmt = conn.createStatement();
+          ResultSet rs1 = stmt.executeQuery("SELECT 1")) {
+        assertNotNull(rs1);
+      }
+      assertTrue(conn.getLargeResultDestinations().isTempTableDeleteForbidden());
+
+      try (Statement stmt = conn.createStatement();
+          ResultSet rs2 = stmt.executeQuery("SELECT 2")) {
+        assertNotNull(rs2);
+      }
+      verify(bigquery, times(1)).delete(any(TableId.class));
+
+      conn.resetForReuse();
+      assertFalse(conn.getLargeResultDestinations().isTempTableDeleteForbidden());
+
+      try (Statement stmt = conn.createStatement();
+          ResultSet rs3 = stmt.executeQuery("SELECT 3")) {
+        assertNotNull(rs3);
+      }
+      verify(bigquery, times(2)).delete(any(TableId.class));
+    }
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("nonAccessDeniedTableUpdateErrors")
+  public void testLargeResultDataset_nonAccessDeniedDeleteFailureDoesNotPoisonOrRetry(
+      String caseName, BigQueryException deleteError) throws Exception {
+    String url =
+        BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+            .append("ProjectId", PROJECT)
+            .append("LargeResultDataset", SCRATCH_DATASET)
+            .toString();
+    Dataset datasetWithTtl = mock(Dataset.class);
+    doReturn(DEFAULT_DATASET_EXPIRATION_MS).when(datasetWithTtl).getDefaultTableLifetime();
+    doReturn(datasetWithTtl).when(bigquery).getDataset(eq(DatasetId.of(SCRATCH_DATASET)));
+    setupMockLargeResultJobQuery(StatementType.SELECT, null);
+    doThrow(deleteError).when(bigquery).delete(any(TableId.class));
+
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url);
+        Statement stmt = conn.createStatement()) {
+      try (ResultSet rs1 = stmt.executeQuery("SELECT 1")) {
+        assertNotNull(rs1);
+      }
+      try (ResultSet rs2 = stmt.executeQuery("SELECT 2")) {
+        assertNotNull(rs2);
+      }
+      assertFalse(conn.getLargeResultDestinations().isTempTableDeleteForbidden());
+    }
+    ArgumentCaptor<QueryJobConfiguration> configCaptor =
+        ArgumentCaptor.forClass(QueryJobConfiguration.class);
+    verify(bigquery, times(2)).queryWithTimeout(configCaptor.capture(), any(), any());
+    TableId table1 = configCaptor.getAllValues().get(0).getDestinationTable();
+    TableId table2 = configCaptor.getAllValues().get(1).getDestinationTable();
+    verify(bigquery, times(1)).delete(eq(table1));
+    verify(bigquery, times(1)).delete(eq(table2));
+  }
+
+  @Test
+  public void testLargeResultDataset_asyncCleanupDoesNotBlockCloseOrResetAndBindsMdc()
+      throws Exception {
+    String url =
+        BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+            .append("ProjectId", PROJECT)
+            .append("LargeResultDataset", SCRATCH_DATASET)
+            .toString();
+    Dataset datasetWithTtl = mock(Dataset.class);
+    doReturn(DEFAULT_DATASET_EXPIRATION_MS).when(datasetWithTtl).getDefaultTableLifetime();
+    doReturn(datasetWithTtl).when(bigquery).getDataset(eq(DatasetId.of(SCRATCH_DATASET)));
+    setupMockLargeResultJobQuery(StatementType.SELECT, null);
+
+    CountDownLatch deleteStarted = new CountDownLatch(1);
+    CountDownLatch allowDeleteFinish = new CountDownLatch(1);
+    CountDownLatch deleteFinished = new CountDownLatch(1);
+    AtomicBoolean ranOnDaemonThread = new AtomicBoolean(false);
+    AtomicReference<String> cleanupThreadName = new AtomicReference<>();
+    AtomicReference<String> capturedMdcConnectionId = new AtomicReference<>();
+    AtomicReference<TableId> deletedTableId = new AtomicReference<>();
+
+    Mockito.doAnswer(
+            invocation -> {
+              deletedTableId.set(invocation.getArgument(0));
+              ranOnDaemonThread.set(Thread.currentThread().isDaemon());
+              cleanupThreadName.set(Thread.currentThread().getName());
+              capturedMdcConnectionId.set(BigQueryJdbcMdc.getConnectionId());
+              deleteStarted.countDown();
+              try {
+                assertTrue(allowDeleteFinish.await(5, TimeUnit.SECONDS));
+              } finally {
+                deleteFinished.countDown();
+              }
+              return true;
+            })
+        .when(bigquery)
+        .delete(any(TableId.class));
+
+    // Use the default real BigQueryConnection constructor backed by CLEANUP_EXECUTOR.
+    BigQueryConnection conn = new BigQueryConnection(url);
+    conn.bigQuery = this.bigquery;
+    String expectedConnectionId = conn.getConnectionId();
+    TableId expectedTableId;
+    try {
+      Statement stmt = conn.createStatement();
+      ResultSet rs = stmt.executeQuery("SELECT 1");
+      ArgumentCaptor<QueryJobConfiguration> configCaptor =
+          ArgumentCaptor.forClass(QueryJobConfiguration.class);
+      verify(bigquery).queryWithTimeout(configCaptor.capture(), any(), any());
+      expectedTableId = configCaptor.getValue().getDestinationTable();
+
+      // rs.close(), conn.resetForReuse(), and conn.close() must all return without waiting for
+      // the blocked background tables.delete RPC.
+      rs.close();
+      assertTrue(deleteStarted.await(5, TimeUnit.SECONDS));
+      conn.resetForReuse();
+      conn.close();
+      assertEquals(1L, allowDeleteFinish.getCount());
+    } finally {
+      allowDeleteFinish.countDown();
+    }
+
+    assertTrue(deleteFinished.await(5, TimeUnit.SECONDS));
+    assertEquals(expectedTableId, deletedTableId.get());
+    assertTrue(ranOnDaemonThread.get());
+    assertThat(cleanupThreadName.get()).startsWith("bq-jdbc-temp-table-cleanup-");
+    assertEquals(expectedConnectionId, capturedMdcConnectionId.get());
   }
 }

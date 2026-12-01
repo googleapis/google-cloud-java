@@ -219,7 +219,7 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
   String destinationTable;
   String destinationDataset;
   long destinationDatasetExpirationTime;
-  private final LargeResultDestinations largeResultDestinations = new LargeResultDestinations();
+  private final LargeResultDestinations largeResultDestinations;
   String kmsKeyName;
   String universeDomain;
   Map<String, String> authProperties;
@@ -311,10 +311,17 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
   }
 
   BigQueryConnection(String url) throws SQLException {
-    this(url, DataSource.fromUrl(url));
+    this(url, DataSource.fromUrl(url), LargeResultDestinations.CLEANUP_EXECUTOR);
   }
 
   BigQueryConnection(String url, DataSource ds) throws SQLException {
+    this(url, ds, LargeResultDestinations.CLEANUP_EXECUTOR);
+  }
+
+  @VisibleForTesting
+  BigQueryConnection(String url, DataSource ds, Executor tempTableCleanupExecutor)
+      throws SQLException {
+    this.largeResultDestinations = new LargeResultDestinations(tempTableCleanupExecutor);
     this.connectionId = UUID.randomUUID().toString();
     Baggage baggage =
         Baggage.builder()

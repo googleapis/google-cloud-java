@@ -33,7 +33,13 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Coordinates destination dataset provisioning and lifecycle management for {@code
@@ -45,6 +51,36 @@ final class LargeResultDestinations {
       new BigQueryJdbcCustomLogger(LargeResultDestinations.class.getName());
 
   static final long MIN_DATASET_DEFAULT_TABLE_LIFETIME_MS = 3_600_000L;
+  private static final int MAX_CLEANUP_THREADS = 4;
+  private static final int MAX_PENDING_CLEANUPS = 1024;
+  private static final long CLEANUP_KEEP_ALIVE_SECONDS = 60L;
+
+  static final ExecutorService CLEANUP_EXECUTOR = createCleanupExecutor();
+
+  private static ExecutorService createCleanupExecutor() {
+    AtomicInteger threadCounter = new AtomicInteger(1);
+    ThreadPoolExecutor executor =
+        new ThreadPoolExecutor(
+            MAX_CLEANUP_THREADS,
+            MAX_CLEANUP_THREADS,
+            CLEANUP_KEEP_ALIVE_SECONDS,
+            TimeUnit.SECONDS,
+            new LinkedBlockingQueue<>(MAX_PENDING_CLEANUPS),
+            runnable -> {
+              Thread thread =
+                  new Thread(
+                      runnable, "bq-jdbc-temp-table-cleanup-" + threadCounter.getAndIncrement());
+              thread.setDaemon(true);
+              return thread;
+            },
+            (runnable, pool) ->
+                LOG.warning(
+                    "Temporary destination table cleanup queue is full (%d pending); relying on"
+                        + " table expiration.",
+                    MAX_PENDING_CLEANUPS));
+    executor.allowCoreThreadTimeOut(true);
+    return executor;
+  }
 
   // BigQuery's default special-group ACLs added automatically on datasets.insert when no explicit
   // ACL list is supplied.
@@ -73,14 +109,97 @@ final class LargeResultDestinations {
     }
   }
 
+  private final Executor cleanupExecutor;
   private final AtomicBoolean tempTableUpdateForbidden = new AtomicBoolean(false);
+  private final AtomicBoolean tempTableDeleteForbidden = new AtomicBoolean(false);
+
+  LargeResultDestinations() {
+    this(CLEANUP_EXECUTOR);
+  }
+
+  LargeResultDestinations(Executor cleanupExecutor) {
+    this.cleanupExecutor = cleanupExecutor;
+  }
 
   void resetForReuse() {
     this.tempTableUpdateForbidden.set(false);
+    this.tempTableDeleteForbidden.set(false);
   }
 
   boolean isTempTableUpdateForbidden() {
     return this.tempTableUpdateForbidden.get();
+  }
+
+  boolean isTempTableDeleteForbidden() {
+    return this.tempTableDeleteForbidden.get();
+  }
+
+  void deleteTempTableAsync(
+      BigQuery bigQuery,
+      String connectionId,
+      TableId tableId,
+      boolean applyExpirationFallbackOnFailure,
+      long expirationTtlMs) {
+    if (bigQuery == null || tableId == null) {
+      return;
+    }
+    if (this.tempTableDeleteForbidden.get()
+        && (!applyExpirationFallbackOnFailure || this.tempTableUpdateForbidden.get())) {
+      return;
+    }
+    this.cleanupExecutor.execute(
+        () ->
+            runTempTableCleanup(
+                bigQuery,
+                connectionId,
+                tableId,
+                applyExpirationFallbackOnFailure,
+                expirationTtlMs));
+  }
+
+  private void runTempTableCleanup(
+      BigQuery bigQuery,
+      String connectionId,
+      TableId tableId,
+      boolean applyExpirationFallbackOnFailure,
+      long expirationTtlMs) {
+    if (connectionId != null) {
+      try (BigQueryJdbcMdc.MdcCloseable mdc = BigQueryJdbcMdc.registerInstance(connectionId)) {
+        deleteTempTableOnce(bigQuery, tableId, applyExpirationFallbackOnFailure, expirationTtlMs);
+      }
+      return;
+    }
+    deleteTempTableOnce(bigQuery, tableId, applyExpirationFallbackOnFailure, expirationTtlMs);
+  }
+
+  private void deleteTempTableOnce(
+      BigQuery bigQuery,
+      TableId tableId,
+      boolean applyExpirationFallbackOnFailure,
+      long expirationTtlMs) {
+    boolean deleted = false;
+    if (!this.tempTableDeleteForbidden.get()) {
+      try {
+        bigQuery.delete(tableId);
+        LOG.fine("Deleted temporary destination table %s.", tableId);
+        deleted = true;
+      } catch (RuntimeException ex) {
+        if (isAccessDeniedException(ex)) {
+          if (this.tempTableDeleteForbidden.compareAndSet(false, true)) {
+            LOG.warning(
+                "Permission denied deleting temporary destination table %s; skipping further temp"
+                    + " table deletions on this connection: %s",
+                tableId, ex.getMessage());
+          }
+        } else {
+          LOG.warning(
+              "Failed to delete temporary destination table %s: %s", tableId, ex.getMessage());
+        }
+      }
+    }
+    if (!deleted && applyExpirationFallbackOnFailure) {
+      applyTempTableExpirationBestEffort(bigQuery, tableId, expirationTtlMs);
+    }
   }
 
   static boolean needsPerTableExpiration(Dataset dataset) {
