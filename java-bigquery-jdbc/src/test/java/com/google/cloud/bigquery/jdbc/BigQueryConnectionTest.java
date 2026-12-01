@@ -70,6 +70,7 @@ import com.google.cloud.bigquery.jdbc.telemetry.v1.FeatureUsage;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryPayload;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryTestUtils;
+import com.google.cloud.bigquery.jdbc.utils.TestUtilities;
 import com.google.cloud.bigquery.jdbc.utils.URIBuilder;
 import com.google.cloud.bigquery.storage.v1.BigQueryReadClient;
 import com.google.cloud.bigquery.storage.v1.BigQueryReadSettings;
@@ -2089,7 +2090,9 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
   }
 
   @Test
-  public void testConnectionPropagatesUniverseAndOverridesToTelemetryClient() throws Exception {
+  public void testConnectionPropagatesUniverseProxyAndTrustStoreToTelemetryClient()
+      throws Exception {
+    String trustStoreUrlPath = TestUtilities.getTestResourcePath("test_truststore_withpass.jks");
     String url =
         getUriOAuthServiceAccount()
             .append("ProjectId", "telemetry-project")
@@ -2097,6 +2100,11 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
             .append("EndpointOverrides", "OAUTH2=https://oauth2.custom.internal/token")
             .append("ProxyHost", "127.0.0.1")
             .append("ProxyPort", "3128")
+            .append("ProxyUid", "proxy-user")
+            .append("ProxyPwd", "proxy-pass")
+            .append("SSLTrustStore", trustStoreUrlPath)
+            .append("SSLTrustStorePwd", "testpassword")
+            .append("SSLTrustStoreType", "JKS")
             .append("enableGcpTraceExporter", 1)
             .append("EnableDiagnosticTelemetry", 0)
             .toString();
@@ -2140,6 +2148,15 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
           captured.proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME));
       assertEquals(
           "3128", captured.proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME));
+      assertEquals(
+          "proxy-user",
+          captured.proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_USER_ID_PROPERTY_NAME));
+      assertEquals(
+          "proxy-pass",
+          captured.proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME));
+      assertEquals(trustStoreUrlPath, captured.sslTrustStorePath);
+      assertEquals("testpassword", captured.sslTrustStorePassword);
+      assertEquals("JKS", captured.sslTrustStoreType);
       assertNotNull(captured.httpTransportFactory);
     }
   }
