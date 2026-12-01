@@ -50,6 +50,7 @@ import java.lang.management.ManagementFactory;
 import java.lang.reflect.Method;
 import java.net.HttpURLConnection;
 import java.net.InetAddress;
+import java.net.Proxy;
 import java.net.URL;
 import java.net.UnknownHostException;
 import java.util.HashMap;
@@ -340,15 +341,17 @@ class BuiltInMetricsProvider {
   // https://github.com/GoogleCloudPlatform/opentelemetry-operations-java/issues/421
   //       has been fixed.
   /**
-   * Performs a bounded HTTP probe against the GCE metadata endpoint to determine whether the
-   * process is running on GCP before invoking {@link GCPResourceProvider}.
+   * Performs a direct ({@link Proxy#NO_PROXY}), bounded HTTP probe against the GCE metadata
+   * endpoint to determine whether the process is running on GCP before invoking {@link
+   * GCPResourceProvider}. The configured timeout is applied independently to connect and read
+   * operations.
    */
   static boolean quickCheckIsRunningOnGcp() {
     int timeout = parseGcpCheckTimeoutMs();
     HttpURLConnection connection = null;
     try {
       URL url = new URL(gcpMetadataProjectIdUrl);
-      connection = (HttpURLConnection) url.openConnection();
+      connection = (HttpURLConnection) url.openConnection(Proxy.NO_PROXY);
       connection.setConnectTimeout(timeout);
       connection.setReadTimeout(timeout);
       connection.setInstanceFollowRedirects(false);

@@ -45,9 +45,14 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.Proxy;
+import java.net.ProxySelector;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.net.SocketAddress;
 import java.net.SocketTimeoutException;
+import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -714,15 +719,7 @@ public class BuiltInOpenTelemetryMetricsProviderTest {
                 readHttpRequestHeaders(socket);
                 accepted.countDown();
                 releaseServer.await(5, TimeUnit.SECONDS);
-                try {
-                  return socket.getInputStream().read();
-                } catch (SocketTimeoutException stillOpen) {
-                  // Client kept the socket open past the server read timeout.
-                  return -2;
-                } catch (IOException connectionReset) {
-                  // A connection reset also proves the client tore down the socket.
-                  return -1;
-                }
+                return readDisconnectIndicator(socket);
               });
 
       probeFuture = executor.submit(BuiltInMetricsProvider::quickCheckIsRunningOnGcp);
@@ -811,14 +808,75 @@ public class BuiltInOpenTelemetryMetricsProviderTest {
                     ("HTTP/1.1 200 OK\r\nContent-Length: 4\r\n\r\ntest")
                         .getBytes(StandardCharsets.US_ASCII));
                 out.flush();
-                return socket.getInputStream().read();
+                return readDisconnectIndicator(socket);
               });
 
       assertFalse(BuiltInMetricsProvider.quickCheckIsRunningOnGcp());
-      // disconnect() in finally tears down the non-drained socket immediately so server reads EOF.
+      // disconnect() in finally tears down the non-drained socket immediately (EOF or TCP RST).
       assertEquals(Integer.valueOf(-1), serverNextRead.get(3, TimeUnit.SECONDS));
     } finally {
       closeQuietly(acceptedSockets, serverSocket);
+      shutdownExecutor(executor);
+    }
+  }
+
+  @Test
+  public void testQuickCheckBypassesConfiguredProxy() throws Exception {
+    System.setProperty(GCP_CHECK_TIMEOUT_PROPERTY, "500");
+    AtomicInteger proxySelectorCalls = new AtomicInteger(0);
+    AtomicInteger proxyHits = new AtomicInteger(0);
+    List<Socket> acceptedSockets = Collections.synchronizedList(new ArrayList<>());
+    ExecutorService executor = Executors.newFixedThreadPool(2);
+    ServerSocket metadataServer = new ServerSocket(0, 5, InetAddress.getLoopbackAddress());
+    ServerSocket proxyServer = new ServerSocket(0, 5, InetAddress.getLoopbackAddress());
+    ProxySelector previousProxySelector = ProxySelector.getDefault();
+    try {
+      BuiltInMetricsProvider.gcpMetadataProjectIdUrl = loopbackUrl(metadataServer);
+      ProxySelector.setDefault(
+          new ProxySelector() {
+            @Override
+            public List<Proxy> select(URI uri) {
+              proxySelectorCalls.incrementAndGet();
+              return Collections.singletonList(
+                  new Proxy(
+                      Proxy.Type.HTTP,
+                      new InetSocketAddress(
+                          InetAddress.getLoopbackAddress(), proxyServer.getLocalPort())));
+            }
+
+            @Override
+            public void connectFailed(URI uri, SocketAddress sa, IOException ioe) {}
+          });
+      executor.submit(
+          () -> {
+            try {
+              Socket socket = proxyServer.accept();
+              acceptedSockets.add(socket);
+              proxyHits.incrementAndGet();
+              socket.close();
+            } catch (IOException ignore) {
+              // Expected when proxyServer is closed in finally without receiving a connection.
+            }
+            return null;
+          });
+      executor.submit(
+          () -> {
+            Socket socket = metadataServer.accept();
+            acceptedSockets.add(socket);
+            socket.setSoTimeout(2000);
+            readHttpRequestHeaders(socket);
+            OutputStream out = socket.getOutputStream();
+            out.write(VALID_GCE_RESPONSE.getBytes(StandardCharsets.US_ASCII));
+            out.flush();
+            return null;
+          });
+
+      assertTrue(BuiltInMetricsProvider.quickCheckIsRunningOnGcp());
+      assertEquals(0, proxySelectorCalls.get());
+      assertEquals(0, proxyHits.get());
+    } finally {
+      ProxySelector.setDefault(previousProxySelector);
+      closeQuietly(acceptedSockets, metadataServer, proxyServer);
       shutdownExecutor(executor);
     }
   }
@@ -1096,6 +1154,23 @@ public class BuiltInOpenTelemetryMetricsProviderTest {
       lines.add(line);
     }
     return lines;
+  }
+
+  /**
+   * Reads from a server-side socket to verify the client tore down the connection, returning {@code
+   * -1} on clean EOF or TCP reset ({@link IOException}) and {@code -2} on {@link
+   * SocketTimeoutException} when the client left the socket open.
+   */
+  private static int readDisconnectIndicator(Socket socket) {
+    try {
+      return socket.getInputStream().read();
+    } catch (SocketTimeoutException stillOpen) {
+      // Client kept the socket open past the server read timeout.
+      return -2;
+    } catch (IOException connectionReset) {
+      // A connection reset (TCP RST when closing with unread body bytes) also proves disconnect.
+      return -1;
+    }
   }
 
   private static void closeQuietly(List<Socket> acceptedSockets, ServerSocket... serverSockets) {
