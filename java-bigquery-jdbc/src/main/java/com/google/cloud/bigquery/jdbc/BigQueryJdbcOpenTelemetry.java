@@ -25,7 +25,6 @@ import com.google.auth.oauth2.ImpersonatedCredentials;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
 import com.google.common.annotations.VisibleForTesting;
-import com.google.common.hash.Hashing;
 import io.opentelemetry.api.GlobalOpenTelemetry;
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.baggage.Baggage;
@@ -42,21 +41,23 @@ import io.opentelemetry.exporter.otlp.trace.OtlpGrpcSpanExporterBuilder;
 import io.opentelemetry.sdk.OpenTelemetrySdk;
 import io.opentelemetry.sdk.autoconfigure.AutoConfiguredOpenTelemetrySdk;
 import io.opentelemetry.sdk.autoconfigure.AutoConfiguredOpenTelemetrySdkBuilder;
+import io.opentelemetry.sdk.common.CompletableResultCode;
 import io.opentelemetry.sdk.common.export.ProxyOptions;
 import io.opentelemetry.sdk.resources.Resource;
 import io.opentelemetry.sdk.trace.export.SpanExporter;
 import java.io.IOException;
 import java.net.InetSocketAddress;
-import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
@@ -103,11 +104,13 @@ class BigQueryJdbcOpenTelemetry {
   private static final String DEFAULT_ATTRIBUTE_LENGTH_LIMIT = "32768";
   private static final String CLOUD_PLATFORM_SCOPE =
       "https://www.googleapis.com/auth/cloud-platform";
+  private static final long SHUTDOWN_TIMEOUT_SECONDS = 10L;
   private static final BigQueryJdbcCustomLogger LOG =
       new BigQueryJdbcCustomLogger(BigQueryJdbcOpenTelemetry.class.getName());
 
   static final class TelemetryTransportConfig {
     final String universeDomain;
+    final boolean applicationDefaultCredentials;
     final Map<String, String> overrideProperties;
     final Map<String, String> proxyProperties;
     final String sslTrustStorePath;
@@ -119,6 +122,7 @@ class BigQueryJdbcOpenTelemetry {
 
     private TelemetryTransportConfig(Builder builder) {
       this.universeDomain = builder.universeDomain;
+      this.applicationDefaultCredentials = builder.applicationDefaultCredentials;
       this.overrideProperties =
           builder.overrideProperties != null ? builder.overrideProperties : Collections.emptyMap();
       this.proxyProperties =
@@ -137,6 +141,7 @@ class BigQueryJdbcOpenTelemetry {
 
     static final class Builder {
       private String universeDomain;
+      private boolean applicationDefaultCredentials;
       private Map<String, String> overrideProperties;
       private Map<String, String> proxyProperties;
       private String sslTrustStorePath;
@@ -148,6 +153,11 @@ class BigQueryJdbcOpenTelemetry {
 
       Builder setUniverseDomain(String universeDomain) {
         this.universeDomain = universeDomain;
+        return this;
+      }
+
+      Builder setApplicationDefaultCredentials(boolean applicationDefaultCredentials) {
+        this.applicationDefaultCredentials = applicationDefaultCredentials;
         return this;
       }
 
@@ -185,49 +195,6 @@ class BigQueryJdbcOpenTelemetry {
     }
   }
 
-  private static final class SdkCacheKey {
-    private final String projectId;
-    private final String credentialsHashOrPath;
-    private final boolean enableTrace;
-    private final String proxyHost;
-    private final String proxyPort;
-
-    SdkCacheKey(
-        String projectId,
-        String credentialsHashOrPath,
-        boolean enableTrace,
-        Map<String, String> proxyProperties) {
-      this.projectId = projectId;
-      this.credentialsHashOrPath = credentialsHashOrPath;
-      this.enableTrace = enableTrace;
-      this.proxyHost =
-          proxyProperties != null
-              ? proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME)
-              : null;
-      this.proxyPort =
-          proxyProperties != null
-              ? proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME)
-              : null;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-      if (this == o) return true;
-      if (o == null || getClass() != o.getClass()) return false;
-      SdkCacheKey that = (SdkCacheKey) o;
-      return enableTrace == that.enableTrace
-          && Objects.equals(projectId, that.projectId)
-          && Objects.equals(credentialsHashOrPath, that.credentialsHashOrPath)
-          && Objects.equals(proxyHost, that.proxyHost)
-          && Objects.equals(proxyPort, that.proxyPort);
-    }
-
-    @Override
-    public int hashCode() {
-      return Objects.hash(projectId, credentialsHashOrPath, enableTrace, proxyHost, proxyPort);
-    }
-  }
-
   private static final class CachedSdk {
     final OpenTelemetrySdk sdk;
     final AtomicInteger refCount = new AtomicInteger(1);
@@ -237,7 +204,7 @@ class BigQueryJdbcOpenTelemetry {
     }
   }
 
-  private static final ConcurrentHashMap<SdkCacheKey, CachedSdk> sdkCache =
+  private static final ConcurrentHashMap<TelemetrySdkCacheKey, CachedSdk> sdkCache =
       new ConcurrentHashMap<>();
 
   static class TelemetryConfig {
@@ -256,10 +223,52 @@ class BigQueryJdbcOpenTelemetry {
   private static final ConcurrentHashMap<String, TelemetryConfig> connectionConfigs =
       new ConcurrentHashMap<>();
 
+  private static final AtomicBoolean shutdownHookRegistered = new AtomicBoolean(false);
+
   private BigQueryJdbcOpenTelemetry() {}
 
   static {
     ensureGlobalHandlerAttached();
+  }
+
+  private static void ensureShutdownHookRegistered() {
+    if (!shutdownHookRegistered.compareAndSet(false, true)) {
+      return;
+    }
+    try {
+      Runtime.getRuntime()
+          .addShutdownHook(
+              new Thread(
+                  BigQueryJdbcOpenTelemetry::shutdownAllSdks, "bigquery-jdbc-otel-shutdown"));
+    } catch (IllegalStateException | SecurityException e) {
+      // JVM is already shutting down or runtime policy prohibits shutdown hooks.
+      LOG.fine("Unable to register OpenTelemetry shutdown hook: %s", e.getMessage());
+    }
+  }
+
+  @VisibleForTesting
+  static void shutdownAllSdks() {
+    List<CompletableResultCode> shutdownResults = new ArrayList<>();
+    for (TelemetrySdkCacheKey cacheKey : new ArrayList<>(sdkCache.keySet())) {
+      CachedSdk removed = sdkCache.remove(cacheKey);
+      if (removed != null) {
+        shutdownResults.add(removed.sdk.shutdown());
+      }
+    }
+    if (shutdownResults.isEmpty()) {
+      return;
+    }
+    CompletableResultCode.ofAll(shutdownResults).join(SHUTDOWN_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+  }
+
+  @VisibleForTesting
+  static int getSdkCacheSizeForTest() {
+    return sdkCache.size();
+  }
+
+  @VisibleForTesting
+  static Set<TelemetrySdkCacheKey> getSdkCacheKeysForTest() {
+    return Collections.unmodifiableSet(sdkCache.keySet());
   }
 
   public static synchronized void ensureGlobalHandlerAttached() {
@@ -302,7 +311,7 @@ class BigQueryJdbcOpenTelemetry {
     }
 
     AtomicBoolean shouldClose = new AtomicBoolean(false);
-    for (Map.Entry<SdkCacheKey, CachedSdk> entry : sdkCache.entrySet()) {
+    for (Map.Entry<TelemetrySdkCacheKey, CachedSdk> entry : sdkCache.entrySet()) {
       if (entry.getValue().sdk == openTelemetry) {
         sdkCache.computeIfPresent(
             entry.getKey(),
@@ -321,14 +330,17 @@ class BigQueryJdbcOpenTelemetry {
     }
 
     if (shouldClose.get() && openTelemetry instanceof OpenTelemetrySdk) {
-      try {
-        ((OpenTelemetrySdk) openTelemetry).close();
-      } catch (Exception e) {
-        // Swallow exceptions so that telemetry shutdown failures (e.g. flush timeouts)
-        // do not propagate and disrupt the core BigQueryConnection.close() logic.
-        // Throwing here could prevent the core connection from cleaning up correctly.
-        LOG.warning("Failed to close OpenTelemetry SDK: %s", e.getMessage());
-      }
+      closeSdkQuietly((OpenTelemetrySdk) openTelemetry);
+    }
+  }
+
+  private static void closeSdkQuietly(OpenTelemetrySdk sdk) {
+    try {
+      sdk.close();
+    } catch (Exception e) {
+      // Swallow exceptions so that telemetry shutdown failures (e.g. flush timeouts)
+      // do not propagate and disrupt the core BigQueryConnection.close() logic.
+      LOG.warning("Failed to close OpenTelemetry SDK: %s", e.getMessage());
     }
   }
 
@@ -467,17 +479,6 @@ class BigQueryJdbcOpenTelemetry {
     }
   }
 
-  private static String getCredentialsIdentifier(String credentials) {
-    if (credentials == null) {
-      return "";
-    }
-    byte[] credsBytes = credentials.getBytes(StandardCharsets.UTF_8);
-    if (BigQueryJdbcOAuthUtility.isJson(credsBytes)) {
-      return Hashing.sha256().hashString(credentials, StandardCharsets.UTF_8).toString();
-    }
-    return credentials;
-  }
-
   /**
    * Initializes or returns the OpenTelemetry instance based on hybrid logic. Prefer
    * customOpenTelemetry if provided; fallback to an auto-configured GCP exporter if requested.
@@ -522,12 +523,15 @@ class BigQueryJdbcOpenTelemetry {
             : null;
     String targetUniverseDomain = resolveTargetUniverseDomain(validatedUniverse);
 
-    SdkCacheKey key =
-        new SdkCacheKey(
+    TelemetrySdkCacheKey key =
+        TelemetrySdkCacheKey.create(
             gcpTelemetryProjectId,
-            getCredentialsIdentifier(gcpTelemetryCredentials),
             enableGcpTraceExporter,
-            transportConfig.proxyProperties);
+            targetUniverseDomain,
+            gcpTelemetryCredentials,
+            fallbackCredentials,
+            transportConfig);
+
     CachedSdk fastCheck = sdkCache.get(key);
     if (fastCheck != null) {
       CachedSdk result =
@@ -595,6 +599,7 @@ class BigQueryJdbcOpenTelemetry {
 
     AutoConfiguredOpenTelemetrySdkBuilder sdkBuilder =
         AutoConfiguredOpenTelemetrySdk.builder()
+            .disableShutdownHook()
             .addPropertiesSupplier(() -> props)
             .addResourceCustomizer(
                 (resource, configProperties) -> {
@@ -624,18 +629,23 @@ class BigQueryJdbcOpenTelemetry {
     }
 
     OpenTelemetrySdk newSdk = sdkBuilder.build().getOpenTelemetrySdk();
+    ensureShutdownHookRegistered();
 
-    return sdkCache.compute(
+    CachedSdk computed =
+        sdkCache.compute(
             key,
-            (k, cachedSdk) -> {
-              if (cachedSdk != null) {
-                cachedSdk.refCount.incrementAndGet();
-                newSdk.close(); // Clean up the duplicate we just made
-                return cachedSdk;
+            (k, existingSdk) -> {
+              if (existingSdk != null) {
+                existingSdk.refCount.incrementAndGet();
+                return existingSdk;
               }
               return new CachedSdk(newSdk);
-            })
-        .sdk;
+            });
+
+    if (computed.sdk != newSdk) {
+      closeSdkQuietly(newSdk);
+    }
+    return computed.sdk;
   }
 
   @VisibleForTesting
@@ -678,6 +688,13 @@ class BigQueryJdbcOpenTelemetry {
     }
 
     return spanExporter;
+  }
+
+  private static ProxyOptions createProxyOptions(Map<String, String> proxyProperties) {
+    String host = proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME);
+    int port =
+        Integer.parseInt(proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME));
+    return ProxyOptions.create(InetSocketAddress.createUnresolved(host, port));
   }
 
   /** Gets a Tracer for the JDBC driver instrumentation scope. */
@@ -732,12 +749,5 @@ class BigQueryJdbcOpenTelemetry {
     } finally {
       span.end();
     }
-  }
-
-  private static ProxyOptions createProxyOptions(Map<String, String> proxyProperties) {
-    String host = proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME);
-    int port =
-        Integer.parseInt(proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME));
-    return ProxyOptions.create(InetSocketAddress.createUnresolved(host, port));
   }
 }
