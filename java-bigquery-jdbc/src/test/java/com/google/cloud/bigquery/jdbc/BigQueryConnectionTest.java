@@ -2087,4 +2087,60 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
       }
     }
   }
+
+  @Test
+  public void testConnectionPropagatesUniverseAndOverridesToTelemetryClient() throws Exception {
+    String url =
+        getUriOAuthServiceAccount()
+            .append("ProjectId", "telemetry-project")
+            .append("universeDomain", CUSTOM_UNIVERSE)
+            .append("EndpointOverrides", "OAUTH2=https://oauth2.custom.internal/token")
+            .append("ProxyHost", "127.0.0.1")
+            .append("ProxyPort", "3128")
+            .append("enableGcpTraceExporter", 1)
+            .append("EnableDiagnosticTelemetry", 0)
+            .toString();
+
+    OpenTelemetry mockOtel = mock(OpenTelemetry.class);
+    when(mockOtel.getTracer(anyString())).thenReturn(mock(Tracer.class));
+    ArgumentCaptor<BigQueryJdbcOpenTelemetry.TelemetryTransportConfig> traceConfigCaptor =
+        ArgumentCaptor.forClass(BigQueryJdbcOpenTelemetry.TelemetryTransportConfig.class);
+
+    try (MockedStatic<BigQueryJdbcOpenTelemetry> mockedOtel =
+        mockStatic(BigQueryJdbcOpenTelemetry.class)) {
+      mockedOtel
+          .when(
+              () ->
+                  BigQueryJdbcOpenTelemetry.getOpenTelemetry(
+                      anyBoolean(),
+                      anyBoolean(),
+                      anyBoolean(),
+                      any(),
+                      any(),
+                      any(),
+                      any(),
+                      traceConfigCaptor.capture()))
+          .thenReturn(mockOtel);
+
+      try (BigQueryConnection conn = new BigQueryConnection(url)) {
+        // Connection initialization triggers getOpenTelemetry.
+      }
+
+      BigQueryJdbcOpenTelemetry.TelemetryTransportConfig captured = traceConfigCaptor.getValue();
+      assertEquals(CUSTOM_UNIVERSE, captured.universeDomain);
+      assertEquals(
+          "https://oauth2.custom.internal/token",
+          captured.overrideProperties.get(BigQueryJdbcUrlUtility.OAUTH2_TOKEN_URI_PROPERTY_NAME));
+      assertEquals(
+          CUSTOM_UNIVERSE,
+          captured.overrideProperties.get(
+              BigQueryJdbcUrlUtility.UNIVERSE_DOMAIN_OVERRIDE_PROPERTY_NAME));
+      assertEquals(
+          "127.0.0.1",
+          captured.proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME));
+      assertEquals(
+          "3128", captured.proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME));
+      assertNotNull(captured.httpTransportFactory);
+    }
+  }
 }
