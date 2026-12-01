@@ -121,7 +121,7 @@ class MetricsIsolationTest {
         new MetricsImpl(
             registry,
             clientInfo,
-            Mockito.mock(ApiTracerFactory.class, Mockito.withSettings().withoutAnnotations()),
+            BaseApiTracerFactory.getInstance(),
             internalOtel,
             userOtel,
             Mockito.mock(Tagger.class),
