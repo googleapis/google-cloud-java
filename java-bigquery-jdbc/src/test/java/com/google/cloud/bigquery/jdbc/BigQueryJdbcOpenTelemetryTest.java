@@ -18,6 +18,7 @@ package com.google.cloud.bigquery.jdbc;
 
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
@@ -26,6 +27,10 @@ import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.google.api.MonitoredResource;
+import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
+import com.google.api.gax.rpc.FixedHeaderProvider;
+import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.auth.Credentials;
 import com.google.auth.http.HttpTransportFactory;
 import com.google.auth.oauth2.AccessToken;
@@ -36,9 +41,12 @@ import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
 import com.google.cloud.bigquery.jdbc.BigQueryJdbcOpenTelemetry.TelemetryTransportConfig;
 import com.google.cloud.bigquery.jdbc.utils.TestUtilities;
-import com.google.cloud.logging.Logging;
 import com.google.common.io.ByteStreams;
 import com.google.gson.JsonObject;
+import com.google.logging.type.LogSeverity;
+import com.google.logging.v2.LogEntry;
+import com.google.logging.v2.WriteLogEntriesRequest;
+import com.google.logging.v2.WriteLogEntriesResponse;
 import com.sun.net.httpserver.HttpHandler;
 import com.sun.net.httpserver.HttpsConfigurator;
 import com.sun.net.httpserver.HttpsServer;
@@ -72,6 +80,8 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.util.Base64;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -104,6 +114,13 @@ public class BigQueryJdbcOpenTelemetryTest {
     System.clearProperty("otel.exporter.otlp.compression");
   }
 
+  private static MonitoredResource testMonitoredResource(String projectId) {
+    return MonitoredResource.newBuilder()
+        .setType("global")
+        .putLabels("project_id", projectId)
+        .build();
+  }
+
   private static JsonObject buildServiceAccountJson(String email, String universeDomain) {
     return BigQueryJdbcBaseTest.buildServiceAccountJson(email, "test-project", universeDomain);
   }
@@ -133,6 +150,12 @@ public class BigQueryJdbcOpenTelemetryTest {
       props.put(BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME, proxyPwd);
     }
     return props;
+  }
+
+  private static String basicAuthHeader(String user, String password) {
+    return "Basic "
+        + Base64.getEncoder()
+            .encodeToString((user + ":" + password).getBytes(StandardCharsets.UTF_8));
   }
 
   private static HttpsServer startLocalhostHttpsServer(
@@ -393,26 +416,140 @@ public class BigQueryJdbcOpenTelemetryTest {
   }
 
   @Test
-  public void testCreateLoggingClient_propagatesUniverseDomain() throws Exception {
+  public void testCreateGcpLogWriter_propagatesUniverseDomain() throws Exception {
     GoogleCredentials customCreds =
         GoogleCredentials.newBuilder()
             .setAccessToken(new AccessToken("test-token", null))
             .setUniverseDomain(CUSTOM_UNIVERSE)
             .build();
-    try (Logging logging =
-        BigQueryJdbcOpenTelemetry.createLoggingClient(
-            true, null, null, "test-project", customCreds, null, CUSTOM_UNIVERSE)) {
-      assertThat(logging).isNotNull();
-      assertThat(logging.getOptions().getUniverseDomain()).isEqualTo(CUSTOM_UNIVERSE);
+    TelemetryTransportConfig customConfig =
+        TelemetryTransportConfig.builder().setUniverseDomain(CUSTOM_UNIVERSE).build();
+    try (GcpLogWriter writer =
+        GcpLogWriter.create(
+            null,
+            "test-project",
+            customCreds,
+            null,
+            customConfig,
+            BigQueryJdbcOpenTelemetryTest::testMonitoredResource,
+            500L)) {
+      assertThat(writer).isNotNull();
+      assertThat(writer.getLoggingClient().getSettings().getUniverseDomain())
+          .isEqualTo(CUSTOM_UNIVERSE);
     }
 
     GoogleCredentials defaultCreds =
         GoogleCredentials.newBuilder().setAccessToken(new AccessToken("test-token", null)).build();
-    try (Logging defaultLogging =
-        BigQueryJdbcOpenTelemetry.createLoggingClient(
-            true, null, null, "test-project", defaultCreds, null, null)) {
-      assertThat(defaultLogging).isNotNull();
-      assertThat(defaultLogging.getOptions().getUniverseDomain()).isNull();
+    try (GcpLogWriter defaultWriter =
+        GcpLogWriter.create(
+            null,
+            "test-project",
+            defaultCreds,
+            null,
+            EMPTY_TRANSPORT,
+            BigQueryJdbcOpenTelemetryTest::testMonitoredResource,
+            500L)) {
+      assertThat(defaultWriter).isNotNull();
+      assertThat(defaultWriter.getLoggingClient().getSettings().getUniverseDomain())
+          .isEqualTo("googleapis.com");
+    }
+  }
+
+  @Test
+  public void testCreateGcpLogWriter_rejectsInvalidUniverseDomainAndMismatchedCredentials() {
+    TelemetryTransportConfig invalidUniverseConfig =
+        TelemetryTransportConfig.builder().setUniverseDomain("bad/host").build();
+    assertThrows(
+        BigQueryJdbcRuntimeException.class,
+        () ->
+            GcpLogWriter.create(
+                null,
+                "test-project",
+                null,
+                null,
+                invalidUniverseConfig,
+                BigQueryJdbcOpenTelemetryTest::testMonitoredResource,
+                500L));
+
+    GoogleCredentials otherUniverseCreds =
+        GoogleCredentials.newBuilder()
+            .setAccessToken(new AccessToken("token", null))
+            .setUniverseDomain(OTHER_UNIVERSE)
+            .build();
+    TelemetryTransportConfig customUniverseConfig =
+        TelemetryTransportConfig.builder().setUniverseDomain(CUSTOM_UNIVERSE).build();
+    BigQueryJdbcRuntimeException mismatchEx =
+        assertThrows(
+            BigQueryJdbcRuntimeException.class,
+            () ->
+                GcpLogWriter.create(
+                    null,
+                    "test-project",
+                    otherUniverseCreds,
+                    null,
+                    customUniverseConfig,
+                    BigQueryJdbcOpenTelemetryTest::testMonitoredResource,
+                    500L));
+    assertThat(mismatchEx.getMessage()).contains(CUSTOM_UNIVERSE);
+    assertThat(mismatchEx.getMessage()).contains(OTHER_UNIVERSE);
+
+    // Omitted universeDomain defaults to googleapis.com and rejects custom-universe JSON creds.
+    String customSaJson =
+        buildServiceAccountJson("log@test.iam.gserviceaccount.com", CUSTOM_UNIVERSE).toString();
+    BigQueryJdbcRuntimeException omittedMismatch =
+        assertThrows(
+            BigQueryJdbcRuntimeException.class,
+            () ->
+                GcpLogWriter.create(
+                    customSaJson,
+                    "test-project",
+                    null,
+                    null,
+                    EMPTY_TRANSPORT,
+                    BigQueryJdbcOpenTelemetryTest::testMonitoredResource,
+                    500L));
+    assertThat(omittedMismatch.getMessage()).contains("googleapis.com");
+    assertThat(omittedMismatch.getMessage()).contains(CUSTOM_UNIVERSE);
+  }
+
+  @Test
+  public void testCreateGcpLogWriter_resolvesCredentialsStringWithOverridesAndTransportFactory()
+      throws Exception {
+    String customTokenUri = "https://oauth2.custom.internal/token";
+    Map<String, String> overrides = new HashMap<>();
+    overrides.put(BigQueryJdbcUrlUtility.OAUTH2_TOKEN_URI_PROPERTY_NAME, customTokenUri);
+    HttpTransportFactory factory =
+        BigQueryJdbcProxyUtility.getHttpTransportOptions(
+                Collections.emptyMap(), null, null, null, null, null, null, "Test")
+            .getHttpTransportFactory();
+
+    String customSaJson =
+        buildServiceAccountJson("log@test.iam.gserviceaccount.com", CUSTOM_UNIVERSE).toString();
+    TelemetryTransportConfig config =
+        TelemetryTransportConfig.builder()
+            .setUniverseDomain(CUSTOM_UNIVERSE)
+            .setOverrideProperties(overrides)
+            .setHttpTransportFactory(factory)
+            .build();
+
+    try (GcpLogWriter writer =
+        GcpLogWriter.create(
+            customSaJson,
+            null,
+            null,
+            null,
+            config,
+            BigQueryJdbcOpenTelemetryTest::testMonitoredResource,
+            500L)) {
+      assertThat(writer).isNotNull();
+      Credentials resolvedCreds =
+          writer.getLoggingClient().getSettings().getCredentialsProvider().getCredentials();
+      assertThat(resolvedCreds).isInstanceOf(ServiceAccountCredentials.class);
+      ServiceAccountCredentials sa = (ServiceAccountCredentials) resolvedCreds;
+      assertThat(sa.getUniverseDomain()).isEqualTo(CUSTOM_UNIVERSE);
+      assertThat(sa.getTokenServerUri()).isEqualTo(URI.create(customTokenUri));
+      assertThat(sa.getScopes()).contains(GcpLogWriter.LOGGING_WRITE_SCOPE);
+      assertThat(sa.toBuilder().getHttpTransportFactory()).isSameInstanceAs(factory);
     }
   }
 
@@ -583,7 +720,7 @@ public class BigQueryJdbcOpenTelemetryTest {
   }
 
   @Test
-  public void testGetOpenTelemetry_skipsMetadataServerCallForImpersonatedComputeEngineCredentials()
+  public void testTelemetry_skipsMetadataServerCallForImpersonatedComputeEngineCredentials()
       throws Exception {
     ComputeEngineCredentials sourceGce = spy(ComputeEngineCredentials.create());
     ImpersonatedCredentials impersonatedGce =
@@ -606,8 +743,17 @@ public class BigQueryJdbcOpenTelemetryTest {
             "impersonated-gce-proj",
             impersonatedGce,
             customUniverseConfig);
-    try {
+    try (GcpLogWriter writer =
+        GcpLogWriter.create(
+            null,
+            "test-project",
+            impersonatedGce,
+            null,
+            customUniverseConfig,
+            BigQueryJdbcOpenTelemetryTest::testMonitoredResource,
+            500L)) {
       assertThat(otel).isInstanceOf(OpenTelemetrySdk.class);
+      assertThat(writer).isNotNull();
       verify(sourceGce, never()).getUniverseDomain();
     } finally {
       BigQueryJdbcOpenTelemetry.releaseSdk(otel);
@@ -955,6 +1101,156 @@ public class BigQueryJdbcOpenTelemetryTest {
     assertEquals(URI.create(customTokenUri), saDefault.getTokenServerUri());
     assertEquals("googleapis.com", saDefault.getUniverseDomain());
     assertThat(saDefault.toBuilder().getHttpTransportFactory()).isSameInstanceAs(factory);
+  }
+
+  @Test
+  public void testCreateGcpLogWriter_usesConfiguredTransportChannelProvider() throws Exception {
+    AtomicInteger receivedWriteRequests = new AtomicInteger(0);
+    AtomicReference<WriteLogEntriesRequest> capturedRequest = new AtomicReference<>();
+    AtomicReference<String> receivedGrpcAuthHeader = new AtomicReference<>();
+    AtomicReference<String> receivedCustomHeader = new AtomicReference<>();
+    Metadata.Key<String> authMetadataKey =
+        Metadata.Key.of("authorization", Metadata.ASCII_STRING_MARSHALLER);
+    Metadata.Key<String> customMetadataKey =
+        Metadata.Key.of("x-driver-test", Metadata.ASCII_STRING_MARSHALLER);
+    ServerInterceptor headerCapturingInterceptor =
+        new ServerInterceptor() {
+          @Override
+          public <ReqT, RespT> ServerCall.Listener<ReqT> interceptCall(
+              ServerCall<ReqT, RespT> call, Metadata headers, ServerCallHandler<ReqT, RespT> next) {
+            receivedGrpcAuthHeader.set(headers.get(authMetadataKey));
+            receivedCustomHeader.set(headers.get(customMetadataKey));
+            return next.startCall(call, headers);
+          }
+        };
+
+    Server grpcServer =
+        startLocalhostTlsGrpcServer(
+            "google.logging.v2.LoggingServiceV2",
+            "google.logging.v2.LoggingServiceV2/WriteLogEntries",
+            bytes -> {
+              try {
+                return WriteLogEntriesRequest.parseFrom(bytes);
+              } catch (IOException e) {
+                throw new RuntimeException(e);
+              }
+            },
+            WriteLogEntriesResponse::toByteArray,
+            request -> {
+              capturedRequest.set(request);
+              receivedWriteRequests.incrementAndGet();
+              return WriteLogEntriesResponse.getDefaultInstance();
+            },
+            headerCapturingInterceptor);
+
+    String expectedBasicAuth = basicAuthHeader("log-proxy-user", "log-proxy-pass");
+    AtomicInteger proxyAuthCount = new AtomicInteger(0);
+
+    try (ServerSocket proxyServer = new ServerSocket(0, 4, InetAddress.getLoopbackAddress())) {
+      startConnectProxyThread(proxyServer, expectedBasicAuth, grpcServer.getPort(), proxyAuthCount);
+
+      Map<String, String> proxyProps =
+          proxyProperties(proxyServer.getLocalPort(), "log-proxy-user", "log-proxy-pass");
+      String trustStorePath = TestUtilities.getTestResourcePath("localhost-truststore.jks");
+      TransportChannelProvider baseProvider =
+          BigQueryJdbcProxyUtility.getTransportChannelProvider(
+              proxyProps, trustStorePath, "changeit", "JKS", null, "LoggingTest");
+      TransportChannelProvider localhostEndpointProvider =
+          ((InstantiatingGrpcChannelProvider) baseProvider)
+              .toBuilder().setEndpoint("localhost:" + grpcServer.getPort()).build();
+
+      GoogleCredentials creds =
+          GoogleCredentials.newBuilder()
+              .setAccessToken(new AccessToken("logging-token", null))
+              .setUniverseDomain(CUSTOM_UNIVERSE)
+              .build();
+      TelemetryTransportConfig transportConfig =
+          TelemetryTransportConfig.builder()
+              .setUniverseDomain(CUSTOM_UNIVERSE)
+              .setProxyProperties(proxyProps)
+              .setSslTrustStore(trustStorePath, "changeit", "JKS", null)
+              .setTransportChannelProvider(localhostEndpointProvider)
+              .build();
+
+      try (GcpLogWriter writer =
+          GcpLogWriter.create(
+              null,
+              "logging-project",
+              creds,
+              FixedHeaderProvider.create("x-driver-test", "header-ok"),
+              transportConfig,
+              BigQueryJdbcOpenTelemetryTest::testMonitoredResource,
+              5_000L)) {
+        assertThat(writer.getLoggingClient().getSettings().getUniverseDomain())
+            .isEqualTo(CUSTOM_UNIVERSE);
+        writer.write(
+            "test-log",
+            LogSeverity.INFO,
+            Instant.ofEpochSecond(1700000000L, 123000000),
+            "test-log-message",
+            "0123456789abcdef0123456789abcdef",
+            "0123456789abcdef",
+            "conn-123");
+        writer.flush();
+      }
+
+      assertTrue(proxyAuthCount.get() >= 1, "Expected authenticated proxy tunnel for Logging gRPC");
+      assertEquals(1, receivedWriteRequests.get(), "Expected Logging RPC over configured channel");
+      assertEquals("Bearer logging-token", receivedGrpcAuthHeader.get());
+      assertEquals("header-ok", receivedCustomHeader.get());
+
+      WriteLogEntriesRequest sent = capturedRequest.get();
+      assertTrue(sent.getPartialSuccess());
+      assertEquals(1, sent.getEntriesCount());
+      LogEntry entry = sent.getEntries(0);
+      assertEquals("projects/logging-project/logs/test-log", entry.getLogName());
+      assertFalse(entry.getResource().getType().isEmpty());
+      assertEquals("logging-project", entry.getResource().getLabelsMap().get("project_id"));
+      assertEquals(LogSeverity.INFO, entry.getSeverity());
+      assertEquals("test-log-message", entry.getTextPayload());
+      assertEquals(
+          "projects/logging-project/traces/0123456789abcdef0123456789abcdef", entry.getTrace());
+      assertEquals("0123456789abcdef", entry.getSpanId());
+      assertEquals("conn-123", entry.getLabelsMap().get("jdbc.connection_id"));
+    } finally {
+      grpcServer.shutdownNow();
+    }
+  }
+
+  @Test
+  public void testCreateGcpLogWriter_targetsUniverseDomainEndpointWithoutOverride()
+      throws Exception {
+    try (CapturingConnectProxy proxy = new CapturingConnectProxy()) {
+      Map<String, String> proxyProps = proxyProperties(proxy.getPort(), null, null);
+      TransportChannelProvider provider =
+          BigQueryJdbcProxyUtility.getTransportChannelProvider(
+              proxyProps, null, null, null, null, "UniverseEndpointTest");
+      GoogleCredentials creds =
+          GoogleCredentials.newBuilder()
+              .setAccessToken(new AccessToken("logging-token", null))
+              .setUniverseDomain(CUSTOM_UNIVERSE)
+              .build();
+      TelemetryTransportConfig config =
+          TelemetryTransportConfig.builder()
+              .setUniverseDomain(CUSTOM_UNIVERSE)
+              .setProxyProperties(proxyProps)
+              .setTransportChannelProvider(provider)
+              .build();
+
+      try (GcpLogWriter writer =
+          GcpLogWriter.create(
+              null,
+              "logging-project",
+              creds,
+              null,
+              config,
+              BigQueryJdbcOpenTelemetryTest::testMonitoredResource,
+              200L)) {
+        writer.write(
+            "test-log", LogSeverity.INFO, Instant.now(), "universe-check", null, null, "conn-u");
+        assertEquals("logging." + CUSTOM_UNIVERSE + ":443", proxy.awaitTarget());
+      }
+    }
   }
 
   private static void handleConnectTunnel(

@@ -18,19 +18,20 @@ package com.google.cloud.bigquery.jdbc;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
-import com.google.cloud.logging.LogEntry;
-import com.google.cloud.logging.Logging;
-import com.google.cloud.logging.Payload;
+import com.google.logging.type.LogSeverity;
 import io.opentelemetry.api.baggage.Baggage;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.logs.Severity;
 import io.opentelemetry.context.Scope;
 import io.opentelemetry.sdk.logs.data.LogRecordData;
 import io.opentelemetry.sdk.testing.junit5.OpenTelemetryExtension;
+import java.time.Instant;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
@@ -39,7 +40,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
-import org.mockito.ArgumentCaptor;
 
 public class OpenTelemetryJulHandlerTest {
 
@@ -114,31 +114,91 @@ public class OpenTelemetryJulHandlerTest {
 
   @Test
   public void testPublishToGcp() {
-    Logging loggingClient = mock(Logging.class);
+    GcpLogWriter logWriter = mock(GcpLogWriter.class);
     BigQueryJdbcOpenTelemetry.registerConnection(
-        "gcp-uuid", otelTesting.getOpenTelemetry(), loggingClient, true);
+        "gcp-uuid", otelTesting.getOpenTelemetry(), logWriter, true);
 
-    BigQueryConnection mockConnection = mock(BigQueryConnection.class);
     Baggage baggage =
         Baggage.builder()
             .put(BigQueryJdbcOpenTelemetry.CONNECTION_ID_BAGGAGE_KEY, "gcp-uuid")
             .build();
     try (Scope scope = baggage.makeCurrent();
         BigQueryJdbcMdc.MdcCloseable mdcScope = BigQueryJdbcMdc.registerInstance("gcp-uuid")) {
+      logger.severe("Severe msg");
+      logger.warning("Warning msg");
       logger.info("Test message");
+      logger.config("Config msg");
+      logger.fine("Fine msg");
+      logger.finest("Finest msg");
       logger.log(new LogRecord(Level.INFO, null));
     }
 
-    ArgumentCaptor<Iterable<LogEntry>> captor = ArgumentCaptor.forClass(Iterable.class);
-    verify(loggingClient, times(2)).write(captor.capture());
+    verify(logWriter)
+        .write(
+            eq("com.google.cloud.bigquery"),
+            eq(LogSeverity.ERROR),
+            any(Instant.class),
+            eq("Severe msg"),
+            isNull(),
+            isNull(),
+            eq("gcp-uuid"));
+    verify(logWriter)
+        .write(
+            eq("com.google.cloud.bigquery"),
+            eq(LogSeverity.WARNING),
+            any(Instant.class),
+            eq("Warning msg"),
+            isNull(),
+            isNull(),
+            eq("gcp-uuid"));
+    verify(logWriter)
+        .write(
+            eq("com.google.cloud.bigquery"),
+            eq(LogSeverity.INFO),
+            any(Instant.class),
+            eq("Test message"),
+            isNull(),
+            isNull(),
+            eq("gcp-uuid"));
+    verify(logWriter)
+        .write(
+            eq("com.google.cloud.bigquery"),
+            eq(LogSeverity.INFO),
+            any(Instant.class),
+            eq("Config msg"),
+            isNull(),
+            isNull(),
+            eq("gcp-uuid"));
+    verify(logWriter)
+        .write(
+            eq("com.google.cloud.bigquery"),
+            eq(LogSeverity.DEBUG),
+            any(Instant.class),
+            eq("Fine msg"),
+            isNull(),
+            isNull(),
+            eq("gcp-uuid"));
+    verify(logWriter)
+        .write(
+            eq("com.google.cloud.bigquery"),
+            eq(LogSeverity.DEBUG),
+            any(Instant.class),
+            eq("Finest msg"),
+            isNull(),
+            isNull(),
+            eq("gcp-uuid"));
+    verify(logWriter)
+        .write(
+            eq(BigQueryJdbcOpenTelemetry.INSTRUMENTATION_SCOPE_NAME),
+            eq(LogSeverity.INFO),
+            any(Instant.class),
+            eq(""),
+            isNull(),
+            isNull(),
+            eq("gcp-uuid"));
 
-    List<Iterable<LogEntry>> allWrites = captor.getAllValues();
-    LogEntry entry = allWrites.get(0).iterator().next();
-    LogEntry nullEntry = allWrites.get(1).iterator().next();
-
-    assertEquals("Test message", ((Payload.StringPayload) entry.getPayload()).getData());
-    assertEquals(com.google.cloud.logging.Severity.INFO, entry.getSeverity());
-    assertEquals("", ((Payload.StringPayload) nullEntry.getPayload()).getData());
+    new OpenTelemetryJulHandler().flush();
+    verify(logWriter).flush();
   }
 
   @Test
