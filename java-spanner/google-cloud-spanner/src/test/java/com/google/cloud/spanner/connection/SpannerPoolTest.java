@@ -1933,7 +1933,7 @@ public class SpannerPoolTest {
             SpannerPoolKey.of(tlsWithEmulatorConfigurator), tlsWithEmulatorConfigurator)) {
       assertNull(spanner.getOptions().getChannelConfigurator());
       assertSame(realCreds, spanner.getOptions().getCredentials());
-      assertNull(spanner.getOptions().getCallCredentialsProvider());
+      assertSame(provider, spanner.getOptions().getCallCredentialsProvider());
     }
   }
 }
