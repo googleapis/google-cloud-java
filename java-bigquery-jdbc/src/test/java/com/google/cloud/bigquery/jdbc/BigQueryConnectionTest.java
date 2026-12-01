@@ -720,6 +720,9 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
                       any()))
           .thenAnswer(
               invocation -> {
+                BigQueryJdbcOpenTelemetry.TelemetryTransportConfig config =
+                    invocation.getArgument(7);
+                assertTrue(config.applicationDefaultCredentials);
                 if (hasCustom) return mockCustomOtel;
                 if (useGlobal) return mockGlobalOtel;
                 if (enableTrace || enableLog) return mockDriverManagedOtel;
@@ -2143,6 +2146,7 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
       for (BigQueryJdbcOpenTelemetry.TelemetryTransportConfig captured :
           Arrays.asList(traceConfigCaptor.getValue(), logConfigCaptor.getValue())) {
         assertEquals(CUSTOM_UNIVERSE, captured.universeDomain);
+        assertFalse(captured.applicationDefaultCredentials);
         assertEquals(
             "https://oauth2.custom.internal/token",
             captured.overrideProperties.get(BigQueryJdbcUrlUtility.OAUTH2_TOKEN_URI_PROPERTY_NAME));
