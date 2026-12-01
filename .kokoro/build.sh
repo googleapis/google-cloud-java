@@ -189,7 +189,9 @@ case ${JOB_TYPE} in
           -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
           -DskipUnitTests=true \
           -Dmaven.wagon.http.retryHandler.count=5 \
-          ${SUREFIRE_JVM_OPT} || RETURN_CODE=$?
+          ${SUREFIRE_JVM_OPT}
+
+        RETURN_CODE=$?
       else
         mvn verify -Penable-integration-tests -Pquick-build \
           --also-make \
