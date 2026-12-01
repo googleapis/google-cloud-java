@@ -3993,6 +3993,64 @@ public class SpannerOptionsTest {
     }
   }
 
+  @Test
+  public void testEndpointLessChannelProviderWithCustomStubEndpointDisablesBuiltInMetrics() {
+    SpannerOptions.useEnvironment(new SpannerOptions.SpannerEnvironment() {});
+    try {
+      SpannerOptions.Builder customStubBuilder =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setChannelProvider(InstantiatingGrpcChannelProvider.newBuilder().build())
+              .setCredentials(NoCredentials.getInstance());
+      customStubBuilder.getSpannerStubSettingsBuilder().setEndpoint("spanner.tpc.example:443");
+      assertFalse(customStubBuilder.build().isEnableBuiltInMetrics());
+
+      // Matching universeDomain keeps the standard stub endpoint enabled.
+      SpannerOptions.Builder matchingUniverseBuilder =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setUniverseDomain("tpc.example")
+              .setChannelProvider(InstantiatingGrpcChannelProvider.newBuilder().build())
+              .setCredentials(NoCredentials.getInstance());
+      matchingUniverseBuilder
+          .getSpannerStubSettingsBuilder()
+          .setEndpoint("spanner.tpc.example:443");
+      assertTrue(matchingUniverseBuilder.build().isEnableBuiltInMetrics());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testCustomHostWithoutConfiguredHostDisablesBuiltInMetrics() {
+    SpannerOptions.useEnvironment(new SpannerOptions.SpannerEnvironment() {});
+    try {
+      SpannerOptions clearedConfiguredHost =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setHost("https://spanner.tpc.example")
+              .setCredentials(NoCredentials.getInstance())
+              .build(/* clearConfiguredHost= */ true);
+      assertFalse(clearedConfiguredHost.isEnableBuiltInMetrics());
+
+      // When emulatorHost is set alongside an endpoint-less channel provider, isEmulatorEnabled()
+      // is false and configuredHost is null while getHost() holds http://localhost:9010.
+      SpannerOptions emulatorHostWithChannelProvider =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost("localhost:9010")
+              .setChannelProvider(InstantiatingGrpcChannelProvider.newBuilder().build())
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertFalse(emulatorHostWithChannelProvider.isEnableBuiltInMetrics());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
   /**
    * Records the universe domain, credentials, custom OpenTelemetry instances, and fallback projects
    * that {@link SpannerOptions} passes to the metrics provider.

@@ -1152,10 +1152,12 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
    * clients. Precedence mirrors runtime channel selection in {@link GapicSpannerRpc} and GAX {@code
    * ClientContext}: an opaque {@link TransportChannelProvider} or an {@link
    * InstantiatingGrpcChannelProvider} with an explicit endpoint overrides {@code setHost(...)}; an
-   * endpoint-less {@link InstantiatingGrpcChannelProvider} falls back to {@code configuredHost}.
-   * Any non-standard endpoint (anything other than {@code spanner.<resolvedUniverseDomain>[:443]},
-   * including regional, private/restricted, custom-port, or opaque providers) disables built-in
-   * Cloud Monitoring metrics unless an explicit {@code monitoringHost} is configured.
+   * endpoint-less {@link InstantiatingGrpcChannelProvider} checks {@code
+   * spannerStubSettings.getEndpoint()} (used by GAX {@code ClientContext} at runtime) and falls
+   * through to the resolved {@link #getHost()}. Any non-standard endpoint (anything other than
+   * {@code spanner.<resolvedUniverseDomain>[:443]}, including regional, private/restricted,
+   * custom-port, or opaque providers) disables built-in Cloud Monitoring metrics unless an explicit
+   * {@code monitoringHost} is configured.
    */
   private boolean resolveBuiltInMetricsEnabled(Builder builder) {
     if (!builder.enableBuiltInMetrics) {
@@ -1173,16 +1175,23 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
         warnBuiltInMetricsDisabled(builder, "TransportChannelProvider", endpoint);
         return false;
       }
+      String stubEndpoint = spannerStubSettings.getEndpoint();
+      if (stubEndpoint != null
+          && !isStandardSpannerEndpoint(stubEndpoint, /* requireHttpsScheme= */ false)) {
+        warnBuiltInMetricsDisabled(builder, "TransportChannelProvider", stubEndpoint);
+        return false;
+      }
     } else if (channelProvider != null) {
       warnBuiltInMetricsDisabled(
           builder, "TransportChannelProvider", channelProvider.getClass().getName());
       return false;
     }
-    if (Strings.isNullOrEmpty(configuredHost)
-        || isStandardSpannerEndpoint(configuredHost, /* requireHttpsScheme= */ true)) {
+    String host = getHost();
+    if (Strings.isNullOrEmpty(host)
+        || isStandardSpannerEndpoint(host, /* requireHttpsScheme= */ true)) {
       return true;
     }
-    warnBuiltInMetricsDisabled(builder, "host", configuredHost);
+    warnBuiltInMetricsDisabled(builder, "host", host);
     return false;
   }
 
