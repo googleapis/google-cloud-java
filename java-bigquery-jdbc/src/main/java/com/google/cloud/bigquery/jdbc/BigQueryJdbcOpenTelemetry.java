@@ -18,11 +18,15 @@ package com.google.cloud.bigquery.jdbc;
 
 import com.google.api.gax.rpc.HeaderProvider;
 import com.google.auth.Credentials;
+import com.google.auth.http.HttpTransportFactory;
+import com.google.auth.oauth2.ComputeEngineCredentials;
 import com.google.auth.oauth2.GoogleCredentials;
+import com.google.auth.oauth2.ImpersonatedCredentials;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
 import com.google.cloud.logging.Logging;
 import com.google.cloud.logging.LoggingOptions;
+import com.google.common.annotations.VisibleForTesting;
 import com.google.common.hash.Hashing;
 import io.opentelemetry.api.GlobalOpenTelemetry;
 import io.opentelemetry.api.OpenTelemetry;
@@ -36,11 +40,14 @@ import io.opentelemetry.context.Scope;
 import io.opentelemetry.exporter.otlp.http.trace.OtlpHttpSpanExporter;
 import io.opentelemetry.exporter.otlp.http.trace.OtlpHttpSpanExporterBuilder;
 import io.opentelemetry.exporter.otlp.trace.OtlpGrpcSpanExporter;
+import io.opentelemetry.exporter.otlp.trace.OtlpGrpcSpanExporterBuilder;
 import io.opentelemetry.sdk.OpenTelemetrySdk;
 import io.opentelemetry.sdk.autoconfigure.AutoConfiguredOpenTelemetrySdk;
 import io.opentelemetry.sdk.common.export.ProxyOptions;
+import io.opentelemetry.sdk.resources.Resource;
+import io.opentelemetry.sdk.trace.export.SpanExporter;
+import java.io.IOException;
 import java.net.InetSocketAddress;
-import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
 import java.util.Collection;
@@ -53,8 +60,10 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Supplier;
 import java.util.logging.Handler;
 import java.util.logging.Logger;
+import java.util.regex.Pattern;
 
 class BigQueryJdbcOpenTelemetry {
 
@@ -69,13 +78,19 @@ class BigQueryJdbcOpenTelemetry {
   public static final String DB_STATEMENT_KEY = "db.statement";
   public static final String DB_STATEMENT_COUNT_KEY = "db.statement.count";
   public static final String DB_BATCH_STATEMENTS_KEY = "db.batch.statements";
+
   private static final String OTEL_TRACES_EXPORTER = "otel.traces.exporter";
   private static final String OTEL_EXPORTER_OTLP_ENDPOINT = "otel.exporter.otlp.endpoint";
   private static final String OTEL_LOGS_EXPORTER = "otel.logs.exporter";
   private static final String OTEL_METRICS_EXPORTER = "otel.metrics.exporter";
   private static final String GOOGLE_CLOUD_PROJECT = "google.cloud.project";
-  private static final String OTLP_ENDPOINT_VALUE = "https://telemetry.googleapis.com:443";
-  private static final URI OTLP_ENDPOINT_URI = URI.create(OTLP_ENDPOINT_VALUE);
+  private static final String OTLP_HOST_PREFIX = "telemetry.";
+  private static final String OTLP_ENDPOINT_FORMAT = "https://" + OTLP_HOST_PREFIX + "%s:443";
+  private static final int MAX_UNIVERSE_DOMAIN_LENGTH = 253 - OTLP_HOST_PREFIX.length();
+  private static final Pattern VALID_UNIVERSE_DOMAIN_PATTERN =
+      Pattern.compile(
+          "^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?"
+              + "(\\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$");
   private static final String EXPORTER_NONE = "none";
   private static final String EXPORTER_OTLP = "otlp";
   private static final String OTEL_SPAN_ATTRIBUTE_VALUE_LENGTH_LIMIT =
@@ -83,8 +98,61 @@ class BigQueryJdbcOpenTelemetry {
   private static final String OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT =
       "otel.attribute.value.length.limit";
   private static final String DEFAULT_ATTRIBUTE_LENGTH_LIMIT = "32768";
+  private static final String CLOUD_PLATFORM_SCOPE =
+      "https://www.googleapis.com/auth/cloud-platform";
   private static final BigQueryJdbcCustomLogger LOG =
-      new BigQueryJdbcCustomLogger("BigQueryJdbcOpenTelemetry");
+      new BigQueryJdbcCustomLogger(BigQueryJdbcOpenTelemetry.class.getName());
+
+  static final class TelemetryTransportConfig {
+    final String universeDomain;
+    final Map<String, String> overrideProperties;
+    final Map<String, String> proxyProperties;
+    final HttpTransportFactory httpTransportFactory;
+
+    private TelemetryTransportConfig(Builder builder) {
+      this.universeDomain = builder.universeDomain;
+      this.overrideProperties =
+          builder.overrideProperties != null ? builder.overrideProperties : Collections.emptyMap();
+      this.proxyProperties =
+          builder.proxyProperties != null ? builder.proxyProperties : Collections.emptyMap();
+      this.httpTransportFactory = builder.httpTransportFactory;
+    }
+
+    static Builder builder() {
+      return new Builder();
+    }
+
+    static final class Builder {
+      private String universeDomain;
+      private Map<String, String> overrideProperties;
+      private Map<String, String> proxyProperties;
+      private HttpTransportFactory httpTransportFactory;
+
+      Builder setUniverseDomain(String universeDomain) {
+        this.universeDomain = universeDomain;
+        return this;
+      }
+
+      Builder setOverrideProperties(Map<String, String> overrideProperties) {
+        this.overrideProperties = overrideProperties;
+        return this;
+      }
+
+      Builder setProxyProperties(Map<String, String> proxyProperties) {
+        this.proxyProperties = proxyProperties;
+        return this;
+      }
+
+      Builder setHttpTransportFactory(HttpTransportFactory httpTransportFactory) {
+        this.httpTransportFactory = httpTransportFactory;
+        return this;
+      }
+
+      TelemetryTransportConfig build() {
+        return new TelemetryTransportConfig(this);
+      }
+    }
+  }
 
   private static final class SdkCacheKey {
     private final String projectId;
@@ -230,7 +298,7 @@ class BigQueryJdbcOpenTelemetry {
     try {
       Credentials credentials;
       if (effectiveCredentials != null) {
-        credentials = resolveCredentialsFromString(effectiveCredentials);
+        credentials = resolveCredentialsFromString(effectiveCredentials, null, null);
       } else {
         credentials = fallbackCredentials;
       }
@@ -288,11 +356,15 @@ class BigQueryJdbcOpenTelemetry {
     }
   }
 
-  private static Credentials resolveCredentialsFromString(String credsString) {
-    Map<String, String> authProperties = new java.util.HashMap<>();
+  @VisibleForTesting
+  static Credentials resolveCredentialsFromString(
+      String credsString,
+      Map<String, String> overrideProperties,
+      HttpTransportFactory httpTransportFactory) {
+    Map<String, String> authProperties = new HashMap<>();
     authProperties.put(
         BigQueryJdbcUrlUtility.OAUTH_TYPE_PROPERTY_NAME,
-        BigQueryJdbcOAuthUtility.AuthType.GOOGLE_SERVICE_ACCOUNT.name()); // Service Account
+        BigQueryJdbcOAuthUtility.AuthType.GOOGLE_SERVICE_ACCOUNT.name());
 
     if (!BigQueryJdbcOAuthUtility.isFileExists(credsString)) {
       authProperties.put(BigQueryJdbcUrlUtility.OAUTH_PVT_KEY_PROPERTY_NAME, credsString);
@@ -300,12 +372,91 @@ class BigQueryJdbcOpenTelemetry {
       authProperties.put(BigQueryJdbcUrlUtility.OAUTH_PVT_KEY_PATH_PROPERTY_NAME, credsString);
     }
 
+    Map<String, String> effectiveOverrides =
+        overrideProperties != null ? overrideProperties : Collections.emptyMap();
+
     return BigQueryJdbcOAuthUtility.getCredentials(
         authProperties,
-        new java.util.HashMap<>(),
+        effectiveOverrides,
         false,
-        null,
+        httpTransportFactory,
         BigQueryJdbcOpenTelemetry.class.getName());
+  }
+
+  static Credentials resolveTelemetryCredentials(
+      String telemetryCredentials,
+      Credentials fallbackCredentials,
+      TelemetryTransportConfig transportConfig,
+      String targetUniverseDomain,
+      String requiredScope) {
+    Credentials credentials =
+        telemetryCredentials != null
+            ? resolveCredentialsFromString(
+                telemetryCredentials,
+                transportConfig.overrideProperties,
+                transportConfig.httpTransportFactory)
+            : fallbackCredentials;
+
+    validateCredentialsUniverseDomain(credentials, targetUniverseDomain);
+
+    if (credentials instanceof GoogleCredentials) {
+      GoogleCredentials googleCredentials = (GoogleCredentials) credentials;
+      if (googleCredentials.createScopedRequired()) {
+        return googleCredentials.createScoped(Collections.singletonList(requiredScope));
+      }
+    }
+    return credentials;
+  }
+
+  static String resolveTargetUniverseDomain(String validatedUniverse) {
+    return validatedUniverse != null
+        ? validatedUniverse
+        : BigQueryJdbcUrlUtility.DEFAULT_UNIVERSE_DOMAIN_VALUE;
+  }
+
+  static String validateNormalizedUniverseDomain(String universeDomain) {
+    String normalized = BigQueryJdbcUrlUtility.normalizeUniverseDomain(universeDomain);
+    if (normalized == null) {
+      return null;
+    }
+    if (normalized.length() > MAX_UNIVERSE_DOMAIN_LENGTH
+        || !VALID_UNIVERSE_DOMAIN_PATTERN.matcher(normalized).matches()) {
+      throw new BigQueryJdbcRuntimeException("Invalid universeDomain: " + normalized);
+    }
+    return normalized;
+  }
+
+  static boolean isComputeEngineBacked(Credentials credentials) {
+    Credentials current = credentials;
+    while (current instanceof ImpersonatedCredentials) {
+      current = ((ImpersonatedCredentials) current).getSourceCredentials();
+    }
+    return current instanceof ComputeEngineCredentials;
+  }
+
+  private static void validateCredentialsUniverseDomain(
+      Credentials credentials, String targetUniverseDomain) {
+    if (credentials == null || isComputeEngineBacked(credentials)) {
+      return;
+    }
+    String credentialUniverse;
+    try {
+      credentialUniverse = credentials.getUniverseDomain();
+    } catch (IOException e) {
+      throw new BigQueryJdbcRuntimeException(
+          "Failed to retrieve universe domain from credentials", e);
+    }
+    String resolvedCredentialUniverse =
+        (credentialUniverse != null && !credentialUniverse.trim().isEmpty())
+            ? credentialUniverse.trim()
+            : BigQueryJdbcUrlUtility.DEFAULT_UNIVERSE_DOMAIN_VALUE;
+    if (!targetUniverseDomain.equals(resolvedCredentialUniverse)) {
+      throw new BigQueryJdbcRuntimeException(
+          String.format(
+              "The configured universe domain (%s) does not match the universe domain found in the"
+                  + " credentials (%s).",
+              targetUniverseDomain, resolvedCredentialUniverse));
+    }
   }
 
   public static TelemetryConfig getConnectionConfig(String connectionId) {
@@ -318,7 +469,6 @@ class BigQueryJdbcOpenTelemetry {
 
   private static Map<String, String> getAuthHeaders(Credentials credentials, String projectId) {
     try {
-
       Map<String, List<String>> metadata = credentials.getRequestMetadata();
       Map<String, String> headers = new HashMap<>();
       metadata.forEach(
@@ -334,10 +484,10 @@ class BigQueryJdbcOpenTelemetry {
       }
       return headers;
     } catch (Exception e) {
-      // We log the warning and return an empty map, allowing the exporter to fail gracefully
-      // with a standard OTLP response code (e.g., 401 Unauthorized) handled by OTel.
+      // Log the warning and return an empty map so any dynamic refresh failure fails cleanly
+      // without attaching credentials or disrupting JDBC execution.
       LOG.warning(e, "Failed to get auth headers");
-      return new HashMap<>();
+      return Collections.emptyMap();
     }
   }
 
@@ -356,7 +506,7 @@ class BigQueryJdbcOpenTelemetry {
    * Initializes or returns the OpenTelemetry instance based on hybrid logic. Prefer
    * customOpenTelemetry if provided; fallback to an auto-configured GCP exporter if requested.
    */
-  public static OpenTelemetry getOpenTelemetry(
+  static OpenTelemetry getOpenTelemetry(
       boolean useGlobalOpenTelemetry,
       boolean enableGcpTraceExporter,
       boolean enableGcpLogExporter,
@@ -364,7 +514,7 @@ class BigQueryJdbcOpenTelemetry {
       String gcpTelemetryCredentials,
       String gcpTelemetryProjectId,
       Credentials fallbackCredentials,
-      Map<String, String> proxyProperties) {
+      TelemetryTransportConfig transportConfig) {
 
     if (customOpenTelemetry != null) {
       return customOpenTelemetry;
@@ -378,12 +528,18 @@ class BigQueryJdbcOpenTelemetry {
       return OpenTelemetry.noop();
     }
 
+    String validatedUniverse =
+        enableGcpTraceExporter
+            ? validateNormalizedUniverseDomain(transportConfig.universeDomain)
+            : null;
+    String targetUniverseDomain = resolveTargetUniverseDomain(validatedUniverse);
+
     SdkCacheKey key =
         new SdkCacheKey(
             gcpTelemetryProjectId,
             getCredentialsIdentifier(gcpTelemetryCredentials),
             enableGcpTraceExporter,
-            proxyProperties);
+            transportConfig.proxyProperties);
     CachedSdk fastCheck = sdkCache.get(key);
     if (fastCheck != null) {
       CachedSdk result =
@@ -398,11 +554,28 @@ class BigQueryJdbcOpenTelemetry {
       }
     }
 
+    final Credentials resolvedExporterCredentials;
+    final ProxyOptions proxyOptions;
+    if (enableGcpTraceExporter) {
+      resolvedExporterCredentials =
+          resolveTelemetryCredentials(
+              gcpTelemetryCredentials,
+              fallbackCredentials,
+              transportConfig,
+              targetUniverseDomain,
+              CLOUD_PLATFORM_SCOPE);
+      proxyOptions = createProxyOptions(transportConfig.proxyProperties);
+    } else {
+      resolvedExporterCredentials = null;
+      proxyOptions = null;
+    }
+
     Map<String, String> props = new HashMap<>();
 
     if (enableGcpTraceExporter) {
       props.put(OTEL_TRACES_EXPORTER, EXPORTER_OTLP);
-      props.put(OTEL_EXPORTER_OTLP_ENDPOINT, OTLP_ENDPOINT_VALUE);
+      props.put(
+          OTEL_EXPORTER_OTLP_ENDPOINT, String.format(OTLP_ENDPOINT_FORMAT, targetUniverseDomain));
     } else {
       props.put(OTEL_TRACES_EXPORTER, EXPORTER_NONE);
     }
@@ -419,13 +592,8 @@ class BigQueryJdbcOpenTelemetry {
     // Set safe, generous default limits on attribute value lengths (32KB) to protect
     // customers from GCP Cloud Trace 64KB span ingestion failures when logging massive
     // exception stack traces or database schema metadata.
-    // Respect any existing user configuration overrides.
-    if (!props.containsKey(OTEL_SPAN_ATTRIBUTE_VALUE_LENGTH_LIMIT)) {
-      props.put(OTEL_SPAN_ATTRIBUTE_VALUE_LENGTH_LIMIT, DEFAULT_ATTRIBUTE_LENGTH_LIMIT);
-    }
-    if (!props.containsKey(OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT)) {
-      props.put(OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT, DEFAULT_ATTRIBUTE_LENGTH_LIMIT);
-    }
+    props.put(OTEL_SPAN_ATTRIBUTE_VALUE_LENGTH_LIMIT, DEFAULT_ATTRIBUTE_LENGTH_LIMIT);
+    props.put(OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT, DEFAULT_ATTRIBUTE_LENGTH_LIMIT);
 
     AutoConfiguredOpenTelemetrySdk autoConfigured =
         AutoConfiguredOpenTelemetrySdk.builder()
@@ -434,63 +602,17 @@ class BigQueryJdbcOpenTelemetry {
                 (resource, configProperties) -> {
                   if (gcpTelemetryProjectId != null) {
                     return resource.merge(
-                        io.opentelemetry.sdk.resources.Resource.builder()
-                            .put("gcp.project_id", gcpTelemetryProjectId)
-                            .build());
+                        Resource.builder().put("gcp.project_id", gcpTelemetryProjectId).build());
                   }
                   return resource;
                 })
             .addSpanExporterCustomizer(
-                (spanExporter, configProperties) -> {
-                  try {
-                    Credentials credentials;
-                    if (gcpTelemetryCredentials != null) {
-                      credentials = resolveCredentialsFromString(gcpTelemetryCredentials);
-                    } else {
-                      credentials = fallbackCredentials;
-                    }
-
-                    if (credentials instanceof GoogleCredentials) {
-                      GoogleCredentials googleCredentials = (GoogleCredentials) credentials;
-                      if (googleCredentials.createScopedRequired()) {
-                        credentials =
-                            googleCredentials.createScoped(
-                                Collections.singletonList(
-                                    "https://www.googleapis.com/auth/cloud-platform"));
-                      }
-                    }
-
-                    final Credentials finalCredentials = credentials;
-
-                    if (spanExporter instanceof OtlpHttpSpanExporter) {
-                      OtlpHttpSpanExporterBuilder builder =
-                          ((OtlpHttpSpanExporter) spanExporter).toBuilder();
-                      builder.setHeaders(
-                          () -> getAuthHeaders(finalCredentials, gcpTelemetryProjectId));
-
-                      ProxyOptions proxyOptions = createProxyOptions(proxyProperties);
-                      if (proxyOptions != null) {
-                        builder.setProxy(proxyOptions);
-                      }
-
-                      return builder.build();
-                    }
-                    if (spanExporter instanceof OtlpGrpcSpanExporter) {
-                      return ((OtlpGrpcSpanExporter) spanExporter)
-                          .toBuilder()
-                              .setHeaders(
-                                  () -> getAuthHeaders(finalCredentials, gcpTelemetryProjectId))
-                              .build();
-                    }
-                  } catch (Exception e) {
-                    LOG.warning(
-                        e,
-                        "Failed to resolve telemetry credentials. Telemetry will be exported using"
-                            + " default OpenTelemetry configuration (custom authentication headers"
-                            + " will not be injected).");
-                  }
-                  return spanExporter;
-                })
+                (spanExporter, configProperties) ->
+                    customizeSpanExporter(
+                        spanExporter,
+                        gcpTelemetryProjectId,
+                        resolvedExporterCredentials,
+                        proxyOptions))
             .build();
 
     OpenTelemetrySdk newSdk = autoConfigured.getOpenTelemetrySdk();
@@ -506,6 +628,41 @@ class BigQueryJdbcOpenTelemetry {
               return new CachedSdk(newSdk);
             })
         .sdk;
+  }
+
+  @VisibleForTesting
+  static SpanExporter customizeSpanExporter(
+      SpanExporter spanExporter,
+      String gcpTelemetryProjectId,
+      Credentials credentials,
+      ProxyOptions proxyOptions) {
+    Supplier<Map<String, String>> headersSupplier =
+        credentials != null ? () -> getAuthHeaders(credentials, gcpTelemetryProjectId) : null;
+
+    if (spanExporter instanceof OtlpHttpSpanExporter) {
+      OtlpHttpSpanExporterBuilder httpBuilder = ((OtlpHttpSpanExporter) spanExporter).toBuilder();
+      if (headersSupplier != null) {
+        httpBuilder.setHeaders(headersSupplier);
+      }
+      if (proxyOptions != null) {
+        httpBuilder.setProxy(proxyOptions);
+      }
+      SpanExporter customized = httpBuilder.build();
+      spanExporter.shutdown();
+      return customized;
+    }
+
+    if (spanExporter instanceof OtlpGrpcSpanExporter) {
+      OtlpGrpcSpanExporterBuilder grpcBuilder = ((OtlpGrpcSpanExporter) spanExporter).toBuilder();
+      if (headersSupplier != null) {
+        grpcBuilder.setHeaders(headersSupplier);
+      }
+      SpanExporter customized = grpcBuilder.build();
+      spanExporter.shutdown();
+      return customized;
+    }
+
+    return spanExporter;
   }
 
   /** Gets a Tracer for the JDBC driver instrumentation scope. */
