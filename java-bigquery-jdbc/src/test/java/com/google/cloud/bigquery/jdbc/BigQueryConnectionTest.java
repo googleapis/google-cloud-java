@@ -65,6 +65,7 @@ import com.google.cloud.bigquery.QueryJobConfiguration.JobCreationMode;
 import com.google.cloud.bigquery.Schema;
 import com.google.cloud.bigquery.TableResult;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
+import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.DriverFeature;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.FeatureUsage;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
@@ -76,7 +77,6 @@ import com.google.cloud.bigquery.storage.v1.BigQueryReadClient;
 import com.google.cloud.bigquery.storage.v1.BigQueryReadSettings;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteClient;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteSettings;
-import com.google.cloud.logging.Logging;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import io.opentelemetry.api.OpenTelemetry;
@@ -665,7 +665,7 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
     OpenTelemetry mockCustomOtel = mock(OpenTelemetry.class);
     OpenTelemetry mockGlobalOtel = mock(OpenTelemetry.class);
     OpenTelemetry mockDriverManagedOtel = mock(OpenTelemetry.class);
-    Logging mockLogging = mock(Logging.class);
+    GcpLogWriter mockLogWriter = mock(GcpLogWriter.class);
     when(mockCustomOtel.getTracer(anyString())).thenReturn(mock(Tracer.class));
     when(mockGlobalOtel.getTracer(anyString())).thenReturn(mock(Tracer.class));
     when(mockDriverManagedOtel.getTracer(anyString())).thenReturn(mock(Tracer.class));
@@ -676,6 +676,7 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
 
     try (MockedStatic<BigQueryJdbcOpenTelemetry> mockedOtel =
             mockStatic(BigQueryJdbcOpenTelemetry.class);
+        MockedStatic<GcpLogWriter> mockedLogWriter = mockStatic(GcpLogWriter.class);
         MockedStatic<BigQueryJdbcOAuthUtility> mockedAuth =
             mockStatic(BigQueryJdbcOAuthUtility.class);
         MockedStatic<GoogleCredentials> mockedCreds = mockStatic(GoogleCredentials.class)) {
@@ -700,12 +701,9 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
           .when(() -> BigQueryJdbcOAuthUtility.getCredentials(any(), any(), any(), any(), any()))
           .thenReturn(mock(GoogleCredentials.class));
 
-      mockedOtel
-          .when(
-              () ->
-                  BigQueryJdbcOpenTelemetry.createLoggingClient(
-                      anyBoolean(), any(), any(), any(), any(), any(), any()))
-          .thenReturn(mockLogging);
+      mockedLogWriter
+          .when(() -> GcpLogWriter.create(any(), any(), any(), any(), any()))
+          .thenReturn(mockLogWriter);
 
       // Stub getOpenTelemetry to return the expected mock based on inputs
       mockedOtel
@@ -751,14 +749,14 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
           }
 
           boolean expectUseDirectGcp = "DRIVER_MANAGED".equals(expectLog);
-          Logging expectedLogClient = expectUseDirectGcp ? mockLogging : null;
+          GcpLogWriter expectedLogWriter = expectUseDirectGcp ? mockLogWriter : null;
 
           mockedOtel.verify(
               () ->
                   BigQueryJdbcOpenTelemetry.registerConnection(
                       anyString(),
                       eq(expectedOtelInstance),
-                      eq(expectedLogClient),
+                      eq(expectedLogWriter),
                       eq(expectUseDirectGcp)));
         }
       }
@@ -2090,7 +2088,7 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
   }
 
   @Test
-  public void testConnectionPropagatesUniverseProxyAndTrustStoreToTelemetryClient()
+  public void testConnectionPropagatesUniverseProxyAndTrustStoreToTelemetryClients()
       throws Exception {
     String trustStoreUrlPath = TestUtilities.getTestResourcePath("test_truststore_withpass.jks");
     String url =
@@ -2106,16 +2104,21 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
             .append("SSLTrustStorePwd", "testpassword")
             .append("SSLTrustStoreType", "JKS")
             .append("enableGcpTraceExporter", 1)
+            .append("enableGcpLogExporter", 1)
             .append("EnableDiagnosticTelemetry", 0)
             .toString();
 
     OpenTelemetry mockOtel = mock(OpenTelemetry.class);
     when(mockOtel.getTracer(anyString())).thenReturn(mock(Tracer.class));
+    GcpLogWriter mockLogWriter = mock(GcpLogWriter.class);
     ArgumentCaptor<BigQueryJdbcOpenTelemetry.TelemetryTransportConfig> traceConfigCaptor =
+        ArgumentCaptor.forClass(BigQueryJdbcOpenTelemetry.TelemetryTransportConfig.class);
+    ArgumentCaptor<BigQueryJdbcOpenTelemetry.TelemetryTransportConfig> logConfigCaptor =
         ArgumentCaptor.forClass(BigQueryJdbcOpenTelemetry.TelemetryTransportConfig.class);
 
     try (MockedStatic<BigQueryJdbcOpenTelemetry> mockedOtel =
-        mockStatic(BigQueryJdbcOpenTelemetry.class)) {
+            mockStatic(BigQueryJdbcOpenTelemetry.class);
+        MockedStatic<GcpLogWriter> mockedLogWriter = mockStatic(GcpLogWriter.class)) {
       mockedOtel
           .when(
               () ->
@@ -2129,35 +2132,71 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
                       any(),
                       traceConfigCaptor.capture()))
           .thenReturn(mockOtel);
+      mockedLogWriter
+          .when(() -> GcpLogWriter.create(any(), any(), any(), any(), logConfigCaptor.capture()))
+          .thenReturn(mockLogWriter);
 
       try (BigQueryConnection conn = new BigQueryConnection(url)) {
-        // Connection initialization triggers getOpenTelemetry.
+        // Connection initialization triggers getOpenTelemetry and GcpLogWriter.create.
       }
 
-      BigQueryJdbcOpenTelemetry.TelemetryTransportConfig captured = traceConfigCaptor.getValue();
-      assertEquals(CUSTOM_UNIVERSE, captured.universeDomain);
-      assertEquals(
-          "https://oauth2.custom.internal/token",
-          captured.overrideProperties.get(BigQueryJdbcUrlUtility.OAUTH2_TOKEN_URI_PROPERTY_NAME));
-      assertEquals(
-          CUSTOM_UNIVERSE,
-          captured.overrideProperties.get(
-              BigQueryJdbcUrlUtility.UNIVERSE_DOMAIN_OVERRIDE_PROPERTY_NAME));
-      assertEquals(
-          "127.0.0.1",
-          captured.proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME));
-      assertEquals(
-          "3128", captured.proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME));
-      assertEquals(
-          "proxy-user",
-          captured.proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_USER_ID_PROPERTY_NAME));
-      assertEquals(
-          "proxy-pass",
-          captured.proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME));
-      assertEquals(trustStoreUrlPath, captured.sslTrustStorePath);
-      assertEquals("testpassword", captured.sslTrustStorePassword);
-      assertEquals("JKS", captured.sslTrustStoreType);
-      assertNotNull(captured.httpTransportFactory);
+      for (BigQueryJdbcOpenTelemetry.TelemetryTransportConfig captured :
+          Arrays.asList(traceConfigCaptor.getValue(), logConfigCaptor.getValue())) {
+        assertEquals(CUSTOM_UNIVERSE, captured.universeDomain);
+        assertEquals(
+            "https://oauth2.custom.internal/token",
+            captured.overrideProperties.get(BigQueryJdbcUrlUtility.OAUTH2_TOKEN_URI_PROPERTY_NAME));
+        assertEquals(
+            CUSTOM_UNIVERSE,
+            captured.overrideProperties.get(
+                BigQueryJdbcUrlUtility.UNIVERSE_DOMAIN_OVERRIDE_PROPERTY_NAME));
+        assertEquals(
+            "127.0.0.1",
+            captured.proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME));
+        assertEquals(
+            "3128", captured.proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME));
+        assertEquals(
+            "proxy-user",
+            captured.proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_USER_ID_PROPERTY_NAME));
+        assertEquals(
+            "proxy-pass",
+            captured.proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME));
+        assertEquals(trustStoreUrlPath, captured.sslTrustStorePath);
+        assertEquals("testpassword", captured.sslTrustStorePassword);
+        assertEquals("JKS", captured.sslTrustStoreType);
+        assertNotNull(captured.httpTransportFactory);
+        assertNotNull(captured.transportChannelProvider);
+      }
+    }
+  }
+
+  @Test
+  public void testConnectionReleasesOpenTelemetrySdkWhenLogWriterCreationFails() {
+    String url =
+        getUriOAuthServiceAccount()
+            .append("ProjectId", "telemetry-project")
+            .append("enableGcpLogExporter", 1)
+            .append("EnableDiagnosticTelemetry", 0)
+            .toString();
+
+    OpenTelemetry mockOtel = mock(OpenTelemetry.class);
+    try (MockedStatic<BigQueryJdbcOpenTelemetry> mockedOtel =
+            mockStatic(BigQueryJdbcOpenTelemetry.class);
+        MockedStatic<GcpLogWriter> mockedLogWriter = mockStatic(GcpLogWriter.class)) {
+      mockedOtel
+          .when(
+              () ->
+                  BigQueryJdbcOpenTelemetry.getOpenTelemetry(
+                      anyBoolean(), anyBoolean(), anyBoolean(), any(), any(), any(), any(), any()))
+          .thenReturn(mockOtel);
+      mockedLogWriter
+          .when(() -> GcpLogWriter.create(any(), any(), any(), any(), any()))
+          .thenThrow(new BigQueryJdbcRuntimeException("log init failure"));
+
+      BigQueryJdbcRuntimeException ex =
+          assertThrows(BigQueryJdbcRuntimeException.class, () -> new BigQueryConnection(url));
+      assertTrue(ex.getMessage().contains("log init failure"));
+      mockedOtel.verify(() -> BigQueryJdbcOpenTelemetry.releaseSdk(mockOtel));
     }
   }
 }
