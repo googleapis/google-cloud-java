@@ -1378,9 +1378,18 @@ public class ConnectionOptions {
     return String.format("%s//%s.%s", HOST_PROTOCOL, SPANNER_SERVICE_NAME, universeDomain);
   }
 
+  /**
+   * Returns the configured external channel provider class name, normalizing an empty string to
+   * {@code null} so omitted and empty values share one pool key while whitespace remains non-null.
+   */
+  @Nullable
+  String getChannelProviderName() {
+    return Strings.emptyToNull(getInitialConnectionPropertyValue(CHANNEL_PROVIDER));
+  }
+
   /** Calls the getChannelProvider() method from the supplied class. */
   public TransportChannelProvider getChannelProvider() {
-    String channelProvider = getInitialConnectionPropertyValue(CHANNEL_PROVIDER);
+    String channelProvider = getChannelProviderName();
     if (channelProvider == null) {
       return null;
     }
@@ -1402,13 +1411,18 @@ public class ConnectionOptions {
     }
   }
 
+  /**
+   * Returns the configured gRPC interceptor provider class name, normalizing an empty string to
+   * {@code null} so omitted and empty values share one pool key while whitespace remains non-null.
+   */
+  @Nullable
   String getGrpcInterceptorProviderName() {
-    return getInitialConnectionPropertyValue(GRPC_INTERCEPTOR_PROVIDER);
+    return Strings.emptyToNull(getInitialConnectionPropertyValue(GRPC_INTERCEPTOR_PROVIDER));
   }
 
   /** Returns the gRPC interceptor provider that has been configured. */
   public GrpcInterceptorProvider getGrpcInterceptorProvider() {
-    String interceptorProvider = getInitialConnectionPropertyValue(GRPC_INTERCEPTOR_PROVIDER);
+    String interceptorProvider = getGrpcInterceptorProviderName();
     if (interceptorProvider == null) {
       return null;
     }
