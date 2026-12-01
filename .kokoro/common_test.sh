@@ -560,6 +560,82 @@ function test_cleanup_non_report_targets {
   done
 }
 
+# Test that is_kokoro_ci_config_modified matches this presubmit job's own .cfg
+# and shared Kokoro pipeline scripts/configs without false-matching sibling jobs.
+function test_is_kokoro_ci_config_modified {
+  local job="cloud-devrel/client-libraries/java/google-cloud-java/presubmit/bigtable-integration"
+
+  if ! KOKORO_JOB_NAME="${job}" \
+       TEST_MODIFIED_FILES=".kokoro/presubmit/bigtable-integration.cfg" \
+       is_kokoro_ci_config_modified; then
+    echo "is_kokoro_ci_config_modified should match this job's own .cfg"
+    exit 1
+  fi
+
+  # Multi-file PR diff containing this job's .cfg alongside unrelated files
+  if ! KOKORO_JOB_NAME="${job}" \
+       TEST_MODIFIED_FILES=$'README.md\n.kokoro/presubmit/bigtable-integration.cfg\ndocs/foo.md' \
+       is_kokoro_ci_config_modified; then
+    echo "is_kokoro_ci_config_modified should match this job's .cfg in a multi-file diff"
+    exit 1
+  fi
+
+  # Guard against prefix collisions (bigtable-integration vs bigtable-integration-admin)
+  if KOKORO_JOB_NAME="${job}" \
+     TEST_MODIFIED_FILES=".kokoro/presubmit/bigtable-integration-admin.cfg" \
+     is_kokoro_ci_config_modified; then
+    echo "is_kokoro_ci_config_modified should not match a sibling job's .cfg"
+    exit 1
+  fi
+
+  # Non-presubmit KOKORO_JOB_NAME should not match a presubmit .cfg
+  if KOKORO_JOB_NAME="cloud-devrel/client-libraries/java/google-cloud-java/nightly/bigtable-integration" \
+     TEST_MODIFIED_FILES=".kokoro/presubmit/bigtable-integration.cfg" \
+     is_kokoro_ci_config_modified; then
+    echo "is_kokoro_ci_config_modified should not match presubmit .cfg for non-presubmit job"
+    exit 1
+  fi
+
+  # Unset KOKORO_JOB_NAME should return false for unrelated files
+  if KOKORO_JOB_NAME="" \
+     TEST_MODIFIED_FILES="java-storage/pom.xml" \
+     is_kokoro_ci_config_modified; then
+    echo "is_kokoro_ci_config_modified should return false for unrelated files"
+    exit 1
+  fi
+
+  # Shared Kokoro pipeline scripts and common configs should always match
+  local shared_file
+  for shared_file in \
+    ".kokoro/common.cfg" \
+    ".kokoro/presubmit/common.cfg" \
+    ".kokoro/build.sh" \
+    ".kokoro/common.sh" \
+    ".kokoro/coerce_logs.sh" \
+    ".kokoro/trampoline.sh"; do
+    if ! KOKORO_JOB_NAME="${job}" \
+         TEST_MODIFIED_FILES="${shared_file}" \
+         is_kokoro_ci_config_modified; then
+      echo "is_kokoro_ci_config_modified should match shared file ${shared_file}"
+      exit 1
+    fi
+  done
+
+  # Non-pipeline .kokoro files should not trigger integration tests
+  local non_trigger_file
+  for non_trigger_file in \
+    ".kokoro/common_test.sh" \
+    ".kokoro/dependencies.sh" \
+    ".kokoro/presubmit/storage-integration.cfg"; do
+    if KOKORO_JOB_NAME="${job}" \
+       TEST_MODIFIED_FILES="${non_trigger_file}" \
+       is_kokoro_ci_config_modified; then
+      echo "is_kokoro_ci_config_modified should not match ${non_trigger_file}"
+      exit 1
+    fi
+  done
+}
+
 test_find_all_poms_with_versioned_dependency
 test_update_pom_dependency
 test_parse_pom_version
@@ -572,3 +648,4 @@ test_is_upstream_module_modified
 test_generate_modified_modules_list
 test_graalvm_nightly_modules
 test_cleanup_non_report_targets
+test_is_kokoro_ci_config_modified

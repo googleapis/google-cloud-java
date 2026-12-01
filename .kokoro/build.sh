@@ -128,10 +128,11 @@ case ${JOB_TYPE} in
     # 1. Global overrides require testing all modules (e.g. parent POM, sdk-platform-java, auth)
     # 2. This specific module was modified
     # 3. An upstream dependency of this module was modified (e.g. java-spanner or grpc-gcp-java for java-spanner-jdbc)
-    elif ! should_test_all_modules && ! is_module_modified "${BUILD_SUBDIR}" && ! is_upstream_module_modified "${BUILD_SUBDIR}"; then
-      echo "${BUILD_SUBDIR} not modified and no upstream dependencies modified, skipping split integration test"
+    # 4. This job's Kokoro config or shared Kokoro build scripts were modified
+    elif ! should_test_all_modules && ! is_module_modified "${BUILD_SUBDIR}" && ! is_upstream_module_modified "${BUILD_SUBDIR}" && ! is_kokoro_ci_config_modified; then
+      echo "${BUILD_SUBDIR}, its upstream dependencies, and Kokoro CI config not modified, skipping split integration test"
     else
-      echo "${BUILD_SUBDIR} (or an upstream dependency) modified, running split integration test"
+      echo "${BUILD_SUBDIR} (or an upstream dependency / Kokoro CI config) modified, running split integration test"
       echo "Compiling and building all modules for ${BUILD_SUBDIR}"
       install_modules "${BUILD_SUBDIR}"
       echo "Running in subdir: ${BUILD_SUBDIR}"
@@ -208,10 +209,11 @@ case ${JOB_TYPE} in
     # 1. Global overrides require testing all modules (e.g. parent POM, sdk-platform-java, auth)
     # 2. This specific module was modified
     # 3. An upstream dependency of this module was modified (e.g. java-spanner or grpc-gcp-java for java-spanner-jdbc)
-    elif ! should_test_all_modules && ! is_module_modified "${BUILD_SUBDIR}" && ! is_upstream_module_modified "${BUILD_SUBDIR}"; then
-      echo "${BUILD_SUBDIR} not modified and no upstream dependencies modified, skipping split GraalVM test"
+    # 4. This job's Kokoro config or shared Kokoro build scripts were modified
+    elif ! should_test_all_modules && ! is_module_modified "${BUILD_SUBDIR}" && ! is_upstream_module_modified "${BUILD_SUBDIR}" && ! is_kokoro_ci_config_modified; then
+      echo "${BUILD_SUBDIR}, its upstream dependencies, and Kokoro CI config not modified, skipping split GraalVM test"
     else
-      echo "${BUILD_SUBDIR} (or an upstream dependency) modified, running split GraalVM test"
+      echo "${BUILD_SUBDIR} (or an upstream dependency / Kokoro CI config) modified, running split GraalVM test"
       echo "Compiling and building all modules for ${BUILD_SUBDIR}"
       install_modules "${BUILD_SUBDIR}"
       echo "Running in subdir: ${BUILD_SUBDIR}"

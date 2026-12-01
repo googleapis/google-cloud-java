@@ -424,6 +424,33 @@ function is_upstream_module_modified() {
   return 1
 }
 
+# Checks if a PR modifies the Kokoro build config for the currently running
+# presubmit job (derived from KOKORO_JOB_NAME, e.g. ".../presubmit/<name>" ->
+# ".kokoro/presubmit/<name>.cfg") or shared Kokoro build pipeline scripts and
+# common configs (.kokoro/{,presubmit/}common.cfg,
+# .kokoro/{build,common,coerce_logs,trampoline}.sh).
+#
+# Intended for single-module jobs (integration-single / graalvm-single) whose
+# Kokoro trigger_path_regex opts into watching CI config changes, so PRs that
+# edit those configs actually execute Maven and tests rather than skipping.
+function is_kokoro_ci_config_modified() {
+  local files
+  files=$(get_modified_files)
+
+  if grep -q -E '^\.kokoro/((presubmit/)?common\.cfg|(build|common|coerce_logs|trampoline)\.sh)$' <<< "${files}"; then
+    return 0
+  fi
+
+  if [[ "${KOKORO_JOB_NAME:-}" == */presubmit/* ]]; then
+    local rel_job="${KOKORO_JOB_NAME##*/presubmit/}"
+    if [[ -n "${rel_job}" ]] && grep -q -F -x ".kokoro/presubmit/${rel_job}.cfg" <<< "${files}"; then
+      return 0
+    fi
+  fi
+
+  return 1
+}
+
 # Filters the modified_module_list to only include modules that contain
 # integration test files (matching IT*.java or *IT.java in src/test/java).
 # Not all modules will have ITs written and there is not need to test
