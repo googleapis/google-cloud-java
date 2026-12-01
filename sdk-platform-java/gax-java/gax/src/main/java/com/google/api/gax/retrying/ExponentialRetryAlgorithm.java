@@ -37,21 +37,19 @@ import java.util.concurrent.ThreadLocalRandom;
 import org.jspecify.annotations.NullMarked;
 
 /**
- * Timed retry algorithm that computes jittered exponential backoff delays and scaled per-attempt
- * RPC timeouts from a {@link RetrySettings} configuration.
+ * Timed retry algorithm that computes jittered exponential backoff delays and per-attempt RPC
+ * timeouts from a {@link RetrySettings} configuration.
  *
- * <ul>
- *   <li><b>Initial attempt:</b> Executes immediately. When {@code totalTimeout} is positive, its
- *       RPC timeout is {@code min(initialRpcTimeout, totalTimeout)}. Otherwise it uses {@code
- *       initialRpcTimeout}.
- *   <li><b>Retry attempts:</b> On every retryable failure, scales both the retry delay (randomly
- *       jittered between {@code 0} and the computed delay) and the previous RPC timeout. When
- *       {@code totalTimeout} is positive, each attempt's RPC timeout is also capped to the
- *       remaining total timeout minus the jittered delay.
- *   <li><b>Termination:</b> Stops when both {@code totalTimeout} and {@code maxAttempts} are zero,
- *       when the remaining {@code totalTimeout} (including the next retry delay) is exhausted, or
- *       when {@code maxAttempts > 0} and total attempts reach {@code maxAttempts}.
- * </ul>
+ * <p>The first attempt executes immediately with an RPC timeout of {@code min(initialRpcTimeout,
+ * totalTimeout)} when {@code totalTimeout} is positive, or {@code initialRpcTimeout} otherwise.
+ * Each retry waits for a randomly jittered delay (starting at {@code initialRetryDelay} on the
+ * first retry and scaling by {@code retryDelayMultiplier} on subsequent retries, up to {@code
+ * maxRetryDelay}) and scales the previous RPC timeout by {@code rpcTimeoutMultiplier} (capped at
+ * {@code maxRpcTimeout} and the remaining {@code totalTimeout} minus the jittered delay).
+ *
+ * <p>Retrying stops when both {@code totalTimeout} and {@code maxAttempts} are zero, when the
+ * remaining {@code totalTimeout} after the scheduled delay is exhausted, or when {@code maxAttempts
+ * > 0} and total attempts (including the initial call) reach {@code maxAttempts}.
  *
  * <p>This class is thread-safe.
  *
@@ -127,11 +125,10 @@ public class ExponentialRetryAlgorithm implements TimedRetryAlgorithmWithContext
   }
 
   /**
-   * Creates a next attempt {@link TimedAttemptSettings}. Increments the attempt count, computes the
-   * jittered exponential retry delay, and scales the per-attempt RPC timeout by {@link
-   * RetrySettings#getRpcTimeoutMultiplier()} (capped at {@link
-   * RetrySettings#getMaxRpcTimeoutDuration()} and the remaining {@link
-   * RetrySettings#getTotalTimeoutDuration()} minus the jittered delay).
+   * Creates a next attempt {@link TimedAttemptSettings}. The implementation increments the current
+   * attempt count, computes the randomized exponential backoff delay, and scales the previous
+   * attempt's RPC timeout by {@code rpcTimeoutMultiplier} (capped at {@code maxRpcTimeoutDuration}
+   * and the remaining {@code totalTimeoutDuration} minus the jittered delay).
    *
    * @param previousSettings previous attempt settings
    * @return next attempt settings
@@ -214,11 +211,10 @@ public class ExponentialRetryAlgorithm implements TimedRetryAlgorithmWithContext
   /**
    * Returns {@code true} if another attempt should be made, or {@code false} otherwise.
    *
-   * <p>Returns {@code false} when both {@code totalTimeout} is {@link java.time.Duration#ZERO} and
-   * {@code maxAttempts} is {@code 0}, when a positive {@code totalTimeout} has no time remaining
-   * after accounting for the scheduled retry delay, or when {@code maxAttempts > 0} and {@code
-   * nextAttemptSettings.getAttemptCount() >= maxAttempts} (since {@code maxAttempts} counts total
-   * attempts including the initial call).
+   * <p>Returns {@code false} when both {@code totalTimeout} and {@code maxAttempts} are zero, when
+   * a positive {@code totalTimeout} has no time remaining after the scheduled retry delay, or when
+   * {@code maxAttempts > 0} and {@code nextAttemptSettings.getAttemptCount() >= maxAttempts} (since
+   * {@code maxAttempts} counts total attempts including the initial call).
    *
    * @param nextAttemptSettings attempt settings, which will be used for the next attempt, if
    *     accepted
