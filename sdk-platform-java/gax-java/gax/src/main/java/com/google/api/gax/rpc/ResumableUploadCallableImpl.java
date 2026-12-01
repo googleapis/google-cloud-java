@@ -53,7 +53,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Concrete implementation of {@link ResumableUploadCallable} that delegates the end-to-end
- * management of a resumable upload session to {@link ResumableUploadFutureImpl}.
+ * management of a resumable upload session to {@code ResumableUploadFutureImpl}.
  *
  * @param <RequestT> the type of the initial request message that initiates the upload session
  * @param <ResponseT> the type of the final response message returned once the upload completes

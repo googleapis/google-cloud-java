@@ -39,10 +39,10 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
- * A {@link ApiTracerFactory} to build instances of {@link OpenTelemetryTracingTracer}.
+ * A {@link ApiTracerFactory} to build instances of {@code OpenTelemetryTracingTracer}.
  *
- * <p>This class wraps the {@link Tracer} and pass it to {@link OpenTelemetryTracingTracer}. It will
- * be used to record traces in {@link OpenTelemetryTracingTracer}.
+ * <p>This class wraps the {@link Tracer} and pass it to {@code OpenTelemetryTracingTracer}. It will
+ * be used to record traces in {@code OpenTelemetryTracingTracer}.
  *
  * <p>This class is expected to be initialized once during client initialization.
  */

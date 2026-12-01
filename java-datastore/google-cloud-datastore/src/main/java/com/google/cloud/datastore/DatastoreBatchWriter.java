@@ -48,7 +48,7 @@ public interface DatastoreBatchWriter extends DatastoreWriter {
 
   /**
    * {@inheritDoc} If {@code entity} has a complete key and was already marked for deletion in this
-   * writer, the operation will be changed to {@link #put}.
+   * writer, the operation will be changed to {@link DatastoreBatchWriter#put}.
    *
    * @throws DatastoreException if a given entity with the same complete key was already added to
    *     this writer, if writer is not active or if id allocation for an entity with an incomplete
@@ -59,7 +59,7 @@ public interface DatastoreBatchWriter extends DatastoreWriter {
 
   /**
    * {@inheritDoc} For entities with complete keys that were marked for deletion in this writer the
-   * operation will be changed to {@link #put}.
+   * operation will be changed to {@link DatastoreBatchWriter#put}.
    *
    * @throws DatastoreException if a given entity with the same complete key was already added to
    *     this writer, if writer is not active or if id allocation for an entity with an incomplete

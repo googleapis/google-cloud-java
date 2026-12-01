@@ -35,7 +35,8 @@ import java.io.IOException;
 import java.util.List;
 
 /**
- * Settings class to configure an instance of {@link BigQueryReadClient}.
+ * Settings class to configure an instance of {@link
+ * com.google.cloud.bigquery.storage.v1.BigQueryReadClient BigQueryReadClient}.
  *
  * <p>The default instance has everything set to sensible defaults:
  *

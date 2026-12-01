@@ -50,7 +50,7 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
- * This class implements {@link MtlsProvider} for the Google Auth library transport layer via {@link
+ * This class implements {@link MtlsProvider} for the Google Auth library transport layer via {@code
  * WorkloadCertificateConfiguration}.
  */
 @NullMarked
@@ -159,8 +159,8 @@ public class X509Provider implements MtlsProvider {
    *   <li>The certificate config override path, if set.
    *   <li>The path pointed to by the "GOOGLE_API_CERTIFICATE_CONFIG" environment variable
    *   <li>The well known gcloud location for the certificate configuration file.
-   *   <li>If none of the above is configured or present, and this provider was created with {@link
-   *       #createWithGkeCredentialBundleFallback()}, the GKE credential bundle at {@code
+   *   <li>If none of the above is configured or present, and this provider was created with {@code
+   *       createWithGkeCredentialBundleFallback()}, the GKE credential bundle at {@code
    *       /var/run/secrets/workload-spiffe-credentials/x509.credential-bundle.private-key.pem},
    *       which contains both the certificate chain and the private key.
    * </ul>

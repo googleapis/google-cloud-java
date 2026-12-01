@@ -318,8 +318,8 @@ public final class CredentialAccessBoundary implements Serializable {
     }
 
     /**
-     * An optional condition that can be used as part of a {@link AccessBoundaryRule} to further
-     * restrict permissions.
+     * An optional condition that can be used as part of a {@link
+     * CredentialAccessBoundary.AccessBoundaryRule} to further restrict permissions.
      *
      * <p>For example, you can define an AvailabilityCondition that applies to a set of Cloud
      * Storage objects whose names start with auth:

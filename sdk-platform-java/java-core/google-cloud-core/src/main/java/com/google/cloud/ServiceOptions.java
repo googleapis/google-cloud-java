@@ -201,8 +201,8 @@ public abstract class ServiceOptions<
     }
 
     /**
-     * Sets the project ID. If no project ID is set, {@link #getDefaultProjectId()} will be used to
-     * attempt getting the project ID from the environment.
+     * Sets the project ID. If no project ID is set, {@link ServiceOptions#getDefaultProjectId()}
+     * will be used to attempt getting the project ID from the environment.
      *
      * @return the builder
      */
@@ -815,7 +815,7 @@ public abstract class ServiceOptions<
   }
 
   /**
-   * @deprecated Use {@link #newInstance(String, Class)} instead to validate the expected type.
+   * @deprecated Use {@code #newInstance(String, Class)} instead to validate the expected type.
    */
   @Deprecated
   @InternalApi

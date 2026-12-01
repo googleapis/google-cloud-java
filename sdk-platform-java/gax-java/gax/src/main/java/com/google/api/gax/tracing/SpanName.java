@@ -60,8 +60,8 @@ public abstract class SpanName {
   /**
    * Returns a new {@link SpanName} parsed from the given {@link ApiTracerContext}
    *
-   * <p>This is extracted from {@link ApiTracerContext#fullMethodName()} using the {@link
-   * #FULL_METHOD_NAME_REGEX}
+   * <p>This is extracted from {@code ApiTracerContext.fullMethodName()} using the {@code
+   * FULL_METHOD_NAME_REGEX}
    *
    * <ul>
    *   <li>If {@code fullMethodName()} is "google.pubsub.v1.Publisher/Publish", the client name is

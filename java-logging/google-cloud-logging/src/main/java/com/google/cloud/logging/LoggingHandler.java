@@ -81,9 +81,10 @@ import java.util.logging.SimpleFormatter;
  * </table>
  *
  * <p>Original Java logging levels are added as labels (with {@code levelName} and {@code
- * levelValue} keys, respectively) to the corresponding Cloud Logging {@link LogEntry}. You can read
- * entry labels using {@link LogEntry#getLabels()}. To use logging levels that correspond to Cloud
- * Logging severities you can use {@link LoggingLevel}.
+ * levelValue} keys, respectively) to the corresponding Cloud Logging {@link
+ * com.google.cloud.logging.LogEntry LogEntry}. You can read entry labels using {@link
+ * com.google.cloud.logging.LogEntry#getLabels() LogEntry#getLabels()}. To use logging levels that
+ * correspond to Cloud Logging severities you can use {@link LoggingLevel}.
  *
  * <p><b>Configuration</b>: By default each {@code LoggingHandler} is initialized using the
  * following {@code LogManager} configuration properties (that you can set in the {@code
@@ -104,7 +105,8 @@ import java.util.logging.SimpleFormatter;
  *       (defaults to {@link LoggingLevel#ERROR}).
  *   <li>{@code com.google.cloud.logging.LoggingHandler.enhancers} specifies a comma separated list
  *       of {@link LoggingEnhancer} classes. This handler will call each enhancer list whenever it
- *       builds a {@link LogEntry} instance (defaults to empty list).
+ *       builds a {@link com.google.cloud.logging.LogEntry LogEntry} instance (defaults to empty
+ *       list).
  *   <li>{@code com.google.cloud.logging.LoggingHandler.resourceType} the type name to use when
  *       creating the default {@link MonitoredResource} (defaults to auto-detected resource type,
  *       else "global").
@@ -127,9 +129,9 @@ import java.util.logging.SimpleFormatter;
  *       agent. If set to CLOUD_LOGGING, logs will be sent directly to the Google Cloud Logging API.
  * </ul>
  *
- * <p>To add a {@code LoggingHandler} to an existing {@link Logger}, call {@link #addHandler(Logger,
- * LoggingHandler)} or {@link Logger#addHandler(Handler)}. Alternatively you can add the handler via
- * {@code logging.properties}. For example using the following line:
+ * <p>To add a {@code LoggingHandler} to an existing {@link Logger}, call {@link
+ * #addHandler(Logger,LoggingHandler)} or {@link Logger#addHandler(Handler)}. Alternatively you can
+ * add the handler via {@code logging.properties}. For example using the following line:
  *
  * <pre>
  * {@code com.example.mypackage.handlers=com.google.cloud.logging.LoggingHandler}
@@ -215,8 +217,8 @@ public class LoggingHandler extends Handler {
    * @param options options for the Cloud Logging service
    * @param monitoredResource the monitored resource to which log entries refer. If it is null then
    *     a default resource is created based on the project ID and deployment environment.
-   * @param enhancers List of {@link LoggingEnhancer} instances used to enhance any {@link LogEntry}
-   *     instances built by this handler.
+   * @param enhancers List of {@link LoggingEnhancer} instances used to enhance any {@link
+   *     com.google.cloud.logging.LogEntry LogEntry} instances built by this handler.
    */
   public LoggingHandler(
       String log,
@@ -238,8 +240,8 @@ public class LoggingHandler extends Handler {
    * @param options options for the Cloud Logging service
    * @param monitoredResource the monitored resource to which log entries refer. If it is null then
    *     a default resource is created based on the project ID and deployment environment.
-   * @param enhancers List of {@link LoggingEnhancer} instances used to enhance any {@link LogEntry}
-   *     instances built by this handler.
+   * @param enhancers List of {@link LoggingEnhancer} instances used to enhance any {@link
+   *     com.google.cloud.logging.LogEntry LogEntry} instances built by this handler.
    * @param destination the log destination {@link LogDestinationName} (see 'logName' parameter in
    *     https://cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry)
    */

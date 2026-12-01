@@ -387,8 +387,9 @@ public final class DatastoreHelper {
   /**
    * Gets a {@link com.google.datastore.utils.QuerySplitter}.
    *
-   * <p>The returned {@link com.google.datastore.utils.QuerySplitter#getSplits} cannot accept a
-   * query that contains inequality filters, a sort filter, or a missing kind.
+   * <p>The returned {@link com.google.datastore.utils.QuerySplitter QuerySplitter}'s {@code
+   * getSplits} method cannot accept a query that contains inequality filters, a sort filter, or a
+   * missing kind.
    */
   public static QuerySplitter getQuerySplitter() {
     return com.google.datastore.utils.QuerySplitterImpl.INSTANCE;

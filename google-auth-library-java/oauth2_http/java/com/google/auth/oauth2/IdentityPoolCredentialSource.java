@@ -57,7 +57,7 @@ public class IdentityPoolCredentialSource extends ExternalAccountCredentials.Cre
 
   /**
    * Gets the location of the credential source. This could be a file path or a URL, depending on
-   * the {@link IdentityPoolCredentialSourceType}.
+   * the {@code IdentityPoolCredentialSourceType}.
    *
    * @return The location of the credential source.
    */
@@ -78,8 +78,8 @@ public class IdentityPoolCredentialSource extends ExternalAccountCredentials.Cre
   /**
    * Gets the configuration for X.509-based workload credentials (mTLS), if configured.
    *
-   * @return The {@link CertificateConfig} object, or {@code null} if not configured for
-   *     certificate-based credentials.
+   * @return The {@link IdentityPoolCredentialSource.CertificateConfig} object, or {@code null} if
+   *     not configured for certificate-based credentials.
    */
   public @Nullable CertificateConfig getCertificateConfig() {
     return certificateConfig;

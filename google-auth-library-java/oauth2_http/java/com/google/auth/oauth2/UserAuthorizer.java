@@ -182,7 +182,7 @@ public class UserAuthorizer {
   /**
    * Returns the client authentication type as defined in RFC 7591.
    *
-   * @return The {@link ClientAuthenticationType}
+   * @return The {@link UserAuthorizer.ClientAuthenticationType}
    */
   public ClientAuthenticationType getClientAuthenticationType() {
     return clientAuthenticationType;
@@ -328,15 +328,15 @@ public class UserAuthorizer {
   }
 
   /**
-   * Handles OAuth2 authorization code exchange and returns a {@link TokenResponseWithConfig} object
-   * containing the tokens and configuration details.
+   * Handles OAuth2 authorization code exchange and returns a {@link
+   * UserAuthorizer.TokenResponseWithConfig} object containing the tokens and configuration details.
    *
    * @param code The authorization code received from the OAuth2 authorization server.
    * @param callbackUri The URI to which the authorization server redirected the user after granting
    *     authorization.
    * @param additionalParameters Additional parameters to include in the token exchange request.
-   * @return A {@link TokenResponseWithConfig} object containing the access token, refresh token (if
-   *     granted), and configuration details used in the OAuth flow.
+   * @return A {@link UserAuthorizer.TokenResponseWithConfig} object containing the access token,
+   *     refresh token (if granted), and configuration details used in the OAuth flow.
    * @throws IOException If an error occurs during the token exchange process.
    */
   public TokenResponseWithConfig getTokenResponseFromAuthCodeExchange(
@@ -612,7 +612,8 @@ public class UserAuthorizer {
     }
 
     /**
-     * Sets the {@link TokenStore} to use for long term token storage.
+     * Sets the {@link com.google.auth.oauth2.TokenStore TokenStore} to use for long term token
+     * storage.
      *
      * @param tokenStore the token store
      * @return this {@code Builder} object
@@ -697,9 +698,9 @@ public class UserAuthorizer {
     }
 
     /**
-     * Sets the optional {@link PKCEProvider} to enable Proof Key for Code Exchange to be used. This
-     * enhances security by using a code challenge and verifier to prevent authorization code
-     * interception attacks.
+     * Sets the optional {@link com.google.auth.oauth2.PKCEProvider PKCEProvider} to enable Proof
+     * Key for Code Exchange to be used. This enhances security by using a code challenge and
+     * verifier to prevent authorization code interception attacks.
      *
      * @param pkce the {@code PKCEProvider} to set
      * @return this {@code Builder} object
@@ -720,9 +721,9 @@ public class UserAuthorizer {
     }
 
     /**
-     * Sets the optional {@link ClientAuthenticationType}, one of the client authentication methods
-     * defined in RFC 7591. This specifies how your application authenticates itself to the
-     * authorization server.
+     * Sets the optional {@link UserAuthorizer.ClientAuthenticationType}, one of the client
+     * authentication methods defined in RFC 7591. This specifies how your application authenticates
+     * itself to the authorization server.
      *
      * @param clientAuthentication the {@code ClientAuthenticationType} to set
      * @return this {@code Builder} object
