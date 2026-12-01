@@ -64,7 +64,8 @@ final class StorageDataClient implements AutoCloseable {
 
   /**
    * Open a new {@link ObjectReadSession} using fast open: the ranges in {@code initialReadConfigs}
-   * are sent in the same request that opens the session, saving a round trip before the first bytes.
+   * are sent in the same request that opens the session, saving a round trip before the first
+   * bytes.
    *
    * @param initialReadConfigs the reads to send with the open, for example {@code
    *     ReadProjectionConfigs.asFutureBytes().withRangeSpec(RangeSpec.of(0, 1024))}; empty to only
