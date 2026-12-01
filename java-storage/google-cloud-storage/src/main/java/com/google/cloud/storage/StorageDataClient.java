@@ -63,17 +63,17 @@ final class StorageDataClient implements AutoCloseable {
   }
 
   /**
-   * Open a new {@link ObjectReadSession} using fast open: the ranges in {@code fastOpenConfigs} are
-   * sent in the same request that opens the session, saving a round trip before the first bytes.
+   * Open a new {@link ObjectReadSession} using fast open: the ranges in {@code initialReadConfigs}
+   * are sent in the same request that opens the session, saving a round trip before the first bytes.
    *
-   * @param fastOpenConfigs the reads to send with the open, for example {@code
+   * @param initialReadConfigs the reads to send with the open, for example {@code
    *     ReadProjectionConfigs.asFutureBytes().withRangeSpec(RangeSpec.of(0, 1024))}; empty to only
    *     open the session
    */
   ApiFuture<ObjectReadSession> readSession(
       BidiReadObjectRequest req,
       GrpcCallContext ctx,
-      List<ReadProjectionConfig<?>> fastOpenConfigs) {
+      List<ReadProjectionConfig<?>> initialReadConfigs) {
     checkArgument(
         req.getReadRangesList().isEmpty(),
         "ranges included in the initial request are not supported");
@@ -86,7 +86,7 @@ final class StorageDataClient implements AutoCloseable {
 
     // Add each fast open read to the session state. The open request below is built from the
     // state, so these reads are sent as part of the open.
-    for (ReadProjectionConfig<?> config : fastOpenConfigs) {
+    for (ReadProjectionConfig<?> config : initialReadConfigs) {
       long readId = state.newReadId();
       ObjectReadSessionStreamRead<?> read =
           config.cast().newRead(readId, retryContextProvider.create());
