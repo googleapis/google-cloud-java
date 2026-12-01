@@ -1591,6 +1591,11 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
             .setUniverseDomain(this.universeDomain)
             .setOverrideProperties(this.overrideProperties)
             .setProxyProperties(this.proxyProperties)
+            .setSslTrustStore(
+                this.sslTrustStorePath,
+                this.sslTrustStorePassword,
+                this.sslTrustStoreType,
+                this.sslTrustStoreProvider)
             .setHttpTransportFactory(this.httpTransportOptions.getHttpTransportFactory())
             .build();
 
