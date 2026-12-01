@@ -84,7 +84,7 @@ Parameters:
 
 `CertificateIdentityPoolSubjectTokenSupplier` compares each certificate's raw binary (DER) bytes against the leaf certificate and checks that the leaf appears first or is omitted, without verifying parent signatures.
 
-Run Recipe 1 twice with `-keyout /dev/null` and distinct outputs and subjects (for example, `-out leaf_cert.pem -subj "/CN=test-leaf"` and `-out intermediate_cert.pem -subj "/CN=test-intermediate"` so the order is easy to inspect), then concatenate them:
+Run the command in [1. Self-Signed Cert and Key](#1-self-signed-cert-and-key-single-cert-mtls-pair-rotation-cert-or-combined-bundle) twice with `-keyout /dev/null` and distinct outputs and subjects (for example, `-out leaf_cert.pem -subj "/CN=test-leaf"` and `-out intermediate_cert.pem -subj "/CN=test-intermediate"` so the order is easy to inspect), then concatenate them:
 
 ```bash
 cat leaf_cert.pem intermediate_cert.pem > trust_chain_with_leaf.pem   # valid: leaf first
@@ -132,7 +132,7 @@ cat leaf_cert.pem intermediate_cert.pem > test_chain_cert.pem
 
 Copy `test_chain_cert.pem` and `test_chain_key.pem` (and `root_cert.pem` only if a test explicitly verifies against a root trust anchor) into `oauth2_http/testresources/`, then delete the remaining scratch files (`*.csr`, CA keys, and individual certs). Client chains normally omit the root CA.
 
-Additional parameters beyond Recipe 1:
+Additional parameters beyond [1. Self-Signed Cert and Key](#1-self-signed-cert-and-key-single-cert-mtls-pair-rotation-cert-or-combined-bundle):
 - `-newkey ec -pkeyopt ec_paramgen_curve:prime256v1` (required for ECDSA): generate a NIST P-256 elliptic curve key (substitute `rsa:2048` for RSA)
 - `-addext "basicConstraints=critical,CA:TRUE"` (required on CAs): marks the certificate as a CA so chain verification accepts it
 - `-addext "keyUsage=..."` / `"extendedKeyUsage=..."` / `"subjectAltName=..."` (optional): sets key usage, Extended Key Usage (EKU), or SAN extensions when tests check them
@@ -153,10 +153,10 @@ openssl req -x509 -newkey rsa:2048 -noenc \
   -addext "subjectAltName=URI:spiffe://agents.global.proj-12345.system.id.goog/test-workload"
 ```
 
-Uses the same required and optional parameters as Recipe 1, plus:
+Uses the same required and optional parameters as [1. Self-Signed Cert and Key](#1-self-signed-cert-and-key-single-cert-mtls-pair-rotation-cert-or-combined-bundle), plus:
 - `-addext "subjectAltName=URI:spiffe://..."` (required): adds the SPIFFE URI SAN checked by `AgentIdentityCertificateValidationUtils`
 
-Pass `-keyout /dev/null` if the test only loads the certificate. For a signed SPIFFE chain, use Recipe 3 with this `subjectAltName` on the leaf.
+Pass `-keyout /dev/null` if the test only loads the certificate. For a signed SPIFFE chain, use [3. Signed Certificate Chain](#3-signed-certificate-chain-real-ca-signatures-or-full-chain-java-keystore-tests) with this `subjectAltName` on the leaf.
 
 ### Decoding and Debugging PEM Certificates
 
@@ -189,8 +189,8 @@ Verify key pairs, chains, and subject tokens:
 openssl x509 -in oauth2_http/testresources/mtls/test_cert.pem -pubkey -noout | openssl sha256
 openssl pkey -in oauth2_http/testresources/mtls/test_key.pem -pubout | openssl sha256
 
-# Verify a signed chain before deleting Recipe 3's scratch files (expect "leaf_cert.pem: OK")
-# Intentionally self-signed certs from Recipes 1 and 2 will fail verification.
+# Verify a signed chain before deleting the scratch files from section 3 (expect "leaf_cert.pem: OK")
+# Intentionally self-signed certs from sections 1 and 2 will fail verification.
 openssl verify -CAfile root_cert.pem -untrusted intermediate_cert.pem leaf_cert.pem
 
 # Same check when only the intermediate CA is available
