@@ -27,6 +27,7 @@ concurrency:
 jobs:
   filter:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     outputs:
       library: ${{ steps.filter.outputs.library }}
     steps:
@@ -45,6 +46,7 @@ jobs:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     permissions:
       contents: read
     steps:
