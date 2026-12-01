@@ -1122,24 +1122,8 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
       // The emulator has no Cloud Monitoring sink; report GCM as off so isEnableBuiltInMetrics()
       // is truthful.
       enableBuiltInMetrics = false;
-    } else if (builder.enableBuiltInMetrics
-        && !isDefaultUniverseHost(configuredHost)
-        && isBlank(getUniverseDomain())
-        && isBlank(environment.getUniverseDomain())
-        && isBlank(builder.monitoringHost)) {
-      // Fail closed for custom non-default hosts without an explicit metrics target so default-on
-      // Cloud Monitoring export never leaks credentials or telemetry to monitoring.googleapis.com.
-      enableBuiltInMetrics = false;
-      if (!builder.usePlainText) {
-        logger.log(
-            Level.WARNING,
-            "Disabling built-in Cloud Monitoring metrics because custom host {0} is configured"
-                + " without an explicit universeDomain, GOOGLE_CLOUD_UNIVERSE_DOMAIN, or"
-                + " monitoringHost.",
-            configuredHost);
-      }
     } else {
-      enableBuiltInMetrics = builder.enableBuiltInMetrics;
+      enableBuiltInMetrics = resolveBuiltInMetricsEnabled(builder);
     }
     resolvedMetricsProvider = resolved;
     // Enable location API when InstanceType is OMNI, unless explicitly disabled
@@ -1164,26 +1148,84 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
   }
 
   /**
-   * Returns {@code true} if {@code host} is unset (meaning the default endpoint will be used) or is
-   * a valid URL targeting a subdomain of {@code googleapis.com} (for example, {@code
-   * https://spanner.googleapis.com}).
-   *
-   * <p>Returns {@code false} for any custom host, bare {@code googleapis.com}, or URL without a
-   * valid scheme/hostname (for example, {@code spanner.googleapis.com:443}), so built-in Cloud
-   * Monitoring export is safely disabled unless a monitoring target is explicitly configured.
+   * Resolves whether built-in Cloud Monitoring metrics should be enabled for non-Omni, non-emulator
+   * clients. Precedence mirrors runtime channel selection in {@link GapicSpannerRpc} and GAX {@code
+   * ClientContext}: an opaque {@link TransportChannelProvider} or an {@link
+   * InstantiatingGrpcChannelProvider} with an explicit endpoint overrides {@code setHost(...)}; an
+   * endpoint-less {@link InstantiatingGrpcChannelProvider} checks {@code
+   * spannerStubSettings.getEndpoint()} (used by GAX {@code ClientContext} at runtime) and falls
+   * through to the resolved {@link #getHost()}. Any non-standard endpoint (anything other than
+   * {@code spanner.<resolvedUniverseDomain>[:443]}, including regional, private/restricted,
+   * custom-port, or opaque providers) disables built-in Cloud Monitoring metrics unless an explicit
+   * {@code monitoringHost} is configured.
    */
-  private static boolean isDefaultUniverseHost(@Nullable String host) {
-    if (Strings.isNullOrEmpty(host)) {
-      return true;
-    }
-    try {
-      String normalized = Ascii.toLowerCase(new URL(host).getHost());
-      String defaultUniverseSuffix = "." + GOOGLE_DEFAULT_UNIVERSE;
-      return normalized.length() > defaultUniverseSuffix.length()
-          && normalized.endsWith(defaultUniverseSuffix);
-    } catch (MalformedURLException e) {
+  private boolean resolveBuiltInMetricsEnabled(Builder builder) {
+    if (!builder.enableBuiltInMetrics) {
       return false;
     }
+    if (!isBlank(builder.monitoringHost)) {
+      return true;
+    }
+    if (channelProvider instanceof InstantiatingGrpcChannelProvider) {
+      String endpoint = ((InstantiatingGrpcChannelProvider) channelProvider).getEndpoint();
+      if (endpoint != null) {
+        if (isStandardSpannerEndpoint(endpoint, /* requireHttpsScheme= */ false)) {
+          return true;
+        }
+        warnBuiltInMetricsDisabled(builder, "TransportChannelProvider", endpoint);
+        return false;
+      }
+      String stubEndpoint = spannerStubSettings.getEndpoint();
+      if (stubEndpoint != null
+          && !isStandardSpannerEndpoint(stubEndpoint, /* requireHttpsScheme= */ false)) {
+        warnBuiltInMetricsDisabled(builder, "TransportChannelProvider", stubEndpoint);
+        return false;
+      }
+    } else if (channelProvider != null) {
+      warnBuiltInMetricsDisabled(
+          builder, "TransportChannelProvider", channelProvider.getClass().getName());
+      return false;
+    }
+    String host = getHost();
+    if (Strings.isNullOrEmpty(host)
+        || isStandardSpannerEndpoint(host, /* requireHttpsScheme= */ true)) {
+      return true;
+    }
+    warnBuiltInMetricsDisabled(builder, "host", host);
+    return false;
+  }
+
+  private void warnBuiltInMetricsDisabled(Builder builder, String targetType, String target) {
+    if (!builder.usePlainText && !usesNoCredentials()) {
+      logger.log(
+          Level.WARNING,
+          "Disabling built-in Cloud Monitoring metrics because custom {0} ({1}) is configured"
+              + " without an explicit monitoringHost.",
+          new Object[] {targetType, target});
+    }
+  }
+
+  /**
+   * Returns {@code true} if {@code endpoint} matches the standard Spanner endpoint for the resolved
+   * universe domain (case-insensitive): {@code https://spanner.<universeDomain>[:443][/]} when
+   * {@code requireHttpsScheme} is {@code true} (for {@link Builder#setHost(String)}), or {@code
+   * spanner.<universeDomain>:443} when {@code requireHttpsScheme} is {@code false} (for {@link
+   * InstantiatingGrpcChannelProvider#getEndpoint()}). Regional, private/restricted, custom-port,
+   * non-HTTPS, and malformed values return {@code false}.
+   */
+  private boolean isStandardSpannerEndpoint(String endpoint, boolean requireHttpsScheme) {
+    String expected =
+        Ascii.toLowerCase(
+            String.format("%s.%s", SPANNER_SERVICE_NAME, getResolvedUniverseDomain()));
+    String normalized = Ascii.toLowerCase(endpoint);
+    if (!requireHttpsScheme) {
+      return normalized.equals(expected + ":443");
+    }
+    if (normalized.endsWith("/")) {
+      normalized = normalized.substring(0, normalized.length() - 1);
+    }
+    return normalized.equals("https://" + expected)
+        || normalized.equals("https://" + expected + ":443");
   }
 
   /** Returns {@code true} if {@code value} is null or contains only whitespace characters. */
@@ -3348,11 +3390,26 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
   /**
    * Returns true if built-in metrics are exported to the default Cloud Monitoring (GCM)
    * destination. Always false for {@link InstanceType#OMNI} clients and when the emulator is
-   * enabled, where the GCM sink is unavailable, and automatically disabled when a custom non-{@code
-   * *.googleapis.com} host (including a scheme-less host) is configured via {@link
-   * Builder#setHost(String)} without an explicit {@code universeDomain}, {@code
-   * GOOGLE_CLOUD_UNIVERSE_DOMAIN}, or {@code monitoringHost}. This flag does not affect a
-   * caller-owned client-metrics destination configured with {@link
+   * enabled, where the GCM sink is unavailable. Automatically disabled when:
+   *
+   * <ul>
+   *   <li>A non-standard host is configured via {@link Builder#setHost(String)} — anything other
+   *       than {@code https://spanner.<universeDomain>[:443]} for the resolved universe domain
+   *       (including regional, private/restricted, custom-port, or scheme-less hosts) — unless an
+   *       explicit {@code monitoringHost} is configured via {@link
+   *       Builder#setMonitoringHost(String)} or {@code SPANNER_MONITORING_HOST}.
+   *   <li>A custom {@link TransportChannelProvider} is configured via {@link
+   *       Builder#setChannelProvider(TransportChannelProvider)} — either an {@link
+   *       InstantiatingGrpcChannelProvider} whose endpoint does not match {@code
+   *       spanner.<universeDomain>:443} (including regional, private/restricted, or custom-port
+   *       endpoints) or an arbitrary {@link TransportChannelProvider} whose endpoint cannot be
+   *       inspected — unless an explicit {@code monitoringHost} is configured via {@link
+   *       Builder#setMonitoringHost(String)} or {@code SPANNER_MONITORING_HOST} (note that {@code
+   *       setMonitoringHost} is currently deprecated/{@code @ObsoleteApi} and remains the explicit
+   *       opt-in for non-standard endpoints and custom channel providers).
+   * </ul>
+   *
+   * <p>This flag does not affect a caller-owned client-metrics destination configured with {@link
    * Builder#setClientMetricsProvider(MetricsProvider)}.
    */
   public boolean isEnableBuiltInMetrics() {

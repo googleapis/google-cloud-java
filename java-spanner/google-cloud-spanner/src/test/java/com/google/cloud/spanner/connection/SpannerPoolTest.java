@@ -33,6 +33,7 @@ import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.withSettings;
 
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
+import com.google.api.gax.grpc.testing.LocalChannelProvider;
 import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.auth.Credentials;
 import com.google.auth.oauth2.AccessToken;
@@ -1446,6 +1447,24 @@ public class SpannerPoolTest {
     }
   }
 
+  public static final class CustomEndpointExternalChannelProvider
+      implements ConnectionOptions.ExternalChannelProvider {
+    @Override
+    public TransportChannelProvider getChannelProvider(String host, int port) {
+      return InstantiatingGrpcChannelProvider.newBuilder()
+          .setEndpoint("spanner.tpc.example:443")
+          .build();
+    }
+  }
+
+  public static final class OpaqueExternalChannelProvider
+      implements ConnectionOptions.ExternalChannelProvider {
+    @Override
+    public TransportChannelProvider getChannelProvider(String host, int port) {
+      return LocalChannelProvider.create("spanner-pool-opaque-channel-provider");
+    }
+  }
+
   @Test
   public void testSpannerPoolKeyChannelProvider() throws Throwable {
     ConnectionOptionsTest.runWithSystemPropertyEnabled(
@@ -1814,5 +1833,53 @@ public class SpannerPoolTest {
           assertNotEquals(omittedKey, SpannerPoolKey.of(explicit));
           assertNotEquals(omittedKey, SpannerPoolKey.of(whitespace));
         });
+  }
+
+  @Test
+  public void testChannelProviderPropertyDisablesBuiltInMetrics() {
+    String previousEnableChannelProvider =
+        System.getProperty(ConnectionOptions.ENABLE_CHANNEL_PROVIDER_SYSTEM_PROPERTY);
+    System.setProperty(ConnectionOptions.ENABLE_CHANNEL_PROVIDER_SYSTEM_PROPERTY, "true");
+    SpannerOptions.useEnvironment(new SpannerOptions.SpannerEnvironment() {});
+    try {
+      Credentials realCredentials = GoogleCredentials.create(new AccessToken("test-token", null));
+
+      ConnectionOptions customEndpointOptions =
+          ConnectionOptions.newBuilder()
+              .setUri(
+                  "cloudspanner:/projects/p/instances/i/databases/d;channelProvider="
+                      + CustomEndpointExternalChannelProvider.class.getName())
+              .setCredentials(realCredentials)
+              .build();
+      try (Spanner spanner =
+          SpannerPool.INSTANCE.createSpanner(
+              SpannerPoolKey.of(customEndpointOptions), customEndpointOptions)) {
+        assertFalse(spanner.getOptions().isEnableBuiltInMetrics());
+        assertNull(spanner.getOptions().getBuiltInOpenTelemetry());
+      }
+
+      ConnectionOptions opaqueProviderOptions =
+          ConnectionOptions.newBuilder()
+              .setUri(
+                  "cloudspanner:/projects/p/instances/i/databases/d;channelProvider="
+                      + OpaqueExternalChannelProvider.class.getName())
+              .setCredentials(realCredentials)
+              .build();
+      try (Spanner spanner =
+          SpannerPool.INSTANCE.createSpanner(
+              SpannerPoolKey.of(opaqueProviderOptions), opaqueProviderOptions)) {
+        assertFalse(spanner.getOptions().isEnableBuiltInMetrics());
+        assertNull(spanner.getOptions().getBuiltInOpenTelemetry());
+      }
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+      if (previousEnableChannelProvider == null) {
+        System.clearProperty(ConnectionOptions.ENABLE_CHANNEL_PROVIDER_SYSTEM_PROPERTY);
+      } else {
+        System.setProperty(
+            ConnectionOptions.ENABLE_CHANNEL_PROVIDER_SYSTEM_PROPERTY,
+            previousEnableChannelProvider);
+      }
+    }
   }
 }

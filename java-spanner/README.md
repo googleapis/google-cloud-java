@@ -165,7 +165,14 @@ SpannerOptions options = SpannerOptions.newBuilder()
 
 You can also disable the default Cloud Monitoring export by setting `SPANNER_DISABLE_BUILTIN_METRICS` to `true`. These controls affect only the Cloud Monitoring export. They do not affect a caller-owned client-metrics export configured with `CustomOpenTelemetryMetricsProvider`.
 
-When a custom non-`*.googleapis.com` host is configured via `SpannerOptions.Builder.setHost(...)` (or a JDBC/Connection URL host or `endpoint` property) without setting `setUniverseDomain(...)`, `GOOGLE_CLOUD_UNIVERSE_DOMAIN`, `setMonitoringHost(...)`, or `SPANNER_MONITORING_HOST`, the default Cloud Monitoring export is automatically disabled so telemetry and credentials are not sent to `monitoring.googleapis.com`.
+The default Cloud Monitoring export is only enabled automatically when connecting to the standard Spanner endpoint for your configured universe domain (`https://spanner.<universeDomain>[:443]`).
+
+Cloud Monitoring export is automatically disabled so credentials and telemetry are not sent to `monitoring.googleapis.com` if you configure:
+
+* A non-standard host or endpoint (such as a regional, private/restricted, or custom-port endpoint) via `SpannerOptions.Builder.setHost(...)` or a Connection/JDBC URL.
+* A custom `TransportChannelProvider` via `SpannerOptions.Builder.setChannelProvider(...)` or the Connection/JDBC `channelProvider` property, unless it is an `InstantiatingGrpcChannelProvider` targeting `spanner.<universeDomain>:443`.
+
+If you still want to export built-in metrics in those cases, set `SPANNER_MONITORING_HOST` or `SpannerOptions.Builder.setMonitoringHost(...)` (note that `setMonitoringHost` is currently deprecated, though it remains the explicit opt-in for non-standard endpoints).
 
 > Note: Client-side metrics needs `monitoring.timeSeries.create` IAM permission to export metrics data to Cloud Monitoring. Ask your administrator to grant your service account the [Monitoring Metric Writer](https://cloud.google.com/iam/docs/roles-permissions/monitoring#monitoring.metricWriter) (roles/monitoring.metricWriter) IAM role on the project.
 

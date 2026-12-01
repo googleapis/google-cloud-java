@@ -3307,39 +3307,50 @@ public class GapicSpannerRpcTest {
 
   @Test
   public void testShutdownOneOfTwoRpcsDoesNotCloseOptionsBuiltInMetrics() {
-    SpannerOptions options =
-        SpannerOptions.newBuilder()
-            .setProjectId("[PROJECT]")
-            .setHost("http://localhost:1")
-            .setUniverseDomain(Credentials.GOOGLE_DEFAULT_UNIVERSE)
-            .setChannelConfigurator(ManagedChannelBuilder::usePlaintext)
-            .setCredentials(STATIC_CREDENTIALS)
-            .setEmulatorHost(null)
-            .build();
-    GapicSpannerRpc rpc1 = new GapicSpannerRpc(options);
-    GapicSpannerRpc rpc2 = new GapicSpannerRpc(options);
+    SpannerOptions.useEnvironment(
+        new SpannerOptions.SpannerEnvironment() {
+          @SuppressWarnings("deprecation")
+          @Override
+          public String getMonitoringHost() {
+            return "monitoring.googleapis.com:443";
+          }
+        });
     try {
-      OpenTelemetry beforeShutdown = options.getBuiltInOpenTelemetry();
-      assertNotNull(beforeShutdown);
+      SpannerOptions options =
+          SpannerOptions.newBuilder()
+              .setProjectId("[PROJECT]")
+              .setHost("http://localhost:1")
+              .setChannelConfigurator(ManagedChannelBuilder::usePlaintext)
+              .setCredentials(STATIC_CREDENTIALS)
+              .setEmulatorHost(null)
+              .build();
+      GapicSpannerRpc rpc1 = new GapicSpannerRpc(options);
+      GapicSpannerRpc rpc2 = new GapicSpannerRpc(options);
+      try {
+        OpenTelemetry beforeShutdown = options.getBuiltInOpenTelemetry();
+        assertNotNull(beforeShutdown);
 
-      rpc2.shutdown();
-
-      assertSame(beforeShutdown, options.getBuiltInOpenTelemetry());
-
-      rpc1.shutdown();
-      options.getService().close();
-
-      OpenTelemetry afterSpannerClose = options.getBuiltInOpenTelemetry();
-      assertNotNull(afterSpannerClose);
-      assertNotSame(beforeShutdown, afterSpannerClose);
-    } finally {
-      if (!rpc1.isClosed()) {
-        rpc1.shutdown();
-      }
-      if (!rpc2.isClosed()) {
         rpc2.shutdown();
+
+        assertSame(beforeShutdown, options.getBuiltInOpenTelemetry());
+
+        rpc1.shutdown();
+        options.getService().close();
+
+        OpenTelemetry afterSpannerClose = options.getBuiltInOpenTelemetry();
+        assertNotNull(afterSpannerClose);
+        assertNotSame(beforeShutdown, afterSpannerClose);
+      } finally {
+        if (!rpc1.isClosed()) {
+          rpc1.shutdown();
+        }
+        if (!rpc2.isClosed()) {
+          rpc2.shutdown();
+        }
+        options.getService().close();
       }
-      options.getService().close();
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
     }
   }
 
