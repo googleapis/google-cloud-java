@@ -81,7 +81,7 @@ final class StorageDataClient implements AutoCloseable {
     checkArgument(
         req.getReadRangesList().isEmpty(),
         "ranges included in the initial request are not supported");
-    checkArgument(fastOpenConfigs.size() <= 1, "at most one fast open read is supported");
+    checkArgument(initialReadConfigs.size() <= 1, "at most one fast open read is supported");
     ObjectReadSessionState state = new ObjectReadSessionState(ctx, req);
 
     ZeroCopyBidiStreamingCallable<BidiReadObjectRequest, BidiReadObjectResponse> callable =
@@ -91,6 +91,7 @@ final class StorageDataClient implements AutoCloseable {
 
     // Add each fast open read to the session state. The open request below is built from the
     // state, so these reads are sent as part of the open.
+    Map<ReadProjectionConfig<?>, ObjectReadSessionStreamRead<?>> fastOpenReads = new HashMap<>();
     for (ReadProjectionConfig<?> config : initialReadConfigs) {
       long readId = state.newReadId();
       ObjectReadSessionStreamRead<?> read =
