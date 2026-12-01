@@ -80,9 +80,10 @@ public final class ITFastOpenFakeTest {
         Storage storage = fakeServer.getGrpcStorageOptions().getService()) {
       StorageDataClient dataClient = maybeGetStorageDataClient(storage);
 
-      ObjectReadSession session =
-          dataClient.readSession(OPEN, CTX, ImmutableList.of(READ_10_TO_20)).get(5, SECONDS);
-      session.close();
+      try (ObjectReadSession ignored =
+          dataClient.readSession(OPEN, CTX, ImmutableList.of(READ_10_TO_20)).get(5, SECONDS)) {
+        // open and close the session
+      }
     }
 
     assertThat(requestsReceived).containsExactly(OPEN_WITH_READ_OF_10_TO_20);
@@ -96,9 +97,10 @@ public final class ITFastOpenFakeTest {
         Storage storage = fakeServer.getGrpcStorageOptions().getService()) {
       StorageDataClient dataClient = maybeGetStorageDataClient(storage);
 
-      ObjectReadSession session =
-          dataClient.readSession(OPEN, CTX, ImmutableList.of()).get(5, SECONDS);
-      session.close();
+      try (ObjectReadSession ignored =
+          dataClient.readSession(OPEN, CTX, ImmutableList.of()).get(5, SECONDS)) {
+        // open and close the session
+      }
     }
 
     assertThat(requestsReceived).containsExactly(OPEN);
