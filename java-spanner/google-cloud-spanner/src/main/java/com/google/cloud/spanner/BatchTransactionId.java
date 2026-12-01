@@ -16,6 +16,7 @@
 
 package com.google.cloud.spanner;
 
+import com.google.api.core.InternalApi;
 import com.google.cloud.Timestamp;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Preconditions;
@@ -42,15 +43,28 @@ public class BatchTransactionId implements Serializable {
     this.timestamp = Preconditions.checkNotNull(timestamp);
   }
 
-  ByteString getTransactionId() {
+  /** Creates a {@link BatchTransactionId} from its component fields for internal use. */
+  @InternalApi
+  public static BatchTransactionId create(
+      String sessionId, ByteString transactionId, Timestamp timestamp) {
+    return new BatchTransactionId(sessionId, transactionId, timestamp);
+  }
+
+  /** Returns the underlying Spanner transaction ID bytes. */
+  @InternalApi
+  public ByteString getTransactionId() {
     return transactionId;
   }
 
-  String getSessionId() {
+  /** Returns the Spanner session resource name associated with this batch transaction. */
+  @InternalApi
+  public String getSessionId() {
     return sessionId;
   }
 
-  Timestamp getTimestamp() {
+  /** Returns the read timestamp of this batch transaction. */
+  @InternalApi
+  public Timestamp getTimestamp() {
     return timestamp;
   }
 

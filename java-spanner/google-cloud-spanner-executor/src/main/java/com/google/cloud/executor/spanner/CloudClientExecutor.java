@@ -78,6 +78,7 @@ import com.google.cloud.spanner.encryption.CustomerManagedEncryption;
 import com.google.cloud.spanner.v1.stub.SpannerStubSettings;
 import com.google.cloud.trace.v1.TraceServiceClient;
 import com.google.cloud.trace.v1.TraceServiceSettings;
+import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Function;
 import com.google.common.base.Joiner;
 import com.google.common.base.Preconditions;
@@ -168,9 +169,6 @@ import io.opentelemetry.context.Scope;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-import java.io.Serializable;
 import java.math.BigDecimal;
 import java.text.ParseException;
 import java.time.Duration;
@@ -664,7 +662,8 @@ public class CloudClientExecutor extends CloudExecutor {
               TimestampBound.ofReadTimestamp(Timestamp.fromProto(action.getBatchTxnTime()));
           batchTxn = batchClient.batchReadOnlyTransaction(timestampBound);
         } else if (action.hasTid()) {
-          BatchTransactionId tId = unmarshall(action.getTid());
+          BatchTransactionId tId =
+              BatchSerializationHelper.unmarshallBatchTransactionId(action.getTid());
           batchTxn = batchClient.batchReadOnlyTransaction(tId);
         } else {
           throw SpannerExceptionFactory.newSpannerException(
@@ -673,7 +672,9 @@ public class CloudClientExecutor extends CloudExecutor {
         SpannerActionOutcome outcome =
             SpannerActionOutcome.newBuilder()
                 .setStatus(toProto(Status.OK))
-                .setBatchTxnId(marshall(batchTxn.getBatchTransactionId()))
+                .setBatchTxnId(
+                    BatchSerializationHelper.marshallBatchTransactionId(
+                        batchTxn.getBatchTransactionId()))
                 .build();
         initReadState();
         return sender.sendOutcome(outcome);
@@ -2166,8 +2167,30 @@ public class CloudClientExecutor extends CloudExecutor {
     }
   }
 
+  /** Builds the cloud {@link KeySet} for a batch read using the provided table {@link Metadata}. */
+  static KeySet buildReadKeySet(ReadAction request, Metadata metadata) throws SpannerException {
+    List<com.google.spanner.v1.Type> typeList = new ArrayList<>();
+    for (int i = 0; i < request.getColumnCount(); ++i) {
+      typeList.add(metadata.getColumnType(request.getTable(), request.getColumn(i)));
+    }
+    return keySetProtoToCloudKeySet(request.getKeys(), typeList);
+  }
+
+  /** Builds {@link PartitionOptions} for a batch read partition request. */
+  static PartitionOptions buildReadPartitionOptions(GenerateDbPartitionsForReadAction action) {
+    PartitionOptions.Builder partitionOptionsBuilder = PartitionOptions.newBuilder();
+    if (action.getDesiredBytesPerPartition() > 0) {
+      partitionOptionsBuilder.setPartitionSizeBytes(action.getDesiredBytesPerPartition());
+    }
+    if (action.hasMaxPartitionCount()) {
+      partitionOptionsBuilder.setMaxPartitions(action.getMaxPartitionCount());
+    }
+    return partitionOptionsBuilder.build();
+  }
+
   /** Execute action that generates database partitions for the given read. */
-  private Status executeGenerateDbPartitionsRead(
+  @VisibleForTesting
+  Status executeGenerateDbPartitionsRead(
       GenerateDbPartitionsForReadAction action,
       OutcomeSender sender,
       ExecutionFlowContext executionContext) {
@@ -2177,23 +2200,13 @@ public class CloudClientExecutor extends CloudExecutor {
       executionContext.setMetadata(metadata);
       ReadAction request = action.getRead();
 
-      List<com.google.spanner.v1.Type> typeList = new ArrayList<>();
-      for (int i = 0; i < request.getColumnCount(); ++i) {
-        typeList.add(executionContext.getColumnType(request.getTable(), request.getColumn(i)));
-      }
-      KeySet keySet = keySetProtoToCloudKeySet(request.getKeys(), typeList);
-      PartitionOptions.Builder partitionOptionsBuilder = PartitionOptions.newBuilder();
-      if (action.hasDesiredBytesPerPartition() && action.getDesiredBytesPerPartition() > 0) {
-        partitionOptionsBuilder.setPartitionSizeBytes(action.getDesiredBytesPerPartition());
-      }
-      if (action.hasMaxPartitionCount()) {
-        partitionOptionsBuilder.setMaxPartitions(action.getMaxPartitionCount());
-      }
+      KeySet keySet = buildReadKeySet(request, metadata);
+      PartitionOptions partitionOptions = buildReadPartitionOptions(action);
       List<Partition> parts;
       if (request.hasIndex()) {
         parts =
             batchTxn.partitionReadUsingIndex(
-                partitionOptionsBuilder.build(),
+                partitionOptions,
                 request.getTable(),
                 request.getIndex(),
                 keySet,
@@ -2201,7 +2214,7 @@ public class CloudClientExecutor extends CloudExecutor {
       } else {
         parts =
             batchTxn.partitionRead(
-                partitionOptionsBuilder.build(),
+                partitionOptions,
                 request.getTable(),
                 keySet,
                 new ArrayList<>(request.getColumnList()));
@@ -2210,7 +2223,9 @@ public class CloudClientExecutor extends CloudExecutor {
       for (Partition part : parts) {
         batchPartitions.add(
             BatchPartition.newBuilder()
-                .setPartition(marshall(part))
+                .setPartition(
+                    BatchSerializationHelper.marshallReadPartition(
+                        part.getPartitionToken(), action))
                 .setPartitionToken(part.getPartitionToken())
                 .setTable(request.getTable())
                 .setIndex(request.getIndex())
@@ -2235,7 +2250,7 @@ public class CloudClientExecutor extends CloudExecutor {
   }
 
   /** Execute action that generates database partitions for the given query. */
-  private Options.ReadQueryUpdateTransactionOption buildSecureContextOption(
+  private static Options.ReadQueryUpdateTransactionOption buildSecureContextOption(
       Map<String, com.google.spanner.executor.v1.Value> secureContextMap) {
     if (secureContextMap != null && !secureContextMap.isEmpty()) {
       com.google.spanner.v1.RequestOptions.ClientContext.Builder clientContextBuilder =
@@ -2261,7 +2276,7 @@ public class CloudClientExecutor extends CloudExecutor {
     return null;
   }
 
-  private void addSecureContextOption(
+  private static void addSecureContextOption(
       Map<String, com.google.spanner.executor.v1.Value> secureContextMap,
       List<? super Options.ReadQueryUpdateTransactionOption> optionsList) {
     Options.ReadQueryUpdateTransactionOption secureContextOption =
@@ -2271,34 +2286,51 @@ public class CloudClientExecutor extends CloudExecutor {
     }
   }
 
-  private Status executeGenerateDbPartitionsQuery(
+  /** Builds a cloud {@link Statement} with bound parameters for a batch query partition request. */
+  static Statement buildQueryStatement(GenerateDbPartitionsForQueryAction action) {
+    Statement.Builder stmt = Statement.newBuilder(action.getQuery().getSql());
+    for (int i = 0; i < action.getQuery().getParamsCount(); ++i) {
+      stmt.bind(action.getQuery().getParams(i).getName())
+          .to(
+              valueProtoToCloudValue(
+                  action.getQuery().getParams(i).getType(),
+                  action.getQuery().getParams(i).getValue()));
+    }
+    return stmt.build();
+  }
+
+  /** Builds {@link Options.QueryOption} entries for a batch query partition request. */
+  static Options.QueryOption[] buildQueryOptions(GenerateDbPartitionsForQueryAction action) {
+    List<Options.QueryOption> queryOptions = new ArrayList<>();
+    addSecureContextOption(action.getQuery().getSecureContextMap(), queryOptions);
+    return queryOptions.toArray(new Options.QueryOption[0]);
+  }
+
+  /** Builds {@link PartitionOptions} for a batch query partition request. */
+  static PartitionOptions buildQueryPartitionOptions(GenerateDbPartitionsForQueryAction action) {
+    return PartitionOptions.newBuilder()
+        .setPartitionSizeBytes(action.getDesiredBytesPerPartition())
+        .build();
+  }
+
+  @VisibleForTesting
+  Status executeGenerateDbPartitionsQuery(
       GenerateDbPartitionsForQueryAction action,
       OutcomeSender sender,
       ExecutionFlowContext executionContext) {
     try {
       BatchReadOnlyTransaction batchTxn = executionContext.getBatchTxn();
-      Statement.Builder stmt = Statement.newBuilder(action.getQuery().getSql());
-      List<Options.QueryOption> queryOptions = new ArrayList<>();
-      addSecureContextOption(action.getQuery().getSecureContextMap(), queryOptions);
-      for (int i = 0; i < action.getQuery().getParamsCount(); ++i) {
-        stmt.bind(action.getQuery().getParams(i).getName())
-            .to(
-                valueProtoToCloudValue(
-                    action.getQuery().getParams(i).getType(),
-                    action.getQuery().getParams(i).getValue()));
-      }
-      PartitionOptions partitionOptions =
-          PartitionOptions.newBuilder()
-              .setPartitionSizeBytes(action.getDesiredBytesPerPartition())
-              .build();
-      List<Partition> parts =
-          batchTxn.partitionQuery(
-              partitionOptions, stmt.build(), queryOptions.toArray(new Options.QueryOption[0]));
+      Statement stmt = buildQueryStatement(action);
+      Options.QueryOption[] queryOptions = buildQueryOptions(action);
+      PartitionOptions partitionOptions = buildQueryPartitionOptions(action);
+      List<Partition> parts = batchTxn.partitionQuery(partitionOptions, stmt, queryOptions);
       List<BatchPartition> batchPartitions = new ArrayList<>();
       for (Partition part : parts) {
         batchPartitions.add(
             BatchPartition.newBuilder()
-                .setPartition(marshall(part))
+                .setPartition(
+                    BatchSerializationHelper.marshallQueryPartition(
+                        part.getPartitionToken(), action))
                 .setPartitionToken(part.getPartitionToken())
                 .build());
       }
@@ -2322,7 +2354,8 @@ public class CloudClientExecutor extends CloudExecutor {
   }
 
   /** Execute a read or query for the given partitions. */
-  private Status executeExecutePartition(
+  @VisibleForTesting
+  Status executeExecutePartition(
       boolean useMultiplexedSession,
       ExecutePartitionAction action,
       OutcomeSender sender,
@@ -2334,12 +2367,13 @@ public class CloudClientExecutor extends CloudExecutor {
         throw SpannerExceptionFactory.newSpannerException(
             ErrorCode.INVALID_ARGUMENT, "Invalid batchPartition " + action);
       }
+      // Decode and validate untrusted partition bytes before mutating sender state.
+      Partition partition = BatchSerializationHelper.unmarshallPartition(partitionBinary);
       if (action.getPartition().hasTable()) {
         sender.initForBatchRead(action.getPartition().getTable(), action.getPartition().getIndex());
       } else {
         sender.initForQuery();
       }
-      Partition partition = unmarshall(partitionBinary);
       executionContext.startRead();
       ResultSet result = batchTxn.execute(partition);
       return processResults(useMultiplexedSession, result, 0, sender, executionContext);
@@ -3943,23 +3977,6 @@ public class CloudClientExecutor extends CloudExecutor {
         throw SpannerExceptionFactory.newSpannerException(
             ErrorCode.INVALID_ARGUMENT, "Unsupported cloud type: " + cloudTypeProto);
     }
-  }
-
-  /** Unmarshall ByteString to serializable object. */
-  private <T extends Serializable> T unmarshall(ByteString input)
-      throws IOException, ClassNotFoundException {
-    ObjectInputStream objectInputStream = new ObjectInputStream(input.newInput());
-    return (T) objectInputStream.readObject();
-  }
-
-  /** Marshall a serializable object into ByteString. */
-  private <T extends Serializable> ByteString marshall(T object) throws IOException {
-    ByteString.Output output = ByteString.newOutput();
-    ObjectOutputStream objectOutputStream = new ObjectOutputStream(output);
-    objectOutputStream.writeObject(object);
-    objectOutputStream.flush();
-    objectOutputStream.close();
-    return output.toByteString();
   }
 
   /** Build Timestamp from micros. */

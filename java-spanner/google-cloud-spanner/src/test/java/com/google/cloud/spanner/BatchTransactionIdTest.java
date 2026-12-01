@@ -17,6 +17,9 @@
 package com.google.cloud.spanner;
 
 import static com.google.common.testing.SerializableTester.reserializeAndAssert;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertThrows;
 
 import com.google.cloud.Timestamp;
 import com.google.common.testing.EqualsTester;
@@ -53,5 +56,35 @@ public class BatchTransactionIdTest {
     reserializeAndAssert(
         new BatchTransactionId(
             "testSession", ByteString.copyFromUtf8("testTxn"), Timestamp.MIN_VALUE));
+  }
+
+  @Test
+  public void internalApiCreateAndGetters() {
+    ByteString txnId = ByteString.copyFromUtf8("txn-123");
+    Timestamp timestamp = Timestamp.ofTimeSecondsAndNanos(1700000000L, 123456789);
+    BatchTransactionId created =
+        BatchTransactionId.create(
+            "projects/p/instances/i/databases/d/sessions/s", txnId, timestamp);
+
+    assertEquals("projects/p/instances/i/databases/d/sessions/s", created.getSessionId());
+    assertEquals(txnId, created.getTransactionId());
+    assertEquals(timestamp, created.getTimestamp());
+    assertEquals(
+        new BatchTransactionId("projects/p/instances/i/databases/d/sessions/s", txnId, timestamp),
+        created);
+
+    NullPointerException nullSessionEx =
+        assertThrows(
+            NullPointerException.class, () -> BatchTransactionId.create(null, txnId, timestamp));
+    assertNull(nullSessionEx.getMessage());
+    NullPointerException nullTxnIdEx =
+        assertThrows(
+            NullPointerException.class,
+            () -> BatchTransactionId.create("session", null, timestamp));
+    assertNull(nullTxnIdEx.getMessage());
+    NullPointerException nullTimestampEx =
+        assertThrows(
+            NullPointerException.class, () -> BatchTransactionId.create("session", txnId, null));
+    assertNull(nullTimestampEx.getMessage());
   }
 }

@@ -16,6 +16,10 @@
 
 package com.google.cloud.spanner;
 
+import com.google.api.core.InternalApi;
+import com.google.cloud.spanner.Options.QueryOption;
+import com.google.cloud.spanner.Options.ReadOption;
+import com.google.common.base.Preconditions;
 import com.google.protobuf.ByteString;
 import java.io.Serializable;
 import java.util.Objects;
@@ -90,6 +94,45 @@ public class Partition implements Serializable {
       Statement statement,
       Options queryOption) {
     return new Partition(partitionToken, partitionOptions, statement, queryOption);
+  }
+
+  /** Creates a read {@link Partition} from its component fields for internal use. */
+  @InternalApi
+  public static Partition createReadPartition(
+      ByteString partitionToken,
+      PartitionOptions partitionOptions,
+      String table,
+      String index,
+      KeySet keys,
+      Iterable<String> columns,
+      ReadOption... options) {
+    Preconditions.checkNotNull(partitionToken);
+    Preconditions.checkNotNull(table);
+    Preconditions.checkNotNull(keys);
+    Preconditions.checkNotNull(columns);
+    Preconditions.checkNotNull(options);
+    return createReadPartition(
+        partitionToken,
+        partitionOptions,
+        table,
+        index,
+        keys,
+        columns,
+        Options.fromReadOptions(options));
+  }
+
+  /** Creates a query {@link Partition} from its component fields for internal use. */
+  @InternalApi
+  public static Partition createQueryPartition(
+      ByteString partitionToken,
+      PartitionOptions partitionOptions,
+      Statement statement,
+      QueryOption... options) {
+    Preconditions.checkNotNull(partitionToken);
+    Preconditions.checkNotNull(statement);
+    Preconditions.checkNotNull(options);
+    return createQueryPartition(
+        partitionToken, partitionOptions, statement, Options.fromQueryOptions(options));
   }
 
   public ByteString getPartitionToken() {

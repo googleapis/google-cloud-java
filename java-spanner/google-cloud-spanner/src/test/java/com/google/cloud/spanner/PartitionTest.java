@@ -19,6 +19,7 @@ package com.google.cloud.spanner;
 import static com.google.common.testing.SerializableTester.reserializeAndAssert;
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 import com.google.common.testing.EqualsTester;
@@ -141,5 +142,90 @@ public class PartitionTest {
             Partition.createReadPartition(
                 partitionToken, partitionOptions, table, index, keys, columns, readOptions))
         .testEquals();
+  }
+
+  @Test
+  public void internalApiCreateReadAndQueryPartitions() {
+    Partition tableRead =
+        Partition.createReadPartition(
+            partitionToken, partitionOptions, table, null, keys, columns, rOption);
+    assertThat(tableRead)
+        .isEqualTo(
+            Partition.createReadPartition(
+                partitionToken, partitionOptions, table, null, keys, columns, readOptions));
+    assertNull(tableRead.getIndex());
+
+    Partition indexRead =
+        Partition.createReadPartition(
+            partitionToken, partitionOptions, table, index, keys, columns, rOption);
+    assertThat(indexRead)
+        .isEqualTo(
+            Partition.createReadPartition(
+                partitionToken, partitionOptions, table, index, keys, columns, readOptions));
+
+    Partition query =
+        Partition.createQueryPartition(partitionToken, partitionOptions, stmt, qOption);
+    assertThat(query)
+        .isEqualTo(
+            Partition.createQueryPartition(partitionToken, partitionOptions, stmt, queryOptions));
+
+    NullPointerException nullReadTokenEx =
+        assertThrows(
+            NullPointerException.class,
+            () ->
+                Partition.createReadPartition(null, partitionOptions, table, null, keys, columns));
+    assertNull(nullReadTokenEx.getMessage());
+    NullPointerException nullTableEx =
+        assertThrows(
+            NullPointerException.class,
+            () ->
+                Partition.createReadPartition(
+                    partitionToken, partitionOptions, null, null, keys, columns));
+    assertNull(nullTableEx.getMessage());
+    NullPointerException nullKeysEx =
+        assertThrows(
+            NullPointerException.class,
+            () ->
+                Partition.createReadPartition(
+                    partitionToken, partitionOptions, table, null, null, columns));
+    assertNull(nullKeysEx.getMessage());
+    NullPointerException nullColumnsEx =
+        assertThrows(
+            NullPointerException.class,
+            () ->
+                Partition.createReadPartition(
+                    partitionToken, partitionOptions, table, null, keys, null));
+    assertNull(nullColumnsEx.getMessage());
+    NullPointerException nullReadOptionsEx =
+        assertThrows(
+            NullPointerException.class,
+            () ->
+                Partition.createReadPartition(
+                    partitionToken,
+                    partitionOptions,
+                    table,
+                    null,
+                    keys,
+                    columns,
+                    (Options.ReadOption[]) null));
+    assertNull(nullReadOptionsEx.getMessage());
+    NullPointerException nullQueryTokenEx =
+        assertThrows(
+            NullPointerException.class,
+            () -> Partition.createQueryPartition(null, partitionOptions, stmt));
+    assertNull(nullQueryTokenEx.getMessage());
+    NullPointerException nullStmtEx =
+        assertThrows(
+            NullPointerException.class,
+            () ->
+                Partition.createQueryPartition(partitionToken, partitionOptions, (Statement) null));
+    assertNull(nullStmtEx.getMessage());
+    NullPointerException nullQueryOptionsEx =
+        assertThrows(
+            NullPointerException.class,
+            () ->
+                Partition.createQueryPartition(
+                    partitionToken, partitionOptions, stmt, (Options.QueryOption[]) null));
+    assertNull(nullQueryOptionsEx.getMessage());
   }
 }
