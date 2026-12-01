@@ -406,6 +406,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
   @Override
   public int[] executeBatch() throws SQLException {
     validateExecution();
+    prepareForExecution();
     int[] result = new int[this.batchParameters.size()];
     if (this.batchParameters.isEmpty()) {
       return result;
@@ -424,6 +425,8 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
     }
 
     if (useWriteAPI()) {
+      checkNotClosedOrCanceled();
+      BigQueryConnection activeConn = requireOpenConnection();
       long startTime = System.currentTimeMillis();
       StatementExecution.Builder writeApiExecutionBuilder =
           StatementExecution.newBuilder()
@@ -434,10 +437,10 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
                       .QUERY_API_TYPE_WRITE_API);
       try {
         int[] insertArray;
-        try (BigQueryWriteClient writeClient = this.connection.getBigQueryWriteClient()) {
+        try (BigQueryWriteClient writeClient = activeConn.getBigQueryWriteClient()) {
           LOG.info("Using Write API for bulk INSERT operation.");
 
-          long rowCount = bulkInsertWithWriteAPI(writeClient);
+          long rowCount = bulkInsertWithWriteAPI(writeClient, activeConn);
           insertArray = new int[Math.toIntExact(rowCount)];
           Arrays.fill(insertArray, 1);
         }
@@ -506,13 +509,14 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
     }
   }
 
-  private long bulkInsertWithWriteAPI(BigQueryWriteClient bigQueryWriteClient)
+  private long bulkInsertWithWriteAPI(
+      BigQueryWriteClient bigQueryWriteClient, BigQueryConnection activeConn)
       throws DescriptorValidationException,
           IOException,
           InterruptedException,
           BigQueryJdbcException {
     LOG.finer("++enter++");
-    RetrySettings retrySettings = this.connection.getRetrySettings();
+    RetrySettings retrySettings = activeConn.getRetrySettings();
 
     BigQueryJdbcBulkInsertWriter bulkInsertWriter = new BigQueryJdbcBulkInsertWriter();
     bulkInsertWriter.initialize(this.insertTableName, bigQueryWriteClient, retrySettings);

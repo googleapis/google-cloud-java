@@ -69,7 +69,7 @@ public abstract class BigQueryBaseResultSet extends BigQueryNoOpsResultSet
   protected final Schema schema;
   protected final FieldList schemaFieldList;
   protected final boolean isNested;
-  protected boolean isClosed = false;
+  protected volatile boolean isClosed = false;
   protected boolean wasNull = false;
   // getMetaData() is commonly called inside row loops; cache the immutable wrapper and record
   // the adoption signal once per result set. ResultSet is single-threaded by JDBC contract.
@@ -156,12 +156,8 @@ public abstract class BigQueryBaseResultSet extends BigQueryNoOpsResultSet
 
   @Override
   public void close() {
-    try {
-      if (statement != null && statement.isCloseOnCompletion() && !statement.hasMoreResults()) {
-        statement.close();
-      }
-    } catch (SQLException ex) {
-      LOG.warning("Exception during ResultState.close() operation: %s", ex.getMessage());
+    if (this.statement != null) {
+      this.statement.onResultSetClosed(this);
     }
   }
 
