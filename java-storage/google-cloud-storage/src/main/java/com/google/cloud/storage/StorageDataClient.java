@@ -73,7 +73,7 @@ final class StorageDataClient implements AutoCloseable {
   ApiFuture<ObjectReadSession> readSession(
       BidiReadObjectRequest req,
       GrpcCallContext ctx,
-      List<ReadProjectionConfig<?>> initialReadConfigs) {
+      List<? extends ReadProjectionConfig<?>> initialReadConfigs) {
     checkArgument(
         req.getReadRangesList().isEmpty(),
         "ranges included in the initial request are not supported");
