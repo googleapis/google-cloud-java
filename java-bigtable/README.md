@@ -41,7 +41,7 @@ If you are using Maven without the BOM, add this to your dependencies:
 <dependency>
   <groupId>com.google.cloud</groupId>
   <artifactId>google-cloud-bigtable</artifactId>
-  <version>2.87.0</version>
+  <version>2.88.0</version>
 </dependency>
 ```
 
@@ -56,13 +56,13 @@ implementation 'com.google.cloud:google-cloud-bigtable'
 If you are using Gradle without BOM, add this to your dependencies:
 
 ```Groovy
-implementation 'com.google.cloud:google-cloud-bigtable:2.87.0'
+implementation 'com.google.cloud:google-cloud-bigtable:2.88.0'
 ```
 
 If you are using SBT, add this to your dependencies:
 
 ```Scala
-libraryDependencies += "com.google.cloud" % "google-cloud-bigtable" % "2.87.0"
+libraryDependencies += "com.google.cloud" % "google-cloud-bigtable" % "2.88.0"
 ```
 
 ## Authentication
@@ -215,37 +215,59 @@ TIP: If you are experiencing version conflicts with gRPC, see [Version Conflicts
 
 ## Client side metrics
 
-Cloud Bigtable client supports publishing client side metrics to
-[Cloud Monitoring](https://cloud.google.com/monitoring/docs/monitoring-overview) under the
-`bigtable.googleapis.com/client` namespace.
+Cloud Bigtable client supports two independent client-side metrics destinations:
 
-This feature is available once you upgrade to version 2.16.0 and above.
-Follow the guide on https://cloud.google.com/bigtable/docs/client-side-metrics-setup to enable.
+1. **Built-in Cloud Monitoring export (enabled by default)**: Publishes client-side metrics
+   (`bigtable.googleapis.com/internal/client/*`, viewable in
+   [Cloud Monitoring](https://cloud.google.com/monitoring/docs/monitoring-overview)) automatically
+   using the client's credentials.
+2. **Caller-owned OpenTelemetry export (disabled by default)**: Records client-side metrics on an
+   `OpenTelemetry` instance that your application owns and configures via
+   `setMetricsProvider(CustomOpenTelemetryMetricsProvider.create(openTelemetry))`.
 
-Since version 2.38.0, [client side metrics](https://cloud.google.com/bigtable/docs/client-side-metrics)
-is enabled by default. This feature collects useful telemetry data in the client and is recommended to
-use in conjunction with server-side metrics to get a complete, actionable view of your Bigtable
-performance. There is no additional cost to publish and view client-side metrics
-in Cloud Monitoring.
+Since version 2.38.0, built-in
+[client side metrics](https://cloud.google.com/bigtable/docs/client-side-metrics) are enabled by
+default (see the [setup guide](https://cloud.google.com/bigtable/docs/client-side-metrics-setup)
+for required permissions and viewing metrics). This feature collects useful telemetry data in the
+client and is recommended to use in conjunction with server-side metrics to get a complete,
+actionable view of your Bigtable performance. There is no additional cost to publish and view
+built-in client-side metrics in Cloud Monitoring.
 
 ### Opt-out client side metrics
 
-You can opt-out client side metrics with the following settings:
+To disable built-in Cloud Monitoring metrics export, call `disableInternalMetrics()`:
 
 ```java
 BigtableDataSettings settings = BigtableDataSettings.newBuilder()
         .setProjectId("my-project")
         .setInstanceId("my-instance")
-        .setMetricsProvider(NoopMetricsProvider.INSTANCE)
+        .disableInternalMetrics()
         .build();
 ```
 
+Note that `setMetricsProvider(NoopMetricsProvider.INSTANCE)` only disables caller-owned
+OpenTelemetry metrics export (for example, to override a previously configured
+`CustomOpenTelemetryMetricsProvider`); it does **not** disable built-in Cloud Monitoring export.
+
 ### Use a custom OpenTelemetry instance
 
-If your application already has OpenTelemetry integration, you can register client side metrics on
-your OpenTelemetry instance. You can refer to
-[CustomOpenTelemetryMetricsProvider](https://github.com/googleapis/java-bigtable/blob/main/google-cloud-bigtable/src/main/java/com/google/cloud/bigtable/data/v2/stub/metrics/CustomOpenTelemetryMetricsProvider.java)
-on how to set it up.
+If your application already has OpenTelemetry integration, you can export client-side metrics to
+your own `OpenTelemetry` instance using
+[CustomOpenTelemetryMetricsProvider](https://github.com/googleapis/java-bigtable/blob/main/google-cloud-bigtable/src/main/java/com/google/cloud/bigtable/data/v2/stub/metrics/CustomOpenTelemetryMetricsProvider.java):
+
+```java
+BigtableDataSettings settings = BigtableDataSettings.newBuilder()
+        .setProjectId("my-project")
+        .setInstanceId("my-instance")
+        .setMetricsProvider(CustomOpenTelemetryMetricsProvider.create(openTelemetry))
+        .build();
+```
+
+Caller-owned OpenTelemetry export is independent of built-in Cloud Monitoring export: both can be
+active at the same time, and a `CustomOpenTelemetryMetricsProvider` continues recording even if
+`disableInternalMetrics()` is called. To disable a previously configured
+`CustomOpenTelemetryMetricsProvider` (for example, when using `settings.toBuilder()`), pass
+`NoopMetricsProvider.INSTANCE` to `setMetricsProvider(...)`.
 
 ### Disable Bigtbale traces
 
@@ -450,7 +472,7 @@ Java is a registered trademark of Oracle and/or its affiliates.
 [javadocs]: https://cloud.google.com/java/docs/reference/google-cloud-bigtable/latest/history
 [stability-image]: https://img.shields.io/badge/stability-stable-green
 [maven-version-image]: https://img.shields.io/maven-central/v/com.google.cloud/google-cloud-bigtable.svg
-[maven-version-link]: https://central.sonatype.com/artifact/com.google.cloud/google-cloud-bigtable/2.87.0
+[maven-version-link]: https://central.sonatype.com/artifact/com.google.cloud/google-cloud-bigtable/2.88.0
 [authentication]: https://github.com/googleapis/google-cloud-java#authentication
 [auth-scopes]: https://developers.google.com/identity/protocols/oauth2/scopes
 [predefined-iam-roles]: https://cloud.google.com/iam/docs/understanding-roles#predefined_roles

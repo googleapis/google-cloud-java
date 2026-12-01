@@ -33,6 +33,7 @@ import com.google.api.client.testing.http.MockLowLevelHttpRequest;
 import com.google.api.client.testing.http.MockLowLevelHttpResponse;
 import com.google.api.gax.rpc.HeaderProvider;
 import com.google.api.gax.rpc.UnauthenticatedException;
+import com.google.auth.ApiKeyCredentials;
 import com.google.auth.Credentials;
 import com.google.auth.http.HttpTransportFactory;
 import com.google.cloud.BaseService;
@@ -45,7 +46,11 @@ import com.google.cloud.ServiceRpc;
 import com.google.cloud.TransportOptions;
 import com.google.cloud.http.HttpTransportOptions.DefaultHttpTransportFactory;
 import com.google.cloud.spi.ServiceRpcFactory;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.util.HashMap;
 import java.util.Set;
 import java.util.regex.Pattern;
@@ -166,7 +171,9 @@ class HttpTransportOptionsTest {
             UnauthenticatedException.class,
             () -> httpRequestInitializer.initialize(defaultHttpRequest));
     assertEquals(
-        "The configured universe domain (googleapis.com) does not match the universe domain found in the credentials (random.com). If you haven't configured the universe domain explicitly, `googleapis.com` is the default.",
+        "The configured universe domain (googleapis.com) does not match the universe domain found"
+            + " in the credentials (random.com). If you haven't configured the universe domain"
+            + " explicitly, `googleapis.com` is the default.",
         exception.getCause().getMessage());
   }
 
@@ -181,7 +188,9 @@ class HttpTransportOptionsTest {
             UnauthenticatedException.class,
             () -> httpRequestInitializer.initialize(defaultHttpRequest));
     assertEquals(
-        "The configured universe domain (random.com) does not match the universe domain found in the credentials (googleapis.com). If you haven't configured the universe domain explicitly, `googleapis.com` is the default.",
+        "The configured universe domain (random.com) does not match the universe domain found in"
+            + " the credentials (googleapis.com). If you haven't configured the universe domain"
+            + " explicitly, `googleapis.com` is the default.",
         exception.getCause().getMessage());
   }
 
@@ -219,8 +228,25 @@ class HttpTransportOptionsTest {
             UnauthenticatedException.class,
             () -> httpRequestInitializer.initialize(defaultHttpRequest));
     assertEquals(
-        "The configured universe domain (random.com) does not match the universe domain found in the credentials (googleapis.com). If you haven't configured the universe domain explicitly, `googleapis.com` is the default.",
+        "The configured universe domain (random.com) does not match the universe domain found in"
+            + " the credentials (googleapis.com). If you haven't configured the universe domain"
+            + " explicitly, `googleapis.com` is the default.",
         exception.getCause().getMessage());
+  }
+
+  @Test
+  void testHttpRequestInitializer_customUniverseDomainSettings_apiKeyCredentials()
+      throws IOException {
+    ApiKeyCredentials apiKeyCredentials = ApiKeyCredentials.create("test-api-key");
+    TestServiceOptions testServiceOptions =
+        generateTestServiceOptions(CUSTOM_UNIVERSE_DOMAIN, apiKeyCredentials);
+    HttpRequestInitializer httpRequestInitializer =
+        DEFAULT_OPTIONS.getHttpRequestInitializer(testServiceOptions);
+    // Does not throw a validation exception
+    httpRequestInitializer.initialize(defaultHttpRequest);
+    assertEquals(
+        "test-api-key",
+        defaultHttpRequest.getHeaders().getFirstHeaderStringValue("x-goog-api-key"));
   }
 
   private TestServiceOptions generateTestServiceOptions(
@@ -341,5 +367,20 @@ class HttpTransportOptionsTest {
     public int hashCode() {
       return baseHashCode();
     }
+  }
+
+  @Test
+  void testSerializationRoundTrip() throws Exception {
+    ByteArrayOutputStream baos = new ByteArrayOutputStream();
+    try (ObjectOutputStream oos = new ObjectOutputStream(baos)) {
+      oos.writeObject(DEFAULT_OPTIONS);
+    }
+    HttpTransportOptions deserialized;
+    try (ObjectInputStream ois =
+        new ObjectInputStream(new ByteArrayInputStream(baos.toByteArray()))) {
+      deserialized = (HttpTransportOptions) ois.readObject();
+    }
+    assertEquals(DEFAULT_OPTIONS, deserialized);
+    assertTrue(deserialized.getHttpTransportFactory() instanceof DefaultHttpTransportFactory);
   }
 }
