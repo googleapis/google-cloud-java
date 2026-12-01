@@ -659,18 +659,6 @@ function test_build_upstream_deps_list {
     exit 1
   fi
 
-  # 5. Self-exclusion: target module in core_always_install_deps is excluded from its own upstream list.
-  local monitoring_deps
-  monitoring_deps=$(build_upstream_deps_list "java-monitoring")
-  if [[ ",${monitoring_deps}," == *",java-monitoring"* ]]; then
-    echo "build_upstream_deps_list for java-monitoring should exclude java-monitoring: got ${monitoring_deps}"
-    exit 1
-  fi
-  if [[ ",${monitoring_deps}," != *",sdk-platform-java/gax-java/gax,"* ]]; then
-    echo "build_upstream_deps_list for java-monitoring missing core deps: got ${monitoring_deps}"
-    exit 1
-  fi
-
   popd >/dev/null
 }
 

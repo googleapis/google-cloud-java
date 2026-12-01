@@ -632,32 +632,17 @@ function has_maven_project_filter() {
 
 # Builds the comma-delimited Maven --projects list of monorepo upstream
 # dependencies required by the given module ($1), without including the module
-# itself. Combines core_always_install_deps (excluding grpc-gcp-java and any
-# entries belonging to the target module) with any module-specific upstream
-# dependencies from get_upstream_modules (expanded via parse_all_submodules).
+# itself. Combines core_always_install_deps (excluding grpc-gcp-java) with any
+# module-specific upstream dependencies from get_upstream_modules (expanded via
+# parse_all_submodules).
 function build_upstream_deps_list() {
   local target_module="$1"
-  local -a deps_list=()
-  local dep
-
-  for dep in "${core_always_install_deps[@]}"; do
-    if [[ -n "${target_module}" && ("${dep}" == "${target_module}" || "${dep}" == "${target_module}/"*) ]]; then
-      continue
-    fi
-    deps_list+=("${dep}")
-  done
+  local -a deps_list=("${core_always_install_deps[@]}")
 
   local upstream_modules
   upstream_modules=$(get_upstream_modules "${target_module}")
   if [[ -n "${upstream_modules}" ]]; then
-    local -a upstream_array=()
-    read -r -a upstream_array <<< "${upstream_modules}"
-    local upstream_csv="${upstream_array[0]}"
-    local idx
-    for ((idx = 1; idx < ${#upstream_array[@]}; idx++)); do
-      upstream_csv+=",${upstream_array[idx]}"
-    done
-    parse_all_submodules "${upstream_csv}"
+    parse_all_submodules "${upstream_modules// /,}"
     if [[ -n "${all_submodules}" ]]; then
       deps_list+=("${all_submodules}")
     fi
