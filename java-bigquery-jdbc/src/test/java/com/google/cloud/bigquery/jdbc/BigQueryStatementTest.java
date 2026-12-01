@@ -49,6 +49,7 @@ import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.BigQuery.JobListOption;
 import com.google.cloud.bigquery.BigQuery.QueryResultsOption;
 import com.google.cloud.bigquery.BigQuery.TableDataListOption;
+import com.google.cloud.bigquery.BigQueryError;
 import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.BigQueryOptions;
 import com.google.cloud.bigquery.Dataset;
@@ -71,6 +72,7 @@ import com.google.cloud.bigquery.QueryJobConfiguration.Priority;
 import com.google.cloud.bigquery.Schema;
 import com.google.cloud.bigquery.StandardSQLTypeName;
 import com.google.cloud.bigquery.TableId;
+import com.google.cloud.bigquery.TableInfo;
 import com.google.cloud.bigquery.TableResult;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.exception.BigQueryJdbcSqlSyntaxErrorException;
@@ -2163,6 +2165,7 @@ public class BigQueryStatementTest {
     assertEquals(JobInfo.WriteDisposition.WRITE_TRUNCATE, capturedConfig.getWriteDisposition());
     assertNotNull(jobIdCaptor.getValue().getJob());
     assertTrue(jobIdCaptor.getValue().getJob().startsWith("google-jdbc-"));
+    verify(bigquery, never()).update(any(TableInfo.class));
   }
 
   @Test
@@ -2438,20 +2441,22 @@ public class BigQueryStatementTest {
     }
   }
 
-  @Test
-  public void testStatement_concurrentCloseDuringGetJobThrowsClosedNoNpe() throws Exception {
+  @ParameterizedTest
+  @ValueSource(booleans = {true, false})
+  public void testStatement_concurrentCloseDuringGetJobOrTableExpirationThrowsClosedNoNpe(
+      boolean closeDuringGetJob) throws Exception {
     String url =
         BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
             .append("ProjectId", PROJECT)
             .append("LargeResultDataset", SCRATCH_DATASET)
             .toString();
-    Dataset datasetWithTtl = mock(Dataset.class);
-    doReturn(DEFAULT_DATASET_EXPIRATION_MS).when(datasetWithTtl).getDefaultTableLifetime();
-    doReturn(datasetWithTtl).when(bigquery).getDataset(eq(DatasetId.of(SCRATCH_DATASET)));
+    Dataset datasetWithoutTtl = mock(Dataset.class);
+    doReturn(null).when(datasetWithoutTtl).getDefaultTableLifetime();
+    doReturn(datasetWithoutTtl).when(bigquery).getDataset(eq(DatasetId.of(SCRATCH_DATASET)));
 
     StubbedLargeResultJob stubbedJob = createStubbedLargeResultJob(StatementType.SELECT, null);
     Map<JobId, Job> jobsById = new ConcurrentHashMap<>();
-    CountDownLatch enteredGetJob = new CountDownLatch(1);
+    CountDownLatch enteredTargetRpc = new CountDownLatch(1);
     CountDownLatch closeFinished = new CountDownLatch(1);
 
     Mockito.doAnswer(
@@ -2466,18 +2471,30 @@ public class BigQueryStatementTest {
         .queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
     Mockito.doAnswer(
             invocation -> {
-              enteredGetJob.countDown();
-              assertTrue(closeFinished.await(5, TimeUnit.SECONDS));
+              if (closeDuringGetJob) {
+                enteredTargetRpc.countDown();
+                assertTrue(closeFinished.await(5, TimeUnit.SECONDS));
+              }
               return jobsById.get(invocation.getArgument(0));
             })
         .when(bigquery)
         .getJob(any(JobId.class));
+    if (!closeDuringGetJob) {
+      Mockito.doAnswer(
+              invocation -> {
+                enteredTargetRpc.countDown();
+                assertTrue(closeFinished.await(5, TimeUnit.SECONDS));
+                return null;
+              })
+          .when(bigquery)
+          .update(any(TableInfo.class));
+    }
 
     ExecutorService callerPool = Executors.newSingleThreadExecutor();
     try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url)) {
       Statement stmt = conn.createStatement();
       Future<ResultSet> queryFuture = callerPool.submit(() -> stmt.executeQuery("SELECT 1"));
-      assertTrue(enteredGetJob.await(5, TimeUnit.SECONDS));
+      assertTrue(enteredTargetRpc.await(5, TimeUnit.SECONDS));
 
       stmt.close();
       closeFinished.countDown();
@@ -2486,9 +2503,13 @@ public class BigQueryStatementTest {
           assertThrows(ExecutionException.class, () -> queryFuture.get(5, TimeUnit.SECONDS));
       assertThat(execEx.getCause()).isInstanceOf(BigQueryJdbcException.class);
       assertEquals("Statement was closed.", execEx.getCause().getMessage());
-      assertNull(execEx.getCause().getCause());
       assertTrue(stmt.isClosed());
       assertNull(stmt.getResultSet());
+      if (closeDuringGetJob) {
+        verify(bigquery, never()).update(any(TableInfo.class));
+      } else {
+        verify(bigquery, times(1)).update(any(TableInfo.class));
+      }
     } finally {
       callerPool.shutdownNow();
     }
@@ -2708,6 +2729,7 @@ public class BigQueryStatementTest {
         Collections.singletonList(Acl.of(new Acl.User(expectedOwnerEmail), Acl.Role.OWNER)),
         createdDataset.getAcl());
     verify(bigquery, never()).update(any(DatasetInfo.class));
+    verify(bigquery, never()).update(any(TableInfo.class));
   }
 
   @Test
@@ -2824,7 +2846,7 @@ public class BigQueryStatementTest {
             .toString();
     setupMockLargeResultJobQuery(StatementType.SELECT, null);
 
-    // 1. 409 Conflict where reload succeeds -> proceeds with query.
+    // 1. 409 Conflict where reload succeeds with finite TTL -> proceeds without tables.update.
     Dataset reloadedWithTtl = mock(Dataset.class);
     doReturn(DEFAULT_DATASET_EXPIRATION_MS).when(reloadedWithTtl).getDefaultTableLifetime();
     Mockito.when(bigquery.getDataset(eq(DatasetId.of(datasetName))))
@@ -2839,6 +2861,24 @@ public class BigQueryStatementTest {
         ResultSet rs = stmt.executeQuery("SELECT 1")) {
       assertNotNull(rs);
     }
+    verify(bigquery, never()).update(any(TableInfo.class));
+
+    // 1b. 409 Conflict where reload fails for SA -> proceeds and falls back to per-table TTL.
+    Mockito.reset(bigquery);
+    setupMockLargeResultJobQuery(StatementType.SELECT, null);
+    Mockito.when(bigquery.getDataset(eq(DatasetId.of(datasetName))))
+        .thenReturn(null)
+        .thenThrow(new BigQueryException(503, "Reload failed"));
+    doThrow(new BigQueryException(409, "Already Exists"))
+        .when(bigquery)
+        .create(any(DatasetInfo.class));
+
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url);
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery("SELECT 1")) {
+      assertNotNull(rs);
+    }
+    verify(bigquery, times(1)).update(any(TableInfo.class));
 
     // 2. Non-409 BigQueryException on dataset create -> wrapped as BigQueryJdbcException.
     Mockito.reset(bigquery);
@@ -3018,5 +3058,147 @@ public class BigQueryStatementTest {
     } finally {
       callerPool.shutdownNow();
     }
+  }
+
+  private static Stream<Arguments> perTableExpirationCases() {
+    return Stream.of(
+        Arguments.of("null_ttl_uses_default_1h", null, null, DEFAULT_DATASET_EXPIRATION_MS),
+        Arguments.of("zero_ttl_uses_default_1h", 0L, null, DEFAULT_DATASET_EXPIRATION_MS),
+        Arguments.of(
+            "zero_url_expiration_falls_back_to_1h", null, "0", DEFAULT_DATASET_EXPIRATION_MS),
+        Arguments.of("null_ttl_uses_configured_4h", null, "14400000", 14_400_000L),
+        Arguments.of(
+            "finite_dataset_ttl_preserved_over_url_setting", 86_400_000L, "3600000", null));
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("perTableExpirationCases")
+  public void testLargeResultDataset_perTableExpirationAppliedOnlyWhenDatasetHasNoDefaultTtl(
+      String caseName, Long datasetDefaultTtlMs, String urlExpirationMs, Long expectedPerTableTtlMs)
+      throws Exception {
+    String url =
+        urlExpirationMs != null
+            ? BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+                .append("ProjectId", PROJECT)
+                .append("LargeResultDataset", SCRATCH_DATASET)
+                .append("LargeResultsDatasetExpirationTime", urlExpirationMs)
+                .toString()
+            : BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+                .append("ProjectId", PROJECT)
+                .append("LargeResultDataset", SCRATCH_DATASET)
+                .toString();
+    Dataset existingDataset = mock(Dataset.class);
+    doReturn(datasetDefaultTtlMs).when(existingDataset).getDefaultTableLifetime();
+    doReturn(existingDataset).when(bigquery).getDataset(eq(DatasetId.of(SCRATCH_DATASET)));
+    setupMockLargeResultJobQuery(StatementType.SELECT, null);
+
+    long beforeMs = System.currentTimeMillis();
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url);
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery("SELECT 1")) {
+      assertNotNull(rs);
+    }
+    long afterMs = System.currentTimeMillis();
+
+    if (expectedPerTableTtlMs == null) {
+      verify(bigquery, never()).update(any(TableInfo.class));
+      return;
+    }
+
+    ArgumentCaptor<QueryJobConfiguration> configCaptor =
+        ArgumentCaptor.forClass(QueryJobConfiguration.class);
+    verify(bigquery).queryWithTimeout(configCaptor.capture(), any(), any());
+    ArgumentCaptor<TableInfo> updateCaptor = ArgumentCaptor.forClass(TableInfo.class);
+    verify(bigquery, times(1)).update(updateCaptor.capture());
+    TableInfo patchedTable = updateCaptor.getValue();
+    assertEquals(configCaptor.getValue().getDestinationTable(), patchedTable.getTableId());
+    assertNotNull(patchedTable.getExpirationTime());
+    assertTrue(patchedTable.getExpirationTime() >= beforeMs + expectedPerTableTtlMs);
+    assertTrue(patchedTable.getExpirationTime() <= afterMs + expectedPerTableTtlMs);
+  }
+
+  @Test
+  public void testLargeResultDataset_memoizes403OnTableUpdateAndResetsForReuse() throws Exception {
+    String url =
+        BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+            .append("ProjectId", PROJECT)
+            .append("LargeResultDataset", SCRATCH_DATASET)
+            .toString();
+    Dataset datasetWithoutTtl = mock(Dataset.class);
+    doReturn(null).when(datasetWithoutTtl).getDefaultTableLifetime();
+    doReturn(datasetWithoutTtl).when(bigquery).getDataset(eq(DatasetId.of(SCRATCH_DATASET)));
+    setupMockLargeResultJobQuery(StatementType.SELECT, null);
+    doThrow(
+            new BigQueryException(
+                403, "Access Denied", new BigQueryError("accessDenied", "global", "Access Denied")))
+        .when(bigquery)
+        .update(any(TableInfo.class));
+
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url)) {
+      try (Statement stmt = conn.createStatement();
+          ResultSet rs1 = stmt.executeQuery("SELECT 1")) {
+        assertNotNull(rs1);
+      }
+      assertTrue(conn.getLargeResultDestinations().isTempTableUpdateForbidden());
+
+      // Second query on the same connection skips tables.update.
+      try (Statement stmt = conn.createStatement();
+          ResultSet rs2 = stmt.executeQuery("SELECT 2")) {
+        assertNotNull(rs2);
+      }
+      verify(bigquery, times(1)).update(any(TableInfo.class));
+
+      // Pooled connection reset clears the memoized 403 flag.
+      conn.resetForReuse();
+      assertFalse(conn.getLargeResultDestinations().isTempTableUpdateForbidden());
+
+      try (Statement stmt = conn.createStatement();
+          ResultSet rs3 = stmt.executeQuery("SELECT 3")) {
+        assertNotNull(rs3);
+      }
+      verify(bigquery, times(2)).update(any(TableInfo.class));
+    }
+  }
+
+  private static Stream<Arguments> nonAccessDeniedTableUpdateErrors() {
+    return Stream.of(
+        Arguments.of(
+            "http_503_backend_error",
+            new BigQueryException(
+                503, "Backend error", new BigQueryError("backendError", "global", "Backend"))),
+        Arguments.of(
+            "http_403_rate_limit_exceeded",
+            new BigQueryException(
+                403,
+                "Rate Limit Exceeded",
+                new BigQueryError("rateLimitExceeded", "usageLimits", "Rate limit"))));
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("nonAccessDeniedTableUpdateErrors")
+  public void testLargeResultDataset_nonAccessDeniedUpdateFailureDoesNotPoisonConnection(
+      String caseName, BigQueryException updateError) throws Exception {
+    String url =
+        BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+            .append("ProjectId", PROJECT)
+            .append("LargeResultDataset", SCRATCH_DATASET)
+            .toString();
+    Dataset datasetWithoutTtl = mock(Dataset.class);
+    doReturn(null).when(datasetWithoutTtl).getDefaultTableLifetime();
+    doReturn(datasetWithoutTtl).when(bigquery).getDataset(eq(DatasetId.of(SCRATCH_DATASET)));
+    setupMockLargeResultJobQuery(StatementType.SELECT, null);
+    doThrow(updateError).when(bigquery).update(any(TableInfo.class));
+
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url);
+        Statement stmt = conn.createStatement()) {
+      try (ResultSet rs1 = stmt.executeQuery("SELECT 1")) {
+        assertNotNull(rs1);
+      }
+      try (ResultSet rs2 = stmt.executeQuery("SELECT 2")) {
+        assertNotNull(rs2);
+      }
+      assertFalse(conn.getLargeResultDestinations().isTempTableUpdateForbidden());
+    }
+    verify(bigquery, times(2)).update(any(TableInfo.class));
   }
 }

@@ -309,8 +309,9 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     logQueryExecutionStart(sql);
     QueryJobConfiguration.Builder jobConfiguration = getJobConfig(sql);
     jobConfiguration = applyParametersIfPresent(jobConfiguration);
-    jobConfiguration = setDestinationDatasetAndTableInJobConfig(jobConfiguration);
-    runQuery(sql, jobConfiguration.build());
+    LargeResultDestinations.TempTablePlan tempTablePlan =
+        configureDestinationDatasetAndTable(jobConfiguration);
+    runQuery(sql, jobConfiguration.build(), tempTablePlan);
 
     checkNotClosedOrCanceled();
     if (!isSingularResultSet()) {
@@ -370,13 +371,15 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     logQueryExecutionStart(sql);
     QueryJobConfiguration.Builder jobConfiguration = getJobConfig(sql);
     jobConfiguration = applyParametersIfPresent(jobConfiguration);
+    LargeResultDestinations.TempTablePlan tempTablePlan =
+        LargeResultDestinations.TempTablePlan.NONE;
     if (isLargeResultsEnabled()) {
       validateLargeResultsDestinationConfig();
       if (getQueryType(jobConfiguration.build(), null) == SqlType.SELECT) {
-        jobConfiguration = setDestinationDatasetAndTableInJobConfig(jobConfiguration);
+        tempTablePlan = configureDestinationDatasetAndTable(jobConfiguration);
       }
     }
-    runQuery(sql, jobConfiguration.build());
+    runQuery(sql, jobConfiguration.build(), tempTablePlan);
     return getCurrentResultSet() != null;
   }
 
@@ -861,6 +864,14 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
    */
   @InternalApi
   void runQuery(String query, QueryJobConfiguration jobConfiguration) throws SQLException {
+    runQuery(query, jobConfiguration, LargeResultDestinations.TempTablePlan.NONE);
+  }
+
+  private void runQuery(
+      String query,
+      QueryJobConfiguration jobConfiguration,
+      LargeResultDestinations.TempTablePlan tempTablePlan)
+      throws SQLException {
     LOG.finer("++enter++");
     LOG.fine("Run Query started");
 
@@ -869,6 +880,8 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
           jobConfiguration.toBuilder().setJobTimeoutMs(Long.valueOf(queryTimeout) * 1000).build();
     }
 
+    TableId executionTempTableId = tempTablePlan.tempTableId;
+    boolean applyTempTableExpiration = tempTablePlan.needsTableExpiration;
     boolean executionStarted = false;
     BigQueryConnection conn = null;
 
@@ -889,6 +902,13 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
       }
       ExecuteResult executeResult = executeJob(jobConfiguration, conn);
       checkNotClosedOrCanceled();
+      if (executionTempTableId != null && applyTempTableExpiration) {
+        this.largeResultDestinations.applyTempTableExpirationBestEffort(
+            this.bigQuery,
+            executionTempTableId,
+            this.querySettings.getDestinationDatasetExpirationTime());
+        checkNotClosedOrCanceled();
+      }
       StatementType statementType = getStatementType(executeResult);
 
       this.currentExecutionBuilder.setStatementType(
@@ -970,33 +990,41 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
 
   QueryJobConfiguration.Builder setDestinationDatasetAndTableInJobConfig(
       QueryJobConfiguration.Builder jobConfigurationBuilder) throws BigQueryJdbcException {
+    configureDestinationDatasetAndTable(jobConfigurationBuilder);
+    return jobConfigurationBuilder;
+  }
+
+  private LargeResultDestinations.TempTablePlan configureDestinationDatasetAndTable(
+      QueryJobConfiguration.Builder jobConfigurationBuilder) throws BigQueryJdbcException {
     String configuredDestinationTable = this.querySettings.getDestinationTable();
     String destinationDataset = this.querySettings.getDestinationDataset();
     if (destinationDataset == null && configuredDestinationTable == null) {
-      return jobConfigurationBuilder;
+      return LargeResultDestinations.TempTablePlan.NONE;
     }
 
     validateLargeResultsDestinationConfig();
-    if (destinationDataset != null) {
-      checkIfDatasetExistElseCreate(destinationDataset);
-    } else {
-      checkIfDatasetExistElseCreate(DEFAULT_DATASET_NAME);
-      destinationDataset = DEFAULT_DATASET_NAME;
-    }
+    String targetDataset = destinationDataset != null ? destinationDataset : DEFAULT_DATASET_NAME;
+    boolean needsTableExpiration = ensureDatasetAndCheckNeedsTableExpiration(targetDataset);
 
     boolean isGeneratedTempTable = (configuredDestinationTable == null);
     String targetTableName =
         isGeneratedTempTable ? getDefaultDestinationTable() : configuredDestinationTable;
+    TableId targetTableId = TableId.of(targetDataset, targetTableName);
     JobInfo.WriteDisposition writeDisposition =
         isGeneratedTempTable
             ? JobInfo.WriteDisposition.WRITE_EMPTY
             : JobInfo.WriteDisposition.WRITE_TRUNCATE;
 
-    return jobConfigurationBuilder
+    jobConfigurationBuilder
         .setAllowLargeResults(this.querySettings.getAllowLargeResults())
-        .setDestinationTable(TableId.of(destinationDataset, targetTableName))
+        .setDestinationTable(targetTableId)
         .setCreateDisposition(JobInfo.CreateDisposition.CREATE_IF_NEEDED)
         .setWriteDisposition(writeDisposition);
+
+    if (isGeneratedTempTable) {
+      return new LargeResultDestinations.TempTablePlan(targetTableId, needsTableExpiration);
+    }
+    return LargeResultDestinations.TempTablePlan.NONE;
   }
 
   Job getNextJob() {
@@ -1927,9 +1955,10 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     return this.querySettings.isEnableTimestampPicos();
   }
 
-  private void checkIfDatasetExistElseCreate(String datasetName) throws BigQueryJdbcException {
+  private boolean ensureDatasetAndCheckNeedsTableExpiration(String datasetName)
+      throws BigQueryJdbcException {
     BigQueryConnection activeConn = requireOpenConnection();
-    this.largeResultDestinations.ensureDatasetExists(
+    return this.largeResultDestinations.ensureDatasetAndCheckNeedsTableExpiration(
         this.bigQuery,
         activeConn,
         datasetName,

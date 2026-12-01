@@ -22,6 +22,9 @@ import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.Dataset;
 import com.google.cloud.bigquery.DatasetId;
 import com.google.cloud.bigquery.DatasetInfo;
+import com.google.cloud.bigquery.StandardTableDefinition;
+import com.google.cloud.bigquery.TableId;
+import com.google.cloud.bigquery.TableInfo;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import java.net.HttpURLConnection;
 import java.util.ArrayList;
@@ -30,6 +33,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Coordinates destination dataset provisioning and lifecycle management for {@code
@@ -57,6 +61,81 @@ final class LargeResultDestinations {
     void check() throws BigQueryJdbcException;
   }
 
+  static final class TempTablePlan {
+    static final TempTablePlan NONE = new TempTablePlan(null, false);
+
+    final TableId tempTableId;
+    final boolean needsTableExpiration;
+
+    TempTablePlan(TableId tempTableId, boolean needsTableExpiration) {
+      this.tempTableId = tempTableId;
+      this.needsTableExpiration = needsTableExpiration;
+    }
+  }
+
+  private final AtomicBoolean tempTableUpdateForbidden = new AtomicBoolean(false);
+
+  void resetForReuse() {
+    this.tempTableUpdateForbidden.set(false);
+  }
+
+  boolean isTempTableUpdateForbidden() {
+    return this.tempTableUpdateForbidden.get();
+  }
+
+  static boolean needsPerTableExpiration(Dataset dataset) {
+    if (dataset == null) {
+      return true;
+    }
+    Long datasetDefaultTtlMs = dataset.getDefaultTableLifetime();
+    return datasetDefaultTtlMs == null || datasetDefaultTtlMs <= 0;
+  }
+
+  void applyTempTableExpirationBestEffort(BigQuery bigQuery, TableId tableId, long ttlMs) {
+    if (this.tempTableUpdateForbidden.get()) {
+      return;
+    }
+    long nowMs = System.currentTimeMillis();
+    long expirationTimeMs = (Long.MAX_VALUE - nowMs < ttlMs) ? Long.MAX_VALUE : nowMs + ttlMs;
+    try {
+      TableInfo tableInfo =
+          TableInfo.newBuilder(tableId, StandardTableDefinition.newBuilder().build())
+              .setExpirationTime(expirationTimeMs)
+              .build();
+      bigQuery.update(tableInfo);
+      LOG.fine(
+          "Set expirationTime=%d on temporary destination table %s.", expirationTimeMs, tableId);
+    } catch (RuntimeException ex) {
+      if (isAccessDeniedException(ex)) {
+        if (this.tempTableUpdateForbidden.compareAndSet(false, true)) {
+          LOG.warning(
+              "Permission denied setting expirationTime on temporary destination table %s;"
+                  + " skipping further temp table expiration updates on this connection: %s",
+              tableId, ex.getMessage());
+        }
+      } else {
+        LOG.warning(
+            "Failed to set expirationTime on temporary destination table %s: %s",
+            tableId, ex.getMessage());
+      }
+    }
+  }
+
+  static boolean isAccessDeniedException(RuntimeException ex) {
+    if (!(ex instanceof BigQueryException)) {
+      return false;
+    }
+    BigQueryException bqEx = (BigQueryException) ex;
+    if (bqEx.getCode() != HttpURLConnection.HTTP_FORBIDDEN) {
+      return false;
+    }
+    String reason =
+        bqEx.getReason() != null
+            ? bqEx.getReason()
+            : (bqEx.getError() != null ? bqEx.getError().getReason() : null);
+    return "accessDenied".equalsIgnoreCase(reason);
+  }
+
   private static final class DatasetAclInspection {
     private final List<Acl> nonDefaultGroupAcls;
     private final boolean hasDefaultSpecialGroupAcl;
@@ -72,7 +151,7 @@ final class LargeResultDestinations {
     }
   }
 
-  Dataset ensureDatasetExists(
+  boolean ensureDatasetAndCheckNeedsTableExpiration(
       BigQuery bigQuery,
       BigQueryConnection conn,
       String datasetName,
@@ -86,13 +165,14 @@ final class LargeResultDestinations {
       throw new BigQueryJdbcException("Failed to check destination dataset: " + datasetName, ex);
     }
     if (dataset != null) {
-      return dataset;
+      return needsPerTableExpiration(dataset);
     }
     abortCheck.check();
-    return createDataset(bigQuery, conn, datasetName, configuredExpirationMs);
+    return createDatasetAndCheckNeedsTableExpiration(
+        bigQuery, conn, datasetName, configuredExpirationMs);
   }
 
-  private Dataset createDataset(
+  private boolean createDatasetAndCheckNeedsTableExpiration(
       BigQuery bigQuery, BigQueryConnection conn, String datasetName, long configuredExpirationMs)
       throws BigQueryJdbcException {
     String sanitizedDatasetName = BigQueryConnection.sanitizeForLog(datasetName);
@@ -123,17 +203,19 @@ final class LargeResultDestinations {
       createdDataset = bigQuery.create(datasetInfoBuilder.build());
     } catch (BigQueryException ex) {
       if (isDatasetConflict(ex)) {
-        return handleDatasetCreationConflict(bigQuery, datasetName, ownerEmail);
+        Dataset existingDataset = handleDatasetCreationConflict(bigQuery, datasetName, ownerEmail);
+        return needsPerTableExpiration(existingDataset);
       }
       throw new BigQueryJdbcException("Failed to create destination dataset: " + datasetName, ex);
     }
 
     if (ownerEmail != null) {
-      return createdDataset;
+      return false;
     }
 
     try {
-      return restrictAutoCreatedDatasetAclToCreator(bigQuery, datasetName, createdDataset);
+      restrictAutoCreatedDatasetAclToCreator(bigQuery, datasetName, createdDataset);
+      return false;
     } catch (BigQueryJdbcException ex) {
       deleteEmptyDatasetBestEffort(bigQuery, datasetName);
       throw ex;
@@ -198,7 +280,7 @@ final class LargeResultDestinations {
    * datasets.patch} before any query job writes to the dataset, failing closed if an explicit
    * creator {@code OWNER} entry cannot be verified.
    */
-  private Dataset restrictAutoCreatedDatasetAclToCreator(
+  private void restrictAutoCreatedDatasetAclToCreator(
       BigQuery bigQuery, String datasetName, Dataset createdDataset) throws BigQueryJdbcException {
     if (createdDataset == null || createdDataset.getAcl() == null) {
       throw new BigQueryJdbcException(
@@ -211,10 +293,10 @@ final class LargeResultDestinations {
               + datasetName);
     }
     if (!inspection.hasDefaultSpecialGroupAcl) {
-      return createdDataset;
+      return;
     }
     try {
-      return bigQuery.update(
+      bigQuery.update(
           DatasetInfo.newBuilder(datasetName).setAcl(inspection.nonDefaultGroupAcls).build());
     } catch (BigQueryException ex) {
       throw new BigQueryJdbcException(

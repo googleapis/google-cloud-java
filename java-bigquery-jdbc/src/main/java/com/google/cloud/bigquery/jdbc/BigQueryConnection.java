@@ -1277,6 +1277,7 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
           this.clientInfo.clear();
           this.sqlWarnings.clear();
           this.holdability = ResultSet.CLOSE_CURSORS_AT_COMMIT;
+          this.largeResultDestinations.resetForReuse();
 
           if (exceptionToThrow != null) {
             throw exceptionToThrow;
