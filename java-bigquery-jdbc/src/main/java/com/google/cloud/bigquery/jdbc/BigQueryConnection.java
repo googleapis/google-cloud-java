@@ -1586,6 +1586,14 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
             ? this.gcpTelemetryCredentials
             : resolveEffectiveCredentials());
 
+    BigQueryJdbcOpenTelemetry.TelemetryTransportConfig telemetryTransportConfig =
+        BigQueryJdbcOpenTelemetry.TelemetryTransportConfig.builder()
+            .setUniverseDomain(this.universeDomain)
+            .setOverrideProperties(this.overrideProperties)
+            .setProxyProperties(this.proxyProperties)
+            .setHttpTransportFactory(this.httpTransportOptions.getHttpTransportFactory())
+            .build();
+
     OpenTelemetry openTelemetry =
         BigQueryJdbcOpenTelemetry.getOpenTelemetry(
             this.useGlobalOpenTelemetry,
@@ -1595,7 +1603,7 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
             this.gcpTelemetryCredentials,
             effectiveProjectId,
             this.credentials,
-            this.proxyProperties);
+            telemetryTransportConfig);
     this.openTelemetry = openTelemetry;
 
     boolean hasExternalOtel = this.customOpenTelemetry != null || this.useGlobalOpenTelemetry;
