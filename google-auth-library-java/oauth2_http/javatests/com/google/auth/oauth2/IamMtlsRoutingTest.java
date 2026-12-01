@@ -316,27 +316,41 @@ class IamMtlsRoutingTest {
   }
 
   @Test
-  void impersonatedWithEndpointOverride_refreshUsesOverrideAndSignAndIdTokenUseMtlsEndpoint()
-      throws Exception {
-    String override =
-        "https://us-east1-iamcredentials.example.com/v1/projects/-/serviceAccounts/"
-            + TARGET
-            + ":generateAccessToken";
+  void impersonatedWithEndpointOverride_allIamCallsUseOverrideWithoutMtls() throws Exception {
+    String overrideBase =
+        "https://us-east1-iamcredentials.example.com/v1/projects/-/serviceAccounts/" + TARGET;
+    String override = overrideBase + ":generateAccessToken";
     ImpersonatedCredentials credentials = impersonated(override);
 
     credentials.sign("data".getBytes(StandardCharsets.UTF_8));
-    assertSentOverMtlsWithBoundToken(MTLS_BASE + TARGET + ":signBlob");
+    assertEquals(Collections.singletonList(overrideBase + ":signBlob"), requestUrls);
+    assertEquals(Collections.singletonList("Bearer " + BOUND_TOKEN), authorizationHeaders);
+    assertEquals(Collections.singletonList(null), requestKeyStores);
 
     resetRecordedRequests();
     credentials.idTokenWithAudience("https://example.com", null);
-    assertSentOverMtlsWithBoundToken(MTLS_BASE + TARGET + ":generateIdToken");
+    assertEquals(Collections.singletonList(overrideBase + ":generateIdToken"), requestUrls);
+    assertEquals(Collections.singletonList("Bearer " + BOUND_TOKEN), authorizationHeaders);
+    assertEquals(Collections.singletonList(null), requestKeyStores);
 
-    // refreshAccessToken() keeps using the override and the default-typed transport, not mTLS.
     resetRecordedRequests();
     credentials.refreshAccessToken();
     assertEquals(Collections.singletonList(override), requestUrls);
     assertEquals(Collections.singletonList("Bearer " + BOUND_TOKEN), authorizationHeaders);
     assertEquals(Collections.singletonList(null), requestKeyStores);
+  }
+
+  @Test
+  void impersonatedWithInvalidEndpointOverride_signAndIdTokenFailWithoutNetworkCall() {
+    ImpersonatedCredentials credentials =
+        impersonated("https://us-east1-iamcredentials.example.com");
+
+    assertThrows(
+        SigningException.class, () -> credentials.sign("data".getBytes(StandardCharsets.UTF_8)));
+    assertThrows(
+        IOException.class, () -> credentials.idTokenWithAudience("https://example.com", null));
+    assertEquals(Collections.emptyList(), requestUrls);
+    assertEquals(Collections.emptyList(), requestKeyStores);
   }
 
   @Test

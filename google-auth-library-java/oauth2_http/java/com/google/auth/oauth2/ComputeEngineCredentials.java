@@ -899,9 +899,8 @@ public class ComputeEngineCredentials extends GoogleCredentials
         throw new SigningException("Failed to sign: Error refreshing credentials", ex);
       }
       return IamUtils.sign(
-          account,
+          String.format(IamUtils.IAM_SIGN_BLOB_ENDPOINT_FORMAT, target.endpointDomain, account),
           target.credentials,
-          target.endpointDomain,
           target.transportFactory.create(),
           toSign,
           Collections.<String, Object>emptyMap());
