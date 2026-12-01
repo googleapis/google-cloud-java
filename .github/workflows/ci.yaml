@@ -20,7 +20,7 @@ on:
   pull_request:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 name: ci
@@ -368,11 +368,11 @@ jobs:
   required:
     needs: [ generated-libraries-filter, changes, split-units, split-clirr, split-dependencies ]
     name: conditional-required-check
-    if: ${{ always() }} # Always run even if any "needs" jobs fail
+    if: ${{ !cancelled() }} # Run even if any "needs" jobs fail or are skipped, unless cancelled
     runs-on: ubuntu-22.04
     steps:
-      - name: Fail if any previous failure
-        if: ${{ needs.changes.outputs.packages != '[]' && contains(needs.*.result, 'failure') }}
+      - name: Fail if any previous failure or cancellation
+        if: ${{ needs.changes.outputs.packages != '[]' && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
         run: exit 1
       - name: Success otherwise
         run: echo "Success!"
