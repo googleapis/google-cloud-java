@@ -40,42 +40,35 @@ import java.io.Serializable;
 import org.jspecify.annotations.NullMarked;
 
 /**
- * Holds the parameters for <b>retry</b> or <b>poll</b> logic with jitter, timeout and exponential
- * backoff. Actual implementation of the logic is elsewhere.
+ * Immutable, thread-safe configuration for exponential-backoff retries, per-attempt RPC timeouts,
+ * and total call budgets. Also used by {@link
+ * com.google.api.gax.longrunning.OperationTimedPollAlgorithm} to configure long-running operation
+ * polling schedules.
  *
- * <p>The intent of these settings is to be used with a call to a remote server, which could either
- * fail (and return an error code) or not respond (and cause a timeout). When there is a failure or
- * timeout, the logic should keep trying until the total timeout has passed.
+ * <p>Key behaviors:
  *
- * <p>The "total timeout" and "max attempts" settings have ultimate control over how long the logic
- * should keep trying the remote call until it gives up completely. The remote call will be retried
- * until one of those thresholds is crossed. To avoid unbounded rpc calls, it is required to
- * configure one of those settings. If both are 0, then retries will be disabled. The other settings
- * are considered more advanced.
+ * <ul>
+ *   <li><b>Retry bounds:</b> Retrying stops once either {@link #getTotalTimeoutDuration()} or
+ *       {@link #getMaxAttempts()} is reached. Setting both to zero disables retries.
+ *   <li><b>Backoff and timeout scaling:</b> On every retryable failure (not only timeouts), the
+ *       retry delay is multiplied by {@link #getRetryDelayMultiplier()} (capped at {@link
+ *       #getMaxRetryDelayDuration()} and jittered) and the per-attempt RPC timeout is multiplied by
+ *       {@link #getRpcTimeoutMultiplier()} (capped at {@link #getMaxRpcTimeoutDuration()}). When
+ *       {@link #getTotalTimeoutDuration()} is positive, each attempt timeout is also capped to the
+ *       remaining total timeout budget.
+ *   <li><b>Builder defaults:</b> {@link #newBuilder()} initializes all durations to {@link
+ *       java.time.Duration#ZERO}, multipliers to {@code 1.0}, and {@code maxAttempts} to {@code 0}
+ *       (retries disabled). Generated client settings ({@code {Service}StubSettings}) provide
+ *       per-RPC defaults, so prefer mutating an existing instance with {@link #toBuilder()} rather
+ *       than starting from {@link #newBuilder()}.
+ * </ul>
  *
- * <p>Retry delay and timeout start at specific values, and are tracked separately from each other.
- * The very first call (before any retries) will use the initial timeout.
- *
- * <p>If the last remote call is a failure, then the retrier will wait for the current retry delay
- * before attempting another call, and then the retry delay will be multiplied by the retry delay
- * multiplier for the next failure. The timeout will not be affected, except in the case where the
- * timeout would result in a deadline past the total timeout; in that circumstance, a new timeout
- * value is computed which will terminate the call when the total time is up.
- *
- * <p>If the last remote call is a timeout, then the retrier will compute a new timeout and make
- * another call. The new timeout is computed by multiplying the current timeout by the timeout
- * multiplier, but if that results in a deadline after the total timeout, then a new timeout value
- * is computed which will terminate the call when the total time is up.
- *
- * <p>Server streaming RPCs interpret RPC timeouts a bit differently. For server streaming RPCs, the
- * RPC timeout gets converted into a wait timeout {@link
- * com.google.api.gax.rpc.ApiCallContext#withStreamWaitTimeoutDuration(java.time.Duration)}.
- *
- * <p>In Cloud Client Libraries, Retry and LRO Retry Settings may be configured for each RPC in a
- * service. These values are chosen by the service teams and may be found by looking at the
- * {Service}StubSettings.java file in each library. The default values listed below for each
- * configuration are the default values for the RetrySettings class if there are no RPC specific
- * configurations from the Service Team.
+ * @see ExponentialRetryAlgorithm
+ * @see com.google.api.gax.rpc.UnaryCallSettings
+ * @see com.google.api.gax.longrunning.OperationTimedPollAlgorithm
+ * @see <a href="https://docs.cloud.google.com/java/docs/client-retries">Configure client-side
+ *     retries</a>
+ * @see <a href="https://google.aip.dev/194">AIP-194: Automatic retry configuration</a>
  */
 @NullMarked
 @AutoValue
@@ -148,17 +141,10 @@ public abstract class RetrySettings implements Serializable {
   public abstract java.time.Duration getMaxRetryDelayDuration();
 
   /**
-   * MaxAttempts defines the maximum number of retry attempts to perform. If this value is set to 0,
-   * the logic will instead use the totalTimeout value to determine retries. In the event that both
-   * the maxAttempts and totalTimeout values are both 0, the logic will not retry. If this value is
-   * greater than 0, and the number of attempts exceeds this limit, the logic will give up retrying
-   * even if the total retry time is still lower than totalTimeout.
+   * Returns the maximum number of total attempts, including the initial call. Defaults to {@code 0}
+   * on {@link #newBuilder()}.
    *
-   * <p>If there are no configurations, Retries and LROs have the default max attempt value of
-   * {@code 0}. LRO polling does not use this value by default.
-   *
-   * <p>The first RPC invocation will be considered attempt #0. Subsequent calls (retries) will
-   * increment the number of attempts and the number of attempts will not exceed this value.
+   * <p>See {@link Builder#setMaxAttempts(int)} for {@code 0} and {@code 1} semantics.
    */
   public abstract int getMaxAttempts();
 
@@ -183,26 +169,19 @@ public abstract class RetrySettings implements Serializable {
   }
 
   /**
-   * InitialRpcTimeout controls the timeout for the initial RPC. Subsequent calls will use this
-   * value adjusted according to the RpcTimeoutMultiplier. RPC Timeout value of {@code
-   * Duration.ZERO} allows the RPC to continue indefinitely (until it hits a Connect Timeout or the
-   * connection has been terminated).
+   * Returns the RPC timeout applied to the first attempt. Defaults to {@link
+   * java.time.Duration#ZERO} on {@link #newBuilder()}.
    *
-   * <p>{@link #getTotalTimeoutDuration()} caps how long the logic should keep trying the RPC until
-   * it gives up completely. If {@link #getTotalTimeoutDuration()} is set, initialRpcTimeout should
-   * be {@literal <=} totalTimeout.
-   *
-   * <p>If there are no configurations, Retries have the default initial RPC timeout value of {@code
-   * Duration.ZERO}. LRO polling does not use the Initial RPC Timeout value.
+   * <p>See {@link Builder#setInitialRpcTimeoutDuration(java.time.Duration)} for {@link
+   * java.time.Duration#ZERO} and LRO polling behavior.
    */
   public abstract java.time.Duration getInitialRpcTimeoutDuration();
 
   /**
-   * RpcTimeoutMultiplier controls the change in RPC timeout. The timeout of the previous call is
-   * multiplied by the RpcTimeoutMultiplier to calculate the timeout for the next call.
+   * Returns the multiplier applied to the previous attempt's RPC timeout on each retryable failure.
+   * Defaults to {@code 1.0} on {@link #newBuilder()}.
    *
-   * <p>If there are no configurations, Retries have the default RPC Timeout Multiplier value of
-   * {@code 1.0}. LRO polling does not use the RPC Timeout Multiplier value.
+   * <p>See {@link Builder#setRpcTimeoutMultiplier(double)}.
    */
   public abstract double getRpcTimeoutMultiplier();
 
@@ -213,14 +192,21 @@ public abstract class RetrySettings implements Serializable {
   }
 
   /**
-   * MaxRpcTimeout puts a limit on the value of the RPC timeout, so that the RpcTimeoutMultiplier
-   * can't increase the RPC timeout higher than this amount.
+   * Returns the upper bound on per-attempt RPC timeouts. Defaults to {@link
+   * java.time.Duration#ZERO} on {@link #newBuilder()}.
    *
-   * <p>If there are no configurations, Retries have the default Max RPC Timeout value of {@code
-   * Duration.ZERO}. LRO polling does not use the Max RPC Timeout value.
+   * <p>See {@link Builder#setMaxRpcTimeoutDuration(java.time.Duration)}.
    */
   public abstract java.time.Duration getMaxRpcTimeoutDuration();
 
+  /**
+   * Returns a new builder initialized with all durations set to {@link java.time.Duration#ZERO},
+   * multipliers set to {@code 1.0}, {@code maxAttempts} set to {@code 0} (retries disabled), and
+   * {@code jittered} set to {@code true}.
+   *
+   * <p>When modifying generated service defaults, prefer calling {@link #toBuilder()} on the
+   * existing settings rather than starting from {@code newBuilder()}.
+   */
   public static Builder newBuilder() {
     return new AutoValue_RetrySettings.Builder()
         .setTotalTimeoutDuration(java.time.Duration.ZERO)
@@ -312,17 +298,19 @@ public abstract class RetrySettings implements Serializable {
     public abstract Builder setMaxRetryDelayDuration(java.time.Duration maxDelay);
 
     /**
-     * MaxAttempts defines the maximum number of retry attempts to perform. If this value is set to
-     * 0, the logic will instead use the totalTimeout value to determine retries. In the event that
-     * both the maxAttempts and totalTimeout values are both 0, the logic will not retry. If this
-     * value is greater than 0, and the number of attempts exceeds this limit, the logic will give
-     * up retrying even if the total retry time is still lower than totalTimeout.
+     * Sets the maximum number of total attempts, including the initial call.
      *
-     * <p>If there are no configurations, Retries and LROs have the default max attempt value of
-     * {@code 0}. LRO polling does not use this value by default.
+     * <ul>
+     *   <li>{@code 1}: disables retries (initial attempt only).
+     *   <li>{@code 0}: allows unlimited attempts bounded by {@link #getTotalTimeoutDuration()} when
+     *       total timeout is positive, or disables retries when total timeout is {@link
+     *       java.time.Duration#ZERO}.
+     *   <li>{@code > 1}: caps total attempts (for example, {@code 3} allows 1 initial call plus up
+     *       to 2 retries), stopping earlier if {@link #getTotalTimeoutDuration()} is reached first.
+     * </ul>
      *
-     * <p>The first RPC invocation will be considered attempt #0. Subsequent calls (retries) will
-     * increment the number of attempts and the number of attempts will not exceed this value.
+     * @see <a href="https://docs.cloud.google.com/java/docs/client-retries#no_retry">Configure
+     *     client-side retries: No retry</a>
      */
     public abstract Builder setMaxAttempts(int maxAttempts);
 
@@ -350,26 +338,31 @@ public abstract class RetrySettings implements Serializable {
     }
 
     /**
-     * InitialRpcTimeout controls the timeout for the initial RPC. Subsequent calls will use this
-     * value adjusted according to the RpcTimeoutMultiplier. RPC Timeout value of {@code
-     * Duration.ZERO} allows the RPC to continue indefinitely (until it hits a Connect Timeout or
-     * the connection has been terminated).
+     * Sets the RPC timeout applied to the first attempt. Subsequent attempts scale this value by
+     * {@link #getRpcTimeoutMultiplier()}, capped at {@link #getMaxRpcTimeoutDuration()} and the
+     * remaining {@link #getTotalTimeoutDuration()}. When {@link #getTotalTimeoutDuration()} is
+     * positive, the first attempt is also capped to {@code min(initialRpcTimeout, totalTimeout)}.
      *
-     * <p>{@link #getTotalTimeoutDuration()} caps how long the logic should keep trying the RPC
-     * until it gives up completely. If {@link #getTotalTimeoutDuration()} is set, initialRpcTimeout
-     * should be {@literal <=} totalTimeout.
+     * <p>When retries are enabled and this value is {@link java.time.Duration#ZERO}, no per-RPC
+     * deadline is sent on the wire for any attempt even if {@link #getTotalTimeoutDuration()} is
+     * positive (when retries are disabled, GAX uses {@code totalTimeoutDuration} for the single
+     * attempt). Call {@link #setLogicalTimeout(java.time.Duration)} to bound every attempt by the
+     * remaining total timeout, and ensure {@link #setMaxRpcTimeoutDuration(java.time.Duration)} is
+     * at least as large as this value before calling {@link #build()}.
      *
-     * <p>If there are no configurations, Retries have the default initial RPC timeout value of
-     * {@code Duration.ZERO}. LRO polling does not use the Initial RPC Timeout value.
+     * <p>For LRO polling with {@link com.google.api.gax.longrunning.OperationTimedPollAlgorithm},
+     * leaving this at {@link java.time.Duration#ZERO} defers per-poll timeouts to the underlying
+     * polling stub settings. A positive value sets the per-poll RPC timeout on each poll call.
      */
     public abstract Builder setInitialRpcTimeoutDuration(java.time.Duration initialTimeout);
 
     /**
-     * RpcTimeoutMultiplier controls the change in RPC timeout. The timeout of the previous call is
-     * multiplied by the RpcTimeoutMultiplier to calculate the timeout for the next call.
+     * Sets the multiplier applied to the previous attempt's RPC timeout on each retryable failure
+     * (must be at least {@code 1.0}). The resulting timeout is capped at {@link
+     * #getMaxRpcTimeoutDuration()} and the remaining {@link #getTotalTimeoutDuration()}.
      *
-     * <p>If there are no configurations, Retries have the default RPC Timeout Multiplier value of
-     * {@code 1.0}. LRO polling does not use the RPC Timeout Multiplier value.
+     * <p>For LRO polling with {@link com.google.api.gax.longrunning.OperationTimedPollAlgorithm},
+     * this applies only when {@link #getInitialRpcTimeoutDuration()} is positive.
      */
     public abstract Builder setRpcTimeoutMultiplier(double multiplier);
 
@@ -382,11 +375,12 @@ public abstract class RetrySettings implements Serializable {
     }
 
     /**
-     * MaxRpcTimeout puts a limit on the value of the RPC timeout, so that the RpcTimeoutMultiplier
-     * can't increase the RPC timeout higher than this amount.
+     * Sets the upper bound on per-attempt RPC timeouts computed with {@link
+     * #getRpcTimeoutMultiplier()}. Must not be shorter than {@link #getInitialRpcTimeoutDuration()}
+     * when {@link #build()} is called.
      *
-     * <p>If there are no configurations, Retries have the default Max RPC Timeout value of {@code
-     * Duration.ZERO}. LRO polling does not use the Max RPC Timeout value.
+     * <p>For LRO polling with {@link com.google.api.gax.longrunning.OperationTimedPollAlgorithm},
+     * this applies only when {@link #getInitialRpcTimeoutDuration()} is positive.
      */
     public abstract Builder setMaxRpcTimeoutDuration(java.time.Duration maxTimeout);
 
@@ -438,17 +432,8 @@ public abstract class RetrySettings implements Serializable {
     public abstract double getRetryDelayMultiplier();
 
     /**
-     * MaxAttempts defines the maximum number of retry attempts to perform. If this value is set to
-     * 0, the logic will instead use the totalTimeout value to determine retries. In the event that
-     * both the maxAttempts and totalTimeout values are both 0, the logic will not retry. If this
-     * value is greater than 0, and the number of attempts exceeds this limit, the logic will give
-     * up retrying even if the total retry time is still lower than totalTimeout.
-     *
-     * <p>If there are no configurations, Retries and LROs have the default max attempt value of
-     * {@code 0}. LRO polling does not use this value by default.
-     *
-     * <p>The first RPC invocation will be considered attempt #0. Subsequent calls (retries) will
-     * increment the number of attempts and the number of attempts will not exceed this value.
+     * Returns the maximum number of total attempts, including the initial call. See {@link
+     * #setMaxAttempts(int)}.
      */
     public abstract int getMaxAttempts();
 
@@ -485,26 +470,14 @@ public abstract class RetrySettings implements Serializable {
     }
 
     /**
-     * InitialRpcTimeout controls the timeout for the initial RPC. Subsequent calls will use this
-     * value adjusted according to the RpcTimeoutMultiplier. RPC Timeout value of {@code
-     * Duration.ZERO} allows the RPC to continue indefinitely (until it hits a Connect Timeout or
-     * the connection has been terminated).
-     *
-     * <p>{@link #getTotalTimeoutDuration()} caps how long the logic should keep trying the RPC
-     * until it gives up completely. If {@link #getTotalTimeoutDuration()} is set, initialRpcTimeout
-     * should be {@literal <=} totalTimeout.
-     *
-     * <p>If there are no configurations, Retries have the default initial RPC timeout value of
-     * {@code Duration.ZERO}. LRO polling does not use the Initial RPC Timeout value.
+     * Returns the RPC timeout applied to the first attempt. See {@link
+     * #setInitialRpcTimeoutDuration(java.time.Duration)}.
      */
     public abstract java.time.Duration getInitialRpcTimeoutDuration();
 
     /**
-     * RpcTimeoutMultiplier controls the change in RPC timeout. The timeout of the previous call is
-     * multiplied by the RpcTimeoutMultiplier to calculate the timeout for the next call.
-     *
-     * <p>If there are no configurations, Retries have the default RPC Timeout Multiplier value of
-     * {@code 1.0}. LRO polling does not use the RPC Timeout Multiplier value.
+     * Returns the RPC timeout multiplier applied on each retryable failure. See {@link
+     * #setRpcTimeoutMultiplier(double)}.
      */
     public abstract double getRpcTimeoutMultiplier();
 
@@ -515,11 +488,8 @@ public abstract class RetrySettings implements Serializable {
     }
 
     /**
-     * MaxRpcTimeout puts a limit on the value of the RPC timeout, so that the RpcTimeoutMultiplier
-     * can't increase the RPC timeout higher than this amount.
-     *
-     * <p>If there are no configurations, Retries have the default Max RPC Timeout value of {@code
-     * Duration.ZERO}. LRO polling does not use the Max RPC Timeout value.
+     * Returns the upper bound on per-attempt RPC timeouts. See {@link
+     * #setMaxRpcTimeoutDuration(java.time.Duration)}.
      */
     public abstract java.time.Duration getMaxRpcTimeoutDuration();
 
@@ -535,9 +505,11 @@ public abstract class RetrySettings implements Serializable {
      * no longer than the given timeout and each RPC attempt will use only the time remaining in the
      * logical call as a timeout.
      *
-     * <p>Using this method in conjunction with individual {@link RetrySettings} timeout field
-     * setters is not advised, because only the order in which they are invoked determines which
-     * setter is respected.
+     * <p>Sets {@code rpcTimeoutMultiplier} to {@code 1.0} and sets {@code
+     * initialRpcTimeoutDuration}, {@code maxRpcTimeoutDuration}, and {@code totalTimeoutDuration}
+     * to {@code timeout}. Using this method in conjunction with individual {@link RetrySettings}
+     * timeout field setters is not advised, because only the order in which they are invoked
+     * determines which setter is respected.
      */
     @BetaApi
     public Builder setLogicalTimeout(java.time.Duration timeout) {
@@ -549,6 +521,14 @@ public abstract class RetrySettings implements Serializable {
 
     abstract RetrySettings autoBuild();
 
+    /**
+     * Validates and builds an immutable {@link RetrySettings} instance.
+     *
+     * @throws IllegalStateException if any duration or {@code maxAttempts} is negative, either
+     *     multiplier is less than {@code 1.0}, {@code maxRetryDelayDuration} is shorter than {@code
+     *     initialRetryDelayDuration}, or {@code maxRpcTimeoutDuration} is shorter than {@code
+     *     initialRpcTimeoutDuration}
+     */
     public RetrySettings build() {
       RetrySettings params = autoBuild();
       if (params.getTotalTimeoutDuration().toMillis() < 0) {
@@ -578,6 +558,15 @@ public abstract class RetrySettings implements Serializable {
       return params;
     }
 
+    /**
+     * Copies non-null duration fields, multipliers {@code >= 1.0}, {@code maxAttempts}, and {@code
+     * jittered} from {@code newSettings} onto this builder.
+     *
+     * <p>Because {@link RetrySettings#newBuilder()} initializes all durations to {@link
+     * java.time.Duration#ZERO}, multipliers to {@code 1.0}, and {@code maxAttempts} to {@code 0},
+     * merging a fresh builder resets unset fields to those defaults. Mutate {@link
+     * RetrySettings#toBuilder()} directly when changing a subset of fields.
+     */
     public RetrySettings.Builder merge(RetrySettings.Builder newSettings) {
       if (newSettings.getTotalTimeoutDuration() != null) {
         setTotalTimeoutDuration(newSettings.getTotalTimeoutDuration());
