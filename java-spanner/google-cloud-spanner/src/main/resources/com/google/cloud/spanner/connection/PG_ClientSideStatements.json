@@ -847,7 +847,7 @@
       "resultType": "NO_RESULT",
       "statementType": "SET_EXCLUDE_TXN_FROM_CHANGE_STREAMS",
       "regex": "(?is)\\A\\s*set\\s+spanner\\.exclude_txn_from_change_streams(?:\\s*=\\s*|\\s+to\\s+)(.*)\\z",
-      "method": "statementSetReturnCommitStats",
+      "method": "statementSetExcludeTxnFromChangeStreams",
       "exampleStatements": ["set spanner.exclude_txn_from_change_streams = true", "set spanner.exclude_txn_from_change_streams = false", "set spanner.exclude_txn_from_change_streams to true", "set spanner.exclude_txn_from_change_streams to false"],
       "setStatement": {
         "propertyName": "SPANNER.EXCLUDE_TXN_FROM_CHANGE_STREAMS",
