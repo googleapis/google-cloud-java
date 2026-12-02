@@ -68,6 +68,7 @@ final class TelemetryBatcher implements AutoCloseable {
   private volatile boolean backoffActive;
 
   private final AtomicBoolean isClosed = new AtomicBoolean(false);
+  private volatile boolean discardPending = false;
   private final AtomicBoolean flushPending = new AtomicBoolean();
   private final AtomicLong currentScheduleDelayMs = new AtomicLong(-1);
   private volatile ScheduledFuture<?> scheduledTask;
@@ -132,11 +133,27 @@ final class TelemetryBatcher implements AutoCloseable {
 
   @Override
   public void close() {
+    close(true);
+  }
+
+  /**
+   * Stops background flushing. When {@code flush} is {@code false}, buffered metrics are discarded
+   * immediately without attempting an outbound upload for queued events.
+   */
+  void close(boolean flush) {
+    if (!flush) {
+      discardPending = true;
+    }
     if (isClosed.compareAndSet(false, true)) {
       if (scheduledTask != null) {
         scheduledTask.cancel(false);
       }
-      boolean flushed = flushOnClose();
+      boolean flushed = false;
+      if (flush) {
+        flushed = flushOnClose();
+      } else {
+        metricsMap = new ConcurrentHashMap<>();
+      }
       if (ownsExecutor && executorService != null) {
         if (flushed) {
           executorService.shutdown();
@@ -206,7 +223,10 @@ final class TelemetryBatcher implements AutoCloseable {
   TransportResult flush() {
     flushLock.lock();
     try {
-      if (!isConfigured()) {
+      if (!isConfigured() || discardPending) {
+        if (discardPending) {
+          this.metricsMap = new ConcurrentHashMap<>();
+        }
         return TransportResult.disabled();
       }
 
@@ -232,6 +252,10 @@ final class TelemetryBatcher implements AutoCloseable {
         accumulator.addToPayload(payloadBuilder);
       }
 
+      if (discardPending) {
+        return TransportResult.disabled();
+      }
+
       TransportResult result;
       try {
         result = transport.send(payloadBuilder.build());
@@ -241,6 +265,9 @@ final class TelemetryBatcher implements AutoCloseable {
       }
 
       if (!result.isSuccess()) {
+        if (discardPending) {
+          return result;
+        }
         // Suppress the size trigger until a flush succeeds; reschedule() below spaces the retries.
         backoffActive = true;
         // Simple requeue logic for failed requests
