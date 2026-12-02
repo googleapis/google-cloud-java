@@ -38,6 +38,7 @@ import java.security.PrivateKey;
 import java.util.concurrent.TimeUnit;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.junit.After;
+import org.junit.Before;
 import org.junit.Test;
 
 public final class StorageSigningUniverseDomainTest {
@@ -58,6 +59,11 @@ public final class StorageSigningUniverseDomainTest {
           return FIXED_TIMESTAMP_MILLIS;
         }
       };
+
+  @Before
+  public void setUp() {
+    StorageOptions.setEnvResolverForTesting(k -> null);
+  }
 
   @After
   public void tearDown() {
