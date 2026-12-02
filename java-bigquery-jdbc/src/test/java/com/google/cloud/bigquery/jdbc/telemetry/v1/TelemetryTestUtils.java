@@ -20,6 +20,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import com.google.api.client.http.HttpTransport;
 import java.util.List;
 
 /** Test-only access to {@link TelemetryManager}'s package-private lifecycle state. */
@@ -40,14 +41,47 @@ public final class TelemetryTestUtils {
     TelemetryManager.init(config, transport);
   }
 
+  /**
+   * Returns the {@link HttpTransport} currently held by the active {@link TelemetryManager}, or
+   * {@code null} if telemetry is not initialized.
+   */
+  public static HttpTransport getActiveHttpTransport() {
+    TelemetryManager manager = TelemetryManager.getActiveInstanceForTest();
+    if (manager == null) {
+      return null;
+    }
+    TelemetryBatcher batcher = manager.getBatcher();
+    if (batcher == null || batcher.getTransport() == null) {
+      return null;
+    }
+    return batcher.getTransport().getHttpTransport();
+  }
+
+  /**
+   * Sends a payload through the active {@link TelemetryManager}'s {@link HttpTransport} to a test
+   * endpoint URL, without taking ownership of the transport.
+   *
+   * @return {@code true} if the Clearcut upload returned a 2xx response
+   */
+  public static boolean sendWithActiveTransport(String endpointUrl, TelemetryPayload payload) {
+    HttpTransport activeTransport = getActiveHttpTransport();
+    if (activeTransport == null) {
+      return false;
+    }
+    TelemetryConfiguration config =
+        TelemetryConfiguration.builder().setEnabled(true).setEndpointUrl(endpointUrl).build();
+    ClearcutTransport transport = new ClearcutTransport(activeTransport, false, config);
+    return transport.send(payload).isSuccess();
+  }
+
   /** Flushes and closes the shared instance so captured payloads are delivered. */
   public static void flush() {
     TelemetryManager.closeInstance();
   }
 
-  /** Closes the shared instance and clears the global opt-out kill switch. */
+  /** Closes the shared instance without flushing and clears the global opt-out kill switch. */
   public static void reset() {
-    TelemetryManager.closeInstance();
+    TelemetryManager.closeInstanceWithoutFlushForTest();
     TelemetryManager.resetGlobalDisableForTest();
   }
 }

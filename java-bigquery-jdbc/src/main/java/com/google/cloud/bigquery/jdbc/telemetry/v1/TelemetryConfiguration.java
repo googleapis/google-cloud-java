@@ -116,6 +116,16 @@ final class TelemetryConfiguration {
     return new Builder();
   }
 
+  Builder toBuilder() {
+    return new Builder()
+        .setEnabled(enabled)
+        .setLogSource(logSource)
+        .setEndpointUrl(endpointUrl)
+        .setUploadIntervalMs(uploadIntervalMs)
+        .setBatchSizeThreshold(batchSizeThreshold)
+        .setDriverEnvironment(driverEnvironment);
+  }
+
   /** Builder for {@link TelemetryConfiguration}. */
   static class Builder {
     private boolean enabled = TelemetryPropertyUtility.DEFAULT_ENABLE_DIAGNOSTIC_TELEMETRY_VALUE;

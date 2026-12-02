@@ -126,23 +126,43 @@ final class TelemetryBatcher implements AutoCloseable {
     return config;
   }
 
+  ClearcutTransport getTransport() {
+    return transport;
+  }
+
   private boolean isConfigured() {
     return config != null && config.isEnabled() && transport != null;
   }
 
   @Override
   public void close() {
+    close(true);
+  }
+
+  /**
+   * Stops background flushing and closes the underlying transport. When {@code flush} is {@code
+   * false}, buffered metrics are discarded immediately without performing any outbound upload.
+   */
+  void close(boolean flush) {
     if (isClosed.compareAndSet(false, true)) {
       if (scheduledTask != null) {
         scheduledTask.cancel(false);
       }
-      boolean flushed = flushOnClose();
+      boolean flushed = false;
+      if (flush) {
+        flushed = flushOnClose();
+      } else {
+        metricsMap = new ConcurrentHashMap<>();
+      }
       if (ownsExecutor && executorService != null) {
         if (flushed) {
           executorService.shutdown();
         } else {
           executorService.shutdownNow();
         }
+      }
+      if (transport != null) {
+        transport.close();
       }
     }
   }

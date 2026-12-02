@@ -16,13 +16,19 @@
 
 package com.google.cloud.bigquery.jdbc.telemetry.v1;
 
+import com.google.api.client.http.HttpTransport;
+import com.google.api.client.http.javanet.NetHttpTransport;
+import com.google.api.core.InternalApi;
 import com.google.api.gax.rpc.ApiException;
 import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.JobStatistics.QueryStatistics;
 import com.google.cloud.bigquery.jdbc.BigQueryJdbcCustomLogger;
 import com.google.protobuf.Descriptors.EnumValueDescriptor;
 import java.sql.SQLException;
+import java.util.Objects;
 import java.util.Properties;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Supplier;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -39,62 +45,178 @@ public final class TelemetryManager implements AutoCloseable {
 
   private static volatile TelemetryManager instance;
   private static volatile boolean globallyDisabled = false;
+  private static final AtomicBoolean SHUTDOWN_HOOK_REGISTERED = new AtomicBoolean(false);
 
   private final TelemetryBatcher batcher;
+  private final String transportProfileKey;
 
-  private TelemetryManager(TelemetryBatcher batcher) {
+  private TelemetryManager(TelemetryBatcher batcher, String transportProfileKey) {
     this.batcher = batcher;
+    this.transportProfileKey = transportProfileKey;
   }
 
   /**
-   * Initializes or replaces the shared {@link TelemetryManager} instance with default configuration
-   * and transport.
+   * Returns the active {@link TelemetryManager} instance, or initializes a default instance if none
+   * is active and diagnostic telemetry is enabled.
    */
   public static TelemetryManager getInstance() {
     return getInstance(null);
   }
 
+  /**
+   * Returns the active {@link TelemetryManager} instance or initializes a default instance using
+   * the given opt-out properties.
+   */
   public static TelemetryManager getInstance(Properties properties) {
     if (globallyDisabled) {
       return null;
     }
+    TelemetryConfiguration preliminaryConfig =
+        TelemetryConfiguration.builder().resolveProperties(properties).build();
+    if (!preliminaryConfig.isEnabled()) {
+      disableGlobally();
+      return null;
+    }
+    TelemetryManager localRef = instance;
+    if (localRef != null) {
+      return localRef;
+    }
+    return initializeInstance(preliminaryConfig, null, null, true, false);
+  }
 
-    if (properties != null
-        && !TelemetryConfiguration.builder().resolveProperties(properties).build().isEnabled()) {
-      synchronized (TelemetryManager.class) {
-        globallyDisabled = true;
-        closeInstance();
-      }
+  /**
+   * Initializes or returns the shared {@link TelemetryManager} instance using a connection's
+   * opt-out properties and transport profile.
+   *
+   * <p>Diagnostic telemetry is permanently disabled for the JVM if the resolved configuration
+   * disables it or if an active instance was initialized with a different proxy or SSL TrustStore
+   * transport profile.
+   */
+  @InternalApi
+  public static TelemetryManager getInstance(
+      Properties properties,
+      String transportProfileKey,
+      Supplier<HttpTransport> httpTransportSupplier,
+      boolean ownsHttpTransport) {
+    if (globallyDisabled) {
+      return null;
+    }
+
+    TelemetryConfiguration preliminaryConfig =
+        TelemetryConfiguration.builder().resolveProperties(properties).build();
+    if (!preliminaryConfig.isEnabled()) {
+      disableGlobally();
       return null;
     }
 
     TelemetryManager localRef = instance;
     if (localRef != null) {
-      return localRef;
+      if (Objects.equals(localRef.transportProfileKey, transportProfileKey)) {
+        return localRef;
+      }
+      disableGlobally();
+      return null;
     }
 
+    return initializeInstance(
+        preliminaryConfig, transportProfileKey, httpTransportSupplier, ownsHttpTransport, true);
+  }
+
+  private static TelemetryManager initializeInstance(
+      TelemetryConfiguration preliminaryConfig,
+      String transportProfileKey,
+      Supplier<HttpTransport> httpTransportSupplier,
+      boolean ownsHttpTransport,
+      boolean enforceProfileMatch) {
+    TelemetryManager conflictingToClose = null;
     synchronized (TelemetryManager.class) {
       if (globallyDisabled) {
         return null;
       }
-      localRef = instance;
+      TelemetryManager localRef = instance;
       if (localRef != null) {
-        return localRef;
+        if (!enforceProfileMatch
+            || Objects.equals(localRef.transportProfileKey, transportProfileKey)) {
+          return localRef;
+        }
+        globallyDisabled = true;
+        instance = null;
+        conflictingToClose = localRef;
+      } else {
+        TelemetryManager created =
+            createManager(
+                preliminaryConfig, transportProfileKey, httpTransportSupplier, ownsHttpTransport);
+        if (created == null) {
+          return null;
+        }
+        // Registered before the instance is published so that a non-null instance always implies a
+        // registered shutdown hook.
+        registerShutdownHook();
+        instance = created;
+        return created;
       }
-      TelemetryConfiguration config =
-          TelemetryConfiguration.builder()
-              .resolveProperties(properties)
-              .setDriverEnvironment(DriverEnvironmentDetector.build())
-              .build();
-      ClearcutTransport transport = new ClearcutTransport(config);
-      TelemetryBatcher batcher = new TelemetryBatcher(config, transport);
-      localRef = new TelemetryManager(batcher);
-      // Registered before the instance is published so that a non-null instance always implies a
-      // registered shutdown hook.
-      registerShutdownHook();
-      instance = localRef;
-      return localRef;
     }
+    closeQuietly(conflictingToClose, false);
+    return null;
+  }
+
+  private static TelemetryManager createManager(
+      TelemetryConfiguration preliminaryConfig,
+      String transportProfileKey,
+      Supplier<HttpTransport> httpTransportSupplier,
+      boolean ownsHttpTransport) {
+    HttpTransport httpTransport;
+    boolean transportOwned;
+    if (httpTransportSupplier != null) {
+      try {
+        httpTransport = httpTransportSupplier.get();
+      } catch (Throwable t) {
+        logger.log(Level.FINE, "Failed to initialize Clearcut HTTP transport", t);
+        return null;
+      }
+      if (httpTransport == null) {
+        return null;
+      }
+      transportOwned = ownsHttpTransport;
+    } else {
+      httpTransport = new NetHttpTransport();
+      transportOwned = true;
+    }
+
+    TelemetryConfiguration config =
+        preliminaryConfig.toBuilder()
+            .setDriverEnvironment(DriverEnvironmentDetector.build())
+            .build();
+    ClearcutTransport transport = new ClearcutTransport(httpTransport, transportOwned, config);
+    TelemetryBatcher batcher = new TelemetryBatcher(config, transport);
+    return new TelemetryManager(batcher, transportProfileKey);
+  }
+
+  /** Returns {@code true} if diagnostic telemetry has been permanently disabled for this JVM. */
+  @InternalApi
+  public static boolean isGloballyDisabled() {
+    return globallyDisabled;
+  }
+
+  /** Evaluates whether Clearcut diagnostic telemetry is enabled for the given properties. */
+  @InternalApi
+  public static boolean isConfigEnabled(Properties properties) {
+    return TelemetryConfiguration.builder().resolveProperties(properties).build().isEnabled();
+  }
+
+  /**
+   * Permanently disables diagnostic telemetry for this JVM and closes any active instance without
+   * flushing buffered metrics.
+   */
+  @InternalApi
+  public static void disableGlobally() {
+    TelemetryManager localRef;
+    synchronized (TelemetryManager.class) {
+      globallyDisabled = true;
+      localRef = instance;
+      instance = null;
+    }
+    closeQuietly(localRef, false);
   }
 
   /** Package-private lifecycle initialisation method for explicit configuration or unit testing. */
@@ -103,7 +225,7 @@ public final class TelemetryManager implements AutoCloseable {
     if (globallyDisabled || config == null || !config.isEnabled() || transport == null) {
       return;
     }
-    instance = new TelemetryManager(new TelemetryBatcher(config, transport));
+    instance = new TelemetryManager(new TelemetryBatcher(config, transport), null);
   }
 
   /**
@@ -144,14 +266,21 @@ public final class TelemetryManager implements AutoCloseable {
   }
 
   /** Flushes pending buffered metrics and shuts down the shared instance. */
-  public static synchronized void closeInstance() {
-    TelemetryManager localRef = instance;
-    instance = null;
-    if (localRef == null) {
+  public static void closeInstance() {
+    TelemetryManager localRef;
+    synchronized (TelemetryManager.class) {
+      localRef = instance;
+      instance = null;
+    }
+    closeQuietly(localRef, true);
+  }
+
+  private static void closeQuietly(TelemetryManager manager, boolean flush) {
+    if (manager == null) {
       return;
     }
     try {
-      localRef.close();
+      manager.batcher.close(flush);
     } catch (Throwable t) {
       logger.log(Level.FINE, "Error closing TelemetryManager instance", t);
     }
@@ -162,7 +291,20 @@ public final class TelemetryManager implements AutoCloseable {
     batcher.close();
   }
 
-  // Package-private test helper to reset the global kill switch between test runs
+  // Package-private test helpers
+  static TelemetryManager getActiveInstanceForTest() {
+    return instance;
+  }
+
+  static void closeInstanceWithoutFlushForTest() {
+    TelemetryManager localRef;
+    synchronized (TelemetryManager.class) {
+      localRef = instance;
+      instance = null;
+    }
+    closeQuietly(localRef, false);
+  }
+
   static synchronized void resetGlobalDisableForTest() {
     globallyDisabled = false;
   }
@@ -317,14 +459,11 @@ public final class TelemetryManager implements AutoCloseable {
     return "";
   }
 
-  /**
-   * Registers the JVM shutdown hook that flushes pending telemetry.
-   *
-   * <p>Only reached from the instance-creation critical section of {@link
-   * #getInstance(Properties)}, which already guarantees single execution, so no further guarding is
-   * needed here.
-   */
+  /** Registers the JVM shutdown hook that flushes pending telemetry at most once per JVM. */
   private static void registerShutdownHook() {
+    if (!SHUTDOWN_HOOK_REGISTERED.compareAndSet(false, true)) {
+      return;
+    }
     try {
       Runtime.getRuntime()
           .addShutdownHook(
@@ -332,8 +471,9 @@ public final class TelemetryManager implements AutoCloseable {
                   TelemetryManager::closeInstanceOnShutdown,
                   "bigquery-jdbc-telemetry-shutdown-hook"));
     } catch (IllegalStateException e) {
-      // Thrown if the JVM is already in the process of shutting down
+      SHUTDOWN_HOOK_REGISTERED.set(false);
     } catch (SecurityException e) {
+      SHUTDOWN_HOOK_REGISTERED.set(false);
       logger.warning("SecurityManager prevented registering telemetry shutdown hook");
     }
   }

@@ -22,11 +22,19 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 
+import com.google.api.client.http.HttpTransport;
+import com.google.api.client.http.LowLevelHttpRequest;
+import com.google.api.client.testing.http.MockHttpTransport;
+import com.google.api.client.testing.http.MockLowLevelHttpRequest;
 import com.google.cloud.bigquery.JobStatistics.QueryStatistics;
 import java.sql.SQLException;
 import java.util.Properties;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -53,7 +61,7 @@ public class TelemetryManagerTest {
   @Test
   public void testInit_withDisabledConfig_doesNotInitializeInstance() {
     TelemetryConfiguration config = TelemetryConfiguration.builder().setEnabled(false).build();
-    ClearcutTransport transport = new ClearcutTransport(config);
+    ClearcutTransport transport = new ClearcutTransport(new MockHttpTransport(), config);
 
     TelemetryManager.init(config, transport);
 
@@ -63,7 +71,7 @@ public class TelemetryManagerTest {
   @Test
   public void testInit_withEnabledConfig_initializesCustomInstance() {
     TelemetryConfiguration config = TelemetryConfiguration.builder().setEnabled(true).build();
-    ClearcutTransport transport = new ClearcutTransport(config);
+    ClearcutTransport transport = new ClearcutTransport(new MockHttpTransport(), config);
 
     TelemetryManager.init(config, transport);
 
@@ -246,5 +254,175 @@ public class TelemetryManagerTest {
     assertEquals("", TelemetryManager.extractSqlState(null));
     assertEquals("", TelemetryManager.extractSqlState(new RuntimeException("no state")));
     assertEquals("", TelemetryManager.extractSqlState(new SQLException("none", (String) null)));
+  }
+
+  @Test
+  public void testGetInstance_nullPropertiesRespectsSystemPropertyOptOut() {
+    String key = "BIGQUERY_JDBC_TELEMETRY_ENABLED";
+    String previous = System.getProperty(key);
+    System.setProperty(key, "false");
+    try {
+      assertNull(TelemetryManager.getInstance());
+      assertFalse(TelemetryManager.isInitialized());
+    } finally {
+      if (previous == null) {
+        System.clearProperty(key);
+      } else {
+        System.setProperty(key, previous);
+      }
+    }
+  }
+
+  @Test
+  public void testGetInstance_reusesMatchingTransportProfileAndInvokesSupplierOnce()
+      throws Exception {
+    HttpTransport transport = mock(HttpTransport.class);
+    AtomicInteger supplierCalls = new AtomicInteger(0);
+    Properties props = new Properties();
+
+    TelemetryManager first =
+        TelemetryManager.getInstance(
+            props,
+            "profile-a",
+            () -> {
+              supplierCalls.incrementAndGet();
+              return transport;
+            },
+            true);
+    TelemetryManager second =
+        TelemetryManager.getInstance(
+            props,
+            "profile-a",
+            () -> {
+              supplierCalls.incrementAndGet();
+              return mock(HttpTransport.class);
+            },
+            true);
+
+    assertNotNull(first);
+    assertSame(first, second);
+    assertEquals(1, supplierCalls.get());
+    assertSame(transport, first.getBatcher().getTransport().getHttpTransport());
+
+    TelemetryManager.closeInstance();
+    verify(transport).shutdown();
+  }
+
+  @Test
+  public void testGetInstance_conflictingTransportProfileDisablesGloballyAndClosesOwnedTransport()
+      throws Exception {
+    HttpTransport firstTransport = mock(HttpTransport.class);
+    AtomicInteger secondSupplierCalls = new AtomicInteger(0);
+    Properties props = new Properties();
+
+    TelemetryManager first =
+        TelemetryManager.getInstance(props, "profile-a", () -> firstTransport, true);
+    assertNotNull(first);
+
+    TelemetryManager conflicting =
+        TelemetryManager.getInstance(
+            props,
+            "profile-b",
+            () -> {
+              secondSupplierCalls.incrementAndGet();
+              return mock(HttpTransport.class);
+            },
+            true);
+
+    assertNull(conflicting);
+    assertFalse(TelemetryManager.isInitialized());
+    assertEquals(0, secondSupplierCalls.get());
+    verify(firstTransport).shutdown();
+    // Remains globally disabled on subsequent matching calls
+    assertNull(
+        TelemetryManager.getInstance(props, "profile-a", () -> mock(HttpTransport.class), true));
+  }
+
+  @Test
+  public void testGetInstance_transportSupplierFailureFailsSilentlyWithoutFallback() {
+    Properties props = new Properties();
+
+    TelemetryManager throwingResult =
+        TelemetryManager.getInstance(
+            props,
+            "profile-bad",
+            () -> {
+              throw new RuntimeException("simulated TrustStore failure");
+            },
+            true);
+    assertNull(throwingResult);
+    assertFalse(TelemetryManager.isInitialized());
+
+    TelemetryManager nullResult =
+        TelemetryManager.getInstance(props, "profile-null", () -> null, true);
+    assertNull(nullResult);
+    assertFalse(TelemetryManager.isInitialized());
+  }
+
+  @Test
+  public void testGetInstance_noArgAndPropertiesDoNotKillActiveProxiedInstance() throws Exception {
+    HttpTransport proxied = mock(HttpTransport.class);
+    TelemetryManager active =
+        TelemetryManager.getInstance(new Properties(), "proxy-profile", () -> proxied, true);
+    assertNotNull(active);
+
+    assertSame(active, TelemetryManager.getInstance());
+    assertSame(active, TelemetryManager.getInstance(new Properties()));
+    assertTrue(TelemetryManager.isInitialized());
+    verify(proxied, never()).shutdown();
+
+    // Opt-out via legacy getInstance(Properties) still disables globally
+    Properties optOut = new Properties();
+    optOut.setProperty("EnableDiagnosticTelemetry", "0");
+    assertNull(TelemetryManager.getInstance(optOut));
+    assertTrue(TelemetryManager.isGloballyDisabled());
+    verify(proxied).shutdown();
+  }
+
+  @Test
+  public void testDisableGlobally_dropsPendingEventsWithoutFlushing() {
+    AtomicInteger requestCount = new AtomicInteger(0);
+    MockHttpTransport countingTransport =
+        new MockHttpTransport() {
+          @Override
+          public LowLevelHttpRequest buildRequest(String method, String url) {
+            requestCount.incrementAndGet();
+            return new MockLowLevelHttpRequest(url);
+          }
+        };
+    TelemetryManager active =
+        TelemetryManager.getInstance(new Properties(), "profile-a", () -> countingTransport, false);
+    assertNotNull(active);
+    TelemetryManager.recordConnectionAttempt(
+        Status.STATUS_SUCCESS, 0, AuthenticationType.AUTHENTICATION_TYPE_TOKEN);
+
+    TelemetryManager.disableGlobally();
+
+    assertFalse(TelemetryManager.isInitialized());
+    assertTrue(TelemetryManager.isGloballyDisabled());
+    assertEquals(0, requestCount.get());
+    assertNull(TelemetryManager.getInstance());
+  }
+
+  @Test
+  public void testIsConfigEnabled_respectsOptOutProperty() {
+    Properties enabledProps = new Properties();
+    enabledProps.setProperty("EnableDiagnosticTelemetry", "true");
+    assertTrue(TelemetryManager.isConfigEnabled(enabledProps));
+
+    Properties disabledProps = new Properties();
+    disabledProps.setProperty("EnableDiagnosticTelemetry", "false");
+    assertFalse(TelemetryManager.isConfigEnabled(disabledProps));
+  }
+
+  @Test
+  public void testCloseInstance_leavesUnownedTransportOpen() throws Exception {
+    HttpTransport shared = mock(HttpTransport.class);
+    TelemetryManager active =
+        TelemetryManager.getInstance(new Properties(), null, () -> shared, false);
+    assertNotNull(active);
+
+    TelemetryManager.closeInstance();
+    verify(shared, never()).shutdown();
   }
 }

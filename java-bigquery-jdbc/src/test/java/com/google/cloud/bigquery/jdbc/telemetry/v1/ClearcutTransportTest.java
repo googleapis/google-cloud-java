@@ -19,7 +19,12 @@ package com.google.cloud.bigquery.jdbc.telemetry.v1;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 
+import com.google.api.client.http.HttpTransport;
 import com.google.api.client.http.LowLevelHttpRequest;
 import com.google.api.client.http.LowLevelHttpResponse;
 import com.google.api.client.testing.http.MockHttpTransport;
@@ -259,5 +264,35 @@ public class ClearcutTransportTest {
     assertEquals("42000", error.getErrorSqlState());
     assertEquals("executeQuery", error.getMethodName());
     assertEquals(1, error.getCount());
+  }
+
+  @Test
+  public void testClose_shutsDownOwnedTransportOnly() throws Exception {
+    TelemetryConfiguration config = TelemetryConfiguration.newBuilder().setEnabled(true).build();
+
+    HttpTransport owned = mock(HttpTransport.class);
+    try (ClearcutTransport ignored = new ClearcutTransport(owned, true, config)) {
+      // Closed automatically at block exit
+    }
+    verify(owned).shutdown();
+
+    HttpTransport unowned = mock(HttpTransport.class);
+    try (ClearcutTransport ignored = new ClearcutTransport(unowned, false, config)) {
+      // Closed automatically at block exit
+    }
+    verify(unowned, never()).shutdown();
+
+    HttpTransport testCtorTransport = mock(HttpTransport.class);
+    try (ClearcutTransport ignored = new ClearcutTransport(testCtorTransport, config)) {
+      // Closed automatically at block exit
+    }
+    verify(testCtorTransport, never()).shutdown();
+
+    HttpTransport failingShutdown = mock(HttpTransport.class);
+    doThrow(new IOException("shutdown error")).when(failingShutdown).shutdown();
+    try (ClearcutTransport ignored = new ClearcutTransport(failingShutdown, true, config)) {
+      // Shutdown exception must be swallowed
+    }
+    verify(failingShutdown).shutdown();
   }
 }
