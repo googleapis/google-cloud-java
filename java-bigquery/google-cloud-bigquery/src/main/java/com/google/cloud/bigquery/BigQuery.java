@@ -39,9 +39,8 @@ import org.checkerframework.checker.nullness.qual.NonNull;
  * An interface for Google Cloud BigQuery.
  *
  * <p>Provides synchronous operations to manage BigQuery resources ({@link Dataset}, {@link Table},
- * {@link Model}, {@link Routine}), run SQL queries ({@link #query(QueryJobConfiguration,
- * JobOption...)}), submit and monitor asynchronous {@link Job}s, and ingest data ({@link #writer},
- * {@link #insertAll}).
+ * {@link Model}, {@link Routine}), run SQL queries ({@link #query}), submit and monitor
+ * asynchronous {@link Job}s, and ingest data ({@link #writer}, {@link #insertAll}).
  *
  * <p>Typically, create one {@code BigQuery} instance per application via {@link
  * BigQueryOptions#getService()} and reuse it across threads. Call {@link #close()} on application
@@ -1483,7 +1482,7 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
 
   /**
    * Returns the requested job or {@code null} if not found. If the location of the job is not "US"
-   * or "EU", {@link #getJob(JobId, JobOption...)} must be used instead.
+   * or "EU", {@link #getJob(JobId, BigQuery.JobOption[])} must be used instead.
    *
    * <p>Example of getting a job.
    *
@@ -1587,8 +1586,8 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
   /**
    * Runs the query associated with the request, using an internally-generated random JobId.
    *
-   * <p>If the location of the job is not "US" or "EU", {@link #query(QueryJobConfiguration, JobId,
-   * JobOption...)} must be used instead.
+   * <p>If the location of the job is not "US" or "EU", specify the job location via {@link
+   * #query(QueryJobConfiguration, JobId, BigQuery.JobOption[])} instead.
    *
    * <p>This method cannot be used in conjuction with {@link QueryJobConfiguration#dryRun()}
    * queries. Since dry-run queries are not actually executed, there's no way to retrieve results.
@@ -1626,8 +1625,8 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
    * <p>This method cannot be used in conjunction with {@link QueryJobConfiguration#dryRun()}
    * queries. Since dry-run queries are not actually executed, there's no way to retrieve results.
    *
-   * <p>See {@link #query(QueryJobConfiguration, JobOption...)} for examples on populating a {@link
-   * QueryJobConfiguration}.
+   * <p>See {@link #query(QueryJobConfiguration, BigQuery.JobOption[])} for examples on populating a
+   * {@link QueryJobConfiguration}.
    *
    * @throws BigQueryException upon failure
    * @throws InterruptedException if the current thread gets interrupted while waiting for the query
@@ -1715,8 +1714,8 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
    * <p>This method cannot be used in conjunction with {@link QueryJobConfiguration#dryRun()}
    * queries. Since dry-run queries are not actually executed, there's no way to retrieve results.
    *
-   * <p>See {@link #query(QueryJobConfiguration, JobOption...)} for examples on populating a {@link
-   * QueryJobConfiguration}.
+   * <p>See {@link #query(QueryJobConfiguration, BigQuery.JobOption[])} for examples on populating a
+   * {@link QueryJobConfiguration}.
    *
    * @throws BigQueryException upon failure
    * @throws InterruptedException if the current thread gets interrupted while waiting for the query

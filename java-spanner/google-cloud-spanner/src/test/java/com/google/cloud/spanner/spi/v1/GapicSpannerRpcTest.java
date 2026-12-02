@@ -22,6 +22,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
@@ -84,6 +85,8 @@ import com.google.spanner.admin.database.v1.ListDatabaseRolesRequest;
 import com.google.spanner.v1.BeginTransactionRequest;
 import com.google.spanner.v1.CommitRequest;
 import com.google.spanner.v1.CreateSessionRequest;
+import com.google.spanner.v1.ExecuteBatchDmlRequest;
+import com.google.spanner.v1.ExecuteBatchDmlResponse;
 import com.google.spanner.v1.ExecuteSqlRequest;
 import com.google.spanner.v1.GetSessionRequest;
 import com.google.spanner.v1.PartialResultSet;
@@ -96,7 +99,11 @@ import com.google.spanner.v1.StructType.Field;
 import com.google.spanner.v1.TransactionOptions;
 import com.google.spanner.v1.TransactionSelector;
 import com.google.spanner.v1.TypeCode;
+import io.grpc.CallCredentials;
 import io.grpc.CallOptions;
+import io.grpc.Channel;
+import io.grpc.ClientCall;
+import io.grpc.ClientInterceptor;
 import io.grpc.Context;
 import io.grpc.Contexts;
 import io.grpc.ManagedChannel;
@@ -113,6 +120,7 @@ import io.grpc.auth.MoreCallCredentials;
 import io.grpc.netty.shaded.io.grpc.netty.NettyChannelBuilder;
 import io.grpc.netty.shaded.io.grpc.netty.NettyServerBuilder;
 import io.grpc.protobuf.lite.ProtoLiteUtils;
+import io.grpc.stub.StreamObserver;
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.metrics.Meter;
@@ -153,7 +161,9 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BooleanSupplier;
+import java.util.function.Consumer;
 import javax.annotation.Nullable;
 import org.junit.After;
 import org.junit.Before;
@@ -2810,6 +2820,21 @@ public class GapicSpannerRpcTest {
   }
 
   @Test
+  public void testGetFallbackOpenTelemetryReturnsNoopWithNoCredentials() {
+    SpannerOptions options =
+        SpannerOptions.newBuilder()
+            .setProjectId("[PROJECT]")
+            .setCredentials(NoCredentials.getInstance())
+            .setEmulatorHost(null)
+            .setBuiltInMetricsEnabled(true)
+            .setEnableDirectAccess(true)
+            .build();
+    GapicSpannerRpc rpc = new GapicSpannerRpc(options, /* initializeStubs= */ false);
+
+    assertSame(OpenTelemetry.noop(), rpc.getFallbackOpenTelemetry(options));
+  }
+
+  @Test
   public void testSetEmulatorHostIsDetectedWithoutEnvironmentVariable() throws Exception {
     SpannerOptions emulatorOptions =
         SpannerOptions.newBuilder()
@@ -3289,7 +3314,311 @@ public class GapicSpannerRpcTest {
     }
   }
 
+  @Test
+  public void testShutdownOneOfTwoRpcsDoesNotCloseOptionsBuiltInMetrics() {
+    SpannerOptions.useEnvironment(
+        new SpannerOptions.SpannerEnvironment() {
+          @SuppressWarnings("deprecation")
+          @Override
+          public String getMonitoringHost() {
+            return "monitoring.googleapis.com:443";
+          }
+        });
+    try {
+      SpannerOptions options =
+          SpannerOptions.newBuilder()
+              .setProjectId("[PROJECT]")
+              .setHost("http://localhost:1")
+              .setChannelConfigurator(ManagedChannelBuilder::usePlaintext)
+              .setCredentials(STATIC_CREDENTIALS)
+              .setEmulatorHost(null)
+              .build();
+      GapicSpannerRpc rpc1 = new GapicSpannerRpc(options);
+      GapicSpannerRpc rpc2 = new GapicSpannerRpc(options);
+      try {
+        OpenTelemetry beforeShutdown = options.getBuiltInOpenTelemetry();
+        assertNotNull(beforeShutdown);
+
+        rpc2.shutdown();
+
+        assertSame(beforeShutdown, options.getBuiltInOpenTelemetry());
+
+        rpc1.shutdown();
+        options.getService().close();
+
+        OpenTelemetry afterSpannerClose = options.getBuiltInOpenTelemetry();
+        assertNotNull(afterSpannerClose);
+        assertNotSame(beforeShutdown, afterSpannerClose);
+      } finally {
+        if (!rpc1.isClosed()) {
+          rpc1.shutdown();
+        }
+        if (!rpc2.isClosed()) {
+          rpc2.shutdown();
+        }
+        options.getService().close();
+      }
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
   private boolean hasValue(MetricData metricData) {
     return metricData.getLongSumData().getPoints().stream().anyMatch(point -> point.getValue() > 0);
+  }
+
+  @Test
+  public void testFallbackPreservesCallCredentialsProvider() throws Exception {
+    runFallbackCredentialsScenario(
+        STATIC_CREDENTIALS,
+        builder ->
+            builder.setCallCredentialsProvider(
+                () -> MoreCallCredentials.from(VARIABLE_CREDENTIALS)),
+        GapicSpannerRpcTest::executeFallbackTestBatchDml,
+        "Bearer " + VARIABLE_OAUTH_TOKEN);
+  }
+
+  @Test
+  public void testFallbackPreservesClientCallContextConfiguratorCredentials() throws Exception {
+    CallContextConfigurator configurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            GrpcCallContext grpcContext = (GrpcCallContext) context;
+            return grpcContext.withCallOptions(
+                grpcContext
+                    .getCallOptions()
+                    .withCallCredentials(MoreCallCredentials.from(VARIABLE_CREDENTIALS)));
+          }
+        };
+    runFallbackCredentialsScenario(
+        STATIC_CREDENTIALS,
+        builder -> builder.setCallContextConfigurator(configurator),
+        GapicSpannerRpcTest::executeFallbackTestBatchDml,
+        "Bearer " + VARIABLE_OAUTH_TOKEN);
+  }
+
+  @Test
+  public void testFallbackPreservesThreadCallContextConfiguratorCredentials() throws Exception {
+    CallContextConfigurator threadConfigurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            GrpcCallContext grpcContext = (GrpcCallContext) context;
+            return grpcContext.withCallOptions(
+                grpcContext
+                    .getCallOptions()
+                    .withCallCredentials(MoreCallCredentials.from(VARIABLE_CREDENTIALS)));
+          }
+        };
+    runFallbackCredentialsScenario(
+        STATIC_CREDENTIALS,
+        builder -> {},
+        rpc ->
+            Context.current()
+                .withValue(SpannerOptions.CALL_CONTEXT_CONFIGURATOR_KEY, threadConfigurator)
+                .run(() -> executeFallbackTestBatchDml(rpc)),
+        "Bearer " + VARIABLE_OAUTH_TOKEN);
+  }
+
+  @Test
+  public void testFallbackRecoveryModePreservesCallCredentialsProvider() throws Exception {
+    SpannerOptions.useEnvironment(
+        new SpannerOptions.SpannerEnvironment() {
+          @Override
+          public boolean isEnableGcpFallbackRecovery() {
+            return true;
+          }
+        });
+    try {
+      runFallbackCredentialsScenario(
+          STATIC_CREDENTIALS,
+          builder ->
+              builder.setCallCredentialsProvider(
+                  () -> MoreCallCredentials.from(VARIABLE_CREDENTIALS)),
+          GapicSpannerRpcTest::executeFallbackTestBatchDml,
+          "Bearer " + VARIABLE_OAUTH_TOKEN);
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testFallbackUsesDefaultCredentialsWhenProviderReturnsNull() throws Exception {
+    runFallbackCredentialsScenario(
+        STATIC_CREDENTIALS,
+        builder -> builder.setCallCredentialsProvider(() -> null),
+        GapicSpannerRpcTest::executeFallbackTestBatchDml,
+        "Bearer " + STATIC_OAUTH_TOKEN);
+  }
+
+  @Test
+  public void testFallbackWithoutDefaultCredentialsPreservesProviderCredentials() throws Exception {
+    runFallbackCredentialsScenario(
+        NoCredentials.getInstance(),
+        builder ->
+            builder.setCallCredentialsProvider(
+                () -> MoreCallCredentials.from(VARIABLE_CREDENTIALS)),
+        GapicSpannerRpcTest::executeFallbackTestBatchDml,
+        "Bearer " + VARIABLE_OAUTH_TOKEN);
+  }
+
+  @Test
+  public void testFallbackDefaultCredentialsInterceptorAttachesDefaultWhenAbsent() {
+    CallCredentials defaultCredentials = MoreCallCredentials.from(STATIC_CREDENTIALS);
+    ClientInterceptor interceptor =
+        GapicSpannerRpc.createFallbackDefaultCredentialsInterceptor(defaultCredentials);
+    AtomicReference<CallOptions> capturedOptions = new AtomicReference<>();
+    Channel capturingChannel = createCapturingChannel(capturedOptions);
+
+    interceptor.interceptCall(
+        SpannerGrpc.getExecuteBatchDmlMethod(), CallOptions.DEFAULT, capturingChannel);
+
+    assertNotNull(capturedOptions.get());
+    assertSame(defaultCredentials, capturedOptions.get().getCredentials());
+  }
+
+  @Test
+  public void testFallbackDefaultCredentialsInterceptorPreservesExistingCredentials() {
+    CallCredentials defaultCredentials = MoreCallCredentials.from(STATIC_CREDENTIALS);
+    CallCredentials perCallCredentials = MoreCallCredentials.from(VARIABLE_CREDENTIALS);
+    ClientInterceptor interceptor =
+        GapicSpannerRpc.createFallbackDefaultCredentialsInterceptor(defaultCredentials);
+    AtomicReference<CallOptions> capturedOptions = new AtomicReference<>();
+    Channel capturingChannel = createCapturingChannel(capturedOptions);
+
+    interceptor.interceptCall(
+        SpannerGrpc.getExecuteBatchDmlMethod(),
+        CallOptions.DEFAULT.withCallCredentials(perCallCredentials),
+        capturingChannel);
+
+    assertNotNull(capturedOptions.get());
+    assertSame(perCallCredentials, capturedOptions.get().getCredentials());
+  }
+
+  private static Channel createCapturingChannel(AtomicReference<CallOptions> capturedOptions) {
+    return new Channel() {
+      @Override
+      public <RequestT, ResponseT> ClientCall<RequestT, ResponseT> newCall(
+          MethodDescriptor<RequestT, ResponseT> methodDescriptor, CallOptions callOptions) {
+        capturedOptions.set(callOptions);
+        return null;
+      }
+
+      @Override
+      public String authority() {
+        return "localhost";
+      }
+    };
+  }
+
+  private static void executeFallbackTestBatchDml(GapicSpannerRpc rpc) {
+    rpc.executeBatchDml(
+        ExecuteBatchDmlRequest.newBuilder()
+            .setSession("projects/p/instances/i/databases/d/sessions/s")
+            .build(),
+        null);
+  }
+
+  private void runFallbackCredentialsScenario(
+      Credentials defaultCredentials,
+      Consumer<SpannerOptions.Builder> optionsCustomizer,
+      Consumer<GapicSpannerRpc> postFallbackRpcInvoker,
+      String expectedAuthHeader)
+      throws Exception {
+    AtomicBoolean failCalls = new AtomicBoolean(true);
+    List<List<String>> recordedAuthHeaders = new CopyOnWriteArrayList<>();
+    Server fallbackServer =
+        NettyServerBuilder.forAddress(new InetSocketAddress("localhost", 0))
+            .addService(
+                new SpannerGrpc.SpannerImplBase() {
+                  @Override
+                  public void executeBatchDml(
+                      ExecuteBatchDmlRequest request,
+                      StreamObserver<ExecuteBatchDmlResponse> responseObserver) {
+                    responseObserver.onNext(ExecuteBatchDmlResponse.getDefaultInstance());
+                    responseObserver.onCompleted();
+                  }
+                })
+            .intercept(
+                new ServerInterceptor() {
+                  @Override
+                  public <ReqT, RespT> ServerCall.Listener<ReqT> interceptCall(
+                      ServerCall<ReqT, RespT> call,
+                      Metadata headers,
+                      ServerCallHandler<ReqT, RespT> next) {
+                    List<String> authValues =
+                        copyAsciiHeaders(headers)
+                            .getOrDefault("authorization", Collections.emptyList());
+                    recordedAuthHeaders.add(authValues);
+                    if (failCalls.get()) {
+                      call.close(
+                          Status.UNAVAILABLE.withDescription("simulated primary failure"),
+                          new Metadata());
+                      return new ServerCall.Listener<ReqT>() {};
+                    }
+                    return next.startCall(call, headers);
+                  }
+                })
+            .build()
+            .start();
+
+    InMemoryMetricReader metricReader = InMemoryMetricReader.create();
+    SdkMeterProvider meterProvider =
+        SdkMeterProvider.builder().registerMetricReader(metricReader).build();
+    OpenTelemetrySdk openTelemetry =
+        OpenTelemetrySdk.builder().setMeterProvider(meterProvider).build();
+
+    TestableGapicSpannerRpcWithLowerMinFailedCalls rpc = null;
+    try {
+      SpannerOptions.Builder builder =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setEnableDirectAccess(true)
+              .setHost("http://localhost:" + fallbackServer.getPort())
+              .setChannelConfigurator(ManagedChannelBuilder::usePlaintext)
+              .setCredentials(defaultCredentials)
+              .setOpenTelemetry(openTelemetry);
+      builder
+          .getSpannerStubSettingsBuilder()
+          .executeBatchDmlSettings()
+          .setSimpleTimeoutNoRetriesDuration(Duration.ofSeconds(10));
+      optionsCustomizer.accept(builder);
+      SpannerOptions options = builder.build();
+      assumeTrue(
+          "GCP fallback must be enabled for this DirectPath fallback test",
+          options.isEnableGcpFallback());
+
+      rpc = new TestableGapicSpannerRpcWithLowerMinFailedCalls(options);
+
+      TestableGapicSpannerRpcWithLowerMinFailedCalls activeRpc = rpc;
+      SpannerException exception =
+          assertThrows(SpannerException.class, () -> executeFallbackTestBatchDml(activeRpc));
+      assertEquals(ErrorCode.UNAVAILABLE, exception.getErrorCode());
+
+      awaitCondition(
+          () ->
+              metricReader.collectAllMetrics().stream()
+                  .anyMatch(md -> md.getName().contains("fallback_count") && hasValue(md)),
+          Duration.ofSeconds(5));
+
+      // Clear headers from pre-fallback primary calls so only the post-fallback CloudPath RPC is
+      // asserted below.
+      failCalls.set(false);
+      recordedAuthHeaders.clear();
+
+      postFallbackRpcInvoker.accept(rpc);
+
+      assertThat(recordedAuthHeaders)
+          .containsExactly(Collections.singletonList(expectedAuthHeader));
+    } finally {
+      if (rpc != null) {
+        rpc.shutdown();
+      }
+      fallbackServer.shutdown();
+      fallbackServer.awaitTermination(5, TimeUnit.SECONDS);
+    }
   }
 }

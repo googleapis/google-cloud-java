@@ -11,6 +11,11 @@ on:
 name: sdk-platform-java shared-dependencies version check
 env:
   BUILD_SUBDIR: sdk-platform-java
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   filter:
     runs-on: ubuntu-latest
