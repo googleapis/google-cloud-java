@@ -149,7 +149,6 @@ public final class GrpcStorageOptions extends StorageOptions
   private final boolean grpcClientMetricsManuallyEnabled;
   private final GrpcInterceptorProvider grpcInterceptorProvider;
   private final BlobWriteSessionConfig blobWriteSessionConfig;
-  private final boolean hostResolvedFromDefault;
   private transient OpenTelemetry openTelemetry;
 
   private GrpcStorageOptions(Builder builder, GrpcStorageDefaults serviceDefaults) {
@@ -168,8 +167,12 @@ public final class GrpcStorageOptions extends StorageOptions
     this.grpcClientMetricsManuallyEnabled = builder.grpcMetricsManuallyEnabled;
     this.grpcInterceptorProvider = builder.grpcInterceptorProvider;
     this.blobWriteSessionConfig = builder.blobWriteSessionConfig;
-    this.hostResolvedFromDefault = builder.hostResolvedFromDefault;
     this.openTelemetry = builder.openTelemetry;
+  }
+
+  @Override
+  protected String getDefaultHost() {
+    return "https://storage." + resolveUniverseDomain();
   }
 
   @Override
@@ -438,7 +441,6 @@ public final class GrpcStorageOptions extends StorageOptions
         enableGrpcClientMetrics,
         grpcInterceptorProvider,
         blobWriteSessionConfig,
-        hostResolvedFromDefault,
         openTelemetry,
         isEnableOtelMetrics(),
         isEnableOtelDebugMetrics(),
@@ -459,7 +461,6 @@ public final class GrpcStorageOptions extends StorageOptions
     return attemptDirectPath == that.attemptDirectPath
         && attemptDirectPathXdsOverInterconnect == that.attemptDirectPathXdsOverInterconnect
         && enableGrpcClientMetrics == that.enableGrpcClientMetrics
-        && hostResolvedFromDefault == that.hostResolvedFromDefault
         && isEnableOtelMetrics() == that.isEnableOtelMetrics()
         && isEnableOtelDebugMetrics() == that.isEnableOtelDebugMetrics()
         && Objects.equals(retryAlgorithmManager, that.retryAlgorithmManager)
@@ -522,7 +523,6 @@ public final class GrpcStorageOptions extends StorageOptions
     private OpenTelemetry openTelemetry = GrpcStorageDefaults.INSTANCE.getDefaultOpenTelemetry();
 
     private boolean grpcMetricsManuallyEnabled = false;
-    private boolean hostResolvedFromDefault = false;
 
     Builder() {}
 
@@ -536,7 +536,6 @@ public final class GrpcStorageOptions extends StorageOptions
       this.enableGrpcClientMetrics = gso.enableGrpcClientMetrics;
       this.grpcInterceptorProvider = gso.grpcInterceptorProvider;
       this.blobWriteSessionConfig = gso.blobWriteSessionConfig;
-      this.hostResolvedFromDefault = gso.hostResolvedFromDefault;
       this.openTelemetry = gso.openTelemetry;
     }
 
@@ -680,7 +679,6 @@ public final class GrpcStorageOptions extends StorageOptions
      */
     @Override
     public GrpcStorageOptions.Builder setHost(String host) {
-      this.hostResolvedFromDefault = false;
       super.setHost(host);
       return this;
     }
@@ -858,24 +856,16 @@ public final class GrpcStorageOptions extends StorageOptions
      */
     @Override
     public GrpcStorageOptions build() {
-      // Invariant: the builder never retains an auto-resolved host across build() calls;
-      // hostResolvedFromDefault tracks built instances whose host came from resolution so
-      // toBuilder().setUniverseDomain(...) and builder reuse re-resolve cleanly.
-      if (this.hostResolvedFromDefault) {
-        super.setHost(null);
-      }
       GrpcStorageOptions options = new GrpcStorageOptions(this, defaults());
       // TODO: Remove when https://github.com/googleapis/sdk-platform-java/issues/2911 is resolved
       String resolvedHost = options.getResolvedHost("storage");
       if (!resolvedHost.equals(options.getHost())) {
-        boolean wasResolvedFromDefault = this.hostResolvedFromDefault;
+        String originalHost = options.getHost();
         try {
-          super.setHost(resolvedHost);
-          this.hostResolvedFromDefault = true;
+          super.setHost(null);
           return new GrpcStorageOptions(this, defaults());
         } finally {
-          super.setHost(null);
-          this.hostResolvedFromDefault = wasResolvedFromDefault;
+          super.setHost(originalHost);
         }
       }
       return options;

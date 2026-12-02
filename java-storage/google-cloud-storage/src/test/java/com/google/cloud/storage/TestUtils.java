@@ -16,6 +16,7 @@
 
 package com.google.cloud.storage;
 
+import static com.google.common.truth.Truth.assertWithMessage;
 import static java.util.Objects.requireNonNull;
 
 import com.google.api.core.ApiFuture;
@@ -49,9 +50,11 @@ import io.grpc.StatusRuntimeException;
 import io.grpc.netty.shaded.io.netty.buffer.ByteBufUtil;
 import io.grpc.netty.shaded.io.netty.buffer.Unpooled;
 import io.grpc.protobuf.ProtoUtils;
+import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.nio.Buffer;
 import java.nio.ByteBuffer;
@@ -60,10 +63,12 @@ import java.nio.file.FileVisitResult;
 import java.nio.file.Path;
 import java.nio.file.SimpleFileVisitor;
 import java.nio.file.attribute.BasicFileAttributes;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -79,6 +84,7 @@ import java.util.stream.Stream;
 import java.util.zip.GZIPOutputStream;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.junit.Assume;
 import org.junit.function.ThrowingRunnable;
 import org.junit.runners.model.MultipleFailureException;
 
@@ -403,6 +409,78 @@ public final class TestUtils {
             return FileVisitResult.CONTINUE;
           }
         });
+  }
+
+  static final String FORKED_JVM_PROBE_PREFIX = "PROBE:";
+
+  static Map<String, String> runMainInForkedJvm(
+      Class<?> mainClass, Map<String, String> env, String... args) throws Exception {
+    boolean isWindows = System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("win");
+    File javaExe =
+        new File(new File(System.getProperty("java.home"), "bin"), isWindows ? "java.exe" : "java");
+    Assume.assumeTrue("Java executable not found for subprocess test", javaExe.isFile());
+
+    List<String> command = new ArrayList<>();
+    command.add(javaExe.getAbsolutePath());
+    command.add("-cp");
+    command.add(System.getProperty("java.class.path"));
+    command.add(mainClass.getName());
+    Collections.addAll(command, args);
+
+    ProcessBuilder processBuilder = new ProcessBuilder(command);
+    processBuilder.environment().putAll(env);
+    processBuilder.redirectErrorStream(true);
+
+    Process process = processBuilder.start();
+    List<String> outputLines = Collections.synchronizedList(new ArrayList<>());
+    Thread drainThread =
+        new Thread(
+            () -> {
+              try (BufferedReader reader =
+                  new BufferedReader(
+                      new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                  outputLines.add(line);
+                }
+              } catch (IOException ignore) {
+                // Stream closed on process termination.
+              }
+            },
+            "forked-jvm-probe-drain");
+    drainThread.setDaemon(true);
+    drainThread.start();
+
+    boolean exited;
+    try {
+      exited = process.waitFor(30, TimeUnit.SECONDS);
+    } finally {
+      if (process.isAlive()) {
+        process.destroyForcibly();
+      }
+    }
+    drainThread.join(TimeUnit.SECONDS.toMillis(5));
+    assertWithMessage("Output drain thread did not terminate; child output: %s", outputLines)
+        .that(drainThread.isAlive())
+        .isFalse();
+    assertWithMessage("Subprocess timed out; child output: %s", outputLines).that(exited).isTrue();
+    assertWithMessage("Subprocess exited with error; child output: %s", outputLines)
+        .that(process.exitValue())
+        .isEqualTo(0);
+
+    Map<String, String> parsed = new HashMap<>();
+    synchronized (outputLines) {
+      for (String line : outputLines) {
+        if (line.startsWith(FORKED_JVM_PROBE_PREFIX)) {
+          String payload = line.substring(FORKED_JVM_PROBE_PREFIX.length());
+          int idx = payload.indexOf('=');
+          if (idx > 0) {
+            parsed.put(payload.substring(0, idx), payload.substring(idx + 1));
+          }
+        }
+      }
+    }
+    return parsed;
   }
 
   public static StreamController nullStreamController() {

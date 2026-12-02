@@ -420,4 +420,46 @@ public class SerializationTest extends BaseSerializationTest {
             "com.google.cloud.storage.ParallelCompositeUploadBlobWriteSessionConfig$ExecutorSupplier$SuppliedExecutorSupplier;"
                 + " Not serializable");
   }
+
+  @Test
+  public void storageOptions_deserializedPreservesHasExplicitHostAndToBuilderResolution()
+      throws IOException, ClassNotFoundException {
+    HttpStorageOptions httpDefault =
+        StorageOptions.http()
+            .setProjectId("http-p")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    HttpStorageOptions httpCopy = serializeAndDeserialize(httpDefault);
+    assertThat(httpCopy).isEqualTo(httpDefault);
+    assertThat(httpCopy.hasExplicitHost()).isFalse();
+    assertThat(httpCopy.toBuilder().setUniverseDomain("explicit.example.com").build().getHost())
+        .isEqualTo("https://storage.explicit.example.com/");
+
+    GrpcStorageOptions grpcDefault =
+        StorageOptions.grpc()
+            .setProjectId("grpc-p")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    GrpcStorageOptions grpcCopy = serializeAndDeserialize(grpcDefault);
+    assertThat(grpcCopy).isEqualTo(grpcDefault);
+    assertThat(grpcCopy.hasExplicitHost()).isFalse();
+    assertThat(grpcCopy.toBuilder().setUniverseDomain("explicit.example.com").build().getHost())
+        .isEqualTo("https://storage.explicit.example.com");
+
+    GrpcStorageOptions grpcExplicit =
+        StorageOptions.grpc()
+            .setProjectId("grpc-p")
+            .setCredentials(NoCredentials.getInstance())
+            .setHost("https://custom.example.com")
+            .build();
+    GrpcStorageOptions grpcExplicitCopy = serializeAndDeserialize(grpcExplicit);
+    assertThat(grpcExplicitCopy).isEqualTo(grpcExplicit);
+    assertThat(grpcExplicitCopy.hasExplicitHost()).isTrue();
+    assertThat(
+            grpcExplicitCopy.toBuilder()
+                .setUniverseDomain("explicit.example.com")
+                .build()
+                .getHost())
+        .isEqualTo("https://custom.example.com");
+  }
 }

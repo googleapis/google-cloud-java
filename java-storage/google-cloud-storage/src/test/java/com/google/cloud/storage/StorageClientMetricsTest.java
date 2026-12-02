@@ -18,6 +18,7 @@ package com.google.cloud.storage;
 
 import static com.google.common.truth.Truth.assertThat;
 
+import com.google.cloud.NoCredentials;
 import com.google.common.collect.ImmutableList;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
@@ -40,6 +41,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.junit.Before;
 import org.junit.Test;
+import org.mockito.Mockito;
 
 public final class StorageClientMetricsTest {
 
@@ -411,6 +413,23 @@ public final class StorageClientMetricsTest {
   public void createContext_nullMetrics_returnsNull() {
     assertThat(StorageClientMetrics.createContext(null, "GetObject")).isNull();
     assertThat(StorageClientMetrics.createMultiStepContext(null, "WriteObject")).isNull();
+  }
+
+  @Test
+  public void fromOptions_usesResolvedUniverseDomain() {
+    HttpStorageOptions options =
+        Mockito.spy(
+            StorageOptions.http()
+                .setCredentials(NoCredentials.getInstance())
+                .setProjectId("test-project")
+                .setEnableOtelMetrics(true)
+                .build());
+    Mockito.doReturn("example.com").when(options).resolveUniverseDomain();
+
+    try (StorageClientMetrics metrics = StorageClientMetrics.fromOptions(options)) {
+      assertThat(metrics).isNotNull();
+      Mockito.verify(options).resolveUniverseDomain();
+    }
   }
 
   static final class TestMetricReader implements MetricReader {
