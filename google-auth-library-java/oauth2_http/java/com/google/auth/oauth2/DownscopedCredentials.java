@@ -141,12 +141,14 @@ public final class DownscopedCredentials extends OAuth2Credentials {
           "Error occurred when attempting to retrieve source credential universe domain.", e);
     }
 
+    if (sourceUniverseDomain == null || sourceUniverseDomain.trim().isEmpty()) {
+      throw new IllegalArgumentException(
+          "The source credential's universe domain must not be null or empty.");
+    }
+
     if (builder.universeDomain == null || builder.universeDomain.trim().isEmpty()) {
       // Inherit the source credential's universe domain when not explicitly supplied.
-      this.universeDomain =
-          (sourceUniverseDomain == null || sourceUniverseDomain.trim().isEmpty())
-              ? Credentials.GOOGLE_DEFAULT_UNIVERSE
-              : sourceUniverseDomain;
+      this.universeDomain = sourceUniverseDomain;
     } else {
       // Validate explicit universe domain against the source credential.
       if (!builder.universeDomain.equals(sourceUniverseDomain)) {
@@ -157,10 +159,10 @@ public final class DownscopedCredentials extends OAuth2Credentials {
       this.universeDomain = builder.universeDomain;
     }
 
-    // Credential Access Boundaries require a Google-issued OAuth 2.0 access token, not a
-    // self-signed JWT
-    // (https://docs.cloud.google.com/iam/docs/create-downscoped-short-lived-credentials#before-you-begin).
     if (!Credentials.GOOGLE_DEFAULT_UNIVERSE.equals(this.universeDomain)) {
+      // Credential Access Boundaries require a Google-issued OAuth 2.0 access token, not a
+      // self-signed JWT
+      // (https://docs.cloud.google.com/iam/docs/create-downscoped-short-lived-credentials#before-you-begin).
       if (this.sourceCredential instanceof ServiceAccountCredentials) {
         throw new IllegalArgumentException(
             String.format(
@@ -355,6 +357,19 @@ public final class DownscopedCredentials extends OAuth2Credentials {
       return this;
     }
 
+    /**
+     * Creates a new {@link DownscopedCredentials} instance based on the current builder
+     * configuration.
+     *
+     * @return a new {@code DownscopedCredentials} instance
+     * @throws NullPointerException if {@code sourceCredential} or {@code credentialAccessBoundary}
+     *     is not set
+     * @throws IllegalStateException if the source credential's universe domain cannot be retrieved
+     * @throws IllegalArgumentException if the source credential's universe domain is {@code null}
+     *     or blank, if an explicitly configured universe domain does not match the source
+     *     credential, or if a {@link ServiceAccountCredentials} or {@link UserCredentials} is used
+     *     directly in a non-default universe domain
+     */
     @Override
     public DownscopedCredentials build() {
       return new DownscopedCredentials(this);

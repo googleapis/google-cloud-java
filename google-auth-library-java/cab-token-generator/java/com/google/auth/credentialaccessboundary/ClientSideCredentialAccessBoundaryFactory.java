@@ -646,9 +646,11 @@ public class ClientSideCredentialAccessBoundaryFactory {
      * a downscoped short-lived credential</a>) and service account OAuth2 token refresh is only
      * supported in {@link Credentials#GOOGLE_DEFAULT_UNIVERSE}. {@link UserCredentials} are also
      * only supported in {@link Credentials#GOOGLE_DEFAULT_UNIVERSE}. Wrap a service account in
-     * {@code ImpersonatedCredentials}, or use credentials such as {@code ComputeEngineCredentials}
-     * or {@code ExternalAccountCredentials} (for Workforce Identity Federation, service account
-     * impersonation must be configured).
+     * {@link com.google.auth.oauth2.ImpersonatedCredentials ImpersonatedCredentials}, or use
+     * credentials such as {@link com.google.auth.oauth2.ComputeEngineCredentials
+     * ComputeEngineCredentials} or {@link com.google.auth.oauth2.ExternalAccountCredentials
+     * ExternalAccountCredentials} (for Workforce Identity Federation, service account impersonation
+     * must be configured).
      *
      * @param sourceCredential the {@code GoogleCredentials} to set. This is a
      *     <strong>required</strong> parameter.
@@ -761,10 +763,11 @@ public class ClientSideCredentialAccessBoundaryFactory {
      * @throws NullPointerException if {@code sourceCredential} is not set.
      * @throws IllegalStateException if the source credential's universe domain cannot be retrieved
      *     or Tink AEAD registration fails.
-     * @throws IllegalArgumentException if an explicitly configured universe domain does not match
-     *     the source credential, if a {@link ServiceAccountCredentials} or {@link UserCredentials}
-     *     is used directly in a non-default universe domain, or if the refresh margin is not at
-     *     least one minute longer than the minimum token lifetime.
+     * @throws IllegalArgumentException if the source credential's universe domain is {@code null}
+     *     or blank, if an explicitly configured universe domain does not match the source
+     *     credential, if a {@link ServiceAccountCredentials} or {@link UserCredentials} is used
+     *     directly in a non-default universe domain, or if the refresh margin is not at least one
+     *     minute longer than the minimum token lifetime.
      */
     public ClientSideCredentialAccessBoundaryFactory build() {
       checkNotNull(sourceCredential, "Source credential must not be null.");
@@ -784,13 +787,15 @@ public class ClientSideCredentialAccessBoundaryFactory {
             "Error occurred when attempting to retrieve source credential universe domain.", e);
       }
 
+      if (sourceUniverseDomain == null || sourceUniverseDomain.trim().isEmpty()) {
+        throw new IllegalArgumentException(
+            "The source credential's universe domain must not be null or empty.");
+      }
+
       String resolvedUniverseDomain;
       if (universeDomain == null || universeDomain.trim().isEmpty()) {
         // Inherit the source credential's universe domain when not explicitly supplied.
-        resolvedUniverseDomain =
-            (sourceUniverseDomain == null || sourceUniverseDomain.trim().isEmpty())
-                ? Credentials.GOOGLE_DEFAULT_UNIVERSE
-                : sourceUniverseDomain;
+        resolvedUniverseDomain = sourceUniverseDomain;
       } else {
         // Validate explicit universe domain against the source credential.
         if (!universeDomain.equals(sourceUniverseDomain)) {
@@ -801,10 +806,10 @@ public class ClientSideCredentialAccessBoundaryFactory {
         resolvedUniverseDomain = universeDomain;
       }
 
-      // Credential Access Boundaries require a Google-issued OAuth 2.0 access token, not a
-      // self-signed JWT
-      // (https://docs.cloud.google.com/iam/docs/create-downscoped-short-lived-credentials#before-you-begin).
       if (!Credentials.GOOGLE_DEFAULT_UNIVERSE.equals(resolvedUniverseDomain)) {
+        // Credential Access Boundaries require a Google-issued OAuth 2.0 access token, not a
+        // self-signed JWT
+        // (https://docs.cloud.google.com/iam/docs/create-downscoped-short-lived-credentials#before-you-begin).
         if (sourceCredential instanceof ServiceAccountCredentials) {
           throw new IllegalArgumentException(
               String.format(

@@ -35,7 +35,6 @@ import static com.google.auth.Credentials.GOOGLE_DEFAULT_UNIVERSE;
 import static com.google.auth.oauth2.OAuth2Utils.TOKEN_EXCHANGE_URL_FORMAT;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -77,6 +76,11 @@ class DownscopedCredentialsTest extends BaseSerializationTest {
                   .addAvailablePermission("inRole:roles/storage.objectViewer")
                   .build())
           .build();
+
+  private static final HttpTransportFactory UNEXPECTED_HTTP_TRANSPORT_FACTORY =
+      () -> {
+        throw new AssertionError("Unexpected HTTP request.");
+      };
 
   static class MockStsTransportFactory implements HttpTransportFactory {
 
@@ -203,7 +207,6 @@ class DownscopedCredentialsTest extends BaseSerializationTest {
       throws IOException {
     String universeDomain = "example.com";
     String targetPrincipal = "target@example.iam.gserviceaccount.com";
-    MockTokenServerTransportFactory tokenTransportFactory = new MockTokenServerTransportFactory();
     MockStsTransportFactory stsTransportFactory = new MockStsTransportFactory();
 
     MockIAMCredentialsServiceTransportFactory iamTransportFactory =
@@ -215,10 +218,7 @@ class DownscopedCredentialsTest extends BaseSerializationTest {
         .setExpireTime(Instant.now().plusSeconds(3600).truncatedTo(ChronoUnit.SECONDS).toString());
     iamTransportFactory.getTransport().addStatusCodeAndMessage(HttpStatusCodes.STATUS_CODE_OK, "");
 
-    GoogleCredentials sourceSa =
-        getServiceAccountSourceCredentials(tokenTransportFactory).toBuilder()
-            .setUniverseDomain(universeDomain)
-            .build();
+    GoogleCredentials sourceSa = getNonDefaultUniverseServiceAccount(universeDomain);
     ImpersonatedCredentials impersonatedCredentials =
         ImpersonatedCredentials.newBuilder()
             .setSourceCredentials(sourceSa)
@@ -232,11 +232,11 @@ class DownscopedCredentialsTest extends BaseSerializationTest {
             .setSourceCredential(impersonatedCredentials)
             .setCredentialAccessBoundary(CREDENTIAL_ACCESS_BOUNDARY)
             .setHttpTransportFactory(stsTransportFactory)
-            .setUniverseDomain(universeDomain)
             .build();
 
     AccessToken accessToken = downscopedCredentials.refreshAccessToken();
 
+    assertEquals(universeDomain, downscopedCredentials.getUniverseDomain());
     assertEquals(stsTransportFactory.transport.getAccessToken(), accessToken.getTokenValue());
     assertEquals(
         String.format(TOKEN_EXCHANGE_URL_FORMAT, universeDomain),
@@ -251,221 +251,41 @@ class DownscopedCredentialsTest extends BaseSerializationTest {
             .getRequest()
             .getUrl()
             .startsWith("https://iamcredentials." + universeDomain + "/"));
-    assertEquals(0, tokenTransportFactory.transport.buildRequestCount);
-    assertNull(tokenTransportFactory.transport.getRequest());
-  }
-
-  @Test
-  void builder_omittedUniverseDomain_inheritsSourceUniverseDomain() throws IOException {
-    MockStsTransportFactory transportFactory = new MockStsTransportFactory();
-    String universeDomain = "example.com";
-    GoogleCredentials sourceCredentials = getCustomUniverseSourceCredentials(universeDomain);
-
-    DownscopedCredentials downscopedCredentials =
-        DownscopedCredentials.newBuilder()
-            .setSourceCredential(sourceCredentials)
-            .setCredentialAccessBoundary(CREDENTIAL_ACCESS_BOUNDARY)
-            .setHttpTransportFactory(transportFactory)
-            .build();
-
-    assertEquals(universeDomain, downscopedCredentials.getUniverseDomain());
-
-    downscopedCredentials.refreshAccessToken();
-    assertEquals(
-        String.format(TOKEN_EXCHANGE_URL_FORMAT, universeDomain),
-        transportFactory.transport.getRequest().getUrl());
-  }
-
-  @Test
-  void builder_whitespaceUniverseDomain_inheritsSourceUniverseDomain() throws IOException {
-    GoogleCredentials defaultSourceCredentials =
-        getServiceAccountSourceCredentials(/* canRefresh= */ true);
-    DownscopedCredentials defaultCredentials =
-        DownscopedCredentials.newBuilder()
-            .setSourceCredential(defaultSourceCredentials)
-            .setCredentialAccessBoundary(CREDENTIAL_ACCESS_BOUNDARY)
-            .setHttpTransportFactory(OAuth2Utils.HTTP_TRANSPORT_FACTORY)
-            .setUniverseDomain("   ")
-            .build();
-    assertEquals(GOOGLE_DEFAULT_UNIVERSE, defaultCredentials.getUniverseDomain());
-
-    String customUniverseDomain = "example.com";
-    GoogleCredentials customSourceCredentials =
-        getCustomUniverseSourceCredentials(customUniverseDomain);
-    DownscopedCredentials customCredentials =
-        DownscopedCredentials.newBuilder()
-            .setSourceCredential(customSourceCredentials)
-            .setCredentialAccessBoundary(CREDENTIAL_ACCESS_BOUNDARY)
-            .setHttpTransportFactory(OAuth2Utils.HTTP_TRANSPORT_FACTORY)
-            .setUniverseDomain("   ")
-            .build();
-    assertEquals(customUniverseDomain, customCredentials.getUniverseDomain());
-  }
-
-  @Test
-  void builder_explicitDefaultUniverseWithNonDefaultSource_throws() {
-    GoogleCredentials sourceCredentials = getCustomUniverseSourceCredentials("example.com");
-
-    DownscopedCredentials.Builder builder =
-        DownscopedCredentials.newBuilder()
-            .setHttpTransportFactory(OAuth2Utils.HTTP_TRANSPORT_FACTORY)
-            .setSourceCredential(sourceCredentials)
-            .setCredentialAccessBoundary(CREDENTIAL_ACCESS_BOUNDARY)
-            .setUniverseDomain(GOOGLE_DEFAULT_UNIVERSE);
-    IllegalArgumentException e = assertThrows(IllegalArgumentException.class, builder::build);
-    assertEquals(
-        "The downscoped credential's universe domain must be the same as the source credential.",
-        e.getMessage());
-  }
-
-  @Test
-  void builder_nonDefaultUniverseServiceAccount_throws() throws IOException {
-    MockTokenServerTransportFactory tokenTransportFactory = new MockTokenServerTransportFactory();
-    GoogleCredentials sourceCredentials =
-        getServiceAccountSourceCredentials(tokenTransportFactory).toBuilder()
-            .setUniverseDomain("example.com")
-            .build();
-
-    DownscopedCredentials.Builder builder =
-        DownscopedCredentials.newBuilder()
-            .setSourceCredential(sourceCredentials)
-            .setCredentialAccessBoundary(CREDENTIAL_ACCESS_BOUNDARY)
-            .setUniverseDomain("example.com");
-
-    IllegalArgumentException error = assertThrows(IllegalArgumentException.class, builder::build);
-    assertTrue(error.getMessage().contains("ServiceAccountCredentials"));
-    assertTrue(error.getMessage().contains("ImpersonatedCredentials"));
-
-    // Omitting setUniverseDomain() inherits the source universe domain and hits the same guard.
-    DownscopedCredentials.Builder inheritedBuilder =
-        DownscopedCredentials.newBuilder()
-            .setSourceCredential(sourceCredentials)
-            .setCredentialAccessBoundary(CREDENTIAL_ACCESS_BOUNDARY);
-
-    IllegalArgumentException inheritedError =
-        assertThrows(IllegalArgumentException.class, inheritedBuilder::build);
-    assertTrue(inheritedError.getMessage().contains("ServiceAccountCredentials"));
-    assertTrue(inheritedError.getMessage().contains("ImpersonatedCredentials"));
-    assertEquals(0, tokenTransportFactory.transport.buildRequestCount);
-    assertNull(tokenTransportFactory.transport.getRequest());
-  }
-
-  @Test
-  void builder_nonDefaultUniverseUserCredentials_throws() {
-    MockTokenServerTransportFactory tokenTransportFactory = new MockTokenServerTransportFactory();
-    tokenTransportFactory.transport.addClient("test-client-id", "test-client-secret");
-    tokenTransportFactory.transport.addRefreshToken("test-refresh-token", "test-access-token");
-
-    AccessToken cachedToken =
-        new AccessToken(
-            "cached-access-token",
-            new Date(System.currentTimeMillis() + TimeUnit.HOURS.toMillis(1)));
-    GoogleCredentials sourceCredentials =
-        UserCredentials.newBuilder()
-            .setClientId("test-client-id")
-            .setClientSecret("test-client-secret")
-            .setRefreshToken("test-refresh-token")
-            .setAccessToken(cachedToken)
-            .setHttpTransportFactory(tokenTransportFactory)
-            .setUniverseDomain("example.com")
-            .build();
-
-    DownscopedCredentials.Builder builder =
-        DownscopedCredentials.newBuilder()
-            .setSourceCredential(sourceCredentials)
-            .setCredentialAccessBoundary(CREDENTIAL_ACCESS_BOUNDARY)
-            .setUniverseDomain("example.com");
-
-    IllegalArgumentException error = assertThrows(IllegalArgumentException.class, builder::build);
-    assertTrue(error.getMessage().contains("UserCredentials"));
-    assertTrue(error.getMessage().contains("example.com"));
-
-    // Omitting setUniverseDomain() inherits the source universe domain and hits the same guard.
-    DownscopedCredentials.Builder inheritedBuilder =
-        DownscopedCredentials.newBuilder()
-            .setSourceCredential(sourceCredentials)
-            .setCredentialAccessBoundary(CREDENTIAL_ACCESS_BOUNDARY);
-
-    IllegalArgumentException inheritedError =
-        assertThrows(IllegalArgumentException.class, inheritedBuilder::build);
-    assertTrue(inheritedError.getMessage().contains("UserCredentials"));
-    assertTrue(inheritedError.getMessage().contains("example.com"));
-    assertEquals(0, tokenTransportFactory.transport.buildRequestCount);
-    assertNull(tokenTransportFactory.transport.getRequest());
   }
 
   @Test
   void refreshAccessToken_wrappedNonDefaultUniverseServiceAccount_failsClosed() throws IOException {
-    MockStsTransportFactory stsTransportFactory = new MockStsTransportFactory();
-    MockTokenServerTransportFactory tokenTransportFactory = new MockTokenServerTransportFactory();
     String universeDomain = "example.com";
-    GoogleCredentials delegate =
-        getServiceAccountSourceCredentials(tokenTransportFactory).toBuilder()
-            .setUniverseDomain(universeDomain)
-            .build();
-    GoogleCredentials wrapped =
-        new GoogleCredentials(GoogleCredentials.newBuilder().setUniverseDomain(universeDomain)) {
-          @Override
-          public AccessToken refreshAccessToken() throws IOException {
-            return delegate.refreshAccessToken();
-          }
-        };
-
+    GoogleCredentials delegate = getNonDefaultUniverseServiceAccount(universeDomain);
     DownscopedCredentials downscopedCredentials =
         DownscopedCredentials.newBuilder()
-            .setSourceCredential(wrapped)
+            .setSourceCredential(wrapCredentials(universeDomain, delegate))
             .setCredentialAccessBoundary(CREDENTIAL_ACCESS_BOUNDARY)
-            .setHttpTransportFactory(stsTransportFactory)
-            .setUniverseDomain(universeDomain)
+            .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY)
             .build();
 
     IOException error = assertThrows(IOException.class, downscopedCredentials::refreshAccessToken);
     assertEquals("Unable to refresh the provided source credential.", error.getMessage());
     assertNotNull(error.getCause());
     assertTrue(error.getCause().getMessage().contains(universeDomain));
-    assertEquals(0, tokenTransportFactory.transport.buildRequestCount);
-    assertNull(tokenTransportFactory.transport.getRequest());
-    assertEquals(0, stsTransportFactory.transport.getRequestCount());
   }
 
   @Test
   void refreshAccessToken_wrappedNonDefaultUniverseUserCredentials_failsClosed() {
-    MockStsTransportFactory stsTransportFactory = new MockStsTransportFactory();
-    MockTokenServerTransportFactory tokenTransportFactory = new MockTokenServerTransportFactory();
-    tokenTransportFactory.transport.addClient("test-client-id", "test-client-secret");
-    tokenTransportFactory.transport.addRefreshToken("test-refresh-token", "test-access-token");
-
+    String universeDomain = "example.com";
     GoogleCredentials delegate =
-        UserCredentials.newBuilder()
-            .setClientId("test-client-id")
-            .setClientSecret("test-client-secret")
-            .setRefreshToken("test-refresh-token")
-            .setHttpTransportFactory(tokenTransportFactory)
-            .setUniverseDomain("example.com")
-            .build();
-    GoogleCredentials wrapped =
-        new GoogleCredentials(GoogleCredentials.newBuilder().setUniverseDomain("example.com")) {
-          @Override
-          public AccessToken refreshAccessToken() throws IOException {
-            return delegate.refreshAccessToken();
-          }
-        };
-
+        getNonDefaultUniverseUserCredentials(universeDomain, /* cachedToken= */ null);
     DownscopedCredentials downscopedCredentials =
         DownscopedCredentials.newBuilder()
-            .setSourceCredential(wrapped)
+            .setSourceCredential(wrapCredentials(universeDomain, delegate))
             .setCredentialAccessBoundary(CREDENTIAL_ACCESS_BOUNDARY)
-            .setHttpTransportFactory(stsTransportFactory)
-            .setUniverseDomain("example.com")
+            .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY)
             .build();
 
     IOException error = assertThrows(IOException.class, downscopedCredentials::refreshAccessToken);
     assertEquals("Unable to refresh the provided source credential.", error.getMessage());
     assertNotNull(error.getCause());
-    assertTrue(error.getCause().getMessage().contains("example.com"));
-    assertEquals(0, tokenTransportFactory.transport.buildRequestCount);
-    assertNull(tokenTransportFactory.transport.getRequest());
-    assertEquals(0, stsTransportFactory.transport.getRequestCount());
+    assertTrue(error.getCause().getMessage().contains(universeDomain));
   }
 
   @Test
@@ -599,6 +419,143 @@ class DownscopedCredentialsTest extends BaseSerializationTest {
         e.getMessage());
   }
 
+  @Test
+  void builder_omittedUniverseDomain_inheritsSourceUniverseDomain() throws IOException {
+    MockStsTransportFactory transportFactory = new MockStsTransportFactory();
+    String universeDomain = "example.com";
+
+    DownscopedCredentials downscopedCredentials =
+        DownscopedCredentials.newBuilder()
+            .setSourceCredential(getCustomUniverseSourceCredentials(universeDomain))
+            .setCredentialAccessBoundary(CREDENTIAL_ACCESS_BOUNDARY)
+            .setHttpTransportFactory(transportFactory)
+            .build();
+
+    assertEquals(universeDomain, downscopedCredentials.getUniverseDomain());
+    downscopedCredentials.refreshAccessToken();
+    assertEquals(
+        String.format(TOKEN_EXCHANGE_URL_FORMAT, universeDomain),
+        transportFactory.transport.getRequest().getUrl());
+  }
+
+  @Test
+  void builder_nullUniverseDomain_inheritsSourceUniverseDomain() {
+    String universeDomain = "example.com";
+    DownscopedCredentials credentials =
+        DownscopedCredentials.newBuilder()
+            .setSourceCredential(getCustomUniverseSourceCredentials(universeDomain))
+            .setCredentialAccessBoundary(CREDENTIAL_ACCESS_BOUNDARY)
+            .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY)
+            .setUniverseDomain(null)
+            .build();
+
+    assertEquals(universeDomain, credentials.getUniverseDomain());
+  }
+
+  @Test
+  void builder_emptyUniverseDomain_inheritsSourceUniverseDomain() {
+    String universeDomain = "example.com";
+    DownscopedCredentials credentials =
+        DownscopedCredentials.newBuilder()
+            .setSourceCredential(getCustomUniverseSourceCredentials(universeDomain))
+            .setCredentialAccessBoundary(CREDENTIAL_ACCESS_BOUNDARY)
+            .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY)
+            .setUniverseDomain("")
+            .build();
+
+    assertEquals(universeDomain, credentials.getUniverseDomain());
+  }
+
+  @Test
+  void builder_whitespaceUniverseDomain_inheritsSourceUniverseDomain() {
+    String universeDomain = "example.com";
+    DownscopedCredentials credentials =
+        DownscopedCredentials.newBuilder()
+            .setSourceCredential(getCustomUniverseSourceCredentials(universeDomain))
+            .setCredentialAccessBoundary(CREDENTIAL_ACCESS_BOUNDARY)
+            .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY)
+            .setUniverseDomain("   ")
+            .build();
+
+    assertEquals(universeDomain, credentials.getUniverseDomain());
+  }
+
+  @Test
+  void builder_explicitDefaultUniverseWithNonDefaultSource_throws() {
+    DownscopedCredentials.Builder builder =
+        DownscopedCredentials.newBuilder()
+            .setSourceCredential(getCustomUniverseSourceCredentials("example.com"))
+            .setCredentialAccessBoundary(CREDENTIAL_ACCESS_BOUNDARY)
+            .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY)
+            .setUniverseDomain(GOOGLE_DEFAULT_UNIVERSE);
+
+    IllegalArgumentException e = assertThrows(IllegalArgumentException.class, builder::build);
+    assertEquals(
+        "The downscoped credential's universe domain must be the same as the source credential.",
+        e.getMessage());
+  }
+
+  @Test
+  void builder_nullSourceUniverseDomain_throws() {
+    DownscopedCredentials.Builder builder =
+        DownscopedCredentials.newBuilder()
+            .setSourceCredential(getSourceCredentialsReturningUniverseDomain(null))
+            .setCredentialAccessBoundary(CREDENTIAL_ACCESS_BOUNDARY)
+            .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY);
+
+    IllegalArgumentException e = assertThrows(IllegalArgumentException.class, builder::build);
+    assertEquals(
+        "The source credential's universe domain must not be null or empty.", e.getMessage());
+  }
+
+  @Test
+  void builder_blankSourceUniverseDomain_throws() {
+    DownscopedCredentials.Builder builder =
+        DownscopedCredentials.newBuilder()
+            .setSourceCredential(getSourceCredentialsReturningUniverseDomain("   "))
+            .setCredentialAccessBoundary(CREDENTIAL_ACCESS_BOUNDARY)
+            .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY);
+
+    IllegalArgumentException e = assertThrows(IllegalArgumentException.class, builder::build);
+    assertEquals(
+        "The source credential's universe domain must not be null or empty.", e.getMessage());
+  }
+
+  @Test
+  void builder_nonDefaultUniverseServiceAccount_throws() throws IOException {
+    String universeDomain = "example.com";
+    DownscopedCredentials.Builder builder =
+        DownscopedCredentials.newBuilder()
+            .setSourceCredential(getNonDefaultUniverseServiceAccount(universeDomain))
+            .setCredentialAccessBoundary(CREDENTIAL_ACCESS_BOUNDARY)
+            .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY);
+
+    IllegalArgumentException error = assertThrows(IllegalArgumentException.class, builder::build);
+    assertTrue(error.getMessage().contains("ServiceAccountCredentials"));
+    assertTrue(error.getMessage().contains(universeDomain));
+    assertTrue(error.getMessage().contains("ImpersonatedCredentials"));
+    assertTrue(error.getMessage().contains("Workforce Identity Federation"));
+  }
+
+  @Test
+  void builder_nonDefaultUniverseUserCredentials_throws() {
+    String universeDomain = "example.com";
+    AccessToken cachedToken =
+        new AccessToken(
+            "cached-access-token",
+            new Date(System.currentTimeMillis() + TimeUnit.HOURS.toMillis(1)));
+    DownscopedCredentials.Builder builder =
+        DownscopedCredentials.newBuilder()
+            .setSourceCredential(getNonDefaultUniverseUserCredentials(universeDomain, cachedToken))
+            .setCredentialAccessBoundary(CREDENTIAL_ACCESS_BOUNDARY)
+            .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY);
+
+    IllegalArgumentException error = assertThrows(IllegalArgumentException.class, builder::build);
+    assertTrue(error.getMessage().contains("UserCredentials"));
+    assertTrue(error.getMessage().contains(universeDomain));
+    assertTrue(error.getMessage().contains("Workforce Identity Federation"));
+  }
+
   private static GoogleCredentials getServiceAccountSourceCredentials(boolean canRefresh)
       throws IOException {
     MockTokenServerTransportFactory transportFactory = new MockTokenServerTransportFactory();
@@ -633,6 +590,53 @@ class DownscopedCredentialsTest extends BaseSerializationTest {
         return new AccessToken(
             "customUniverseAccessToken",
             new Date(System.currentTimeMillis() + TimeUnit.HOURS.toMillis(1)));
+      }
+    };
+  }
+
+  private static GoogleCredentials getSourceCredentialsReturningUniverseDomain(
+      String universeDomain) {
+    return new GoogleCredentials() {
+      @Override
+      public String getUniverseDomain() {
+        return universeDomain;
+      }
+    };
+  }
+
+  private static GoogleCredentials getNonDefaultUniverseServiceAccount(String universeDomain)
+      throws IOException {
+    return ServiceAccountCredentials.newBuilder()
+        .setClientEmail("service-account@google.com")
+        .setPrivateKey(OAuth2Utils.privateKeyFromPkcs8(SA_PRIVATE_KEY_PKCS8))
+        .setPrivateKeyId("privateKeyId")
+        .setProjectId("projectId")
+        .setUniverseDomain(universeDomain)
+        .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY)
+        .build()
+        .createScoped(OAuth2Utils.CLOUD_PLATFORM_SCOPE);
+  }
+
+  private static GoogleCredentials getNonDefaultUniverseUserCredentials(
+      String universeDomain, AccessToken cachedToken) {
+    UserCredentials.Builder builder =
+        UserCredentials.newBuilder()
+            .setClientId("test-client-id")
+            .setClientSecret("test-client-secret")
+            .setRefreshToken("test-refresh-token")
+            .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY);
+    if (cachedToken != null) {
+      builder.setAccessToken(cachedToken);
+    }
+    return builder.setUniverseDomain(universeDomain).build();
+  }
+
+  private static GoogleCredentials wrapCredentials(
+      String universeDomain, GoogleCredentials delegate) {
+    return new GoogleCredentials(GoogleCredentials.newBuilder().setUniverseDomain(universeDomain)) {
+      @Override
+      public AccessToken refreshAccessToken() throws IOException {
+        return delegate.refreshAccessToken();
       }
     };
   }
