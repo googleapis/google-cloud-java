@@ -50,6 +50,7 @@ import com.google.showcase.v1beta1.EchoRequest;
 import com.google.showcase.v1beta1.EchoSettings;
 import com.google.showcase.v1beta1.Sequence;
 import com.google.showcase.v1beta1.SequenceServiceClient;
+import com.google.showcase.v1beta1.it.util.OtelTestHelper;
 import com.google.showcase.v1beta1.it.util.TestClientInitializer;
 import com.google.showcase.v1beta1.stub.EchoStubSettings;
 import io.grpc.CallOptions;
@@ -631,7 +632,7 @@ public class ITActionableErrorsLogging {
           AttemptSequenceRequest.newBuilder().setName(created.getName()).build());
 
       Awaitility.await()
-          .atMost(Duration.ofSeconds(5))
+          .atMost(OtelTestHelper.DEFAULT_WAIT_TIMEOUT)
           .until(() -> !getLoggingEventsByLevel(Level.DEBUG).isEmpty());
 
       List<ILoggingEvent> debugEvents = getLoggingEventsByLevel(Level.DEBUG);
@@ -668,7 +669,7 @@ public class ITActionableErrorsLogging {
                   AttemptSequenceRequest.newBuilder().setName(created.getName()).build()));
 
       Awaitility.await()
-          .atMost(Duration.ofSeconds(5))
+          .atMost(OtelTestHelper.DEFAULT_WAIT_TIMEOUT)
           .until(
               () ->
                   getLoggingEventsByLevel(Level.DEBUG).size() >= 2
@@ -721,7 +722,7 @@ public class ITActionableErrorsLogging {
           AttemptSequenceRequest.newBuilder().setName(created.getName()).build());
 
       Awaitility.await()
-          .atMost(Duration.ofSeconds(5))
+          .atMost(OtelTestHelper.DEFAULT_WAIT_TIMEOUT)
           .until(() -> !getLoggingEventsByLevel(Level.DEBUG).isEmpty());
 
       List<ILoggingEvent> debugEvents = getLoggingEventsByLevel(Level.DEBUG);
@@ -758,7 +759,7 @@ public class ITActionableErrorsLogging {
                   AttemptSequenceRequest.newBuilder().setName(created.getName()).build()));
 
       Awaitility.await()
-          .atMost(Duration.ofSeconds(5))
+          .atMost(OtelTestHelper.DEFAULT_WAIT_TIMEOUT)
           .until(
               () ->
                   getLoggingEventsByLevel(Level.DEBUG).size() >= 2
