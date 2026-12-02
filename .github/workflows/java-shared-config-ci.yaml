@@ -41,6 +41,7 @@ jobs:
         filters: |
           library:
             - 'java-shared-config/**'
+            - '.github/workflows/java-shared-config-ci.yaml'
   units:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
@@ -49,7 +50,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        java: [11, 17, 21]
+        java: [11, 17, 21, 25, 26]
     steps:
     - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
       with:
@@ -190,3 +191,15 @@ jobs:
       env:
         JOB_TYPE: clirr
         BUILD_SUBDIR: java-shared-config
+  required:
+    needs: [ filter, units, units-java8, windows, dependencies, lint, clirr ]
+    name: conditional-required-check
+    if: ${{ !cancelled() }} # Run even if any "needs" jobs fail or are skipped, unless cancelled
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Fail if any previous failure or cancellation
+        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: exit 1
+      - name: Success otherwise
+        run: echo "Success!"

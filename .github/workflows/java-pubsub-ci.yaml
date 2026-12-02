@@ -41,6 +41,16 @@ jobs:
         filters: |
           library:
             - 'java-pubsub/**'
+            - '.github/workflows/java-pubsub-ci.yaml'
+            - 'google-auth-library-java/**/*.java'
+            - 'google-auth-library-java/**/pom.xml'
+            - 'sdk-platform-java/**/*.java'
+            - 'sdk-platform-java/java-shared-dependencies/**/pom.xml'
+            - 'sdk-platform-java/gapic-generator-java-pom-parent/pom.xml'
+            - 'google-cloud-jar-parent/pom.xml'
+            - 'google-cloud-pom-parent/pom.xml'
+            - 'java-shared-config/**/pom.xml'
+            - 'pom.xml'
   units:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
@@ -190,3 +200,15 @@ jobs:
       env:
         JOB_TYPE: clirr
         BUILD_SUBDIR: java-pubsub
+  required:
+    needs: [ filter, units, units-java8, windows, dependencies, lint, clirr ]
+    name: conditional-required-check
+    if: ${{ !cancelled() }} # Run even if any "needs" jobs fail or are skipped, unless cancelled
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Fail if any previous failure or cancellation
+        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: exit 1
+      - name: Success otherwise
+        run: echo "Success!"
