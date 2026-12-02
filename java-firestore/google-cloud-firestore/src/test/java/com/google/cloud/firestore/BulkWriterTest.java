@@ -1429,4 +1429,43 @@ public class BulkWriterTest {
     responseStubber.verifyAllRequestsSent();
     assertEquals(numOps, responseStubber.actualRequestList.size());
   }
+
+  @Test
+  public void sendsClientLevelRequestTags() throws Exception {
+    doReturn(
+            FirestoreOptions.newBuilder()
+                .setProjectId("test-project")
+                .setRequestTags(Collections.singletonList("client-tag"))
+                .build())
+        .when(firestoreMock)
+        .getOptions();
+    doReturn(successResponse(2))
+        .when(firestoreMock)
+        .sendRequest(
+            batchWriteCapture.capture(),
+            ArgumentMatchers.<UnaryCallable<BatchWriteRequest, BatchWriteResponse>>any());
+
+    ApiFuture<WriteResult> result = bulkWriter.set(doc1, LocalFirestoreHelper.SINGLE_FIELD_MAP);
+    bulkWriter.close();
+
+    assertEquals(Timestamp.ofTimeSecondsAndNanos(2, 0), result.get().getUpdateTime());
+    assertEquals(
+        Collections.singletonList("client-tag"),
+        batchWriteCapture.getValue().getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void doesNotSetRequestOptionsWithoutTags() throws Exception {
+    doReturn(successResponse(2))
+        .when(firestoreMock)
+        .sendRequest(
+            batchWriteCapture.capture(),
+            ArgumentMatchers.<UnaryCallable<BatchWriteRequest, BatchWriteResponse>>any());
+
+    ApiFuture<WriteResult> result = bulkWriter.set(doc1, LocalFirestoreHelper.SINGLE_FIELD_MAP);
+    bulkWriter.close();
+
+    assertEquals(Timestamp.ofTimeSecondsAndNanos(2, 0), result.get().getUpdateTime());
+    assertFalse(batchWriteCapture.getValue().hasRequestOptions());
+  }
 }

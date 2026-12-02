@@ -20,6 +20,7 @@ import static com.google.cloud.firestore.telemetry.TelemetryConstants.METHOD_NAM
 import static com.google.cloud.firestore.telemetry.TraceUtil.ATTRIBUTE_KEY_ATTEMPT;
 
 import com.google.api.core.ApiFuture;
+import com.google.api.core.BetaApi;
 import com.google.api.core.InternalExtensionOnly;
 import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.rpc.ResponseObserver;
@@ -35,6 +36,7 @@ import com.google.cloud.firestore.telemetry.TraceUtil;
 import com.google.cloud.firestore.telemetry.TraceUtil.Scope;
 import com.google.cloud.firestore.v1.FirestoreSettings;
 import com.google.common.collect.ImmutableMap;
+import com.google.firestore.v1.RequestOptions;
 import com.google.firestore.v1.RunAggregationQueryRequest;
 import com.google.firestore.v1.RunAggregationQueryResponse;
 import com.google.firestore.v1.RunQueryRequest;
@@ -104,6 +106,19 @@ public class AggregateQuery {
   }
 
   /**
+   * Executes this query with the given {@link FirestoreExecutionOptions}.
+   *
+   * @param executionOptions Options, such as request tags, to apply to the request.
+   * @return An {@link ApiFuture} that will be resolved with the results of the query.
+   */
+  @BetaApi
+  @Nonnull
+  public ApiFuture<AggregateQuerySnapshot> get(
+      @Nonnull FirestoreExecutionOptions executionOptions) {
+    return get(/* transactionId= */ null, /* readTime= */ null, executionOptions);
+  }
+
+  /**
    * Plans and optionally executes this query. Returns an ApiFuture that will be resolved with the
    * planner information, statistics from the query execution (if any), and the query results (if
    * any).
@@ -113,6 +128,23 @@ public class AggregateQuery {
    */
   @Nonnull
   public ApiFuture<ExplainResults<AggregateQuerySnapshot>> explain(ExplainOptions options) {
+    return explain(options, /* executionOptions= */ null);
+  }
+
+  /**
+   * Plans and optionally executes this query with the given {@link FirestoreExecutionOptions}.
+   * Returns an ApiFuture that will be resolved with the planner information, statistics from the
+   * query execution (if any), and the query results (if any).
+   *
+   * @param options The options to configure the explain request.
+   * @param executionOptions Options, such as request tags, to apply to the request. May be null.
+   * @return An ApiFuture that will be resolved with the planner information, statistics from the
+   *     query execution (if any), and the query results (if any).
+   */
+  @BetaApi
+  @Nonnull
+  public ApiFuture<ExplainResults<AggregateQuerySnapshot>> explain(
+      ExplainOptions options, @Nullable FirestoreExecutionOptions executionOptions) {
     TraceUtil.Span span =
         getTraceUtil().startSpan(TelemetryConstants.METHOD_NAME_AGGREGATION_QUERY_GET);
 
@@ -126,7 +158,8 @@ public class AggregateQuery {
               /* readTime= */ null,
               /* startTimeNanos= */ query.rpcContext.getClock().nanoTime(),
               /* explainOptions= */ options,
-              metricsContext);
+              metricsContext,
+              executionOptions);
       runQuery(responseDeliverer, /* attempt */ 0);
       ApiFuture<ExplainResults<AggregateQuerySnapshot>> result = responseDeliverer.getFuture();
       span.endAtFuture(result);
@@ -140,6 +173,14 @@ public class AggregateQuery {
   @Nonnull
   ApiFuture<AggregateQuerySnapshot> get(
       @Nullable final ByteString transactionId, @Nullable com.google.protobuf.Timestamp readTime) {
+    return get(transactionId, readTime, /* executionOptions= */ null);
+  }
+
+  @Nonnull
+  ApiFuture<AggregateQuerySnapshot> get(
+      @Nullable final ByteString transactionId,
+      @Nullable com.google.protobuf.Timestamp readTime,
+      @Nullable FirestoreExecutionOptions executionOptions) {
     TraceUtil.Span span =
         getTraceUtil()
             .startSpan(
@@ -159,7 +200,8 @@ public class AggregateQuery {
               transactionId,
               readTime,
               /* startTimeNanos= */ query.rpcContext.getClock().nanoTime(),
-              metricsContext);
+              metricsContext,
+              executionOptions);
       runQuery(responseDeliverer, /* attempt= */ 0);
       ApiFuture<AggregateQuerySnapshot> result = responseDeliverer.getFuture();
       span.endAtFuture(result);
@@ -171,16 +213,23 @@ public class AggregateQuery {
   }
 
   private <T> void runQuery(ResponseDeliverer<T> responseDeliverer, int attempt) {
-    RunAggregationQueryRequest request =
+    RunAggregationQueryRequest.Builder request =
         toProto(
             responseDeliverer.getTransactionId(),
             responseDeliverer.getReadTime(),
-            responseDeliverer.getExplainOptions());
+            responseDeliverer.getExplainOptions())
+            .toBuilder();
+    RequestOptions requestOptions =
+        RequestOptionsHelper.createRequestOptions(
+            query.rpcContext.getFirestore().getOptions(), responseDeliverer.getExecutionOptions());
+    if (!requestOptions.equals(RequestOptions.getDefaultInstance())) {
+      request.setRequestOptions(requestOptions);
+    }
     AggregateQueryResponseObserver<T> responseObserver =
         new AggregateQueryResponseObserver<T>(responseDeliverer, attempt);
     ServerStreamingCallable<RunAggregationQueryRequest, RunAggregationQueryResponse> callable =
         query.rpcContext.getClient().runAggregationQueryCallable();
-    query.rpcContext.streamRequest(request, responseObserver, callable);
+    query.rpcContext.streamRequest(request.build(), responseObserver, callable);
   }
 
   @Nonnull
@@ -197,16 +246,24 @@ public class AggregateQuery {
     private final long startTimeNanos;
     private final SettableApiFuture<T> future = SettableApiFuture.create();
     private MetricsContext metricsContext;
+    private final @Nullable FirestoreExecutionOptions executionOptions;
 
     ResponseDeliverer(
         @Nullable ByteString transactionId,
         @Nullable com.google.protobuf.Timestamp readTime,
         long startTimeNanos,
-        MetricsContext metricsContext) {
+        MetricsContext metricsContext,
+        @Nullable FirestoreExecutionOptions executionOptions) {
       this.transactionId = transactionId;
       this.readTime = readTime;
       this.startTimeNanos = startTimeNanos;
       this.metricsContext = metricsContext;
+      this.executionOptions = executionOptions;
+    }
+
+    @Nullable
+    FirestoreExecutionOptions getExecutionOptions() {
+      return executionOptions;
     }
 
     @Nullable
@@ -265,8 +322,9 @@ public class AggregateQuery {
         @Nullable ByteString transactionId,
         @Nullable com.google.protobuf.Timestamp readTime,
         long startTimeNanos,
-        MetricsContext metricsContext) {
-      super(transactionId, readTime, startTimeNanos, metricsContext);
+        MetricsContext metricsContext,
+        @Nullable FirestoreExecutionOptions executionOptions) {
+      super(transactionId, readTime, startTimeNanos, metricsContext, executionOptions);
     }
 
     @Override
@@ -293,8 +351,9 @@ public class AggregateQuery {
         @Nullable com.google.protobuf.Timestamp readTime,
         long startTimeNanos,
         @Nullable ExplainOptions explainOptions,
-        MetricsContext metricsContext) {
-      super(transactionId, readTime, startTimeNanos, metricsContext);
+        MetricsContext metricsContext,
+        @Nullable FirestoreExecutionOptions executionOptions) {
+      super(transactionId, readTime, startTimeNanos, metricsContext, executionOptions);
       this.explainOptions = explainOptions;
     }
 
