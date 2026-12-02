@@ -21,8 +21,11 @@ import static org.junit.Assert.assertEquals;
 import com.google.api.gax.grpc.GrpcTransportChannel;
 import com.google.api.gax.rpc.ClientContext;
 import com.google.auth.Credentials;
+import com.google.cloud.TransportOptions;
 import com.google.cloud.datastore.DatastoreOptions;
 import com.google.cloud.datastore.v1.stub.DatastoreStubSettings;
+import com.google.cloud.grpc.GrpcTransportOptions;
+import com.google.cloud.http.HttpTransportOptions;
 import java.net.URI;
 import java.util.Collections;
 import java.util.List;
@@ -120,6 +123,89 @@ public class GrpcDatastoreRpcTest {
           GrpcDatastoreRpc.createDatastoreStubSettings(options, clientContext);
       assertEquals(CUSTOM_UNIVERSE_DOMAIN, stubSettings.getUniverseDomain());
       assertEquals(customHost, stubSettings.getEndpoint());
+    } finally {
+      rpc.close();
+    }
+  }
+
+  @Test
+  public void testToBuilder_customHostClearedResolvesUniverseDomain() throws Exception {
+    DatastoreOptions initial =
+        DatastoreOptions.newBuilder()
+            .setProjectId(PROJECT_ID)
+            .setCredentials(new FakeUniverseCredentials(CUSTOM_UNIVERSE_DOMAIN))
+            .setHost("old-datastore.example.com:443")
+            .build();
+
+    DatastoreOptions updated =
+        initial.toBuilder().setHost(null).setUniverseDomain(CUSTOM_UNIVERSE_DOMAIN).build();
+
+    GrpcDatastoreRpc rpc = new GrpcDatastoreRpc(updated);
+    try {
+      ClientContext clientContext = rpc.getClientContext();
+      assertEquals(CUSTOM_UNIVERSE_DOMAIN, clientContext.getUniverseDomain());
+      GrpcTransportChannel transportChannel =
+          (GrpcTransportChannel) clientContext.getTransportChannel();
+      assertEquals("datastore.s3nsapis.fr:443", transportChannel.getChannel().authority());
+
+      DatastoreStubSettings stubSettings =
+          GrpcDatastoreRpc.createDatastoreStubSettings(updated, clientContext);
+      assertEquals("datastore.s3nsapis.fr:443", stubSettings.getEndpoint());
+    } finally {
+      rpc.close();
+    }
+  }
+
+  @Test
+  public void testToBuilder_customHostUpdatedRoutesToNewHost() throws Exception {
+    DatastoreOptions initial =
+        DatastoreOptions.newBuilder()
+            .setProjectId(PROJECT_ID)
+            .setCredentials(new FakeUniverseCredentials(CUSTOM_UNIVERSE_DOMAIN))
+            .setUniverseDomain(CUSTOM_UNIVERSE_DOMAIN)
+            .setHost("old-datastore.example.com:443")
+            .build();
+
+    String newHost = "new-datastore.example.com:443";
+    DatastoreOptions updated = initial.toBuilder().setHost(newHost).build();
+
+    GrpcDatastoreRpc rpc = new GrpcDatastoreRpc(updated);
+    try {
+      ClientContext clientContext = rpc.getClientContext();
+      GrpcTransportChannel transportChannel =
+          (GrpcTransportChannel) clientContext.getTransportChannel();
+      assertEquals(newHost, transportChannel.getChannel().authority());
+
+      DatastoreStubSettings stubSettings =
+          GrpcDatastoreRpc.createDatastoreStubSettings(updated, clientContext);
+      assertEquals(newHost, stubSettings.getEndpoint());
+    } finally {
+      rpc.close();
+    }
+  }
+
+  @Test
+  public void testToBuilder_httpToGrpcResolvesUniverseDomain() throws Exception {
+    DatastoreOptions httpDefault =
+        DatastoreOptions.newBuilder()
+            .setProjectId(PROJECT_ID)
+            .setCredentials(new FakeUniverseCredentials(CUSTOM_UNIVERSE_DOMAIN))
+            .setTransportOptions(HttpTransportOptions.newBuilder().build())
+            .build();
+
+    DatastoreOptions switchedToGrpc =
+        httpDefault.toBuilder()
+            .setTransportOptions((TransportOptions) GrpcTransportOptions.newBuilder().build())
+            .setUniverseDomain(CUSTOM_UNIVERSE_DOMAIN)
+            .build();
+
+    GrpcDatastoreRpc rpc = new GrpcDatastoreRpc(switchedToGrpc);
+    try {
+      ClientContext clientContext = rpc.getClientContext();
+      assertEquals(CUSTOM_UNIVERSE_DOMAIN, clientContext.getUniverseDomain());
+      GrpcTransportChannel transportChannel =
+          (GrpcTransportChannel) clientContext.getTransportChannel();
+      assertEquals("datastore.s3nsapis.fr:443", transportChannel.getChannel().authority());
     } finally {
       rpc.close();
     }

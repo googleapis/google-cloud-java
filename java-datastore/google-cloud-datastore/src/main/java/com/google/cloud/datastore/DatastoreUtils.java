@@ -18,28 +18,61 @@ package com.google.cloud.datastore;
 
 import com.google.api.core.InternalApi;
 import com.google.cloud.NoCredentials;
+import com.google.cloud.datastore.v1.DatastoreSettings;
 import com.google.common.base.Strings;
+import com.google.common.net.InetAddresses;
 import java.net.InetAddress;
+import java.net.MalformedURLException;
 import java.net.URL;
+import java.net.UnknownHostException;
 
 @InternalApi
 public class DatastoreUtils {
+
+  private static final String DEFAULT_DATASTORE_HOSTNAME = "datastore.googleapis.com";
 
   public static boolean isEmulator(DatastoreOptions datastoreOptions) {
     return isLocalHost(datastoreOptions.getHost())
         || NoCredentials.getInstance().equals(datastoreOptions.getCredentials());
   }
 
+  /**
+   * Returns {@code true} if {@code host} matches the default Datastore service host for either HTTP
+   * ({@code https://datastore.googleapis.com}) or gRPC ({@code datastore.googleapis.com:443}).
+   */
+  public static boolean isDefaultHost(String host) {
+    if (Strings.isNullOrEmpty(host)) {
+      return false;
+    }
+    String normalized = removeScheme(host);
+    return DEFAULT_DATASTORE_HOSTNAME.equals(normalized)
+        || DatastoreSettings.getDefaultEndpoint().equals(normalized);
+  }
+
   public static boolean isLocalHost(String host) {
     if (Strings.isNullOrEmpty(host)) {
       return false;
     }
+    String hostWithoutScheme = removeScheme(host);
+    if (Strings.isNullOrEmpty(hostWithoutScheme)) {
+      return false;
+    }
     try {
-      String normalizedHost = "http://" + removeScheme(host);
-      InetAddress hostAddr = InetAddress.getByName(new URL(normalizedHost).getHost());
+      String hostname = new URL("http://" + hostWithoutScheme).getHost();
+      if (Strings.isNullOrEmpty(hostname) || DEFAULT_DATASTORE_HOSTNAME.equals(hostname)) {
+        return false;
+      }
+      if ("localhost".equals(hostname)) {
+        return true;
+      }
+      if (InetAddresses.isUriInetAddress(hostname)) {
+        InetAddress hostAddr = InetAddresses.forUriString(hostname);
+        return hostAddr.isAnyLocalAddress() || hostAddr.isLoopbackAddress();
+      }
+      InetAddress hostAddr = InetAddress.getByName(hostname);
       return hostAddr.isAnyLocalAddress() || hostAddr.isLoopbackAddress();
-    } catch (Exception e) {
-      throw new RuntimeException(e);
+    } catch (UnknownHostException | MalformedURLException e) {
+      return false;
     }
   }
 

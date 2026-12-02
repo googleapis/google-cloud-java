@@ -28,6 +28,7 @@ import com.google.auth.Credentials;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.datastore.DatastoreException;
 import com.google.cloud.datastore.DatastoreOptions;
+import com.google.cloud.datastore.v1.DatastoreSettings;
 import com.google.cloud.http.HttpTransportOptions;
 import com.google.datastore.v1.LookupRequest;
 import com.google.rpc.Code;
@@ -193,5 +194,42 @@ public class HttpDatastoreRpcTest {
             .build();
     HttpDatastoreRpc rpc = new HttpDatastoreRpc(options, null);
     rpc.validateUniverseDomain();
+  }
+
+  @Test
+  public void testToBuilder_grpcToHttpResolvesUniverseDomain() {
+    DatastoreOptions grpcDefault =
+        DatastoreOptions.newBuilder()
+            .setProjectId(PROJECT_ID)
+            .setCredentials(new FakeUniverseCredentials(CUSTOM_UNIVERSE_DOMAIN))
+            .build();
+
+    DatastoreOptions switchedToHttp =
+        grpcDefault.toBuilder()
+            .setTransportOptions(HttpTransportOptions.newBuilder().build())
+            .setUniverseDomain(CUSTOM_UNIVERSE_DOMAIN)
+            .build();
+
+    HttpRequestInitializer initializer = request -> {};
+    com.google.datastore.v1.client.DatastoreOptions clientOptions =
+        HttpDatastoreRpc.createClientOptionsBuilder(
+                switchedToHttp, initializer, new MockHttpTransport(), CUSTOM_UNIVERSE_DOMAIN)
+            .build();
+    assertEquals("datastore." + CUSTOM_UNIVERSE_DOMAIN, clientOptions.getHost());
+  }
+
+  @Test
+  public void testCreateClientOptionsBuilder_grpcDefaultEndpointResolvesUniverseDomain() {
+    DatastoreOptions options =
+        httpOptionsBuilder()
+            .setHost(DatastoreSettings.getDefaultEndpoint())
+            .setUniverseDomain(CUSTOM_UNIVERSE_DOMAIN)
+            .build();
+    HttpRequestInitializer initializer = request -> {};
+    com.google.datastore.v1.client.DatastoreOptions clientOptions =
+        HttpDatastoreRpc.createClientOptionsBuilder(
+                options, initializer, new MockHttpTransport(), CUSTOM_UNIVERSE_DOMAIN)
+            .build();
+    assertEquals("datastore." + CUSTOM_UNIVERSE_DOMAIN, clientOptions.getHost());
   }
 }
