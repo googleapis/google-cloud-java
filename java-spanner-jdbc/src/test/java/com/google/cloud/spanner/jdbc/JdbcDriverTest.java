@@ -174,7 +174,8 @@ public class JdbcDriverTest {
     } catch (SQLException e) {
       assertThat(e.getMessage())
           .contains(
-              "Specify only one of credentialsUrl, encodedCredentials, credentialsProvider and OAuth token");
+              "Specify only one of credentialsUrl, encodedCredentials, credentialsProvider and"
+                  + " OAuth token");
     }
   }
 
