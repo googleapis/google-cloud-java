@@ -259,6 +259,42 @@ public class DataSourceTest {
   }
 
   @Test
+  public void testGetConnection_privateServiceConnectSetterReplacesUrlEndpointOverridesAlias()
+      throws SQLException {
+    DataSource dataSource = new DataSource();
+    dataSource.setURL(
+        BigQueryJdbcBaseTest.getUriOAuthToken()
+            .append("ProjectId", "alias-proj")
+            .append("EndpointOverrides", "BIGQUERY=https://bigquery-url.p.googleapis.com")
+            .toString());
+    dataSource.setPrivateServiceConnect("BIGQUERY=https://bigquery-psc.p.googleapis.com");
+
+    try (Connection connection = dataSource.getConnection()) {
+      BigQueryConnection bigQueryConnection = connection.unwrap(BigQueryConnection.class);
+      assertEquals(
+          "https://bigquery-psc.p.googleapis.com",
+          bigQueryConnection.overrideProperties.get(
+              BigQueryJdbcUrlUtility.BIGQUERY_ENDPOINT_OVERRIDE_PROPERTY_NAME));
+    }
+  }
+
+  @Test
+  public void testGetConnection_emptyStringSettersAreTreatedAsUnset() throws SQLException {
+    DataSource dataSource = new DataSource();
+    dataSource.setURL(
+        BigQueryJdbcBaseTest.getUriOAuthToken()
+            .append("ProjectId", "empty-proj")
+            .append("Location", "US")
+            .toString());
+    dataSource.setLogLevel("");
+    dataSource.setLocation("");
+
+    try (Connection connection = dataSource.getConnection()) {
+      assertEquals("US", connection.unwrap(BigQueryConnection.class).getLocation());
+    }
+  }
+
+  @Test
   public void testGetConnection_invalidUrlExceptionRedactsSecrets() {
     DataSource dataSource = new DataSource();
     dataSource.setURL(

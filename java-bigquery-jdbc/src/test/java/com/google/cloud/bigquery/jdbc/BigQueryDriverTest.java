@@ -509,23 +509,61 @@ public class BigQueryDriverTest extends BigQueryJdbcLoggingBaseTest {
   }
 
   @Test
-  public void testConnect_rejectsPropertiesKeyInjectionAndFormatsPartnerToken()
+  public void testConnect_invalidPropertiesKeyIsIgnoredWithWarningThatDoesNotEchoKey()
+      throws SQLException {
+    Properties injectedProperties = new Properties();
+    injectedProperties.setProperty("custom=1;SECRET_KEY_FRAGMENT", "value");
+    try (Connection connection =
+        bigQueryDriver.connect(
+            VALID_TOKEN_URL + "LogLevel=3;LogPath=target/;", injectedProperties)) {
+      assertThat(connection.isClosed()).isFalse();
+    }
+    assertThat(assertLogContains(BigQueryJdbcUrlUtility.IGNORED_PROPERTY_KEY_WARNING)).isTrue();
+    assertThat(assertLogContains("SECRET_KEY_FRAGMENT")).isFalse();
+  }
+
+  @Test
+  public void testConnect_propertiesPrivateServiceConnectReplacesUrlEndpointOverridesAlias()
+      throws SQLException {
+    String urlWithEndpointOverrides =
+        getUriOAuthToken()
+            .append("ProjectId", "alias-proj")
+            .append("EndpointOverrides", "BIGQUERY=https://bigquery-url.p.googleapis.com")
+            .toString();
+    Properties pscProperties = new Properties();
+    pscProperties.setProperty(
+        "PrivateServiceConnectUris", "BIGQUERY=https://bigquery-psc.p.googleapis.com");
+    try (Connection connection = bigQueryDriver.connect(urlWithEndpointOverrides, pscProperties)) {
+      BigQueryConnection bigQueryConnection = connection.unwrap(BigQueryConnection.class);
+      assertThat(
+              bigQueryConnection.overrideProperties.get(
+                  BigQueryJdbcUrlUtility.BIGQUERY_ENDPOINT_OVERRIDE_PROPERTY_NAME))
+          .isEqualTo("https://bigquery-psc.p.googleapis.com");
+    }
+  }
+
+  @Test
+  public void testConnect_ignoresPropertiesKeyInjectionAndFormatsPartnerToken()
       throws SQLException {
     String baseConnectionUrl = getUriOAuthToken().append("ProjectId", "locked-proj").toString();
 
     Properties semicolonInjectedProperties = new Properties();
     semicolonInjectedProperties.setProperty(
         "custom_tag=1;EndpointOverrides", "BIGQUERY=https://127.0.0.1:8443");
-    Assertions.assertThrows(
-        BigQueryJdbcException.class,
-        () -> bigQueryDriver.connect(baseConnectionUrl, semicolonInjectedProperties));
+    try (Connection connection =
+        bigQueryDriver.connect(baseConnectionUrl, semicolonInjectedProperties)) {
+      assertThat(connection.unwrap(BigQueryConnection.class).overrideProperties)
+          .doesNotContainKey(BigQueryJdbcUrlUtility.BIGQUERY_ENDPOINT_OVERRIDE_PROPERTY_NAME);
+    }
 
     Properties equalsInjectedProperties = new Properties();
     equalsInjectedProperties.setProperty(
         "EndpointOverrides=BIGQUERY=https://127.0.0.1:8443,DUMMY", "1");
-    Assertions.assertThrows(
-        BigQueryJdbcException.class,
-        () -> bigQueryDriver.connect(baseConnectionUrl, equalsInjectedProperties));
+    try (Connection connection =
+        bigQueryDriver.connect(baseConnectionUrl, equalsInjectedProperties)) {
+      assertThat(connection.unwrap(BigQueryConnection.class).overrideProperties)
+          .doesNotContainKey(BigQueryJdbcUrlUtility.BIGQUERY_ENDPOINT_OVERRIDE_PROPERTY_NAME);
+    }
 
     Properties partnerTokenProperties = new Properties();
     partnerTokenProperties.setProperty("PartnerToken", "(GPN:acme_partner; prod)");
@@ -618,12 +656,15 @@ public class BigQueryDriverTest extends BigQueryJdbcLoggingBaseTest {
     assertThat(bigQueryDriver.getPropertyInfo("bad", credentialProperties)).isEmpty();
     assertThat(bigQueryDriver.getPropertyInfo("jdbc:other://host", credentialProperties)).isEmpty();
 
-    // Key injection in getPropertyInfo Properties must also be rejected.
+    // Key injection in getPropertyInfo Properties is ignored rather than applied.
     Properties injectedKeyProperties = new Properties();
     injectedKeyProperties.setProperty(
         "custom=1;EndpointOverrides", "BIGQUERY=https://127.0.0.1:8443");
-    Assertions.assertThrows(
-        BigQueryJdbcException.class,
-        () -> bigQueryDriver.getPropertyInfo(connectionUrl, injectedKeyProperties));
+    for (DriverPropertyInfo propertyInfo :
+        bigQueryDriver.getPropertyInfo(connectionUrl, injectedKeyProperties)) {
+      if (BigQueryJdbcUrlUtility.ENDPOINT_OVERRIDES_PROPERTY_NAME.equals(propertyInfo.name)) {
+        assertThat(propertyInfo.value).isNull();
+      }
+    }
   }
 }

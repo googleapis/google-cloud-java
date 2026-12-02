@@ -2103,8 +2103,7 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
     try (Connection connection =
         BigQueryDriver.getRegisteredDriver().connect(cleanConnectionUrl, credentialProperties)) {
       String metadataUrl = connection.getMetaData().getURL();
-      assertTrue(metadataUrl.startsWith("jdbc:bigquery://"));
-      assertTrue(metadataUrl.contains("ProjectId=proj-meta"));
+      assertEquals("jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443", metadataUrl);
       assertFalse(metadataUrl.contains("OAuthAccessToken"));
       assertFalse(metadataUrl.contains("live_oob_access_token"));
       assertFalse(metadataUrl.contains("ProxyPwd"));
@@ -2119,8 +2118,7 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
     dataSource.setSSLTrustStorePassword("setter_ts_secret");
     try (Connection connection = dataSource.getConnection()) {
       String metadataUrl = connection.getMetaData().getURL();
-      assertTrue(metadataUrl.startsWith("jdbc:bigquery://"));
-      assertTrue(metadataUrl.contains("ProjectId=proj-ds"));
+      assertEquals("jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443", metadataUrl);
       assertFalse(metadataUrl.contains("inline_ds_secret"));
       assertFalse(metadataUrl.contains("setter_ts_secret"));
       assertFalse(metadataUrl.contains("OAuthAccessToken"));
@@ -2133,8 +2131,7 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
             + "ProjectId=proj-direct;OAuthType=2;OAuthAccessToken=direct_inline_secret";
     try (BigQueryConnection connection = new BigQueryConnection(directConnectionUrl)) {
       String metadataUrl = connection.getMetaData().getURL();
-      assertTrue(metadataUrl.startsWith("jdbc:bigquery://"));
-      assertTrue(metadataUrl.contains("ProjectId=proj-direct"));
+      assertEquals("jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443", metadataUrl);
       assertFalse(metadataUrl.contains("direct_inline_secret"));
       assertFalse(metadataUrl.contains("OAuthAccessToken"));
     }
