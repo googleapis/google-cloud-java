@@ -200,6 +200,15 @@ function setup_application_credentials() {
   fi
 }
 
+function destroy_cloud() {
+  echo "Exiting via destroy()"
+
+  ## cd to the parent directory, i.e. the root of the git repo
+  cd "${commonScriptDir}/.." || return
+
+  time source ./.cloud/helpers/destroy.sh
+}
+
 function setup_cloud() {
   gcloud config set project "$GOOGLE_CLOUD_PROJECT"
 
@@ -211,17 +220,17 @@ function setup_cloud() {
 
   destroy() {
     arguments=$?
-    echo "Exiting via destroy()"
-
-    ## Get the directory of the build script
-    scriptDir=$(realpath $(dirname "${BASH_SOURCE[0]}"))
-    ## cd to the parent directory, i.e. the root of the git repo
-    cd ${scriptDir}/..
-
-    time source ./.cloud/helpers/destroy.sh
+    destroy_cloud
     exit $arguments
   }
-  trap destroy EXIT
+  # When a caller (such as .kokoro/build.sh) manages its own EXIT trap and sets
+  # SETUP_CLOUD_DEFER_TRAP=true, record that destroy_cloud must run instead of
+  # overwriting the caller's EXIT trap.
+  if [[ "${SETUP_CLOUD_DEFER_TRAP:-false}" == "true" ]]; then
+    SETUP_CLOUD_DESTROY_REGISTERED="true"
+  else
+    trap destroy EXIT
+  fi
 }
 
 # Prints "true" if this pull pull request is made by Release Please
