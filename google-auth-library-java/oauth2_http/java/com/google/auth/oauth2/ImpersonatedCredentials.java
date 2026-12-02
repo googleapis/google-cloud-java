@@ -147,7 +147,7 @@ public class ImpersonatedCredentials extends GoogleCredentials
    * @param scopes scopes to request during the authorization grant
    * @param lifetime number of seconds the delegated credential should be valid. By default this
    *     value should be at most 3600. However, you can follow <a
-   *     href='https://cloud.google.com/iam/docs/creating-short-lived-service-account-credentials#sa-credentials-oauth'>these
+   *     href="https://docs.cloud.google.com/organization-policy/restrict-service-accounts#extend_oauth_ttl">these
    *     instructions</a> to set up the service account and extend the maximum lifetime to 43200 (12
    *     hours). If the given lifetime is 0, default value 3600 will be used instead when creating
    *     the credentials.
@@ -186,7 +186,7 @@ public class ImpersonatedCredentials extends GoogleCredentials
    * @param scopes scopes to request during the authorization grant
    * @param lifetime number of seconds the delegated credential should be valid. By default this
    *     value should be at most 3600. However, you can follow <a
-   *     href='https://cloud.google.com/iam/docs/creating-short-lived-service-account-credentials#sa-credentials-oauth'>these
+   *     href="https://docs.cloud.google.com/organization-policy/restrict-service-accounts#extend_oauth_ttl">these
    *     instructions</a> to set up the service account and extend the maximum lifetime to 43200 (12
    *     hours). If the given lifetime is 0, default value 3600 will be used instead when creating
    *     the credentials.
@@ -233,7 +233,7 @@ public class ImpersonatedCredentials extends GoogleCredentials
    * @param scopes scopes to request during the authorization grant
    * @param lifetime number of seconds the delegated credential should be valid. By default this
    *     value should be at most 3600. However, you can follow <a
-   *     href='https://cloud.google.com/iam/docs/creating-short-lived-service-account-credentials#sa-credentials-oauth'>these
+   *     href="https://docs.cloud.google.com/organization-policy/restrict-service-accounts#extend_oauth_ttl">these
    *     instructions</a> to set up the service account and extend the maximum lifetime to 43200 (12
    *     hours). If the given lifetime is 0, default value 3600 will be used instead when creating
    *     the credentials.
@@ -284,12 +284,10 @@ public class ImpersonatedCredentials extends GoogleCredentials
    * @param scopes scopes to request during the authorization grant
    * @param lifetime number of seconds the delegated credential should be valid. By default this
    *     value should be at most 3600. However, you can follow <a
-   *     href='https://cloud.google.com/iam/docs/creating-short-lived-service-account-credentials#sa-credentials-oauth'>these
+   *     href="https://docs.cloud.google.com/organization-policy/restrict-service-accounts#extend_oauth_ttl">these
    *     instructions</a> to set up the service account and extend the maximum lifetime to 43200 (12
-   *     hours).
-   *     https://cloud.google.com/iam/docs/creating-short-lived-service-account-credentials#sa-credentials-oauth
-   *     If the given lifetime is 0, default value 3600 will be used instead when creating the
-   *     credentials.
+   *     hours). If the given lifetime is 0, default value 3600 will be used instead when creating
+   *     the credentials.
    * @return new credentials
    */
   public static ImpersonatedCredentials create(
@@ -364,7 +362,7 @@ public class ImpersonatedCredentials extends GoogleCredentials
    * @return signed bytes
    * @throws SigningException if the attempt to sign the provided bytes failed
    * @see <a
-   *     href="https://cloud.google.com/iam/credentials/reference/rest/v1/projects.serviceAccounts/signBlob">Blob
+   *     href="https://docs.cloud.google.com/iam/docs/reference/credentials/rest/v1/projects.serviceAccounts/signBlob">Blob
    *     Signing</a>
    */
   @Override
@@ -432,8 +430,8 @@ public class ImpersonatedCredentials extends GoogleCredentials
    * external source for authentication to Google Cloud Platform, you must validate it before
    * providing it to any Google API or library. Providing an unvalidated credential configuration to
    * Google APIs can compromise the security of your systems and data. For more information, refer
-   * to {@see <a
-   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>}.
+   * to <a
+   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>.
    *
    * @param credentialsStream the stream with the credential definition.
    * @return the credential defined by the credentialsStream.
@@ -452,8 +450,8 @@ public class ImpersonatedCredentials extends GoogleCredentials
    * external source for authentication to Google Cloud Platform, you must validate it before
    * providing it to any Google API or library. Providing an unvalidated credential configuration to
    * Google APIs can compromise the security of your systems and data. For more information, refer
-   * to {@see <a
-   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>}.
+   * to <a
+   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>.
    *
    * @param credentialsStream the stream with the credential definition.
    * @param transportFactory HTTP transport factory, creates the transport used to get access

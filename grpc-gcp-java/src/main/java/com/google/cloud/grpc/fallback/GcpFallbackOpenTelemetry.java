@@ -136,7 +136,7 @@ public final class GcpFallbackOpenTelemetry {
 
     /**
      * Returns a new {@link GcpFallbackOpenTelemetry} built with the configuration of this {@link
-     * Builder}.
+     * GcpFallbackOpenTelemetry.Builder}.
      */
     public GcpFallbackOpenTelemetry build() {
       return new GcpFallbackOpenTelemetry(this);

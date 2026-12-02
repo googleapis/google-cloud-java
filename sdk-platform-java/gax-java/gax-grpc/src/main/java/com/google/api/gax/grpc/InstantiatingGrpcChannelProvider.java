@@ -466,8 +466,9 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
    * This method tells if Direct Path xDS was enabled. It can be enabled via environment variables
    * ({@code GOOGLE_CLOUD_ENABLE_DIRECT_PATH_XDS=true} or {@code
    * GOOGLE_CLOUD_ENABLE_DIRECT_PATH_XDS_OVER_INTERCONNECT=true}) or when building this channel
-   * provider (via {@link Builder#setAttemptDirectPathXds()} or {@link
-   * Builder#setAttemptDirectPathXdsOverInterconnect(boolean)}).
+   * provider (via {@link InstantiatingGrpcChannelProvider.Builder#setAttemptDirectPathXds()} or
+   * {@link
+   * InstantiatingGrpcChannelProvider.Builder#setAttemptDirectPathXdsOverInterconnect(boolean)}).
    *
    * @return true if Direct Path xDS was either enabled via env var or via builder option
    */

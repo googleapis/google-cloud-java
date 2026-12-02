@@ -64,7 +64,6 @@ case ${JOB_TYPE} in
     retry_with_backoff 3 10 \
       mvn ${MAVEN_GOAL} \
         -B -ntp \
-        -U \
         -Pquick-build \
         -Dorg.slf4j.simpleLogger.showDateTime=true \
         -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
@@ -90,7 +89,6 @@ case ${JOB_TYPE} in
       retry_with_backoff 3 10 \
         mvn install \
           -B -ntp \
-          -U \
           -Pquick-build \
           -Dorg.slf4j.simpleLogger.showDateTime=true \
           -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
@@ -132,8 +130,13 @@ case ${JOB_TYPE} in
       echo "${BUILD_SUBDIR} not modified and no upstream dependencies modified, skipping split integration test"
     else
       echo "${BUILD_SUBDIR} (or an upstream dependency) modified, running split integration test"
-      echo "Compiling and building all modules for ${BUILD_SUBDIR}"
-      install_modules "${BUILD_SUBDIR}"
+      if [[ "${FAST_IT_BUILD}" == "true" ]]; then
+        echo "Installing upstream dependencies for ${BUILD_SUBDIR}"
+        install_upstream_deps "${BUILD_SUBDIR}"
+      else
+        echo "Compiling and building all modules for ${BUILD_SUBDIR}"
+        install_modules "${BUILD_SUBDIR}"
+      fi
       echo "Running in subdir: ${BUILD_SUBDIR}"
       pushd "${BUILD_SUBDIR}"
 
@@ -153,18 +156,56 @@ case ${JOB_TYPE} in
 
       echo "SUREFIRE_JVM_OPT: ${SUREFIRE_JVM_OPT}"
       echo "INTEGRATION_TEST_ARGS: ${INTEGRATION_TEST_ARGS}"
-      mvn verify -Penable-integration-tests -Pquick-build \
-        --also-make \
-        ${INTEGRATION_TEST_ARGS} \
-        -B -ntp -fae \
-        -DtrimStackTrace=false \
-        -Dorg.slf4j.simpleLogger.showDateTime=true \
-        -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
-        -DskipUnitTests=true \
-        -Dmaven.wagon.http.retryHandler.count=5 \
-        ${SUREFIRE_JVM_OPT}
+      if [[ "${FAST_IT_BUILD}" == "true" ]]; then
+        # When INTEGRATION_TEST_ARGS narrows the reactor with -pl/--projects,
+        # pre-install sibling submodules in parallel (without test compilation
+        # so test sources are compiled only once in the verify pass below).
+        # When no -pl/--projects filter is present, the verify pass already
+        # builds every submodule of BUILD_SUBDIR in a single reactor pass.
+        if has_maven_project_filter "${INTEGRATION_TEST_ARGS}"; then
+          echo "Installing ${BUILD_SUBDIR} submodules in parallel before targeted verify"
+          retry_with_backoff 3 10 \
+            mvn install \
+              -B -ntp \
+              -Pquick-build \
+              -P=-clirr-compatibility-check \
+              -DtrimStackTrace=false \
+              -Dorg.slf4j.simpleLogger.showDateTime=true \
+              -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
+              -Dmaven.test.skip=true \
+              -Dmaven.javadoc.skip=true \
+              -Dmaven.wagon.http.retryHandler.count=5 \
+              -T 1C
+        fi
 
-      RETURN_CODE=$?
+        # Omit --also-make so -pl/--projects in INTEGRATION_TEST_ARGS skips
+        # sibling modules (e.g. emulator tests on cloud IT shards), and
+        # deactivate clirr-compatibility-check to avoid its forked compile.
+        mvn verify -Penable-integration-tests -Pquick-build -P=-clirr-compatibility-check \
+          ${INTEGRATION_TEST_ARGS} \
+          -B -ntp -fae \
+          -DtrimStackTrace=false \
+          -Dorg.slf4j.simpleLogger.showDateTime=true \
+          -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
+          -DskipUnitTests=true \
+          -Dmaven.wagon.http.retryHandler.count=5 \
+          ${SUREFIRE_JVM_OPT}
+
+        RETURN_CODE=$?
+      else
+        mvn verify -Penable-integration-tests -Pquick-build \
+          --also-make \
+          ${INTEGRATION_TEST_ARGS} \
+          -B -ntp -fae \
+          -DtrimStackTrace=false \
+          -Dorg.slf4j.simpleLogger.showDateTime=true \
+          -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
+          -DskipUnitTests=true \
+          -Dmaven.wagon.http.retryHandler.count=5 \
+          ${SUREFIRE_JVM_OPT}
+
+        RETURN_CODE=$?
+      fi
       popd
       printf "Finished integration tests for modules:\n%s\n" "${BUILD_SUBDIR}"
     fi
@@ -383,6 +424,10 @@ bash .kokoro/coerce_logs.sh
 if [[ "${ENABLE_FLAKYBOT}" == "true" ]]; then
   chmod +x ${KOKORO_GFILE_DIR}/linux_amd64/flakybot
   ${KOKORO_GFILE_DIR}/linux_amd64/flakybot -repo=googleapis/google-cloud-java
+fi
+
+if [[ "${CLEANUP_TARGET_DIRS}" == "true" ]]; then
+  cleanup_non_report_targets "${scriptDir:?}/.."
 fi
 
 echo "exiting with ${RETURN_CODE}"

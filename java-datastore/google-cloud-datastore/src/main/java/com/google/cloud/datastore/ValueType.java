@@ -36,7 +36,7 @@ public enum ValueType {
   /** Represents an entity value. */
   ENTITY(EntityValue.MARSHALLER),
 
-  /** Represents a {@code list} of {@link Value}s. */
+  /** Represents a {@code list} of {@link com.google.cloud.datastore.Value Value}s. */
   LIST(ListValue.MARSHALLER),
 
   /** Represents a {@code key} as a value. */

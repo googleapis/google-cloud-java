@@ -723,7 +723,7 @@ public class StreamWriter implements AutoCloseable {
     return writerSchema;
   }
 
-  /** {@return the passed in Proto user schema} */
+  /** Returns the passed in Proto user schema. */
   public ProtoSchema getProtoSchema() {
     if (writerSchema.format() == AppendFormats.DataFormat.PROTO) {
       return writerSchema.protoSchema();
@@ -732,7 +732,7 @@ public class StreamWriter implements AutoCloseable {
     }
   }
 
-  /** {@return the passed in Arrow user schema} */
+  /** Returns the passed in Arrow user schema. */
   public ArrowSchema getArrowSchema() {
     if (writerSchema.format() == AppendFormats.DataFormat.ARROW) {
       return writerSchema.arrowSchema();

@@ -19,6 +19,11 @@ permissions:
 on:
   pull_request:
 name: Repository Config & Code Sanity
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   gitignore_correctness:
     # Generated files should not match .gitignore

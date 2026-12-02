@@ -100,8 +100,8 @@ import org.jspecify.annotations.Nullable;
  * <p>The factory can be configured with options such as the {@code refreshMargin} and {@code
  * minimumTokenLifetime}. The {@code refreshMargin} controls how far in advance of the underlying
  * credentials' expiry a refresh is attempted. The {@code minimumTokenLifetime} ensures that
- * generated tokens have a minimum usable lifespan. See the {@link Builder} class for more details
- * on these options.
+ * generated tokens have a minimum usable lifespan. See the {@link
+ * ClientSideCredentialAccessBoundaryFactory.Builder} class for more details on these options.
  *
  * <p>Usage:
  *
@@ -637,7 +637,8 @@ public class ClientSideCredentialAccessBoundaryFactory {
      * credentials are refreshed before generating a new downscoped token. This guarantees that the
      * generated token will be valid for at least {@code minimumTokenLifetime}. A reasonable value
      * should be chosen based on the expected duration of operations using the downscoped token. If
-     * not set, the default value is defined by {@link #DEFAULT_MINIMUM_TOKEN_LIFETIME}.
+     * not set, the default value is defined by {@link #DEFAULT_MINIMUM_TOKEN_LIFETIME
+     * DEFAULT_MINIMUM_TOKEN_LIFETIME}.
      *
      * @param minimumTokenLifetime The minimum acceptable lifetime for a generated downscoped access
      *     token. Must be greater than zero.
@@ -660,7 +661,7 @@ public class ClientSideCredentialAccessBoundaryFactory {
      * <p>This duration specifies how far in advance of the credentials' expiration time an
      * asynchronous refresh should be initiated. This refresh happens in the background, without
      * blocking the main thread. If not provided, it will default to the value defined by {@link
-     * #DEFAULT_REFRESH_MARGIN}.
+     * #DEFAULT_REFRESH_MARGIN DEFAULT_REFRESH_MARGIN}.
      *
      * <p>Note: The {@code refreshMargin} must be at least one minute longer than the {@code
      * minimumTokenLifetime}.

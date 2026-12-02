@@ -96,7 +96,10 @@ import org.jspecify.annotations.Nullable;
  * GOOGLE_EXTERNAL_ACCOUNT_INTERACTIVE, GOOGLE_EXTERNAL_ACCOUNT_IMPERSONATED_EMAIL, and
  * GOOGLE_EXTERNAL_ACCOUNT_OUTPUT_FILE.
  *
- * <p>Please see this repositories README for a complete executable request/response specification.
+ * <p>See <a
+ * href="https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-other-providers#create-credential-config">Create
+ * a credential configuration (Executable-sourced credentials)</a> for the complete executable
+ * request and response specification.
  */
 @NullMarked
 public class PluggableAuthCredentials extends ExternalAccountCredentials {
