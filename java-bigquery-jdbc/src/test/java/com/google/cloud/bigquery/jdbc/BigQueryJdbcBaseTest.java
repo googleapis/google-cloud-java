@@ -20,11 +20,17 @@ import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.BigQueryOptions;
 import com.google.cloud.bigquery.jdbc.utils.TestUtilities;
 import com.google.cloud.bigquery.jdbc.utils.URIBuilder;
+import com.google.gson.JsonObject;
+import java.io.File;
 import java.lang.reflect.Method;
+import java.net.URISyntaxException;
+import java.net.URL;
 import java.sql.Connection;
 import java.sql.DriverManager;
 
 public class BigQueryJdbcBaseTest {
+
+  protected static final String CUSTOM_UNIVERSE_DOMAIN = "apis-tpczero.goog";
 
   // This is a fake pkcs8 key generated specifically for unittests
   protected static final String fake_pkcs8_key =
@@ -100,5 +106,26 @@ public class BigQueryJdbcBaseTest {
 
   protected static URIBuilder getUriOAuthExternal() {
     return getBaseUri().append("OAuthType", 4).append("OAuthPvtKey", fake_pkcs8_key);
+  }
+
+  protected static JsonObject serviceAccountJson(String universeDomain) {
+    JsonObject saJson = new JsonObject();
+    saJson.addProperty("type", "service_account");
+    saJson.addProperty("project_id", "test-project");
+    saJson.addProperty("private_key_id", "test-key-id");
+    saJson.addProperty("private_key", fake_pkcs8_key);
+    saJson.addProperty("client_email", "test-sa@test-project.iam.gserviceaccount.com");
+    saJson.addProperty("client_id", "123456789");
+    saJson.addProperty("token_uri", "https://oauth2." + universeDomain + "/token");
+    saJson.addProperty("universe_domain", universeDomain);
+    return saJson;
+  }
+
+  protected static String getTestResourcePath(String resourceName) throws URISyntaxException {
+    URL resourceUrl = BigQueryJdbcBaseTest.class.getClassLoader().getResource(resourceName);
+    if (resourceUrl == null) {
+      throw new IllegalStateException("Test resource not found: " + resourceName);
+    }
+    return new File(resourceUrl.toURI()).getAbsolutePath();
   }
 }

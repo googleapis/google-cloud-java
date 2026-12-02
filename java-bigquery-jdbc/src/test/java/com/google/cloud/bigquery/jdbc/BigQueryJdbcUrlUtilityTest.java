@@ -395,6 +395,43 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
     DataSource defaultDs = DataSource.fromUrl(urlWithoutTelemetry);
     assertThat(defaultDs.getEnableDiagnosticTelemetry())
         .isEqualTo(TelemetryPropertyUtility.DEFAULT_ENABLE_DIAGNOSTIC_TELEMETRY_VALUE);
+    assertThat(defaultDs.createProperties().getProperty("EnableDiagnosticTelemetry")).isNull();
+  }
+
+  @Test
+  public void testDataSourceCreateProperties_serializesOverridesAndOmitsUnsetDiagnosticTelemetry() {
+    DataSource ds = new DataSource();
+    ds.setEndpointOverrides("BIGQUERY=https://override.example.com");
+    ds.setPrivateServiceConnect("BIGQUERY=https://psc.example.com");
+
+    Properties props = ds.createProperties();
+    assertThat(props.getProperty("EnableDiagnosticTelemetry")).isNull();
+    assertThat(props.getProperty("EndpointOverrides"))
+        .isEqualTo("BIGQUERY=https://override.example.com");
+    assertThat(props.getProperty("PrivateServiceConnectUris"))
+        .isEqualTo("BIGQUERY=https://psc.example.com");
+
+    ds.setEnableDiagnosticTelemetry(true);
+    assertThat(ds.createProperties().getProperty("EnableDiagnosticTelemetry")).isEqualTo("true");
+  }
+
+  @Test
+  public void testParseLastUriPropertyWithoutValidation_returnsLastMatchingValue() {
+    String uri =
+        "bigquery://https://www.googleapis.com/bigquery/v2:443;"
+            + "EnableDiagnosticTelemetry=1;universeDomain=googleapis.com;"
+            + "enablediagnostictelemetry=0;UNIVERSEDOMAIN=apis-tpczero.goog";
+
+    assertThat(
+            BigQueryJdbcUrlUtility.parseLastUriPropertyWithoutValidation(
+                uri, "EnableDiagnosticTelemetry"))
+        .isEqualTo("0");
+    assertThat(BigQueryJdbcUrlUtility.parseLastUriPropertyWithoutValidation(uri, "universeDomain"))
+        .isEqualTo("apis-tpczero.goog");
+    assertThat(BigQueryJdbcUrlUtility.parseLastUriPropertyWithoutValidation(uri, "Absent"))
+        .isNull();
+    assertThat(BigQueryJdbcUrlUtility.parseLastUriPropertyWithoutValidation(null, "universeDomain"))
+        .isNull();
   }
 
   @Test
