@@ -31,6 +31,26 @@
 package com.google.showcase.v1beta1.it;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.ERROR_TYPE_KEY;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.GCP_CLIENT_REPO_KEY;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.GCP_CLIENT_SERVICE_KEY;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.HTTP_RESPONSE_STATUS_KEY;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.HTTP_URL_TEMPLATE_KEY;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.RPC_METHOD_KEY;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.RPC_RESPONSE_STATUS_KEY;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.RPC_SYSTEM_KEY;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.SERVER_ADDRESS_KEY;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.SERVER_PORT_KEY;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.SHOWCASE_INSTRUMENTATION_SCOPE;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.SHOWCASE_REPO;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.SHOWCASE_SERVER_ADDRESS;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.SHOWCASE_SERVER_PORT;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.SHOWCASE_SERVICE_NAME;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.SHOWCASE_URL_DOMAIN;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.STATUS_MESSAGE_KEY;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.URL_DOMAIN_KEY;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.findSingleT3Span;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.waitAndCollectSpans;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.google.api.client.http.javanet.NetHttpTransport;
@@ -38,7 +58,6 @@ import com.google.api.gax.core.NoCredentialsProvider;
 import com.google.api.gax.rpc.DeadlineExceededException;
 import com.google.api.gax.rpc.InvalidArgumentException;
 import com.google.api.gax.tracing.BaseApiTracerFactory;
-import com.google.api.gax.tracing.ObservabilityAttributes;
 import com.google.api.gax.tracing.OpenTelemetryTracingFactory;
 import com.google.rpc.Code;
 import com.google.rpc.Status;
@@ -52,7 +71,6 @@ import com.google.showcase.v1beta1.stub.EchoStub;
 import com.google.showcase.v1beta1.stub.EchoStubSettings;
 import io.grpc.ManagedChannelBuilder;
 import io.opentelemetry.api.GlobalOpenTelemetry;
-import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.trace.Span;
 import io.opentelemetry.api.trace.SpanKind;
 import io.opentelemetry.api.trace.StatusCode;
@@ -66,8 +84,6 @@ import io.opentelemetry.sdk.trace.export.SimpleSpanProcessor;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.List;
-import java.util.stream.Collectors;
-import org.awaitility.Awaitility;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -80,42 +96,11 @@ import org.junit.jupiter.api.Test;
  * caller application span enclosing the RPC.
  */
 class ITOtelT3Tracing {
-  private static final String SHOWCASE_SERVER_ADDRESS = "localhost";
-  private static final long SHOWCASE_SERVER_PORT = 7469L;
-  private static final String SHOWCASE_SERVICE_NAME = "showcase";
-  private static final String SHOWCASE_URL_DOMAIN = "showcase.googleapis.com";
-  private static final String SHOWCASE_REPO = "googleapis/google-cloud-java";
-  private static final String SHOWCASE_INSTRUMENTATION_SCOPE = "com.google.cloud:gapic-showcase";
   private static final String ECHO_T3_SPAN_NAME = "google.showcase.v1beta1.Echo.Echo";
   private static final String ECHO_RPC_METHOD = "google.showcase.v1beta1.Echo/Echo";
   private static final String BLOCK_T3_SPAN_NAME = "google.showcase.v1beta1.Echo.Block";
   private static final String BLOCK_RPC_METHOD = "google.showcase.v1beta1.Echo/Block";
   private static final String SERVER_FAILURE_MESSAGE = "Server-side failure message";
-
-  private static final AttributeKey<String> RPC_SYSTEM_KEY =
-      AttributeKey.stringKey(ObservabilityAttributes.RPC_SYSTEM_NAME_ATTRIBUTE);
-  private static final AttributeKey<String> RPC_METHOD_KEY =
-      AttributeKey.stringKey(ObservabilityAttributes.GRPC_RPC_METHOD_ATTRIBUTE);
-  private static final AttributeKey<String> RPC_RESPONSE_STATUS_KEY =
-      AttributeKey.stringKey(ObservabilityAttributes.RPC_RESPONSE_STATUS_ATTRIBUTE);
-  private static final AttributeKey<String> SERVER_ADDRESS_KEY =
-      AttributeKey.stringKey(ObservabilityAttributes.SERVER_ADDRESS_ATTRIBUTE);
-  private static final AttributeKey<Long> SERVER_PORT_KEY =
-      AttributeKey.longKey(ObservabilityAttributes.SERVER_PORT_ATTRIBUTE);
-  private static final AttributeKey<String> URL_DOMAIN_KEY =
-      AttributeKey.stringKey(ObservabilityAttributes.URL_DOMAIN_ATTRIBUTE);
-  private static final AttributeKey<String> GCP_CLIENT_SERVICE_KEY =
-      AttributeKey.stringKey(ObservabilityAttributes.GCP_CLIENT_SERVICE_ATTRIBUTE);
-  private static final AttributeKey<String> GCP_CLIENT_REPO_KEY =
-      AttributeKey.stringKey(ObservabilityAttributes.REPO_ATTRIBUTE);
-  private static final AttributeKey<Long> HTTP_RESPONSE_STATUS_KEY =
-      AttributeKey.longKey(ObservabilityAttributes.HTTP_RESPONSE_STATUS_ATTRIBUTE);
-  private static final AttributeKey<String> HTTP_URL_TEMPLATE_KEY =
-      AttributeKey.stringKey(ObservabilityAttributes.HTTP_URL_TEMPLATE_ATTRIBUTE);
-  private static final AttributeKey<String> STATUS_MESSAGE_KEY =
-      AttributeKey.stringKey(ObservabilityAttributes.STATUS_MESSAGE_ATTRIBUTE);
-  private static final AttributeKey<String> ERROR_TYPE_KEY =
-      AttributeKey.stringKey(ObservabilityAttributes.ERROR_TYPE_ATTRIBUTE);
 
   private InMemorySpanExporter spanExporter;
   private OpenTelemetrySdk openTelemetrySdk;
@@ -157,7 +142,7 @@ class ITOtelT3Tracing {
         appSpan.end();
       }
 
-      List<SpanData> spans = waitAndCollectSpans(1);
+      List<SpanData> spans = waitAndCollectSpans(spanExporter, 1);
       assertThat(spans).hasSize(1);
       assertThat(spans.get(0).getSpanId()).isEqualTo(appSpan.getSpanContext().getSpanId());
     }
@@ -177,7 +162,7 @@ class ITOtelT3Tracing {
         appSpan.end();
       }
 
-      List<SpanData> spans = waitAndCollectSpans(3);
+      List<SpanData> spans = waitAndCollectSpans(spanExporter, 3);
       assertThat(spans).hasSize(3);
       SpanData t3Span = findSingleT3Span(spans, appSpan);
 
@@ -213,7 +198,7 @@ class ITOtelT3Tracing {
         appSpan.end();
       }
 
-      List<SpanData> spans = waitAndCollectSpans(3);
+      List<SpanData> spans = waitAndCollectSpans(spanExporter, 3);
       assertThat(spans).hasSize(3);
       SpanData t3Span = findSingleT3Span(spans, appSpan);
 
@@ -247,7 +232,7 @@ class ITOtelT3Tracing {
         appSpan.end();
       }
 
-      List<SpanData> spans = waitAndCollectSpans(3);
+      List<SpanData> spans = waitAndCollectSpans(spanExporter, 3);
       assertThat(spans).hasSize(3);
       SpanData t3Span = findSingleT3Span(spans, appSpan);
 
@@ -277,7 +262,7 @@ class ITOtelT3Tracing {
         appSpan.end();
       }
 
-      List<SpanData> spans = waitAndCollectSpans(1);
+      List<SpanData> spans = waitAndCollectSpans(spanExporter, 1);
       assertThat(spans).hasSize(1);
       assertThat(spans.get(0).getSpanId()).isEqualTo(appSpan.getSpanContext().getSpanId());
     }
@@ -297,7 +282,7 @@ class ITOtelT3Tracing {
         appSpan.end();
       }
 
-      List<SpanData> spans = waitAndCollectSpans(3);
+      List<SpanData> spans = waitAndCollectSpans(spanExporter, 3);
       assertThat(spans).hasSize(3);
       SpanData t3Span = findSingleT3Span(spans, appSpan);
 
@@ -331,7 +316,7 @@ class ITOtelT3Tracing {
         appSpan.end();
       }
 
-      List<SpanData> spans = waitAndCollectSpans(3);
+      List<SpanData> spans = waitAndCollectSpans(spanExporter, 3);
       assertThat(spans).hasSize(3);
       SpanData t3Span = findSingleT3Span(spans, appSpan);
 
@@ -363,7 +348,7 @@ class ITOtelT3Tracing {
         appSpan.end();
       }
 
-      List<SpanData> spans = waitAndCollectSpans(3);
+      List<SpanData> spans = waitAndCollectSpans(spanExporter, 3);
       assertThat(spans).hasSize(3);
       SpanData t3Span = findSingleT3Span(spans, appSpan);
 
@@ -374,23 +359,6 @@ class ITOtelT3Tracing {
       assertThat(t3Span.getAttributes().get(STATUS_MESSAGE_KEY)).isNotEmpty();
       assertThat(t3Span.getAttributes().get(ERROR_TYPE_KEY)).isEqualTo("CLIENT_TIMEOUT");
     }
-  }
-
-  /**
-   * Finds the single T3 {@link SpanKind#INTERNAL} span (excluding the caller APP span).
-   *
-   * @param spans the collected spans
-   * @param appSpan the enclosing caller APP span
-   * @return the single T3 {@link SpanData}
-   */
-  private SpanData findSingleT3Span(List<SpanData> spans, Span appSpan) {
-    String appSpanId = appSpan.getSpanContext().getSpanId();
-    List<SpanData> t3Spans =
-        spans.stream()
-            .filter(s -> s.getKind() == SpanKind.INTERNAL && !s.getSpanId().equals(appSpanId))
-            .collect(Collectors.toList());
-    assertThat(t3Spans).hasSize(1);
-    return t3Spans.get(0);
   }
 
   /**
@@ -422,19 +390,6 @@ class ITOtelT3Tracing {
     assertThat(t3Span.getAttributes().get(URL_DOMAIN_KEY)).isEqualTo(SHOWCASE_URL_DOMAIN);
     assertThat(t3Span.getAttributes().get(GCP_CLIENT_SERVICE_KEY)).isEqualTo(SHOWCASE_SERVICE_NAME);
     assertThat(t3Span.getAttributes().get(GCP_CLIENT_REPO_KEY)).isEqualTo(SHOWCASE_REPO);
-  }
-
-  /**
-   * Waits until the in-memory span exporter records at least {@code minSpans} completed spans.
-   *
-   * @param minSpans the minimum number of spans expected
-   * @return the list of completed {@link SpanData} items
-   */
-  private List<SpanData> waitAndCollectSpans(int minSpans) {
-    Awaitility.await()
-        .atMost(Duration.ofSeconds(5))
-        .until(() -> spanExporter.getFinishedSpanItems().size() >= minSpans);
-    return spanExporter.getFinishedSpanItems();
   }
 
   /**
