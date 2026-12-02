@@ -141,7 +141,9 @@ public class HttpBigQueryRpc implements BigQueryRpc {
     if (!this.options.hasValidUniverseDomain()) {
       String errorMessage =
           String.format(
-              "The configured universe domain %s does not match the universe domain found in the credentials %s. If you haven't configured the universe domain explicitly, `googleapis.com` is the default.",
+              "The configured universe domain %s does not match the universe domain found in the"
+                  + " credentials %s. If you haven't configured the universe domain explicitly,"
+                  + " `googleapis.com` is the default.",
               this.options.getUniverseDomain(), this.options.getCredentials().getUniverseDomain());
       throw new BigQueryException(HTTP_UNAUTHORIZED, errorMessage);
     }

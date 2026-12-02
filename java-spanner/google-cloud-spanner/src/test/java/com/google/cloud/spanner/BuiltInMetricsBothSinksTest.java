@@ -18,7 +18,6 @@ package com.google.cloud.spanner;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import com.google.auth.Credentials;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.spanner.connection.AbstractMockServerTest;
 import io.grpc.ManagedChannelBuilder;
@@ -50,8 +49,16 @@ public class BuiltInMetricsBothSinksTest extends AbstractMockServerTest {
 
   private String previousJmhEnabled;
 
+  @SuppressWarnings("deprecation")
   @Before
   public void enableCloudMonitoringGuard() {
+    SpannerOptions.useEnvironment(
+        new SpannerOptions.SpannerEnvironment() {
+          @Override
+          public String getMonitoringHost() {
+            return "monitoring.googleapis.com:443";
+          }
+        });
     // usesNoCredentials() returns false when jmh.enabled=true, so the GCM app-layer tracer is
     // created even though the client uses NoCredentials against the mock server.
     previousJmhEnabled = System.getProperty("jmh.enabled");
@@ -60,6 +67,7 @@ public class BuiltInMetricsBothSinksTest extends AbstractMockServerTest {
 
   @After
   public void restore() {
+    SpannerOptions.useDefaultEnvironment();
     if (previousJmhEnabled == null) {
       System.clearProperty("jmh.enabled");
     } else {
@@ -88,7 +96,6 @@ public class BuiltInMetricsBothSinksTest extends AbstractMockServerTest {
         SpannerOptions.newBuilder()
             .setProjectId("my-project")
             .setHost(String.format("http://localhost:%d", getPort()))
-            .setUniverseDomain(Credentials.GOOGLE_DEFAULT_UNIVERSE)
             .setChannelConfigurator(ManagedChannelBuilder::usePlaintext)
             .setCredentials(NoCredentials.getInstance())
             .setSessionPoolOption(SessionPoolOptions.newBuilder().setFailOnSessionLeak().build())

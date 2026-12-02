@@ -218,7 +218,8 @@ class JavaDocCommentTest {
             .build();
     String expected =
         LineFormatter.lines(
-            "<p> <b>Warning: </b>This method is for internal use only. Please do not use it directly.\n",
+            "<p> <b>Warning: </b>This method is for internal use only. Please do not use it"
+                + " directly.\n",
             "@throws java.lang.RuntimeException if the remote call fails.\n",
             "@deprecated Use the {@link ShelfBookName} class instead.\n",
             "@return This is the correct method return text.");
@@ -276,7 +277,8 @@ class JavaDocCommentTest {
             "<li> A request object method.\n",
             "<li> A callable method.\n",
             "</ol>\n",
-            "<p> <b>Warning: </b>This method is for internal use only. Please do not use it directly.\n",
+            "<p> <b>Warning: </b>This method is for internal use only. Please do not use it"
+                + " directly.\n",
             "@param shelfName The name of the shelf where books are published to.\n",
             "@param shelf The shelf to create.\n",
             "@throws com.google.api.gax.rpc.ApiException if the remote call fails.\n",

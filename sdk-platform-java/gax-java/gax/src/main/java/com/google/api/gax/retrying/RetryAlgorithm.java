@@ -57,9 +57,10 @@ public class RetryAlgorithm<ResponseT> {
    * algorithm.
    *
    * <p>Instances that are created using this constructor will ignore the {@link RetryingContext}
-   * that is passed in to the retrying methods. Use {@link
-   * #RetryAlgorithm(ResultRetryAlgorithmWithContext, TimedRetryAlgorithmWithContext)} to create an
-   * instance that will respect the {@link RetryingContext}.
+   * that is passed in to the retrying methods. Use {@linkplain
+   * #RetryAlgorithm(ResultRetryAlgorithmWithContext, TimedRetryAlgorithmWithContext) the
+   * constructor that takes context-aware algorithms} to create an instance that will respect the
+   * {@link RetryingContext}.
    *
    * @param resultAlgorithm result algorithm to use
    * @param timedAlgorithm timed algorithm to use
@@ -127,8 +128,8 @@ public class RetryAlgorithm<ResponseT> {
    *     thrown instead
    * @param previousSettings previous attempt settings
    * @return next attempt settings, can be {@code null}, if no there should be no new attempt
-   * @deprecated use {@link #createNextAttempt(RetryingContext, Throwable, Object,
-   *     TimedAttemptSettings)} instead
+   * @deprecated Ignores {@link RetryingContext}. Instead, use {@link
+   *     #createNextAttempt(RetryingContext, Throwable, Object, TimedAttemptSettings)}.
    */
   @Deprecated
   public TimedAttemptSettings createNextAttempt(

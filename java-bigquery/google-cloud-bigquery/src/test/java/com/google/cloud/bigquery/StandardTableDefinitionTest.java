@@ -186,7 +186,9 @@ public class StandardTableDefinitionTest {
             IllegalArgumentException.class, () -> StandardTableDefinition.fromPb(invalidTable));
     Truth.assertThat(ie.getMessage())
         .contains(
-            "Illegal Argument - Got unexpected time partitioning GHURRY in project ILLEGAL_ARG_TEST_PROJECT in dataset ILLEGAL_ARG_TEST_DATASET in table ILLEGAL_ARG_TEST_TABLE");
+            "Illegal Argument - Got unexpected time partitioning GHURRY in project"
+                + " ILLEGAL_ARG_TEST_PROJECT in dataset ILLEGAL_ARG_TEST_DATASET in table"
+                + " ILLEGAL_ARG_TEST_TABLE");
   }
 
   @Test

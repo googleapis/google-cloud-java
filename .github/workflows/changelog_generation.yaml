@@ -11,6 +11,7 @@ name: CHANGELOG.md generation upon Release Please pull requests
 jobs:
   print-github-context:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - env:
           EVENT_CONTEXT: ${{ toJSON(github.event) }}
@@ -19,6 +20,7 @@ jobs:
 
   changelog-generation:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     permissions:
       contents: write
       pull-requests: write

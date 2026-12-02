@@ -45,13 +45,15 @@ import org.jspecify.annotations.Nullable;
 /**
  * A refreshable alternative to {@link OAuth2Credentials}.
  *
- * <p>To enable automatic token refreshes, you must provide an {@link OAuth2RefreshHandler}.
+ * <p>To enable automatic token refreshes, you must provide an {@link
+ * OAuth2CredentialsWithRefresh.OAuth2RefreshHandler}.
  *
- * <p>Because {@link OAuth2RefreshHandler} returns {@link AccessToken} values without universe
- * domain metadata, credentials default to {@link Credentials#GOOGLE_DEFAULT_UNIVERSE}. Callers
- * refreshing tokens for a custom universe domain should configure it explicitly via {@link
- * Builder#setUniverseDomain(String)}. If lazy or delegated universe domain resolution is needed,
- * subclass this class and override {@link #getUniverseDomain()}.
+ * <p>Because {@link OAuth2CredentialsWithRefresh.OAuth2RefreshHandler} returns {@link AccessToken}
+ * values without universe domain metadata, credentials default to {@link
+ * Credentials#GOOGLE_DEFAULT_UNIVERSE}. Callers refreshing tokens for a custom universe domain
+ * should configure it explicitly via {@link
+ * OAuth2CredentialsWithRefresh.Builder#setUniverseDomain}. If lazy or delegated universe domain
+ * resolution is needed, subclass this class and override {@link #getUniverseDomain()}.
  */
 @NullMarked
 public class OAuth2CredentialsWithRefresh extends OAuth2Credentials {
@@ -87,14 +89,17 @@ public class OAuth2CredentialsWithRefresh extends OAuth2Credentials {
     this(newBuilder().setAccessToken(accessToken).setRefreshHandler(refreshHandler));
   }
 
-  /** Refreshes the access token using the provided {@link OAuth2RefreshHandler}. */
+  /**
+   * Refreshes the access token using the provided {@link
+   * OAuth2CredentialsWithRefresh.OAuth2RefreshHandler}.
+   */
   @Override
   public AccessToken refreshAccessToken() throws IOException {
     // Delegate refresh to the provided refresh handler.
     return refreshHandler.refreshAccessToken();
   }
 
-  /** Returns the provided {@link OAuth2RefreshHandler}. */
+  /** Returns the provided {@link OAuth2CredentialsWithRefresh.OAuth2RefreshHandler}. */
   public OAuth2RefreshHandler getRefreshHandler() {
     return refreshHandler;
   }
@@ -102,9 +107,10 @@ public class OAuth2CredentialsWithRefresh extends OAuth2Credentials {
   /**
    * Returns the universe domain for this credential.
    *
-   * <p>Returns the fixed universe domain configured via {@link Builder#setUniverseDomain(String)},
-   * or {@link Credentials#GOOGLE_DEFAULT_UNIVERSE} if none was configured. Subclasses may override
-   * this method if lazy or delegated resolution is required.
+   * <p>Returns the fixed universe domain configured via {@link
+   * OAuth2CredentialsWithRefresh.Builder#setUniverseDomain}, or {@link
+   * Credentials#GOOGLE_DEFAULT_UNIVERSE} if none was configured. Subclasses may override this
+   * method if lazy or delegated resolution is required.
    *
    * @return the configured universe domain, or {@link Credentials#GOOGLE_DEFAULT_UNIVERSE} if none
    *     was explicitly configured
@@ -161,7 +167,10 @@ public class OAuth2CredentialsWithRefresh extends OAuth2Credentials {
       return this;
     }
 
-    /** Sets the {@link OAuth2RefreshHandler} to be used for token refreshes. */
+    /**
+     * Sets the {@link OAuth2CredentialsWithRefresh.OAuth2RefreshHandler} to be used for token
+     * refreshes.
+     */
     @CanIgnoreReturnValue
     public Builder setRefreshHandler(OAuth2RefreshHandler handler) {
       this.refreshHandler = handler;
@@ -172,9 +181,9 @@ public class OAuth2CredentialsWithRefresh extends OAuth2Credentials {
      * Sets the fixed universe domain for this credential. If null or blank, defaults to {@link
      * Credentials#GOOGLE_DEFAULT_UNIVERSE}.
      *
-     * <p>Because {@link OAuth2RefreshHandler} returns {@link AccessToken} values without universe
-     * domain metadata, callers refreshing tokens for a custom universe domain must set this
-     * explicitly.
+     * <p>Because {@link OAuth2CredentialsWithRefresh.OAuth2RefreshHandler} returns {@link
+     * AccessToken} values without universe domain metadata, callers refreshing tokens for a custom
+     * universe domain must set this explicitly.
      *
      * @param universeDomain the universe domain (for example, {@code googleapis.com})
      * @return this builder

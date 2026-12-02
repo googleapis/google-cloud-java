@@ -174,7 +174,8 @@ public class JdbcDriverTest {
     } catch (SQLException e) {
       assertThat(e.getMessage())
           .contains(
-              "Specify only one of credentialsUrl, encodedCredentials, credentialsProvider and OAuth token");
+              "Specify only one of credentialsUrl, encodedCredentials, credentialsProvider and"
+                  + " OAuth token");
     }
   }
 
@@ -1153,5 +1154,61 @@ public class JdbcDriverTest {
     assertEquals(Code.INVALID_ARGUMENT_VALUE, sqlException.getErrorCode());
     assertTrue(
         sqlException.getMessage(), sqlException.getMessage().contains("Invalid universe domain"));
+  }
+
+  @Test
+  public void testDefaultSequenceKindPropertyValidation() throws SQLException {
+    String baseUrl =
+        String.format(
+            "jdbc:cloudspanner://localhost:%d/projects/p/instances/i/databases/d;usePlainText=true;credentials=%s",
+            server.getPort(), TEST_KEY_PATH);
+
+    for (String valid :
+        new String[] {
+          "bit_reversed_positive",
+          "BIT_REVERSED_POSITIVE",
+          "bit_reversed_positive_v2",
+          "_CUSTOM_KIND_2",
+          ""
+        }) {
+      Properties props = new Properties();
+      props.setProperty("defaultSequenceKind", valid);
+      try (Connection connection = DriverManager.getConnection(baseUrl, props)) {
+        assertEquals(
+            valid,
+            ConnectionOptionsHelper.getInitialPropertyValue(
+                connection.unwrap(JdbcConnection.class).getConnectionOptions(),
+                "defaultsequencekind"));
+      }
+    }
+
+    try (Connection connection =
+        DriverManager.getConnection(baseUrl + ";defaultSequenceKind=", null)) {
+      assertEquals(
+          "",
+          ConnectionOptionsHelper.getInitialPropertyValue(
+              connection.unwrap(JdbcConnection.class).getConnectionOptions(),
+              "defaultsequencekind"));
+    }
+
+    Properties invalidProps = new Properties();
+    invalidProps.setProperty(
+        "defaultSequenceKind",
+        "bit_reversed_positive', enable_drop_protection=false, version_retention_period='1h");
+    SQLException propsException =
+        assertThrows(SQLException.class, () -> DriverManager.getConnection(baseUrl, invalidProps));
+    assertEquals(Code.INVALID_ARGUMENT_VALUE, propsException.getErrorCode());
+    assertTrue(
+        propsException.getMessage(), propsException.getMessage().contains("defaultsequencekind"));
+
+    SQLException urlException =
+        assertThrows(
+            SQLException.class,
+            () ->
+                DriverManager.getConnection(
+                    baseUrl + ";defaultSequenceKind=bit_reversed_positive', drop=true", null));
+    assertEquals(Code.INVALID_ARGUMENT_VALUE, urlException.getErrorCode());
+    assertTrue(
+        urlException.getMessage(), urlException.getMessage().contains("defaultsequencekind"));
   }
 }

@@ -98,7 +98,7 @@ public final class Instrumentation {
   /**
    * Adds a partialSuccess flag option to array of WriteOption
    *
-   * @param options {WriteOption[]} The options array to be extended
+   * @param options The options array to be extended
    * @return The new array of oprions containing WriteOption.OptionType.PARTIAL_SUCCESS flag set to
    *     true
    */
