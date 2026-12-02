@@ -272,9 +272,7 @@ abstract class AbstractJdbcStatement extends AbstractJdbcWrapper implements Stat
       throw JdbcSqlExceptionFactory.of(spannerException);
     } catch (IllegalArgumentException illegalArgumentException) {
       throw JdbcSqlExceptionFactory.of(
-          illegalArgumentException.getMessage(),
-          Code.INVALID_ARGUMENT,
-          illegalArgumentException);
+          illegalArgumentException.getMessage(), Code.INVALID_ARGUMENT, illegalArgumentException);
     } finally {
       if (this.executingLock != null) {
         this.executingThread = null;
