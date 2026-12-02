@@ -2,9 +2,6 @@ permissions:
   contents: read
 
 on:
-  push:
-    branches:
-    - main
   pull_request:
 name: java-spanner-jdbc Integration tests against emulator
 env:
@@ -19,15 +16,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:
-      contents: read
       pull-requests: read
     outputs:
       library: ${{ steps.filter.outputs.library }}
     steps:
-    - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-      if: ${{ github.event_name != 'pull_request' }}
-      with:
-        persist-credentials: false
     - uses: dorny/paths-filter@fbd0ab8f3e69293af611ebaee6363fc25e6d187d # v4.0.1
       id: filter
       with:
