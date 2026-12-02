@@ -94,6 +94,7 @@ public final class TestUtils {
       Metadata.Key.of(
           "grpc-status-details-bin",
           ProtoUtils.metadataMarshaller(com.google.rpc.Status.getDefaultInstance()));
+  static final String FORKED_JVM_PROBE_PREFIX = "PROBE:";
 
   private TestUtils() {}
 
@@ -410,8 +411,6 @@ public final class TestUtils {
           }
         });
   }
-
-  static final String FORKED_JVM_PROBE_PREFIX = "PROBE:";
 
   static Map<String, String> runMainInForkedJvm(
       Class<?> mainClass, Map<String, String> env, String... args) throws Exception {

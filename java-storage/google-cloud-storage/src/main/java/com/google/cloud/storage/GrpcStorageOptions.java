@@ -860,6 +860,8 @@ public final class GrpcStorageOptions extends StorageOptions
       // TODO: Remove when https://github.com/googleapis/sdk-platform-java/issues/2911 is resolved
       String resolvedHost = options.getResolvedHost("storage");
       if (!resolvedHost.equals(options.getHost())) {
+        // Only reached for the legacy https://www.googleapis.com explicit host; restore it so the
+        // builder stays reusable.
         String originalHost = options.getHost();
         try {
           super.setHost(null);

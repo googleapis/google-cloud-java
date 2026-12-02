@@ -319,6 +319,8 @@ public class HttpStorageOptions extends StorageOptions {
       // https://github.com/googleapis/google-api-java-client-services/issues/19286
       String resolvedHost = options.getResolvedApiaryHost("storage");
       if (!resolvedHost.equals(options.getHost())) {
+        // Only reached for the legacy https://www.googleapis.com explicit host; restore it so the
+        // builder stays reusable.
         String originalHost = options.getHost();
         try {
           super.setHost(null);

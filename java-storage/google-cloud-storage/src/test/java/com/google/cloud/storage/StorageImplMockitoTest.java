@@ -310,14 +310,6 @@ public class StorageImplMockitoTest {
   private Blob expectedBlob1, expectedBlob2, expectedBlob3, expectedUpdated;
   private Bucket expectedBucket1, expectedBucket2, expectedBucket3;
 
-  private static PrivateKey loadTestPrivateKey()
-      throws NoSuchAlgorithmException, InvalidKeySpecException {
-    KeyFactory keyFactory = KeyFactory.getInstance("RSA");
-    EncodedKeySpec privateKeySpec =
-        new PKCS8EncodedKeySpec(BaseEncoding.base64().decode(PRIVATE_KEY_STRING));
-    return keyFactory.generatePrivate(privateKeySpec);
-  }
-
   @BeforeClass
   public static void beforeClass() throws NoSuchAlgorithmException, InvalidKeySpecException {
     privateKey = loadTestPrivateKey();
@@ -1091,11 +1083,7 @@ public class StorageImplMockitoTest {
         TestUtils.runMainInForkedJvm(
             SignUrlEnvProbe.class, ImmutableMap.of("GOOGLE_CLOUD_UNIVERSE_DOMAIN", "example.com"));
 
-    ServiceAccountSigner signer =
-        ServiceAccountCredentials.newBuilder()
-            .setClientEmail("signer@example.com")
-            .setPrivateKey(privateKey)
-            .build();
+    ServiceAccountSigner signer = newTestSigner(privateKey);
     initializeService();
     URL explicitHostSignedUrl =
         storage.signUrl(
@@ -1110,20 +1098,9 @@ public class StorageImplMockitoTest {
 
   @Test
   public void testSignUrlV4_extHeadersHostOverridesUniverseDomainHost() {
-    ServiceAccountSigner signer =
-        ServiceAccountCredentials.newBuilder()
-            .setClientEmail("signer@example.com")
-            .setPrivateKey(privateKey)
-            .build();
+    ServiceAccountSigner signer = newTestSigner(privateKey);
     Storage universeStorage =
-        StorageOptions.http()
-            .setProjectId("projectId")
-            .setUniverseDomain("example.com")
-            .setClock(TIME_SOURCE)
-            .setServiceRpcFactory(rpcFactoryMock)
-            .setRetrySettings(ServiceOptions.getNoRetrySettings())
-            .build()
-            .getService();
+        options.toBuilder().setUniverseDomain("example.com").build().getService();
 
     URL overriddenHostUrl =
         universeStorage.signUrl(
@@ -1147,13 +1124,52 @@ public class StorageImplMockitoTest {
     assertEquals(explicitHostUrl.getQuery(), overriddenHostUrl.getQuery());
   }
 
-  public static final class SignUrlEnvProbe {
+  @Test
+  public void testSignUrlV4_explicitDefaultUniverseWithCustomHost_signsCustomHost() {
+    ServiceAccountSigner signer = newTestSigner(privateKey);
+    Storage customHostStorage =
+        options.toBuilder()
+            .setHost("https://custom.example.com")
+            .setUniverseDomain("googleapis.com")
+            .build()
+            .getService();
+
+    URL signedUrl =
+        customHostStorage.signUrl(
+            BLOB_INFO1,
+            1,
+            TimeUnit.HOURS,
+            Storage.SignUrlOption.withV4Signature(),
+            Storage.SignUrlOption.signWith(signer));
+    URL explicitHostSignedUrl =
+        customHostStorage.signUrl(
+            BLOB_INFO1,
+            1,
+            TimeUnit.HOURS,
+            Storage.SignUrlOption.withV4Signature(),
+            Storage.SignUrlOption.signWith(signer),
+            Storage.SignUrlOption.withHostName("https://custom.example.com"));
+    assertEquals(explicitHostSignedUrl.toString(), signedUrl.toString());
+  }
+
+  private static PrivateKey loadTestPrivateKey()
+      throws NoSuchAlgorithmException, InvalidKeySpecException {
+    KeyFactory keyFactory = KeyFactory.getInstance("RSA");
+    EncodedKeySpec privateKeySpec =
+        new PKCS8EncodedKeySpec(BaseEncoding.base64().decode(PRIVATE_KEY_STRING));
+    return keyFactory.generatePrivate(privateKeySpec);
+  }
+
+  private static ServiceAccountSigner newTestSigner(PrivateKey key) {
+    return ServiceAccountCredentials.newBuilder()
+        .setClientEmail("signer@example.com")
+        .setPrivateKey(key)
+        .build();
+  }
+
+  static final class SignUrlEnvProbe {
     public static void main(String[] args) throws Exception {
-      ServiceAccountSigner signer =
-          ServiceAccountCredentials.newBuilder()
-              .setClientEmail("signer@example.com")
-              .setPrivateKey(loadTestPrivateKey())
-              .build();
+      ServiceAccountSigner signer = newTestSigner(loadTestPrivateKey());
       Storage envStorage =
           StorageOptions.http()
               .setProjectId("projectId")

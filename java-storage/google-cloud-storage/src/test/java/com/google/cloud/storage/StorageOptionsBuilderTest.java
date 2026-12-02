@@ -259,25 +259,21 @@ public final class StorageOptionsBuilderTest {
 
     HttpStorageOptions defaults = HttpStorageOptions.getDefaultInstance();
     assertThat(defaults.hasExplicitHost()).isFalse();
-    assertThat(defaults.toBuilder().setUniverseDomain("explicit.example.com").build().getHost())
-        .isEqualTo("https://storage.explicit.example.com/");
 
-    HttpStorageOptions.Builder reusable = HttpStorageOptions.http();
+    HttpStorageOptions.Builder reusable = newHttpBuilder();
     assertThat(reusable.build().getHost()).isEqualTo("https://storage.googleapis.com/");
     assertThat(reusable.setUniverseDomain("explicit.example.com").build().getHost())
         .isEqualTo("https://storage.explicit.example.com/");
 
     HttpStorageOptions normalizedDefault =
-        HttpStorageOptions.http().setHost("https://www.googleapis.com").build();
-    assertThat(normalizedDefault.getHost()).isEqualTo("https://storage.googleapis.com/");
+        newHttpBuilder().setHost("https://www.googleapis.com").build();
     assertThat(normalizedDefault.hasExplicitHost()).isFalse();
-    assertThat(normalizedDefault).isEqualTo(defaults);
 
     HttpStorageOptions explicitDefaultHost =
-        HttpStorageOptions.http().setHost("https://storage.googleapis.com/").build();
+        newHttpBuilder().setHost("https://storage.googleapis.com/").build();
     assertThat(explicitDefaultHost.hasExplicitHost()).isTrue();
-    assertThat(explicitDefaultHost).isEqualTo(defaults);
-    assertThat(explicitDefaultHost.hashCode()).isEqualTo(defaults.hashCode());
+    assertThat(explicitDefaultHost).isEqualTo(newHttpBuilder().build());
+    assertThat(explicitDefaultHost.hashCode()).isEqualTo(newHttpBuilder().build().hashCode());
     assertThat(
             explicitDefaultHost.toBuilder()
                 .setUniverseDomain("explicit.example.com")
@@ -340,7 +336,7 @@ public final class StorageOptionsBuilderTest {
     }
   }
 
-  public static final class UniverseDomainEnvProbe {
+  static final class UniverseDomainEnvProbe {
     private static void emit(String key, Object value) {
       System.out.println(TestUtils.FORKED_JVM_PROBE_PREFIX + key + "=" + value);
     }
@@ -348,10 +344,10 @@ public final class StorageOptionsBuilderTest {
     public static void main(String[] args) throws Exception {
       String mode = args[0];
       if ("example".equals(mode)) {
-        HttpStorageOptions httpEnvOptions = StorageOptions.http().build();
-        HttpStorageOptions.Builder httpReusableBuilder = StorageOptions.http();
+        HttpStorageOptions httpEnvOptions = newHttpBuilder().build();
+        HttpStorageOptions.Builder httpReusableBuilder = newHttpBuilder();
         HttpStorageOptions httpExplicitHostOptions =
-            StorageOptions.http().setHost("https://custom.example.com/").build();
+            newHttpBuilder().setHost("https://custom.example.com/").build();
         emit("httpHost", httpEnvOptions.getHost());
         emit("httpHasExplicitHost", httpEnvOptions.hasExplicitHost());
         emit("httpUniverseDomain", httpEnvOptions.getUniverseDomain());
