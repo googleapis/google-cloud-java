@@ -652,11 +652,12 @@ public class ITActionableErrorsLogging {
   void testHttpJson_retriesExhausted_emitsL4DebugLogsAndSingleL3ErrorLog() throws Exception {
     try (SequenceServiceClient sequenceClient =
         TestClientInitializer.createHttpJsonSequenceClientWithRetrySettings(
-            buildRetrySettings(2), ImmutableSet.of(StatusCode.Code.UNAVAILABLE))) {
+            buildRetrySettings(2),
+            ImmutableSet.of(StatusCode.Code.UNAVAILABLE, StatusCode.Code.RESOURCE_EXHAUSTED))) {
       Sequence created =
           sequenceClient.createSequence(
               CreateSequenceRequest.newBuilder()
-                  .setSequence(buildSequence(Code.UNAVAILABLE, Code.UNAVAILABLE))
+                  .setSequence(buildSequence(Code.UNAVAILABLE, Code.RESOURCE_EXHAUSTED))
                   .build());
       testAppender.clearEvents();
 
@@ -677,11 +678,26 @@ public class ITActionableErrorsLogging {
       List<ILoggingEvent> errorEvents = getLoggingEventsByLevel(Level.ERROR);
       assertThat(debugEvents).hasSize(2);
       assertThat(errorEvents).hasSize(1);
+
+      Map<String, Object> firstDebugKvps = getKvps(debugEvents.get(0));
+      assertThat(firstDebugKvps)
+          .containsEntry(ObservabilityAttributes.RPC_SYSTEM_NAME_ATTRIBUTE, "http");
+      assertThat(firstDebugKvps)
+          .containsEntry(ObservabilityAttributes.RPC_RESPONSE_STATUS_ATTRIBUTE, "UNAVAILABLE");
+
+      Map<String, Object> secondDebugKvps = getKvps(debugEvents.get(1));
+      assertThat(secondDebugKvps)
+          .containsEntry(ObservabilityAttributes.RPC_SYSTEM_NAME_ATTRIBUTE, "http");
+      assertThat(secondDebugKvps)
+          .containsEntry(
+              ObservabilityAttributes.RPC_RESPONSE_STATUS_ATTRIBUTE, "RESOURCE_EXHAUSTED");
+
       Map<String, Object> errorKvps = getKvps(errorEvents.get(0));
       assertThat(errorKvps)
           .containsEntry(ObservabilityAttributes.RPC_SYSTEM_NAME_ATTRIBUTE, "http");
       assertThat(errorKvps)
-          .containsEntry(ObservabilityAttributes.RPC_RESPONSE_STATUS_ATTRIBUTE, "UNAVAILABLE");
+          .containsEntry(
+              ObservabilityAttributes.RPC_RESPONSE_STATUS_ATTRIBUTE, "RESOURCE_EXHAUSTED");
     }
   }
 
@@ -726,11 +742,12 @@ public class ITActionableErrorsLogging {
   void testGrpc_retriesExhausted_emitsL4DebugLogsAndSingleL3ErrorLog() throws Exception {
     try (SequenceServiceClient sequenceClient =
         TestClientInitializer.createGrpcSequenceClientWithRetrySettings(
-            buildRetrySettings(2), ImmutableSet.of(StatusCode.Code.UNAVAILABLE))) {
+            buildRetrySettings(2),
+            ImmutableSet.of(StatusCode.Code.UNAVAILABLE, StatusCode.Code.RESOURCE_EXHAUSTED))) {
       Sequence created =
           sequenceClient.createSequence(
               CreateSequenceRequest.newBuilder()
-                  .setSequence(buildSequence(Code.UNAVAILABLE, Code.UNAVAILABLE))
+                  .setSequence(buildSequence(Code.UNAVAILABLE, Code.RESOURCE_EXHAUSTED))
                   .build());
       testAppender.clearEvents();
 
@@ -751,11 +768,26 @@ public class ITActionableErrorsLogging {
       List<ILoggingEvent> errorEvents = getLoggingEventsByLevel(Level.ERROR);
       assertThat(debugEvents).hasSize(2);
       assertThat(errorEvents).hasSize(1);
+
+      Map<String, Object> firstDebugKvps = getKvps(debugEvents.get(0));
+      assertThat(firstDebugKvps)
+          .containsEntry(ObservabilityAttributes.RPC_SYSTEM_NAME_ATTRIBUTE, "grpc");
+      assertThat(firstDebugKvps)
+          .containsEntry(ObservabilityAttributes.RPC_RESPONSE_STATUS_ATTRIBUTE, "UNAVAILABLE");
+
+      Map<String, Object> secondDebugKvps = getKvps(debugEvents.get(1));
+      assertThat(secondDebugKvps)
+          .containsEntry(ObservabilityAttributes.RPC_SYSTEM_NAME_ATTRIBUTE, "grpc");
+      assertThat(secondDebugKvps)
+          .containsEntry(
+              ObservabilityAttributes.RPC_RESPONSE_STATUS_ATTRIBUTE, "RESOURCE_EXHAUSTED");
+
       Map<String, Object> errorKvps = getKvps(errorEvents.get(0));
       assertThat(errorKvps)
           .containsEntry(ObservabilityAttributes.RPC_SYSTEM_NAME_ATTRIBUTE, "grpc");
       assertThat(errorKvps)
-          .containsEntry(ObservabilityAttributes.RPC_RESPONSE_STATUS_ATTRIBUTE, "UNAVAILABLE");
+          .containsEntry(
+              ObservabilityAttributes.RPC_RESPONSE_STATUS_ATTRIBUTE, "RESOURCE_EXHAUSTED");
     }
   }
 }
