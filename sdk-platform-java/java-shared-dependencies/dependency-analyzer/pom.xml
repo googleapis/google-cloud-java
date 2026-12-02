@@ -62,7 +62,7 @@
     <dependency>
       <groupId>com.google.guava</groupId>
       <artifactId>guava</artifactId>
-      <version>33.4.0-jre</version>
+      <version>33.7.2-jre</version>
     </dependency>
     <!-- test dependencies   -->
     <dependency>
