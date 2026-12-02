@@ -75,7 +75,7 @@ function retry_with_backoff {
   # failure
   if [[ ${attempts_left} -gt 0 ]]; then
     # Clear Maven's negative-cache *.lastUpdated markers before retrying so transient
-    # download errors (e.g. HTTP 429) are actually reattempted without passing -U on every run.
+    # download errors (e.g., HTTP 429) are actually reattempted.
     if [[ "$1" == "mvn" && -n "${HOME:-}" && -d "${HOME}/.m2/repository" ]]; then
       find "${HOME}/.m2/repository" -type f -name '*.lastUpdated' -delete || true
     fi
@@ -571,9 +571,6 @@ function generate_graalvm_nightly_modules_list() {
 }
 
 function install_modules() {
-  # Omit -U (--update-snapshots) below so Maven trusts the restored ~/.m2 cache for release
-  # artifacts instead of forcing remote checks across parallel jobs (which triggers Maven Central
-  # HTTP 429 rate limits). Transient misses are retried via *.lastUpdated cleanup in retry_with_backoff.
   if [ -z "$1" ]; then
     retry_with_backoff 3 10 \
       mvn install \

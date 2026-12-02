@@ -61,8 +61,6 @@ case ${JOB_TYPE} in
       install_modules "sdk-platform-java"
     fi
     echo "MAVEN_GOAL: ${MAVEN_GOAL}"
-    # Omit -U so Maven uses cached release artifacts and avoids redundant Maven Central checks
-    # that trigger HTTP 429 rate limits; retry_with_backoff clears *.lastUpdated on retry.
     retry_with_backoff 3 10 \
       mvn ${MAVEN_GOAL} \
         -B -ntp \
@@ -88,7 +86,6 @@ case ${JOB_TYPE} in
       install_modules "${BUILD_SUBDIR}"
     else
       install_modules "sdk-platform-java"
-      # Omit -U to avoid redundant Maven Central checks (see retry_with_backoff for retry cleanup).
       retry_with_backoff 3 10 \
         mvn install \
           -B -ntp \

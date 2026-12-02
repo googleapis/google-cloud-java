@@ -313,8 +313,6 @@ jobs:
     - run: java -version
     - name: Run tests in Java ${{matrix.java}} with the source compiled in Java 11
       run: |
-        # Omit -U so Maven uses the local repository populated by the install step above
-        # rather than forcing remote Maven Central checks that can trigger HTTP 429s.
         mvn test \
           -B -ntp \
           -Pquick-build \
