@@ -43,6 +43,11 @@
         <version>0.10.0</version><!-- {x-version-update:proto-google-cloud-agentregistry-v1:current} -->
       </dependency>
       <!-- {x-generated-dependencies-end} -->
+      <dependency>
+        <groupId>com.google.api.grpc</groupId>
+        <artifactId>proto-google-cloud-apphub-v1</artifactId>
+        <version>0.67.0</version><!-- {x-version-update:proto-google-cloud-apphub-v1:current} -->
+      </dependency>
     </dependencies>
   </dependencyManagement>
 
