@@ -18,8 +18,10 @@ package com.google.cloud.bigquery.jdbc;
 
 import static com.google.common.truth.Truth.assertThat;
 import static org.mockito.Mockito.CALLS_REAL_METHODS;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.mockStatic;
 
+import com.google.api.client.http.HttpTransport;
 import com.google.auth.Credentials;
 import com.google.auth.oauth2.AccessToken;
 import com.google.auth.oauth2.ComputeEngineCredentials;
@@ -33,7 +35,9 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
+import java.security.KeyStore;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
@@ -173,6 +177,157 @@ public class BigQueryJdbcDiagnosticTelemetryTest extends BigQueryJdbcBaseTest {
     String rawUri = RAW_URI_PREFIX + ";" + rawSuffix;
     BigQueryJdbcDiagnosticTelemetry.recordFailedConnection(
         rawUri, null, AuthenticationType.AUTHENTICATION_TYPE_UNSPECIFIED, new RuntimeException());
+
+    assertThat(TelemetryManager.isInitialized()).isFalse();
+    assertThat(TelemetryManager.isGloballyDisabled()).isTrue();
+  }
+
+  @Test
+  public void testComputeTransportProfileKey_differentiatesActiveFieldsAndNormalizesEquivalents() {
+    // Direct connection returns null even if unused TrustStore metadata is present
+    assertThat(
+            BigQueryJdbcDiagnosticTelemetry.computeTransportProfileKey(
+                Collections.emptyMap(), null, "unused-pwd", "JKS", "SUN"))
+        .isNull();
+
+    Map<String, String> proxyA = new HashMap<>();
+    proxyA.put(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME, "proxy.example.com");
+    proxyA.put(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME, "8080");
+    proxyA.put(BigQueryJdbcUrlUtility.PROXY_USER_ID_PROPERTY_NAME, "userA");
+    proxyA.put(BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME, "passA");
+
+    String baseline =
+        BigQueryJdbcDiagnosticTelemetry.computeTransportProfileKey(
+            proxyA, "/path/a.jks", "pwdA", KeyStore.getDefaultType(), null);
+    assertThat(baseline).isNotNull();
+
+    // Equivalent normalized host/port casing, whitespace, and default TrustStore type/provider
+    Map<String, String> proxyNormalized = new HashMap<>();
+    proxyNormalized.put(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME, "  PROXY.EXAMPLE.COM ");
+    proxyNormalized.put(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME, " 8080 ");
+    proxyNormalized.put(BigQueryJdbcUrlUtility.PROXY_USER_ID_PROPERTY_NAME, "userA");
+    proxyNormalized.put(BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME, "passA");
+    assertThat(
+            BigQueryJdbcDiagnosticTelemetry.computeTransportProfileKey(
+                proxyNormalized, "/path/a.jks", "pwdA", "   ", ""))
+        .isEqualTo(baseline);
+    assertThat(
+            BigQueryJdbcDiagnosticTelemetry.computeTransportProfileKey(
+                proxyNormalized, "/path/a.jks", "pwdA", null, null))
+        .isEqualTo(baseline);
+
+    // Every active field change produces a distinct profile key
+    Map<String, String> diffHost = new HashMap<>(proxyA);
+    diffHost.put(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME, "proxy2.example.com");
+    assertThat(
+            BigQueryJdbcDiagnosticTelemetry.computeTransportProfileKey(
+                diffHost, "/path/a.jks", "pwdA", KeyStore.getDefaultType(), null))
+        .isNotEqualTo(baseline);
+
+    Map<String, String> diffPort = new HashMap<>(proxyA);
+    diffPort.put(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME, "8081");
+    assertThat(
+            BigQueryJdbcDiagnosticTelemetry.computeTransportProfileKey(
+                diffPort, "/path/a.jks", "pwdA", KeyStore.getDefaultType(), null))
+        .isNotEqualTo(baseline);
+
+    Map<String, String> diffUser = new HashMap<>(proxyA);
+    diffUser.put(BigQueryJdbcUrlUtility.PROXY_USER_ID_PROPERTY_NAME, "userB");
+    assertThat(
+            BigQueryJdbcDiagnosticTelemetry.computeTransportProfileKey(
+                diffUser, "/path/a.jks", "pwdA", KeyStore.getDefaultType(), null))
+        .isNotEqualTo(baseline);
+
+    Map<String, String> diffPwd = new HashMap<>(proxyA);
+    diffPwd.put(BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME, "passB");
+    assertThat(
+            BigQueryJdbcDiagnosticTelemetry.computeTransportProfileKey(
+                diffPwd, "/path/a.jks", "pwdA", KeyStore.getDefaultType(), null))
+        .isNotEqualTo(baseline);
+
+    assertThat(
+            BigQueryJdbcDiagnosticTelemetry.computeTransportProfileKey(
+                proxyA, "/path/b.jks", "pwdA", KeyStore.getDefaultType(), null))
+        .isNotEqualTo(baseline);
+    assertThat(
+            BigQueryJdbcDiagnosticTelemetry.computeTransportProfileKey(
+                proxyA, "/path/a.jks", "pwdB", KeyStore.getDefaultType(), null))
+        .isNotEqualTo(baseline);
+    assertThat(
+            BigQueryJdbcDiagnosticTelemetry.computeTransportProfileKey(
+                proxyA, "/path/a.jks", "pwdA", "PKCS12", null))
+        .isNotEqualTo(baseline);
+    assertThat(
+            BigQueryJdbcDiagnosticTelemetry.computeTransportProfileKey(
+                proxyA, "/path/a.jks", "pwdA", KeyStore.getDefaultType(), "SUN"))
+        .isNotEqualTo(baseline);
+  }
+
+  @Test
+  public void testRecordFailedConnection_typoTrustStoreAfterHealthyDirectKeepsTelemetryActive() {
+    assertThat(TelemetryManager.getInstance()).isNotNull();
+    assertThat(TelemetryManager.isInitialized()).isTrue();
+
+    DataSource typoDs = new DataSource();
+    typoDs.setSSLTrustStorePath("/nonexistent/typo-truststore.jks");
+    BigQueryJdbcDiagnosticTelemetry.recordFailedConnection(
+        RAW_URI_PREFIX + ";SSLTrustStore=/nonexistent/typo-truststore.jks;",
+        typoDs,
+        AuthenticationType.AUTHENTICATION_TYPE_UNSPECIFIED,
+        new RuntimeException("truststore not found"));
+
+    assertThat(TelemetryManager.isInitialized()).isTrue();
+    assertThat(TelemetryManager.isGloballyDisabled()).isFalse();
+  }
+
+  @ParameterizedTest
+  @ValueSource(
+      strings = {
+        "ProxyHost=127.0.0.1;",
+        "ProxyHost=127.0.0.1;ProxyPort=8080;",
+        "SSLTrustStore=/path/to/truststore.jks;",
+        "ProxyPwd=bad%pass;"
+      })
+  public void testRecordFailedConnection_rawUriWithProxyOrTrustStoreSkipsWithoutKillingActive(
+      String rawSuffix) {
+    String rawUri = RAW_URI_PREFIX + ";" + rawSuffix;
+
+    // Fresh JVM: does not initialize a direct Clearcut transport
+    BigQueryJdbcDiagnosticTelemetry.recordFailedConnection(
+        rawUri, null, AuthenticationType.AUTHENTICATION_TYPE_UNSPECIFIED, new RuntimeException());
+    assertThat(TelemetryManager.isInitialized()).isFalse();
+    assertThat(TelemetryManager.isGloballyDisabled()).isFalse();
+
+    // Active proxied manager: remains active and untouched
+    HttpTransport activeTransport = mock(HttpTransport.class);
+    assertThat(
+            TelemetryManager.initializeForConnection(
+                Boolean.TRUE, "proxy-profile", () -> activeTransport))
+        .isNotNull();
+    BigQueryJdbcDiagnosticTelemetry.recordFailedConnection(
+        rawUri, null, AuthenticationType.AUTHENTICATION_TYPE_UNSPECIFIED, new RuntimeException());
+    assertThat(TelemetryManager.isInitialized()).isTrue();
+    assertThat(TelemetryManager.isGloballyDisabled()).isFalse();
+    assertThat(TelemetryTestUtils.getActiveHttpTransport()).isSameInstanceAs(activeTransport);
+  }
+
+  @Test
+  public void testRecordFailedConnection_parsedDataSourceOptOutWithMalformedProxyDisablesActive() {
+    HttpTransport activeTransport = mock(HttpTransport.class);
+    assertThat(
+            TelemetryManager.initializeForConnection(
+                Boolean.TRUE, "proxy-profile", () -> activeTransport))
+        .isNotNull();
+
+    DataSource optOutMalformedProxyDs = new DataSource();
+    optOutMalformedProxyDs.setEnableDiagnosticTelemetry(false);
+    optOutMalformedProxyDs.setProxyHost("127.0.0.1"); // Missing ProxyPort
+
+    BigQueryJdbcDiagnosticTelemetry.recordFailedConnection(
+        RAW_URI_PREFIX + ";ProxyHost=127.0.0.1;EnableDiagnosticTelemetry=0;",
+        optOutMalformedProxyDs,
+        AuthenticationType.AUTHENTICATION_TYPE_UNSPECIFIED,
+        new RuntimeException("invalid proxy"));
 
     assertThat(TelemetryManager.isInitialized()).isFalse();
     assertThat(TelemetryManager.isGloballyDisabled()).isTrue();
