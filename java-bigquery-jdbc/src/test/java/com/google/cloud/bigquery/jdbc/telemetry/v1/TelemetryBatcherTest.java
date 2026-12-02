@@ -534,6 +534,34 @@ public class TelemetryBatcherTest {
   }
 
   @Test
+  public void testCloseWithoutFlush_dropsBufferedMetricsAndSkipsFlush() {
+    AtomicInteger requestCount = new AtomicInteger();
+    MockHttpTransport mockTransport =
+        new MockHttpTransport() {
+          @Override
+          public LowLevelHttpRequest buildRequest(String method, String url) {
+            requestCount.incrementAndGet();
+            return new MockLowLevelHttpRequest(url);
+          }
+        };
+    TelemetryConfiguration config =
+        TelemetryConfiguration.newBuilder()
+            .setEnabled(true)
+            .setDriverEnvironment(driverEnvironment)
+            .build();
+
+    TelemetryBatcher batcher =
+        new TelemetryBatcher(
+            config, new ClearcutTransport(mockTransport, config), executorService, true);
+    batcher.offer(featureNamed("droppedFeature"));
+    batcher.close(false);
+
+    assertFalse(batcher.flush().isSuccess());
+    assertEquals(0, requestCount.get());
+    assertTrue(executorService.isShutdown());
+  }
+
+  @Test
   public void testFailedFlush_requeueRespectsProfileCap() throws Exception {
     AtomicReference<TelemetryBatcher> batcherRef = new AtomicReference<>();
     AtomicInteger requestCount = new AtomicInteger();
