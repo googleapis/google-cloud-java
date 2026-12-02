@@ -584,6 +584,14 @@ public class DataSource implements javax.sql.DataSource {
       connectionProperties.setProperty(
           BigQueryJdbcUrlUtility.UNIVERSE_DOMAIN_OVERRIDE_PROPERTY_NAME, this.universeDomain);
     }
+    if (this.endpointOverrides != null) {
+      connectionProperties.setProperty(
+          BigQueryJdbcUrlUtility.ENDPOINT_OVERRIDES_PROPERTY_NAME, this.endpointOverrides);
+    }
+    if (this.privateServiceConnect != null) {
+      connectionProperties.setProperty(
+          BigQueryJdbcUrlUtility.PRIVATE_SERVICE_CONNECT_PROPERTY_NAME, this.privateServiceConnect);
+    }
     if (this.proxyHost != null) {
       connectionProperties.setProperty(
           BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME, this.proxyHost);
@@ -750,9 +758,11 @@ public class DataSource implements javax.sql.DataSource {
           BigQueryJdbcUrlUtility.ENABLE_GRAPH_METADATA_PROPERTY_NAME,
           String.valueOf(this.enableGraphMetadata));
     }
-    connectionProperties.setProperty(
-        BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME,
-        String.valueOf(getEnableDiagnosticTelemetry()));
+    if (this.enableDiagnosticTelemetry != null) {
+      connectionProperties.setProperty(
+          BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME,
+          String.valueOf(this.enableDiagnosticTelemetry));
+    }
     return connectionProperties;
   }
 
