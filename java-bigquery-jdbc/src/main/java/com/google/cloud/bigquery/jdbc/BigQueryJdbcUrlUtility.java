@@ -796,7 +796,6 @@ final class BigQueryJdbcUrlUtility {
   static final class ParsedConnectionUrl {
     private final String urlPrefix;
     private final Map<String, String> canonicalProperties;
-    private final Map<String, String> allowlistedDisplayProperties;
     private final List<Integer> malformedSegmentPositions;
     private final List<Integer> invalidPercentEncodingPositions;
     private final List<String> unknownPropertyKeys;
@@ -804,13 +803,11 @@ final class BigQueryJdbcUrlUtility {
     ParsedConnectionUrl(
         String urlPrefix,
         Map<String, String> canonicalProperties,
-        Map<String, String> allowlistedDisplayProperties,
         List<Integer> malformedSegmentPositions,
         List<Integer> invalidPercentEncodingPositions,
         List<String> unknownPropertyKeys) {
       this.urlPrefix = urlPrefix;
       this.canonicalProperties = Collections.unmodifiableMap(canonicalProperties);
-      this.allowlistedDisplayProperties = Collections.unmodifiableMap(allowlistedDisplayProperties);
       this.malformedSegmentPositions = Collections.unmodifiableList(malformedSegmentPositions);
       this.invalidPercentEncodingPositions =
           Collections.unmodifiableList(invalidPercentEncodingPositions);
@@ -857,13 +854,9 @@ final class BigQueryJdbcUrlUtility {
     }
 
     /**
-     * Builds a sanitized display URL suitable for {@code DatabaseMetaData.getURL()} and logs.
-     *
-     * <p>Non-allowlisted URL parameters are omitted (rather than masked as {@code key=*****}) so
-     * the returned URL stays syntactically valid for JDBC callers, avoids leaking secret parameter
-     * names to secret scanners, and prevents callers or BI tools from feeding {@code *****} back as
-     * a literal credential. Out-of-band {@code Properties}/{@code DataSource} credentials are never
-     * appended to the URL.
+     * Builds the display URL returned by {@code DatabaseMetaData.getURL()}: the caller's connection
+     * endpoint only, for example {@code
+     * jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443}.
      */
     String toSanitizedDisplayUrl() {
       if (urlPrefix == null) {
@@ -883,18 +876,11 @@ final class BigQueryJdbcUrlUtility {
         // A well-formed prefix is scheme://host[:port]; anything else may carry a credential.
         normalizedUrlPrefix = "jdbc:bigquery:";
       }
-      if (allowlistedDisplayProperties.isEmpty()) {
-        return normalizedUrlPrefix;
-      }
-      StringBuilder displayUrlBuilder = new StringBuilder(normalizedUrlPrefix);
-      for (Entry<String, String> displayEntry : allowlistedDisplayProperties.entrySet()) {
-        displayUrlBuilder
-            .append(';')
-            .append(displayEntry.getKey())
-            .append('=')
-            .append(displayEntry.getValue());
-      }
-      return displayUrlBuilder.toString();
+      // The display URL is informational only, so no connection properties are appended: with
+      // credentials removed it could not open a new connection anyway, and omitting every property
+      // guarantees no configuration or secret is exposed through metadata, traces, or logs. The
+      // caller's endpoint is kept so PSC and custom-universe connections remain identifiable.
+      return normalizedUrlPrefix;
     }
   }
 
@@ -937,7 +923,6 @@ final class BigQueryJdbcUrlUtility {
       return new ParsedConnectionUrl(
           null,
           Collections.emptyMap(),
-          Collections.emptyMap(),
           Collections.emptyList(),
           Collections.emptyList(),
           Collections.emptyList());
@@ -948,7 +933,6 @@ final class BigQueryJdbcUrlUtility {
       return new ParsedConnectionUrl(
           connectionUrl,
           Collections.emptyMap(),
-          Collections.emptyMap(),
           Collections.emptyList(),
           Collections.emptyList(),
           Collections.emptyList());
@@ -957,7 +941,6 @@ final class BigQueryJdbcUrlUtility {
     String urlPrefix = connectionUrl.substring(0, firstSemicolonIndex);
     String parameterSection = connectionUrl.substring(firstSemicolonIndex + 1);
     Map<String, String> canonicalProperties = new LinkedHashMap<>();
-    Map<String, String> allowlistedDisplayProperties = new LinkedHashMap<>();
     List<Integer> malformedSegmentPositions = new ArrayList<>();
     List<Integer> invalidPercentEncodingPositions = new ArrayList<>();
     List<String> unknownPropertyKeys = new ArrayList<>();
@@ -981,14 +964,8 @@ final class BigQueryJdbcUrlUtility {
       String formattedPartnerToken = formatPartnerTokenHeaderValue(decodedPartnerToken);
       if (formattedPartnerToken != null) {
         canonicalProperties.put(PARTNER_TOKEN_PROPERTY_NAME, formattedPartnerToken);
-        if (BigQueryConnection.isSafeToLogProperty(PARTNER_TOKEN_PROPERTY_NAME)) {
-          allowlistedDisplayProperties.put(
-              PARTNER_TOKEN_PROPERTY_NAME,
-              BigQueryConnection.sanitizeForLog(encodedPartnerToken.trim()));
-        }
       } else {
         canonicalProperties.remove(PARTNER_TOKEN_PROPERTY_NAME);
-        allowlistedDisplayProperties.remove(PARTNER_TOKEN_PROPERTY_NAME);
       }
       partnerTokenMatcher.appendReplacement(remainingParameterSection, "");
     }
@@ -1022,7 +999,7 @@ final class BigQueryJdbcUrlUtility {
       String canonicalPropertyName = PROPERTY_NAME_MAP.get(uppercasePropertyKey);
       if (canonicalPropertyName == null) {
         // Some tools pass unknown keys; preserve compatibility by warning in Phase 2 instead of
-        // failing the connection, while keeping unknown keys out of the sanitized display URL.
+        // failing the connection.
         String truncatedPropertyKey =
             uppercasePropertyKey.length() > 32
                 ? uppercasePropertyKey.substring(0, 32) + "..."
@@ -1040,53 +1017,49 @@ final class BigQueryJdbcUrlUtility {
         continue;
       }
       canonicalProperties.put(canonicalPropertyName, decodedPropertyValue);
-      // Omit non-allowlisted URL parameters from the display URL (DatabaseMetaData.getURL()
-      // contract) so credentials embedded in a URL never leak into metadata, traces, or logs.
-      if (BigQueryConnection.isSafeToLogProperty(canonicalPropertyName)) {
-        allowlistedDisplayProperties.put(
-            canonicalPropertyName, BigQueryConnection.sanitizeForLog(encodedPropertyValue));
-      }
     }
 
     return new ParsedConnectionUrl(
         urlPrefix,
         canonicalProperties,
-        allowlistedDisplayProperties,
         malformedSegmentPositions,
         invalidPercentEncodingPositions,
         unknownPropertyKeys);
   }
 
   /**
-   * Returns a sanitized display URL with the {@code jdbc:bigquery:} prefix preserved and all
-   * non-allowlisted ({@code !SAFE_TO_LOG_PROPERTIES}) URL parameters omitted.
+   * Returns the display URL for {@code connectionUrl}: the {@code jdbc:bigquery:} connection
+   * endpoint only, without any connection properties.
    */
   static String sanitizeUrlForDisplay(String connectionUrl) {
     return parseConnectionUrl(connectionUrl).toSanitizedDisplayUrl();
   }
 
+  /** Warning logged when {@link #extractValidPropertyKey(Object)} ignores a property key. */
+  static final String IGNORED_PROPERTY_KEY_WARNING =
+      "Ignoring a connection property key that is blank, has leading or trailing whitespace, or"
+          + " contains ';', '=', or control characters.";
+
   /**
-   * Validates a caller-supplied connection property key from {@code Properties}, rejecting
-   * delimiters ({@code ';'}, {@code '='}), ASCII control characters, blank keys, and
-   * leading/trailing whitespace so caller keys cannot inject or forge sibling connection
-   * properties.
+   * Returns a caller-supplied {@code Properties} key, or {@code null} if the key must be ignored
+   * because it is blank, has leading/trailing whitespace, or contains {@code ';'}, {@code '='}, or
+   * ASCII control characters. Such keys can never name a connection property.
+   *
+   * @throws BigQueryJdbcRuntimeException if the key is {@code null} or not a {@link String}; JDBC
+   *     defines connection properties as String key/value pairs.
    */
-  static String validatePropertyKey(Object propertyKeyObject) {
-    if (propertyKeyObject == null) {
-      throw new BigQueryJdbcRuntimeException("Connection property key must not be null.");
+  static String extractValidPropertyKey(Object propertyKeyObject) {
+    if (!(propertyKeyObject instanceof String)) {
+      throw new BigQueryJdbcRuntimeException("Connection property keys must be non-null strings.");
     }
-    String propertyKey = String.valueOf(propertyKeyObject);
+    String propertyKey = (String) propertyKeyObject;
     if (propertyKey.isEmpty() || !propertyKey.equals(propertyKey.trim())) {
-      throw new BigQueryJdbcRuntimeException(
-          "Invalid connection property key: key must not be empty or contain leading/trailing"
-              + " whitespace.");
+      return null;
     }
     for (int index = 0; index < propertyKey.length(); index++) {
       char character = propertyKey.charAt(index);
       if (character == ';' || character == '=' || character < 0x20 || character == 0x7F) {
-        throw new BigQueryJdbcRuntimeException(
-            "Invalid connection property key: key must not contain ';', '=', or control"
-                + " characters.");
+        return null;
       }
     }
     return propertyKey;
@@ -1147,7 +1120,11 @@ final class BigQueryJdbcUrlUtility {
       Object rawKey = entry.getKey();
       Object rawValue = entry.getValue();
       if (rawKey != null && rawValue != null) {
-        String key = validatePropertyKey(rawKey);
+        String key = extractValidPropertyKey(rawKey);
+        if (key == null) {
+          LOG.warning(IGNORED_PROPERTY_KEY_WARNING);
+          continue;
+        }
         String valueStr = String.valueOf(rawValue);
         if (!valueStr.isEmpty()) {
           LOG.finest(

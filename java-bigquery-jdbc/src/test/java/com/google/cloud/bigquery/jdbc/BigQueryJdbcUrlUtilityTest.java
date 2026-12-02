@@ -508,13 +508,15 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
       assertThat(rec.getMessage()).doesNotContain("\r");
     }
 
-    // Control characters inside property keys are rejected outright.
+    // Control characters inside property keys are ignored with a warning that does not echo the
+    // key.
+    capturedLogs.clear();
     Properties controlKeyProperties = new Properties();
     controlKeyProperties.setProperty("Custom\nKey", "secret-val");
-    assertThrows(
-        BigQueryJdbcRuntimeException.class,
-        () ->
-            BigQueryJdbcUrlUtility.appendPropertiesToURL(baseUrl, "Caller", controlKeyProperties));
+    assertThat(
+            BigQueryJdbcUrlUtility.appendPropertiesToURL(baseUrl, "Caller", controlKeyProperties))
+        .isEqualTo(baseUrl);
+    assertThat(assertLogContains(BigQueryJdbcUrlUtility.IGNORED_PROPERTY_KEY_WARNING)).isTrue();
   }
 
   @ParameterizedTest
@@ -529,14 +531,37 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
         "TrailingSpace ",
         ""
       })
-  public void testAppendPropertiesToURL_rejectsInvalidPropertyKeys(String invalidKey) {
+  public void testAppendPropertiesToURL_ignoresInvalidPropertyKeys(String invalidKey) {
     String baseUrl = "bigquery://https://www.googleapis.com/bigquery/v2:443;ProjectId=locked";
     Properties invalidProperties = new Properties();
     invalidProperties.setProperty(invalidKey, "val");
 
+    capturedLogs.clear();
+    assertNull(BigQueryJdbcUrlUtility.extractValidPropertyKey(invalidKey));
+    assertThat(BigQueryJdbcUrlUtility.appendPropertiesToURL(baseUrl, "Caller", invalidProperties))
+        .isEqualTo(baseUrl);
+    assertThat(assertLogContains(BigQueryJdbcUrlUtility.IGNORED_PROPERTY_KEY_WARNING)).isTrue();
+  }
+
+  @Test
+  public void testExtractValidPropertyKey_rejectsNonStringKeys() {
+    assertThat(BigQueryJdbcUrlUtility.extractValidPropertyKey("ProjectId")).isEqualTo("ProjectId");
     assertThrows(
         BigQueryJdbcRuntimeException.class,
-        () -> BigQueryJdbcUrlUtility.appendPropertiesToURL(baseUrl, "Caller", invalidProperties));
+        () -> BigQueryJdbcUrlUtility.extractValidPropertyKey(null));
+    assertThrows(
+        BigQueryJdbcRuntimeException.class,
+        () -> BigQueryJdbcUrlUtility.extractValidPropertyKey(42));
+
+    Properties nonStringKeyProperties = new Properties();
+    nonStringKeyProperties.put(42, "val");
+    assertThrows(
+        BigQueryJdbcRuntimeException.class,
+        () ->
+            BigQueryJdbcUrlUtility.appendPropertiesToURL(
+                "bigquery://https://www.googleapis.com/bigquery/v2:443",
+                "Caller",
+                nonStringKeyProperties));
   }
 
   @Test
@@ -639,7 +664,7 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
     BigQueryJdbcUrlUtility.ParsedConnectionUrl parsedInvalidEncodingUrl =
         BigQueryJdbcUrlUtility.parseConnectionUrl(invalidPercentEncodingUrl);
     assertThat(parsedInvalidEncodingUrl.toSanitizedDisplayUrl())
-        .isEqualTo("jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;ProjectId=p");
+        .isEqualTo("jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443");
     BigQueryJdbcRuntimeException invalidEncodingException =
         assertThrows(
             BigQueryJdbcRuntimeException.class, parsedInvalidEncodingUrl::validateAndGetProperties);
@@ -648,7 +673,7 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
   }
 
   @Test
-  public void testSanitizeUrlForDisplay_omitsNonAllowlistedParamsAndNormalizesPrefix() {
+  public void testSanitizeUrlForDisplay_returnsEndpointOnlyAndNormalizesPrefix() {
     assertNull(BigQueryJdbcUrlUtility.sanitizeUrlForDisplay(null));
     assertThat(BigQueryJdbcUrlUtility.sanitizeUrlForDisplay("")).isEqualTo("");
     assertThat(
@@ -658,13 +683,11 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
                     + "ProxyPwd=proxy_secret;SSLTrustStorePwd=ts_secret;"
                     + "BYOID_CredentialSource={\"headers\":{\"Authorization\":\"Bearer x\"}};"
                     + "PartnerToken=(GPN:acme; prod);ProjectId=p2;UnknownCustom=hidden"))
-        .isEqualTo(
-            "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;"
-                + "PartnerToken=(GPN:acme; prod);ProjectId=p2;OAuthType=2");
+        .isEqualTo("jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443");
     assertThat(
             BigQueryJdbcUrlUtility.sanitizeUrlForDisplay(
                 "jdbc:bigquery://h?OAuthAccessToken=x;ProjectId=p"))
-        .isEqualTo("jdbc:bigquery:;ProjectId=p");
+        .isEqualTo("jdbc:bigquery:");
   }
 
   @Test
@@ -688,12 +711,6 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
             .get(BigQueryJdbcUrlUtility.PARTNER_TOKEN_PROPERTY_NAME);
     assertThat(parsedPartnerToken).isEqualTo(" (GPN:partner%20name;prod)");
     assertThat(BigQueryJdbcUrlUtility.formatPartnerTokenHeaderValue(parsedPartnerToken))
-        .isEqualTo(" (GPN:partner%20name;prod)");
-    assertThat(
-            BigQueryJdbcUrlUtility.parseConnectionUrl(
-                    BigQueryJdbcUrlUtility.sanitizeUrlForDisplay(encodedPartnerTokenUrl))
-                .validateAndGetProperties()
-                .get(BigQueryJdbcUrlUtility.PARTNER_TOKEN_PROPERTY_NAME))
         .isEqualTo(" (GPN:partner%20name;prod)");
   }
 
