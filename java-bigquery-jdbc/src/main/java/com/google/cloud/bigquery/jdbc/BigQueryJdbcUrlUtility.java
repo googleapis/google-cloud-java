@@ -612,8 +612,9 @@ final class BigQueryJdbcUrlUtility {
                   BigQueryConnectionProperty.newBuilder()
                       .setName(ENABLE_PROJECT_DISCOVERY_PROPERTY_NAME)
                       .setDescription(
-                          "Enables or disables automatic discovery of all accessible Google Cloud projects. "
-                              + "When disabled, only the default ProjectId and AdditionalProjects are listed as catalogs.")
+                          "Enables or disables automatic discovery of all accessible Google Cloud"
+                              + " projects. When disabled, only the default ProjectId and"
+                              + " AdditionalProjects are listed as catalogs.")
                       .setDefaultValue(String.valueOf(DEFAULT_ENABLE_PROJECT_DISCOVERY_VALUE))
                       .build(),
                   BigQueryConnectionProperty.newBuilder()
@@ -640,13 +641,15 @@ final class BigQueryJdbcUrlUtility {
                   BigQueryConnectionProperty.newBuilder()
                       .setName(SSL_TRUST_STORE_TYPE_PROPERTY_NAME)
                       .setDescription(
-                          "The type of the Java TrustStore specified using the property SSLTrustStore.")
+                          "The type of the Java TrustStore specified using the property"
+                              + " SSLTrustStore.")
                       .setLazyDefaultValue(KeyStore::getDefaultType)
                       .build(),
                   BigQueryConnectionProperty.newBuilder()
                       .setName(SSL_TRUST_STORE_PROVIDER_PROPERTY_NAME)
                       .setDescription(
-                          "The security provider of the Java TrustStore specified using the property SSLTrustStore.")
+                          "The security provider of the Java TrustStore specified using the"
+                              + " property SSLTrustStore.")
                       .build(),
                   BigQueryConnectionProperty.newBuilder()
                       .setName(HTTP_CONNECT_TIMEOUT_PROPERTY_NAME)
@@ -667,13 +670,15 @@ final class BigQueryJdbcUrlUtility {
                   BigQueryConnectionProperty.newBuilder()
                       .setName(ENABLE_GCP_TRACE_EXPORTER_PROPERTY_NAME)
                       .setDescription(
-                          "Enables or disables GCP OpenTelemetry Trace exporter. Disabled by default.")
+                          "Enables or disables GCP OpenTelemetry Trace exporter. Disabled by"
+                              + " default.")
                       .setDefaultValue(String.valueOf(DEFAULT_ENABLE_GCP_TRACE_EXPORTER_VALUE))
                       .build(),
                   BigQueryConnectionProperty.newBuilder()
                       .setName(ENABLE_GCP_LOG_EXPORTER_PROPERTY_NAME)
                       .setDescription(
-                          "Enables or disables GCP OpenTelemetry Log exporter. Disabled by default.")
+                          "Enables or disables GCP OpenTelemetry Log exporter. Disabled by"
+                              + " default.")
                       .setDefaultValue(String.valueOf(DEFAULT_ENABLE_GCP_LOG_EXPORTER_VALUE))
                       .build(),
                   BigQueryConnectionProperty.newBuilder()
@@ -687,13 +692,15 @@ final class BigQueryJdbcUrlUtility {
                   BigQueryConnectionProperty.newBuilder()
                       .setName(USE_GLOBAL_OTEL_PROPERTY_NAME)
                       .setDescription(
-                          "Enables usage of the Global OpenTelemetry instance when true. Default is false.")
+                          "Enables usage of the Global OpenTelemetry instance when true. Default is"
+                              + " false.")
                       .setDefaultValue(String.valueOf(DEFAULT_USE_GLOBAL_OTEL_VALUE))
                       .build(),
                   BigQueryConnectionProperty.newBuilder()
                       .setName(ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME)
                       .setDescription(
-                          "Enables or disables client-side diagnostic telemetry. Enabled by default.")
+                          "Enables or disables client-side diagnostic telemetry. Enabled by"
+                              + " default.")
                       .setDefaultValue(
                           String.valueOf(
                               TelemetryPropertyUtility.DEFAULT_ENABLE_DIAGNOSTIC_TELEMETRY_VALUE))
@@ -701,7 +708,8 @@ final class BigQueryJdbcUrlUtility {
                   BigQueryConnectionProperty.newBuilder()
                       .setName(ENABLE_GRAPH_METADATA_PROPERTY_NAME)
                       .setDescription(
-                          "Enables or disables discovery of Property Graphs and related metadata in DatabaseMetaData methods.")
+                          "Enables or disables discovery of Property Graphs and related metadata in"
+                              + " DatabaseMetaData methods.")
                       .build())));
 
   private static final List<String> NETWORK_PROPERTIES =
@@ -928,8 +936,8 @@ final class BigQueryJdbcUrlUtility {
       IllegalArgumentException e =
           new IllegalArgumentException(
               String.format(
-                  "Invalid value for %s. For Boolean connection properties, use 0 for false and 1 for"
-                      + " true.",
+                  "Invalid value for %s. For Boolean connection properties, use 0 for false and 1"
+                      + " for true.",
                   propertyName),
               ex);
       LOG.severe(e.getMessage(), e);
@@ -943,8 +951,8 @@ final class BigQueryJdbcUrlUtility {
       IllegalArgumentException ex =
           new IllegalArgumentException(
               String.format(
-                  "Invalid value for %s. For Boolean connection properties, use 0 for false and 1 for"
-                      + " true.",
+                  "Invalid value for %s. For Boolean connection properties, use 0 for false and 1"
+                      + " for true.",
                   propertyName));
       LOG.severe(ex.getMessage(), ex);
       throw ex;

@@ -1180,8 +1180,8 @@ public class ConnectionOptionsTest {
           assertEquals(ErrorCode.FAILED_PRECONDITION, exception.getErrorCode());
           assertEquals(
               "FAILED_PRECONDITION: credentialsProvider can only be used if the system property"
-                  + " ENABLE_CREDENTIALS_PROVIDER has been set to true. Start the application with the"
-                  + " JVM command line option -DENABLE_CREDENTIALS_PROVIDER=true",
+                  + " ENABLE_CREDENTIALS_PROVIDER has been set to true. Start the application with"
+                  + " the JVM command line option -DENABLE_CREDENTIALS_PROVIDER=true",
               exception.getMessage());
         });
   }
@@ -1228,8 +1228,8 @@ public class ConnectionOptionsTest {
           assertEquals(ErrorCode.FAILED_PRECONDITION, exception.getErrorCode());
           assertEquals(
               "FAILED_PRECONDITION: credentialsProvider can only be used if the system property"
-                  + " ENABLE_CREDENTIALS_PROVIDER has been set to true. Start the application with the"
-                  + " JVM command line option -DENABLE_CREDENTIALS_PROVIDER=true",
+                  + " ENABLE_CREDENTIALS_PROVIDER has been set to true. Start the application with"
+                  + " the JVM command line option -DENABLE_CREDENTIALS_PROVIDER=true",
               exception.getMessage());
         });
   }
@@ -1287,7 +1287,8 @@ public class ConnectionOptionsTest {
               exception
                   .getMessage()
                   .contains(
-                      "Unknown or invalid CredentialsProvider class name: com.google.cloud.spanner.connection.NonExistentClass"));
+                      "Unknown or invalid CredentialsProvider class name:"
+                          + " com.google.cloud.spanner.connection.NonExistentClass"));
         });
   }
 
@@ -1781,7 +1782,8 @@ public class ConnectionOptionsTest {
               exception
                   .getMessage()
                   .contains(
-                      "Unknown or invalid ExternalChannelProvider class name: com.google.cloud.spanner.connection.NonExistentClass"));
+                      "Unknown or invalid ExternalChannelProvider class name:"
+                          + " com.google.cloud.spanner.connection.NonExistentClass"));
         });
   }
 
@@ -3460,5 +3462,130 @@ public class ConnectionOptionsTest {
     assertEquals("spanner.custom.example:443", parsed.get("explicitChannelProviderEndpoint"));
     assertEquals("custom.example", parsed.get("explicitSpannerUniverseDomain"));
     assertEquals("custom.example", parsed.get("explicitStubUniverseDomain"));
+  }
+
+  @Test
+  public void testGetChannelProviderNameNormalization() throws Throwable {
+    String baseUri =
+        "cloudspanner:/projects/test-project-123/instances/test-instance/databases/test-database";
+    runWithSystemPropertyDisabled(
+        ConnectionOptions.ENABLE_CHANNEL_PROVIDER_SYSTEM_PROPERTY,
+        () -> {
+          ConnectionOptions omitted =
+              ConnectionOptions.newBuilder()
+                  .setUri(baseUri + "?usePlainText=true")
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          assertNull(omitted.getChannelProviderName());
+          assertNull(omitted.getChannelProvider());
+
+          ConnectionOptions emptyUri =
+              ConnectionOptions.newBuilder()
+                  .setUri(baseUri + "?usePlainText=true;channelProvider=")
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          assertNull(emptyUri.getChannelProviderName());
+          assertNull(emptyUri.getChannelProvider());
+
+          ConnectionOptions emptyProgrammatic =
+              ConnectionOptions.newBuilder()
+                  .setUri(baseUri + "?usePlainText=true")
+                  .setConnectionPropertyValue(
+                      ConnectionPropertyValue.of(ConnectionProperties.CHANNEL_PROVIDER, ""))
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          assertNull(emptyProgrammatic.getChannelProviderName());
+          assertNull(emptyProgrammatic.getChannelProvider());
+        });
+
+    runWithSystemPropertyEnabled(
+        ConnectionOptions.ENABLE_CHANNEL_PROVIDER_SYSTEM_PROPERTY,
+        () -> {
+          ConnectionOptions valid =
+              ConnectionOptions.newBuilder()
+                  .setUri(
+                      baseUri
+                          + "?usePlainText=true;channelProvider="
+                          + TestChannelProvider.class.getName())
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          assertEquals(TestChannelProvider.class.getName(), valid.getChannelProviderName());
+
+          ConnectionOptions whitespace =
+              ConnectionOptions.newBuilder()
+                  .setUri(baseUri + "?usePlainText=true;channelProvider=   ")
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          assertEquals("   ", whitespace.getChannelProviderName());
+
+          ConnectionOptions overriddenToEmpty =
+              ConnectionOptions.newBuilder()
+                  .setUri(
+                      baseUri
+                          + "?usePlainText=true;channelProvider="
+                          + TestChannelProvider.class.getName())
+                  .setConnectionPropertyValue(
+                      ConnectionPropertyValue.of(ConnectionProperties.CHANNEL_PROVIDER, ""))
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          assertNull(overriddenToEmpty.getChannelProviderName());
+          assertNull(overriddenToEmpty.getChannelProvider());
+        });
+  }
+
+  @Test
+  public void testGetGrpcInterceptorProviderNameNormalization() throws Throwable {
+    String baseUri =
+        "cloudspanner:/projects/test-project-123/instances/test-instance/databases/test-database";
+    runWithSystemPropertyDisabled(
+        ConnectionOptions.ENABLE_GRPC_INTERCEPTOR_PROVIDER_SYSTEM_PROPERTY,
+        () -> {
+          ConnectionOptions omitted =
+              ConnectionOptions.newBuilder()
+                  .setUri(baseUri + "?usePlainText=true")
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          assertNull(omitted.getGrpcInterceptorProviderName());
+          assertNull(omitted.getGrpcInterceptorProvider());
+
+          ConnectionOptions emptyUri =
+              ConnectionOptions.newBuilder()
+                  .setUri(baseUri + "?usePlainText=true;grpc_interceptor_provider=")
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          assertNull(emptyUri.getGrpcInterceptorProviderName());
+          assertNull(emptyUri.getGrpcInterceptorProvider());
+
+          ConnectionOptions emptyProgrammatic =
+              ConnectionOptions.newBuilder()
+                  .setUri(baseUri + "?usePlainText=true")
+                  .setConnectionPropertyValue(
+                      ConnectionPropertyValue.of(
+                          ConnectionProperties.GRPC_INTERCEPTOR_PROVIDER, ""))
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          assertNull(emptyProgrammatic.getGrpcInterceptorProviderName());
+          assertNull(emptyProgrammatic.getGrpcInterceptorProvider());
+        });
+
+    runWithSystemPropertyEnabled(
+        ConnectionOptions.ENABLE_GRPC_INTERCEPTOR_PROVIDER_SYSTEM_PROPERTY,
+        () -> {
+          String providerName =
+              GrpcInterceptorProviderTest.TestGrpcInterceptorProvider.class.getName();
+          ConnectionOptions valid =
+              ConnectionOptions.newBuilder()
+                  .setUri(baseUri + "?usePlainText=true;grpc_interceptor_provider=" + providerName)
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          assertEquals(providerName, valid.getGrpcInterceptorProviderName());
+
+          ConnectionOptions whitespace =
+              ConnectionOptions.newBuilder()
+                  .setUri(baseUri + "?usePlainText=true;grpc_interceptor_provider=   ")
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          assertEquals("   ", whitespace.getGrpcInterceptorProviderName());
+        });
   }
 }
