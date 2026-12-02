@@ -19,7 +19,11 @@ package com.google.cloud.bigquery.jdbc.telemetry.v1;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
+import com.google.api.client.http.HttpTransport;
 import com.google.api.client.http.LowLevelHttpRequest;
 import com.google.api.client.http.LowLevelHttpResponse;
 import com.google.api.client.testing.http.MockHttpTransport;
@@ -259,5 +263,23 @@ public class ClearcutTransportTest {
     assertEquals("42000", error.getErrorSqlState());
     assertEquals("executeQuery", error.getMethodName());
     assertEquals(1, error.getCount());
+  }
+
+  @Test
+  public void testClose_shutsDownTransportAndSwallowsErrors() throws Exception {
+    TelemetryConfiguration config = TelemetryConfiguration.newBuilder().setEnabled(true).build();
+
+    HttpTransport transport = mock(HttpTransport.class);
+    try (ClearcutTransport ignored = new ClearcutTransport(transport, config)) {
+      // Closed automatically at block exit
+    }
+    verify(transport).shutdown();
+
+    HttpTransport failingShutdown = mock(HttpTransport.class);
+    doThrow(new IOException("shutdown error")).when(failingShutdown).shutdown();
+    try (ClearcutTransport ignored = new ClearcutTransport(failingShutdown, config)) {
+      // Shutdown exception must be swallowed
+    }
+    verify(failingShutdown).shutdown();
   }
 }
