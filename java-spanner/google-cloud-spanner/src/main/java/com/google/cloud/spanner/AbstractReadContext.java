@@ -364,10 +364,6 @@ abstract class AbstractReadContext
     return buildRequestOptions(options, false, null);
   }
 
-  RequestOptions buildRequestOptions(Options options, boolean hasPreexistingRequestTag) {
-    return buildRequestOptions(options, hasPreexistingRequestTag, null);
-  }
-
   RequestOptions buildRequestOptions(
       Options options,
       boolean hasPreexistingRequestTag,

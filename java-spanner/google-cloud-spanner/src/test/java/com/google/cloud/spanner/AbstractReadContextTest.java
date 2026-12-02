@@ -46,12 +46,15 @@ import com.google.spanner.v1.ExecuteBatchDmlRequest;
 import com.google.spanner.v1.ExecuteSqlRequest;
 import com.google.spanner.v1.ExecuteSqlRequest.QueryMode;
 import com.google.spanner.v1.ExecuteSqlRequest.QueryOptions;
+import com.google.spanner.v1.PartialResultSet;
 import com.google.spanner.v1.ReadRequest;
 import com.google.spanner.v1.ReadRequest.LockHint;
 import com.google.spanner.v1.ReadRequest.OrderBy;
 import com.google.spanner.v1.RequestOptions;
 import com.google.spanner.v1.RequestOptions.Priority;
+import com.google.spanner.v1.ResultSetMetadata;
 import com.google.spanner.v1.SessionName;
+import com.google.spanner.v1.StructType;
 import com.google.spanner.v1.TransactionOptions;
 import com.google.spanner.v1.TransactionSelector;
 import io.opencensus.trace.Tracing;
@@ -72,6 +75,7 @@ import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import org.junit.runners.Parameterized.Parameter;
 import org.junit.runners.Parameterized.Parameters;
+import org.mockito.ArgumentCaptor;
 
 @RunWith(Parameterized.class)
 public class AbstractReadContextTest {
@@ -882,5 +886,124 @@ public class AbstractReadContextTest {
     verify(rpc, never()).executeQuery(any(), any(), any(), any(), anyBoolean());
     assertEquals(1, onDoneCalls.get());
     assertEquals(0, onErrorCalls.get());
+  }
+
+  @Test
+  public void testExecuteQueryInternalWithExecuteSqlRequestPrecedence() {
+    DirectedReadOptions defaultDirectedRead =
+        DirectedReadOptions.newBuilder()
+            .setIncludeReplicas(
+                IncludeReplicas.newBuilder()
+                    .addReplicaSelections(
+                        ReplicaSelection.newBuilder().setLocation("us-east1").build()))
+            .build();
+    SessionImpl session = mock(SessionImpl.class);
+    when(session.getName()).thenReturn("session-1");
+    when(session.getRequestIdCreator()).thenReturn(NoopRequestIdCreator.INSTANCE);
+    SpannerImpl spanner = mock(SpannerImpl.class);
+    SpannerOptions spannerOptions = mock(SpannerOptions.class);
+    when(spannerOptions.isAutoTaggingEnabled()).thenReturn(true);
+    when(spannerOptions.getAutoTaggingTracerLimit()).thenReturn(20);
+    when(spannerOptions.getAutoTaggingPackages())
+        .thenReturn(Collections.singletonList(AbstractReadContextTest.class.getName()));
+    when(spanner.getOptions()).thenReturn(spannerOptions);
+    when(session.getSpanner()).thenReturn(spanner);
+
+    SpannerRpc rpc = mock(SpannerRpc.class);
+    when(rpc.getExecuteQueryRetrySettings()).thenReturn(RetrySettings.newBuilder().build());
+    when(rpc.getExecuteQueryRetryableCodes()).thenReturn(Collections.emptySet());
+    ArgumentCaptor<ExecuteSqlRequest> requestCaptor =
+        ArgumentCaptor.forClass(ExecuteSqlRequest.class);
+    when(rpc.executeQuery(requestCaptor.capture(), any(), any(), any(), anyBoolean()))
+        .thenAnswer(
+            invocation -> {
+              SpannerRpc.ResultStreamConsumer consumer = invocation.getArgument(1);
+              consumer.onPartialResultSet(
+                  PartialResultSet.newBuilder()
+                      .setMetadata(
+                          ResultSetMetadata.newBuilder()
+                              .setRowType(StructType.newBuilder().build())
+                              .build())
+                      .build());
+              consumer.onCompleted();
+              return mock(SpannerRpc.StreamingCall.class);
+            });
+
+    TestReadContext testContext =
+        new TestReadContextBuilder()
+            .setSession(session)
+            .setRpc(rpc)
+            .setDefaultQueryOptions(defaultQueryOptions)
+            .setDefaultDirectedReadOptions(defaultDirectedRead)
+            .setExecutorProvider(mock(ExecutorProvider.class, withSettings().withoutAnnotations()))
+            .setTracer(
+                new TraceWrapper(Tracing.getTracer(), OpenTelemetry.noop().getTracer(""), false))
+            .setSpan(createTestSpan())
+            .build();
+
+    ExecuteSqlRequest inputWithPreexistingOptions =
+        ExecuteSqlRequest.newBuilder()
+            .setSql("SELECT 1")
+            .setQueryMode(QueryMode.PLAN)
+            .setQueryOptions(QueryOptions.newBuilder().setOptimizerVersion("2.0").build())
+            .setDirectedReadOptions(DIRECTED_READ_OPTIONS)
+            .setRequestOptions(
+                RequestOptions.newBuilder()
+                    .setPriority(Priority.PRIORITY_LOW)
+                    .setRequestTag("partition-tag")
+                    .build())
+            .build();
+
+    try (ResultSet resultSet =
+        testContext.executeQueryInternalWithOptions(
+            inputWithPreexistingOptions, /* options= */ null, ByteString.copyFromUtf8("token"))) {
+      assertFalse(resultSet.next());
+    }
+
+    ExecuteSqlRequest sentWithPreexisting = requestCaptor.getAllValues().get(0);
+    assertEquals(QueryMode.NORMAL, sentWithPreexisting.getQueryMode());
+    assertEquals("2.0", sentWithPreexisting.getQueryOptions().getOptimizerVersion());
+    assertEquals(
+        defaultQueryOptions.getOptimizerStatisticsPackage(),
+        sentWithPreexisting.getQueryOptions().getOptimizerStatisticsPackage());
+    assertEquals(DIRECTED_READ_OPTIONS, sentWithPreexisting.getDirectedReadOptions());
+    assertEquals("partition-tag", sentWithPreexisting.getRequestOptions().getRequestTag());
+    assertEquals(Priority.PRIORITY_LOW, sentWithPreexisting.getRequestOptions().getPriority());
+    assertEquals(ByteString.copyFromUtf8("token"), sentWithPreexisting.getPartitionToken());
+    verify(spannerOptions, never()).getAutoTaggingTracerLimit();
+
+    // Without a preexisting request tag or directed read options, defaults and auto-tagging apply.
+    ExecuteSqlRequest inputWithoutTagsOrDirectedRead =
+        ExecuteSqlRequest.newBuilder().setSql("SELECT 1").build();
+    try (ResultSet resultSet =
+        testContext.executeQueryInternalWithOptions(
+            inputWithoutTagsOrDirectedRead,
+            /* options= */ null,
+            ByteString.copyFromUtf8("token-2"))) {
+      assertFalse(resultSet.next());
+    }
+
+    ExecuteSqlRequest sentWithDefaults = requestCaptor.getAllValues().get(1);
+    assertEquals(defaultDirectedRead, sentWithDefaults.getDirectedReadOptions());
+    assertEquals(
+        "xecuteQueryInternalWithExecuteSqlRequestPrecedence",
+        sentWithDefaults.getRequestOptions().getRequestTag());
+    assertEquals(ByteString.copyFromUtf8("token-2"), sentWithDefaults.getPartitionToken());
+
+    // Explicit query options override preexisting ExecuteSqlRequest options.
+    try (ResultSet resultSet =
+        testContext.executeQueryInternalWithOptions(
+            inputWithPreexistingOptions,
+            Options.fromQueryOptions(
+                Options.tag("override-tag"), Options.directedRead(defaultDirectedRead)),
+            ByteString.copyFromUtf8("token-3"))) {
+      assertFalse(resultSet.next());
+    }
+
+    ExecuteSqlRequest sentWithOverride = requestCaptor.getAllValues().get(2);
+    assertEquals(defaultDirectedRead, sentWithOverride.getDirectedReadOptions());
+    assertEquals("override-tag", sentWithOverride.getRequestOptions().getRequestTag());
+    assertEquals(Priority.PRIORITY_LOW, sentWithOverride.getRequestOptions().getPriority());
+    assertEquals(ByteString.copyFromUtf8("token-3"), sentWithOverride.getPartitionToken());
   }
 }
