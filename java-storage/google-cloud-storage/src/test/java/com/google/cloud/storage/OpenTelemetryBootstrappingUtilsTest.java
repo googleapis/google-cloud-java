@@ -21,10 +21,15 @@ import static org.junit.Assert.assertThrows;
 import static org.junit.Assume.assumeFalse;
 import static org.mockito.Mockito.mock;
 
+import com.google.api.client.http.LowLevelHttpRequest;
 import com.google.api.client.http.javanet.NetHttpTransport;
+import com.google.api.client.testing.http.MockHttpTransport;
+import com.google.api.client.testing.http.MockLowLevelHttpRequest;
+import com.google.api.client.testing.http.MockLowLevelHttpResponse;
 import com.google.auth.ApiKeyCredentials;
 import com.google.auth.Credentials;
 import com.google.auth.oauth2.AccessToken;
+import com.google.auth.oauth2.ComputeEngineCredentials;
 import com.google.auth.oauth2.GdchCredentials;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.auth.oauth2.OAuth2Credentials;
@@ -39,6 +44,7 @@ import java.io.IOException;
 import java.net.URI;
 import java.security.PrivateKey;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.Test;
@@ -397,6 +403,49 @@ public final class OpenTelemetryBootstrappingUtilsTest {
   }
 
   @Test
+  public void noMetrics_computeEngineCredentialsOfAnotherUniverseDomain() {
+    List<String> requestedUrls = new ArrayList<>();
+    Credentials credentials = computeEngineCredentials(200, "my-universe.com", requestedUrls);
+
+    assertThat(
+            OpenTelemetryBootstrappingUtils.createMetricServiceSettings(
+                "storage.googleapis.com:443", null, null, credentials))
+        .isNull();
+    assertThat(requestedUrls).containsExactly(ComputeEngineCredentials.getUniverseDomainUrl());
+  }
+
+  @Test
+  public void createMetricServiceSettings_computeEngineCredentials_metadataServerNotFound()
+      throws IOException {
+    List<String> requestedUrls = new ArrayList<>();
+    Credentials credentials = computeEngineCredentials(404, "", requestedUrls);
+
+    MetricServiceSettings settings =
+        OpenTelemetryBootstrappingUtils.createMetricServiceSettings(
+            "storage.googleapis.com:443", null, null, credentials);
+
+    assertThat(settings).isNotNull();
+    assertThat(settings.getUniverseDomain()).isEqualTo("googleapis.com");
+    assertThat(settings.getEndpoint()).isEqualTo("monitoring.googleapis.com:443");
+    assertThat(settings.getCredentialsProvider().getCredentials()).isSameInstanceAs(credentials);
+    assertThat(requestedUrls).containsExactly(ComputeEngineCredentials.getUniverseDomainUrl());
+  }
+
+  @Test
+  public void noMetrics_computeEngineCredentials_metadataServerError() {
+    for (int statusCode : new int[] {500, 503}) {
+      List<String> requestedUrls = new ArrayList<>();
+      Credentials credentials = computeEngineCredentials(statusCode, "error", requestedUrls);
+
+      assertThat(
+              OpenTelemetryBootstrappingUtils.createMetricServiceSettings(
+                  "storage.googleapis.com:443", null, null, credentials))
+          .isNull();
+      assertThat(requestedUrls).containsExactly(ComputeEngineCredentials.getUniverseDomainUrl());
+    }
+  }
+
+  @Test
   public void createMetricServiceSettings_credentialsSubclassWithoutAccessToken() {
     Credentials credentials = new GoogleCredentials() {};
 
@@ -500,6 +549,25 @@ public final class OpenTelemetryBootstrappingUtilsTest {
         .setAccessToken(new AccessToken("token", null))
         .setUniverseDomain(universeDomain)
         .build();
+  }
+
+  /**
+   * Returns Compute Engine credentials that use a metadata server which answers each request with
+   * the status code and content, and records the URL of the request.
+   */
+  private static ComputeEngineCredentials computeEngineCredentials(
+      int statusCode, String content, List<String> requestedUrls) {
+    MockHttpTransport transport =
+        new MockHttpTransport() {
+          @Override
+          public LowLevelHttpRequest buildRequest(String method, String url) {
+            requestedUrls.add(url);
+            return new MockLowLevelHttpRequest(url)
+                .setResponse(
+                    new MockLowLevelHttpResponse().setStatusCode(statusCode).setContent(content));
+          }
+        };
+    return ComputeEngineCredentials.newBuilder().setHttpTransportFactory(() -> transport).build();
   }
 
   private static GdchCredentials gdchCredentials() {
