@@ -255,7 +255,8 @@ final class ArrowDeserializer {
     if (root.getFieldVectors().size() != schema.getFields().size()) {
       throw new IllegalArgumentException(
           String.format(
-              "Schema mismatch: Arrow vector count (%d) does not match BigQuery schema field count (%d)",
+              "Schema mismatch: Arrow vector count (%d) does not match BigQuery schema field count"
+                  + " (%d)",
               root.getFieldVectors().size(), schema.getFields().size()));
     }
     List<FieldValue> fieldValues = new ArrayList<>();
@@ -335,7 +336,8 @@ final class ArrowDeserializer {
       if (subFields == null || childCount != subFields.size()) {
         throw new IllegalArgumentException(
             String.format(
-                "Schema mismatch for field '%s': Arrow struct size (%d) does not match BigQuery subfields size (%d)",
+                "Schema mismatch for field '%s': Arrow struct size (%d) does not match BigQuery"
+                    + " subfields size (%d)",
                 name, childCount, subFields != null ? subFields.size() : 0));
       }
       List<FieldValue> elements = new ArrayList<>(childCount);
