@@ -768,9 +768,23 @@ final class BigQueryJdbcUrlUtility {
    * @return The String value of the property, or null if the property is not found.
    */
   static String parseUriPropertyWithoutValidation(String uri, String property) {
+    return parseUriPropertyWithoutValidation(uri, property, false);
+  }
+
+  /**
+   * Parses the last matching value for {@code property} from the URI without validating other
+   * properties, matching last-wins precedence when {@link Properties} are appended to the URL.
+   */
+  static String parseLastUriPropertyWithoutValidation(String uri, String property) {
+    return parseUriPropertyWithoutValidation(uri, property, true);
+  }
+
+  private static String parseUriPropertyWithoutValidation(
+      String uri, String property, boolean lastWins) {
     if (uri == null) {
       return null;
     }
+    String rawMatchedValue = null;
     int start = 0;
     int len = uri.length();
     while (start < len) {
@@ -781,14 +795,19 @@ final class BigQueryJdbcUrlUtility {
       if (eqIndex > start && eqIndex < end) {
         String key = uri.substring(start, eqIndex).trim();
         if (key.equalsIgnoreCase(property)) {
-          String value = uri.substring(eqIndex + 1, end);
-          return CharEscapers.decodeUriPath(value.replace("+", "%2B"));
+          rawMatchedValue = uri.substring(eqIndex + 1, end);
+          if (!lastWins) {
+            return CharEscapers.decodeUriPath(rawMatchedValue.replace("+", "%2B"));
+          }
         }
       }
 
       start = end + 1;
     }
-    return null;
+    if (rawMatchedValue == null) {
+      return null;
+    }
+    return CharEscapers.decodeUriPath(rawMatchedValue.replace("+", "%2B"));
   }
 
   /**
