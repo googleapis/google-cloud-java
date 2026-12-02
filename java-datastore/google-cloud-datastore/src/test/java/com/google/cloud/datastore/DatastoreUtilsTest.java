@@ -16,6 +16,7 @@
 
 package com.google.cloud.datastore;
 
+import static com.google.cloud.datastore.DatastoreUtils.isDefaultHost;
 import static com.google.cloud.datastore.DatastoreUtils.isEmulator;
 import static com.google.cloud.datastore.DatastoreUtils.isLocalHost;
 import static com.google.cloud.datastore.DatastoreUtils.removeScheme;
@@ -37,6 +38,20 @@ public class DatastoreUtilsTest {
             .setHost("10.10.10.10:8081")
             .build();
     assertThat(isEmulator(noCredsRemoteHost)).isTrue();
+  }
+
+  @Test
+  public void testIsDefaultHost() {
+    assertThat(isDefaultHost(null)).isFalse();
+    assertThat(isDefaultHost("")).isFalse();
+    assertThat(isDefaultHost(DatastoreSettings.getDefaultEndpoint())).isTrue();
+    assertThat(isDefaultHost(DatastoreFactory.DEFAULT_HOST)).isTrue();
+    assertThat(isDefaultHost("https://datastore.googleapis.com:443")).isTrue();
+    assertThat(isDefaultHost("DATASTORE.GOOGLEAPIS.COM:443")).isTrue();
+    assertThat(isDefaultHost("datastore.googleapis.com")).isTrue();
+    assertThat(isDefaultHost("datastore.googleapis.com:8443")).isFalse();
+    assertThat(isDefaultHost("custom-datastore.example.com:443")).isFalse();
+    assertThat(isDefaultHost("http://localhost:8081")).isFalse();
   }
 
   @Test

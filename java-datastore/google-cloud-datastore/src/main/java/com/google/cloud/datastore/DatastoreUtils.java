@@ -18,6 +18,7 @@ package com.google.cloud.datastore;
 
 import com.google.api.core.InternalApi;
 import com.google.cloud.NoCredentials;
+import com.google.cloud.datastore.v1.DatastoreSettings;
 import com.google.common.base.Strings;
 import com.google.common.net.InetAddresses;
 import java.net.InetAddress;
@@ -35,6 +36,24 @@ public class DatastoreUtils {
     // lookups when credentials already indicate an emulator.
     return NoCredentials.getInstance().equals(datastoreOptions.getCredentials())
         || isLocalHost(datastoreOptions.getHost());
+  }
+
+  /**
+   * Returns {@code true} if {@code host} matches the default Datastore service host for either HTTP
+   * ({@code https://datastore.googleapis.com}) or gRPC ({@code datastore.googleapis.com:443}).
+   *
+   * <p>Recognizing both transport defaults allows transport switches via {@code toBuilder()} and
+   * custom universe-domain endpoint resolution to distinguish default hosts from explicit custom
+   * host overrides.
+   */
+  public static boolean isDefaultHost(String host) {
+    if (Strings.isNullOrEmpty(host)) {
+      return false;
+    }
+    // removeScheme() lowercases the input before stripping http:// or https://.
+    String normalized = removeScheme(host);
+    return DEFAULT_DATASTORE_HOSTNAME.equals(normalized)
+        || DatastoreSettings.getDefaultEndpoint().equals(normalized);
   }
 
   public static boolean isLocalHost(String host) {
