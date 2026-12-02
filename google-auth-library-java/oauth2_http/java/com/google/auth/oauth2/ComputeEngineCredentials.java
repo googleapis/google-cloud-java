@@ -46,7 +46,6 @@ import com.google.api.client.json.JsonObjectParser;
 import com.google.api.client.util.GenericData;
 import com.google.auth.CredentialTypeForMetrics;
 import com.google.auth.Credentials;
-import com.google.auth.Retryable;
 import com.google.auth.ServiceAccountSigner;
 import com.google.auth.http.HttpTransportFactory;
 import com.google.auth.oauth2.MetricsUtils.RequestType;
@@ -146,7 +145,8 @@ public class ComputeEngineCredentials extends GoogleCredentials
    *
    * <p>{@link GoogleAuthTransport} specifies how to authenticate to Google APIs.
    *
-   * <p>Behavior of setting {@link GoogleAuthTransport} / {@link BindingEnforcement}:
+   * <p>Behavior of setting {@link GoogleAuthTransport} / {@link
+   * ComputeEngineCredentials.BindingEnforcement}:
    *
    * <p>MTLS-bound token where binding enforcement depends on IAM policy: MTLS / IAM_POLICY
    *
@@ -176,7 +176,8 @@ public class ComputeEngineCredentials extends GoogleCredentials
    *
    * <p>{@link BindingEnforcement} specifies how binding info in tokens will be enforced.
    *
-   * <p>Behavior of setting {@link GoogleAuthTransport} / {@link BindingEnforcement}:
+   * <p>Behavior of setting {@link ComputeEngineCredentials.GoogleAuthTransport} / {@link
+   * BindingEnforcement}:
    *
    * <p>MTLS-bound token where binding enforcement depends on IAM policy: MTLS / {}, {} /
    * IAM_POLICY, MTLS / IAM_POLICY
@@ -303,8 +304,8 @@ public class ComputeEngineCredentials extends GoogleCredentials
    * <p>Any above value is cached for the credential lifetime.
    *
    * @throws IOException if a call to GCE metadata service was unsuccessful. Check if exception
-   *     implements the {@link Retryable} and {@code isRetryable()} will return true if the
-   *     operation may be retried.
+   *     implements the {@link com.google.auth.Retryable Retryable} and {@code isRetryable()} will
+   *     return true if the operation may be retried.
    * @return string representing a universe domain in the format some-domain.xyz
    */
   @Override

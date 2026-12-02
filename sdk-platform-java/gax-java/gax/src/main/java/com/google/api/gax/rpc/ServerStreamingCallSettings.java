@@ -128,7 +128,7 @@ public final class ServerStreamingCallSettings<RequestT, ResponseT>
 
   /**
    * See the class documentation of {@link ServerStreamingCallSettings} for a description of what
-   * the {@link #idleTimeout} does.
+   * the <code>{@link #idleTimeout idleTimeout}</code> does.
    */
   public java.time.Duration getIdleTimeoutDuration() {
     return idleTimeout;
@@ -142,7 +142,7 @@ public final class ServerStreamingCallSettings<RequestT, ResponseT>
 
   /**
    * See the class documentation of {@link ServerStreamingCallSettings} for a description of what
-   * the {@link #waitTimeout} does.
+   * the <code>{@link #waitTimeout waitTimeout}</code> does.
    */
   public java.time.Duration getWaitTimeoutDuration() {
     return waitTimeout;

@@ -29,6 +29,7 @@ concurrency:
 jobs:
   release-tool-unit-test:
     runs-on: ubuntu-22.04
+    timeout-minutes: 90
     steps:
     - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
       with:

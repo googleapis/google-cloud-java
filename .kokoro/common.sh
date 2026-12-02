@@ -74,6 +74,11 @@ function retry_with_backoff {
 
   # failure
   if [[ ${attempts_left} -gt 0 ]]; then
+    # Clear Maven's negative-cache *.lastUpdated markers before retrying so transient
+    # download errors (e.g., HTTP 429) are actually reattempted.
+    if [[ "$1" == "mvn" && -n "${HOME:-}" && -d "${HOME}/.m2/repository" ]]; then
+      find "${HOME}/.m2/repository" -type f -name '*.lastUpdated' -delete || true
+    fi
     echo "failure (${exit_code}), sleeping ${sleep_seconds}..."
     sleep ${sleep_seconds}
     new_attempts=$((${attempts_left} - 1))
@@ -195,6 +200,15 @@ function setup_application_credentials() {
   fi
 }
 
+function destroy_cloud() {
+  echo "Exiting via destroy()"
+
+  ## cd to the parent directory, i.e. the root of the git repo
+  cd "${commonScriptDir}/.." || return
+
+  time source ./.cloud/helpers/destroy.sh
+}
+
 function setup_cloud() {
   gcloud config set project "$GOOGLE_CLOUD_PROJECT"
 
@@ -206,17 +220,17 @@ function setup_cloud() {
 
   destroy() {
     arguments=$?
-    echo "Exiting via destroy()"
-
-    ## Get the directory of the build script
-    scriptDir=$(realpath $(dirname "${BASH_SOURCE[0]}"))
-    ## cd to the parent directory, i.e. the root of the git repo
-    cd ${scriptDir}/..
-
-    time source ./.cloud/helpers/destroy.sh
+    destroy_cloud
     exit $arguments
   }
-  trap destroy EXIT
+  # When a caller (such as .kokoro/build.sh) manages its own EXIT trap and sets
+  # SETUP_CLOUD_DEFER_TRAP=true, record that destroy_cloud must run instead of
+  # overwriting the caller's EXIT trap.
+  if [[ "${SETUP_CLOUD_DEFER_TRAP:-false}" == "true" ]]; then
+    SETUP_CLOUD_DESTROY_REGISTERED="true"
+  else
+    trap destroy EXIT
+  fi
 }
 
 # Prints "true" if this pull pull request is made by Release Please
@@ -565,12 +579,119 @@ function generate_graalvm_nightly_modules_list() {
   module_list="${graalvm_nightly_modules[*]}"
 }
 
+# Shared core monorepo dependencies installed before building client modules.
+# Module-specific upstream dependencies such as grpc-gcp-java (required for
+# java-spanner and java-spanner-jdbc) are declared in get_upstream_modules.
+core_always_install_deps=(
+  'java-monitoring/google-cloud-monitoring'
+  'java-monitoring/google-cloud-monitoring-bom'
+  'java-kms/google-cloud-kms'
+  'java-kms/proto-google-cloud-kms-v1'
+  'java-kms/grpc-google-cloud-kms-v1'
+  'google-auth-library-java/appengine'
+  'google-auth-library-java/bom'
+  'google-auth-library-java/cab-token-generator'
+  'google-auth-library-java/credentials'
+  'google-auth-library-java/oauth2_http'
+  'java-common-protos/grpc-google-common-protos'
+  'java-common-protos/proto-google-common-protos'
+  'java-iam/grpc-google-iam-v1'
+  'java-iam/grpc-google-iam-v2'
+  'java-iam/grpc-google-iam-v2beta'
+  'java-iam/grpc-google-iam-v3'
+  'java-iam/grpc-google-iam-v3beta'
+  'java-iam/proto-google-iam-v1'
+  'java-iam/proto-google-iam-v2'
+  'java-iam/proto-google-iam-v2beta'
+  'java-iam/proto-google-iam-v3'
+  'java-iam/proto-google-iam-v3beta'
+  'gapic-libraries-bom'
+  # Required upstream dependency for gax-java, google-cloud-core, and all client libraries
+  'sdk-platform-java/api-common-java'
+  'sdk-platform-java/java-shared-dependencies'
+  'sdk-platform-java/java-shared-dependencies/first-party-dependencies'
+  'sdk-platform-java/java-shared-dependencies/third-party-dependencies'
+  'sdk-platform-java/gapic-generator-java-bom'
+  'sdk-platform-java/java-core/google-cloud-core-bom'
+  'sdk-platform-java/java-core/google-cloud-core'
+  'sdk-platform-java/java-core/google-cloud-core-grpc'
+  'sdk-platform-java/java-core/google-cloud-core-http'
+  'sdk-platform-java/gax-java/gax-bom'
+  'sdk-platform-java/gax-java/gax'
+  'sdk-platform-java/gax-java/gax-grpc'
+  'sdk-platform-java/gax-java/gax-httpjson'
+)
+
+# Returns 0 if the given Maven argument string restricts the reactor via
+# -pl or --projects, or 1 otherwise.
+function has_maven_project_filter() {
+  local args="$1"
+  local -a tokens=()
+  read -r -a tokens <<< "${args}"
+  local token
+  for token in "${tokens[@]}"; do
+    case "${token}" in
+      -pl|-pl=*|--projects|--projects=*)
+        return 0
+        ;;
+    esac
+  done
+  return 1
+}
+
+# Builds the comma-delimited Maven --projects list of monorepo upstream
+# dependencies required by the given module ($1), without including the module
+# itself. Combines core_always_install_deps (excluding grpc-gcp-java) with any
+# module-specific upstream dependencies from get_upstream_modules (expanded via
+# parse_all_submodules).
+function build_upstream_deps_list() {
+  local target_module="$1"
+  local -a deps_list=("${core_always_install_deps[@]}")
+
+  local upstream_modules
+  upstream_modules=$(get_upstream_modules "${target_module}")
+  if [[ -n "${upstream_modules}" ]]; then
+    parse_all_submodules "${upstream_modules// /,}"
+    if [[ -n "${all_submodules}" ]]; then
+      deps_list+=("${all_submodules}")
+    fi
+  fi
+
+  local IFS=,
+  echo "${deps_list[*]}"
+}
+
+# Installs only the monorepo upstream dependencies needed to build and test
+# the given module ($1), without compiling the module itself.
+# Deactivates clirr-compatibility-check so clirr:check does not fork a
+# duplicate compile lifecycle even when -Pquick-build sets <clirr.skip>true</clirr.skip>.
+function install_upstream_deps() {
+  local target_module="$1"
+  local upstream_deps
+  upstream_deps=$(build_upstream_deps_list "${target_module}")
+  printf "Installing upstream dependencies for %s:\n%s\n" "${target_module}" "${upstream_deps}"
+
+  retry_with_backoff 3 10 \
+    mvn install --projects "${upstream_deps}" --also-make \
+      -B -ntp \
+      -U \
+      -Pquick-build \
+      -P=-clirr-compatibility-check \
+      -DtrimStackTrace=false \
+      -Dorg.slf4j.simpleLogger.showDateTime=true \
+      -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
+      -DskipTests=true \
+      -Dmaven.javadoc.skip=true \
+      -Dgcloud.download.skip=true \
+      -Dmaven.wagon.http.retryHandler.count=5 \
+      -T 1C
+}
+
 function install_modules() {
   if [ -z "$1" ]; then
     retry_with_backoff 3 10 \
       mvn install \
         -B -ntp \
-        -U \
         -Pquick-build \
         -DtrimStackTrace=false \
         -Dorg.slf4j.simpleLogger.showDateTime=true \
@@ -587,43 +708,7 @@ function install_modules() {
     always_install_deps_list=(
       # Required upstream dependency for java-spanner and java-spanner-jdbc
       'grpc-gcp-java'
-      'java-monitoring/google-cloud-monitoring'
-      'java-monitoring/google-cloud-monitoring-bom'
-      'java-kms/google-cloud-kms'
-      'java-kms/proto-google-cloud-kms-v1'
-      'java-kms/grpc-google-cloud-kms-v1'
-      'google-auth-library-java/appengine'
-      'google-auth-library-java/bom'
-      'google-auth-library-java/cab-token-generator'
-      'google-auth-library-java/credentials'
-      'google-auth-library-java/oauth2_http'
-      'java-common-protos/grpc-google-common-protos'
-      'java-common-protos/proto-google-common-protos'
-      'java-iam/grpc-google-iam-v1'
-      'java-iam/grpc-google-iam-v2'
-      'java-iam/grpc-google-iam-v2beta'
-      'java-iam/grpc-google-iam-v3'
-      'java-iam/grpc-google-iam-v3beta'
-      'java-iam/proto-google-iam-v1'
-      'java-iam/proto-google-iam-v2'
-      'java-iam/proto-google-iam-v2beta'
-      'java-iam/proto-google-iam-v3'
-      'java-iam/proto-google-iam-v3beta'
-      'gapic-libraries-bom'
-      # Required upstream dependency for gax-java, google-cloud-core, and all client libraries
-      'sdk-platform-java/api-common-java'
-      'sdk-platform-java/java-shared-dependencies'
-      'sdk-platform-java/java-shared-dependencies/first-party-dependencies'
-      'sdk-platform-java/java-shared-dependencies/third-party-dependencies'
-      'sdk-platform-java/gapic-generator-java-bom'
-      'sdk-platform-java/java-core/google-cloud-core-bom'
-      'sdk-platform-java/java-core/google-cloud-core'
-      'sdk-platform-java/java-core/google-cloud-core-grpc'
-      'sdk-platform-java/java-core/google-cloud-core-http'
-      'sdk-platform-java/gax-java/gax-bom'
-      'sdk-platform-java/gax-java/gax'
-      'sdk-platform-java/gax-java/gax-grpc'
-      'sdk-platform-java/gax-java/gax-httpjson'
+      "${core_always_install_deps[@]}"
     )
     # Join dependencies into comma-delimited string without subshell:
     local IFS=,
@@ -649,7 +734,6 @@ function install_modules() {
     retry_with_backoff 3 10 \
       mvn install --projects "$all_submodules,$always_install_deps" --also-make \
         -B -ntp \
-        -U \
         -Pquick-build \
         -DtrimStackTrace=false \
         -Dorg.slf4j.simpleLogger.showDateTime=true \

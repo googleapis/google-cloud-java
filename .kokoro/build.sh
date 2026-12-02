@@ -33,7 +33,58 @@ if [ -f "${KOKORO_GFILE_DIR}/secret_manager/java-bigqueryconnection-samples-secr
   source "${KOKORO_GFILE_DIR}/secret_manager/java-bigqueryconnection-samples-secrets"
 fi
 
-RETURN_CODE=0
+# Ensure post-build coverage reporting, log coercion, flakybot reporting, and
+# setup_cloud() teardown always run on both passing and failing builds (relying
+# on set -e for fail-fast behavior), while preserving the exact exit code.
+SETUP_CLOUD_DEFER_TRAP="true"
+SETUP_CLOUD_DESTROY_REGISTERED="false"
+function finalize_build() {
+  local exit_code=$?
+
+  # Prevent a post-build reporting/teardown error from skipping subsequent
+  # steps or masking exit_code.
+  set +e
+
+  cd "${scriptDir}/.." || true
+
+  if [[ "${exit_code}" -eq 0 && "${REPORT_COVERAGE}" == "true" ]]; then
+    bash "${KOKORO_GFILE_DIR}/codecov.sh"
+    exit_code=$?
+  fi
+
+  # fix output location of logs
+  bash .kokoro/coerce_logs.sh || echo "Warning: coerce_logs.sh failed with exit code $?" >&2
+
+  if [[ "${ENABLE_FLAKYBOT}" == "true" ]]; then
+    chmod +x "${KOKORO_GFILE_DIR}/linux_amd64/flakybot" &&
+      "${KOKORO_GFILE_DIR}/linux_amd64/flakybot" -repo=googleapis/google-cloud-java ||
+      echo "Warning: flakybot failed with exit code $?" >&2
+  fi
+
+  if [[ "${CLEANUP_TARGET_DIRS}" == "true" ]]; then
+    cleanup_non_report_targets "${scriptDir:?}/.." ||
+      echo "Warning: cleanup_non_report_targets failed with exit code $?" >&2
+  fi
+
+  if [[ "${SETUP_CLOUD_DESTROY_REGISTERED}" == "true" ]]; then
+    # Run in a subshell outside || so bash does not suppress set -e inside
+    # .cloud/helpers/destroy.sh, and so destroy.sh's set -eo pipefail or
+    # explicit exit calls cannot leak into finalize_build.
+    local destroy_exit=0
+    ( set -eo pipefail; destroy_cloud )
+    destroy_exit=$?
+    if [[ "${destroy_exit}" -ne 0 ]]; then
+      echo "Warning: destroy_cloud failed with exit code ${destroy_exit}" >&2
+      if [[ "${exit_code}" -eq 0 ]]; then
+        exit_code="${destroy_exit}"
+      fi
+    fi
+  fi
+
+  echo "exiting with ${exit_code}"
+  exit "${exit_code}"
+}
+trap finalize_build EXIT
 
 case ${JOB_TYPE} in
   test)
@@ -64,14 +115,12 @@ case ${JOB_TYPE} in
     retry_with_backoff 3 10 \
       mvn ${MAVEN_GOAL} \
         -B -ntp \
-        -U \
         -Pquick-build \
         -Dorg.slf4j.simpleLogger.showDateTime=true \
         -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
         -Dmaven.wagon.http.retryHandler.count=5 \
         "${EXCLUDE_PROJECTS_OPTS[@]}" \
         -T 1C
-    RETURN_CODE=$?
 
     if [[ -n "${BUILD_SUBDIR}" ]]
     then
@@ -90,7 +139,6 @@ case ${JOB_TYPE} in
       retry_with_backoff 3 10 \
         mvn install \
           -B -ntp \
-          -U \
           -Pquick-build \
           -Dorg.slf4j.simpleLogger.showDateTime=true \
           -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
@@ -132,8 +180,13 @@ case ${JOB_TYPE} in
       echo "${BUILD_SUBDIR} not modified and no upstream dependencies modified, skipping split integration test"
     else
       echo "${BUILD_SUBDIR} (or an upstream dependency) modified, running split integration test"
-      echo "Compiling and building all modules for ${BUILD_SUBDIR}"
-      install_modules "${BUILD_SUBDIR}"
+      if [[ "${FAST_IT_BUILD}" == "true" ]]; then
+        echo "Installing upstream dependencies for ${BUILD_SUBDIR}"
+        install_upstream_deps "${BUILD_SUBDIR}"
+      else
+        echo "Compiling and building all modules for ${BUILD_SUBDIR}"
+        install_modules "${BUILD_SUBDIR}"
+      fi
       echo "Running in subdir: ${BUILD_SUBDIR}"
       pushd "${BUILD_SUBDIR}"
 
@@ -153,18 +206,52 @@ case ${JOB_TYPE} in
 
       echo "SUREFIRE_JVM_OPT: ${SUREFIRE_JVM_OPT}"
       echo "INTEGRATION_TEST_ARGS: ${INTEGRATION_TEST_ARGS}"
-      mvn verify -Penable-integration-tests -Pquick-build \
-        --also-make \
-        ${INTEGRATION_TEST_ARGS} \
-        -B -ntp -fae \
-        -DtrimStackTrace=false \
-        -Dorg.slf4j.simpleLogger.showDateTime=true \
-        -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
-        -DskipUnitTests=true \
-        -Dmaven.wagon.http.retryHandler.count=5 \
-        ${SUREFIRE_JVM_OPT}
+      if [[ "${FAST_IT_BUILD}" == "true" ]]; then
+        # When INTEGRATION_TEST_ARGS narrows the reactor with -pl/--projects,
+        # pre-install sibling submodules in parallel (without test compilation
+        # so test sources are compiled only once in the verify pass below).
+        # When no -pl/--projects filter is present, the verify pass already
+        # builds every submodule of BUILD_SUBDIR in a single reactor pass.
+        if has_maven_project_filter "${INTEGRATION_TEST_ARGS}"; then
+          echo "Installing ${BUILD_SUBDIR} submodules in parallel before targeted verify"
+          retry_with_backoff 3 10 \
+            mvn install \
+              -B -ntp \
+              -Pquick-build \
+              -P=-clirr-compatibility-check \
+              -DtrimStackTrace=false \
+              -Dorg.slf4j.simpleLogger.showDateTime=true \
+              -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
+              -Dmaven.test.skip=true \
+              -Dmaven.javadoc.skip=true \
+              -Dmaven.wagon.http.retryHandler.count=5 \
+              -T 1C
+        fi
 
-      RETURN_CODE=$?
+        # Omit --also-make so -pl/--projects in INTEGRATION_TEST_ARGS skips
+        # sibling modules (e.g. emulator tests on cloud IT shards), and
+        # deactivate clirr-compatibility-check to avoid its forked compile.
+        mvn verify -Penable-integration-tests -Pquick-build -P=-clirr-compatibility-check \
+          ${INTEGRATION_TEST_ARGS} \
+          -B -ntp -fae \
+          -DtrimStackTrace=false \
+          -Dorg.slf4j.simpleLogger.showDateTime=true \
+          -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
+          -DskipUnitTests=true \
+          -Dmaven.wagon.http.retryHandler.count=5 \
+          ${SUREFIRE_JVM_OPT}
+      else
+        mvn verify -Penable-integration-tests -Pquick-build \
+          --also-make \
+          ${INTEGRATION_TEST_ARGS} \
+          -B -ntp -fae \
+          -DtrimStackTrace=false \
+          -Dorg.slf4j.simpleLogger.showDateTime=true \
+          -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
+          -DskipUnitTests=true \
+          -Dmaven.wagon.http.retryHandler.count=5 \
+          ${SUREFIRE_JVM_OPT}
+      fi
       popd
       printf "Finished integration tests for modules:\n%s\n" "${BUILD_SUBDIR}"
     fi
@@ -225,7 +312,6 @@ case ${JOB_TYPE} in
         -Dorg.slf4j.simpleLogger.showDateTime=true \
         -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS
 
-      RETURN_CODE=$?
       popd
       printf "Finished GraalVM ITs for modules:\n%s\n" "${BUILD_SUBDIR}"
     fi
@@ -362,7 +448,6 @@ case ${JOB_TYPE} in
       -Denforcer.skip=true \
       -Dcheckstyle.skip=true \
       clirr:check
-    RETURN_CODE=$?
     if [[ -n "${BUILD_SUBDIR}" ]]
     then
       echo "restoring directory"
@@ -373,21 +458,6 @@ case ${JOB_TYPE} in
 
 esac
 
-if [ "${REPORT_COVERAGE}" == "true" ]; then
-  bash ${KOKORO_GFILE_DIR}/codecov.sh
-fi
-
-# fix output location of logs
-bash .kokoro/coerce_logs.sh
-
-if [[ "${ENABLE_FLAKYBOT}" == "true" ]]; then
-  chmod +x ${KOKORO_GFILE_DIR}/linux_amd64/flakybot
-  ${KOKORO_GFILE_DIR}/linux_amd64/flakybot -repo=googleapis/google-cloud-java
-fi
-
-if [[ "${CLEANUP_TARGET_DIRS}" == "true" ]]; then
-  cleanup_non_report_targets "${scriptDir:?}/.."
-fi
-
-echo "exiting with ${RETURN_CODE}"
-exit ${RETURN_CODE}
+# Post-build coverage reporting, log coercion, flakybot reporting, target
+# cleanup, and setup_cloud() teardown execute via the EXIT trap (finalize_build).
+exit 0

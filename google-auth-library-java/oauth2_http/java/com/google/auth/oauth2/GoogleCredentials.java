@@ -225,8 +225,8 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
    * <p>Regardless of the method used, it is always your responsibility to validate configurations
    * received from external sources.
    *
-   * <p>See the {@see <a
-   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>}
+   * <p>See the <a
+   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>
    * for more details.
    *
    * <p>Returns credentials defined by a JSON file stream.
@@ -292,8 +292,8 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
    * <p>Regardless of the method used, it is always your responsibility to validate configurations
    * received from external sources.
    *
-   * <p>See the {@see <a
-   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>}
+   * <p>See the <a
+   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>
    * for more details.
    *
    * <p>Returns credentials defined by a JSON file stream.
@@ -429,16 +429,18 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
    * Constructor with an explicit access token and quotaProjectId.
    *
    * <p>Defaults to {@link Credentials#GOOGLE_DEFAULT_UNIVERSE} ({@code googleapis.com}). Callers
-   * with an access token for a non-default universe domain should use {@link #create(String,
-   * AccessToken)} (or {@link #newBuilder()} with {@link Builder#setAccessToken(AccessToken)} and
-   * {@link Builder#setUniverseDomain(String)}) to specify the universe domain explicitly.
+   * with an access token for a non-default universe domain should use {@link
+   * #create(String,AccessToken)} (or {@link #newBuilder()} with {@link
+   * GoogleCredentials.Builder#setAccessToken} and {@link
+   * GoogleCredentials.Builder#setUniverseDomain(String)}) to specify the universe domain
+   * explicitly.
    *
    * @param accessToken initial or temporary access token
    * @param quotaProjectId a quotaProjectId, a project id to be used for billing purposes
-   * @deprecated Use {@link #GoogleCredentials(Builder)} for subclasses, or {@link #newBuilder()}
-   *     with {@link Builder#setAccessToken(AccessToken)} and {@link
-   *     Builder#setQuotaProjectId(String)} (and {@link Builder#setUniverseDomain(String)} for a
-   *     non-default universe domain).
+   * @deprecated Use {@link #GoogleCredentials(GoogleCredentials.Builder)} for subclasses, or {@link
+   *     #newBuilder()} with {@link GoogleCredentials.Builder#setAccessToken} and {@link
+   *     GoogleCredentials.Builder#setQuotaProjectId} (and {@link
+   *     GoogleCredentials.Builder#setUniverseDomain(String)} for a non-default universe domain).
    */
   @Deprecated
   protected GoogleCredentials(@Nullable AccessToken accessToken, @Nullable String quotaProjectId) {
@@ -452,8 +454,8 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
    * Constructor with explicit access token.
    *
    * <p>Defaults to {@link Credentials#GOOGLE_DEFAULT_UNIVERSE} ({@code googleapis.com}). Callers
-   * with an access token for a non-default universe domain should use {@link #create(String,
-   * AccessToken)} to specify the universe domain explicitly.
+   * with an access token for a non-default universe domain should use {@link
+   * #create(String,AccessToken)} to specify the universe domain explicitly.
    *
    * @param accessToken initial or temporary access token
    * @deprecated Use {@link #create(AccessToken)} for {@code googleapis.com}, or {@link
@@ -465,8 +467,8 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
   }
 
   /**
-   * Constructor that relies on a {@link Builder} to provide all the necessary field values for
-   * initialization.
+   * Constructor that relies on a {@link GoogleCredentials.Builder} to provide all the necessary
+   * field values for initialization.
    *
    * @param builder an instance of a builder
    */
@@ -489,14 +491,16 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
    * Constructor with explicit access token and refresh margins.
    *
    * <p>Defaults to {@link Credentials#GOOGLE_DEFAULT_UNIVERSE} ({@code googleapis.com}). Callers
-   * with an access token for a non-default universe domain should use {@link #create(String,
-   * AccessToken)} (or {@link #newBuilder()} with {@link Builder#setAccessToken(AccessToken)} and
-   * {@link Builder#setUniverseDomain(String)}) to specify the universe domain explicitly.
+   * with an access token for a non-default universe domain should use {@link
+   * #create(String,AccessToken)} (or {@link #newBuilder()} with {@link
+   * GoogleCredentials.Builder#setAccessToken} and {@link
+   * GoogleCredentials.Builder#setUniverseDomain(String)}) to specify the universe domain
+   * explicitly.
    *
    * @param accessToken initial or temporary access token
-   * @deprecated Use {@link #GoogleCredentials(Builder)} for subclasses, or {@link #newBuilder()}
-   *     with {@link Builder#setAccessToken(AccessToken)} and {@link
-   *     Builder#setUniverseDomain(String)} for a non-default universe domain.
+   * @deprecated Use {@link #GoogleCredentials(GoogleCredentials.Builder)} for subclasses, or {@link
+   *     #newBuilder()} with {@link GoogleCredentials.Builder#setAccessToken} and {@link
+   *     GoogleCredentials.Builder#setUniverseDomain(String)} for a non-default universe domain.
    */
   @Deprecated
   protected GoogleCredentials(

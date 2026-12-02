@@ -23,6 +23,7 @@
     <module>java-advisorynotifications</module>
     <module>java-agentidentity</module>
     <module>java-agentregistry</module>
+    <module>java-agentregistryendpoint</module>
     <module>java-aiplatform</module>
     <module>java-alloydb</module>
     <module>java-alloydb-connectors</module>
@@ -258,6 +259,7 @@
     <module>java-tpu</module>
     <module>java-trace</module>
     <module>java-translate</module>
+    <module>java-universalledger</module>
     <module>java-valkey</module>
     <module>java-vectorsearch</module>
     <module>java-vertexai</module>

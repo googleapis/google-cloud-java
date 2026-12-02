@@ -1211,15 +1211,25 @@ public final class SingerProto {
 
   static {
     String[] descriptorData = {
-      "\n\014singer.proto\022\026examples.spanner.music\"\301"
-          + "\001\n\nSingerInfo\022\026\n\tsinger_id\030\001 \001(\003H\000\210\001\001\022\027\n"
-          + "\nbirth_date\030\002 \001(\tH\001\210\001\001\022\030\n\013nationality\030\003 "
-          + "\001(\tH\002\210\001\001\0221\n\005genre\030\004 \001(\0162\035.examples.spann"
-          + "er.music.GenreH\003\210\001\001B\014\n\n_singer_idB\r\n\013_bi"
-          + "rth_dateB\016\n\014_nationalityB\010\n\006_genre*.\n\005Ge"
-          + "nre\022\007\n\003POP\020\000\022\010\n\004JAZZ\020\001\022\010\n\004FOLK\020\002\022\010\n\004ROCK"
-          + "\020\003B)\n\030com.google.cloud.spannerB\013SingerPr"
-          + "otoP\000b\006proto3"
+      "\n"
+          + "\014singer.proto\022\026examples.spanner.music\"\301\001\n\n"
+          + "SingerInfo\022\026\n"
+          + "\tsinger_id\030\001 \001(\003H\000\210\001\001\022\027\n"
+          + "\n"
+          + "birth_date\030\002 \001(\tH\001\210\001\001\022\030\n"
+          + "\013nationality\030\003 \001(\tH\002\210\001\001\0221\n"
+          + "\005genre\030\004"
+          + " \001(\0162\035.examples.spanner.music.GenreH\003\210\001\001B\014\n\n"
+          + "_singer_idB\r\n"
+          + "\013_birth_dateB\016\n"
+          + "\014_nationalityB\010\n"
+          + "\006_genre*.\n"
+          + "\005Genre\022\007\n"
+          + "\003POP\020\000\022\010\n"
+          + "\004JAZZ\020\001\022\010\n"
+          + "\004FOLK\020\002\022\010\n"
+          + "\004ROCK\020\003B)\n"
+          + "\030com.google.cloud.spannerB\013SingerProtoP\000b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
