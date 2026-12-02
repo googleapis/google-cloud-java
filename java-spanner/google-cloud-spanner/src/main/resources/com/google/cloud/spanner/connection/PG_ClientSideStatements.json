@@ -249,6 +249,15 @@
       "exampleStatements": ["show transaction isolation level","show variable transaction isolation level"]
     },
     {
+      "name": "SHOW [VARIABLE] TRANSACTION_ISOLATION",
+      "executorName": "ClientSideStatementNoParamExecutor",
+      "resultType": "RESULT_SET",
+      "statementType": "SHOW_TRANSACTION_ISOLATION_LEVEL",
+      "regex": "(?is)\\A\\s*show\\s+(?:variable\\s+)?transaction_isolation\\s*\\z",
+      "method": "statementShowTransactionIsolationLevel",
+      "exampleStatements": ["show transaction_isolation","show variable transaction_isolation"]
+    },
+    {
       "name": "SHOW [VARIABLE] DEFAULT_TRANSACTION_ISOLATION",
       "executorName": "ClientSideStatementNoParamExecutor",
       "resultType": "RESULT_SET",
@@ -838,7 +847,7 @@
       "resultType": "NO_RESULT",
       "statementType": "SET_EXCLUDE_TXN_FROM_CHANGE_STREAMS",
       "regex": "(?is)\\A\\s*set\\s+spanner\\.exclude_txn_from_change_streams(?:\\s*=\\s*|\\s+to\\s+)(.*)\\z",
-      "method": "statementSetReturnCommitStats",
+      "method": "statementSetExcludeTxnFromChangeStreams",
       "exampleStatements": ["set spanner.exclude_txn_from_change_streams = true", "set spanner.exclude_txn_from_change_streams = false", "set spanner.exclude_txn_from_change_streams to true", "set spanner.exclude_txn_from_change_streams to false"],
       "setStatement": {
         "propertyName": "SPANNER.EXCLUDE_TXN_FROM_CHANGE_STREAMS",

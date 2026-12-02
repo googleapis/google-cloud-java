@@ -16,6 +16,7 @@
 
 package com.google.cloud.bigquery.jdbc;
 
+import com.google.cloud.Tuple;
 import com.google.cloud.bigquery.QueryJobConfiguration;
 import com.google.cloud.bigquery.QueryParameterValue;
 import com.google.cloud.bigquery.StandardSQLTypeName;
@@ -29,7 +30,9 @@ import java.sql.SQLException;
 import java.sql.Time;
 import java.sql.Timestamp;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.time.ZonedDateTime;
@@ -42,22 +45,70 @@ class BigQueryParameterHandler {
       new BigQueryJdbcCustomLogger(BigQueryParameterHandler.class.getName());
   private final int parametersArraySize;
   private final boolean enableTimestampPicos;
+  private final boolean recordTelemetry;
+
+  /**
+   * DRIVER_FEATURE_PARAMETER_BINDING is an adoption signal, recorded once per handler (i.e. per
+   * prepared statement) rather than once per setX call. Handlers are confined to one statement,
+   * which JDBC defines as single-threaded, so a plain field is sufficient.
+   */
+  private boolean bindingRecorded;
+
+  private void recordBinding() {
+    if (this.recordTelemetry && !this.bindingRecorded) {
+      this.bindingRecorded = true;
+      TelemetryManager.recordFeatureUsage(DriverFeature.DRIVER_FEATURE_PARAMETER_BINDING);
+    }
+  }
+
   final ArrayList<BigQueryJdbcParameter> parametersList;
   // TIMESTAMP is rendered in UTC with a trailing 'Z': the instant is preserved, the output does not
   // depend on the JVM zone, and QueryParameterValue's validator accepts 'Z' but rejects "-05:00".
   // Locale.ROOT marks these as wire formats; the patterns are numeric-only, so it is a guard, not
   // a fix.
   private static final DateTimeFormatter TIMESTAMP_MICROS_UTC =
-      DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSSSSSXXX", Locale.ROOT);
+      DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm:ss.SSSSSSXXX", Locale.ROOT);
   private static final DateTimeFormatter TIMESTAMP_NANOS_UTC =
-      DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSSSSSSSSXXX", Locale.ROOT);
+      DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm:ss.SSSSSSSSSXXX", Locale.ROOT);
   // DATETIME is a zone-less wall clock; the validator requires six fraction digits and no offset.
   private static final DateTimeFormatter DATETIME_MICROS =
-      DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSSSSS", Locale.ROOT);
+      DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm:ss.SSSSSS", Locale.ROOT);
+  private static final DateTimeFormatter DATE_DIGITS =
+      DateTimeFormatter.ofPattern("uuuu-MM-dd", Locale.ROOT);
+  private static final DateTimeFormatter TIME_MICROS =
+      DateTimeFormatter.ofPattern("HH:mm:ss.SSSSSS", Locale.ROOT);
 
   /** Wall-clock digits for DATETIME (read as UTC if sent to TIMESTAMP). Nanos are truncated. */
   static String formatDateTimeDigits(LocalDateTime value) {
     return DATETIME_MICROS.format(value);
+  }
+
+  /**
+   * The value and declared class a java.time object is bound with by {@code setObject}, or null if
+   * {@code value} is not a supported java.time type. LocalDate and LocalTime stay unboxed so their
+   * digits are sent as-is; LocalDateTime is bound as STRING so both DATETIME and TIMESTAMP columns
+   * accept it.
+   */
+  static Tuple<Object, Class<?>> bindingForJavaTime(Object value) {
+    if (value instanceof LocalDate) {
+      return Tuple.of(value, Date.class);
+    }
+    if (value instanceof LocalTime) {
+      return Tuple.of(value, Time.class);
+    }
+    if (value instanceof LocalDateTime) {
+      return Tuple.of(formatDateTimeDigits((LocalDateTime) value), String.class);
+    }
+    if (value instanceof OffsetDateTime) {
+      return Tuple.of(Timestamp.from(((OffsetDateTime) value).toInstant()), Timestamp.class);
+    }
+    if (value instanceof ZonedDateTime) {
+      return Tuple.of(Timestamp.from(((ZonedDateTime) value).toInstant()), Timestamp.class);
+    }
+    if (value instanceof Instant) {
+      return Tuple.of(Timestamp.from((Instant) value), Timestamp.class);
+    }
+    return null;
   }
 
   BigQueryParameterHandler(int parameterCount) {
@@ -65,16 +116,30 @@ class BigQueryParameterHandler {
   }
 
   BigQueryParameterHandler(int parameterCount, boolean enableTimestampPicos) {
-    this(parameterCount, new ArrayList<>(parameterCount), enableTimestampPicos);
+    this(parameterCount, enableTimestampPicos, true);
+  }
+
+  BigQueryParameterHandler(
+      int parameterCount, boolean enableTimestampPicos, boolean recordTelemetry) {
+    this(parameterCount, new ArrayList<>(parameterCount), enableTimestampPicos, recordTelemetry);
   }
 
   BigQueryParameterHandler(
       int parameterCount,
       ArrayList<BigQueryJdbcParameter> parametersList,
       boolean enableTimestampPicos) {
+    this(parameterCount, parametersList, enableTimestampPicos, true);
+  }
+
+  BigQueryParameterHandler(
+      int parameterCount,
+      ArrayList<BigQueryJdbcParameter> parametersList,
+      boolean enableTimestampPicos,
+      boolean recordTelemetry) {
     this.parametersArraySize = parameterCount;
     this.parametersList = parametersList;
     this.enableTimestampPicos = enableTimestampPicos;
+    this.recordTelemetry = recordTelemetry;
   }
 
   // Indicates whether the parameter is input, output or both
@@ -155,6 +220,18 @@ class BigQueryParameterHandler {
       }
     }
 
+    // Civil java.time values are sent as their digits. Boxing into java.sql would shift
+    // 1582-10-05..14 (no such days in its calendar) and drop sub-second TIME digits.
+    if (parameterValue instanceof LocalDate) {
+      return DATE_DIGITS.format((LocalDate) parameterValue);
+    }
+    if (parameterValue instanceof LocalTime) {
+      return TIME_MICROS.format((LocalTime) parameterValue);
+    }
+    if (parameterValue instanceof LocalDateTime) {
+      return DATETIME_MICROS.format((LocalDateTime) parameterValue);
+    }
+
     if (parameterValue instanceof Timestamp) {
       // DATETIME slot: JVM-local wall-clock digits, six-digit fraction, no offset (prior
       // behaviour).
@@ -224,7 +301,7 @@ class BigQueryParameterHandler {
     parameter.setParamType(BigQueryStatementParameterType.UNSPECIFIED);
     parameter.setScale(-1);
 
-    TelemetryManager.recordFeatureUsage(DriverFeature.DRIVER_FEATURE_PARAMETER_BINDING);
+    recordBinding();
 
     LOG.finest("Parameter set { %s }", parameter.toString());
   }
@@ -241,6 +318,8 @@ class BigQueryParameterHandler {
     parameter.setParamName("");
     parameter.setParamType(BigQueryStatementParameterType.UNSPECIFIED);
     parameter.setScale(-1);
+
+    recordBinding();
 
     LOG.finest("Parameter set { %s }", parameter.toString());
   }
@@ -336,7 +415,7 @@ class BigQueryParameterHandler {
       parametersList.add(parameter);
     }
 
-    TelemetryManager.recordFeatureUsage(DriverFeature.DRIVER_FEATURE_PARAMETER_BINDING);
+    recordBinding();
 
     LOG.finest("Parameter set { %s }", parameter.toString());
   }
@@ -362,7 +441,7 @@ class BigQueryParameterHandler {
     parameter.setParamType(paramType);
     parameter.setScale(scale);
 
-    TelemetryManager.recordFeatureUsage(DriverFeature.DRIVER_FEATURE_PARAMETER_BINDING);
+    recordBinding();
 
     LOG.finest("Parameter set { %s }", parameter.toString());
   }

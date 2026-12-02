@@ -52,7 +52,6 @@ import java.sql.SQLWarning;
 import java.sql.Statement;
 import java.sql.Time;
 import java.sql.Timestamp;
-import java.time.LocalTime;
 import java.time.ZoneId;
 import java.util.Calendar;
 import java.util.List;
@@ -72,6 +71,9 @@ public abstract class BigQueryBaseResultSet extends BigQueryNoOpsResultSet
   protected final boolean isNested;
   protected boolean isClosed = false;
   protected boolean wasNull = false;
+  // getMetaData() is commonly called inside row loops; cache the immutable wrapper and record
+  // the adoption signal once per result set. ResultSet is single-threaded by JDBC contract.
+  private ResultSetMetaData cachedMetaData;
   private int fetchSize = -1;
   private Job job;
   private SQLWarning warnings;
@@ -259,21 +261,26 @@ public abstract class BigQueryBaseResultSet extends BigQueryNoOpsResultSet
   @Override
   public ResultSetMetaData getMetaData() throws SQLException {
     checkClosed();
-    String connectionId = this.statement != null ? this.statement.connectionId : null;
-    ResultSetMetaData metaData;
-    try (BigQueryJdbcMdc.MdcCloseable mdc = BigQueryJdbcMdc.registerInstance(connectionId)) {
-      if (this.isNested) {
-        metaData = BigQueryResultSetMetadata.of(this.schemaFieldList, this.statement);
-      } else {
-        metaData = BigQueryResultSetMetadata.of(this.schema.getFields(), this.statement);
+    if (this.cachedMetaData == null) {
+      String connectionId = this.statement != null ? this.statement.connectionId : null;
+      ResultSetMetaData metaData;
+      try (BigQueryJdbcMdc.MdcCloseable mdc = BigQueryJdbcMdc.registerInstance(connectionId)) {
+        if (this.isNested) {
+          metaData = BigQueryResultSetMetadata.of(this.schemaFieldList, this.statement);
+        } else {
+          metaData = BigQueryResultSetMetadata.of(this.schema.getFields(), this.statement);
+        }
       }
+      this.cachedMetaData =
+          BigQueryJdbcContextProxy.wrap(metaData, ResultSetMetaData.class, connectionId);
+      // Always a user call: no driver code invokes ResultSet.getMetaData(), so this is recorded
+      // regardless of whether the owning statement is internal (e.g. the result set that
+      // DatabaseMetaData.getExportedKeys hands back to the user).
+      TelemetryManager.recordFeatureUsage(
+          DriverFeature.DRIVER_FEATURE_METADATA_RETRIEVAL,
+          "DRIVER_FEATURE_RESULTSET_METADATA_RETRIEVAL");
     }
-
-    TelemetryManager.recordFeatureUsage(
-        DriverFeature.DRIVER_FEATURE_METADATA_RETRIEVAL,
-        "DRIVER_FEATURE_RESULTSET_METADATA_RETRIEVAL");
-
-    return BigQueryJdbcContextProxy.wrap(metaData, ResultSetMetaData.class, connectionId);
+    return this.cachedMetaData;
   }
 
   @Override
@@ -291,7 +298,11 @@ public abstract class BigQueryBaseResultSet extends BigQueryNoOpsResultSet
   @Override
   public Statement getStatement() throws SQLException {
     checkClosed();
-    return this.statement;
+    if (this.statement == null || this.statement.isInternal()) {
+      return null;
+    }
+    Statement proxy = this.statement.getLogicalStatementProxy();
+    return proxy != null ? proxy : this.statement;
   }
 
   @Override
@@ -313,25 +324,27 @@ public abstract class BigQueryBaseResultSet extends BigQueryNoOpsResultSet
 
   abstract Object getObjectInternal(int columnIndex) throws SQLException;
 
+  private Object getTemporalValue(int columnIndex, StandardSQLTypeName bqType, ZoneId zone)
+      throws SQLException {
+    return BigQueryTemporalUtility.isCivilTemporalType(bqType)
+        ? getObjectInternal(columnIndex)
+        : getObject(columnIndex, zone);
+  }
+
   @Override
   public <T> T getObject(int columnIndex, Class<T> type) throws SQLException {
     LOG.finestTrace("getObject");
     try {
-      if (type == LocalTime.class || type == String.class) {
-        StandardSQLTypeName bqType = getStandardSQLTypeName(columnIndex);
-        if (bqType == StandardSQLTypeName.TIME) {
-          return BigQueryTypeRegistry.convert(getObjectInternal(columnIndex), bqType, type, null);
-        }
+      StandardSQLTypeName bqType = getStandardSQLTypeName(columnIndex);
+      if (type != null && BigQueryTemporalUtility.isCivilTemporalType(bqType)) {
+        return BigQueryTypeRegistry.convert(getObjectInternal(columnIndex), bqType, type, null);
       }
       Object value = getObject(columnIndex);
       if (value == null) {
         return null;
       }
-      if (type != null && !type.isInstance(value)) {
-        StandardSQLTypeName bqType = getStandardSQLTypeName(columnIndex);
-        if (bqType == StandardSQLTypeName.TIMESTAMP) {
-          return BigQueryTypeRegistry.convert(value, bqType, type, null);
-        }
+      if (type != null && !type.isInstance(value) && bqType == StandardSQLTypeName.TIMESTAMP) {
+        return BigQueryTypeRegistry.convert(value, bqType, type, null);
       }
       return BigQueryTypeRegistry.convert(value, type);
     } catch (RuntimeException e) {
@@ -574,7 +587,7 @@ public abstract class BigQueryBaseResultSet extends BigQueryNoOpsResultSet
     StandardSQLTypeName bqType = getStandardSQLTypeName(columnIndex);
     ZoneId zone = getEffectiveZone(bqType, cal);
     try {
-      Object value = getObject(columnIndex, zone);
+      Object value = getTemporalValue(columnIndex, bqType, zone);
       return BigQueryTypeRegistry.convert(value, bqType, Date.class, zone);
     } catch (BigQueryJdbcException e) {
       throw createCoercionException(columnIndex, Date.class, e);
@@ -590,7 +603,7 @@ public abstract class BigQueryBaseResultSet extends BigQueryNoOpsResultSet
     }
     ZoneId zone = getEffectiveZone(bqType, cal);
     try {
-      Object value = getObject(columnIndex, zone);
+      Object value = getTemporalValue(columnIndex, bqType, zone);
       return BigQueryTypeRegistry.convert(value, bqType, Time.class, zone);
     } catch (BigQueryJdbcException e) {
       throw createCoercionException(columnIndex, Time.class, e);
@@ -606,7 +619,7 @@ public abstract class BigQueryBaseResultSet extends BigQueryNoOpsResultSet
     }
     ZoneId zone = getEffectiveZone(bqType, cal);
     try {
-      Object value = getObject(columnIndex, zone);
+      Object value = getTemporalValue(columnIndex, bqType, zone);
       return BigQueryTypeRegistry.convert(value, bqType, Timestamp.class, zone);
     } catch (BigQueryJdbcException e) {
       throw createCoercionException(columnIndex, Timestamp.class, e);
@@ -854,7 +867,7 @@ public abstract class BigQueryBaseResultSet extends BigQueryNoOpsResultSet
     this.warningsLoaded = true;
   }
 
-  static BigQueryJdbcException backgroundFetchError(Exception cause) {
+  static BigQueryJdbcException backgroundFetchError(Throwable cause) {
     String msg = "Error occurred while fetching query results";
     return cause instanceof BigQueryException
         ? new BigQueryJdbcException(msg, (BigQueryException) cause)

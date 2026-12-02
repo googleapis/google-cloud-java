@@ -16,10 +16,12 @@
 
 package com.google.cloud.grpc;
 
+import com.google.api.core.InternalApi;
 import com.google.common.base.Preconditions;
 import io.opencensus.metrics.LabelKey;
 import io.opencensus.metrics.LabelValue;
 import io.opencensus.metrics.MetricRegistry;
+import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.metrics.Meter;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -131,8 +133,8 @@ public class GcpManagedChannelOptions {
     /**
      * Sets the channel pool configuration for the {@link GcpManagedChannel}.
      *
-     * @param channelPoolOptions a {@link GcpChannelPoolOptions} to use as a channel pool
-     *     configuration.
+     * @param channelPoolOptions a {@link GcpManagedChannelOptions.GcpChannelPoolOptions} to use as
+     *     a channel pool configuration.
      */
     public Builder withChannelPoolOptions(GcpChannelPoolOptions channelPoolOptions) {
       this.channelPoolOptions = channelPoolOptions;
@@ -142,11 +144,11 @@ public class GcpManagedChannelOptions {
     /**
      * Sets the metrics configuration for the {@link GcpManagedChannel}.
      *
-     * <p>If a {@link MetricRegistry} is provided in {@link GcpMetricsOptions} then the
-     * GcpManagedChannel will emit metrics using that registry. The metrics options also allow to
-     * set up labels (tags) and a prefix for metrics names. The GcpManagedChannel will add its own
-     * label "pool_index" with values "pool-0", "pool-1", etc. for each instance of
-     * GcpManagedChannel created.
+     * <p>If a {@link MetricRegistry} is provided in {@link
+     * GcpManagedChannelOptions.GcpMetricsOptions} then the GcpManagedChannel will emit metrics
+     * using that registry. The metrics options also allow to set up labels (tags) and a prefix for
+     * metrics names. The GcpManagedChannel will add its own label "pool_index" with values
+     * "pool-0", "pool-1", etc. for each instance of GcpManagedChannel created.
      *
      * <p>Example usage (e. g. with export to Cloud Monitoring)
      *
@@ -171,7 +173,8 @@ public class GcpManagedChannelOptions {
      * // Use the pool that will emit metrics which will be exported to Cloud Monitoring.
      * </pre>
      *
-     * @param metricsOptions a {@link GcpMetricsOptions} to use as metrics configuration.
+     * @param metricsOptions a {@link GcpManagedChannelOptions.GcpMetricsOptions} to use as metrics
+     *     configuration.
      */
     public Builder withMetricsOptions(GcpMetricsOptions metricsOptions) {
       this.metricsOptions = metricsOptions;
@@ -181,7 +184,8 @@ public class GcpManagedChannelOptions {
     /**
      * Sets the resiliency configuration for the {@link GcpManagedChannel}.
      *
-     * @param resiliencyOptions a {@link GcpResiliencyOptions} to use as resiliency configuration.
+     * @param resiliencyOptions a {@link GcpManagedChannelOptions.GcpResiliencyOptions} to use as
+     *     resiliency configuration.
      */
     public Builder withResiliencyOptions(GcpResiliencyOptions resiliencyOptions) {
       this.resiliencyOptions = resiliencyOptions;
@@ -713,12 +717,14 @@ public class GcpManagedChannelOptions {
       /**
        * Sets the strategy for picking the least busy channel from the pool.
        *
-       * <p>Defaults to {@link ChannelPickStrategy#POWER_OF_TWO} which avoids the thundering herd
-       * problem by sampling two channels with replacement and picking the less busy one. The first
-       * sample wins ties, with no channel-warmth preference. Inactive samples are retried.
+       * <p>Defaults to {@link GcpManagedChannelOptions.ChannelPickStrategy#POWER_OF_TWO} which
+       * avoids the thundering herd problem by sampling two channels with replacement and picking
+       * the less busy one. The first sample wins ties, with no channel-warmth preference. Inactive
+       * samples are retried.
        *
-       * <p>Use {@link ChannelPickStrategy#LINEAR_SCAN} to restore the legacy behavior of scanning
-       * all channels and always picking the one with the lowest picker load.
+       * <p>Use {@link GcpManagedChannelOptions.ChannelPickStrategy#LINEAR_SCAN} to restore the
+       * legacy behavior of scanning all channels and always picking the one with the lowest picker
+       * load.
        *
        * @param strategy the channel pick strategy to use.
        */
@@ -739,6 +745,9 @@ public class GcpManagedChannelOptions {
     @Nullable private final Meter otelMeter;
     @Nullable private final List<String> otelLabelKeys;
     @Nullable private final List<String> otelLabelValues;
+    @Nullable private final Meter builtInMetricsMeter;
+    private final Attributes builtInMetricsAttributes;
+    @Nullable private final String builtInMetricsPoolIndex;
 
     public GcpMetricsOptions(Builder builder) {
       metricRegistry = builder.metricRegistry;
@@ -748,6 +757,9 @@ public class GcpManagedChannelOptions {
       otelMeter = builder.otelMeter;
       otelLabelKeys = builder.otelLabelKeys;
       otelLabelValues = builder.otelLabelValues;
+      builtInMetricsMeter = builder.builtInMetricsMeter;
+      builtInMetricsAttributes = builder.builtInMetricsAttributes;
+      builtInMetricsPoolIndex = builder.builtInMetricsPoolIndex;
     }
 
     public MetricRegistry getMetricRegistry() {
@@ -779,6 +791,45 @@ public class GcpManagedChannelOptions {
     @Nullable
     public List<String> getOtelLabelValues() {
       return otelLabelValues;
+    }
+
+    /**
+     * Returns the meter of the built-in metrics pipeline, or null if built-in channel pool metrics
+     * are disabled.
+     */
+    @InternalApi("For use by Google Cloud client libraries only")
+    @Nullable
+    public Meter getBuiltInMetricsMeter() {
+      return builtInMetricsMeter;
+    }
+
+    /** Returns the attributes added to every built-in channel pool metric of this pool. */
+    @InternalApi("For use by Google Cloud client libraries only")
+    public Attributes getBuiltInMetricsAttributes() {
+      return builtInMetricsAttributes;
+    }
+
+    /**
+     * Returns the pool index added to the built-in channel count metric of this pool, or null if
+     * none was set.
+     */
+    @InternalApi("For use by Google Cloud client libraries only")
+    @Nullable
+    public String getBuiltInMetricsPoolIndex() {
+      return builtInMetricsPoolIndex;
+    }
+
+    /**
+     * Returns the next value for the pool index attribute of the built-in channel pool metrics: "1"
+     * to "10" in creation order, then "other". Values are unique within the process and never
+     * reused. A client library that creates several pools for one client (for example one per
+     * network path) should call this once per client and pass the same value to all of its pools.
+     * If several pools share a pool index, give each of them a different value for at least one
+     * other attribute, for example {@code lane}, so that their counts are reported separately.
+     */
+    @InternalApi("For use by Google Cloud client libraries only")
+    public static String nextBuiltInMetricsPoolIndex() {
+      return GcpChannelPoolBuiltInMetrics.nextPoolIndex();
     }
 
     @Override
@@ -815,6 +866,9 @@ public class GcpManagedChannelOptions {
       private Meter otelMeter;
       private List<String> otelLabelKeys;
       private List<String> otelLabelValues;
+      private Meter builtInMetricsMeter;
+      private Attributes builtInMetricsAttributes;
+      private String builtInMetricsPoolIndex;
 
       /** Constructor for GcpMetricsOptions.Builder. */
       public Builder() {
@@ -823,6 +877,7 @@ public class GcpManagedChannelOptions {
         namePrefix = "";
         otelLabelKeys = new ArrayList<>();
         otelLabelValues = new ArrayList<>();
+        builtInMetricsAttributes = Attributes.empty();
       }
 
       public Builder(GcpMetricsOptions options) {
@@ -837,6 +892,9 @@ public class GcpManagedChannelOptions {
         this.otelMeter = options.getOpenTelemetryMeter();
         this.otelLabelKeys = options.getOtelLabelKeys();
         this.otelLabelValues = options.getOtelLabelValues();
+        this.builtInMetricsMeter = options.getBuiltInMetricsMeter();
+        this.builtInMetricsAttributes = options.getBuiltInMetricsAttributes();
+        this.builtInMetricsPoolIndex = options.getBuiltInMetricsPoolIndex();
       }
 
       public GcpMetricsOptions build() {
@@ -896,6 +954,46 @@ public class GcpManagedChannelOptions {
         }
         this.otelLabelKeys = labelKeys;
         this.otelLabelValues = labelValues;
+        return this;
+      }
+
+      /**
+       * Enables the channel pool metrics that a Google Cloud client library sends to its built-in
+       * metrics pipeline. This is separate from {@link #withOpenTelemetryMeter(Meter)}, which
+       * configures the metrics sent to the application's own OpenTelemetry setup.
+       *
+       * <p>Every pool configured with the same {@code meter} reports through a single process-wide
+       * reader, so pools with the same attributes add up instead of overwriting each other. The
+       * reader reads the pool sizes when metrics are collected, so the values cannot drift.
+       *
+       * <p>This is not intended for application use. The metric names and attributes can change at
+       * any time.
+       *
+       * @param meter the meter of the built-in metrics pipeline, or null to disable.
+       * @param poolAttributes attributes added to every metric of this pool, for example the
+       *     network path that the pool uses.
+       */
+      @InternalApi("For use by Google Cloud client libraries only")
+      public Builder withBuiltInMetrics(@Nullable Meter meter, Attributes poolAttributes) {
+        Preconditions.checkNotNull(poolAttributes, "poolAttributes must not be null.");
+        this.builtInMetricsMeter = meter;
+        this.builtInMetricsAttributes = poolAttributes;
+        return this;
+      }
+
+      /**
+       * Sets the value of the {@code pool_index} attribute on the built-in {@code channel_count}
+       * metric of this pool. Get the value from {@link
+       * GcpManagedChannelOptions.GcpMetricsOptions#nextBuiltInMetricsPoolIndex()}.
+       *
+       * <p>This is not intended for application use.
+       *
+       * @param poolIndex the pool index, or null to report {@code channel_count} without a {@code
+       *     pool_index} attribute.
+       */
+      @InternalApi("For use by Google Cloud client libraries only")
+      public Builder withBuiltInMetricsPoolIndex(@Nullable String poolIndex) {
+        this.builtInMetricsPoolIndex = poolIndex;
         return this;
       }
     }

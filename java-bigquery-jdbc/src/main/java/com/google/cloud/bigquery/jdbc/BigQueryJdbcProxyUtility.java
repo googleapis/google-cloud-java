@@ -24,6 +24,7 @@ import com.google.api.client.http.javanet.NetHttpTransport;
 import com.google.api.gax.httpjson.HttpJsonConscryptUtils;
 import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.auth.http.HttpTransportFactory;
+import com.google.cloud.bigquery.BigQueryOptions;
 import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
 import com.google.cloud.http.HttpTransportOptions;
 import io.grpc.HttpConnectProxiedSocketAddress;
@@ -88,7 +89,7 @@ final class BigQueryJdbcProxyUtility {
     return new SSLConnectionSocketFactory(sslContext) {
       @Override
       protected void prepareSocket(SSLSocket socket) throws IOException {
-        if (Conscrypt.isConscrypt(socket)) {
+        if (CONSCRYPT_PROVIDER != null && Conscrypt.isConscrypt(socket)) {
           try {
             Conscrypt.setNamedGroups(socket, DEFAULT_CONSCRYPT_NAMED_GROUPS);
           } catch (Exception e) {
@@ -151,7 +152,8 @@ final class BigQueryJdbcProxyUtility {
     if (isProxyAuthSetWithoutProxySettings) {
       IllegalArgumentException ex =
           new IllegalArgumentException(
-              "Proxy authentication provided via connection string with no proxy host or port set.");
+              "Proxy authentication provided via connection string with no proxy host or port"
+                  + " set.");
       LOG.severe(ex.getMessage(), ex);
       throw ex;
     }
@@ -177,7 +179,8 @@ final class BigQueryJdbcProxyUtility {
         proxyProperties.containsKey(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME)
             || sslTrustStorePath != null;
 
-    HttpTransportOptions.Builder httpTransportOptionsBuilder = HttpTransportOptions.newBuilder();
+    HttpTransportOptions.Builder httpTransportOptionsBuilder =
+        BigQueryOptions.getDefaultHttpTransportOptions().toBuilder();
     if (hasProxyOrSsl) {
       httpTransportOptionsBuilder.setHttpTransportFactory(
           getHttpTransportFactory(

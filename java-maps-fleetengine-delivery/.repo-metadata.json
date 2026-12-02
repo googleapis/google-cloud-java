@@ -11,5 +11,6 @@
   "repo_short": "java-maps-fleetengine-delivery",
   "distribution_name": "com.google.maps:google-maps-fleetengine-delivery",
   "api_id": "maps-fleetengine-delivery.googleapis.com",
-  "library_type": "GAPIC_AUTO"
+  "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1180397\u0026template=1812135"
 }

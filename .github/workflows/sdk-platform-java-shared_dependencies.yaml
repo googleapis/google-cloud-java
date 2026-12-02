@@ -2,20 +2,24 @@ permissions:
   contents: read
 
 on:
-  push:
-    branches:
-    - main
   pull_request:
     paths:
-    - 'gapic-generator-java-bom/**'
-    - 'gapic-generator-java-pom-parent/**'
-    - 'java-shared-dependencies/**'
+    - 'sdk-platform-java/gapic-generator-java-bom/**'
+    - 'sdk-platform-java/gapic-generator-java-pom-parent/**'
+    - 'sdk-platform-java/java-shared-dependencies/**'
+    - '.github/workflows/sdk-platform-java-shared_dependencies.yaml'
 name: sdk-platform-java shared-dependencies version check
 env:
   BUILD_SUBDIR: sdk-platform-java
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   filter:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     outputs:
       library: ${{ steps.filter.outputs.library }}
     steps:
@@ -33,6 +37,7 @@ jobs:
     if: needs.filter.outputs.library == 'true' && github.repository_owner == 'googleapis'
     name: Shared Dependencies BOM upper-bound check
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
     - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
       with:

@@ -8,9 +8,15 @@ on:
 name: java-cloud-bom release-note-generation-test
 env:
   BUILD_SUBDIR: java-cloud-bom
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   filter:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     outputs:
       library: ${{ steps.filter.outputs.library }}
     steps:
@@ -27,6 +33,7 @@ jobs:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
     - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
       with:
@@ -49,6 +56,7 @@ jobs:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
     - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
       with:

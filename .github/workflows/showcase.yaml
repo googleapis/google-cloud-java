@@ -2,14 +2,17 @@ permissions:
   contents: read
 
 on:
-  push:
-    branches:
-      - main
   pull_request:
 name: showcase
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   filter:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     outputs:
       library: ${{ steps.filter.outputs.library }}
     steps:
@@ -32,6 +35,7 @@ jobs:
     if: ${{ needs.filter.outputs.library == 'true' }}
     name: "showcase (8)"
     runs-on: ubuntu-22.04
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
@@ -122,6 +126,7 @@ jobs:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
     runs-on: ubuntu-22.04
+    timeout-minutes: 90
     strategy:
       matrix:
         java: [ 11, 17, 21, 25, 26 ]
@@ -240,6 +245,7 @@ jobs:
     needs: filter
     if: ${{ (needs.filter.outputs.library == 'true') && github.base_ref != '' }} # Only execute on pull_request trigger event
     runs-on: ubuntu-22.04
+    timeout-minutes: 90
     steps:
       - name: Checkout @ target branch
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -283,11 +289,12 @@ jobs:
   required:
     needs: [ showcase, showcase-java8 ]
     name: conditional-required-check
-    if: ${{ always() }} # Always run even if any "needs" jobs fail
+    if: ${{ !cancelled() }} # Run even if any "needs" jobs fail or are skipped, unless cancelled
     runs-on: ubuntu-22.04
+    timeout-minutes: 90
     steps:
-      - name: Fail if any previous failure
-        if: ${{ contains(needs.*.result, 'failure') }}
+      - name: Fail if any previous failure or cancellation
+        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
         run: exit 1
       - name: Success otherwise
         run: echo "Success!"

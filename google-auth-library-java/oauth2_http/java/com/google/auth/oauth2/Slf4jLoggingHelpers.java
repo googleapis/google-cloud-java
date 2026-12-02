@@ -71,6 +71,8 @@ class Slf4jLoggingHelpers {
             "signedBlob",
             "authorization",
             "subject_token",
+            "actor_token",
+            "access_boundary_session_key",
             "id_token"));
   }
 

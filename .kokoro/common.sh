@@ -74,6 +74,11 @@ function retry_with_backoff {
 
   # failure
   if [[ ${attempts_left} -gt 0 ]]; then
+    # Clear Maven's negative-cache *.lastUpdated markers before retrying so transient
+    # download errors (e.g., HTTP 429) are actually reattempted.
+    if [[ "$1" == "mvn" && -n "${HOME:-}" && -d "${HOME}/.m2/repository" ]]; then
+      find "${HOME}/.m2/repository" -type f -name '*.lastUpdated' -delete || true
+    fi
     echo "failure (${exit_code}), sleeping ${sleep_seconds}..."
     sleep ${sleep_seconds}
     new_attempts=$((${attempts_left} - 1))
@@ -533,12 +538,151 @@ function generate_graalvm_modules_list() {
   module_list="${modules_assigned_list[*]}"
 }
 
+# Modules that the nightly GraalVM jobs build and test as native images.
+#
+# Generated modules share one generator and one build setup, so the nightly
+# tests a few of them instead of all of them:
+# - java-aiplatform (gRPC) and java-compute (REST) are the two largest generated
+#   modules. Their native image builds need the most memory.
+# - java-ftp is a small REST client with google.longrunning operations, numeric
+#   enums and the Locations mixin. java-compute has none of these.
+#
+# The remaining modules contain handwritten code with integration tests. They
+# have no GraalVM job of their own, so the nightly is their only regular native
+# image run.
+graalvm_nightly_modules=(
+  'java-aiplatform'
+  'java-compute'
+  'java-ftp'
+  'java-containeranalysis'
+  'java-dns'
+  'java-notification'
+  'java-resourcemanager'
+  'java-samples'
+  'java-translate'
+)
+
+# Assigns the variable 'module_list' to a comma-delimited list of the modules
+# in graalvm_nightly_modules.
+function generate_graalvm_nightly_modules_list() {
+  # Join array into comma-delimited string without subshell:
+  local IFS=,
+  module_list="${graalvm_nightly_modules[*]}"
+}
+
+# Shared core monorepo dependencies installed before building client modules.
+# Module-specific upstream dependencies such as grpc-gcp-java (required for
+# java-spanner and java-spanner-jdbc) are declared in get_upstream_modules.
+core_always_install_deps=(
+  'java-monitoring/google-cloud-monitoring'
+  'java-monitoring/google-cloud-monitoring-bom'
+  'java-kms/google-cloud-kms'
+  'java-kms/proto-google-cloud-kms-v1'
+  'java-kms/grpc-google-cloud-kms-v1'
+  'google-auth-library-java/appengine'
+  'google-auth-library-java/bom'
+  'google-auth-library-java/cab-token-generator'
+  'google-auth-library-java/credentials'
+  'google-auth-library-java/oauth2_http'
+  'java-common-protos/grpc-google-common-protos'
+  'java-common-protos/proto-google-common-protos'
+  'java-iam/grpc-google-iam-v1'
+  'java-iam/grpc-google-iam-v2'
+  'java-iam/grpc-google-iam-v2beta'
+  'java-iam/grpc-google-iam-v3'
+  'java-iam/grpc-google-iam-v3beta'
+  'java-iam/proto-google-iam-v1'
+  'java-iam/proto-google-iam-v2'
+  'java-iam/proto-google-iam-v2beta'
+  'java-iam/proto-google-iam-v3'
+  'java-iam/proto-google-iam-v3beta'
+  'gapic-libraries-bom'
+  # Required upstream dependency for gax-java, google-cloud-core, and all client libraries
+  'sdk-platform-java/api-common-java'
+  'sdk-platform-java/java-shared-dependencies'
+  'sdk-platform-java/java-shared-dependencies/first-party-dependencies'
+  'sdk-platform-java/java-shared-dependencies/third-party-dependencies'
+  'sdk-platform-java/gapic-generator-java-bom'
+  'sdk-platform-java/java-core/google-cloud-core-bom'
+  'sdk-platform-java/java-core/google-cloud-core'
+  'sdk-platform-java/java-core/google-cloud-core-grpc'
+  'sdk-platform-java/java-core/google-cloud-core-http'
+  'sdk-platform-java/gax-java/gax-bom'
+  'sdk-platform-java/gax-java/gax'
+  'sdk-platform-java/gax-java/gax-grpc'
+  'sdk-platform-java/gax-java/gax-httpjson'
+)
+
+# Returns 0 if the given Maven argument string restricts the reactor via
+# -pl or --projects, or 1 otherwise.
+function has_maven_project_filter() {
+  local args="$1"
+  local -a tokens=()
+  read -r -a tokens <<< "${args}"
+  local token
+  for token in "${tokens[@]}"; do
+    case "${token}" in
+      -pl|-pl=*|--projects|--projects=*)
+        return 0
+        ;;
+    esac
+  done
+  return 1
+}
+
+# Builds the comma-delimited Maven --projects list of monorepo upstream
+# dependencies required by the given module ($1), without including the module
+# itself. Combines core_always_install_deps (excluding grpc-gcp-java) with any
+# module-specific upstream dependencies from get_upstream_modules (expanded via
+# parse_all_submodules).
+function build_upstream_deps_list() {
+  local target_module="$1"
+  local -a deps_list=("${core_always_install_deps[@]}")
+
+  local upstream_modules
+  upstream_modules=$(get_upstream_modules "${target_module}")
+  if [[ -n "${upstream_modules}" ]]; then
+    parse_all_submodules "${upstream_modules// /,}"
+    if [[ -n "${all_submodules}" ]]; then
+      deps_list+=("${all_submodules}")
+    fi
+  fi
+
+  local IFS=,
+  echo "${deps_list[*]}"
+}
+
+# Installs only the monorepo upstream dependencies needed to build and test
+# the given module ($1), without compiling the module itself.
+# Deactivates clirr-compatibility-check so clirr:check does not fork a
+# duplicate compile lifecycle even when -Pquick-build sets <clirr.skip>true</clirr.skip>.
+function install_upstream_deps() {
+  local target_module="$1"
+  local upstream_deps
+  upstream_deps=$(build_upstream_deps_list "${target_module}")
+  printf "Installing upstream dependencies for %s:\n%s\n" "${target_module}" "${upstream_deps}"
+
+  retry_with_backoff 3 10 \
+    mvn install --projects "${upstream_deps}" --also-make \
+      -B -ntp \
+      -U \
+      -Pquick-build \
+      -P=-clirr-compatibility-check \
+      -DtrimStackTrace=false \
+      -Dorg.slf4j.simpleLogger.showDateTime=true \
+      -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
+      -DskipTests=true \
+      -Dmaven.javadoc.skip=true \
+      -Dgcloud.download.skip=true \
+      -Dmaven.wagon.http.retryHandler.count=5 \
+      -T 1C
+}
+
 function install_modules() {
   if [ -z "$1" ]; then
     retry_with_backoff 3 10 \
       mvn install \
         -B -ntp \
-        -U \
         -Pquick-build \
         -DtrimStackTrace=false \
         -Dorg.slf4j.simpleLogger.showDateTime=true \
@@ -555,43 +699,7 @@ function install_modules() {
     always_install_deps_list=(
       # Required upstream dependency for java-spanner and java-spanner-jdbc
       'grpc-gcp-java'
-      'java-monitoring/google-cloud-monitoring'
-      'java-monitoring/google-cloud-monitoring-bom'
-      'java-kms/google-cloud-kms'
-      'java-kms/proto-google-cloud-kms-v1'
-      'java-kms/grpc-google-cloud-kms-v1'
-      'google-auth-library-java/appengine'
-      'google-auth-library-java/bom'
-      'google-auth-library-java/cab-token-generator'
-      'google-auth-library-java/credentials'
-      'google-auth-library-java/oauth2_http'
-      'java-common-protos/grpc-google-common-protos'
-      'java-common-protos/proto-google-common-protos'
-      'java-iam/grpc-google-iam-v1'
-      'java-iam/grpc-google-iam-v2'
-      'java-iam/grpc-google-iam-v2beta'
-      'java-iam/grpc-google-iam-v3'
-      'java-iam/grpc-google-iam-v3beta'
-      'java-iam/proto-google-iam-v1'
-      'java-iam/proto-google-iam-v2'
-      'java-iam/proto-google-iam-v2beta'
-      'java-iam/proto-google-iam-v3'
-      'java-iam/proto-google-iam-v3beta'
-      'gapic-libraries-bom'
-      # Required upstream dependency for gax-java, google-cloud-core, and all client libraries
-      'sdk-platform-java/api-common-java'
-      'sdk-platform-java/java-shared-dependencies'
-      'sdk-platform-java/java-shared-dependencies/first-party-dependencies'
-      'sdk-platform-java/java-shared-dependencies/third-party-dependencies'
-      'sdk-platform-java/gapic-generator-java-bom'
-      'sdk-platform-java/java-core/google-cloud-core-bom'
-      'sdk-platform-java/java-core/google-cloud-core'
-      'sdk-platform-java/java-core/google-cloud-core-grpc'
-      'sdk-platform-java/java-core/google-cloud-core-http'
-      'sdk-platform-java/gax-java/gax-bom'
-      'sdk-platform-java/gax-java/gax'
-      'sdk-platform-java/gax-java/gax-grpc'
-      'sdk-platform-java/gax-java/gax-httpjson'
+      "${core_always_install_deps[@]}"
     )
     # Join dependencies into comma-delimited string without subshell:
     local IFS=,
@@ -617,7 +725,6 @@ function install_modules() {
     retry_with_backoff 3 10 \
       mvn install --projects "$all_submodules,$always_install_deps" --also-make \
         -B -ntp \
-        -U \
         -Pquick-build \
         -DtrimStackTrace=false \
         -Dorg.slf4j.simpleLogger.showDateTime=true \
@@ -724,4 +831,56 @@ function install_repo_modules {
   echo "Installing this repo's modules to local maven."
   mvn -q -B -ntp install ${projects_arg} \
     -Dcheckstyle.skip -Dfmt.skip -DskipTests -T 1C
+}
+
+# Removes non-report Maven build artifacts from **/target/ directories while
+# preserving Kokoro/Sponge log files (*sponge_log.xml and *sponge_log.txt)
+# and pruning any directories left empty underneath target/ (including target/
+# itself if empty).
+#
+# Kokoro's artifact collection rsyncs the entire workspace delta from the VM
+# before filtering by define_artifacts, so stripping compiled .class/.jar and
+# generated files from target/ avoids transferring hundreds of MBs of build
+# outputs back to the host.
+#
+# Optional $1: root directory to scan (defaults to '.').
+function cleanup_non_report_targets() {
+  local root_dir="."
+  if [[ $# -gt 0 ]]; then
+    root_dir="$1"
+  fi
+  if [[ -z "${root_dir}" ]]; then
+    echo "Refusing to clean target directories: empty root path" >&2
+    return 1
+  fi
+  if [[ ! -d "${root_dir}" ]]; then
+    return 0
+  fi
+
+  local resolved_root
+  resolved_root=$(realpath "${root_dir}")
+  if [[ -z "${resolved_root}" || "${resolved_root}" == "/" ]]; then
+    echo "Refusing to clean target directories under root path: ${root_dir}" >&2
+    return 1
+  fi
+
+  local start_seconds="${SECONDS}"
+  local cleaned_dirs=0
+  local target_dir
+
+  while IFS= read -r -d '' target_dir; do
+    cleaned_dirs=$((cleaned_dirs + 1))
+    find "${target_dir}" ! -type d \
+      ! -name '*sponge_log.xml' \
+      ! -name '*sponge_log.txt' \
+      -delete 2>/dev/null || true
+    find "${target_dir}" -depth -type d -empty -delete 2>/dev/null || true
+  done < <(
+    find -H "${resolved_root}" -mindepth 1 \
+      \( -name .git -o -name target \) -prune \
+      -name target -type d -print0 2>/dev/null || true
+  )
+
+  local elapsed=$((SECONDS - start_seconds))
+  echo "Cleaned non-report artifacts from ${cleaned_dirs} target directory(ies) in ${elapsed}s"
 }

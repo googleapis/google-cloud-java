@@ -33,6 +33,7 @@ import static com.google.cloud.bigquery.StandardSQLTypeName.TIMESTAMP;
 import static com.google.cloud.bigquery.jdbc.BigQueryErrorMessage.CUSTOMER_TYPE_MAPPING_NOT_SUPPORTED;
 import static com.google.cloud.bigquery.jdbc.utils.TestUtilities.arraySchemaAndValue;
 import static com.google.cloud.bigquery.jdbc.utils.TestUtilities.primitiveSchemaAndValue;
+import static com.google.cloud.bigquery.jdbc.utils.TestUtilities.rangeField;
 import static com.google.common.io.BaseEncoding.base64;
 import static com.google.common.truth.Truth.assertThat;
 import static java.time.Month.MARCH;
@@ -42,16 +43,19 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.google.cloud.Tuple;
 import com.google.cloud.bigquery.Field;
+import com.google.cloud.bigquery.Field.Mode;
 import com.google.cloud.bigquery.FieldList;
 import com.google.cloud.bigquery.FieldValue;
 import com.google.cloud.bigquery.FieldValue.Attribute;
 import com.google.cloud.bigquery.FieldValueList;
 import com.google.cloud.bigquery.LegacySQLTypeName;
+import com.google.cloud.bigquery.Range;
 import com.google.cloud.bigquery.jdbc.rules.TimeZoneRule;
 import com.google.common.io.BaseEncoding;
 import java.math.BigDecimal;
 import java.sql.Array;
 import java.sql.Date;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.SQLFeatureNotSupportedException;
 import java.sql.Struct;
@@ -195,18 +199,16 @@ public class BigQueryJsonStructTest {
         .isEqualTo(new byte[][] {"one".getBytes(), "two".getBytes()});
     assertThat(struct.toString())
         .isEqualTo(
-            "{\"INT64_arr_column\":[10,20],"
-                + "\"BOOL_arr_column\":[true,false],"
-                + "\"FLOAT64_arr_column\":[11.2,33.4],"
-                + "\"NUMERIC_arr_column\":[11.2657,33.4657],"
+            "{\"INT64_arr_column\":[10,20],\"BOOL_arr_column\":[true,false],"
+                + "\"FLOAT64_arr_column\":[11.2,33.4],\"NUMERIC_arr_column\":[11.2657,33.4657],"
                 + "\"BIGNUMERIC_arr_column\":[11.2657,33.4657],"
-                + "\"STRING_arr_column\":[\"one\",\"two\"],"
-                + "\"TIMESTAMP_arr_column\":[\"2023-03-30 11:14:19.82\",\"2023-03-31 11:14:19.82\"],"
+                + "\"STRING_arr_column\":[\"one\",\"two\"],\"TIMESTAMP_arr_column\":[\"2023-03-30"
+                + " 11:14:19.82\",\"2023-03-31 11:14:19.82\"],"
                 + "\"DATE_arr_column\":[\"2023-03-30\",\"2023-03-31\"],"
-                + "\"TIME_arr_column\":[\"11:14:19.82\",\"11:14:20.82\"],"
-                + "\"DATETIME_arr_column\":[\"2023-03-30 11:14:19.82\",\"2023-03-30 11:15:19.82\"],"
-                + "\"GEOGRAPHY_arr_column\":[\"POINT(-122 47)\",\"POINT(-122 48)\"],"
-                + "\"BYTES_arr_column\":[\"b25l\",\"dHdv\"]}");
+                + "\"TIME_arr_column\":[\"11:14:19.82\",\"11:14:20.82\"],\"DATETIME_arr_column\":[\"2023-03-30"
+                + " 11:14:19.82\",\"2023-03-30"
+                + " 11:15:19.82\"],\"GEOGRAPHY_arr_column\":[\"POINT(-122 47)\",\"POINT(-122"
+                + " 48)\"],\"BYTES_arr_column\":[\"b25l\",\"dHdv\"]}");
   }
 
   @Test
@@ -249,6 +251,32 @@ public class BigQueryJsonStructTest {
 
     assertThat(profileStruct.getAttributes()).isEqualTo(asList("Arya", 15L, false).toArray());
     assertThat(addressStruct.getAttributes()).isEqualTo(asList("Michigan", 49086L).toArray());
+  }
+
+  @Test
+  public void structOfRanges() throws SQLException {
+    FieldList schema =
+        FieldList.of(
+            rangeField("ts_range", "TIMESTAMP"),
+            rangeField("dt_ranges", "DATETIME").toBuilder().setMode(Mode.REPEATED).build());
+    FieldValue tsRange = FieldValue.of(Attribute.RANGE, Range.of("[1767225600.000000, UNBOUNDED)"));
+    FieldValue dtRanges =
+        FieldValue.of(
+            Attribute.REPEATED,
+            asList(
+                FieldValue.of(
+                    Attribute.RANGE, Range.of("[2026-01-01T00:00:00, 2026-12-31T23:59:59)"))));
+    FieldValue structValue = FieldValue.of(RECORD, FieldValueList.of(asList(tsRange, dtRanges)));
+
+    Object[] attributes = new BigQueryJsonStruct(schema, structValue).getAttributes();
+
+    assertThat(attributes[0]).isEqualTo("[2026-01-01 00:00:00.000000, UNBOUNDED)");
+    String expectedDtRange = "[2026-01-01 00:00:00.000000, 2026-12-31 23:59:59.000000)";
+    Array dtArray = (Array) attributes[1];
+    assertThat((Object[]) dtArray.getArray()).asList().containsExactly(expectedDtRange);
+    ResultSet dtResultSet = dtArray.getResultSet();
+    assertThat(dtResultSet.next()).isTrue();
+    assertThat(dtResultSet.getString(2)).isEqualTo(expectedDtRange);
   }
 
   @Test

@@ -97,8 +97,9 @@ public abstract class ResumableUploadOptions {
   public abstract static class Builder {
     /**
      * Sets the chunk size in bytes. The payload is sent in chunks of this size, and each chunk is
-     * buffered in memory so it can be resent if the upload needs to recover. Must be positive;
-     * defaults to 8 MB.
+     * buffered in memory so it can be resent if the upload needs to recover. If the server
+     * specifies a chunk granularity, the effective chunk size is rounded down to a multiple of that
+     * granularity (or raised to the granularity if smaller). Must be positive; defaults to 8 MB.
      */
     public abstract Builder setChunkSize(int chunkSize);
 
@@ -113,15 +114,15 @@ public abstract class ResumableUploadOptions {
     public abstract Builder setGlobalTimeout(@Nullable Duration globalTimeout);
 
     /**
-     * Returns the global upload timeout, or {@code null} if unset. See {@link
-     * #setGlobalTimeout(Duration)}.
+     * Returns the global upload timeout, or {@code null} if unset. See {@link #setGlobalTimeout}.
      */
     public abstract @Nullable Duration getGlobalTimeout();
 
     /**
      * Sets the listener notified of upload progress and state transitions. Updates are delivered in
-     * order, beginning with {@link ResumableUploadProgress#STATE_STARTING}. Callbacks are
-     * dispatched on the client's background executor.
+     * order, beginning with <code>{@link ResumableUploadProgress#STATE_STARTING "STARTING"}</code>
+     * for new uploads or <code>{@link ResumableUploadProgress#STATE_RECOVERING "RECOVERING"}</code>
+     * for resumed uploads. Callbacks are dispatched on the client's background executor.
      */
     public abstract Builder setProgressListener(
         @Nullable ResumableUploadProgressListener progressListener);

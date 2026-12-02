@@ -425,6 +425,306 @@ java-bigquery/google-cloud-bigquery/Bar.java"
   unset TEST_MODIFIED_FILES
 }
 
+# Test that the nightly GraalVM jobs can test every module in
+# graalvm_nightly_modules: each one is a module of the root pom.xml and has
+# tests that the 'native' Maven profile runs (IT*.java or *ClientTest.java).
+function test_graalvm_nightly_modules {
+  pushd "${scriptDir}/.." >/dev/null
+
+  if (( ${#graalvm_nightly_modules[@]} == 0 )); then
+    echo "graalvm_nightly_modules is empty"
+    exit 1
+  fi
+
+  local root_modules
+  root_modules=$(extract_pom_modules pom.xml)
+  local module
+  for module in "${graalvm_nightly_modules[@]}"; do
+    if [[ ! " ${root_modules} " == *" ${module} "* ]]; then
+      echo "graalvm_nightly_modules has ${module}, which is not a module of the root pom.xml"
+      exit 1
+    fi
+    if ! find "${module}" -path '*/src/test/java/*' \( -name 'IT*.java' -o -name '*ClientTest.java' \) -print -quit 2>/dev/null | grep -q .; then
+      echo "graalvm_nightly_modules has ${module}, which has no tests that the native profile runs"
+      exit 1
+    fi
+  done
+
+  generate_graalvm_nightly_modules_list
+  local expected
+  expected=$(printf '%s,' "${graalvm_nightly_modules[@]}")
+  if [[ "${module_list}" != "${expected%,}" ]]; then
+    echo "generate_graalvm_nightly_modules_list failed: got ${module_list}"
+    exit 1
+  fi
+
+  popd >/dev/null
+}
+
+# Test that cleanup_non_report_targets deletes compiled build outputs under
+# **/target/ while preserving pre- and post-coerced sponge logs and non-target files.
+function test_cleanup_non_report_targets {
+  local tmp_root
+  tmp_root=$(mktemp -d)
+
+  mkdir -p \
+    "${tmp_root}/mod-a/target/classes/com/example" \
+    "${tmp_root}/mod-a/target/failsafe-reports/job/MyIT" \
+    "${tmp_root}/mod-b/sub/target/classes" \
+    "${tmp_root}/mod-a/src/main/java" \
+    "${tmp_root}/mod-a/my-target" \
+    "${tmp_root}/.git/target" \
+    "${tmp_root}/mod-c"
+
+  touch \
+    "${tmp_root}/mod-a/target/classes/com/example/Foo.class" \
+    "${tmp_root}/mod-a/target/mod-a-1.0.jar" \
+    "${tmp_root}/mod-a/target/.flattened-pom.xml" \
+    "${tmp_root}/mod-a/target/failsafe-reports/job/MyIT/sponge_log.xml" \
+    "${tmp_root}/mod-a/target/failsafe-reports/job/MyIT/sponge_log.txt" \
+    "${tmp_root}/mod-a/target/failsafe-reports/TEST-MyIT-sponge_log.xml" \
+    "${tmp_root}/mod-a/target/failsafe-reports/MyIT-sponge_log.txt" \
+    "${tmp_root}/mod-a/target/failsafe-reports/failsafe-summary.xml" \
+    "${tmp_root}/mod-b/sub/target/classes/Bar.class" \
+    "${tmp_root}/mod-a/src/main/java/Foo.java" \
+    "${tmp_root}/mod-a/my-target/keep.txt" \
+    "${tmp_root}/.git/target/keep-git.txt" \
+    "${tmp_root}/mod-c/target"
+
+  if ! (set -eo pipefail; cleanup_non_report_targets "${tmp_root}") >/dev/null; then
+    echo "cleanup_non_report_targets failed under set -eo pipefail"
+    rm -rf "${tmp_root}"
+    exit 1
+  fi
+
+  local p
+  for p in \
+    "${tmp_root}/mod-a/target/classes" \
+    "${tmp_root}/mod-a/target/mod-a-1.0.jar" \
+    "${tmp_root}/mod-a/target/.flattened-pom.xml" \
+    "${tmp_root}/mod-a/target/failsafe-reports/failsafe-summary.xml" \
+    "${tmp_root}/mod-b/sub/target"; do
+    if [[ -e "${p}" ]]; then
+      echo "cleanup_non_report_targets failed to remove ${p}"
+      rm -rf "${tmp_root}"
+      exit 1
+    fi
+  done
+
+  for p in \
+    "${tmp_root}/mod-a/target/failsafe-reports/job/MyIT/sponge_log.xml" \
+    "${tmp_root}/mod-a/target/failsafe-reports/job/MyIT/sponge_log.txt" \
+    "${tmp_root}/mod-a/target/failsafe-reports/TEST-MyIT-sponge_log.xml" \
+    "${tmp_root}/mod-a/target/failsafe-reports/MyIT-sponge_log.txt" \
+    "${tmp_root}/mod-a/src/main/java/Foo.java" \
+    "${tmp_root}/mod-a/my-target/keep.txt" \
+    "${tmp_root}/.git/target/keep-git.txt" \
+    "${tmp_root}/mod-c/target"; do
+    if [[ ! -f "${p}" ]]; then
+      echo "cleanup_non_report_targets unexpectedly removed ${p}"
+      rm -rf "${tmp_root}"
+      exit 1
+    fi
+  done
+  rm -rf "${tmp_root}"
+
+  # Verify no target/ directories and default '.' argument both succeed cleanly
+  local empty_root
+  empty_root=$(mktemp -d)
+  mkdir -p "${empty_root}/mod-a/src/main/java"
+  touch "${empty_root}/mod-a/src/main/java/Keep.java"
+  if ! (set -eo pipefail; cleanup_non_report_targets "${empty_root}") >/dev/null || \
+     [[ ! -f "${empty_root}/mod-a/src/main/java/Keep.java" ]]; then
+    echo "cleanup_non_report_targets failed on tree without target/ dirs"
+    rm -rf "${empty_root}"
+    exit 1
+  fi
+
+  mkdir -p "${empty_root}/mod-default/target/classes"
+  touch "${empty_root}/mod-default/target/classes/Default.class"
+  if ! (set -eo pipefail; cd "${empty_root}" && cleanup_non_report_targets) >/dev/null || \
+     [[ -e "${empty_root}/mod-default/target" ]]; then
+    echo "cleanup_non_report_targets failed with default '.' root"
+    rm -rf "${empty_root}"
+    exit 1
+  fi
+  rm -rf "${empty_root}"
+
+  # Verify root and empty paths are refused safely
+  local unsafe_root
+  for unsafe_root in "" "/" "/.."; do
+    if (cleanup_non_report_targets "${unsafe_root}") >/dev/null 2>&1; then
+      echo "cleanup_non_report_targets should refuse unsafe root '${unsafe_root}'"
+      exit 1
+    fi
+  done
+}
+
+# Test has_maven_project_filter accurately detects -pl and --projects flags
+# without false positives from property values or empty arguments.
+function test_has_maven_project_filter {
+  if has_maven_project_filter ""; then
+    echo "has_maven_project_filter should return false for empty args"
+    exit 1
+  fi
+  if has_maven_project_filter "-P bigtable-emulator-it"; then
+    echo "has_maven_project_filter should return false without -pl/--projects"
+    exit 1
+  fi
+  if has_maven_project_filter "-P bigtable-prod-it -Dbigtable.project=gcloud-devel -Dfoo=-pl -Dit.test=IT*"; then
+    echo "has_maven_project_filter should return false when -pl only appears inside a property value"
+    exit 1
+  fi
+  if ! has_maven_project_filter "-pl google-cloud-bigtable -P bigtable-prod-it"; then
+    echo "has_maven_project_filter failed to detect '-pl <module>'"
+    exit 1
+  fi
+  if ! has_maven_project_filter "-P bigtable-prod-it -pl=google-cloud-bigtable"; then
+    echo "has_maven_project_filter failed to detect '-pl=<module>'"
+    exit 1
+  fi
+  if ! has_maven_project_filter "--projects google-cloud-bigtable"; then
+    echo "has_maven_project_filter failed to detect '--projects <module>'"
+    exit 1
+  fi
+  if ! has_maven_project_filter "--projects=google-cloud-bigtable"; then
+    echo "has_maven_project_filter failed to detect '--projects=<module>'"
+    exit 1
+  fi
+}
+
+# Test build_upstream_deps_list computes the exact monorepo upstream dependency
+# list for install_upstream_deps without including the target module itself or
+# unconditionally pulling in grpc-gcp-java.
+function test_build_upstream_deps_list {
+  pushd "${scriptDir}/.." >/dev/null
+
+  # 1. java-bigtable: excludes java-bigtable/* and grpc-gcp-java, includes core deps.
+  local bt_deps
+  bt_deps=$(build_upstream_deps_list "java-bigtable")
+  if [[ ",${bt_deps}," == *",java-bigtable"* ]]; then
+    echo "build_upstream_deps_list for java-bigtable should exclude java-bigtable: got ${bt_deps}"
+    exit 1
+  fi
+  if [[ ",${bt_deps}," == *",grpc-gcp-java,"* ]]; then
+    echo "build_upstream_deps_list for java-bigtable should exclude grpc-gcp-java: got ${bt_deps}"
+    exit 1
+  fi
+  if [[ ",${bt_deps}," != *",java-monitoring/google-cloud-monitoring,"* ]] || \
+     [[ ",${bt_deps}," != *",sdk-platform-java/gax-java/gax,"* ]] || \
+     [[ ",${bt_deps}," != *",google-auth-library-java/oauth2_http,"* ]] || \
+     [[ ",${bt_deps}," != *",gapic-libraries-bom,"* ]]; then
+    echo "build_upstream_deps_list for java-bigtable missing core deps: got ${bt_deps}"
+    exit 1
+  fi
+
+  # 2. java-spanner: includes grpc-gcp-java, excludes java-spanner/*.
+  local spanner_deps
+  spanner_deps=$(build_upstream_deps_list "java-spanner")
+  if [[ ",${spanner_deps}," != *",grpc-gcp-java,"* ]]; then
+    echo "build_upstream_deps_list for java-spanner should include grpc-gcp-java: got ${spanner_deps}"
+    exit 1
+  fi
+  if [[ ",${spanner_deps}," == *",java-spanner"* ]]; then
+    echo "build_upstream_deps_list for java-spanner should exclude java-spanner: got ${spanner_deps}"
+    exit 1
+  fi
+
+  # 3. java-bigquery: includes java-bigquerystorage submodules, excludes java-bigquery/* and grpc-gcp-java.
+  local bq_deps
+  bq_deps=$(build_upstream_deps_list "java-bigquery")
+  if [[ ",${bq_deps}," != *",java-bigquerystorage/google-cloud-bigquerystorage,"* ]]; then
+    echo "build_upstream_deps_list for java-bigquery should include java-bigquerystorage submodules: got ${bq_deps}"
+    exit 1
+  fi
+  if [[ ",${bq_deps}," == *",java-bigquery/"* || ",${bq_deps}," == *",java-bigquery,"* ]]; then
+    echo "build_upstream_deps_list for java-bigquery should exclude java-bigquery: got ${bq_deps}"
+    exit 1
+  fi
+  if [[ ",${bq_deps}," == *",grpc-gcp-java,"* ]]; then
+    echo "build_upstream_deps_list for java-bigquery should exclude grpc-gcp-java: got ${bq_deps}"
+    exit 1
+  fi
+
+  # 4. java-spanner-jdbc: includes java-spanner submodules and grpc-gcp-java, excludes java-spanner-jdbc.
+  local spanner_jdbc_deps
+  spanner_jdbc_deps=$(build_upstream_deps_list "java-spanner-jdbc")
+  if [[ ",${spanner_jdbc_deps}," != *",java-spanner/google-cloud-spanner,"* ]] || \
+     [[ ",${spanner_jdbc_deps}," != *",grpc-gcp-java,"* ]]; then
+    echo "build_upstream_deps_list for java-spanner-jdbc should include java-spanner submodules and grpc-gcp-java: got ${spanner_jdbc_deps}"
+    exit 1
+  fi
+  if [[ ",${spanner_jdbc_deps}," == *",java-spanner-jdbc"* ]]; then
+    echo "build_upstream_deps_list for java-spanner-jdbc should exclude java-spanner-jdbc: got ${spanner_jdbc_deps}"
+    exit 1
+  fi
+
+  popd >/dev/null
+}
+
+# Test that install_modules preserves its exact existing behavior (including
+# target submodules and grpc-gcp-java) and install_upstream_deps passes
+# -P=-clirr-compatibility-check without target submodules or grpc-gcp-java.
+function test_install_modules_and_upstream_deps {
+  pushd "${scriptDir}/.." >/dev/null
+
+  local captured_args
+  captured_args=$(
+    function mvn() {
+      printf 'MVN_ARG:%s\n' "$@" >&3
+    }
+    exec 3>&1
+    install_modules "java-bigtable" >/dev/null
+  )
+  if ! grep -q '^MVN_ARG:.*java-bigtable/google-cloud-bigtable' <<< "${captured_args}"; then
+    echo "install_modules should still include java-bigtable submodules"
+    exit 1
+  fi
+  if ! grep -q '^MVN_ARG:.*grpc-gcp-java' <<< "${captured_args}"; then
+    echo "install_modules should still include grpc-gcp-java for backward compatibility"
+    exit 1
+  fi
+  if ! grep -q '^MVN_ARG:--also-make$' <<< "${captured_args}"; then
+    echo "install_modules should pass --also-make"
+    exit 1
+  fi
+  if grep -q '^MVN_ARG:-P=-clirr-compatibility-check$' <<< "${captured_args}"; then
+    echo "install_modules should preserve existing flags without -P=-clirr-compatibility-check"
+    exit 1
+  fi
+
+  local upstream_args
+  upstream_args=$(
+    function mvn() {
+      printf 'MVN_ARG:%s\n' "$@" >&3
+    }
+    exec 3>&1
+    install_upstream_deps "java-bigtable" >/dev/null
+  )
+  if grep -q '^MVN_ARG:.*java-bigtable' <<< "${upstream_args}"; then
+    echo "install_upstream_deps should not include java-bigtable submodules"
+    exit 1
+  fi
+  if grep -q '^MVN_ARG:.*grpc-gcp-java' <<< "${upstream_args}"; then
+    echo "install_upstream_deps for java-bigtable should not include grpc-gcp-java"
+    exit 1
+  fi
+  if ! grep -q '^MVN_ARG:-P=-clirr-compatibility-check$' <<< "${upstream_args}"; then
+    echo "install_upstream_deps should pass -P=-clirr-compatibility-check"
+    exit 1
+  fi
+  if ! grep -q '^MVN_ARG:-Dgcloud.download.skip=true$' <<< "${upstream_args}"; then
+    echo "install_upstream_deps should pass -Dgcloud.download.skip=true"
+    exit 1
+  fi
+  if ! grep -q '^MVN_ARG:--also-make$' <<< "${upstream_args}"; then
+    echo "install_upstream_deps should pass --also-make"
+    exit 1
+  fi
+
+  popd >/dev/null
+}
+
 test_find_all_poms_with_versioned_dependency
 test_update_pom_dependency
 test_parse_pom_version
@@ -435,3 +735,8 @@ test_should_test_all_modules
 test_is_module_modified
 test_is_upstream_module_modified
 test_generate_modified_modules_list
+test_graalvm_nightly_modules
+test_cleanup_non_report_targets
+test_has_maven_project_filter
+test_build_upstream_deps_list
+test_install_modules_and_upstream_deps

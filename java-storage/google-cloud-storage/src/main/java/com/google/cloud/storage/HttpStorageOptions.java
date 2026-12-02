@@ -42,13 +42,16 @@ import com.google.cloud.storage.spi.v1.StorageRpc;
 import com.google.common.base.MoreObjects;
 import com.google.common.collect.ImmutableSet;
 import io.opentelemetry.api.OpenTelemetry;
+import io.opentelemetry.api.metrics.MeterProvider;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.Serializable;
 import java.time.Clock;
+import java.time.Duration;
 import java.util.Objects;
 import java.util.Set;
 import org.checkerframework.checker.nullness.qual.NonNull;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
  * @since 2.14.0
@@ -108,9 +111,23 @@ public class HttpStorageOptions extends StorageOptions {
   }
 
   @Override
+  boolean usesDefaultHost() {
+    String universeDomain =
+        MoreObjects.firstNonNull(getUniverseDomain(), Credentials.GOOGLE_DEFAULT_UNIVERSE);
+    return getHost().equals("https://storage." + universeDomain + "/");
+  }
+
+  @Override
   public int hashCode() {
     return Objects.hash(
-        retryAlgorithmManager, blobWriteSessionConfig, openTelemetry, baseHashCode());
+        retryAlgorithmManager,
+        blobWriteSessionConfig,
+        openTelemetry,
+        isEnableOtelMetrics(),
+        isEnableOtelDebugMetrics(),
+        getMeterProvider(),
+        getMetricInterval(),
+        baseHashCode());
   }
 
   @Override
@@ -125,6 +142,10 @@ public class HttpStorageOptions extends StorageOptions {
     return Objects.equals(retryAlgorithmManager, that.retryAlgorithmManager)
         && Objects.equals(blobWriteSessionConfig, that.blobWriteSessionConfig)
         && Objects.equals(openTelemetry, that.openTelemetry)
+        && isEnableOtelMetrics() == that.isEnableOtelMetrics()
+        && isEnableOtelDebugMetrics() == that.isEnableOtelDebugMetrics()
+        && Objects.equals(getMeterProvider(), that.getMeterProvider())
+        && Objects.equals(getMetricInterval(), that.getMetricInterval())
         && this.baseEquals(that);
   }
 
@@ -292,14 +313,18 @@ public class HttpStorageOptions extends StorageOptions {
 
     @Override
     public HttpStorageOptions build() {
+      if (!isHostManuallySet()) {
+        // Resolve the default host from the current universe domain on every build.
+        setResolvedHostInternal(null);
+      }
       HttpStorageOptions options = new HttpStorageOptions(this, defaults());
 
       // todo: In the future, this step will be done automatically, and the getResolvedApiaryHost
       // helper method will
       // be removed. When that happens, delete the following block.
       // https://github.com/googleapis/google-api-java-client-services/issues/19286
-      if (options.getHost() != null) { // user did not manually set a host
-        this.setHost(options.getResolvedApiaryHost("storage"));
+      if (options.getHost() != null) {
+        setResolvedHostInternal(options.getResolvedApiaryHost("storage"));
         return new HttpStorageOptions(this, defaults());
       }
       return options;
@@ -315,6 +340,64 @@ public class HttpStorageOptions extends StorageOptions {
     public HttpStorageOptions.Builder setOpenTelemetry(OpenTelemetry openTelemetry) {
       requireNonNull(openTelemetry, "openTelemetry must be non null");
       this.openTelemetry = openTelemetry;
+      setCustomOpenTelemetryConfigured(true);
+      return this;
+    }
+
+    /**
+     * Enable or disable OpenTelemetry client metrics.
+     *
+     * @param enableOtelMetrics whether OpenTelemetry client metrics should be enabled
+     * @since 2.76.0 This new api is in preview and is subject to breaking changes.
+     */
+    @BetaApi
+    @Override
+    public HttpStorageOptions.Builder setEnableOtelMetrics(boolean enableOtelMetrics) {
+      super.setEnableOtelMetrics(enableOtelMetrics);
+      return this;
+    }
+
+    /**
+     * Enable or disable OpenTelemetry debug client metrics.
+     *
+     * @param enableOtelDebugMetrics whether OpenTelemetry debug client metrics should be enabled
+     * @since 2.76.0 This new api is in preview and is subject to breaking changes.
+     */
+    @BetaApi
+    @Override
+    public HttpStorageOptions.Builder setEnableOtelDebugMetrics(boolean enableOtelDebugMetrics) {
+      super.setEnableOtelDebugMetrics(enableOtelDebugMetrics);
+      return this;
+    }
+
+    /**
+     * Set a custom {@link MeterProvider} for recording client metrics.
+     *
+     * @param meterProvider custom MeterProvider to use, or null to use the default
+     * @since 2.76.0 This new api is in preview and is subject to breaking changes.
+     */
+    @BetaApi
+    @Override
+    public HttpStorageOptions.Builder setMeterProvider(@Nullable MeterProvider meterProvider) {
+      super.setMeterProvider(meterProvider);
+      return this;
+    }
+
+    /**
+     * Set the metric export interval for periodic metric reading.
+     *
+     * <p>When using the default Cloud Monitoring exporter, the interval must be at least 60 seconds
+     * (1 minute). Intervals less than 60 seconds are permitted only when a custom {@link
+     * MeterProvider} is configured via {@link #setMeterProvider(MeterProvider)} or explicit
+     * OpenTelemetry is configured via {@link #setOpenTelemetry(OpenTelemetry)}.
+     *
+     * @param metricInterval interval duration
+     * @since 2.76.0 This new api is in preview and is subject to breaking changes.
+     */
+    @BetaApi
+    @Override
+    public HttpStorageOptions.Builder setMetricInterval(Duration metricInterval) {
+      super.setMetricInterval(metricInterval);
       return this;
     }
   }

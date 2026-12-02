@@ -56,7 +56,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-@Tag("disable_tpc")
+@Tag("disable_universe_domain")
 public class ITJdbcTimestampPicosTest extends ITBase {
 
   private static final Random RANDOM = new Random();
@@ -88,7 +88,8 @@ public class ITJdbcTimestampPicosTest extends ITBase {
           + ");\n";
 
   private static final String DML_INSERT_PICOS_ROWS =
-      "INSERT INTO `%1$s.%2$s.%3$s` (id, description, ts_standard, ts_picos, ts_array, ts_struct) VALUES\n"
+      "INSERT INTO `%1$s.%2$s.%3$s` (id, description, ts_standard, ts_picos, ts_array, ts_struct)"
+          + " VALUES\n"
           + "(1, 'Modern timestamp', TIMESTAMP '"
           + TIMESTAMP_MODERN_STANDARD
           + "', TIMESTAMP '"
@@ -441,6 +442,7 @@ public class ITJdbcTimestampPicosTest extends ITBase {
    */
   @ParameterizedTest(name = "JVM zone {0}")
   @MethodSource("jvmZones")
+  @Tag("advanced") // Relies on this driver's TIMESTAMP parameter conversion.
   public void testPreparedStatement_insertRoundTrip_backendTruncatesToMicroseconds(String zone)
       throws SQLException {
     useJvmZone(zone);
@@ -505,6 +507,7 @@ public class ITJdbcTimestampPicosTest extends ITBase {
    */
   @ParameterizedTest(name = "JVM zone {0}, arrow={1}")
   @MethodSource("jvmZonesAndReadPaths")
+  @Tag("advanced") // Relies on this driver's TIMESTAMP parameter conversion.
   public void testPreparedStatement_batchInsertRoundTrip(String zone, boolean arrow)
       throws SQLException {
     useJvmZone(zone);

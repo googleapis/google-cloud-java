@@ -16,8 +16,10 @@
 
 package com.google.cloud.resourcemanager;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.fail;
 
+import com.google.cloud.NoCredentials;
 import com.google.cloud.TransportOptions;
 import org.easymock.EasyMock;
 import org.junit.Test;
@@ -32,5 +34,35 @@ public class ResourceManagerOptionsTest {
       fail();
     } catch (IllegalArgumentException expected) {
     }
+  }
+
+  @Test
+  public void build_defaultConfiguration_usesDefaultGoogleapisHost() {
+    ResourceManagerOptions options =
+        ResourceManagerOptions.newBuilder().setCredentials(NoCredentials.getInstance()).build();
+
+    assertEquals("https://cloudresourcemanager.googleapis.com", options.getHost());
+  }
+
+  @Test
+  public void build_explicitUniverseDomain_resolvesHostFromUniverseDomain() {
+    ResourceManagerOptions options =
+        ResourceManagerOptions.newBuilder()
+            .setCredentials(NoCredentials.getInstance())
+            .setUniverseDomain("custom.example.com")
+            .build();
+
+    assertEquals("https://cloudresourcemanager.custom.example.com", options.getHost());
+  }
+
+  @Test
+  public void toBuilder_defaultHost_recomputesHostForNewUniverseDomain() {
+    ResourceManagerOptions original =
+        ResourceManagerOptions.newBuilder().setCredentials(NoCredentials.getInstance()).build();
+
+    ResourceManagerOptions rebuilt =
+        original.toBuilder().setUniverseDomain("custom.example.com").build();
+
+    assertEquals("https://cloudresourcemanager.custom.example.com", rebuilt.getHost());
   }
 }

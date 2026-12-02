@@ -67,6 +67,8 @@ import com.google.api.services.bigquery.model.TestIamPermissionsResponse;
 import com.google.cloud.Tuple;
 import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.BigQueryOptions;
+import com.google.cloud.bigquery.DataFormatOptions;
+import com.google.cloud.bigquery.DataFormatOptions.TimestampFormatOptions;
 import com.google.cloud.bigquery.telemetry.BigQueryTelemetryTracer;
 import com.google.cloud.bigquery.telemetry.HttpTracingRequestInitializer;
 import com.google.cloud.http.HttpTransportOptions;
@@ -91,7 +93,7 @@ public class HttpBigQueryRpc implements BigQueryRpc {
   private static final String BASE_RESUMABLE_URI = "upload/bigquery/v2/projects/";
   static final String RESOURCE_PROJECT_PREFIX = "//bigquery.googleapis.com/projects/";
   // see:
-  // https://cloud.google.com/bigquery/loading-data-post-request#resume-upload
+  // https://docs.cloud.google.com/bigquery/docs/reference/api-uploads#resume-upload
   private static final int HTTP_RESUME_INCOMPLETE = 308;
   private final BigQueryOptions options;
   private final Bigquery bigquery;
@@ -139,7 +141,9 @@ public class HttpBigQueryRpc implements BigQueryRpc {
     if (!this.options.hasValidUniverseDomain()) {
       String errorMessage =
           String.format(
-              "The configured universe domain %s does not match the universe domain found in the credentials %s. If you haven't configured the universe domain explicitly, `googleapis.com` is the default.",
+              "The configured universe domain %s does not match the universe domain found in the"
+                  + " credentials %s. If you haven't configured the universe domain explicitly,"
+                  + " `googleapis.com` is the default.",
               this.options.getUniverseDomain(), this.options.getCredentials().getUniverseDomain());
       throw new BigQueryException(HTTP_UNAUTHORIZED, errorMessage);
     }
@@ -1419,6 +1423,8 @@ public class HttpBigQueryRpc implements BigQueryRpc {
       String projectId, String datasetId, String tableId, Map<Option, ?> options)
       throws IOException {
     validateRPC();
+    DataFormatOptions formatOptions = this.options.getDataFormatOptions();
+    TimestampFormatOptions timestampFormat = formatOptions.timestampFormatOptions();
     Bigquery.Tabledata.List bqListRequest =
         bigquery
             .tabledata()
@@ -1429,6 +1435,11 @@ public class HttpBigQueryRpc implements BigQueryRpc {
             .setStartIndex(
                 Option.START_INDEX.getLong(options) != null
                     ? BigInteger.valueOf(Option.START_INDEX.getLong(options))
+                    : null)
+            .setFormatOptionsUseInt64Timestamp(formatOptions.useInt64Timestamp() ? true : null)
+            .setFormatOptionsTimestampOutputFormat(
+                timestampFormat != TimestampFormatOptions.TIMESTAMP_OUTPUT_FORMAT_UNSPECIFIED
+                    ? timestampFormat.toString()
                     : null);
 
     bqListRequest
@@ -1966,6 +1977,7 @@ public class HttpBigQueryRpc implements BigQueryRpc {
 
   @InternalApi("internal to java-bigquery")
   public String openSkipExceptionTranslation(Job loadJob) throws IOException {
+    validateRPC();
     String builder = options.getResolvedApiaryHost("bigquery");
     if (!builder.endsWith("/")) {
       builder += "/";
@@ -2002,6 +2014,7 @@ public class HttpBigQueryRpc implements BigQueryRpc {
   public Job writeSkipExceptionTranslation(
       String uploadId, byte[] toWrite, int toWriteOffset, long destOffset, int length, boolean last)
       throws IOException {
+    validateRPC();
     if (length == 0) {
       return null;
     }

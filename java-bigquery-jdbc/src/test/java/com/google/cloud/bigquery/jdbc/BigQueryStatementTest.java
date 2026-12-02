@@ -26,12 +26,14 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.withSettings;
 
+import com.google.api.gax.paging.Page;
 import com.google.api.gax.rpc.ApiException;
 import com.google.api.gax.rpc.ServerStream;
 import com.google.api.gax.rpc.ServerStreamingCallable;
@@ -39,6 +41,7 @@ import com.google.api.gax.rpc.StatusCode;
 import com.google.cloud.ServiceOptions;
 import com.google.cloud.Tuple;
 import com.google.cloud.bigquery.BigQuery;
+import com.google.cloud.bigquery.BigQuery.JobListOption;
 import com.google.cloud.bigquery.BigQuery.QueryResultsOption;
 import com.google.cloud.bigquery.BigQuery.TableDataListOption;
 import com.google.cloud.bigquery.BigQueryException;
@@ -47,6 +50,7 @@ import com.google.cloud.bigquery.DatasetId;
 import com.google.cloud.bigquery.DatasetInfo;
 import com.google.cloud.bigquery.Field;
 import com.google.cloud.bigquery.FieldList;
+import com.google.cloud.bigquery.FieldValue;
 import com.google.cloud.bigquery.FieldValueList;
 import com.google.cloud.bigquery.Job;
 import com.google.cloud.bigquery.JobId;
@@ -54,6 +58,7 @@ import com.google.cloud.bigquery.JobInfo;
 import com.google.cloud.bigquery.JobStatistics;
 import com.google.cloud.bigquery.JobStatistics.QueryStatistics;
 import com.google.cloud.bigquery.JobStatistics.QueryStatistics.StatementType;
+import com.google.cloud.bigquery.JobStatistics.ScriptStatistics;
 import com.google.cloud.bigquery.JobStatistics.SessionInfo;
 import com.google.cloud.bigquery.QueryJobConfiguration;
 import com.google.cloud.bigquery.QueryJobConfiguration.Priority;
@@ -63,6 +68,8 @@ import com.google.cloud.bigquery.TableId;
 import com.google.cloud.bigquery.TableResult;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.jdbc.BigQueryStatement.JobIdWrapper;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.DriverFeature;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
 import com.google.cloud.bigquery.spi.BigQueryRpcFactory;
 import com.google.cloud.bigquery.storage.v1.ArrowRecordBatch;
 import com.google.cloud.bigquery.storage.v1.ArrowSchema;
@@ -87,6 +94,7 @@ import java.io.IOException;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -120,6 +128,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
+import org.mockito.MockedStatic;
 import org.mockito.Mockito;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
@@ -446,6 +455,19 @@ public class BigQueryStatementTest {
     assertEquals(0, bigQueryStatement.getMaxRows());
     bigQueryStatement.setMaxRows(10);
     assertEquals(10, bigQueryStatement.getMaxRows());
+  }
+
+  @Test
+  public void testGetEffectiveTotalRowsIsCappedByMaxRows() throws SQLException {
+    TableResult result = mock(TableResult.class);
+    doReturn(10L).when(result).getTotalRows();
+
+    assertEquals(10, bigQueryStatement.getEffectiveTotalRows(result));
+    // A limit larger than the result must not inflate the total (isLast() relies on it).
+    bigQueryStatement.setMaxRows(1000);
+    assertEquals(10, bigQueryStatement.getEffectiveTotalRows(result));
+    bigQueryStatement.setMaxRows(5);
+    assertEquals(5, bigQueryStatement.getEffectiveTotalRows(result));
   }
 
   @Test
@@ -1086,7 +1108,7 @@ public class BigQueryStatementTest {
 
     // Create PreparedStatement
     BigQueryPreparedStatement preparedStatement =
-        new BigQueryPreparedStatement(bigQueryConnection, query);
+        new BigQueryPreparedStatement(bigQueryConnection, query, false);
     BigQueryPreparedStatement preparedStatementSpy = Mockito.spy(preparedStatement);
 
     TableResult result = Mockito.mock(TableResult.class);
@@ -1126,7 +1148,7 @@ public class BigQueryStatementTest {
 
     // Create PreparedStatement
     BigQueryPreparedStatement preparedStatement =
-        new BigQueryPreparedStatement(bigQueryConnection, query);
+        new BigQueryPreparedStatement(bigQueryConnection, query, false);
     BigQueryPreparedStatement preparedStatementSpy = Mockito.spy(preparedStatement);
 
     TableResult result = Mockito.mock(TableResult.class);
@@ -1558,6 +1580,390 @@ public class BigQueryStatementTest {
     assertNotNull(marker);
     assertNotNull(
         marker.getException(),
-        "Stopping early due to worker shutdown must enqueue an error marker rather than normal end-of-stream");
+        "Stopping early due to worker shutdown must enqueue an error marker rather than normal"
+            + " end-of-stream");
+  }
+
+  private static FieldValueList createTestRow(boolean first, long second) {
+    return FieldValueList.of(
+        Arrays.asList(
+            FieldValue.of(FieldValue.Attribute.PRIMITIVE, Boolean.toString(first)),
+            FieldValue.of(FieldValue.Attribute.PRIMITIVE, Long.toString(second))),
+        fieldList);
+  }
+
+  @Test
+  public void testRunNextPageTaskAsyncPropagatesOutOfMemoryErrorInsteadOfTruncating()
+      throws Exception {
+    JobId testJobId = JobId.of("project", "job_oom_next_page");
+    TableId destTable = TableId.of("project", "dataset", "dest_table");
+
+    Job mockJob = mock(Job.class);
+    QueryJobConfiguration jobConfig =
+        QueryJobConfiguration.newBuilder("SELECT first, second FROM test")
+            .setDestinationTable(destTable)
+            .build();
+    doReturn(mockJob).when(bigquery).getJob(testJobId);
+    doReturn(jobConfig).when(mockJob).getConfiguration();
+
+    Schema schema = Schema.of(fieldList);
+    TableResult firstPage = mock(TableResult.class);
+    doReturn(schema).when(firstPage).getSchema();
+    doReturn(10L).when(firstPage).getTotalRows();
+    doReturn(testJobId).when(firstPage).getJobId();
+    doReturn("page_2_token").when(firstPage).getNextPageToken();
+    doReturn(Arrays.asList(createTestRow(true, 1L), createTestRow(false, 2L)))
+        .when(firstPage)
+        .getValues();
+
+    Mockito.doThrow(new OutOfMemoryError("Simulated OOM allocating TableResult for page 2"))
+        .when(bigquery)
+        .listTableData(
+            any(TableId.class), any(TableDataListOption.class), any(TableDataListOption.class));
+
+    try (ResultSet rs = bigQueryStatement.processJsonResultSet(firstPage, mockJob)) {
+      SQLException thrown =
+          assertThrows(
+              SQLException.class,
+              () -> {
+                while (rs.next()) {
+                  // consume until error
+                }
+              });
+      assertTrue(thrown.getCause() instanceof OutOfMemoryError);
+    }
+  }
+
+  @Test
+  public void testParseAndPopulateRpcDataAsyncPropagatesOutOfMemoryErrorInsteadOfTruncating()
+      throws Exception {
+    Iterable<FieldValueList> oomOnThirdRowIterable =
+        () ->
+            new Iterator<FieldValueList>() {
+              private int index = 0;
+
+              @Override
+              public boolean hasNext() {
+                return index < 10;
+              }
+
+              @Override
+              public FieldValueList next() {
+                index++;
+                if (index <= 2) {
+                  return createTestRow(true, index);
+                }
+                throw new OutOfMemoryError("Simulated OOM unpacking row " + index);
+              }
+            };
+
+    Schema schema = Schema.of(fieldList);
+    TableResult firstPage = mock(TableResult.class);
+    doReturn(schema).when(firstPage).getSchema();
+    doReturn(10L).when(firstPage).getTotalRows();
+    doReturn(null).when(firstPage).getJobId();
+    doReturn(oomOnThirdRowIterable).when(firstPage).getValues();
+
+    try (ResultSet rs = bigQueryStatement.processJsonResultSet(firstPage, null)) {
+      SQLException thrown =
+          assertThrows(
+              SQLException.class,
+              () -> {
+                while (rs.next()) {
+                  // consume until error
+                }
+              });
+      assertTrue(thrown.getCause() instanceof OutOfMemoryError);
+    }
+  }
+
+  @Test
+  public void testPopulateArrowBufferedQueuePropagatesOutOfMemoryErrorInsteadOfTruncating()
+      throws Exception {
+    BlockingQueue<BigQueryArrowBatchWrapper> boundedQueue = new LinkedBlockingDeque<>(4);
+    ReadSession readSession =
+        ReadSession.newBuilder()
+            .setArrowSchema(arrowSchema)
+            .addStreams(
+                ReadStream.newBuilder().setName("projects/p/locations/l/sessions/s/streams/0"))
+            .build();
+
+    @SuppressWarnings("unchecked")
+    ServerStream<ReadRowsResponse> serverStream = mock(ServerStream.class);
+    Iterator<ReadRowsResponse> responseIterator =
+        new Iterator<ReadRowsResponse>() {
+          @Override
+          public boolean hasNext() {
+            return true;
+          }
+
+          @Override
+          public ReadRowsResponse next() {
+            throw new OutOfMemoryError("Simulated OOM reading Arrow batch");
+          }
+        };
+    doReturn(responseIterator).when(serverStream).iterator();
+
+    @SuppressWarnings("unchecked")
+    ServerStreamingCallable<ReadRowsRequest, ReadRowsResponse> callable =
+        mock(ServerStreamingCallable.class);
+    doReturn(serverStream).when(callable).call(any(ReadRowsRequest.class));
+
+    BigQueryReadClient readClient = mock(BigQueryReadClient.class);
+    doReturn(callable).when(readClient).readRowsCallable();
+
+    Future<?> producerFuture =
+        bigQueryStatement.populateArrowBufferedQueue(readSession, boundedQueue, readClient);
+
+    try (BigQueryArrowResultSet rs =
+        BigQueryArrowResultSet.of(
+            Schema.of(fieldList),
+            arrowSchema,
+            10L,
+            bigQueryStatement,
+            boundedQueue,
+            producerFuture,
+            bigquery)) {
+      SQLException thrown =
+          assertThrows(
+              SQLException.class,
+              () -> {
+                while (rs.next()) {
+                  // consume until error
+                }
+              });
+      assertNotNull(thrown.getCause());
+      assertTrue(thrown.getCause().getCause() instanceof OutOfMemoryError);
+    }
+  }
+
+  @Test
+  public void testScriptAppliesMaxResultsPageSizeAndUsesReadApiAcrossChildJobs() throws Exception {
+    BigQueryStatement stmtSpy = createReadApiStatementSpy();
+
+    TableResult parentResult = mockTableResultWithJob("parent-script-job");
+    doReturn(StatementType.SCRIPT).when(parentResult).getStatementType();
+    doReturn(parentResult)
+        .when(bigquery)
+        .queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
+
+    Job childJob1 =
+        createScriptChildJobMock("child-select-1", StatementType.SELECT, 5000L, 1000L, true, null);
+    Job childJob2 =
+        createScriptChildJobMock("child-dml-2", StatementType.INSERT, 0L, 0L, false, 4L);
+    Job childJob3 =
+        createScriptChildJobMock("child-select-3", StatementType.SELECT, 7000L, 1000L, true, null);
+
+    @SuppressWarnings("unchecked")
+    Page<Job> childJobsPage = mock(Page.class);
+    // BigQuery jobs.list returns child jobs in reverse chronological order; handleQueryResult
+    // reverses them into execution order.
+    doReturn(Arrays.asList(childJob3, childJob2, childJob1)).when(childJobsPage).iterateAll();
+    doReturn(childJobsPage)
+        .when(bigquery)
+        .listJobs(eq(JobListOption.parentJobId("parent-script-job")));
+
+    String scriptSql =
+        "SELECT * FROM UNNEST(GENERATE_ARRAY(1, 5000));"
+            + "INSERT INTO t VALUES (1),(2),(3),(4);"
+            + "SELECT * FROM UNNEST(GENERATE_ARRAY(1, 7000));";
+
+    assertTrue(stmtSpy.execute(scriptSql));
+    verify(childJob1).getQueryResults(QueryResultsOption.pageSize(1000L));
+    verify(childJob1, Mockito.never()).getQueryResults();
+    ResultSet rs1 = stmtSpy.getResultSet();
+    assertThat(rs1).isInstanceOf(BigQueryArrowResultSet.class);
+    assertEquals(-1, stmtSpy.getUpdateCount());
+
+    assertFalse(stmtSpy.getMoreResults());
+    verify(childJob2).getQueryResults(QueryResultsOption.pageSize(1000L));
+    verify(childJob2, Mockito.never()).getQueryResults();
+    assertNull(stmtSpy.getResultSet());
+    assertEquals(4, stmtSpy.getUpdateCount());
+
+    assertTrue(stmtSpy.getMoreResults());
+    verify(childJob3).getQueryResults(QueryResultsOption.pageSize(1000L));
+    verify(childJob3, Mockito.never()).getQueryResults();
+    ResultSet rs3 = stmtSpy.getResultSet();
+    assertThat(rs3).isInstanceOf(BigQueryArrowResultSet.class);
+    assertEquals(-1, stmtSpy.getUpdateCount());
+
+    assertFalse(stmtSpy.getMoreResults());
+    assertNull(stmtSpy.getResultSet());
+    assertEquals(-1, stmtSpy.getUpdateCount());
+    verify(stmtSpy, Mockito.times(2)).getReadSession(any(CreateReadSessionRequest.class));
+  }
+
+  @Test
+  public void testScriptUsesJsonForSmallSelectAndReadApiForLargeSelect() throws Exception {
+    BigQueryStatement stmtSpy = createReadApiStatementSpy();
+
+    TableResult parentResult = mockTableResultWithJob("parent-mixed-script-job");
+    doReturn(StatementType.SCRIPT).when(parentResult).getStatementType();
+    doReturn(parentResult)
+        .when(bigquery)
+        .queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
+
+    Job smallChildJob =
+        createScriptChildJobMock("child-small-select", StatementType.SELECT, 10L, 10L, false, null);
+    Job largeChildJob =
+        createScriptChildJobMock(
+            "child-large-select", StatementType.SELECT, 5000L, 1000L, true, null);
+
+    @SuppressWarnings("unchecked")
+    Page<Job> childJobsPage = mock(Page.class);
+    doReturn(Arrays.asList(largeChildJob, smallChildJob)).when(childJobsPage).iterateAll();
+    doReturn(childJobsPage)
+        .when(bigquery)
+        .listJobs(eq(JobListOption.parentJobId("parent-mixed-script-job")));
+
+    assertTrue(stmtSpy.execute("SELECT 1; SELECT * FROM UNNEST(GENERATE_ARRAY(1, 5000));"));
+    verify(smallChildJob).getQueryResults(QueryResultsOption.pageSize(1000L));
+    assertThat(stmtSpy.getResultSet()).isInstanceOf(BigQueryJsonResultSet.class);
+
+    assertTrue(stmtSpy.getMoreResults());
+    verify(largeChildJob).getQueryResults(QueryResultsOption.pageSize(1000L));
+    assertThat(stmtSpy.getResultSet()).isInstanceOf(BigQueryArrowResultSet.class);
+
+    assertFalse(stmtSpy.getMoreResults());
+    verify(stmtSpy, Mockito.times(1)).getReadSession(any(CreateReadSessionRequest.class));
+  }
+
+  @Test
+  public void testHandleQueryResultFromJobCalculatesSqlTypeAndAppliesMaxResults() throws Exception {
+    doReturn(500L).when(bigQueryConnection).getMaxResults();
+    BigQueryStatement stmtSpy = createReadApiStatementSpy();
+
+    Job selectJob =
+        createScriptChildJobMock("job-select", StatementType.SELECT, 2000L, 500L, true, null);
+    assertEquals(
+        BigQueryStatement.SqlType.SELECT, stmtSpy.handleQueryResult("SELECT * FROM t", selectJob));
+    verify(selectJob).getQueryResults(QueryResultsOption.pageSize(500L));
+    assertThat(stmtSpy.getResultSet()).isInstanceOf(BigQueryArrowResultSet.class);
+
+    Job dmlJob = createScriptChildJobMock("job-insert", StatementType.INSERT, 0L, 0L, false, 7L);
+    assertEquals(
+        BigQueryStatement.SqlType.DML,
+        stmtSpy.handleQueryResult("INSERT INTO t VALUES (1)", dmlJob));
+    verify(dmlJob).getQueryResults(QueryResultsOption.pageSize(500L));
+    assertNull(stmtSpy.getResultSet());
+    assertEquals(7, stmtSpy.getUpdateCount());
+  }
+
+  private BigQueryStatement createReadApiStatementSpy() throws SQLException {
+    doReturn(true).when(bigQueryConnection).isEnableHighThroughputAPI();
+    doReturn(100).when(bigQueryConnection).getHighThroughputMinTableSize();
+    doReturn(2).when(bigQueryConnection).getHighThroughputActivationRatio();
+
+    BigQueryStatement stmtSpy = Mockito.spy(new BigQueryStatement(bigQueryConnection));
+    doReturn(storageReadClient).when(stmtSpy).getBigQueryReadClient();
+    doReturn(ReadSession.getDefaultInstance())
+        .when(stmtSpy)
+        .getReadSession(any(CreateReadSessionRequest.class));
+    doReturn(arrowSchema).when(stmtSpy).getArrowSchema(any(ReadSession.class));
+    doReturn(mock(Future.class))
+        .when(stmtSpy)
+        .populateArrowBufferedQueue(
+            any(ReadSession.class), any(BlockingQueue.class), any(BigQueryReadClient.class));
+    doReturn(TABLE_ID).when(stmtSpy).getDestinationTable(any());
+    return stmtSpy;
+  }
+
+  private Job createScriptChildJobMock(
+      String childId,
+      StatementType statementType,
+      long totalRows,
+      long rowsInPage,
+      boolean hasNextPage,
+      Long dmlAffectedRows)
+      throws InterruptedException {
+    TableResult childResult = mockTableResultWithJob(childId);
+    doReturn(Schema.of(fieldList)).when(childResult).getSchema();
+    doReturn(totalRows).when(childResult).getTotalRows();
+    doReturn(rowsInPage).when(childResult).getRowsInPage();
+    doReturn(hasNextPage).when(childResult).hasNextPage();
+    if (dmlAffectedRows != null) {
+      doReturn(dmlAffectedRows).when(childResult).getNumDmlAffectedRows();
+    }
+
+    Job childJob =
+        getJobMock(childResult, QueryJobConfiguration.newBuilder(query).build(), statementType);
+    QueryStatistics stats = childJob.getStatistics();
+    doReturn(mock(ScriptStatistics.class)).when(stats).getScriptStatistics();
+    return childJob;
+  }
+
+  @Test
+  public void testClose_doesNotRecordStatementCancelFeature() throws SQLException {
+    // close() cancels jobs as housekeeping; that must not count as a user-initiated cancel.
+    assertFeatureRecorded(
+        () -> bigQueryStatement.close(), DriverFeature.DRIVER_FEATURE_STATEMENT_CANCEL, 0);
+  }
+
+  @Test
+  public void testCancel_recordsStatementCancelFeatureOnce() throws SQLException {
+    assertFeatureRecorded(
+        () -> {
+          bigQueryStatement.cancel();
+          bigQueryStatement.cancel();
+        },
+        DriverFeature.DRIVER_FEATURE_STATEMENT_CANCEL,
+        1);
+  }
+
+  @Test
+  public void testInternalStatement_recordsNoTelemetryForExecutionOrCancel() throws Exception {
+    // Statements the driver creates for itself (isValid, metadata queries) must not be reported
+    // as user activity: no StatementExecution, no feature usage.
+    TableResult tableResultMock = setupMockQueryResults(null, StatementType.SELECT, null);
+    BigQueryStatement internalStatement = new BigQueryStatement(bigQueryConnection, false);
+    BigQueryStatement internalSpy = Mockito.spy(internalStatement);
+    doReturn(mock(BigQueryJsonResultSet.class))
+        .when(internalSpy)
+        .processJsonResultSet(eq(tableResultMock), any());
+
+    // CALLS_REAL_METHODS keeps TelemetryManager's pure helpers (toStatementType etc.) working;
+    // the record* methods are no-ops without an initialized instance but are still counted.
+    try (MockedStatic<TelemetryManager> telemetry =
+        Mockito.mockStatic(TelemetryManager.class, Mockito.CALLS_REAL_METHODS)) {
+      internalSpy.executeQuery("SELECT 1");
+      internalSpy.cancel();
+      telemetry.verify(
+          () -> TelemetryManager.recordStatementExecution(any(), anyLong()), Mockito.never());
+      telemetry.verify(() -> TelemetryManager.recordFeatureUsage(any()), Mockito.never());
+      telemetry.verify(() -> TelemetryManager.recordFeatureUsage(any(), any()), Mockito.never());
+    }
+  }
+
+  @Test
+  public void testUserStatement_recordsExecution() throws Exception {
+    // Control for the test above: the same flow on a regular statement does reach the batcher.
+    TableResult tableResultMock = setupMockQueryResults(null, StatementType.SELECT, null);
+    BigQueryStatement userSpy = Mockito.spy(new BigQueryStatement(bigQueryConnection));
+    doReturn(mock(BigQueryJsonResultSet.class))
+        .when(userSpy)
+        .processJsonResultSet(eq(tableResultMock), any());
+
+    try (MockedStatic<TelemetryManager> telemetry =
+        Mockito.mockStatic(TelemetryManager.class, Mockito.CALLS_REAL_METHODS)) {
+      userSpy.executeQuery("SELECT 1");
+      telemetry.verify(
+          () -> TelemetryManager.recordStatementExecution(any(), anyLong()), Mockito.times(1));
+    }
+  }
+
+  /** Runs {@code action} and asserts how many times {@code feature} was recorded by it. */
+  private static void assertFeatureRecorded(
+      SqlRunnable action, DriverFeature feature, int expectedCount) throws SQLException {
+    try (MockedStatic<TelemetryManager> telemetry = Mockito.mockStatic(TelemetryManager.class)) {
+      action.run();
+      telemetry.verify(
+          () -> TelemetryManager.recordFeatureUsage(feature), Mockito.times(expectedCount));
+    }
+  }
+
+  @FunctionalInterface
+  private interface SqlRunnable {
+    void run() throws SQLException;
   }
 }

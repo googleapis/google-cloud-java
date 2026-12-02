@@ -21,6 +21,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -38,6 +39,7 @@ import com.google.cloud.spanner.AbstractResultSet.CloseableIterator;
 import com.google.cloud.spanner.spi.v1.SpannerRpc;
 import com.google.protobuf.ByteString;
 import com.google.protobuf.Value;
+import com.google.spanner.v1.ExecuteSqlRequest.QueryOptions;
 import com.google.spanner.v1.PartialResultSet;
 import java.time.Duration;
 import java.util.NoSuchElementException;
@@ -48,6 +50,9 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.logging.Level;
+import java.util.logging.LogRecord;
+import java.util.logging.SimpleFormatter;
 import org.jspecify.annotations.Nullable;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -69,7 +74,7 @@ public class GrpcStreamIteratorTest {
             /* cancelQueryWhenClientIsClosed= */ false);
 
     streamIterator.close("Cancelled before setCall");
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     verify(call).cancel("Cancelled before setCall");
   }
@@ -86,7 +91,7 @@ public class GrpcStreamIteratorTest {
             /* prefetchChunks= */ 10,
             /* cancelQueryWhenClientIsClosed= */ false);
 
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
     streamIterator.close("Cancelled after setCall");
 
     verify(call).cancel("Cancelled after setCall");
@@ -104,7 +109,7 @@ public class GrpcStreamIteratorTest {
             /* prefetchChunks= */ 10,
             /* cancelQueryWhenClientIsClosed= */ false);
 
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     PartialResultSet lastChunk =
         PartialResultSet.newBuilder()
@@ -134,7 +139,7 @@ public class GrpcStreamIteratorTest {
             /* prefetchChunks= */ 10,
             /* cancelQueryWhenClientIsClosed= */ false);
 
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     PartialResultSet lastChunk =
         PartialResultSet.newBuilder()
@@ -176,7 +181,7 @@ public class GrpcStreamIteratorTest {
       if (closeBeforeSetCall) {
         streamIterator.close("Closed before setCall");
       }
-      streamIterator.setCall(call, /* withBeginTransaction= */ false);
+      streamIterator.setCall(call);
       if (!closeBeforeSetCall) {
         streamIterator.close("Closed after setCall");
       }
@@ -198,7 +203,7 @@ public class GrpcStreamIteratorTest {
 
     SpannerRpc.StreamingCall call = mock(SpannerRpc.StreamingCall.class);
     when(call.getCallContext()).thenReturn(GrpcCallContext.createDefault());
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     PartialResultSet lastChunk =
         PartialResultSet.newBuilder()
@@ -228,7 +233,7 @@ public class GrpcStreamIteratorTest {
 
     SpannerRpc.StreamingCall call = mock(SpannerRpc.StreamingCall.class);
     when(call.getCallContext()).thenReturn(GrpcCallContext.createDefault());
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     PartialResultSet lastChunk =
         PartialResultSet.newBuilder()
@@ -261,7 +266,7 @@ public class GrpcStreamIteratorTest {
 
     SpannerRpc.StreamingCall call = mock(SpannerRpc.StreamingCall.class);
     when(call.getCallContext()).thenReturn(GrpcCallContext.createDefault());
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     streamIterator.requestPrefetchChunks();
     verify(call).request(5);
@@ -274,10 +279,14 @@ public class GrpcStreamIteratorTest {
             /* statement= */ null,
             /* lastStatement= */ true,
             /* prefetchChunks= */ 2,
-            /* cancelQueryWhenClientIsClosed= */ false);
+            /* cancelQueryWhenClientIsClosed= */ false,
+            /* withBeginTransaction= */ true);
+    assertTrue(streamIterator.isLastStatement());
+    assertTrue(streamIterator.isWithBeginTransaction());
+
     SpannerRpc.StreamingCall call = mock(SpannerRpc.StreamingCall.class);
     when(call.getCallContext()).thenReturn(GrpcCallContext.createDefault());
-    streamIterator.setCall(call, /* withBeginTransaction= */ true);
+    streamIterator.setCall(call);
 
     assertTrue(streamIterator.isLastStatement());
     assertTrue(streamIterator.isWithBeginTransaction());
@@ -307,6 +316,142 @@ public class GrpcStreamIteratorTest {
   }
 
   @Test
+  public void onErrorAtFinestAndAllLogsParametersOnlyInFinestRecord() {
+    Statement statement =
+        Statement.newBuilder(
+                "SELECT * FROM Users WHERE token = @token AND count = @count AND pattern LIKE '%s'")
+            .bind("token")
+            .to("secret-token-42-{0}")
+            .bind("count")
+            .to(99L)
+            .withQueryOptions(QueryOptions.newBuilder().setOptimizerVersion("7").build())
+            .build();
+    SimpleFormatter formatter = new SimpleFormatter();
+
+    for (Level level : new Level[] {Level.FINEST, Level.ALL}) {
+      try (CapturingLogHandler handler =
+          CapturingLogHandler.install(GrpcStreamIterator.class, level)) {
+        GrpcStreamIterator streamIterator =
+            new GrpcStreamIterator(
+                statement,
+                /* lastStatement= */ false,
+                /* prefetchChunks= */ 2,
+                /* cancelQueryWhenClientIsClosed= */ false);
+        SpannerException originalException =
+            SpannerExceptionFactory.newSpannerException(ErrorCode.INVALID_ARGUMENT, "Invalid");
+        streamIterator.consumer().onError(originalException);
+
+        SpannerException thrown = assertThrows(SpannerException.class, streamIterator::hasNext);
+        assertSame(originalException, thrown);
+        assertTrue(thrown.getMessage().contains("Statement: '" + statement.getSql() + "'"));
+        assertFalse(thrown.getMessage().contains("secret-token-42"));
+        assertFalse(thrown.getMessage().contains("99"));
+        assertFalse(thrown.getMessage().contains("optimizer_version"));
+
+        assertEquals(1, handler.getRecords().size());
+        LogRecord record = handler.getRecords().get(0);
+        assertEquals(Level.FINEST, record.getLevel());
+        String expectedMessage = "Error executing statement: '" + statement + "'";
+        assertEquals(expectedMessage, record.getMessage());
+        assertEquals(expectedMessage, formatter.formatMessage(record));
+        assertTrue(record.getMessage().contains("secret-token-42-{0}"));
+        assertTrue(record.getMessage().contains("count: 99"));
+        assertTrue(record.getMessage().contains("optimizer_version"));
+        assertSame(thrown, record.getThrown());
+        assertFalse(record.getThrown().getMessage().contains("secret-token-42"));
+        assertFalse(record.getThrown().getMessage().contains("99"));
+        assertFalse(record.getThrown().getMessage().contains("optimizer_version"));
+      }
+    }
+  }
+
+  @Test
+  public void onErrorBelowFinestDoesNotEmitFinestLogOrLeakParameters() {
+    Statement statement =
+        Statement.newBuilder("SELECT * FROM Users WHERE token = @token")
+            .bind("token")
+            .to("secret-token-42")
+            .withQueryOptions(QueryOptions.newBuilder().setOptimizerVersion("7").build())
+            .build();
+    try (CapturingLogHandler handler =
+        CapturingLogHandler.install(GrpcStreamIterator.class, Level.FINE)) {
+      GrpcStreamIterator streamIterator =
+          new GrpcStreamIterator(
+              statement,
+              /* lastStatement= */ false,
+              /* prefetchChunks= */ 2,
+              /* cancelQueryWhenClientIsClosed= */ false);
+      SpannerException originalException =
+          SpannerExceptionFactory.newSpannerException(ErrorCode.INVALID_ARGUMENT, "Invalid");
+      streamIterator.consumer().onError(originalException);
+
+      SpannerException thrown = assertThrows(SpannerException.class, streamIterator::hasNext);
+      assertTrue(thrown.getMessage().contains("Statement: '" + statement.getSql() + "'"));
+      assertFalse(thrown.getMessage().contains("secret-token-42"));
+      assertFalse(thrown.getMessage().contains("optimizer_version"));
+      assertTrue(handler.getRecords().isEmpty());
+    }
+  }
+
+  @Test
+  public void onErrorAtFinestWithNullStatementDoesNotLogOrAppendStatement() {
+    try (CapturingLogHandler handler =
+        CapturingLogHandler.install(GrpcStreamIterator.class, Level.FINEST)) {
+      GrpcStreamIterator streamIterator =
+          new GrpcStreamIterator(
+              /* statement= */ null,
+              /* lastStatement= */ false,
+              /* prefetchChunks= */ 2,
+              /* cancelQueryWhenClientIsClosed= */ false);
+      SpannerException originalException =
+          SpannerExceptionFactory.newSpannerException(ErrorCode.INVALID_ARGUMENT, "Invalid read");
+      streamIterator.consumer().onError(originalException);
+
+      SpannerException thrown = assertThrows(SpannerException.class, streamIterator::hasNext);
+      assertFalse(thrown.getMessage().contains("Statement:"));
+      assertTrue(handler.getRecords().isEmpty());
+    }
+  }
+
+  @Test
+  public void onErrorAtFinestWithParameterlessAndNullSqlStatements() {
+    try (CapturingLogHandler handler =
+        CapturingLogHandler.install(GrpcStreamIterator.class, Level.FINEST)) {
+      Statement parameterless = Statement.of("SELECT 1");
+      GrpcStreamIterator parameterlessIterator =
+          new GrpcStreamIterator(
+              parameterless,
+              /* lastStatement= */ false,
+              /* prefetchChunks= */ 2,
+              /* cancelQueryWhenClientIsClosed= */ false);
+      parameterlessIterator
+          .consumer()
+          .onError(SpannerExceptionFactory.newSpannerException(ErrorCode.INVALID_ARGUMENT, "Err"));
+      SpannerException thrown1 =
+          assertThrows(SpannerException.class, parameterlessIterator::hasNext);
+      assertTrue(thrown1.getMessage().contains("Statement: 'SELECT 1'"));
+
+      Statement nullSql = Statement.of(null);
+      GrpcStreamIterator nullSqlIterator =
+          new GrpcStreamIterator(
+              nullSql,
+              /* lastStatement= */ false,
+              /* prefetchChunks= */ 2,
+              /* cancelQueryWhenClientIsClosed= */ false);
+      nullSqlIterator
+          .consumer()
+          .onError(SpannerExceptionFactory.newSpannerException(ErrorCode.INVALID_ARGUMENT, "Err"));
+      SpannerException thrown2 = assertThrows(SpannerException.class, nullSqlIterator::hasNext);
+      assertFalse(thrown2.getMessage().contains("Statement:"));
+
+      assertEquals(2, handler.getRecords().size());
+      assertEquals(
+          "Error executing statement: 'SELECT 1'", handler.getRecords().get(0).getMessage());
+      assertEquals("Error executing statement: 'null'", handler.getRecords().get(1).getMessage());
+    }
+  }
+
+  @Test
   public void streamWaitTimeoutThrowsDeadlineExceeded() {
     ApiCallContext callContext =
         GrpcCallContext.createDefault().withStreamWaitTimeoutDuration(Duration.ofMillis(50));
@@ -320,7 +465,7 @@ public class GrpcStreamIteratorTest {
             /* prefetchChunks= */ 2,
             /* cancelQueryWhenClientIsClosed= */ false);
 
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     SpannerException thrown = assertThrows(SpannerException.class, streamIterator::hasNext);
     assertEquals(ErrorCode.DEADLINE_EXCEEDED, thrown.getErrorCode());
@@ -339,7 +484,7 @@ public class GrpcStreamIteratorTest {
             /* cancelQueryWhenClientIsClosed= */ false);
 
     streamIterator.close("Closed before setCall");
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     verify(call).cancel("Closed before setCall");
     // Since streamIterator was already closed, requestPrefetchChunks should safely no-op
@@ -360,7 +505,7 @@ public class GrpcStreamIteratorTest {
             /* prefetchChunks= */ 5,
             /* cancelQueryWhenClientIsClosed= */ false);
 
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
     streamIterator.close("Closed after setCall");
 
     verify(call).cancel("Closed after setCall");
@@ -391,7 +536,7 @@ public class GrpcStreamIteratorTest {
             () -> {
               try {
                 startLatch.await();
-                streamIterator.setCall(call, /* withBeginTransaction= */ false);
+                streamIterator.setCall(call);
               } catch (InterruptedException ignored) {
               } finally {
                 doneLatch.countDown();
@@ -432,7 +577,7 @@ public class GrpcStreamIteratorTest {
             /* lastStatement= */ false,
             /* prefetchChunks= */ 5,
             /* cancelQueryWhenClientIsClosed= */ false);
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     AtomicReference<Throwable> consumerError = new AtomicReference<>();
     Thread consumerThread =
@@ -479,7 +624,7 @@ public class GrpcStreamIteratorTest {
             /* lastStatement= */ false,
             /* prefetchChunks= */ 5,
             /* cancelQueryWhenClientIsClosed= */ false);
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     streamIterator.requestPrefetchChunks();
     verify(call).request(5);
@@ -498,7 +643,7 @@ public class GrpcStreamIteratorTest {
             /* lastStatement= */ false,
             /* prefetchChunks= */ 5,
             /* cancelQueryWhenClientIsClosed= */ false);
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     SpannerException spannerException =
         assertThrows(SpannerException.class, streamIterator::hasNext);
@@ -516,7 +661,7 @@ public class GrpcStreamIteratorTest {
             /* lastStatement= */ false,
             /* prefetchChunks= */ 5,
             /* cancelQueryWhenClientIsClosed= */ false);
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     streamIterator.close("First close");
     streamIterator.close("Second close");
@@ -536,7 +681,7 @@ public class GrpcStreamIteratorTest {
             /* lastStatement= */ false,
             /* prefetchChunks= */ 5,
             /* cancelQueryWhenClientIsClosed= */ false);
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     streamIterator
         .consumer()
@@ -575,7 +720,7 @@ public class GrpcStreamIteratorTest {
             () -> {
               try {
                 startLatch.await();
-                streamIterator.setCall(call, /* withBeginTransaction= */ false);
+                streamIterator.setCall(call);
               } catch (Throwable t) {
                 error.set(t);
               } finally {
@@ -701,7 +846,7 @@ public class GrpcStreamIteratorTest {
             /* lastStatement= */ false,
             /* prefetchChunks= */ 1,
             /* cancelQueryWhenClientIsClosed= */ false);
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     streamIterator
         .consumer()
@@ -776,7 +921,7 @@ public class GrpcStreamIteratorTest {
             /* lastStatement= */ false,
             /* prefetchChunks= */ 5,
             /* cancelQueryWhenClientIsClosed= */ false);
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     AtomicReference<Throwable> thrown = new AtomicReference<>();
     Thread consumerThread =
@@ -818,7 +963,7 @@ public class GrpcStreamIteratorTest {
 
     SpannerRpc.StreamingCall call = mock(SpannerRpc.StreamingCall.class);
     when(call.getCallContext()).thenReturn(GrpcCallContext.createDefault());
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     assertFalse(streamIterator.canPollWithoutErrorOrBlocking());
     assertFalse(streamIterator.isDataAvailable());
@@ -835,7 +980,7 @@ public class GrpcStreamIteratorTest {
 
     SpannerRpc.StreamingCall call = mock(SpannerRpc.StreamingCall.class);
     when(call.getCallContext()).thenReturn(GrpcCallContext.createDefault());
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     PartialResultSet chunk1 =
         PartialResultSet.newBuilder()
@@ -876,7 +1021,7 @@ public class GrpcStreamIteratorTest {
 
     SpannerRpc.StreamingCall call = mock(SpannerRpc.StreamingCall.class);
     when(call.getCallContext()).thenReturn(GrpcCallContext.createDefault());
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     PartialResultSet lastChunk =
         PartialResultSet.newBuilder()
@@ -912,7 +1057,7 @@ public class GrpcStreamIteratorTest {
 
     SpannerRpc.StreamingCall call = mock(SpannerRpc.StreamingCall.class);
     when(call.getCallContext()).thenReturn(GrpcCallContext.createDefault());
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     SpannerException spannerException =
         SpannerExceptionFactory.newSpannerException(ErrorCode.UNAVAILABLE, "network unavailable");
@@ -962,7 +1107,7 @@ public class GrpcStreamIteratorTest {
     // Now initialize call via setCall.
     SpannerRpc.StreamingCall call = mock(SpannerRpc.StreamingCall.class);
     when(call.getCallContext()).thenReturn(GrpcCallContext.createDefault());
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     // Flushing pending message in setCall notifies the listener.
     assertEquals(chunk, receivedMessage.get());
@@ -982,7 +1127,7 @@ public class GrpcStreamIteratorTest {
 
     SpannerRpc.StreamingCall call = mock(SpannerRpc.StreamingCall.class);
     when(call.getCallContext()).thenReturn(GrpcCallContext.createDefault());
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     AtomicReference<PartialResultSet> receivedMessage = new AtomicReference<>();
     AtomicBoolean receivedBlockedState = new AtomicBoolean();
@@ -1033,7 +1178,7 @@ public class GrpcStreamIteratorTest {
 
     SpannerRpc.StreamingCall call = mock(SpannerRpc.StreamingCall.class);
     when(call.getCallContext()).thenReturn(GrpcCallContext.createDefault());
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     // Initial state: No messages received yet. Polling would block on network I/O.
     assertFalse(streamIterator.canPollWithoutErrorOrBlocking());
@@ -1066,7 +1211,7 @@ public class GrpcStreamIteratorTest {
 
     SpannerRpc.StreamingCall call = mock(SpannerRpc.StreamingCall.class);
     when(call.getCallContext()).thenReturn(GrpcCallContext.createDefault());
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     PartialResultSet chunk =
         PartialResultSet.newBuilder()
@@ -1109,7 +1254,7 @@ public class GrpcStreamIteratorTest {
 
     SpannerRpc.StreamingCall call = mock(SpannerRpc.StreamingCall.class);
     when(call.getCallContext()).thenReturn(GrpcCallContext.createDefault());
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     PartialResultSet chunk =
         PartialResultSet.newBuilder()
@@ -1174,7 +1319,7 @@ public class GrpcStreamIteratorTest {
             () -> {
               try {
                 startLatch.await();
-                streamIterator.setCall(call, /* withBeginTransaction= */ false);
+                streamIterator.setCall(call);
               } catch (Throwable throwable) {
                 threadError.set(throwable);
               } finally {
@@ -1239,7 +1384,7 @@ public class GrpcStreamIteratorTest {
             () -> {
               try {
                 startLatch.await();
-                streamIterator.setCall(call, /* withBeginTransaction= */ false);
+                streamIterator.setCall(call);
               } catch (Throwable throwable) {
                 threadError.set(throwable);
               } finally {
@@ -1298,7 +1443,7 @@ public class GrpcStreamIteratorTest {
             () -> {
               try {
                 startLatch.await();
-                streamIterator.setCall(call, /* withBeginTransaction= */ false);
+                streamIterator.setCall(call);
               } catch (Throwable throwable) {
                 threadError.set(throwable);
               } finally {
@@ -1394,7 +1539,7 @@ public class GrpcStreamIteratorTest {
 
     SpannerRpc.StreamingCall call = mock(SpannerRpc.StreamingCall.class);
     when(call.getCallContext()).thenReturn(GrpcCallContext.createDefault());
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     verify(listener, times(1)).onStreamMessage(chunk1, false);
     verify(listener, times(1)).onStreamMessage(chunk2, false);
@@ -1413,7 +1558,7 @@ public class GrpcStreamIteratorTest {
 
     SpannerRpc.StreamingCall call = mock(SpannerRpc.StreamingCall.class);
     when(call.getCallContext()).thenReturn(GrpcCallContext.createDefault());
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     PartialResultSet chunk1 =
         PartialResultSet.newBuilder().setResumeToken(ByteString.copyFromUtf8("token-1")).build();
@@ -1468,7 +1613,7 @@ public class GrpcStreamIteratorTest {
 
     SpannerRpc.StreamingCall call = mock(SpannerRpc.StreamingCall.class);
     when(call.getCallContext()).thenReturn(GrpcCallContext.createDefault());
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     verify(listener, times(1)).onStreamMessage(GrpcStreamIterator.END_OF_STREAM, false);
     assertFalse(streamIterator.canPollWithoutErrorOrBlocking());
@@ -1499,7 +1644,7 @@ public class GrpcStreamIteratorTest {
 
     SpannerRpc.StreamingCall call = mock(SpannerRpc.StreamingCall.class);
     when(call.getCallContext()).thenReturn(GrpcCallContext.createDefault());
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     verify(listener, times(1)).onStreamMessage(GrpcStreamIterator.END_OF_STREAM, false);
     assertTrue(streamIterator.canPollWithoutErrorOrBlocking());
@@ -1518,7 +1663,7 @@ public class GrpcStreamIteratorTest {
 
     SpannerRpc.StreamingCall call = mock(SpannerRpc.StreamingCall.class);
     when(call.getCallContext()).thenReturn(GrpcCallContext.createDefault());
-    streamIterator.setCall(call, /* withBeginTransaction= */ false);
+    streamIterator.setCall(call);
 
     PartialResultSet chunk =
         PartialResultSet.newBuilder()
