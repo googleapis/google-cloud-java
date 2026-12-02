@@ -85,7 +85,11 @@ public final class OtelTestHelper {
   public static final AttributeKey<Long> GRPC_RESEND_COUNT_KEY =
       AttributeKey.longKey(ObservabilityAttributes.GRPC_RESEND_COUNT_ATTRIBUTE);
 
-  private static final Duration DEFAULT_SPAN_WAIT_TIMEOUT = Duration.ofSeconds(5);
+  /**
+   * Default upper-bound Awaitility timeout for waiting on asynchronous observability events (such
+   * as exported spans or log entries) in Showcase integration tests.
+   */
+  public static final Duration DEFAULT_WAIT_TIMEOUT = Duration.ofSeconds(5);
 
   private OtelTestHelper() {}
 
@@ -99,7 +103,7 @@ public final class OtelTestHelper {
   public static List<SpanData> waitAndCollectSpans(
       InMemorySpanExporter spanExporter, int minSpans) {
     Awaitility.await()
-        .atMost(DEFAULT_SPAN_WAIT_TIMEOUT)
+        .atMost(DEFAULT_WAIT_TIMEOUT)
         .until(() -> spanExporter.getFinishedSpanItems().size() >= minSpans);
     return spanExporter.getFinishedSpanItems();
   }
