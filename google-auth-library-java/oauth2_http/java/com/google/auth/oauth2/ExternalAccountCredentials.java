@@ -71,7 +71,8 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
 
   static final String EXECUTABLE_SOURCE_KEY = "executable";
 
-  static final String DEFAULT_TOKEN_URL = "https://sts.{UNIVERSE_DOMAIN}/v1/token";
+  static final String DEFAULT_STS_TOKEN_URL_FORMAT = "https://sts.%s/v1/token";
+  static final String DEFAULT_MTLS_STS_TOKEN_URL_FORMAT = "https://sts.mtls.%s/v1/token";
   static final String PROGRAMMATIC_METRICS_HEADER_VALUE = "programmatic";
 
   private final String transportFactoryClassName;
@@ -245,7 +246,7 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
     // Precedence: an explicit or non-default custom tokenUrl always takes priority. Otherwise, when
     // builder.tokenUrl is null, compute the default STS URL from the final universe domain.
     if (builder.tokenUrl == null) {
-      this.tokenUrl = defaultTokenUrlForUniverse(this.getUniverseDomain());
+      this.tokenUrl = String.format(builder.defaultTokenUrlFormat, this.getUniverseDomain());
     } else {
       this.tokenUrl = builder.tokenUrl;
     }
@@ -792,9 +793,24 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
     }
   }
 
-  /** Returns the standard STS token exchange URL for {@code universeDomain}. */
-  private static String defaultTokenUrlForUniverse(String universeDomain) {
-    return DEFAULT_TOKEN_URL.replace("{UNIVERSE_DOMAIN}", universeDomain);
+  /**
+   * Checks whether {@code tokenUrl} matches the standard or mTLS default STS URL for {@code
+   * universeDomain} and returns its format string, or {@code null} if it is a custom override.
+   *
+   * <p>Built credentials only store the resolved {@code tokenUrl}, so {@code
+   * Builder(ExternalAccountCredentials)} uses this check to decide whether {@code
+   * toBuilder().setUniverseDomain(...)} should recompute the default (preserving standard vs. mTLS)
+   * or leave a custom URL pinned.
+   */
+  private static @Nullable String matchingDefaultTokenUrlFormat(
+      String tokenUrl, String universeDomain) {
+    if (String.format(DEFAULT_STS_TOKEN_URL_FORMAT, universeDomain).equals(tokenUrl)) {
+      return DEFAULT_STS_TOKEN_URL_FORMAT;
+    }
+    if (String.format(DEFAULT_MTLS_STS_TOKEN_URL_FORMAT, universeDomain).equals(tokenUrl)) {
+      return DEFAULT_MTLS_STS_TOKEN_URL_FORMAT;
+    }
+    return null;
   }
 
   /** Base builder for external account credentials. */
@@ -803,6 +819,11 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
     protected @Nullable String audience;
     protected @Nullable String subjectTokenType;
     protected @Nullable String tokenUrl;
+    // Format used when tokenUrl is null at build() time. Fresh builders default to the standard
+    // (non-mTLS) STS endpoint. Builder(ExternalAccountCredentials) overrides this to
+    // DEFAULT_MTLS_STS_TOKEN_URL_FORMAT when copying a credential with a default mTLS STS URL so
+    // toBuilder() preserves mTLS across universe changes.
+    private String defaultTokenUrlFormat = DEFAULT_STS_TOKEN_URL_FORMAT;
     protected @Nullable String tokenInfoUrl;
     protected @Nullable CredentialSource credentialSource;
     protected @Nullable EnvironmentProvider environmentProvider;
@@ -833,15 +854,19 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
       this.audience = credentials.audience;
       this.subjectTokenType = credentials.subjectTokenType;
       // Built credentials always have tokenUrl populated, either with a custom override or with the
-      // default STS URL for credentials.getUniverseDomain() (from builder defaults or gcloud JSON).
-      // Clear tokenUrl to null when it equals that universe default so the configured
-      // universeDomain on toBuilder() can recompute it. Any non-default tokenUrl (e.g. mTLS STS or
-      // proxy) stays non-null and keeps priority over universeDomain, as do explicit setTokenUrl()
-      // calls.
-      this.tokenUrl =
-          defaultTokenUrlForUniverse(credentials.getUniverseDomain()).equals(credentials.tokenUrl)
-              ? null
-              : credentials.tokenUrl;
+      // standard or mTLS default STS URL for credentials.getUniverseDomain() (from builder defaults
+      // or gcloud JSON). Clear tokenUrl to null and keep the matching format when it equals one of
+      // those universe defaults so toBuilder().setUniverseDomain(...) recomputes it. Any custom
+      // tokenUrl stays non-null and keeps priority over universeDomain, as do explicit
+      // setTokenUrl() calls.
+      String matchedFormat =
+          matchingDefaultTokenUrlFormat(credentials.tokenUrl, credentials.getUniverseDomain());
+      if (matchedFormat != null) {
+        this.tokenUrl = null;
+        this.defaultTokenUrlFormat = matchedFormat;
+      } else {
+        this.tokenUrl = credentials.tokenUrl;
+      }
       this.tokenInfoUrl = credentials.tokenInfoUrl;
       // Intentionally preserved verbatim as an explicit full-URL override (consistent with
       // ImpersonatedCredentials.iamEndpointOverride and sibling auth libraries).
