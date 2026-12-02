@@ -717,8 +717,10 @@ public class DataSource implements javax.sql.DataSource {
     // EndpointOverrides and PrivateServiceConnectUris are aliases: overriding either replaces
     // both, so a URL-supplied alias can never shadow the caller's value.
     if (isConfigured(this.endpointOverrides) || isConfigured(this.privateServiceConnect)) {
-      targetDataSource.endpointOverrides = this.endpointOverrides;
-      targetDataSource.privateServiceConnect = this.privateServiceConnect;
+      targetDataSource.endpointOverrides =
+          isConfigured(this.endpointOverrides) ? this.endpointOverrides : null;
+      targetDataSource.privateServiceConnect =
+          isConfigured(this.privateServiceConnect) ? this.privateServiceConnect : null;
     }
     if (this.connectionPoolSize != null) {
       targetDataSource.connectionPoolSize = this.connectionPoolSize;
