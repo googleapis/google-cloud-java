@@ -127,6 +127,11 @@ final class TelemetryBatcher implements AutoCloseable {
     return config;
   }
 
+  @VisibleForTesting
+  ClearcutTransport getTransport() {
+    return transport;
+  }
+
   private boolean isConfigured() {
     return config != null && config.isEnabled() && transport != null;
   }
@@ -160,6 +165,9 @@ final class TelemetryBatcher implements AutoCloseable {
         } else {
           executorService.shutdownNow();
         }
+      }
+      if (transport != null) {
+        transport.close();
       }
     }
   }
