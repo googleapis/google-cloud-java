@@ -25,6 +25,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
@@ -52,6 +53,8 @@ import com.google.protobuf.Value;
 import com.google.spanner.v1.*;
 import com.google.spanner.v1.RequestOptions.Priority;
 import com.google.spanner.v1.Session;
+import com.google.spanner.v1.TransactionOptions.IsolationLevel;
+import com.google.spanner.v1.TransactionOptions.ReadWrite.ReadLockMode;
 import io.grpc.Status;
 import java.lang.reflect.Field;
 import java.time.Duration;
@@ -156,6 +159,26 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
     assertEquals(1, requests.size());
 
     testSpanner.close();
+  }
+
+  private DatabaseClientImpl getClient() {
+    return getClient(DatabaseId.of("p", "i", "d"));
+  }
+
+  private DatabaseClientImpl getClient(DatabaseId databaseId) {
+    return getClient(spanner, databaseId);
+  }
+
+  /**
+   * Returns a client for the given database and waits until the database metadata has been read.
+   * The metadata is read with a single-use transaction when the multiplexed session is created,
+   * which would otherwise be counted as an acquired and released session by the tests.
+   */
+  private DatabaseClientImpl getClient(Spanner spanner, DatabaseId databaseId) {
+    DatabaseClientImpl client = (DatabaseClientImpl) spanner.getDatabaseClient(databaseId);
+    client.getDialect();
+    client.multiplexedSessionDatabaseClient.resetNumSessionsAcquiredAndReleased();
+    return client;
   }
 
   @Test
@@ -276,8 +299,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
   public void testMultiUseReadOnlyTransactionUsesSameSession() {
     // Execute two queries using the same transaction. Both queries should use the same
     // session, also when the maintainer has executed in the meantime.
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
     try (ReadOnlyTransaction transaction = client.readOnlyTransaction()) {
       try (ResultSet resultSet = transaction.executeQuery(STATEMENT)) {
         //noinspection StatementWithEmptyBody
@@ -310,8 +332,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
     // Execute a single-use read-only transactions, then wait for the maintainer to replace the
     // current session, and then run another single-use read-only transaction. The two transactions
     // should use two different sessions.
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
     try (ResultSet resultSet = client.singleUse().executeQuery(STATEMENT)) {
       //noinspection StatementWithEmptyBody
       while (resultSet.next()) {
@@ -342,12 +363,8 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
   public void testMaintainerMaintainsMultipleClients() {
     // Verify that the single-threaded shared executor that is used by the multiplexed client
     // maintains and replaces sessions from multiple clients.
-    DatabaseClientImpl client1 =
-        (DatabaseClientImpl)
-            spanner.getDatabaseClient(DatabaseId.of("p", "i", "d" + UUID.randomUUID()));
-    DatabaseClientImpl client2 =
-        (DatabaseClientImpl)
-            spanner.getDatabaseClient(DatabaseId.of("p", "i", "d" + UUID.randomUUID()));
+    DatabaseClientImpl client1 = getClient(DatabaseId.of("p", "i", "d" + UUID.randomUUID()));
+    DatabaseClientImpl client2 = getClient(DatabaseId.of("p", "i", "d" + UUID.randomUUID()));
 
     for (DatabaseClientImpl client : ImmutableList.of(client1, client2)) {
       try (ResultSet resultSet = client.singleUse().executeQuery(STATEMENT)) {
@@ -414,8 +431,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
             .build()
             .getService();
 
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) testSpanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient(testSpanner, DatabaseId.of("p", "i", "d"));
 
     try (ResultSet resultSet = client.singleUse().executeQuery(STATEMENT)) {
       //noinspection StatementWithEmptyBody
@@ -619,8 +635,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
 
   @Test
   public void testWriteAtLeastOnceAborted() {
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
     // Force the Commit RPC to return Aborted the first time it is called. The exception is cleared
     // after the first call, so the retry should succeed.
     mockSpanner.setCommitExecutionTime(
@@ -642,8 +657,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
 
   @Test
   public void testWriteAtLeastOnce() {
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
     Timestamp timestamp = MockSpannerTestActions.writeAtLeastOnceInsertMutation(client);
     assertNotNull(timestamp);
 
@@ -664,8 +678,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
 
   @Test
   public void testWriteAtLeastOnceWithCommitStats() {
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
     CommitResponse response =
         client.writeAtLeastOnceWithOptions(
             Collections.singletonList(
@@ -692,8 +705,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
 
   @Test
   public void testWriteAtLeastOnceWithOptions() {
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
     MockSpannerTestActions.writeAtLeastOnceWithOptionsInsertMutation(
         client, Options.priority(RpcPriority.LOW));
 
@@ -714,8 +726,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
 
   @Test
   public void testWriteAtLeastOnceWithTagOptions() {
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
     MockSpannerTestActions.writeAtLeastOnceWithOptionsInsertMutation(
         client, Options.tag("app=spanner,env=test"));
 
@@ -737,8 +748,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
 
   @Test
   public void testWriteAtLeastOnceWithExcludeTxnFromChangeStreams() {
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
     MockSpannerTestActions.writeAtLeastOnceWithOptionsInsertMutation(
         client, Options.excludeTxnFromChangeStreams());
 
@@ -761,8 +771,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
     // session.
     // During a retry (due to an ABORTED error), the transaction should use the same multiplexed
     // session as before, assuming the maintainer hasn't run in the meantime.
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
     // Force the Commit RPC to return Aborted the first time it is called. The exception is cleared
     // after the first call, so the retry should succeed.
     mockSpanner.setCommitExecutionTime(
@@ -803,8 +812,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
     // session.
     // During a retry (due to an ABORTED error), the transaction should use the same multiplexed
     // session as before, assuming the maintainer hasn't run in the meantime.
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
     // Force the Commit RPC to return Aborted the first time it is called. The exception is cleared
     // after the first call, so the retry should succeed.
     mockSpanner.setCommitExecutionTime(
@@ -847,8 +855,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
 
   @Test
   public void testMutationUsingWrite() {
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
     // Force the Commit RPC to return Aborted the first time it is called. The exception is cleared
     // after the first call, so the retry should succeed.
     mockSpanner.setCommitExecutionTime(
@@ -883,8 +890,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
 
   @Test
   public void testMutationUsingWriteWithOptions() {
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
     CommitResponse response =
         client.writeWithOptions(
             Collections.singletonList(
@@ -913,8 +919,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
     // session as before, assuming the maintainer hasn't run in the meantime.
     final AtomicInteger attempt = new AtomicInteger();
     CountDownLatch abortedLatch = new CountDownLatch(1);
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
     try (AsyncTransactionManager manager = client.transactionManagerAsync()) {
       TransactionContextFuture transactionContextFuture = manager.beginAsync();
       while (true) {
@@ -967,8 +972,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
     // During a retry (due to an ABORTED error), the transaction should use the same multiplexed
     // session as before, assuming the maintainer hasn't run in the meantime.
     final AtomicInteger attempt = new AtomicInteger();
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
     AsyncRunner runner = client.runAsync();
     ApiFuture<Long> updateCount =
         runner.runAsync(
@@ -1026,14 +1030,16 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
     }
 
     assertNotNull(client.multiplexedSessionDatabaseClient);
-    assertEquals(1L, client.multiplexedSessionDatabaseClient.getNumSessionsAcquired().get());
-    assertEquals(1L, client.multiplexedSessionDatabaseClient.getNumSessionsReleased().get());
+    // Wait for the background query that reads the database metadata. That query also uses a
+    // single-use transaction on the multiplexed session.
+    client.getDialect();
+    assertEquals(2L, client.multiplexedSessionDatabaseClient.getNumSessionsAcquired().get());
+    assertEquals(2L, client.multiplexedSessionDatabaseClient.getNumSessionsReleased().get());
   }
 
   @Test
   public void testAbortedReadWriteTxnUsesPreviousTxnIdOnRetryWithInlineBegin() {
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
     // Force the Commit RPC to return Aborted the first time it is called. The exception is cleared
     // after the first call, so the retry should succeed.
     mockSpanner.setCommitExecutionTime(
@@ -1118,8 +1124,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
 
   @Test
   public void testAbortedReadWriteTxnUsesPreviousTxnIdOnRetryWithExplicitBegin() {
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
     // Force the Commit RPC to return Aborted the first time it is called. The exception is cleared
     // after the first call, so the retry should succeed.
     mockSpanner.setCommitExecutionTime(
@@ -1207,8 +1212,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
   public void testPrecommitTokenForResultSet() {
     // This test verifies that the precommit token received from the ResultSet is properly tracked
     // and set in the CommitRequest.
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
 
     Long count =
         client
@@ -1243,8 +1247,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
   public void testPrecommitTokenForExecuteBatchDmlResponse() {
     // This test verifies that the precommit token received from the ExecuteBatchDmlResponse is
     // properly tracked and set in the CommitRequest.
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
 
     long[] count =
         client
@@ -1279,8 +1282,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
   public void testPrecommitTokenForPartialResultSet() {
     // This test verifies that the precommit token received from the PartialResultSet is properly
     // tracked and set in the CommitRequest.
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
 
     client
         .readWriteTransaction()
@@ -1315,8 +1317,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
   public void testTxnTracksPrecommitTokenWithLatestSeqNo() {
     // This test ensures that the read-write transaction tracks the precommit token with the
     // highest sequence number and sets it in the CommitRequest.
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
 
     client
         .readWriteTransaction()
@@ -1367,8 +1368,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
     // and applied in the CommitRequest. The Transaction response includes a precommit token
     // only when the read-write transaction consists solely of mutations.
 
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
 
     client
         .readWriteTransaction()
@@ -1402,8 +1402,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
   public void testMutationOnlyCaseAborted() {
     // This test verifies that in the case of mutations-only, when a transaction is retried after an
     // ABORT, the mutation key is correctly set in the BeginTransaction request.
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
 
     // Force the Commit RPC to return Aborted the first time it is called. The exception is cleared
     // after the first call, so the retry should succeed.
@@ -1446,8 +1445,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
   @Test
   public void testMutationOnlyUsingTransactionManager() {
     // Test verifies mutation-only case within a R/W transaction via TransactionManager.
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
 
     try (TransactionManager manager = client.transactionManager()) {
       TransactionContext transaction = manager.begin();
@@ -1487,8 +1485,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
   @Test
   public void testMutationOnlyUsingAsyncRunner() {
     // Test verifies mutation-only case within a R/W transaction via AsyncRunner.
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
     MockSpannerTestActions.asyncRunnerCommit(client, MoreExecutors.directExecutor());
     // Verify that the mutation key is set in BeginTransactionRequest
     List<BeginTransactionRequest> beginTransactions =
@@ -1511,8 +1508,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
   @Test
   public void testMutationOnlyUsingAsyncTransactionManager() {
     // Test verifies mutation-only case within a R/W transaction via AsyncTransactionManager.
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
     MockSpannerTestActions.transactionManagerAsyncCommit(client, MoreExecutors.directExecutor());
 
     // Verify that the mutation key is set in BeginTransactionRequest
@@ -1586,8 +1582,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
         SimulatedExecutionTime.ofException(
             mockSpanner.createAbortedException(ByteString.copyFromUtf8("test"))));
 
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
 
     client
         .readWriteTransaction()
@@ -1625,8 +1620,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
         SimulatedExecutionTime.ofException(
             mockSpanner.createAbortedException(ByteString.copyFromUtf8("test"))));
 
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
 
     try (TransactionManager manager = client.transactionManager()) {
       TransactionContext transaction = manager.begin();
@@ -1671,8 +1665,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
         SimulatedExecutionTime.ofException(
             mockSpanner.createAbortedException(ByteString.copyFromUtf8("test"))));
 
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
 
     AsyncRunner runner = client.runAsync();
     get(
@@ -1711,8 +1704,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
         SimulatedExecutionTime.ofException(
             mockSpanner.createAbortedException(ByteString.copyFromUtf8("test"))));
 
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
 
     try (AsyncTransactionManager manager = client.transactionManagerAsync()) {
       TransactionContextFuture transaction = manager.beginAsync();
@@ -1761,8 +1753,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
                 .withDescription("Multiplexed sessions are not supported.")
                 .asRuntimeException()));
 
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
 
     // Try to execute a query using single use transaction.
     try (ResultSet resultSet = client.singleUse().executeQuery(STATEMENT)) {
@@ -1805,8 +1796,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
   public void testReadWriteTransactionWithCommitRetryProtocolExtensionSet() {
     // This test simulates the commit retry protocol extension which occurs when a read-write
     // transaction contains read/query + mutation operations.
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
 
     client
         .readWriteTransaction()
@@ -1863,8 +1853,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
 
   @Test
   public void testBatchWriteAtLeastOnce() {
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
 
     Iterable<MutationGroup> MUTATION_GROUPS =
         ImmutableList.of(
@@ -2097,8 +2086,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
     // 2. Passes the ABORTED exception to the begin(AbortedException) method of a new
     // TransactionManager, and verifies that the transaction ID from the failed transaction is sent
     // during the inline begin of the first request.
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
     // Force the Commit RPC to return Aborted the first time it is called. The exception is cleared
     // after the first call, so the retry should succeed.
     mockSpanner.setCommitExecutionTime(
@@ -2186,8 +2174,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
     // 2. Passes the ABORTED exception to the begin(AbortedException) method of a new
     // TransactionManager, and verifies that the transaction ID from the failed transaction is sent
     // during the inline begin of the first request.
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
 
     ByteString abortedTransactionID = null;
     AbortedException exception = null;
@@ -2284,8 +2271,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
     // AsyncTransactionManager, and verifies that the transaction ID from the failed transaction is
     // sent
     // during the inline begin of the first request.
-    DatabaseClientImpl client =
-        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+    DatabaseClientImpl client = getClient();
     // Force the Commit RPC to return Aborted the first time it is called. The exception is cleared
     // after the first call, so the retry should succeed.
     mockSpanner.setCommitExecutionTime(
@@ -2366,5 +2352,177 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
         == client.multiplexedSessionDatabaseClient.getCurrentSessionReference()) {
       Thread.yield();
     }
+  }
+
+  private Spanner createSpanner() {
+    return SpannerOptions.newBuilder()
+        .setProjectId("test-project")
+        .setChannelProvider(channelProvider)
+        .setCredentials(NoCredentials.getInstance())
+        .setSessionPoolOption(SessionPoolOptions.newBuilder().setFailOnSessionLeak().build())
+        .build()
+        .getService();
+  }
+
+  /** Waits until the database metadata has been attached to the current multiplexed session. */
+  private static DatabaseMetadata waitForDatabaseMetadata(DatabaseClientImpl client) {
+    SessionReference sessionReference =
+        client.multiplexedSessionDatabaseClient.getCurrentSessionReference();
+    assertNotNull(sessionReference);
+    Stopwatch stopwatch = Stopwatch.createStarted();
+    while (sessionReference.getDatabaseMetadata() == null
+        && stopwatch.elapsed(TimeUnit.SECONDS) < 10L) {
+      Thread.yield();
+    }
+    assertNotNull(sessionReference.getDatabaseMetadata());
+    return sessionReference.getDatabaseMetadata();
+  }
+
+  @Test
+  public void testDatabaseMetadata_isAttachedToSession() {
+    mockSpanner.putStatementResult(
+        StatementResult.detectDialectResult(
+            Dialect.POSTGRESQL, IsolationLevel.REPEATABLE_READ, ReadLockMode.OPTIMISTIC));
+    try (Spanner testSpanner = createSpanner()) {
+      DatabaseClientImpl client =
+          (DatabaseClientImpl) testSpanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+
+      assertEquals(Dialect.POSTGRESQL, client.getDialect());
+      assertEquals(IsolationLevel.REPEATABLE_READ, client.getDatabaseDefaultIsolationLevel());
+      assertEquals(ReadLockMode.OPTIMISTIC, client.getDatabaseDefaultReadLockMode());
+      assertEquals(DatabaseMetadata.OPTIMISTIC_VALUE, client.getDatabaseDefaultReadLockModeValue());
+
+      DatabaseMetadata metadata = waitForDatabaseMetadata(client);
+      assertEquals(Dialect.POSTGRESQL, metadata.getDialect());
+      assertEquals(IsolationLevel.REPEATABLE_READ, metadata.getDefaultIsolationLevel());
+      assertEquals(ReadLockMode.OPTIMISTIC, metadata.getDefaultReadLockMode());
+    }
+  }
+
+  @Test
+  public void testDatabaseMetadata_optionsNotSet() {
+    mockSpanner.putStatementResult(
+        StatementResult.detectDialectResult(Dialect.GOOGLE_STANDARD_SQL));
+    try (Spanner testSpanner = createSpanner()) {
+      DatabaseClientImpl client =
+          (DatabaseClientImpl) testSpanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+
+      assertEquals(Dialect.GOOGLE_STANDARD_SQL, client.getDialect());
+      assertEquals(
+          IsolationLevel.ISOLATION_LEVEL_UNSPECIFIED, client.getDatabaseDefaultIsolationLevel());
+      assertEquals(
+          ReadLockMode.READ_LOCK_MODE_UNSPECIFIED, client.getDatabaseDefaultReadLockMode());
+      assertNull(client.getDatabaseDefaultReadLockModeValue());
+
+      DatabaseMetadata metadata = waitForDatabaseMetadata(client);
+      assertEquals(ReadLockMode.READ_LOCK_MODE_UNSPECIFIED, metadata.getDefaultReadLockMode());
+    }
+  }
+
+  @Test
+  public void testDatabaseMetadata_unknownReadLockMode() {
+    mockSpanner.putStatementResult(
+        StatementResult.detectDialectResult(
+            Dialect.GOOGLE_STANDARD_SQL, /* defaultIsolationLevelValue= */ null, "some new mode"));
+    try (Spanner testSpanner = createSpanner()) {
+      DatabaseClientImpl client =
+          (DatabaseClientImpl) testSpanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+      assertEquals(ReadLockMode.UNRECOGNIZED, client.getDatabaseDefaultReadLockMode());
+      assertEquals("some new mode", client.getDatabaseDefaultReadLockModeValue());
+    }
+  }
+
+  @Test
+  public void testReadWriteTransaction_routesToLeaderByDefault() {
+    mockSpanner.putStatementResult(
+        StatementResult.detectDialectResult(Dialect.GOOGLE_STANDARD_SQL));
+    try (Spanner testSpanner = createSpanner()) {
+      DatabaseClientImpl client =
+          (DatabaseClientImpl) testSpanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+      waitForDatabaseMetadata(client);
+      assertRouteToLeader(testSpanner, client, Options.fromTransactionOptions(), true);
+    }
+  }
+
+  @Test
+  public void testReadWriteTransaction_databaseDefaultOptimistic_doesNotRouteToLeader() {
+    mockSpanner.putStatementResult(
+        StatementResult.detectDialectResult(
+            Dialect.GOOGLE_STANDARD_SQL,
+            IsolationLevel.ISOLATION_LEVEL_UNSPECIFIED,
+            ReadLockMode.OPTIMISTIC));
+    try (Spanner testSpanner = createSpanner()) {
+      DatabaseClientImpl client =
+          (DatabaseClientImpl) testSpanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+      waitForDatabaseMetadata(client);
+      assertRouteToLeader(testSpanner, client, Options.fromTransactionOptions(), false);
+      // Transaction options take precedence over the database defaults.
+      assertRouteToLeader(
+          testSpanner,
+          client,
+          Options.fromTransactionOptions(Options.readLockMode(ReadLockMode.PESSIMISTIC)),
+          true);
+    }
+  }
+
+  @Test
+  public void testReadWriteTransaction_databaseDefaultRepeatableRead_doesNotRouteToLeader() {
+    mockSpanner.putStatementResult(
+        StatementResult.detectDialectResult(
+            Dialect.GOOGLE_STANDARD_SQL, IsolationLevel.REPEATABLE_READ));
+    try (Spanner testSpanner = createSpanner()) {
+      DatabaseClientImpl client =
+          (DatabaseClientImpl) testSpanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+      waitForDatabaseMetadata(client);
+      assertRouteToLeader(testSpanner, client, Options.fromTransactionOptions(), false);
+      assertRouteToLeader(
+          testSpanner,
+          client,
+          Options.fromTransactionOptions(Options.isolationLevel(IsolationLevel.SERIALIZABLE)),
+          true);
+    }
+  }
+
+  @Test
+  public void testReadWriteTransaction_metadataNotYetAvailable_routesToLeader() {
+    // Block the metadata query so the transaction starts before the metadata is available.
+    mockSpanner.putStatementResult(
+        StatementResult.detectDialectResult(
+            Dialect.GOOGLE_STANDARD_SQL,
+            IsolationLevel.ISOLATION_LEVEL_UNSPECIFIED,
+            ReadLockMode.OPTIMISTIC));
+    mockSpanner.setIncludeDetermineDialectStatementInRequests(true);
+    mockSpanner.setExecuteStreamingSqlExecutionTime(
+        SimulatedExecutionTime.ofMinimumAndRandomTime(2000, 0));
+    try (Spanner testSpanner = createSpanner()) {
+      DatabaseClientImpl client =
+          (DatabaseClientImpl) testSpanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+      // Wait for the multiplexed session to be created, but not for the database metadata.
+      client.multiplexedSessionDatabaseClient.getCurrentSessionReference();
+      assertRouteToLeader(testSpanner, client, Options.fromTransactionOptions(), true);
+    } finally {
+      mockSpanner.setExecuteStreamingSqlExecutionTime(SimulatedExecutionTime.none());
+      mockSpanner.setIncludeDetermineDialectStatementInRequests(false);
+    }
+  }
+
+  private static void assertRouteToLeader(
+      Spanner testSpanner,
+      DatabaseClientImpl client,
+      Options options,
+      boolean expectedRouteToLeader) {
+    SessionReference sessionReference =
+        client.multiplexedSessionDatabaseClient.getCurrentSessionReference();
+    SpannerImpl spanner = (SpannerImpl) testSpanner;
+    SessionImpl session = new SessionImpl(spanner, sessionReference);
+    TransactionRunnerImpl.TransactionContextImpl context =
+        TransactionRunnerImpl.TransactionContextImpl.newBuilder()
+            .setSession(session)
+            .setOptions(options)
+            .setRpc(spanner.getRpc())
+            .setTracer(session.getTracer())
+            .setSpan(session.getTracer().getCurrentSpan())
+            .build();
+    assertEquals(expectedRouteToLeader, context.isRouteToLeader());
   }
 }

@@ -618,6 +618,9 @@ public class ReadWriteTransactionWithInlineBeginTest {
     try (Spanner customSpanner = options.getService()) {
       DatabaseClient customClient =
           customSpanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "[INSTANCE]", "[DATABASE]"));
+      // Wait for the background query that reads the database metadata, so it does not consume
+      // the simulated failure.
+      customClient.getDialect();
 
       // Single-use read context exercises the base AbstractReadContext.onStartFailed no-op hook.
       failNextStreamStart.set(true);
@@ -723,6 +726,9 @@ public class ReadWriteTransactionWithInlineBeginTest {
     try (Spanner customSpanner = options.getService()) {
       DatabaseClient customClient =
           customSpanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "[INSTANCE]", "[DATABASE]"));
+      // Wait for the background query that reads the database metadata, so it does not consume
+      // the simulated failure.
+      customClient.getDialect();
       SpannerException exception =
           assertThrows(
               SpannerException.class,
@@ -843,6 +849,9 @@ public class ReadWriteTransactionWithInlineBeginTest {
     try (Spanner customSpanner = options.getService()) {
       DatabaseClient customClient =
           customSpanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "[INSTANCE]", "[DATABASE]"));
+      // Wait for the background query that reads the database metadata, so it does not consume
+      // the simulated failure.
+      customClient.getDialect();
 
       // 1. When an inlined-begin statement with lastStatement=true fails synchronously with a raw
       // StatusRuntimeException(ABORTED) while a concurrent follower thread is blocked on
@@ -1449,6 +1458,10 @@ public class ReadWriteTransactionWithInlineBeginTest {
     try (Spanner customSpanner = options.getService()) {
       DatabaseClient customClient =
           customSpanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "[INSTANCE]", "[DATABASE]"));
+      // Wait for the background query that reads the database metadata, so it does not consume
+      // the simulated failure.
+      customClient.getDialect();
+      executeQueryCalls.set(0);
       customClient
           .readWriteTransaction()
           .run(
@@ -1558,7 +1571,7 @@ public class ReadWriteTransactionWithInlineBeginTest {
   @Test(timeout = 10_000)
   public void startFailureRacingWithCloseSimulatesAbortedAndRetriesTransaction() {
     mockSpanner.putStatementResult(StatementResult.query(SELECT1, SELECT1_RESULTSET));
-    AtomicBoolean failFirstStreamingQuery = new AtomicBoolean(true);
+    AtomicBoolean failFirstStreamingQuery = new AtomicBoolean();
     SpannerOptions options =
         SpannerOptions.newBuilder()
             .setProjectId("[PROJECT]")
@@ -1597,6 +1610,10 @@ public class ReadWriteTransactionWithInlineBeginTest {
     try (Spanner customSpanner = options.getService()) {
       DatabaseClient customClient =
           customSpanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "[INSTANCE]", "[DATABASE]"));
+      // Wait for the background query that reads the database metadata before enabling the
+      // simulated failure, so the metadata query does not consume it.
+      customClient.getDialect();
+      failFirstStreamingQuery.set(true);
       customClient
           .readWriteTransaction()
           .run(

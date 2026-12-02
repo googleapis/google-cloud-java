@@ -34,6 +34,7 @@ import com.google.common.base.Preconditions;
 import com.google.common.util.concurrent.Futures;
 import com.google.spanner.v1.BatchWriteResponse;
 import com.google.spanner.v1.TransactionOptions.IsolationLevel;
+import com.google.spanner.v1.TransactionOptions.ReadWrite.ReadLockMode;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -125,7 +126,11 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
         if (this.singleUseChannelHint != NO_CHANNEL_HINT) {
           this.client.channelUsage.clear(this.singleUseChannelHint);
         }
-        this.client.numCurrentSingleUseTransactions.decrementAndGet();
+        // The counter is only incremented when a channel hint is requested, which is skipped when
+        // the grpc-gcp extension is enabled.
+        if (!this.client.sessionClient.getSpanner().getOptions().isGrpcGcpExtensionEnabled()) {
+          this.client.numCurrentSingleUseTransactions.decrementAndGet();
+        }
       }
     }
 
@@ -300,14 +305,9 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
               // place. Starting it under the lock guarantees that a concurrent close() stops it.
               maintainer.start();
             }
-            sessionReferenceFuture.set(session.getSessionReference());
-            if (sessionClient
-                .getSpanner()
-                .getOptions()
-                .getSessionPoolOptions()
-                .isAutoDetectDialect()) {
-              MAINTAINER_SERVICE.submit(() -> getDialect());
-            }
+            SessionReference sessionReference = session.getSessionReference();
+            sessionReferenceFuture.set(sessionReference);
+            MAINTAINER_SERVICE.submit(() -> attachDatabaseMetadata(sessionReference));
           }
 
           @Override
@@ -428,6 +428,16 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
 
   AtomicLong getNumSessionsReleased() {
     return this.numSessionsReleased;
+  }
+
+  /**
+   * Resets the number of acquired and released sessions. Tests use this to ignore the single-use
+   * transaction that reads the database metadata when a session is created.
+   */
+  @VisibleForTesting
+  void resetNumSessionsAcquiredAndReleased() {
+    this.numSessionsAcquired.set(0L);
+    this.numSessionsReleased.set(0L);
   }
 
   @VisibleForTesting
@@ -635,6 +645,44 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
   }
 
   @Override
+  public ReadLockMode getDatabaseDefaultReadLockMode() {
+    try {
+      return databaseMetadataSupplier.get().getDefaultReadLockMode();
+    } catch (Exception exception) {
+      throw SpannerExceptionFactory.asSpannerException(exception);
+    }
+  }
+
+  @Override
+  @Nullable
+  public String getDatabaseDefaultReadLockModeValue() {
+    try {
+      return databaseMetadataSupplier.get().getDefaultReadLockModeValue();
+    } catch (Exception exception) {
+      throw SpannerExceptionFactory.asSpannerException(exception);
+    }
+  }
+
+  /**
+   * Reads the {@link DatabaseMetadata} in the background and attaches it to the given multiplexed
+   * session, so read/write transactions on that session can resolve their effective isolation level
+   * and read lock mode for Leader-Aware Routing decisions. Runs when a multiplexed session is
+   * created or replaced. Errors are ignored here: transactions keep routing to the leader until the
+   * metadata is available, and the next call to {@link #getDialect()} or similar surfaces the
+   * error.
+   */
+  private void attachDatabaseMetadata(SessionReference sessionReference) {
+    if (isClosed) {
+      return;
+    }
+    try {
+      sessionReference.setDatabaseMetadata(databaseMetadataSupplier.get());
+    } catch (Exception ignore) {
+      // The metadata is optional for routing. Any error is surfaced by getDialect() and similar.
+    }
+  }
+
+  @Override
   public String getDatabaseRole() {
     return this.sessionClient.getSpanner().getOptions().getDatabaseRole();
   }
@@ -796,8 +844,9 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
                     // session belongs to a client that no longer exists and is ignored.
                     return;
                   }
-                  multiplexedSessionReference.set(
-                      ApiFutures.immediateFuture(session.getSessionReference()));
+                  SessionReference sessionReference = session.getSessionReference();
+                  multiplexedSessionReference.set(ApiFutures.immediateFuture(sessionReference));
+                  MAINTAINER_SERVICE.submit(() -> attachDatabaseMetadata(sessionReference));
                   expirationDate.set(
                       clock
                           .instant()
