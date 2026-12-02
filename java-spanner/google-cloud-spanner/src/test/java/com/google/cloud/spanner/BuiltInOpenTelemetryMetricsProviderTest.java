@@ -823,7 +823,7 @@ public class BuiltInOpenTelemetryMetricsProviderTest {
   @Test
   public void testQuickCheckBypassesConfiguredProxy() throws Exception {
     System.setProperty(GCP_CHECK_TIMEOUT_PROPERTY, "500");
-    AtomicInteger proxySelectorCalls = new AtomicInteger(0);
+    AtomicInteger httpProxySelectorCalls = new AtomicInteger(0);
     AtomicInteger proxyHits = new AtomicInteger(0);
     List<Socket> acceptedSockets = Collections.synchronizedList(new ArrayList<>());
     ExecutorService executor = Executors.newFixedThreadPool(2);
@@ -836,12 +836,20 @@ public class BuiltInOpenTelemetryMetricsProviderTest {
           new ProxySelector() {
             @Override
             public List<Proxy> select(URI uri) {
-              proxySelectorCalls.incrementAndGet();
-              return Collections.singletonList(
-                  new Proxy(
-                      Proxy.Type.HTTP,
-                      new InetSocketAddress(
-                          InetAddress.getLoopbackAddress(), proxyServer.getLocalPort())));
+              // Scope to HTTP/HTTPS lookups for metadataServer so JDK 8's SocksSocketImpl
+              // socket:// lookups and unrelated JVM threads do not pollute the assertion.
+              if (uri != null
+                  && ("http".equalsIgnoreCase(uri.getScheme())
+                      || "https".equalsIgnoreCase(uri.getScheme()))
+                  && uri.getPort() == metadataServer.getLocalPort()) {
+                httpProxySelectorCalls.incrementAndGet();
+                return Collections.singletonList(
+                    new Proxy(
+                        Proxy.Type.HTTP,
+                        new InetSocketAddress(
+                            InetAddress.getLoopbackAddress(), proxyServer.getLocalPort())));
+              }
+              return Collections.singletonList(Proxy.NO_PROXY);
             }
 
             @Override
@@ -872,7 +880,7 @@ public class BuiltInOpenTelemetryMetricsProviderTest {
           });
 
       assertTrue(BuiltInMetricsProvider.quickCheckIsRunningOnGcp());
-      assertEquals(0, proxySelectorCalls.get());
+      assertEquals(0, httpProxySelectorCalls.get());
       assertEquals(0, proxyHits.get());
     } finally {
       ProxySelector.setDefault(previousProxySelector);
