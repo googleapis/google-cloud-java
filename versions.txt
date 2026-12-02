@@ -1095,3 +1095,8 @@ google-cloud-universalledger-bom:0.0.0:0.1.0-SNAPSHOT
 proto-google-cloud-universalledger-v1:0.0.0:0.1.0-SNAPSHOT
 grpc-google-cloud-universalledger-v1:0.0.0:0.1.0-SNAPSHOT
 google-cloud-universalledger:0.0.0:0.1.0-SNAPSHOT
+google-cloud-agentregistryendpoint-parent:0.0.0:0.1.0-SNAPSHOT
+google-cloud-agentregistryendpoint-bom:0.0.0:0.1.0-SNAPSHOT
+proto-google-cloud-agentregistryendpoint-v1:0.0.0:0.1.0-SNAPSHOT
+grpc-google-cloud-agentregistryendpoint-v1:0.0.0:0.1.0-SNAPSHOT
+google-cloud-agentregistryendpoint:0.0.0:0.1.0-SNAPSHOT
