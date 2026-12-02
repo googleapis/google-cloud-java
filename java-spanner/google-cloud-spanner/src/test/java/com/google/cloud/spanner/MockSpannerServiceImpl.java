@@ -75,6 +75,7 @@ import com.google.spanner.v1.TransactionOptions;
 import com.google.spanner.v1.TransactionOptions.IsolationLevel;
 import com.google.spanner.v1.TransactionOptions.ModeCase;
 import com.google.spanner.v1.TransactionOptions.ReadWrite;
+import com.google.spanner.v1.TransactionOptions.ReadWrite.ReadLockMode;
 import com.google.spanner.v1.TransactionSelector;
 import com.google.spanner.v1.Type;
 import com.google.spanner.v1.TypeAnnotationCode;
@@ -115,6 +116,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Collectors;
 import java.util.stream.LongStream;
+import javax.annotation.Nullable;
 
 /**
  * In-process mock implementation of a Cloud Spanner server. The user must specify the results the
@@ -331,8 +333,36 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
      */
     public static StatementResult detectDialectResult(
         Dialect resultDialect, IsolationLevel defaultIsolationLevel) {
+      return detectDialectResult(
+          resultDialect, defaultIsolationLevel, ReadLockMode.READ_LOCK_MODE_UNSPECIFIED);
+    }
+
+    /**
+     * Creates a result for the query that detects the dialect, default transaction isolation level
+     * and default read lock mode of the database. {@link
+     * IsolationLevel#ISOLATION_LEVEL_UNSPECIFIED} and {@link
+     * ReadLockMode#READ_LOCK_MODE_UNSPECIFIED} mean that the database option has not been set.
+     */
+    public static StatementResult detectDialectResult(
+        Dialect resultDialect,
+        IsolationLevel defaultIsolationLevel,
+        ReadLockMode defaultReadLockMode) {
       Map<String, String> options = new LinkedHashMap<>();
       options.put(DatabaseMetadata.DATABASE_DIALECT_OPTION, resultDialect.toString());
+      switch (defaultReadLockMode) {
+        case READ_LOCK_MODE_UNSPECIFIED:
+          break;
+        case OPTIMISTIC:
+          options.put(
+              DatabaseMetadata.DEFAULT_READ_LOCK_MODE_OPTION, DatabaseMetadata.OPTIMISTIC_VALUE);
+          break;
+        case PESSIMISTIC:
+          options.put(
+              DatabaseMetadata.DEFAULT_READ_LOCK_MODE_OPTION, DatabaseMetadata.PESSIMISTIC_VALUE);
+          break;
+        default:
+          throw new IllegalArgumentException("Unsupported read lock mode: " + defaultReadLockMode);
+      }
       switch (defaultIsolationLevel) {
         case ISOLATION_LEVEL_UNSPECIFIED:
           break;
@@ -360,10 +390,28 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
      */
     public static StatementResult detectDialectResult(
         Dialect resultDialect, String defaultIsolationLevelValue) {
+      return detectDialectResult(resultDialect, defaultIsolationLevelValue, null);
+    }
+
+    /**
+     * Creates a result for the query that detects the dialect, default transaction isolation level
+     * and default read lock mode of the database, with the given raw option values. A null value
+     * means that the option has not been set. Use this to return values that are not known to the
+     * client.
+     */
+    public static StatementResult detectDialectResult(
+        Dialect resultDialect,
+        @Nullable String defaultIsolationLevelValue,
+        @Nullable String defaultReadLockModeValue) {
       Map<String, String> options = new LinkedHashMap<>();
       options.put(DatabaseMetadata.DATABASE_DIALECT_OPTION, resultDialect.toString());
-      options.put(
-          DatabaseMetadata.DEFAULT_TRANSACTION_ISOLATION_OPTION, defaultIsolationLevelValue);
+      if (defaultIsolationLevelValue != null) {
+        options.put(
+            DatabaseMetadata.DEFAULT_TRANSACTION_ISOLATION_OPTION, defaultIsolationLevelValue);
+      }
+      if (defaultReadLockModeValue != null) {
+        options.put(DatabaseMetadata.DEFAULT_READ_LOCK_MODE_OPTION, defaultReadLockModeValue);
+      }
       return detectDatabaseMetadataResult(options);
     }
 
@@ -1342,8 +1390,13 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
   @Override
   public void executeStreamingSql(
       ExecuteSqlRequest request, StreamObserver<PartialResultSet> responseObserver) {
-    if (includeDetermineDialectStatementInRequests
-        || !request.getSql().equals(DatabaseMetadata.STATEMENT.getSql())) {
+    // The client reads the database metadata in the background when it creates a multiplexed
+    // session. This query is ignored by default, so tests that set up a simulated execution time
+    // or error for ExecuteStreamingSql do not have to take this background query into account.
+    boolean ignoreDatabaseMetadataStatement =
+        !includeDetermineDialectStatementInRequests
+            && request.getSql().equals(DatabaseMetadata.STATEMENT.getSql());
+    if (!ignoreDatabaseMetadataStatement) {
       maybeFreezeAndRecordRequest(request);
     }
     Preconditions.checkNotNull(request.getSession());
@@ -1378,8 +1431,10 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
             break;
         }
       }
-      executeStreamingSqlExecutionTime.simulateExecutionTime(
-          exceptions, stickyGlobalExceptions, freezeLock);
+      if (!ignoreDatabaseMetadataStatement) {
+        executeStreamingSqlExecutionTime.simulateExecutionTime(
+            exceptions, stickyGlobalExceptions, freezeLock);
+      }
       // Get or start transaction
       if (!request.getPartitionToken().isEmpty()) {
         List<ByteString> tokens =
@@ -1393,7 +1448,9 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
               .asRuntimeException();
         }
       }
-      simulateAbort(session, transactionId);
+      if (!ignoreDatabaseMetadataStatement) {
+        simulateAbort(session, transactionId);
+      }
       StatementResult res = getResult(statement);
       switch (res.getType()) {
         case EXCEPTION:
@@ -1405,7 +1462,9 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
               request.getTransaction(),
               request.getResumeToken(),
               responseObserver,
-              getExecuteStreamingSqlExecutionTime(),
+              ignoreDatabaseMetadataStatement
+                  ? SimulatedExecutionTime.none()
+                  : getExecuteStreamingSqlExecutionTime(),
               session.getMultiplexed());
           break;
         case UPDATE_COUNT:

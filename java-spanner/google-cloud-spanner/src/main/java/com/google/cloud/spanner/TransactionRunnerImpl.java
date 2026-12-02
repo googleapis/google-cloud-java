@@ -54,6 +54,8 @@ import com.google.spanner.v1.ResultSetStats;
 import com.google.spanner.v1.RollbackRequest;
 import com.google.spanner.v1.Transaction;
 import com.google.spanner.v1.TransactionOptions;
+import com.google.spanner.v1.TransactionOptions.IsolationLevel;
+import com.google.spanner.v1.TransactionOptions.ReadWrite.ReadLockMode;
 import com.google.spanner.v1.TransactionSelector;
 import java.util.ArrayList;
 import java.util.List;
@@ -223,6 +225,13 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
     private CommitResponse commitResponse;
     private final Clock clock;
 
+    /**
+     * Whether requests in this transaction must be routed to the leader. This is resolved once per
+     * transaction attempt, so the routing does not change between the requests of one attempt. A
+     * retry creates a new {@link TransactionContextImpl} and resolves the routing again.
+     */
+    private final boolean routeToLeader;
+
     private final Map<SpannerRpc.Option, ?> channelHint;
 
     private TransactionContextImpl(Builder builder) {
@@ -238,6 +247,83 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
               ThreadLocalRandom.current().nextLong(Long.MAX_VALUE),
               session.getSpanner().getOptions().isGrpcGcpExtensionEnabled());
       this.previousTransactionId = builder.previousTransactionId;
+      // Local Read-Your-Writes is only supported for multiplexed sessions.
+      this.routeToLeader =
+          !(session.getIsMultiplexed()
+              && canUseLocalReadYourWrites(resolveEffectiveReadLockMode()));
+    }
+
+    /**
+     * Resolves the effective read lock mode of this transaction. The effective isolation level and
+     * read lock mode are resolved with the following precedence:
+     *
+     * <ol>
+     *   <li>The options that were passed in for this transaction.
+     *   <li>The default transaction options of {@link SpannerOptions}.
+     *   <li>The database options that were read from {@code information_schema.database_options}.
+     *   <li>The Spanner defaults: {@code SERIALIZABLE} and {@code PESSIMISTIC}, or {@code
+     *       OPTIMISTIC} for {@code REPEATABLE_READ}.
+     * </ol>
+     *
+     * <p>The database options are read in the background after the session has been created. The
+     * transaction falls back to the Spanner defaults as long as they are not yet available.
+     */
+    @VisibleForTesting
+    ReadLockMode resolveEffectiveReadLockMode() {
+      IsolationLevel isolationLevel = this.options.isolationLevel();
+      ReadLockMode readLockMode = this.options.readLockMode();
+
+      TransactionOptions defaultTransactionOptions =
+          session.getSpanner().getOptions().getDefaultTransactionOptions();
+      if (defaultTransactionOptions != null) {
+        if (isUnspecified(isolationLevel)) {
+          isolationLevel = defaultTransactionOptions.getIsolationLevel();
+        }
+        if (isUnspecified(readLockMode) && defaultTransactionOptions.hasReadWrite()) {
+          readLockMode = defaultTransactionOptions.getReadWrite().getReadLockMode();
+        }
+      }
+
+      DatabaseMetadata databaseMetadata =
+          session.getSessionReference() == null
+              ? null
+              : session.getSessionReference().getDatabaseMetadata();
+      if (databaseMetadata != null) {
+        if (isUnspecified(isolationLevel)) {
+          isolationLevel = databaseMetadata.getDefaultIsolationLevel();
+        }
+        if (isUnspecified(readLockMode)) {
+          readLockMode = databaseMetadata.getDefaultReadLockMode();
+        }
+      }
+
+      if (isUnspecified(readLockMode)) {
+        // Spanner uses optimistic locking for REPEATABLE_READ and pessimistic locking for all other
+        // isolation levels (including unknown ones) if no read lock mode has been set.
+        readLockMode =
+            isolationLevel == IsolationLevel.REPEATABLE_READ
+                ? ReadLockMode.OPTIMISTIC
+                : ReadLockMode.PESSIMISTIC;
+      }
+      return readLockMode;
+    }
+
+    private static boolean isUnspecified(@Nullable IsolationLevel isolationLevel) {
+      return isolationLevel == null || isolationLevel == IsolationLevel.ISOLATION_LEVEL_UNSPECIFIED;
+    }
+
+    private static boolean isUnspecified(@Nullable ReadLockMode readLockMode) {
+      return readLockMode == null || readLockMode == ReadLockMode.READ_LOCK_MODE_UNSPECIFIED;
+    }
+
+    /**
+     * Local Read-Your-Writes allows the requests of an optimistic read/write transaction, except
+     * for the commit, to be served by the nearest replica instead of the leader. Only transactions
+     * with an effective read lock mode of {@link ReadLockMode#OPTIMISTIC} can use it; unknown read
+     * lock modes are routed to the leader.
+     */
+    private static boolean canUseLocalReadYourWrites(ReadLockMode effectiveReadLockMode) {
+      return effectiveReadLockMode == ReadLockMode.OPTIMISTIC;
     }
 
     @Override
@@ -247,7 +333,7 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
 
     @Override
     protected boolean isRouteToLeader() {
-      return true;
+      return routeToLeader;
     }
 
     private void increaseAsyncOperations() {

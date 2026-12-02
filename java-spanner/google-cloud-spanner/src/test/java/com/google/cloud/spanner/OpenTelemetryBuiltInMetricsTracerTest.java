@@ -88,6 +88,7 @@ public class OpenTelemetryBuiltInMetricsTracerTest extends AbstractNettyMockServ
   private static final double MIN_LATENCY = 0;
 
   private DatabaseClient client;
+  private Stopwatch stopwatch;
 
   public ApiTracerFactory createMetricsTracerFactory() {
     metricReader = InMemoryMetricReader.create();
@@ -163,11 +164,15 @@ public class OpenTelemetryBuiltInMetricsTracerTest extends AbstractNettyMockServ
             .build()
             .getService();
     client = spanner.getDatabaseClient(DatabaseId.of("test-project", "i", "d"));
+    // The client reads the database metadata with a single-use query in the background when the
+    // multiplexed session is created. Wait for that query so the metrics that it records are
+    // deterministic. The stopwatch is started before it, so it also covers that query.
+    stopwatch = Stopwatch.createStarted();
+    client.getDialect();
   }
 
   @Test
   public void testMetricsSingleUseQuery() {
-    Stopwatch stopwatch = Stopwatch.createStarted();
     try (ResultSet resultSet = client.singleUse().executeQuery(SELECT_RANDOM)) {
       assertTrue(resultSet.next());
       assertFalse(resultSet.next());
@@ -193,15 +198,16 @@ public class OpenTelemetryBuiltInMetricsTracerTest extends AbstractNettyMockServ
     double attemptLatencyValue = getAggregatedValue(attemptLatencyMetricData, expectedAttributes);
     assertThat(attemptLatencyValue).isIn(Range.closed(MIN_LATENCY, elapsed));
 
+    // The query in this test and the database metadata query are both ExecuteStreamingSql.
     MetricData operationCountMetricData =
         getMetricData(metricReader, BuiltInMetricsConstant.OPERATION_COUNT_NAME);
     assertNotNull(operationCountMetricData);
-    assertThat(getAggregatedValue(operationCountMetricData, expectedAttributes)).isEqualTo(1);
+    assertThat(getAggregatedValue(operationCountMetricData, expectedAttributes)).isEqualTo(2);
 
     MetricData attemptCountMetricData =
         getMetricData(metricReader, BuiltInMetricsConstant.ATTEMPT_COUNT_NAME);
     assertNotNull(attemptCountMetricData);
-    assertThat(getAggregatedValue(attemptCountMetricData, expectedAttributes)).isEqualTo(1);
+    assertThat(getAggregatedValue(attemptCountMetricData, expectedAttributes)).isEqualTo(2);
 
     assertFalse(
         checkIfMetricExists(metricReader, BuiltInMetricsConstant.GFE_CONNECTIVITY_ERROR_NAME));

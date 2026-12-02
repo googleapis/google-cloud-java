@@ -52,6 +52,8 @@ import com.google.protobuf.Value;
 import com.google.spanner.v1.*;
 import com.google.spanner.v1.RequestOptions.Priority;
 import com.google.spanner.v1.Session;
+import com.google.spanner.v1.TransactionOptions.IsolationLevel;
+import com.google.spanner.v1.TransactionOptions.ReadWrite.ReadLockMode;
 import io.grpc.Status;
 import java.lang.reflect.Field;
 import java.time.Duration;
@@ -2366,5 +2368,144 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
         == client.multiplexedSessionDatabaseClient.getCurrentSessionReference()) {
       Thread.yield();
     }
+  }
+
+  private Spanner createSpanner() {
+    return SpannerOptions.newBuilder()
+        .setProjectId("test-project")
+        .setChannelProvider(channelProvider)
+        .setCredentials(NoCredentials.getInstance())
+        .setSessionPoolOption(SessionPoolOptions.newBuilder().setFailOnSessionLeak().build())
+        .build()
+        .getService();
+  }
+
+  /** Waits until the database metadata has been attached to the current multiplexed session. */
+  private static DatabaseMetadata waitForDatabaseMetadata(DatabaseClientImpl client) {
+    SessionReference sessionReference =
+        client.multiplexedSessionDatabaseClient.getCurrentSessionReference();
+    assertNotNull(sessionReference);
+    Stopwatch stopwatch = Stopwatch.createStarted();
+    while (sessionReference.getDatabaseMetadata() == null
+        && stopwatch.elapsed(TimeUnit.SECONDS) < 10L) {
+      Thread.yield();
+    }
+    assertNotNull(sessionReference.getDatabaseMetadata());
+    return sessionReference.getDatabaseMetadata();
+  }
+
+  @Test
+  public void testDatabaseMetadata_isAttachedToSession() {
+    mockSpanner.putStatementResult(
+        StatementResult.detectDialectResult(
+            Dialect.POSTGRESQL, IsolationLevel.REPEATABLE_READ, ReadLockMode.OPTIMISTIC));
+    try (Spanner testSpanner = createSpanner()) {
+      DatabaseClientImpl client =
+          (DatabaseClientImpl) testSpanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+
+      assertEquals(Dialect.POSTGRESQL, client.getDialect());
+      assertEquals(IsolationLevel.REPEATABLE_READ, client.getDatabaseDefaultIsolationLevel());
+      assertEquals(ReadLockMode.OPTIMISTIC, client.getDatabaseDefaultReadLockMode());
+
+      DatabaseMetadata metadata = waitForDatabaseMetadata(client);
+      assertEquals(Dialect.POSTGRESQL, metadata.getDialect());
+      assertEquals(IsolationLevel.REPEATABLE_READ, metadata.getDefaultIsolationLevel());
+      assertEquals(ReadLockMode.OPTIMISTIC, metadata.getDefaultReadLockMode());
+    }
+  }
+
+  @Test
+  public void testDatabaseMetadata_optionsNotSet() {
+    mockSpanner.putStatementResult(
+        StatementResult.detectDialectResult(Dialect.GOOGLE_STANDARD_SQL));
+    try (Spanner testSpanner = createSpanner()) {
+      DatabaseClientImpl client =
+          (DatabaseClientImpl) testSpanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+
+      assertEquals(Dialect.GOOGLE_STANDARD_SQL, client.getDialect());
+      assertEquals(
+          IsolationLevel.ISOLATION_LEVEL_UNSPECIFIED, client.getDatabaseDefaultIsolationLevel());
+      assertEquals(
+          ReadLockMode.READ_LOCK_MODE_UNSPECIFIED, client.getDatabaseDefaultReadLockMode());
+
+      DatabaseMetadata metadata = waitForDatabaseMetadata(client);
+      assertEquals(ReadLockMode.READ_LOCK_MODE_UNSPECIFIED, metadata.getDefaultReadLockMode());
+    }
+  }
+
+  @Test
+  public void testDatabaseMetadata_unknownReadLockMode() {
+    mockSpanner.putStatementResult(
+        StatementResult.detectDialectResult(
+            Dialect.GOOGLE_STANDARD_SQL, /* defaultIsolationLevelValue= */ null, "some new mode"));
+    try (Spanner testSpanner = createSpanner()) {
+      DatabaseClientImpl client =
+          (DatabaseClientImpl) testSpanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+      assertEquals(ReadLockMode.UNRECOGNIZED, client.getDatabaseDefaultReadLockMode());
+    }
+  }
+
+  @Test
+  public void testReadWriteTransaction_databaseDefaultOptimistic_doesNotRouteToLeader() {
+    mockSpanner.putStatementResult(
+        StatementResult.detectDialectResult(
+            Dialect.GOOGLE_STANDARD_SQL,
+            IsolationLevel.ISOLATION_LEVEL_UNSPECIFIED,
+            ReadLockMode.OPTIMISTIC));
+    try (Spanner testSpanner = createSpanner()) {
+      DatabaseClientImpl client =
+          (DatabaseClientImpl) testSpanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+      waitForDatabaseMetadata(client);
+      assertRouteToLeader(testSpanner, client, Options.fromTransactionOptions(), false);
+      // Transaction options take precedence over the database defaults.
+      assertRouteToLeader(
+          testSpanner,
+          client,
+          Options.fromTransactionOptions(Options.readLockMode(ReadLockMode.PESSIMISTIC)),
+          true);
+    }
+  }
+
+  @Test
+  public void testReadWriteTransaction_metadataNotYetAvailable_routesToLeader() {
+    // Block the metadata query so the transaction starts before the metadata is available.
+    mockSpanner.putStatementResult(
+        StatementResult.detectDialectResult(
+            Dialect.GOOGLE_STANDARD_SQL,
+            IsolationLevel.ISOLATION_LEVEL_UNSPECIFIED,
+            ReadLockMode.OPTIMISTIC));
+    mockSpanner.setIncludeDetermineDialectStatementInRequests(true);
+    mockSpanner.setExecuteStreamingSqlExecutionTime(
+        SimulatedExecutionTime.ofMinimumAndRandomTime(2000, 0));
+    try (Spanner testSpanner = createSpanner()) {
+      DatabaseClientImpl client =
+          (DatabaseClientImpl) testSpanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+      // Wait for the multiplexed session to be created, but not for the database metadata.
+      client.multiplexedSessionDatabaseClient.getCurrentSessionReference();
+      assertRouteToLeader(testSpanner, client, Options.fromTransactionOptions(), true);
+    } finally {
+      mockSpanner.setExecuteStreamingSqlExecutionTime(SimulatedExecutionTime.none());
+      mockSpanner.setIncludeDetermineDialectStatementInRequests(false);
+    }
+  }
+
+  private static void assertRouteToLeader(
+      Spanner testSpanner,
+      DatabaseClientImpl client,
+      Options options,
+      boolean expectedRouteToLeader) {
+    SessionReference sessionReference =
+        client.multiplexedSessionDatabaseClient.getCurrentSessionReference();
+    SpannerImpl spanner = (SpannerImpl) testSpanner;
+    SessionImpl session = new SessionImpl(spanner, sessionReference);
+    TransactionRunnerImpl.TransactionContextImpl context =
+        TransactionRunnerImpl.TransactionContextImpl.newBuilder()
+            .setSession(session)
+            .setOptions(options)
+            .setRpc(spanner.getRpc())
+            .setTracer(session.getTracer())
+            .setSpan(session.getTracer().getCurrentSpan())
+            .build();
+    assertEquals(expectedRouteToLeader, context.isRouteToLeader());
   }
 }

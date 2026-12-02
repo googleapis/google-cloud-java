@@ -34,6 +34,7 @@ import com.google.common.base.Preconditions;
 import com.google.common.util.concurrent.Futures;
 import com.google.spanner.v1.BatchWriteResponse;
 import com.google.spanner.v1.TransactionOptions.IsolationLevel;
+import com.google.spanner.v1.TransactionOptions.ReadWrite.ReadLockMode;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -300,14 +301,9 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
               // place. Starting it under the lock guarantees that a concurrent close() stops it.
               maintainer.start();
             }
-            sessionReferenceFuture.set(session.getSessionReference());
-            if (sessionClient
-                .getSpanner()
-                .getOptions()
-                .getSessionPoolOptions()
-                .isAutoDetectDialect()) {
-              MAINTAINER_SERVICE.submit(() -> getDialect());
-            }
+            SessionReference sessionReference = session.getSessionReference();
+            sessionReferenceFuture.set(sessionReference);
+            MAINTAINER_SERVICE.submit(() -> attachDatabaseMetadata(sessionReference));
           }
 
           @Override
@@ -587,7 +583,12 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
       new AbstractLazyInitializer<DatabaseMetadata>() {
         @Override
         protected DatabaseMetadata initialize() {
-          try (ResultSet resultSet = singleUse().executeQuery(DatabaseMetadata.STATEMENT)) {
+          Preconditions.checkState(!isClosed, "This client has been closed");
+          // Query the session directly, so this internal query is not counted as a user
+          // transaction and does not claim a single-use channel hint.
+          SessionImpl session =
+              new SessionImpl(sessionClient.getSpanner(), getCurrentSessionReference());
+          try (ResultSet resultSet = session.singleUse().executeQuery(DatabaseMetadata.STATEMENT)) {
             return DatabaseMetadata.fromResultSet(resultSet);
           }
         }
@@ -631,6 +632,34 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
       return databaseMetadataSupplier.get().getDefaultIsolationLevelValue();
     } catch (Exception exception) {
       throw SpannerExceptionFactory.asSpannerException(exception);
+    }
+  }
+
+  @Override
+  public ReadLockMode getDatabaseDefaultReadLockMode() {
+    try {
+      return databaseMetadataSupplier.get().getDefaultReadLockMode();
+    } catch (Exception exception) {
+      throw SpannerExceptionFactory.asSpannerException(exception);
+    }
+  }
+
+  /**
+   * Reads the {@link DatabaseMetadata} in the background and attaches it to the given multiplexed
+   * session, so read/write transactions on that session can resolve their effective isolation level
+   * and read lock mode for Leader-Aware Routing decisions. Runs when a multiplexed session is
+   * created or replaced. Errors are ignored here: transactions keep routing to the leader until the
+   * metadata is available, and the next call to {@link #getDialect()} or similar surfaces the
+   * error.
+   */
+  private void attachDatabaseMetadata(SessionReference sessionReference) {
+    if (isClosed) {
+      return;
+    }
+    try {
+      sessionReference.setDatabaseMetadata(databaseMetadataSupplier.get());
+    } catch (Exception ignore) {
+      // The metadata is optional for routing. Any error is surfaced by getDialect() and similar.
     }
   }
 
@@ -796,8 +825,9 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
                     // session belongs to a client that no longer exists and is ignored.
                     return;
                   }
-                  multiplexedSessionReference.set(
-                      ApiFutures.immediateFuture(session.getSessionReference()));
+                  SessionReference sessionReference = session.getSessionReference();
+                  multiplexedSessionReference.set(ApiFutures.immediateFuture(sessionReference));
+                  MAINTAINER_SERVICE.submit(() -> attachDatabaseMetadata(sessionReference));
                   expirationDate.set(
                       clock
                           .instant()
