@@ -24,6 +24,11 @@ on:
 name: java-bigtable emulator
 env:
   BUILD_SUBDIR: java-bigtable
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   filter:
     runs-on: ubuntu-latest

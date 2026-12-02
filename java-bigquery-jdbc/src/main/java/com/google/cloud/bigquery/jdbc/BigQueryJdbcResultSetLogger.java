@@ -48,6 +48,7 @@ public final class BigQueryJdbcResultSetLogger {
 
   private final BigQueryJdbcCustomLogger delegate;
   private final String targetClassName;
+  private final ConnectionLogContext connectionContext;
   private final String connectionId;
 
   private volatile BigQueryJdbcResultSetLogger arrowStructLogger;
@@ -56,25 +57,36 @@ public final class BigQueryJdbcResultSetLogger {
   private volatile BigQueryJdbcResultSetLogger jsonArrayLogger;
 
   private BigQueryJdbcResultSetLogger(
-      BigQueryJdbcCustomLogger delegate, String targetClassName, String connectionId) {
+      BigQueryJdbcCustomLogger delegate,
+      String targetClassName,
+      ConnectionLogContext connectionContext) {
     this.delegate = delegate;
     this.targetClassName = targetClassName;
-    this.connectionId = connectionId;
+    this.connectionContext = connectionContext;
+    this.connectionId = connectionContext != null ? connectionContext.connectionId() : null;
   }
 
   public static BigQueryJdbcResultSetLogger getLogger(Class<?> clazz) {
-    return getLogger(clazz, null);
+    return getLogger(clazz, (ConnectionLogContext) null);
   }
 
   public static BigQueryJdbcResultSetLogger getLogger(Class<?> clazz, String connectionId) {
+    if (connectionId == null || connectionId.isEmpty()) {
+      return getLogger(clazz, (ConnectionLogContext) null);
+    }
+    return getLogger(clazz, BigQueryJdbcRootLogger.resolveContext(connectionId));
+  }
+
+  static BigQueryJdbcResultSetLogger getLogger(
+      Class<?> clazz, ConnectionLogContext connectionContext) {
     String className = clazz.getName();
     BigQueryJdbcCustomLogger delegate =
         DELEGATES.computeIfAbsent(className, BigQueryJdbcCustomLogger::new);
-    if (connectionId == null) {
+    if (connectionContext == null) {
       return GLOBAL_FACADES.computeIfAbsent(
           className, k -> new BigQueryJdbcResultSetLogger(delegate, k, null));
     }
-    return new BigQueryJdbcResultSetLogger(delegate, className, connectionId);
+    return new BigQueryJdbcResultSetLogger(delegate, className, connectionContext);
   }
 
   public String getConnectionId() {
@@ -87,60 +99,75 @@ public final class BigQueryJdbcResultSetLogger {
   }
 
   public boolean isLoggable(Level level) {
-    return delegate.isLoggable(level);
+    if (!delegate.isSuperLoggable(level)) {
+      return false;
+    }
+    ConnectionLogContext ctx =
+        connectionContext != null ? connectionContext : BigQueryJdbcMdc.getConnectionContext();
+    return delegate.isLoggableAfterSuper(level, ctx);
   }
 
   public BigQueryJdbcResultSetLogger getArrowStructLogger() {
     if (arrowStructLogger == null) {
-      arrowStructLogger = getLogger(BigQueryArrowStruct.class, connectionId);
+      arrowStructLogger = getLogger(BigQueryArrowStruct.class, connectionContext);
     }
     return arrowStructLogger;
   }
 
   public BigQueryJdbcResultSetLogger getJsonStructLogger() {
     if (jsonStructLogger == null) {
-      jsonStructLogger = getLogger(BigQueryJsonStruct.class, connectionId);
+      jsonStructLogger = getLogger(BigQueryJsonStruct.class, connectionContext);
     }
     return jsonStructLogger;
   }
 
   public BigQueryJdbcResultSetLogger getArrowArrayLogger() {
     if (arrowArrayLogger == null) {
-      arrowArrayLogger = getLogger(BigQueryArrowArray.class, connectionId);
+      arrowArrayLogger = getLogger(BigQueryArrowArray.class, connectionContext);
     }
     return arrowArrayLogger;
   }
 
   public BigQueryJdbcResultSetLogger getJsonArrayLogger() {
     if (jsonArrayLogger == null) {
-      jsonArrayLogger = getLogger(BigQueryJsonArray.class, connectionId);
+      jsonArrayLogger = getLogger(BigQueryJsonArray.class, connectionContext);
     }
     return jsonArrayLogger;
   }
 
   /**
-   * Stamps the connection ID into {@code params[0]} and forwards to the shared logger. Does not
-   * touch the record's source class/method: hot-path callers set them explicitly, and cold-path
-   * callers ({@code severe}, {@code warning}) rely on {@link
+   * Stamps the {@link ConnectionLogContext} into {@code params[0]} and forwards to the shared
+   * logger. Does not touch the record's source class/method: hot-path callers set them explicitly,
+   * and cold-path callers ({@code severe}, {@code warning}) rely on {@link
    * BigQueryJdbcCustomLogger.BigQueryJdbcLogRecord} to infer them lazily.
    */
   public void log(LogRecord record) {
-    if (connectionId != null) {
+    if (record == null || !isLoggable(record.getLevel())) {
+      return;
+    }
+    if (connectionContext != null) {
       Object[] existingParams = record.getParameters();
       if (existingParams == null || existingParams.length == 0) {
-        record.setParameters(new Object[] {connectionId});
-      } else {
+        record.setParameters(new Object[] {connectionContext});
+      } else if (!(existingParams[0] instanceof ConnectionLogContext)) {
         Object[] newParams = new Object[existingParams.length + 1];
-        newParams[0] = connectionId;
+        newParams[0] = connectionContext;
         System.arraycopy(existingParams, 0, newParams, 1, existingParams.length);
         record.setParameters(newParams);
+      }
+      if (BigQueryJdbcMdc.getConnectionContext() != connectionContext) {
+        try (BigQueryJdbcMdc.MdcCloseable ignored =
+            BigQueryJdbcMdc.withContext(connectionContext)) {
+          delegate.log(record);
+        }
+        return;
       }
     }
     delegate.log(record);
   }
 
   private void logTrace(Level level, String methodName, String msg) {
-    if (!delegate.isLoggable(level)) {
+    if (!isLoggable(level)) {
       return;
     }
     LogRecord record = new LogRecord(level, msg);
@@ -150,15 +177,18 @@ public final class BigQueryJdbcResultSetLogger {
   }
 
   private void logTrace(Level level, String methodName, Supplier<String> msgSupplier) {
-    if (!delegate.isLoggable(level)) {
+    if (!isLoggable(level)) {
       return;
     }
-    logTrace(level, methodName, msgSupplier.get());
+    LogRecord record = new LogRecord(level, msgSupplier.get());
+    record.setSourceClassName(targetClassName);
+    record.setSourceMethodName(methodName);
+    log(record);
   }
 
   /** Cold path: builds a record whose caller is inferred lazily by the formatter. */
   private void logWithCaller(Level level, Throwable thrown, String msg) {
-    if (!delegate.isLoggable(level)) {
+    if (!isLoggable(level)) {
       return;
     }
     LogRecord record = new BigQueryJdbcCustomLogger.BigQueryJdbcLogRecord(level, msg);
@@ -226,7 +256,7 @@ public final class BigQueryJdbcResultSetLogger {
   }
 
   public void warning(String format, Object... args) {
-    if (!delegate.isLoggable(Level.WARNING)) {
+    if (!isLoggable(Level.WARNING)) {
       return;
     }
     String message = (args == null || args.length == 0) ? format : String.format(format, args);

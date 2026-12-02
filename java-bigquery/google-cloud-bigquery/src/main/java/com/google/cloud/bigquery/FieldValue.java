@@ -439,7 +439,8 @@ public class FieldValue implements Serializable {
     // Pattern is [sign]Y-M [sign]D [sign]H:M:S[.F]
     Pattern pattern =
         Pattern.compile(
-            "(?<sign1>[+-])?(?<year>\\d+)-(?<month>\\d+) (?<sign2>[-|+])?(?<day>\\d+) (?<sign3>[-|+])?(?<hours>\\d+):(?<minutes>\\d+):(?<seconds>\\d+)(\\.(?<fraction>\\d+))?");
+            "(?<sign1>[+-])?(?<year>\\d+)-(?<month>\\d+) (?<sign2>[-|+])?(?<day>\\d+)"
+                + " (?<sign3>[-|+])?(?<hours>\\d+):(?<minutes>\\d+):(?<seconds>\\d+)(\\.(?<fraction>\\d+))?");
     Matcher matcher = pattern.matcher(interval);
     if (!matcher.find()) {
       throw new IllegalArgumentException();

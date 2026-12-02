@@ -4,6 +4,11 @@ permissions:
 on:
   pull_request:
 name: sdk-platform-java
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   filter:
     runs-on: ubuntu-latest
@@ -169,7 +174,11 @@ jobs:
           java-version: ${{ matrix.java }}
           distribution: temurin
           cache: maven
-      - run: bazelisk version
+      # Retry bazelisk version so a Bazel binary download survives transient GitHub Releases 504s.
+      - shell: bash
+        run: |
+          source .kokoro/common.sh
+          retry_with_backoff 3 10 bazelisk version
       - name: Install all modules
         shell: bash
         run: .kokoro/build.sh
@@ -177,7 +186,12 @@ jobs:
           BUILD_SUBDIR: sdk-platform-java
           JOB_TYPE: install
       - name: Integration Tests
+        shell: bash
         run: |
+          source .kokoro/common.sh
+          # Pre-fetch external repositories with retry so transient download errors (e.g. GitHub Releases 504)
+          # are retried without masking test failures during `bazelisk test`.
+          retry_with_backoff 3 10 bazelisk --batch fetch //sdk-platform-java/test/integration/...
           bazelisk --batch test //sdk-platform-java/test/integration/... --test_output=errors
 
   # JDK 24+ permanently disables Security Manager. Bazel's default test runner tries to install it.
@@ -199,7 +213,10 @@ jobs:
           java-version: ${{ matrix.java }}
           distribution: temurin
           cache: maven
-      - run: bazelisk version
+      - shell: bash
+        run: |
+          source .kokoro/common.sh
+          retry_with_backoff 3 10 bazelisk version
       - name: Install all modules
         shell: bash
         run: .kokoro/build.sh
@@ -207,7 +224,11 @@ jobs:
           BUILD_SUBDIR: sdk-platform-java
           JOB_TYPE: install
       - name: Integration Tests
+        shell: bash
         run: |
+          source .kokoro/common.sh
+          # Pre-fetch external repositories with retry before running tests.
+          retry_with_backoff 3 10 bazelisk --batch fetch //sdk-platform-java/test/integration/...
           bazelisk --batch test //sdk-platform-java/test/integration/... --jvmopt=-Dcom.google.testing.junit.runner.shouldInstallTestSecurityManager=false
 
   self-service:
@@ -227,7 +248,10 @@ jobs:
           java-version: ${{ matrix.java }}
           distribution: temurin
           cache: maven
-      - run: bazelisk version
+      - shell: bash
+        run: |
+          source .kokoro/common.sh
+          retry_with_backoff 3 10 bazelisk version
       - name: Install all modules using Java 11
         shell: bash
         run: .kokoro/build.sh
@@ -235,18 +259,26 @@ jobs:
           BUILD_SUBDIR: sdk-platform-java
           JOB_TYPE: install
       - name: Gradle Build Generated Storage Client Library
+        shell: bash
         run: |
+          source .kokoro/common.sh
           echo "Building Storage lib from generated source..."
           mkdir /tmp/java-storage
+          # Pre-fetch external repositories with retry before building.
+          retry_with_backoff 3 10 bazelisk --batch fetch @com_google_googleapis//google/storage/v2:google-cloud-storage-v2-java
           bazelisk --batch build @com_google_googleapis//google/storage/v2:google-cloud-storage-v2-java
           tar zxvf bazel-bin/external/com_google_googleapis/google/storage/v2/google-cloud-storage-v2-java.tar.gz -C /tmp/java-storage
           pushd /tmp/java-storage/google-cloud-storage-v2-java
           ./gradlew clean build publishToMavenLocal sourcesJar allJars
           popd
       - name: Gradle Build Generated Compute Client Library
+        shell: bash
         run: |
+          source .kokoro/common.sh
           echo "Building Compute lib from generated source..."
           mkdir /tmp/java-compute
+          # Pre-fetch external repositories with retry before building.
+          retry_with_backoff 3 10 bazelisk --batch fetch @com_google_googleapis//google/cloud/compute/v1small:google-cloud-compute-small-v1-java
           bazelisk --batch build @com_google_googleapis//google/cloud/compute/v1small:google-cloud-compute-small-v1-java
           tar zxvf bazel-bin/external/com_google_googleapis/google/cloud/compute/v1small/google-cloud-compute-small-v1-java.tar.gz -C /tmp/java-compute
           pushd /tmp/java-compute/google-cloud-compute-small-v1-java
@@ -284,23 +316,38 @@ jobs:
         run: |
           mvn -V -B -ntp surefire:test --projects 'gapic-generator-java'
         working-directory: sdk-platform-java
-      - run: bazelisk version
-      - name: Integration Tests
+      - shell: bash
         run: |
+          source .kokoro/common.sh
+          retry_with_backoff 3 10 bazelisk version
+      - name: Integration Tests
+        shell: bash
+        run: |
+          source .kokoro/common.sh
+          # Pre-fetch external repositories with retry before running tests.
+          retry_with_backoff 3 10 bazelisk --batch fetch //sdk-platform-java/test/integration/...
           bazelisk --batch test //sdk-platform-java/test/integration/...
       - name: Gradle Build Generated Storage Client Library
+        shell: bash
         run: |
+          source .kokoro/common.sh
           echo "Building Storage lib from generated source..."
           mkdir /tmp/java-storage
+          # Pre-fetch external repositories with retry before building.
+          retry_with_backoff 3 10 bazelisk --batch fetch @com_google_googleapis//google/storage/v2:google-cloud-storage-v2-java
           bazelisk --batch build @com_google_googleapis//google/storage/v2:google-cloud-storage-v2-java
           tar zxvf bazel-bin/external/com_google_googleapis/google/storage/v2/google-cloud-storage-v2-java.tar.gz -C /tmp/java-storage
           pushd /tmp/java-storage/google-cloud-storage-v2-java
           ./gradlew clean build publishToMavenLocal sourcesJar allJars
           popd
       - name: Gradle Build Generated Compute Client Library
+        shell: bash
         run: |
+          source .kokoro/common.sh
           echo "Building Compute lib from generated source..."
           mkdir /tmp/java-compute
+          # Pre-fetch external repositories with retry before building.
+          retry_with_backoff 3 10 bazelisk --batch fetch @com_google_googleapis//google/cloud/compute/v1small:google-cloud-compute-small-v1-java
           bazelisk --batch build @com_google_googleapis//google/cloud/compute/v1small:google-cloud-compute-small-v1-java
           tar zxvf bazel-bin/external/com_google_googleapis/google/cloud/compute/v1small/google-cloud-compute-small-v1-java.tar.gz -C /tmp/java-compute
           pushd /tmp/java-compute/google-cloud-compute-small-v1-java

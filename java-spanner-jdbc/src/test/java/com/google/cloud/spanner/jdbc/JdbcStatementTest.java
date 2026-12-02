@@ -506,7 +506,8 @@ public class JdbcStatementTest {
           sqlException
               .getMessage()
               .contains(
-                  "The statement is not suitable for batching. Only DML and DDL statements are allowed for batching."));
+                  "The statement is not suitable for batching. Only DML and DDL statements are"
+                      + " allowed for batching."));
     }
   }
 
