@@ -27,6 +27,7 @@ import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.mockito.Mockito.anyList;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -34,6 +35,8 @@ import static org.mockito.Mockito.when;
 
 import com.google.cloud.spanner.Dialect;
 import com.google.cloud.spanner.ErrorCode;
+import com.google.cloud.spanner.SpannerBatchUpdateException;
+import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.SpannerExceptionFactory;
 import com.google.cloud.spanner.Type;
 import com.google.cloud.spanner.connection.AbstractStatementParser;
@@ -43,6 +46,7 @@ import com.google.cloud.spanner.connection.StatementResult.ResultType;
 import com.google.cloud.spanner.jdbc.JdbcSqlExceptionFactory.JdbcSqlExceptionImpl;
 import com.google.common.collect.ImmutableList;
 import com.google.rpc.Code;
+import java.sql.BatchUpdateException;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -762,5 +766,223 @@ public class JdbcStatementTest {
     assertEquals(
         com.google.cloud.spanner.Statement.of(expectedSql),
         statement.addReturningToStatement(spannerStatement, generatedKeysColumns));
+  }
+
+  private JdbcStatement createStatementWithMockSpanner(Connection spanner) throws SQLException {
+    when(spanner.getDialect()).thenReturn(dialect);
+    JdbcConnection connection = mock(JdbcConnection.class);
+    when(connection.getDialect()).thenReturn(dialect);
+    when(connection.getParser()).thenReturn(AbstractStatementParser.getInstance(dialect));
+    when(connection.getSpannerConnection()).thenReturn(spanner);
+    return new JdbcStatement(connection);
+  }
+
+  private Connection mockSpannerFailingDdlBuffering(Throwable failure) {
+    Connection spanner = mock(Connection.class);
+    when(spanner.execute(com.google.cloud.spanner.Statement.of(DDL))).thenThrow(failure);
+    return spanner;
+  }
+
+  private static void verifyDdlBatchAborted(Connection spanner) {
+    verify(spanner).startBatchDdl();
+    verify(spanner).abortBatch();
+    verify(spanner, never()).runBatch();
+  }
+
+  @Test
+  public void testDdlBatchAbortsOnSqlExceptionDuringBuffering() throws SQLException {
+    Connection spanner =
+        mockSpannerFailingDdlBuffering(
+            SpannerExceptionFactory.newSpannerException(
+                ErrorCode.FAILED_PRECONDITION, "ddl buffering failed"));
+    try (JdbcStatement statement = createStatementWithMockSpanner(spanner)) {
+      statement.addBatch(DDL);
+      JdbcSqlExceptionImpl exception =
+          assertThrows(JdbcSqlExceptionImpl.class, statement::executeBatch);
+      assertEquals(Code.FAILED_PRECONDITION, exception.getCode());
+    }
+    verifyDdlBatchAborted(spanner);
+  }
+
+  @Test
+  public void testDdlBatchWrapsIllegalArgumentExceptionAndAborts() throws SQLException {
+    IllegalArgumentException iae =
+        new IllegalArgumentException("CREATE DATABASE is not supported in DDL batches.");
+    Connection spanner = mockSpannerFailingDdlBuffering(iae);
+    try (JdbcStatement statement = createStatementWithMockSpanner(spanner)) {
+      statement.addBatch(DDL);
+      JdbcSqlExceptionImpl exception =
+          assertThrows(JdbcSqlExceptionImpl.class, statement::executeBatch);
+      assertEquals(Code.INVALID_ARGUMENT, exception.getCode());
+      assertSame(iae, exception.getCause());
+    }
+    verifyDdlBatchAborted(spanner);
+  }
+
+  @Test
+  public void testDdlBatchWrapsIllegalStateExceptionAsUnknownAndAborts() throws SQLException {
+    IllegalStateException runtimeException = new IllegalStateException("unexpected state");
+    Connection spanner = mockSpannerFailingDdlBuffering(runtimeException);
+    try (JdbcStatement statement = createStatementWithMockSpanner(spanner)) {
+      statement.addBatch(DDL);
+      JdbcSqlExceptionImpl exception =
+          assertThrows(JdbcSqlExceptionImpl.class, statement::executeBatch);
+      assertEquals(Code.UNKNOWN, exception.getCode());
+      assertSame(runtimeException, exception.getCause());
+    }
+    verifyDdlBatchAborted(spanner);
+  }
+
+  @Test
+  public void testDdlBatchAbortsOnErrorDuringBuffering() throws SQLException {
+    AssertionError expectedError = new AssertionError("fatal buffering error");
+    Connection spanner = mockSpannerFailingDdlBuffering(expectedError);
+    try (JdbcStatement statement = createStatementWithMockSpanner(spanner)) {
+      statement.addBatch(DDL);
+      AssertionError thrown = assertThrows(AssertionError.class, statement::executeBatch);
+      assertSame(expectedError, thrown);
+    }
+    verifyDdlBatchAborted(spanner);
+  }
+
+  @Test
+  public void testDdlBatchAbortFailureSuppressedOnPrimaryException() throws SQLException {
+    IllegalArgumentException primaryCause = new IllegalArgumentException("invalid ddl");
+    SpannerException abortFailure =
+        SpannerExceptionFactory.newSpannerException(
+            ErrorCode.FAILED_PRECONDITION, "This connection is closed");
+    Connection spanner = mockSpannerFailingDdlBuffering(primaryCause);
+    doThrow(abortFailure).when(spanner).abortBatch();
+    try (JdbcStatement statement = createStatementWithMockSpanner(spanner)) {
+      statement.addBatch(DDL);
+      JdbcSqlExceptionImpl exception =
+          assertThrows(JdbcSqlExceptionImpl.class, statement::executeBatch);
+      assertEquals(Code.INVALID_ARGUMENT, exception.getCode());
+      assertSame(primaryCause, exception.getCause());
+      assertEquals(1, exception.getSuppressed().length);
+      assertSame(abortFailure, exception.getSuppressed()[0]);
+    }
+    verifyDdlBatchAborted(spanner);
+  }
+
+  @Test
+  public void testExecuteBatchWrapsIllegalArgumentFromStartBatchDdl() throws SQLException {
+    Connection spanner = mock(Connection.class);
+    IllegalArgumentException startIae = new IllegalArgumentException("bad startBatchDdl");
+    doThrow(startIae).when(spanner).startBatchDdl();
+    try (JdbcStatement statement = createStatementWithMockSpanner(spanner)) {
+      statement.addBatch(DDL);
+      JdbcSqlExceptionImpl exception =
+          assertThrows(JdbcSqlExceptionImpl.class, statement::executeBatch);
+      assertEquals(Code.INVALID_ARGUMENT, exception.getCode());
+      assertSame(startIae, exception.getCause());
+    }
+    verify(spanner, never()).abortBatch();
+  }
+
+  @Test
+  public void testDmlBatchWrapsIllegalArgumentException() throws SQLException {
+    Connection spanner = mock(Connection.class);
+    IllegalArgumentException dmlIae = new IllegalArgumentException("bad dml batch");
+    when(spanner.executeBatchUpdate(anyList())).thenThrow(dmlIae);
+    try (JdbcStatement statement = createStatementWithMockSpanner(spanner)) {
+      statement.addBatch(UPDATE);
+      JdbcSqlExceptionImpl exception =
+          assertThrows(JdbcSqlExceptionImpl.class, statement::executeBatch);
+      assertEquals(Code.INVALID_ARGUMENT, exception.getCode());
+      assertSame(dmlIae, exception.getCause());
+    }
+  }
+
+  @Test
+  public void testDmlBatchWrapsRuntimeExceptionAsUnknown() throws SQLException {
+    Connection spanner = mock(Connection.class);
+    IllegalStateException dmlRuntime = new IllegalStateException("dml batch state error");
+    when(spanner.executeBatchUpdate(anyList())).thenThrow(dmlRuntime);
+    try (JdbcStatement statement = createStatementWithMockSpanner(spanner)) {
+      statement.addBatch(UPDATE);
+      JdbcSqlExceptionImpl exception =
+          assertThrows(JdbcSqlExceptionImpl.class, statement::executeBatch);
+      assertEquals(Code.UNKNOWN, exception.getCode());
+      assertSame(dmlRuntime, exception.getCause());
+    }
+  }
+
+  @Test
+  public void testDdlBatchDoesNotAbortWhenStartBatchDdlFails() throws SQLException {
+    Connection spanner = mock(Connection.class);
+    doThrow(
+            SpannerExceptionFactory.newSpannerException(
+                ErrorCode.FAILED_PRECONDITION, "batch already active"))
+        .when(spanner)
+        .startBatchDdl();
+    try (JdbcStatement statement = createStatementWithMockSpanner(spanner)) {
+      statement.addBatch(DDL);
+      JdbcSqlExceptionImpl exception =
+          assertThrows(JdbcSqlExceptionImpl.class, statement::executeBatch);
+      assertEquals(Code.FAILED_PRECONDITION, exception.getCode());
+    }
+    verify(spanner, never()).abortBatch();
+  }
+
+  @Test
+  public void testDdlBatchDoesNotAbortWhenRunBatchThrowsBatchUpdateException() throws SQLException {
+    Connection spanner = mock(Connection.class);
+    StatementResult ddlResult = mock(StatementResult.class);
+    when(ddlResult.getResultType()).thenReturn(ResultType.NO_RESULT);
+    when(spanner.execute(com.google.cloud.spanner.Statement.of(DDL))).thenReturn(ddlResult);
+    SpannerBatchUpdateException batchUpdateException =
+        SpannerExceptionFactory.newSpannerBatchUpdateException(
+            ErrorCode.INVALID_ARGUMENT, "ddl failed", new long[] {0L});
+    when(spanner.runBatch()).thenThrow(batchUpdateException);
+    try (JdbcStatement statement = createStatementWithMockSpanner(spanner)) {
+      statement.addBatch(DDL);
+      BatchUpdateException batchException =
+          assertThrows(BatchUpdateException.class, statement::executeBatch);
+      assertTrue(batchException instanceof JdbcSqlException);
+      assertEquals(Code.INVALID_ARGUMENT, ((JdbcSqlException) batchException).getCode());
+      assertArrayEquals(new int[] {Statement.EXECUTE_FAILED}, batchException.getUpdateCounts());
+    }
+    verify(spanner, never()).abortBatch();
+  }
+
+  @Test
+  public void testDdlBatchDoesNotAbortWhenRunBatchThrowsLargeBatchUpdateException()
+      throws SQLException {
+    Connection spanner = mock(Connection.class);
+    StatementResult ddlResult = mock(StatementResult.class);
+    when(ddlResult.getResultType()).thenReturn(ResultType.NO_RESULT);
+    when(spanner.execute(com.google.cloud.spanner.Statement.of(DDL))).thenReturn(ddlResult);
+    SpannerBatchUpdateException batchUpdateException =
+        SpannerExceptionFactory.newSpannerBatchUpdateException(
+            ErrorCode.INVALID_ARGUMENT, "ddl failed", new long[] {0L});
+    when(spanner.runBatch()).thenThrow(batchUpdateException);
+    try (JdbcStatement statement = createStatementWithMockSpanner(spanner)) {
+      statement.addBatch(DDL);
+      BatchUpdateException largeBatchException =
+          assertThrows(BatchUpdateException.class, statement::executeLargeBatch);
+      assertTrue(largeBatchException instanceof JdbcSqlException);
+      assertEquals(Code.INVALID_ARGUMENT, ((JdbcSqlException) largeBatchException).getCode());
+      assertArrayEquals(
+          new long[] {Statement.EXECUTE_FAILED}, largeBatchException.getLargeUpdateCounts());
+    }
+    verify(spanner, never()).abortBatch();
+  }
+
+  @Test
+  public void testDdlBatchDoesNotAbortWhenRunBatchThrowsSpannerException() throws SQLException {
+    Connection spanner = mock(Connection.class);
+    StatementResult ddlResult = mock(StatementResult.class);
+    when(ddlResult.getResultType()).thenReturn(ResultType.NO_RESULT);
+    when(spanner.execute(com.google.cloud.spanner.Statement.of(DDL))).thenReturn(ddlResult);
+    when(spanner.runBatch())
+        .thenThrow(SpannerExceptionFactory.newSpannerException(ErrorCode.INTERNAL, "run failed"));
+    try (JdbcStatement statement = createStatementWithMockSpanner(spanner)) {
+      statement.addBatch(DDL);
+      JdbcSqlExceptionImpl exception =
+          assertThrows(JdbcSqlExceptionImpl.class, statement::executeBatch);
+      assertEquals(Code.INTERNAL, exception.getCode());
+    }
+    verify(spanner, never()).abortBatch();
   }
 }
