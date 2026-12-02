@@ -49,6 +49,7 @@ import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.DriverFeature;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryTestUtils;
 import com.google.cloud.bigquery.jdbc.utils.URIBuilder;
 import java.io.IOException;
 import java.lang.reflect.Proxy;
@@ -80,6 +81,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.LockSupport;
 import javax.sql.ConnectionEvent;
 import javax.sql.ConnectionEventListener;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -100,6 +102,11 @@ public class BigQueryPooledConnectionTest {
   public void setUp() throws IOException, SQLException {
     bigQueryConnection = mock(BigQueryConnection.class);
     doReturn(LISTENER_POOL_SIZE).when(bigQueryConnection).getListenerPoolSize();
+  }
+
+  @AfterEach
+  public void resetDiagnosticTelemetry() {
+    TelemetryTestUtils.reset();
   }
 
   @Test
