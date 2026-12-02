@@ -820,6 +820,11 @@ function setup_maven_mirror {
   echo "Setup maven mirror"
   mkdir -p "${HOME}/.m2"
   cp "${commonScriptDir}/../settings.xml" "${HOME}/.m2"
+  if [[ -n "${HOME:-}" && -d "${HOME}/.m2/repository" ]]; then
+    # Remove repository-ID tracking files so Maven reuses cached artifacts
+    # regardless of whether they were originally fetched from central or GCS.
+    find "${HOME}/.m2/repository" -type f -name '_remote.repositories' -delete || true
+  fi
 }
 
 function install_repo_modules {
