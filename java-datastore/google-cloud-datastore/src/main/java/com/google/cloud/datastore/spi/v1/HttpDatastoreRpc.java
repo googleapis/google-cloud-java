@@ -118,6 +118,8 @@ public class HttpDatastoreRpc implements DatastoreRpc {
     if (isLocalHost(normalizedHost)) {
       clientBuilder = clientBuilder.localHost(removeScheme(normalizedHost));
     } else if (!isDefaultHost(normalizedHost) && !normalizedHost.isEmpty()) {
+      // Only treat non-default hosts as custom overrides; both HTTP and gRPC default hosts fall
+      // through to universe-domain host resolution below.
       // DatastoreFactory.create(...) automatically builds the valid endpoint URL using the host,
       // so we only need to set the host without any suffix.
       clientBuilder = clientBuilder.host(removeScheme(normalizedHost));

@@ -39,11 +39,16 @@ public class DatastoreUtils {
   /**
    * Returns {@code true} if {@code host} matches the default Datastore service host for either HTTP
    * ({@code https://datastore.googleapis.com}) or gRPC ({@code datastore.googleapis.com:443}).
+   *
+   * <p>Recognizing both transport defaults allows transport switches via {@code toBuilder()} and
+   * custom universe-domain endpoint resolution to distinguish default hosts from explicit custom
+   * host overrides.
    */
   public static boolean isDefaultHost(String host) {
     if (Strings.isNullOrEmpty(host)) {
       return false;
     }
+    // removeScheme() lowercases the input before stripping http:// or https://.
     String normalized = removeScheme(host);
     return DEFAULT_DATASTORE_HOSTNAME.equals(normalized)
         || DatastoreSettings.getDefaultEndpoint().equals(normalized);
@@ -59,9 +64,13 @@ public class DatastoreUtils {
     }
     try {
       String hostname = new URL("http://" + hostWithoutScheme).getHost();
+      // Short-circuit the default Datastore host before DNS resolution so default clients in
+      // air-gapped or non-default-universe networks never look up datastore.googleapis.com.
       if (Strings.isNullOrEmpty(hostname) || DEFAULT_DATASTORE_HOSTNAME.equals(hostname)) {
         return false;
       }
+      // Avoid DNS lookups for literal "localhost" and numeric IPv4/IPv6 addresses (e.g., 127.0.0.1,
+      // 0.0.0.0, [::1]).
       if ("localhost".equals(hostname)) {
         return true;
       }
@@ -69,9 +78,12 @@ public class DatastoreUtils {
         InetAddress hostAddr = InetAddresses.forUriString(hostname);
         return hostAddr.isAnyLocalAddress() || hostAddr.isLoopbackAddress();
       }
+      // Fall back to DNS for custom local aliases (e.g., /etc/hosts entries mapped to loopback).
       InetAddress hostAddr = InetAddress.getByName(hostname);
       return hostAddr.isAnyLocalAddress() || hostAddr.isLoopbackAddress();
     } catch (UnknownHostException | MalformedURLException e) {
+      // Unresolvable or malformed hosts are not local emulators; fail open to non-emulator mode
+      // instead of crashing client initialization in air-gapped networks.
       return false;
     }
   }

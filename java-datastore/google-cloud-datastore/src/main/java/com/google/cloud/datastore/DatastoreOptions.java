@@ -82,7 +82,12 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
   @Deprecated public static final int MAX_CHANNEL_COUNT = 10;
 
   private transient TransportChannelProvider channelProvider = null;
+  // Tracks whether channelProvider was explicitly supplied by the caller vs. synthesized in the
+  // constructor, so toBuilder() can safely rebuild auto-generated providers when settings change.
   private final boolean hasCustomChannelProvider;
+  // Tracks whether host was explicitly overridden by the caller vs. populated as a transport
+  // default in build(), so switching transports via toBuilder() does not carry over a stale
+  // default endpoint (e.g., gRPC's datastore.googleapis.com:443 into HTTP transport).
   private final boolean hasCustomHost;
 
   private final String namespace;
@@ -183,11 +188,14 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
       this.transportOptions = transportOptions;
       if (transportChanged) {
         if (!this.hasCustomHost) {
-          // Reset transport-defaulted host so build() populates the new transport's default host.
+          // Reset transport-defaulted host (e.g., gRPC's datastore.googleapis.com:443 or HTTP's
+          // https://datastore.googleapis.com) so build() populates the new transport's default.
           this.host = null;
           super.setHost(null);
         }
         if (!this.hasCustomChannelProvider) {
+          // Clear any auto-generated gRPC channel provider so switching to HTTP does not retain it
+          // and switching to gRPC builds a fresh provider.
           this.channelProvider = null;
         }
       }
@@ -210,8 +218,12 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
     @Override
     public Builder setHost(String host) {
       this.host = host;
+      // Treat null or default Datastore endpoints as non-custom so universe-domain resolution and
+      // transport switching still apply.
       this.hasCustomHost = host != null && !DatastoreUtils.isDefaultHost(host);
       if (!this.hasCustomChannelProvider) {
+        // Clear auto-generated channel provider so the constructor rebuilds it with the new host
+        // (or defers the endpoint to GAX when reset to null/default).
         this.channelProvider = null;
       }
       return super.setHost(host);
@@ -224,6 +236,8 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
     @Override
     public Builder setUniverseDomain(String universeDomain) {
       if (!this.hasCustomChannelProvider) {
+        // Rebuild auto-generated channel provider so stale endpoints are not reused across
+        // toBuilder() clones.
         this.channelProvider = null;
       }
       return super.setUniverseDomain(universeDomain);
@@ -243,6 +257,8 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
     @BetaApi
     public Builder setChannelProvider(TransportChannelProvider channelProvider) {
       this.channelProvider = channelProvider;
+      // Setting a non-null provider marks it as caller-owned so later host/universe changes do not
+      // discard it; passing null reverts to auto-generated provider behavior.
       this.hasCustomChannelProvider = channelProvider != null;
       return this;
     }
@@ -262,8 +278,9 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
     @Override
     public DatastoreOptions build() {
       if (this.host == null) {
-        // Use whatever host value the user passes in, otherwise use the transport specific default
-        // host values without marking it as a custom host override.
+        // Populate the transport-specific default host via super.setHost() instead of
+        // this.setHost()
+        // so hasCustomHost remains false and future toBuilder() transport switches can reset it.
         if (this.transportOptions instanceof GrpcTransportOptions) {
           this.host = DatastoreSettings.getDefaultEndpoint();
           super.setHost(this.host);
@@ -311,6 +328,8 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
     public Builder setOpenTelemetryOptions(
         @Nonnull DatastoreOpenTelemetryOptions openTelemetryOptions) {
       if (!this.hasCustomChannelProvider) {
+        // Rebuild auto-generated channel provider so the updated telemetry channel configurator is
+        // attached.
         this.channelProvider = null;
       }
       this.openTelemetryOptions = openTelemetryOptions;
