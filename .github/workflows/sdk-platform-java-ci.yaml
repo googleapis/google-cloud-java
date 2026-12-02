@@ -174,19 +174,7 @@ jobs:
           java-version: ${{ matrix.java }}
           distribution: temurin
           cache: maven
-      # Cache the Bazelisk binary and Bazel's content-addressed repository downloads
-      # across runs to avoid re-downloading external archives from GitHub Releases
-      # (which intermittently returns HTTP 504 Gateway Time-out).
-      - name: Cache Bazel repository downloads
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: |
-            ~/.cache/bazel-repo
-            ~/.cache/bazelisk
-          key: bazel-repo-${{ runner.os }}-${{ hashFiles('.bazeliskrc', 'MODULE.bazel', 'MODULE.bazel.lock', 'WORKSPACE', '**/*.bzl') }}
-          restore-keys: |
-            bazel-repo-${{ runner.os }}-
-      # Retry bazelisk version so a cold-cache Bazel binary download survives transient 504s.
+      # Retry bazelisk version so a Bazel binary download survives transient GitHub Releases 504s.
       - shell: bash
         run: |
           source .kokoro/common.sh
@@ -203,8 +191,8 @@ jobs:
           source .kokoro/common.sh
           # Pre-fetch external repositories with retry so transient download errors (e.g. GitHub Releases 504)
           # are retried without masking test failures during `bazelisk test`.
-          retry_with_backoff 3 10 bazelisk --batch fetch --repository_cache="${HOME}/.cache/bazel-repo" //sdk-platform-java/test/integration/...
-          bazelisk --batch test --repository_cache="${HOME}/.cache/bazel-repo" //sdk-platform-java/test/integration/... --test_output=errors
+          retry_with_backoff 3 10 bazelisk --batch fetch //sdk-platform-java/test/integration/...
+          bazelisk --batch test //sdk-platform-java/test/integration/... --test_output=errors
 
   # JDK 24+ permanently disables Security Manager. Bazel's default test runner tries to install it.
   # We must explicitly disable this behavior using shouldInstallTestSecurityManager=false.
@@ -225,16 +213,6 @@ jobs:
           java-version: ${{ matrix.java }}
           distribution: temurin
           cache: maven
-      # Cache Bazelisk and Bazel external downloads to avoid repeated GitHub Releases fetches.
-      - name: Cache Bazel repository downloads
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: |
-            ~/.cache/bazel-repo
-            ~/.cache/bazelisk
-          key: bazel-repo-${{ runner.os }}-${{ hashFiles('.bazeliskrc', 'MODULE.bazel', 'MODULE.bazel.lock', 'WORKSPACE', '**/*.bzl') }}
-          restore-keys: |
-            bazel-repo-${{ runner.os }}-
       - shell: bash
         run: |
           source .kokoro/common.sh
@@ -250,8 +228,8 @@ jobs:
         run: |
           source .kokoro/common.sh
           # Pre-fetch external repositories with retry before running tests.
-          retry_with_backoff 3 10 bazelisk --batch fetch --repository_cache="${HOME}/.cache/bazel-repo" //sdk-platform-java/test/integration/...
-          bazelisk --batch test --repository_cache="${HOME}/.cache/bazel-repo" //sdk-platform-java/test/integration/... --jvmopt=-Dcom.google.testing.junit.runner.shouldInstallTestSecurityManager=false
+          retry_with_backoff 3 10 bazelisk --batch fetch //sdk-platform-java/test/integration/...
+          bazelisk --batch test //sdk-platform-java/test/integration/... --jvmopt=-Dcom.google.testing.junit.runner.shouldInstallTestSecurityManager=false
 
   self-service:
     needs: filter
@@ -270,16 +248,6 @@ jobs:
           java-version: ${{ matrix.java }}
           distribution: temurin
           cache: maven
-      # Cache Bazelisk and Bazel external downloads to avoid repeated GitHub Releases fetches.
-      - name: Cache Bazel repository downloads
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: |
-            ~/.cache/bazel-repo
-            ~/.cache/bazelisk
-          key: bazel-repo-${{ runner.os }}-${{ hashFiles('.bazeliskrc', 'MODULE.bazel', 'MODULE.bazel.lock', 'WORKSPACE', '**/*.bzl') }}
-          restore-keys: |
-            bazel-repo-${{ runner.os }}-
       - shell: bash
         run: |
           source .kokoro/common.sh
@@ -297,8 +265,8 @@ jobs:
           echo "Building Storage lib from generated source..."
           mkdir /tmp/java-storage
           # Pre-fetch external repositories with retry before building.
-          retry_with_backoff 3 10 bazelisk --batch fetch --repository_cache="${HOME}/.cache/bazel-repo" @com_google_googleapis//google/storage/v2:google-cloud-storage-v2-java
-          bazelisk --batch build --repository_cache="${HOME}/.cache/bazel-repo" @com_google_googleapis//google/storage/v2:google-cloud-storage-v2-java
+          retry_with_backoff 3 10 bazelisk --batch fetch @com_google_googleapis//google/storage/v2:google-cloud-storage-v2-java
+          bazelisk --batch build @com_google_googleapis//google/storage/v2:google-cloud-storage-v2-java
           tar zxvf bazel-bin/external/com_google_googleapis/google/storage/v2/google-cloud-storage-v2-java.tar.gz -C /tmp/java-storage
           pushd /tmp/java-storage/google-cloud-storage-v2-java
           ./gradlew clean build publishToMavenLocal sourcesJar allJars
@@ -310,8 +278,8 @@ jobs:
           echo "Building Compute lib from generated source..."
           mkdir /tmp/java-compute
           # Pre-fetch external repositories with retry before building.
-          retry_with_backoff 3 10 bazelisk --batch fetch --repository_cache="${HOME}/.cache/bazel-repo" @com_google_googleapis//google/cloud/compute/v1small:google-cloud-compute-small-v1-java
-          bazelisk --batch build --repository_cache="${HOME}/.cache/bazel-repo" @com_google_googleapis//google/cloud/compute/v1small:google-cloud-compute-small-v1-java
+          retry_with_backoff 3 10 bazelisk --batch fetch @com_google_googleapis//google/cloud/compute/v1small:google-cloud-compute-small-v1-java
+          bazelisk --batch build @com_google_googleapis//google/cloud/compute/v1small:google-cloud-compute-small-v1-java
           tar zxvf bazel-bin/external/com_google_googleapis/google/cloud/compute/v1small/google-cloud-compute-small-v1-java.tar.gz -C /tmp/java-compute
           pushd /tmp/java-compute/google-cloud-compute-small-v1-java
           ./gradlew clean build publishToMavenLocal sourcesJar allJars
@@ -332,16 +300,6 @@ jobs:
           java-version: 11
           distribution: temurin
           cache: maven
-      # Cache Bazelisk and Bazel external downloads to avoid repeated GitHub Releases fetches.
-      - name: Cache Bazel repository downloads
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: |
-            ~/.cache/bazel-repo
-            ~/.cache/bazelisk
-          key: bazel-repo-${{ runner.os }}-${{ hashFiles('.bazeliskrc', 'MODULE.bazel', 'MODULE.bazel.lock', 'WORKSPACE', '**/*.bzl') }}
-          restore-keys: |
-            bazel-repo-${{ runner.os }}-
       - name: Install all modules using Java 11
         shell: bash
         run: .kokoro/build.sh
@@ -367,8 +325,8 @@ jobs:
         run: |
           source .kokoro/common.sh
           # Pre-fetch external repositories with retry before running tests.
-          retry_with_backoff 3 10 bazelisk --batch fetch --repository_cache="${HOME}/.cache/bazel-repo" //sdk-platform-java/test/integration/...
-          bazelisk --batch test --repository_cache="${HOME}/.cache/bazel-repo" //sdk-platform-java/test/integration/...
+          retry_with_backoff 3 10 bazelisk --batch fetch //sdk-platform-java/test/integration/...
+          bazelisk --batch test //sdk-platform-java/test/integration/...
       - name: Gradle Build Generated Storage Client Library
         shell: bash
         run: |
@@ -376,8 +334,8 @@ jobs:
           echo "Building Storage lib from generated source..."
           mkdir /tmp/java-storage
           # Pre-fetch external repositories with retry before building.
-          retry_with_backoff 3 10 bazelisk --batch fetch --repository_cache="${HOME}/.cache/bazel-repo" @com_google_googleapis//google/storage/v2:google-cloud-storage-v2-java
-          bazelisk --batch build --repository_cache="${HOME}/.cache/bazel-repo" @com_google_googleapis//google/storage/v2:google-cloud-storage-v2-java
+          retry_with_backoff 3 10 bazelisk --batch fetch @com_google_googleapis//google/storage/v2:google-cloud-storage-v2-java
+          bazelisk --batch build @com_google_googleapis//google/storage/v2:google-cloud-storage-v2-java
           tar zxvf bazel-bin/external/com_google_googleapis/google/storage/v2/google-cloud-storage-v2-java.tar.gz -C /tmp/java-storage
           pushd /tmp/java-storage/google-cloud-storage-v2-java
           ./gradlew clean build publishToMavenLocal sourcesJar allJars
@@ -389,8 +347,8 @@ jobs:
           echo "Building Compute lib from generated source..."
           mkdir /tmp/java-compute
           # Pre-fetch external repositories with retry before building.
-          retry_with_backoff 3 10 bazelisk --batch fetch --repository_cache="${HOME}/.cache/bazel-repo" @com_google_googleapis//google/cloud/compute/v1small:google-cloud-compute-small-v1-java
-          bazelisk --batch build --repository_cache="${HOME}/.cache/bazel-repo" @com_google_googleapis//google/cloud/compute/v1small:google-cloud-compute-small-v1-java
+          retry_with_backoff 3 10 bazelisk --batch fetch @com_google_googleapis//google/cloud/compute/v1small:google-cloud-compute-small-v1-java
+          bazelisk --batch build @com_google_googleapis//google/cloud/compute/v1small:google-cloud-compute-small-v1-java
           tar zxvf bazel-bin/external/com_google_googleapis/google/cloud/compute/v1small/google-cloud-compute-small-v1-java.tar.gz -C /tmp/java-compute
           pushd /tmp/java-compute/google-cloud-compute-small-v1-java
           ./gradlew clean build publishToMavenLocal sourcesJar allJars
