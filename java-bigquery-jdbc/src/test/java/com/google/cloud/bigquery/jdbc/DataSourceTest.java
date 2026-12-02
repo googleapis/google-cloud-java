@@ -279,6 +279,22 @@ public class DataSourceTest {
   }
 
   @Test
+  public void testApplyConfiguredFieldsTo_emptyAliasIsCopiedAsUnset() {
+    DataSource dataSource = new DataSource();
+    dataSource.setEndpointOverrides("");
+    dataSource.setPrivateServiceConnect("BIGQUERY=https://bigquery-psc.p.googleapis.com");
+    DataSource targetDataSource = new DataSource();
+    targetDataSource.setEndpointOverrides("BIGQUERY=https://bigquery-url.p.googleapis.com");
+
+    dataSource.applyConfiguredFieldsTo(targetDataSource);
+
+    assertNull(targetDataSource.getEndpointOverrides());
+    assertEquals(
+        "BIGQUERY=https://bigquery-psc.p.googleapis.com",
+        targetDataSource.getPrivateServiceConnect());
+  }
+
+  @Test
   public void testGetConnection_emptyStringSettersAreTreatedAsUnset() throws SQLException {
     DataSource dataSource = new DataSource();
     dataSource.setURL(
