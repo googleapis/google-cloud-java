@@ -452,7 +452,7 @@ class JdbcStatement extends AbstractJdbcStatement implements CloudSpannerJdbcSta
               // leaves the DDL batch that this method started active on the connection.
               try {
                 getConnection().getSpannerConnection().abortBatch();
-              } catch (RuntimeException abortError) {
+              } catch (Throwable abortError) {
                 bufferingError.addSuppressed(abortError);
               }
               throw bufferingError;
