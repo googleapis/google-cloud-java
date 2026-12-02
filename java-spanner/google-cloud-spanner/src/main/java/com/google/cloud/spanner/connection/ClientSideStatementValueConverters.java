@@ -542,6 +542,43 @@ class ClientSideStatementValueConverters {
     }
   }
 
+  /**
+   * Converter and validator for {@link ConnectionProperties#DEFAULT_SEQUENCE_KIND}. Accepts SQL
+   * identifier tokens starting with an ASCII letter or underscore followed by ASCII letters,
+   * digits, or underscores, plus empty strings as an unset no-op, while rejecting quotes and SQL
+   * metacharacters that could break out of a DDL literal.
+   */
+  static class DefaultSequenceKindConverter implements ClientSideStatementValueConverter<String> {
+    private static final Pattern VALID_SEQUENCE_KIND_PATTERN =
+        Pattern.compile("\\A(?:[a-zA-Z_][a-zA-Z0-9_]*)?\\z");
+    static final DefaultSequenceKindConverter INSTANCE = new DefaultSequenceKindConverter();
+
+    private DefaultSequenceKindConverter() {}
+
+    @Override
+    public Class<String> getParameterClass() {
+      return String.class;
+    }
+
+    @Override
+    public String convert(String value) {
+      return isValidValue(value) ? value : null;
+    }
+
+    @Override
+    public boolean isValid(String value) {
+      return isValidValue(value);
+    }
+
+    /**
+     * Returns {@code true} if {@code value} is non-null and matches {@code
+     * \A(?:[a-zA-Z_][a-zA-Z0-9_]*)?\z} (or is empty, which {@link DdlClient} treats as unset).
+     */
+    static boolean isValidValue(String value) {
+      return value != null && VALID_SEQUENCE_KIND_PATTERN.matcher(value).matches();
+    }
+  }
+
   /** Converter for converting string values to {@link TransactionMode} values. */
   static class TransactionModeConverter
       implements ClientSideStatementValueConverter<TransactionMode> {

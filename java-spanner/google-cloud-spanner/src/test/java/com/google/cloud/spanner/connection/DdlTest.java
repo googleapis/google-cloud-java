@@ -19,7 +19,9 @@ package com.google.cloud.spanner.connection;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
 
+import com.google.cloud.NoCredentials;
 import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.MissingDefaultSequenceKindException;
 import com.google.cloud.spanner.SpannerBatchUpdateException;
@@ -406,5 +408,180 @@ public class DdlTest extends AbstractMockServerTest {
     assertEquals(
         "create table foo (id2 int64 auto_increment primary key",
         ((UpdateDatabaseDdlRequest) mockDatabaseAdmin.getRequests().get(3)).getStatements(2));
+  }
+
+  @Test
+  public void testSetDefaultSequenceKindValidationAndBidirectionalReset() {
+    com.google.rpc.Status missingSequenceKindStatus =
+        com.google.rpc.Status.newBuilder()
+            .setCode(Code.INVALID_ARGUMENT_VALUE)
+            .setMessage(
+                "The sequence kind of an identity column id2 is not specified. Please specify the"
+                    + " sequence kind explicitly or set the database option"
+                    + " `default_sequence_kind`.")
+            .build();
+    addUpdateDdlResponse(missingSequenceKindStatus);
+    addUpdateDdlResponse(missingSequenceKindStatus);
+
+    try (Connection connection = createConnection()) {
+      assertNull(connection.getDefaultSequenceKind());
+
+      connection.setDefaultSequenceKind("bit_reversed_positive");
+      assertEquals("bit_reversed_positive", connection.getDefaultSequenceKind());
+
+      connection.setDefaultSequenceKind("BIT_REVERSED_POSITIVE");
+      assertEquals("BIT_REVERSED_POSITIVE", connection.getDefaultSequenceKind());
+
+      SpannerException injectionException =
+          assertThrows(
+              SpannerException.class,
+              () ->
+                  connection.setDefaultSequenceKind(
+                      "bit_reversed_positive', enable_drop_protection=false,"
+                          + " version_retention_period='1h"));
+      assertEquals(ErrorCode.INVALID_ARGUMENT, injectionException.getErrorCode());
+      assertTrue(
+          injectionException.getMessage(),
+          injectionException.getMessage().contains("defaultsequencekind"));
+      // Prior valid value must be preserved after a rejected set.
+      assertEquals("BIT_REVERSED_POSITIVE", connection.getDefaultSequenceKind());
+
+      // Empty string is accepted verbatim as an unset no-op and skips ALTER DATABASE retry.
+      connection.setDefaultSequenceKind("");
+      assertEquals("", connection.getDefaultSequenceKind());
+      MissingDefaultSequenceKindException emptyException =
+          assertThrows(
+              MissingDefaultSequenceKindException.class,
+              () ->
+                  connection.execute(
+                      Statement.of("create table foo (id2 int64 auto_increment primary key")));
+      assertEquals(ErrorCode.INVALID_ARGUMENT, emptyException.getErrorCode());
+      assertTrue(emptyException.getMessage().contains("`default_sequence_kind`"));
+      assertEquals(1, mockDatabaseAdmin.getRequests().size());
+
+      // Re-set to valid and clear back to null.
+      connection.setDefaultSequenceKind("bit_reversed_positive");
+      assertEquals("bit_reversed_positive", connection.getDefaultSequenceKind());
+      connection.setDefaultSequenceKind(null);
+      assertNull(connection.getDefaultSequenceKind());
+      MissingDefaultSequenceKindException nullException =
+          assertThrows(
+              MissingDefaultSequenceKindException.class,
+              () ->
+                  connection.execute(
+                      Statement.of("create table foo (id2 int64 auto_increment primary key")));
+      assertEquals(ErrorCode.INVALID_ARGUMENT, nullException.getErrorCode());
+      assertTrue(nullException.getMessage().contains("`default_sequence_kind`"));
+      assertEquals(2, mockDatabaseAdmin.getRequests().size());
+    }
+
+    // Verify invalid set does not corrupt transactional connection state across rollback/commit.
+    try (Connection connection =
+        createConnection(";connection_state_type=transactional;autocommit=false")) {
+      connection.setDefaultSequenceKind("bit_reversed_positive");
+      connection.commit();
+      assertEquals("bit_reversed_positive", connection.getDefaultSequenceKind());
+
+      connection.setDefaultSequenceKind("BIT_REVERSED_POSITIVE");
+      SpannerException invalidInTx =
+          assertThrows(
+              SpannerException.class,
+              () -> connection.setDefaultSequenceKind("bit_reversed_positive'; drop table t"));
+      assertEquals(ErrorCode.INVALID_ARGUMENT, invalidInTx.getErrorCode());
+      assertEquals("BIT_REVERSED_POSITIVE", connection.getDefaultSequenceKind());
+
+      connection.rollback();
+      assertEquals("bit_reversed_positive", connection.getDefaultSequenceKind());
+    }
+  }
+
+  @Test
+  public void testDefaultSequenceKindFromUri() {
+    com.google.rpc.Status missingSequenceKindStatus =
+        com.google.rpc.Status.newBuilder()
+            .setCode(Code.INVALID_ARGUMENT_VALUE)
+            .setMessage(
+                "The sequence kind of an identity column id2 is not specified. Please specify the"
+                    + " sequence kind explicitly or set the database option"
+                    + " `default_sequence_kind`.")
+            .build();
+    addUpdateDdlResponse(missingSequenceKindStatus);
+    addUpdateDdlResponse();
+    addUpdateDdlResponse();
+
+    try (Connection connection = createConnection(";defaultSequenceKind=bit_reversed_positive")) {
+      assertEquals("bit_reversed_positive", connection.getDefaultSequenceKind());
+      connection.execute(Statement.of("create table foo (id2 int64 auto_increment primary key"));
+    }
+    List<AbstractMessage> requests = mockDatabaseAdmin.getRequests();
+    assertEquals(3, requests.size());
+    assertEquals(
+        "alter database `db` set options (default_sequence_kind='bit_reversed_positive')",
+        ((UpdateDatabaseDdlRequest) requests.get(1)).getStatements(0));
+
+    mockDatabaseAdmin.getRequests().clear();
+    addUpdateDdlResponse(missingSequenceKindStatus);
+    try (Connection connection = createConnection(";defaultSequenceKind=")) {
+      assertEquals("", connection.getDefaultSequenceKind());
+      MissingDefaultSequenceKindException emptyUriException =
+          assertThrows(
+              MissingDefaultSequenceKindException.class,
+              () ->
+                  connection.execute(
+                      Statement.of("create table foo (id2 int64 auto_increment primary key")));
+      assertEquals(ErrorCode.INVALID_ARGUMENT, emptyUriException.getErrorCode());
+      assertTrue(emptyUriException.getMessage().contains("`default_sequence_kind`"));
+    }
+    assertEquals(1, mockDatabaseAdmin.getRequests().size());
+
+    SpannerException uriException =
+        assertThrows(
+            SpannerException.class,
+            () ->
+                ConnectionOptions.newBuilder()
+                    .setUri(
+                        getBaseUrl()
+                            + ";defaultSequenceKind=bit_reversed_positive',"
+                            + " enable_drop_protection=false")
+                    .setCredentials(NoCredentials.getInstance())
+                    .build());
+    assertEquals(ErrorCode.INVALID_ARGUMENT, uriException.getErrorCode());
+    assertTrue(
+        uriException.getMessage(), uriException.getMessage().contains("defaultsequencekind"));
+  }
+
+  @Test
+  public void testInvalidDefaultSequenceKindRejectedBeforeDdlBatch() {
+    addUpdateDdlResponse(
+        com.google.rpc.Status.newBuilder()
+            .setCode(Code.INVALID_ARGUMENT_VALUE)
+            .setMessage(
+                "The sequence kind of an identity column id2 is not specified. Please specify the"
+                    + " sequence kind explicitly or set the database option"
+                    + " `default_sequence_kind`.")
+            .build());
+    addUpdateDdlResponse();
+    addUpdateDdlResponse();
+
+    try (Connection connection = createConnection()) {
+      connection.setDefaultSequenceKind("bit_reversed_positive");
+      SpannerException exception =
+          assertThrows(
+              SpannerException.class,
+              () ->
+                  connection.setDefaultSequenceKind(
+                      "bit_reversed_positive', enable_drop_protection=false"));
+      assertEquals(ErrorCode.INVALID_ARGUMENT, exception.getErrorCode());
+
+      connection.startBatchDdl();
+      connection.execute(Statement.of("create table foo (id1 int64 auto_increment primary key"));
+      connection.runBatch();
+    }
+
+    List<AbstractMessage> requests = mockDatabaseAdmin.getRequests();
+    assertEquals(3, requests.size());
+    assertEquals(
+        "alter database `db` set options (default_sequence_kind='bit_reversed_positive')",
+        ((UpdateDatabaseDdlRequest) requests.get(1)).getStatements(0));
   }
 }
