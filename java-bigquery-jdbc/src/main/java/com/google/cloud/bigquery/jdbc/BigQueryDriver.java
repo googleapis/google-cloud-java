@@ -119,8 +119,9 @@ public class BigQueryDriver implements Driver {
    * <p>"Normalized" here means:
    *
    * <ul>
-   *   <li>Every key has been validated by {@link BigQueryJdbcUrlUtility#validatePropertyKey}
-   *       against delimiters ({@code ';'}, {@code '='}), control characters, and outer whitespace.
+   *   <li>Every key has been checked by {@link BigQueryJdbcUrlUtility#extractValidPropertyKey};
+   *       keys containing delimiters ({@code ';'}, {@code '='}), control characters, or outer
+   *       whitespace are ignored with a warning.
    *   <li>Case-insensitive known property names are mapped to their canonical names from {@link
    *       BigQueryJdbcUrlUtility#PROPERTY_NAME_MAP}.
    *   <li>Direct entries in the caller's {@link Properties} deterministically override any
@@ -133,14 +134,17 @@ public class BigQueryDriver implements Driver {
   static final class ValidatedConnectionProperties {
     final Map<String, String> canonicalProperties;
     final List<String> unknownPropertyKeys;
+    final boolean hasIgnoredInvalidPropertyKeys;
     final OpenTelemetry customOpenTelemetry;
 
     ValidatedConnectionProperties(
         Map<String, String> canonicalProperties,
         List<String> unknownPropertyKeys,
+        boolean hasIgnoredInvalidPropertyKeys,
         OpenTelemetry customOpenTelemetry) {
       this.canonicalProperties = Collections.unmodifiableMap(canonicalProperties);
       this.unknownPropertyKeys = Collections.unmodifiableList(unknownPropertyKeys);
+      this.hasIgnoredInvalidPropertyKeys = hasIgnoredInvalidPropertyKeys;
       this.customOpenTelemetry = customOpenTelemetry;
     }
   }
@@ -154,11 +158,12 @@ public class BigQueryDriver implements Driver {
       Properties callerProperties) {
     if (callerProperties == null) {
       return new ValidatedConnectionProperties(
-          Collections.emptyMap(), Collections.emptyList(), null);
+          Collections.emptyMap(), Collections.emptyList(), false, null);
     }
     Properties propertiesSnapshot = (Properties) callerProperties.clone();
     Map<String, String> canonicalProperties = new LinkedHashMap<>();
     List<String> unknownPropertyKeys = new ArrayList<>();
+    boolean hasIgnoredInvalidPropertyKeys = false;
     OpenTelemetry customOpenTelemetry = null;
     Object customOpenTelemetryValue = propertiesSnapshot.get("customOpenTelemetry");
     if (customOpenTelemetryValue instanceof OpenTelemetry) {
@@ -174,7 +179,12 @@ public class BigQueryDriver implements Driver {
           || propertiesSnapshot.containsKey(defaultPropertyKey)) {
         continue;
       }
-      String validatedPropertyKey = BigQueryJdbcUrlUtility.validatePropertyKey(defaultPropertyKey);
+      String validatedPropertyKey =
+          BigQueryJdbcUrlUtility.extractValidPropertyKey(defaultPropertyKey);
+      if (validatedPropertyKey == null) {
+        hasIgnoredInvalidPropertyKeys = true;
+        continue;
+      }
       String defaultPropertyValue = propertiesSnapshot.getProperty(defaultPropertyKey);
       recordValidatedProperty(
           validatedPropertyKey, defaultPropertyValue, canonicalProperties, unknownPropertyKeys);
@@ -190,7 +200,12 @@ public class BigQueryDriver implements Driver {
         continue;
       }
       if (directKeyObject != null && directValueObject != null) {
-        String validatedPropertyKey = BigQueryJdbcUrlUtility.validatePropertyKey(directKeyObject);
+        String validatedPropertyKey =
+            BigQueryJdbcUrlUtility.extractValidPropertyKey(directKeyObject);
+        if (validatedPropertyKey == null) {
+          hasIgnoredInvalidPropertyKeys = true;
+          continue;
+        }
         recordValidatedProperty(
             validatedPropertyKey,
             String.valueOf(directValueObject),
@@ -200,7 +215,10 @@ public class BigQueryDriver implements Driver {
     }
 
     return new ValidatedConnectionProperties(
-        canonicalProperties, unknownPropertyKeys, customOpenTelemetry);
+        canonicalProperties,
+        unknownPropertyKeys,
+        hasIgnoredInvalidPropertyKeys,
+        customOpenTelemetry);
   }
 
   private static void recordValidatedProperty(
@@ -222,6 +240,20 @@ public class BigQueryDriver implements Driver {
               ? uppercasePropertyKey.substring(0, 32) + "..."
               : uppercasePropertyKey;
       unknownPropertyKeys.add(BigQueryConnection.sanitizeForLog(truncatedPropertyKey));
+    }
+  }
+
+  /**
+   * {@code EndpointOverrides} and {@code PrivateServiceConnectUris} are aliases; a caller value for
+   * either replaces both so a URL-supplied alias can never shadow it.
+   */
+  private static void removeAliasesOverriddenBy(
+      Map<String, String> baseProperties, Map<String, String> overrideProperties) {
+    if (overrideProperties.containsKey(BigQueryJdbcUrlUtility.ENDPOINT_OVERRIDES_PROPERTY_NAME)
+        || overrideProperties.containsKey(
+            BigQueryJdbcUrlUtility.PRIVATE_SERVICE_CONNECT_PROPERTY_NAME)) {
+      baseProperties.remove(BigQueryJdbcUrlUtility.ENDPOINT_OVERRIDES_PROPERTY_NAME);
+      baseProperties.remove(BigQueryJdbcUrlUtility.PRIVATE_SERVICE_CONNECT_PROPERTY_NAME);
     }
   }
 
@@ -425,6 +457,9 @@ public class BigQueryDriver implements Driver {
             for (String unknownPropertyKey : propertiesOverrides.unknownPropertyKeys) {
               LOG.warning("Wrong value or unknown setting: %s", unknownPropertyKey);
             }
+            if (propertiesOverrides.hasIgnoredInvalidPropertyKeys) {
+              LOG.warning(BigQueryJdbcUrlUtility.IGNORED_PROPERTY_KEY_WARNING);
+            }
           }
           if (dataSourceOverrides != null) {
             resolvedDataSource =
@@ -434,6 +469,8 @@ public class BigQueryDriver implements Driver {
             Map<String, String> mergedConnectionProperties =
                 new LinkedHashMap<>(validatedUrlProperties);
             if (propertiesOverrides != null) {
+              removeAliasesOverriddenBy(
+                  mergedConnectionProperties, propertiesOverrides.canonicalProperties);
               mergedConnectionProperties.putAll(propertiesOverrides.canonicalProperties);
             }
             resolvedDataSource =
