@@ -3594,7 +3594,14 @@ public class ConnectionOptionsTest {
     String baseUri =
         "cloudspanner:/projects/test-project/instances/test-instance/databases/test-db";
 
-    for (String valid : new String[] {"", "bit_reversed_positive", "BIT_REVERSED_POSITIVE"}) {
+    for (String valid :
+        new String[] {
+          "",
+          "bit_reversed_positive",
+          "BIT_REVERSED_POSITIVE",
+          "bit_reversed_positive_v2",
+          "_CUSTOM_KIND_2"
+        }) {
       ConnectionOptions options =
           ConnectionOptions.newBuilder()
               .setUri(baseUri + "?defaultSequenceKind=" + valid)
@@ -3627,7 +3634,7 @@ public class ConnectionOptionsTest {
         new String[] {
           "bit_reversed_positive', enable_drop_protection=false, version_retention_period='1h",
           "bit_reversed_positive%27%2C%20enable_drop_protection%3Dfalse",
-          "kind1",
+          "1_invalid",
           "bit-reversed",
           "bit_reversed_positivé",
           " bit_reversed_positive "

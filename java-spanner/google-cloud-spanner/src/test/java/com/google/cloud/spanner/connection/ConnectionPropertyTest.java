@@ -488,7 +488,14 @@ public class ConnectionPropertyTest {
     assertEquals(String.class, DefaultSequenceKindConverter.INSTANCE.getParameterClass());
 
     for (String valid :
-        new String[] {"", "bit_reversed_positive", "BIT_REVERSED_POSITIVE", "Custom_Kind"}) {
+        new String[] {
+          "",
+          "bit_reversed_positive",
+          "BIT_REVERSED_POSITIVE",
+          "Custom_Kind",
+          "bit_reversed_positive_v2",
+          "_CUSTOM_KIND_2"
+        }) {
       assertEquals(valid, DefaultSequenceKindConverter.INSTANCE.convert(valid));
       assertTrue(DefaultSequenceKindConverter.INSTANCE.isValid(valid));
       assertTrue(DefaultSequenceKindConverter.isValidValue(valid));
@@ -502,10 +509,14 @@ public class ConnectionPropertyTest {
         new String[] {
           " ",
           " bit_reversed_positive ",
-          "kind1",
+          "1_invalid",
           "bit-reversed",
           "bit_reversed_positivé",
           "bit_reversed_positive\n",
+          "bit_reversed_positive\r",
+          "bit_reversed_positive\0",
+          "bit_reversed_positive\\",
+          "bit_reversed_positive\\'",
           "bit_reversed_positive', enable_drop_protection=false, version_retention_period='1h",
           "bit_reversed_positive'; drop table t"
         }) {
@@ -518,6 +529,18 @@ public class ConnectionPropertyTest {
       assertFalse(
           "Expected invalid value to fail isValidValue: " + invalid,
           DefaultSequenceKindConverter.isValidValue(invalid));
+    }
+  }
+
+  @Test
+  public void testDefaultSequenceKindConverterSingleCharacterBoundary() {
+    for (String valid : new String[] {"a", "Z", "_", "_1", "a1"}) {
+      assertEquals(valid, DefaultSequenceKindConverter.INSTANCE.convert(valid));
+      assertTrue(DefaultSequenceKindConverter.isValidValue(valid));
+    }
+    for (String invalid : new String[] {"1", "9a"}) {
+      assertNull(DefaultSequenceKindConverter.INSTANCE.convert(invalid));
+      assertFalse(DefaultSequenceKindConverter.isValidValue(invalid));
     }
   }
 
@@ -554,11 +577,20 @@ public class ConnectionPropertyTest {
                 ConnectionProperties.DEFAULT_SEQUENCE_KIND, "BIT_REVERSED_POSITIVE")
             .getValue());
 
+    assertEquals(
+        "bit_reversed_positive_v2",
+        ConnectionPropertyValue.of(
+                ConnectionProperties.DEFAULT_SEQUENCE_KIND, "bit_reversed_positive_v2")
+            .getValue());
+
     for (String invalid :
         new String[] {
           " ",
-          "kind1",
+          "1_invalid",
           "bit_reversed_positivé",
+          "bit_reversed_positive\\'",
+          "bit_reversed_positive\r",
+          "bit_reversed_positive\0",
           "bit_reversed_positive', enable_drop_protection=false"
         }) {
       SpannerException ofException =

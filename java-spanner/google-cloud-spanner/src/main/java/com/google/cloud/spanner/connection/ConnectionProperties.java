@@ -861,7 +861,9 @@ public class ConnectionProperties {
           DEFAULT_SEQUENCE_KIND_PROPERTY_NAME,
           "The default sequence kind that should be used for the database. "
               + "This property is only used when a DDL statement that requires a default "
-              + "sequence kind is executed on this connection.",
+              + "sequence kind is executed on this connection. Must be an identifier matching "
+              + "[a-zA-Z_][a-zA-Z0-9_]*, or empty/null to unset; invalid values throw "
+              + "INVALID_ARGUMENT.",
           DEFAULT_DEFAULT_SEQUENCE_KIND,
           DefaultSequenceKindConverter.INSTANCE,
           Context.USER);

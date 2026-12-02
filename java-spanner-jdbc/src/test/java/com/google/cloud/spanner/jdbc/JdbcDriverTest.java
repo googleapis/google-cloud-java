@@ -1163,7 +1163,14 @@ public class JdbcDriverTest {
             "jdbc:cloudspanner://localhost:%d/projects/p/instances/i/databases/d;usePlainText=true;credentials=%s",
             server.getPort(), TEST_KEY_PATH);
 
-    for (String valid : new String[] {"bit_reversed_positive", "BIT_REVERSED_POSITIVE", ""}) {
+    for (String valid :
+        new String[] {
+          "bit_reversed_positive",
+          "BIT_REVERSED_POSITIVE",
+          "bit_reversed_positive_v2",
+          "_CUSTOM_KIND_2",
+          ""
+        }) {
       Properties props = new Properties();
       props.setProperty("defaultSequenceKind", valid);
       try (Connection connection = DriverManager.getConnection(baseUrl, props)) {

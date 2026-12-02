@@ -146,7 +146,8 @@ public class DdlClientTests {
 
   @Test
   public void testBuilderRejectsInvalidDatabaseName() {
-    DatabaseAdminClient client = mock(DatabaseAdminClient.class);
+    DatabaseAdminClient client =
+        mock(DatabaseAdminClient.class, withSettings().withoutAnnotations());
     String[] invalidNames =
         new String[] {
           "db` set options (enable_drop_protection=false) --",
@@ -189,10 +190,18 @@ public class DdlClientTests {
       throws Exception {
     for (Dialect dialect : new Dialect[] {Dialect.GOOGLE_STANDARD_SQL, Dialect.POSTGRESQL}) {
       for (String sequenceKind :
-          new String[] {"bit_reversed_positive", "BIT_REVERSED_POSITIVE", "Custom_Kind"}) {
-        DatabaseAdminClient client = mock(DatabaseAdminClient.class);
-        Database database = mock(Database.class);
-        Database.Builder databaseBuilder = mock(Database.Builder.class);
+          new String[] {
+            "bit_reversed_positive",
+            "BIT_REVERSED_POSITIVE",
+            "Custom_Kind",
+            "bit_reversed_positive_v2",
+            "_CUSTOM_KIND_2"
+          }) {
+        DatabaseAdminClient client =
+            mock(DatabaseAdminClient.class, withSettings().withoutAnnotations());
+        Database database = mock(Database.class, withSettings().withoutAnnotations());
+        Database.Builder databaseBuilder =
+            mock(Database.Builder.class, withSettings().withoutAnnotations());
         @SuppressWarnings("unchecked")
         OperationFuture<Void, UpdateDatabaseDdlMetadata> alterOperation =
             mock(OperationFuture.class, withSettings().withoutAnnotations());
@@ -265,14 +274,19 @@ public class DdlClientTests {
           "bit_reversed_positive'; ALTER DATABASE db SET spanner.default_sequence_kind = 'x",
           " bit_reversed_positive ",
           " ",
-          "kind1",
+          "1_invalid",
           "bit-reversed",
           "bit_reversed_positivé",
-          "bit_reversed_positive\n"
+          "bit_reversed_positive\n",
+          "bit_reversed_positive\r",
+          "bit_reversed_positive\0",
+          "bit_reversed_positive\\",
+          "bit_reversed_positive\\'"
         };
     for (Dialect dialect : new Dialect[] {Dialect.GOOGLE_STANDARD_SQL, Dialect.POSTGRESQL}) {
       for (String invalidKind : invalidKinds) {
-        DatabaseAdminClient client = mock(DatabaseAdminClient.class);
+        DatabaseAdminClient client =
+            mock(DatabaseAdminClient.class, withSettings().withoutAnnotations());
         DdlClient subject =
             DdlClient.newBuilder()
                 .setDialectSupplier(Suppliers.ofInstance(dialect))
@@ -307,26 +321,45 @@ public class DdlClientTests {
 
   @Test
   public void testRunWithRetryForMissingDefaultSequenceKind_nullOrEmptySkipsDdl() {
-    for (String unsetKind : new String[] {null, ""}) {
-      DatabaseAdminClient client = mock(DatabaseAdminClient.class);
-      DdlClient subject = createSubject(client);
-      AtomicInteger attempts = new AtomicInteger();
-      MissingDefaultSequenceKindException exception =
-          assertThrows(
-              MissingDefaultSequenceKindException.class,
-              () ->
-                  subject.runWithRetryForMissingDefaultSequenceKind(
-                      startIndex -> {
-                        attempts.incrementAndGet();
-                        throw createMissingDefaultSequenceKindException();
-                      },
-                      unsetKind,
-                      Dialect.GOOGLE_STANDARD_SQL,
-                      new AtomicReference<>()));
-      assertEquals(ErrorCode.INVALID_ARGUMENT, exception.getErrorCode());
-      assertTrue(exception.getMessage().contains("`default_sequence_kind`"));
-      assertEquals(1, attempts.get());
-      verify(client, never()).updateDatabaseDdl(any(Database.class), anyList(), any());
+    for (Dialect dialect : new Dialect[] {Dialect.GOOGLE_STANDARD_SQL, Dialect.POSTGRESQL}) {
+      for (String unsetKind : new String[] {null, ""}) {
+        DatabaseAdminClient client =
+            mock(DatabaseAdminClient.class, withSettings().withoutAnnotations());
+        DdlClient subject =
+            DdlClient.newBuilder()
+                .setDialectSupplier(Suppliers.ofInstance(dialect))
+                .setProjectId(projectId)
+                .setInstanceId(instanceId)
+                .setDatabaseName(databaseId)
+                .setDatabaseAdminClient(client)
+                .build();
+        AtomicInteger attempts = new AtomicInteger();
+        MissingDefaultSequenceKindException exception =
+            assertThrows(
+                MissingDefaultSequenceKindException.class,
+                () ->
+                    subject.runWithRetryForMissingDefaultSequenceKind(
+                        startIndex -> {
+                          attempts.incrementAndGet();
+                          throw createMissingDefaultSequenceKindException();
+                        },
+                        unsetKind,
+                        dialect,
+                        new AtomicReference<>()));
+        assertEquals(ErrorCode.INVALID_ARGUMENT, exception.getErrorCode());
+        assertTrue(exception.getMessage().contains("`default_sequence_kind`"));
+        assertEquals(1, attempts.get());
+
+        // Direct call to setDefaultSequenceKind must reject null and empty string as well.
+        SpannerException directException =
+            assertThrows(
+                SpannerException.class, () -> subject.setDefaultSequenceKind(unsetKind, dialect));
+        assertEquals(ErrorCode.INVALID_ARGUMENT, directException.getErrorCode());
+        assertTrue(
+            directException.getMessage(),
+            directException.getMessage().contains("Invalid default sequence kind"));
+        verify(client, never()).updateDatabaseDdl(any(Database.class), anyList(), any());
+      }
     }
   }
 

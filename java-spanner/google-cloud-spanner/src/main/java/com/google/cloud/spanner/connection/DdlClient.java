@@ -26,6 +26,7 @@ import com.google.cloud.spanner.MissingDefaultSequenceKindException;
 import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.SpannerExceptionFactory;
 import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.DefaultSequenceKindConverter;
+import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Strings;
 import com.google.spanner.admin.database.v1.CreateDatabaseMetadata;
@@ -194,8 +195,10 @@ class DdlClient {
     }
   }
 
-  private void setDefaultSequenceKind(String defaultSequenceKind, Dialect dialect) {
-    if (!DefaultSequenceKindConverter.isValidValue(defaultSequenceKind)) {
+  @VisibleForTesting
+  void setDefaultSequenceKind(String defaultSequenceKind, Dialect dialect) {
+    if (Strings.isNullOrEmpty(defaultSequenceKind)
+        || !DefaultSequenceKindConverter.isValidValue(defaultSequenceKind)) {
       throw SpannerExceptionFactory.newSpannerException(
           ErrorCode.INVALID_ARGUMENT, "Invalid default sequence kind: " + defaultSequenceKind);
     }
