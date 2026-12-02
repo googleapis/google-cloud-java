@@ -1090,3 +1090,8 @@ grpc-google-cloud-designcenter-v1:0.3.0:0.4.0-SNAPSHOT
 google-cloud-designcenter:0.3.0:0.4.0-SNAPSHOT
 proto-google-cloud-saasservicemgmt-v1:0.33.0:0.34.0-SNAPSHOT
 grpc-google-cloud-saasservicemgmt-v1:0.33.0:0.34.0-SNAPSHOT
+google-cloud-universalledger-parent:0.0.0:0.1.0-SNAPSHOT
+google-cloud-universalledger-bom:0.0.0:0.1.0-SNAPSHOT
+proto-google-cloud-universalledger-v1:0.0.0:0.1.0-SNAPSHOT
+grpc-google-cloud-universalledger-v1:0.0.0:0.1.0-SNAPSHOT
+google-cloud-universalledger:0.0.0:0.1.0-SNAPSHOT
