@@ -193,6 +193,7 @@ public class SpannerPool {
     private final SpannerOptions.InstanceType instanceType;
     private final Boolean enableDirectAccess;
     private final String universeDomain;
+    private final String channelProvider;
     private final String grpcInterceptorProvider;
 
     @VisibleForTesting
@@ -239,6 +240,7 @@ public class SpannerPool {
       this.instanceType = options.getInstanceType();
       this.enableDirectAccess = options.isEnableDirectAccess();
       this.universeDomain = options.getUniverseDomain();
+      this.channelProvider = options.getChannelProviderName();
       this.grpcInterceptorProvider = options.getGrpcInterceptorProviderName();
       this.grpcKeepAliveTime = options.getGrpcKeepAliveTime();
       this.grpcKeepAliveTimeout = options.getGrpcKeepAliveTimeout();
@@ -280,6 +282,7 @@ public class SpannerPool {
           && Objects.equals(this.instanceType, other.instanceType)
           && Objects.equals(this.enableDirectAccess, other.enableDirectAccess)
           && Objects.equals(this.universeDomain, other.universeDomain)
+          && Objects.equals(this.channelProvider, other.channelProvider)
           && Objects.equals(this.grpcInterceptorProvider, other.grpcInterceptorProvider)
           && Objects.equals(this.grpcKeepAliveTime, other.grpcKeepAliveTime)
           && Objects.equals(this.grpcKeepAliveTimeout, other.grpcKeepAliveTimeout);
@@ -316,6 +319,7 @@ public class SpannerPool {
           this.instanceType,
           this.enableDirectAccess,
           this.universeDomain,
+          this.channelProvider,
           this.grpcInterceptorProvider,
           this.grpcKeepAliveTime,
           this.grpcKeepAliveTimeout);

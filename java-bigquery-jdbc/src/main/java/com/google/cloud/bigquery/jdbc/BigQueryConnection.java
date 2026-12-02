@@ -28,6 +28,7 @@ import com.google.auth.Credentials;
 import com.google.auth.http.HttpTransportFactory;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.auth.oauth2.ServiceAccountCredentials;
+import com.google.cloud.RetryOption;
 import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.BigQueryOptions;
@@ -36,6 +37,7 @@ import com.google.cloud.bigquery.DataFormatOptions;
 import com.google.cloud.bigquery.DatasetId;
 import com.google.cloud.bigquery.Job;
 import com.google.cloud.bigquery.JobInfo;
+import com.google.cloud.bigquery.JobStatus;
 import com.google.cloud.bigquery.Project;
 import com.google.cloud.bigquery.QueryJobConfiguration;
 import com.google.cloud.bigquery.QueryJobConfiguration.JobCreationMode;
@@ -74,15 +76,18 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.ConcurrentModificationException;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
 
@@ -155,7 +160,6 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
               BigQueryJdbcUrlUtility.HTTP_CONNECT_TIMEOUT_PROPERTY_NAME,
               BigQueryJdbcUrlUtility.HTTP_READ_TIMEOUT_PROPERTY_NAME,
               BigQueryJdbcUrlUtility.BYOID_AUDIENCE_URI_PROPERTY_NAME,
-              BigQueryJdbcUrlUtility.BYOID_CREDENTIAL_SOURCE_PROPERTY_NAME,
               BigQueryJdbcUrlUtility.BYOID_POOL_USER_PROJECT_PROPERTY_NAME,
               BigQueryJdbcUrlUtility.BYOID_SA_IMPERSONATION_URI_PROPERTY_NAME,
               BigQueryJdbcUrlUtility.BYOID_SUBJECT_TOKEN_TYPE_PROPERTY_NAME,
@@ -176,13 +180,13 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
   BigQuery bigQuery;
   String connectionUrl;
   Set<Statement> openStatements;
-  boolean autoCommit;
+  volatile boolean autoCommit;
   int transactionIsolation;
-  List<SQLWarning> sqlWarnings;
+  final List<SQLWarning> sqlWarnings;
   String catalog;
   String gcpTelemetryCredentials;
   String gcpTelemetryProjectId;
-  int holdability;
+  int holdability = ResultSet.CLOSE_CURSORS_AT_COMMIT;
   long retryTimeoutInSeconds;
   Duration retryTimeoutDuration;
   long retryInitialDelayInSeconds;
@@ -191,8 +195,11 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
   Duration retryMaxDelayDuration;
   // transactionStarted is false by default.
   // when autocommit is false transaction starts and session is initialized.
-  boolean transactionStarted;
-  boolean isClosed;
+  volatile boolean transactionStarted;
+  volatile boolean isClosed;
+  private volatile boolean closeInitiated = false;
+  private final Object closeStateLock = new Object();
+  private final Object lifecycleLock = new Object();
   DatasetId defaultDataset;
   String location;
   boolean enableHighThroughputAPI;
@@ -249,12 +256,19 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
   private Context otelContext;
   Tracer tracer =
       OpenTelemetry.noop().getTracer(BigQueryJdbcOpenTelemetry.INSTRUMENTATION_SCOPE_NAME);
-  DatabaseMetaData databaseMetaData;
+
+  private volatile DatabaseMetaData databaseMetaData;
+  private final Object metaDataLock = new Object();
+
+  // A Connection may be used from several threads; compareAndSet keeps the adoption signal at
+  // exactly one record per connection without a lock.
+  private final AtomicBoolean metadataRetrievalRecorded = new AtomicBoolean();
   Boolean reqGoogleDriveScope;
   private final Properties clientInfo = new Properties();
   private boolean isReadOnlyTokenUsed = false;
   private final ExecutorService metadataExecutor;
   private final ExecutorService queryExecutor;
+  private final SessionState initialSessionState;
 
   /**
    * All session-scoped state, published as a single immutable snapshot.
@@ -263,6 +277,35 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
    */
   private final AtomicReference<SessionState> sessionState =
       new AtomicReference<>(new SessionState(null, Collections.emptyList(), false));
+
+  static String sanitizeForLog(String value) {
+    if (value == null) {
+      return null;
+    }
+    StringBuilder sb = null;
+    for (int i = 0; i < value.length(); i++) {
+      char c = value.charAt(i);
+      if (c < 0x20 || c == 0x7F) {
+        if (sb == null) {
+          sb = new StringBuilder(value.length()).append(value, 0, i);
+        }
+        sb.append('?');
+      } else if (sb != null) {
+        sb.append(c);
+      }
+    }
+    return sb == null ? value : sb.toString();
+  }
+
+  static String maskPropertyValue(String key, Object value) {
+    if (value == null) {
+      return null;
+    }
+    if (key == null || !SAFE_TO_LOG_PROPERTIES.contains(key)) {
+      return "*****";
+    }
+    return sanitizeForLog(String.valueOf(value));
+  }
 
   BigQueryConnection(String url) throws SQLException {
     this(url, DataSource.fromUrl(url));
@@ -275,23 +318,41 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
             .put(BigQueryJdbcOpenTelemetry.CONNECTION_ID_BAGGAGE_KEY, this.connectionId)
             .build();
     this.otelContext = Context.current().with(baggage);
+    String rawLogLevel = ds.getLogLevel();
+    if (rawLogLevel == null) {
+      rawLogLevel = System.getenv(BigQueryJdbcUrlUtility.LOG_LEVEL_ENV_VAR);
+    }
+    String connLogPath =
+        BigQueryJdbcUrlUtility.resolveEffectiveLogPath(
+            ds.getLogPath(),
+            System.getenv(BigQueryJdbcUrlUtility.LOG_PATH_ENV_VAR),
+            rawLogLevel != null && !ds.getEnableGcpLogExporter());
+    BigQueryJdbcRootLogger.registerConnection(this.connectionId, rawLogLevel, connLogPath);
+    boolean initialized = false;
+    ExecutorService createdQueryExecutor = null;
+    ExecutorService createdMetadataExecutor = null;
     try (BigQueryJdbcMdc.MdcCloseable mdc = BigQueryJdbcMdc.registerInstance(this.connectionId)) {
       this.connectionUrl = url;
       if (LOG.isLoggable(Level.CONFIG)) {
         Properties connectionProps = ds.createProperties();
         Properties maskedProps = new Properties();
         for (String name : connectionProps.stringPropertyNames()) {
-          String value = connectionProps.getProperty(name);
-          if (!SAFE_TO_LOG_PROPERTIES.contains(name)) {
-            value = "*****";
-          }
-          maskedProps.setProperty(name, value);
+          maskedProps.setProperty(
+              sanitizeForLog(name), maskPropertyValue(name, connectionProps.getProperty(name)));
         }
         LOG.config("Connection properties: %s", maskedProps.toString());
       }
       this.openStatements = ConcurrentHashMap.newKeySet();
       this.autoCommit = true;
-      this.sqlWarnings = new ArrayList<>();
+      this.sqlWarnings = new CopyOnWriteArrayList<>();
+      if (ds.getLogPath() != null && !BigQueryJdbcUrlUtility.isUrlLogPathAllowed()) {
+        this.sqlWarnings.add(
+            new SQLWarning(
+                String.format(
+                    "Ignoring URL/Properties %s because system property %s is false.",
+                    BigQueryJdbcUrlUtility.LOG_PATH_PROPERTY_NAME,
+                    BigQueryJdbcUrlUtility.ALLOW_URL_LOG_PATH_SYSTEM_PROPERTY)));
+      }
       this.transactionStarted = false;
       this.isClosed = false;
 
@@ -310,12 +371,15 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
           BigQueryJdbcOAuthUtility.parseOAuthProperties(ds, this.connectionClassName);
       this.isReadOnlyTokenUsed = checkIsReadOnlyTokenUsed(this.authProperties);
       this.catalog = ds.getProjectId();
-      this.universeDomain = ds.getUniverseDomain();
+      this.universeDomain = ds.resolveUniverseDomain();
 
       this.overrideProperties = ds.getOverrideProperties();
-      if (this.universeDomain != null) {
+      // Only record an explicit URL/DataSource universeDomain in overrideProperties for non-JSON
+      // credentials; JSON credentials always keep their own parsed universe_domain.
+      String explicitUniverseDomain = ds.getUniverseDomain();
+      if (explicitUniverseDomain != null) {
         this.overrideProperties.put(
-            BigQueryJdbcUrlUtility.UNIVERSE_DOMAIN_OVERRIDE_PROPERTY_NAME, this.universeDomain);
+            BigQueryJdbcUrlUtility.UNIVERSE_DOMAIN_OVERRIDE_PROPERTY_NAME, explicitUniverseDomain);
       }
 
       this.reqGoogleDriveScope =
@@ -383,11 +447,12 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
       this.unsupportedHTAPIFallback = ds.getUnsupportedHTAPIFallback();
       this.maxResults = ds.getMaxResults();
       Map<String, String> queryPropertiesMap = ds.getQueryProperties();
-      this.sessionState.set(
+      this.initialSessionState =
           new SessionState(
               getSessionPropertyFromQueryProperties(queryPropertiesMap),
               convertMapToConnectionPropertiesList(queryPropertiesMap),
-              false));
+              false);
+      this.sessionState.set(this.initialSessionState);
       this.enableWriteAPI = ds.getEnableWriteAPI();
       this.writeAPIActivationRowCount = ds.getSwaActivationRowCount();
       this.writeAPIAppendRowCount = ds.getSwaAppendRowCount();
@@ -413,11 +478,28 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
       this.bigQuery = getBigQueryConnection();
       // Cached pool executes queries immediately without queueing and reclaims all idle threads
       // when inactive, minimizing resources.
-      this.queryExecutor =
+      createdQueryExecutor =
           BigQueryJdbcMdc.newCachedThreadPool(String.format("BQ-Query-%s", connectionId));
-      this.metadataExecutor =
+      this.queryExecutor = createdQueryExecutor;
+      createdMetadataExecutor =
           BigQueryJdbcMdc.newFixedThreadPool(
               String.format("BQ-Metadata-%s", connectionId), this.metadataFetchThreadCount);
+      this.metadataExecutor = createdMetadataExecutor;
+      BigQueryJdbcRootLogger.trackConnectionLifecycle(this, this.connectionId);
+      initialized = true;
+    } finally {
+      if (!initialized) {
+        if (createdQueryExecutor != null) {
+          createdQueryExecutor.shutdownNow();
+        }
+        if (createdMetadataExecutor != null) {
+          createdMetadataExecutor.shutdownNow();
+        }
+        BigQueryJdbcRootLogger.closeConnectionHandler(this.connectionId);
+        BigQueryJdbcOpenTelemetry.unregisterConnection(this.connectionId);
+        BigQueryJdbcOpenTelemetry.releaseSdk(this.openTelemetry);
+        this.openTelemetry = null;
+      }
     }
   }
 
@@ -512,6 +594,38 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
   }
 
   /**
+   * Creates a {@code Statement} for the driver's own use (for example the {@code isValid}
+   * health-check query). Identical to {@link #createStatement()} except that neither the statement
+   * nor anything it executes is reported as user activity in usage telemetry.
+   */
+  BigQueryStatement createStatementInternal() throws SQLException {
+    checkClosed();
+    BigQueryStatement statement = new BigQueryStatement(this, false);
+    LOG.fine("Internal Statement %s created.", statement);
+    addOpenStatements(statement);
+    return statement;
+  }
+
+  /**
+   * Creates a {@code PreparedStatement} for the driver's own metadata queries. Identical to {@link
+   * #prepareStatement(String)} except that neither the statement, its parameter bindings, nor
+   * anything it executes is reported as user activity in usage telemetry.
+   */
+  BigQueryPreparedStatement prepareStatementInternal(String sql) throws SQLException {
+    return prepareStatementInternal(sql, false);
+  }
+
+  BigQueryPreparedStatement prepareStatementInternal(String sql, boolean skipDryRun)
+      throws SQLException {
+    checkClosed();
+    BigQueryPreparedStatement statement =
+        new BigQueryPreparedStatement(this, sql, skipDryRun, false);
+    LOG.fine("Internal Prepared Statement %s created.", statement);
+    addOpenStatements(statement);
+    return statement;
+  }
+
+  /**
    * Creates and returns a new {@code Statement} object for executing BigQuery SQL queries. This
    * method is similar to {@link BigQueryConnection#createStatement()}, but it overrides the type
    * and concurrency of the generated {@code ResultSet}.
@@ -562,8 +676,12 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
 
   @Override
   public PreparedStatement prepareStatement(String sql) throws SQLException {
+    return prepareStatement(sql, false);
+  }
+
+  PreparedStatement prepareStatement(String sql, boolean skipDryRun) throws SQLException {
     checkClosed();
-    PreparedStatement currentStatement = new BigQueryPreparedStatement(this, sql);
+    PreparedStatement currentStatement = new BigQueryPreparedStatement(this, sql, skipDryRun);
     LOG.fine("Prepared Statement %s created.", currentStatement);
     addOpenStatements(currentStatement);
 
@@ -883,7 +1001,8 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
       throw new BigQueryJdbcException("timeout must be >= 0");
     }
     if (!isClosed()) {
-      try (Statement statement = createStatement();
+      // Internal statement: a pool health-check must not count as user statements or SELECTs.
+      try (Statement statement = createStatementInternal();
           ResultSet rs = statement.executeQuery("SELECT 1")) {
         LOG.finer("Running validation query");
         if (rs.next()) {
@@ -900,7 +1019,40 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
 
   @Override
   public void abort(Executor executor) throws SQLException {
-    close();
+    if (executor == null) {
+      throw new BigQueryJdbcException("Executor cannot be null.");
+    }
+    synchronized (this.closeStateLock) {
+      if (this.isClosed || this.closeInitiated) {
+        return;
+      }
+      this.closeInitiated = true;
+      try {
+        executor.execute(
+            () -> {
+              this.isClosed = true;
+              String previousConnectionId = BigQueryJdbcMdc.getConnectionId();
+              try {
+                BigQueryJdbcMdc.registerInstance(this.connectionId);
+                LOG.fine("Aborting Connection %s", this);
+                closeImpl();
+              } catch (SQLException ex) {
+                LOG.warning(ex, "Failed to release resources during connection abort");
+              } finally {
+                if (previousConnectionId != null
+                    && !previousConnectionId.equals(this.connectionId)) {
+                  BigQueryJdbcMdc.registerInstance(previousConnectionId);
+                }
+              }
+            });
+        this.isClosed = true;
+      } catch (RuntimeException | Error ex) {
+        if (!this.isClosed) {
+          this.closeInitiated = false;
+        }
+        throw ex;
+      }
+    }
   }
 
   @Override
@@ -943,7 +1095,8 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
 
   @Override
   public SQLWarning getWarnings() {
-    return this.sqlWarnings.isEmpty() ? null : this.sqlWarnings.get(0);
+    Iterator<SQLWarning> iterator = this.sqlWarnings.iterator();
+    return iterator.hasNext() ? iterator.next() : null;
   }
 
   @Override
@@ -1005,10 +1158,10 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
           "Cannot rollback without an active transaction. Please set setAutoCommit to false to"
               + " start a transaction.");
     }
-    rollbackImpl();
+    rollbackImpl(!getAutoCommit());
   }
 
-  private void rollbackImpl() throws SQLException {
+  private void rollbackImpl(boolean startNextTransaction) throws SQLException {
     try {
       QueryJobConfiguration transactionRollbackJobConfig =
           QueryJobConfiguration.newBuilder("ROLLBACK TRANSACTION;")
@@ -1016,9 +1169,9 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
                   Collections.singletonList(this.sessionState.get().sessionInfo))
               .build();
       Job rollbackJob = this.bigQuery.create(JobInfo.of(transactionRollbackJobConfig));
-      rollbackJob.waitFor();
+      waitForTransactionJob(rollbackJob, "rollback");
       this.transactionStarted = false;
-      if (!getAutoCommit()) {
+      if (startNextTransaction) {
         beginTransaction();
       }
     } catch (BigQueryException ex) {
@@ -1029,15 +1182,135 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
     }
   }
 
+  private void waitForTransactionJob(Job job, String operationName)
+      throws BigQueryJdbcException, InterruptedException {
+    Job completedJob =
+        this.retryTimeoutInSeconds > 0L
+            ? job.waitFor(RetryOption.totalTimeoutDuration(this.retryTimeoutDuration))
+            : job.waitFor();
+    if (completedJob == null) {
+      throw new BigQueryJdbcException(
+          "Transaction " + operationName + " job no longer exists before completion.");
+    }
+    JobStatus status = completedJob.getStatus();
+    if (status != null) {
+      if (status.getState() != null && status.getState() != JobStatus.State.DONE) {
+        throw new BigQueryJdbcException(
+            "Timed out waiting for transaction " + operationName + " job to complete.");
+      }
+      if (status.getError() != null) {
+        throw new BigQueryJdbcException(
+            "Transaction " + operationName + " job failed: " + status.getError().getMessage());
+      }
+    }
+  }
+
+  /**
+   * Resets mutable JDBC connection state, closes remaining open statements, rolls back any active
+   * transaction without starting a follow-up transaction, and aborts any driver-created BigQuery
+   * session before returning this physical connection for pooled reuse.
+   */
+  void resetForReuse() throws SQLException {
+    try (BigQueryJdbcMdc.MdcCloseable mdc = BigQueryJdbcMdc.registerInstance(this.connectionId)) {
+      LOG.finer("++enter++");
+      synchronized (this.lifecycleLock) {
+        checkClosed();
+        boolean callerInterrupted = Thread.interrupted();
+        try {
+          SQLException exceptionToThrow = closeOpenStatements();
+
+          this.autoCommit = true;
+          boolean rollbackFailed = false;
+          if (this.transactionStarted) {
+            try {
+              rollbackImpl(false);
+            } catch (SQLException e) {
+              rollbackFailed = true;
+              exceptionToThrow = accumulateException(exceptionToThrow, e);
+            }
+          }
+
+          boolean sessionAbortFailed = false;
+          SessionState snapshot = this.sessionState.get();
+          if (snapshot.sessionInfo != null && snapshot.createdByDriver) {
+            try {
+              abortSession(snapshot, true);
+            } catch (SQLException e) {
+              sessionAbortFailed = true;
+              exceptionToThrow = accumulateException(exceptionToThrow, e);
+            }
+          }
+          if (!rollbackFailed && !sessionAbortFailed) {
+            this.sessionState.set(this.initialSessionState);
+          }
+
+          this.clientInfo.clear();
+          this.sqlWarnings.clear();
+          this.holdability = ResultSet.CLOSE_CURSORS_AT_COMMIT;
+
+          if (exceptionToThrow != null) {
+            throw exceptionToThrow;
+          }
+        } finally {
+          if (callerInterrupted) {
+            Thread.currentThread().interrupt();
+          }
+          LOG.finer("++exit++");
+        }
+      }
+    }
+  }
+
+  private SQLException closeOpenStatements() {
+    SQLException exceptionToThrow = null;
+    for (Statement statement : new ArrayList<>(this.openStatements)) {
+      try {
+        statement.close();
+      } catch (SQLException e) {
+        exceptionToThrow = accumulateException(exceptionToThrow, e);
+      }
+    }
+    this.openStatements.clear();
+    return exceptionToThrow;
+  }
+
+  private static SQLException accumulateException(SQLException current, SQLException next) {
+    if (current == null) {
+      return next;
+    }
+    if (current != next) {
+      current.addSuppressed(next);
+    }
+    return current;
+  }
+
   @Override
   public DatabaseMetaData getMetaData() throws SQLException {
-    if (databaseMetaData == null) {
-      databaseMetaData = new BigQueryDatabaseMetaData(this);
+    checkClosed();
+    DatabaseMetaData metaData = getMetaDataInternal();
+    // Adoption signal, recorded once per connection on the first user call. Tied to this flag
+    // rather than to instance creation so the driver's own startup lookup does not consume it.
+    if (this.metadataRetrievalRecorded.compareAndSet(false, true)) {
+      TelemetryManager.recordFeatureUsage(DriverFeature.DRIVER_FEATURE_METADATA_RETRIEVAL);
     }
+    return metaData;
+  }
 
-    TelemetryManager.recordFeatureUsage(DriverFeature.DRIVER_FEATURE_METADATA_RETRIEVAL);
-
-    return databaseMetaData;
+  /**
+   * Same instance as {@link #getMetaData()} without the usage-telemetry record. Driver-internal.
+   */
+  DatabaseMetaData getMetaDataInternal() {
+    DatabaseMetaData result = this.databaseMetaData;
+    if (result == null) {
+      synchronized (this.metaDataLock) {
+        result = this.databaseMetaData;
+        if (result == null) {
+          result = new BigQueryDatabaseMetaData(this);
+          this.databaseMetaData = result;
+        }
+      }
+    }
+    return result;
   }
 
   @Override
@@ -1077,152 +1350,146 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
    */
   @Override
   public void close() throws SQLException {
-    if (isClosed()) {
-      return;
+    synchronized (this.closeStateLock) {
+      if (this.isClosed || this.closeInitiated) {
+        return;
+      }
+      this.closeInitiated = true;
     }
 
-    LOG.fine("Closing Connection " + this);
-    closeImpl();
+    String previousConnectionId = BigQueryJdbcMdc.getConnectionId();
+    try {
+      BigQueryJdbcMdc.registerInstance(this.connectionId);
+      LOG.fine("Closing Connection %s", this);
+      closeImpl();
+    } finally {
+      if (previousConnectionId != null && !previousConnectionId.equals(this.connectionId)) {
+        BigQueryJdbcMdc.registerInstance(previousConnectionId);
+      }
+    }
   }
 
   private void closeImpl() throws SQLException {
-    SQLException exceptionToThrow = null;
-    try {
-      if (this.bigQueryReadClient != null) {
-        this.bigQueryReadClient.shutdown();
-      }
-      if (this.bigQueryWriteClient != null) {
-        this.bigQueryWriteClient.shutdown();
-      }
-      if (this.metadataExecutor != null) {
-        this.metadataExecutor.shutdown();
-      }
-      if (this.queryExecutor != null) {
-        this.queryExecutor.shutdown();
-      }
-
-      for (Statement statement : this.openStatements) {
-        try {
-          statement.close();
-        } catch (SQLException e) {
-          if (exceptionToThrow == null) {
-            exceptionToThrow = e;
-          } else {
-            exceptionToThrow.addSuppressed(e);
-          }
-        }
-      }
-      this.openStatements.clear();
-
-      if (isTransactionStarted()) {
-        try {
-          // It looks like there's no need to start a new transaction after a rollback,
-          // but the commit behavior is preserved since close() may still fail before isClosed is
-          // updated.
-          rollbackImpl();
-        } catch (SQLException e) {
-          if (exceptionToThrow == null) {
-            exceptionToThrow = e;
-          } else {
-            exceptionToThrow.addSuppressed(e);
-          }
-        }
-      }
-
-      SessionState snapshot = this.sessionState.get();
-      if (snapshot.sessionInfo != null && snapshot.createdByDriver) {
-        try {
-          abortSession(snapshot);
-        } catch (SQLException e) {
-          if (exceptionToThrow == null) {
-            exceptionToThrow = e;
-          } else {
-            exceptionToThrow.addSuppressed(e);
-          }
-        }
-      }
-
-      boolean interrupted = Thread.currentThread().isInterrupted();
-      InterruptedException terminationInterruptedException = null;
-
+    synchronized (this.lifecycleLock) {
+      SQLException exceptionToThrow = null;
+      boolean callerInterrupted = Thread.interrupted();
       try {
         if (this.bigQueryReadClient != null) {
-          if (interrupted) {
-            this.bigQueryReadClient.shutdownNow();
-          } else {
-            this.bigQueryReadClient.awaitTermination(1, TimeUnit.MINUTES);
-          }
+          this.bigQueryReadClient.shutdown();
         }
         if (this.bigQueryWriteClient != null) {
-          if (interrupted) {
-            this.bigQueryWriteClient.shutdownNow();
-          } else {
-            this.bigQueryWriteClient.awaitTermination(1, TimeUnit.MINUTES);
-          }
+          this.bigQueryWriteClient.shutdown();
         }
         if (this.metadataExecutor != null) {
-          if (interrupted || !this.metadataExecutor.awaitTermination(10, TimeUnit.SECONDS)) {
-            this.metadataExecutor.shutdownNow();
-          }
+          this.metadataExecutor.shutdown();
         }
         if (this.queryExecutor != null) {
-          if (interrupted || !this.queryExecutor.awaitTermination(10, TimeUnit.SECONDS)) {
-            this.queryExecutor.shutdownNow();
+          this.queryExecutor.shutdown();
+        }
+
+        exceptionToThrow = closeOpenStatements();
+
+        if (isTransactionStarted()) {
+          try {
+            rollbackImpl(false);
+          } catch (SQLException e) {
+            exceptionToThrow = accumulateException(exceptionToThrow, e);
           }
         }
-      } catch (InterruptedException e) {
-        interrupted = true;
-        terminationInterruptedException = e;
-        if (this.bigQueryReadClient != null) {
-          this.bigQueryReadClient.shutdownNow();
+
+        SessionState snapshot = this.sessionState.get();
+        if (snapshot.sessionInfo != null && snapshot.createdByDriver) {
+          try {
+            abortSession(snapshot, false);
+          } catch (SQLException e) {
+            exceptionToThrow = accumulateException(exceptionToThrow, e);
+          }
         }
-        if (this.bigQueryWriteClient != null) {
-          this.bigQueryWriteClient.shutdownNow();
-        }
-        if (this.metadataExecutor != null) {
-          this.metadataExecutor.shutdownNow();
-        }
-        if (this.queryExecutor != null) {
-          this.queryExecutor.shutdownNow();
-        }
-      } finally {
+
+        boolean interrupted = callerInterrupted || Thread.currentThread().isInterrupted();
+        InterruptedException terminationInterruptedException = null;
+
         try {
           if (this.bigQueryReadClient != null) {
-            this.bigQueryReadClient.close();
+            if (interrupted) {
+              this.bigQueryReadClient.shutdownNow();
+            } else {
+              this.bigQueryReadClient.awaitTermination(1, TimeUnit.MINUTES);
+            }
+          }
+          if (this.bigQueryWriteClient != null) {
+            if (interrupted) {
+              this.bigQueryWriteClient.shutdownNow();
+            } else {
+              this.bigQueryWriteClient.awaitTermination(1, TimeUnit.MINUTES);
+            }
+          }
+          if (this.metadataExecutor != null) {
+            if (interrupted || !this.metadataExecutor.awaitTermination(10, TimeUnit.SECONDS)) {
+              this.metadataExecutor.shutdownNow();
+            }
+          }
+          if (this.queryExecutor != null) {
+            if (interrupted || !this.queryExecutor.awaitTermination(10, TimeUnit.SECONDS)) {
+              this.queryExecutor.shutdownNow();
+            }
+          }
+        } catch (InterruptedException e) {
+          interrupted = true;
+          terminationInterruptedException = e;
+          if (this.bigQueryReadClient != null) {
+            this.bigQueryReadClient.shutdownNow();
+          }
+          if (this.bigQueryWriteClient != null) {
+            this.bigQueryWriteClient.shutdownNow();
+          }
+          if (this.metadataExecutor != null) {
+            this.metadataExecutor.shutdownNow();
+          }
+          if (this.queryExecutor != null) {
+            this.queryExecutor.shutdownNow();
           }
         } finally {
-          if (this.bigQueryWriteClient != null) {
-            this.bigQueryWriteClient.close();
+          try {
+            if (this.bigQueryReadClient != null) {
+              this.bigQueryReadClient.close();
+            }
+          } finally {
+            if (this.bigQueryWriteClient != null) {
+              this.bigQueryWriteClient.close();
+            }
           }
         }
-      }
 
-      if (interrupted) {
-        Thread.currentThread().interrupt();
-      }
-      if (terminationInterruptedException != null) {
-        BigQueryJdbcException interruptedException =
-            new BigQueryJdbcException("Interrupted during close", terminationInterruptedException);
-        if (exceptionToThrow == null) {
-          exceptionToThrow = interruptedException;
-        } else {
-          exceptionToThrow.addSuppressed(interruptedException);
+        if (interrupted) {
+          Thread.currentThread().interrupt();
         }
+        if (terminationInterruptedException != null) {
+          exceptionToThrow =
+              accumulateException(
+                  exceptionToThrow,
+                  new BigQueryJdbcException(
+                      "Interrupted during close", terminationInterruptedException));
+        }
+      } catch (ConcurrentModificationException ex) {
+        throw new BigQueryJdbcException("Concurrent modification during close", ex);
+      } finally {
+        this.isClosed = true;
+        if (callerInterrupted) {
+          Thread.currentThread().interrupt();
+        }
+        if (this.connectionId.equals(BigQueryJdbcMdc.getConnectionId())) {
+          BigQueryJdbcMdc.clear();
+        }
+        BigQueryJdbcRootLogger.closeConnectionHandler(this.connectionId);
+        BigQueryJdbcOpenTelemetry.unregisterConnection(this.connectionId);
+        BigQueryJdbcOpenTelemetry.releaseSdk(this.openTelemetry);
+        this.openTelemetry = null;
       }
-    } catch (ConcurrentModificationException ex) {
-      throw new BigQueryJdbcException("Concurrent modification during close", ex);
-    } finally {
-      BigQueryJdbcMdc.clear();
-      BigQueryJdbcRootLogger.closeConnectionHandler(this.connectionId);
-      BigQueryJdbcOpenTelemetry.unregisterConnection(this.connectionId);
-      BigQueryJdbcOpenTelemetry.releaseSdk(this.openTelemetry);
-      this.openTelemetry = null;
-    }
 
-    this.isClosed = true;
-
-    if (exceptionToThrow != null) {
-      throw exceptionToThrow;
+      if (exceptionToThrow != null) {
+        throw exceptionToThrow;
+      }
     }
   }
 
@@ -1240,7 +1507,7 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
   }
 
   private void checkClosed() throws BigQueryJdbcException {
-    if (isClosed()) {
+    if (this.isClosed || this.closeInitiated) {
       throw new BigQueryJdbcException("This " + getClass().getName() + " has been closed");
     }
   }
@@ -1329,6 +1596,7 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
             effectiveProjectId,
             this.credentials,
             this.proxyProperties);
+    this.openTelemetry = openTelemetry;
 
     boolean hasExternalOtel = this.customOpenTelemetry != null || this.useGlobalOpenTelemetry;
     Logging localLoggingClient = null;
@@ -1340,7 +1608,8 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
               this.gcpTelemetryCredentials,
               effectiveProjectId,
               this.credentials,
-              this.headerProvider);
+              this.headerProvider,
+              this.universeDomain);
     }
 
     if (this.enableGcpLogExporter || hasExternalOtel) {
@@ -1380,7 +1649,8 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
               .name()
               .equals(authTypeStr)) {
         throw new BigQueryJdbcRuntimeException(
-            "Exporting traces to Google Cloud is only supported when using Application Default Credentials (ADC) or Service Account authentication.");
+            "Exporting traces to Google Cloud is only supported when using Application Default"
+                + " Credentials (ADC) or Service Account authentication.");
       }
     }
   }
@@ -1585,32 +1855,44 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
                   Collections.singletonList(this.sessionState.get().sessionInfo))
               .build();
       Job commitJob = this.bigQuery.create(JobInfo.of(transactionCommitJobConfig));
-      commitJob.waitFor();
+      waitForTransactionJob(commitJob, "commit");
       this.transactionStarted = false;
+    } catch (BigQueryException ex) {
+      throw new BigQueryJdbcException("Failed to commit transaction", ex);
     } catch (InterruptedException ex) {
       Thread.currentThread().interrupt();
       throw new BigQueryJdbcException("Interrupted during commitTransaction", ex);
     }
   }
 
-  private void abortSession(SessionState snapshot) throws BigQueryJdbcException {
+  private void abortSession(SessionState snapshot, boolean throwOnError)
+      throws BigQueryJdbcException {
+    boolean clearLocalSession = false;
     try {
-      LOG.fine("Aborting session on connection close: %s", snapshot.sessionInfo.getValue());
+      LOG.fine("Aborting session: %s", snapshot.sessionInfo.getValue());
       QueryJobConfiguration abortSessionJobConfig =
           QueryJobConfiguration.newBuilder("CALL BQ.ABORT_SESSION();")
               .setConnectionProperties(Collections.singletonList(snapshot.sessionInfo))
               .build();
       this.bigQuery.query(abortSessionJobConfig);
+      clearLocalSession = true;
     } catch (InterruptedException ex) {
       Thread.currentThread().interrupt();
       throw new BigQueryJdbcException("Interrupted during session abort", ex);
     } catch (BigQueryException ex) {
+      if (throwOnError) {
+        throw new BigQueryJdbcException("Failed to abort session", ex);
+      }
       LOG.warning(
-          "Failed to abort session during session abort (session may have already ended): "
-              + ex.getMessage());
+          ex,
+          "Failed to abort session during session abort (session may have already ended): %s",
+          ex.getMessage());
+      clearLocalSession = true;
     } finally {
-      this.sessionState.updateAndGet(SessionState::withoutSession);
-      this.transactionStarted = false;
+      if (clearLocalSession) {
+        this.sessionState.updateAndGet(SessionState::withoutSession);
+        this.transactionStarted = false;
+      }
     }
   }
 

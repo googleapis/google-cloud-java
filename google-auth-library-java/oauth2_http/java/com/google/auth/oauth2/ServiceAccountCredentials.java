@@ -119,6 +119,9 @@ public class ServiceAccountCredentials extends GoogleCredentials
 
   private transient HttpTransportFactory transportFactory;
 
+  // Lazily cached self-signed JWT credentials for scope-based requests, where the claims are
+  // identical across requests. Reused across calls so the RSA key only signs once per expiry
+  // window (JwtCredentials handles re-signing near expiration).
   private transient @Nullable JwtCredentials selfSignedJwtCredentialsWithScope = null;
 
   /**
@@ -522,10 +525,30 @@ public class ServiceAccountCredentials extends GoogleCredentials
   }
 
   /**
-   * Refreshes the OAuth2 access token by getting a new access token using a JSON Web Token (JWT).
+   * Refreshes the OAuth2 access token by exchanging a signed JWT assertion at {@code
+   * tokenServerUri}.
+   *
+   * <p>This method is only used for the OAuth2 access token flow (not self-signed JWT
+   * authentication, which is handled directly by {@link #getRequestMetadata(URI)} without calling
+   * this method).
+   *
+   * <p>OAuth2 token exchange is only supported in {@link Credentials#GOOGLE_DEFAULT_UNIVERSE}. In
+   * non-default universe domains, this method throws {@link IOException}. Use {@link
+   * #getRequestMetadata(URI)} for self-signed JWT authentication, or wrap this credential in {@link
+   * ImpersonatedCredentials} if an OAuth2 access token is required.
    */
   @Override
   public AccessToken refreshAccessToken() throws IOException {
+    String universeDomain = getUniverseDomain();
+    if (!Credentials.GOOGLE_DEFAULT_UNIVERSE.equals(universeDomain)) {
+      throw new IOException(
+          String.format(
+              "OAuth2 access token refresh is not supported for ServiceAccountCredentials in"
+                  + " universe domain %s. Use self-signed JWT authentication via"
+                  + " getRequestMetadata() or wrap this credential in ImpersonatedCredentials to"
+                  + " obtain short-lived OAuth2 access tokens.",
+              universeDomain));
+    }
     JsonFactory jsonFactory = OAuth2Utils.JSON_FACTORY;
     long currentTime = clock.currentTimeMillis();
     String assertion = createAssertion(jsonFactory, currentTime);
@@ -862,6 +885,8 @@ public class ServiceAccountCredentials extends GoogleCredentials
   /**
    * Returns a new JwtCredentials instance with modified claims.
    *
+   * <p>The returned credentials use the same universe domain as these credentials.
+   *
    * @param newClaims new claims. Any unspecified claim fields will default to the current values.
    * @return new credentials
    */
@@ -874,6 +899,7 @@ public class ServiceAccountCredentials extends GoogleCredentials
         .setPrivateKeyId(privateKeyId)
         .setJwtClaims(claimsBuilder.build().merge(newClaims))
         .setClock(clock)
+        .setUniverseDomain(getUniverseDomainOrThrow())
         .build();
   }
 
@@ -1035,7 +1061,19 @@ public class ServiceAccountCredentials extends GoogleCredentials
         .setPrivateKeyId(privateKeyId)
         .setJwtClaims(claimsBuilder.build())
         .setClock(clock)
+        .setUniverseDomain(getUniverseDomainOrThrow())
         .build();
+  }
+
+  // Helper only to catch the checked IOException from getUniverseDomain().
+  // ServiceAccountCredentials reads universeDomain from the key file or builder, so it should not
+  // throw IOException.
+  private String getUniverseDomainOrThrow() {
+    try {
+      return getUniverseDomain();
+    } catch (IOException e) {
+      throw new IllegalStateException("Failed to retrieve universe domain.", e);
+    }
   }
 
   @Override
