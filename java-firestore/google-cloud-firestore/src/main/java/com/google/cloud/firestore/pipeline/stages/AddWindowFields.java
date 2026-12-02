@@ -45,8 +45,8 @@ public final class AddWindowFields extends Stage {
 
   AddWindowFields(WindowSpec window, AliasedWindowFunction[] fields, InternalOptions options) {
     super("add_window_fields", options);
-    this.window = window;
-    this.fields = fields;
+    this.window = Objects.requireNonNull(window, "window must not be null");
+    this.fields = Objects.requireNonNull(fields, "fields must not be null").clone();
 
     Set<String> seenAliases = new HashSet<>();
     for (AliasedWindowFunction field : fields) {

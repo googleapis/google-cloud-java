@@ -18,6 +18,7 @@ package com.google.cloud.firestore.pipeline.expressions;
 
 import com.google.api.core.InternalApi;
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableMap;
 import com.google.firestore.v1.Function;
 import com.google.firestore.v1.Value;
 import java.util.Collections;
@@ -40,7 +41,7 @@ public final class WindowFunction {
       @Nullable WindowSpec window) {
     this.name = name;
     this.params = ImmutableList.copyOf(params);
-    this.options = Collections.unmodifiableMap(options);
+    this.options = ImmutableMap.copyOf(options);
     this.window = window;
   }
 

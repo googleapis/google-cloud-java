@@ -1016,4 +1016,13 @@ public class AddWindowFieldsProtoTest {
                                 .as("c"))));
     assertThat(overError).hasMessageThat().contains("Cannot convert");
   }
+
+  @Test
+  public void rejectsNullArguments() {
+    assertThrows(NullPointerException.class, () -> sum("amount").over(null));
+    assertThrows(NullPointerException.class, () -> WindowFunction.rank().as(null));
+    assertThrows(
+        NullPointerException.class,
+        () -> basePipeline().addWindowFields((WindowSpec) null, WindowFunction.rank().as("r")));
+  }
 }

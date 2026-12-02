@@ -20,13 +20,14 @@ import com.google.api.core.InternalApi;
 import com.google.firestore.v1.Value;
 import java.util.Objects;
 
+/** A {@link WindowFunction} associated with an output field alias. */
 public final class AliasedWindowFunction {
   private final String alias;
   private final WindowFunction expr;
 
   AliasedWindowFunction(String alias, WindowFunction expr) {
-    this.alias = alias;
-    this.expr = expr;
+    this.alias = Objects.requireNonNull(alias, "alias must not be null");
+    this.expr = Objects.requireNonNull(expr, "expr must not be null");
   }
 
   @InternalApi

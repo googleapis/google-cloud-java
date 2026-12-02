@@ -99,6 +99,7 @@ public final class WindowSpec {
         resolveGroups(expression, additionalExpressions), this.sort, documentsFrame, rangeFrame);
   }
 
+  /** Specify partition group columns by field name. */
   public WindowSpec partition(String fieldName, Object... additionalExpressions) {
     return new WindowSpec(
         resolveGroups(fieldName, additionalExpressions), this.sort, documentsFrame, rangeFrame);
@@ -223,8 +224,8 @@ public final class WindowSpec {
 
   /**
    * Specify a document-count frame with bounds of mixed or heterogeneous types, e.g. {@code (int,
-   * Expression)} or {@code (String, String)}. Invalid combinations are encoded and rejected by the
-   * backend.
+   * WindowBound)} or {@code (int, Expression)}. Invalid combinations are encoded and rejected by
+   * the backend.
    *
    * <p>{@code sort} is optional for document frames; if no {@code sort} is specified, documents are
    * processed in incoming stream (fetch) order.
@@ -367,8 +368,8 @@ public final class WindowSpec {
 
   /**
    * Specify a range frame with bounds of mixed or heterogeneous types, e.g. {@code (int,
-   * Expression)} or {@code (String, String)}. Invalid combinations are encoded and rejected by the
-   * backend.
+   * WindowBound)} or {@code (int, Expression)}. Invalid combinations are encoded and rejected by
+   * the backend.
    *
    * <p>One or more {@code sort} expressions are required when both bounds are symbolic ({@link
    * WindowBound#CURRENT} or {@link WindowBound#UNBOUNDED}); a single numeric {@code sort}
