@@ -28,6 +28,7 @@ import static com.google.cloud.firestore.LocalFirestoreHelper.countQuery;
 import static com.google.cloud.firestore.LocalFirestoreHelper.countQueryResponse;
 import static com.google.cloud.firestore.LocalFirestoreHelper.create;
 import static com.google.cloud.firestore.LocalFirestoreHelper.delete;
+import static com.google.cloud.firestore.LocalFirestoreHelper.executionOptionsWithTags;
 import static com.google.cloud.firestore.LocalFirestoreHelper.get;
 import static com.google.cloud.firestore.LocalFirestoreHelper.getAll;
 import static com.google.cloud.firestore.LocalFirestoreHelper.getAllResponse;
@@ -40,6 +41,7 @@ import static com.google.cloud.firestore.LocalFirestoreHelper.update;
 import static com.google.cloud.firestore.it.ITQueryTest.map;
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
@@ -62,7 +64,11 @@ import com.google.cloud.firestore.TransactionOptions.ReadWriteOptionsBuilder;
 import com.google.cloud.firestore.TransactionOptions.TransactionOptionsType;
 import com.google.cloud.firestore.spi.v1.FirestoreRpc;
 import com.google.firestore.v1.BatchGetDocumentsRequest;
+import com.google.firestore.v1.BeginTransactionRequest;
+import com.google.firestore.v1.CommitRequest;
 import com.google.firestore.v1.DocumentMask;
+import com.google.firestore.v1.RollbackRequest;
+import com.google.firestore.v1.RunQueryRequest;
 import com.google.firestore.v1.Write;
 import com.google.protobuf.Message;
 import io.grpc.Status;
@@ -1024,5 +1030,96 @@ public class TransactionTest {
 
   private ApiException exception(Status.Code code, String message, boolean shouldRetry) {
     return new ApiException(new Exception(message), GrpcStatusCode.of(code), shouldRetry);
+  }
+
+  @Test
+  public void runTransactionWithExecutionOptionsTagsBeginAndCommit() throws Exception {
+    doReturn(beginResponse())
+        .doReturn(commitResponse(0, 0))
+        .when(firestoreMock)
+        .sendRequest(
+            requestCapture.capture(), ArgumentMatchers.<UnaryCallable<Message, Message>>any());
+
+    firestoreMock
+        .runTransaction(
+            transaction -> "result",
+            TransactionOptions.create(),
+            executionOptionsWithTags("txn-tag"))
+        .get();
+
+    List<Message> requests = requestCapture.getAllValues();
+    assertEquals(2, requests.size());
+    BeginTransactionRequest beginRequest = (BeginTransactionRequest) requests.get(0);
+    assertEquals(
+        Collections.singletonList("txn-tag"),
+        beginRequest.getRequestOptions().getRequestTagsList());
+    CommitRequest commitRequest = (CommitRequest) requests.get(1);
+    assertEquals(
+        Collections.singletonList("txn-tag"),
+        commitRequest.getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void runAsyncTransactionWithExecutionOptionsTagsRollback() {
+    doReturn(beginResponse())
+        .doReturn(rollbackResponse())
+        .when(firestoreMock)
+        .sendRequest(
+            requestCapture.capture(), ArgumentMatchers.<UnaryCallable<Message, Message>>any());
+
+    ApiFuture<String> transaction =
+        firestoreMock.runAsyncTransaction(
+            t -> ApiFutures.immediateFailedFuture(new Exception("Expected exception")),
+            options,
+            executionOptionsWithTags("txn-tag"));
+
+    try {
+      transaction.get();
+      fail();
+    } catch (Exception e) {
+      assertTrue(e.getMessage().endsWith("Expected exception"));
+    }
+
+    List<Message> requests = requestCapture.getAllValues();
+    assertEquals(2, requests.size());
+    RollbackRequest rollbackRequest = (RollbackRequest) requests.get(1);
+    assertEquals(
+        Collections.singletonList("txn-tag"),
+        rollbackRequest.getRequestOptions().getRequestTagsList());
+  }
+
+  @Test
+  public void transactionalReadsWithExecutionOptions() throws Exception {
+    doReturn(beginResponse())
+        .doReturn(commitResponse(0, 0))
+        .when(firestoreMock)
+        .sendRequest(
+            requestCapture.capture(), ArgumentMatchers.<UnaryCallable<Message, Message>>any());
+    doAnswer(getAllResponse(SINGLE_FIELD_PROTO))
+        .doAnswer(queryResponse())
+        .when(firestoreMock)
+        .streamRequest(
+            requestCapture.capture(), streamObserverCapture.capture(), ArgumentMatchers.any());
+
+    firestoreMock
+        .runTransaction(
+            t -> {
+              t.get(documentReference, executionOptionsWithTags("get-tag")).get();
+              return t.get(queryReference, executionOptionsWithTags("query-tag")).get();
+            },
+            options)
+        .get();
+
+    List<Message> requests = requestCapture.getAllValues();
+    assertEquals(4, requests.size());
+    assertFalse(((BeginTransactionRequest) requests.get(0)).hasRequestOptions());
+    BatchGetDocumentsRequest getRequest = (BatchGetDocumentsRequest) requests.get(1);
+    assertEquals(
+        Collections.singletonList("get-tag"), getRequest.getRequestOptions().getRequestTagsList());
+    RunQueryRequest queryRequest = (RunQueryRequest) requests.get(2);
+    assertEquals(
+        Collections.singletonList("query-tag"),
+        queryRequest.getRequestOptions().getRequestTagsList());
+    assertFalse(((CommitRequest) requests.get(3)).hasRequestOptions());
   }
 }

@@ -32,6 +32,7 @@ import static com.google.firestore.v1.StructuredQuery.FieldFilter.Operator.NOT_E
 import static com.google.firestore.v1.StructuredQuery.FieldFilter.Operator.NOT_IN;
 
 import com.google.api.core.ApiFuture;
+import com.google.api.core.BetaApi;
 import com.google.api.core.InternalExtensionOnly;
 import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.rpc.ApiStreamObserver;
@@ -1533,6 +1534,20 @@ public class Query extends StreamableQuery<QuerySnapshot> {
    * @param responseObserver The observer to be notified when results arrive.
    */
   public void stream(@Nonnull final ApiStreamObserver<DocumentSnapshot> responseObserver) {
+    stream(responseObserver, null);
+  }
+
+  /**
+   * Executes the query and streams the results as a StreamObserver of DocumentSnapshots, with
+   * execution options.
+   *
+   * @param responseObserver The observer to be notified when results arrive.
+   * @param executionOptions Options for executing the request.
+   */
+  @BetaApi
+  public void stream(
+      @Nonnull final ApiStreamObserver<DocumentSnapshot> responseObserver,
+      @Nullable FirestoreExecutionOptions executionOptions) {
     Preconditions.checkState(
         !LimitType.Last.equals(Query.this.options.getLimitType()),
         "Query results for queries that include limitToLast() constraints cannot be streamed. "
@@ -1571,6 +1586,7 @@ public class Query extends StreamableQuery<QuerySnapshot> {
         /* transactionId= */ null,
         /* readTime= */ null,
         /* explainOptions= */ null,
+        executionOptions,
         /* isRetryRequestWithCursor= */ false);
   }
 
@@ -1787,6 +1803,19 @@ public class Query extends StreamableQuery<QuerySnapshot> {
   }
 
   /**
+   * Executes the query with the given {@link FirestoreExecutionOptions} and returns the results as
+   * QuerySnapshot.
+   *
+   * @param executionOptions Options, such as request tags, to apply to the request.
+   * @return An ApiFuture that will be resolved with the results of the Query.
+   */
+  @BetaApi
+  @Nonnull
+  public ApiFuture<QuerySnapshot> get(@Nonnull FirestoreExecutionOptions executionOptions) {
+    return get(/* transactionId= */ null, /* requestReadTime= */ null, executionOptions);
+  }
+
+  /**
    * Plans and optionally executes this query. Returns an ApiFuture that will be resolved with the
    * planner information, statistics from the query execution (if any), and the query results (if
    * any).
@@ -1798,6 +1827,24 @@ public class Query extends StreamableQuery<QuerySnapshot> {
   @Nonnull
   public ApiFuture<ExplainResults<QuerySnapshot>> explain(ExplainOptions options) {
     return super.explain(options);
+  }
+
+  /**
+   * Plans and optionally executes this query with the given {@link FirestoreExecutionOptions}.
+   * Returns an ApiFuture that will be resolved with the planner information, statistics from the
+   * query execution (if any), and the query results (if any).
+   *
+   * @param options The options to configure the explain request.
+   * @param executionOptions Options, such as request tags, to apply to the request. May be null.
+   * @return An ApiFuture that will be resolved with the planner information, statistics from the
+   *     query execution (if any), and the query results (if any).
+   */
+  @Override
+  @BetaApi
+  @Nonnull
+  public ApiFuture<ExplainResults<QuerySnapshot>> explain(
+      ExplainOptions options, @Nullable FirestoreExecutionOptions executionOptions) {
+    return super.explain(options, executionOptions);
   }
 
   /**

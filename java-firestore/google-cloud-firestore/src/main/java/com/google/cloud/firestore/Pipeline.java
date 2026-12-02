@@ -21,6 +21,7 @@ import static com.google.cloud.firestore.telemetry.TraceUtil.ATTRIBUTE_KEY_DOC_C
 import static com.google.cloud.firestore.telemetry.TraceUtil.ATTRIBUTE_KEY_IS_TRANSACTIONAL;
 
 import com.google.api.core.ApiFuture;
+import com.google.api.core.BetaApi;
 import com.google.api.core.InternalApi;
 import com.google.api.core.InternalExtensionOnly;
 import com.google.api.core.SettableApiFuture;
@@ -76,6 +77,7 @@ import com.google.common.collect.ImmutableMap;
 import com.google.firestore.v1.Document;
 import com.google.firestore.v1.ExecutePipelineRequest;
 import com.google.firestore.v1.ExecutePipelineResponse;
+import com.google.firestore.v1.RequestOptions;
 import com.google.firestore.v1.StructuredPipeline;
 import com.google.firestore.v1.TransactionOptions;
 import com.google.firestore.v1.Value;
@@ -1460,11 +1462,38 @@ public final class Pipeline {
    * @return An {@link ApiFuture} representing the asynchronous pipeline execution.
    */
   public ApiFuture<Snapshot> execute() {
-    return execute(new PipelineExecuteOptions(), null, null);
+    return execute(new PipelineExecuteOptions(), null, null, null);
+  }
+
+  /**
+   * Executes this pipeline with the given {@link FirestoreExecutionOptions}.
+   *
+   * @param executionOptions Options, such as request tags, to apply to the request.
+   * @return An {@link ApiFuture} representing the asynchronous pipeline execution.
+   * @see #execute()
+   */
+  @BetaApi
+  public ApiFuture<Snapshot> execute(@Nonnull FirestoreExecutionOptions executionOptions) {
+    return execute(new PipelineExecuteOptions(), null, null, executionOptions);
   }
 
   public ApiFuture<Snapshot> execute(PipelineExecuteOptions options) {
-    return execute(options, null, null);
+    return execute(options, null, null, null);
+  }
+
+  /**
+   * Executes this pipeline with the given {@link PipelineExecuteOptions} and {@link
+   * FirestoreExecutionOptions}.
+   *
+   * @param options The options for pipeline execution.
+   * @param executionOptions Options, such as request tags, to apply to the request.
+   * @return An {@link ApiFuture} representing the asynchronous pipeline execution.
+   * @see #execute(PipelineExecuteOptions)
+   */
+  @BetaApi
+  public ApiFuture<Snapshot> execute(
+      PipelineExecuteOptions options, @Nonnull FirestoreExecutionOptions executionOptions) {
+    return execute(options, null, null, executionOptions);
   }
 
   MetricsContext createMetricsContext(String methodName) {
@@ -1517,6 +1546,21 @@ public final class Pipeline {
    * @param observer The {@link ApiStreamObserver} to receive pipeline results and events.
    */
   public void execute(ApiStreamObserver<PipelineResult> observer) {
+    execute(observer, (FirestoreExecutionOptions) null);
+  }
+
+  /**
+   * Executes this pipeline with the given {@link FirestoreExecutionOptions}, providing results to
+   * the given {@link ApiStreamObserver} as they become available.
+   *
+   * @param observer The {@link ApiStreamObserver} to receive pipeline results and events.
+   * @param executionOptions Options, such as request tags, to apply to the request.
+   * @see #execute(ApiStreamObserver)
+   */
+  @BetaApi
+  public void execute(
+      ApiStreamObserver<PipelineResult> observer,
+      @Nullable FirestoreExecutionOptions executionOptions) {
     if (this.rpcContext == null) {
       throw new IllegalStateException(
           "This pipeline was created without a database (e.g., as a subcollection pipeline) and"
@@ -1529,6 +1573,7 @@ public final class Pipeline {
         new PipelineExecuteOptions(),
         null,
         null,
+        executionOptions,
         new PipelineResultObserver() {
           @Override
           public void onNext(PipelineResult result) {
@@ -1552,6 +1597,14 @@ public final class Pipeline {
       @Nonnull PipelineExecuteOptions options,
       @Nullable final ByteString transactionId,
       @Nullable com.google.protobuf.Timestamp readTime) {
+    return execute(options, transactionId, readTime, null);
+  }
+
+  ApiFuture<Snapshot> execute(
+      @Nonnull PipelineExecuteOptions options,
+      @Nullable final ByteString transactionId,
+      @Nullable com.google.protobuf.Timestamp readTime,
+      @Nullable FirestoreExecutionOptions executionOptions) {
     if (this.rpcContext == null) {
       throw new IllegalStateException(
           "This pipeline was created without a database (e.g., as a subcollection pipeline) and"
@@ -1575,6 +1628,7 @@ public final class Pipeline {
           options,
           transactionId,
           readTime,
+          executionOptions,
           new PipelineResultObserver() {
             final List<PipelineResult> results = new ArrayList<>();
 
@@ -1609,6 +1663,14 @@ public final class Pipeline {
       @Nonnull PipelineExecuteOptions options,
       @Nullable final ByteString transactionId,
       @Nullable com.google.protobuf.Timestamp readTime) {
+    return toExecutePipelineRequest(options, transactionId, readTime, /* executionOptions= */ null);
+  }
+
+  ExecutePipelineRequest toExecutePipelineRequest(
+      @Nonnull PipelineExecuteOptions options,
+      @Nullable final ByteString transactionId,
+      @Nullable com.google.protobuf.Timestamp readTime,
+      @Nullable FirestoreExecutionOptions executionOptions) {
     java.util.Map<String, com.google.firestore.v1.Value> optionsMap =
         new java.util.HashMap<>(StageUtils.toMap(options));
     optionsMap.remove("atomic");
@@ -1636,6 +1698,13 @@ public final class Pipeline {
       request.setReadTime(readTime);
     }
 
+    RequestOptions requestOptions =
+        RequestOptionsHelper.createRequestOptions(
+            rpcContext != null ? rpcContext.getFirestore().getOptions() : null, executionOptions);
+    if (!requestOptions.equals(RequestOptions.getDefaultInstance())) {
+      request.setRequestOptions(requestOptions);
+    }
+
     return request.build();
   }
 
@@ -1643,9 +1712,11 @@ public final class Pipeline {
       @Nonnull PipelineExecuteOptions options,
       @Nullable final ByteString transactionId,
       @Nullable com.google.protobuf.Timestamp readTime,
+      @Nullable FirestoreExecutionOptions executionOptions,
       PipelineResultObserver observer,
       MetricsContext metricsContext) {
-    ExecutePipelineRequest request = toExecutePipelineRequest(options, transactionId, readTime);
+    ExecutePipelineRequest request =
+        toExecutePipelineRequest(options, transactionId, readTime, executionOptions);
 
     pipelineInternalStream(
         request,

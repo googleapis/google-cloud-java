@@ -17,6 +17,7 @@
 package com.google.cloud.firestore;
 
 import com.google.api.core.ApiFunction;
+import com.google.api.core.BetaApi;
 import com.google.api.core.InternalApi;
 import com.google.api.gax.core.CredentialsProvider;
 import com.google.api.gax.core.FixedCredentialsProvider;
@@ -34,6 +35,8 @@ import com.google.cloud.firestore.telemetry.CompositeApiTracerFactory;
 import com.google.cloud.firestore.telemetry.MetricsUtil;
 import com.google.cloud.firestore.v1.FirestoreSettings;
 import com.google.cloud.grpc.GrpcTransportOptions;
+import com.google.common.base.Preconditions;
+import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import io.grpc.ManagedChannelBuilder;
@@ -70,6 +73,7 @@ public final class FirestoreOptions extends ServiceOptions<Firestore, FirestoreO
   private final transient @Nonnull FirestoreOpenTelemetryOptions openTelemetryOptions;
   private final transient @Nonnull com.google.cloud.firestore.telemetry.TraceUtil traceUtil;
   private final transient @Nonnull com.google.cloud.firestore.telemetry.MetricsUtil metricsUtil;
+  private final ImmutableList<String> requestTags;
 
   public static class DefaultFirestoreFactory implements FirestoreFactory {
 
@@ -159,6 +163,18 @@ public final class FirestoreOptions extends ServiceOptions<Firestore, FirestoreO
     return metricsUtil;
   }
 
+  /**
+   * Returns the request tags that are attached to every request sent by the Firestore client
+   * created from these options.
+   *
+   * @see Builder#setRequestTags(List)
+   */
+  @BetaApi
+  @Nonnull
+  public List<String> getRequestTags() {
+    return requestTags;
+  }
+
   @Nonnull
   public FirestoreOpenTelemetryOptions getOpenTelemetryOptions() {
     return openTelemetryOptions;
@@ -173,6 +189,7 @@ public final class FirestoreOptions extends ServiceOptions<Firestore, FirestoreO
     @Nullable private String emulatorHost = null;
     private boolean alwaysUseImplicitOrderBy = false;
     @Nullable private FirestoreOpenTelemetryOptions openTelemetryOptions = null;
+    @Nonnull private ImmutableList<String> requestTags = ImmutableList.of();
 
     private Builder() {}
 
@@ -185,6 +202,7 @@ public final class FirestoreOptions extends ServiceOptions<Firestore, FirestoreO
       this.emulatorHost = options.emulatorHost;
       this.alwaysUseImplicitOrderBy = options.alwaysUseImplicitOrderBy;
       this.openTelemetryOptions = options.openTelemetryOptions;
+      this.requestTags = options.requestTags;
     }
 
     /**
@@ -288,6 +306,26 @@ public final class FirestoreOptions extends ServiceOptions<Firestore, FirestoreO
      */
     public Builder setDatabaseId(@Nonnull String databaseId) {
       this.databaseId = databaseId;
+      return this;
+    }
+
+    /**
+     * Sets the request tags to attach to every request sent by the Firestore client created from
+     * these options.
+     *
+     * <p>Request tags are free-form strings (for example, {@code "service=checkout"}) that can be
+     * used to break down usage in Firestore Usage Insights. They are sent in addition to any
+     * request-level tags passed through {@link FirestoreExecutionOptions}; request-level tags are
+     * sent first.
+     *
+     * @param requestTags the request tags to set
+     * @return this builder
+     */
+    @BetaApi
+    @Nonnull
+    public Builder setRequestTags(@Nonnull List<String> requestTags) {
+      Preconditions.checkNotNull(requestTags, "requestTags");
+      this.requestTags = ImmutableList.copyOf(requestTags);
       return this;
     }
 
@@ -402,6 +440,7 @@ public final class FirestoreOptions extends ServiceOptions<Firestore, FirestoreO
 
     // Set up the `MetricsUtil` instance after the database ID has been set.
     this.metricsUtil = MetricsUtil.getInstance(this);
+    this.requestTags = builder.requestTags;
 
     this.hasCustomChannelProvider = builder.hasCustomChannelProvider;
     if (builder.channelProvider == null) {
@@ -505,12 +544,14 @@ public final class FirestoreOptions extends ServiceOptions<Firestore, FirestoreO
     return Objects.equals(databaseId, that.databaseId)
         && Objects.equals(channelProvider, that.channelProvider)
         && Objects.equals(getUniverseDomain(), that.getUniverseDomain())
+        && Objects.equals(requestTags, that.requestTags)
         && baseEquals(that);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(databaseId, channelProvider, getUniverseDomain(), baseHashCode());
+    return Objects.hash(
+        databaseId, channelProvider, getUniverseDomain(), requestTags, baseHashCode());
   }
 
   @Nonnull
