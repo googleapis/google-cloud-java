@@ -99,12 +99,14 @@ import org.jspecify.annotations.Nullable;
  * refreshes, consume the token with {@link OAuth2CredentialsWithRefresh} and an {@link
  * OAuth2CredentialsWithRefresh.OAuth2RefreshHandler} that requests a fresh token from the broker
  * (backed by {@link #refreshAccessToken()}). When operating in a non-default universe domain,
- * configure {@link OAuth2CredentialsWithRefresh.Builder#setUniverseDomain(String)} for automatic
- * refreshes, or wrap a single token with {@link GoogleCredentials#create(String, AccessToken)}
- * (which does not auto-refresh and throws {@link IllegalStateException} from {@code
+ * {@code DownscopedCredentials} inherits the universe domain from the source credential by default
+ * (or validates it against {@link Builder#setUniverseDomain(String)} when explicitly set). On the
+ * consumer side, configure {@link OAuth2CredentialsWithRefresh.Builder#setUniverseDomain(String)}
+ * for automatic refreshes, or wrap a single token with {@link GoogleCredentials#create(String,
+ * AccessToken)} (which does not auto-refresh and throws {@link IllegalStateException} from {@code
  * refreshAccessToken()}, so callers must obtain a new token and create a new credential before
  * expiry). Callers running in the same process can also use {@code DownscopedCredentials} directly,
- * as it automatically refreshes tokens and preserves the configured universe domain.
+ * as it automatically refreshes tokens and preserves the universe domain.
  */
 @NullMarked
 public final class DownscopedCredentials extends OAuth2Credentials {
@@ -130,41 +132,59 @@ public final class DownscopedCredentials extends OAuth2Credentials {
     this.sourceCredential = checkNotNull(builder.sourceCredential);
     this.credentialAccessBoundary = checkNotNull(builder.credentialAccessBoundary);
 
-    // Default to GDU when not supplied.
-    if (builder.universeDomain == null || builder.universeDomain.trim().isEmpty()) {
-      this.universeDomain = Credentials.GOOGLE_DEFAULT_UNIVERSE;
-    } else {
-      this.universeDomain = builder.universeDomain;
-    }
-
-    // Ensure source credential's universe domain matches.
+    String sourceUniverseDomain;
     try {
-      if (!this.universeDomain.equals(sourceCredential.getUniverseDomain())) {
-        throw new IllegalArgumentException(
-            "The downscoped credential's universe domain must be the same as the source "
-                + "credential.");
-      }
+      sourceUniverseDomain = sourceCredential.getUniverseDomain();
     } catch (IOException e) {
       // Throwing an IOException would be a breaking change, so wrap it here.
       throw new IllegalStateException(
           "Error occurred when attempting to retrieve source credential universe domain.", e);
     }
 
+    if (builder.universeDomain == null || builder.universeDomain.trim().isEmpty()) {
+      // Inherit the source credential's universe domain when not explicitly supplied.
+      this.universeDomain =
+          (sourceUniverseDomain == null || sourceUniverseDomain.trim().isEmpty())
+              ? Credentials.GOOGLE_DEFAULT_UNIVERSE
+              : sourceUniverseDomain;
+    } else {
+      // Validate explicit universe domain against the source credential.
+      if (!builder.universeDomain.equals(sourceUniverseDomain)) {
+        throw new IllegalArgumentException(
+            "The downscoped credential's universe domain must be the same as the source "
+                + "credential.");
+      }
+      this.universeDomain = builder.universeDomain;
+    }
+
     // Credential Access Boundaries require a Google-issued OAuth 2.0 access token, not a
     // self-signed JWT
-    // (https://cloud.google.com/iam/docs/create-downscoped-short-lived-credentials#before-you-begin).
-    if (!Credentials.GOOGLE_DEFAULT_UNIVERSE.equals(this.universeDomain)
-        && this.sourceCredential instanceof ServiceAccountCredentials) {
-      throw new IllegalArgumentException(
-          String.format(
-              "ServiceAccountCredentials cannot be used directly as a source credential for"
-                  + " DownscopedCredentials in universe domain %s because OAuth2 access token"
-                  + " refresh is only supported in %s. Wrap the service account in"
-                  + " ImpersonatedCredentials, or use credentials such as ComputeEngineCredentials"
-                  + " or ExternalAccountCredentials instead.",
-              this.universeDomain, Credentials.GOOGLE_DEFAULT_UNIVERSE));
+    // (https://docs.cloud.google.com/iam/docs/create-downscoped-short-lived-credentials#before-you-begin).
+    if (!Credentials.GOOGLE_DEFAULT_UNIVERSE.equals(this.universeDomain)) {
+      if (this.sourceCredential instanceof ServiceAccountCredentials) {
+        throw new IllegalArgumentException(
+            String.format(
+                "ServiceAccountCredentials cannot be used directly as a source credential for"
+                    + " DownscopedCredentials in universe domain %s because OAuth2 access token"
+                    + " refresh is only supported in %s. Wrap the service account in"
+                    + " ImpersonatedCredentials, or use credentials such as"
+                    + " ComputeEngineCredentials or ExternalAccountCredentials (for Workforce"
+                    + " Identity Federation, service account impersonation must be configured)"
+                    + " instead.",
+                this.universeDomain, Credentials.GOOGLE_DEFAULT_UNIVERSE));
+      }
+      if (this.sourceCredential instanceof UserCredentials) {
+        throw new IllegalArgumentException(
+            String.format(
+                "UserCredentials cannot be used as a source credential for DownscopedCredentials in"
+                    + " universe domain %s because UserCredentials are only supported in %s. Use"
+                    + " credentials such as ImpersonatedCredentials, ComputeEngineCredentials, or"
+                    + " ExternalAccountCredentials (for Workforce Identity Federation, service"
+                    + " account impersonation must be configured) instead.",
+                this.universeDomain, Credentials.GOOGLE_DEFAULT_UNIVERSE));
+      }
     }
-    this.tokenExchangeEndpoint = String.format(TOKEN_EXCHANGE_URL_FORMAT, universeDomain);
+    this.tokenExchangeEndpoint = String.format(TOKEN_EXCHANGE_URL_FORMAT, this.universeDomain);
   }
 
   @Override
@@ -215,8 +235,8 @@ public final class DownscopedCredentials extends OAuth2Credentials {
   /**
    * Returns the universe domain for the credential.
    *
-   * @return An explicit universe domain if it was explicitly provided, otherwise the default Google
-   *     universe will be returned.
+   * @return the universe domain inherited from the source credential (or validated against the
+   *     explicitly configured universe domain)
    */
   @Override
   public String getUniverseDomain() {
@@ -276,11 +296,13 @@ public final class DownscopedCredentials extends OAuth2Credentials {
      *
      * <p>In non-default universe domains, {@link ServiceAccountCredentials} cannot be used directly
      * because Credential Access Boundaries require an OAuth 2.0 access token (see <a
-     * href="https://cloud.google.com/iam/docs/create-downscoped-short-lived-credentials#before-you-begin">Create
+     * href="https://docs.cloud.google.com/iam/docs/create-downscoped-short-lived-credentials#before-you-begin">Create
      * a downscoped short-lived credential</a>) and service account OAuth2 token refresh is only
-     * supported in {@link Credentials#GOOGLE_DEFAULT_UNIVERSE}. Wrap the service account in {@link
-     * ImpersonatedCredentials}, or use credentials such as {@link ComputeEngineCredentials} or
-     * {@link ExternalAccountCredentials}.
+     * supported in {@link Credentials#GOOGLE_DEFAULT_UNIVERSE}. {@link UserCredentials} are also
+     * only supported in {@link Credentials#GOOGLE_DEFAULT_UNIVERSE}. Wrap a service account in
+     * {@link ImpersonatedCredentials}, or use credentials such as {@link ComputeEngineCredentials}
+     * or {@link ExternalAccountCredentials} (for Workforce Identity Federation, service account
+     * impersonation must be configured).
      *
      * @param sourceCredential the {@code GoogleCredentials} to set
      * @return this {@code Builder} object
@@ -317,9 +339,14 @@ public final class DownscopedCredentials extends OAuth2Credentials {
     }
 
     /**
-     * Sets the optional universe domain.
+     * Sets an optional expected universe domain.
      *
-     * @param universeDomain the universe domain to set
+     * <p>When omitted, {@code null}, or blank, the universe domain is inherited from the source
+     * credential. When explicitly set, {@link #build()} validates that it matches the source
+     * credential's universe domain.
+     *
+     * @param universeDomain the expected universe domain, or {@code null} to inherit from the
+     *     source credential
      * @return this {@code Builder} object
      */
     @CanIgnoreReturnValue

@@ -244,26 +244,84 @@ class ClientSideCredentialAccessBoundaryFactoryTest {
     assertEquals(
         String.format(TOKEN_EXCHANGE_URL_FORMAT, universeDomain),
         mockStsTransportFactory.transport.getRequest().getUrl());
+    Map<String, String> stsQuery =
+        TestUtils.parseQuery(mockStsTransportFactory.transport.getRequest().getContentAsString());
+    assertEquals("impersonated-access-token", stsQuery.get("subject_token"));
     assertNotNull(iamTransport.getRequest());
     assertEquals(expectedIamEndpoint, iamTransport.getRequest().getUrl());
     assertNull(mockTokenServerTransportFactory.transport.getRequest());
   }
 
   @Test
-  void builder_whitespaceUniverseDomain_defaultsToGoogleDefaultUniverse() throws IOException {
-    GoogleCredentials sourceCredentials =
-        getServiceAccountSourceCredentials(mockTokenServerTransportFactory);
+  void builder_omittedUniverseDomain_inheritsSourceUniverseDomain() throws IOException {
+    String universeDomain = "example.com";
+    GoogleCredentials sourceCredentials = getCustomUniverseSourceCredentials(universeDomain);
 
     ClientSideCredentialAccessBoundaryFactory factory =
         ClientSideCredentialAccessBoundaryFactory.newBuilder()
-            .setUniverseDomain("   ")
             .setSourceCredential(sourceCredentials)
             .setHttpTransportFactory(mockStsTransportFactory)
             .build();
 
     assertEquals(
-        String.format(TOKEN_EXCHANGE_URL_FORMAT, Credentials.GOOGLE_DEFAULT_UNIVERSE),
+        String.format(TOKEN_EXCHANGE_URL_FORMAT, universeDomain),
         factory.getTokenExchangeEndpoint());
+
+    factory.fetchIntermediateCredentials();
+    assertEquals(
+        String.format(TOKEN_EXCHANGE_URL_FORMAT, universeDomain),
+        mockStsTransportFactory.transport.getRequest().getUrl());
+  }
+
+  @Test
+  void builder_whitespaceUniverseDomain_inheritsSourceUniverseDomain() throws IOException {
+    GoogleCredentials defaultSourceCredentials =
+        getServiceAccountSourceCredentials(mockTokenServerTransportFactory);
+
+    ClientSideCredentialAccessBoundaryFactory defaultFactory =
+        ClientSideCredentialAccessBoundaryFactory.newBuilder()
+            .setUniverseDomain("   ")
+            .setSourceCredential(defaultSourceCredentials)
+            .setHttpTransportFactory(mockStsTransportFactory)
+            .build();
+
+    assertEquals(
+        String.format(TOKEN_EXCHANGE_URL_FORMAT, Credentials.GOOGLE_DEFAULT_UNIVERSE),
+        defaultFactory.getTokenExchangeEndpoint());
+
+    String customUniverseDomain = "example.com";
+    GoogleCredentials customSourceCredentials =
+        getCustomUniverseSourceCredentials(customUniverseDomain);
+
+    ClientSideCredentialAccessBoundaryFactory customFactory =
+        ClientSideCredentialAccessBoundaryFactory.newBuilder()
+            .setUniverseDomain("   ")
+            .setSourceCredential(customSourceCredentials)
+            .setHttpTransportFactory(mockStsTransportFactory)
+            .build();
+
+    assertEquals(
+        String.format(TOKEN_EXCHANGE_URL_FORMAT, customUniverseDomain),
+        customFactory.getTokenExchangeEndpoint());
+  }
+
+  @Test
+  void builder_explicitDefaultUniverseWithNonDefaultSource_throws() {
+    GoogleCredentials sourceCredentials = getCustomUniverseSourceCredentials("example.com");
+
+    IllegalArgumentException exception =
+        assertThrows(
+            IllegalArgumentException.class,
+            () ->
+                ClientSideCredentialAccessBoundaryFactory.newBuilder()
+                    .setSourceCredential(sourceCredentials)
+                    .setUniverseDomain(Credentials.GOOGLE_DEFAULT_UNIVERSE)
+                    .setHttpTransportFactory(mockStsTransportFactory)
+                    .build());
+    assertEquals(
+        "The client side access boundary credential's universe domain must be the same as the"
+            + " source credential.",
+        exception.getMessage());
   }
 
   @Test
@@ -286,7 +344,64 @@ class ClientSideCredentialAccessBoundaryFactoryTest {
 
     assertTrue(error.getMessage().contains("ServiceAccountCredentials"));
     assertTrue(error.getMessage().contains("ImpersonatedCredentials"));
+
+    // Omitting setUniverseDomain() inherits the source universe domain and hits the same guard.
+    IllegalArgumentException inheritedError =
+        assertThrows(
+            IllegalArgumentException.class,
+            () ->
+                ClientSideCredentialAccessBoundaryFactory.newBuilder()
+                    .setSourceCredential(sourceCredentials)
+                    .setHttpTransportFactory(mockStsTransportFactory)
+                    .build());
+
+    assertTrue(inheritedError.getMessage().contains("ServiceAccountCredentials"));
+    assertTrue(inheritedError.getMessage().contains("ImpersonatedCredentials"));
     assertNull(mockTokenServerTransportFactory.transport.getRequest());
+    assertEquals(0, mockStsTransportFactory.transport.getRequestCount());
+  }
+
+  @Test
+  void builder_nonDefaultUniverseUserCredentials_throws() {
+    MockTokenServerTransportFactory tokenTransportFactory = new MockTokenServerTransportFactory();
+    tokenTransportFactory.transport.addClient("test-client-id", "test-client-secret");
+    tokenTransportFactory.transport.addRefreshToken("test-refresh-token", "test-access-token");
+
+    GoogleCredentials sourceCredentials =
+        UserCredentials.newBuilder()
+            .setClientId("test-client-id")
+            .setClientSecret("test-client-secret")
+            .setRefreshToken("test-refresh-token")
+            .setHttpTransportFactory(tokenTransportFactory)
+            .setUniverseDomain("example.com")
+            .build();
+
+    IllegalArgumentException error =
+        assertThrows(
+            IllegalArgumentException.class,
+            () ->
+                ClientSideCredentialAccessBoundaryFactory.newBuilder()
+                    .setUniverseDomain("example.com")
+                    .setSourceCredential(sourceCredentials)
+                    .setHttpTransportFactory(mockStsTransportFactory)
+                    .build());
+
+    assertTrue(error.getMessage().contains("UserCredentials"));
+    assertTrue(error.getMessage().contains("example.com"));
+
+    // Omitting setUniverseDomain() inherits the source universe domain and hits the same guard.
+    IllegalArgumentException inheritedError =
+        assertThrows(
+            IllegalArgumentException.class,
+            () ->
+                ClientSideCredentialAccessBoundaryFactory.newBuilder()
+                    .setSourceCredential(sourceCredentials)
+                    .setHttpTransportFactory(mockStsTransportFactory)
+                    .build());
+
+    assertTrue(inheritedError.getMessage().contains("UserCredentials"));
+    assertTrue(inheritedError.getMessage().contains("example.com"));
+    assertNull(tokenTransportFactory.transport.getRequest());
     assertEquals(0, mockStsTransportFactory.transport.getRequestCount());
   }
 
@@ -322,12 +437,12 @@ class ClientSideCredentialAccessBoundaryFactoryTest {
   }
 
   @Test
-  void fetchIntermediateCredentials_nonDefaultUniverseUserCredentials_failsClosed() {
+  void fetchIntermediateCredentials_wrappedNonDefaultUniverseUserCredentials_failsClosed() {
     MockTokenServerTransportFactory tokenTransportFactory = new MockTokenServerTransportFactory();
     tokenTransportFactory.transport.addClient("test-client-id", "test-client-secret");
     tokenTransportFactory.transport.addRefreshToken("test-refresh-token", "test-access-token");
 
-    GoogleCredentials sourceCredentials =
+    GoogleCredentials delegate =
         UserCredentials.newBuilder()
             .setClientId("test-client-id")
             .setClientSecret("test-client-secret")
@@ -335,11 +450,18 @@ class ClientSideCredentialAccessBoundaryFactoryTest {
             .setHttpTransportFactory(tokenTransportFactory)
             .setUniverseDomain("example.com")
             .build();
+    GoogleCredentials wrapped =
+        new GoogleCredentials(GoogleCredentials.newBuilder().setUniverseDomain("example.com")) {
+          @Override
+          public AccessToken refreshAccessToken() throws IOException {
+            return delegate.refreshAccessToken();
+          }
+        };
 
     ClientSideCredentialAccessBoundaryFactory factory =
         ClientSideCredentialAccessBoundaryFactory.newBuilder()
             .setUniverseDomain("example.com")
-            .setSourceCredential(sourceCredentials)
+            .setSourceCredential(wrapped)
             .setHttpTransportFactory(mockStsTransportFactory)
             .build();
 

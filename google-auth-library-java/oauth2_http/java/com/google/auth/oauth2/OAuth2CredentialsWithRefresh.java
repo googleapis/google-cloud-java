@@ -52,7 +52,8 @@ import org.jspecify.annotations.Nullable;
  * <p>Because {@link OAuth2RefreshHandler} returns {@link AccessToken} values without universe
  * domain metadata, credentials default to {@link Credentials#GOOGLE_DEFAULT_UNIVERSE}. Callers
  * refreshing tokens for a custom universe domain should configure it explicitly via {@link
- * Builder#setUniverseDomain(String)}.
+ * Builder#setUniverseDomain(String)}. If lazy or delegated universe domain resolution is needed,
+ * subclass this class and override {@link #getUniverseDomain()}.
  *
  * <p>Usage:
  *
