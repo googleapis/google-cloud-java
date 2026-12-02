@@ -403,6 +403,26 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
   }
 
   @Test
+  public void testParseLastUriPropertyWithoutValidation_returnsLastMatchingValue() {
+    String uri =
+        "bigquery://https://www.googleapis.com/bigquery/v2:443;"
+            + "EnableDiagnosticTelemetry=1;universeDomain=googleapis.com;"
+            + "enablediagnostictelemetry=0;UNIVERSEDOMAIN="
+            + CUSTOM_UNIVERSE_DOMAIN;
+
+    assertThat(
+            BigQueryJdbcUrlUtility.parseLastUriPropertyWithoutValidation(
+                uri, "EnableDiagnosticTelemetry"))
+        .isEqualTo("0");
+    assertThat(BigQueryJdbcUrlUtility.parseLastUriPropertyWithoutValidation(uri, "universeDomain"))
+        .isEqualTo(CUSTOM_UNIVERSE_DOMAIN);
+    assertThat(BigQueryJdbcUrlUtility.parseLastUriPropertyWithoutValidation(uri, "Absent"))
+        .isNull();
+    assertThat(BigQueryJdbcUrlUtility.parseLastUriPropertyWithoutValidation(null, "universeDomain"))
+        .isNull();
+  }
+
+  @Test
   public void testEnableGraphMetadataProperties() {
     String url =
         "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;"
