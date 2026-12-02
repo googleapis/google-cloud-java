@@ -29,18 +29,23 @@
  */
 package com.google.api.gax.httpjson;
 
+import static com.google.api.gax.httpjson.ResumableUploadHeaders.UPLOAD_COMMAND_HEADER;
+import static com.google.api.gax.httpjson.ResumableUploadHeaders.UPLOAD_PROTOCOL_HEADER;
+import static com.google.api.gax.httpjson.ResumableUploadHeaders.UPLOAD_URL_HEADER;
+
 import com.google.api.core.ApiFuture;
 import com.google.api.gax.resumable.ResumableUploadSession;
 import com.google.api.gax.rpc.ApiCallContext;
 import com.google.api.gax.rpc.ApiExceptionFactory;
+import com.google.api.gax.rpc.Callables;
 import com.google.api.gax.rpc.ClientContext;
 import com.google.api.gax.rpc.StatusCode;
+import com.google.api.gax.rpc.UnaryCallSettings;
 import com.google.api.gax.rpc.UnaryCallable;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import org.jspecify.annotations.NullMarked;
@@ -50,11 +55,6 @@ import org.jspecify.annotations.Nullable;
 @NullMarked
 class ResumableUploadStartCallable<RequestT>
     extends UnaryCallable<RequestT, ResumableUploadSession> {
-
-  private static final String UPLOAD_PROTOCOL_HEADER = "X-Goog-Upload-Protocol";
-  private static final String UPLOAD_COMMAND_HEADER = "X-Goog-Upload-Command";
-  private static final String UPLOAD_URL_HEADER = "X-Goog-Upload-URL";
-  private static final String UPLOAD_GRANULARITY_HEADER = "X-Goog-Upload-Chunk-Granularity";
 
   private static final Map<String, List<String>> START_UPLOAD_HEADERS =
       ImmutableMap.of(
@@ -93,21 +93,21 @@ class ResumableUploadStartCallable<RequestT>
   }
 
   static <RequestT> UnaryCallable<RequestT, ResumableUploadSession> create(
-      ClientContext clientContext, ApiMethodDescriptor<RequestT, String> descriptor) {
+      ClientContext clientContext,
+      ApiMethodDescriptor<RequestT, String> descriptor,
+      UnaryCallSettings<RequestT, ?> callSettings) {
     UnaryCallable<RequestT, ResumableUploadSession> rawCallable =
         new ResumableUploadStartCallable<>(clientContext, descriptor);
     UnaryCallable<RequestT, ResumableUploadSession> callable =
-        new HttpJsonExceptionCallable<>(
-            rawCallable,
-            // Wire calls do not retry directly; retries are managed by ResumableUploadCallable.
-            Collections.emptySet());
+        new HttpJsonExceptionCallable<>(rawCallable, callSettings.getRetryableCodes());
+    callable = Callables.retrying(callable, callSettings, clientContext);
     return callable.withDefaultCallContext(clientContext.getDefaultCallContext());
   }
 
   /** A listener that parses HTTP response headers to produce a {@link ResumableUploadSession}. */
   private static class StartUploadResponseListener extends HttpJsonClientCall.Listener<String> {
     private final ResumableUploadHttpJsonFuture<ResumableUploadSession> future;
-    private long chunkGranularity = 1L;
+    private int chunkGranularity = ResumableUploadSession.DEFAULT_CHUNK_GRANULARITY;
     @Nullable private String uploadUrl;
     @Nullable private Throwable headerParsingException;
 
@@ -118,39 +118,16 @@ class ResumableUploadStartCallable<RequestT>
 
     @Override
     public void onHeaders(HttpJsonMetadata responseHeaders) {
-      Map<String, Object> headers = responseHeaders.getHeaders();
-
-      String url = HttpHeadersUtils.getSingleHeader(headers, UPLOAD_URL_HEADER);
+      String url =
+          HttpHeadersUtils.getSingleHeader(responseHeaders.getHeaders(), UPLOAD_URL_HEADER);
       if (!Strings.isNullOrEmpty(url)) {
         this.uploadUrl = url;
       }
 
-      String granularityStr = HttpHeadersUtils.getSingleHeader(headers, UPLOAD_GRANULARITY_HEADER);
-      if (Strings.isNullOrEmpty(granularityStr)) {
-        return;
-      }
-
       try {
-        long parsed = Long.parseLong(granularityStr);
-        if (parsed <= 0) {
-          this.headerParsingException =
-              ApiExceptionFactory.createException(
-                  "Start upload response contained non-positive chunk granularity header: "
-                      + granularityStr,
-                  /* cause= */ null,
-                  HttpJsonStatusCode.of(StatusCode.Code.INTERNAL),
-                  /* retryable= */ false);
-        } else {
-          this.chunkGranularity = parsed;
-        }
-      } catch (NumberFormatException e) {
-        this.headerParsingException =
-            ApiExceptionFactory.createException(
-                "Start upload response contained invalid chunk granularity header: "
-                    + granularityStr,
-                e,
-                HttpJsonStatusCode.of(StatusCode.Code.INTERNAL),
-                /* retryable= */ false);
+        this.chunkGranularity = ResumableUploadHeaders.parseChunkGranularity(responseHeaders);
+      } catch (Throwable t) {
+        this.headerParsingException = t;
       }
     }
 

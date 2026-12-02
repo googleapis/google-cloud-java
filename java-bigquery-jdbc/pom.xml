@@ -20,7 +20,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.google.cloud</groupId>
   <artifactId>google-cloud-bigquery-jdbc</artifactId>
-  <version>1.4.0-SNAPSHOT</version><!-- {x-version-update:google-cloud-bigquery-jdbc:current} -->
+  <version>1.10.0</version><!-- {x-version-update:google-cloud-bigquery-jdbc:current} -->
   <packaging>jar</packaging>
   <name>BigQuery JDBC</name>
   <url>https://github.com/googleapis/google-cloud-java</url>
@@ -33,9 +33,19 @@
     <github.global.server>github</github.global.server>
     <site.installationModule>google-cloud-bigquery-jdbc</site.installationModule>
     <skipShade>false</skipShade>
+    <!-- Default for @{argLine} in the failsafe configuration below, so a plain build resolves it
+         to nothing while jacoco:prepare-agent (make full-coverage) can still inject its agent. -->
+    <argLine></argLine>
   </properties>
 
   <build>
+    <extensions>
+      <extension>
+        <groupId>kr.motd.maven</groupId>
+        <artifactId>os-maven-plugin</artifactId>
+        <version>1.7.1</version>
+      </extension>
+    </extensions>
     <resources>
       <resource>
         <directory>src/main/resources</directory>
@@ -58,8 +68,19 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-failsafe-plugin</artifactId>
         <configuration>
+          <forkCount>1</forkCount>
+          <!--
+          The presubmit suite runs every IT class in one forked JVM and Arrow result sets allocate
+          off-heap. Without bounds, a memory overrun kills the build container (exit 137) with no
+          test attributed. Capping heap and direct memory turns that into an OutOfMemoryError on
+          the offending test so JUnit can attribute it cleanly. Applies on every JDK, including
+          the java11 CI image where the [17,) profile is off.
+          -->
+          <argLine>@{argLine} -Xmx1536m -XX:MaxDirectMemorySize=1g</argLine>
           <systemPropertyVariables>
             <JDBC_TESTS>true</JDBC_TESTS>
+            <!-- Test-only: keeps integration runs from emitting driver usage telemetry. -->
+            <BIGQUERY_JDBC_TELEMETRY_ENABLED>false</BIGQUERY_JDBC_TELEMETRY_ENABLED>
           </systemPropertyVariables>
         </configuration>
         <dependencies>
@@ -81,6 +102,7 @@
         <configuration>
             <ignoredUsedUndeclaredDependencies>
                 <ignoredUsedUndeclaredDependency>com.google.*:*</ignoredUsedUndeclaredDependency>
+                <ignoredUsedUndeclaredDependency>org.conscrypt:*</ignoredUsedUndeclaredDependency>
                 <ignoredUsedUndeclaredDependency>org.apache.arrow:*</ignoredUsedUndeclaredDependency>
                 <ignoredUsedUndeclaredDependency>org.apache.httpcomponents.*:*</ignoredUsedUndeclaredDependency>
                 <ignoredUsedUndeclaredDependency>io.grpc:*</ignoredUsedUndeclaredDependency>
@@ -169,6 +191,9 @@
                     <relocation>
                       <pattern>io.grpc</pattern>
                       <shadedPattern>com.google.bqjdbc.shaded.io.grpc</shadedPattern>
+                      <excludes>
+                        <exclude>io.grpc.netty.shaded.**</exclude>
+                      </excludes>
                     </relocation>
                     <relocation>
                       <pattern>io.netty</pattern>
@@ -221,13 +246,30 @@
               </execution>
             </executions>
           </plugin>
+          <plugin>
+            <groupId>org.xolstice.maven.plugins</groupId>
+            <artifactId>protobuf-maven-plugin</artifactId>
+            <version>0.6.1</version>
+            <configuration>
+              <protocArtifact>com.google.protobuf:protoc:3.25.5:exe:${os.detected.classifier}</protocArtifact>
+              <checkStaleness>true</checkStaleness>
+            </configuration>
+            <executions>
+              <execution>
+                <goals>
+                  <goal>compile</goal>
+                  <goal>test-compile</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
     </plugins>
   </build>
 
   <parent>
     <groupId>com.google.cloud</groupId>
     <artifactId>google-cloud-jar-parent</artifactId>
-    <version>1.91.0-SNAPSHOT</version><!-- {x-version-update:google-cloud-java:current} -->
+    <version>1.97.0</version><!-- {x-version-update:google-cloud-java:current} -->
     <relativePath>../google-cloud-jar-parent/pom.xml</relativePath>
   </parent>
 
@@ -235,17 +277,17 @@
     <dependency>
       <groupId>com.google.cloud</groupId>
       <artifactId>google-cloud-bigquery</artifactId>
-      <version>2.71.0-SNAPSHOT</version><!-- {x-version-update:google-cloud-bigquery:current} -->
+      <version>2.77.0</version><!-- {x-version-update:google-cloud-bigquery:current} -->
     </dependency>
     <dependency>
       <groupId>com.google.cloud</groupId>
       <artifactId>google-cloud-bigquerystorage</artifactId>
-      <version>3.33.0-SNAPSHOT</version><!-- {x-version-update:google-cloud-bigquerystorage:current} -->
+      <version>3.39.0</version><!-- {x-version-update:google-cloud-bigquerystorage:current} -->
     </dependency>
     <dependency>
       <groupId>com.google.cloud</groupId>
       <artifactId>google-cloud-logging</artifactId>
-      <version>3.38.0-SNAPSHOT</version><!-- {x-version-update:google-cloud-logging:current} -->
+      <version>3.44.0</version><!-- {x-version-update:google-cloud-logging:current} -->
     </dependency>
     <dependency>
       <groupId>com.google.http-client</groupId>
@@ -278,7 +320,7 @@
     <dependency>
       <groupId>com.google.api.grpc</groupId>
       <artifactId>proto-google-cloud-bigquerystorage-v1</artifactId>
-      <version>3.33.0-SNAPSHOT</version><!-- {x-version-update:proto-google-cloud-bigquerystorage-v1:current} -->
+      <version>3.39.0</version><!-- {x-version-update:proto-google-cloud-bigquerystorage-v1:current} -->
     </dependency>
 
     <dependency>
@@ -454,7 +496,7 @@
     <dependency>
       <groupId>com.google.cloud</groupId>
       <artifactId>google-cloud-trace</artifactId>
-      <version>2.97.0-SNAPSHOT</version><!-- {x-version-update:google-cloud-trace:current} -->
+      <version>2.103.0</version><!-- {x-version-update:google-cloud-trace:current} -->
       <scope>test</scope>
     </dependency>
   </dependencies>
@@ -478,14 +520,20 @@
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-surefire-plugin</artifactId>
             <configuration>
-              <argLine>--add-opens=java.base/java.nio=org.apache.arrow.memory.core,ALL-UNNAMED</argLine>
+              <!--
+              java.nio is opened for Arrow's off-heap memory access. java.util.logging is opened
+              so BigQueryJdbcCustomLoggerTest can read the JDK-internal child-logger list and
+              assert that driver objects do not leak logger registrations.
+              -->
+              <argLine>@{argLine} --add-opens=java.base/java.nio=org.apache.arrow.memory.core,ALL-UNNAMED --add-opens=java.logging/java.util.logging=ALL-UNNAMED</argLine>
             </configuration>
           </plugin>
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-failsafe-plugin</artifactId>
             <configuration>
-              <argLine>--add-opens=java.base/java.nio=org.apache.arrow.memory.core,ALL-UNNAMED</argLine>
+              <!-- Profile argLine replaces the base one; repeat the memory bounds from above. -->
+              <argLine>@{argLine} -Xmx1536m -XX:MaxDirectMemorySize=1g --add-opens=java.base/java.nio=org.apache.arrow.memory.core,ALL-UNNAMED</argLine>
             </configuration>
           </plugin>
         </plugins>

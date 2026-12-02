@@ -34,6 +34,7 @@ import com.google.cloud.bigquery.FieldValueList;
 import com.google.cloud.bigquery.Table;
 import com.google.cloud.bigquery.TableResult;
 import com.google.cloud.bigquery.jdbc.BigQueryConnection;
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
@@ -226,21 +227,38 @@ public class ITStatementTest extends ITBase {
 
   @Test
   public void testScript() throws SQLException {
-    String connection_uri = ITBase.connectionUrl;
     Properties withReadApi = new Properties();
     withReadApi.setProperty("EnableHighThroughputAPI", "1");
-    Connection connection = DriverManager.getConnection(connection_uri, withReadApi);
-    Statement statement = connection.createStatement();
-    String BASE_QUERY = "SELECT * FROM UNNEST(GENERATE_ARRAY(1, %s));";
-    int expectedCnt = 500000;
-    String longQuery = String.format(BASE_QUERY, expectedCnt);
-    String longerQuery = String.format(BASE_QUERY, 700000);
-    String longerQuery2 = String.format(BASE_QUERY, 900000);
-    statement.execute(longQuery + longerQuery + longerQuery2);
-    ResultSet arrowResultSet = statement.getResultSet();
-    assertEquals(500000, resultSetRowCount(arrowResultSet));
-    arrowResultSet.close();
-    connection.close();
+    // Each child result must exceed the Read API activation point (>= HighThroughputMinTableSize
+    // rows, default 10,000, and > HighThroughputActivationRatio pages, default 2, at the default
+    // MaxResults page size of 10,000), so >= 30,000 rows per child takes the Arrow path. Keep the
+    // counts modest: the presubmit suite runs all IT classes in one JVM and Arrow buffers are
+    // off-heap, so multi-million-row scripts have pushed the build container past its memory
+    // limit (exit 137).
+    String longQuery = String.format(GENERATE_ARRAY_QUERY, 30000);
+    String longerQuery = String.format(GENERATE_ARRAY_QUERY, 40000);
+    String longerQuery2 = String.format(GENERATE_ARRAY_QUERY, 50000);
+
+    try (Connection connection = DriverManager.getConnection(ITBase.connectionUrl, withReadApi);
+        Statement statement = connection.createStatement()) {
+      assertTrue(statement.execute(longQuery + longerQuery + longerQuery2));
+
+      ResultSet arrowResultSet = statement.getResultSet();
+      assertArrowResultSet(arrowResultSet);
+      assertEquals(30000, resultSetRowCount(arrowResultSet));
+
+      assertTrue(statement.getMoreResults());
+      arrowResultSet = statement.getResultSet();
+      assertArrowResultSet(arrowResultSet);
+      assertEquals(40000, resultSetRowCount(arrowResultSet));
+
+      assertTrue(statement.getMoreResults());
+      arrowResultSet = statement.getResultSet();
+      assertArrowResultSet(arrowResultSet);
+      assertEquals(50000, resultSetRowCount(arrowResultSet));
+
+      assertFalse(statement.getMoreResults());
+    }
   }
 
   @Test
@@ -375,7 +393,7 @@ public class ITStatementTest extends ITBase {
   }
 
   @Test
-  @Tag("disable_tpc")
+  @Tag("disable_universe_domain")
   public void testTemporaryDatasetLocation() throws SQLException, InterruptedException {
     String location = "europe-west3";
     String randomSuffix = String.valueOf(100 + new Random().nextInt(900));
@@ -458,6 +476,57 @@ public class ITStatementTest extends ITBase {
         }
         assertEquals(sessionId, bqConnection.getSessionInfoConnectionProperty().getValue());
       }
+    }
+  }
+
+  @Test
+  public void testNonIdempotentCreateTableAndDrop() throws SQLException {
+    String tempTableName = "NON_IDEMPOTENT_TABLE_" + Math.abs(random.nextInt(100000));
+    String createTableQuery =
+        String.format("CREATE TABLE %s.%s (`id` INT64, `name` STRING);", DATASET, tempTableName);
+    String dropTableQuery = String.format("DROP TABLE %s.%s;", DATASET, tempTableName);
+
+    try (Connection connection = DriverManager.getConnection(ITBase.connectionUrl);
+        Statement statement = connection.createStatement()) {
+      boolean hasResultSet = statement.execute(createTableQuery);
+      assertFalse(hasResultSet);
+      assertEquals(0, statement.getUpdateCount());
+
+      try (ResultSet rs =
+          statement.executeQuery(
+              String.format("SELECT count(*) FROM %s.%s;", DATASET, tempTableName))) {
+        assertTrue(rs.next());
+        assertEquals(0L, rs.getLong(1));
+        assertFalse(rs.next());
+      }
+    } finally {
+      try (Connection connection = DriverManager.getConnection(ITBase.connectionUrl);
+          Statement statement = connection.createStatement()) {
+        statement.execute(dropTableQuery);
+      } catch (SQLException ignored) {
+        // Ignore cleanup exception if table was not created
+      }
+    }
+  }
+
+  @Test
+  @Tag("advanced")
+  public void testHighThroughputApiFallbackNoReadApi() throws IOException, SQLException {
+    String saNoReadApi = requireEnvVar("SA_EMAIL_NO_READAPI");
+
+    String connectionUri =
+        ITBase.connectionUrl
+            + ";ServiceAccountImpersonationEmail="
+            + saNoReadApi
+            + ";MaxResults=10;"
+            + ITBase.FORCE_READ_API_PROPERTIES;
+
+    try (Connection connection = DriverManager.getConnection(connectionUri)) {
+      assertNotNull(connection);
+      assertFalse(connection.isClosed());
+
+      Statement statement = connection.createStatement();
+      validateStatement(statement, 50, "BigQueryJsonResultSet");
     }
   }
 }

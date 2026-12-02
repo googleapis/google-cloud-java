@@ -19,11 +19,17 @@
             "IngestEvents": {
               "methods": ["ingestEvents", "ingestEventsCallable"]
             },
+            "IngestUsers": {
+              "methods": ["ingestUsers", "ingestUsersCallable"]
+            },
             "RemoveAllAudienceMembers": {
               "methods": ["removeAllAudienceMembers", "removeAllAudienceMembersCallable"]
             },
             "RemoveAudienceMembers": {
               "methods": ["removeAudienceMembers", "removeAudienceMembersCallable"]
+            },
+            "RemoveUsers": {
+              "methods": ["removeUsers", "removeUsersCallable"]
             },
             "RetrieveRequestStatus": {
               "methods": ["retrieveRequestStatus", "retrieveRequestStatusCallable"]
@@ -57,6 +63,18 @@
             },
             "SearchPartnerLinks": {
               "methods": ["searchPartnerLinks", "searchPartnerLinks", "searchPartnerLinks", "searchPartnerLinksPagedCallable", "searchPartnerLinksCallable"]
+            }
+          }
+        }
+      }
+    },
+    "ReportingService": {
+      "clients": {
+        "grpc": {
+          "libraryClient": "ReportingServiceClient",
+          "rpcs": {
+            "RetrievePartnerMatchReport": {
+              "methods": ["retrievePartnerMatchReport", "retrievePartnerMatchReport", "retrievePartnerMatchReportPagedCallable", "retrievePartnerMatchReportCallable"]
             }
           }
         }

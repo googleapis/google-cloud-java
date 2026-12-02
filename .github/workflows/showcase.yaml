@@ -2,11 +2,13 @@ permissions:
   contents: read
 
 on:
-  push:
-    branches:
-      - main
   pull_request:
 name: showcase
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   filter:
     runs-on: ubuntu-latest
@@ -23,6 +25,7 @@ jobs:
           library:
             - 'sdk-platform-java/**'
             - 'google-auth-library-java/**'
+            - 'java-shared-config/**'
             - 'java-showcase/**'
             - '.github/workflows/showcase.yaml'
 
@@ -50,7 +53,6 @@ jobs:
         with:
           java-version: 8
           distribution: temurin
-          cache: maven
       - run: java -version
       - name: Parse showcase version
         working-directory: java-showcase/gapic-showcase
@@ -155,7 +157,6 @@ jobs:
         with:
           java-version: 17
           distribution: temurin
-          cache: maven
       - name: Showcase golden tests
         working-directory: java-showcase
         run: |
@@ -168,7 +169,6 @@ jobs:
         with:
           java-version: ${{ matrix.java }}
           distribution: temurin
-          cache: maven
       - name: Parse showcase version
         working-directory: java-showcase/gapic-showcase
         run: echo "SHOWCASE_VERSION=$(mvn help:evaluate -Dexpression=gapic-showcase.version -q -DforceStdout)" >> "$GITHUB_ENV"
@@ -285,11 +285,11 @@ jobs:
   required:
     needs: [ showcase, showcase-java8 ]
     name: conditional-required-check
-    if: ${{ always() }} # Always run even if any "needs" jobs fail
+    if: ${{ !cancelled() }} # Run even if any "needs" jobs fail or are skipped, unless cancelled
     runs-on: ubuntu-22.04
     steps:
-      - name: Fail if any previous failure
-        if: ${{ contains(needs.*.result, 'failure') }}
+      - name: Fail if any previous failure or cancellation
+        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
         run: exit 1
       - name: Success otherwise
         run: echo "Success!"

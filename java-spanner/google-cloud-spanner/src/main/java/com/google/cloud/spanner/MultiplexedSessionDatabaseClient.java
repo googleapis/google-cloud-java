@@ -34,13 +34,13 @@ import com.google.common.base.Preconditions;
 import com.google.common.util.concurrent.Futures;
 import com.google.spanner.v1.BatchWriteResponse;
 import com.google.spanner.v1.TransactionOptions.IsolationLevel;
-import com.google.spanner.v1.TransactionOptions.ReadWrite.ReadLockMode;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.BitSet;
 import java.util.EnumSet;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
@@ -69,30 +69,6 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
    * waitForMinSessions has been reached.
    */
   private static final int MAX_INITIAL_CREATE_SESSION_ATTEMPTS = 10;
-
-  /**
-   * Statement used to query database-level default options from
-   * INFORMATION_SCHEMA.DATABASE_OPTIONS. This retrieves 'default_transaction_isolation',
-   * 'default_read_lock_mode', and 'database_dialect' so that the client can correctly configure
-   * transaction routing (e.g. Leader-Aware Routing) and isolation level behaviors without relying
-   * solely on client-side hardcoded defaults.
-   */
-  @VisibleForTesting
-  static final Statement DETERMINE_METADATA_STATEMENT =
-      Statement.newBuilder(
-              "SELECT OPTION_NAME, OPTION_VALUE "
-                  + "FROM INFORMATION_SCHEMA.DATABASE_OPTIONS "
-                  + "WHERE OPTION_NAME IN ('default_transaction_isolation', "
-                  + "'default_read_lock_mode', 'database_dialect')")
-          .build();
-
-  static final String OPTION_DATABASE_DIALECT = "database_dialect";
-  static final String OPTION_DEFAULT_TRANSACTION_ISOLATION = "default_transaction_isolation";
-  static final String OPTION_DEFAULT_READ_LOCK_MODE = "default_read_lock_mode";
-
-  static final String ISOLATION_LEVEL_REPEATABLE_READ = "repeatable read";
-  static final String READ_LOCK_MODE_OPTIMISTIC = "optimistic";
-  static final String READ_LOCK_MODE_PESSIMISTIC = "pessimistic";
 
   /**
    * Represents a single transaction on a multiplexed session. This can be both a single-use or
@@ -200,6 +176,13 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
   private static final EnumSet<ErrorCode> RETRYABLE_ERROR_CODES =
       EnumSet.of(ErrorCode.DEADLINE_EXCEEDED, ErrorCode.RESOURCE_EXHAUSTED, ErrorCode.UNAVAILABLE);
 
+  static boolean shouldCacheDialectError(Exception e) {
+    if (e instanceof SpannerException) {
+      return !RETRYABLE_ERROR_CODES.contains(((SpannerException) e).getErrorCode());
+    }
+    return true;
+  }
+
   private final BitSet channelUsage;
 
   private final int numChannels;
@@ -297,6 +280,10 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
 
   private void asyncCreateMultiplexedSession(
       SettableApiFuture<SessionReference> sessionReferenceFuture, int remainingAttempts) {
+    if (isClosed || sessionReferenceFuture.isDone()) {
+      sessionReferenceFuture.setException(newClosedException());
+      return;
+    }
     this.sessionClient.asyncCreateMultiplexedSession(
         new SessionConsumer() {
           @Override
@@ -314,8 +301,13 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
               maintainer.start();
             }
             sessionReferenceFuture.set(session.getSessionReference());
-            MAINTAINER_SERVICE.submit(
-                () -> session.getSessionReference().setDatabaseMetadata(getDatabaseMetadata()));
+            if (sessionClient
+                .getSpanner()
+                .getOptions()
+                .getSessionPoolOptions()
+                .isAutoDetectDialect()) {
+              MAINTAINER_SERVICE.submit(() -> getDialect());
+            }
           }
 
           @Override
@@ -330,16 +322,37 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
               MultiplexedSessionDatabaseClient.this.resourceNotFoundException.set(
                   (ResourceNotFoundException) spannerException);
             }
-            // Set the exception to trigger an error for all waiters.
-            // Then retry the session creation if the error is (potentially) transient and the
-            // client has not been closed in the meantime.
-            sessionReferenceFuture.setException(t);
+            SettableApiFuture<SessionReference> retryFuture = null;
             if (remainingAttempts > 1
                 && !isClientClosed()
                 && RETRYABLE_ERROR_CODES.contains(spannerException.getErrorCode())) {
-              final SettableApiFuture<SessionReference> future = SettableApiFuture.create();
-              MultiplexedSessionDatabaseClient.this.multiplexedSessionReference.set(future);
-              asyncCreateMultiplexedSession(future, remainingAttempts - 1);
+              final SettableApiFuture<SessionReference> nextFuture = SettableApiFuture.create();
+              if (MultiplexedSessionDatabaseClient.this.multiplexedSessionReference.compareAndSet(
+                  sessionReferenceFuture, nextFuture)) {
+                retryFuture = nextFuture;
+              }
+            }
+
+            // 1. Unblock all waiters of the failed attempt first.
+            // This is executed OUTSIDE any lock to avoid deadlocks in foreign listener callbacks.
+            // Because the retryFuture was installed into multiplexedSessionReference above,
+            // any waking waiter that retries immediately is guaranteed to observe the retry future.
+            sessionReferenceFuture.setException(t);
+
+            // 2. If a retry was scheduled, initiate it:
+            if (retryFuture != null) {
+              // Guard against concurrent client close that happened while waking waiters.
+              if (isClientClosed() || retryFuture.isDone()) {
+                retryFuture.setException(newClosedException());
+                return;
+              }
+              try {
+                asyncCreateMultiplexedSession(retryFuture, remainingAttempts - 1);
+              } catch (Throwable e) {
+                // Failsafe: ensure waiting threads never hang if RPC scheduling throws
+                // synchronously.
+                retryFuture.setException(e);
+              }
             }
           }
         });
@@ -418,9 +431,15 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
   }
 
   @VisibleForTesting
-  void resetAcquiredAndReleasedCounts() {
-    this.numSessionsAcquired.set(0L);
-    this.numSessionsReleased.set(0L);
+  int getChannelUsageCardinality() {
+    synchronized (this.channelUsage) {
+      return this.channelUsage.cardinality();
+    }
+  }
+
+  @VisibleForTesting
+  int getNumCurrentSingleUseTransactions() {
+    return this.numCurrentSingleUseTransactions.get();
   }
 
   @Override
@@ -443,14 +462,22 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
 
   void close() {
     boolean releaseChannelUsage = false;
+    ApiFuture<SessionReference> currentSessionFuture = null;
     synchronized (this) {
       if (!this.isClosed) {
         this.isClosed = true;
         this.maintainer.stop();
         releaseChannelUsage = true;
+        currentSessionFuture = this.multiplexedSessionReference.get();
       }
     }
     if (releaseChannelUsage) {
+      // If a session creation or retry is currently in flight, fail it immediately so
+      // transactions waiting on the closed client do not hang.
+      if (currentSessionFuture instanceof SettableApiFuture && !currentSessionFuture.isDone()) {
+        ((SettableApiFuture<SessionReference>) currentSessionFuture)
+            .setException(newClosedException());
+      }
       // The multiplexed session is no longer maintained, so this client must no longer be asked
       // for a session when priming dynamic channel pool channels.
       spanner.getRpc().unregisterChannelPrimeSessionSource(this);
@@ -464,6 +491,11 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
         }
       }
     }
+  }
+
+  @VisibleForTesting
+  ApiFuture<SessionReference> getMultiplexedSessionFuture() {
+    return this.multiplexedSessionReference.get();
   }
 
   @VisibleForTesting
@@ -546,71 +578,57 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
     }
   }
 
-  private static IsolationLevel parseIsolationLevel(String value) {
-    return ISOLATION_LEVEL_REPEATABLE_READ.equalsIgnoreCase(value)
-        ? IsolationLevel.REPEATABLE_READ
-        : IsolationLevel.SERIALIZABLE;
-  }
-
-  private static ReadLockMode parseReadLockMode(String value) {
-    if (READ_LOCK_MODE_OPTIMISTIC.equalsIgnoreCase(value)) {
-      return ReadLockMode.OPTIMISTIC;
-    } else if (READ_LOCK_MODE_PESSIMISTIC.equalsIgnoreCase(value)) {
-      return ReadLockMode.PESSIMISTIC;
-    }
-    return ReadLockMode.READ_LOCK_MODE_UNSPECIFIED;
-  }
-
   /**
-   * Lazily initializes and caches {@link DatabaseMetadata} (dialect, default isolation level, and
-   * read lock mode). Introspects the database options once and attaches the resolved metadata to
-   * the current multiplexed {@link SessionReference} so subsequent transactions can resolve their
-   * effective modes.
+   * Reads the {@link DatabaseMetadata} with a single query the first time that it is needed, and
+   * caches it for the lifetime of this client. The metadata is not refreshed when the multiplexed
+   * session is replaced.
    */
-  private final AbstractLazyInitializer<DatabaseMetadata> metadataSupplier =
+  private final AbstractLazyInitializer<DatabaseMetadata> databaseMetadataSupplier =
       new AbstractLazyInitializer<DatabaseMetadata>() {
         @Override
         protected DatabaseMetadata initialize() {
-          Dialect dialect = Dialect.GOOGLE_STANDARD_SQL;
-          IsolationLevel isolationLevel = IsolationLevel.SERIALIZABLE;
-          ReadLockMode readLockMode = ReadLockMode.READ_LOCK_MODE_UNSPECIFIED;
-
-          numSessionsAcquired.decrementAndGet();
-          try (ResultSet resultSet = singleUse().executeQuery(DETERMINE_METADATA_STATEMENT)) {
-            while (resultSet.next()) {
-              String name = resultSet.getString(0);
-              String value = resultSet.getString(1);
-              if (OPTION_DATABASE_DIALECT.equalsIgnoreCase(name)) {
-                dialect = Dialect.fromName(value);
-              } else if (OPTION_DEFAULT_TRANSACTION_ISOLATION.equalsIgnoreCase(name)) {
-                isolationLevel = parseIsolationLevel(value);
-              } else if (OPTION_DEFAULT_READ_LOCK_MODE.equalsIgnoreCase(name)) {
-                readLockMode = parseReadLockMode(value);
-              }
-            }
-          } finally {
-            numSessionsReleased.decrementAndGet();
+          try (ResultSet resultSet = singleUse().executeQuery(DatabaseMetadata.STATEMENT)) {
+            return DatabaseMetadata.fromResultSet(resultSet);
           }
-          return new DatabaseMetadata(dialect, isolationLevel, readLockMode);
+        }
+
+        @Override
+        protected boolean shouldCacheError(Exception e) {
+          return shouldCacheDialectError(e);
         }
       };
 
-  DatabaseMetadata getDatabaseMetadata() {
+  @Override
+  public Dialect getDialect() {
     try {
-      return metadataSupplier.get();
+      return databaseMetadataSupplier.get().getDialect();
+    } catch (Exception exception) {
+      throw SpannerExceptionFactory.asSpannerException(exception);
+    }
+  }
+
+  Future<Dialect> getDialectAsync() {
+    try {
+      return MAINTAINER_SERVICE.submit(() -> databaseMetadataSupplier.get().getDialect());
     } catch (Exception exception) {
       throw SpannerExceptionFactory.asSpannerException(exception);
     }
   }
 
   @Override
-  public Dialect getDialect() {
-    return getDatabaseMetadata().getDialect();
+  public IsolationLevel getDatabaseDefaultIsolationLevel() {
+    try {
+      return databaseMetadataSupplier.get().getDefaultIsolationLevel();
+    } catch (Exception exception) {
+      throw SpannerExceptionFactory.asSpannerException(exception);
+    }
   }
 
-  Future<Dialect> getDialectAsync() {
+  @Override
+  @Nullable
+  public String getDatabaseDefaultIsolationLevelValue() {
     try {
-      return MAINTAINER_SERVICE.submit(() -> getDialect());
+      return databaseMetadataSupplier.get().getDefaultIsolationLevelValue();
     } catch (Exception exception) {
       throw SpannerExceptionFactory.asSpannerException(exception);
     }
@@ -645,8 +663,9 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
   public ServerStream<BatchWriteResponse> batchWriteAtLeastOnce(
       Iterable<MutationGroup> mutationGroups, TransactionOption... options)
       throws SpannerException {
-    return createMultiplexedSessionTransaction(/* singleUse= */ true)
-        .batchWriteAtLeastOnce(mutationGroups, options);
+    List<MutationGroup> materializedGroups = SessionImpl.materializeMutationGroups(mutationGroups);
+    return createMultiplexedSessionTransaction(/* singleUse= */ false)
+        .batchWriteAtLeastOnce(materializedGroups, options);
   }
 
   @Override
@@ -777,10 +796,8 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
                     // session belongs to a client that no longer exists and is ignored.
                     return;
                   }
-                  SessionReference sessionRef = session.getSessionReference();
-                  multiplexedSessionReference.set(ApiFutures.immediateFuture(sessionRef));
-                  MAINTAINER_SERVICE.submit(
-                      () -> sessionRef.setDatabaseMetadata(getDatabaseMetadata()));
+                  multiplexedSessionReference.set(
+                      ApiFutures.immediateFuture(session.getSessionReference()));
                   expirationDate.set(
                       clock
                           .instant()

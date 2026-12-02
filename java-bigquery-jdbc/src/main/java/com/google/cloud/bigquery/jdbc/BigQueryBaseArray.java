@@ -30,6 +30,7 @@ import java.lang.reflect.Array;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Struct;
+import java.sql.Timestamp;
 import java.util.Arrays;
 import java.util.Base64;
 import java.util.Map;
@@ -46,12 +47,18 @@ abstract class BigQueryBaseArray implements java.sql.Array {
   protected final boolean arrayOfStruct;
   private boolean valid;
   protected Field schema;
+  protected final boolean enableTimestampPicos;
 
   BigQueryBaseArray(Field schema, BigQueryJdbcResultSetLogger log) {
+    this(schema, false, log);
+  }
+
+  BigQueryBaseArray(Field schema, boolean enableTimestampPicos, BigQueryJdbcResultSetLogger log) {
     this.LOG = log;
     this.schema = schema;
     this.arrayOfStruct = isStruct(schema);
     this.valid = true;
+    this.enableTimestampPicos = enableTimestampPicos;
   }
 
   @Override
@@ -142,12 +149,17 @@ abstract class BigQueryBaseArray implements java.sql.Array {
 
   protected Class<?> getTargetClass() {
     LOG.finestTrace("getTargetClass");
+    if (this.enableTimestampPicos && BigQueryTemporalUtility.isPicosecondTimestamp(this.schema)) {
+      return String.class;
+    }
     return this.arrayOfStruct
         ? Struct.class
         : BigQueryTypeRegistry.toJavaClass(this.schema.getType().getStandardType());
   }
 
   abstract Object getCoercedValue(int index) throws SQLException;
+
+  abstract Object getRawElement(int index);
 
   static boolean isArray(Field currentSchema) {
     return currentSchema.getMode() == REPEATED;
@@ -160,12 +172,41 @@ abstract class BigQueryBaseArray implements java.sql.Array {
       if (array == null) {
         return "null";
       }
-      if (this.schema.getType().getStandardType() == StandardSQLTypeName.BYTES) {
+      StandardSQLTypeName type = this.schema.getType().getStandardType();
+      if (type == StandardSQLTypeName.BYTES) {
         return Arrays.stream(array)
             .map(
                 element ->
                     element == null ? "null" : Base64.getEncoder().encodeToString((byte[]) element))
             .collect(Collectors.joining(", ", "[", "]"));
+      }
+      if (type == StandardSQLTypeName.TIMESTAMP) {
+        return Arrays.stream(array)
+            .map(
+                element -> {
+                  if (element == null) {
+                    return "null";
+                  }
+                  if (element instanceof Timestamp) {
+                    return BigQueryTemporalUtility.formatTimestampToUtcString((Timestamp) element);
+                  }
+                  return element.toString();
+                })
+            .collect(Collectors.joining(", ", "[", "]"));
+      }
+      if (BigQueryTemporalUtility.isCivilTemporalType(type)) {
+        StringBuilder sb = new StringBuilder("[");
+        for (int i = 0; i < array.length; i++) {
+          if (i > 0) {
+            sb.append(", ");
+          }
+          sb.append(
+              array[i] == null
+                  ? "null"
+                  : BigQueryTypeRegistry.formatCivilTemporalElement(type, getRawElement(i)));
+        }
+        sb.append("]");
+        return sb.toString();
       }
       return Arrays.deepToString(array);
     } catch (SQLException e) {

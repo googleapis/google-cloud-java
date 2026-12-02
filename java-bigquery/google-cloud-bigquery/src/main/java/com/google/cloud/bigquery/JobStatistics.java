@@ -674,6 +674,9 @@ public abstract class JobStatistics implements Serializable {
             this.exportDataStats =
                 ExportDataStats.fromPb(statisticsPb.getQuery().getExportDataStatistics());
           }
+          if (statisticsPb.getQuery().getUndeclaredQueryParameters() != null) {
+            this.queryParameters = statisticsPb.getQuery().getUndeclaredQueryParameters();
+          }
         }
       }
 
@@ -832,7 +835,7 @@ public abstract class JobStatistics implements Serializable {
     /**
      * Returns whether the query result was fetched from the query cache.
      *
-     * @see <a href="https://cloud.google.com/bigquery/querying-data#querycaching">Query Caching</a>
+     * @see <a href="https://docs.cloud.google.com/bigquery/docs/cached-results">Query Caching</a>
      */
     public Boolean getCacheHit() {
       return cacheHit;
@@ -925,7 +928,8 @@ public abstract class JobStatistics implements Serializable {
      * transformations on the input, and emit an output to a future stage (or the final result). The
      * query plan is available for a completed query job and is retained for 7 days.
      *
-     * @see <a href="https://cloud.google.com/bigquery/query-plan-explanation">Query Plan</a>
+     * @see <a href="https://docs.cloud.google.com/bigquery/docs/query-plan-explanation">Query
+     *     Plan</a>
      */
     public List<QueryStage> getQueryPlan() {
       return queryPlan;
@@ -1647,7 +1651,7 @@ public abstract class JobStatistics implements Serializable {
       if (statisticsPb.getScriptStatistics() != null) {
         this.scriptStatistics = ScriptStatistics.fromPb(statisticsPb.getScriptStatistics());
       }
-      if (reservationUsage != null) {
+      if (statisticsPb.getReservationUsage() != null) {
         this.reservationUsage =
             Lists.transform(statisticsPb.getReservationUsage(), ReservationUsage.FROM_PB_FUNCTION);
       }
@@ -1681,6 +1685,16 @@ public abstract class JobStatistics implements Serializable {
 
     B setTotalSlotMs(Long totalSlotMs) {
       this.totalSlotMs = totalSlotMs;
+      return self();
+    }
+
+    B setSessionInfo(SessionInfo sessionInfo) {
+      this.sessionInfo = sessionInfo;
+      return self();
+    }
+
+    B setReservationUsage(List<ReservationUsage> reservationUsage) {
+      this.reservationUsage = reservationUsage;
       return self();
     }
 

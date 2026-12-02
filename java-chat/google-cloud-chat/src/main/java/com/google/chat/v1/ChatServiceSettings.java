@@ -19,6 +19,7 @@ package com.google.chat.v1;
 import static com.google.chat.v1.ChatServiceClient.FindGroupChatsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListCustomEmojisPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListMembershipsPagedResponse;
+import static com.google.chat.v1.ChatServiceClient.ListMessagePinsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListMessagesPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListReactionsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListSectionItemsPagedResponse;
@@ -243,6 +244,23 @@ public class ChatServiceSettings extends ClientSettings<ChatServiceSettings> {
     return ((ChatServiceStubSettings) getStubSettings()).deleteReactionSettings();
   }
 
+  /** Returns the object with the settings used for calls to listMessagePins. */
+  public PagedCallSettings<
+          ListMessagePinsRequest, ListMessagePinsResponse, ListMessagePinsPagedResponse>
+      listMessagePinsSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).listMessagePinsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createMessagePin. */
+  public UnaryCallSettings<CreateMessagePinRequest, MessagePin> createMessagePinSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).createMessagePinSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteMessagePin. */
+  public UnaryCallSettings<DeleteMessagePinRequest, Empty> deleteMessagePinSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).deleteMessagePinSettings();
+  }
+
   /** Returns the object with the settings used for calls to createCustomEmoji. */
   public UnaryCallSettings<CreateCustomEmojiRequest, CustomEmoji> createCustomEmojiSettings() {
     return ((ChatServiceStubSettings) getStubSettings()).createCustomEmojiSettings();
@@ -369,6 +387,12 @@ public class ChatServiceSettings extends ClientSettings<ChatServiceSettings> {
   public UnaryCallSettings<MoveSectionItemRequest, MoveSectionItemResponse>
       moveSectionItemSettings() {
     return ((ChatServiceStubSettings) getStubSettings()).moveSectionItemSettings();
+  }
+
+  /** Returns the object with the settings used for calls to replaceMessageCards. */
+  public UnaryCallSettings<ReplaceMessageCardsRequest, ReplaceMessageCardsResponse>
+      replaceMessageCardsSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).replaceMessageCardsSettings();
   }
 
   public static final ChatServiceSettings create(ChatServiceStubSettings stub) throws IOException {
@@ -630,6 +654,24 @@ public class ChatServiceSettings extends ClientSettings<ChatServiceSettings> {
       return getStubSettingsBuilder().deleteReactionSettings();
     }
 
+    /** Returns the builder for the settings used for calls to listMessagePins. */
+    public PagedCallSettings.Builder<
+            ListMessagePinsRequest, ListMessagePinsResponse, ListMessagePinsPagedResponse>
+        listMessagePinsSettings() {
+      return getStubSettingsBuilder().listMessagePinsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createMessagePin. */
+    public UnaryCallSettings.Builder<CreateMessagePinRequest, MessagePin>
+        createMessagePinSettings() {
+      return getStubSettingsBuilder().createMessagePinSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteMessagePin. */
+    public UnaryCallSettings.Builder<DeleteMessagePinRequest, Empty> deleteMessagePinSettings() {
+      return getStubSettingsBuilder().deleteMessagePinSettings();
+    }
+
     /** Returns the builder for the settings used for calls to createCustomEmoji. */
     public UnaryCallSettings.Builder<CreateCustomEmojiRequest, CustomEmoji>
         createCustomEmojiSettings() {
@@ -763,6 +805,12 @@ public class ChatServiceSettings extends ClientSettings<ChatServiceSettings> {
     public UnaryCallSettings.Builder<MoveSectionItemRequest, MoveSectionItemResponse>
         moveSectionItemSettings() {
       return getStubSettingsBuilder().moveSectionItemSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to replaceMessageCards. */
+    public UnaryCallSettings.Builder<ReplaceMessageCardsRequest, ReplaceMessageCardsResponse>
+        replaceMessageCardsSettings() {
+      return getStubSettingsBuilder().replaceMessageCardsSettings();
     }
 
     @Override

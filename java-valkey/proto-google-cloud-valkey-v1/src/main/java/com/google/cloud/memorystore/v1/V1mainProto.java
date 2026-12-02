@@ -77,6 +77,10 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_memorystore_v1_Instance_EngineConfigsEntry_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_memorystore_v1_AclPolicyInfo_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_memorystore_v1_AclPolicyInfo_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_memorystore_v1_StartMigrationRequest_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_memorystore_v1_StartMigrationRequest_fieldAccessorTable;
@@ -92,6 +96,26 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
       internal_static_google_cloud_memorystore_v1_MigrationConfig_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_memorystore_v1_MigrationConfig_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_memorystore_v1_AclPolicy_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_memorystore_v1_AclPolicy_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_memorystore_v1_AclPolicyRevision_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_memorystore_v1_AclPolicyRevision_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_memorystore_v1_AclPolicyRevisionStatus_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_memorystore_v1_AclPolicyRevisionStatus_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_memorystore_v1_InstanceAclPolicyAttachment_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_memorystore_v1_InstanceAclPolicyAttachment_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_memorystore_v1_AclRule_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_memorystore_v1_AclRule_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_memorystore_v1_AutomatedBackupConfig_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -185,6 +209,22 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_memorystore_v1_RescheduleMaintenanceRequest_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_memorystore_v1_ListAclPoliciesRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_memorystore_v1_ListAclPoliciesRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_memorystore_v1_ListAclPoliciesResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_memorystore_v1_ListAclPoliciesResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_memorystore_v1_ListAclPolicyRevisionsRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_memorystore_v1_ListAclPolicyRevisionsRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_memorystore_v1_ListAclPolicyRevisionsResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_memorystore_v1_ListAclPolicyRevisionsResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_memorystore_v1_ListInstancesRequest_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_memorystore_v1_ListInstancesRequest_fieldAccessorTable;
@@ -193,17 +233,37 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_memorystore_v1_ListInstancesResponse_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_memorystore_v1_GetAclPolicyRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_memorystore_v1_GetAclPolicyRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_memorystore_v1_GetAclPolicyRevisionRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_memorystore_v1_GetAclPolicyRevisionRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_memorystore_v1_GetInstanceRequest_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_memorystore_v1_GetInstanceRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_memorystore_v1_CreateAclPolicyRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_memorystore_v1_CreateAclPolicyRequest_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_memorystore_v1_CreateInstanceRequest_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_memorystore_v1_CreateInstanceRequest_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_memorystore_v1_UpdateAclPolicyRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_memorystore_v1_UpdateAclPolicyRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_memorystore_v1_UpdateInstanceRequest_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_memorystore_v1_UpdateInstanceRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_memorystore_v1_DeleteAclPolicyRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_memorystore_v1_DeleteAclPolicyRequest_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_memorystore_v1_DeleteInstanceRequest_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -343,113 +403,120 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
           + "/operations.proto\032\036google/protobuf/duration.proto\032\033google/protobuf/empty.proto\032"
           + " google/protobuf/field_mask.proto\032\037google"
           + "/protobuf/timestamp.proto\032\033google/type/d"
-          + "ayofweek.proto\032\033google/type/timeofday.proto\"\312)\n"
-          + "\010Instance\022S\n\n"
+          + "ayofweek.proto\032\033google/type/timeofday.proto\"\204+\n"
+          + "\010Instance\022R\n\n"
           + "gcs_source\030\027 \001(\01325.g"
-          + "oogle.cloud.memorystore.v1.Instance.GcsBackupSourceB\006\340A\001\340A\005H\000\022b\n"
-          + "\025managed_backup_source\030\030 \001(\01329.google.cloud.memorystore."
-          + "v1.Instance.ManagedBackupSourceB\006\340A\001\340A\005H\000\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\010\0224\n"
-          + "\013create_time\030\002 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0224\n"
-          + "\013update_time\030\003 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022F\n"
-          + "\006labels\030\004 \003(\01321.google.cloud."
-          + "memorystore.v1.Instance.LabelsEntryB\003\340A\001\022?\n"
+          + "oogle.cloud.memorystore.v1.Instance.GcsBackupSourceB\005\342A\002\001\005H\000\022a\n"
+          + "\025managed_backup_source\030\030 \001(\01329.google.cloud.memorystore.v"
+          + "1.Instance.ManagedBackupSourceB\005\342A\002\001\005H\000\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\0225\n"
+          + "\013create_time\030\002"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
+          + "\013update_time\030\003"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022G\n"
+          + "\006labels\030\004 \003(\01321.google.cloud"
+          + ".memorystore.v1.Instance.LabelsEntryB\004\342A\001\001\022@\n"
           + "\005state\030\005"
-          + " \001(\0162+.google.cloud.memorystore.v1.Instance.StateB\003\340A\003\022H\n\n"
+          + " \001(\0162+.google.cloud.memorystore.v1.Instance.StateB\004\342A\001\003\022I\n\n"
           + "state_info\030\006"
-          + " \001(\0132/.google.cloud.memorystore.v1.Instance.StateInfoB\003\340A\003\022\030\n"
-          + "\003uid\030\007 \001(\tB\013\340A\003\342\214\317\327\010\002\010\001\022\037\n\r"
-          + "replica_count\030\010 \001(\005B\003\340A\001H\001\210\001\001\022[\n"
-          + "\022authorization_mode\030\t \001(\01627.google.clou"
-          + "d.memorystore.v1.Instance.AuthorizationModeB\006\340A\001\340A\005\022d\n"
+          + " \001(\0132/.google.cloud.memorystore.v1.Instance.StateInfoB\004\342A\001\003\022\031\n"
+          + "\003uid\030\007 \001(\tB\014\342A\001\003\342\214\317\327\010\002\010\001\022 \n\r"
+          + "replica_count\030\010 \001(\005B\004\342A\001\001H\001\210\001\001\022Z\n"
+          + "\022authorization_mode\030\t \001(\01627.googl"
+          + "e.cloud.memorystore.v1.Instance.AuthorizationModeB\005\342A\002\001\005\022c\n"
           + "\027transit_encryption_mode\030\n"
-          + " \001(\0162;.google.cloud.memorystore.v1.Instance.TransitEncryptionModeB\006\340A\001\340A\005\022\030\n"
-          + "\013shard_count\030\013 \001(\005B\003\340A\001\022R\n"
+          + " \001(\0162;.google.cloud.memorystore.v1.Instance.TransitEncryptionModeB\005\342A\002\001\005\022\031\n"
+          + "\013shard_count\030\013 \001(\005B\004\342A\001\001\022S\n"
           + "\023discovery_endpoints\030\014"
-          + " \003(\0132..google.cloud.memorystore.v1.DiscoveryEndpointB\005\030\001\340A\003\022F\n"
+          + " \003(\0132..google.cloud.memorystore.v1.DiscoveryEndpointB\006\030\001\342A\001\003\022G\n"
           + "\tnode_type\030\r"
-          + " \001(\0162..google.cloud.memorystore.v1.Instance.NodeTypeB\003\340A\001\022O\n"
-          + "\022persistence_config\030\016 "
-          + "\001(\0132..google.cloud.memorystore.v1.PersistenceConfigB\003\340A\001\022\033\n"
-          + "\016engine_version\030\017 \001(\tB\003\340A\001\022U\n"
-          + "\016engine_configs\030\020 \003(\01328.google.c"
-          + "loud.memorystore.v1.Instance.EngineConfigsEntryB\003\340A\001\022A\n"
-          + "\013node_config\030\021 \001(\0132\'.goog"
-          + "le.cloud.memorystore.v1.NodeConfigB\003\340A\003\022]\n"
-          + "\030zone_distribution_config\030\022 \001(\01323.goog"
-          + "le.cloud.memorystore.v1.ZoneDistributionConfigB\006\340A\001\340A\005\022-\n"
+          + " \001(\0162..google.cloud.memorystore.v1.Instance.NodeTypeB\004\342A\001\001\022P\n"
+          + "\022persistence_config\030\016"
+          + " \001(\0132..google.cloud.memorystore.v1.PersistenceConfigB\004\342A\001\001\022\034\n"
+          + "\016engine_version\030\017 \001(\tB\004\342A\001\001\022V\n"
+          + "\016engine_configs\030\020 \003(\01328"
+          + ".google.cloud.memorystore.v1.Instance.EngineConfigsEntryB\004\342A\001\001\022B\n"
+          + "\013node_config\030\021 "
+          + "\001(\0132\'.google.cloud.memorystore.v1.NodeConfigB\004\342A\001\003\022\\\n"
+          + "\030zone_distribution_config\030\022"
+          + " \001(\01323.google.cloud.memorystore.v1.ZoneDistributionConfigB\005\342A\002\001\005\022.\n"
           + "\033deletion_protection_enabled\030\023"
-          + " \001(\010B\003\340A\001H\002\210\001\001\022V\n"
-          + "\024psc_auto_connections\030\024"
-          + " \003(\0132..google.cloud.memorystore.v1.PscAutoConnectionB\010\030\001\340A\001\340A\005\022U\n"
-          + "\026psc_attachment_details\030\025"
-          + " \003(\01320.google.cloud.memorystore.v1.PscAttachmentDetailB\003\340A\003\022N\n"
-          + "\tendpoints\030\031"
-          + " \003(\01326.google.cloud.memorystore.v1.Instance.InstanceEndpointB\003\340A\001\022@\n"
+          + " \001(\010B\004\342A\001\001H\002\210\001\001\022U\n"
+          + "\024psc_auto_connections\030\024 \003(\0132..google.cloud.me"
+          + "morystore.v1.PscAutoConnectionB\007\030\001\342A\002\001\005\022V\n"
+          + "\026psc_attachment_details\030\025 \003(\01320.google"
+          + ".cloud.memorystore.v1.PscAttachmentDetailB\004\342A\001\003\022O\n"
+          + "\tendpoints\030\031 \003(\01326.google.clou"
+          + "d.memorystore.v1.Instance.InstanceEndpointB\004\342A\001\001\022?\n"
           + "\004mode\030\032"
-          + " \001(\0162*.google.cloud.memorystore.v1.Instance.ModeB\006\340A\001\340A\005\022/\n"
+          + " \001(\0162*.google.cloud.memorystore.v1.Instance.ModeB\005\342A\002\001\005\022.\n"
           + "\032simulate_maintenance_event\030\033"
-          + " \001(\010B\006\340A\001\340A\004H\003\210\001\001\022+\n"
+          + " \001(\010B\005\342A\002\001\004H\003\210\001\001\022*\n"
           + "\024ondemand_maintenance\030\034"
-          + " \001(\010B\010\030\001\340A\001\340A\004H\004\210\001\001\022\"\n\r"
-          + "satisfies_pzs\030\035 \001(\010B\006\340A\003\340A\001H\005\210\001\001\022\"\n\r"
-          + "satisfies_pzi\030\036 \001(\010B\006\340A\003\340A\001H\006\210\001\001\022O\n"
+          + " \001(\010B\007\030\001\342A\002\001\004H\004\210\001\001\022!\n\r"
+          + "satisfies_pzs\030\035 \001(\010B\005\342A\002\003\001H\005\210\001\001\022!\n\r"
+          + "satisfies_pzi\030\036 \001(\010B\005\342A\002\003\001H\006\210\001\001\022P\n"
           + "\022maintenance_policy\030\037"
-          + " \001(\0132..google.cloud.memorystore.v1.MaintenancePolicyB\003\340A\001\022S\n"
-          + "\024maintenance_schedule\030 "
-          + " \001(\01320.google.cloud.memorystore.v1.MaintenanceScheduleB\003\340A\003\022k\n"
-          + "!cross_instance_replication_config\030! \001(\0132;."
-          + "google.cloud.memorystore.v1.CrossInstanceReplicationConfigB\003\340A\001\022;\n"
+          + " \001(\0132..google.cloud.memorystore.v1.MaintenancePolicyB\004\342A\001\001\022T\n"
+          + "\024maintenance_schedule\030  \001(\01320.google.clo"
+          + "ud.memorystore.v1.MaintenanceScheduleB\004\342A\001\003\022l\n"
+          + "!cross_instance_replication_config\030!"
+          + " \001(\0132;.google.cloud.memorystore.v1.CrossInstanceReplicationConfigB\004\342A\001\001\022<\n"
           + ")async_instance_endpoints_deletion_enabled\030,"
-          + " \001(\010B\003\340A\001H\007\210\001\001\022?\n"
-          + "\007kms_key\030- \001(\tB)\340A\001\372A#\n"
-          + "!cloudkms.googleapis.com/CryptoKeyH\010\210\001\001\022I\n"
+          + " \001(\010B\004\342A\001\001H\007\210\001\001\022@\n"
+          + "\007kms_key\030- \001(\tB*\342A\001\001\372A#\n"
+          + "!cloudkms.googleapis.com/CryptoKeyH\010\210\001\001\022J\n"
           + "\017encryption_info\030."
-          + " \001(\0132+.google.cloud.memorystore.v1.EncryptionInfoB\003\340A\003\022S\n"
-          + "\021backup_collection\030/ \001(\tB3\340A\003\372A-\n"
-          + "+memorystore.googleapis.com/BackupCollectionH\t\210\001\001\022X\n"
-          + "\027automated_backup_config\0300 \001(\01322.google.cloud.me"
-          + "morystore.v1.AutomatedBackupConfigB\003\340A\001\022%\n"
-          + "\023maintenance_version\0301 \001(\tB\003\340A\001H\n"
-          + "\210\001\001\022/\n"
-          + "\035effective_maintenance_version\0302 \001(\tB\003\340A\003H\013\210\001\001\022+\n"
-          + "\036available_maintenance_versions\0303 \003(\tB\003\340A\003\022.\n"
-          + "\034allow_fewer_zones_deployment\0306 \001(\010B\010\030\001\340A\001\340A\005\022W\n"
-          + "\016server_ca_mode\0308"
-          + " \001(\01622.google.cloud.memorystore.v1.Instance.ServerCaModeB\006\340A\001\340A\005H\014\210\001\001\022G\n"
-          + "\016server_ca_pool\0309 \001(\tB*\340A\001\340A\005\372A!\n"
+          + " \001(\0132+.google.cloud.memorystore.v1.EncryptionInfoB\004\342A\001\003\022T\n"
+          + "\021backup_collection\030/ \001(\tB4\342A\001\003\372A-\n"
+          + "+memorystore.googleapis.com/BackupCollectionH\t\210\001\001\022Y\n"
+          + "\027automated_backup_config\0300 \001(\01322.g"
+          + "oogle.cloud.memorystore.v1.AutomatedBackupConfigB\004\342A\001\001\022&\n"
+          + "\023maintenance_version\0301 \001(\tB\004\342A\001\001H\n"
+          + "\210\001\001\0220\n"
+          + "\035effective_maintenance_version\0302 \001("
+          + "\tB\004\342A\001\003H\013\210\001\001\022,\n"
+          + "\036available_maintenance_versions\0303 \003(\tB\004\342A\001\003\022-\n"
+          + "\034allow_fewer_zones_deployment\0306 \001(\010B\007\030\001\342A\002\001\005\022V\n"
+          + "\016server_ca_mode\0308 \001(\01622.google.cloud.mem"
+          + "orystore.v1.Instance.ServerCaModeB\005\342A\002\001\005H\014\210\001\001\022F\n"
+          + "\016server_ca_pool\0309 \001(\tB)\342A\002\001\005\372A!\n"
           + "\037privateca.googleapis.com/CaPoolH\r"
-          + "\210\001\001\022.\n"
+          + "\210\001\001\022-\n"
           + "\031rotate_server_certificate\030:"
-          + " \001(\010B\006\340A\001\340A\004H\016\210\001\001\022K\n"
-          + "\020migration_config\030;"
-          + " \001(\0132,.google.cloud.memorystore.v1.MigrationConfigB\003\340A\003\032\244\003\n"
-          + "\tStateInfo\022V\n"
-          + "\013update_info\030\001 \001(\0132:.google.cloud.me"
-          + "morystore.v1.Instance.StateInfo.UpdateInfoB\003\340A\003H\000\032\266\002\n\n"
-          + "UpdateInfo\022$\n"
-          + "\022target_shard_count\030\001 \001(\005B\003\340A\003H\000\210\001\001\022&\n"
-          + "\024target_replica_count\030\002 \001(\005B\003\340A\003H\001\210\001\001\022\'\n"
-          + "\025target_engine_version\030\003 \001(\tB\003\340A\003H\002\210\001\001\022R\n"
+          + " \001(\010B\005\342A\002\001\004H\016\210\001\001\022L\n"
+          + "\020migration_config\030; \001(\0132,.google."
+          + "cloud.memorystore.v1.MigrationConfigB\004\342A\001\003\022F\n\n"
+          + "acl_policy\030< \001(\tB-\342A\001\001\372A&\n"
+          + "$memorystore.googleapis.com/AclPolicyH\017\210\001\001\022I\n"
+          + "\017acl_policy_info\030>"
+          + " \001(\0132*.google.cloud.memorystore.v1.AclPolicyInfoB\004\342A\001\003\032\251\003\n"
+          + "\tStateInfo\022W\n"
+          + "\013update_info\030\001 \001(\0132:.google.cloud."
+          + "memorystore.v1.Instance.StateInfo.UpdateInfoB\004\342A\001\003H\000\032\272\002\n\n"
+          + "UpdateInfo\022%\n"
+          + "\022target_shard_count\030\001 \001(\005B\004\342A\001\003H\000\210\001\001\022\'\n"
+          + "\024target_replica_count\030\002 \001(\005B\004\342A\001\003H\001\210\001\001\022(\n"
+          + "\025target_engine_version\030\003 \001(\tB\004\342A\001\003H\002\210\001\001\022S\n"
           + "\020target_node_type\030\004"
-          + " \001(\0162..google.cloud.memorystore.v1.Instance.NodeTypeB\003\340A\003H\003\210\001\001B\025\n"
+          + " \001(\0162..google.cloud.memorystore.v1.Instance.NodeTypeB\004\342A\001\003H\003\210\001\001B\025\n"
           + "\023_target_shard_countB\027\n"
           + "\025_target_replica_countB\030\n"
           + "\026_target_engine_versionB\023\n"
           + "\021_target_node_typeB\006\n"
-          + "\004info\032$\n"
-          + "\017GcsBackupSource\022\021\n"
-          + "\004uris\030\001 \003(\tB\003\340A\001\032*\n"
-          + "\023ManagedBackupSource\022\023\n"
-          + "\006backup\030\001 \001(\tB\003\340A\001\032d\n"
-          + "\020InstanceEndpoint\022P\n"
-          + "\013connections\030\001"
-          + " \003(\01326.google.cloud.memorystore.v1.Instance.ConnectionDetailB\003\340A\001\032\272\001\n"
-          + "\020ConnectionDetail\022R\n"
+          + "\004info\032%\n"
+          + "\017GcsBackupSource\022\022\n"
+          + "\004uris\030\001 \003(\tB\004\342A\001\001\032+\n"
+          + "\023ManagedBackupSource\022\024\n"
+          + "\006backup\030\001 \001(\tB\004\342A\001\001\032e\n"
+          + "\020InstanceEndpoint\022Q\n"
+          + "\013connections\030\001 \003(\01326.google.cloud.me"
+          + "morystore.v1.Instance.ConnectionDetailB\004\342A\001\001\032\273\001\n"
+          + "\020ConnectionDetail\022S\n"
           + "\023psc_auto_connection\030\001"
-          + " \001(\0132..google.cloud.memorystore.v1.PscAutoConnectionB\003\340A\005H\000\022D\n"
-          + "\016psc_connection\030\002 "
-          + "\001(\0132*.google.cloud.memorystore.v1.PscConnectionH\000B\014\n\n"
+          + " \001(\0132..google.cloud.memorystore.v1.PscAutoConnectionB\004\342A\001\005H\000\022D\n"
+          + "\016psc_connection\030\002"
+          + " \001(\0132*.google.cloud.memorystore.v1.PscConnectionH\000B\014\n\n"
           + "connection\032-\n"
           + "\013LabelsEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
@@ -498,10 +565,9 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
           + "\027CUSTOMER_MANAGED_CAS_CA\020\003\0225\n"
           + "-SERVER_CA_MODE_GOOGLE_MANAGED_PER_INSTANCE_CA\020\001\032\002\010\001\022/\n"
           + "\'SERVER_CA_MODE_GOOGLE_MANAGED_SHARED_CA\020\002\032\002\010\001\022.\n"
-          + "&SERVER_CA_M"
-          + "ODE_CUSTOMER_MANAGED_CAS_CA\020\003\032\002\010\001\032\002\020\001:{\352Ax\n"
-          + "#memorystore.googleapis.com/Instance\022"
-          + "<projects/{project}/locations/{location}/instances/{instance}*"
+          + "&SERVER_CA_MODE_CUSTOMER_MANAGED_CAS_CA\020\003\032\002\010\001\032\002\020\001:{\352Ax\n"
+          + "#memorystore.googleapis.co"
+          + "m/Instance\022<projects/{project}/locations/{location}/instances/{instance}*"
           + "\tinstances2\010instanceB\020\n"
           + "\016import_sourcesB\020\n"
           + "\016_replica_countB\036\n"
@@ -517,91 +583,156 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
           + "\036_effective_maintenance_versionB\021\n"
           + "\017_server_ca_modeB\021\n"
           + "\017_server_ca_poolB\034\n"
-          + "\032_rotate_server_certificate\"\260\001\n"
-          + "\025StartMigrationRequest\022R\n"
-          + "\023self_managed_source\030\002 \001(\0132..google.cloud.m"
-          + "emorystore.v1.SelfManagedSourceB\003\340A\002H\000\0229\n"
-          + "\004name\030\001 \001(\tB+\340A\002\372A%\n"
+          + "\032_rotate_server_certificateB\r\n"
+          + "\013_acl_policy\"\312\002\n\r"
+          + "AclPolicyInfo\022I\n"
+          + "\022applied_acl_policy\030\001 \001(\tB-\342A\001\003\372A&\n"
+          + "$memorystore.googleapis.com/AclPolicy\022Z\n"
+          + "\033applied_acl_policy_revision\030\002 \001(\tB5\342A\001\003\372A.\n"
+          + ",memorystore.googleapis.com/AclPolicyRevision\0220\n"
+          + "\"applied_acl_policy_revision_number\030\003 \001(\003B\004\342A\001\003\022`\n"
+          + "\034acl_policy_revision_statuses\030\004 \003(\01324.google.clo"
+          + "ud.memorystore.v1.AclPolicyRevisionStatusB\004\342A\001\003\"\262\001\n"
+          + "\025StartMigrationRequest\022S\n"
+          + "\023self_managed_source\030\002 \001(\0132..google.cloud.me"
+          + "morystore.v1.SelfManagedSourceB\004\342A\001\002H\000\022:\n"
+          + "\004name\030\001 \001(\tB,\342A\001\002\372A%\n"
           + "#memorystore.googleapis.com/InstanceB\010\n"
-          + "\006source\"g\n"
-          + "\026FinishMigrationRequest\0229\n"
-          + "\004name\030\001 \001(\tB+\340A\002\372A%\n"
-          + "#memorystore.googleapis.com/Instance\022\022\n"
-          + "\005force\030\002 \001(\010B\003\340A\001\"\225\001\n"
-          + "\021SelfManagedSource\022\037\n\n"
-          + "ip_address\030\001 \001(\tB\013\340A\002\342\214\317\327\010\002\010\002\022\021\n"
-          + "\004port\030\002 \001(\005B\003\340A\002\022L\n"
-          + "\022network_attachment\030\003 \001(\tB0\340A\002\372A*\n"
-          + "(compute.googleapis.com/NetworkAttachment\"\312\002\n"
-          + "\017MigrationConfig\022R\n"
+          + "\006source\"i\n"
+          + "\026FinishMigrationRequest\022:\n"
+          + "\004name\030\001 \001(\tB,\342A\001\002\372A%\n"
+          + "#memorystore.googleapis.com/Instance\022\023\n"
+          + "\005force\030\002 \001(\010B\004\342A\001\001\"\230\001\n"
+          + "\021SelfManagedSource\022 \n"
+          + "\n"
+          + "ip_address\030\001 \001(\tB\014\342A\001\002\342\214\317\327\010\002\010\002\022\022\n"
+          + "\004port\030\002 \001(\005B\004\342A\001\002\022M\n"
+          + "\022network_attachment\030\003 \001(\tB1\342A\001\002\372A*\n"
+          + "(compute.googleapis.com/NetworkAttachment\"\315\002\n"
+          + "\017MigrationConfig\022S\n"
           + "\023self_managed_source\030\002"
-          + " \001(\0132..google.cloud.memorystore.v1.SelfManagedSourceB\003\340A\003H\000\022F\n"
-          + "\005state\030\001 "
-          + "\001(\01622.google.cloud.memorystore.v1.MigrationConfig.StateB\003\340A\003\022#\n"
-          + "\026force_finish_migration\030\004 \001(\010B\003\340A\003\"l\n"
+          + " \001(\0132..google.cloud.memorystore.v1.SelfManagedSourceB\004\342A\001\003H\000\022G\n"
+          + "\005state\030\001"
+          + " \001(\01622.google.cloud.memorystore.v1.MigrationConfig.StateB\004\342A\001\003\022$\n"
+          + "\026force_finish_migration\030\004 \001(\010B\004\342A\001\003\"l\n"
           + "\005State\022\025\n"
           + "\021STATE_UNSPECIFIED\020\000\022\017\n"
           + "\013ROLLED_BACK\020\001\022\020\n"
           + "\014ROLLING_BACK\020\005\022\033\n"
           + "\027REPLICATION_ESTABLISHED\020\006\022\014\n"
           + "\010MIGRATED\020\004B\010\n"
-          + "\006source\"\332\003\n"
-          + "\025AutomatedBackupConfig\022r\n"
-          + "\030fixed_frequency_schedule\030\002 \001(\0132I."
-          + "google.cloud.memorystore.v1.AutomatedBac"
-          + "kupConfig.FixedFrequencyScheduleB\003\340A\001H\000\022j\n"
-          + "\025automated_backup_mode\030\001 \001(\0162F.google."
-          + "cloud.memorystore.v1.AutomatedBackupConfig.AutomatedBackupModeB\003\340A\001\0221\n"
-          + "\tretention\030\003 \001(\0132\031.google.protobuf.DurationB\003\340A\001\032I\n"
-          + "\026FixedFrequencySchedule\022/\n\n"
-          + "start_time\030\002 \001(\0132\026.google.type.TimeOfDayB\003\340A\002\"W\n"
+          + "\006source\"\345\004\n"
+          + "\tAclPolicy\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\0229\n"
+          + "\005rules\030\002 \003(\0132$.go"
+          + "ogle.cloud.memorystore.v1.AclRuleB\004\342A\001\002\022A\n"
+          + "\005state\030\003"
+          + " \001(\0162,.google.cloud.memorystore.v1.AclPolicy.StateB\004\342A\001\003\022\027\n"
+          + "\004etag\030\005 \001(\tB\004\342A\001\003H\000\210\001\001\022g\n"
+          + "\037instance_acl_policy_attachments\030\006"
+          + " \003(\01328.google.cloud.memorystore.v1.InstanceAclPolicyAttachmentB\004\342A\001\003\0225\n"
+          + "\013create_time\030\007"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
+          + "\013update_time\030\010"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\"F\n"
+          + "\005State\022\025\n"
+          + "\021STATE_UNSPECIFIED\020\000\022\n\n"
+          + "\006ACTIVE\020\001\022\014\n"
+          + "\010UPDATING\020\002\022\014\n"
+          + "\010DELETING\020\003:\204\001\352A\200\001\n"
+          + "$memorystore.googleapis.com/AclPolicy\022@projects/{proje"
+          + "ct}/locations/{location}/aclPolicies/{acl_policy}*\013aclPolicies2\taclPolicyB\007\n"
+          + "\005_etag\"\272\003\n"
+          + "\021AclPolicyRevision\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022\035\n"
+          + "\017revision_number\030\002 \001(\003B\004\342A\001\003\022>\n"
+          + "\010snapshot\030\003"
+          + " \001(\0132&.google.cloud.memorystore.v1.AclPolicyB\004\342A\001\003\0225\n"
+          + "\013create_time\030\004"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022H\n"
+          + "\022attached_instances\030\005 \003(\tB,\342A\001\003\372A%\n"
+          + "#memorystore.googleapis.com/Instance:\260\001\352A\254\001\n"
+          + ",memorystore.googleapis.com/AclPolicyRevisio"
+          + "n\022Uprojects/{project}/locations/{location}/aclPolicies/{acl_policy}/revisions/{r"
+          + "evision}*\022aclPolicyRevisions2\021aclPolicyRevision\"\314\002\n"
+          + "\027AclPolicyRevisionStatus\022R\n"
+          + "\023acl_policy_revision\030\001 \001(\tB5\342A\001\003\372A.\n"
+          + ",memorystore.googleapis.com/AclPolicyRevision\022(\n"
+          + "\032acl_policy_revision_number\030\002 \001(\003B\004\342A\001\003\022O\n"
+          + "\005state\030\003 \001(\0162:.google.cloud.memoryst"
+          + "ore.v1.AclPolicyRevisionStatus.StateB\004\342A\001\003\022\033\n\r"
+          + "error_message\030\004 \001(\tB\004\342A\001\003\"E\n"
+          + "\005State\022\025\n"
+          + "\021STATE_UNSPECIFIED\020\000\022\014\n"
+          + "\010APPLYING\020\001\022\013\n"
+          + "\007APPLIED\020\002\022\n\n"
+          + "\006FAILED\020\003\"\277\001\n"
+          + "\033InstanceAclPolicyAttachment\022>\n"
+          + "\010instance\030\001 \001(\tB,\342A\001\003\372A%\n"
+          + "#memorystore.googleapis.com/Instance\022`\n"
+          + "\034acl_policy_revision_statuses\030\002 \003(\01324.g"
+          + "oogle.cloud.memorystore.v1.AclPolicyRevisionStatusB\004\342A\001\003\"5\n"
+          + "\007AclRule\022\026\n"
+          + "\010username\030\001 \001(\tB\004\342A\001\002\022\022\n"
+          + "\004rule\030\002 \001(\tB\004\342A\001\002\"\336\003\n"
+          + "\025AutomatedBackupConfig\022s\n"
+          + "\030fixed_frequency_schedule\030\002 \001(\0132I.google.cloud.memorystore.v"
+          + "1.AutomatedBackupConfig.FixedFrequencyScheduleB\004\342A\001\001H\000\022k\n"
+          + "\025automated_backup_mode\030\001 \001(\0162F.google.cloud.memorystore.v1.Auto"
+          + "matedBackupConfig.AutomatedBackupModeB\004\342A\001\001\0222\n"
+          + "\tretention\030\003 \001(\0132\031.google.protobuf.DurationB\004\342A\001\001\032J\n"
+          + "\026FixedFrequencySchedule\0220\n\n"
+          + "start_time\030\002 \001(\0132\026.google.type.TimeOfDayB\004\342A\001\002\"W\n"
           + "\023AutomatedBackupMode\022%\n"
           + "!AUTOMATED_BACKUP_MODE_UNSPECIFIED\020\000\022\014\n"
           + "\010DISABLED\020\001\022\013\n"
           + "\007ENABLED\020\002B\n\n"
-          + "\010schedule\"\275\004\n"
-          + "\020BackupCollection\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\010\022!\n"
-          + "\014instance_uid\030\003 \001(\tB\013\340A\003\342\214\317\327\010\002\010\001\022=\n"
-          + "\010instance\030\004 \001(\tB+\340A\003\372A%\n"
-          + "#memorystore.googleapis.com/Instance\022:\n"
-          + "\007kms_key\030\005 \001(\tB)\340A\003\372A#\n"
-          + "!cloudkms.googleapis.com/CryptoKey\022\030\n"
-          + "\003uid\030\006 \001(\tB\013\340A\003\342\214\317\327\010\002\010\001\0224\n"
-          + "\013create_time\030\007 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022$\n"
-          + "\027total_backup_size_bytes\030\010 \001(\003B\003\340A\003\022\037\n"
+          + "\010schedule\"\306\004\n"
+          + "\020BackupCollection\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022\"\n"
+          + "\014instance_uid\030\003 \001("
+          + "\tB\014\342A\001\003\342\214\317\327\010\002\010\001\022>\n"
+          + "\010instance\030\004 \001(\tB,\342A\001\003\372A%\n"
+          + "#memorystore.googleapis.com/Instance\022;\n"
+          + "\007kms_key\030\005 \001(\tB*\342A\001\003\372A#\n"
+          + "!cloudkms.googleapis.com/CryptoKey\022\031\n"
+          + "\003uid\030\006 \001(\tB\014\342A\001\003\342\214\317\327\010\002\010\001\0225\n"
+          + "\013create_time\030\007"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022%\n"
+          + "\027total_backup_size_bytes\030\010 \001(\003B\004\342A\001\003\022 \n"
           + "\022total_backup_count\030\n"
-          + " \001(\003B\003\340A\003\0229\n"
+          + " \001(\003B\004\342A\001\003\022:\n"
           + "\020last_backup_time\030\013"
-          + " \001(\0132\032.google.protobuf.TimestampB\003\340A\003:\245\001\352A\241\001\n"
-          + "+memorystore.googleapis.com/BackupCollection\022Mproj"
-          + "ects/{project}/locations/{location}/back"
-          + "upCollections/{backup_collection}*\021backupCollections2\020backupCollection\"\220\010\n"
-          + "\006Backup\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\010\0224\n"
-          + "\013create_time\030\002 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022=\n"
-          + "\010instance\030\003 \001(\tB+\340A\003\372A%\n"
-          + "#memorystore.googleapis.com/Instance\022!\n"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003:\245\001\352A\241\001\n"
+          + "+memorystore.googleapis.com/BackupCollection\022Mprojects/{project"
+          + "}/locations/{location}/backupCollections"
+          + "/{backup_collection}*\021backupCollections2\020backupCollection\"\237\010\n"
+          + "\006Backup\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\0225\n"
+          + "\013create_time\030\002"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022>\n"
+          + "\010instance\030\003 \001(\tB,\342A\001\003\372A%\n"
+          + "#memorystore.googleapis.com/Instance\022\"\n"
           + "\014instance_uid\030\004 \001("
-          + "\tB\013\340A\003\342\214\317\327\010\002\010\001\022\035\n"
-          + "\020total_size_bytes\030\005 \001(\003B\003\340A\003\0224\n"
+          + "\tB\014\342A\001\003\342\214\317\327\010\002\010\001\022\036\n"
+          + "\020total_size_bytes\030\005 \001(\003B\004\342A\001\003\0225\n"
           + "\013expire_time\030\006"
-          + " \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022\033\n"
-          + "\016engine_version\030\007 \001(\tB\003\340A\003\022B\n"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022\034\n"
+          + "\016engine_version\030\007 \001(\tB\004\342A\001\003\022C\n"
           + "\014backup_files\030\010"
-          + " \003(\0132\'.google.cloud.memorystore.v1.BackupFileB\003\340A\003\022F\n"
+          + " \003(\0132\'.google.cloud.memorystore.v1.BackupFileB\004\342A\001\003\022G\n"
           + "\tnode_type\030\t"
-          + " \001(\0162..google.cloud.memorystore.v1.Instance.NodeTypeB\003\340A\003\022\032\n\r"
+          + " \001(\0162..google.cloud.memorystore.v1.Instance.NodeTypeB\004\342A\001\003\022\033\n\r"
           + "replica_count\030\n"
-          + " \001(\005B\003\340A\003\022\030\n"
-          + "\013shard_count\030\013 \001(\005B\003\340A\003\022H\n"
+          + " \001(\005B\004\342A\001\003\022\031\n"
+          + "\013shard_count\030\013 \001(\005B\004\342A\001\003\022I\n"
           + "\013backup_type\030\014"
-          + " \001(\0162..google.cloud.memorystore.v1.Backup.BackupTypeB\003\340A\003\022=\n"
+          + " \001(\0162..google.cloud.memorystore.v1.Backup.BackupTypeB\004\342A\001\003\022>\n"
           + "\005state\030\r"
-          + " \001(\0162).google.cloud.memorystore.v1.Backup.StateB\003\340A\003\022I\n"
+          + " \001(\0162).google.cloud.memorystore.v1.Backup.StateB\004\342A\001\003\022J\n"
           + "\017encryption_info\030\016 \001"
-          + "(\0132+.google.cloud.memorystore.v1.EncryptionInfoB\003\340A\003\022\030\n"
-          + "\003uid\030\017 \001(\tB\013\340A\003\342\214\317\327\010\002\010\001\"G\n\n"
+          + "(\0132+.google.cloud.memorystore.v1.EncryptionInfoB\004\342A\001\003\022\031\n"
+          + "\003uid\030\017 \001(\tB\014\342A\001\003\342\214\317\327\010\002\010\001\"G\n\n"
           + "BackupType\022\033\n"
           + "\027BACKUP_TYPE_UNSPECIFIED\020\000\022\r\n"
           + "\tON_DEMAND\020\001\022\r\n"
@@ -612,141 +743,148 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
           + "\006ACTIVE\020\002\022\014\n"
           + "\010DELETING\020\003\022\r\n"
           + "\tSUSPENDED\020\004:\230\001\352A\224\001\n"
-          + "!memorystore.googleapis.com/Backup\022^projects/{project}/locations/{location"
-          + "}/backupCollections/{backup_collection}/backups/{backup}*\007backups2\006backup\"s\n\n"
-          + "BackupFile\022\026\n"
-          + "\tfile_name\030\001 \001(\tB\003\340A\003\022\027\n\n"
-          + "size_bytes\030\002 \001(\003B\003\340A\003\0224\n"
+          + "!memorystore.googleapis.com/Backup\022^projects/{project}/locations/{locati"
+          + "on}/backupCollections/{backup_collection}/backups/{backup}*\007backups2\006backup\"v\n\n"
+          + "BackupFile\022\027\n"
+          + "\tfile_name\030\001 \001(\tB\004\342A\001\003\022\030\n\n"
+          + "size_bytes\030\002 \001(\003B\004\342A\001\003\0225\n"
           + "\013create_time\030\003"
-          + " \001(\0132\032.google.protobuf.TimestampB\003\340A\003\"\236\007\n"
-          + "\036CrossInstanceReplicationConfig\022d\n\r"
-          + "instance_role\030\001 \001(\0162H.google.cloud.memorystore.v1.C"
-          + "rossInstanceReplicationConfig.InstanceRoleB\003\340A\002\022i\n"
-          + "\020primary_instance\030\002 \001(\0132J.goog"
-          + "le.cloud.memorystore.v1.CrossInstanceReplicationConfig.RemoteInstanceB\003\340A\001\022l\n"
-          + "\023secondary_instances\030\003 \003(\0132J.google.cloud.m"
-          + "emorystore.v1.CrossInstanceReplicationConfig.RemoteInstanceB\003\340A\001\0224\n"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\"\247\007\n"
+          + "\036CrossInstanceReplicationConfig\022e\n\r"
+          + "instance_role\030\001 \001(\0162H.google.cloud.memorystore"
+          + ".v1.CrossInstanceReplicationConfig.InstanceRoleB\004\342A\001\002\022j\n"
+          + "\020primary_instance\030\002 \001(\0132J.google.cloud.memorystore.v1.CrossInsta"
+          + "nceReplicationConfig.RemoteInstanceB\004\342A\001\001\022m\n"
+          + "\023secondary_instances\030\003 \003(\0132J.google."
+          + "cloud.memorystore.v1.CrossInstanceReplicationConfig.RemoteInstanceB\004\342A\001\001\0225\n"
           + "\013update_time\030\004"
-          + " \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022_\n\n"
-          + "membership\030\005 \001(\0132F.google.cloud.memory"
-          + "store.v1.CrossInstanceReplicationConfig.MembershipB\003\340A\003\032i\n"
-          + "\016RemoteInstance\022=\n"
-          + "\010instance\030\001 \001(\tB+\340A\001\372A%\n"
-          + "#memorystore.googleapis.com/Instance\022\030\n"
-          + "\003uid\030\002 \001(\tB\013\340A\003\342\214\317\327\010\002\010\001\032\345\001\n\n"
-          + "Membership\022i\n"
-          + "\020primary_instance\030\001 \001(\0132J.google.cloud.memorystore.v1.CrossI"
-          + "nstanceReplicationConfig.RemoteInstanceB\003\340A\003\022l\n"
-          + "\023secondary_instances\030\002 \003(\0132J.goog"
-          + "le.cloud.memorystore.v1.CrossInstanceReplicationConfig.RemoteInstanceB\003\340A\003\"S\n"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022`\n\n"
+          + "membership\030\005 \001(\0132F.google.clo"
+          + "ud.memorystore.v1.CrossInstanceReplicationConfig.MembershipB\004\342A\001\003\032k\n"
+          + "\016RemoteInstance\022>\n"
+          + "\010instance\030\001 \001(\tB,\342A\001\001\372A%\n"
+          + "#memorystore.googleapis.com/Instance\022\031\n"
+          + "\003uid\030\002 \001("
+          + "\tB\014\342A\001\003\342\214\317\327\010\002\010\001\032\347\001\n\n"
+          + "Membership\022j\n"
+          + "\020primary_instance\030\001 \001(\0132J.google.cloud.memorysto"
+          + "re.v1.CrossInstanceReplicationConfig.RemoteInstanceB\004\342A\001\003\022m\n"
+          + "\023secondary_instances\030\002 \003(\0132J.google.cloud.memorystore.v1.Cro"
+          + "ssInstanceReplicationConfig.RemoteInstanceB\004\342A\001\003\"S\n"
           + "\014InstanceRole\022\035\n"
           + "\031INSTANCE_ROLE_UNSPECIFIED\020\000\022\010\n"
           + "\004NONE\020\001\022\013\n"
-          + "\007PRIMARY\020\002\022\r\n"
-          + "\tSECONDARY\020\003\"\355\002\n\r"
-          + "TokenAuthUser\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\010\022D\n"
-          + "\005state\030\002"
-          + " \001(\01620.google.cloud.memorystore.v1.TokenAuthUser.StateB\003\340A\003\"T\n"
+          + "\007PRIMARY\020\002\022\r"
+          + "\n"
+          + "\tSECONDARY\020\003\"\357\002\n\r"
+          + "TokenAuthUser\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022E\n"
+          + "\005state\030\002 \001(\01620.google.clou"
+          + "d.memorystore.v1.TokenAuthUser.StateB\004\342A\001\003\"T\n"
           + "\005State\022\025\n"
           + "\021STATE_UNSPECIFIED\020\000\022\n\n"
           + "\006ACTIVE\020\001\022\014\n"
           + "\010CREATING\020\002\022\014\n"
           + "\010UPDATING\020\003\022\014\n"
           + "\010DELETING\020\004:\254\001\352A\250\001\n"
-          + "(memorystore.googleapis.com/TokenAuthUser\022]projects/{project}/locations/{locatio"
-          + "n}/instances/{instance}/tokenAuthUsers/{token_auth_user}*\016tokenAuthUsers2\r"
-          + "tokenAuthUser\"\255\003\n"
-          + "\tAuthToken\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\010\022\022\n"
-          + "\005token\030\002 \001(\tB\003\340A\003\0224\n"
-          + "\013create_time\030\003 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022@\n"
-          + "\005state\030\004"
-          + " \001(\0162,.google.cloud.memorystore.v1.AuthToken.StateB\003\340A\003\"F\n"
+          + "(memorystore.googleapis.com/TokenAuthUser\022]projects/{project}/lo"
+          + "cations/{location}/instances/{instance}/"
+          + "tokenAuthUsers/{token_auth_user}*\016tokenAuthUsers2\r"
+          + "tokenAuthUser\"\261\003\n"
+          + "\tAuthToken\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022\023\n"
+          + "\005token\030\002 \001(\tB\004\342A\001\003\0225\n"
+          + "\013create_time\030\003"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022A\n"
+          + "\005state\030\004 \001(\0162,.google.cl"
+          + "oud.memorystore.v1.AuthToken.StateB\004\342A\001\003\"F\n"
           + "\005State\022\025\n"
           + "\021STATE_UNSPECIFIED\020\000\022\n\n"
           + "\006ACTIVE\020\001\022\014\n"
           + "\010CREATING\020\002\022\014\n"
           + "\010DELETING\020\003:\270\001\352A\264\001\n"
-          + "$memorystore.googleapis.com/AuthToken\022uprojects/{project}/lo"
-          + "cations/{location}/instances/{instance}/"
-          + "tokenAuthUsers/{token_auth_user}/authTokens/{auth_token}*\n"
-          + "authTokens2\tauthToken\"\335\001\n"
-          + "\021MaintenancePolicy\0224\n"
-          + "\013create_time\030\001 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0224\n"
-          + "\013update_time\030\002 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022\\\n"
-          + "\031weekly_maintenance_window\030\003"
-          + " \003(\01324.google.cloud.memorystore.v1.WeeklyMaintenanceWindowB\003\340A\001\"t\n"
-          + "\027WeeklyMaintenanceWindow\022(\n"
-          + "\003day\030\001 \001(\0162\026.google.type.DayOfWeekB\003\340A\001\022/\n\n"
-          + "start_time\030\002 \001(\0132\026.google.type.TimeOfDayB\003\340A\001\"}\n"
-          + "\023MaintenanceSchedule\0223\n\n"
-          + "start_time\030\001 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0221\n"
+          + "$memorystore.googleapis.com/AuthToken\022uprojects/{project}/locations/{location}/i"
+          + "nstances/{instance}/tokenAuthUsers/{token_auth_user}/authTokens/{auth_token}*\n"
+          + "authTokens2\tauthToken\"\340\001\n"
+          + "\021MaintenancePolicy\0225\n"
+          + "\013create_time\030\001"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
+          + "\013update_time\030\002"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022]\n"
+          + "\031weekly_maintenance_window\030\003 \003(\01324.google.clou"
+          + "d.memorystore.v1.WeeklyMaintenanceWindowB\004\342A\001\001\"v\n"
+          + "\027WeeklyMaintenanceWindow\022)\n"
+          + "\003day\030\001 \001(\0162\026.google.type.DayOfWeekB\004\342A\001\001\0220\n\n"
+          + "start_time\030\002 \001(\0132\026.google.type.TimeOfDayB\004\342A\001\001\"\177\n"
+          + "\023MaintenanceSchedule\0224\n\n"
+          + "start_time\030\001 \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0222\n"
           + "\010end_time\030\002"
-          + " \001(\0132\032.google.protobuf.TimestampB\003\340A\003\"\256\001\n"
-          + "\023PscAttachmentDetail\022L\n"
-          + "\022service_attachment\030\001 \001(\tB0\340A\003\372A*\n"
-          + "(compute.googleapis.com/ServiceAttachment\022I\n"
-          + "\017connection_type\030\004 \001(\0162+.go"
-          + "ogle.cloud.memorystore.v1.ConnectionTypeB\003\340A\003\"\373\003\n"
-          + "\021PscAutoConnection\022\023\n"
-          + "\004port\030\t \001(\005B\003\340A\001H\000\022\036\n"
-          + "\021psc_connection_id\030\001 \001(\tB\003\340A\003\022\037\n\n"
-          + "ip_address\030\002 \001(\tB\013\340A\003\342\214\317\327\010\002\010\002\022F\n"
-          + "\017forwarding_rule\030\003 \001(\tB-\340A\003\372A\'\n"
-          + "%compute.googleapis.com/ForwardingRule\022\027\n\n"
-          + "project_id\030\004 \001(\tB\003\340A\002\0227\n"
-          + "\007network\030\005 \001(\tB&\340A\002\372A \n"
-          + "\036compute.googleapis.com/Network\022L\n"
-          + "\022service_attachment\030\006 \001(\tB0\340A\003\372A*\n"
-          + "(compute.googleapis.com/ServiceAttachment\022T\n"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\"\260\001\n"
+          + "\023PscAttachmentDetail\022M\n"
+          + "\022service_attachment\030\001 \001(\tB1\342A\001\003\372A*\n"
+          + "(compute.googleapis.com/ServiceAttachment\022J\n"
+          + "\017connection_type\030\004"
+          + " \001(\0162+.google.cloud.memorystore.v1.ConnectionTypeB\004\342A\001\003\"\307\004\n"
+          + "\021PscAutoConnection\022\024\n"
+          + "\004port\030\t \001(\005B\004\342A\001\001H\000\022\037\n"
+          + "\021psc_connection_id\030\001 \001(\tB\004\342A\001\003\022 \n\n"
+          + "ip_address\030\002 \001(\tB\014\342A\001\003\342\214\317\327\010\002\010\004\022G\n"
+          + "\017forwarding_rule\030\003 \001(\tB.\342A\001\003\372A\'\n"
+          + "%compute.googleapis.com/ForwardingRule\022\030\n\n"
+          + "project_id\030\004 \001(\tB\004\342A\001\002\0228\n"
+          + "\007network\030\005 \001(\tB\'\342A\001\002\372A \n"
+          + "\036compute.googleapis.com/Network\022M\n"
+          + "\022service_attachment\030\006 \001(\tB1\342A\001\003\372A*\n"
+          + "(compute.googleapis.com/ServiceAttachment\022U\n"
           + "\025psc_connection_status\030\007"
-          + " \001(\01620.google.cloud.memorystore.v1.PscConnectionStatusB\003\340A\003\022I\n"
+          + " \001(\01620.google.cloud.memorystore.v1.PscConnectionStatusB\004\342A\001\003\022J\n"
           + "\017connection_type\030\010"
-          + " \001(\0162+.google.cloud.memorystore.v1.ConnectionTypeB\003\340A\003B\007\n"
-          + "\005ports\"\367\003\n\r"
-          + "PscConnection\022\023\n"
-          + "\004port\030\t \001(\005B\003\340A\001H\000\022\036\n"
-          + "\021psc_connection_id\030\001 \001(\tB\003\340A\002\022\037\n\n"
-          + "ip_address\030\002 \001(\tB\013\340A\002\342\214\317\327\010\002\010\002\022F\n"
-          + "\017forwarding_rule\030\003 \001(\tB-\340A\002\372A\'\n"
-          + "%compute.googleapis.com/ForwardingRule\022\027\n\n"
-          + "project_id\030\004 \001(\tB\003\340A\003\0227\n"
-          + "\007network\030\005 \001(\tB&\340A\002\372A \n"
-          + "\036compute.googleapis.com/Network\022L\n"
-          + "\022service_attachment\030\006 \001(\tB0\340A\002\372A*\n"
-          + "(compute.googleapis.com/ServiceAttachment\022T\n"
-          + "\025psc_connection_status\030\007 \001"
-          + "(\01620.google.cloud.memorystore.v1.PscConnectionStatusB\003\340A\003\022I\n"
-          + "\017connection_type\030\010 \001"
-          + "(\0162+.google.cloud.memorystore.v1.ConnectionTypeB\003\340A\003B\007\n"
-          + "\005ports\"u\n"
-          + "\021DiscoveryEndpoint\022\024\n"
-          + "\007address\030\001 \001(\tB\003\340A\003\022\021\n"
-          + "\004port\030\002 \001(\005B\003\340A\003\0227\n"
-          + "\007network\030\004 \001(\tB&\340A\003\372A \n"
-          + "\036compute.googleapis.com/Network\"\327\006\n"
-          + "\021PersistenceConfig\022Q\n"
-          + "\004mode\030\001 \001(\0162>.google.cloud.memoryst"
-          + "ore.v1.PersistenceConfig.PersistenceModeB\003\340A\001\022Q\n\n"
-          + "rdb_config\030\002 \001(\01328.google.cloud"
-          + ".memorystore.v1.PersistenceConfig.RDBConfigB\003\340A\001\022Q\n\n"
-          + "aof_config\030\003 \001(\01328.google.cl"
-          + "oud.memorystore.v1.PersistenceConfig.AOFConfigB\003\340A\001\032\261\002\n"
-          + "\tRDBConfig\022i\n"
+          + " \001(\0162+.google.cloud.memorystore.v1.ConnectionTypeB\004\342A\001\003\022A\n\n"
+          + "ip_version\030\n"
+          + " \001(\0162&.google.cloud.memorystore.v1.IpVersionB\005\342A\002\001\005B\007\n"
+          + "\005ports\"\200\004\n\r"
+          + "PscConnection\022\024\n"
+          + "\004port\030\t \001(\005B\004\342A\001\001H\000\022\037\n"
+          + "\021psc_connection_id\030\001 \001(\tB\004\342A\001\002\022 \n\n"
+          + "ip_address\030\002 \001(\tB\014\342A\001\002\342\214\317\327\010\002\010\004\022G\n"
+          + "\017forwarding_rule\030\003 \001(\tB.\342A\001\002\372A\'\n"
+          + "%compute.googleapis.com/ForwardingRule\022\030\n\n"
+          + "project_id\030\004 \001(\tB\004\342A\001\003\0228\n"
+          + "\007network\030\005 \001(\tB\'\342A\001\002\372A \n"
+          + "\036compute.googleapis.com/Network\022M\n"
+          + "\022service_attachment\030\006 \001(\tB1\342A\001\002\372A*\n"
+          + "(compute.googleapis.com/ServiceAttachment\022U\n"
+          + "\025psc_connection_status\030\007 \001(\01620.goo"
+          + "gle.cloud.memorystore.v1.PscConnectionStatusB\004\342A\001\003\022J\n"
+          + "\017connection_type\030\010 \001(\0162+.go"
+          + "ogle.cloud.memorystore.v1.ConnectionTypeB\004\342A\001\003B\007\n"
+          + "\005ports\"x\n"
+          + "\021DiscoveryEndpoint\022\025\n"
+          + "\007address\030\001 \001(\tB\004\342A\001\003\022\022\n"
+          + "\004port\030\002 \001(\005B\004\342A\001\003\0228\n"
+          + "\007network\030\004 \001(\tB\'\342A\001\003\372A \n"
+          + "\036compute.googleapis.com/Network\"\335\006\n"
+          + "\021PersistenceConfig\022R\n"
+          + "\004mode\030\001 \001(\0162>.google.cloud.memorystore"
+          + ".v1.PersistenceConfig.PersistenceModeB\004\342A\001\001\022R\n\n"
+          + "rdb_config\030\002 \001(\01328.google.cloud.m"
+          + "emorystore.v1.PersistenceConfig.RDBConfigB\004\342A\001\001\022R\n\n"
+          + "aof_config\030\003 \001(\01328.google.clo"
+          + "ud.memorystore.v1.PersistenceConfig.AOFConfigB\004\342A\001\001\032\263\002\n"
+          + "\tRDBConfig\022j\n"
           + "\023rdb_snapshot_period\030\001 \001(\0162G.google.cloud.memorystor"
-          + "e.v1.PersistenceConfig.RDBConfig.SnapshotPeriodB\003\340A\001\022@\n"
+          + "e.v1.PersistenceConfig.RDBConfig.SnapshotPeriodB\004\342A\001\001\022A\n"
           + "\027rdb_snapshot_start_time\030\002"
-          + " \001(\0132\032.google.protobuf.TimestampB\003\340A\001\"w\n"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\001\"w\n"
           + "\016SnapshotPeriod\022\037\n"
           + "\033SNAPSHOT_PERIOD_UNSPECIFIED\020\000\022\014\n"
           + "\010ONE_HOUR\020\001\022\r\n"
           + "\tSIX_HOURS\020\002\022\020\n"
           + "\014TWELVE_HOURS\020\003\022\025\n"
-          + "\021TWENTY_FOUR_HOURS\020\004\032\277\001\n"
-          + "\tAOFConfig\022_\n"
-          + "\014append_fsync\030\001 \001(\0162D.go"
-          + "ogle.cloud.memorystore.v1.PersistenceConfig.AOFConfig.AppendFsyncB\003\340A\001\"Q\n"
+          + "\021TWENTY_FOUR_HOURS\020\004\032\300\001\n"
+          + "\tAOFConfig\022`\n"
+          + "\014append_fsync\030\001 \001(\0162D."
+          + "google.cloud.memorystore.v1.PersistenceConfig.AOFConfig.AppendFsyncB\004\342A\001\001\"Q\n"
           + "\013AppendFsync\022\034\n"
           + "\030APPEND_FSYNC_UNSPECIFIED\020\000\022\t\n"
           + "\005NEVER\020\001\022\r\n"
@@ -756,197 +894,249 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
           + "\034PERSISTENCE_MODE_UNSPECIFIED\020\000\022\014\n"
           + "\010DISABLED\020\001\022\007\n"
           + "\003RDB\020\002\022\007\n"
-          + "\003AOF\020\003\"\"\n\n"
-          + "NodeConfig\022\024\n"
-          + "\007size_gb\030\001 \001(\001B\003\340A\003\"\351\001\n"
-          + "\026ZoneDistributionConfig\022\021\n"
-          + "\004zone\030\002 \001(\tB\003\340A\001\022[\n"
-          + "\004mode\030\001 \001(\0162H.google.cloud.memorystor"
-          + "e.v1.ZoneDistributionConfig.ZoneDistributionModeB\003\340A\001\"_\n"
+          + "\003AOF\020\003\"#\n\n"
+          + "NodeConfig\022\025\n"
+          + "\007size_gb\030\001 \001(\001B\004\342A\001\003\"\234\002\n"
+          + "\026ZoneDistributionConfig\022\022\n"
+          + "\004zone\030\002 \001(\tB\004\342A\001\001\022\023\n"
+          + "\005zones\030\003 \003(\tB\004\342A\001\001\022\032\n"
+          + "\014active_zones\030\004 \003(\tB\004\342A\001\003\022\\\n"
+          + "\004mode\030\001 \001(\0162H.google.cl"
+          + "oud.memorystore.v1.ZoneDistributionConfig.ZoneDistributionModeB\004\342A\001\001\"_\n"
           + "\024ZoneDistributionMode\022&\n"
-          + "\"ZONE_DISTRIBUTION_MODE_UNSPECIFIED\020\000\022\016\n"
-          + "\n"
+          + "\"ZONE_DISTRIBUTION_MODE_UNSPECIFIED\020\000\022\016\n\n"
           + "MULTI_ZONE\020\001\022\017\n"
-          + "\013SINGLE_ZONE\020\002\"\316\002\n"
-          + "\034RescheduleMaintenanceRequest\0229\n"
-          + "\004name\030\001 \001(\tB+\340A\002\372A%\n"
-          + "#memorystore.googleapis.com/Instance\022f\n"
-          + "\017reschedule_type\030\002 \001(\0162H.google.clo"
-          + "ud.memorystore.v1.RescheduleMaintenanceRequest.RescheduleTypeB\003\340A\002\0226\n\r"
-          + "schedule_time\030\003 \001(\0132\032.google.protobuf.TimestampB\003\340A\001\"S\n"
+          + "\013SINGLE_ZONE\020\002\"\321\002\n"
+          + "\034RescheduleMaintenanceRequest\022:\n"
+          + "\004name\030\001 \001(\tB,\342A\001\002\372A%\n"
+          + "#memorystore.googleapis.com/Instance\022g\n"
+          + "\017reschedule_type\030\002 \001(\0162H.google.cloud.memorystore.v1.Resche"
+          + "duleMaintenanceRequest.RescheduleTypeB\004\342A\001\002\0227\n\r"
+          + "schedule_time\030\003 \001(\0132\032.google.prot",
+      "obuf.TimestampB\004\342A\001\001\"S\n"
           + "\016RescheduleType\022\037\n"
           + "\033RESCHEDULE_TYPE_UNSPECIFIED\020\000\022\r\n"
           + "\tIMMEDIATE\020\001\022\021\n\r"
-          + "SPECIFIC_TIME\020\003\"\260\001\n"
-          + "\024ListInstancesRequest\022;\n"
+          + "SPECIFIC_TIME\020\003\"\212\001\n"
+          + "\026ListAclPoliciesRequest\022=\n"
           + "\006parent\030\001 \001("
-          + "\tB+\340A\002\372A%\022#memorystore.googleapis.com/Instance\022\026\n"
-          + "\tpage_size\030\002 \001(\005B\003\340A\001\022\027\n"
-          + "\n"
-          + "page_token\030\003 \001(\tB\003\340A\001\022\023\n"
-          + "\006filter\030\004 \001(\tB\003\340A\001\022\025\n"
-          + "\010order_by\030\005 \001(\tB\003\340A\001\"\177\n"
+          + "\tB-\342A\001\002\372A&\022$memorystore.googleapis.com/AclPolicy\022\027\n"
+          + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\003 \001(\tB\004\342A\001\001\"\213\001\n"
+          + "\027ListAclPoliciesResponse\022<\n"
+          + "\014acl_policies\030\001 \003(\0132&.google.cloud.memorystore.v1.AclPolicy\022\027\n"
+          + "\017next_page_token\030\002 \001(\t\022\031\n"
+          + "\013unreachable\030\003 \003(\tB\004\342A\001\006\"\231\001\n"
+          + "\035ListAclPolicyRevisionsRequest\022E\n"
+          + "\006parent\030\001 \001(\tB5"
+          + "\342A\001\002\372A.\022,memorystore.googleapis.com/AclPolicyRevision\022\027\n"
+          + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\003 \001(\tB\004\342A\001\001\"\242\001\n"
+          + "\036ListAclPolicyRevisionsResponse\022L\n"
+          + "\024acl_policy_revisions\030\001"
+          + " \003(\0132..google.cloud.memorystore.v1.AclPolicyRevision\022\027\n"
+          + "\017next_page_token\030\002 \001(\t\022\031\n"
+          + "\013unreachable\030\003 \003(\tB\004\342A\001\006\"\265\001\n"
+          + "\024ListInstancesRequest\022<\n"
+          + "\006parent\030\001 \001("
+          + "\tB,\342A\001\002\372A%\022#memorystore.googleapis.com/Instance\022\027\n"
+          + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\003 \001(\tB\004\342A\001\001\022\024\n"
+          + "\006filter\030\004 \001(\tB\004\342A\001\001\022\026\n"
+          + "\010order_by\030\005 \001(\tB\004\342A\001\001\"\177\n"
           + "\025ListInstancesResponse\0228\n"
           + "\tinstances\030\001 \003(\0132%.google.cloud.memorystore.v1.Instance\022\027\n"
           + "\017next_page_token\030\002 \001(\t\022\023\n"
-          + "\013unreachable\030\003 \003(\t\"O\n"
-          + "\022GetInstanceRequest\0229\n"
-          + "\004name\030\001 \001(\tB+\340A\002\372A%\n"
-          + "#memorystore.googleapis.com/Instance\"\315\001\n"
-          + "\025CreateInstanceRequest\022;\n"
-          + "\006parent\030\001 \001(\tB+"
-          + "\340A\002\372A%\022#memorystore.googleapis.com/Instance\022\030\n"
-          + "\013instance_id\030\002 \001(\tB\003\340A\002\022<\n"
-          + "\010instance\030\003"
-          + " \001(\0132%.google.cloud.memorystore.v1.InstanceB\003\340A\002\022\037\n\n"
-          + "request_id\030\004 \001(\tB\013\340A\001\342\214\317\327\010\002\010\001\"\254\001\n"
-          + "\025UpdateInstanceRequest\0224\n"
-          + "\013update_mask\030\001 \001(\0132\032.google.protobuf.FieldMaskB\003\340A\001\022<\n"
-          + "\010instance\030\002"
-          + " \001(\0132%.google.cloud.memorystore.v1.InstanceB\003\340A\002\022\037\n\n"
-          + "request_id\030\003 \001(\tB\013\340A\001\342\214\317\327\010\002\010\001\"s\n"
-          + "\025DeleteInstanceRequest\0229\n"
-          + "\004name\030\001 \001(\tB+\340A\002\372A%\n"
-          + "#memorystore.googleapis.com/Instance\022\037\n\n"
-          + "request_id\030\002 \001(\tB\013\340A\001\342\214\317\327\010\002\010\001\"\224\001\n"
-          + "\034ListBackupCollectionsRequest\022C\n"
-          + "\006parent\030\001 \001(\tB3\340A\002\372A-\022+memor"
-          + "ystore.googleapis.com/BackupCollection\022\026\n"
-          + "\tpage_size\030\002 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\003 \001(\tB\003\340A\001\"\230\001\n"
-          + "\035ListBackupCollectionsResponse\022I\n"
-          + "\022backup_collections\030\001"
-          + " \003(\0132-.google.cloud.memorystore.v1.BackupCollection\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\022\023\n"
-          + "\013unreachable\030\003 \003(\t\"_\n"
-          + "\032GetBackupCollectionRequest\022A\n"
-          + "\004name\030\001 \001(\tB3\340A\002\372A-\n"
-          + "+memorystore.googleapis.com/BackupCollection\"\200\001\n"
-          + "\022ListBackupsRequest\0229\n"
+          + "\013unreachable\030\003 \003(\t\"R\n"
+          + "\023GetAclPolicyRequest\022;\n"
+          + "\004name\030\001 \001(\tB-\342A\001\002\372A&\n"
+          + "$memorystore.googleapis.com/AclPolicy\"b\n"
+          + "\033GetAclPolicyRevisionRequest\022C\n"
+          + "\004name\030\001 \001(\tB5\342A\001\002\372A.\n"
+          + ",memorystore.googleapis.com/AclPolicyRevision\"P\n"
+          + "\022GetInstanceRequest\022:\n"
+          + "\004name\030\001 \001(\tB,\342A\001\002\372A%\n"
+          + "#memorystore.googleapis.com/Instance\"\330\001\n"
+          + "\026CreateAclPolicyRequest\022=\n"
           + "\006parent\030\001 \001("
-          + "\tB)\340A\002\372A#\022!memorystore.googleapis.com/Backup\022\026\n"
-          + "\tpage_size\030\002 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\003 \001(\tB\003\340A\001\"y\n"
+          + "\tB-\342A\001\002\372A&\022$memorystore.googleapis.com/AclPolicy\022\033\n\r"
+          + "acl_policy_id\030\002 \001(\tB\004\342A\001\002\022@\n\n"
+          + "acl_policy\030\003"
+          + " \001(\0132&.google.cloud.memorystore.v1.AclPolicyB\004\342A\001\002\022 \n\n"
+          + "request_id\030\004 \001("
+          + "\tB\014\342A\001\001\342\214\317\327\010\002\010\001\"\321\001\n"
+          + "\025CreateInstanceRequest\022<\n"
+          + "\006parent\030\001 \001("
+          + "\tB,\342A\001\002\372A%\022#memorystore.googleapis.com/Instance\022\031\n"
+          + "\013instance_id\030\002 \001(\tB\004\342A\001\002\022=\n"
+          + "\010instance\030\003 \001(\013"
+          + "2%.google.cloud.memorystore.v1.InstanceB\004\342A\001\002\022 \n\n"
+          + "request_id\030\004 \001("
+          + "\tB\014\342A\001\001\342\214\317\327\010\002\010\001\"\263\001\n"
+          + "\026UpdateAclPolicyRequest\022@\n\n"
+          + "acl_policy\030\001"
+          + " \001(\0132&.google.cloud.memorystore.v1.AclPolicyB\004\342A\001\002\0225\n"
+          + "\013update_mask\030\002 \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\001\022"
+          + " \n\n"
+          + "request_id\030\003 \001("
+          + "\tB\014\342A\001\001\342\214\317\327\010\002\010\001\"\257\001\n"
+          + "\025UpdateInstanceRequest\0225\n"
+          + "\013update_mask\030\001"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\001\022=\n"
+          + "\010instance\030\002 \001(\013"
+          + "2%.google.cloud.memorystore.v1.InstanceB\004\342A\001\002\022 \n\n"
+          + "request_id\030\003 \001("
+          + "\tB\014\342A\001\001\342\214\317\327\010\002\010\001\"\213\001\n"
+          + "\026DeleteAclPolicyRequest\022;\n"
+          + "\004name\030\001 \001(\tB-\342A\001\002\372A&\n"
+          + "$memorystore.googleapis.com/AclPolicy\022 \n\n"
+          + "request_id\030\002 \001(\tB\014\342A\001\001\342\214\317\327\010\002\010\001\022\022\n"
+          + "\004etag\030\003 \001(\tB\004\342A\001\001\"u\n"
+          + "\025DeleteInstanceRequest\022:\n"
+          + "\004name\030\001 \001(\tB,\342A\001\002\372A%\n"
+          + "#memorystore.googleapis.com/Instance\022 \n\n"
+          + "request_id\030\002 \001("
+          + "\tB\014\342A\001\001\342\214\317\327\010\002\010\001\"\227\001\n"
+          + "\034ListBackupCollectionsRequest\022D\n"
+          + "\006parent\030\001 \001(\tB4\342A\001\002\372A-\022+"
+          + "memorystore.googleapis.com/BackupCollection\022\027\n"
+          + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\003 \001(\tB\004\342A\001\001\"\230\001\n"
+          + "\035ListBackupCollectionsResponse\022I\n"
+          + "\022backup_collections\030\001 \003(\0132-.g"
+          + "oogle.cloud.memorystore.v1.BackupCollection\022\027\n"
+          + "\017next_page_token\030\002 \001(\t\022\023\n"
+          + "\013unreachable\030\003 \003(\t\"`\n"
+          + "\032GetBackupCollectionRequest\022B\n"
+          + "\004name\030\001 \001(\tB4\342A\001\002\372A-\n"
+          + "+memorystore.googleapis.com/BackupCollection\"\203\001\n"
+          + "\022ListBackupsRequest\022:\n"
+          + "\006parent\030\001 \001("
+          + "\tB*\342A\001\002\372A#\022!memorystore.googleapis.com/Backup\022\027\n"
+          + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\003 \001(\tB\004\342A\001\001\"y\n"
           + "\023ListBackupsResponse\0224\n"
           + "\007backups\030\001 \003(\0132#.google.cloud.memorystore.v1.Backup\022\027\n"
           + "\017next_page_token\030\002 \001(\t\022\023\n"
-          + "\013unreachable\030\003 \003(\t\"K\n"
-          + "\020GetBackupRequest\0227\n"
-          + "\004name\030\001 \001(\tB)\340A\002\372A#\n"
-          + "!memorystore.googleapis.com/Backup\"o\n"
-          + "\023DeleteBackupRequest\0227\n"
-          + "\004name\030\001 \001(\tB)\340A\002\372A#\n"
-          + "!memorystore.googleapis.com/Backup\022\037\n\n"
-          + "request_id\030\002 \001(\tB\013\340A\001\342\214\317\327\010\002\010\001\"s\n"
+          + "\013unreachable\030\003 \003(\t\"L\n"
+          + "\020GetBackupRequest\0228\n"
+          + "\004name\030\001 \001(\tB*\342A\001\002\372A#\n"
+          + "!memorystore.googleapis.com/Backup\"q\n"
+          + "\023DeleteBackupRequest\0228\n"
+          + "\004name\030\001 \001(\tB*\342A\001\002\372A#\n"
+          + "!memorystore.googleapis.com/Backup\022 \n\n"
+          + "request_id\030\002 \001(\tB\014\342A\001\001\342\214\317\327\010\002\010\001\"t\n"
           + "\023ExportBackupRequest\022\024\n\n"
-          + "gcs_bucket\030\002 \001(\tH\000\0227\n"
-          + "\004name\030\001 \001(\tB)\340A\002\372A#\n"
+          + "gcs_bucket\030\002 \001(\tH\000\0228\n"
+          + "\004name\030\001 \001(\tB*\342A\001\002\372A#\n"
           + "!memorystore.googleapis.com/BackupB\r\n"
-          + "\013destination\"\252\001\n"
-          + "\025BackupInstanceRequest\0229\n"
-          + "\004name\030\001 \001(\tB+\340A\002\372A%\n"
-          + "#memorystore.googleapis.com/Instance\022+\n"
-          + "\003ttl\030\002 \001(\0132\031.google.protobuf.DurationB\003\340A\001\022\033\n"
-          + "\tbackup_id\030\003 \001(\tB\003\340A\001H\000\210\001\001B\014\n\n"
-          + "_backup_id\"[\n"
-          + "\036GetCertificateAuthorityRequest\0229\n"
-          + "\004name\030\001 \001(\tB+\340A\002\372A%\n"
-          + "#memorystore.googleapis.com/Instance\"\272\001\n"
-          + "\031ListTokenAuthUsersRequest\022@\n"
-          + "\006parent\030\001 \001("
-          + "\tB0\340A\002\372A*\022(memorystore.googleapis.com/TokenAuthUser\022\026\n"
-          + "\tpage_size\030\002 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\003 \001(\tB\003\340A\001\022\023\n"
-          + "\006filte",
-      "r\030\004 \001(\tB\003\340A\001\022\025\n"
-          + "\010order_by\030\005 \001(\tB\003\340A\001\"\225\001\n"
+          + "\013destination\"\255\001\n"
+          + "\025BackupInstanceRequest\022:\n"
+          + "\004name\030\001 \001(\tB,\342A\001\002\372A%\n"
+          + "#memorystore.googleapis.com/Instance\022,\n"
+          + "\003ttl\030\002 \001(\0132\031.google.protobuf.DurationB\004\342A\001\001\022\034\n"
+          + "\tbackup_id\030\003 \001(\tB\004\342A\001\001H\000\210\001\001B\014\n"
+          + "\n"
+          + "_backup_id\"\\\n"
+          + "\036GetCertificateAuthorityRequest\022:\n"
+          + "\004name\030\001 \001(\tB,\342A\001\002\372A%\n"
+          + "#memorystore.googleapis.com/Instance\"\277\001\n"
+          + "\031ListTokenAuthUsersRequest\022A\n"
+          + "\006parent\030\001 \001(\tB1\342A\001\002\372A*"
+          + "\022(memorystore.googleapis.com/TokenAuthUser\022\027\n"
+          + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\003 \001(\tB\004\342A\001\001\022\024\n"
+          + "\006filter\030\004 \001(\tB\004\342A\001\001\022\026\n"
+          + "\010order_by\030\005 \001(\tB\004\342A\001\001\"\226\001\n"
           + "\032ListTokenAuthUsersResponse\022D\n"
-          + "\020token_auth_users\030\001"
-          + " \003(\0132*.google.cloud.memorystore.v1.TokenAuthUser\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\022\030\n"
-          + "\013unreachable\030\003 \003(\tB\003\340A\006\"Y\n"
-          + "\027GetTokenAuthUserRequest\022>\n"
-          + "\004name\030\001 \001(\tB0\340A\002\372A*\n"
-          + "(memorystore.googleapis.com/TokenAuthUser\"\262\001\n"
-          + "\025ListAuthTokensRequest\022<\n"
-          + "\006parent\030\001 \001(\t"
-          + "B,\340A\002\372A&\022$memorystore.googleapis.com/AuthToken\022\026\n"
-          + "\tpage_size\030\002 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\003 \001(\tB\003\340A\001\022\023\n"
-          + "\006filter\030\004 \001(\tB\003\340A\001\022\025\n"
-          + "\010order_by\030\005 \001(\tB\003\340A\001\"\210\001\n"
+          + "\020token_auth_users\030\001 \003(\0132*.g"
+          + "oogle.cloud.memorystore.v1.TokenAuthUser\022\027\n"
+          + "\017next_page_token\030\002 \001(\t\022\031\n"
+          + "\013unreachable\030\003 \003(\tB\004\342A\001\006\"Z\n"
+          + "\027GetTokenAuthUserRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(memorystore.googleapis.com/TokenAuthUser\"\267\001\n"
+          + "\025ListAuthTokensRequest\022=\n"
+          + "\006parent\030\001 \001("
+          + "\tB-\342A\001\002\372A&\022$memorystore.googleapis.com/AuthToken\022\027\n"
+          + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\003 \001(\tB\004\342A\001\001\022\024\n"
+          + "\006filter\030\004 \001(\tB\004\342A\001\001\022\026\n"
+          + "\010order_by\030\005 \001(\tB\004\342A\001\001\"\211\001\n"
           + "\026ListAuthTokensResponse\022;\n"
           + "\013auth_tokens\030\001 \003(\0132&.google.cloud.memorystore.v1.AuthToken\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\022\030\n"
-          + "\013unreachable\030\003 \003(\tB\003\340A\006\"Q\n"
-          + "\023GetAuthTokenRequest\022:\n"
-          + "\004name\030\001 \001(\tB,\340A\002\372A&\n"
-          + "$memorystore.googleapis.com/AuthToken\"v\n"
-          + "\027AddTokenAuthUserRequest\022=\n"
-          + "\010instance\030\001 \001(\tB+\340A\002\372A%\n"
-          + "#memorystore.googleapis.com/Instance\022\034\n"
-          + "\017token_auth_user\030\002 \001(\tB\003\340A\002\"\221\001\n"
-          + "\032DeleteTokenAuthUserRequest\022>\n"
-          + "\004name\030\001 \001(\tB0\340A\002\372A*\n"
-          + "(memorystore.googleapis.com/TokenAuthUser\022\037\n\n"
-          + "request_id\030\002 \001(\tB\013\340A\001\342\214\317\327\010\002\010\001\022\022\n"
-          + "\005force\030\003 \001(\010B\003\340A\001\"\241\001\n"
-          + "\023AddAuthTokenRequest\022I\n"
-          + "\017token_auth_user\030\001 \001(\tB0\340A\002\372A*\n"
-          + "(memorystore.googleapis.com/TokenAuthUser\022?\n\n"
+          + "\017next_page_token\030\002 \001(\t\022\031\n"
+          + "\013unreachable\030\003 \003(\tB\004\342A\001\006\"R\n"
+          + "\023GetAuthTokenRequest\022;\n"
+          + "\004name\030\001 \001(\tB-\342A\001\002\372A&\n"
+          + "$memorystore.googleapis.com/AuthToken\"x\n"
+          + "\027AddTokenAuthUserRequest\022>\n"
+          + "\010instance\030\001 \001(\tB,\342A\001\002\372A%\n"
+          + "#memorystore.googleapis.com/Instance\022\035\n"
+          + "\017token_auth_user\030\002 \001(\tB\004\342A\001\002\"\224\001\n"
+          + "\032DeleteTokenAuthUserRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(memorystore.googleapis.com/TokenAuthUser\022 \n\n"
+          + "request_id\030\002 \001(\tB\014\342A\001\001\342\214\317\327\010\002\010\001\022\023\n"
+          + "\005force\030\003 \001(\010B\004\342A\001\001\"\243\001\n"
+          + "\023AddAuthTokenRequest\022J\n"
+          + "\017token_auth_user\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(memorystore.googleapis.com/TokenAuthUser\022@\n\n"
           + "auth_token\030\002"
-          + " \001(\0132&.google.cloud.memorystore.v1.AuthTokenB\003\340A\002\"T\n"
-          + "\026DeleteAuthTokenRequest\022:\n"
-          + "\004name\030\001 \001(\tB,\340A\002\372A&\n"
-          + "$memorystore.googleapis.com/AuthToken\"\211\004\n"
+          + " \001(\0132&.google.cloud.memorystore.v1.AuthTokenB\004\342A\001\002\"U\n"
+          + "\026DeleteAuthTokenRequest\022;\n"
+          + "\004name\030\001 \001(\tB-\342A\001\002\372A&\n"
+          + "$memorystore.googleapis.com/AuthToken\"\212\004\n"
           + "\024CertificateAuthority\022j\n"
-          + "\021managed_server_ca\030\002 \001(\0132M.google.cloud.memorystore.v"
-          + "1.CertificateAuthority.ManagedCertificateAuthorityH\000\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\010\032\253\001\n"
+          + "\021managed_server_ca\030\002 \001(\0132M.google.cloud.memorystore."
+          + "v1.CertificateAuthority.ManagedCertificateAuthorityH\000\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\032\253\001\n"
           + "\033ManagedCertificateAuthority\022i\n"
-          + "\010ca_certs\030\001 \003(\0132W.google.cloud.memorystore.v1.Certific"
-          + "ateAuthority.ManagedCertificateAuthority.CertChain\032!\n"
+          + "\010ca_certs\030\001 \003(\0132W.google.cloud.memorystore.v1.Certif"
+          + "icateAuthority.ManagedCertificateAuthority.CertChain\032!\n"
           + "\tCertChain\022\024\n"
           + "\014certificates\030\001 \003(\t:\266\001\352A\262\001\n"
-          + "/memorystore.googleapis.com/CertificateAuthority\022Qprojects/{project"
-          + "}/locations/{location}/instances/{instan"
-          + "ce}/certificateAuthority*\026certificateAuthorities2\024certificateAuthorityB\013\n"
-          + "\tserver_ca\"\200\005\n"
+          + "/memorystore.googleapis.com/CertificateAuthority\022Qprojects/{proje"
+          + "ct}/locations/{location}/instances/{inst"
+          + "ance}/certificateAuthority*\026certificateAuthorities2\024certificateAuthorityB\013\n"
+          + "\tserver_ca\"\201\005\n"
           + "\"SharedRegionalCertificateAuthority\022\200\001\n"
-          + "\021managed_server_ca\030\002 \001(\0132c.google."
-          + "cloud.memorystore.v1.SharedRegionalCerti"
-          + "ficateAuthority.RegionalManagedCertificateAuthorityH\000\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\010\032\332\001\n"
+          + "\021managed_server_ca\030\002 \001(\0132c.googl"
+          + "e.cloud.memorystore.v1.SharedRegionalCer"
+          + "tificateAuthority.RegionalManagedCertificateAuthorityH\000\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\032\332\001\n"
           + "#RegionalManagedCertificateAuthority\022\207\001\n"
-          + "\010ca_certs\030\001 \003(\0132u.google.cloud.memorystore.v"
-          + "1.SharedRegionalCertificateAuthority.Reg"
-          + "ionalManagedCertificateAuthority.RegionalCertChain\032)\n"
+          + "\010ca_certs\030\001 \003(\0132u.google.cloud.memorystor"
+          + "e.v1.SharedRegionalCertificateAuthority."
+          + "RegionalManagedCertificateAuthority.RegionalCertChain\032)\n"
           + "\021RegionalCertChain\022\024\n"
           + "\014certificates\030\001 \003(\t:\331\001\352A\325\001\n"
-          + "=memorystore.googleapis.com/SharedRegionalCertificateAuthor"
-          + "ity\022Jprojects/{project}/locations/{location}/sharedRegionalCertificateAuthority*"
-          + "$sharedRegionalCertificateAuthorities2\"sharedRegionalCertificateAuthorityB\013\n"
-          + "\tserver_ca\"\203\001\n"
-          + ",GetSharedRegionalCertificateAuthorityRequest\022S\n"
-          + "\004name\030\001 \001(\tBE\340A\002\372A?\n"
-          + "=memorystore.googleapis.com/SharedRegionalCertificateAuthority\"\200\002\n"
-          + "\021OperationMetadata\0224\n"
-          + "\013create_time\030\001 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0221\n"
-          + "\010end_time\030\002 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022\023\n"
-          + "\006target\030\003 \001(\tB\003\340A\003\022\021\n"
-          + "\004verb\030\004 \001(\tB\003\340A\003\022\033\n"
-          + "\016status_message\030\005 \001(\tB\003\340A\003\022#\n"
-          + "\026requested_cancellation\030\006 \001(\010B\003\340A\003\022\030\n"
-          + "\013api_version\030\007 \001(\tB\003\340A\003\"\366\004\n"
-          + "\016EncryptionInfo\022N\n"
-          + "\017encryption_type\030\001 "
-          + "\001(\01620.google.cloud.memorystore.v1.EncryptionInfo.TypeB\003\340A\003\022J\n"
-          + "\020kms_key_versions\030\002 \003(\tB0\340A\003\372A*\n"
-          + "(cloudkms.googleapis.com/CryptoKeyVersion\022[\n"
-          + "\025kms_key_primary_state\030\003"
-          + " \001(\01627.google.cloud.memorystore.v1.EncryptionInfo.KmsKeyStateB\003\340A\003\0229\n"
+          + "=memorystore.googleapis.com/SharedRegionalCertificateAut"
+          + "hority\022Jprojects/{project}/locations/{location}/sharedRegionalCertificateAuthori"
+          + "ty*$sharedRegionalCertificateAuthorities2\"sharedRegionalCertificateAuthorityB\013\n"
+          + "\tserver_ca\"\204\001\n"
+          + ",GetSharedRegionalCertificateAuthorityRequest\022T\n"
+          + "\004name\030\001 \001(\tBF\342A\001\002\372A?\n"
+          + "=memorystore.googleapis.com/SharedRegionalCertificateAuthority\"\207\002\n"
+          + "\021OperationMetadata\0225\n"
+          + "\013create_time\030\001"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0222\n"
+          + "\010end_time\030\002"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022\024\n"
+          + "\006target\030\003 \001(\tB\004\342A\001\003\022\022\n"
+          + "\004verb\030\004 \001(\tB\004\342A\001\003\022\034\n"
+          + "\016status_message\030\005 \001(\tB\004\342A\001\003\022$\n"
+          + "\026requested_cancellation\030\006 \001(\010B\004\342A\001\003\022\031\n"
+          + "\013api_version\030\007 \001(\tB\004\342A\001\003\"\372\004\n"
+          + "\016EncryptionInfo\022O\n"
+          + "\017encryption_type\030\001"
+          + " \001(\01620.google.cloud.memorystore.v1.EncryptionInfo.TypeB\004\342A\001\003\022K\n"
+          + "\020kms_key_versions\030\002 \003(\tB1\342A\001\003\372A*\n"
+          + "(cloudkms.googleapis.com/CryptoKeyVersion\022\\\n"
+          + "\025kms_key_primary_state\030\003 \001(\01627.google.cloud.memory"
+          + "store.v1.EncryptionInfo.KmsKeyStateB\004\342A\001\003\022:\n"
           + "\020last_update_time\030\004"
-          + " \001(\0132\032.google.protobuf.TimestampB\003\340A\003\"\\\n"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\"\\\n"
           + "\004Type\022\024\n"
           + "\020TYPE_UNSPECIFIED\020\000\022\035\n"
           + "\031GOOGLE_DEFAULT_ENCRYPTION\020\001\022\037\n"
@@ -969,137 +1159,172 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
           + "\033CONNECTION_TYPE_UNSPECIFIED\020\000\022\035\n"
           + "\031CONNECTION_TYPE_DISCOVERY\020\001\022\033\n"
           + "\027CONNECTION_TYPE_PRIMARY\020\002\022\032\n"
-          + "\026CONNECTION_TYPE_READER\020\0032\233,\n"
-          + "\013Memorystore\022\266\001\n\r"
-          + "ListInstances\0221.google.cloud.memorystore.v1.ListInstancesRequest\0322.google.clou"
-          + "d.memorystore.v1.ListInstancesResponse\">"
-          + "\332A\006parent\202\323\344\223\002/\022-/v1/{parent=projects/*/locations/*}/instances\022\243\001\n"
+          + "\026CONNECTION_TYPE_READER\020\003*;\n"
+          + "\tIpVersion\022\032\n"
+          + "\026IP_VERSION_UNSPECIFIED\020\000\022\010\n"
+          + "\004IPV4\020\001\022\010\n"
+          + "\004IPV6\020\0022\3307\n"
+          + "\013Memorystore\022\276\001\n"
+          + "\017ListAclPolicies\0223.google.cloud.memorystore"
+          + ".v1.ListAclPoliciesRequest\0324.google.cloud.memorystore.v1.ListAclPoliciesResponse"
+          + "\"@\332A\006parent\202\323\344\223\0021\022//v1/{parent=projects/*/locations/*}/aclPolicies\022\266\001\n\r"
+          + "ListInstances\0221.google.cloud.memorystore.v1.ListI"
+          + "nstancesRequest\0322.google.cloud.memorysto"
+          + "re.v1.ListInstancesResponse\">\332A\006parent\202\323"
+          + "\344\223\002/\022-/v1/{parent=projects/*/locations/*}/instances\022\250\001\n"
+          + "\014GetAclPolicy\0220.google.cloud.memorystore.v1.GetAclPolicyRequest\032&"
+          + ".google.cloud.memorystore.v1.AclPolicy\">"
+          + "\332A\004name\202\323\344\223\0021\022//v1/{name=projects/*/locations/*/aclPolicies/*}\022\243\001\n"
           + "\013GetInstance\022/.google.cloud.memorystore.v1.GetInstance"
           + "Request\032%.google.cloud.memorystore.v1.In"
-          + "stance\"<\332A\004name\202\323\344\223\002/\022-/v1/{name=projects/*/locations/*/instances/*}\022\342\001\n"
-          + "\016CreateInstance\0222.google.cloud.memorystore.v1.Cr"
-          + "eateInstanceRequest\032\035.google.longrunning.Operation\"}\312A\035\n"
+          + "stance\"<\332A\004name\202\323\344\223\002/\022-/v1/{name=projects/*/locations/*/instances/*}\022\325\001\n"
+          + "\017CreateAclPolicy\0223.google.cloud.memorystore.v1.C"
+          + "reateAclPolicyRequest\032&.google.cloud.mem"
+          + "orystore.v1.AclPolicy\"e\332A\037parent,acl_pol"
+          + "icy,acl_policy_id\202\323\344\223\002=\"//v1/{parent=projects/*/locations/*}/aclPolicies:\n"
+          + "acl_policy\022\342\001\n"
+          + "\016CreateInstance\0222.google.cloud.m"
+          + "emorystore.v1.CreateInstanceRequest\032\035.google.longrunning.Operation\"}\312A\035\n"
+          + "\010Instance\022\021OperationMetadata\332A\033parent,instance,i"
+          + "nstance_id\202\323\344\223\0029\"-/v1/{parent=projects/*/locations/*}/instances:\010instance\022\360\001\n"
+          + "\017UpdateAclPolicy\0223.google.cloud.memorystore"
+          + ".v1.UpdateAclPolicyRequest\032\035.google.longrunning.Operation\"\210\001\312A\036\n"
+          + "\tAclPolicy\022\021OperationMetadata\332A\026acl_policy,update_mask\202\323"
+          + "\344\223\002H2:/v1/{acl_policy.name=projects/*/locations/*/aclPolicies/*}:\n"
+          + "acl_policy\022\344\001\n"
+          + "\016UpdateInstance\0222.google.cloud.memorysto"
+          + "re.v1.UpdateInstanceRequest\032\035.google.longrunning.Operation\"\177\312A\035\n"
+          + "\010Instance\022\021OperationMetadata\332A\024instance,update_mask\202\323\344\223\002"
+          + "B26/v1/{instance.name=projects/*/locations/*/instances/*}:\010instance\022\322\001\n"
+          + "\017DeleteAclPolicy\0223.google.cloud.memorystore.v1.De"
+          + "leteAclPolicyRequest\032\035.google.longrunning.Operation\"k\312A*\n"
+          + "\025google.protobuf.Empty\022"
+          + "\021OperationMetadata\332A\004name\202\323\344\223\0021*//v1/{na"
+          + "me=projects/*/locations/*/aclPolicies/*}\022\314\001\n"
+          + "\024GetAclPolicyRevision\0228.google.cloud.memorystore.v1.GetAclPolicyRevisionRequ"
+          + "est\032..google.cloud.memorystore.v1.AclPol"
+          + "icyRevision\"J\332A\004name\202\323\344\223\002=\022;/v1/{name=pr"
+          + "ojects/*/locations/*/aclPolicies/*/revisions/*}\022\337\001\n"
+          + "\026ListAclPolicyRevisions\022:.google.cloud.memorystore.v1.ListAclPolicyRe"
+          + "visionsRequest\032;.google.cloud.memorystor"
+          + "e.v1.ListAclPolicyRevisionsResponse\"L\332A\006"
+          + "parent\202\323\344\223\002=\022;/v1/{parent=projects/*/locations/*/aclPolicies/*}/revisions\022\316\001\n"
+          + "\016DeleteInstance\0222.google.cloud.memorystore."
+          + "v1.DeleteInstanceRequest\032\035.google.longrunning.Operation\"i\312A*\n"
+          + "\025google.protobuf.Em"
+          + "pty\022\021OperationMetadata\332A\004name\202\323\344\223\002/*-/v1"
+          + "/{name=projects/*/locations/*/instances/*}\022\334\001\n"
+          + "\027GetCertificateAuthority\022;.google.cloud.memorystore.v1.GetCertificateAutho"
+          + "rityRequest\0321.google.cloud.memorystore.v"
+          + "1.CertificateAuthority\"Q\332A\004name\202\323\344\223\002D\022B/"
+          + "v1/{name=projects/*/locations/*/instances/*}/certificateAuthority\022\210\002\n"
+          + "%GetSharedRegionalCertificateAuthority\022I.google.clo"
+          + "ud.memorystore.v1.GetSharedRegionalCertificateAuthorityRequest\032?.google.cloud.me"
+          + "morystore.v1.SharedRegionalCertificateAu"
+          + "thority\"S\332A\004name\202\323\344\223\002F\022D/v1/{name=projec"
+          + "ts/*/locations/*/sharedRegionalCertificateAuthority}\022\207\002\n"
+          + "\025RescheduleMaintenance\0229.google.cloud.memorystore.v1.RescheduleM"
+          + "aintenanceRequest\032\035.google.longrunning.Operation\"\223\001\312A\035\n"
+          + "\010Instance\022\021OperationMetadata\332A\"name,reschedule_type,schedule_time"
+          + "\202\323\344\223\002H\"C/v1/{name=projects/*/locations/*"
+          + "/instances/*}:rescheduleMaintenance:\001*\022\326\001\n"
+          + "\025ListBackupCollections\0229.google.cloud.memorystore.v1.ListBackupCollectionsRequ"
+          + "est\032:.google.cloud.memorystore.v1.ListBa"
+          + "ckupCollectionsResponse\"F\332A\006parent\202\323\344\223\0027"
+          + "\0225/v1/{parent=projects/*/locations/*}/backupCollections\022\303\001\n"
+          + "\023GetBackupCollection\0227.google.cloud.memorystore.v1.GetBackupC"
+          + "ollectionRequest\032-.google.cloud.memoryst"
+          + "ore.v1.BackupCollection\"D\332A\004name\202\323\344\223\0027\0225"
+          + "/v1/{name=projects/*/locations/*/backupCollections/*}\022\302\001\n"
+          + "\013ListBackups\022/.google.cloud.memorystore.v1.ListBackupsRequest\0320"
+          + ".google.cloud.memorystore.v1.ListBackups"
+          + "Response\"P\332A\006parent\202\323\344\223\002A\022?/v1/{parent=p"
+          + "rojects/*/locations/*/backupCollections/*}/backups\022\257\001\n"
+          + "\tGetBackup\022-.google.cloud.memorystore.v1.GetBackupRequest\032#.google"
+          + ".cloud.memorystore.v1.Backup\"N\332A\004name\202\323\344"
+          + "\223\002A\022?/v1/{name=projects/*/locations/*/backupCollections/*/backups/*}\022\334\001\n"
+          + "\014DeleteBackup\0220.google.cloud.memorystore.v1.Dele"
+          + "teBackupRequest\032\035.google.longrunning.Operation\"{\312A*\n"
+          + "\025google.protobuf.Empty\022\021Oper"
+          + "ationMetadata\332A\004name\202\323\344\223\002A*?/v1/{name=pr"
+          + "ojects/*/locations/*/backupCollections/*/backups/*}\022\320\001\n"
+          + "\014ExportBackup\0220.google.cl"
+          + "oud.memorystore.v1.ExportBackupRequest\032\035.google.longrunning.Operation\"o\312A\033\n"
+          + "\006Backup\022\021OperationMetadata\202\323\344\223\002K\"F/v1/{name=p"
+          + "rojects/*/locations/*/backupCollections/*/backups/*}:export:\001*\022\313\001\n"
+          + "\016BackupInstance\0222.google.cloud.memorystore.v1.BackupIn"
+          + "stanceRequest\032\035.google.longrunning.Operation\"f\312A\035\n"
+          + "\010Instance\022\021OperationMetadata\332A"
+          + "\004name\202\323\344\223\0029\"4/v1/{name=projects/*/locations/*/instances/*}:backup:\001*\022\314\001\n"
+          + "\016StartMigration\0222.google.cloud.memorystore.v1.St"
+          + "artMigrationRequest\032\035.google.longrunning.Operation\"g\312A\035\n"
           + "\010Instance\022\021OperationMeta"
-          + "data\332A\033parent,instance,instance_id\202\323\344\223\0029"
-          + "\"-/v1/{parent=projects/*/locations/*}/instances:\010instance\022\344\001\n"
-          + "\016UpdateInstance\0222.google.cloud.memorystore.v1.UpdateInstanc"
-          + "eRequest\032\035.google.longrunning.Operation\"\177\312A\035\n"
-          + "\010Instance\022\021OperationMetadata\332A\024inst"
-          + "ance,update_mask\202\323\344\223\002B26/v1/{instance.na"
-          + "me=projects/*/locations/*/instances/*}:\010instance\022\316\001\n"
-          + "\016DeleteInstance\0222.google.clo"
-          + "ud.memorystore.v1.DeleteInstanceRequest\032\035.google.longrunning.Operation\"i\312A*\n"
-          + "\025google.protobuf.Empty\022\021OperationMetadata\332A\004"
-          + "name\202\323\344\223\002/*-/v1/{name=projects/*/locations/*/instances/*}\022\334\001\n"
-          + "\027GetCertificateAuthority\022;.google.cloud.memorystore.v1.GetC"
-          + "ertificateAuthorityRequest\0321.google.clou"
-          + "d.memorystore.v1.CertificateAuthority\"Q\332"
-          + "A\004name\202\323\344\223\002D\022B/v1/{name=projects/*/locat"
-          + "ions/*/instances/*}/certificateAuthority\022\210\002\n"
-          + "%GetSharedRegionalCertificateAuthority\022I.google.cloud.memorystore.v1.GetShar"
-          + "edRegionalCertificateAuthorityRequest\032?.google.cloud.memorystore.v1.SharedRegion"
-          + "alCertificateAuthority\"S\332A\004name\202\323\344\223\002F\022D/"
-          + "v1/{name=projects/*/locations/*/sharedRegionalCertificateAuthority}\022\207\002\n"
-          + "\025RescheduleMaintenance\0229.google.cloud.memorystore"
-          + ".v1.RescheduleMaintenanceRequest\032\035.google.longrunning.Operation\"\223\001\312A\035\n"
-          + "\010Instance\022\021OperationMetadata\332A\"name,reschedule_typ"
-          + "e,schedule_time\202\323\344\223\002H\"C/v1/{name=project"
-          + "s/*/locations/*/instances/*}:rescheduleMaintenance:\001*\022\326\001\n"
-          + "\025ListBackupCollections\0229.google.cloud.memorystore.v1.ListBackup"
-          + "CollectionsRequest\032:.google.cloud.memorystore.v1.ListBackupCollectionsResponse\"F"
-          + "\332A\006parent\202\323\344\223\0027\0225/v1/{parent=projects/*/locations/*}/backupCollections\022\303\001\n"
-          + "\023GetBackupCollection\0227.google.cloud.memorystor"
-          + "e.v1.GetBackupCollectionRequest\032-.google.cloud.memorystore.v1.BackupCollection\"D"
-          + "\332A\004name\202\323\344\223\0027\0225/v1/{name=projects/*/locations/*/backupCollections/*}\022\302\001\n"
-          + "\013ListBackups\022/.google.cloud.memorystore.v1.ListB"
-          + "ackupsRequest\0320.google.cloud.memorystore"
-          + ".v1.ListBackupsResponse\"P\332A\006parent\202\323\344\223\002A"
-          + "\022?/v1/{parent=projects/*/locations/*/backupCollections/*}/backups\022\257\001\n"
-          + "\tGetBackup\022-.google.cloud.memorystore.v1.GetBackupR"
-          + "equest\032#.google.cloud.memorystore.v1.Bac"
-          + "kup\"N\332A\004name\202\323\344\223\002A\022?/v1/{name=projects/*"
-          + "/locations/*/backupCollections/*/backups/*}\022\334\001\n"
-          + "\014DeleteBackup\0220.google.cloud.memo"
-          + "rystore.v1.DeleteBackupRequest\032\035.google.longrunning.Operation\"{\312A*\n"
-          + "\025google.protobuf.Empty\022\021OperationMetadata\332A\004name\202\323\344\223\002"
-          + "A*?/v1/{name=projects/*/locations/*/backupCollections/*/backups/*}\022\320\001\n"
-          + "\014ExportBackup\0220.google.cloud.memorystore.v1.Export"
-          + "BackupRequest\032\035.google.longrunning.Operation\"o\312A\033\n"
-          + "\006Backup\022\021OperationMetadata\202\323\344\223"
-          + "\002K\"F/v1/{name=projects/*/locations/*/bac"
-          + "kupCollections/*/backups/*}:export:\001*\022\313\001\n"
-          + "\016BackupInstance\0222.google.cloud.memoryst"
-          + "ore.v1.BackupInstanceRequest\032\035.google.longrunning.Operation\"f\312A\035\n"
-          + "\010Instance\022\021OperationMetadata\332A\004name\202\323\344\223\0029\"4/v1/{name=pr"
-          + "ojects/*/locations/*/instances/*}:backup:\001*\022\314\001\n"
-          + "\016StartMigration\0222.google.cloud.me"
-          + "morystore.v1.StartMigrationRequest\032\035.google.longrunning.Operation\"g\312A\035\n"
-          + "\010Instance\022\021OperationMetadata\202\323\344\223\002A\"</v1/{name=pro"
-          + "jects/*/locations/*/instances/*}:startMigration:\001*\022\334\001\n"
-          + "\017FinishMigration\0223.google."
-          + "cloud.memorystore.v1.FinishMigrationRequest\032\035.google.longrunning.Operation\"u\312A\035\n"
+          + "data\202\323\344\223\002A\"</v1/{name=projects/*/locations/*/instances/*}:startMigration:\001*\022\334\001\n"
+          + "\017FinishMigration\0223.google.cloud.memorysto"
+          + "re.v1.FinishMigrationRequest\032\035.google.longrunning.Operation\"u\312A\035\n"
           + "\010Instance\022\021OperationMetadata\332A\n"
-          + "name,forc"
-          + "e\202\323\344\223\002B\"=/v1/{name=projects/*/locations/*/instances/*}:finishMigration:\001*\022\326\001\n"
-          + "\022ListTokenAuthUsers\0226.google.cloud.memoryst"
-          + "ore.v1.ListTokenAuthUsersRequest\0327.google.cloud.memorystore.v1.ListTokenAuthUser"
-          + "sResponse\"O\332A\006parent\202\323\344\223\002@\022>/v1/{parent="
-          + "projects/*/locations/*/instances/*}/tokenAuthUsers\022\303\001\n"
-          + "\020GetTokenAuthUser\0224.google.cloud.memorystore.v1.GetTokenAuthUserRe"
-          + "quest\032*.google.cloud.memorystore.v1.Toke"
-          + "nAuthUser\"M\332A\004name\202\323\344\223\002@\022>/v1/{name=proj"
-          + "ects/*/locations/*/instances/*/tokenAuthUsers/*}\022\327\001\n"
-          + "\016ListAuthTokens\0222.google.cloud.memorystore.v1.ListAuthTokensRequest\032"
-          + "3.google.cloud.memorystore.v1.ListAuthTo"
-          + "kensResponse\"\\\332A\006parent\202\323\344\223\002M\022K/v1/{pare"
-          + "nt=projects/*/locations/*/instances/*/tokenAuthUsers/*}/authTokens\022\304\001\n"
-          + "\014GetAuthToken\0220.google.cloud.memorystore.v1.GetAut"
-          + "hTokenRequest\032&.google.cloud.memorystore"
-          + ".v1.AuthToken\"Z\332A\004name\202\323\344\223\002M\022K/v1/{name="
-          + "projects/*/locations/*/instances/*/tokenAuthUsers/*/authTokens/*}\022\362\001\n"
-          + "\020AddTokenAuthUser\0224.google.cloud.memorystore.v1.Add"
-          + "TokenAuthUserRequest\032\035.google.longrunning.Operation\"\210\001\312A\035\n"
-          + "\010Instance\022\021OperationMe"
-          + "tadata\332A\030instance,token_auth_user\202\323\344\223\002G\""
-          + "B/v1/{instance=projects/*/locations/*/instances/*}:addTokenAuthUser:\001*\022\351\001\n"
-          + "\023DeleteTokenAuthUser\0227.google.cloud.memorystor"
-          + "e.v1.DeleteTokenAuthUserRequest\032\035.google.longrunning.Operation\"z\312A*\n"
-          + "\025google.protobuf.Empty\022\021OperationMetadata\332A\004name\202\323\344\223"
-          + "\002@*>/v1/{name=projects/*/locations/*/instances/*/tokenAuthUsers/*}\022\205\002\n"
-          + "\014AddAuthToken\0220.google.cloud.memorystore.v1.AddAut"
-          + "hTokenRequest\032\035.google.longrunning.Operation\"\243\001\312A\"\n\r"
-          + "TokenAuthUser\022\021OperationMeta"
-          + "data\332A\032token_auth_user,auth_token\202\323\344\223\002[\""
-          + "V/v1/{token_auth_user=projects/*/locatio"
-          + "ns/*/instances/*/tokenAuthUsers/*}:addAuthToken:\001*\022\357\001\n"
-          + "\017DeleteAuthToken\0223.google.cloud.memorystore.v1.DeleteAuthTokenRequ"
-          + "est\032\035.google.longrunning.Operation\"\207\001\312A*\n"
-          + "\025google.protobuf.Empty\022\021OperationMetada"
-          + "ta\332A\004name\202\323\344\223\002M*K/v1/{name=projects/*/lo"
-          + "cations/*/instances/*/tokenAuthUsers/*/a"
-          + "uthTokens/*}\032\274\001\312A\032memorystore.googleapis"
-          + ".com\322A\233\001https://www.googleapis.com/auth/"
-          + "cloud-platform,https://www.googleapis.com/auth/memorystore.read-only,https://www"
-          + ".googleapis.com/auth/memorystore.read-writeB\212\010\n"
-          + "\037com.google.cloud.memorystore.v1B\013V1mainProtoP\001ZAcloud.google.com/go/memo"
-          + "rystore/apiv1/memorystorepb;memorystorep"
-          + "b\252\002\033Google.Cloud.Memorystore.V1\312\002\033Google"
-          + "\\Cloud\\Memorystore\\V1\352\002\036Google::Cloud::Memorystore::V1\352An\n"
-          + "%compute.googleapis.com/ForwardingRule\022Eprojects/{project}/reg"
-          + "ions/{region}/forwardingRules/{forwarding_rule}\352AN\n"
-          + "\036compute.googleapis.com/Netwo"
-          + "rk\022,projects/{project}/global/networks/{network}\352Aw\n"
-          + "(compute.googleapis.com/ServiceAttachment\022Kprojects/{project}/region"
-          + "s/{region}/serviceAttachments/{service_attachment}\352Ax\n"
-          + "!cloudkms.googleapis.com/CryptoKey\022Sprojects/{project}/locations/{"
-          + "location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}\352A\246\001\n"
-          + "(cloudkms.googleapis.com/CryptoKeyVersion\022zprojects/{project}/"
-          + "locations/{location}/keyRings/{key_ring}"
-          + "/cryptoKeys/{crypto_key}/cryptoKeyVersions/{crypto_key_version}\352A\\\n"
-          + "\037privateca.googleapis.com/CaPool\0229projects/{project}/"
-          + "locations/{location}/caPools/{ca_pool}\352Aw\n"
-          + "(compute.googleapis.com/NetworkAttachment\022Kprojects/{project}/regions/{region}"
-          + "/networkAttachments/{network_attachment}b\006proto3"
+          + "name,force\202\323\344\223\002B\"=/v1/{n"
+          + "ame=projects/*/locations/*/instances/*}:finishMigration:\001*\022\326\001\n"
+          + "\022ListTokenAuthUsers\0226.google.cloud.memorystore.v1.ListToke"
+          + "nAuthUsersRequest\0327.google.cloud.memorys"
+          + "tore.v1.ListTokenAuthUsersResponse\"O\332A\006p"
+          + "arent\202\323\344\223\002@\022>/v1/{parent=projects/*/locations/*/instances/*}/tokenAuthUsers\022\303\001\n"
+          + "\020GetTokenAuthUser\0224.google.cloud.memoryst"
+          + "ore.v1.GetTokenAuthUserRequest\032*.google."
+          + "cloud.memorystore.v1.TokenAuthUser\"M\332A\004n"
+          + "ame\202\323\344\223\002@\022>/v1/{name=projects/*/locations/*/instances/*/tokenAuthUsers/*}\022\327\001\n"
+          + "\016ListAuthTokens\0222.google.cloud.memorystore."
+          + "v1.ListAuthTokensRequest\0323.google.cloud."
+          + "memorystore.v1.ListAuthTokensResponse\"\\\332"
+          + "A\006parent\202\323\344\223\002M\022K/v1/{parent=projects/*/l"
+          + "ocations/*/instances/*/tokenAuthUsers/*}/authTokens\022\304\001\n"
+          + "\014GetAuthToken\0220.google.cloud.memorystore.v1.GetAuthTokenRequest\032&"
+          + ".google.cloud.memorystore.v1.AuthToken\"Z"
+          + "\332A\004name\202\323\344\223\002M\022K/v1/{name=projects/*/loca"
+          + "tions/*/instances/*/tokenAuthUsers/*/authTokens/*}\022\362\001\n"
+          + "\020AddTokenAuthUser\0224.google.cloud.memorystore.v1.AddTokenAuthUserRe"
+          + "quest\032\035.google.longrunning.Operation\"\210\001\312A\035\n"
+          + "\010Instance\022\021OperationMetadata\332A\030instan"
+          + "ce,token_auth_user\202\323\344\223\002G\"B/v1/{instance="
+          + "projects/*/locations/*/instances/*}:addTokenAuthUser:\001*\022\351\001\n"
+          + "\023DeleteTokenAuthUser\0227.google.cloud.memorystore.v1.DeleteToke"
+          + "nAuthUserRequest\032\035.google.longrunning.Operation\"z\312A*\n"
+          + "\025google.protobuf.Empty\022\021Ope"
+          + "rationMetadata\332A\004name\202\323\344\223\002@*>/v1/{name=p"
+          + "rojects/*/locations/*/instances/*/tokenAuthUsers/*}\022\205\002\n"
+          + "\014AddAuthToken\0220.google.cl"
+          + "oud.memorystore.v1.AddAuthTokenRequest\032\035.google.longrunning.Operation\"\243\001\312A\"\n\r"
+          + "TokenAuthUser\022\021OperationMetadata\332A\032token_au"
+          + "th_user,auth_token\202\323\344\223\002[\"V/v1/{token_aut"
+          + "h_user=projects/*/locations/*/instances/*/tokenAuthUsers/*}:addAuthToken:\001*\022\357\001\n"
+          + "\017DeleteAuthToken\0223.google.cloud.memorysto"
+          + "re.v1.DeleteAuthTokenRequest\032\035.google.longrunning.Operation\"\207\001\312A*\n"
+          + "\025google.protobuf.Empty\022\021OperationMetadata\332A\004name\202\323\344\223\002M"
+          + "*K/v1/{name=projects/*/locations/*/insta"
+          + "nces/*/tokenAuthUsers/*/authTokens/*}\032\274\001"
+          + "\312A\032memorystore.googleapis.com\322A\233\001https:/"
+          + "/www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/memoryst"
+          + "ore.read-only,https://www.googleapis.com/auth/memorystore.read-writeB\212\010\n"
+          + "\037com.google.cloud.memorystore.v1B\013V1mainProtoP\001Z"
+          + "Acloud.google.com/go/memorystore/apiv1/m"
+          + "emorystorepb;memorystorepb\252\002\033Google.Clou"
+          + "d.Memorystore.V1\312\002\033Google\\Cloud\\Memoryst"
+          + "ore\\V1\352\002\036Google::Cloud::Memorystore::V1\352An\n"
+          + "%compute.googleapis.com/ForwardingRul"
+          + "e\022Eprojects/{project}/regions/{region}/forwardingRules/{forwarding_rule}\352AN\n"
+          + "\036com"
+          + "pute.googleapis.com/Network\022,projects/{project}/global/networks/{network}\352Aw\n"
+          + "(compute.googleapis.com/ServiceAttachment\022K"
+          + "projects/{project}/regions/{region}/serviceAttachments/{service_attachment}\352Ax\n"
+          + "!cloudkms.googleapis.com/CryptoKey\022Sprojects/{project}/locations/{location}/keyRi"
+          + "ngs/{key_ring}/cryptoKeys/{crypto_key}\352A\246\001\n"
+          + "(cloudkms.googleapis.com/CryptoKeyVersion\022zprojects/{project}/locations/{loca"
+          + "tion}/keyRings/{key_ring}/cryptoKeys/{cr"
+          + "ypto_key}/cryptoKeyVersions/{crypto_key_version}\352A\\\n"
+          + "\037privateca.googleapis.com/Ca"
+          + "Pool\0229projects/{project}/locations/{location}/caPools/{ca_pool}\352Aw\n"
+          + "(compute.googleapis.com/NetworkAttachment\022Kprojects/{"
+          + "project}/regions/{region}/networkAttachments/{network_attachment}b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -1169,6 +1394,8 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "ServerCaPool",
               "RotateServerCertificate",
               "MigrationConfig",
+              "AclPolicy",
+              "AclPolicyInfo",
               "ImportSources",
             });
     internal_static_google_cloud_memorystore_v1_Instance_StateInfo_descriptor =
@@ -1235,8 +1462,19 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
             new java.lang.String[] {
               "Key", "Value",
             });
-    internal_static_google_cloud_memorystore_v1_StartMigrationRequest_descriptor =
+    internal_static_google_cloud_memorystore_v1_AclPolicyInfo_descriptor =
         getDescriptor().getMessageType(1);
+    internal_static_google_cloud_memorystore_v1_AclPolicyInfo_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_memorystore_v1_AclPolicyInfo_descriptor,
+            new java.lang.String[] {
+              "AppliedAclPolicy",
+              "AppliedAclPolicyRevision",
+              "AppliedAclPolicyRevisionNumber",
+              "AclPolicyRevisionStatuses",
+            });
+    internal_static_google_cloud_memorystore_v1_StartMigrationRequest_descriptor =
+        getDescriptor().getMessageType(2);
     internal_static_google_cloud_memorystore_v1_StartMigrationRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_StartMigrationRequest_descriptor,
@@ -1244,7 +1482,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "SelfManagedSource", "Name", "Source",
             });
     internal_static_google_cloud_memorystore_v1_FinishMigrationRequest_descriptor =
-        getDescriptor().getMessageType(2);
+        getDescriptor().getMessageType(3);
     internal_static_google_cloud_memorystore_v1_FinishMigrationRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_FinishMigrationRequest_descriptor,
@@ -1252,7 +1490,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Name", "Force",
             });
     internal_static_google_cloud_memorystore_v1_SelfManagedSource_descriptor =
-        getDescriptor().getMessageType(3);
+        getDescriptor().getMessageType(4);
     internal_static_google_cloud_memorystore_v1_SelfManagedSource_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_SelfManagedSource_descriptor,
@@ -1260,15 +1498,61 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "IpAddress", "Port", "NetworkAttachment",
             });
     internal_static_google_cloud_memorystore_v1_MigrationConfig_descriptor =
-        getDescriptor().getMessageType(4);
+        getDescriptor().getMessageType(5);
     internal_static_google_cloud_memorystore_v1_MigrationConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_MigrationConfig_descriptor,
             new java.lang.String[] {
               "SelfManagedSource", "State", "ForceFinishMigration", "Source",
             });
+    internal_static_google_cloud_memorystore_v1_AclPolicy_descriptor =
+        getDescriptor().getMessageType(6);
+    internal_static_google_cloud_memorystore_v1_AclPolicy_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_memorystore_v1_AclPolicy_descriptor,
+            new java.lang.String[] {
+              "Name",
+              "Rules",
+              "State",
+              "Etag",
+              "InstanceAclPolicyAttachments",
+              "CreateTime",
+              "UpdateTime",
+            });
+    internal_static_google_cloud_memorystore_v1_AclPolicyRevision_descriptor =
+        getDescriptor().getMessageType(7);
+    internal_static_google_cloud_memorystore_v1_AclPolicyRevision_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_memorystore_v1_AclPolicyRevision_descriptor,
+            new java.lang.String[] {
+              "Name", "RevisionNumber", "Snapshot", "CreateTime", "AttachedInstances",
+            });
+    internal_static_google_cloud_memorystore_v1_AclPolicyRevisionStatus_descriptor =
+        getDescriptor().getMessageType(8);
+    internal_static_google_cloud_memorystore_v1_AclPolicyRevisionStatus_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_memorystore_v1_AclPolicyRevisionStatus_descriptor,
+            new java.lang.String[] {
+              "AclPolicyRevision", "AclPolicyRevisionNumber", "State", "ErrorMessage",
+            });
+    internal_static_google_cloud_memorystore_v1_InstanceAclPolicyAttachment_descriptor =
+        getDescriptor().getMessageType(9);
+    internal_static_google_cloud_memorystore_v1_InstanceAclPolicyAttachment_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_memorystore_v1_InstanceAclPolicyAttachment_descriptor,
+            new java.lang.String[] {
+              "Instance", "AclPolicyRevisionStatuses",
+            });
+    internal_static_google_cloud_memorystore_v1_AclRule_descriptor =
+        getDescriptor().getMessageType(10);
+    internal_static_google_cloud_memorystore_v1_AclRule_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_memorystore_v1_AclRule_descriptor,
+            new java.lang.String[] {
+              "Username", "Rule",
+            });
     internal_static_google_cloud_memorystore_v1_AutomatedBackupConfig_descriptor =
-        getDescriptor().getMessageType(5);
+        getDescriptor().getMessageType(11);
     internal_static_google_cloud_memorystore_v1_AutomatedBackupConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_AutomatedBackupConfig_descriptor,
@@ -1285,7 +1569,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "StartTime",
             });
     internal_static_google_cloud_memorystore_v1_BackupCollection_descriptor =
-        getDescriptor().getMessageType(6);
+        getDescriptor().getMessageType(12);
     internal_static_google_cloud_memorystore_v1_BackupCollection_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_BackupCollection_descriptor,
@@ -1301,7 +1585,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "LastBackupTime",
             });
     internal_static_google_cloud_memorystore_v1_Backup_descriptor =
-        getDescriptor().getMessageType(7);
+        getDescriptor().getMessageType(13);
     internal_static_google_cloud_memorystore_v1_Backup_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_Backup_descriptor,
@@ -1323,7 +1607,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Uid",
             });
     internal_static_google_cloud_memorystore_v1_BackupFile_descriptor =
-        getDescriptor().getMessageType(8);
+        getDescriptor().getMessageType(14);
     internal_static_google_cloud_memorystore_v1_BackupFile_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_BackupFile_descriptor,
@@ -1331,7 +1615,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "FileName", "SizeBytes", "CreateTime",
             });
     internal_static_google_cloud_memorystore_v1_CrossInstanceReplicationConfig_descriptor =
-        getDescriptor().getMessageType(9);
+        getDescriptor().getMessageType(15);
     internal_static_google_cloud_memorystore_v1_CrossInstanceReplicationConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_CrossInstanceReplicationConfig_descriptor,
@@ -1357,7 +1641,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "PrimaryInstance", "SecondaryInstances",
             });
     internal_static_google_cloud_memorystore_v1_TokenAuthUser_descriptor =
-        getDescriptor().getMessageType(10);
+        getDescriptor().getMessageType(16);
     internal_static_google_cloud_memorystore_v1_TokenAuthUser_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_TokenAuthUser_descriptor,
@@ -1365,7 +1649,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Name", "State",
             });
     internal_static_google_cloud_memorystore_v1_AuthToken_descriptor =
-        getDescriptor().getMessageType(11);
+        getDescriptor().getMessageType(17);
     internal_static_google_cloud_memorystore_v1_AuthToken_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_AuthToken_descriptor,
@@ -1373,7 +1657,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Name", "Token", "CreateTime", "State",
             });
     internal_static_google_cloud_memorystore_v1_MaintenancePolicy_descriptor =
-        getDescriptor().getMessageType(12);
+        getDescriptor().getMessageType(18);
     internal_static_google_cloud_memorystore_v1_MaintenancePolicy_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_MaintenancePolicy_descriptor,
@@ -1381,7 +1665,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "CreateTime", "UpdateTime", "WeeklyMaintenanceWindow",
             });
     internal_static_google_cloud_memorystore_v1_WeeklyMaintenanceWindow_descriptor =
-        getDescriptor().getMessageType(13);
+        getDescriptor().getMessageType(19);
     internal_static_google_cloud_memorystore_v1_WeeklyMaintenanceWindow_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_WeeklyMaintenanceWindow_descriptor,
@@ -1389,7 +1673,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Day", "StartTime",
             });
     internal_static_google_cloud_memorystore_v1_MaintenanceSchedule_descriptor =
-        getDescriptor().getMessageType(14);
+        getDescriptor().getMessageType(20);
     internal_static_google_cloud_memorystore_v1_MaintenanceSchedule_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_MaintenanceSchedule_descriptor,
@@ -1397,7 +1681,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "StartTime", "EndTime",
             });
     internal_static_google_cloud_memorystore_v1_PscAttachmentDetail_descriptor =
-        getDescriptor().getMessageType(15);
+        getDescriptor().getMessageType(21);
     internal_static_google_cloud_memorystore_v1_PscAttachmentDetail_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_PscAttachmentDetail_descriptor,
@@ -1405,7 +1689,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "ServiceAttachment", "ConnectionType",
             });
     internal_static_google_cloud_memorystore_v1_PscAutoConnection_descriptor =
-        getDescriptor().getMessageType(16);
+        getDescriptor().getMessageType(22);
     internal_static_google_cloud_memorystore_v1_PscAutoConnection_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_PscAutoConnection_descriptor,
@@ -1419,10 +1703,11 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "ServiceAttachment",
               "PscConnectionStatus",
               "ConnectionType",
+              "IpVersion",
               "Ports",
             });
     internal_static_google_cloud_memorystore_v1_PscConnection_descriptor =
-        getDescriptor().getMessageType(17);
+        getDescriptor().getMessageType(23);
     internal_static_google_cloud_memorystore_v1_PscConnection_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_PscConnection_descriptor,
@@ -1439,7 +1724,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Ports",
             });
     internal_static_google_cloud_memorystore_v1_DiscoveryEndpoint_descriptor =
-        getDescriptor().getMessageType(18);
+        getDescriptor().getMessageType(24);
     internal_static_google_cloud_memorystore_v1_DiscoveryEndpoint_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_DiscoveryEndpoint_descriptor,
@@ -1447,7 +1732,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Address", "Port", "Network",
             });
     internal_static_google_cloud_memorystore_v1_PersistenceConfig_descriptor =
-        getDescriptor().getMessageType(19);
+        getDescriptor().getMessageType(25);
     internal_static_google_cloud_memorystore_v1_PersistenceConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_PersistenceConfig_descriptor,
@@ -1471,7 +1756,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "AppendFsync",
             });
     internal_static_google_cloud_memorystore_v1_NodeConfig_descriptor =
-        getDescriptor().getMessageType(20);
+        getDescriptor().getMessageType(26);
     internal_static_google_cloud_memorystore_v1_NodeConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_NodeConfig_descriptor,
@@ -1479,23 +1764,55 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "SizeGb",
             });
     internal_static_google_cloud_memorystore_v1_ZoneDistributionConfig_descriptor =
-        getDescriptor().getMessageType(21);
+        getDescriptor().getMessageType(27);
     internal_static_google_cloud_memorystore_v1_ZoneDistributionConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_ZoneDistributionConfig_descriptor,
             new java.lang.String[] {
-              "Zone", "Mode",
+              "Zone", "Zones", "ActiveZones", "Mode",
             });
     internal_static_google_cloud_memorystore_v1_RescheduleMaintenanceRequest_descriptor =
-        getDescriptor().getMessageType(22);
+        getDescriptor().getMessageType(28);
     internal_static_google_cloud_memorystore_v1_RescheduleMaintenanceRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_RescheduleMaintenanceRequest_descriptor,
             new java.lang.String[] {
               "Name", "RescheduleType", "ScheduleTime",
             });
+    internal_static_google_cloud_memorystore_v1_ListAclPoliciesRequest_descriptor =
+        getDescriptor().getMessageType(29);
+    internal_static_google_cloud_memorystore_v1_ListAclPoliciesRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_memorystore_v1_ListAclPoliciesRequest_descriptor,
+            new java.lang.String[] {
+              "Parent", "PageSize", "PageToken",
+            });
+    internal_static_google_cloud_memorystore_v1_ListAclPoliciesResponse_descriptor =
+        getDescriptor().getMessageType(30);
+    internal_static_google_cloud_memorystore_v1_ListAclPoliciesResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_memorystore_v1_ListAclPoliciesResponse_descriptor,
+            new java.lang.String[] {
+              "AclPolicies", "NextPageToken", "Unreachable",
+            });
+    internal_static_google_cloud_memorystore_v1_ListAclPolicyRevisionsRequest_descriptor =
+        getDescriptor().getMessageType(31);
+    internal_static_google_cloud_memorystore_v1_ListAclPolicyRevisionsRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_memorystore_v1_ListAclPolicyRevisionsRequest_descriptor,
+            new java.lang.String[] {
+              "Parent", "PageSize", "PageToken",
+            });
+    internal_static_google_cloud_memorystore_v1_ListAclPolicyRevisionsResponse_descriptor =
+        getDescriptor().getMessageType(32);
+    internal_static_google_cloud_memorystore_v1_ListAclPolicyRevisionsResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_memorystore_v1_ListAclPolicyRevisionsResponse_descriptor,
+            new java.lang.String[] {
+              "AclPolicyRevisions", "NextPageToken", "Unreachable",
+            });
     internal_static_google_cloud_memorystore_v1_ListInstancesRequest_descriptor =
-        getDescriptor().getMessageType(23);
+        getDescriptor().getMessageType(33);
     internal_static_google_cloud_memorystore_v1_ListInstancesRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_ListInstancesRequest_descriptor,
@@ -1503,39 +1820,79 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Parent", "PageSize", "PageToken", "Filter", "OrderBy",
             });
     internal_static_google_cloud_memorystore_v1_ListInstancesResponse_descriptor =
-        getDescriptor().getMessageType(24);
+        getDescriptor().getMessageType(34);
     internal_static_google_cloud_memorystore_v1_ListInstancesResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_ListInstancesResponse_descriptor,
             new java.lang.String[] {
               "Instances", "NextPageToken", "Unreachable",
             });
+    internal_static_google_cloud_memorystore_v1_GetAclPolicyRequest_descriptor =
+        getDescriptor().getMessageType(35);
+    internal_static_google_cloud_memorystore_v1_GetAclPolicyRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_memorystore_v1_GetAclPolicyRequest_descriptor,
+            new java.lang.String[] {
+              "Name",
+            });
+    internal_static_google_cloud_memorystore_v1_GetAclPolicyRevisionRequest_descriptor =
+        getDescriptor().getMessageType(36);
+    internal_static_google_cloud_memorystore_v1_GetAclPolicyRevisionRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_memorystore_v1_GetAclPolicyRevisionRequest_descriptor,
+            new java.lang.String[] {
+              "Name",
+            });
     internal_static_google_cloud_memorystore_v1_GetInstanceRequest_descriptor =
-        getDescriptor().getMessageType(25);
+        getDescriptor().getMessageType(37);
     internal_static_google_cloud_memorystore_v1_GetInstanceRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_GetInstanceRequest_descriptor,
             new java.lang.String[] {
               "Name",
             });
+    internal_static_google_cloud_memorystore_v1_CreateAclPolicyRequest_descriptor =
+        getDescriptor().getMessageType(38);
+    internal_static_google_cloud_memorystore_v1_CreateAclPolicyRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_memorystore_v1_CreateAclPolicyRequest_descriptor,
+            new java.lang.String[] {
+              "Parent", "AclPolicyId", "AclPolicy", "RequestId",
+            });
     internal_static_google_cloud_memorystore_v1_CreateInstanceRequest_descriptor =
-        getDescriptor().getMessageType(26);
+        getDescriptor().getMessageType(39);
     internal_static_google_cloud_memorystore_v1_CreateInstanceRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_CreateInstanceRequest_descriptor,
             new java.lang.String[] {
               "Parent", "InstanceId", "Instance", "RequestId",
             });
+    internal_static_google_cloud_memorystore_v1_UpdateAclPolicyRequest_descriptor =
+        getDescriptor().getMessageType(40);
+    internal_static_google_cloud_memorystore_v1_UpdateAclPolicyRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_memorystore_v1_UpdateAclPolicyRequest_descriptor,
+            new java.lang.String[] {
+              "AclPolicy", "UpdateMask", "RequestId",
+            });
     internal_static_google_cloud_memorystore_v1_UpdateInstanceRequest_descriptor =
-        getDescriptor().getMessageType(27);
+        getDescriptor().getMessageType(41);
     internal_static_google_cloud_memorystore_v1_UpdateInstanceRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_UpdateInstanceRequest_descriptor,
             new java.lang.String[] {
               "UpdateMask", "Instance", "RequestId",
             });
+    internal_static_google_cloud_memorystore_v1_DeleteAclPolicyRequest_descriptor =
+        getDescriptor().getMessageType(42);
+    internal_static_google_cloud_memorystore_v1_DeleteAclPolicyRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_memorystore_v1_DeleteAclPolicyRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "RequestId", "Etag",
+            });
     internal_static_google_cloud_memorystore_v1_DeleteInstanceRequest_descriptor =
-        getDescriptor().getMessageType(28);
+        getDescriptor().getMessageType(43);
     internal_static_google_cloud_memorystore_v1_DeleteInstanceRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_DeleteInstanceRequest_descriptor,
@@ -1543,7 +1900,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Name", "RequestId",
             });
     internal_static_google_cloud_memorystore_v1_ListBackupCollectionsRequest_descriptor =
-        getDescriptor().getMessageType(29);
+        getDescriptor().getMessageType(44);
     internal_static_google_cloud_memorystore_v1_ListBackupCollectionsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_ListBackupCollectionsRequest_descriptor,
@@ -1551,7 +1908,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Parent", "PageSize", "PageToken",
             });
     internal_static_google_cloud_memorystore_v1_ListBackupCollectionsResponse_descriptor =
-        getDescriptor().getMessageType(30);
+        getDescriptor().getMessageType(45);
     internal_static_google_cloud_memorystore_v1_ListBackupCollectionsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_ListBackupCollectionsResponse_descriptor,
@@ -1559,7 +1916,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "BackupCollections", "NextPageToken", "Unreachable",
             });
     internal_static_google_cloud_memorystore_v1_GetBackupCollectionRequest_descriptor =
-        getDescriptor().getMessageType(31);
+        getDescriptor().getMessageType(46);
     internal_static_google_cloud_memorystore_v1_GetBackupCollectionRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_GetBackupCollectionRequest_descriptor,
@@ -1567,7 +1924,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Name",
             });
     internal_static_google_cloud_memorystore_v1_ListBackupsRequest_descriptor =
-        getDescriptor().getMessageType(32);
+        getDescriptor().getMessageType(47);
     internal_static_google_cloud_memorystore_v1_ListBackupsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_ListBackupsRequest_descriptor,
@@ -1575,7 +1932,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Parent", "PageSize", "PageToken",
             });
     internal_static_google_cloud_memorystore_v1_ListBackupsResponse_descriptor =
-        getDescriptor().getMessageType(33);
+        getDescriptor().getMessageType(48);
     internal_static_google_cloud_memorystore_v1_ListBackupsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_ListBackupsResponse_descriptor,
@@ -1583,7 +1940,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Backups", "NextPageToken", "Unreachable",
             });
     internal_static_google_cloud_memorystore_v1_GetBackupRequest_descriptor =
-        getDescriptor().getMessageType(34);
+        getDescriptor().getMessageType(49);
     internal_static_google_cloud_memorystore_v1_GetBackupRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_GetBackupRequest_descriptor,
@@ -1591,7 +1948,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Name",
             });
     internal_static_google_cloud_memorystore_v1_DeleteBackupRequest_descriptor =
-        getDescriptor().getMessageType(35);
+        getDescriptor().getMessageType(50);
     internal_static_google_cloud_memorystore_v1_DeleteBackupRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_DeleteBackupRequest_descriptor,
@@ -1599,7 +1956,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Name", "RequestId",
             });
     internal_static_google_cloud_memorystore_v1_ExportBackupRequest_descriptor =
-        getDescriptor().getMessageType(36);
+        getDescriptor().getMessageType(51);
     internal_static_google_cloud_memorystore_v1_ExportBackupRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_ExportBackupRequest_descriptor,
@@ -1607,7 +1964,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "GcsBucket", "Name", "Destination",
             });
     internal_static_google_cloud_memorystore_v1_BackupInstanceRequest_descriptor =
-        getDescriptor().getMessageType(37);
+        getDescriptor().getMessageType(52);
     internal_static_google_cloud_memorystore_v1_BackupInstanceRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_BackupInstanceRequest_descriptor,
@@ -1615,7 +1972,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Name", "Ttl", "BackupId",
             });
     internal_static_google_cloud_memorystore_v1_GetCertificateAuthorityRequest_descriptor =
-        getDescriptor().getMessageType(38);
+        getDescriptor().getMessageType(53);
     internal_static_google_cloud_memorystore_v1_GetCertificateAuthorityRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_GetCertificateAuthorityRequest_descriptor,
@@ -1623,7 +1980,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Name",
             });
     internal_static_google_cloud_memorystore_v1_ListTokenAuthUsersRequest_descriptor =
-        getDescriptor().getMessageType(39);
+        getDescriptor().getMessageType(54);
     internal_static_google_cloud_memorystore_v1_ListTokenAuthUsersRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_ListTokenAuthUsersRequest_descriptor,
@@ -1631,7 +1988,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Parent", "PageSize", "PageToken", "Filter", "OrderBy",
             });
     internal_static_google_cloud_memorystore_v1_ListTokenAuthUsersResponse_descriptor =
-        getDescriptor().getMessageType(40);
+        getDescriptor().getMessageType(55);
     internal_static_google_cloud_memorystore_v1_ListTokenAuthUsersResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_ListTokenAuthUsersResponse_descriptor,
@@ -1639,7 +1996,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "TokenAuthUsers", "NextPageToken", "Unreachable",
             });
     internal_static_google_cloud_memorystore_v1_GetTokenAuthUserRequest_descriptor =
-        getDescriptor().getMessageType(41);
+        getDescriptor().getMessageType(56);
     internal_static_google_cloud_memorystore_v1_GetTokenAuthUserRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_GetTokenAuthUserRequest_descriptor,
@@ -1647,7 +2004,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Name",
             });
     internal_static_google_cloud_memorystore_v1_ListAuthTokensRequest_descriptor =
-        getDescriptor().getMessageType(42);
+        getDescriptor().getMessageType(57);
     internal_static_google_cloud_memorystore_v1_ListAuthTokensRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_ListAuthTokensRequest_descriptor,
@@ -1655,7 +2012,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Parent", "PageSize", "PageToken", "Filter", "OrderBy",
             });
     internal_static_google_cloud_memorystore_v1_ListAuthTokensResponse_descriptor =
-        getDescriptor().getMessageType(43);
+        getDescriptor().getMessageType(58);
     internal_static_google_cloud_memorystore_v1_ListAuthTokensResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_ListAuthTokensResponse_descriptor,
@@ -1663,7 +2020,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "AuthTokens", "NextPageToken", "Unreachable",
             });
     internal_static_google_cloud_memorystore_v1_GetAuthTokenRequest_descriptor =
-        getDescriptor().getMessageType(44);
+        getDescriptor().getMessageType(59);
     internal_static_google_cloud_memorystore_v1_GetAuthTokenRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_GetAuthTokenRequest_descriptor,
@@ -1671,7 +2028,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Name",
             });
     internal_static_google_cloud_memorystore_v1_AddTokenAuthUserRequest_descriptor =
-        getDescriptor().getMessageType(45);
+        getDescriptor().getMessageType(60);
     internal_static_google_cloud_memorystore_v1_AddTokenAuthUserRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_AddTokenAuthUserRequest_descriptor,
@@ -1679,7 +2036,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Instance", "TokenAuthUser",
             });
     internal_static_google_cloud_memorystore_v1_DeleteTokenAuthUserRequest_descriptor =
-        getDescriptor().getMessageType(46);
+        getDescriptor().getMessageType(61);
     internal_static_google_cloud_memorystore_v1_DeleteTokenAuthUserRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_DeleteTokenAuthUserRequest_descriptor,
@@ -1687,7 +2044,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Name", "RequestId", "Force",
             });
     internal_static_google_cloud_memorystore_v1_AddAuthTokenRequest_descriptor =
-        getDescriptor().getMessageType(47);
+        getDescriptor().getMessageType(62);
     internal_static_google_cloud_memorystore_v1_AddAuthTokenRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_AddAuthTokenRequest_descriptor,
@@ -1695,7 +2052,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "TokenAuthUser", "AuthToken",
             });
     internal_static_google_cloud_memorystore_v1_DeleteAuthTokenRequest_descriptor =
-        getDescriptor().getMessageType(48);
+        getDescriptor().getMessageType(63);
     internal_static_google_cloud_memorystore_v1_DeleteAuthTokenRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_DeleteAuthTokenRequest_descriptor,
@@ -1703,7 +2060,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Name",
             });
     internal_static_google_cloud_memorystore_v1_CertificateAuthority_descriptor =
-        getDescriptor().getMessageType(49);
+        getDescriptor().getMessageType(64);
     internal_static_google_cloud_memorystore_v1_CertificateAuthority_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_CertificateAuthority_descriptor,
@@ -1729,7 +2086,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Certificates",
             });
     internal_static_google_cloud_memorystore_v1_SharedRegionalCertificateAuthority_descriptor =
-        getDescriptor().getMessageType(50);
+        getDescriptor().getMessageType(65);
     internal_static_google_cloud_memorystore_v1_SharedRegionalCertificateAuthority_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_SharedRegionalCertificateAuthority_descriptor,
@@ -1755,7 +2112,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Certificates",
             });
     internal_static_google_cloud_memorystore_v1_GetSharedRegionalCertificateAuthorityRequest_descriptor =
-        getDescriptor().getMessageType(51);
+        getDescriptor().getMessageType(66);
     internal_static_google_cloud_memorystore_v1_GetSharedRegionalCertificateAuthorityRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_GetSharedRegionalCertificateAuthorityRequest_descriptor,
@@ -1763,7 +2120,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "Name",
             });
     internal_static_google_cloud_memorystore_v1_OperationMetadata_descriptor =
-        getDescriptor().getMessageType(52);
+        getDescriptor().getMessageType(67);
     internal_static_google_cloud_memorystore_v1_OperationMetadata_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_OperationMetadata_descriptor,
@@ -1777,7 +2134,7 @@ public final class V1mainProto extends com.google.protobuf.GeneratedFile {
               "ApiVersion",
             });
     internal_static_google_cloud_memorystore_v1_EncryptionInfo_descriptor =
-        getDescriptor().getMessageType(53);
+        getDescriptor().getMessageType(68);
     internal_static_google_cloud_memorystore_v1_EncryptionInfo_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_memorystore_v1_EncryptionInfo_descriptor,

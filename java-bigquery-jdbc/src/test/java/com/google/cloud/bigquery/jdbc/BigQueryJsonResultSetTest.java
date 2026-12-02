@@ -19,17 +19,25 @@ package com.google.cloud.bigquery.jdbc;
 import static com.google.common.truth.Truth.assertThat;
 import static java.time.Month.MARCH;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockStatic;
+import static org.mockito.Mockito.times;
 
 import com.google.cloud.bigquery.Field;
+import com.google.cloud.bigquery.Field.Mode;
+import com.google.cloud.bigquery.FieldElementType;
 import com.google.cloud.bigquery.FieldList;
 import com.google.cloud.bigquery.FieldValue;
 import com.google.cloud.bigquery.FieldValue.Attribute;
 import com.google.cloud.bigquery.FieldValueList;
 import com.google.cloud.bigquery.LegacySQLTypeName;
+import com.google.cloud.bigquery.Range;
 import com.google.cloud.bigquery.Schema;
 import com.google.cloud.bigquery.StandardSQLTypeName;
 import com.google.cloud.bigquery.jdbc.rules.TimeZoneRule;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.DriverFeature;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
 import com.google.common.collect.ImmutableList;
 import com.google.common.io.BaseEncoding;
 import com.google.common.io.CharStreams;
@@ -48,9 +56,14 @@ import java.sql.SQLException;
 import java.sql.Struct;
 import java.sql.Time;
 import java.sql.Timestamp;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.OffsetDateTime;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.util.Calendar;
 import java.util.TimeZone;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.Future;
@@ -63,6 +76,8 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.mockito.MockedStatic;
 
 public class BigQueryJsonResultSetTest {
 
@@ -195,7 +210,8 @@ public class BigQueryJsonResultSetTest {
             Schema.of(fieldEight),
             bigQueryFieldValueListWrapperNested,
             0,
-            fieldEightValue.getRepeatedValue().size());
+            fieldEightValue.getRepeatedValue().size(),
+            false);
   }
 
   private boolean resetResultSet()
@@ -512,5 +528,430 @@ public class BigQueryJsonResultSetTest {
       rowCount++;
     }
     return rowCount;
+  }
+
+  private BigQueryJsonResultSet createJsonResultSet(
+      FieldList schemaFields, FieldValueList values, boolean enableTimestampPicos) {
+    Schema schema = Schema.of(schemaFields);
+    boolean[] isComplex = BigQueryFieldValueListWrapper.createComplexColumnFlags(schemaFields);
+    BlockingQueue<BigQueryFieldValueListWrapper> picosBuffer = new LinkedBlockingDeque<>(2);
+    picosBuffer.add(BigQueryFieldValueListWrapper.of(schemaFields, values, isComplex));
+    picosBuffer.add(BigQueryFieldValueListWrapper.ofEndOfStream(null));
+    BigQueryStatement stmt = mock(BigQueryStatement.class);
+    doReturn(enableTimestampPicos).when(stmt).isEnableTimestampPicos();
+    return BigQueryJsonResultSet.of(
+        schema, 1L, picosBuffer, stmt, new Future<?>[] {mock(Future.class)});
+  }
+
+  @Test
+  public void testTimestampPicosEnabledWithDecimalEpoch() throws SQLException {
+    Field picosField =
+        Field.newBuilder("picosTs", StandardSQLTypeName.TIMESTAMP)
+            .setTimestampPrecision(12L)
+            .build();
+    FieldList fields = FieldList.of(picosField);
+    FieldValueList row =
+        FieldValueList.of(
+            ImmutableList.of(FieldValue.of(Attribute.PRIMITIVE, "1680174859.123456789123")),
+            fields);
+    BigQueryJsonResultSet rs = createJsonResultSet(fields, row, true);
+    assertThat(rs.next()).isTrue();
+    assertThat(rs.getString("picosTs")).isEqualTo("2023-03-30 11:14:19.123456789123");
+    assertThat(rs.getString(1)).isEqualTo("2023-03-30 11:14:19.123456789123");
+    assertThat(rs.getObject("picosTs")).isEqualTo("2023-03-30 11:14:19.123456789123");
+    assertThat(rs.getObject(1)).isEqualTo("2023-03-30 11:14:19.123456789123");
+    assertThat(rs.getObject("picosTs", String.class)).isEqualTo("2023-03-30 11:14:19.123456789123");
+
+    Timestamp expectedTs = Timestamp.from(Instant.parse("2023-03-30T11:14:19.123456789Z"));
+    ZonedDateTime expectedLocal = expectedTs.toInstant().atZone(ZoneId.systemDefault());
+    assertThat(rs.getTimestamp("picosTs")).isEqualTo(expectedTs);
+    assertThat(rs.getObject("picosTs", Timestamp.class)).isEqualTo(expectedTs);
+    assertThat(rs.getObject("picosTs", LocalDateTime.class))
+        .isEqualTo(expectedLocal.toLocalDateTime());
+    assertThat(rs.getDate("picosTs").toLocalDate()).isEqualTo(expectedLocal.toLocalDate());
+    assertThat(rs.getTime("picosTs").toLocalTime())
+        .isEqualTo(expectedLocal.toLocalTime().withNano(0));
+  }
+
+  @Test
+  public void testTimestampPicosEnabledWithIsoString() throws SQLException {
+    Field picosField =
+        Field.newBuilder("picosTs", StandardSQLTypeName.TIMESTAMP)
+            .setTimestampPrecision(12L)
+            .build();
+    FieldList fields = FieldList.of(picosField);
+    FieldValueList row =
+        FieldValueList.of(
+            ImmutableList.of(
+                FieldValue.of(Attribute.PRIMITIVE, "2026-04-08T10:00:00.123456789123Z")),
+            fields);
+    BigQueryJsonResultSet rs = createJsonResultSet(fields, row, true);
+    assertThat(rs.next()).isTrue();
+    assertThat(rs.getString("picosTs")).isEqualTo("2026-04-08 10:00:00.123456789123");
+    assertThat(rs.getObject("picosTs")).isEqualTo("2026-04-08 10:00:00.123456789123");
+    assertThat(rs.getObject(1)).isEqualTo("2026-04-08 10:00:00.123456789123");
+  }
+
+  @Test
+  public void testTimestampPicosEnabledWithScientificNotation() throws SQLException {
+    Field picosField =
+        Field.newBuilder("picosTs", StandardSQLTypeName.TIMESTAMP)
+            .setTimestampPrecision(12L)
+            .build();
+    FieldList fields = FieldList.of(picosField);
+    FieldValueList row =
+        FieldValueList.of(
+            ImmutableList.of(FieldValue.of(Attribute.PRIMITIVE, "1.6905474E9")), fields);
+    BigQueryJsonResultSet rs = createJsonResultSet(fields, row, true);
+    assertThat(rs.next()).isTrue();
+    assertThat(rs.getString("picosTs")).isEqualTo("2023-07-28 12:30:00.000000000000");
+  }
+
+  @Test
+  public void testTimestampPicosEnabledWithNegativeEpoch() throws SQLException {
+    Field picosField =
+        Field.newBuilder("picosTs", StandardSQLTypeName.TIMESTAMP)
+            .setTimestampPrecision(12L)
+            .build();
+    FieldList fields = FieldList.of(picosField);
+    FieldValueList row =
+        FieldValueList.of(
+            ImmutableList.of(FieldValue.of(Attribute.PRIMITIVE, "-0.123456789123")), fields);
+    BigQueryJsonResultSet rs = createJsonResultSet(fields, row, true);
+    assertThat(rs.next()).isTrue();
+    assertThat(rs.getString("picosTs")).isEqualTo("1969-12-31 23:59:59.876543210877");
+  }
+
+  @Test
+  public void testTimestampPicosDisabledWith12DigitField() throws SQLException {
+    Field picosField =
+        Field.newBuilder("picosTs", StandardSQLTypeName.TIMESTAMP)
+            .setTimestampPrecision(12L)
+            .build();
+    FieldList fields = FieldList.of(picosField);
+    FieldValueList row =
+        FieldValueList.of(
+            ImmutableList.of(FieldValue.of(Attribute.PRIMITIVE, "1680174859.123456789123")),
+            fields);
+    BigQueryJsonResultSet rs = createJsonResultSet(fields, row, false);
+    assertThat(rs.next()).isTrue();
+    assertThat(rs.getString("picosTs")).isEqualTo("2023-03-30 11:14:19.123456");
+    Timestamp expectedTs = Timestamp.valueOf("2023-03-30 11:14:19.123456789");
+    assertThat(rs.getObject("picosTs")).isEqualTo(expectedTs);
+    assertThat(rs.getTimestamp("picosTs")).isEqualTo(expectedTs);
+  }
+
+  @Test
+  public void testStandardTimestampWithPicosEnabled() throws SQLException {
+    Field stdField = Field.of("stdTs", StandardSQLTypeName.TIMESTAMP);
+    FieldList fields = FieldList.of(stdField);
+    FieldValueList row =
+        FieldValueList.of(
+            ImmutableList.of(FieldValue.of(Attribute.PRIMITIVE, "1680174859.820000")), fields);
+    BigQueryJsonResultSet rs = createJsonResultSet(fields, row, true);
+    assertThat(rs.next()).isTrue();
+    assertThat(rs.getString("stdTs")).isEqualTo("2023-03-30 11:14:19.820000");
+    Timestamp expectedTs = Timestamp.valueOf("2023-03-30 11:14:19.820");
+    assertThat(rs.getObject("stdTs")).isEqualTo(expectedTs);
+  }
+
+  @Test
+  public void testRangeTimestampPicosEnabled() throws SQLException {
+    Field rangeField =
+        Field.newBuilder("rangeTs", StandardSQLTypeName.RANGE)
+            .setRangeElementType(FieldElementType.newBuilder().setType("TIMESTAMP").build())
+            .build();
+    FieldList fields = FieldList.of(rangeField);
+    Range range = Range.of("[1680174859.123456789123, 1680174860.123456789123)");
+    FieldValueList row =
+        FieldValueList.of(ImmutableList.of(FieldValue.of(Attribute.RANGE, range)), fields);
+    BigQueryJsonResultSet rs = createJsonResultSet(fields, row, true);
+    assertThat(rs.next()).isTrue();
+    assertThat(rs.getString("rangeTs"))
+        .isEqualTo("[2023-03-30 11:14:19.123456789123, 2023-03-30 11:14:20.123456789123)");
+    assertThat(rs.getObject("rangeTs"))
+        .isEqualTo("[2023-03-30 11:14:19.123456789123, 2023-03-30 11:14:20.123456789123)");
+  }
+
+  @Test
+  public void testInt64Timestamps() throws SQLException {
+    Field rangeField =
+        Field.newBuilder("rangeTs", StandardSQLTypeName.RANGE)
+            .setRangeElementType(FieldElementType.newBuilder().setType("TIMESTAMP").build())
+            .build();
+    FieldList fields = FieldList.of(Field.of("ts", StandardSQLTypeName.TIMESTAMP), rangeField);
+    FieldValueList row =
+        FieldValueList.of(
+            ImmutableList.of(
+                FieldValue.of(Attribute.PRIMITIVE, "253402300799999999", true),
+                FieldValue.of(Attribute.RANGE, Range.of("[-1, 253402300799999999)"), true)),
+            fields);
+    BigQueryJsonResultSet rs = createJsonResultSet(fields, row, false);
+    assertThat(rs.next()).isTrue();
+    assertThat(rs.getString("ts")).isEqualTo("9999-12-31 23:59:59.999999");
+    assertThat(rs.getTimestamp("ts").toInstant())
+        .isEqualTo(Instant.parse("9999-12-31T23:59:59.999999Z"));
+    assertThat(rs.getString("rangeTs"))
+        .isEqualTo("[1969-12-31 23:59:59.999999, 9999-12-31 23:59:59.999999)");
+  }
+
+  @Test
+  public void testRangeTimestampPicosDisabled() throws SQLException {
+    Field rangeField =
+        Field.newBuilder("rangeTs", StandardSQLTypeName.RANGE)
+            .setRangeElementType(FieldElementType.newBuilder().setType("TIMESTAMP").build())
+            .build();
+    FieldList fields = FieldList.of(rangeField);
+    Range range = Range.of("[1680174859.123456789123, 1680174860.123456789123)");
+    FieldValueList row =
+        FieldValueList.of(ImmutableList.of(FieldValue.of(Attribute.RANGE, range)), fields);
+    BigQueryJsonResultSet rs = createJsonResultSet(fields, row, false);
+    assertThat(rs.next()).isTrue();
+    assertThat(rs.getString("rangeTs"))
+        .isEqualTo("[2023-03-30 11:14:19.123456, 2023-03-30 11:14:20.123456)");
+  }
+
+  @Test
+  public void testRangeTimestampUnbounded() throws SQLException {
+    Field rangeField =
+        Field.newBuilder("rangeTs", StandardSQLTypeName.RANGE)
+            .setRangeElementType(FieldElementType.newBuilder().setType("TIMESTAMP").build())
+            .build();
+    FieldList fields = FieldList.of(rangeField);
+    Range range = Range.of("[UNBOUNDED, 1680174860.123456789123)");
+    FieldValueList row =
+        FieldValueList.of(ImmutableList.of(FieldValue.of(Attribute.RANGE, range)), fields);
+    BigQueryJsonResultSet rs = createJsonResultSet(fields, row, true);
+    assertThat(rs.next()).isTrue();
+    assertThat(rs.getString("rangeTs")).isEqualTo("[UNBOUNDED, 2023-03-30 11:14:20.123456789123)");
+  }
+
+  @Test
+  public void testRangeDate() throws SQLException {
+    Field rangeField =
+        Field.newBuilder("rangeDate", StandardSQLTypeName.RANGE)
+            .setRangeElementType(FieldElementType.newBuilder().setType("DATE").build())
+            .build();
+    FieldList fields = FieldList.of(rangeField);
+    Range range = Range.of("[2023-01-01, 2023-01-31)");
+    FieldValueList row =
+        FieldValueList.of(ImmutableList.of(FieldValue.of(Attribute.RANGE, range)), fields);
+    BigQueryJsonResultSet rs = createJsonResultSet(fields, row, true);
+    assertThat(rs.next()).isTrue();
+    assertThat(rs.getString("rangeDate")).isEqualTo("[2023-01-01, 2023-01-31)");
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"UTC", "America/New_York", "Asia/Tokyo"})
+  public void testCalendarGettersOnWallClockTypesUseCalendarZone(String jvmZone)
+      throws SQLException {
+    TimeZone originalDefault = TimeZone.getDefault();
+    try {
+      TimeZone.setDefault(TimeZone.getTimeZone(ZoneId.of(jvmZone)));
+      FieldList fields =
+          FieldList.of(
+              Field.of("d", StandardSQLTypeName.DATE),
+              Field.of("t", StandardSQLTypeName.TIME),
+              Field.of("dt", StandardSQLTypeName.DATETIME));
+      FieldValueList row =
+          FieldValueList.of(
+              ImmutableList.of(
+                  FieldValue.of(Attribute.PRIMITIVE, "2000-02-15"),
+                  FieldValue.of(Attribute.PRIMITIVE, "10:30:45"),
+                  FieldValue.of(Attribute.PRIMITIVE, "2025-01-01 12:34:56.123000")),
+              fields);
+      BigQueryJsonResultSet rs = createJsonResultSet(fields, row, false);
+      assertThat(rs.next()).isTrue();
+
+      Calendar utcCal = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+      Calendar laCal = Calendar.getInstance(TimeZone.getTimeZone("America/Los_Angeles"));
+      ZoneId laZone = ZoneId.of("America/Los_Angeles");
+
+      assertThat(rs.getDate("d", utcCal).getTime()).isEqualTo(950572800000L);
+      assertThat(rs.getDate("d", laCal).getTime()).isEqualTo(950601600000L);
+      assertThat(rs.getTime("t", utcCal).getTime()).isEqualTo(37845000L);
+      assertThat(rs.getTime("t", laCal).getTime()).isEqualTo(66645000L);
+
+      LocalDateTime dtDigits = LocalDateTime.of(2025, 1, 1, 12, 34, 56, 123_000_000);
+      assertThat(rs.getTimestamp("dt", laCal).toInstant())
+          .isEqualTo(dtDigits.atZone(laZone).toInstant());
+      assertThat(
+              Instant.ofEpochMilli(rs.getDate("dt", laCal).getTime()).atZone(laZone).toLocalDate())
+          .isEqualTo(LocalDate.of(2025, 1, 1));
+      assertThat(
+              Instant.ofEpochMilli(rs.getTime("dt", laCal).getTime())
+                  .atZone(laZone)
+                  .toLocalTime()
+                  .withNano(0))
+          .isEqualTo(LocalTime.of(12, 34, 56));
+    } finally {
+      TimeZone.setDefault(originalDefault);
+    }
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"UTC", "America/New_York", "Asia/Tokyo"})
+  public void testCalendarGettersOnTimestampIgnoreCalendar(String jvmZone) throws SQLException {
+    TimeZone originalDefault = TimeZone.getDefault();
+    try {
+      TimeZone.setDefault(TimeZone.getTimeZone(ZoneId.of(jvmZone)));
+      FieldList fields = FieldList.of(Field.of("ts", StandardSQLTypeName.TIMESTAMP));
+      Instant ref = Instant.parse("2025-01-01T12:34:56.123Z");
+      FieldValueList row =
+          FieldValueList.of(
+              ImmutableList.of(FieldValue.of(Attribute.PRIMITIVE, "1735734896.123000")), fields);
+      BigQueryJsonResultSet rs = createJsonResultSet(fields, row, false);
+      assertThat(rs.next()).isTrue();
+
+      Calendar laCal = Calendar.getInstance(TimeZone.getTimeZone("America/Los_Angeles"));
+      ZonedDateTime local = ref.atZone(ZoneId.of(jvmZone));
+
+      assertThat(rs.getTimestamp("ts", laCal).toInstant()).isEqualTo(ref);
+      assertThat(rs.getDate("ts", laCal).toLocalDate()).isEqualTo(local.toLocalDate());
+      assertThat(rs.getTime("ts", laCal).toLocalTime()).isEqualTo(local.toLocalTime().withNano(0));
+    } finally {
+      TimeZone.setDefault(originalDefault);
+    }
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"UTC", "America/New_York", "Asia/Tokyo"})
+  public void testGetStringOnTimestampAndDatetimeAcrossJvmZones(String jvmZone)
+      throws SQLException {
+    TimeZone originalDefault = TimeZone.getDefault();
+    try {
+      TimeZone.setDefault(TimeZone.getTimeZone(ZoneId.of(jvmZone)));
+      Field tsSubField = Field.of("ts", StandardSQLTypeName.TIMESTAMP);
+      Field dtSubField = Field.of("dt", StandardSQLTypeName.DATETIME);
+      FieldList fields =
+          FieldList.of(
+              Field.of("ts", StandardSQLTypeName.TIMESTAMP),
+              Field.of("dt", StandardSQLTypeName.DATETIME),
+              Field.newBuilder("ts_array", StandardSQLTypeName.TIMESTAMP)
+                  .setMode(Mode.REPEATED)
+                  .build(),
+              Field.newBuilder("dt_array", StandardSQLTypeName.DATETIME)
+                  .setMode(Mode.REPEATED)
+                  .build(),
+              Field.of("ts_struct", StandardSQLTypeName.STRUCT, FieldList.of(tsSubField)),
+              Field.of("dt_struct", StandardSQLTypeName.STRUCT, FieldList.of(dtSubField)));
+      FieldValue tsVal = FieldValue.of(Attribute.PRIMITIVE, "1741487696.123000");
+      FieldValue dtVal = FieldValue.of(Attribute.PRIMITIVE, "2025-03-09 02:34:56.123000");
+      FieldValueList row =
+          FieldValueList.of(
+              ImmutableList.of(
+                  tsVal,
+                  dtVal,
+                  FieldValue.of(Attribute.REPEATED, ImmutableList.of(tsVal)),
+                  FieldValue.of(Attribute.REPEATED, ImmutableList.of(dtVal)),
+                  FieldValue.of(
+                      Attribute.RECORD,
+                      FieldValueList.of(ImmutableList.of(tsVal), FieldList.of(tsSubField))),
+                  FieldValue.of(
+                      Attribute.RECORD,
+                      FieldValueList.of(ImmutableList.of(dtVal), FieldList.of(dtSubField)))),
+              fields);
+      BigQueryJsonResultSet rs = createJsonResultSet(fields, row, false);
+      assertThat(rs.next()).isTrue();
+
+      assertThat(rs.getString("ts")).isEqualTo("2025-03-09 02:34:56.123000");
+      assertThat(rs.getObject("ts", String.class)).isEqualTo("2025-03-09 02:34:56.123000");
+      assertThat(rs.getString("dt")).isEqualTo("2025-03-09 02:34:56.123000");
+      assertThat(rs.getDate("dt").toLocalDate()).isEqualTo(LocalDate.of(2025, 3, 9));
+      assertThat(rs.getObject("dt", Date.class).toLocalDate()).isEqualTo(LocalDate.of(2025, 3, 9));
+      assertThat(rs.getTime("dt").toLocalTime()).isEqualTo(LocalTime.of(2, 34, 56));
+      assertThat(rs.getObject("dt", Time.class).toLocalTime()).isEqualTo(LocalTime.of(2, 34, 56));
+      assertThat(rs.getString("ts_array")).isEqualTo("[2025-03-09 02:34:56.123]");
+      assertThat(rs.getString("dt_array")).isEqualTo("[2025-03-09 02:34:56.123]");
+      assertThat(rs.getString("ts_struct")).isEqualTo("{\"ts\":\"2025-03-09 02:34:56.123\"}");
+      assertThat(rs.getString("dt_struct")).isEqualTo("{\"dt\":\"2025-03-09 02:34:56.123\"}");
+
+      try (ResultSet tsArrayRs = rs.getArray("ts_array").getResultSet();
+          ResultSet dtArrayRs = rs.getArray("dt_array").getResultSet()) {
+        assertThat(tsArrayRs.next()).isTrue();
+        assertThat(tsArrayRs.getString(2)).isEqualTo("2025-03-09 02:34:56.123000");
+        assertThat(dtArrayRs.next()).isTrue();
+        assertThat(dtArrayRs.getString(2)).isEqualTo("2025-03-09 02:34:56.123000");
+        assertThat(dtArrayRs.getTime(2).toLocalTime()).isEqualTo(LocalTime.of(2, 34, 56));
+      }
+    } finally {
+      TimeZone.setDefault(originalDefault);
+    }
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"UTC", "America/New_York", "Asia/Tokyo"})
+  public void testTimestampPicosAccessorsAcrossJvmZones(String jvmZone) throws SQLException {
+    TimeZone originalDefault = TimeZone.getDefault();
+    try {
+      TimeZone.setDefault(TimeZone.getTimeZone(ZoneId.of(jvmZone)));
+      Field picosField =
+          Field.newBuilder("picosTs", StandardSQLTypeName.TIMESTAMP)
+              .setTimestampPrecision(12L)
+              .build();
+      FieldList fields = FieldList.of(picosField);
+      FieldValueList row =
+          FieldValueList.of(
+              ImmutableList.of(FieldValue.of(Attribute.PRIMITIVE, "1735734896.123456789123")),
+              fields);
+      BigQueryJsonResultSet rs = createJsonResultSet(fields, row, true);
+      assertThat(rs.next()).isTrue();
+
+      Instant expectedInstant = Instant.parse("2025-01-01T12:34:56.123456789Z");
+      ZonedDateTime expectedLocal = expectedInstant.atZone(ZoneId.of(jvmZone));
+      Calendar cal = Calendar.getInstance(TimeZone.getTimeZone("Europe/London"));
+
+      assertThat(rs.getString("picosTs")).isEqualTo("2025-01-01 12:34:56.123456789123");
+      assertThat(rs.getTimestamp("picosTs").toInstant()).isEqualTo(expectedInstant);
+      assertThat(rs.getTimestamp("picosTs", cal).toInstant()).isEqualTo(expectedInstant);
+      assertThat(rs.getObject("picosTs", Instant.class)).isEqualTo(expectedInstant);
+      assertThat(rs.getObject("picosTs", OffsetDateTime.class).toInstant())
+          .isEqualTo(expectedInstant);
+      assertThat(rs.getObject("picosTs", LocalDateTime.class))
+          .isEqualTo(expectedLocal.toLocalDateTime());
+      assertThat(rs.getDate("picosTs").toLocalDate()).isEqualTo(expectedLocal.toLocalDate());
+      assertThat(rs.getDate("picosTs", cal).toLocalDate()).isEqualTo(expectedLocal.toLocalDate());
+      assertThat(rs.getTime("picosTs").toLocalTime())
+          .isEqualTo(expectedLocal.toLocalTime().withNano(0));
+      assertThat(rs.getTime("picosTs", cal).toLocalTime())
+          .isEqualTo(expectedLocal.toLocalTime().withNano(0));
+    } finally {
+      TimeZone.setDefault(originalDefault);
+    }
+  }
+
+  @Test
+  public void testGetMetaData_recordsFeatureOncePerResultSet() throws SQLException {
+    // Called inside row loops by many tools; the adoption signal must be recorded once.
+    try (MockedStatic<TelemetryManager> telemetry = mockStatic(TelemetryManager.class)) {
+      bigQueryJsonResultSet.getMetaData();
+      bigQueryJsonResultSet.getMetaData();
+      telemetry.verify(
+          () ->
+              TelemetryManager.recordFeatureUsage(
+                  DriverFeature.DRIVER_FEATURE_METADATA_RETRIEVAL,
+                  "DRIVER_FEATURE_RESULTSET_METADATA_RETRIEVAL"),
+          times(1));
+    }
+  }
+
+  @Test
+  public void testGetMetaData_recordsEvenWhenOwningStatementIsInternal() throws SQLException {
+    // ResultSet.getMetaData() is only ever a user call, even on result sets produced by
+    // driver-internal statements (e.g. DatabaseMetaData.getExportedKeys), so it must count.
+    BigQueryStatement internalStatement = mock(BigQueryStatement.class);
+    doReturn(true).when(internalStatement).isInternal();
+    BigQueryJsonResultSet internalResultSet =
+        BigQueryJsonResultSet.of(QUERY_SCHEMA, 1L, buffer, internalStatement, new Future<?>[0]);
+    assertThat(internalResultSet.getStatement()).isNull();
+    try (MockedStatic<TelemetryManager> telemetry = mockStatic(TelemetryManager.class)) {
+      internalResultSet.getMetaData();
+      telemetry.verify(
+          () ->
+              TelemetryManager.recordFeatureUsage(
+                  DriverFeature.DRIVER_FEATURE_METADATA_RETRIEVAL,
+                  "DRIVER_FEATURE_RESULTSET_METADATA_RETRIEVAL"),
+          times(1));
+    }
   }
 }

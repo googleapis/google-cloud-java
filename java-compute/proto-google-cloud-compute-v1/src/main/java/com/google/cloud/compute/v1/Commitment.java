@@ -582,7 +582,7 @@ public final class Commitment extends com.google.protobuf.GeneratedMessage
    * resource types.
    *
    * The type must be one of the following:ACCELERATOR_OPTIMIZED, ACCELERATOR_OPTIMIZED_A3,ACCELERATOR_OPTIMIZED_A3_MEGA,COMPUTE_OPTIMIZED, COMPUTE_OPTIMIZED_C2D,
-   * COMPUTE_OPTIMIZED_C3, COMPUTE_OPTIMIZED_C3D,COMPUTE_OPTIMIZED_H3, GENERAL_PURPOSE,GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,GENERAL_PURPOSE_N2, GENERAL_PURPOSE_N2D,GENERAL_PURPOSE_N4, GENERAL_PURPOSE_T2D,GRAPHICS_OPTIMIZED, GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED, MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3. For
+   * COMPUTE_OPTIMIZED_C3, COMPUTE_OPTIMIZED_C3D,COMPUTE_OPTIMIZED_H3, GENERAL_PURPOSE,GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,GENERAL_PURPOSE_N2, GENERAL_PURPOSE_N2D,GENERAL_PURPOSE_N4, GENERAL_PURPOSE_T2D,GRAPHICS_OPTIMIZED, GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED, MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3,STORAGE_OPTIMIZED_Z4DS, STORAGE_OPTIMIZED_Z4DH,STORAGE_OPTIMIZED_Z4D4T,STORAGE_OPTIMIZED_Z4M. For
    * example, type MEMORY_OPTIMIZED specifies a commitment that
    * applies only to eligible resources of memory optimized M1 and M2 machine
    * series. Type GENERAL_PURPOSE specifies a commitment that
@@ -624,6 +624,16 @@ public final class Commitment extends com.google.protobuf.GeneratedMessage
     COMPUTE_OPTIMIZED_H3(428004939),
     /** <code>COMPUTE_OPTIMIZED_H4D = 383251320;</code> */
     COMPUTE_OPTIMIZED_H4D(383251320),
+    /**
+     *
+     *
+     * <pre>
+     * CUD bucket for COMPUTE_OPTIMIZED_H4D_3TB machines.
+     * </pre>
+     *
+     * <code>COMPUTE_OPTIMIZED_H4D_3TB = 443379866;</code>
+     */
+    COMPUTE_OPTIMIZED_H4D_3TB(443379866),
     /** <code>GENERAL_PURPOSE = 299793543;</code> */
     GENERAL_PURPOSE(299793543),
     /** <code>GENERAL_PURPOSE_C4 = 301911817;</code> */
@@ -658,6 +668,26 @@ public final class Commitment extends com.google.protobuf.GeneratedMessage
     MEMORY_OPTIMIZED_M3(276301372),
     /** <code>MEMORY_OPTIMIZED_M4 = 276301373;</code> */
     MEMORY_OPTIMIZED_M4(276301373),
+    /**
+     *
+     *
+     * <pre>
+     * CUD bucket for M4N machines with less than 6TB of memory.
+     * </pre>
+     *
+     * <code>MEMORY_OPTIMIZED_M4N = 512278961;</code>
+     */
+    MEMORY_OPTIMIZED_M4N(512278961),
+    /**
+     *
+     *
+     * <pre>
+     * CUD bucket for M4N machines with 6TB of memory.
+     * </pre>
+     *
+     * <code>MEMORY_OPTIMIZED_M4N_6TB = 69895574;</code>
+     */
+    MEMORY_OPTIMIZED_M4N_6TB(69895574),
     /** <code>MEMORY_OPTIMIZED_M4_6TB = 210543650;</code> */
     MEMORY_OPTIMIZED_M4_6TB(210543650),
     /**
@@ -730,6 +760,56 @@ public final class Commitment extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
+     * CUD bucket for X5 machine with 1376 vCPUs and 24TB of memory.
+     * </pre>
+     *
+     * <code>MEMORY_OPTIMIZED_X5_1376_24T = 287823040;</code>
+     */
+    MEMORY_OPTIMIZED_X5_1376_24T(287823040),
+    /**
+     *
+     *
+     * <pre>
+     * CUD bucket for X5 machine with 1376 vCPUs and 32TB of memory.
+     * </pre>
+     *
+     * <code>MEMORY_OPTIMIZED_X5_1376_32T = 287823939;</code>
+     */
+    MEMORY_OPTIMIZED_X5_1376_32T(287823939),
+    /**
+     *
+     *
+     * <pre>
+     * CUD bucket for X5 machine with 2064 vCPUs and 48TB of memory.
+     * </pre>
+     *
+     * <code>MEMORY_OPTIMIZED_X5_2064_48T = 411390009;</code>
+     */
+    MEMORY_OPTIMIZED_X5_2064_48T(411390009),
+    /**
+     *
+     *
+     * <pre>
+     * CUD bucket for X5 machine with 688 vCPUs and 12TB of memory.
+     * </pre>
+     *
+     * <code>MEMORY_OPTIMIZED_X5_688_12T = 314400670;</code>
+     */
+    MEMORY_OPTIMIZED_X5_688_12T(314400670),
+    /**
+     *
+     *
+     * <pre>
+     * CUD bucket for X5 machine with 688 vCPUs and 16TB of memory.
+     * </pre>
+     *
+     * <code>MEMORY_OPTIMIZED_X5_688_16T = 314400794;</code>
+     */
+    MEMORY_OPTIMIZED_X5_688_16T(314400794),
+    /**
+     *
+     *
+     * <pre>
      * CUD bucket for C4N (dual Diorite) machines.
      * </pre>
      *
@@ -768,6 +848,46 @@ public final class Commitment extends com.google.protobuf.GeneratedMessage
     NETWORK_OPTIMIZED_U4S(147044875),
     /** <code>STORAGE_OPTIMIZED_Z3 = 316796085;</code> */
     STORAGE_OPTIMIZED_Z3(316796085),
+    /**
+     *
+     *
+     * <pre>
+     * CUD bucket for Z4D-4T machines.
+     * </pre>
+     *
+     * <code>STORAGE_OPTIMIZED_Z4D4T = 18503022;</code>
+     */
+    STORAGE_OPTIMIZED_Z4D4T(18503022),
+    /**
+     *
+     *
+     * <pre>
+     * CUD bucket for Z4DH machines.
+     * </pre>
+     *
+     * <code>STORAGE_OPTIMIZED_Z4DH = 35233722;</code>
+     */
+    STORAGE_OPTIMIZED_Z4DH(35233722),
+    /**
+     *
+     *
+     * <pre>
+     * CUD bucket for Z4DS machines.
+     * </pre>
+     *
+     * <code>STORAGE_OPTIMIZED_Z4DS = 35233733;</code>
+     */
+    STORAGE_OPTIMIZED_Z4DS(35233733),
+    /**
+     *
+     *
+     * <pre>
+     * CUD bucket for Z4M (bare metal) machines.
+     * </pre>
+     *
+     * <code>STORAGE_OPTIMIZED_Z4M = 157002327;</code>
+     */
+    STORAGE_OPTIMIZED_Z4M(157002327),
     /**
      *
      *
@@ -837,6 +957,17 @@ public final class Commitment extends com.google.protobuf.GeneratedMessage
     /** <code>COMPUTE_OPTIMIZED_H4D = 383251320;</code> */
     public static final int COMPUTE_OPTIMIZED_H4D_VALUE = 383251320;
 
+    /**
+     *
+     *
+     * <pre>
+     * CUD bucket for COMPUTE_OPTIMIZED_H4D_3TB machines.
+     * </pre>
+     *
+     * <code>COMPUTE_OPTIMIZED_H4D_3TB = 443379866;</code>
+     */
+    public static final int COMPUTE_OPTIMIZED_H4D_3TB_VALUE = 443379866;
+
     /** <code>GENERAL_PURPOSE = 299793543;</code> */
     public static final int GENERAL_PURPOSE_VALUE = 299793543;
 
@@ -887,6 +1018,28 @@ public final class Commitment extends com.google.protobuf.GeneratedMessage
 
     /** <code>MEMORY_OPTIMIZED_M4 = 276301373;</code> */
     public static final int MEMORY_OPTIMIZED_M4_VALUE = 276301373;
+
+    /**
+     *
+     *
+     * <pre>
+     * CUD bucket for M4N machines with less than 6TB of memory.
+     * </pre>
+     *
+     * <code>MEMORY_OPTIMIZED_M4N = 512278961;</code>
+     */
+    public static final int MEMORY_OPTIMIZED_M4N_VALUE = 512278961;
+
+    /**
+     *
+     *
+     * <pre>
+     * CUD bucket for M4N machines with 6TB of memory.
+     * </pre>
+     *
+     * <code>MEMORY_OPTIMIZED_M4N_6TB = 69895574;</code>
+     */
+    public static final int MEMORY_OPTIMIZED_M4N_6TB_VALUE = 69895574;
 
     /** <code>MEMORY_OPTIMIZED_M4_6TB = 210543650;</code> */
     public static final int MEMORY_OPTIMIZED_M4_6TB_VALUE = 210543650;
@@ -970,6 +1123,61 @@ public final class Commitment extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
+     * CUD bucket for X5 machine with 1376 vCPUs and 24TB of memory.
+     * </pre>
+     *
+     * <code>MEMORY_OPTIMIZED_X5_1376_24T = 287823040;</code>
+     */
+    public static final int MEMORY_OPTIMIZED_X5_1376_24T_VALUE = 287823040;
+
+    /**
+     *
+     *
+     * <pre>
+     * CUD bucket for X5 machine with 1376 vCPUs and 32TB of memory.
+     * </pre>
+     *
+     * <code>MEMORY_OPTIMIZED_X5_1376_32T = 287823939;</code>
+     */
+    public static final int MEMORY_OPTIMIZED_X5_1376_32T_VALUE = 287823939;
+
+    /**
+     *
+     *
+     * <pre>
+     * CUD bucket for X5 machine with 2064 vCPUs and 48TB of memory.
+     * </pre>
+     *
+     * <code>MEMORY_OPTIMIZED_X5_2064_48T = 411390009;</code>
+     */
+    public static final int MEMORY_OPTIMIZED_X5_2064_48T_VALUE = 411390009;
+
+    /**
+     *
+     *
+     * <pre>
+     * CUD bucket for X5 machine with 688 vCPUs and 12TB of memory.
+     * </pre>
+     *
+     * <code>MEMORY_OPTIMIZED_X5_688_12T = 314400670;</code>
+     */
+    public static final int MEMORY_OPTIMIZED_X5_688_12T_VALUE = 314400670;
+
+    /**
+     *
+     *
+     * <pre>
+     * CUD bucket for X5 machine with 688 vCPUs and 16TB of memory.
+     * </pre>
+     *
+     * <code>MEMORY_OPTIMIZED_X5_688_16T = 314400794;</code>
+     */
+    public static final int MEMORY_OPTIMIZED_X5_688_16T_VALUE = 314400794;
+
+    /**
+     *
+     *
+     * <pre>
      * CUD bucket for C4N (dual Diorite) machines.
      * </pre>
      *
@@ -1012,6 +1220,50 @@ public final class Commitment extends com.google.protobuf.GeneratedMessage
 
     /** <code>STORAGE_OPTIMIZED_Z3 = 316796085;</code> */
     public static final int STORAGE_OPTIMIZED_Z3_VALUE = 316796085;
+
+    /**
+     *
+     *
+     * <pre>
+     * CUD bucket for Z4D-4T machines.
+     * </pre>
+     *
+     * <code>STORAGE_OPTIMIZED_Z4D4T = 18503022;</code>
+     */
+    public static final int STORAGE_OPTIMIZED_Z4D4T_VALUE = 18503022;
+
+    /**
+     *
+     *
+     * <pre>
+     * CUD bucket for Z4DH machines.
+     * </pre>
+     *
+     * <code>STORAGE_OPTIMIZED_Z4DH = 35233722;</code>
+     */
+    public static final int STORAGE_OPTIMIZED_Z4DH_VALUE = 35233722;
+
+    /**
+     *
+     *
+     * <pre>
+     * CUD bucket for Z4DS machines.
+     * </pre>
+     *
+     * <code>STORAGE_OPTIMIZED_Z4DS = 35233733;</code>
+     */
+    public static final int STORAGE_OPTIMIZED_Z4DS_VALUE = 35233733;
+
+    /**
+     *
+     *
+     * <pre>
+     * CUD bucket for Z4M (bare metal) machines.
+     * </pre>
+     *
+     * <code>STORAGE_OPTIMIZED_Z4M = 157002327;</code>
+     */
+    public static final int STORAGE_OPTIMIZED_Z4M_VALUE = 157002327;
 
     /**
      *
@@ -1074,6 +1326,8 @@ public final class Commitment extends com.google.protobuf.GeneratedMessage
           return COMPUTE_OPTIMIZED_H3;
         case 383251320:
           return COMPUTE_OPTIMIZED_H4D;
+        case 443379866:
+          return COMPUTE_OPTIMIZED_H4D_3TB;
         case 299793543:
           return GENERAL_PURPOSE;
         case 301911817:
@@ -1108,6 +1362,10 @@ public final class Commitment extends com.google.protobuf.GeneratedMessage
           return MEMORY_OPTIMIZED_M3;
         case 276301373:
           return MEMORY_OPTIMIZED_M4;
+        case 512278961:
+          return MEMORY_OPTIMIZED_M4N;
+        case 69895574:
+          return MEMORY_OPTIMIZED_M4N_6TB;
         case 210543650:
           return MEMORY_OPTIMIZED_M4_6TB;
         case 206669823:
@@ -1128,6 +1386,16 @@ public final class Commitment extends com.google.protobuf.GeneratedMessage
           return MEMORY_OPTIMIZED_X4_960_12T;
         case 424752534:
           return MEMORY_OPTIMIZED_X4_960_16T;
+        case 287823040:
+          return MEMORY_OPTIMIZED_X5_1376_24T;
+        case 287823939:
+          return MEMORY_OPTIMIZED_X5_1376_32T;
+        case 411390009:
+          return MEMORY_OPTIMIZED_X5_2064_48T;
+        case 314400670:
+          return MEMORY_OPTIMIZED_X5_688_12T;
+        case 314400794:
+          return MEMORY_OPTIMIZED_X5_688_16T;
         case 147027572:
           return NETWORK_OPTIMIZED_C4N;
         case 147044859:
@@ -1138,6 +1406,14 @@ public final class Commitment extends com.google.protobuf.GeneratedMessage
           return NETWORK_OPTIMIZED_U4S;
         case 316796085:
           return STORAGE_OPTIMIZED_Z3;
+        case 18503022:
+          return STORAGE_OPTIMIZED_Z4D4T;
+        case 35233722:
+          return STORAGE_OPTIMIZED_Z4DH;
+        case 35233733:
+          return STORAGE_OPTIMIZED_Z4DS;
+        case 157002327:
+          return STORAGE_OPTIMIZED_Z4M;
         case 437714322:
           return TYPE_UNSPECIFIED;
         default:
@@ -2847,7 +3123,7 @@ public final class Commitment extends com.google.protobuf.GeneratedMessage
    * resource types.
    *
    * The type must be one of the following:ACCELERATOR_OPTIMIZED, ACCELERATOR_OPTIMIZED_A3,ACCELERATOR_OPTIMIZED_A3_MEGA,COMPUTE_OPTIMIZED, COMPUTE_OPTIMIZED_C2D,
-   * COMPUTE_OPTIMIZED_C3, COMPUTE_OPTIMIZED_C3D,COMPUTE_OPTIMIZED_H3, GENERAL_PURPOSE,GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,GENERAL_PURPOSE_N2, GENERAL_PURPOSE_N2D,GENERAL_PURPOSE_N4, GENERAL_PURPOSE_T2D,GRAPHICS_OPTIMIZED, GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED, MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3. For
+   * COMPUTE_OPTIMIZED_C3, COMPUTE_OPTIMIZED_C3D,COMPUTE_OPTIMIZED_H3, GENERAL_PURPOSE,GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,GENERAL_PURPOSE_N2, GENERAL_PURPOSE_N2D,GENERAL_PURPOSE_N4, GENERAL_PURPOSE_T2D,GRAPHICS_OPTIMIZED, GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED, MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3,STORAGE_OPTIMIZED_Z4DS, STORAGE_OPTIMIZED_Z4DH,STORAGE_OPTIMIZED_Z4D4T,STORAGE_OPTIMIZED_Z4M. For
    * example, type MEMORY_OPTIMIZED specifies a commitment that
    * applies only to eligible resources of memory optimized M1 and M2 machine
    * series. Type GENERAL_PURPOSE specifies a commitment that
@@ -2874,7 +3150,7 @@ public final class Commitment extends com.google.protobuf.GeneratedMessage
    * resource types.
    *
    * The type must be one of the following:ACCELERATOR_OPTIMIZED, ACCELERATOR_OPTIMIZED_A3,ACCELERATOR_OPTIMIZED_A3_MEGA,COMPUTE_OPTIMIZED, COMPUTE_OPTIMIZED_C2D,
-   * COMPUTE_OPTIMIZED_C3, COMPUTE_OPTIMIZED_C3D,COMPUTE_OPTIMIZED_H3, GENERAL_PURPOSE,GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,GENERAL_PURPOSE_N2, GENERAL_PURPOSE_N2D,GENERAL_PURPOSE_N4, GENERAL_PURPOSE_T2D,GRAPHICS_OPTIMIZED, GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED, MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3. For
+   * COMPUTE_OPTIMIZED_C3, COMPUTE_OPTIMIZED_C3D,COMPUTE_OPTIMIZED_H3, GENERAL_PURPOSE,GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,GENERAL_PURPOSE_N2, GENERAL_PURPOSE_N2D,GENERAL_PURPOSE_N4, GENERAL_PURPOSE_T2D,GRAPHICS_OPTIMIZED, GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED, MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3,STORAGE_OPTIMIZED_Z4DS, STORAGE_OPTIMIZED_Z4DH,STORAGE_OPTIMIZED_Z4D4T,STORAGE_OPTIMIZED_Z4M. For
    * example, type MEMORY_OPTIMIZED specifies a commitment that
    * applies only to eligible resources of memory optimized M1 and M2 machine
    * series. Type GENERAL_PURPOSE specifies a commitment that
@@ -2909,7 +3185,7 @@ public final class Commitment extends com.google.protobuf.GeneratedMessage
    * resource types.
    *
    * The type must be one of the following:ACCELERATOR_OPTIMIZED, ACCELERATOR_OPTIMIZED_A3,ACCELERATOR_OPTIMIZED_A3_MEGA,COMPUTE_OPTIMIZED, COMPUTE_OPTIMIZED_C2D,
-   * COMPUTE_OPTIMIZED_C3, COMPUTE_OPTIMIZED_C3D,COMPUTE_OPTIMIZED_H3, GENERAL_PURPOSE,GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,GENERAL_PURPOSE_N2, GENERAL_PURPOSE_N2D,GENERAL_PURPOSE_N4, GENERAL_PURPOSE_T2D,GRAPHICS_OPTIMIZED, GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED, MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3. For
+   * COMPUTE_OPTIMIZED_C3, COMPUTE_OPTIMIZED_C3D,COMPUTE_OPTIMIZED_H3, GENERAL_PURPOSE,GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,GENERAL_PURPOSE_N2, GENERAL_PURPOSE_N2D,GENERAL_PURPOSE_N4, GENERAL_PURPOSE_T2D,GRAPHICS_OPTIMIZED, GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED, MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3,STORAGE_OPTIMIZED_Z4DS, STORAGE_OPTIMIZED_Z4DH,STORAGE_OPTIMIZED_Z4D4T,STORAGE_OPTIMIZED_Z4M. For
    * example, type MEMORY_OPTIMIZED specifies a commitment that
    * applies only to eligible resources of memory optimized M1 and M2 machine
    * series. Type GENERAL_PURPOSE specifies a commitment that
@@ -8082,7 +8358,7 @@ public final class Commitment extends com.google.protobuf.GeneratedMessage
      * resource types.
      *
      * The type must be one of the following:ACCELERATOR_OPTIMIZED, ACCELERATOR_OPTIMIZED_A3,ACCELERATOR_OPTIMIZED_A3_MEGA,COMPUTE_OPTIMIZED, COMPUTE_OPTIMIZED_C2D,
-     * COMPUTE_OPTIMIZED_C3, COMPUTE_OPTIMIZED_C3D,COMPUTE_OPTIMIZED_H3, GENERAL_PURPOSE,GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,GENERAL_PURPOSE_N2, GENERAL_PURPOSE_N2D,GENERAL_PURPOSE_N4, GENERAL_PURPOSE_T2D,GRAPHICS_OPTIMIZED, GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED, MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3. For
+     * COMPUTE_OPTIMIZED_C3, COMPUTE_OPTIMIZED_C3D,COMPUTE_OPTIMIZED_H3, GENERAL_PURPOSE,GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,GENERAL_PURPOSE_N2, GENERAL_PURPOSE_N2D,GENERAL_PURPOSE_N4, GENERAL_PURPOSE_T2D,GRAPHICS_OPTIMIZED, GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED, MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3,STORAGE_OPTIMIZED_Z4DS, STORAGE_OPTIMIZED_Z4DH,STORAGE_OPTIMIZED_Z4D4T,STORAGE_OPTIMIZED_Z4M. For
      * example, type MEMORY_OPTIMIZED specifies a commitment that
      * applies only to eligible resources of memory optimized M1 and M2 machine
      * series. Type GENERAL_PURPOSE specifies a commitment that
@@ -8108,7 +8384,7 @@ public final class Commitment extends com.google.protobuf.GeneratedMessage
      * resource types.
      *
      * The type must be one of the following:ACCELERATOR_OPTIMIZED, ACCELERATOR_OPTIMIZED_A3,ACCELERATOR_OPTIMIZED_A3_MEGA,COMPUTE_OPTIMIZED, COMPUTE_OPTIMIZED_C2D,
-     * COMPUTE_OPTIMIZED_C3, COMPUTE_OPTIMIZED_C3D,COMPUTE_OPTIMIZED_H3, GENERAL_PURPOSE,GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,GENERAL_PURPOSE_N2, GENERAL_PURPOSE_N2D,GENERAL_PURPOSE_N4, GENERAL_PURPOSE_T2D,GRAPHICS_OPTIMIZED, GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED, MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3. For
+     * COMPUTE_OPTIMIZED_C3, COMPUTE_OPTIMIZED_C3D,COMPUTE_OPTIMIZED_H3, GENERAL_PURPOSE,GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,GENERAL_PURPOSE_N2, GENERAL_PURPOSE_N2D,GENERAL_PURPOSE_N4, GENERAL_PURPOSE_T2D,GRAPHICS_OPTIMIZED, GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED, MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3,STORAGE_OPTIMIZED_Z4DS, STORAGE_OPTIMIZED_Z4DH,STORAGE_OPTIMIZED_Z4D4T,STORAGE_OPTIMIZED_Z4M. For
      * example, type MEMORY_OPTIMIZED specifies a commitment that
      * applies only to eligible resources of memory optimized M1 and M2 machine
      * series. Type GENERAL_PURPOSE specifies a commitment that
@@ -8142,7 +8418,7 @@ public final class Commitment extends com.google.protobuf.GeneratedMessage
      * resource types.
      *
      * The type must be one of the following:ACCELERATOR_OPTIMIZED, ACCELERATOR_OPTIMIZED_A3,ACCELERATOR_OPTIMIZED_A3_MEGA,COMPUTE_OPTIMIZED, COMPUTE_OPTIMIZED_C2D,
-     * COMPUTE_OPTIMIZED_C3, COMPUTE_OPTIMIZED_C3D,COMPUTE_OPTIMIZED_H3, GENERAL_PURPOSE,GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,GENERAL_PURPOSE_N2, GENERAL_PURPOSE_N2D,GENERAL_PURPOSE_N4, GENERAL_PURPOSE_T2D,GRAPHICS_OPTIMIZED, GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED, MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3. For
+     * COMPUTE_OPTIMIZED_C3, COMPUTE_OPTIMIZED_C3D,COMPUTE_OPTIMIZED_H3, GENERAL_PURPOSE,GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,GENERAL_PURPOSE_N2, GENERAL_PURPOSE_N2D,GENERAL_PURPOSE_N4, GENERAL_PURPOSE_T2D,GRAPHICS_OPTIMIZED, GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED, MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3,STORAGE_OPTIMIZED_Z4DS, STORAGE_OPTIMIZED_Z4DH,STORAGE_OPTIMIZED_Z4D4T,STORAGE_OPTIMIZED_Z4M. For
      * example, type MEMORY_OPTIMIZED specifies a commitment that
      * applies only to eligible resources of memory optimized M1 and M2 machine
      * series. Type GENERAL_PURPOSE specifies a commitment that
@@ -8176,7 +8452,7 @@ public final class Commitment extends com.google.protobuf.GeneratedMessage
      * resource types.
      *
      * The type must be one of the following:ACCELERATOR_OPTIMIZED, ACCELERATOR_OPTIMIZED_A3,ACCELERATOR_OPTIMIZED_A3_MEGA,COMPUTE_OPTIMIZED, COMPUTE_OPTIMIZED_C2D,
-     * COMPUTE_OPTIMIZED_C3, COMPUTE_OPTIMIZED_C3D,COMPUTE_OPTIMIZED_H3, GENERAL_PURPOSE,GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,GENERAL_PURPOSE_N2, GENERAL_PURPOSE_N2D,GENERAL_PURPOSE_N4, GENERAL_PURPOSE_T2D,GRAPHICS_OPTIMIZED, GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED, MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3. For
+     * COMPUTE_OPTIMIZED_C3, COMPUTE_OPTIMIZED_C3D,COMPUTE_OPTIMIZED_H3, GENERAL_PURPOSE,GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,GENERAL_PURPOSE_N2, GENERAL_PURPOSE_N2D,GENERAL_PURPOSE_N4, GENERAL_PURPOSE_T2D,GRAPHICS_OPTIMIZED, GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED, MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3,STORAGE_OPTIMIZED_Z4DS, STORAGE_OPTIMIZED_Z4DH,STORAGE_OPTIMIZED_Z4D4T,STORAGE_OPTIMIZED_Z4M. For
      * example, type MEMORY_OPTIMIZED specifies a commitment that
      * applies only to eligible resources of memory optimized M1 and M2 machine
      * series. Type GENERAL_PURPOSE specifies a commitment that
@@ -8209,7 +8485,7 @@ public final class Commitment extends com.google.protobuf.GeneratedMessage
      * resource types.
      *
      * The type must be one of the following:ACCELERATOR_OPTIMIZED, ACCELERATOR_OPTIMIZED_A3,ACCELERATOR_OPTIMIZED_A3_MEGA,COMPUTE_OPTIMIZED, COMPUTE_OPTIMIZED_C2D,
-     * COMPUTE_OPTIMIZED_C3, COMPUTE_OPTIMIZED_C3D,COMPUTE_OPTIMIZED_H3, GENERAL_PURPOSE,GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,GENERAL_PURPOSE_N2, GENERAL_PURPOSE_N2D,GENERAL_PURPOSE_N4, GENERAL_PURPOSE_T2D,GRAPHICS_OPTIMIZED, GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED, MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3. For
+     * COMPUTE_OPTIMIZED_C3, COMPUTE_OPTIMIZED_C3D,COMPUTE_OPTIMIZED_H3, GENERAL_PURPOSE,GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,GENERAL_PURPOSE_N2, GENERAL_PURPOSE_N2D,GENERAL_PURPOSE_N4, GENERAL_PURPOSE_T2D,GRAPHICS_OPTIMIZED, GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED, MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3,STORAGE_OPTIMIZED_Z4DS, STORAGE_OPTIMIZED_Z4DH,STORAGE_OPTIMIZED_Z4D4T,STORAGE_OPTIMIZED_Z4M. For
      * example, type MEMORY_OPTIMIZED specifies a commitment that
      * applies only to eligible resources of memory optimized M1 and M2 machine
      * series. Type GENERAL_PURPOSE specifies a commitment that
@@ -8238,7 +8514,7 @@ public final class Commitment extends com.google.protobuf.GeneratedMessage
      * resource types.
      *
      * The type must be one of the following:ACCELERATOR_OPTIMIZED, ACCELERATOR_OPTIMIZED_A3,ACCELERATOR_OPTIMIZED_A3_MEGA,COMPUTE_OPTIMIZED, COMPUTE_OPTIMIZED_C2D,
-     * COMPUTE_OPTIMIZED_C3, COMPUTE_OPTIMIZED_C3D,COMPUTE_OPTIMIZED_H3, GENERAL_PURPOSE,GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,GENERAL_PURPOSE_N2, GENERAL_PURPOSE_N2D,GENERAL_PURPOSE_N4, GENERAL_PURPOSE_T2D,GRAPHICS_OPTIMIZED, GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED, MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3. For
+     * COMPUTE_OPTIMIZED_C3, COMPUTE_OPTIMIZED_C3D,COMPUTE_OPTIMIZED_H3, GENERAL_PURPOSE,GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,GENERAL_PURPOSE_N2, GENERAL_PURPOSE_N2D,GENERAL_PURPOSE_N4, GENERAL_PURPOSE_T2D,GRAPHICS_OPTIMIZED, GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED, MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3,STORAGE_OPTIMIZED_Z4DS, STORAGE_OPTIMIZED_Z4DH,STORAGE_OPTIMIZED_Z4D4T,STORAGE_OPTIMIZED_Z4M. For
      * example, type MEMORY_OPTIMIZED specifies a commitment that
      * applies only to eligible resources of memory optimized M1 and M2 machine
      * series. Type GENERAL_PURPOSE specifies a commitment that

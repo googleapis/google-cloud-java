@@ -17,60 +17,95 @@
 package com.google.cloud.spanner;
 
 import com.google.spanner.v1.TransactionOptions.IsolationLevel;
-import com.google.spanner.v1.TransactionOptions.ReadWrite.ReadLockMode;
-import java.util.Objects;
+import java.util.Locale;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
-/**
- * Internal container for dynamic database-level defaults queried from
- * INFORMATION_SCHEMA.DATABASE_OPTIONS. Holds the database dialect, default transaction isolation
- * level, and default read lock mode.
- */
+/** Database options that are read from {@code information_schema.database_options}. */
+@NullMarked
 final class DatabaseMetadata {
-  private final Dialect dialect;
-  private final IsolationLevel isolationLevel;
-  private final ReadLockMode readLockMode;
+  static final String DATABASE_DIALECT_OPTION = "database_dialect";
+  static final String DEFAULT_TRANSACTION_ISOLATION_OPTION = "default_transaction_isolation";
 
-  DatabaseMetadata(Dialect dialect, IsolationLevel isolationLevel, ReadLockMode readLockMode) {
-    this.dialect = Objects.requireNonNull(dialect);
-    this.isolationLevel = Objects.requireNonNull(isolationLevel);
-    this.readLockMode = Objects.requireNonNull(readLockMode);
+  // The values of default_transaction_isolation. Spanner accepts any case when the option is set,
+  // and stores and returns these lower-case values for both GoogleSQL and PostgreSQL databases.
+  static final String SERIALIZABLE_VALUE = "serializable";
+  static final String REPEATABLE_READ_VALUE = "repeatable read";
+
+  /** Reads all the options in {@link DatabaseMetadata} with a single query. */
+  static final Statement STATEMENT =
+      Statement.of(
+          String.format(
+              "select option_name, option_value from information_schema.database_options "
+                  + "where option_name in ('%s', '%s')",
+              DATABASE_DIALECT_OPTION, DEFAULT_TRANSACTION_ISOLATION_OPTION));
+
+  private final String dialect;
+  private final IsolationLevel defaultIsolationLevel;
+  private final @Nullable String defaultIsolationLevelValue;
+
+  private DatabaseMetadata(
+      String dialect,
+      IsolationLevel defaultIsolationLevel,
+      @Nullable String defaultIsolationLevelValue) {
+    this.dialect = dialect;
+    this.defaultIsolationLevel = defaultIsolationLevel;
+    this.defaultIsolationLevelValue = defaultIsolationLevelValue;
+  }
+
+  /**
+   * Creates a {@link DatabaseMetadata} from the result of {@link #STATEMENT}. Options that are not
+   * in the result have not been set.
+   */
+  static DatabaseMetadata fromResultSet(ResultSet resultSet) {
+    String dialect = Dialect.GOOGLE_STANDARD_SQL.name();
+    IsolationLevel defaultIsolationLevel = IsolationLevel.ISOLATION_LEVEL_UNSPECIFIED;
+    String defaultIsolationLevelValue = null;
+    while (resultSet.next()) {
+      switch (resultSet.getString(0)) {
+        case DATABASE_DIALECT_OPTION:
+          dialect = resultSet.getString(1);
+          break;
+        case DEFAULT_TRANSACTION_ISOLATION_OPTION:
+          defaultIsolationLevelValue = resultSet.isNull(1) ? null : resultSet.getString(1);
+          defaultIsolationLevel = parseIsolationLevel(defaultIsolationLevelValue);
+          break;
+        default:
+          break;
+      }
+    }
+    return new DatabaseMetadata(dialect, defaultIsolationLevel, defaultIsolationLevelValue);
+  }
+
+  /**
+   * Parses the value of the {@code default_transaction_isolation} option. {@code null} means that
+   * the option has not been set and returns {@link IsolationLevel#ISOLATION_LEVEL_UNSPECIFIED}.
+   * Values that are not known to this version of the client return {@link
+   * IsolationLevel#UNRECOGNIZED}.
+   */
+  private static IsolationLevel parseIsolationLevel(@Nullable String optionValue) {
+    if (optionValue == null) {
+      return IsolationLevel.ISOLATION_LEVEL_UNSPECIFIED;
+    }
+    switch (optionValue.toLowerCase(Locale.ROOT)) {
+      case SERIALIZABLE_VALUE:
+        return IsolationLevel.SERIALIZABLE;
+      case REPEATABLE_READ_VALUE:
+        return IsolationLevel.REPEATABLE_READ;
+      default:
+        return IsolationLevel.UNRECOGNIZED;
+    }
   }
 
   Dialect getDialect() {
-    return dialect;
+    return Dialect.fromName(dialect);
   }
 
-  IsolationLevel getIsolationLevel() {
-    return isolationLevel;
+  IsolationLevel getDefaultIsolationLevel() {
+    return defaultIsolationLevel;
   }
 
-  ReadLockMode getReadLockMode() {
-    return readLockMode;
-  }
-
-  @Override
-  public boolean equals(Object o) {
-    if (this == o) {
-      return true;
-    }
-    if (o == null || getClass() != o.getClass()) {
-      return false;
-    }
-    DatabaseMetadata that = (DatabaseMetadata) o;
-    return dialect == that.dialect
-        && isolationLevel == that.isolationLevel
-        && readLockMode == that.readLockMode;
-  }
-
-  @Override
-  public int hashCode() {
-    return Objects.hash(dialect, isolationLevel, readLockMode);
-  }
-
-  @Override
-  public String toString() {
-    return String.format(
-        "DatabaseMetadata{dialect=%s, isolation=%s, lockMode=%s}",
-        dialect, isolationLevel, readLockMode);
+  @Nullable String getDefaultIsolationLevelValue() {
+    return defaultIsolationLevelValue;
   }
 }

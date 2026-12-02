@@ -29,8 +29,11 @@ import static com.google.cloud.bigquery.StandardSQLTypeName.STRING;
 import static com.google.cloud.bigquery.StandardSQLTypeName.TIME;
 import static com.google.cloud.bigquery.StandardSQLTypeName.TIMESTAMP;
 import static com.google.cloud.bigquery.jdbc.BigQueryErrorMessage.CUSTOMER_TYPE_MAPPING_NOT_SUPPORTED;
+import static com.google.cloud.bigquery.jdbc.utils.TestUtilities.arrowArrayOf;
 import static com.google.cloud.bigquery.jdbc.utils.TestUtilities.arrowArraySchemaAndValue;
+import static com.google.cloud.bigquery.jdbc.utils.TestUtilities.arrowRange;
 import static com.google.cloud.bigquery.jdbc.utils.TestUtilities.arrowStructOf;
+import static com.google.cloud.bigquery.jdbc.utils.TestUtilities.rangeField;
 import static com.google.cloud.bigquery.jdbc.utils.TestUtilities.toArrowStruct;
 import static com.google.common.truth.Truth.assertThat;
 import static java.lang.Boolean.FALSE;
@@ -42,12 +45,14 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.google.cloud.Tuple;
 import com.google.cloud.bigquery.Field;
+import com.google.cloud.bigquery.Field.Mode;
 import com.google.cloud.bigquery.FieldList;
 import com.google.cloud.bigquery.LegacySQLTypeName;
 import com.google.cloud.bigquery.jdbc.rules.TimeZoneRule;
 import java.math.BigDecimal;
 import java.sql.Array;
 import java.sql.Date;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.SQLFeatureNotSupportedException;
 import java.sql.Struct;
@@ -181,6 +186,18 @@ public class BigQueryArrowStructTest {
         .isEqualTo(new String[] {"POINT(-122 47)", "POINT(-122 48)"});
     assertThat(((Array) attributes[11]).getArray())
         .isEqualTo(new byte[][] {"one".getBytes(), "two".getBytes()});
+    assertThat(struct.toString())
+        .isEqualTo(
+            "{\"INT64_arr_column\":[10,20],\"BOOL_arr_column\":[true,false],"
+                + "\"FLOAT64_arr_column\":[11.2,33.4],\"NUMERIC_arr_column\":[11.2657,33.4657],"
+                + "\"BIGNUMERIC_arr_column\":[11.2657,33.4657],"
+                + "\"STRING_arr_column\":[\"one\",\"two\"],\"TIMESTAMP_arr_column\":[\"2023-03-30"
+                + " 11:14:19.820227\",\"2023-03-31 11:14:19.820227\"],"
+                + "\"DATE_arr_column\":[\"2023-03-30\",\"2023-03-31\"],"
+                + "\"TIME_arr_column\":[\"11:14:19.820227\",\"11:14:20.820227\"],\"DATETIME_arr_column\":[\"2023-03-30"
+                + " 11:14:19.820227\",\"2023-03-30"
+                + " 11:15:19.820227\"],\"GEOGRAPHY_arr_column\":[\"POINT(-122 47)\",\"POINT(-122"
+                + " 48)\"],\"BYTES_arr_column\":[\"b25l\",\"dHdv\"]}");
   }
 
   @Test
@@ -232,6 +249,32 @@ public class BigQueryArrowStructTest {
   }
 
   @Test
+  public void structOfRanges() throws SQLException {
+    FieldList schema =
+        FieldList.of(
+            rangeField("ts_range", "TIMESTAMP"),
+            rangeField("dt_ranges", "DATETIME").toBuilder().setMode(Mode.REPEATED).build());
+    JsonStringHashMap<String, Object> value = new JsonStringHashMap<>();
+    value.put("ts_range", arrowRange(1767225600000000L, null));
+    value.put(
+        "dt_ranges",
+        arrowArrayOf(
+            arrowRange(
+                LocalDateTime.parse("2026-01-01T00:00:00"),
+                LocalDateTime.parse("2026-12-31T23:59:59"))));
+
+    Object[] attributes = new BigQueryArrowStruct(schema, value).getAttributes();
+
+    assertThat(attributes[0]).isEqualTo("[2026-01-01 00:00:00.000000, UNBOUNDED)");
+    String expectedDtRange = "[2026-01-01 00:00:00.000000, 2026-12-31 23:59:59.000000)";
+    Array dtArray = (Array) attributes[1];
+    assertThat((Object[]) dtArray.getArray()).asList().containsExactly(expectedDtRange);
+    ResultSet dtResultSet = dtArray.getResultSet();
+    assertThat(dtResultSet.next()).isTrue();
+    assertThat(dtResultSet.getString(2)).isEqualTo(expectedDtRange);
+  }
+
+  @Test
   public void getSQLTypeNameReturnsStruct() throws SQLException {
     assertThat(structWithPrimitiveValues.getSQLTypeName()).isEqualTo("STRUCT");
   }
@@ -243,5 +286,52 @@ public class BigQueryArrowStructTest {
             SQLFeatureNotSupportedException.class,
             () -> structWithPrimitiveValues.getAttributes(emptyMap()));
     assertThat(exception.getMessage()).isEqualTo(CUSTOMER_TYPE_MAPPING_NOT_SUPPORTED);
+  }
+
+  @Test
+  public void testArrowStructTimestampPicosEnabled() throws SQLException {
+    Field picosField = Field.newBuilder("picosTs", TIMESTAMP).setTimestampPrecision(12L).build();
+    FieldList schema = FieldList.of(picosField);
+    JsonStringHashMap<String, Object> values = new JsonStringHashMap<>();
+    values.put("picosTs", new Text("2026-04-08T10:00:00.123456789123Z"));
+
+    BigQueryArrowStruct struct =
+        new BigQueryArrowStruct(
+            schema, values, true, BigQueryJdbcResultSetLogger.getLogger(BigQueryArrowStruct.class));
+
+    Object[] attributes = struct.getAttributes();
+    assertThat(attributes).isEqualTo(new Object[] {"2026-04-08 10:00:00.123456789123"});
+  }
+
+  @Test
+  public void testArrowStructTimestampPicosDisabled() throws SQLException {
+    Field picosField = Field.newBuilder("picosTs", TIMESTAMP).setTimestampPrecision(12L).build();
+    FieldList schema = FieldList.of(picosField);
+    JsonStringHashMap<String, Object> values = new JsonStringHashMap<>();
+    values.put("picosTs", new Text("2026-04-08T10:00:00.123456789123Z"));
+
+    BigQueryArrowStruct struct =
+        new BigQueryArrowStruct(
+            schema,
+            values,
+            false,
+            BigQueryJdbcResultSetLogger.getLogger(BigQueryArrowStruct.class));
+
+    Object[] attributes = struct.getAttributes();
+    Timestamp expectedTs = Timestamp.valueOf("2026-04-08 10:00:00.123456789");
+    assertThat(attributes).isEqualTo(new Object[] {expectedTs});
+  }
+
+  @Test
+  public void testArrowStructTimePreservesMicroseconds() {
+    Field timeField = Field.of("t", TIME);
+    FieldList schema = FieldList.of(timeField);
+    long timeMicros = (14L * 3600 + 30L * 60) * 1_000_000L + 123_456L;
+    JsonStringHashMap<String, Object> values = new JsonStringHashMap<>();
+    values.put("t", timeMicros);
+
+    BigQueryArrowStruct struct = new BigQueryArrowStruct(schema, values);
+
+    assertThat(struct.toString()).isEqualTo("{\"t\":\"14:30:00.123456\"}");
   }
 }

@@ -21,38 +21,58 @@ import com.google.cloud.bigquery.Field.Mode;
 import com.google.cloud.bigquery.FieldList;
 import com.google.cloud.bigquery.StandardSQLTypeName;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
+import java.sql.Array;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.sql.Types;
 
 /** This class returns ResultSetMetadata for the JSON and the Arrow ResultSets */
-class BigQueryResultSetMetadata implements ResultSetMetaData {
-  private final BigQueryJdbcResultSetLogger LOG =
-      BigQueryJdbcResultSetLogger.getLogger(this.getClass());
+public class BigQueryResultSetMetadata implements ResultSetMetaData {
+  private static final BigQueryJdbcResultSetLogger LOG =
+      BigQueryJdbcResultSetLogger.getLogger(BigQueryResultSetMetadata.class);
   private final FieldList schemaFieldList;
-  private final Statement statement;
+  private final BigQueryStatement statement;
   private final int columnCount;
+  private final boolean enableTimestampPicos;
 
   private static final int DEFAULT_DISPLAY_SIZE = 50;
 
-  private BigQueryResultSetMetadata(FieldList schemaFieldList, Statement statement) {
+  private BigQueryResultSetMetadata(FieldList schemaFieldList, BigQueryStatement statement) {
     LOG.finestTrace("<init>");
     this.schemaFieldList = schemaFieldList;
     this.columnCount = schemaFieldList.size();
     this.statement = statement;
+    this.enableTimestampPicos = statement != null && statement.isEnableTimestampPicos();
   }
 
-  static BigQueryResultSetMetadata of(FieldList schemaFieldList, Statement statement) {
+  static BigQueryResultSetMetadata of(FieldList schemaFieldList, BigQueryStatement statement) {
     return new BigQueryResultSetMetadata(schemaFieldList, statement);
   }
 
-  Statement getStatement() {
+  BigQueryStatement getStatement() {
     return this.statement;
   }
 
-  private Field getField(int sqlColumn) {
+  /**
+   * Returns the BigQuery {@link Field} schema definition for the given 1-based SQL column index.
+   *
+   * @param sqlColumn the first column is 1, the second is 2, ...
+   * @return the {@link Field} for the specified column
+   * @throws SQLException if the column index is out of bounds
+   */
+  public Field getField(int sqlColumn) throws SQLException {
+    if (sqlColumn < 1 || sqlColumn > this.columnCount) {
+      throw new BigQueryJdbcException("Column index out of bounds: " + sqlColumn);
+    }
     return this.schemaFieldList.get(sqlColumn - 1);
+  }
+
+  private boolean isPicosecondTimestampColumn(int sqlColumn) throws SQLException {
+    if (!this.enableTimestampPicos) {
+      return false;
+    }
+    Field field = getField(sqlColumn);
+    return field.getMode() != Mode.REPEATED && BigQueryTemporalUtility.isPicosecondTimestamp(field);
   }
 
   @Override
@@ -67,7 +87,7 @@ class BigQueryResultSetMetadata implements ResultSetMetaData {
   }
 
   @Override
-  public boolean isCaseSensitive(int column) {
+  public boolean isCaseSensitive(int column) throws SQLException {
     int colType = getColumnType(column);
     return colType == Types.NVARCHAR;
   }
@@ -83,7 +103,7 @@ class BigQueryResultSetMetadata implements ResultSetMetaData {
   }
 
   @Override
-  public int isNullable(int column) {
+  public int isNullable(int column) throws SQLException {
     Mode colMode = getField(column).getMode();
     if (colMode == null) {
       return ResultSetMetaData.columnNullableUnknown;
@@ -94,7 +114,7 @@ class BigQueryResultSetMetadata implements ResultSetMetaData {
   }
 
   @Override
-  public boolean isSigned(int column) {
+  public boolean isSigned(int column) throws SQLException {
     int colType = getColumnType(column);
     return colType == Types.FLOAT
         || colType == Types.DOUBLE
@@ -103,7 +123,10 @@ class BigQueryResultSetMetadata implements ResultSetMetaData {
   }
 
   @Override
-  public int getColumnDisplaySize(int column) {
+  public int getColumnDisplaySize(int column) throws SQLException {
+    if (isPicosecondTimestampColumn(column)) {
+      return 32;
+    }
     int colType = getColumnType(column);
     switch (colType) {
       case Types.BOOLEAN:
@@ -116,27 +139,30 @@ class BigQueryResultSetMetadata implements ResultSetMetaData {
       case Types.NUMERIC:
         return 14;
       case Types.TIMESTAMP:
-        return 16;
+        return 26;
       default:
         return DEFAULT_DISPLAY_SIZE;
     }
   }
 
   @Override
-  public String getColumnLabel(int column) {
+  public String getColumnLabel(int column) throws SQLException {
     return getField(column).getName();
   }
 
   @Override
-  public String getColumnName(int column) {
+  public String getColumnName(int column) throws SQLException {
     return getField(column).getName();
   }
 
   @Override
-  public int getPrecision(int column) {
+  public int getPrecision(int column) throws SQLException {
     Long precision = getField(column).getPrecision();
     if (precision != null) {
       return precision.intValue();
+    }
+    if (isPicosecondTimestampColumn(column)) {
+      return 32;
     }
     StandardSQLTypeName type = getStandardSQLTypeName(column);
     BigQueryTypeRegistry.ColumnTypeInfo typeInfo = BigQueryTypeRegistry.getColumnTypeInfo(type);
@@ -147,10 +173,13 @@ class BigQueryResultSetMetadata implements ResultSetMetaData {
   }
 
   @Override
-  public int getScale(int column) {
+  public int getScale(int column) throws SQLException {
     Long scale = getField(column).getScale();
     if (scale != null) {
       return scale.intValue();
+    }
+    if (isPicosecondTimestampColumn(column)) {
+      return 12;
     }
     StandardSQLTypeName type = getStandardSQLTypeName(column);
     BigQueryTypeRegistry.ColumnTypeInfo typeInfo = BigQueryTypeRegistry.getColumnTypeInfo(type);
@@ -177,7 +206,7 @@ class BigQueryResultSetMetadata implements ResultSetMetaData {
     return ""; // not applicable
   }
 
-  private StandardSQLTypeName getStandardSQLTypeName(int column) {
+  private StandardSQLTypeName getStandardSQLTypeName(int column) throws SQLException {
     Field field = getField(column);
     if (field.getMode() == Mode.REPEATED) {
       return StandardSQLTypeName.ARRAY;
@@ -186,12 +215,18 @@ class BigQueryResultSetMetadata implements ResultSetMetaData {
   }
 
   @Override
-  public int getColumnType(int column) {
+  public int getColumnType(int column) throws SQLException {
+    if (isPicosecondTimestampColumn(column)) {
+      return Types.VARCHAR;
+    }
     return BigQueryTypeRegistry.toJdbcType(getStandardSQLTypeName(column));
   }
 
   @Override
-  public String getColumnTypeName(int column) {
+  public String getColumnTypeName(int column) throws SQLException {
+    if (isPicosecondTimestampColumn(column)) {
+      return BigQueryTemporalUtility.TIMESTAMP_PICOSECONDS_TYPE_NAME;
+    }
     return getStandardSQLTypeName(column).name();
   }
 
@@ -212,9 +247,12 @@ class BigQueryResultSetMetadata implements ResultSetMetaData {
 
   @Override
   public String getColumnClassName(int column) throws SQLException {
+    if (isPicosecondTimestampColumn(column)) {
+      return String.class.getName();
+    }
     Field field = getField(column);
     if (field.getMode() == Mode.REPEATED) {
-      return java.sql.Array.class.getName();
+      return Array.class.getName();
     }
     return BigQueryTypeRegistry.toJavaClass(getStandardSQLTypeName(column)).getName();
   }

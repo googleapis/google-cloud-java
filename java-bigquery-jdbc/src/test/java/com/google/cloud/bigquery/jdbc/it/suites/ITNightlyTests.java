@@ -16,18 +16,15 @@
 
 package com.google.cloud.bigquery.jdbc.it.suites;
 
-import com.google.cloud.bigquery.jdbc.it.ITAuthTests;
-import com.google.cloud.bigquery.jdbc.it.ITBigQueryJDBCTest;
 import com.google.cloud.bigquery.jdbc.it.ITNightlyBigQueryTest;
 import com.google.cloud.bigquery.jdbc.it.ITOpenTelemetryTest;
 import org.junit.platform.suite.api.SelectClasses;
 import org.junit.platform.suite.api.Suite;
 
+/**
+ * Nightly-only integration tests. Run together with {@link ITPresubmitTests}; classes already in
+ * that suite are intentionally not repeated here.
+ */
 @Suite
-@SelectClasses({
-  ITAuthTests.class,
-  ITBigQueryJDBCTest.class,
-  ITNightlyBigQueryTest.class,
-  ITOpenTelemetryTest.class
-})
+@SelectClasses({ITNightlyBigQueryTest.class, ITOpenTelemetryTest.class})
 public class ITNightlyTests {}

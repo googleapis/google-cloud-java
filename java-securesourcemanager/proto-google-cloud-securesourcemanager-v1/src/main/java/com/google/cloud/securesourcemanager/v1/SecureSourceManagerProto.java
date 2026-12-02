@@ -145,6 +145,10 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_securesourcemanager_v1_PullRequestComment_Position_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_securesourcemanager_v1_Ref_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_securesourcemanager_v1_Ref_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_securesourcemanager_v1_ListInstancesRequest_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_securesourcemanager_v1_ListInstancesRequest_fieldAccessorTable;
@@ -333,6 +337,14 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_securesourcemanager_v1_FetchBlobResponse_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_securesourcemanager_v1_FetchRefsRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_securesourcemanager_v1_FetchRefsRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_securesourcemanager_v1_FetchRefsResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_securesourcemanager_v1_FetchRefsResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_securesourcemanager_v1_ListPullRequestCommentsRequest_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_securesourcemanager_v1_ListPullRequestCommentsRequest_fieldAccessorTable;
@@ -422,49 +434,52 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
           + ".proto\032\036google/iam/v1/iam_policy.proto\032\032"
           + "google/iam/v1/policy.proto\032#google/longr"
           + "unning/operations.proto\032\033google/protobuf/empty.proto\032"
-          + " google/protobuf/field_mask.proto\032\037google/protobuf/timestamp.proto\"\355\r\n"
-          + "\010Instance\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\010\0224\n"
-          + "\013create_time\030\002 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0224\n"
-          + "\013update_time\030\003 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022N\n"
-          + "\006labels\030\004 \003(\01329.go"
-          + "ogle.cloud.securesourcemanager.v1.Instance.LabelsEntryB\003\340A\001\022X\n"
+          + " google/protobuf/field_mask.proto\032\037google/protobuf/timestamp.proto\"\272\016\n"
+          + "\010Instance\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\0225\n"
+          + "\013create_time\030\002"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
+          + "\013update_time\030\003"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022O\n"
+          + "\006labels\030\004 \003(\01329"
+          + ".google.cloud.securesourcemanager.v1.Instance.LabelsEntryB\004\342A\001\001\022Y\n"
           + "\016private_config\030\r"
-          + " \001(\0132;.google.cloud.securesourcemanager.v1.Instance.PrivateConfigB\003\340A\001\022G\n"
+          + " \001(\0132;.google.cloud.securesourcemanager.v1.Instance.PrivateConfigB\004\342A\001\001\022H\n"
           + "\005state\030\005"
-          + " \001(\01623.google.cloud.securesourcemanager.v1.Instance.StateB\003\340A\003\022P\n\n"
+          + " \001(\01623.google.cloud.securesourcemanager.v1.Instance.StateB\004\342A\001\003\022Q\n\n"
           + "state_note\030\n"
-          + " \001"
-          + "(\01627.google.cloud.securesourcemanager.v1.Instance.StateNoteB\003\340A\003\022:\n"
-          + "\007kms_key\030\013 \001(\tB)\340A\005\372A#\n"
-          + "!cloudkms.googleapis.com/CryptoKey\022R\n"
-          + "\013host_config\030\t \001(\01328.google.cloud"
-          + ".securesourcemanager.v1.Instance.HostConfigB\003\340A\003\022\202\001\n"
-          + "$workforce_identity_federation_config\030\016 \001(\0132O.google.cloud.securesou"
-          + "rcemanager.v1.Instance.WorkforceIdentityFederationConfigB\003\340A\001\032^\n\n"
-          + "HostConfig\022\021\n"
-          + "\004html\030\001 \001(\tB\003\340A\003\022\020\n"
-          + "\003api\030\002 \001(\tB\003\340A\003\022\025\n"
-          + "\010git_http\030\003 \001(\tB\003\340A\003\022\024\n"
-          + "\007git_ssh\030\004 \001(\tB\003\340A\003\032\205\004\n\r"
-          + "PrivateConfig\022\032\n\n"
-          + "is_private\030\001 \001(\010B\006\340A\005\340A\002\022;\n"
-          + "\007ca_pool\030\002 \001(\tB*\340A\005\340A\001\372A!\n"
-          + "\037privateca.googleapis.com/CaPool\022Q\n"
-          + "\027http_service_attachment\030\003 \001(\tB0\340A\003\372A*\n"
-          + "(compute.googleapis.com/ServiceAttachment\022P\n"
-          + "\026ssh_service_attachment\030\004 \001(\tB0\340A\003\372A*\n"
-          + "(compute.googleapis.com/ServiceAttachment\022!\n"
-          + "\024psc_allowed_projects\030\006 \003(\tB\003\340A\001\022m\n"
-          + "\022custom_host_config\030\007 \001(\0132L.google.cloud.securesource"
-          + "manager.v1.Instance.PrivateConfig.CustomHostConfigB\003\340A\001\032d\n"
-          + "\020CustomHostConfig\022\021\n"
-          + "\004html\030\001 \001(\tB\003\340A\002\022\020\n"
-          + "\003api\030\002 \001(\tB\003\340A\002\022\024\n"
-          + "\007git_ssh\030\003 \001(\tB\003\340A\002\022\025\n"
-          + "\010git_http\030\004 \001(\tB\003\340A\002\032<\n"
-          + "!WorkforceIdentityFederationConfig\022\027\n"
-          + "\007enabled\030\001 \001(\010B\006\340A\005\340A\001\032-\n"
+          + " \001(\01627.google.cloud.securesourcemanager.v1.Instance.StateNoteB\004\342A\001\003\022;\n"
+          + "\007kms_key\030\013 \001(\tB*\342A\001\005\372A#\n"
+          + "!cloudkms.googleapis.com/CryptoKey\022S\n"
+          + "\013host_config\030\t \001(\01328.goog"
+          + "le.cloud.securesourcemanager.v1.Instance.HostConfigB\004\342A\001\003\022\203\001\n"
+          + "$workforce_identity_federation_config\030\016 \001(\0132O.google.cloud."
+          + "securesourcemanager.v1.Instance.WorkforceIdentityFederationConfigB\004\342A\001\001\022\033\n\r"
+          + "satisfies_pzi\030\022 \001(\010B\004\342A\001\003\022\033\n\r"
+          + "satisfies_pzs\030\023 \001(\010B\004\342A\001\003\032b\n\n"
+          + "HostConfig\022\022\n"
+          + "\004html\030\001 \001(\tB\004\342A\001\003\022\021\n"
+          + "\003api\030\002 \001(\tB\004\342A\001\003\022\026\n"
+          + "\010git_http\030\003 \001(\tB\004\342A\001\003\022\025\n"
+          + "\007git_ssh\030\004 \001(\tB\004\342A\001\003\032\213\004\n\r"
+          + "PrivateConfig\022\031\n\n"
+          + "is_private\030\001 \001(\010B\005\342A\002\005\002\022:\n"
+          + "\007ca_pool\030\002 \001(\tB)\342A\002\005\001\372A!\n"
+          + "\037privateca.googleapis.com/CaPool\022R\n"
+          + "\027http_service_attachment\030\003 \001(\tB1\342A\001\003\372A*\n"
+          + "(compute.googleapis.com/ServiceAttachment\022Q\n"
+          + "\026ssh_service_attachment\030\004 \001(\tB1\342A\001\003\372A*\n"
+          + "(compute.googleapis.com/ServiceAttachment\022\"\n"
+          + "\024psc_allowed_projects\030\006 \003(\tB\004\342A\001\001\022n\n"
+          + "\022custom_host_config\030\007 \001(\0132L.google.cloud.securesourcemanager"
+          + ".v1.Instance.PrivateConfig.CustomHostConfigB\004\342A\001\001\032h\n"
+          + "\020CustomHostConfig\022\022\n"
+          + "\004html\030\001 \001(\tB\004\342A\001\002\022\021\n"
+          + "\003api\030\002 \001(\tB\004\342A\001\002\022\025\n"
+          + "\007git_ssh\030\003 \001(\tB\004\342A\001\002\022\026\n"
+          + "\010git_http\030\004 \001(\tB\004\342A\001\002\032;\n"
+          + "!WorkforceIdentityFederationConfig\022\026\n"
+          + "\007enabled\030\001 \001(\010B\005\342A\002\005\001\032-\n"
           + "\013LabelsEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
           + "\005value\030\002 \001(\t:\0028\001\"_\n"
@@ -479,828 +494,871 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
           + "\026STATE_NOTE_UNSPECIFIED\020\000\022\033\n"
           + "\027PAUSED_CMEK_UNAVAILABLE\020\001\022\031\n"
           + "\021INSTANCE_RESUMING\020\002\032\002\010\001:q\352An\n"
-          + "+securesourcemanager.googleapis.com/Instance\022<projects"
-          + "/{project}/locations/{location}/instances/{instance}R\001\001\"\337\010\n\n"
-          + "Repository\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\010\022\030\n"
-          + "\013description\030\002 \001(\tB\003\340A\001\022E\n"
-          + "\010instance\030\003 \001(\tB3\340A\001\372A-\n"
-          + "+securesourcemanager.googleapis.com/Instance\022\030\n"
-          + "\003uid\030\004 \001(\tB\013\340A\003\342\214\317\327\010\002\010\001\0224\n"
-          + "\013create_time\030\005 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0224\n"
+          + "+securesourcemanager.googleapis.com/Instance\022<projects/{p"
+          + "roject}/locations/{location}/instances/{instance}R\001\001\"\360\010\n\n"
+          + "Repository\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022\031\n"
+          + "\013description\030\002 \001(\tB\004\342A\001\001\022F\n"
+          + "\010instance\030\003 \001(\tB4\342A\001\001\372A-\n"
+          + "+securesourcemanager.googleapis.com/Instance\022\031\n"
+          + "\003uid\030\004 \001(\tB\014\342A\001\003\342\214\317\327\010\002\010\001\0225\n"
+          + "\013create_time\030\005"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
           + "\013update_time\030\006"
-          + " \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022\021\n"
-          + "\004etag\030\010 \001(\tB\003\340A\001\022G\n"
-          + "\004uris\030\t \001(\01324.goog"
-          + "le.cloud.securesourcemanager.v1.Repository.URIsB\003\340A\003\022Z\n"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022\022\n"
+          + "\004etag\030\010 \001(\tB\004\342A\001\001\022H\n"
+          + "\004uris\030\t \001(\01324."
+          + "google.cloud.securesourcemanager.v1.Repository.URIsB\004\342A\001\003\022[\n"
           + "\016initial_config\030\n"
-          + " \001(\0132=.g"
-          + "oogle.cloud.securesourcemanager.v1.Repository.InitialConfigB\003\340A\004\022B\n"
-          + "\017service_account\030\013 \001(\tB)\340A\001\372A#\n"
-          + "!iam.googleapis.com/ServiceAccount\022T\n"
+          + " \001("
+          + "\0132=.google.cloud.securesourcemanager.v1.Repository.InitialConfigB\004\342A\001\004\022C\n"
+          + "\017service_account\030\013 \001(\tB*\342A\001\001\372A#\n"
+          + "!iam.googleapis.com/ServiceAccount\022U\n"
           + "\013scan_config\030\r"
-          + " \001(\0132:.goog"
-          + "le.cloud.securesourcemanager.v1.Repository.ScanConfigB\003\340A\001\032C\n"
-          + "\004URIs\022\021\n"
-          + "\004html\030\001 \001(\tB\003\340A\003\022\026\n"
-          + "\tgit_https\030\002 \001(\tB\003\340A\003\022\020\n"
-          + "\003api\030\003 \001(\tB\003\340A\003\032\\\n\r"
+          + " \001(\013"
+          + "2:.google.cloud.securesourcemanager.v1.Repository.ScanConfigB\004\342A\001\001\032F\n"
+          + "\004URIs\022\022\n"
+          + "\004html\030\001 \001(\tB\004\342A\001\003\022\027\n"
+          + "\tgit_https\030\002 \001(\tB\004\342A\001\003\022\021\n"
+          + "\003api\030\003 \001(\tB\004\342A\001\003\032\\\n\r"
           + "InitialConfig\022\026\n"
           + "\016default_branch\030\001 \001(\t\022\022\n\n"
           + "gitignores\030\002 \003(\t\022\017\n"
           + "\007license\030\003 \001(\t\022\016\n"
-          + "\006readme\030\004 \001(\t\032\352\001\n\n"
-          + "ScanConfig\022l\n"
-          + "\022secret_scan_config\030\001 \001(\0132K.google.cloud."
-          + "securesourcemanager.v1.Repository.ScanConfig.SecretScanConfigB\003\340A\001\032n\n"
-          + "\020SecretScanConfig\022\024\n"
-          + "\007enabled\030\001 \001(\010B\003\340A\001\022D\n"
-          + "\020inspect_template\030\002 \001(\tB*\340A\001\372A$\n"
+          + "\006readme\030\004 \001(\t\032\355\001\n\n"
+          + "ScanConfig\022m\n"
+          + "\022secret_scan_config\030\001 \001(\0132K.google.cloud.securesourcemanager.v1.Reposi"
+          + "tory.ScanConfig.SecretScanConfigB\004\342A\001\001\032p\n"
+          + "\020SecretScanConfig\022\025\n"
+          + "\007enabled\030\001 \001(\010B\004\342A\001\001\022E\n"
+          + "\020inspect_template\030\002 \001(\tB+\342A\001\001\372A$\n"
           + "\"dlp.googleapis.com/InspectTemplate:u\352Ar\n"
-          + "-securesourcemanager.googleapis.com/Repository\022Aprojects"
-          + "/{project}/locations/{location}/repositories/{repository}\"\370\004\n"
-          + "\004Hook\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\010\022\027\n\n"
-          + "target_uri\030\002 \001(\tB\003\340A\002\022\025\n"
-          + "\010disabled\030\003 \001(\010B\003\340A\001\022L\n"
-          + "\006events\030\004 \003(\01627.google.c"
-          + "loud.securesourcemanager.v1.Hook.HookEventTypeB\003\340A\001\0224\n"
-          + "\013create_time\030\005 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0224\n"
+          + "-securesourcemanager.googleapis.com/Reposi"
+          + "tory\022Aprojects/{project}/locations/{location}/repositories/{repository}\"\234\005\n"
+          + "\004Hook\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022\030\n\n"
+          + "target_uri\030\002 \001(\tB\004\342A\001\002\022\026\n"
+          + "\010disabled\030\003 \001(\010B\004\342A\001\001\022M\n"
+          + "\006events\030\004"
+          + " \003(\01627.google.cloud.securesourcemanager.v1.Hook.HookEventTypeB\004\342A\001\001\0225\n"
+          + "\013create_time\030\005"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
           + "\013update_time\030\006"
-          + " \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022\030\n"
-          + "\003uid\030\007 \001(\tB\013\340A\003\342\214\317\327\010\002\010\001\022N\n"
-          + "\013push_option\030\t"
-          + " \001(\01324.google.cloud.securesourcemanager.v1.Hook.PushOptionB\003\340A\001\022#\n"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022\031\n"
+          + "\003uid\030\007 \001(\tB\014\342A\001\003\342\214\317\327\010\002\010\001\022O\n"
+          + "\013push_option\030\t \001(\01324.google.clo"
+          + "ud.securesourcemanager.v1.Hook.PushOptionB\004\342A\001\001\022$\n"
           + "\026sensitive_query_string\030\n"
-          + " \001(\tB\003\340A\001\032(\n\n"
-          + "PushOption\022\032\n\r"
-          + "branch_filter\030\001 \001(\tB\003\340A\001\"<\n\r"
+          + " \001(\tB\004\342A\001\001\032)\n\n"
+          + "PushOption\022\033\n\r"
+          + "branch_filter\030\001 \001(\tB\004\342A\001\001\"V\n\r"
           + "HookEventType\022\017\n"
           + "\013UNSPECIFIED\020\000\022\010\n"
           + "\004PUSH\020\001\022\020\n"
-          + "\014PULL_REQUEST\020\002:|\352Ay\n"
-          + "\'securesourcemanager.googleapis.com/Hook\022Nprojects/{project}/locatio"
-          + "ns/{location}/repositories/{repository}/hooks/{hook}\"\221\007\n\n"
-          + "BranchRule\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\010\022\030\n"
-          + "\003uid\030\002 \001(\tB\013\340A\003\342\214\317\327\010\002\010\001\0224\n"
-          + "\013create_time\030\003 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0224\n"
-          + "\013update_time\030\004 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022Z\n"
-          + "\013annotations\030\005 \003("
-          + "\0132@.google.cloud.securesourcemanager.v1.BranchRule.AnnotationsEntryB\003\340A\001\022\021\n"
-          + "\004etag\030\006 \001(\tB\003\340A\001\022\034\n"
-          + "\017include_pattern\030\007 \001(\tB\003\340A\001\022\025\n"
-          + "\010disabled\030\010 \001(\010B\003\340A\001\022!\n"
-          + "\024require_pull_request\030\t \001(\010B\003\340A\001\022\"\n"
+          + "\014PULL_REQUEST\020\002\022\030\n"
+          + "\024PULL_REQUEST_COMMENT\020\003:|\352Ay\n"
+          + "\'securesourcemanager.googleapis.com/Hook\022Nprojects/{projec"
+          + "t}/locations/{location}/repositories/{repository}/hooks/{hook}\"\242\007\n\n"
+          + "BranchRule\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022\031\n"
+          + "\003uid\030\002 \001(\tB\014\342A\001\003\342\214\317\327\010\002\010\001\0225\n"
+          + "\013create_time\030\003"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
+          + "\013update_time\030\004"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022[\n"
+          + "\013annotations\030\005 \003(\0132@.google.cloud.securesou"
+          + "rcemanager.v1.BranchRule.AnnotationsEntryB\004\342A\001\001\022\022\n"
+          + "\004etag\030\006 \001(\tB\004\342A\001\001\022\035\n"
+          + "\017include_pattern\030\007 \001(\tB\004\342A\001\001\022\026\n"
+          + "\010disabled\030\010 \001(\010B\004\342A\001\001\022\"\n"
+          + "\024require_pull_request\030\t \001(\010B\004\342A\001\001\022#\n"
           + "\025minimum_reviews_count\030\n"
-          + " \001(\005B\003\340A\001\022$\n"
-          + "\027minimum_approvals_count\030\013 \001(\005B\003\340A\001\022(\n"
-          + "\033require_code_owner_approval\030\020 \001(\010B\003\340A\001\022&\n"
-          + "\031require_comments_resolved\030\014 \001(\010B\003\340A\001\022 \n"
-          + "\023allow_stale_reviews\030\017 \001(\010B\003\340A\001\022#\n"
+          + " \001(\005B\004\342A\001\001\022%\n"
+          + "\027minimum_approvals_count\030\013 \001(\005B\004\342A\001\001\022)\n"
+          + "\033require_code_owner_approval\030\020 \001(\010B\004\342A\001\001\022\'\n"
+          + "\031require_comments_resolved\030\014 \001(\010B\004\342A\001\001\022!\n"
+          + "\023allow_stale_reviews\030\017 \001(\010B\004\342A\001\001\022$\n"
           + "\026require_linear_history\030\r"
-          + " \001(\010B\003\340A\001\022Z\n"
-          + "\026required_status_checks\030\016 \003(\01325"
-          + ".google.cloud.securesourcemanager.v1.BranchRule.CheckB\003\340A\001\032\035\n"
-          + "\005Check\022\024\n"
-          + "\007context\030\001 \001(\tB\003\340A\002\0322\n"
+          + " \001(\010B\004\342A\001\001\022[\n"
+          + "\026required_status_checks\030\016 \003(\01325.google.cloud.s"
+          + "ecuresourcemanager.v1.BranchRule.CheckB\004\342A\001\001\032\036\n"
+          + "\005Check\022\025\n"
+          + "\007context\030\001 \001(\tB\004\342A\001\002\0322\n"
           + "\020AnnotationsEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
           + "\005value\030\002 \001(\t:\0028\001:\220\001\352A\214\001\n"
-          + "-securesourcemanager.googleapis.com/BranchRule\022[pro"
-          + "jects/{project}/locations/{location}/rep"
-          + "ositories/{repository}/branchRules/{branch_rule}\"\325\005\n"
-          + "\013PullRequest\022\024\n"
-          + "\004name\030\001 \001(\tB\006\340A\010\340A\003\022\022\n"
-          + "\005title\030\002 \001(\tB\003\340A\002\022\021\n"
-          + "\004body\030\003 \001(\tB\003\340A\001\022J\n"
-          + "\004base\030\004 \001(\01327.google.cloud.secur"
-          + "esourcemanager.v1.PullRequest.BranchB\003\340A\002\022J\n"
+          + "-securesourcemanager.googleapis.com/BranchRule\022[projects/{projec"
+          + "t}/locations/{location}/repositories/{repository}/branchRules/{branch_rule}\"\336\005\n"
+          + "\013PullRequest\022\023\n"
+          + "\004name\030\001 \001(\tB\005\342A\002\010\003\022\023\n"
+          + "\005title\030\002 \001(\tB\004\342A\001\002\022\022\n"
+          + "\004body\030\003 \001(\tB\004\342A\001\001\022K\n"
+          + "\004base\030\004"
+          + " \001(\01327.google.cloud.securesourcemanager.v1.PullRequest.BranchB\004\342A\001\002\022K\n"
           + "\004head\030\005"
-          + " \001(\01327.google.cloud.securesourcemanager.v1.PullRequest.BranchB\003\340A\005\022J\n"
-          + "\005state\030\006"
-          + " \001(\01626.google.cloud.securesourcemanager.v1.PullRequest.StateB\003\340A\003\0224\n"
-          + "\013create_time\030\007 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0224\n"
+          + " \001(\01327.google.cloud.securesourcemanager.v1.PullRequest.BranchB\004\342A\001\005\022K\n"
+          + "\005state\030\006 \001"
+          + "(\01626.google.cloud.securesourcemanager.v1.PullRequest.StateB\004\342A\001\003\0225\n"
+          + "\013create_time\030\007"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
           + "\013update_time\030\010"
-          + " \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0223\n\n"
-          + "close_time\030\t \001(\0132\032.google.protobuf.TimestampB\003\340A\003\032,\n"
-          + "\006Branch\022\020\n"
-          + "\003ref\030\001 \001(\tB\003\340A\002\022\020\n"
-          + "\003sha\030\002 \001(\tB\003\340A\003\"@\n"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0224\n\n"
+          + "close_time\030\t \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\032.\n"
+          + "\006Branch\022\021\n"
+          + "\003ref\030\001 \001(\tB\004\342A\001\002\022\021\n"
+          + "\003sha\030\002 \001(\tB\004\342A\001\003\"@\n"
           + "\005State\022\025\n"
           + "\021STATE_UNSPECIFIED\020\000\022\010\n"
-          + "\004OPEN\020\001\022\n\n"
+          + "\004OPEN\020\001\022\n"
+          + "\n"
           + "\006CLOSED\020\002\022\n\n"
           + "\006MERGED\020\003:\223\001\352A\217\001\n"
-          + ".securesourcemanager.googleapis.com/PullReques"
-          + "t\022]projects/{project}/locations/{locatio"
-          + "n}/repositories/{repository}/pullRequests/{pull_request}\"\326\001\n"
-          + "\010FileDiff\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\003\022I\n"
-          + "\006action\030\002 \001(\01624.google.cloud."
-          + "securesourcemanager.v1.FileDiff.ActionB\003\340A\003\022\020\n"
-          + "\003sha\030\003 \001(\tB\003\340A\003\022\022\n"
-          + "\005patch\030\004 \001(\tB\003\340A\003\"F\n"
+          + ".securesourcemanager.googleapis.com/PullRequest\022]p"
+          + "rojects/{project}/locations/{location}/r"
+          + "epositories/{repository}/pullRequests/{pull_request}\"\332\001\n"
+          + "\010FileDiff\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\003\022J\n"
+          + "\006action\030\002 \001(\01624.google.cloud.sec"
+          + "uresourcemanager.v1.FileDiff.ActionB\004\342A\001\003\022\021\n"
+          + "\003sha\030\003 \001(\tB\004\342A\001\003\022\023\n"
+          + "\005patch\030\004 \001(\tB\004\342A\001\003\"F\n"
           + "\006Action\022\026\n"
           + "\022ACTION_UNSPECIFIED\020\000\022\t\n"
           + "\005ADDED\020\001\022\014\n"
           + "\010MODIFIED\020\002\022\013\n"
-          + "\007DELETED\020\003\"\362\003\n"
-          + "\005Issue\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\010\022\022\n"
-          + "\005title\030\002 \001(\tB\003\340A\002\022\021\n"
-          + "\004body\030\003 \001(\tB\003\340A\001\022D\n"
-          + "\005state\030\004 \001(\01620.g"
-          + "oogle.cloud.securesourcemanager.v1.Issue.StateB\003\340A\003\0224\n"
-          + "\013create_time\030\005 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0224\n"
+          + "\007DELETED\020\003\"\372\003\n"
+          + "\005Issue\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022\023\n"
+          + "\005title\030\002 \001(\tB\004\342A\001\002\022\022\n"
+          + "\004body\030\003 \001(\tB\004\342A\001\001\022E\n"
+          + "\005state\030\004 \001(\0162"
+          + "0.google.cloud.securesourcemanager.v1.Issue.StateB\004\342A\001\003\0225\n"
+          + "\013create_time\030\005"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
           + "\013update_time\030\006"
-          + " \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0223\n\n"
-          + "close_time\030\007 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022\021\n"
-          + "\004etag\030\010 \001(\tB\003\340A\001\"4\n"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0224\n\n"
+          + "close_time\030\007"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022\022\n"
+          + "\004etag\030\010 \001(\tB\004\342A\001\001\"4\n"
           + "\005State\022\025\n"
           + "\021STATE_UNSPECIFIED\020\000\022\010\n"
           + "\004OPEN\020\001\022\n\n"
           + "\006CLOSED\020\002:\177\352A|\n"
-          + "(securesourcemanager.googleapis.com/Issue\022Pprojects/{project}/locatio"
-          + "ns/{location}/repositories/{repository}/issues/{issue}\"\302\002\n"
-          + "\014IssueComment\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\010\022\021\n"
-          + "\004body\030\002 \001(\tB\003\340A\002\0224\n"
-          + "\013create_time\030\003 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0224\n"
+          + "(securesourcemanager.googleapis.com/Issue\022Pprojects/{project}"
+          + "/locations/{location}/repositories/{repository}/issues/{issue}\"\306\002\n"
+          + "\014IssueComment\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022\022\n"
+          + "\004body\030\002 \001(\tB\004\342A\001\002\0225\n"
+          + "\013create_time\030\003"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
           + "\013update_time\030\004"
-          + " \001(\0132\032.google.protobuf.TimestampB\003\340A\003:\237\001\352A\233\001\n"
-          + "/securesourcemanager.googleapis.com/IssueComment\022hproje"
-          + "cts/{project}/locations/{location}/repos"
-          + "itories/{repository}/issues/{issue}/issueComments/{comment}\"\240\t\n"
-          + "\022PullRequestComment\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\010\0224\n"
-          + "\013create_time\030\002 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0224\n"
-          + "\013update_time\030\003 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022U\n"
-          + "\006review\030\004 \001(\0132>.google.cloud"
-          + ".securesourcemanager.v1.PullRequestComment.ReviewB\003\340A\001H\000\022W\n"
-          + "\007comment\030\005 \001(\0132?.goog"
-          + "le.cloud.securesourcemanager.v1.PullRequestComment.CommentB\003\340A\001H\000\022Q\n"
-          + "\004code\030\006 \001(\0132"
-          + "<.google.cloud.securesourcemanager.v1.PullRequestComment.CodeB\003\340A\001H\000\032\377\001\n"
-          + "\006Review\022c\n"
-          + "\013action_type\030\001 \001(\0162I.google.cloud.secu"
-          + "resourcemanager.v1.PullRequestComment.Review.ActionTypeB\003\340A\002\022\021\n"
-          + "\004body\030\002 \001(\tB\003\340A\001\022!\n"
-          + "\024effective_commit_sha\030\004 \001(\tB\003\340A\003\"Z\n\n"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003:\237\001\352A\233\001\n"
+          + "/securesourcemanager.googleapis.com/IssueComment\022hprojects/{project}/locations/{loc"
+          + "ation}/repositories/{repository}/issues/{issue}/issueComments/{comment}\"\260\t\n"
+          + "\022PullRequestComment\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\0225\n"
+          + "\013create_time\030\002"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
+          + "\013update_time\030\003"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022V\n"
+          + "\006review\030\004 \001(\013"
+          + "2>.google.cloud.securesourcemanager.v1.PullRequestComment.ReviewB\004\342A\001\001H\000\022X\n"
+          + "\007comment\030\005 \001(\0132?.google.cloud.securesourceman"
+          + "ager.v1.PullRequestComment.CommentB\004\342A\001\001H\000\022R\n"
+          + "\004code\030\006 \001(\0132<.google.cloud.secureso"
+          + "urcemanager.v1.PullRequestComment.CodeB\004\342A\001\001H\000\032\202\002\n"
+          + "\006Review\022d\n"
+          + "\013action_type\030\001 \001(\0162I.google.cloud.securesourcemanager.v1.Pul"
+          + "lRequestComment.Review.ActionTypeB\004\342A\001\002\022\022\n"
+          + "\004body\030\002 \001(\tB\004\342A\001\001\022\"\n"
+          + "\024effective_commit_sha\030\004 \001(\tB\004\342A\001\003\"Z\n\n"
           + "ActionType\022\033\n"
           + "\027ACTION_TYPE_UNSPECIFIED\020\000\022\013\n"
           + "\007COMMENT\020\001\022\024\n"
           + "\020CHANGE_REQUESTED\020\002\022\014\n"
-          + "\010APPROVED\020\003\032\034\n"
-          + "\007Comment\022\021\n"
-          + "\004body\030\001 \001(\tB\003\340A\002\032\350\001\n"
-          + "\004Code\022\021\n"
-          + "\004body\030\001 \001(\tB\003\340A\002\022\025\n"
-          + "\005reply\030\002 \001(\tB\006\340A\001\340A\004\022W\n"
-          + "\010position\030\003 \001(\0132@.google.cloud"
-          + ".securesourcemanager.v1.PullRequestComment.PositionB\003\340A\001\022#\n"
-          + "\026effective_root_comment\030\004 \001(\tB\003\340A\003\022\025\n"
-          + "\010resolved\030\005 \001(\010B\003\340A\003\022!\n"
-          + "\024effective_commit_sha\030\007 \001(\tB\003\340A\003\0320\n"
-          + "\010Position\022\021\n"
-          + "\004path\030\001 \001(\tB\003\340A\002\022\021\n"
-          + "\004line\030\002 \001(\003B\003\340A\002:\270\001\352A\264\001\n"
-          + "5securesourcemanager.googleapis.com/PullRequestComment\022{projects/{proje"
-          + "ct}/locations/{location}/repositories/{r"
-          + "epository}/pullRequests/{pull_request}/pullRequestComments/{comment}B\020\n"
-          + "\016comment_detail\"\270\001\n"
-          + "\024ListInstancesRequest\022C\n"
-          + "\006parent\030\001 \001("
-          + "\tB3\340A\002\372A-\022+securesourcemanager.googleapis.com/Instance\022\026\n"
-          + "\tpage_size\030\002 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\003 \001(\tB\003\340A\001\022\023\n"
-          + "\006filter\030\004 \001(\tB\003\340A\001\022\025\n"
-          + "\010order_by\030\005 \001(\tB\003\340A\001\"\207\001\n"
+          + "\010APPROVED\020\003\032\035\n"
+          + "\007Comment\022\022\n"
+          + "\004body\030\001 \001(\tB\004\342A\001\002\032\354\001\n"
+          + "\004Code\022\022\n"
+          + "\004body\030\001 \001(\tB\004\342A\001\002\022\024\n"
+          + "\005reply\030\002 \001(\tB\005\342A\002\001\004\022X\n"
+          + "\010position\030\003 \001(\0132@.google.cloud.securesourcemanag"
+          + "er.v1.PullRequestComment.PositionB\004\342A\001\001\022$\n"
+          + "\026effective_root_comment\030\004 \001(\tB\004\342A\001\003\022\026\n"
+          + "\010resolved\030\005 \001(\010B\004\342A\001\003\022\"\n"
+          + "\024effective_commit_sha\030\007 \001(\tB\004\342A\001\003\0322\n"
+          + "\010Position\022\022\n"
+          + "\004path\030\001 \001(\tB\004\342A\001\002\022\022\n"
+          + "\004line\030\002 \001(\003B\004\342A\001\002:\270\001\352A\264\001\n"
+          + "5securesourcemanager.googleapis.com/PullRequestComment\022{projects/{project}/location"
+          + "s/{location}/repositories/{repository}/p"
+          + "ullRequests/{pull_request}/pullRequestComments/{comment}B\020\n"
+          + "\016comment_detail\"\301\001\n"
+          + "\003Ref\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022\024\n"
+          + "\006target\030\002 \001(\tB\004\342A\001\003\022D\n"
+          + "\004type\030\003"
+          + " \001(\01620.google.cloud.securesourcemanager.v1.Ref.RefTypeB\004\342A\001\003\"J\n"
+          + "\007RefType\022\030\n"
+          + "\024REF_TYPE_UNSPECIFIED\020\000\022\023\n"
+          + "\017REF_TYPE_BRANCH\020\001\022\020\n"
+          + "\014REF_TYPE_TAG\020\002\"\275\001\n"
+          + "\024ListInstancesRequest\022D\n"
+          + "\006parent\030\001 \001(\tB4\342A\001\002\372A-"
+          + "\022+securesourcemanager.googleapis.com/Instance\022\027\n"
+          + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\003 \001(\tB\004\342A\001\001\022\024\n"
+          + "\006filter\030\004 \001(\tB\004\342A\001\001\022\026\n"
+          + "\010order_by\030\005 \001(\tB\004\342A\001\001\"\207\001\n"
           + "\025ListInstancesResponse\022@\n"
           + "\tinstances\030\001 \003(\0132-.google.cloud.securesourcemanager.v1.Instance\022\027\n"
           + "\017next_page_token\030\002 \001(\t\022\023\n"
-          + "\013unreachable\030\003 \003(\t\"W\n"
-          + "\022GetInstanceRequest\022A\n"
-          + "\004name\030\001 \001(\tB3\340A\002\372A-\n"
-          + "+securesourcemanager.googleapis.com/Instance\"\335\001\n"
-          + "\025CreateInstanceRequest\022C\n"
+          + "\013unreachable\030\003 \003(\t\"X\n"
+          + "\022GetInstanceRequest\022B\n"
+          + "\004name\030\001 \001(\tB4\342A\001\002\372A-\n"
+          + "+securesourcemanager.googleapis.com/Instance\"\341\001\n"
+          + "\025CreateInstanceRequest\022D\n"
           + "\006parent\030\001 \001("
-          + "\tB3\340A\002\372A-\022+securesourcemanager.googleapis.com/Instance\022\030\n"
-          + "\013instance_id\030\002 \001(\tB\003\340A\002\022D\n"
-          + "\010instance\030\003 \001(\0132"
-          + "-.google.cloud.securesourcemanager.v1.InstanceB\003\340A\002\022\037\n\n"
-          + "request_id\030\004 \001(\tB\013\340A\001\342\214\317\327\010\002\010\001\"\217\001\n"
-          + "\025DeleteInstanceRequest\022A\n"
-          + "\004name\030\001 \001(\tB3\340A\002\372A-\n"
-          + "+securesourcemanager.googleapis.com/Instance\022\037\n\n"
-          + "request_id\030\002 \001(\tB\013\340A\001\342\214\317\327\010\002\010\001\022\022\n"
-          + "\005force\030\003 \001(\010B\003\340A\001\"\200\002\n"
-          + "\021OperationMetadata\0224\n"
-          + "\013create_time\030\001 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0221\n"
-          + "\010end_time\030\002 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022\023\n"
-          + "\006target\030\003 \001(\tB\003\340A\003\022\021\n"
-          + "\004verb\030\004 \001(\tB\003\340A\003\022\033\n"
-          + "\016status_message\030\005 \001(\tB\003\340A\003\022#\n"
-          + "\026requested_cancellation\030\006 \001(\010B\003\340A\003\022\030\n"
-          + "\013api_version\030\007 \001(\tB\003\340A\003\"\355\001\n"
-          + "\027ListRepositoriesRequest\022E\n"
+          + "\tB4\342A\001\002\372A-\022+securesourcemanager.googleapis.com/Instance\022\031\n"
+          + "\013instance_id\030\002 \001(\tB\004\342A\001\002\022E\n"
+          + "\010instance\030\003 \001(\0132-.google"
+          + ".cloud.securesourcemanager.v1.InstanceB\004\342A\001\002\022 \n\n"
+          + "request_id\030\004 \001("
+          + "\tB\014\342A\001\001\342\214\317\327\010\002\010\001\"\222\001\n"
+          + "\025DeleteInstanceRequest\022B\n"
+          + "\004name\030\001 \001(\tB4\342A\001\002\372A-\n"
+          + "+securesourcemanager.googleapis.com/Instance\022 \n\n"
+          + "request_id\030\002 \001(\tB\014\342A\001\001\342\214\317\327\010\002\010\001\022\023\n"
+          + "\005force\030\003 \001(\010B\004\342A\001\001\"\207\002\n"
+          + "\021OperationMetadata\0225\n"
+          + "\013create_time\030\001"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0222\n"
+          + "\010end_time\030\002"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022\024\n"
+          + "\006target\030\003 \001(\tB\004\342A\001\003\022\022\n"
+          + "\004verb\030\004 \001(\tB\004\342A\001\003\022\034\n"
+          + "\016status_message\030\005 \001(\tB\004\342A\001\003\022$\n"
+          + "\026requested_cancellation\030\006 \001(\010B\004\342A\001\003\022\031\n"
+          + "\013api_version\030\007 \001(\tB\004\342A\001\003\"\362\001\n"
+          + "\027ListRepositoriesRequest\022F\n"
           + "\006parent\030\001 \001("
-          + "\tB5\340A\002\372A/\022-securesourcemanager.googleapis.com/Repository\022\026\n"
-          + "\tpage_size\030\002 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\003 \001(\tB\003\340A\001\022\023\n"
-          + "\006filter\030\004 \001(\tB\003\340A\001\022E\n"
-          + "\010instance\030\005 \001(\tB3\340A\001\372A-\n"
+          + "\tB6\342A\001\002\372A/\022-securesourcemanager.googleapis.com/Repository\022\027\n"
+          + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\003 \001(\tB\004\342A\001\001\022\024\n"
+          + "\006filter\030\004 \001(\tB\004\342A\001\001\022F\n"
+          + "\010instance\030\005 \001(\tB4\342A\001\001\372A-\n"
           + "+securesourcemanager.googleapis.com/Instance\"z\n"
           + "\030ListRepositoriesResponse\022E\n"
           + "\014repositories\030\001"
           + " \003(\0132/.google.cloud.securesourcemanager.v1.Repository\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\"[\n"
-          + "\024GetRepositoryRequest\022C\n"
-          + "\004name\030\001 \001(\tB5\340A\002\372A/\n"
-          + "-securesourcemanager.googleapis.com/Repository\"\306\001\n"
-          + "\027CreateRepositoryRequest\022E\n"
-          + "\006parent\030\001 \001(\tB5\340A\002\372A/\022-"
-          + "securesourcemanager.googleapis.com/Repository\022H\n\n"
-          + "repository\030\002 \001(\0132/.google.cloud"
-          + ".securesourcemanager.v1.RepositoryB\003\340A\002\022\032\n\r"
-          + "repository_id\030\003 \001(\tB\003\340A\002\"\265\001\n"
-          + "\027UpdateRepositoryRequest\0224\n"
+          + "\017next_page_token\030\002 \001(\t\"\\\n"
+          + "\024GetRepositoryRequest\022D\n"
+          + "\004name\030\001 \001(\tB6\342A\001\002\372A/\n"
+          + "-securesourcemanager.googleapis.com/Repository\"\311\001\n"
+          + "\027CreateRepositoryRequest\022F\n"
+          + "\006parent\030\001 \001(\t"
+          + "B6\342A\001\002\372A/\022-securesourcemanager.googleapis.com/Repository\022I\n\n"
+          + "repository\030\002 \001(\0132/.g"
+          + "oogle.cloud.securesourcemanager.v1.RepositoryB\004\342A\001\002\022\033\n\r"
+          + "repository_id\030\003 \001(\tB\004\342A\001\002\"\270\001\n"
+          + "\027UpdateRepositoryRequest\0225\n"
           + "\013update_mask\030\001"
-          + " \001(\0132\032.google.protobuf.FieldMaskB\003\340A\001\022H\n\n"
-          + "repository\030\002"
-          + " \001(\0132/.google.cloud.securesourcemanager.v1.RepositoryB\003\340A\002\022\032\n\r"
-          + "validate_only\030\003 \001(\010B\003\340A\001\"z\n"
-          + "\027DeleteRepositoryRequest\022C\n"
-          + "\004name\030\001 \001(\tB5\340A\002\372A/\n"
-          + "-securesourcemanager.googleapis.com/Repository\022\032\n\r"
-          + "allow_missing\030\002 \001(\010B\003\340A\001\"\204\001\n"
-          + "\020ListHooksRequest\022?\n"
-          + "\006parent\030\001 \001("
-          + "\tB/\340A\002\372A)\022\'securesourcemanager.googleapis.com/Hook\022\026\n"
-          + "\tpage_size\030\002 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\003 \001(\tB\003\340A\001\"f\n"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\001\022I\n\n"
+          + "repository\030\002 \001(\0132/.google.cloud.s"
+          + "ecuresourcemanager.v1.RepositoryB\004\342A\001\002\022\033\n\r"
+          + "validate_only\030\003 \001(\010B\004\342A\001\001\"|\n"
+          + "\027DeleteRepositoryRequest\022D\n"
+          + "\004name\030\001 \001(\tB6\342A\001\002\372A/\n"
+          + "-securesourcemanager.googleapis.com/Repository\022\033\n\r"
+          + "allow_missing\030\002 \001(\010B\004\342A\001\001\"\207\001\n"
+          + "\020ListHooksRequest\022@\n"
+          + "\006parent\030\001 \001(\tB0\342A\001\002\372A)\022"
+          + "\'securesourcemanager.googleapis.com/Hook\022\027\n"
+          + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\003 \001(\tB\004\342A\001\001\"f\n"
           + "\021ListHooksResponse\0228\n"
           + "\005hooks\030\001 \003(\0132).google.cloud.securesourcemanager.v1.Hook\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\"O\n"
-          + "\016GetHookRequest\022=\n"
-          + "\004name\030\001 \001(\tB/\340A\002\372A)\n"
-          + "\'securesourcemanager.googleapis.com/Hook\"\256\001\n"
-          + "\021CreateHookRequest\022E\n"
-          + "\006parent\030\001 \001(\tB5\340A\002\372A/\n"
-          + "-securesourcemanager.googleapis.com/Repository\022<\n"
-          + "\004hook\030\002 \001"
-          + "(\0132).google.cloud.securesourcemanager.v1.HookB\003\340A\002\022\024\n"
-          + "\007hook_id\030\003 \001(\tB\003\340A\002\"\207\001\n"
-          + "\021UpdateHookRequest\0224\n"
-          + "\013update_mask\030\001 \001(\0132\032.google.protobuf.FieldMaskB\003\340A\001\022<\n"
-          + "\004hook\030\002 \001"
-          + "(\0132).google.cloud.securesourcemanager.v1.HookB\003\340A\002\"R\n"
-          + "\021DeleteHookRequest\022=\n"
-          + "\004name\030\001 \001(\tB/\340A\002\372A)\n"
-          + "\'securesourcemanager.googleapis.com/Hook\"[\n"
-          + "\024GetBranchRuleRequest\022C\n"
-          + "\004name\030\001 \001(\tB5\340A\002\372A/\n"
-          + "-securesourcemanager.googleapis.com/BranchRule\"\310\001\n"
-          + "\027CreateBranchRuleRequest\022E\n"
-          + "\006parent\030\001 \001(\tB5\340A\002\372A/\022"
-          + "-securesourcemanager.googleapis.com/BranchRule\022I\n"
-          + "\013branch_rule\030\002 \001(\0132/.google.clo"
-          + "ud.securesourcemanager.v1.BranchRuleB\003\340A\002\022\033\n"
-          + "\016branch_rule_id\030\003 \001(\tB\003\340A\002\"\220\001\n"
-          + "\026ListBranchRulesRequest\022E\n"
-          + "\006parent\030\001 \001(\tB5\340A\002\372A"
-          + "/\022-securesourcemanager.googleapis.com/BranchRule\022\026\n"
-          + "\tpage_size\030\002 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\003 \001(\tB\003\340A\001\"z\n"
-          + "\027DeleteBranchRuleRequest\022C\n"
-          + "\004name\030\001 \001(\tB5\340A\002\372A/\n"
-          + "-securesourcemanager.googleapis.com/BranchRule\022\032\n\r"
-          + "allow_missing\030\002 \001(\010B\003\340A\001\"\266\001\n"
-          + "\027UpdateBranchRuleRequest\022I\n"
-          + "\013branch_rule\030\001 \001(\0132/.google."
-          + "cloud.securesourcemanager.v1.BranchRuleB\003\340A\002\022\032\n\r"
-          + "validate_only\030\002 \001(\010B\003\340A\001\0224\n"
-          + "\013update_mask\030\003 \001(\0132\032.google.protobuf.FieldMaskB\003\340A\001\"y\n"
+          + "\017next_page_token\030\002 \001(\t\"P\n"
+          + "\016GetHookRequest\022>\n"
+          + "\004name\030\001 \001(\tB0\342A\001\002\372A)\n"
+          + "\'securesourcemanager.googleapis.com/Hook\"\261\001\n"
+          + "\021CreateHookRequest\022F\n"
+          + "\006parent\030\001 \001(\tB6\342A\001\002\372A/\n"
+          + "-securesourcemanager.googleapis.com/Repository\022=\n"
+          + "\004hook\030\002"
+          + " \001(\0132).google.cloud.securesourcemanager.v1.HookB\004\342A\001\002\022\025\n"
+          + "\007hook_id\030\003 \001(\tB\004\342A\001\002\"\211\001\n"
+          + "\021UpdateHookRequest\0225\n"
+          + "\013update_mask\030\001"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\001\022=\n"
+          + "\004hook\030\002"
+          + " \001(\0132).google.cloud.securesourcemanager.v1.HookB\004\342A\001\002\"S\n"
+          + "\021DeleteHookRequest\022>\n"
+          + "\004name\030\001 \001(\tB0\342A\001\002\372A)\n"
+          + "\'securesourcemanager.googleapis.com/Hook\"\\\n"
+          + "\024GetBranchRuleRequest\022D\n"
+          + "\004name\030\001 \001(\tB6\342A\001\002\372A/\n"
+          + "-securesourcemanager.googleapis.com/BranchRule\"\313\001\n"
+          + "\027CreateBranchRuleRequest\022F\n"
+          + "\006parent\030\001 \001("
+          + "\tB6\342A\001\002\372A/\022-securesourcemanager.googleapis.com/BranchRule\022J\n"
+          + "\013branch_rule\030\002"
+          + " \001(\0132/.google.cloud.securesourcemanager.v1.BranchRuleB\004\342A\001\002\022\034\n"
+          + "\016branch_rule_id\030\003 \001(\tB\004\342A\001\002\"\223\001\n"
+          + "\026ListBranchRulesRequest\022F\n"
+          + "\006parent\030\001 \001(\tB6\342A\001\002\372A/\022-secu"
+          + "resourcemanager.googleapis.com/BranchRule\022\027\n"
+          + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\003 \001(\tB\004\342A\001\001\"|\n"
+          + "\027DeleteBranchRuleRequest\022D\n"
+          + "\004name\030\001 \001(\tB6\342A\001\002\372A/\n"
+          + "-securesourcemanager.googleapis.com/BranchRule\022\033\n\r"
+          + "allow_missing\030\002 \001(\010B\004\342A\001\001\"\271\001\n"
+          + "\027UpdateBranchRuleRequest\022J\n"
+          + "\013branch_rule\030\001 \001(\0132/.google.clo"
+          + "ud.securesourcemanager.v1.BranchRuleB\004\342A\001\002\022\033\n\r"
+          + "validate_only\030\002 \001(\010B\004\342A\001\001\0225\n"
+          + "\013update_mask\030\003"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\001\"y\n"
           + "\027ListBranchRulesResponse\022E\n"
           + "\014branch_rules\030\001"
           + " \003(\0132/.google.cloud.securesourcemanager.v1.BranchRule\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\"\256\001\n"
-          + "\030CreatePullRequestRequest\022E\n"
-          + "\006parent\030\001 \001(\tB5\340A\002\372A/\n"
-          + "-securesourcemanager.googleapis.com/Repository\022K\n"
+          + "\017next_page_token\030\002 \001(\t\"\260\001\n"
+          + "\030CreatePullRequestRequest\022F\n"
+          + "\006parent\030\001 \001(\tB6\342A\001\002\372A/\n"
+          + "-securesourcemanager.googleapis.com/Repository\022L\n"
           + "\014pull_request\030\002"
-          + " \001(\01320.google.cloud.securesourcemanager.v1.PullRequestB\003\340A\002\"]\n"
-          + "\025GetPullRequestRequest\022D\n"
-          + "\004name\030\001 \001(\tB6\340A\002\372A0\n"
-          + ".securesourcemanager.googleapis.com/PullRequest\"\221\001\n"
-          + "\027ListPullRequestsRequest\022E\n"
-          + "\006parent\030\001 \001(\tB5\340A\002\372A/\n"
-          + "-securesourcemanager.googleapis.com/Repository\022\026\n"
-          + "\tpage_size\030\002 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\003 \001(\tB\003\340A\001\"|\n"
+          + " \001(\01320.google.cloud.securesourcemanager.v1.PullRequestB\004\342A\001\002\"^\n"
+          + "\025GetPullRequestRequest\022E\n"
+          + "\004name\030\001 \001(\tB7\342A\001\002\372A0\n"
+          + ".securesourcemanager.googleapis.com/PullRequest\"\224\001\n"
+          + "\027ListPullRequestsRequest\022F\n"
+          + "\006parent\030\001 \001(\tB6\342A\001\002\372A/\n"
+          + "-securesourcemanager.googleapis.com/Repository\022\027\n"
+          + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\003 \001(\tB\004\342A\001\001\"|\n"
           + "\030ListPullRequestsResponse\022G\n\r"
-          + "pull_requests\030\001 \003(\013"
-          + "20.google.cloud.securesourcemanager.v1.PullRequest\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\"\235\001\n"
-          + "\030UpdatePullRequestRequest\022K\n"
+          + "pull_requests\030\001"
+          + " \003(\01320.google.cloud.securesourcemanager.v1.PullRequest\022\027\n"
+          + "\017next_page_token\030\002 \001(\t\"\237\001\n"
+          + "\030UpdatePullRequestRequest\022L\n"
           + "\014pull_request\030\001"
-          + " \001(\01320.google.cloud.securesourcemanager.v1.PullRequestB\003\340A\002\0224\n"
-          + "\013update_mask\030\002 \001(\0132\032.google.protobuf.FieldMaskB\003\340A\001\"_\n"
-          + "\027MergePullRequestRequest\022D\n"
-          + "\004name\030\001 \001(\tB6\340A\002\372A0\n"
-          + ".securesourcemanager.googleapis.com/PullRequest\"^\n"
-          + "\026OpenPullRequestRequest\022D\n"
-          + "\004name\030\001 \001(\tB6\340A\002\372A0\n"
+          + " \001(\01320.google.cloud.securesourcemanager.v1.PullRequestB\004\342A\001\002\0225\n"
+          + "\013update_mask\030\002"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\001\"`\n"
+          + "\027MergePullRequestRequest\022E\n"
+          + "\004name\030\001 \001(\tB7\342A\001\002\372A0\n"
           + ".securesourcemanager.googleapis.com/PullRequest\"_\n"
-          + "\027ClosePullRequestRequest\022D\n"
-          + "\004name\030\001 \001(\tB6\340A\002\372A0\n"
-          + ".securesourcemanager.googleapis.com/PullRequest\"\230\001\n"
-          + "\037ListPullRequestFileDiffsRequest\022D\n"
-          + "\004name\030\001 \001(\tB6\340A\002\372A0\n"
-          + ".securesourcemanager.googleapis.com/PullRequest\022\026\n"
-          + "\tpage_size\030\002 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\003 \001(\tB\003\340A\001\"~\n"
+          + "\026OpenPullRequestRequest\022E\n"
+          + "\004name\030\001 \001(\tB7\342A\001\002\372A0\n"
+          + ".securesourcemanager.googleapis.com/PullRequest\"`\n"
+          + "\027ClosePullRequestRequest\022E\n"
+          + "\004name\030\001 \001(\tB7\342A\001\002\372A0\n"
+          + ".securesourcemanager.googleapis.com/PullRequest\"\233\001\n"
+          + "\037ListPullRequestFileDiffsRequest\022E\n"
+          + "\004name\030\001 \001(\tB7\342A\001\002\372A0\n"
+          + ".securesourcemanager.googleapis.com/PullRequest\022\027\n"
+          + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\003 \001(\tB\004\342A\001\001\"~\n"
           + " ListPullRequestFileDiffsResponse\022A\n\n"
           + "file_diffs\030\001 \003(\0132-.google.cloud.securesourcemanager.v1.FileDiff\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\"\233\001\n"
-          + "\022CreateIssueRequest\022E\n"
-          + "\006parent\030\001 \001(\tB5\340A\002\372A/\n"
-          + "-securesourcemanager.googleapis.com/Repository\022>\n"
-          + "\005issue\030\002 \001(\0132*."
-          + "google.cloud.securesourcemanager.v1.IssueB\003\340A\002\"Q\n"
-          + "\017GetIssueRequest\022>\n"
-          + "\004name\030\001 \001(\tB0\340A\002\372A*\n"
-          + "(securesourcemanager.googleapis.com/Issue\"\233\001\n"
-          + "\021ListIssuesRequest\022@\n"
+          + "\017next_page_token\030\002 \001(\t\"\235\001\n"
+          + "\022CreateIssueRequest\022F\n"
+          + "\006parent\030\001 \001(\tB6\342A\001\002\372A/\n"
+          + "-securesourcemanager.googleapis.com/Repository\022?\n"
+          + "\005issue\030\002"
+          + " \001(\0132*.google.cloud.securesourcemanager.v1.IssueB\004\342A\001\002\"R\n"
+          + "\017GetIssueRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(securesourcemanager.googleapis.com/Issue\"\237\001\n"
+          + "\021ListIssuesRequest\022A\n"
           + "\006parent\030\001 \001("
-          + "\tB0\340A\002\372A*\022(securesourcemanager.googleapis.com/Issue\022\026\n"
-          + "\tpage_size\030\002 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\003 \001(\tB\003\340A\001\022\023\n"
-          + "\006filter\030\004 \001(\tB\003\340A\001\"i\n"
+          + "\tB1\342A\001\002\372A*\022(securesourcemanager.googleapis.com/Issue\022\027\n"
+          + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\003 \001(\tB\004\342A\001\001\022\024\n"
+          + "\006filter\030\004 \001(\tB\004\342A\001\001\"i\n"
           + "\022ListIssuesResponse\022:\n"
           + "\006issues\030\001 \003(\0132*.google.cloud.securesourcemanager.v1.Issue\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\"\212\001\n"
-          + "\022UpdateIssueRequest\022>\n"
-          + "\005issue\030\001 \001(\0132*.googl"
-          + "e.cloud.securesourcemanager.v1.IssueB\003\340A\002\0224\n"
-          + "\013update_mask\030\002 \001(\0132\032.google.protobuf.FieldMaskB\003\340A\001\"g\n"
-          + "\022DeleteIssueRequest\022>\n"
-          + "\004name\030\001 \001(\tB0\340A\002\372A*\n"
-          + "(securesourcemanager.googleapis.com/Issue\022\021\n"
-          + "\004etag\030\002 \001(\tB\003\340A\001\"f\n"
-          + "\021CloseIssueRequest\022>\n"
-          + "\004name\030\001 \001(\tB0\340A\002\372A*\n"
-          + "(securesourcemanager.googleapis.com/Issue\022\021\n"
-          + "\004etag\030\002 \001(\tB\003\340A\001\"e\n"
-          + "\020OpenIssueRequest\022>\n"
-          + "\004name\030\001 \001(\tB0\340A\002\372A*\n"
-          + "(securesourcemanager.googleapis.com/Issue\022\021\n"
-          + "\004etag\030\002 \001(\tB\003\340A\001\"\357\001\n"
-          + "\tTreeEntry\022L\n"
-          + "\004type\030\001 \001(\01629.go"
-          + "ogle.cloud.securesourcemanager.v1.TreeEntry.ObjectTypeB\003\340A\003\022\020\n"
-          + "\003sha\030\002 \001(\tB\003\340A\003\022\021\n"
-          + "\004path\030\003 \001(\tB\003\340A\003\022\021\n"
-          + "\004mode\030\004 \001(\tB\003\340A\003\022\021\n"
-          + "\004size\030\005 \001(\003B\003\340A\003\"I\n\n"
+          + "\017next_page_token\030\002 \001(\t\"\214\001\n"
+          + "\022UpdateIssueRequest\022?\n"
+          + "\005issue\030\001"
+          + " \001(\0132*.google.cloud.securesourcemanager.v1.IssueB\004\342A\001\002\0225\n"
+          + "\013update_mask\030\002"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\001\"i\n"
+          + "\022DeleteIssueRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(securesourcemanager.googleapis.com/Issue\022\022\n"
+          + "\004etag\030\002 \001(\tB\004\342A\001\001\"h\n"
+          + "\021CloseIssueRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(securesourcemanager.googleapis.com/Issue\022\022\n"
+          + "\004etag\030\002 \001(\tB\004\342A\001\001\"g\n"
+          + "\020OpenIssueRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(securesourcemanager.googleapis.com/Issue\022\022\n"
+          + "\004etag\030\002 \001(\tB\004\342A\001\001\"\364\001\n"
+          + "\tTreeEntry\022M\n"
+          + "\004type\030\001 \001(\01629.google.cloud."
+          + "securesourcemanager.v1.TreeEntry.ObjectTypeB\004\342A\001\003\022\021\n"
+          + "\003sha\030\002 \001(\tB\004\342A\001\003\022\022\n"
+          + "\004path\030\003 \001(\tB\004\342A\001\003\022\022\n"
+          + "\004mode\030\004 \001(\tB\004\342A\001\003\022\022\n"
+          + "\004size\030\005 \001(\003B\004\342A\001\003\"I\n\n"
           + "ObjectType\022\033\n"
           + "\027OBJECT_TYPE_UNSPECIFIED\020\000\022\010\n"
           + "\004TREE\020\001\022\010\n"
           + "\004BLOB\020\002\022\n\n"
-          + "\006COMMIT\020\003\"\270\001\n"
-          + "\020FetchTreeRequest\022I\n\n"
-          + "repository\030\001 \001(\tB5\340A\002\372A/\n"
-          + "-securesourcemanager.googleapis.com/Repository\022\020\n"
-          + "\003ref\030\002 \001(\tB\003\340A\001\022\026\n"
-          + "\trecursive\030\003 \001(\010B\003\340A\001\022\026\n"
-          + "\tpage_size\030\004 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\005 \001(\tB\003\340A\001\"r\n"
+          + "\006COMMIT\020\003\"\275\001\n"
+          + "\020FetchTreeRequest\022J\n\n"
+          + "repository\030\001 \001(\tB6\342A\001\002\372A/\n"
+          + "-securesourcemanager.googleapis.com/Repository\022\021\n"
+          + "\003ref\030\002 \001(\tB\004\342A\001\001\022\027\n"
+          + "\trecursive\030\003 \001(\010B\004\342A\001\001\022\027\n"
+          + "\tpage_size\030\004 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\005 \001(\tB\004\342A\001\001\"r\n"
           + "\021FetchTreeResponse\022D\n"
-          + "\014tree_entries\030\001 \003(\0132"
-          + "..google.cloud.securesourcemanager.v1.TreeEntry\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\"o\n"
-          + "\020FetchBlobRequest\022I\n\n"
-          + "repository\030\001 \001(\tB5\340A\002\372A/\n"
-          + "-securesourcemanager.googleapis.com/Repository\022\020\n"
-          + "\003sha\030\002 \001(\tB\003\340A\002\"1\n"
+          + "\014tree_entries\030\001 \003(\0132."
+          + ".google.cloud.securesourcemanager.v1.TreeEntry\022\027\n"
+          + "\017next_page_token\030\002 \001(\t\"q\n"
+          + "\020FetchBlobRequest\022J\n\n"
+          + "repository\030\001 \001(\tB6\342A\001\002\372A/\n"
+          + "-securesourcemanager.googleapis.com/Repository\022\021\n"
+          + "\003sha\030\002 \001(\tB\004\342A\001\002\"1\n"
           + "\021FetchBlobResponse\022\013\n"
           + "\003sha\030\001 \001(\t\022\017\n"
-          + "\007content\030\002 \001(\t\"\240\001\n"
-          + "\036ListPullRequestCommentsRequest\022M\n"
+          + "\007content\030\002 \001(\t\"\327\001\n"
+          + "\020FetchRefsRequest\022J\n\n"
+          + "repository\030\001 \001(\tB6\342A\001\002\372A/\n"
+          + "-securesourcemanager.googleapis.com/Repository\022D\n"
+          + "\004type\030\002 \001(\01620.google.cl"
+          + "oud.securesourcemanager.v1.Ref.RefTypeB\004\342A\001\001\022\027\n"
+          + "\tpage_size\030\003 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\004 \001(\tB\004\342A\001\001\"d\n"
+          + "\021FetchRefsResponse\0226\n"
+          + "\004refs\030\001 \003(\0132(.google.cloud.securesourcemanager.v1.Ref\022\027\n"
+          + "\017next_page_token\030\002 \001(\t\"\243\001\n"
+          + "\036ListPullRequestCommentsRequest\022N\n"
           + "\006parent\030\001 \001("
-          + "\tB=\340A\002\372A7\0225securesourcemanager.googleapis.com/PullRequestComment\022\026\n"
-          + "\tpage_size\030\002 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\003 \001(\tB\003\340A\001\"\222\001\n"
+          + "\tB>\342A\001\002\372A7\0225securesourcemanager.googleapis.com/PullRequestComment\022\027\n"
+          + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\003 \001(\tB\004\342A\001\001\"\222\001\n"
           + "\037ListPullRequestCommentsResponse\022V\n"
-          + "\025pull_request_comments\030\001 \003(\01327.google.clou"
-          + "d.securesourcemanager.v1.PullRequestComment\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\"\314\001\n"
-          + "\037CreatePullRequestCommentRequest\022M\n"
-          + "\006parent\030\001 \001(\t"
-          + "B=\340A\002\372A7\0225securesourcemanager.googleapis.com/PullRequestComment\022Z\n"
-          + "\024pull_request_comment\030\002"
-          + " \001(\01327.google.cloud.securesourcemanager.v1.PullRequestCommentB\003\340A\002\"\323\001\n"
-          + "%BatchCreatePullRequestCommentsRequest\022M\n"
+          + "\025pull_request_comments\030\001 \003(\01327.google."
+          + "cloud.securesourcemanager.v1.PullRequestComment\022\027\n"
+          + "\017next_page_token\030\002 \001(\t\"\316\001\n"
+          + "\037CreatePullRequestCommentRequest\022N\n"
           + "\006parent\030\001 \001("
-          + "\tB=\340A\002\372A7\0225securesourcemanager.googleapis.com/PullRequestComment\022[\n"
-          + "\010requests\030\002 \003(\0132D.google.cloud.securesour"
-          + "cemanager.v1.CreatePullRequestCommentRequestB\003\340A\002\"\200\001\n"
+          + "\tB>\342A\001\002\372A7\0225securesourcemanager.googleapis.com/PullRequestComment\022[\n"
+          + "\024pull_request_comment\030\002 \001(\01327.google.cloud.secure"
+          + "sourcemanager.v1.PullRequestCommentB\004\342A\001\002\"\325\001\n"
+          + "%BatchCreatePullRequestCommentsRequest\022N\n"
+          + "\006parent\030\001 \001(\tB>\342A\001\002\372A7\0225securesour"
+          + "cemanager.googleapis.com/PullRequestComment\022\\\n"
+          + "\010requests\030\002 \003(\0132D.google.cloud.sec"
+          + "uresourcemanager.v1.CreatePullRequestCommentRequestB\004\342A\001\002\"\200\001\n"
           + "&BatchCreatePullRequestCommentsResponse\022V\n"
-          + "\025pull_request_comments\030\001 "
-          + "\003(\01327.google.cloud.securesourcemanager.v1.PullRequestComment\"\263\001\n"
-          + "\037UpdatePullRequestCommentRequest\022Z\n"
-          + "\024pull_request_comment\030\001"
-          + " \001(\01327.google.cloud.securesourcemanager.v1.PullRequestCommentB\003\340A\002\0224\n"
-          + "\013update_mask\030\002 \001(\0132\032.google.protobuf.FieldMaskB\003\340A\001\"n\n"
-          + "\037DeletePullRequestCommentRequest\022K\n"
-          + "\004name\030\001 \001(\tB=\340A\002\372A7\n"
-          + "5securesourcemanager.googleapis.com/PullRequestComment\"k\n"
-          + "\034GetPullRequestCommentRequest\022K\n"
-          + "\004name\030\001 \001(\tB=\340A\002\372A7\n"
-          + "5securesourcemanager.googleapis.com/PullRequestComment\"\330\001\n"
-          + "!ResolvePullRequestCommentsRequest\022M\n"
-          + "\006parent\030\001 \001(\tB=\340"
-          + "A\002\372A7\0225securesourcemanager.googleapis.com/PullRequestComment\022L\n"
-          + "\005names\030\002 \003(\tB=\340A\002\372A7\n"
-          + "5securesourcemanager.googleapis.com/PullRequestComment\022\026\n"
-          + "\tauto_fill\030\003 \001(\010B\003\340A\001\"|\n"
-          + "\"ResolvePullRequestCommentsResponse\022V\n"
-          + "\025pull_request_comments\030\001 \003(\01327.google"
-          + ".cloud.securesourcemanager.v1.PullReques",
-      "tComment\"\332\001\n#UnresolvePullRequestComment"
-          + "sRequest\022M\n\006parent\030\001 \001(\tB=\340A\002\372A7\0225secure"
-          + "sourcemanager.googleapis.com/PullRequest"
-          + "Comment\022L\n\005names\030\002 \003(\tB=\340A\002\372A7\n5secureso"
+          + "\025pull_request_com",
+      "ments\030\001 \003(\01327.google.cloud.securesourcem"
+          + "anager.v1.PullRequestComment\"\265\001\n\037UpdateP"
+          + "ullRequestCommentRequest\022[\n\024pull_request"
+          + "_comment\030\001 \001(\01327.google.cloud.securesour"
+          + "cemanager.v1.PullRequestCommentB\004\342A\001\002\0225\n"
+          + "\013update_mask\030\002 \001(\0132\032.google.protobuf.Fie"
+          + "ldMaskB\004\342A\001\001\"o\n\037DeletePullRequestComment"
+          + "Request\022L\n\004name\030\001 \001(\tB>\342A\001\002\372A7\n5secureso"
           + "urcemanager.googleapis.com/PullRequestCo"
-          + "mment\022\026\n\tauto_fill\030\003 \001(\010B\003\340A\001\"~\n$Unresol"
-          + "vePullRequestCommentsResponse\022V\n\025pull_re"
-          + "quest_comments\030\001 \003(\01327.google.cloud.secu"
-          + "resourcemanager.v1.PullRequestComment\"\254\001"
-          + "\n\031CreateIssueCommentRequest\022@\n\006parent\030\001 "
-          + "\001(\tB0\340A\002\372A*\n(securesourcemanager.googlea"
-          + "pis.com/Issue\022M\n\rissue_comment\030\002 \001(\01321.g"
-          + "oogle.cloud.securesourcemanager.v1.Issue"
-          + "CommentB\003\340A\002\"_\n\026GetIssueCommentRequest\022E"
-          + "\n\004name\030\001 \001(\tB7\340A\002\372A1\n/securesourcemanage"
-          + "r.googleapis.com/IssueComment\"\224\001\n\030ListIs"
-          + "sueCommentsRequest\022G\n\006parent\030\001 \001(\tB7\340A\002\372"
-          + "A1\022/securesourcemanager.googleapis.com/I"
-          + "ssueComment\022\026\n\tpage_size\030\002 \001(\005B\003\340A\001\022\027\n\np"
-          + "age_token\030\003 \001(\tB\003\340A\001\"\177\n\031ListIssueComment"
-          + "sResponse\022I\n\016issue_comments\030\001 \003(\01321.goog"
-          + "le.cloud.securesourcemanager.v1.IssueCom"
-          + "ment\022\027\n\017next_page_token\030\002 \001(\t\"\240\001\n\031Update"
-          + "IssueCommentRequest\022M\n\rissue_comment\030\001 \001"
-          + "(\01321.google.cloud.securesourcemanager.v1"
-          + ".IssueCommentB\003\340A\002\0224\n\013update_mask\030\002 \001(\0132"
-          + "\032.google.protobuf.FieldMaskB\003\340A\001\"b\n\031Dele"
-          + "teIssueCommentRequest\022E\n\004name\030\001 \001(\tB7\340A\002"
-          + "\372A1\n/securesourcemanager.googleapis.com/"
-          + "IssueComment2\376d\n\023SecureSourceManager\022\306\001\n"
-          + "\rListInstances\0229.google.cloud.securesour"
-          + "cemanager.v1.ListInstancesRequest\032:.goog"
-          + "le.cloud.securesourcemanager.v1.ListInst"
-          + "ancesResponse\">\332A\006parent\202\323\344\223\002/\022-/v1/{par"
-          + "ent=projects/*/locations/*}/instances\022\263\001"
-          + "\n\013GetInstance\0227.google.cloud.securesourc"
-          + "emanager.v1.GetInstanceRequest\032-.google."
-          + "cloud.securesourcemanager.v1.Instance\"<\332"
-          + "A\004name\202\323\344\223\002/\022-/v1/{name=projects/*/locat"
-          + "ions/*/instances/*}\022\352\001\n\016CreateInstance\022:"
-          + ".google.cloud.securesourcemanager.v1.Cre"
-          + "ateInstanceRequest\032\035.google.longrunning."
-          + "Operation\"}\312A\035\n\010Instance\022\021OperationMetad"
-          + "ata\332A\033parent,instance,instance_id\202\323\344\223\0029\""
-          + "-/v1/{parent=projects/*/locations/*}/ins"
-          + "tances:\010instance\022\326\001\n\016DeleteInstance\022:.go"
-          + "ogle.cloud.securesourcemanager.v1.Delete"
-          + "InstanceRequest\032\035.google.longrunning.Ope"
-          + "ration\"i\312A*\n\025google.protobuf.Empty\022\021Oper"
-          + "ationMetadata\332A\004name\202\323\344\223\002/*-/v1/{name=pr"
-          + "ojects/*/locations/*/instances/*}\022\322\001\n\020Li"
-          + "stRepositories\022<.google.cloud.securesour"
-          + "cemanager.v1.ListRepositoriesRequest\032=.g"
-          + "oogle.cloud.securesourcemanager.v1.ListR"
-          + "epositoriesResponse\"A\332A\006parent\202\323\344\223\0022\0220/v"
-          + "1/{parent=projects/*/locations/*}/reposi"
-          + "tories\022\274\001\n\rGetRepository\0229.google.cloud."
-          + "securesourcemanager.v1.GetRepositoryRequ"
-          + "est\032/.google.cloud.securesourcemanager.v"
-          + "1.Repository\"?\332A\004name\202\323\344\223\0022\0220/v1/{name=p"
-          + "rojects/*/locations/*/repositories/*}\022\372\001"
-          + "\n\020CreateRepository\022<.google.cloud.secure"
-          + "sourcemanager.v1.CreateRepositoryRequest"
-          + "\032\035.google.longrunning.Operation\"\210\001\312A\037\n\nR"
-          + "epository\022\021OperationMetadata\332A\037parent,re"
-          + "pository,repository_id\202\323\344\223\002>\"0/v1/{paren"
-          + "t=projects/*/locations/*}/repositories:\n"
-          + "repository\022\374\001\n\020UpdateRepository\022<.google"
-          + ".cloud.securesourcemanager.v1.UpdateRepo"
-          + "sitoryRequest\032\035.google.longrunning.Opera"
-          + "tion\"\212\001\312A\037\n\nRepository\022\021OperationMetadat"
-          + "a\332A\026repository,update_mask\202\323\344\223\002I2;/v1/{r"
-          + "epository.name=projects/*/locations/*/re"
-          + "positories/*}:\nrepository\022\335\001\n\020DeleteRepo"
-          + "sitory\022<.google.cloud.securesourcemanage"
-          + "r.v1.DeleteRepositoryRequest\032\035.google.lo"
-          + "ngrunning.Operation\"l\312A*\n\025google.protobu"
-          + "f.Empty\022\021OperationMetadata\332A\004name\202\323\344\223\0022*"
-          + "0/v1/{name=projects/*/locations/*/reposi"
-          + "tories/*}\022\305\001\n\tListHooks\0225.google.cloud.s"
-          + "ecuresourcemanager.v1.ListHooksRequest\0326"
-          + ".google.cloud.securesourcemanager.v1.Lis"
-          + "tHooksResponse\"I\332A\006parent\202\323\344\223\002:\0228/v1/{pa"
-          + "rent=projects/*/locations/*/repositories"
-          + "/*}/hooks\022\262\001\n\007GetHook\0223.google.cloud.sec"
-          + "uresourcemanager.v1.GetHookRequest\032).goo"
-          + "gle.cloud.securesourcemanager.v1.Hook\"G\332"
-          + "A\004name\202\323\344\223\002:\0228/v1/{name=projects/*/locat"
-          + "ions/*/repositories/*/hooks/*}\022\335\001\n\nCreat"
-          + "eHook\0226.google.cloud.securesourcemanager"
-          + ".v1.CreateHookRequest\032\035.google.longrunni"
-          + "ng.Operation\"x\312A\031\n\004Hook\022\021OperationMetada"
-          + "ta\332A\023parent,hook,hook_id\202\323\344\223\002@\"8/v1/{par"
-          + "ent=projects/*/locations/*/repositories/"
-          + "*}/hooks:\004hook\022\337\001\n\nUpdateHook\0226.google.c"
-          + "loud.securesourcemanager.v1.UpdateHookRe"
-          + "quest\032\035.google.longrunning.Operation\"z\312A"
-          + "\031\n\004Hook\022\021OperationMetadata\332A\020hook,update"
-          + "_mask\202\323\344\223\002E2=/v1/{hook.name=projects/*/l"
-          + "ocations/*/repositories/*/hooks/*}:\004hook"
-          + "\022\331\001\n\nDeleteHook\0226.google.cloud.securesou"
-          + "rcemanager.v1.DeleteHookRequest\032\035.google"
-          + ".longrunning.Operation\"t\312A*\n\025google.prot"
-          + "obuf.Empty\022\021OperationMetadata\332A\004name\202\323\344\223"
-          + "\002:*8/v1/{name=projects/*/locations/*/rep"
-          + "ositories/*/hooks/*}\022\243\001\n\020GetIamPolicyRep"
-          + "o\022\".google.iam.v1.GetIamPolicyRequest\032\025."
-          + "google.iam.v1.Policy\"T\332A\010resource\202\323\344\223\002C\022"
-          + "A/v1/{resource=projects/*/locations/*/re"
-          + "positories/*}:getIamPolicy\022\246\001\n\020SetIamPol"
-          + "icyRepo\022\".google.iam.v1.SetIamPolicyRequ"
-          + "est\032\025.google.iam.v1.Policy\"W\332A\010resource\202"
-          + "\323\344\223\002F\"A/v1/{resource=projects/*/location"
-          + "s/*/repositories/*}:setIamPolicy:\001*\022\314\001\n\026"
-          + "TestIamPermissionsRepo\022(.google.iam.v1.T"
-          + "estIamPermissionsRequest\032).google.iam.v1"
-          + ".TestIamPermissionsResponse\"]\332A\010resource"
-          + "\202\323\344\223\002L\"G/v1/{resource=projects/*/locatio"
-          + "ns/*/repositories/*}:testIamPermissions:"
-          + "\001*\022\213\002\n\020CreateBranchRule\022<.google.cloud.s"
-          + "ecuresourcemanager.v1.CreateBranchRuleRe"
-          + "quest\032\035.google.longrunning.Operation\"\231\001\312"
-          + "A\037\n\nBranchRule\022\021OperationMetadata\332A!pare"
-          + "nt,branch_rule,branch_rule_id\202\323\344\223\002M\">/v1"
-          + "/{parent=projects/*/locations/*/reposito"
-          + "ries/*}/branchRules:\013branch_rule\022\335\001\n\017Lis"
-          + "tBranchRules\022;.google.cloud.securesource"
-          + "manager.v1.ListBranchRulesRequest\032<.goog"
-          + "le.cloud.securesourcemanager.v1.ListBran"
-          + "chRulesResponse\"O\332A\006parent\202\323\344\223\002@\022>/v1/{p"
-          + "arent=projects/*/locations/*/repositorie"
-          + "s/*}/branchRules\022\312\001\n\rGetBranchRule\0229.goo"
-          + "gle.cloud.securesourcemanager.v1.GetBran"
-          + "chRuleRequest\032/.google.cloud.securesourc"
-          + "emanager.v1.BranchRule\"M\332A\004name\202\323\344\223\002@\022>/"
-          + "v1/{name=projects/*/locations/*/reposito"
-          + "ries/*/branchRules/*}\022\215\002\n\020UpdateBranchRu"
-          + "le\022<.google.cloud.securesourcemanager.v1"
-          + ".UpdateBranchRuleRequest\032\035.google.longru"
-          + "nning.Operation\"\233\001\312A\037\n\nBranchRule\022\021Opera"
-          + "tionMetadata\332A\027branch_rule,update_mask\202\323"
-          + "\344\223\002Y2J/v1/{branch_rule.name=projects/*/l"
-          + "ocations/*/repositories/*/branchRules/*}"
-          + ":\013branch_rule\022\353\001\n\020DeleteBranchRule\022<.goo"
-          + "gle.cloud.securesourcemanager.v1.DeleteB"
-          + "ranchRuleRequest\032\035.google.longrunning.Op"
-          + "eration\"z\312A*\n\025google.protobuf.Empty\022\021Ope"
-          + "rationMetadata\332A\004name\202\323\344\223\002@*>/v1/{name=p"
-          + "rojects/*/locations/*/repositories/*/bra"
-          + "nchRules/*}\022\246\002\n\021CreatePullRequest\022=.goog"
-          + "le.cloud.securesourcemanager.v1.CreatePu"
-          + "llRequestRequest\032\035.google.longrunning.Op"
-          + "eration\"\262\001\312AD\n/google.cloud.securesource"
-          + "manager.v1.PullRequest\022\021OperationMetadat"
-          + "a\332A\023parent,pull_request\202\323\344\223\002O\"?/v1/{pare"
-          + "nt=projects/*/locations/*/repositories/*"
-          + "}/pullRequests:\014pull_request\022\316\001\n\016GetPull"
-          + "Request\022:.google.cloud.securesourcemanag"
-          + "er.v1.GetPullRequestRequest\0320.google.clo"
-          + "ud.securesourcemanager.v1.PullRequest\"N\332"
-          + "A\004name\202\323\344\223\002A\022?/v1/{name=projects/*/locat"
-          + "ions/*/repositories/*/pullRequests/*}\022\341\001"
-          + "\n\020ListPullRequests\022<.google.cloud.secure"
-          + "sourcemanager.v1.ListPullRequestsRequest"
-          + "\032=.google.cloud.securesourcemanager.v1.L"
-          + "istPullRequestsResponse\"P\332A\006parent\202\323\344\223\002A"
-          + "\022?/v1/{parent=projects/*/locations/*/rep"
-          + "ositories/*}/pullRequests\022\270\002\n\021UpdatePull"
-          + "Request\022=.google.cloud.securesourcemanag"
-          + "er.v1.UpdatePullRequestRequest\032\035.google."
-          + "longrunning.Operation\"\304\001\312AD\n/google.clou"
-          + "d.securesourcemanager.v1.PullRequest\022\021Op"
-          + "erationMetadata\332A\030pull_request,update_ma"
-          + "sk\202\323\344\223\002\\2L/v1/{pull_request.name=project"
-          + "s/*/locations/*/repositories/*/pullReque"
-          + "sts/*}:\014pull_request\022\220\002\n\020MergePullReques"
-          + "t\022<.google.cloud.securesourcemanager.v1."
-          + "MergePullRequestRequest\032\035.google.longrun"
-          + "ning.Operation\"\236\001\312AD\n/google.cloud.secur"
-          + "esourcemanager.v1.PullRequest\022\021Operation"
-          + "Metadata\332A\004name\202\323\344\223\002J\"E/v1/{name=project"
-          + "s/*/locations/*/repositories/*/pullReque"
-          + "sts/*}:merge:\001*\022\215\002\n\017OpenPullRequest\022;.go"
-          + "ogle.cloud.securesourcemanager.v1.OpenPu"
-          + "llRequestRequest\032\035.google.longrunning.Op"
-          + "eration\"\235\001\312AD\n/google.cloud.securesource"
-          + "manager.v1.PullRequest\022\021OperationMetadat"
-          + "a\332A\004name\202\323\344\223\002I\"D/v1/{name=projects/*/loc"
-          + "ations/*/repositories/*/pullRequests/*}:"
-          + "open:\001*\022\220\002\n\020ClosePullRequest\022<.google.cl"
-          + "oud.securesourcemanager.v1.ClosePullRequ"
+          + "mment\"l\n\034GetPullRequestCommentRequest\022L\n"
+          + "\004name\030\001 \001(\tB>\342A\001\002\372A7\n5securesourcemanage"
+          + "r.googleapis.com/PullRequestComment\"\333\001\n!"
+          + "ResolvePullRequestCommentsRequest\022N\n\006par"
+          + "ent\030\001 \001(\tB>\342A\001\002\372A7\0225securesourcemanager."
+          + "googleapis.com/PullRequestComment\022M\n\005nam"
+          + "es\030\002 \003(\tB>\342A\001\002\372A7\n5securesourcemanager.g"
+          + "oogleapis.com/PullRequestComment\022\027\n\tauto"
+          + "_fill\030\003 \001(\010B\004\342A\001\001\"|\n\"ResolvePullRequestC"
+          + "ommentsResponse\022V\n\025pull_request_comments"
+          + "\030\001 \003(\01327.google.cloud.securesourcemanage"
+          + "r.v1.PullRequestComment\"\335\001\n#UnresolvePul"
+          + "lRequestCommentsRequest\022N\n\006parent\030\001 \001(\tB"
+          + ">\342A\001\002\372A7\0225securesourcemanager.googleapis"
+          + ".com/PullRequestComment\022M\n\005names\030\002 \003(\tB>"
+          + "\342A\001\002\372A7\n5securesourcemanager.googleapis."
+          + "com/PullRequestComment\022\027\n\tauto_fill\030\003 \001("
+          + "\010B\004\342A\001\001\"~\n$UnresolvePullRequestCommentsR"
+          + "esponse\022V\n\025pull_request_comments\030\001 \003(\01327"
+          + ".google.cloud.securesourcemanager.v1.Pul"
+          + "lRequestComment\"\256\001\n\031CreateIssueCommentRe"
+          + "quest\022A\n\006parent\030\001 \001(\tB1\342A\001\002\372A*\n(secureso"
+          + "urcemanager.googleapis.com/Issue\022N\n\rissu"
+          + "e_comment\030\002 \001(\01321.google.cloud.securesou"
+          + "rcemanager.v1.IssueCommentB\004\342A\001\002\"`\n\026GetI"
+          + "ssueCommentRequest\022F\n\004name\030\001 \001(\tB8\342A\001\002\372A"
+          + "1\n/securesourcemanager.googleapis.com/Is"
+          + "sueComment\"\227\001\n\030ListIssueCommentsRequest\022"
+          + "H\n\006parent\030\001 \001(\tB8\342A\001\002\372A1\022/securesourcema"
+          + "nager.googleapis.com/IssueComment\022\027\n\tpag"
+          + "e_size\030\002 \001(\005B\004\342A\001\001\022\030\n\npage_token\030\003 \001(\tB\004"
+          + "\342A\001\001\"\177\n\031ListIssueCommentsResponse\022I\n\016iss"
+          + "ue_comments\030\001 \003(\01321.google.cloud.secures"
+          + "ourcemanager.v1.IssueComment\022\027\n\017next_pag"
+          + "e_token\030\002 \001(\t\"\242\001\n\031UpdateIssueCommentRequ"
+          + "est\022N\n\rissue_comment\030\001 \001(\01321.google.clou"
+          + "d.securesourcemanager.v1.IssueCommentB\004\342"
+          + "A\001\002\0225\n\013update_mask\030\002 \001(\0132\032.google.protob"
+          + "uf.FieldMaskB\004\342A\001\001\"c\n\031DeleteIssueComment"
+          + "Request\022F\n\004name\030\001 \001(\tB8\342A\001\002\372A1\n/secureso"
+          + "urcemanager.googleapis.com/IssueComment2"
+          + "\205g\n\023SecureSourceManager\022\306\001\n\rListInstance"
+          + "s\0229.google.cloud.securesourcemanager.v1."
+          + "ListInstancesRequest\032:.google.cloud.secu"
+          + "resourcemanager.v1.ListInstancesResponse"
+          + "\">\332A\006parent\202\323\344\223\002/\022-/v1/{parent=projects/"
+          + "*/locations/*}/instances\022\263\001\n\013GetInstance"
+          + "\0227.google.cloud.securesourcemanager.v1.G"
+          + "etInstanceRequest\032-.google.cloud.secures"
+          + "ourcemanager.v1.Instance\"<\332A\004name\202\323\344\223\002/\022"
+          + "-/v1/{name=projects/*/locations/*/instan"
+          + "ces/*}\022\352\001\n\016CreateInstance\022:.google.cloud"
+          + ".securesourcemanager.v1.CreateInstanceRe"
+          + "quest\032\035.google.longrunning.Operation\"}\312A"
+          + "\035\n\010Instance\022\021OperationMetadata\332A\033parent,"
+          + "instance,instance_id\202\323\344\223\0029\"-/v1/{parent="
+          + "projects/*/locations/*}/instances:\010insta"
+          + "nce\022\326\001\n\016DeleteInstance\022:.google.cloud.se"
+          + "curesourcemanager.v1.DeleteInstanceReque"
+          + "st\032\035.google.longrunning.Operation\"i\312A*\n\025"
+          + "google.protobuf.Empty\022\021OperationMetadata"
+          + "\332A\004name\202\323\344\223\002/*-/v1/{name=projects/*/loca"
+          + "tions/*/instances/*}\022\322\001\n\020ListRepositorie"
+          + "s\022<.google.cloud.securesourcemanager.v1."
+          + "ListRepositoriesRequest\032=.google.cloud.s"
+          + "ecuresourcemanager.v1.ListRepositoriesRe"
+          + "sponse\"A\332A\006parent\202\323\344\223\0022\0220/v1/{parent=pro"
+          + "jects/*/locations/*}/repositories\022\274\001\n\rGe"
+          + "tRepository\0229.google.cloud.securesourcem"
+          + "anager.v1.GetRepositoryRequest\032/.google."
+          + "cloud.securesourcemanager.v1.Repository\""
+          + "?\332A\004name\202\323\344\223\0022\0220/v1/{name=projects/*/loc"
+          + "ations/*/repositories/*}\022\372\001\n\020CreateRepos"
+          + "itory\022<.google.cloud.securesourcemanager"
+          + ".v1.CreateRepositoryRequest\032\035.google.lon"
+          + "grunning.Operation\"\210\001\312A\037\n\nRepository\022\021Op"
+          + "erationMetadata\332A\037parent,repository,repo"
+          + "sitory_id\202\323\344\223\002>\"0/v1/{parent=projects/*/"
+          + "locations/*}/repositories:\nrepository\022\374\001"
+          + "\n\020UpdateRepository\022<.google.cloud.secure"
+          + "sourcemanager.v1.UpdateRepositoryRequest"
+          + "\032\035.google.longrunning.Operation\"\212\001\312A\037\n\nR"
+          + "epository\022\021OperationMetadata\332A\026repositor"
+          + "y,update_mask\202\323\344\223\002I2;/v1/{repository.nam"
+          + "e=projects/*/locations/*/repositories/*}"
+          + ":\nrepository\022\335\001\n\020DeleteRepository\022<.goog"
+          + "le.cloud.securesourcemanager.v1.DeleteRe"
+          + "positoryRequest\032\035.google.longrunning.Ope"
+          + "ration\"l\312A*\n\025google.protobuf.Empty\022\021Oper"
+          + "ationMetadata\332A\004name\202\323\344\223\0022*0/v1/{name=pr"
+          + "ojects/*/locations/*/repositories/*}\022\305\001\n"
+          + "\tListHooks\0225.google.cloud.securesourcema"
+          + "nager.v1.ListHooksRequest\0326.google.cloud"
+          + ".securesourcemanager.v1.ListHooksRespons"
+          + "e\"I\332A\006parent\202\323\344\223\002:\0228/v1/{parent=projects"
+          + "/*/locations/*/repositories/*}/hooks\022\262\001\n"
+          + "\007GetHook\0223.google.cloud.securesourcemana"
+          + "ger.v1.GetHookRequest\032).google.cloud.sec"
+          + "uresourcemanager.v1.Hook\"G\332A\004name\202\323\344\223\002:\022"
+          + "8/v1/{name=projects/*/locations/*/reposi"
+          + "tories/*/hooks/*}\022\335\001\n\nCreateHook\0226.googl"
+          + "e.cloud.securesourcemanager.v1.CreateHoo"
+          + "kRequest\032\035.google.longrunning.Operation\""
+          + "x\312A\031\n\004Hook\022\021OperationMetadata\332A\023parent,h"
+          + "ook,hook_id\202\323\344\223\002@\"8/v1/{parent=projects/"
+          + "*/locations/*/repositories/*}/hooks:\004hoo"
+          + "k\022\337\001\n\nUpdateHook\0226.google.cloud.secureso"
+          + "urcemanager.v1.UpdateHookRequest\032\035.googl"
+          + "e.longrunning.Operation\"z\312A\031\n\004Hook\022\021Oper"
+          + "ationMetadata\332A\020hook,update_mask\202\323\344\223\002E2="
+          + "/v1/{hook.name=projects/*/locations/*/re"
+          + "positories/*/hooks/*}:\004hook\022\331\001\n\nDeleteHo"
+          + "ok\0226.google.cloud.securesourcemanager.v1"
+          + ".DeleteHookRequest\032\035.google.longrunning."
+          + "Operation\"t\312A*\n\025google.protobuf.Empty\022\021O"
+          + "perationMetadata\332A\004name\202\323\344\223\002:*8/v1/{name"
+          + "=projects/*/locations/*/repositories/*/h"
+          + "ooks/*}\022\243\001\n\020GetIamPolicyRepo\022\".google.ia"
+          + "m.v1.GetIamPolicyRequest\032\025.google.iam.v1"
+          + ".Policy\"T\332A\010resource\202\323\344\223\002C\022A/v1/{resourc"
+          + "e=projects/*/locations/*/repositories/*}"
+          + ":getIamPolicy\022\246\001\n\020SetIamPolicyRepo\022\".goo"
+          + "gle.iam.v1.SetIamPolicyRequest\032\025.google."
+          + "iam.v1.Policy\"W\332A\010resource\202\323\344\223\002F\"A/v1/{r"
+          + "esource=projects/*/locations/*/repositor"
+          + "ies/*}:setIamPolicy:\001*\022\314\001\n\026TestIamPermis"
+          + "sionsRepo\022(.google.iam.v1.TestIamPermiss"
+          + "ionsRequest\032).google.iam.v1.TestIamPermi"
+          + "ssionsResponse\"]\332A\010resource\202\323\344\223\002L\"G/v1/{"
+          + "resource=projects/*/locations/*/reposito"
+          + "ries/*}:testIamPermissions:\001*\022\213\002\n\020Create"
+          + "BranchRule\022<.google.cloud.securesourcema"
+          + "nager.v1.CreateBranchRuleRequest\032\035.googl"
+          + "e.longrunning.Operation\"\231\001\312A\037\n\nBranchRul"
+          + "e\022\021OperationMetadata\332A!parent,branch_rul"
+          + "e,branch_rule_id\202\323\344\223\002M\">/v1/{parent=proj"
+          + "ects/*/locations/*/repositories/*}/branc"
+          + "hRules:\013branch_rule\022\335\001\n\017ListBranchRules\022"
+          + ";.google.cloud.securesourcemanager.v1.Li"
+          + "stBranchRulesRequest\032<.google.cloud.secu"
+          + "resourcemanager.v1.ListBranchRulesRespon"
+          + "se\"O\332A\006parent\202\323\344\223\002@\022>/v1/{parent=project"
+          + "s/*/locations/*/repositories/*}/branchRu"
+          + "les\022\312\001\n\rGetBranchRule\0229.google.cloud.sec"
+          + "uresourcemanager.v1.GetBranchRuleRequest"
+          + "\032/.google.cloud.securesourcemanager.v1.B"
+          + "ranchRule\"M\332A\004name\202\323\344\223\002@\022>/v1/{name=proj"
+          + "ects/*/locations/*/repositories/*/branch"
+          + "Rules/*}\022\215\002\n\020UpdateBranchRule\022<.google.c"
+          + "loud.securesourcemanager.v1.UpdateBranch"
+          + "RuleRequest\032\035.google.longrunning.Operati"
+          + "on\"\233\001\312A\037\n\nBranchRule\022\021OperationMetadata\332"
+          + "A\027branch_rule,update_mask\202\323\344\223\002Y2J/v1/{br"
+          + "anch_rule.name=projects/*/locations/*/re"
+          + "positories/*/branchRules/*}:\013branch_rule"
+          + "\022\353\001\n\020DeleteBranchRule\022<.google.cloud.sec"
+          + "uresourcemanager.v1.DeleteBranchRuleRequ"
+          + "est\032\035.google.longrunning.Operation\"z\312A*\n"
+          + "\025google.protobuf.Empty\022\021OperationMetadat"
+          + "a\332A\004name\202\323\344\223\002@*>/v1/{name=projects/*/loc"
+          + "ations/*/repositories/*/branchRules/*}\022\246"
+          + "\002\n\021CreatePullRequest\022=.google.cloud.secu"
+          + "resourcemanager.v1.CreatePullRequestRequ"
+          + "est\032\035.google.longrunning.Operation\"\262\001\312AD"
+          + "\n/google.cloud.securesourcemanager.v1.Pu"
+          + "llRequest\022\021OperationMetadata\332A\023parent,pu"
+          + "ll_request\202\323\344\223\002O\"?/v1/{parent=projects/*"
+          + "/locations/*/repositories/*}/pullRequest"
+          + "s:\014pull_request\022\316\001\n\016GetPullRequest\022:.goo"
+          + "gle.cloud.securesourcemanager.v1.GetPull"
+          + "RequestRequest\0320.google.cloud.securesour"
+          + "cemanager.v1.PullRequest\"N\332A\004name\202\323\344\223\002A\022"
+          + "?/v1/{name=projects/*/locations/*/reposi"
+          + "tories/*/pullRequests/*}\022\341\001\n\020ListPullReq"
+          + "uests\022<.google.cloud.securesourcemanager"
+          + ".v1.ListPullRequestsRequest\032=.google.clo"
+          + "ud.securesourcemanager.v1.ListPullReques"
+          + "tsResponse\"P\332A\006parent\202\323\344\223\002A\022?/v1/{parent"
+          + "=projects/*/locations/*/repositories/*}/"
+          + "pullRequests\022\270\002\n\021UpdatePullRequest\022=.goo"
+          + "gle.cloud.securesourcemanager.v1.UpdateP"
+          + "ullRequestRequest\032\035.google.longrunning.O"
+          + "peration\"\304\001\312AD\n/google.cloud.securesourc"
+          + "emanager.v1.PullRequest\022\021OperationMetada"
+          + "ta\332A\030pull_request,update_mask\202\323\344\223\002\\2L/v1"
+          + "/{pull_request.name=projects/*/locations"
+          + "/*/repositories/*/pullRequests/*}:\014pull_"
+          + "request\022\220\002\n\020MergePullRequest\022<.google.cl"
+          + "oud.securesourcemanager.v1.MergePullRequ"
           + "estRequest\032\035.google.longrunning.Operatio"
           + "n\"\236\001\312AD\n/google.cloud.securesourcemanage"
           + "r.v1.PullRequest\022\021OperationMetadata\332A\004na"
           + "me\202\323\344\223\002J\"E/v1/{name=projects/*/locations"
-          + "/*/repositories/*/pullRequests/*}:close:"
-          + "\001*\022\205\002\n\030ListPullRequestFileDiffs\022D.google"
-          + ".cloud.securesourcemanager.v1.ListPullRe"
-          + "questFileDiffsRequest\032E.google.cloud.sec"
-          + "uresourcemanager.v1.ListPullRequestFileD"
-          + "iffsResponse\"\\\332A\004name\202\323\344\223\002O\022M/v1/{name=p"
-          + "rojects/*/locations/*/repositories/*/pul"
-          + "lRequests/*}:listFileDiffs\022\304\001\n\tFetchTree"
-          + "\0225.google.cloud.securesourcemanager.v1.F"
-          + "etchTreeRequest\0326.google.cloud.securesou"
-          + "rcemanager.v1.FetchTreeResponse\"H\202\323\344\223\002B\022"
-          + "@/v1/{repository=projects/*/locations/*/"
-          + "repositories/*}:fetchTree\022\304\001\n\tFetchBlob\022"
-          + "5.google.cloud.securesourcemanager.v1.Fe"
-          + "tchBlobRequest\0326.google.cloud.securesour"
-          + "cemanager.v1.FetchBlobResponse\"H\202\323\344\223\002B\022@"
-          + "/v1/{repository=projects/*/locations/*/r"
-          + "epositories/*}:fetchBlob\022\200\002\n\013CreateIssue"
-          + "\0227.google.cloud.securesourcemanager.v1.C"
-          + "reateIssueRequest\032\035.google.longrunning.O"
-          + "peration\"\230\001\312A>\n)google.cloud.securesourc"
-          + "emanager.v1.Issue\022\021OperationMetadata\332A\014p"
-          + "arent,issue\202\323\344\223\002B\"9/v1/{parent=projects/"
-          + "*/locations/*/repositories/*}/issues:\005is"
-          + "sue\022\266\001\n\010GetIssue\0224.google.cloud.secureso"
-          + "urcemanager.v1.GetIssueRequest\032*.google."
-          + "cloud.securesourcemanager.v1.Issue\"H\332A\004n"
-          + "ame\202\323\344\223\002;\0229/v1/{name=projects/*/location"
-          + "s/*/repositories/*/issues/*}\022\311\001\n\nListIss"
-          + "ues\0226.google.cloud.securesourcemanager.v"
-          + "1.ListIssuesRequest\0327.google.cloud.secur"
-          + "esourcemanager.v1.ListIssuesResponse\"J\332A"
-          + "\006parent\202\323\344\223\002;\0229/v1/{parent=projects/*/lo"
-          + "cations/*/repositories/*}/issues\022\213\002\n\013Upd"
-          + "ateIssue\0227.google.cloud.securesourcemana"
-          + "ger.v1.UpdateIssueRequest\032\035.google.longr"
-          + "unning.Operation\"\243\001\312A>\n)google.cloud.sec"
-          + "uresourcemanager.v1.Issue\022\021OperationMeta"
-          + "data\332A\021issue,update_mask\202\323\344\223\002H2?/v1/{iss"
-          + "ue.name=projects/*/locations/*/repositor"
-          + "ies/*/issues/*}:\005issue\022\334\001\n\013DeleteIssue\0227"
-          + ".google.cloud.securesourcemanager.v1.Del"
-          + "eteIssueRequest\032\035.google.longrunning.Ope"
-          + "ration\"u\312A*\n\025google.protobuf.Empty\022\021Oper"
-          + "ationMetadata\332A\004name\202\323\344\223\002;*9/v1/{name=pr"
-          + "ojects/*/locations/*/repositories/*/issu"
-          + "es/*}\022\365\001\n\tOpenIssue\0225.google.cloud.secur"
-          + "esourcemanager.v1.OpenIssueRequest\032\035.goo"
-          + "gle.longrunning.Operation\"\221\001\312A>\n)google."
-          + "cloud.securesourcemanager.v1.Issue\022\021Oper"
-          + "ationMetadata\332A\004name\202\323\344\223\002C\">/v1/{name=pr"
-          + "ojects/*/locations/*/repositories/*/issu"
-          + "es/*}:open:\001*\022\370\001\n\nCloseIssue\0226.google.cl"
-          + "oud.securesourcemanager.v1.CloseIssueReq"
-          + "uest\032\035.google.longrunning.Operation\"\222\001\312A"
-          + ">\n)google.cloud.securesourcemanager.v1.I"
-          + "ssue\022\021OperationMetadata\332A\004name\202\323\344\223\002D\"?/v"
-          + "1/{name=projects/*/locations/*/repositor"
-          + "ies/*/issues/*}:close:\001*\022\371\001\n\025GetPullRequ"
-          + "estComment\022A.google.cloud.securesourcema"
-          + "nager.v1.GetPullRequestCommentRequest\0327."
-          + "google.cloud.securesourcemanager.v1.Pull"
-          + "RequestComment\"d\332A\004name\202\323\344\223\002W\022U/v1/{name"
-          + "=projects/*/locations/*/repositories/*/p"
-          + "ullRequests/*/pullRequestComments/*}\022\214\002\n"
-          + "\027ListPullRequestComments\022C.google.cloud."
-          + "securesourcemanager.v1.ListPullRequestCo"
-          + "mmentsRequest\032D.google.cloud.securesourc"
-          + "emanager.v1.ListPullRequestCommentsRespo"
-          + "nse\"f\332A\006parent\202\323\344\223\002W\022U/v1/{parent=projec"
+          + "/*/repositories/*/pullRequests/*}:merge:"
+          + "\001*\022\215\002\n\017OpenPullRequest\022;.google.cloud.se"
+          + "curesourcemanager.v1.OpenPullRequestRequ"
+          + "est\032\035.google.longrunning.Operation\"\235\001\312AD"
+          + "\n/google.cloud.securesourcemanager.v1.Pu"
+          + "llRequest\022\021OperationMetadata\332A\004name\202\323\344\223\002"
+          + "I\"D/v1/{name=projects/*/locations/*/repo"
+          + "sitories/*/pullRequests/*}:open:\001*\022\220\002\n\020C"
+          + "losePullRequest\022<.google.cloud.securesou"
+          + "rcemanager.v1.ClosePullRequestRequest\032\035."
+          + "google.longrunning.Operation\"\236\001\312AD\n/goog"
+          + "le.cloud.securesourcemanager.v1.PullRequ"
+          + "est\022\021OperationMetadata\332A\004name\202\323\344\223\002J\"E/v1"
+          + "/{name=projects/*/locations/*/repositori"
+          + "es/*/pullRequests/*}:close:\001*\022\205\002\n\030ListPu"
+          + "llRequestFileDiffs\022D.google.cloud.secure"
+          + "sourcemanager.v1.ListPullRequestFileDiff"
+          + "sRequest\032E.google.cloud.securesourcemana"
+          + "ger.v1.ListPullRequestFileDiffsResponse\""
+          + "\\\332A\004name\202\323\344\223\002O\022M/v1/{name=projects/*/loc"
+          + "ations/*/repositories/*/pullRequests/*}:"
+          + "listFileDiffs\022\304\001\n\tFetchTree\0225.google.clo"
+          + "ud.securesourcemanager.v1.FetchTreeReque"
+          + "st\0326.google.cloud.securesourcemanager.v1"
+          + ".FetchTreeResponse\"H\202\323\344\223\002B\022@/v1/{reposit"
+          + "ory=projects/*/locations/*/repositories/"
+          + "*}:fetchTree\022\304\001\n\tFetchBlob\0225.google.clou"
+          + "d.securesourcemanager.v1.FetchBlobReques"
+          + "t\0326.google.cloud.securesourcemanager.v1."
+          + "FetchBlobResponse\"H\202\323\344\223\002B\022@/v1/{reposito"
+          + "ry=projects/*/locations/*/repositories/*"
+          + "}:fetchBlob\022\304\001\n\tFetchRefs\0225.google.cloud"
+          + ".securesourcemanager.v1.FetchRefsRequest"
+          + "\0326.google.cloud.securesourcemanager.v1.F"
+          + "etchRefsResponse\"H\202\323\344\223\002B\022@/v1/{repositor"
+          + "y=projects/*/locations/*/repositories/*}"
+          + ":fetchRefs\022\200\002\n\013CreateIssue\0227.google.clou"
+          + "d.securesourcemanager.v1.CreateIssueRequ"
+          + "est\032\035.google.longrunning.Operation\"\230\001\312A>"
+          + "\n)google.cloud.securesourcemanager.v1.Is"
+          + "sue\022\021OperationMetadata\332A\014parent,issue\202\323\344"
+          + "\223\002B\"9/v1/{parent=projects/*/locations/*/"
+          + "repositories/*}/issues:\005issue\022\266\001\n\010GetIss"
+          + "ue\0224.google.cloud.securesourcemanager.v1"
+          + ".GetIssueRequest\032*.google.cloud.secureso"
+          + "urcemanager.v1.Issue\"H\332A\004name\202\323\344\223\002;\0229/v1"
+          + "/{name=projects/*/locations/*/repositori"
+          + "es/*/issues/*}\022\311\001\n\nListIssues\0226.google.c"
+          + "loud.securesourcemanager.v1.ListIssuesRe"
+          + "quest\0327.google.cloud.securesourcemanager"
+          + ".v1.ListIssuesResponse\"J\332A\006parent\202\323\344\223\002;\022"
+          + "9/v1/{parent=projects/*/locations/*/repo"
+          + "sitories/*}/issues\022\213\002\n\013UpdateIssue\0227.goo"
+          + "gle.cloud.securesourcemanager.v1.UpdateI"
+          + "ssueRequest\032\035.google.longrunning.Operati"
+          + "on\"\243\001\312A>\n)google.cloud.securesourcemanag"
+          + "er.v1.Issue\022\021OperationMetadata\332A\021issue,u"
+          + "pdate_mask\202\323\344\223\002H2?/v1/{issue.name=projec"
+          + "ts/*/locations/*/repositories/*/issues/*"
+          + "}:\005issue\022\334\001\n\013DeleteIssue\0227.google.cloud."
+          + "securesourcemanager.v1.DeleteIssueReques"
+          + "t\032\035.google.longrunning.Operation\"u\312A*\n\025g"
+          + "oogle.protobuf.Empty\022\021OperationMetadata\332"
+          + "A\004name\202\323\344\223\002;*9/v1/{name=projects/*/locat"
+          + "ions/*/repositories/*/issues/*}\022\365\001\n\tOpen"
+          + "Issue\0225.google.cloud.securesourcemanager"
+          + ".v1.OpenIssueRequest\032\035.google.longrunnin"
+          + "g.Operation\"\221\001\312A>\n)google.cloud.secureso"
+          + "urcemanager.v1.Issue\022\021OperationMetadata\332"
+          + "A\004name\202\323\344\223\002C\">/v1/{name=projects/*/locat"
+          + "ions/*/repositories/*/issues/*}:open:\001*\022"
+          + "\370\001\n\nCloseIssue\0226.google.cloud.securesour"
+          + "cemanager.v1.CloseIssueRequest\032\035.google."
+          + "longrunning.Operation\"\222\001\312A>\n)google.clou"
+          + "d.securesourcemanager.v1.Issue\022\021Operatio"
+          + "nMetadata\332A\004name\202\323\344\223\002D\"?/v1/{name=projec"
+          + "ts/*/locations/*/repositories/*/issues/*"
+          + "}:close:\001*\022\371\001\n\025GetPullRequestComment\022A.g"
+          + "oogle.cloud.securesourcemanager.v1.GetPu"
+          + "llRequestCommentRequest\0327.google.cloud.s"
+          + "ecuresourcemanager.v1.PullRequestComment"
+          + "\"d\332A\004name\202\323\344\223\002W\022U/v1/{name=projects/*/lo"
+          + "cations/*/repositories/*/pullRequests/*/"
+          + "pullRequestComments/*}\022\214\002\n\027ListPullReque"
+          + "stComments\022C.google.cloud.securesourcema"
+          + "nager.v1.ListPullRequestCommentsRequest\032"
+          + "D.google.cloud.securesourcemanager.v1.Li"
+          + "stPullRequestCommentsResponse\"f\332A\006parent"
+          + "\202\323\344\223\002W\022U/v1/{parent=projects/*/locations"
+          + "/*/repositories/*/pullRequests/*}/pullRe"
+          + "questComments\022\341\002\n\030CreatePullRequestComme"
+          + "nt\022D.google.cloud.securesourcemanager.v1"
+          + ".CreatePullRequestCommentRequest\032\035.googl"
+          + "e.longrunning.Operation\"\337\001\312AK\n6google.cl"
+          + "oud.securesourcemanager.v1.PullRequestCo"
+          + "mment\022\021OperationMetadata\332A\033parent,pull_r"
+          + "equest_comment\202\323\344\223\002m\"U/v1/{parent=projec"
           + "ts/*/locations/*/repositories/*/pullRequ"
-          + "ests/*}/pullRequestComments\022\341\002\n\030CreatePu"
-          + "llRequestComment\022D.google.cloud.secureso"
-          + "urcemanager.v1.CreatePullRequestCommentR"
-          + "equest\032\035.google.longrunning.Operation\"\337\001"
-          + "\312AK\n6google.cloud.securesourcemanager.v1"
-          + ".PullRequestComment\022\021OperationMetadata\332A"
-          + "\033parent,pull_request_comment\202\323\344\223\002m\"U/v1/"
-          + "{parent=projects/*/locations/*/repositor"
-          + "ies/*/pullRequests/*}/pullRequestComment"
-          + "s:\024pull_request_comment\022\374\002\n\030UpdatePullRe"
-          + "questComment\022D.google.cloud.securesource"
-          + "manager.v1.UpdatePullRequestCommentReque"
-          + "st\032\035.google.longrunning.Operation\"\372\001\312AK\n"
-          + "6google.cloud.securesourcemanager.v1.Pul"
-          + "lRequestComment\022\021OperationMetadata\332A pul"
-          + "l_request_comment,update_mask\202\323\344\223\002\202\0012j/v"
-          + "1/{pull_request_comment.name=projects/*/"
-          + "locations/*/repositories/*/pullRequests/"
-          + "*/pullRequestComments/*}:\024pull_request_c"
-          + "omment\022\223\002\n\030DeletePullRequestComment\022D.go"
-          + "ogle.cloud.securesourcemanager.v1.Delete"
-          + "PullRequestCommentRequest\032\035.google.longr"
-          + "unning.Operation\"\221\001\312A*\n\025google.protobuf."
-          + "Empty\022\021OperationMetadata\332A\004name\202\323\344\223\002W*U/"
-          + "v1/{name=projects/*/locations/*/reposito"
-          + "ries/*/pullRequests/*/pullRequestComment"
-          + "s/*}\022\312\002\n\036BatchCreatePullRequestComments\022"
-          + "J.google.cloud.securesourcemanager.v1.Ba"
-          + "tchCreatePullRequestCommentsRequest\032\035.go"
-          + "ogle.longrunning.Operation\"\274\001\312A;\n&BatchC"
-          + "reatePullRequestCommentsResponse\022\021Operat"
-          + "ionMetadata\332A\017parent,requests\202\323\344\223\002f\"a/v1"
-          + "/{parent=projects/*/locations/*/reposito"
-          + "ries/*/pullRequests/*}/pullRequestCommen"
-          + "ts:batchCreate:\001*\022\267\002\n\032ResolvePullRequest"
-          + "Comments\022F.google.cloud.securesourcemana"
-          + "ger.v1.ResolvePullRequestCommentsRequest"
-          + "\032\035.google.longrunning.Operation\"\261\001\312A7\n\"R"
-          + "esolvePullRequestCommentsResponse\022\021Opera"
-          + "tionMetadata\332A\014parent,names\202\323\344\223\002b\"]/v1/{"
-          + "parent=projects/*/locations/*/repositori"
-          + "es/*/pullRequests/*}/pullRequestComments"
-          + ":resolve:\001*\022\277\002\n\034UnresolvePullRequestComm"
-          + "ents\022H.google.cloud.securesourcemanager."
-          + "v1.UnresolvePullRequestCommentsRequest\032\035"
-          + ".google.longrunning.Operation\"\265\001\312A9\n$Unr"
-          + "esolvePullRequestCommentsResponse\022\021Opera"
-          + "tionMetadata\332A\014parent,names\202\323\344\223\002d\"_/v1/{"
-          + "parent=projects/*/locations/*/repositori"
-          + "es/*/pullRequests/*}/pullRequestComments"
-          + ":unresolve:\001*\022\265\002\n\022CreateIssueComment\022>.g"
-          + "oogle.cloud.securesourcemanager.v1.Creat"
-          + "eIssueCommentRequest\032\035.google.longrunnin"
-          + "g.Operation\"\277\001\312AE\n0google.cloud.secureso"
-          + "urcemanager.v1.IssueComment\022\021OperationMe"
-          + "tadata\332A\024parent,issue_comment\202\323\344\223\002Z\"I/v1"
-          + "/{parent=projects/*/locations/*/reposito"
-          + "ries/*/issues/*}/issueComments:\rissue_co"
-          + "mment\022\333\001\n\017GetIssueComment\022;.google.cloud"
-          + ".securesourcemanager.v1.GetIssueCommentR"
-          + "equest\0321.google.cloud.securesourcemanage"
-          + "r.v1.IssueComment\"X\332A\004name\202\323\344\223\002K\022I/v1/{n"
-          + "ame=projects/*/locations/*/repositories/"
-          + "*/issues/*/issueComments/*}\022\356\001\n\021ListIssu"
-          + "eComments\022=.google.cloud.securesourceman"
-          + "ager.v1.ListIssueCommentsRequest\032>.googl"
-          + "e.cloud.securesourcemanager.v1.ListIssue"
-          + "CommentsResponse\"Z\332A\006parent\202\323\344\223\002K\022I/v1/{"
-          + "parent=projects/*/locations/*/repositori"
-          + "es/*/issues/*}/issueComments\022\310\002\n\022UpdateI"
-          + "ssueComment\022>.google.cloud.securesourcem"
-          + "anager.v1.UpdateIssueCommentRequest\032\035.go"
-          + "ogle.longrunning.Operation\"\322\001\312AE\n0google"
-          + ".cloud.securesourcemanager.v1.IssueComme"
-          + "nt\022\021OperationMetadata\332A\031issue_comment,up"
-          + "date_mask\202\323\344\223\002h2W/v1/{issue_comment.name"
-          + "=projects/*/locations/*/repositories/*/i"
-          + "ssues/*/issueComments/*}:\rissue_comment\022"
-          + "\373\001\n\022DeleteIssueComment\022>.google.cloud.se"
-          + "curesourcemanager.v1.DeleteIssueCommentR"
-          + "equest\032\035.google.longrunning.Operation\"\205\001"
-          + "\312A*\n\025google.protobuf.Empty\022\021OperationMet"
-          + "adata\332A\004name\202\323\344\223\002K*I/v1/{name=projects/*"
+          + "ests/*}/pullRequestComments:\024pull_reques"
+          + "t_comment\022\374\002\n\030UpdatePullRequestComment\022D"
+          + ".google.cloud.securesourcemanager.v1.Upd"
+          + "atePullRequestCommentRequest\032\035.google.lo"
+          + "ngrunning.Operation\"\372\001\312AK\n6google.cloud."
+          + "securesourcemanager.v1.PullRequestCommen"
+          + "t\022\021OperationMetadata\332A pull_request_comm"
+          + "ent,update_mask\202\323\344\223\002\202\0012j/v1/{pull_reques"
+          + "t_comment.name=projects/*/locations/*/re"
+          + "positories/*/pullRequests/*/pullRequestC"
+          + "omments/*}:\024pull_request_comment\022\223\002\n\030Del"
+          + "etePullRequestComment\022D.google.cloud.sec"
+          + "uresourcemanager.v1.DeletePullRequestCom"
+          + "mentRequest\032\035.google.longrunning.Operati"
+          + "on\"\221\001\312A*\n\025google.protobuf.Empty\022\021Operati"
+          + "onMetadata\332A\004name\202\323\344\223\002W*U/v1/{name=proje"
+          + "cts/*/locations/*/repositories/*/pullReq"
+          + "uests/*/pullRequestComments/*}\022\312\002\n\036Batch"
+          + "CreatePullRequestComments\022J.google.cloud"
+          + ".securesourcemanager.v1.BatchCreatePullR"
+          + "equestCommentsRequest\032\035.google.longrunni"
+          + "ng.Operation\"\274\001\312A;\n&BatchCreatePullReque"
+          + "stCommentsResponse\022\021OperationMetadata\332A\017"
+          + "parent,requests\202\323\344\223\002f\"a/v1/{parent=proje"
+          + "cts/*/locations/*/repositories/*/pullReq"
+          + "uests/*}/pullRequestComments:batchCreate"
+          + ":\001*\022\267\002\n\032ResolvePullRequestComments\022F.goo"
+          + "gle.cloud.securesourcemanager.v1.Resolve"
+          + "PullRequestCommentsRequest\032\035.google.long"
+          + "running.Operation\"\261\001\312A7\n\"ResolvePullRequ"
+          + "estCommentsResponse\022\021OperationMetadata\332A"
+          + "\014parent,names\202\323\344\223\002b\"]/v1/{parent=project"
+          + "s/*/locations/*/repositories/*/pullReque"
+          + "sts/*}/pullRequestComments:resolve:\001*\022\277\002"
+          + "\n\034UnresolvePullRequestComments\022H.google."
+          + "cloud.securesourcemanager.v1.UnresolvePu"
+          + "llRequestCommentsRequest\032\035.google.longru"
+          + "nning.Operation\"\265\001\312A9\n$UnresolvePullRequ"
+          + "estCommentsResponse\022\021OperationMetadata\332A"
+          + "\014parent,names\202\323\344\223\002d\"_/v1/{parent=project"
+          + "s/*/locations/*/repositories/*/pullReque"
+          + "sts/*}/pullRequestComments:unresolve:\001*\022"
+          + "\265\002\n\022CreateIssueComment\022>.google.cloud.se"
+          + "curesourcemanager.v1.CreateIssueCommentR"
+          + "equest\032\035.google.longrunning.Operation\"\277\001"
+          + "\312AE\n0google.cloud.securesourcemanager.v1"
+          + ".IssueComment\022\021OperationMetadata\332A\024paren"
+          + "t,issue_comment\202\323\344\223\002Z\"I/v1/{parent=proje"
+          + "cts/*/locations/*/repositories/*/issues/"
+          + "*}/issueComments:\rissue_comment\022\333\001\n\017GetI"
+          + "ssueComment\022;.google.cloud.securesourcem"
+          + "anager.v1.GetIssueCommentRequest\0321.googl"
+          + "e.cloud.securesourcemanager.v1.IssueComm"
+          + "ent\"X\332A\004name\202\323\344\223\002K\022I/v1/{name=projects/*"
           + "/locations/*/repositories/*/issues/*/iss"
-          + "ueComments/*}\032V\312A\"securesourcemanager.go"
-          + "ogleapis.com\322A.https://www.googleapis.co"
-          + "m/auth/cloud-platformB\271\006\n\'com.google.clo"
-          + "ud.securesourcemanager.v1B\030SecureSourceM"
-          + "anagerProtoP\001ZYcloud.google.com/go/secur"
-          + "esourcemanager/apiv1/securesourcemanager"
-          + "pb;securesourcemanagerpb\252\002#Google.Cloud."
-          + "SecureSourceManager.V1\312\002#Google\\Cloud\\Se"
-          + "cureSourceManager\\V1\352\002&Google::Cloud::Se"
-          + "cureSourceManager::V1\352Ax\n!cloudkms.googl"
-          + "eapis.com/CryptoKey\022Sprojects/{project}/"
-          + "locations/{location}/keyRings/{key_ring}"
-          + "/cryptoKeys/{crypto_key}\352A\\\n\037privateca.g"
-          + "oogleapis.com/CaPool\0229projects/{project}"
-          + "/locations/{location}/caPools/{ca_pool}\352"
-          + "AY\n!iam.googleapis.com/ServiceAccount\0224p"
-          + "rojects/{project}/serviceAccounts/{servi"
-          + "ce_account}\352Aw\n(compute.googleapis.com/S"
-          + "erviceAttachment\022Kprojects/{project}/reg"
-          + "ions/{region}/serviceAttachments/{servic"
-          + "e_attachment}\352Aq\n\"dlp.googleapis.com/Ins"
-          + "pectTemplate\022Kprojects/{project}/locatio"
-          + "ns/{location}/inspectTemplates/{inspect_"
-          + "template}b\006proto3"
+          + "ueComments/*}\022\356\001\n\021ListIssueComments\022=.go"
+          + "ogle.cloud.securesourcemanager.v1.ListIs"
+          + "sueCommentsRequest\032>.google.cloud.secure"
+          + "sourcemanager.v1.ListIssueCommentsRespon"
+          + "se\"Z\332A\006parent\202\323\344\223\002K\022I/v1/{parent=project"
+          + "s/*/locations/*/repositories/*/issues/*}"
+          + "/issueComments\022\310\002\n\022UpdateIssueComment\022>."
+          + "google.cloud.securesourcemanager.v1.Upda"
+          + "teIssueCommentRequest\032\035.google.longrunni"
+          + "ng.Operation\"\322\001\312AE\n0google.cloud.secures"
+          + "ourcemanager.v1.IssueComment\022\021OperationM"
+          + "etadata\332A\031issue_comment,update_mask\202\323\344\223\002"
+          + "h2W/v1/{issue_comment.name=projects/*/lo"
+          + "cations/*/repositories/*/issues/*/issueC"
+          + "omments/*}:\rissue_comment\022\373\001\n\022DeleteIssu"
+          + "eComment\022>.google.cloud.securesourcemana"
+          + "ger.v1.DeleteIssueCommentRequest\032\035.googl"
+          + "e.longrunning.Operation\"\205\001\312A*\n\025google.pr"
+          + "otobuf.Empty\022\021OperationMetadata\332A\004name\202\323"
+          + "\344\223\002K*I/v1/{name=projects/*/locations/*/r"
+          + "epositories/*/issues/*/issueComments/*}\032"
+          + "\225\001\312A\"securesourcemanager.googleapis.com\322"
+          + "Amhttps://www.googleapis.com/auth/cloud-"
+          + "platform,https://www.googleapis.com/auth"
+          + "/securesourcemanager.read-writeB\271\006\n\'com."
+          + "google.cloud.securesourcemanager.v1B\030Sec"
+          + "ureSourceManagerProtoP\001ZYcloud.google.co"
+          + "m/go/securesourcemanager/apiv1/securesou"
+          + "rcemanagerpb;securesourcemanagerpb\252\002#Goo"
+          + "gle.Cloud.SecureSourceManager.V1\312\002#Googl"
+          + "e\\Cloud\\SecureSourceManager\\V1\352\002&Google:"
+          + ":Cloud::SecureSourceManager::V1\352Ax\n!clou"
+          + "dkms.googleapis.com/CryptoKey\022Sprojects/"
+          + "{project}/locations/{location}/keyRings/"
+          + "{key_ring}/cryptoKeys/{crypto_key}\352A\\\n\037p"
+          + "rivateca.googleapis.com/CaPool\0229projects"
+          + "/{project}/locations/{location}/caPools/"
+          + "{ca_pool}\352AY\n!iam.googleapis.com/Service"
+          + "Account\0224projects/{project}/serviceAccou"
+          + "nts/{service_account}\352Aw\n(compute.google"
+          + "apis.com/ServiceAttachment\022Kprojects/{pr"
+          + "oject}/regions/{region}/serviceAttachmen"
+          + "ts/{service_attachment}\352Aq\n\"dlp.googleap"
+          + "is.com/InspectTemplate\022Kprojects/{projec"
+          + "t}/locations/{location}/inspectTemplates",
+      "/{inspect_template}b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -1334,6 +1392,8 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "KmsKey",
               "HostConfig",
               "WorkforceIdentityFederationConfig",
+              "SatisfiesPzi",
+              "SatisfiesPzs",
             });
     internal_static_google_cloud_securesourcemanager_v1_Instance_HostConfig_descriptor =
         internal_static_google_cloud_securesourcemanager_v1_Instance_descriptor.getNestedType(0);
@@ -1587,8 +1647,16 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
             new java.lang.String[] {
               "Path", "Line",
             });
-    internal_static_google_cloud_securesourcemanager_v1_ListInstancesRequest_descriptor =
+    internal_static_google_cloud_securesourcemanager_v1_Ref_descriptor =
         getDescriptor().getMessageType(9);
+    internal_static_google_cloud_securesourcemanager_v1_Ref_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_securesourcemanager_v1_Ref_descriptor,
+            new java.lang.String[] {
+              "Name", "Target", "Type",
+            });
+    internal_static_google_cloud_securesourcemanager_v1_ListInstancesRequest_descriptor =
+        getDescriptor().getMessageType(10);
     internal_static_google_cloud_securesourcemanager_v1_ListInstancesRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_ListInstancesRequest_descriptor,
@@ -1596,7 +1664,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Parent", "PageSize", "PageToken", "Filter", "OrderBy",
             });
     internal_static_google_cloud_securesourcemanager_v1_ListInstancesResponse_descriptor =
-        getDescriptor().getMessageType(10);
+        getDescriptor().getMessageType(11);
     internal_static_google_cloud_securesourcemanager_v1_ListInstancesResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_ListInstancesResponse_descriptor,
@@ -1604,7 +1672,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Instances", "NextPageToken", "Unreachable",
             });
     internal_static_google_cloud_securesourcemanager_v1_GetInstanceRequest_descriptor =
-        getDescriptor().getMessageType(11);
+        getDescriptor().getMessageType(12);
     internal_static_google_cloud_securesourcemanager_v1_GetInstanceRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_GetInstanceRequest_descriptor,
@@ -1612,7 +1680,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Name",
             });
     internal_static_google_cloud_securesourcemanager_v1_CreateInstanceRequest_descriptor =
-        getDescriptor().getMessageType(12);
+        getDescriptor().getMessageType(13);
     internal_static_google_cloud_securesourcemanager_v1_CreateInstanceRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_CreateInstanceRequest_descriptor,
@@ -1620,7 +1688,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Parent", "InstanceId", "Instance", "RequestId",
             });
     internal_static_google_cloud_securesourcemanager_v1_DeleteInstanceRequest_descriptor =
-        getDescriptor().getMessageType(13);
+        getDescriptor().getMessageType(14);
     internal_static_google_cloud_securesourcemanager_v1_DeleteInstanceRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_DeleteInstanceRequest_descriptor,
@@ -1628,7 +1696,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Name", "RequestId", "Force",
             });
     internal_static_google_cloud_securesourcemanager_v1_OperationMetadata_descriptor =
-        getDescriptor().getMessageType(14);
+        getDescriptor().getMessageType(15);
     internal_static_google_cloud_securesourcemanager_v1_OperationMetadata_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_OperationMetadata_descriptor,
@@ -1642,7 +1710,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "ApiVersion",
             });
     internal_static_google_cloud_securesourcemanager_v1_ListRepositoriesRequest_descriptor =
-        getDescriptor().getMessageType(15);
+        getDescriptor().getMessageType(16);
     internal_static_google_cloud_securesourcemanager_v1_ListRepositoriesRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_ListRepositoriesRequest_descriptor,
@@ -1650,7 +1718,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Parent", "PageSize", "PageToken", "Filter", "Instance",
             });
     internal_static_google_cloud_securesourcemanager_v1_ListRepositoriesResponse_descriptor =
-        getDescriptor().getMessageType(16);
+        getDescriptor().getMessageType(17);
     internal_static_google_cloud_securesourcemanager_v1_ListRepositoriesResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_ListRepositoriesResponse_descriptor,
@@ -1658,7 +1726,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Repositories", "NextPageToken",
             });
     internal_static_google_cloud_securesourcemanager_v1_GetRepositoryRequest_descriptor =
-        getDescriptor().getMessageType(17);
+        getDescriptor().getMessageType(18);
     internal_static_google_cloud_securesourcemanager_v1_GetRepositoryRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_GetRepositoryRequest_descriptor,
@@ -1666,7 +1734,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Name",
             });
     internal_static_google_cloud_securesourcemanager_v1_CreateRepositoryRequest_descriptor =
-        getDescriptor().getMessageType(18);
+        getDescriptor().getMessageType(19);
     internal_static_google_cloud_securesourcemanager_v1_CreateRepositoryRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_CreateRepositoryRequest_descriptor,
@@ -1674,7 +1742,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Parent", "Repository", "RepositoryId",
             });
     internal_static_google_cloud_securesourcemanager_v1_UpdateRepositoryRequest_descriptor =
-        getDescriptor().getMessageType(19);
+        getDescriptor().getMessageType(20);
     internal_static_google_cloud_securesourcemanager_v1_UpdateRepositoryRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_UpdateRepositoryRequest_descriptor,
@@ -1682,7 +1750,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "UpdateMask", "Repository", "ValidateOnly",
             });
     internal_static_google_cloud_securesourcemanager_v1_DeleteRepositoryRequest_descriptor =
-        getDescriptor().getMessageType(20);
+        getDescriptor().getMessageType(21);
     internal_static_google_cloud_securesourcemanager_v1_DeleteRepositoryRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_DeleteRepositoryRequest_descriptor,
@@ -1690,7 +1758,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Name", "AllowMissing",
             });
     internal_static_google_cloud_securesourcemanager_v1_ListHooksRequest_descriptor =
-        getDescriptor().getMessageType(21);
+        getDescriptor().getMessageType(22);
     internal_static_google_cloud_securesourcemanager_v1_ListHooksRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_ListHooksRequest_descriptor,
@@ -1698,7 +1766,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Parent", "PageSize", "PageToken",
             });
     internal_static_google_cloud_securesourcemanager_v1_ListHooksResponse_descriptor =
-        getDescriptor().getMessageType(22);
+        getDescriptor().getMessageType(23);
     internal_static_google_cloud_securesourcemanager_v1_ListHooksResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_ListHooksResponse_descriptor,
@@ -1706,7 +1774,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Hooks", "NextPageToken",
             });
     internal_static_google_cloud_securesourcemanager_v1_GetHookRequest_descriptor =
-        getDescriptor().getMessageType(23);
+        getDescriptor().getMessageType(24);
     internal_static_google_cloud_securesourcemanager_v1_GetHookRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_GetHookRequest_descriptor,
@@ -1714,7 +1782,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Name",
             });
     internal_static_google_cloud_securesourcemanager_v1_CreateHookRequest_descriptor =
-        getDescriptor().getMessageType(24);
+        getDescriptor().getMessageType(25);
     internal_static_google_cloud_securesourcemanager_v1_CreateHookRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_CreateHookRequest_descriptor,
@@ -1722,7 +1790,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Parent", "Hook", "HookId",
             });
     internal_static_google_cloud_securesourcemanager_v1_UpdateHookRequest_descriptor =
-        getDescriptor().getMessageType(25);
+        getDescriptor().getMessageType(26);
     internal_static_google_cloud_securesourcemanager_v1_UpdateHookRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_UpdateHookRequest_descriptor,
@@ -1730,7 +1798,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "UpdateMask", "Hook",
             });
     internal_static_google_cloud_securesourcemanager_v1_DeleteHookRequest_descriptor =
-        getDescriptor().getMessageType(26);
+        getDescriptor().getMessageType(27);
     internal_static_google_cloud_securesourcemanager_v1_DeleteHookRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_DeleteHookRequest_descriptor,
@@ -1738,7 +1806,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Name",
             });
     internal_static_google_cloud_securesourcemanager_v1_GetBranchRuleRequest_descriptor =
-        getDescriptor().getMessageType(27);
+        getDescriptor().getMessageType(28);
     internal_static_google_cloud_securesourcemanager_v1_GetBranchRuleRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_GetBranchRuleRequest_descriptor,
@@ -1746,7 +1814,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Name",
             });
     internal_static_google_cloud_securesourcemanager_v1_CreateBranchRuleRequest_descriptor =
-        getDescriptor().getMessageType(28);
+        getDescriptor().getMessageType(29);
     internal_static_google_cloud_securesourcemanager_v1_CreateBranchRuleRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_CreateBranchRuleRequest_descriptor,
@@ -1754,7 +1822,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Parent", "BranchRule", "BranchRuleId",
             });
     internal_static_google_cloud_securesourcemanager_v1_ListBranchRulesRequest_descriptor =
-        getDescriptor().getMessageType(29);
+        getDescriptor().getMessageType(30);
     internal_static_google_cloud_securesourcemanager_v1_ListBranchRulesRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_ListBranchRulesRequest_descriptor,
@@ -1762,7 +1830,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Parent", "PageSize", "PageToken",
             });
     internal_static_google_cloud_securesourcemanager_v1_DeleteBranchRuleRequest_descriptor =
-        getDescriptor().getMessageType(30);
+        getDescriptor().getMessageType(31);
     internal_static_google_cloud_securesourcemanager_v1_DeleteBranchRuleRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_DeleteBranchRuleRequest_descriptor,
@@ -1770,7 +1838,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Name", "AllowMissing",
             });
     internal_static_google_cloud_securesourcemanager_v1_UpdateBranchRuleRequest_descriptor =
-        getDescriptor().getMessageType(31);
+        getDescriptor().getMessageType(32);
     internal_static_google_cloud_securesourcemanager_v1_UpdateBranchRuleRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_UpdateBranchRuleRequest_descriptor,
@@ -1778,7 +1846,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "BranchRule", "ValidateOnly", "UpdateMask",
             });
     internal_static_google_cloud_securesourcemanager_v1_ListBranchRulesResponse_descriptor =
-        getDescriptor().getMessageType(32);
+        getDescriptor().getMessageType(33);
     internal_static_google_cloud_securesourcemanager_v1_ListBranchRulesResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_ListBranchRulesResponse_descriptor,
@@ -1786,7 +1854,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "BranchRules", "NextPageToken",
             });
     internal_static_google_cloud_securesourcemanager_v1_CreatePullRequestRequest_descriptor =
-        getDescriptor().getMessageType(33);
+        getDescriptor().getMessageType(34);
     internal_static_google_cloud_securesourcemanager_v1_CreatePullRequestRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_CreatePullRequestRequest_descriptor,
@@ -1794,7 +1862,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Parent", "PullRequest",
             });
     internal_static_google_cloud_securesourcemanager_v1_GetPullRequestRequest_descriptor =
-        getDescriptor().getMessageType(34);
+        getDescriptor().getMessageType(35);
     internal_static_google_cloud_securesourcemanager_v1_GetPullRequestRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_GetPullRequestRequest_descriptor,
@@ -1802,7 +1870,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Name",
             });
     internal_static_google_cloud_securesourcemanager_v1_ListPullRequestsRequest_descriptor =
-        getDescriptor().getMessageType(35);
+        getDescriptor().getMessageType(36);
     internal_static_google_cloud_securesourcemanager_v1_ListPullRequestsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_ListPullRequestsRequest_descriptor,
@@ -1810,7 +1878,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Parent", "PageSize", "PageToken",
             });
     internal_static_google_cloud_securesourcemanager_v1_ListPullRequestsResponse_descriptor =
-        getDescriptor().getMessageType(36);
+        getDescriptor().getMessageType(37);
     internal_static_google_cloud_securesourcemanager_v1_ListPullRequestsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_ListPullRequestsResponse_descriptor,
@@ -1818,7 +1886,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "PullRequests", "NextPageToken",
             });
     internal_static_google_cloud_securesourcemanager_v1_UpdatePullRequestRequest_descriptor =
-        getDescriptor().getMessageType(37);
+        getDescriptor().getMessageType(38);
     internal_static_google_cloud_securesourcemanager_v1_UpdatePullRequestRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_UpdatePullRequestRequest_descriptor,
@@ -1826,7 +1894,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "PullRequest", "UpdateMask",
             });
     internal_static_google_cloud_securesourcemanager_v1_MergePullRequestRequest_descriptor =
-        getDescriptor().getMessageType(38);
+        getDescriptor().getMessageType(39);
     internal_static_google_cloud_securesourcemanager_v1_MergePullRequestRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_MergePullRequestRequest_descriptor,
@@ -1834,7 +1902,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Name",
             });
     internal_static_google_cloud_securesourcemanager_v1_OpenPullRequestRequest_descriptor =
-        getDescriptor().getMessageType(39);
+        getDescriptor().getMessageType(40);
     internal_static_google_cloud_securesourcemanager_v1_OpenPullRequestRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_OpenPullRequestRequest_descriptor,
@@ -1842,7 +1910,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Name",
             });
     internal_static_google_cloud_securesourcemanager_v1_ClosePullRequestRequest_descriptor =
-        getDescriptor().getMessageType(40);
+        getDescriptor().getMessageType(41);
     internal_static_google_cloud_securesourcemanager_v1_ClosePullRequestRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_ClosePullRequestRequest_descriptor,
@@ -1850,7 +1918,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Name",
             });
     internal_static_google_cloud_securesourcemanager_v1_ListPullRequestFileDiffsRequest_descriptor =
-        getDescriptor().getMessageType(41);
+        getDescriptor().getMessageType(42);
     internal_static_google_cloud_securesourcemanager_v1_ListPullRequestFileDiffsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_ListPullRequestFileDiffsRequest_descriptor,
@@ -1858,7 +1926,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Name", "PageSize", "PageToken",
             });
     internal_static_google_cloud_securesourcemanager_v1_ListPullRequestFileDiffsResponse_descriptor =
-        getDescriptor().getMessageType(42);
+        getDescriptor().getMessageType(43);
     internal_static_google_cloud_securesourcemanager_v1_ListPullRequestFileDiffsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_ListPullRequestFileDiffsResponse_descriptor,
@@ -1866,7 +1934,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "FileDiffs", "NextPageToken",
             });
     internal_static_google_cloud_securesourcemanager_v1_CreateIssueRequest_descriptor =
-        getDescriptor().getMessageType(43);
+        getDescriptor().getMessageType(44);
     internal_static_google_cloud_securesourcemanager_v1_CreateIssueRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_CreateIssueRequest_descriptor,
@@ -1874,7 +1942,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Parent", "Issue",
             });
     internal_static_google_cloud_securesourcemanager_v1_GetIssueRequest_descriptor =
-        getDescriptor().getMessageType(44);
+        getDescriptor().getMessageType(45);
     internal_static_google_cloud_securesourcemanager_v1_GetIssueRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_GetIssueRequest_descriptor,
@@ -1882,7 +1950,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Name",
             });
     internal_static_google_cloud_securesourcemanager_v1_ListIssuesRequest_descriptor =
-        getDescriptor().getMessageType(45);
+        getDescriptor().getMessageType(46);
     internal_static_google_cloud_securesourcemanager_v1_ListIssuesRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_ListIssuesRequest_descriptor,
@@ -1890,7 +1958,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Parent", "PageSize", "PageToken", "Filter",
             });
     internal_static_google_cloud_securesourcemanager_v1_ListIssuesResponse_descriptor =
-        getDescriptor().getMessageType(46);
+        getDescriptor().getMessageType(47);
     internal_static_google_cloud_securesourcemanager_v1_ListIssuesResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_ListIssuesResponse_descriptor,
@@ -1898,7 +1966,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Issues", "NextPageToken",
             });
     internal_static_google_cloud_securesourcemanager_v1_UpdateIssueRequest_descriptor =
-        getDescriptor().getMessageType(47);
+        getDescriptor().getMessageType(48);
     internal_static_google_cloud_securesourcemanager_v1_UpdateIssueRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_UpdateIssueRequest_descriptor,
@@ -1906,7 +1974,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Issue", "UpdateMask",
             });
     internal_static_google_cloud_securesourcemanager_v1_DeleteIssueRequest_descriptor =
-        getDescriptor().getMessageType(48);
+        getDescriptor().getMessageType(49);
     internal_static_google_cloud_securesourcemanager_v1_DeleteIssueRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_DeleteIssueRequest_descriptor,
@@ -1914,7 +1982,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Name", "Etag",
             });
     internal_static_google_cloud_securesourcemanager_v1_CloseIssueRequest_descriptor =
-        getDescriptor().getMessageType(49);
+        getDescriptor().getMessageType(50);
     internal_static_google_cloud_securesourcemanager_v1_CloseIssueRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_CloseIssueRequest_descriptor,
@@ -1922,7 +1990,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Name", "Etag",
             });
     internal_static_google_cloud_securesourcemanager_v1_OpenIssueRequest_descriptor =
-        getDescriptor().getMessageType(50);
+        getDescriptor().getMessageType(51);
     internal_static_google_cloud_securesourcemanager_v1_OpenIssueRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_OpenIssueRequest_descriptor,
@@ -1930,7 +1998,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Name", "Etag",
             });
     internal_static_google_cloud_securesourcemanager_v1_TreeEntry_descriptor =
-        getDescriptor().getMessageType(51);
+        getDescriptor().getMessageType(52);
     internal_static_google_cloud_securesourcemanager_v1_TreeEntry_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_TreeEntry_descriptor,
@@ -1938,7 +2006,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Type", "Sha", "Path", "Mode", "Size",
             });
     internal_static_google_cloud_securesourcemanager_v1_FetchTreeRequest_descriptor =
-        getDescriptor().getMessageType(52);
+        getDescriptor().getMessageType(53);
     internal_static_google_cloud_securesourcemanager_v1_FetchTreeRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_FetchTreeRequest_descriptor,
@@ -1946,7 +2014,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Repository", "Ref", "Recursive", "PageSize", "PageToken",
             });
     internal_static_google_cloud_securesourcemanager_v1_FetchTreeResponse_descriptor =
-        getDescriptor().getMessageType(53);
+        getDescriptor().getMessageType(54);
     internal_static_google_cloud_securesourcemanager_v1_FetchTreeResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_FetchTreeResponse_descriptor,
@@ -1954,7 +2022,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "TreeEntries", "NextPageToken",
             });
     internal_static_google_cloud_securesourcemanager_v1_FetchBlobRequest_descriptor =
-        getDescriptor().getMessageType(54);
+        getDescriptor().getMessageType(55);
     internal_static_google_cloud_securesourcemanager_v1_FetchBlobRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_FetchBlobRequest_descriptor,
@@ -1962,15 +2030,31 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Repository", "Sha",
             });
     internal_static_google_cloud_securesourcemanager_v1_FetchBlobResponse_descriptor =
-        getDescriptor().getMessageType(55);
+        getDescriptor().getMessageType(56);
     internal_static_google_cloud_securesourcemanager_v1_FetchBlobResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_FetchBlobResponse_descriptor,
             new java.lang.String[] {
               "Sha", "Content",
             });
+    internal_static_google_cloud_securesourcemanager_v1_FetchRefsRequest_descriptor =
+        getDescriptor().getMessageType(57);
+    internal_static_google_cloud_securesourcemanager_v1_FetchRefsRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_securesourcemanager_v1_FetchRefsRequest_descriptor,
+            new java.lang.String[] {
+              "Repository", "Type", "PageSize", "PageToken",
+            });
+    internal_static_google_cloud_securesourcemanager_v1_FetchRefsResponse_descriptor =
+        getDescriptor().getMessageType(58);
+    internal_static_google_cloud_securesourcemanager_v1_FetchRefsResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_securesourcemanager_v1_FetchRefsResponse_descriptor,
+            new java.lang.String[] {
+              "Refs", "NextPageToken",
+            });
     internal_static_google_cloud_securesourcemanager_v1_ListPullRequestCommentsRequest_descriptor =
-        getDescriptor().getMessageType(56);
+        getDescriptor().getMessageType(59);
     internal_static_google_cloud_securesourcemanager_v1_ListPullRequestCommentsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_ListPullRequestCommentsRequest_descriptor,
@@ -1978,7 +2062,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Parent", "PageSize", "PageToken",
             });
     internal_static_google_cloud_securesourcemanager_v1_ListPullRequestCommentsResponse_descriptor =
-        getDescriptor().getMessageType(57);
+        getDescriptor().getMessageType(60);
     internal_static_google_cloud_securesourcemanager_v1_ListPullRequestCommentsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_ListPullRequestCommentsResponse_descriptor,
@@ -1986,7 +2070,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "PullRequestComments", "NextPageToken",
             });
     internal_static_google_cloud_securesourcemanager_v1_CreatePullRequestCommentRequest_descriptor =
-        getDescriptor().getMessageType(58);
+        getDescriptor().getMessageType(61);
     internal_static_google_cloud_securesourcemanager_v1_CreatePullRequestCommentRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_CreatePullRequestCommentRequest_descriptor,
@@ -1994,7 +2078,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Parent", "PullRequestComment",
             });
     internal_static_google_cloud_securesourcemanager_v1_BatchCreatePullRequestCommentsRequest_descriptor =
-        getDescriptor().getMessageType(59);
+        getDescriptor().getMessageType(62);
     internal_static_google_cloud_securesourcemanager_v1_BatchCreatePullRequestCommentsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_BatchCreatePullRequestCommentsRequest_descriptor,
@@ -2002,7 +2086,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Parent", "Requests",
             });
     internal_static_google_cloud_securesourcemanager_v1_BatchCreatePullRequestCommentsResponse_descriptor =
-        getDescriptor().getMessageType(60);
+        getDescriptor().getMessageType(63);
     internal_static_google_cloud_securesourcemanager_v1_BatchCreatePullRequestCommentsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_BatchCreatePullRequestCommentsResponse_descriptor,
@@ -2010,7 +2094,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "PullRequestComments",
             });
     internal_static_google_cloud_securesourcemanager_v1_UpdatePullRequestCommentRequest_descriptor =
-        getDescriptor().getMessageType(61);
+        getDescriptor().getMessageType(64);
     internal_static_google_cloud_securesourcemanager_v1_UpdatePullRequestCommentRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_UpdatePullRequestCommentRequest_descriptor,
@@ -2018,7 +2102,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "PullRequestComment", "UpdateMask",
             });
     internal_static_google_cloud_securesourcemanager_v1_DeletePullRequestCommentRequest_descriptor =
-        getDescriptor().getMessageType(62);
+        getDescriptor().getMessageType(65);
     internal_static_google_cloud_securesourcemanager_v1_DeletePullRequestCommentRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_DeletePullRequestCommentRequest_descriptor,
@@ -2026,7 +2110,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Name",
             });
     internal_static_google_cloud_securesourcemanager_v1_GetPullRequestCommentRequest_descriptor =
-        getDescriptor().getMessageType(63);
+        getDescriptor().getMessageType(66);
     internal_static_google_cloud_securesourcemanager_v1_GetPullRequestCommentRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_GetPullRequestCommentRequest_descriptor,
@@ -2034,7 +2118,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Name",
             });
     internal_static_google_cloud_securesourcemanager_v1_ResolvePullRequestCommentsRequest_descriptor =
-        getDescriptor().getMessageType(64);
+        getDescriptor().getMessageType(67);
     internal_static_google_cloud_securesourcemanager_v1_ResolvePullRequestCommentsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_ResolvePullRequestCommentsRequest_descriptor,
@@ -2042,7 +2126,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Parent", "Names", "AutoFill",
             });
     internal_static_google_cloud_securesourcemanager_v1_ResolvePullRequestCommentsResponse_descriptor =
-        getDescriptor().getMessageType(65);
+        getDescriptor().getMessageType(68);
     internal_static_google_cloud_securesourcemanager_v1_ResolvePullRequestCommentsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_ResolvePullRequestCommentsResponse_descriptor,
@@ -2050,7 +2134,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "PullRequestComments",
             });
     internal_static_google_cloud_securesourcemanager_v1_UnresolvePullRequestCommentsRequest_descriptor =
-        getDescriptor().getMessageType(66);
+        getDescriptor().getMessageType(69);
     internal_static_google_cloud_securesourcemanager_v1_UnresolvePullRequestCommentsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_UnresolvePullRequestCommentsRequest_descriptor,
@@ -2058,7 +2142,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Parent", "Names", "AutoFill",
             });
     internal_static_google_cloud_securesourcemanager_v1_UnresolvePullRequestCommentsResponse_descriptor =
-        getDescriptor().getMessageType(67);
+        getDescriptor().getMessageType(70);
     internal_static_google_cloud_securesourcemanager_v1_UnresolvePullRequestCommentsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_UnresolvePullRequestCommentsResponse_descriptor,
@@ -2066,7 +2150,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "PullRequestComments",
             });
     internal_static_google_cloud_securesourcemanager_v1_CreateIssueCommentRequest_descriptor =
-        getDescriptor().getMessageType(68);
+        getDescriptor().getMessageType(71);
     internal_static_google_cloud_securesourcemanager_v1_CreateIssueCommentRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_CreateIssueCommentRequest_descriptor,
@@ -2074,7 +2158,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Parent", "IssueComment",
             });
     internal_static_google_cloud_securesourcemanager_v1_GetIssueCommentRequest_descriptor =
-        getDescriptor().getMessageType(69);
+        getDescriptor().getMessageType(72);
     internal_static_google_cloud_securesourcemanager_v1_GetIssueCommentRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_GetIssueCommentRequest_descriptor,
@@ -2082,7 +2166,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Name",
             });
     internal_static_google_cloud_securesourcemanager_v1_ListIssueCommentsRequest_descriptor =
-        getDescriptor().getMessageType(70);
+        getDescriptor().getMessageType(73);
     internal_static_google_cloud_securesourcemanager_v1_ListIssueCommentsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_ListIssueCommentsRequest_descriptor,
@@ -2090,7 +2174,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "Parent", "PageSize", "PageToken",
             });
     internal_static_google_cloud_securesourcemanager_v1_ListIssueCommentsResponse_descriptor =
-        getDescriptor().getMessageType(71);
+        getDescriptor().getMessageType(74);
     internal_static_google_cloud_securesourcemanager_v1_ListIssueCommentsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_ListIssueCommentsResponse_descriptor,
@@ -2098,7 +2182,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "IssueComments", "NextPageToken",
             });
     internal_static_google_cloud_securesourcemanager_v1_UpdateIssueCommentRequest_descriptor =
-        getDescriptor().getMessageType(72);
+        getDescriptor().getMessageType(75);
     internal_static_google_cloud_securesourcemanager_v1_UpdateIssueCommentRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_UpdateIssueCommentRequest_descriptor,
@@ -2106,7 +2190,7 @@ public final class SecureSourceManagerProto extends com.google.protobuf.Generate
               "IssueComment", "UpdateMask",
             });
     internal_static_google_cloud_securesourcemanager_v1_DeleteIssueCommentRequest_descriptor =
-        getDescriptor().getMessageType(73);
+        getDescriptor().getMessageType(76);
     internal_static_google_cloud_securesourcemanager_v1_DeleteIssueCommentRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_securesourcemanager_v1_DeleteIssueCommentRequest_descriptor,

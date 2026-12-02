@@ -31,7 +31,7 @@ public interface ListPartnersRequestOrBuilder
    *
    * <pre>
    * Required. The parent, which owns this collection of
-   * [Partner][google.ads.admanager.v1.Partner]s. Format:
+   * [Partners][google.ads.admanager.v1.Partner]. Format:
    * `networks/{network_code}`
    * </pre>
    *
@@ -48,7 +48,7 @@ public interface ListPartnersRequestOrBuilder
    *
    * <pre>
    * Required. The parent, which owns this collection of
-   * [Partner][google.ads.admanager.v1.Partner]s. Format:
+   * [Partners][google.ads.admanager.v1.Partner]. Format:
    * `networks/{network_code}`
    * </pre>
    *
@@ -64,9 +64,9 @@ public interface ListPartnersRequestOrBuilder
    *
    *
    * <pre>
-   * Optional. The maximum number of [Partner][google.ads.admanager.v1.Partner]s
+   * Optional. The maximum number of [Partners][google.ads.admanager.v1.Partner]
    * to return. The service may return fewer than this value. If unspecified, at
-   * most 50 [Partner][google.ads.admanager.v1.Partner]s will be returned. The
+   * most 50 [Partners][google.ads.admanager.v1.Partner] will be returned. The
    * maximum value is 1000; values greater than 1000 will be coerced to 1000.
    * </pre>
    *
@@ -80,10 +80,10 @@ public interface ListPartnersRequestOrBuilder
    *
    *
    * <pre>
-   * Optional. A page token, received from a previous [ListPartners][] call.
+   * Optional. A page token, received from a previous `ListPartners` call.
    * Provide this to retrieve the subsequent page.
    *
-   * When paginating, all other parameters provided to [ListPartners][] must
+   * When paginating, all other parameters provided to `ListPartners` must
    * match the call that provided the page token.
    * </pre>
    *
@@ -97,10 +97,10 @@ public interface ListPartnersRequestOrBuilder
    *
    *
    * <pre>
-   * Optional. A page token, received from a previous [ListPartners][] call.
+   * Optional. A page token, received from a previous `ListPartners` call.
    * Provide this to retrieve the subsequent page.
    *
-   * When paginating, all other parameters provided to [ListPartners][] must
+   * When paginating, all other parameters provided to `ListPartners` must
    * match the call that provided the page token.
    * </pre>
    *
@@ -117,6 +117,14 @@ public interface ListPartnersRequestOrBuilder
    * Optional. Expression to filter the response.
    * See syntax details at
    * https://developers.google.com/ad-manager/api/beta/filters
+   *
+   * Syntax summary: double-quoted `"..."` (never `'...'`) strings and RFC 3339
+   * timestamps, full resource names on reference fields (for example, `order =
+   * "networks/123/orders/456"`, not `*Id` or bare IDs), prefix or suffix `*`
+   * wildcards with `=` (`displayName = "foo*"`), `:` for substring or
+   * repeated-field matching, unquoted enums and booleans, uppercase
+   * `AND`/`OR`/`NOT`, and standalone `IN(field, SET(v1, v2))` (not `field IN
+   * (...)`).
    *
    * **Filterable fields:**
    *
@@ -144,6 +152,14 @@ public interface ListPartnersRequestOrBuilder
    * Optional. Expression to filter the response.
    * See syntax details at
    * https://developers.google.com/ad-manager/api/beta/filters
+   *
+   * Syntax summary: double-quoted `"..."` (never `'...'`) strings and RFC 3339
+   * timestamps, full resource names on reference fields (for example, `order =
+   * "networks/123/orders/456"`, not `*Id` or bare IDs), prefix or suffix `*`
+   * wildcards with `=` (`displayName = "foo*"`), `:` for substring or
+   * repeated-field matching, unquoted enums and booleans, uppercase
+   * `AND`/`OR`/`NOT`, and standalone `IN(field, SET(v1, v2))` (not `field IN
+   * (...)`).
    *
    * **Filterable fields:**
    *

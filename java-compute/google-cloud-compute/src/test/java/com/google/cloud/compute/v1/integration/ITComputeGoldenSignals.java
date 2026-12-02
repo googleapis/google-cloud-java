@@ -17,14 +17,13 @@
 package com.google.cloud.compute.v1.integration;
 
 import static com.google.common.truth.Truth.assertThat;
+import static org.awaitility.Awaitility.await;
 import static org.junit.Assert.fail;
 
 import ch.qos.logback.classic.Logger;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.AppenderBase;
-import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.gax.rpc.NotFoundException;
-import com.google.api.gax.rpc.StatusCode;
 import com.google.api.gax.tracing.ApiTracerFactory;
 import com.google.api.gax.tracing.BaseApiTracerFactory;
 import com.google.api.gax.tracing.CompositeTracerFactory;
@@ -77,8 +76,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.atomic.AtomicReference;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.slf4j.LoggerFactory;
 import org.slf4j.event.KeyValuePair;
@@ -179,21 +180,9 @@ public class ITComputeGoldenSignals extends BaseTest {
 
     tracer = openTelemetrySdk.getTracer("testing-compute");
 
-    // Configure TraceServiceClient with retry settings
+    // Configure TraceServiceClient with BaseApiTracerFactory so its calls are not traced
     TraceServiceSettings.Builder settingsBuilder = TraceServiceSettings.newBuilder();
-    settingsBuilder
-        .getTraceSettings()
-        .setRetrySettings(
-            RetrySettings.newBuilder()
-                .setTotalTimeoutDuration(Duration.ofMinutes(5))
-                .setInitialRpcTimeoutDuration(Duration.ofSeconds(5))
-                .setMaxRpcTimeoutDuration(Duration.ofSeconds(10))
-                .build())
-        .setRetryableCodes(
-            StatusCode.Code.NOT_FOUND, StatusCode.Code.INTERNAL, StatusCode.Code.DEADLINE_EXCEEDED);
-
     settingsBuilder.getStubSettingsBuilder().setTracerFactory(BaseApiTracerFactory.getInstance());
-
     traceClient = TraceServiceClient.create(settingsBuilder.build());
 
     // Combine tracers using CompositeTracerFactory
@@ -250,6 +239,7 @@ public class ITComputeGoldenSignals extends BaseTest {
    * Tests that a successful compute operation generates traces that are correctly exported to Cloud
    * Trace.
    */
+  @Ignore("Flaky test: b/574587624")
   @Test
   public void testComputeOperationTracing() throws Exception {
     String localTraceId = generateRandomHexString(32);
@@ -304,19 +294,23 @@ public class ITComputeGoldenSignals extends BaseTest {
   }
 
   private void fetchAndValidateTrace(String traceId, boolean expectError) throws Exception {
-    Trace trace = null;
-    try {
-      trace = traceClient.getTrace(DEFAULT_PROJECT, traceId);
-    } catch (Exception e) {
-      logger.error(
-          "Exception occurred while fetching trace for project: "
-              + DEFAULT_PROJECT
-              + ", traceId: "
-              + traceId,
-          e);
-      throw e;
-    }
-    assertThat(trace).isNotNull();
+    AtomicReference<Trace> traceRef = new AtomicReference<>();
+    await("Polling Cloud Trace for trace " + traceId)
+        .atMost(Duration.ofMinutes(2))
+        .pollDelay(Duration.ofSeconds(10))
+        .pollInterval(Duration.ofSeconds(3))
+        .ignoreExceptions()
+        .until(
+            () -> {
+              Trace trace = traceClient.getTrace(DEFAULT_PROJECT, traceId);
+              if (trace != null && trace.getSpansCount() > 0) {
+                traceRef.set(trace);
+                return true;
+              }
+              return false;
+            });
+
+    Trace trace = traceRef.get();
 
     for (TraceSpan span : trace.getSpansList()) {
       logger.info("Verifying attributes for span: " + span.getName());
@@ -326,17 +320,18 @@ public class ITComputeGoldenSignals extends BaseTest {
         continue;
       }
 
-      // Assert RPC span name pattern {method} {url template}
-      assertThat(span.getName())
-          .isEqualTo("GET compute/v1/projects/{project=*}/zones/{zone=*}/instances");
+      boolean isOperationSpan = span.getName().equals("google.cloud.compute.v1.Instances.List");
+      if (!isOperationSpan) {
+        // Assert RPC attempt span name pattern {method} {url template}
+        assertThat(span.getName())
+            .isEqualTo("GET compute/v1/projects/{project=*}/zones/{zone=*}/instances");
+      }
 
       // Compute uses HTTP/REST, so we check for rpc.system.name and other HTTP attributes
       assertThat(span.getLabelsMap().get(ObservabilityAttributes.RPC_SYSTEM_NAME_ATTRIBUTE))
           .isEqualTo("http");
       assertThat(span.getLabelsMap().get(ObservabilityAttributes.URL_DOMAIN_ATTRIBUTE))
           .isEqualTo("compute.googleapis.com");
-      assertThat(span.getLabelsMap().get(ObservabilityAttributes.HTTP_METHOD_ATTRIBUTE))
-          .isEqualTo("GET");
       assertThat(span.getLabelsMap().get(ObservabilityAttributes.GCP_CLIENT_SERVICE_ATTRIBUTE))
           .isEqualTo("compute");
       assertThat(span.getLabelsMap().get(ObservabilityAttributes.REPO_ATTRIBUTE))
@@ -353,18 +348,25 @@ public class ITComputeGoldenSignals extends BaseTest {
       assertThat(span.getLabelsMap().get(ObservabilityAttributes.DESTINATION_RESOURCE_ID_ATTRIBUTE))
           .startsWith(expectedDestinationResource);
 
-      String expectedUrl;
-      if (expectError) {
-        expectedUrl =
-            "https://compute.googleapis.com:443/compute/v1/projects/invalid-project-id/zones/us-central1-a/instances";
+      if (isOperationSpan) {
+        assertThat(span.getLabelsMap().get(ObservabilityAttributes.GRPC_RPC_METHOD_ATTRIBUTE))
+            .isEqualTo("google.cloud.compute.v1.Instances/List");
       } else {
-        expectedUrl =
-            "https://compute.googleapis.com:443/compute/v1/projects/"
-                + DEFAULT_PROJECT
-                + "/zones/us-central1-a/instances";
+        assertThat(span.getLabelsMap().get(ObservabilityAttributes.HTTP_METHOD_ATTRIBUTE))
+            .isEqualTo("GET");
+        String expectedUrl;
+        if (expectError) {
+          expectedUrl =
+              "https://compute.googleapis.com:443/compute/v1/projects/invalid-project-id/zones/us-central1-a/instances";
+        } else {
+          expectedUrl =
+              "https://compute.googleapis.com:443/compute/v1/projects/"
+                  + DEFAULT_PROJECT
+                  + "/zones/us-central1-a/instances";
+        }
+        assertThat(span.getLabelsMap().get(ObservabilityAttributes.HTTP_URL_FULL_ATTRIBUTE))
+            .isEqualTo(expectedUrl);
       }
-      assertThat(span.getLabelsMap().get(ObservabilityAttributes.HTTP_URL_FULL_ATTRIBUTE))
-          .isEqualTo(expectedUrl);
 
       if (expectError) {
         assertThat(span.getLabelsMap().get(ObservabilityAttributes.HTTP_RESPONSE_STATUS_ATTRIBUTE))

@@ -72,8 +72,10 @@ import com.google.cloud.grpc.GrpcTransportOptions;
 import com.google.cloud.grpc.fallback.GcpFallbackChannel;
 import com.google.cloud.grpc.fallback.GcpFallbackChannelOptions;
 import com.google.cloud.grpc.fallback.GcpFallbackOpenTelemetry;
+import com.google.cloud.grpc.fallback.GcpFallbackState;
 import com.google.cloud.spanner.AdminRequestsPerMinuteExceededException;
 import com.google.cloud.spanner.BackupId;
+import com.google.cloud.spanner.BuiltInMetricsConstant;
 import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.Restore;
 import com.google.cloud.spanner.SpannerException;
@@ -205,6 +207,8 @@ import io.grpc.ManagedChannelBuilder;
 import io.grpc.MethodDescriptor;
 import io.grpc.auth.MoreCallCredentials;
 import io.opentelemetry.api.OpenTelemetry;
+import io.opentelemetry.api.common.Attributes;
+import io.opentelemetry.api.metrics.Meter;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
@@ -226,6 +230,7 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedDeque;
 import java.util.concurrent.ConcurrentMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -245,7 +250,7 @@ public class GapicSpannerRpc implements SpannerRpc {
       "GOOGLE_SPANNER_EXPERIMENTAL_LOCATION_API";
   private static final PathTemplate OPERATION_NAME_TEMPLATE =
       PathTemplate.create("{database=projects/*/instances/*/databases/*}/operations/{operation}");
-  private static final int MAX_MESSAGE_SIZE = 256 * 1024 * 1024;
+  private static final int MAX_MESSAGE_SIZE = 300 * 1024 * 1024;
   private static final int MAX_METADATA_SIZE = 32 * 1024; // bytes
   private static final String PROPERTY_TIMEOUT_SECONDS =
       "com.google.cloud.spanner.watchdogTimeoutSeconds";
@@ -268,6 +273,22 @@ public class GapicSpannerRpc implements SpannerRpc {
 
   private static final String API_FILE = "grpc-gcp-apiconfig.json";
 
+  private static final CallOptions.Key<Boolean> BASE_CONTEXT_MARKER_KEY =
+      CallOptions.Key.create("BASE_CONTEXT_MARKER_KEY");
+
+  // Normalize the generated placeholder to the historical streaming resume policy, while allowing
+  // server-supplied retry delays up to the standard 32s unary max retry delay.
+  static final RetrySettings DEFAULT_STREAMING_RETRY_SETTINGS =
+      RetrySettings.newBuilder()
+          .setTotalTimeoutDuration(Duration.ZERO)
+          .setMaxAttempts(0)
+          .setInitialRetryDelayDuration(Duration.ofMillis(10))
+          .setMaxRetryDelayDuration(Duration.ofSeconds(32))
+          .build();
+
+  /** Fallback states owned by this rpc, one per grpc-gcp pool. */
+  private final List<GcpFallbackState> fallbackStates = new CopyOnWriteArrayList<>();
+
   private final RequestIdCreator requestIdCreator = new RequestIdCreatorImpl();
   private boolean rpcIsClosed;
   private final SpannerStub spannerStub;
@@ -286,6 +307,7 @@ public class GapicSpannerRpc implements SpannerRpc {
   private final String projectName;
   private final SpannerMetadataProvider metadataProvider;
   private final CallCredentialsProvider callCredentialsProvider;
+  private final CallContextConfigurator callContextConfigurator;
   private final String compressorName;
   private final Duration waitTimeout =
       systemProperty(PROPERTY_TIMEOUT_SECONDS, DEFAULT_TIMEOUT_SECONDS);
@@ -312,6 +334,7 @@ public class GapicSpannerRpc implements SpannerRpc {
   @Nullable private final KeyAwareChannel keyAwareChannel;
   @Nullable private final GcpManagedChannel grpcGcpChannel;
   @Nullable private final DynamicChannelPoolPrimer channelPrimer;
+  @Nullable private final BuiltInChannelPoolMetrics builtInChannelPoolMetrics;
 
   private final GrpcCallContext baseGrpcCallContext;
 
@@ -363,6 +386,7 @@ public class GapicSpannerRpc implements SpannerRpc {
             headerProviderWithUserAgent.getHeaders(),
             internalHeaderProviderBuilder.getResourceHeaderKey());
     this.callCredentialsProvider = options.getCallCredentialsProvider();
+    this.callContextConfigurator = options.getCallContextConfigurator();
     this.compressorName = options.getCompressorName();
     this.leaderAwareRoutingEnabled = options.isLeaderAwareRoutingEnabled();
     this.endToEndTracingEnabled = options.isEndToEndTracingEnabled();
@@ -372,45 +396,31 @@ public class GapicSpannerRpc implements SpannerRpc {
     this.baseGrpcCallContext = createBaseCallContext();
 
     boolean isEnableDirectAccess = options.isEnableDirectAccess();
+    this.builtInChannelPoolMetrics =
+        initializeStubs ? createBuiltInChannelPoolMetrics(options) : null;
 
     if (initializeStubs) {
       CredentialsProvider credentialsProvider =
           GrpcTransportOptions.setUpCredentialsProvider(options);
       this.channelPrimer = createChannelPrimer(options, credentialsProvider);
 
-      InstantiatingGrpcChannelProvider.Builder defaultChannelProviderBuilder =
-          createBaseChannelProviderBuilder(
-              options, headerProviderWithUserAgent, isEnableDirectAccess);
-      GrpcGcpEndpointChannelConfigurator endpointChannelConfigurator =
-          createGrpcGcpEndpointChannelConfigurator(defaultChannelProviderBuilder, options);
-      boolean useGcpFallback =
-          options.getChannelProvider() == null
-              && isEnableDirectAccess
-              && options.isEnableGcpFallback();
-      if (useGcpFallback) {
-        setupGcpFallback(
-            defaultChannelProviderBuilder,
-            options,
-            headerProviderWithUserAgent,
-            credentialsProvider,
-            channelPrimer);
-      } else {
-        maybeEnableGrpcGcpExtension(defaultChannelProviderBuilder, options, channelPrimer);
-      }
-
-      boolean enableLocationApi = options.isEnableLocationApi();
-      // First check if SpannerOptions provides a TransportChannelProvider. Create one
-      // with information gathered from SpannerOptions if none is provided
-      TransportChannelProvider baseChannelProvider =
-          MoreObjects.firstNonNull(
-              options.getChannelProvider(), defaultChannelProviderBuilder.build());
       TransportChannelProvider channelProvider =
-          enableLocationApi && baseChannelProvider instanceof InstantiatingGrpcChannelProvider
-              ? new KeyAwareTransportChannelProvider(
-                  (InstantiatingGrpcChannelProvider) baseChannelProvider,
-                  options.getChannelEndpointCacheFactory(),
-                  endpointChannelConfigurator)
-              : baseChannelProvider;
+          createTransportChannelProvider(
+              options,
+              headerProviderWithUserAgent,
+              credentialsProvider,
+              isEnableDirectAccess,
+              builtInChannelPoolMetrics);
+      TransportChannelProvider adminChannelProvider =
+          builtInChannelPoolMetrics == null
+              ? channelProvider
+              : createTransportChannelProvider(
+                  options,
+                  headerProviderWithUserAgent,
+                  credentialsProvider,
+                  isEnableDirectAccess,
+                  /* builtInChannelPoolMetrics= */ null);
+      boolean enableLocationApi = options.isEnableLocationApi();
 
       spannerWatchdog =
           Executors.newSingleThreadScheduledExecutor(
@@ -447,8 +457,14 @@ public class GapicSpannerRpc implements SpannerRpc {
         DIRECTPATH_CHANNEL_CREATED =
             ((GrpcTransportChannel) clientContext.getTransportChannel()).isDirectPath()
                 && isEnableDirectAccess;
-        this.readRetrySettings =
+        SpannerStubSettings.Builder defaultStubSettings = SpannerStubSettings.newBuilder();
+        RetrySettings configuredReadRetrySettings =
             options.getSpannerStubSettings().streamingReadSettings().getRetrySettings();
+        this.readRetrySettings =
+            configuredReadRetrySettings.equals(
+                    defaultStubSettings.streamingReadSettings().getRetrySettings())
+                ? DEFAULT_STREAMING_RETRY_SETTINGS
+                : configuredReadRetrySettings;
         Set<Code> streamingReadRetryableCodes =
             options.getSpannerStubSettings().streamingReadSettings().getRetryableCodes();
         this.readRetryableCodes =
@@ -458,8 +474,13 @@ public class GapicSpannerRpc implements SpannerRpc {
                     .add(Code.RESOURCE_EXHAUSTED)
                     .build()
                 : streamingReadRetryableCodes;
-        this.executeQueryRetrySettings =
+        RetrySettings configuredQueryRetrySettings =
             options.getSpannerStubSettings().executeStreamingSqlSettings().getRetrySettings();
+        this.executeQueryRetrySettings =
+            configuredQueryRetrySettings.equals(
+                    defaultStubSettings.executeStreamingSqlSettings().getRetrySettings())
+                ? DEFAULT_STREAMING_RETRY_SETTINGS
+                : configuredQueryRetrySettings;
         Set<Code> executeStreamingSqlRetryableCodes =
             options.getSpannerStubSettings().executeStreamingSqlSettings().getRetryableCodes();
         this.executeQueryRetryableCodes =
@@ -504,12 +525,14 @@ public class GapicSpannerRpc implements SpannerRpc {
                   .getStreamWatchdogProvider()
                   .withCheckInterval(pdmlSettings.getStreamWatchdogCheckInterval()));
         }
+        ClientContext partitionedDmlClientContext =
+            createPartitionedDmlClientContext(clientContext, this.keyAwareChannel);
         this.partitionedDmlStub =
             GrpcSpannerStubWithStubSettingsAndClientContext.create(
-                pdmlSettings.build(), clientContext);
+                pdmlSettings.build(), partitionedDmlClientContext);
         this.instanceAdminStubSettings =
             options.getInstanceAdminStubSettings().toBuilder()
-                .setTransportChannelProvider(channelProvider)
+                .setTransportChannelProvider(adminChannelProvider)
                 .setCredentialsProvider(credentialsProvider)
                 .setStreamWatchdogProvider(watchdogProvider)
                 .setTracerFactory(
@@ -520,7 +543,7 @@ public class GapicSpannerRpc implements SpannerRpc {
 
         this.databaseAdminStubSettings =
             options.getDatabaseAdminStubSettings().toBuilder()
-                .setTransportChannelProvider(channelProvider)
+                .setTransportChannelProvider(adminChannelProvider)
                 .setCredentialsProvider(credentialsProvider)
                 .setStreamWatchdogProvider(watchdogProvider)
                 .setTracerFactory(
@@ -594,12 +617,108 @@ public class GapicSpannerRpc implements SpannerRpc {
     }
   }
 
+  private TransportChannelProvider createTransportChannelProvider(
+      SpannerOptions options,
+      HeaderProvider headerProviderWithUserAgent,
+      CredentialsProvider credentialsProvider,
+      boolean isEnableDirectAccess,
+      @Nullable BuiltInChannelPoolMetrics builtInChannelPoolMetrics) {
+    InstantiatingGrpcChannelProvider.Builder defaultChannelProviderBuilder =
+        createBaseChannelProviderBuilder(
+            options, headerProviderWithUserAgent, isEnableDirectAccess);
+    GrpcGcpEndpointChannelConfigurator endpointChannelConfigurator =
+        createGrpcGcpEndpointChannelConfigurator(defaultChannelProviderBuilder, options);
+    boolean useGcpFallback =
+        options.getChannelProvider() == null
+            && isEnableDirectAccess
+            && options.isEnableGcpFallback();
+    if (useGcpFallback) {
+      setupGcpFallback(
+          defaultChannelProviderBuilder,
+          options,
+          headerProviderWithUserAgent,
+          credentialsProvider,
+          channelPrimer,
+          builtInChannelPoolMetrics);
+    } else {
+      maybeEnableGrpcGcpExtension(
+          defaultChannelProviderBuilder,
+          options,
+          channelPrimer,
+          builtInChannelPoolMetrics,
+          isEnableDirectAccess
+              ? BuiltInMetricsConstant.LANE_DIRECTPATH
+              : BuiltInMetricsConstant.LANE_CLOUDPATH);
+    }
+
+    // First check if SpannerOptions provides a TransportChannelProvider. Create one
+    // with information gathered from SpannerOptions if none is provided
+    TransportChannelProvider baseChannelProvider =
+        MoreObjects.firstNonNull(
+            options.getChannelProvider(), defaultChannelProviderBuilder.build());
+    return options.isEnableLocationApi()
+            && baseChannelProvider instanceof InstantiatingGrpcChannelProvider
+        ? new KeyAwareTransportChannelProvider(
+            (InstantiatingGrpcChannelProvider) baseChannelProvider,
+            options.getChannelEndpointCacheFactory(),
+            endpointChannelConfigurator)
+        : baseChannelProvider;
+  }
+
+  @Nullable
+  private static BuiltInChannelPoolMetrics createBuiltInChannelPoolMetrics(SpannerOptions options) {
+    if (options.getChannelProvider() != null
+        || !options.isGrpcGcpExtensionEnabled()
+        || !options.isEnableChannelPoolBuiltInMetrics()
+        || isEmulatorEnabled(options, System.getenv("SPANNER_EMULATOR_HOST"))) {
+      return null;
+    }
+    OpenTelemetry builtInOpenTelemetry = options.getBuiltInOpenTelemetry();
+    if (builtInOpenTelemetry == null) {
+      return null;
+    }
+    return new BuiltInChannelPoolMetrics(
+        builtInOpenTelemetry.getMeter(BuiltInMetricsConstant.GRPC_GCP_METER_NAME),
+        GcpMetricsOptions.nextBuiltInMetricsPoolIndex());
+  }
+
+  @VisibleForTesting
+  static final class BuiltInChannelPoolMetrics {
+    private final Meter meter;
+    private final String poolIndex;
+
+    BuiltInChannelPoolMetrics(Meter meter, String poolIndex) {
+      this.meter = meter;
+      this.poolIndex = poolIndex;
+    }
+  }
+
+  @VisibleForTesting
+  List<GcpFallbackState> getFallbackStates() {
+    return Collections.unmodifiableList(fallbackStates);
+  }
+
+  /**
+   * Creates a fallback state that is shared by all fallback channels of one grpc-gcp pool, and is
+   * shut down with this rpc.
+   */
+  private GcpFallbackState newFallbackState() {
+    GcpFallbackState fallbackState = new GcpFallbackState();
+    fallbackStates.add(fallbackState);
+    return fallbackState;
+  }
+
+  /**
+   * If {@code fallbackState} is null, each fallback channel creates and owns its own state.
+   * Otherwise the caller owns the state.
+   */
   @VisibleForTesting
   GcpFallbackChannelOptions createFallbackChannelOptions(
-      GcpFallbackOpenTelemetry fallbackTelemetry, int minFailedCalls) {
+      GcpFallbackOpenTelemetry fallbackTelemetry,
+      int minFailedCalls,
+      @Nullable GcpFallbackState fallbackState) {
     return GcpFallbackChannelOptions.newBuilder()
-        .setPrimaryChannelName("directpath")
-        .setFallbackChannelName("cloudpath")
+        .setSharedState(fallbackState)
         .setMinFailedCalls(minFailedCalls)
         .setPeriod(Duration.ofMinutes(3))
         .setGcpFallbackOpenTelemetry(fallbackTelemetry)
@@ -625,6 +744,21 @@ public class GapicSpannerRpc implements SpannerRpc {
       }
     }
     return null;
+  }
+
+  private static ClientContext createPartitionedDmlClientContext(
+      ClientContext clientContext, @Nullable KeyAwareChannel keyAwareChannel) {
+    if (keyAwareChannel == null) {
+      return clientContext;
+    }
+    GrpcTransportChannel defaultTransportChannel =
+        GrpcTransportChannel.create(keyAwareChannel.defaultChannel());
+    return clientContext.toBuilder()
+        .setTransportChannel(defaultTransportChannel)
+        .setDefaultCallContext(
+            clientContext.getDefaultCallContext().withTransportChannel(defaultTransportChannel))
+        .setBackgroundResources(Collections.emptyList())
+        .build();
   }
 
   @Nullable
@@ -653,7 +787,8 @@ public class GapicSpannerRpc implements SpannerRpc {
       final SpannerOptions options,
       final HeaderProvider headerProviderWithUserAgent,
       final CredentialsProvider credentialsProvider,
-      @Nullable final DynamicChannelPoolPrimer channelPrimer) {
+      @Nullable final DynamicChannelPoolPrimer channelPrimer,
+      @Nullable final BuiltInChannelPoolMetrics builtInChannelPoolMetrics) {
     InstantiatingGrpcChannelProvider.Builder cloudPathProviderBuilder =
         createBaseChannelProviderBuilder(
             options, headerProviderWithUserAgent, /* isEnableDirectAccess= */ false);
@@ -676,14 +811,7 @@ public class GapicSpannerRpc implements SpannerRpc {
       Credentials credentials = credentialsProvider.getCredentials();
       if (credentials != null) {
         cloudPathBuilder.intercept(
-            new ClientInterceptor() {
-              @Override
-              public <ReqT, RespT> ClientCall<ReqT, RespT> interceptCall(
-                  MethodDescriptor<ReqT, RespT> method, CallOptions callOptions, Channel next) {
-                return next.newCall(
-                    method, callOptions.withCallCredentials(MoreCallCredentials.from(credentials)));
-              }
-            });
+            createFallbackDefaultCredentialsInterceptor(MoreCallCredentials.from(credentials)));
       }
     } catch (Exception e) {
       throw asSpannerException(e);
@@ -701,25 +829,6 @@ public class GapicSpannerRpc implements SpannerRpc {
             builder = existingConfigurator.apply(builder);
           }
 
-          ManagedChannelBuilder<?> primaryBuilder = builder;
-          ManagedChannelBuilder<?> fallbackBuilder = cloudPathBuilder;
-          if (options.isGrpcGcpExtensionEnabled()) {
-            String jsonApiConfig = parseGrpcGcpApiConfig();
-            GcpManagedChannelOptions gcpOptions =
-                grpcGcpOptionsWithMetricsAndDcp(options, channelPrimer);
-            if (gcpOptions == null) {
-              gcpOptions = GcpManagedChannelOptions.newBuilder().build();
-            }
-            primaryBuilder =
-                GcpManagedChannelBuilder.forDelegateBuilder(builder)
-                    .withApiConfigJsonString(jsonApiConfig)
-                    .withOptions(gcpOptions);
-            fallbackBuilder =
-                GcpManagedChannelBuilder.forDelegateBuilder(cloudPathBuilder)
-                    .withApiConfigJsonString(jsonApiConfig)
-                    .withOptions(gcpOptions);
-          }
-
           GcpFallbackOpenTelemetry fallbackTelemetry =
               GcpFallbackOpenTelemetry.newBuilder()
                   .withSdk(getFallbackOpenTelemetry(options))
@@ -727,9 +836,126 @@ public class GapicSpannerRpc implements SpannerRpc {
                   .enableMetrics(Arrays.asList("fallback_count", "call_status"))
                   .build();
 
-          return new FallbackChannelBuilder(
-              primaryBuilder, fallbackBuilder, createFallbackChannelOptions(fallbackTelemetry, 1));
+          return options.isEnableGcpFallbackRecovery()
+              ? wrapFallbackChannelsInGrpcGcpPool(
+                  options,
+                  builder,
+                  cloudPathBuilder,
+                  fallbackTelemetry,
+                  channelPrimer,
+                  builtInChannelPoolMetrics)
+              : wrapGrpcGcpPoolsInFallbackChannel(
+                  options,
+                  builder,
+                  cloudPathBuilder,
+                  fallbackTelemetry,
+                  channelPrimer,
+                  builtInChannelPoolMetrics);
         });
+  }
+
+  /**
+   * Creates a {@link ClientInterceptor} for the CloudPath fallback channel that attaches {@code
+   * defaultCallCredentials} only when the outgoing RPC does not already carry {@link
+   * CallCredentials}.
+   *
+   * <p>On Compute Engine DirectPath channels, GAX strips client default credentials from {@code
+   * defaultCallContext} because DirectPath embeds them in {@code GoogleDefaultChannelCredentials}.
+   * Since the CloudPath fallback channel has no channel-level credentials, this interceptor
+   * supplies the client default when {@link CallOptions#getCredentials()} is {@code null}, while
+   * preserving any per-call credentials configured via {@link CallCredentialsProvider} or {@link
+   * CallContextConfigurator}.
+   */
+  @VisibleForTesting
+  static ClientInterceptor createFallbackDefaultCredentialsInterceptor(
+      CallCredentials defaultCallCredentials) {
+    return new ClientInterceptor() {
+      @Override
+      public <ReqT, RespT> ClientCall<ReqT, RespT> interceptCall(
+          MethodDescriptor<ReqT, RespT> method, CallOptions callOptions, Channel next) {
+        if (callOptions.getCredentials() != null) {
+          return next.newCall(method, callOptions);
+        }
+        return next.newCall(method, callOptions.withCallCredentials(defaultCallCredentials));
+      }
+    };
+  }
+
+  /**
+   * Returns a builder for one grpc-gcp pool of fallback channels. All fallback channels of the pool
+   * share one fallback state. Without the grpc-gcp extension there is no pool, so this builds plain
+   * fallback channels that each own their state.
+   */
+  private ManagedChannelBuilder<?> wrapFallbackChannelsInGrpcGcpPool(
+      SpannerOptions options,
+      ManagedChannelBuilder<?> directPathBuilder,
+      ManagedChannelBuilder<?> cloudPathBuilder,
+      GcpFallbackOpenTelemetry fallbackTelemetry,
+      @Nullable DynamicChannelPoolPrimer channelPrimer,
+      @Nullable BuiltInChannelPoolMetrics builtInChannelPoolMetrics) {
+    boolean usePool = options.isGrpcGcpExtensionEnabled();
+    ManagedChannelBuilder<?> fallbackChannelBuilder =
+        new FallbackChannelBuilder(
+            directPathBuilder,
+            cloudPathBuilder,
+            createFallbackChannelOptions(
+                fallbackTelemetry, 1, usePool ? newFallbackState() : null));
+    return usePool
+        ? wrapInGrpcGcpPool(
+            fallbackChannelBuilder,
+            options,
+            channelPrimer,
+            builtInChannelPoolMetrics,
+            /* lane= */ null)
+        : fallbackChannelBuilder;
+  }
+
+  /**
+   * Returns a builder for one fallback channel that wraps one grpc-gcp pool per path. Without the
+   * grpc-gcp extension, the fallback channel wraps one plain channel per path.
+   */
+  private ManagedChannelBuilder<?> wrapGrpcGcpPoolsInFallbackChannel(
+      SpannerOptions options,
+      ManagedChannelBuilder<?> directPathBuilder,
+      ManagedChannelBuilder<?> cloudPathBuilder,
+      GcpFallbackOpenTelemetry fallbackTelemetry,
+      @Nullable DynamicChannelPoolPrimer channelPrimer,
+      @Nullable BuiltInChannelPoolMetrics builtInChannelPoolMetrics) {
+    ManagedChannelBuilder<?> primaryBuilder = directPathBuilder;
+    ManagedChannelBuilder<?> fallbackBuilder = cloudPathBuilder;
+    if (options.isGrpcGcpExtensionEnabled()) {
+      primaryBuilder =
+          wrapInGrpcGcpPool(
+              directPathBuilder,
+              options,
+              channelPrimer,
+              builtInChannelPoolMetrics,
+              BuiltInMetricsConstant.LANE_DIRECTPATH);
+      fallbackBuilder =
+          wrapInGrpcGcpPool(
+              cloudPathBuilder,
+              options,
+              channelPrimer,
+              builtInChannelPoolMetrics,
+              BuiltInMetricsConstant.LANE_CLOUDPATH);
+    }
+    return new FallbackChannelBuilder(
+        primaryBuilder,
+        fallbackBuilder,
+        createFallbackChannelOptions(fallbackTelemetry, 1, /* fallbackState= */ null));
+  }
+
+  private static ManagedChannelBuilder<?> wrapInGrpcGcpPool(
+      ManagedChannelBuilder<?> delegate,
+      SpannerOptions options,
+      @Nullable DynamicChannelPoolPrimer channelPrimer,
+      @Nullable BuiltInChannelPoolMetrics builtInChannelPoolMetrics,
+      @Nullable String lane) {
+    return GcpManagedChannelBuilder.forDelegateBuilder(delegate)
+        .withApiConfigJsonString(parseGrpcGcpApiConfig())
+        .withOptions(
+            grpcGcpOptionsWithMetricsAndDcp(
+                options, channelPrimer, builtInChannelPoolMetrics, lane));
   }
 
   private InstantiatingGrpcChannelProvider.Builder createChannelProviderBuilder(
@@ -739,7 +965,12 @@ public class GapicSpannerRpc implements SpannerRpc {
     InstantiatingGrpcChannelProvider.Builder defaultChannelProviderBuilder =
         createBaseChannelProviderBuilder(
             options, headerProviderWithUserAgent, isEnableDirectAccess);
-    maybeEnableGrpcGcpExtension(defaultChannelProviderBuilder, options, channelPrimer);
+    maybeEnableGrpcGcpExtension(
+        defaultChannelProviderBuilder,
+        options,
+        channelPrimer,
+        /* builtInChannelPoolMetrics= */ null,
+        /* lane= */ null);
     return defaultChannelProviderBuilder;
   }
 
@@ -853,13 +1084,21 @@ public class GapicSpannerRpc implements SpannerRpc {
 
   // Enhance gRPC-GCP options with metrics and dynamic channel pool configuration.
   private static GcpManagedChannelOptions grpcGcpOptionsWithMetricsAndDcp(SpannerOptions options) {
-    return grpcGcpOptionsWithMetricsAndDcp(options, /* channelPrimer= */ null);
+    return grpcGcpOptionsWithMetricsAndDcp(
+        options,
+        /* channelPrimer= */ null,
+        /* builtInChannelPoolMetrics= */ null,
+        /* lane= */ null);
   }
 
   // Enhance gRPC-GCP options with metrics and dynamic channel pool configuration, including the
   // given primer for scaled-up channels.
-  private static GcpManagedChannelOptions grpcGcpOptionsWithMetricsAndDcp(
-      SpannerOptions options, @Nullable GcpChannelPrimer channelPrimer) {
+  @VisibleForTesting
+  static GcpManagedChannelOptions grpcGcpOptionsWithMetricsAndDcp(
+      SpannerOptions options,
+      @Nullable GcpChannelPrimer channelPrimer,
+      @Nullable BuiltInChannelPoolMetrics builtInChannelPoolMetrics,
+      @Nullable String lane) {
     GcpManagedChannelOptions grpcGcpOptions =
         MoreObjects.firstNonNull(options.getGrpcGcpOptions(), new GcpManagedChannelOptions());
     GcpManagedChannelOptions.Builder optionsBuilder =
@@ -878,6 +1117,19 @@ public class GapicSpannerRpc implements SpannerRpc {
     if (metricsOptions.getOpenTelemetryMeter() == null && options.isGrpcGcpOtelMetricsEnabled()) {
       metricsOptionsBuilder.withOpenTelemetryMeter(
           options.getOpenTelemetry().getMeter("com.google.cloud.spanner"));
+    }
+    if (builtInChannelPoolMetrics == null) {
+      metricsOptionsBuilder
+          .withBuiltInMetrics(/* meter= */ null, Attributes.empty())
+          .withBuiltInMetricsPoolIndex(/* poolIndex= */ null);
+    } else {
+      metricsOptionsBuilder
+          .withBuiltInMetrics(
+              builtInChannelPoolMetrics.meter,
+              lane == null
+                  ? Attributes.empty()
+                  : Attributes.of(BuiltInMetricsConstant.LANE_KEY, lane))
+          .withBuiltInMetricsPoolIndex(builtInChannelPoolMetrics.poolIndex);
     }
     optionsBuilder.withMetricsOptions(metricsOptionsBuilder.build());
 
@@ -942,7 +1194,8 @@ public class GapicSpannerRpc implements SpannerRpc {
   }
 
   @Nullable
-  private static GrpcGcpEndpointChannelConfigurator createGrpcGcpEndpointChannelConfigurator(
+  @VisibleForTesting
+  static GrpcGcpEndpointChannelConfigurator createGrpcGcpEndpointChannelConfigurator(
       InstantiatingGrpcChannelProvider.Builder channelProviderBuilder, SpannerOptions options) {
     if (!options.isGrpcGcpExtensionEnabled()) {
       return null;
@@ -962,14 +1215,16 @@ public class GapicSpannerRpc implements SpannerRpc {
   private static void maybeEnableGrpcGcpExtension(
       InstantiatingGrpcChannelProvider.Builder defaultChannelProviderBuilder,
       final SpannerOptions options,
-      @Nullable final DynamicChannelPoolPrimer channelPrimer) {
+      @Nullable final DynamicChannelPoolPrimer channelPrimer,
+      @Nullable final BuiltInChannelPoolMetrics builtInChannelPoolMetrics,
+      @Nullable final String lane) {
     if (!options.isGrpcGcpExtensionEnabled()) {
       return;
     }
 
     final String jsonApiConfig = parseGrpcGcpApiConfig();
     final GcpManagedChannelOptions grpcGcpOptions =
-        grpcGcpOptionsWithMetricsAndDcp(options, channelPrimer);
+        grpcGcpOptionsWithMetricsAndDcp(options, channelPrimer, builtInChannelPoolMetrics, lane);
 
     ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder> baseConfigurator =
         defaultChannelProviderBuilder.getChannelConfigurator();
@@ -2111,7 +2366,7 @@ public class GapicSpannerRpc implements SpannerRpc {
             requestId,
             request.getSession(),
             request,
-            SpannerGrpc.getReadMethod(),
+            SpannerGrpc.getStreamingReadMethod(),
             routeToLeader);
     SpannerResponseObserver responseObserver = new SpannerResponseObserver(consumer);
     spannerStub.streamingReadCallable().call(request, responseObserver, context);
@@ -2448,6 +2703,24 @@ public class GapicSpannerRpc implements SpannerRpc {
       MethodDescriptor<ReqT, RespT> method,
       boolean routeToLeader) {
     GrpcCallContext context = this.baseGrpcCallContext;
+    if (callCredentialsProvider != null) {
+      CallCredentials callCredentials = callCredentialsProvider.getCallCredentials();
+      if (callCredentials != null) {
+        context =
+            context.withCallOptions(context.getCallOptions().withCallCredentials(callCredentials));
+      }
+    }
+
+    // 1. Sequentially evaluate client-level and thread-level configurators.
+    // The thread-level configurator receives the context after client-level modifications,
+    // allowing thread-scoped settings to override or extend client defaults.
+    context = applyConfigurators(context, request, method);
+
+    // 2. Attach Spanner-internal routing options and headers to the final context.
+    // Doing this AFTER configurator evaluation guarantees that internal options (request ID,
+    // channel affinity) cannot be wiped out by configurators returning
+    // GrpcCallContext.createDefault(),
+    // and internal headers (resource prefix, route-to-leader) cannot be duplicated.
     Long affinity = options == null ? null : Option.CHANNEL_HINT.getLong(options);
     ChannelAffinityRef channelAffinityRef =
         options == null ? null : Option.CHANNEL_ID_AFFINITY.getChannelAffinityRef(options);
@@ -2485,23 +2758,91 @@ public class GapicSpannerRpc implements SpannerRpc {
     context =
         context.withCallOptions(
             context.getCallOptions().withOption(REQUEST_ID_CALL_OPTIONS_KEY, requestId));
+    if (builtInChannelPoolMetrics != null) {
+      context =
+          context.withCallOptions(
+              context
+                  .getCallOptions()
+                  .withOption(
+                      GcpManagedChannel.BUILT_IN_METRICS_ATTRIBUTES_KEY,
+                      metadataProvider.newBuiltInMetricsAttributes(resource)));
+    }
     context = context.withExtraHeaders(metadataProvider.newExtraHeaders(resource, projectName));
     if (routeToLeader && leaderAwareRoutingEnabled) {
       context = context.withExtraHeaders(metadataProvider.newRouteToLeaderHeader());
     }
-    if (callCredentialsProvider != null) {
-      CallCredentials callCredentials = callCredentialsProvider.getCallCredentials();
-      if (callCredentials != null) {
-        context =
-            context.withCallOptions(context.getCallOptions().withCallCredentials(callCredentials));
-      }
+    if (compressorName != null && context.getCallOptions().getCompressor() == null) {
+      context = context.withCallOptions(context.getCallOptions().withCompression(compressorName));
     }
-    CallContextConfigurator configurator = SpannerOptions.CALL_CONTEXT_CONFIGURATOR_KEY.get();
-    ApiCallContext apiCallContextFromContext = null;
-    if (configurator != null) {
-      apiCallContextFromContext = configurator.configure(context, request, method);
+    return context;
+  }
+
+  private <ReqT, RespT> GrpcCallContext applyConfigurators(
+      GrpcCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+    if (method == null) {
+      return context;
     }
-    return (GrpcCallContext) context.merge(apiCallContextFromContext);
+    CallContextConfigurator threadConfigurator = SpannerOptions.CALL_CONTEXT_CONFIGURATOR_KEY.get();
+    if (this.callContextConfigurator == null && threadConfigurator == null) {
+      return context;
+    }
+    GrpcCallContext callContext =
+        context.withCallOptions(
+            context.getCallOptions().withOption(BASE_CONTEXT_MARKER_KEY, Boolean.TRUE));
+    if (this.callContextConfigurator != null) {
+      callContext =
+          applySingleConfigurator(callContext, this.callContextConfigurator, request, method);
+    }
+    if (threadConfigurator != null) {
+      callContext = applySingleConfigurator(callContext, threadConfigurator, request, method);
+    }
+    return callContext;
+  }
+
+  private static <ReqT, RespT> GrpcCallContext applySingleConfigurator(
+      GrpcCallContext base,
+      CallContextConfigurator configurator,
+      ReqT request,
+      MethodDescriptor<ReqT, RespT> method) {
+    ApiCallContext configured;
+    try {
+      configured = configurator.configure(base, request, method);
+    } catch (Throwable t) {
+      throw SpannerExceptionFactory.asSpannerException(t);
+    }
+    if (configured == null || configured == base) {
+      return base;
+    }
+    if (!(configured instanceof GrpcCallContext)) {
+      throw new IllegalArgumentException(
+          "context must be an instance of GrpcCallContext, but found "
+              + configured.getClass().getName());
+    }
+    GrpcCallContext overlay = (GrpcCallContext) configured;
+
+    // Check whether overlay was derived from base (retaining BASE_CONTEXT_MARKER_KEY)
+    // or is a standalone delta context (such as one created via GrpcCallContext.createDefault()).
+    boolean isDerived =
+        Boolean.TRUE.equals(overlay.getCallOptions().getOption(BASE_CONTEXT_MARKER_KEY));
+    if (isDerived) {
+      return overlay;
+    }
+
+    // Overlay is a standalone delta context. Merge it onto base.
+    GrpcCallContext merged = (GrpcCallContext) base.merge(overlay);
+
+    // If the delta context did not set custom CallOptions, GAX's merge would replace base's
+    // CallOptions with CallOptions.DEFAULT. In that case, preserve base's CallOptions.
+    if (overlay.getCallOptions().equals(CallOptions.DEFAULT)
+        && !base.getCallOptions().equals(CallOptions.DEFAULT)) {
+      merged = merged.withCallOptions(base.getCallOptions());
+    } else if (!Boolean.TRUE.equals(merged.getCallOptions().getOption(BASE_CONTEXT_MARKER_KEY))) {
+      merged =
+          merged.withCallOptions(
+              merged.getCallOptions().withOption(BASE_CONTEXT_MARKER_KEY, Boolean.TRUE));
+    }
+
+    return merged;
   }
 
   @Override
@@ -2548,6 +2889,7 @@ public class GapicSpannerRpc implements SpannerRpc {
       this.instanceAdminStub.close();
       this.databaseAdminStub.close();
       this.spannerWatchdog.shutdown();
+      this.fallbackStates.forEach(GcpFallbackState::shutdown);
 
       try {
         this.spannerStub.awaitTermination(10L, TimeUnit.SECONDS);
@@ -2569,6 +2911,7 @@ public class GapicSpannerRpc implements SpannerRpc {
     this.instanceAdminStub.close();
     this.databaseAdminStub.close();
     this.spannerWatchdog.shutdown();
+    this.fallbackStates.forEach(GcpFallbackState::shutdownNow);
 
     this.spannerStub.shutdownNow();
     this.partitionedDmlStub.shutdownNow();

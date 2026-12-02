@@ -63,7 +63,8 @@ public final class BigQueryJdbcVersionUtility {
       }
     } catch (Exception e) {
       LOG.severe(
-          "Error reading dependencies.properties. Driver version information is unavailable. Error: "
+          "Error reading dependencies.properties. Driver version information is unavailable. Error:"
+              + " "
               + e.getMessage(),
           e);
     }
@@ -78,6 +79,14 @@ public final class BigQueryJdbcVersionUtility {
 
   public static String getDriverVersion() {
     return DRIVER_VERSION;
+  }
+
+  /**
+   * Returns a sanitized version of the driver version, containing only the major and minor
+   * components (e.g. "1.2" for "1.2.0-SNAPSHOT").
+   */
+  public static String getSanitizedDriverVersion() {
+    return DRIVER_MAJOR_VERSION + "." + DRIVER_MINOR_VERSION;
   }
 
   public static int getDriverMajorVersion() {

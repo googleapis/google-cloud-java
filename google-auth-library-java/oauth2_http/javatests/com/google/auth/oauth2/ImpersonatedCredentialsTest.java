@@ -46,13 +46,17 @@ import static org.mockito.Mockito.withSettings;
 
 import com.google.api.client.http.HttpStatusCodes;
 import com.google.api.client.http.HttpTransport;
+import com.google.api.client.http.LowLevelHttpRequest;
+import com.google.api.client.http.LowLevelHttpResponse;
 import com.google.api.client.json.GenericJson;
 import com.google.api.client.json.JsonFactory;
 import com.google.api.client.json.JsonGenerator;
 import com.google.api.client.json.JsonParser;
 import com.google.api.client.json.gson.GsonFactory;
 import com.google.api.client.json.webtoken.JsonWebToken.Payload;
+import com.google.api.client.testing.http.MockHttpTransport;
 import com.google.api.client.testing.http.MockLowLevelHttpRequest;
+import com.google.api.client.testing.http.MockLowLevelHttpResponse;
 import com.google.api.client.util.Clock;
 import com.google.auth.Credentials;
 import com.google.auth.ServiceAccountSigner.SigningException;
@@ -70,9 +74,13 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -870,7 +878,7 @@ class ImpersonatedCredentialsTest extends BaseSerializationTest {
 
     SigningException exception =
         assertThrows(SigningException.class, () -> targetCredentials.sign(expectedSignature));
-    assertEquals("Failed to sign: Error obtaining universe domain", exception.getMessage());
+    assertEquals("Failed to sign: Error obtaining IAM endpoint", exception.getMessage());
   }
 
   @Test
@@ -1372,5 +1380,373 @@ class ImpersonatedCredentialsTest extends BaseSerializationTest {
     GenericJson json =
         buildImpersonationCredentialsJson(impersonationUrl, delegates, quotaProjectId, scopes);
     return TestUtils.jsonToInputStream(json);
+  }
+
+  @Test
+  void refreshAccessToken_withExternalAccountSource_usesProvidedTransportFactory()
+      throws IOException {
+    MockIAMCredentialsServiceTransportFactory customTransportFactory =
+        new MockIAMCredentialsServiceTransportFactory();
+    customTransportFactory.getTransport().setTargetPrincipal(IMPERSONATED_CLIENT_EMAIL);
+    customTransportFactory.getTransport().setAccessToken("final-iam-token");
+    customTransportFactory.getTransport().setExpireTime(getDefaultExpireTime());
+    customTransportFactory
+        .getTransport()
+        .addStatusCodeAndMessage(HttpStatusCodes.STATUS_CODE_OK, "");
+
+    AtomicReference<HttpTransportFactory> capturedSourceTransport = new AtomicReference<>();
+    ExternalAccountCredentials mockExternalAccountCredentials =
+        new IdentityPoolCredentials(
+            IdentityPoolCredentials.newBuilder()
+                .setAudience(
+                    "//iam.googleapis.com/projects/123/locations/global/workloadIdentityPools/pool/providers/provider")
+                .setSubjectTokenType("urn:ietf:params:oauth:token-type:id_token")
+                .setSubjectTokenSupplier(context -> "token")
+                .setQuotaProjectId("test-quota-project")
+                .setTokenUrl("https://sts.googleapis.com/v1/token")) {
+          @Override
+          AccessToken refreshAccessToken(HttpTransportFactory cycleTransportFactory) {
+            capturedSourceTransport.set(cycleTransportFactory);
+            return new AccessToken("intermediate-sts-token-xyz", null);
+          }
+        };
+
+    ImpersonatedCredentials credentials =
+        ImpersonatedCredentials.newBuilder()
+            .setSourceCredentials(mockExternalAccountCredentials)
+            .setTargetPrincipal(IMPERSONATED_CLIENT_EMAIL)
+            .setScopes(IMMUTABLE_SCOPES_LIST)
+            .setLifetime(VALID_LIFETIME)
+            .setHttpTransportFactory(mockTransportFactory)
+            .build();
+
+    AccessToken token = credentials.refreshAccessToken(customTransportFactory);
+    assertEquals("final-iam-token", token.getTokenValue());
+    assertSame(customTransportFactory, capturedSourceTransport.get());
+    assertEquals(
+        "Bearer intermediate-sts-token-xyz",
+        customTransportFactory.getTransport().getRequest().getFirstHeaderValue("Authorization"));
+    assertEquals(
+        "test-quota-project",
+        customTransportFactory
+            .getTransport()
+            .getRequest()
+            .getFirstHeaderValue("x-goog-user-project"));
+  }
+
+  @Test
+  void refreshAccessToken_nullTransportFactory_fallsBackToCredentialsTransportAndUsesCache()
+      throws IOException {
+    MockIAMCredentialsServiceTransportFactory credentialsTransportFactory =
+        new MockIAMCredentialsServiceTransportFactory();
+    credentialsTransportFactory.getTransport().setTargetPrincipal(IMPERSONATED_CLIENT_EMAIL);
+    credentialsTransportFactory.getTransport().setAccessToken("final-iam-token-null-transport");
+    credentialsTransportFactory.getTransport().setExpireTime(getDefaultExpireTime());
+    credentialsTransportFactory
+        .getTransport()
+        .addStatusCodeAndMessage(HttpStatusCodes.STATUS_CODE_OK, "");
+
+    AtomicBoolean sourceRefreshed = new AtomicBoolean(false);
+    ExternalAccountCredentials mockExternalAccountCredentials =
+        new IdentityPoolCredentials(
+            IdentityPoolCredentials.newBuilder()
+                .setAudience(
+                    "//iam.googleapis.com/projects/123/locations/global/workloadIdentityPools/pool/providers/provider")
+                .setSubjectTokenType("urn:ietf:params:oauth:token-type:id_token")
+                .setSubjectTokenSupplier(context -> "token")
+                .setTokenUrl("https://sts.googleapis.com/v1/token")) {
+          @Override
+          public AccessToken refreshAccessToken() {
+            sourceRefreshed.set(true);
+            return new AccessToken("intermediate-sts-token-null", null);
+          }
+        };
+
+    ImpersonatedCredentials credentials =
+        ImpersonatedCredentials.newBuilder()
+            .setSourceCredentials(mockExternalAccountCredentials)
+            .setTargetPrincipal(IMPERSONATED_CLIENT_EMAIL)
+            .setScopes(IMMUTABLE_SCOPES_LIST)
+            .setLifetime(VALID_LIFETIME)
+            .setHttpTransportFactory(credentialsTransportFactory)
+            .build();
+
+    AccessToken token = credentials.refreshAccessToken(null);
+    assertEquals("final-iam-token-null-transport", token.getTokenValue());
+    assertTrue(sourceRefreshed.get());
+    assertEquals(
+        "Bearer intermediate-sts-token-null",
+        credentialsTransportFactory
+            .getTransport()
+            .getRequest()
+            .getFirstHeaderValue("Authorization"));
+
+    // Verify subsequent no-arg refreshAccessToken() uses refreshIfExpired() and reuses cached
+    // source token
+    sourceRefreshed.set(false);
+    credentialsTransportFactory
+        .getTransport()
+        .addStatusCodeAndMessage(HttpStatusCodes.STATUS_CODE_OK, "");
+    AccessToken token2 = credentials.refreshAccessToken();
+    assertEquals("final-iam-token-null-transport", token2.getTokenValue());
+    assertFalse(sourceRefreshed.get());
+  }
+
+  @Test
+  void
+      refreshAccessToken_externalAccountSource_appliesCloudPlatformScopeToSourceAndTargetScopeToIam()
+          throws IOException {
+    MockExternalAccountCredentialsTransport stsTransport =
+        new MockExternalAccountCredentialsTransport();
+    stsTransport.setExpireTime(getDefaultExpireTime());
+
+    MockIAMCredentialsServiceTransportFactory iamTransportFactory =
+        new MockIAMCredentialsServiceTransportFactory();
+    iamTransportFactory.getTransport().setTargetPrincipal(IMPERSONATED_CLIENT_EMAIL);
+    iamTransportFactory.getTransport().setAccessToken("final-iam-token");
+    iamTransportFactory.getTransport().setExpireTime(getDefaultExpireTime());
+    iamTransportFactory.getTransport().addStatusCodeAndMessage(HttpStatusCodes.STATUS_CODE_OK, "");
+
+    IdentityPoolCredentials sourceCredentials =
+        IdentityPoolCredentials.newBuilder()
+            .setAudience(
+                "//iam.googleapis.com/projects/123/locations/global/workloadIdentityPools/pool/providers/provider")
+            .setSubjectTokenType("urn:ietf:params:oauth:token-type:id_token")
+            .setSubjectTokenSupplier(context -> "subject-token")
+            .setScopes(
+                Collections.singletonList("https://www.googleapis.com/auth/devstorage.read_only"))
+            .setTokenUrl(stsTransport.getStsUrl())
+            .setHttpTransportFactory(() -> stsTransport)
+            .build();
+
+    List<String> targetScopes = Arrays.asList("https://www.googleapis.com/auth/bigquery");
+    ImpersonatedCredentials impersonated =
+        ImpersonatedCredentials.newBuilder()
+            .setSourceCredentials(sourceCredentials)
+            .setTargetPrincipal(IMPERSONATED_CLIENT_EMAIL)
+            .setScopes(targetScopes)
+            .setLifetime(VALID_LIFETIME)
+            .setHttpTransportFactory(iamTransportFactory)
+            .build();
+
+    AccessToken token = impersonated.refreshAccessToken();
+    assertEquals("final-iam-token", token.getTokenValue());
+
+    // Verify STS request preserved existing source scope and added cloud-platform scope
+    String stsContent = stsTransport.getRequests().get(0).getContentAsString();
+    Map<String, String> stsParams = TestUtils.parseQuery(stsContent);
+    assertEquals(
+        "https://www.googleapis.com/auth/devstorage.read_only " + OAuth2Utils.CLOUD_PLATFORM_SCOPE,
+        stsParams.get("scope"));
+
+    // Verify IAM request received the target bigquery scope
+    assertTrue(
+        iamTransportFactory
+            .getTransport()
+            .getRequest()
+            .getContentAsString()
+            .contains("https://www.googleapis.com/auth/bigquery"));
+  }
+
+  @Test
+  void refreshAccessToken_withoutCycleTransportFactory_externalAccountSourceRetriesOn401FromIam()
+      throws IOException {
+    AtomicInteger sourceRefreshCount = new AtomicInteger(0);
+    ExternalAccountCredentials mockExternalAccountCredentials =
+        new IdentityPoolCredentials(
+            IdentityPoolCredentials.newBuilder()
+                .setAudience(
+                    "//iam.googleapis.com/projects/123/locations/global/workloadIdentityPools/pool/providers/provider")
+                .setSubjectTokenType("urn:ietf:params:oauth:token-type:id_token")
+                .setSubjectTokenSupplier(context -> "token")
+                .setScopes(Collections.singletonList(OAuth2Utils.CLOUD_PLATFORM_SCOPE))
+                .setTokenUrl("https://sts.googleapis.com/v1/token")) {
+          @Override
+          public AccessToken refreshAccessToken() {
+            int count = sourceRefreshCount.incrementAndGet();
+            return new AccessToken("intermediate-sts-token-" + count, null);
+          }
+        };
+
+    MockIAMCredentialsServiceTransportFactory credentialsTransportFactory =
+        new MockIAMCredentialsServiceTransportFactory();
+    credentialsTransportFactory.getTransport().setTargetPrincipal(IMPERSONATED_CLIENT_EMAIL);
+    credentialsTransportFactory.getTransport().setAccessToken("final-iam-token-after-retry");
+    credentialsTransportFactory.getTransport().setExpireTime(getDefaultExpireTime());
+    // First IAM call returns 401 Unauthorized, second returns 200 OK
+    credentialsTransportFactory
+        .getTransport()
+        .addStatusCodeAndMessage(HttpStatusCodes.STATUS_CODE_UNAUTHORIZED, "Unauthorized");
+    credentialsTransportFactory
+        .getTransport()
+        .addStatusCodeAndMessage(HttpStatusCodes.STATUS_CODE_OK, "");
+
+    ImpersonatedCredentials credentials =
+        ImpersonatedCredentials.newBuilder()
+            .setSourceCredentials(mockExternalAccountCredentials)
+            .setTargetPrincipal(IMPERSONATED_CLIENT_EMAIL)
+            .setScopes(IMMUTABLE_SCOPES_LIST)
+            .setLifetime(VALID_LIFETIME)
+            .setHttpTransportFactory(credentialsTransportFactory)
+            .build();
+
+    AccessToken token = credentials.refreshAccessToken();
+    assertEquals("final-iam-token-after-retry", token.getTokenValue());
+    assertEquals(2, sourceRefreshCount.get());
+    assertEquals(
+        "Bearer intermediate-sts-token-2",
+        credentialsTransportFactory
+            .getTransport()
+            .getRequest()
+            .getFirstHeaderValue("Authorization"));
+  }
+
+  @Test
+  void fromStream_matchingTopLevelUniverseDomain_loads() throws IOException {
+    GenericJson json = serviceAccountImpersonationJson(NONGDU_IMPERSONATION_URL);
+    setSourceUniverseDomain(json, TEST_UNIVERSE_DOMAIN);
+    json.put("universe_domain", TEST_UNIVERSE_DOMAIN);
+
+    ImpersonatedCredentials credentials =
+        ImpersonatedCredentials.fromStream(TestUtils.jsonToInputStream(json));
+
+    assertEquals(TEST_UNIVERSE_DOMAIN, credentials.getUniverseDomain());
+    assertTrue(credentials.isExplicitUniverseDomain());
+  }
+
+  @Test
+  void fromStream_topLevelUniverseDomainMismatchesUserSource_throwsIOException()
+      throws IOException {
+    // authorized_user sources always report the default universe.
+    GenericJson json =
+        buildImpersonationCredentialsJson(
+            NONGDU_IMPERSONATION_URL,
+            null,
+            null,
+            USER_ACCOUNT_CLIENT_ID,
+            USER_ACCOUNT_CLIENT_SECRET,
+            REFRESH_TOKEN,
+            IMMUTABLE_SCOPES_LIST);
+    json.put("universe_domain", TEST_UNIVERSE_DOMAIN);
+    InputStream stream = TestUtils.jsonToInputStream(json);
+
+    assertThrows(IOException.class, () -> ImpersonatedCredentials.fromStream(stream));
+  }
+
+  @Test
+  void sign_withImpersonationUrlFromStream_usesOverrideSignBlobEndpoint() throws IOException {
+    List<String> requestedUrls = new ArrayList<>();
+    GenericJson json = serviceAccountImpersonationJson(NONGDU_IMPERSONATION_URL);
+    ImpersonatedCredentials credentials =
+        ImpersonatedCredentials.fromStream(
+            TestUtils.jsonToInputStream(json), recordingSignBlobTransportFactory(requestedUrls));
+
+    credentials.sign(new byte[] {0x1});
+
+    assertEquals(
+        Collections.singletonList(
+            String.format(
+                IamUtils.IAM_SIGN_BLOB_ENDPOINT_FORMAT,
+                TEST_UNIVERSE_DOMAIN,
+                IMPERSONATED_CLIENT_EMAIL)),
+        requestedUrls);
+  }
+
+  @Test
+  void sign_withPscImpersonationUrl_usesPscSignBlobEndpoint() throws IOException {
+    String pscUrl =
+        "https://iamcredentials-myendpoint.p.googleapis.com/v1/projects/-/serviceAccounts/"
+            + IMPERSONATED_CLIENT_EMAIL;
+    List<String> requestedUrls = new ArrayList<>();
+    GenericJson json = serviceAccountImpersonationJson(pscUrl + ":generateAccessToken");
+    ImpersonatedCredentials credentials =
+        ImpersonatedCredentials.fromStream(
+            TestUtils.jsonToInputStream(json), recordingSignBlobTransportFactory(requestedUrls));
+
+    credentials.sign(new byte[] {0x1});
+
+    assertEquals(Collections.singletonList(pscUrl + ":signBlob"), requestedUrls);
+  }
+
+  @Test
+  void idTokenWithAudience_withImpersonationUrlFromStream_usesOverrideGenerateIdTokenEndpoint()
+      throws IOException {
+    List<String> requestedUrls = new ArrayList<>();
+    GenericJson json = serviceAccountImpersonationJson(NONGDU_IMPERSONATION_URL);
+    ImpersonatedCredentials credentials =
+        ImpersonatedCredentials.fromStream(
+            TestUtils.jsonToInputStream(json), recordingIdTokenTransportFactory(requestedUrls));
+
+    credentials.idTokenWithAudience("https://foo.bar", null);
+
+    assertEquals(
+        Collections.singletonList(
+            String.format(
+                IamUtils.IAM_ID_TOKEN_ENDPOINT_FORMAT,
+                TEST_UNIVERSE_DOMAIN,
+                IMPERSONATED_CLIENT_EMAIL)),
+        requestedUrls);
+  }
+
+  @Test
+  void idTokenWithAudience_withBaseHostOverride_throwsIOExceptionWithoutNetworkCall()
+      throws IOException {
+    List<String> requestedUrls = new ArrayList<>();
+    ImpersonatedCredentials credentials =
+        credentialsWithOverride(
+            "https://iamcredentials." + TEST_UNIVERSE_DOMAIN,
+            recordingIdTokenTransportFactory(requestedUrls));
+
+    assertThrows(IOException.class, () -> credentials.idTokenWithAudience("https://foo.bar", null));
+    assertEquals(Collections.emptyList(), requestedUrls);
+  }
+
+  private static GenericJson serviceAccountImpersonationJson(String impersonationUrl) {
+    return buildImpersonationCredentialsJson(impersonationUrl, null, null, Collections.emptyList());
+  }
+
+  @SuppressWarnings("unchecked")
+  private static void setSourceUniverseDomain(GenericJson json, String universeDomain) {
+    ((Map<String, Object>) json.get("source_credentials")).put("universe_domain", universeDomain);
+  }
+
+  private static ImpersonatedCredentials credentialsWithOverride(
+      String iamEndpointOverride, HttpTransportFactory transportFactory) throws IOException {
+    return ImpersonatedCredentials.newBuilder()
+        .setSourceCredentials(getSourceCredentials())
+        .setTargetPrincipal(IMPERSONATED_CLIENT_EMAIL)
+        .setScopes(Collections.emptyList())
+        .setIamEndpointOverride(iamEndpointOverride)
+        .setHttpTransportFactory(transportFactory)
+        .build();
+  }
+
+  private static HttpTransportFactory recordingSignBlobTransportFactory(
+      List<String> requestedUrls) {
+    return recordingIamTransportFactory(requestedUrls, "{\"signedBlob\":\"3q2+\"}");
+  }
+
+  private static HttpTransportFactory recordingIdTokenTransportFactory(List<String> requestedUrls) {
+    return recordingIamTransportFactory(requestedUrls, "{\"token\":\"" + STANDARD_ID_TOKEN + "\"}");
+  }
+
+  private static HttpTransportFactory recordingIamTransportFactory(
+      List<String> requestedUrls, String responseJson) {
+    return () ->
+        new MockHttpTransport() {
+          @Override
+          public LowLevelHttpRequest buildRequest(String method, String url) {
+            requestedUrls.add(url);
+            return new MockLowLevelHttpRequest(url) {
+              @Override
+              public LowLevelHttpResponse execute() {
+                return new MockLowLevelHttpResponse()
+                    .setStatusCode(HttpStatusCodes.STATUS_CODE_OK)
+                    .setContentType("application/json")
+                    .setContent(responseJson);
+              }
+            };
+          }
+        };
   }
 }

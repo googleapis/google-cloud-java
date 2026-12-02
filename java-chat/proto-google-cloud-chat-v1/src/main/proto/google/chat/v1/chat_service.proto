@@ -22,6 +22,7 @@ import "google/chat/v1/attachment.proto";
 import "google/chat/v1/availability.proto";
 import "google/chat/v1/membership.proto";
 import "google/chat/v1/message.proto";
+import "google/chat/v1/message_pin.proto";
 import "google/chat/v1/reaction.proto";
 import "google/chat/v1/section.proto";
 import "google/chat/v1/space.proto";
@@ -77,6 +78,8 @@ service ChatService {
       "https://www.googleapis.com/auth/chat.messages.readonly,"
       "https://www.googleapis.com/auth/chat.spaces,"
       "https://www.googleapis.com/auth/chat.spaces.create,"
+      "https://www.googleapis.com/auth/chat.spaces.pins,"
+      "https://www.googleapis.com/auth/chat.spaces.pins.readonly,"
       "https://www.googleapis.com/auth/chat.spaces.readonly,"
       "https://www.googleapis.com/auth/chat.users.availability,"
       "https://www.googleapis.com/auth/chat.users.availability.readonly,"
@@ -981,6 +984,61 @@ service ChatService {
     option (google.api.method_signature) = "name";
   }
 
+  // Lists message pins in a space. Users can pin important messages in spaces
+  // for easy access. For more information, see [Pin or unpin a conversation in
+  // Google Chat](https://support.google.com/chat/answer/15622437).
+  //
+  // Requires [user
+  // authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+  // with one of the following [authorization
+  // scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+  //
+  //   - `https://www.googleapis.com/auth/chat.spaces.pins.readonly`
+  //   - `https://www.googleapis.com/auth/chat.spaces.pins`
+  //   - `https://www.googleapis.com/auth/chat.spaces.readonly`
+  //   - `https://www.googleapis.com/auth/chat.spaces`
+  rpc ListMessagePins(ListMessagePinsRequest)
+      returns (ListMessagePinsResponse) {
+    option (google.api.http) = {
+      get: "/v1/{parent=spaces/*}/messagePins"
+    };
+    option (google.api.method_signature) = "parent";
+  }
+
+  // Creates a message pin.
+  //
+  // Requires [user
+  // authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+  // with one of the following [authorization
+  // scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+  //
+  //   - `https://www.googleapis.com/auth/chat.spaces.pins`
+  //   - `https://www.googleapis.com/auth/chat.spaces`
+  rpc CreateMessagePin(CreateMessagePinRequest) returns (MessagePin) {
+    option (google.api.http) = {
+      post: "/v1/{parent=spaces/*}/messagePins"
+      body: "message_pin"
+    };
+    option (google.api.method_signature) = "parent,message_pin";
+  }
+
+  // Deletes a message pin.
+  //
+  // Requires [user
+  // authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+  // with one of the following [authorization
+  // scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+  //
+  //   - `https://www.googleapis.com/auth/chat.spaces.pins`
+  //   - `https://www.googleapis.com/auth/chat.spaces`
+  rpc DeleteMessagePin(DeleteMessagePinRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/v1/{name=spaces/*/messagePins/*}"
+    };
+    option (google.api.method_signature) = "name";
+  }
+
   // Creates a custom emoji.
   //
   // Custom emojis are only available for Google Workspace accounts, and the
@@ -1510,5 +1568,26 @@ service ChatService {
       body: "*"
     };
     option (google.api.method_signature) = "name,target_section";
+  }
+
+  // Replaces the cards included in a message.
+  //
+  // A Chat app can only replace cards on a human-created message if the message
+  // already contains cards, and the cards were created by the app.
+  //
+  // If the app replaces the cards with an empty list, the cards are removed.
+  // After removing the cards, the app cannot add cards back to the message.
+  //
+  // Requires [app
+  // authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+  // with the [authorization
+  // scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+  //   - `https://www.googleapis.com/auth/chat.bot`
+  rpc ReplaceMessageCards(ReplaceMessageCardsRequest)
+      returns (ReplaceMessageCardsResponse) {
+    option (google.api.http) = {
+      post: "/v1/{name=spaces/*/messages/*}:replaceCards"
+      body: "*"
+    };
   }
 }

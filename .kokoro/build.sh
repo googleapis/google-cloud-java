@@ -86,15 +86,16 @@ case ${JOB_TYPE} in
       install_modules "${BUILD_SUBDIR}"
     else
       install_modules "sdk-platform-java"
-      mvn install \
-        -B -ntp \
-        -Pquick-build \
-        -Dorg.slf4j.simpleLogger.showDateTime=true \
-        -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
-        -Dmaven.wagon.http.retryHandler.count=5 \
-        -DskipTests=true \
-        --also-make \
-        -T 1C
+      retry_with_backoff 3 10 \
+        mvn install \
+          -B -ntp \
+          -Pquick-build \
+          -Dorg.slf4j.simpleLogger.showDateTime=true \
+          -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
+          -Dmaven.wagon.http.retryHandler.count=5 \
+          -DskipTests=true \
+          --also-make \
+          -T 1C
     fi
     ;;
   integration)
@@ -190,6 +191,14 @@ case ${JOB_TYPE} in
       echo "Not running GraalVM checks -- No changes in relevant modules"
     fi
     ;;
+  graalvm-nightly)
+    # The nightly jobs test a fixed list of modules. See graalvm_nightly_modules in common.sh.
+    generate_graalvm_nightly_modules_list
+    printf "Running nightly GraalVM checks for:\n%s\n" "${module_list}"
+    setup_cloud "$module_list"
+    install_modules "$module_list"
+    run_graalvm_tests "$module_list"
+    ;;
   graalvm-single)
     if [[ "$(release_please_snapshot_pull_request)" == "true" ]]; then
       echo "Not running GraalVM checks -- this is Release Please SNAPSHOT pull request."
@@ -238,7 +247,7 @@ case ${JOB_TYPE} in
         # Format those specific modules instead of the entire codebase, reducing format check time.
         # The --relative flag is when building in the submodule as only files modified in the module
         # should be accounted for.
-        changed_file_list=$(git diff --name-only "${BASE_SHA}" "${HEAD_SHA}" --relative)
+        changed_file_list=$(git diff --name-only "${BASE_SHA}...${HEAD_SHA}" --relative)
         echo "${changed_file_list}"
 
         has_code_change="false"
@@ -273,12 +282,17 @@ case ${JOB_TYPE} in
                     # - samples are handwritten by developers
                     # - benchmarks are handwritten by developers
                     # - proto-*/grpc-* are generated code and should use the compiler format
+                    # - monolithic java-grafeas, proto-data-manager-*, proto-admin-*, and proto-ad-manager-* contain protoc-generated code
                     # - *-bom/parents are POM-only and contain no Java source
                     if [[ "${dir}" != *"samples"* ]] && \
                        [[ "${dir}" != *"java-showcase"* ]] && \
                        [[ "$(basename "${dir}")" != *"benchmark"* ]] && \
                        [[ "$(basename "${dir}")" != "proto-google-"* ]] && \
+                       [[ "$(basename "${dir}")" != "proto-data-manager-"* ]] && \
+                       [[ "$(basename "${dir}")" != "proto-admin-"* ]] && \
+                       [[ "$(basename "${dir}")" != "proto-ad-manager-"* ]] && \
                        [[ "$(basename "${dir}")" != "grpc-google-"* ]] && \
+                       [[ "$(basename "${dir}")" != "java-grafeas" ]] && \
                        [[ "$(basename "${dir}")" != *"-bom" ]] && \
                        [[ "$(basename "${dir}")" != "google-cloud-pom-parent" ]] && \
                        [[ "$(basename "${dir}")" != "dependency-analyzer" ]] && \
@@ -301,6 +315,9 @@ case ${JOB_TYPE} in
             unique_modules=$(printf '%s\n' "${changed_modules[@]}" | sort -u | paste -sd ',' -)
             MODULE_FILTER="-pl ${unique_modules}"
             echo "Formatting only changed modules: ${unique_modules}"
+        else
+            echo "No formatting-eligible Java modules affected. Skipping linter check."
+            exit 0
         fi
     else
         echo "BASE_SHA or HEAD_SHA is empty. Cannot continue linting."
@@ -364,6 +381,10 @@ bash .kokoro/coerce_logs.sh
 if [[ "${ENABLE_FLAKYBOT}" == "true" ]]; then
   chmod +x ${KOKORO_GFILE_DIR}/linux_amd64/flakybot
   ${KOKORO_GFILE_DIR}/linux_amd64/flakybot -repo=googleapis/google-cloud-java
+fi
+
+if [[ "${CLEANUP_TARGET_DIRS}" == "true" ]]; then
+  cleanup_non_report_targets "${scriptDir:?}/.."
 fi
 
 echo "exiting with ${RETURN_CODE}"

@@ -584,25 +584,6 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The domain name of the advertiser.
-     *
-     *
-     *
-     * Corresponds to "Landing page domain" in the Ad Manager UI.
-     *
-     * Compatible with the following report types: `HISTORICAL`, `REACH`
-     *
-     * Data format: `STRING`
-     * </pre>
-     *
-     * <code>ADVERTISER_DOMAIN_NAME = 242 [deprecated = true];</code>
-     */
-    @java.lang.Deprecated
-    ADVERTISER_DOMAIN_NAME(5, 242),
-    /**
-     *
-     *
-     * <pre>
      * The ID used in an external system for advertiser identification
      *
      *
@@ -616,7 +597,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ADVERTISER_EXTERNAL_ID = 228;</code>
      */
-    ADVERTISER_EXTERNAL_ID(6, 228),
+    ADVERTISER_EXTERNAL_ID(5, 228),
     /**
      *
      *
@@ -635,7 +616,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ADVERTISER_ID = 131;</code>
      */
-    ADVERTISER_ID(7, 131),
+    ADVERTISER_ID(6, 131),
     /**
      *
      *
@@ -654,7 +635,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ADVERTISER_LABELS = 230;</code>
      */
-    ADVERTISER_LABELS(8, 230),
+    ADVERTISER_LABELS(7, 230),
     /**
      *
      *
@@ -673,7 +654,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ADVERTISER_LABEL_IDS = 229;</code>
      */
-    ADVERTISER_LABEL_IDS(9, 229),
+    ADVERTISER_LABEL_IDS(8, 229),
     /**
      *
      *
@@ -692,7 +673,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ADVERTISER_NAME = 132;</code>
      */
-    ADVERTISER_NAME(10, 132),
+    ADVERTISER_NAME(9, 132),
     /**
      *
      *
@@ -710,7 +691,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ADVERTISER_PRIMARY_CONTACT = 227;</code>
      */
-    ADVERTISER_PRIMARY_CONTACT(11, 227),
+    ADVERTISER_PRIMARY_CONTACT(10, 227),
     /**
      *
      *
@@ -729,7 +710,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ADVERTISER_STATUS = 471;</code>
      */
-    ADVERTISER_STATUS(12, 471),
+    ADVERTISER_STATUS(11, 471),
     /**
      *
      *
@@ -747,7 +728,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ADVERTISER_STATUS_NAME = 472;</code>
      */
-    ADVERTISER_STATUS_NAME(13, 472),
+    ADVERTISER_STATUS_NAME(12, 472),
     /**
      *
      *
@@ -767,7 +748,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ADVERTISER_TYPE = 473;</code>
      */
-    ADVERTISER_TYPE(14, 473),
+    ADVERTISER_TYPE(13, 473),
     /**
      *
      *
@@ -786,7 +767,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ADVERTISER_TYPE_NAME = 474;</code>
      */
-    ADVERTISER_TYPE_NAME(15, 474),
+    ADVERTISER_TYPE_NAME(14, 474),
     /**
      *
      *
@@ -805,7 +786,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ADVERTISER_VERTICAL = 580;</code>
      */
-    ADVERTISER_VERTICAL(16, 580),
+    ADVERTISER_VERTICAL(15, 580),
     /**
      *
      *
@@ -825,7 +806,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ADX_PRODUCT = 499;</code>
      */
-    ADX_PRODUCT(17, 499),
+    ADX_PRODUCT(16, 499),
     /**
      *
      *
@@ -845,7 +826,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ADX_PRODUCT_NAME = 500;</code>
      */
-    ADX_PRODUCT_NAME(18, 500),
+    ADX_PRODUCT_NAME(17, 500),
     /**
      *
      *
@@ -864,7 +845,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXPERIENCES_TYPE = 641;</code>
      */
-    AD_EXPERIENCES_TYPE(19, 641),
+    AD_EXPERIENCES_TYPE(18, 641),
     /**
      *
      *
@@ -882,7 +863,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXPERIENCES_TYPE_NAME = 642;</code>
      */
-    AD_EXPERIENCES_TYPE_NAME(20, 642),
+    AD_EXPERIENCES_TYPE_NAME(19, 642),
     /**
      *
      *
@@ -902,7 +883,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_LOCATION = 390;</code>
      */
-    AD_LOCATION(21, 390),
+    AD_LOCATION(20, 390),
     /**
      *
      *
@@ -921,7 +902,151 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_LOCATION_NAME = 391;</code>
      */
-    AD_LOCATION_NAME(22, 391),
+    AD_LOCATION_NAME(21, 391),
+    /**
+     *
+     *
+     * <pre>
+     * The ID of an ad product add-on.
+     *
+     *
+     *
+     * Corresponds to "Ad product add-on ID" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `IDENTIFIER`
+     * </pre>
+     *
+     * <code>AD_PRODUCT_ADD_ON_ID = 846;</code>
+     */
+    AD_PRODUCT_ADD_ON_ID(22, 846),
+    /**
+     *
+     *
+     * <pre>
+     * The list of IDs of ad product add-ons.
+     *
+     *
+     *
+     * Corresponds to "Ad product add-on ID (all)" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `IDENTIFIER_LIST`
+     * </pre>
+     *
+     * <code>AD_PRODUCT_ADD_ON_ID_ALL = 847;</code>
+     */
+    AD_PRODUCT_ADD_ON_ID_ALL(23, 847),
+    /**
+     *
+     *
+     * <pre>
+     * The name of an ad product add-on.
+     *
+     *
+     *
+     * Corresponds to "Ad product add-on" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>AD_PRODUCT_ADD_ON_NAME = 848;</code>
+     */
+    AD_PRODUCT_ADD_ON_NAME(24, 848),
+    /**
+     *
+     *
+     * <pre>
+     * The list of names of ad product add-ons.
+     *
+     *
+     *
+     * Corresponds to "Ad product add-on (all)" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING_LIST`
+     * </pre>
+     *
+     * <code>AD_PRODUCT_ADD_ON_NAME_ALL = 849;</code>
+     */
+    AD_PRODUCT_ADD_ON_NAME_ALL(25, 849),
+    /**
+     *
+     *
+     * <pre>
+     * The ID of an ad product.
+     *
+     *
+     *
+     * Corresponds to "Ad product ID" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `IDENTIFIER`
+     * </pre>
+     *
+     * <code>AD_PRODUCT_ID = 850;</code>
+     */
+    AD_PRODUCT_ID(26, 850),
+    /**
+     *
+     *
+     * <pre>
+     * The name of an ad product.
+     *
+     *
+     *
+     * Corresponds to "Ad product" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>AD_PRODUCT_NAME = 851;</code>
+     */
+    AD_PRODUCT_NAME(27, 851),
+    /**
+     *
+     *
+     * <pre>
+     * The ID of an ad product rate card.
+     *
+     *
+     *
+     * Corresponds to "Ad product rate card ID" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `IDENTIFIER`
+     * </pre>
+     *
+     * <code>AD_PRODUCT_RATE_CARD_ID = 852;</code>
+     */
+    AD_PRODUCT_RATE_CARD_ID(28, 852),
+    /**
+     *
+     *
+     * <pre>
+     * The name of an ad product rate card.
+     *
+     *
+     *
+     * Corresponds to "Ad product rate card" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>AD_PRODUCT_RATE_CARD_NAME = 853;</code>
+     */
+    AD_PRODUCT_RATE_CARD_NAME(29, 853),
     /**
      *
      *
@@ -939,7 +1064,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_REQUEST_SIZES = 541;</code>
      */
-    AD_REQUEST_SIZES(23, 541),
+    AD_REQUEST_SIZES(30, 541),
     /**
      *
      *
@@ -957,7 +1082,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_TECHNOLOGY_PROVIDER_DOMAIN = 620;</code>
      */
-    AD_TECHNOLOGY_PROVIDER_DOMAIN(24, 620),
+    AD_TECHNOLOGY_PROVIDER_DOMAIN(31, 620),
     /**
      *
      *
@@ -975,7 +1100,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_TECHNOLOGY_PROVIDER_ID = 621;</code>
      */
-    AD_TECHNOLOGY_PROVIDER_ID(25, 621),
+    AD_TECHNOLOGY_PROVIDER_ID(32, 621),
     /**
      *
      *
@@ -993,7 +1118,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_TECHNOLOGY_PROVIDER_NAME = 622;</code>
      */
-    AD_TECHNOLOGY_PROVIDER_NAME(26, 622),
+    AD_TECHNOLOGY_PROVIDER_NAME(33, 622),
     /**
      *
      *
@@ -1012,7 +1137,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_TYPE = 497;</code>
      */
-    AD_TYPE(27, 497),
+    AD_TYPE(34, 497),
     /**
      *
      *
@@ -1030,7 +1155,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_TYPE_NAME = 498;</code>
      */
-    AD_TYPE_NAME(28, 498),
+    AD_TYPE_NAME(35, 498),
     /**
      *
      *
@@ -1049,7 +1174,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_CODE = 64;</code>
      */
-    AD_UNIT_CODE(29, 64),
+    AD_UNIT_CODE(36, 64),
     /**
      *
      *
@@ -1069,7 +1194,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_CODE_LEVEL_1 = 65;</code>
      */
-    AD_UNIT_CODE_LEVEL_1(30, 65),
+    AD_UNIT_CODE_LEVEL_1(37, 65),
     /**
      *
      *
@@ -1089,7 +1214,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_CODE_LEVEL_10 = 74;</code>
      */
-    AD_UNIT_CODE_LEVEL_10(31, 74),
+    AD_UNIT_CODE_LEVEL_10(38, 74),
     /**
      *
      *
@@ -1109,7 +1234,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_CODE_LEVEL_11 = 75;</code>
      */
-    AD_UNIT_CODE_LEVEL_11(32, 75),
+    AD_UNIT_CODE_LEVEL_11(39, 75),
     /**
      *
      *
@@ -1129,7 +1254,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_CODE_LEVEL_12 = 76;</code>
      */
-    AD_UNIT_CODE_LEVEL_12(33, 76),
+    AD_UNIT_CODE_LEVEL_12(40, 76),
     /**
      *
      *
@@ -1149,7 +1274,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_CODE_LEVEL_13 = 77;</code>
      */
-    AD_UNIT_CODE_LEVEL_13(34, 77),
+    AD_UNIT_CODE_LEVEL_13(41, 77),
     /**
      *
      *
@@ -1169,7 +1294,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_CODE_LEVEL_14 = 78;</code>
      */
-    AD_UNIT_CODE_LEVEL_14(35, 78),
+    AD_UNIT_CODE_LEVEL_14(42, 78),
     /**
      *
      *
@@ -1189,7 +1314,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_CODE_LEVEL_15 = 79;</code>
      */
-    AD_UNIT_CODE_LEVEL_15(36, 79),
+    AD_UNIT_CODE_LEVEL_15(43, 79),
     /**
      *
      *
@@ -1209,7 +1334,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_CODE_LEVEL_16 = 80;</code>
      */
-    AD_UNIT_CODE_LEVEL_16(37, 80),
+    AD_UNIT_CODE_LEVEL_16(44, 80),
     /**
      *
      *
@@ -1229,7 +1354,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_CODE_LEVEL_2 = 66;</code>
      */
-    AD_UNIT_CODE_LEVEL_2(38, 66),
+    AD_UNIT_CODE_LEVEL_2(45, 66),
     /**
      *
      *
@@ -1249,7 +1374,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_CODE_LEVEL_3 = 67;</code>
      */
-    AD_UNIT_CODE_LEVEL_3(39, 67),
+    AD_UNIT_CODE_LEVEL_3(46, 67),
     /**
      *
      *
@@ -1269,7 +1394,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_CODE_LEVEL_4 = 68;</code>
      */
-    AD_UNIT_CODE_LEVEL_4(40, 68),
+    AD_UNIT_CODE_LEVEL_4(47, 68),
     /**
      *
      *
@@ -1289,7 +1414,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_CODE_LEVEL_5 = 69;</code>
      */
-    AD_UNIT_CODE_LEVEL_5(41, 69),
+    AD_UNIT_CODE_LEVEL_5(48, 69),
     /**
      *
      *
@@ -1309,7 +1434,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_CODE_LEVEL_6 = 70;</code>
      */
-    AD_UNIT_CODE_LEVEL_6(42, 70),
+    AD_UNIT_CODE_LEVEL_6(49, 70),
     /**
      *
      *
@@ -1329,7 +1454,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_CODE_LEVEL_7 = 71;</code>
      */
-    AD_UNIT_CODE_LEVEL_7(43, 71),
+    AD_UNIT_CODE_LEVEL_7(50, 71),
     /**
      *
      *
@@ -1349,7 +1474,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_CODE_LEVEL_8 = 72;</code>
      */
-    AD_UNIT_CODE_LEVEL_8(44, 72),
+    AD_UNIT_CODE_LEVEL_8(51, 72),
     /**
      *
      *
@@ -1369,7 +1494,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_CODE_LEVEL_9 = 73;</code>
      */
-    AD_UNIT_CODE_LEVEL_9(45, 73),
+    AD_UNIT_CODE_LEVEL_9(52, 73),
     /**
      *
      *
@@ -1389,7 +1514,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_ID = 25;</code>
      */
-    AD_UNIT_ID(46, 25),
+    AD_UNIT_ID(53, 25),
     /**
      *
      *
@@ -1410,7 +1535,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_ID_ALL_LEVEL = 27;</code>
      */
-    AD_UNIT_ID_ALL_LEVEL(47, 27),
+    AD_UNIT_ID_ALL_LEVEL(54, 27),
     /**
      *
      *
@@ -1429,7 +1554,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_ID_LEVEL_1 = 30;</code>
      */
-    AD_UNIT_ID_LEVEL_1(48, 30),
+    AD_UNIT_ID_LEVEL_1(55, 30),
     /**
      *
      *
@@ -1448,7 +1573,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_ID_LEVEL_10 = 48;</code>
      */
-    AD_UNIT_ID_LEVEL_10(49, 48),
+    AD_UNIT_ID_LEVEL_10(56, 48),
     /**
      *
      *
@@ -1467,7 +1592,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_ID_LEVEL_11 = 50;</code>
      */
-    AD_UNIT_ID_LEVEL_11(50, 50),
+    AD_UNIT_ID_LEVEL_11(57, 50),
     /**
      *
      *
@@ -1486,7 +1611,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_ID_LEVEL_12 = 52;</code>
      */
-    AD_UNIT_ID_LEVEL_12(51, 52),
+    AD_UNIT_ID_LEVEL_12(58, 52),
     /**
      *
      *
@@ -1506,7 +1631,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_ID_LEVEL_13 = 54;</code>
      */
-    AD_UNIT_ID_LEVEL_13(52, 54),
+    AD_UNIT_ID_LEVEL_13(59, 54),
     /**
      *
      *
@@ -1526,7 +1651,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_ID_LEVEL_14 = 56;</code>
      */
-    AD_UNIT_ID_LEVEL_14(53, 56),
+    AD_UNIT_ID_LEVEL_14(60, 56),
     /**
      *
      *
@@ -1545,7 +1670,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_ID_LEVEL_15 = 58;</code>
      */
-    AD_UNIT_ID_LEVEL_15(54, 58),
+    AD_UNIT_ID_LEVEL_15(61, 58),
     /**
      *
      *
@@ -1564,7 +1689,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_ID_LEVEL_16 = 60;</code>
      */
-    AD_UNIT_ID_LEVEL_16(55, 60),
+    AD_UNIT_ID_LEVEL_16(62, 60),
     /**
      *
      *
@@ -1583,7 +1708,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_ID_LEVEL_2 = 32;</code>
      */
-    AD_UNIT_ID_LEVEL_2(56, 32),
+    AD_UNIT_ID_LEVEL_2(63, 32),
     /**
      *
      *
@@ -1602,7 +1727,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_ID_LEVEL_3 = 34;</code>
      */
-    AD_UNIT_ID_LEVEL_3(57, 34),
+    AD_UNIT_ID_LEVEL_3(64, 34),
     /**
      *
      *
@@ -1621,7 +1746,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_ID_LEVEL_4 = 36;</code>
      */
-    AD_UNIT_ID_LEVEL_4(58, 36),
+    AD_UNIT_ID_LEVEL_4(65, 36),
     /**
      *
      *
@@ -1640,7 +1765,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_ID_LEVEL_5 = 38;</code>
      */
-    AD_UNIT_ID_LEVEL_5(59, 38),
+    AD_UNIT_ID_LEVEL_5(66, 38),
     /**
      *
      *
@@ -1659,7 +1784,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_ID_LEVEL_6 = 40;</code>
      */
-    AD_UNIT_ID_LEVEL_6(60, 40),
+    AD_UNIT_ID_LEVEL_6(67, 40),
     /**
      *
      *
@@ -1678,7 +1803,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_ID_LEVEL_7 = 42;</code>
      */
-    AD_UNIT_ID_LEVEL_7(61, 42),
+    AD_UNIT_ID_LEVEL_7(68, 42),
     /**
      *
      *
@@ -1697,7 +1822,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_ID_LEVEL_8 = 44;</code>
      */
-    AD_UNIT_ID_LEVEL_8(62, 44),
+    AD_UNIT_ID_LEVEL_8(69, 44),
     /**
      *
      *
@@ -1716,7 +1841,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_ID_LEVEL_9 = 46;</code>
      */
-    AD_UNIT_ID_LEVEL_9(63, 46),
+    AD_UNIT_ID_LEVEL_9(70, 46),
     /**
      *
      *
@@ -1736,7 +1861,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_ID_TOP_LEVEL = 142;</code>
      */
-    AD_UNIT_ID_TOP_LEVEL(64, 142),
+    AD_UNIT_ID_TOP_LEVEL(71, 142),
     /**
      *
      *
@@ -1756,7 +1881,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_NAME = 26;</code>
      */
-    AD_UNIT_NAME(65, 26),
+    AD_UNIT_NAME(72, 26),
     /**
      *
      *
@@ -1777,7 +1902,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_NAME_ALL_LEVEL = 29;</code>
      */
-    AD_UNIT_NAME_ALL_LEVEL(66, 29),
+    AD_UNIT_NAME_ALL_LEVEL(73, 29),
     /**
      *
      *
@@ -1796,7 +1921,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_NAME_LEVEL_1 = 31;</code>
      */
-    AD_UNIT_NAME_LEVEL_1(67, 31),
+    AD_UNIT_NAME_LEVEL_1(74, 31),
     /**
      *
      *
@@ -1815,7 +1940,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_NAME_LEVEL_10 = 49;</code>
      */
-    AD_UNIT_NAME_LEVEL_10(68, 49),
+    AD_UNIT_NAME_LEVEL_10(75, 49),
     /**
      *
      *
@@ -1835,7 +1960,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_NAME_LEVEL_11 = 51;</code>
      */
-    AD_UNIT_NAME_LEVEL_11(69, 51),
+    AD_UNIT_NAME_LEVEL_11(76, 51),
     /**
      *
      *
@@ -1854,7 +1979,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_NAME_LEVEL_12 = 53;</code>
      */
-    AD_UNIT_NAME_LEVEL_12(70, 53),
+    AD_UNIT_NAME_LEVEL_12(77, 53),
     /**
      *
      *
@@ -1874,7 +1999,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_NAME_LEVEL_13 = 55;</code>
      */
-    AD_UNIT_NAME_LEVEL_13(71, 55),
+    AD_UNIT_NAME_LEVEL_13(78, 55),
     /**
      *
      *
@@ -1894,7 +2019,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_NAME_LEVEL_14 = 57;</code>
      */
-    AD_UNIT_NAME_LEVEL_14(72, 57),
+    AD_UNIT_NAME_LEVEL_14(79, 57),
     /**
      *
      *
@@ -1914,7 +2039,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_NAME_LEVEL_15 = 59;</code>
      */
-    AD_UNIT_NAME_LEVEL_15(73, 59),
+    AD_UNIT_NAME_LEVEL_15(80, 59),
     /**
      *
      *
@@ -1934,7 +2059,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_NAME_LEVEL_16 = 61;</code>
      */
-    AD_UNIT_NAME_LEVEL_16(74, 61),
+    AD_UNIT_NAME_LEVEL_16(81, 61),
     /**
      *
      *
@@ -1953,7 +2078,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_NAME_LEVEL_2 = 33;</code>
      */
-    AD_UNIT_NAME_LEVEL_2(75, 33),
+    AD_UNIT_NAME_LEVEL_2(82, 33),
     /**
      *
      *
@@ -1972,7 +2097,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_NAME_LEVEL_3 = 35;</code>
      */
-    AD_UNIT_NAME_LEVEL_3(76, 35),
+    AD_UNIT_NAME_LEVEL_3(83, 35),
     /**
      *
      *
@@ -1991,7 +2116,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_NAME_LEVEL_4 = 37;</code>
      */
-    AD_UNIT_NAME_LEVEL_4(77, 37),
+    AD_UNIT_NAME_LEVEL_4(84, 37),
     /**
      *
      *
@@ -2010,7 +2135,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_NAME_LEVEL_5 = 39;</code>
      */
-    AD_UNIT_NAME_LEVEL_5(78, 39),
+    AD_UNIT_NAME_LEVEL_5(85, 39),
     /**
      *
      *
@@ -2029,7 +2154,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_NAME_LEVEL_6 = 41;</code>
      */
-    AD_UNIT_NAME_LEVEL_6(79, 41),
+    AD_UNIT_NAME_LEVEL_6(86, 41),
     /**
      *
      *
@@ -2048,7 +2173,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_NAME_LEVEL_7 = 43;</code>
      */
-    AD_UNIT_NAME_LEVEL_7(80, 43),
+    AD_UNIT_NAME_LEVEL_7(87, 43),
     /**
      *
      *
@@ -2067,7 +2192,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_NAME_LEVEL_8 = 45;</code>
      */
-    AD_UNIT_NAME_LEVEL_8(81, 45),
+    AD_UNIT_NAME_LEVEL_8(88, 45),
     /**
      *
      *
@@ -2086,7 +2211,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_NAME_LEVEL_9 = 47;</code>
      */
-    AD_UNIT_NAME_LEVEL_9(82, 47),
+    AD_UNIT_NAME_LEVEL_9(89, 47),
     /**
      *
      *
@@ -2106,7 +2231,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_NAME_TOP_LEVEL = 143;</code>
      */
-    AD_UNIT_NAME_TOP_LEVEL(83, 143),
+    AD_UNIT_NAME_TOP_LEVEL(90, 143),
     /**
      *
      *
@@ -2125,7 +2250,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_REWARD_AMOUNT = 63;</code>
      */
-    AD_UNIT_REWARD_AMOUNT(84, 63),
+    AD_UNIT_REWARD_AMOUNT(91, 63),
     /**
      *
      *
@@ -2144,7 +2269,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_REWARD_TYPE = 62;</code>
      */
-    AD_UNIT_REWARD_TYPE(85, 62),
+    AD_UNIT_REWARD_TYPE(92, 62),
     /**
      *
      *
@@ -2167,7 +2292,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_STATUS = 206;</code>
      */
-    AD_UNIT_STATUS(86, 206),
+    AD_UNIT_STATUS(93, 206),
     /**
      *
      *
@@ -2186,7 +2311,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_STATUS_NAME = 207;</code>
      */
-    AD_UNIT_STATUS_NAME(87, 207),
+    AD_UNIT_STATUS_NAME(94, 207),
     /**
      *
      *
@@ -2204,7 +2329,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AGENCY_LEVEL_1_ID = 565;</code>
      */
-    AGENCY_LEVEL_1_ID(88, 565),
+    AGENCY_LEVEL_1_ID(95, 565),
     /**
      *
      *
@@ -2222,7 +2347,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AGENCY_LEVEL_1_NAME = 566;</code>
      */
-    AGENCY_LEVEL_1_NAME(89, 566),
+    AGENCY_LEVEL_1_NAME(96, 566),
     /**
      *
      *
@@ -2240,7 +2365,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AGENCY_LEVEL_2_ID = 567;</code>
      */
-    AGENCY_LEVEL_2_ID(90, 567),
+    AGENCY_LEVEL_2_ID(97, 567),
     /**
      *
      *
@@ -2258,7 +2383,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AGENCY_LEVEL_2_NAME = 568;</code>
      */
-    AGENCY_LEVEL_2_NAME(91, 568),
+    AGENCY_LEVEL_2_NAME(98, 568),
     /**
      *
      *
@@ -2276,7 +2401,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AGENCY_LEVEL_3_ID = 569;</code>
      */
-    AGENCY_LEVEL_3_ID(92, 569),
+    AGENCY_LEVEL_3_ID(99, 569),
     /**
      *
      *
@@ -2294,7 +2419,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AGENCY_LEVEL_3_NAME = 570;</code>
      */
-    AGENCY_LEVEL_3_NAME(93, 570),
+    AGENCY_LEVEL_3_NAME(100, 570),
     /**
      *
      *
@@ -2313,7 +2438,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AGE_BRACKET = 508;</code>
      */
-    AGE_BRACKET(94, 508),
+    AGE_BRACKET(101, 508),
     /**
      *
      *
@@ -2332,7 +2457,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AGE_BRACKET_NAME = 582;</code>
      */
-    AGE_BRACKET_NAME(95, 582),
+    AGE_BRACKET_NAME(102, 582),
     /**
      *
      *
@@ -2350,7 +2475,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ANALYTICS_PROPERTY_ID = 733;</code>
      */
-    ANALYTICS_PROPERTY_ID(96, 733),
+    ANALYTICS_PROPERTY_ID(103, 733),
     /**
      *
      *
@@ -2368,7 +2493,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ANALYTICS_PROPERTY_NAME = 767;</code>
      */
-    ANALYTICS_PROPERTY_NAME(97, 767),
+    ANALYTICS_PROPERTY_NAME(104, 767),
     /**
      *
      *
@@ -2387,7 +2512,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>APP_TRACKING_TRANSPARENCY_CONSENT_STATUS = 442;</code>
      */
-    APP_TRACKING_TRANSPARENCY_CONSENT_STATUS(98, 442),
+    APP_TRACKING_TRANSPARENCY_CONSENT_STATUS(105, 442),
     /**
      *
      *
@@ -2406,7 +2531,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>APP_TRACKING_TRANSPARENCY_CONSENT_STATUS_NAME = 443;</code>
      */
-    APP_TRACKING_TRANSPARENCY_CONSENT_STATUS_NAME(99, 443),
+    APP_TRACKING_TRANSPARENCY_CONSENT_STATUS_NAME(106, 443),
     /**
      *
      *
@@ -2424,7 +2549,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>APP_VERSION = 392;</code>
      */
-    APP_VERSION(100, 392),
+    APP_VERSION(107, 392),
     /**
      *
      *
@@ -2442,7 +2567,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUCTION_PACKAGE_DEAL = 579;</code>
      */
-    AUCTION_PACKAGE_DEAL(101, 579),
+    AUCTION_PACKAGE_DEAL(108, 579),
     /**
      *
      *
@@ -2460,7 +2585,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUCTION_PACKAGE_DEAL_ID = 571;</code>
      */
-    AUCTION_PACKAGE_DEAL_ID(102, 571),
+    AUCTION_PACKAGE_DEAL_ID(109, 571),
     /**
      *
      *
@@ -2478,7 +2603,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUDIENCE_SEGMENT_BILLABLE = 594;</code>
      */
-    AUDIENCE_SEGMENT_BILLABLE(103, 594),
+    AUDIENCE_SEGMENT_BILLABLE(110, 594),
     /**
      *
      *
@@ -2496,7 +2621,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUDIENCE_SEGMENT_DATA_PROVIDER_ID = 613;</code>
      */
-    AUDIENCE_SEGMENT_DATA_PROVIDER_ID(104, 613),
+    AUDIENCE_SEGMENT_DATA_PROVIDER_ID(111, 613),
     /**
      *
      *
@@ -2514,7 +2639,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUDIENCE_SEGMENT_DATA_PROVIDER_NAME = 614;</code>
      */
-    AUDIENCE_SEGMENT_DATA_PROVIDER_NAME(105, 614),
+    AUDIENCE_SEGMENT_DATA_PROVIDER_NAME(112, 614),
     /**
      *
      *
@@ -2532,7 +2657,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUDIENCE_SEGMENT_ID_BILLABLE = 595;</code>
      */
-    AUDIENCE_SEGMENT_ID_BILLABLE(106, 595),
+    AUDIENCE_SEGMENT_ID_BILLABLE(113, 595),
     /**
      *
      *
@@ -2552,7 +2677,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUDIENCE_SEGMENT_ID_TARGETED = 584;</code>
      */
-    AUDIENCE_SEGMENT_ID_TARGETED(107, 584),
+    AUDIENCE_SEGMENT_ID_TARGETED(114, 584),
     /**
      *
      *
@@ -2572,7 +2697,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUDIENCE_SEGMENT_TARGETED = 585;</code>
      */
-    AUDIENCE_SEGMENT_TARGETED(108, 585),
+    AUDIENCE_SEGMENT_TARGETED(115, 585),
     /**
      *
      *
@@ -2592,7 +2717,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUDIENCE_SEGMENT_TARGETED_AD_ID_USER_SIZE = 605;</code>
      */
-    AUDIENCE_SEGMENT_TARGETED_AD_ID_USER_SIZE(109, 605),
+    AUDIENCE_SEGMENT_TARGETED_AD_ID_USER_SIZE(116, 605),
     /**
      *
      *
@@ -2612,7 +2737,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUDIENCE_SEGMENT_TARGETED_AMAZON_FIRE_USER_SIZE = 606;</code>
      */
-    AUDIENCE_SEGMENT_TARGETED_AMAZON_FIRE_USER_SIZE(110, 606),
+    AUDIENCE_SEGMENT_TARGETED_AMAZON_FIRE_USER_SIZE(117, 606),
     /**
      *
      *
@@ -2632,7 +2757,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUDIENCE_SEGMENT_TARGETED_ANDROID_TV_USER_SIZE = 607;</code>
      */
-    AUDIENCE_SEGMENT_TARGETED_ANDROID_TV_USER_SIZE(111, 607),
+    AUDIENCE_SEGMENT_TARGETED_ANDROID_TV_USER_SIZE(118, 607),
     /**
      *
      *
@@ -2652,7 +2777,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUDIENCE_SEGMENT_TARGETED_APPLE_TV_USER_SIZE = 608;</code>
      */
-    AUDIENCE_SEGMENT_TARGETED_APPLE_TV_USER_SIZE(112, 608),
+    AUDIENCE_SEGMENT_TARGETED_APPLE_TV_USER_SIZE(119, 608),
     /**
      *
      *
@@ -2672,7 +2797,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUDIENCE_SEGMENT_TARGETED_IDFA_USER_SIZE = 609;</code>
      */
-    AUDIENCE_SEGMENT_TARGETED_IDFA_USER_SIZE(113, 609),
+    AUDIENCE_SEGMENT_TARGETED_IDFA_USER_SIZE(120, 609),
     /**
      *
      *
@@ -2692,7 +2817,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUDIENCE_SEGMENT_TARGETED_MOBILE_WEB_USER_SIZE = 610;</code>
      */
-    AUDIENCE_SEGMENT_TARGETED_MOBILE_WEB_USER_SIZE(114, 610),
+    AUDIENCE_SEGMENT_TARGETED_MOBILE_WEB_USER_SIZE(121, 610),
     /**
      *
      *
@@ -2712,7 +2837,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUDIENCE_SEGMENT_TARGETED_PLAYSTATION_USER_SIZE = 611;</code>
      */
-    AUDIENCE_SEGMENT_TARGETED_PLAYSTATION_USER_SIZE(115, 611),
+    AUDIENCE_SEGMENT_TARGETED_PLAYSTATION_USER_SIZE(122, 611),
     /**
      *
      *
@@ -2732,7 +2857,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUDIENCE_SEGMENT_TARGETED_PPID_USER_SIZE = 612;</code>
      */
-    AUDIENCE_SEGMENT_TARGETED_PPID_USER_SIZE(116, 612),
+    AUDIENCE_SEGMENT_TARGETED_PPID_USER_SIZE(123, 612),
     /**
      *
      *
@@ -2752,7 +2877,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUDIENCE_SEGMENT_TARGETED_ROKU_USER_SIZE = 615;</code>
      */
-    AUDIENCE_SEGMENT_TARGETED_ROKU_USER_SIZE(117, 615),
+    AUDIENCE_SEGMENT_TARGETED_ROKU_USER_SIZE(124, 615),
     /**
      *
      *
@@ -2772,7 +2897,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUDIENCE_SEGMENT_TARGETED_SAMSUNG_TV_USER_SIZE = 616;</code>
      */
-    AUDIENCE_SEGMENT_TARGETED_SAMSUNG_TV_USER_SIZE(118, 616),
+    AUDIENCE_SEGMENT_TARGETED_SAMSUNG_TV_USER_SIZE(125, 616),
     /**
      *
      *
@@ -2791,7 +2916,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUDIENCE_SEGMENT_TARGETED_SIZE = 618;</code>
      */
-    AUDIENCE_SEGMENT_TARGETED_SIZE(119, 618),
+    AUDIENCE_SEGMENT_TARGETED_SIZE(126, 618),
     /**
      *
      *
@@ -2811,7 +2936,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUDIENCE_SEGMENT_TARGETED_STATUS = 628;</code>
      */
-    AUDIENCE_SEGMENT_TARGETED_STATUS(120, 628),
+    AUDIENCE_SEGMENT_TARGETED_STATUS(127, 628),
     /**
      *
      *
@@ -2830,7 +2955,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUDIENCE_SEGMENT_TARGETED_STATUS_NAME = 617;</code>
      */
-    AUDIENCE_SEGMENT_TARGETED_STATUS_NAME(121, 617),
+    AUDIENCE_SEGMENT_TARGETED_STATUS_NAME(128, 617),
     /**
      *
      *
@@ -2850,7 +2975,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUDIENCE_SEGMENT_TARGETED_XBOX_USER_SIZE = 619;</code>
      */
-    AUDIENCE_SEGMENT_TARGETED_XBOX_USER_SIZE(122, 619),
+    AUDIENCE_SEGMENT_TARGETED_XBOX_USER_SIZE(129, 619),
     /**
      *
      *
@@ -2869,7 +2994,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUTO_REFRESHED_TRAFFIC = 421;</code>
      */
-    AUTO_REFRESHED_TRAFFIC(123, 421),
+    AUTO_REFRESHED_TRAFFIC(130, 421),
     /**
      *
      *
@@ -2887,7 +3012,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUTO_REFRESHED_TRAFFIC_NAME = 422;</code>
      */
-    AUTO_REFRESHED_TRAFFIC_NAME(124, 422),
+    AUTO_REFRESHED_TRAFFIC_NAME(131, 422),
     /**
      *
      *
@@ -2906,7 +3031,28 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>BIDDER_ENCRYPTED_ID = 493;</code>
      */
-    BIDDER_ENCRYPTED_ID(125, 493),
+    BIDDER_ENCRYPTED_ID(132, 493),
+    /**
+     *
+     *
+     * <pre>
+     * Represents a single Bidder integration, like Open Bidding, SDK
+     * Bidding, or Authorized Buying.
+     *
+     *
+     *
+     * Corresponds to "Bidder ID" in the Ad Manager UI (when showing API
+     * fields).
+     *
+     * Compatible with the following report types: `HISTORICAL`,
+     * `REVENUE_VERIFICATION`, `ADS_TRAFFIC_NAVIGATOR`
+     *
+     * Data format: `IDENTIFIER`
+     * </pre>
+     *
+     * <code>BIDDER_ID = 445;</code>
+     */
+    BIDDER_ID(133, 445),
     /**
      *
      *
@@ -2925,7 +3071,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>BIDDER_NAME = 494;</code>
      */
-    BIDDER_NAME(126, 494),
+    BIDDER_NAME(134, 494),
     /**
      *
      *
@@ -2943,7 +3089,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>BID_RANGE = 679;</code>
      */
-    BID_RANGE(127, 679),
+    BID_RANGE(135, 679),
     /**
      *
      *
@@ -2962,7 +3108,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>BID_REJECTION_REASON = 599;</code>
      */
-    BID_REJECTION_REASON(128, 599),
+    BID_REJECTION_REASON(136, 599),
     /**
      *
      *
@@ -2980,7 +3126,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>BID_REJECTION_REASON_NAME = 600;</code>
      */
-    BID_REJECTION_REASON_NAME(129, 600),
+    BID_REJECTION_REASON_NAME(137, 600),
     /**
      *
      *
@@ -3000,7 +3146,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>BRANDING_TYPE = 383;</code>
      */
-    BRANDING_TYPE(130, 383),
+    BRANDING_TYPE(138, 383),
     /**
      *
      *
@@ -3019,7 +3165,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>BRANDING_TYPE_NAME = 384;</code>
      */
-    BRANDING_TYPE_NAME(131, 384),
+    BRANDING_TYPE_NAME(139, 384),
     /**
      *
      *
@@ -3039,7 +3185,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>BROWSER_CATEGORY = 119;</code>
      */
-    BROWSER_CATEGORY(132, 119),
+    BROWSER_CATEGORY(140, 119),
     /**
      *
      *
@@ -3058,7 +3204,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>BROWSER_CATEGORY_NAME = 120;</code>
      */
-    BROWSER_CATEGORY_NAME(133, 120),
+    BROWSER_CATEGORY_NAME(141, 120),
     /**
      *
      *
@@ -3077,7 +3223,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>BROWSER_ID = 235;</code>
      */
-    BROWSER_ID(134, 235),
+    BROWSER_ID(142, 235),
     /**
      *
      *
@@ -3096,7 +3242,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>BROWSER_NAME = 236;</code>
      */
-    BROWSER_NAME(135, 236),
+    BROWSER_NAME(143, 236),
     /**
      *
      *
@@ -3114,7 +3260,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>BUYER_NETWORK_ID = 448;</code>
      */
-    BUYER_NETWORK_ID(136, 448),
+    BUYER_NETWORK_ID(144, 448),
     /**
      *
      *
@@ -3132,7 +3278,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>BUYER_NETWORK_NAME = 449;</code>
      */
-    BUYER_NETWORK_NAME(137, 449),
+    BUYER_NETWORK_NAME(145, 449),
     /**
      *
      *
@@ -3150,7 +3296,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CALLOUT_STATUS_CATEGORY_NAME = 589;</code>
      */
-    CALLOUT_STATUS_CATEGORY_NAME(138, 589),
+    CALLOUT_STATUS_CATEGORY_NAME(146, 589),
     /**
      *
      *
@@ -3168,7 +3314,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CARRIER_ID = 369;</code>
      */
-    CARRIER_ID(139, 369),
+    CARRIER_ID(147, 369),
     /**
      *
      *
@@ -3186,7 +3332,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CARRIER_NAME = 368;</code>
      */
-    CARRIER_NAME(140, 368),
+    CARRIER_NAME(148, 368),
     /**
      *
      *
@@ -3204,7 +3350,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CHANNEL = 501;</code>
      */
-    CHANNEL(141, 501),
+    CHANNEL(149, 501),
     /**
      *
      *
@@ -3222,7 +3368,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CHILD_NETWORK_CODE = 542;</code>
      */
-    CHILD_NETWORK_CODE(142, 542),
+    CHILD_NETWORK_CODE(150, 542),
     /**
      *
      *
@@ -3240,7 +3386,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CHILD_NETWORK_ID = 544;</code>
      */
-    CHILD_NETWORK_ID(143, 544),
+    CHILD_NETWORK_ID(151, 544),
     /**
      *
      *
@@ -3258,7 +3404,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CHILD_PARTNER_NAME = 543;</code>
      */
-    CHILD_PARTNER_NAME(144, 543),
+    CHILD_PARTNER_NAME(152, 543),
     /**
      *
      *
@@ -3277,7 +3423,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CITY_ID = 459;</code>
      */
-    CITY_ID(145, 459),
+    CITY_ID(153, 459),
     /**
      *
      *
@@ -3295,7 +3441,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CITY_NAME = 452;</code>
      */
-    CITY_NAME(146, 452),
+    CITY_NAME(154, 452),
     /**
      *
      *
@@ -3315,7 +3461,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CLASSIFIED_ADVERTISER_ID = 133;</code>
      */
-    CLASSIFIED_ADVERTISER_ID(147, 133),
+    CLASSIFIED_ADVERTISER_ID(155, 133),
     /**
      *
      *
@@ -3335,7 +3481,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CLASSIFIED_ADVERTISER_NAME = 134;</code>
      */
-    CLASSIFIED_ADVERTISER_NAME(148, 134),
+    CLASSIFIED_ADVERTISER_NAME(156, 134),
     /**
      *
      *
@@ -3353,7 +3499,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CLASSIFIED_BRAND_ID = 243;</code>
      */
-    CLASSIFIED_BRAND_ID(149, 243),
+    CLASSIFIED_BRAND_ID(157, 243),
     /**
      *
      *
@@ -3371,7 +3517,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CLASSIFIED_BRAND_NAME = 244;</code>
      */
-    CLASSIFIED_BRAND_NAME(150, 244),
+    CLASSIFIED_BRAND_NAME(158, 244),
     /**
      *
      *
@@ -3390,7 +3536,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CONTENT_BUNDLE_ID = 460;</code>
      */
-    CONTENT_BUNDLE_ID(151, 460),
+    CONTENT_BUNDLE_ID(159, 460),
     /**
      *
      *
@@ -3409,7 +3555,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CONTENT_BUNDLE_NAME = 461;</code>
      */
-    CONTENT_BUNDLE_NAME(152, 461),
+    CONTENT_BUNDLE_NAME(160, 461),
     /**
      *
      *
@@ -3428,7 +3574,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CONTENT_CMS_METADATA_KV_NAMESPACE_ID = 462;</code>
      */
-    CONTENT_CMS_METADATA_KV_NAMESPACE_ID(153, 462),
+    CONTENT_CMS_METADATA_KV_NAMESPACE_ID(161, 462),
     /**
      *
      *
@@ -3447,7 +3593,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CONTENT_CMS_METADATA_KV_NAMESPACE_NAME = 463;</code>
      */
-    CONTENT_CMS_METADATA_KV_NAMESPACE_NAME(154, 463),
+    CONTENT_CMS_METADATA_KV_NAMESPACE_NAME(162, 463),
     /**
      *
      *
@@ -3466,7 +3612,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CONTENT_CMS_NAME = 643;</code>
      */
-    CONTENT_CMS_NAME(155, 643),
+    CONTENT_CMS_NAME(163, 643),
     /**
      *
      *
@@ -3486,7 +3632,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CONTENT_CMS_VIDEO_ID = 644;</code>
      */
-    CONTENT_CMS_VIDEO_ID(156, 644),
+    CONTENT_CMS_VIDEO_ID(164, 644),
     /**
      *
      *
@@ -3505,7 +3651,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CONTENT_ID = 246;</code>
      */
-    CONTENT_ID(157, 246),
+    CONTENT_ID(165, 246),
     /**
      *
      *
@@ -3524,7 +3670,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CONTENT_MAPPING_PRESENCE = 731;</code>
      */
-    CONTENT_MAPPING_PRESENCE(158, 731),
+    CONTENT_MAPPING_PRESENCE(166, 731),
     /**
      *
      *
@@ -3542,7 +3688,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CONTENT_MAPPING_PRESENCE_NAME = 732;</code>
      */
-    CONTENT_MAPPING_PRESENCE_NAME(159, 732),
+    CONTENT_MAPPING_PRESENCE_NAME(167, 732),
     /**
      *
      *
@@ -3561,7 +3707,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CONTENT_NAME = 247;</code>
      */
-    CONTENT_NAME(160, 247),
+    CONTENT_NAME(168, 247),
     /**
      *
      *
@@ -3580,7 +3726,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CONTINENT = 469;</code>
      */
-    CONTINENT(161, 469),
+    CONTINENT(169, 469),
     /**
      *
      *
@@ -3598,7 +3744,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CONTINENT_NAME = 470;</code>
      */
-    CONTINENT_NAME(162, 470),
+    CONTINENT_NAME(170, 470),
     /**
      *
      *
@@ -3618,7 +3764,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>COUNTRY_CODE = 466;</code>
      */
-    COUNTRY_CODE(163, 466),
+    COUNTRY_CODE(171, 466),
     /**
      *
      *
@@ -3639,7 +3785,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>COUNTRY_ID = 11;</code>
      */
-    COUNTRY_ID(164, 11),
+    COUNTRY_ID(172, 11),
     /**
      *
      *
@@ -3660,7 +3806,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>COUNTRY_NAME = 12;</code>
      */
-    COUNTRY_NAME(165, 12),
+    COUNTRY_NAME(173, 12),
     /**
      *
      *
@@ -3679,7 +3825,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_BILLING_TYPE = 366;</code>
      */
-    CREATIVE_BILLING_TYPE(166, 366),
+    CREATIVE_BILLING_TYPE(174, 366),
     /**
      *
      *
@@ -3697,7 +3843,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_BILLING_TYPE_NAME = 367;</code>
      */
-    CREATIVE_BILLING_TYPE_NAME(167, 367),
+    CREATIVE_BILLING_TYPE_NAME(175, 367),
     /**
      *
      *
@@ -3715,7 +3861,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CLICK_THROUGH_URL = 174;</code>
      */
-    CREATIVE_CLICK_THROUGH_URL(168, 174),
+    CREATIVE_CLICK_THROUGH_URL(176, 174),
     /**
      *
      *
@@ -3734,7 +3880,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_ID = 138;</code>
      */
-    CREATIVE_ID(169, 138),
+    CREATIVE_ID(177, 138),
     /**
      *
      *
@@ -3753,7 +3899,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_NAME = 139;</code>
      */
-    CREATIVE_NAME(170, 139),
+    CREATIVE_NAME(178, 139),
     /**
      *
      *
@@ -3774,7 +3920,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_OR_CREATIVE_SET = 682;</code>
      */
-    CREATIVE_OR_CREATIVE_SET(171, 682),
+    CREATIVE_OR_CREATIVE_SET(179, 682),
     /**
      *
      *
@@ -3794,7 +3940,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_OR_CREATIVE_SET_NAME = 683;</code>
      */
-    CREATIVE_OR_CREATIVE_SET_NAME(172, 683),
+    CREATIVE_OR_CREATIVE_SET_NAME(180, 683),
     /**
      *
      *
@@ -3813,7 +3959,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_POLICIES_FILTERING = 711;</code>
      */
-    CREATIVE_POLICIES_FILTERING(173, 711),
+    CREATIVE_POLICIES_FILTERING(181, 711),
     /**
      *
      *
@@ -3831,7 +3977,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_POLICIES_FILTERING_NAME = 712;</code>
      */
-    CREATIVE_POLICIES_FILTERING_NAME(174, 712),
+    CREATIVE_POLICIES_FILTERING_NAME(182, 712),
     /**
      *
      *
@@ -3850,7 +3996,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_PROTECTIONS_FILTERING = 704;</code>
      */
-    CREATIVE_PROTECTIONS_FILTERING(175, 704),
+    CREATIVE_PROTECTIONS_FILTERING(183, 704),
     /**
      *
      *
@@ -3868,7 +4014,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_PROTECTIONS_FILTERING_NAME = 705;</code>
      */
-    CREATIVE_PROTECTIONS_FILTERING_NAME(176, 705),
+    CREATIVE_PROTECTIONS_FILTERING_NAME(184, 705),
     /**
      *
      *
@@ -3888,7 +4034,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_SET_ROLE_TYPE = 686;</code>
      */
-    CREATIVE_SET_ROLE_TYPE(177, 686),
+    CREATIVE_SET_ROLE_TYPE(185, 686),
     /**
      *
      *
@@ -3907,7 +4053,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_SET_ROLE_TYPE_NAME = 687;</code>
      */
-    CREATIVE_SET_ROLE_TYPE_NAME(178, 687),
+    CREATIVE_SET_ROLE_TYPE_NAME(186, 687),
     /**
      *
      *
@@ -3923,11 +4069,14 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      * Compatible with the following report types: `HISTORICAL`
      *
      * Data format: `ENUM`
+     *
+     * Values:
+     * [CreativeSslOverride][google.ads.admanager.v1.CreativeSslOverrideEnum.CreativeSslOverride]
      * </pre>
      *
      * <code>CREATIVE_SSL_COMPLIANCE_OVERRIDE = 784;</code>
      */
-    CREATIVE_SSL_COMPLIANCE_OVERRIDE(179, 784),
+    CREATIVE_SSL_COMPLIANCE_OVERRIDE(187, 784),
     /**
      *
      *
@@ -3945,7 +4094,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_SSL_COMPLIANCE_OVERRIDE_NAME = 786;</code>
      */
-    CREATIVE_SSL_COMPLIANCE_OVERRIDE_NAME(180, 786),
+    CREATIVE_SSL_COMPLIANCE_OVERRIDE_NAME(188, 786),
     /**
      *
      *
@@ -3960,11 +4109,14 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      * Compatible with the following report types: `HISTORICAL`
      *
      * Data format: `ENUM`
+     *
+     * Values:
+     * [CreativeSslScanResult][google.ads.admanager.v1.CreativeSslScanResultEnum.CreativeSslScanResult]
      * </pre>
      *
      * <code>CREATIVE_SSL_SCAN_RESULT = 785;</code>
      */
-    CREATIVE_SSL_SCAN_RESULT(181, 785),
+    CREATIVE_SSL_SCAN_RESULT(189, 785),
     /**
      *
      *
@@ -3982,7 +4134,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_SSL_SCAN_RESULT_NAME = 787;</code>
      */
-    CREATIVE_SSL_SCAN_RESULT_NAME(182, 787),
+    CREATIVE_SSL_SCAN_RESULT_NAME(190, 787),
     /**
      *
      *
@@ -4002,7 +4154,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_TARGET_AD_UNIT_SIZE = 770;</code>
      */
-    CREATIVE_TARGET_AD_UNIT_SIZE(183, 770),
+    CREATIVE_TARGET_AD_UNIT_SIZE(191, 770),
     /**
      *
      *
@@ -4021,7 +4173,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_TECHNOLOGY = 148;</code>
      */
-    CREATIVE_TECHNOLOGY(184, 148),
+    CREATIVE_TECHNOLOGY(192, 148),
     /**
      *
      *
@@ -4039,7 +4191,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_TECHNOLOGY_NAME = 149;</code>
      */
-    CREATIVE_TECHNOLOGY_NAME(185, 149),
+    CREATIVE_TECHNOLOGY_NAME(193, 149),
     /**
      *
      *
@@ -4057,7 +4209,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_THIRD_PARTY_VENDOR = 361;</code>
      */
-    CREATIVE_THIRD_PARTY_VENDOR(186, 361),
+    CREATIVE_THIRD_PARTY_VENDOR(194, 361),
     /**
      *
      *
@@ -4076,7 +4228,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_TYPE = 344;</code>
      */
-    CREATIVE_TYPE(187, 344),
+    CREATIVE_TYPE(195, 344),
     /**
      *
      *
@@ -4094,7 +4246,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_TYPE_NAME = 345;</code>
      */
-    CREATIVE_TYPE_NAME(188, 345),
+    CREATIVE_TYPE_NAME(196, 345),
     /**
      *
      *
@@ -4112,7 +4264,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_VENDOR_ID = 706;</code>
      */
-    CREATIVE_VENDOR_ID(189, 706),
+    CREATIVE_VENDOR_ID(197, 706),
     /**
      *
      *
@@ -4130,7 +4282,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_VENDOR_NAME = 707;</code>
      */
-    CREATIVE_VENDOR_NAME(190, 707),
+    CREATIVE_VENDOR_NAME(198, 707),
     /**
      *
      *
@@ -4150,7 +4302,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_VIDEO_REDIRECT_THIRD_PARTY = 562;</code>
      */
-    CREATIVE_VIDEO_REDIRECT_THIRD_PARTY(191, 562),
+    CREATIVE_VIDEO_REDIRECT_THIRD_PARTY(199, 562),
     /**
      *
      *
@@ -4168,7 +4320,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CURATOR_ID = 572;</code>
      */
-    CURATOR_ID(192, 572),
+    CURATOR_ID(200, 572),
     /**
      *
      *
@@ -4186,7 +4338,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CURATOR_NAME = 573;</code>
      */
-    CURATOR_NAME(193, 573),
+    CURATOR_NAME(201, 573),
     /**
      *
      *
@@ -4204,7 +4356,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_EVENT_ID = 737;</code>
      */
-    CUSTOM_EVENT_ID(194, 737),
+    CUSTOM_EVENT_ID(202, 737),
     /**
      *
      *
@@ -4222,7 +4374,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_EVENT_NAME = 735;</code>
      */
-    CUSTOM_EVENT_NAME(195, 735),
+    CUSTOM_EVENT_NAME(203, 735),
     /**
      *
      *
@@ -4241,7 +4393,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_EVENT_TYPE = 736;</code>
      */
-    CUSTOM_EVENT_TYPE(196, 736),
+    CUSTOM_EVENT_TYPE(204, 736),
     /**
      *
      *
@@ -4259,7 +4411,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_EVENT_TYPE_NAME = 738;</code>
      */
-    CUSTOM_EVENT_TYPE_NAME(197, 738),
+    CUSTOM_EVENT_TYPE_NAME(205, 738),
     /**
      *
      *
@@ -4278,7 +4430,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_SPOT_ID = 423;</code>
      */
-    CUSTOM_SPOT_ID(198, 423),
+    CUSTOM_SPOT_ID(206, 423),
     /**
      *
      *
@@ -4297,7 +4449,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_SPOT_NAME = 424;</code>
      */
-    CUSTOM_SPOT_NAME(199, 424),
+    CUSTOM_SPOT_NAME(207, 424),
     /**
      *
      *
@@ -4319,7 +4471,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DATE = 3;</code>
      */
-    DATE(200, 3),
+    DATE(208, 3),
     /**
      *
      *
@@ -4340,7 +4492,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DAY_OF_WEEK = 4;</code>
      */
-    DAY_OF_WEEK(201, 4),
+    DAY_OF_WEEK(209, 4),
     /**
      *
      *
@@ -4358,7 +4510,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DEAL_BUYER_ID = 240;</code>
      */
-    DEAL_BUYER_ID(202, 240),
+    DEAL_BUYER_ID(210, 240),
     /**
      *
      *
@@ -4376,7 +4528,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DEAL_BUYER_NAME = 241;</code>
      */
-    DEAL_BUYER_NAME(203, 241),
+    DEAL_BUYER_NAME(211, 241),
     /**
      *
      *
@@ -4395,7 +4547,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DEAL_ID = 436;</code>
      */
-    DEAL_ID(204, 436),
+    DEAL_ID(212, 436),
     /**
      *
      *
@@ -4413,7 +4565,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DEAL_ID_ALL = 781;</code>
      */
-    DEAL_ID_ALL(205, 781),
+    DEAL_ID_ALL(213, 781),
     /**
      *
      *
@@ -4432,7 +4584,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DEAL_NAME = 437;</code>
      */
-    DEAL_NAME(206, 437),
+    DEAL_NAME(214, 437),
     /**
      *
      *
@@ -4450,7 +4602,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DECLARED_ADVERTISER_DOMAIN = 796;</code>
      */
-    DECLARED_ADVERTISER_DOMAIN(207, 796),
+    DECLARED_ADVERTISER_DOMAIN(215, 796),
     /**
      *
      *
@@ -4469,7 +4621,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DELIVERED_SECURE_SIGNAL_ID = 309;</code>
      */
-    DELIVERED_SECURE_SIGNAL_ID(208, 309),
+    DELIVERED_SECURE_SIGNAL_ID(216, 309),
     /**
      *
      *
@@ -4488,7 +4640,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DELIVERED_SECURE_SIGNAL_NAME = 310;</code>
      */
-    DELIVERED_SECURE_SIGNAL_NAME(209, 310),
+    DELIVERED_SECURE_SIGNAL_NAME(217, 310),
     /**
      *
      *
@@ -4508,7 +4660,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DEMAND_CHANNEL = 9;</code>
      */
-    DEMAND_CHANNEL(210, 9),
+    DEMAND_CHANNEL(218, 9),
     /**
      *
      *
@@ -4527,7 +4679,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DEMAND_CHANNEL_NAME = 10;</code>
      */
-    DEMAND_CHANNEL_NAME(211, 10),
+    DEMAND_CHANNEL_NAME(219, 10),
     /**
      *
      *
@@ -4546,7 +4698,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DEMAND_SOURCE = 592;</code>
      */
-    DEMAND_SOURCE(212, 592),
+    DEMAND_SOURCE(220, 592),
     /**
      *
      *
@@ -4564,7 +4716,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DEMAND_SOURCE_ALL = 782;</code>
      */
-    DEMAND_SOURCE_ALL(213, 782),
+    DEMAND_SOURCE_ALL(221, 782),
     /**
      *
      *
@@ -4582,7 +4734,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DEMAND_SOURCE_NAME = 593;</code>
      */
-    DEMAND_SOURCE_NAME(214, 593),
+    DEMAND_SOURCE_NAME(222, 593),
     /**
      *
      *
@@ -4602,7 +4754,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DEMAND_SUBCHANNEL = 22;</code>
      */
-    DEMAND_SUBCHANNEL(215, 22),
+    DEMAND_SUBCHANNEL(223, 22),
     /**
      *
      *
@@ -4621,11 +4773,12 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DEMAND_SUBCHANNEL_NAME = 23;</code>
      */
-    DEMAND_SUBCHANNEL_NAME(216, 23),
+    DEMAND_SUBCHANNEL_NAME(224, 23),
     /**
      *
      *
      * <pre>
+     * Deprecated: Use `DEVICE_MANUFACTURER_ID` and `DEVICE_MODEL_ID` instead.
      * The device on which an ad was served.
      *
      *
@@ -4638,9 +4791,10 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      * Data format: `ENUM`
      * </pre>
      *
-     * <code>DEVICE = 226;</code>
+     * <code>DEVICE = 226 [deprecated = true];</code>
      */
-    DEVICE(217, 226),
+    @java.lang.Deprecated
+    DEVICE(225, 226),
     /**
      *
      *
@@ -4661,7 +4815,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DEVICE_CATEGORY = 15;</code>
      */
-    DEVICE_CATEGORY(218, 15),
+    DEVICE_CATEGORY(226, 15),
     /**
      *
      *
@@ -4682,7 +4836,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DEVICE_CATEGORY_NAME = 16;</code>
      */
-    DEVICE_CATEGORY_NAME(219, 16),
+    DEVICE_CATEGORY_NAME(227, 16),
     /**
      *
      *
@@ -4701,7 +4855,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DEVICE_MANUFACTURER_ID = 525;</code>
      */
-    DEVICE_MANUFACTURER_ID(220, 525),
+    DEVICE_MANUFACTURER_ID(228, 525),
     /**
      *
      *
@@ -4719,7 +4873,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DEVICE_MANUFACTURER_NAME = 526;</code>
      */
-    DEVICE_MANUFACTURER_NAME(221, 526),
+    DEVICE_MANUFACTURER_NAME(229, 526),
     /**
      *
      *
@@ -4738,7 +4892,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DEVICE_MODEL_ID = 527;</code>
      */
-    DEVICE_MODEL_ID(222, 527),
+    DEVICE_MODEL_ID(230, 527),
     /**
      *
      *
@@ -4756,11 +4910,13 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DEVICE_MODEL_NAME = 528;</code>
      */
-    DEVICE_MODEL_NAME(223, 528),
+    DEVICE_MODEL_NAME(231, 528),
     /**
      *
      *
      * <pre>
+     * Deprecated: Use `DEVICE_MANUFACTURER_NAME` and `DEVICE_MODEL_NAME`
+     * instead.
      * The localized name of the device on which an ad was served.
      *
      *
@@ -4775,7 +4931,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      * <code>DEVICE_NAME = 225 [deprecated = true];</code>
      */
     @java.lang.Deprecated
-    DEVICE_NAME(224, 225),
+    DEVICE_NAME(232, 225),
     /**
      *
      *
@@ -4793,7 +4949,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DSP_SEAT_ID = 564;</code>
      */
-    DSP_SEAT_ID(225, 564),
+    DSP_SEAT_ID(233, 564),
     /**
      *
      *
@@ -4813,7 +4969,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DYNAMIC_ALLOCATION_TYPE = 502;</code>
      */
-    DYNAMIC_ALLOCATION_TYPE(226, 502),
+    DYNAMIC_ALLOCATION_TYPE(234, 502),
     /**
      *
      *
@@ -4831,7 +4987,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DYNAMIC_ALLOCATION_TYPE_NAME = 503;</code>
      */
-    DYNAMIC_ALLOCATION_TYPE_NAME(227, 503),
+    DYNAMIC_ALLOCATION_TYPE_NAME(235, 503),
     /**
      *
      *
@@ -4850,7 +5006,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ESP_DELIVERY = 623;</code>
      */
-    ESP_DELIVERY(228, 623),
+    ESP_DELIVERY(236, 623),
     /**
      *
      *
@@ -4868,7 +5024,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ESP_DELIVERY_NAME = 624;</code>
      */
-    ESP_DELIVERY_NAME(229, 624),
+    ESP_DELIVERY_NAME(237, 624),
     /**
      *
      *
@@ -4887,7 +5043,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ESP_PRESENCE = 625;</code>
      */
-    ESP_PRESENCE(230, 625),
+    ESP_PRESENCE(238, 625),
     /**
      *
      *
@@ -4905,7 +5061,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ESP_PRESENCE_NAME = 626;</code>
      */
-    ESP_PRESENCE_NAME(231, 626),
+    ESP_PRESENCE_NAME(239, 626),
     /**
      *
      *
@@ -4923,7 +5079,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EXCHANGE_BIDDING_DEAL_ID = 715;</code>
      */
-    EXCHANGE_BIDDING_DEAL_ID(232, 715),
+    EXCHANGE_BIDDING_DEAL_ID(240, 715),
     /**
      *
      *
@@ -4942,7 +5098,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EXCHANGE_BIDDING_DEAL_TYPE = 714;</code>
      */
-    EXCHANGE_BIDDING_DEAL_TYPE(233, 714),
+    EXCHANGE_BIDDING_DEAL_TYPE(241, 714),
     /**
      *
      *
@@ -4960,7 +5116,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EXCHANGE_BIDDING_DEAL_TYPE_NAME = 723;</code>
      */
-    EXCHANGE_BIDDING_DEAL_TYPE_NAME(234, 723),
+    EXCHANGE_BIDDING_DEAL_TYPE_NAME(242, 723),
     /**
      *
      *
@@ -4978,7 +5134,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EXCHANGE_THIRD_PARTY_COMPANY_ID = 185;</code>
      */
-    EXCHANGE_THIRD_PARTY_COMPANY_ID(235, 185),
+    EXCHANGE_THIRD_PARTY_COMPANY_ID(243, 185),
     /**
      *
      *
@@ -4996,7 +5152,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EXCHANGE_THIRD_PARTY_COMPANY_NAME = 186;</code>
      */
-    EXCHANGE_THIRD_PARTY_COMPANY_NAME(236, 186),
+    EXCHANGE_THIRD_PARTY_COMPANY_NAME(244, 186),
     /**
      *
      *
@@ -5014,7 +5170,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>FIRST_LOOK_PRICING_RULE_ID = 248;</code>
      */
-    FIRST_LOOK_PRICING_RULE_ID(237, 248),
+    FIRST_LOOK_PRICING_RULE_ID(245, 248),
     /**
      *
      *
@@ -5032,7 +5188,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>FIRST_LOOK_PRICING_RULE_NAME = 249;</code>
      */
-    FIRST_LOOK_PRICING_RULE_NAME(238, 249),
+    FIRST_LOOK_PRICING_RULE_NAME(246, 249),
     /**
      *
      *
@@ -5052,7 +5208,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>FIRST_PARTY_ID_STATUS = 404;</code>
      */
-    FIRST_PARTY_ID_STATUS(239, 404),
+    FIRST_PARTY_ID_STATUS(247, 404),
     /**
      *
      *
@@ -5071,7 +5227,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>FIRST_PARTY_ID_STATUS_NAME = 405;</code>
      */
-    FIRST_PARTY_ID_STATUS_NAME(240, 405),
+    FIRST_PARTY_ID_STATUS_NAME(248, 405),
     /**
      *
      *
@@ -5090,7 +5246,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>GENDER = 509;</code>
      */
-    GENDER(241, 509),
+    GENDER(249, 509),
     /**
      *
      *
@@ -5109,7 +5265,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>GENDER_NAME = 583;</code>
      */
-    GENDER_NAME(242, 583),
+    GENDER_NAME(250, 583),
     /**
      *
      *
@@ -5127,7 +5283,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>GOOGLE_ANALYTICS_STREAM_ID = 519;</code>
      */
-    GOOGLE_ANALYTICS_STREAM_ID(243, 519),
+    GOOGLE_ANALYTICS_STREAM_ID(251, 519),
     /**
      *
      *
@@ -5146,7 +5302,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>GOOGLE_ANALYTICS_STREAM_NAME = 520;</code>
      */
-    GOOGLE_ANALYTICS_STREAM_NAME(244, 520),
+    GOOGLE_ANALYTICS_STREAM_NAME(252, 520),
     /**
      *
      *
@@ -5165,7 +5321,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>HBT_YIELD_PARTNER_ID = 659;</code>
      */
-    HBT_YIELD_PARTNER_ID(245, 659),
+    HBT_YIELD_PARTNER_ID(253, 659),
     /**
      *
      *
@@ -5184,7 +5340,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>HBT_YIELD_PARTNER_NAME = 660;</code>
      */
-    HBT_YIELD_PARTNER_NAME(246, 660),
+    HBT_YIELD_PARTNER_NAME(254, 660),
     /**
      *
      *
@@ -5203,7 +5359,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>HEADER_BIDDER_INTEGRATION_TYPE = 718;</code>
      */
-    HEADER_BIDDER_INTEGRATION_TYPE(247, 718),
+    HEADER_BIDDER_INTEGRATION_TYPE(255, 718),
     /**
      *
      *
@@ -5221,7 +5377,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>HEADER_BIDDER_INTEGRATION_TYPE_NAME = 719;</code>
      */
-    HEADER_BIDDER_INTEGRATION_TYPE_NAME(248, 719),
+    HEADER_BIDDER_INTEGRATION_TYPE_NAME(256, 719),
     /**
      *
      *
@@ -5239,7 +5395,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>HIGH_ENGAGEMENT_ADS_ALLOWED = 838;</code>
      */
-    HIGH_ENGAGEMENT_ADS_ALLOWED(249, 838),
+    HIGH_ENGAGEMENT_ADS_ALLOWED(257, 838),
     /**
      *
      *
@@ -5259,7 +5415,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>HOUR = 100;</code>
      */
-    HOUR(250, 100),
+    HOUR(258, 100),
     /**
      *
      *
@@ -5278,7 +5434,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>IMPRESSION_COUNTING_METHOD = 577;</code>
      */
-    IMPRESSION_COUNTING_METHOD(251, 577),
+    IMPRESSION_COUNTING_METHOD(259, 577),
     /**
      *
      *
@@ -5296,7 +5452,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>IMPRESSION_COUNTING_METHOD_NAME = 578;</code>
      */
-    IMPRESSION_COUNTING_METHOD_NAME(252, 578),
+    IMPRESSION_COUNTING_METHOD_NAME(260, 578),
     /**
      *
      *
@@ -5315,7 +5471,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>INTERACTION_TYPE = 223;</code>
      */
-    INTERACTION_TYPE(253, 223),
+    INTERACTION_TYPE(261, 223),
     /**
      *
      *
@@ -5333,7 +5489,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>INTERACTION_TYPE_NAME = 224;</code>
      */
-    INTERACTION_TYPE_NAME(254, 224),
+    INTERACTION_TYPE_NAME(262, 224),
     /**
      *
      *
@@ -5351,7 +5507,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>INTEREST = 510;</code>
      */
-    INTEREST(255, 510),
+    INTEREST(263, 510),
     /**
      *
      *
@@ -5371,7 +5527,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>INVENTORY_FORMAT = 17;</code>
      */
-    INVENTORY_FORMAT(256, 17),
+    INVENTORY_FORMAT(264, 17),
     /**
      *
      *
@@ -5390,7 +5546,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>INVENTORY_FORMAT_NAME = 18;</code>
      */
-    INVENTORY_FORMAT_NAME(257, 18),
+    INVENTORY_FORMAT_NAME(265, 18),
     /**
      *
      *
@@ -5408,7 +5564,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>INVENTORY_SHARE_ASSIGNMENT_ID = 648;</code>
      */
-    INVENTORY_SHARE_ASSIGNMENT_ID(258, 648),
+    INVENTORY_SHARE_ASSIGNMENT_ID(266, 648),
     /**
      *
      *
@@ -5426,7 +5582,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>INVENTORY_SHARE_ASSIGNMENT_NAME = 649;</code>
      */
-    INVENTORY_SHARE_ASSIGNMENT_NAME(259, 649),
+    INVENTORY_SHARE_ASSIGNMENT_NAME(267, 649),
     /**
      *
      *
@@ -5445,7 +5601,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>INVENTORY_SHARE_OUTCOME = 603;</code>
      */
-    INVENTORY_SHARE_OUTCOME(260, 603),
+    INVENTORY_SHARE_OUTCOME(268, 603),
     /**
      *
      *
@@ -5463,7 +5619,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>INVENTORY_SHARE_OUTCOME_NAME = 604;</code>
      */
-    INVENTORY_SHARE_OUTCOME_NAME(261, 604),
+    INVENTORY_SHARE_OUTCOME_NAME(269, 604),
     /**
      *
      *
@@ -5482,7 +5638,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>INVENTORY_SHARE_PARTNER_AD_SERVER = 652;</code>
      */
-    INVENTORY_SHARE_PARTNER_AD_SERVER(262, 652),
+    INVENTORY_SHARE_PARTNER_AD_SERVER(270, 652),
     /**
      *
      *
@@ -5500,7 +5656,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>INVENTORY_SHARE_PARTNER_AD_SERVER_NAME = 653;</code>
      */
-    INVENTORY_SHARE_PARTNER_AD_SERVER_NAME(263, 653),
+    INVENTORY_SHARE_PARTNER_AD_SERVER_NAME(271, 653),
     /**
      *
      *
@@ -5518,7 +5674,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>INVENTORY_SHARE_TARGET_SHARE_PERCENT = 654;</code>
      */
-    INVENTORY_SHARE_TARGET_SHARE_PERCENT(264, 654),
+    INVENTORY_SHARE_TARGET_SHARE_PERCENT(272, 654),
     /**
      *
      *
@@ -5537,7 +5693,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>INVENTORY_SHARE_TYPE = 650;</code>
      */
-    INVENTORY_SHARE_TYPE(265, 650),
+    INVENTORY_SHARE_TYPE(273, 650),
     /**
      *
      *
@@ -5555,7 +5711,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>INVENTORY_SHARE_TYPE_NAME = 651;</code>
      */
-    INVENTORY_SHARE_TYPE_NAME(266, 651),
+    INVENTORY_SHARE_TYPE_NAME(274, 651),
     /**
      *
      *
@@ -5576,7 +5732,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>INVENTORY_TYPE = 19;</code>
      */
-    INVENTORY_TYPE(267, 19),
+    INVENTORY_TYPE(275, 19),
     /**
      *
      *
@@ -5596,7 +5752,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>INVENTORY_TYPE_NAME = 20;</code>
      */
-    INVENTORY_TYPE_NAME(268, 20),
+    INVENTORY_TYPE_NAME(276, 20),
     /**
      *
      *
@@ -5614,7 +5770,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>IS_ADX_DIRECT = 382;</code>
      */
-    IS_ADX_DIRECT(269, 382),
+    IS_ADX_DIRECT(277, 382),
     /**
      *
      *
@@ -5632,7 +5788,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>IS_CURATION_TARGETED = 574;</code>
      */
-    IS_CURATION_TARGETED(270, 574),
+    IS_CURATION_TARGETED(278, 574),
     /**
      *
      *
@@ -5650,7 +5806,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>IS_DROPPED = 464;</code>
      */
-    IS_DROPPED(271, 464),
+    IS_DROPPED(279, 464),
     /**
      *
      *
@@ -5668,7 +5824,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>IS_FIRST_LOOK_DEAL = 401;</code>
      */
-    IS_FIRST_LOOK_DEAL(272, 401),
+    IS_FIRST_LOOK_DEAL(280, 401),
     /**
      *
      *
@@ -5687,7 +5843,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>KEY_VALUES_ID = 214;</code>
      */
-    KEY_VALUES_ID(273, 214),
+    KEY_VALUES_ID(281, 214),
     /**
      *
      *
@@ -5706,7 +5862,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>KEY_VALUES_NAME = 215;</code>
      */
-    KEY_VALUES_NAME(274, 215),
+    KEY_VALUES_NAME(282, 215),
     /**
      *
      *
@@ -5724,7 +5880,25 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>KEY_VALUES_SET = 713;</code>
      */
-    KEY_VALUES_SET(275, 713),
+    KEY_VALUES_SET(283, 713),
+    /**
+     *
+     *
+     * <pre>
+     * The landing page domain name of the advertiser.
+     *
+     *
+     *
+     * Corresponds to "Landing page domain" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`, `REACH`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>LANDING_PAGE_DOMAIN = 242;</code>
+     */
+    LANDING_PAGE_DOMAIN(284, 242),
     /**
      *
      *
@@ -5742,7 +5916,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_AGENCY = 663;</code>
      */
-    LINE_ITEM_AGENCY(277, 663),
+    LINE_ITEM_AGENCY(285, 663),
     /**
      *
      *
@@ -5760,7 +5934,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_ARCHIVED = 188;</code>
      */
-    LINE_ITEM_ARCHIVED(278, 188),
+    LINE_ITEM_ARCHIVED(286, 188),
     /**
      *
      *
@@ -5778,7 +5952,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_AVERAGE_NUMBER_OF_VIEWERS = 694;</code>
      */
-    LINE_ITEM_AVERAGE_NUMBER_OF_VIEWERS(279, 694),
+    LINE_ITEM_AVERAGE_NUMBER_OF_VIEWERS(287, 694),
     /**
      *
      *
@@ -5800,7 +5974,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_COMPANION_DELIVERY_OPTION = 204;</code>
      */
-    LINE_ITEM_COMPANION_DELIVERY_OPTION(280, 204),
+    LINE_ITEM_COMPANION_DELIVERY_OPTION(288, 204),
     /**
      *
      *
@@ -5819,7 +5993,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_COMPANION_DELIVERY_OPTION_NAME = 205;</code>
      */
-    LINE_ITEM_COMPANION_DELIVERY_OPTION_NAME(281, 205),
+    LINE_ITEM_COMPANION_DELIVERY_OPTION_NAME(289, 205),
     /**
      *
      *
@@ -5842,7 +6016,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_COMPUTED_STATUS = 250;</code>
      */
-    LINE_ITEM_COMPUTED_STATUS(282, 250),
+    LINE_ITEM_COMPUTED_STATUS(290, 250),
     /**
      *
      *
@@ -5861,7 +6035,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_COMPUTED_STATUS_NAME = 251;</code>
      */
-    LINE_ITEM_COMPUTED_STATUS_NAME(283, 251),
+    LINE_ITEM_COMPUTED_STATUS_NAME(291, 251),
     /**
      *
      *
@@ -5879,7 +6053,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CONTRACTED_QUANTITY = 92;</code>
      */
-    LINE_ITEM_CONTRACTED_QUANTITY(284, 92),
+    LINE_ITEM_CONTRACTED_QUANTITY(292, 92),
     /**
      *
      *
@@ -5898,7 +6072,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_COST_PER_UNIT = 85;</code>
      */
-    LINE_ITEM_COST_PER_UNIT(285, 85),
+    LINE_ITEM_COST_PER_UNIT(293, 85),
     /**
      *
      *
@@ -5921,7 +6095,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_COST_TYPE = 212;</code>
      */
-    LINE_ITEM_COST_TYPE(286, 212),
+    LINE_ITEM_COST_TYPE(294, 212),
     /**
      *
      *
@@ -5940,7 +6114,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_COST_TYPE_NAME = 213;</code>
      */
-    LINE_ITEM_COST_TYPE_NAME(287, 213),
+    LINE_ITEM_COST_TYPE_NAME(295, 213),
     /**
      *
      *
@@ -5958,7 +6132,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CREATIVE_END_DATE = 176;</code>
      */
-    LINE_ITEM_CREATIVE_END_DATE(288, 176),
+    LINE_ITEM_CREATIVE_END_DATE(296, 176),
     /**
      *
      *
@@ -5980,7 +6154,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CREATIVE_ROTATION_TYPE = 189;</code>
      */
-    LINE_ITEM_CREATIVE_ROTATION_TYPE(289, 189),
+    LINE_ITEM_CREATIVE_ROTATION_TYPE(297, 189),
     /**
      *
      *
@@ -5998,7 +6172,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CREATIVE_ROTATION_TYPE_NAME = 190;</code>
      */
-    LINE_ITEM_CREATIVE_ROTATION_TYPE_NAME(290, 190),
+    LINE_ITEM_CREATIVE_ROTATION_TYPE_NAME(298, 190),
     /**
      *
      *
@@ -6016,7 +6190,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CREATIVE_START_DATE = 175;</code>
      */
-    LINE_ITEM_CREATIVE_START_DATE(291, 175),
+    LINE_ITEM_CREATIVE_START_DATE(299, 175),
     /**
      *
      *
@@ -6035,7 +6209,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CURRENCY_CODE = 180;</code>
      */
-    LINE_ITEM_CURRENCY_CODE(292, 180),
+    LINE_ITEM_CURRENCY_CODE(300, 180),
     /**
      *
      *
@@ -6054,7 +6228,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_DELIVERY_INDICATOR = 87;</code>
      */
-    LINE_ITEM_DELIVERY_INDICATOR(293, 87),
+    LINE_ITEM_DELIVERY_INDICATOR(301, 87),
     /**
      *
      *
@@ -6077,7 +6251,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_DELIVERY_RATE_TYPE = 191;</code>
      */
-    LINE_ITEM_DELIVERY_RATE_TYPE(294, 191),
+    LINE_ITEM_DELIVERY_RATE_TYPE(302, 191),
     /**
      *
      *
@@ -6096,7 +6270,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_DELIVERY_RATE_TYPE_NAME = 192;</code>
      */
-    LINE_ITEM_DELIVERY_RATE_TYPE_NAME(295, 192),
+    LINE_ITEM_DELIVERY_RATE_TYPE_NAME(303, 192),
     /**
      *
      *
@@ -6115,7 +6289,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_DISCOUNT_ABSOLUTE = 195;</code>
      */
-    LINE_ITEM_DISCOUNT_ABSOLUTE(296, 195),
+    LINE_ITEM_DISCOUNT_ABSOLUTE(304, 195),
     /**
      *
      *
@@ -6133,7 +6307,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_DISCOUNT_PERCENTAGE = 196;</code>
      */
-    LINE_ITEM_DISCOUNT_PERCENTAGE(297, 196),
+    LINE_ITEM_DISCOUNT_PERCENTAGE(305, 196),
     /**
      *
      *
@@ -6152,7 +6326,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_END_DATE = 81;</code>
      */
-    LINE_ITEM_END_DATE(298, 81),
+    LINE_ITEM_END_DATE(306, 81),
     /**
      *
      *
@@ -6171,7 +6345,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_END_DATE_TIME = 83;</code>
      */
-    LINE_ITEM_END_DATE_TIME(299, 83),
+    LINE_ITEM_END_DATE_TIME(307, 83),
     /**
      *
      *
@@ -6193,7 +6367,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_ENVIRONMENT_TYPE = 201;</code>
      */
-    LINE_ITEM_ENVIRONMENT_TYPE(300, 201),
+    LINE_ITEM_ENVIRONMENT_TYPE(308, 201),
     /**
      *
      *
@@ -6211,7 +6385,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_ENVIRONMENT_TYPE_NAME = 202;</code>
      */
-    LINE_ITEM_ENVIRONMENT_TYPE_NAME(301, 202),
+    LINE_ITEM_ENVIRONMENT_TYPE_NAME(309, 202),
     /**
      *
      *
@@ -6229,7 +6403,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_EXTERNAL_DEAL_ID = 97;</code>
      */
-    LINE_ITEM_EXTERNAL_DEAL_ID(302, 97),
+    LINE_ITEM_EXTERNAL_DEAL_ID(310, 97),
     /**
      *
      *
@@ -6247,7 +6421,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_EXTERNAL_ID = 86;</code>
      */
-    LINE_ITEM_EXTERNAL_ID(303, 86),
+    LINE_ITEM_EXTERNAL_ID(311, 86),
     /**
      *
      *
@@ -6265,7 +6439,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_FREQUENCY_CAP = 256;</code>
      */
-    LINE_ITEM_FREQUENCY_CAP(304, 256),
+    LINE_ITEM_FREQUENCY_CAP(312, 256),
     /**
      *
      *
@@ -6285,7 +6459,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_ID = 1;</code>
      */
-    LINE_ITEM_ID(305, 1),
+    LINE_ITEM_ID(313, 1),
     /**
      *
      *
@@ -6303,7 +6477,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_LABELS = 667;</code>
      */
-    LINE_ITEM_LABELS(306, 667),
+    LINE_ITEM_LABELS(314, 667),
     /**
      *
      *
@@ -6321,7 +6495,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_LABEL_IDS = 665;</code>
      */
-    LINE_ITEM_LABEL_IDS(307, 665),
+    LINE_ITEM_LABEL_IDS(315, 665),
     /**
      *
      *
@@ -6339,7 +6513,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_LAST_MODIFIED_BY_APP = 181;</code>
      */
-    LINE_ITEM_LAST_MODIFIED_BY_APP(308, 181),
+    LINE_ITEM_LAST_MODIFIED_BY_APP(316, 181),
     /**
      *
      *
@@ -6358,7 +6532,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_LIFETIME_CLICKS = 95;</code>
      */
-    LINE_ITEM_LIFETIME_CLICKS(309, 95),
+    LINE_ITEM_LIFETIME_CLICKS(317, 95),
     /**
      *
      *
@@ -6378,7 +6552,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_LIFETIME_IMPRESSIONS = 94;</code>
      */
-    LINE_ITEM_LIFETIME_IMPRESSIONS(310, 94),
+    LINE_ITEM_LIFETIME_IMPRESSIONS(318, 94),
     /**
      *
      *
@@ -6399,7 +6573,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_LIFETIME_VIEWABLE_IMPRESSIONS = 96;</code>
      */
-    LINE_ITEM_LIFETIME_VIEWABLE_IMPRESSIONS(311, 96),
+    LINE_ITEM_LIFETIME_VIEWABLE_IMPRESSIONS(319, 96),
     /**
      *
      *
@@ -6419,7 +6593,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_MAKEGOOD = 89;</code>
      */
-    LINE_ITEM_MAKEGOOD(312, 89),
+    LINE_ITEM_MAKEGOOD(320, 89),
     /**
      *
      *
@@ -6439,7 +6613,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_NAME = 2;</code>
      */
-    LINE_ITEM_NAME(313, 2),
+    LINE_ITEM_NAME(321, 2),
     /**
      *
      *
@@ -6458,7 +6632,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_NON_CPD_BOOKED_REVENUE = 98;</code>
      */
-    LINE_ITEM_NON_CPD_BOOKED_REVENUE(314, 98),
+    LINE_ITEM_NON_CPD_BOOKED_REVENUE(322, 98),
     /**
      *
      *
@@ -6476,7 +6650,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_OPTIMIZABLE = 90;</code>
      */
-    LINE_ITEM_OPTIMIZABLE(315, 90),
+    LINE_ITEM_OPTIMIZABLE(323, 90),
     /**
      *
      *
@@ -6495,7 +6669,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_PO_NUMBER = 669;</code>
      */
-    LINE_ITEM_PO_NUMBER(316, 669),
+    LINE_ITEM_PO_NUMBER(324, 669),
     /**
      *
      *
@@ -6516,7 +6690,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_PRIMARY_GOAL_TYPE = 210;</code>
      */
-    LINE_ITEM_PRIMARY_GOAL_TYPE(317, 210),
+    LINE_ITEM_PRIMARY_GOAL_TYPE(325, 210),
     /**
      *
      *
@@ -6534,7 +6708,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_PRIMARY_GOAL_TYPE_NAME = 211;</code>
      */
-    LINE_ITEM_PRIMARY_GOAL_TYPE_NAME(318, 211),
+    LINE_ITEM_PRIMARY_GOAL_TYPE_NAME(326, 211),
     /**
      *
      *
@@ -6559,7 +6733,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_PRIMARY_GOAL_UNITS_ABSOLUTE = 93;</code>
      */
-    LINE_ITEM_PRIMARY_GOAL_UNITS_ABSOLUTE(319, 93),
+    LINE_ITEM_PRIMARY_GOAL_UNITS_ABSOLUTE(327, 93),
     /**
      *
      *
@@ -6583,7 +6757,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_PRIMARY_GOAL_UNITS_PERCENTAGE = 396;</code>
      */
-    LINE_ITEM_PRIMARY_GOAL_UNITS_PERCENTAGE(320, 396),
+    LINE_ITEM_PRIMARY_GOAL_UNITS_PERCENTAGE(328, 396),
     /**
      *
      *
@@ -6604,7 +6778,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_PRIMARY_GOAL_UNIT_TYPE = 208;</code>
      */
-    LINE_ITEM_PRIMARY_GOAL_UNIT_TYPE(321, 208),
+    LINE_ITEM_PRIMARY_GOAL_UNIT_TYPE(329, 208),
     /**
      *
      *
@@ -6622,7 +6796,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_PRIMARY_GOAL_UNIT_TYPE_NAME = 209;</code>
      */
-    LINE_ITEM_PRIMARY_GOAL_UNIT_TYPE_NAME(322, 209),
+    LINE_ITEM_PRIMARY_GOAL_UNIT_TYPE_NAME(330, 209),
     /**
      *
      *
@@ -6643,7 +6817,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_PRIORITY = 24;</code>
      */
-    LINE_ITEM_PRIORITY(323, 24),
+    LINE_ITEM_PRIORITY(331, 24),
     /**
      *
      *
@@ -6666,7 +6840,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_RESERVATION_STATUS = 304;</code>
      */
-    LINE_ITEM_RESERVATION_STATUS(324, 304),
+    LINE_ITEM_RESERVATION_STATUS(332, 304),
     /**
      *
      *
@@ -6685,7 +6859,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_RESERVATION_STATUS_NAME = 305;</code>
      */
-    LINE_ITEM_RESERVATION_STATUS_NAME(325, 305),
+    LINE_ITEM_RESERVATION_STATUS_NAME(333, 305),
     /**
      *
      *
@@ -6703,7 +6877,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_SALESPERSON = 671;</code>
      */
-    LINE_ITEM_SALESPERSON(326, 671),
+    LINE_ITEM_SALESPERSON(334, 671),
     /**
      *
      *
@@ -6721,7 +6895,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_SECONDARY_SALESPEOPLE = 673;</code>
      */
-    LINE_ITEM_SECONDARY_SALESPEOPLE(327, 673),
+    LINE_ITEM_SECONDARY_SALESPEOPLE(335, 673),
     /**
      *
      *
@@ -6739,7 +6913,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_SECONDARY_TRAFFICKERS = 675;</code>
      */
-    LINE_ITEM_SECONDARY_TRAFFICKERS(328, 675),
+    LINE_ITEM_SECONDARY_TRAFFICKERS(336, 675),
     /**
      *
      *
@@ -6758,7 +6932,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_START_DATE = 82;</code>
      */
-    LINE_ITEM_START_DATE(329, 82),
+    LINE_ITEM_START_DATE(337, 82),
     /**
      *
      *
@@ -6777,7 +6951,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_START_DATE_TIME = 84;</code>
      */
-    LINE_ITEM_START_DATE_TIME(330, 84),
+    LINE_ITEM_START_DATE_TIME(338, 84),
     /**
      *
      *
@@ -6795,7 +6969,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_TRAFFICKER = 677;</code>
      */
-    LINE_ITEM_TRAFFICKER(331, 677),
+    LINE_ITEM_TRAFFICKER(339, 677),
     /**
      *
      *
@@ -6818,7 +6992,64 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_TYPE = 193;</code>
      */
-    LINE_ITEM_TYPE(332, 193),
+    LINE_ITEM_TYPE(340, 193),
+    /**
+     *
+     *
+     * <pre>
+     * Expanded line item type ENUM value in the Ads traffic navigator report.
+     *
+     *
+     *
+     * Corresponds to "Expanded line item type value" in the Ad Manager UI (when
+     * showing API fields).
+     *
+     * Compatible with the following report types: `ADS_TRAFFIC_NAVIGATOR`
+     *
+     * Data format: `ENUM`
+     * </pre>
+     *
+     * <code>LINE_ITEM_TYPE_EXTENDED = 874;</code>
+     */
+    LINE_ITEM_TYPE_EXTENDED(341, 874),
+    /**
+     *
+     *
+     * <pre>
+     * List of expanded line item types considered at auction in the Ads traffic
+     * navigator report.
+     *
+     *
+     *
+     * Corresponds to "Expanded line item type (all)" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `ADS_TRAFFIC_NAVIGATOR`
+     *
+     * Data format: `STRING_LIST`
+     * </pre>
+     *
+     * <code>LINE_ITEM_TYPE_EXTENDED_ALL = 875;</code>
+     */
+    LINE_ITEM_TYPE_EXTENDED_ALL(342, 875),
+    /**
+     *
+     *
+     * <pre>
+     * Localized expanded line item type name in the Ads traffic navigator
+     * report.
+     *
+     *
+     *
+     * Corresponds to "Expanded line item type" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `ADS_TRAFFIC_NAVIGATOR`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>LINE_ITEM_TYPE_EXTENDED_NAME = 876;</code>
+     */
+    LINE_ITEM_TYPE_EXTENDED_NAME(343, 876),
     /**
      *
      *
@@ -6837,7 +7068,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_TYPE_NAME = 194;</code>
      */
-    LINE_ITEM_TYPE_NAME(333, 194),
+    LINE_ITEM_TYPE_NAME(344, 194),
     /**
      *
      *
@@ -6858,7 +7089,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_UNLIMITED_END = 187;</code>
      */
-    LINE_ITEM_UNLIMITED_END(334, 187),
+    LINE_ITEM_UNLIMITED_END(345, 187),
     /**
      *
      *
@@ -6877,7 +7108,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_VALUE_COST_PER_UNIT = 88;</code>
      */
-    LINE_ITEM_VALUE_COST_PER_UNIT(335, 88),
+    LINE_ITEM_VALUE_COST_PER_UNIT(346, 88),
     /**
      *
      *
@@ -6895,7 +7126,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_WEB_PROPERTY_CODE = 179;</code>
      */
-    LINE_ITEM_WEB_PROPERTY_CODE(336, 179),
+    LINE_ITEM_WEB_PROPERTY_CODE(347, 179),
     /**
      *
      *
@@ -6914,7 +7145,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MASTER_COMPANION_CREATIVE_ID = 140;</code>
      */
-    MASTER_COMPANION_CREATIVE_ID(337, 140),
+    MASTER_COMPANION_CREATIVE_ID(348, 140),
     /**
      *
      *
@@ -6933,7 +7164,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MASTER_COMPANION_CREATIVE_NAME = 141;</code>
      */
-    MASTER_COMPANION_CREATIVE_NAME(338, 141),
+    MASTER_COMPANION_CREATIVE_NAME(349, 141),
     /**
      *
      *
@@ -6952,7 +7183,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MEDIATION_TYPE = 701;</code>
      */
-    MEDIATION_TYPE(339, 701),
+    MEDIATION_TYPE(350, 701),
     /**
      *
      *
@@ -6970,7 +7201,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MEDIATION_TYPE_NAME = 754;</code>
      */
-    MEDIATION_TYPE_NAME(340, 754),
+    MEDIATION_TYPE_NAME(351, 754),
     /**
      *
      *
@@ -6989,7 +7220,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MEDIATION_YIELD_PARTNER_ID = 661;</code>
      */
-    MEDIATION_YIELD_PARTNER_ID(341, 661),
+    MEDIATION_YIELD_PARTNER_ID(352, 661),
     /**
      *
      *
@@ -7007,7 +7238,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MEDIATION_YIELD_PARTNER_NAME = 662;</code>
      */
-    MEDIATION_YIELD_PARTNER_NAME(342, 662),
+    MEDIATION_YIELD_PARTNER_NAME(353, 662),
     /**
      *
      *
@@ -7026,7 +7257,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>METRO_ID = 453;</code>
      */
-    METRO_ID(343, 453),
+    METRO_ID(354, 453),
     /**
      *
      *
@@ -7044,7 +7275,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>METRO_NAME = 454;</code>
      */
-    METRO_NAME(344, 454),
+    METRO_NAME(355, 454),
     /**
      *
      *
@@ -7063,7 +7294,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MOBILE_APP_FREE = 128;</code>
      */
-    MOBILE_APP_FREE(345, 128),
+    MOBILE_APP_FREE(356, 128),
     /**
      *
      *
@@ -7082,7 +7313,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MOBILE_APP_ICON_URL = 129;</code>
      */
-    MOBILE_APP_ICON_URL(346, 129),
+    MOBILE_APP_ICON_URL(357, 129),
     /**
      *
      *
@@ -7101,7 +7332,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MOBILE_APP_ID = 123;</code>
      */
-    MOBILE_APP_ID(347, 123),
+    MOBILE_APP_ID(358, 123),
     /**
      *
      *
@@ -7120,7 +7351,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MOBILE_APP_NAME = 127;</code>
      */
-    MOBILE_APP_NAME(348, 127),
+    MOBILE_APP_NAME(359, 127),
     /**
      *
      *
@@ -7139,7 +7370,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MOBILE_APP_OWNERSHIP_STATUS = 311;</code>
      */
-    MOBILE_APP_OWNERSHIP_STATUS(349, 311),
+    MOBILE_APP_OWNERSHIP_STATUS(360, 311),
     /**
      *
      *
@@ -7157,7 +7388,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MOBILE_APP_OWNERSHIP_STATUS_NAME = 312;</code>
      */
-    MOBILE_APP_OWNERSHIP_STATUS_NAME(350, 312),
+    MOBILE_APP_OWNERSHIP_STATUS_NAME(361, 312),
     /**
      *
      *
@@ -7176,7 +7407,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MOBILE_APP_STORE = 125;</code>
      */
-    MOBILE_APP_STORE(351, 125),
+    MOBILE_APP_STORE(362, 125),
     /**
      *
      *
@@ -7194,7 +7425,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MOBILE_APP_STORE_NAME = 245;</code>
      */
-    MOBILE_APP_STORE_NAME(352, 245),
+    MOBILE_APP_STORE_NAME(363, 245),
     /**
      *
      *
@@ -7220,7 +7451,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MOBILE_INVENTORY_TYPE = 99;</code>
      */
-    MOBILE_INVENTORY_TYPE(353, 99),
+    MOBILE_INVENTORY_TYPE(364, 99),
     /**
      *
      *
@@ -7241,7 +7472,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MOBILE_INVENTORY_TYPE_NAME = 21;</code>
      */
-    MOBILE_INVENTORY_TYPE_NAME(354, 21),
+    MOBILE_INVENTORY_TYPE_NAME(365, 21),
     /**
      *
      *
@@ -7261,7 +7492,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MOBILE_RENDERING_SDK = 646;</code>
      */
-    MOBILE_RENDERING_SDK(355, 646),
+    MOBILE_RENDERING_SDK(366, 646),
     /**
      *
      *
@@ -7280,7 +7511,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MOBILE_RENDERING_SDK_NAME = 647;</code>
      */
-    MOBILE_RENDERING_SDK_NAME(356, 647),
+    MOBILE_RENDERING_SDK_NAME(367, 647),
     /**
      *
      *
@@ -7298,7 +7529,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MOBILE_SDK_MAJOR_VERSION = 692;</code>
      */
-    MOBILE_SDK_MAJOR_VERSION(357, 692),
+    MOBILE_SDK_MAJOR_VERSION(368, 692),
     /**
      *
      *
@@ -7316,7 +7547,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MOBILE_SDK_MINOR_VERSION = 693;</code>
      */
-    MOBILE_SDK_MINOR_VERSION(358, 693),
+    MOBILE_SDK_MINOR_VERSION(369, 693),
     /**
      *
      *
@@ -7334,7 +7565,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MOBILE_SDK_VERSION_NAME = 130;</code>
      */
-    MOBILE_SDK_VERSION_NAME(359, 130),
+    MOBILE_SDK_VERSION_NAME(370, 130),
     /**
      *
      *
@@ -7355,7 +7586,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MONTH_YEAR = 6;</code>
      */
-    MONTH_YEAR(360, 6),
+    MONTH_YEAR(371, 6),
     /**
      *
      *
@@ -7373,7 +7604,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NATIVE_AD_FORMAT_ID = 255;</code>
      */
-    NATIVE_AD_FORMAT_ID(361, 255),
+    NATIVE_AD_FORMAT_ID(372, 255),
     /**
      *
      *
@@ -7391,7 +7622,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NATIVE_AD_FORMAT_NAME = 254;</code>
      */
-    NATIVE_AD_FORMAT_NAME(362, 254),
+    NATIVE_AD_FORMAT_NAME(373, 254),
     /**
      *
      *
@@ -7409,7 +7640,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NATIVE_STYLE_ID = 253;</code>
      */
-    NATIVE_STYLE_ID(363, 253),
+    NATIVE_STYLE_ID(374, 253),
     /**
      *
      *
@@ -7427,7 +7658,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NATIVE_STYLE_NAME = 252;</code>
      */
-    NATIVE_STYLE_NAME(364, 252),
+    NATIVE_STYLE_NAME(375, 252),
     /**
      *
      *
@@ -7446,7 +7677,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NIELSEN_DEMOGRAPHICS = 695;</code>
      */
-    NIELSEN_DEMOGRAPHICS(365, 695),
+    NIELSEN_DEMOGRAPHICS(376, 695),
     /**
      *
      *
@@ -7465,7 +7696,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NIELSEN_DEMOGRAPHICS_NAME = 768;</code>
      */
-    NIELSEN_DEMOGRAPHICS_NAME(366, 768),
+    NIELSEN_DEMOGRAPHICS_NAME(377, 768),
     /**
      *
      *
@@ -7484,7 +7715,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NIELSEN_DEVICE = 696;</code>
      */
-    NIELSEN_DEVICE(367, 696),
+    NIELSEN_DEVICE(378, 696),
     /**
      *
      *
@@ -7502,7 +7733,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NIELSEN_DEVICE_NAME = 697;</code>
      */
-    NIELSEN_DEVICE_NAME(368, 697),
+    NIELSEN_DEVICE_NAME(379, 697),
     /**
      *
      *
@@ -7520,7 +7751,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NIELSEN_IN_TARGET = 769;</code>
      */
-    NIELSEN_IN_TARGET(369, 769),
+    NIELSEN_IN_TARGET(380, 769),
     /**
      *
      *
@@ -7539,7 +7770,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NIELSEN_RESTATEMENT_DATE = 698;</code>
      */
-    NIELSEN_RESTATEMENT_DATE(370, 698),
+    NIELSEN_RESTATEMENT_DATE(381, 698),
     /**
      *
      *
@@ -7557,7 +7788,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NIELSEN_SEGMENT = 699;</code>
      */
-    NIELSEN_SEGMENT(371, 699),
+    NIELSEN_SEGMENT(382, 699),
     /**
      *
      *
@@ -7575,7 +7806,48 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NIELSEN_SITE_URL = 700;</code>
      */
-    NIELSEN_SITE_URL(372, 700),
+    NIELSEN_SITE_URL(383, 700),
+    /**
+     *
+     *
+     * <pre>
+     * Deal priority tier for non-guaranteed deals.
+     *
+     *
+     *
+     * Corresponds to "Non-guaranteed deal priority tier" in the Ad Manager UI
+     * (when showing API fields).
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `ENUM`
+     *
+     * Values:
+     * [DealPriorityTier][google.ads.admanager.v1.DealPriorityTierEnum.DealPriorityTier]
+     * </pre>
+     *
+     * <code>NON_GUARANTEED_DEAL_PRIORITY_TIER = 859;</code>
+     */
+    NON_GUARANTEED_DEAL_PRIORITY_TIER(384, 859),
+    /**
+     *
+     *
+     * <pre>
+     * The localized name of the deal priority tier for non-guaranteed deals.
+     *
+     *
+     *
+     * Corresponds to "Non-guaranteed deal priority tier (Name)" in the Ad
+     * Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>NON_GUARANTEED_DEAL_PRIORITY_TIER_NAME = 860;</code>
+     */
+    NON_GUARANTEED_DEAL_PRIORITY_TIER_NAME(385, 860),
     /**
      *
      *
@@ -7593,7 +7865,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NO_FILL_REASON_CATEGORY_NAME = 587;</code>
      */
-    NO_FILL_REASON_CATEGORY_NAME(373, 587),
+    NO_FILL_REASON_CATEGORY_NAME(386, 587),
     /**
      *
      *
@@ -7611,7 +7883,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NUM_ADS_IN_POD = 804;</code>
      */
-    NUM_ADS_IN_POD(374, 804),
+    NUM_ADS_IN_POD(387, 804),
     /**
      *
      *
@@ -7630,7 +7902,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>OPERATING_SYSTEM_CATEGORY = 117;</code>
      */
-    OPERATING_SYSTEM_CATEGORY(375, 117),
+    OPERATING_SYSTEM_CATEGORY(388, 117),
     /**
      *
      *
@@ -7648,7 +7920,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>OPERATING_SYSTEM_CATEGORY_NAME = 118;</code>
      */
-    OPERATING_SYSTEM_CATEGORY_NAME(376, 118),
+    OPERATING_SYSTEM_CATEGORY_NAME(389, 118),
     /**
      *
      *
@@ -7666,7 +7938,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>OPERATING_SYSTEM_VERSION_ID = 238;</code>
      */
-    OPERATING_SYSTEM_VERSION_ID(377, 238),
+    OPERATING_SYSTEM_VERSION_ID(390, 238),
     /**
      *
      *
@@ -7684,7 +7956,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>OPERATING_SYSTEM_VERSION_NAME = 237;</code>
      */
-    OPERATING_SYSTEM_VERSION_NAME(378, 237),
+    OPERATING_SYSTEM_VERSION_NAME(391, 237),
     /**
      *
      *
@@ -7703,7 +7975,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>OPTIMIZATION_TYPE = 639;</code>
      */
-    OPTIMIZATION_TYPE(379, 639),
+    OPTIMIZATION_TYPE(392, 639),
     /**
      *
      *
@@ -7721,7 +7993,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>OPTIMIZATION_TYPE_NAME = 640;</code>
      */
-    OPTIMIZATION_TYPE_NAME(380, 640),
+    OPTIMIZATION_TYPE_NAME(393, 640),
     /**
      *
      *
@@ -7739,7 +8011,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_AGENCY = 150;</code>
      */
-    ORDER_AGENCY(381, 150),
+    ORDER_AGENCY(394, 150),
     /**
      *
      *
@@ -7757,7 +8029,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_AGENCY_ID = 151;</code>
      */
-    ORDER_AGENCY_ID(382, 151),
+    ORDER_AGENCY_ID(395, 151),
     /**
      *
      *
@@ -7775,7 +8047,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_BOOKED_CPC = 152;</code>
      */
-    ORDER_BOOKED_CPC(383, 152),
+    ORDER_BOOKED_CPC(396, 152),
     /**
      *
      *
@@ -7793,7 +8065,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_BOOKED_CPM = 153;</code>
      */
-    ORDER_BOOKED_CPM(384, 153),
+    ORDER_BOOKED_CPM(397, 153),
     /**
      *
      *
@@ -7815,7 +8087,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_DELIVERY_STATUS = 231;</code>
      */
-    ORDER_DELIVERY_STATUS(385, 231),
+    ORDER_DELIVERY_STATUS(398, 231),
     /**
      *
      *
@@ -7833,7 +8105,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_DELIVERY_STATUS_NAME = 239;</code>
      */
-    ORDER_DELIVERY_STATUS_NAME(386, 239),
+    ORDER_DELIVERY_STATUS_NAME(399, 239),
     /**
      *
      *
@@ -7852,7 +8124,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_END_DATE = 154;</code>
      */
-    ORDER_END_DATE(387, 154),
+    ORDER_END_DATE(400, 154),
     /**
      *
      *
@@ -7871,7 +8143,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_END_DATE_TIME = 155;</code>
      */
-    ORDER_END_DATE_TIME(388, 155),
+    ORDER_END_DATE_TIME(401, 155),
     /**
      *
      *
@@ -7889,7 +8161,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_EXTERNAL_ID = 156;</code>
      */
-    ORDER_EXTERNAL_ID(389, 156),
+    ORDER_EXTERNAL_ID(402, 156),
     /**
      *
      *
@@ -7908,7 +8180,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_ID = 7;</code>
      */
-    ORDER_ID(390, 7),
+    ORDER_ID(403, 7),
     /**
      *
      *
@@ -7926,7 +8198,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_LABELS = 170;</code>
      */
-    ORDER_LABELS(391, 170),
+    ORDER_LABELS(404, 170),
     /**
      *
      *
@@ -7944,7 +8216,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_LABEL_IDS = 171;</code>
      */
-    ORDER_LABEL_IDS(392, 171),
+    ORDER_LABEL_IDS(405, 171),
     /**
      *
      *
@@ -7963,7 +8235,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_LIFETIME_CLICKS = 158;</code>
      */
-    ORDER_LIFETIME_CLICKS(393, 158),
+    ORDER_LIFETIME_CLICKS(406, 158),
     /**
      *
      *
@@ -7982,7 +8254,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_LIFETIME_IMPRESSIONS = 159;</code>
      */
-    ORDER_LIFETIME_IMPRESSIONS(394, 159),
+    ORDER_LIFETIME_IMPRESSIONS(407, 159),
     /**
      *
      *
@@ -8001,7 +8273,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_NAME = 8;</code>
      */
-    ORDER_NAME(395, 8),
+    ORDER_NAME(408, 8),
     /**
      *
      *
@@ -8020,7 +8292,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_PO_NUMBER = 160;</code>
      */
-    ORDER_PO_NUMBER(396, 160),
+    ORDER_PO_NUMBER(409, 160),
     /**
      *
      *
@@ -8038,7 +8310,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_PROGRAMMATIC = 157;</code>
      */
-    ORDER_PROGRAMMATIC(397, 157),
+    ORDER_PROGRAMMATIC(410, 157),
     /**
      *
      *
@@ -8057,7 +8329,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_SALESPERSON = 161;</code>
      */
-    ORDER_SALESPERSON(398, 161),
+    ORDER_SALESPERSON(411, 161),
     /**
      *
      *
@@ -8076,7 +8348,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_SALESPERSON_ID = 629;</code>
      */
-    ORDER_SALESPERSON_ID(399, 629),
+    ORDER_SALESPERSON_ID(412, 629),
     /**
      *
      *
@@ -8094,7 +8366,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_SECONDARY_SALESPEOPLE = 164;</code>
      */
-    ORDER_SECONDARY_SALESPEOPLE(400, 164),
+    ORDER_SECONDARY_SALESPEOPLE(413, 164),
     /**
      *
      *
@@ -8112,7 +8384,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_SECONDARY_SALESPEOPLE_ID = 165;</code>
      */
-    ORDER_SECONDARY_SALESPEOPLE_ID(401, 165),
+    ORDER_SECONDARY_SALESPEOPLE_ID(414, 165),
     /**
      *
      *
@@ -8130,7 +8402,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_SECONDARY_TRAFFICKERS = 166;</code>
      */
-    ORDER_SECONDARY_TRAFFICKERS(402, 166),
+    ORDER_SECONDARY_TRAFFICKERS(415, 166),
     /**
      *
      *
@@ -8148,7 +8420,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_SECONDARY_TRAFFICKERS_ID = 167;</code>
      */
-    ORDER_SECONDARY_TRAFFICKERS_ID(403, 167),
+    ORDER_SECONDARY_TRAFFICKERS_ID(416, 167),
     /**
      *
      *
@@ -8167,7 +8439,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_START_DATE = 168;</code>
      */
-    ORDER_START_DATE(404, 168),
+    ORDER_START_DATE(417, 168),
     /**
      *
      *
@@ -8186,7 +8458,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_START_DATE_TIME = 169;</code>
      */
-    ORDER_START_DATE_TIME(405, 169),
+    ORDER_START_DATE_TIME(418, 169),
     /**
      *
      *
@@ -8204,7 +8476,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_TRAFFICKER = 162;</code>
      */
-    ORDER_TRAFFICKER(406, 162),
+    ORDER_TRAFFICKER(419, 162),
     /**
      *
      *
@@ -8222,7 +8494,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_TRAFFICKER_ID = 163;</code>
      */
-    ORDER_TRAFFICKER_ID(407, 163),
+    ORDER_TRAFFICKER_ID(420, 163),
     /**
      *
      *
@@ -8243,7 +8515,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_UNLIMITED_END = 203;</code>
      */
-    ORDER_UNLIMITED_END(408, 203),
+    ORDER_UNLIMITED_END(421, 203),
     /**
      *
      *
@@ -8262,7 +8534,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PAGE_PATH = 511;</code>
      */
-    PAGE_PATH(409, 511),
+    PAGE_PATH(422, 511),
     /**
      *
      *
@@ -8281,7 +8553,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PAGE_TITLE_AND_SCREEN_CLASS = 512;</code>
      */
-    PAGE_TITLE_AND_SCREEN_CLASS(410, 512),
+    PAGE_TITLE_AND_SCREEN_CLASS(423, 512),
     /**
      *
      *
@@ -8299,7 +8571,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PAGE_TITLE_AND_SCREEN_NAME = 513;</code>
      */
-    PAGE_TITLE_AND_SCREEN_NAME(411, 513),
+    PAGE_TITLE_AND_SCREEN_NAME(424, 513),
     /**
      *
      *
@@ -8318,7 +8590,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_MANAGEMENT_ASSIGNMENT_ID = 657;</code>
      */
-    PARTNER_MANAGEMENT_ASSIGNMENT_ID(412, 657),
+    PARTNER_MANAGEMENT_ASSIGNMENT_ID(425, 657),
     /**
      *
      *
@@ -8337,7 +8609,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_MANAGEMENT_ASSIGNMENT_NAME = 658;</code>
      */
-    PARTNER_MANAGEMENT_ASSIGNMENT_NAME(413, 658),
+    PARTNER_MANAGEMENT_ASSIGNMENT_NAME(426, 658),
     /**
      *
      *
@@ -8356,7 +8628,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_MANAGEMENT_PARTNER_ID = 655;</code>
      */
-    PARTNER_MANAGEMENT_PARTNER_ID(414, 655),
+    PARTNER_MANAGEMENT_PARTNER_ID(427, 655),
     /**
      *
      *
@@ -8375,7 +8647,43 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_MANAGEMENT_PARTNER_NAME = 656;</code>
      */
-    PARTNER_MANAGEMENT_PARTNER_NAME(415, 656),
+    PARTNER_MANAGEMENT_PARTNER_NAME(428, 656),
+    /**
+     *
+     *
+     * <pre>
+     * The ID of the payment profile.
+     *
+     *
+     *
+     * Corresponds to "Payment profile ID" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `IDENTIFIER`
+     * </pre>
+     *
+     * <code>PAYMENT_PROFILE_ID = 858;</code>
+     */
+    PAYMENT_PROFILE_ID(429, 858),
+    /**
+     *
+     *
+     * <pre>
+     * The name of the payment profile.
+     *
+     *
+     *
+     * Corresponds to "Payment profile" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>PAYMENT_PROFILE_NAME = 857;</code>
+     */
+    PAYMENT_PROFILE_NAME(430, 857),
     /**
      *
      *
@@ -8394,7 +8702,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PLACEMENT_ID = 113;</code>
      */
-    PLACEMENT_ID(416, 113),
+    PLACEMENT_ID(431, 113),
     /**
      *
      *
@@ -8413,7 +8721,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PLACEMENT_ID_ALL = 144;</code>
      */
-    PLACEMENT_ID_ALL(417, 144),
+    PLACEMENT_ID_ALL(432, 144),
     /**
      *
      *
@@ -8432,7 +8740,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PLACEMENT_NAME = 114;</code>
      */
-    PLACEMENT_NAME(418, 114),
+    PLACEMENT_NAME(433, 114),
     /**
      *
      *
@@ -8451,7 +8759,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PLACEMENT_NAME_ALL = 145;</code>
      */
-    PLACEMENT_NAME_ALL(419, 145),
+    PLACEMENT_NAME_ALL(434, 145),
     /**
      *
      *
@@ -8474,7 +8782,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PLACEMENT_STATUS = 362;</code>
      */
-    PLACEMENT_STATUS(420, 362),
+    PLACEMENT_STATUS(435, 362),
     /**
      *
      *
@@ -8493,7 +8801,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PLACEMENT_STATUS_NAME = 364;</code>
      */
-    PLACEMENT_STATUS_NAME(421, 364),
+    PLACEMENT_STATUS_NAME(436, 364),
     /**
      *
      *
@@ -8513,7 +8821,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PLACEMENT_STATUS_NAME_ALL = 365;</code>
      */
-    PLACEMENT_STATUS_NAME_ALL(422, 365),
+    PLACEMENT_STATUS_NAME_ALL(437, 365),
     /**
      *
      *
@@ -8531,7 +8839,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>POSTAL_CODE_ID = 455;</code>
      */
-    POSTAL_CODE_ID(423, 455),
+    POSTAL_CODE_ID(438, 455),
     /**
      *
      *
@@ -8549,7 +8857,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>POSTAL_CODE_NAME = 456;</code>
      */
-    POSTAL_CODE_NAME(424, 456),
+    POSTAL_CODE_NAME(439, 456),
     /**
      *
      *
@@ -8569,7 +8877,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PPID_STATUS = 406;</code>
      */
-    PPID_STATUS(425, 406),
+    PPID_STATUS(440, 406),
     /**
      *
      *
@@ -8588,7 +8896,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PPID_STATUS_NAME = 407;</code>
      */
-    PPID_STATUS_NAME(426, 407),
+    PPID_STATUS_NAME(441, 407),
     /**
      *
      *
@@ -8607,7 +8915,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PREDICTED_VIEWABILITY_BUCKET = 633;</code>
      */
-    PREDICTED_VIEWABILITY_BUCKET(427, 633),
+    PREDICTED_VIEWABILITY_BUCKET(442, 633),
     /**
      *
      *
@@ -8625,7 +8933,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PREDICTED_VIEWABILITY_BUCKET_NAME = 634;</code>
      */
-    PREDICTED_VIEWABILITY_BUCKET_NAME(428, 634),
+    PREDICTED_VIEWABILITY_BUCKET_NAME(443, 634),
     /**
      *
      *
@@ -8643,7 +8951,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PRESENTED_SECURE_SIGNAL_ID = 495;</code>
      */
-    PRESENTED_SECURE_SIGNAL_ID(429, 495),
+    PRESENTED_SECURE_SIGNAL_ID(444, 495),
     /**
      *
      *
@@ -8661,7 +8969,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PRESENTED_SECURE_SIGNAL_NAME = 496;</code>
      */
-    PRESENTED_SECURE_SIGNAL_NAME(430, 496),
+    PRESENTED_SECURE_SIGNAL_NAME(445, 496),
     /**
      *
      *
@@ -8679,7 +8987,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PRICING_RULE_ID = 393;</code>
      */
-    PRICING_RULE_ID(431, 393),
+    PRICING_RULE_ID(446, 393),
     /**
      *
      *
@@ -8697,7 +9005,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PRICING_RULE_NAME = 394;</code>
      */
-    PRICING_RULE_NAME(432, 394),
+    PRICING_RULE_NAME(447, 394),
     /**
      *
      *
@@ -8716,7 +9024,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PRIMARY_PERSONALIZATION_ID_TYPE = 408;</code>
      */
-    PRIMARY_PERSONALIZATION_ID_TYPE(433, 408),
+    PRIMARY_PERSONALIZATION_ID_TYPE(448, 408),
     /**
      *
      *
@@ -8734,7 +9042,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PRIMARY_PERSONALIZATION_ID_TYPE_NAME = 409;</code>
      */
-    PRIMARY_PERSONALIZATION_ID_TYPE_NAME(434, 409),
+    PRIMARY_PERSONALIZATION_ID_TYPE_NAME(449, 409),
     /**
      *
      *
@@ -8755,7 +9063,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PROGRAMMATIC_CHANNEL = 13;</code>
      */
-    PROGRAMMATIC_CHANNEL(435, 13),
+    PROGRAMMATIC_CHANNEL(450, 13),
     /**
      *
      *
@@ -8775,7 +9083,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PROGRAMMATIC_CHANNEL_NAME = 14;</code>
      */
-    PROGRAMMATIC_CHANNEL_NAME(436, 14),
+    PROGRAMMATIC_CHANNEL_NAME(451, 14),
     /**
      *
      *
@@ -8794,7 +9102,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PUBLISHER_PROVIDED_SIGNALS_ALL_LEVELS_EXTERNAL_CODE = 410;</code>
      */
-    PUBLISHER_PROVIDED_SIGNALS_ALL_LEVELS_EXTERNAL_CODE(437, 410),
+    PUBLISHER_PROVIDED_SIGNALS_ALL_LEVELS_EXTERNAL_CODE(452, 410),
     /**
      *
      *
@@ -8813,7 +9121,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PUBLISHER_PROVIDED_SIGNALS_ALL_LEVELS_IDS = 546;</code>
      */
-    PUBLISHER_PROVIDED_SIGNALS_ALL_LEVELS_IDS(438, 546),
+    PUBLISHER_PROVIDED_SIGNALS_ALL_LEVELS_IDS(453, 546),
     /**
      *
      *
@@ -8832,7 +9140,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PUBLISHER_PROVIDED_SIGNALS_ALL_LEVELS_NAME = 412;</code>
      */
-    PUBLISHER_PROVIDED_SIGNALS_ALL_LEVELS_NAME(439, 412),
+    PUBLISHER_PROVIDED_SIGNALS_ALL_LEVELS_NAME(454, 412),
     /**
      *
      *
@@ -8851,7 +9159,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PUBLISHER_PROVIDED_SIGNALS_ALL_LEVELS_TIER = 413;</code>
      */
-    PUBLISHER_PROVIDED_SIGNALS_ALL_LEVELS_TIER(440, 413),
+    PUBLISHER_PROVIDED_SIGNALS_ALL_LEVELS_TIER(455, 413),
     /**
      *
      *
@@ -8870,7 +9178,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PUBLISHER_PROVIDED_SIGNALS_ALL_LEVELS_TYPE = 414;</code>
      */
-    PUBLISHER_PROVIDED_SIGNALS_ALL_LEVELS_TYPE(441, 414),
+    PUBLISHER_PROVIDED_SIGNALS_ALL_LEVELS_TYPE(456, 414),
     /**
      *
      *
@@ -8889,7 +9197,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PUBLISHER_PROVIDED_SIGNALS_DELIVERED_EXTERNAL_CODE = 425;</code>
      */
-    PUBLISHER_PROVIDED_SIGNALS_DELIVERED_EXTERNAL_CODE(442, 425),
+    PUBLISHER_PROVIDED_SIGNALS_DELIVERED_EXTERNAL_CODE(457, 425),
     /**
      *
      *
@@ -8908,7 +9216,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PUBLISHER_PROVIDED_SIGNALS_DELIVERED_IDS = 545;</code>
      */
-    PUBLISHER_PROVIDED_SIGNALS_DELIVERED_IDS(443, 545),
+    PUBLISHER_PROVIDED_SIGNALS_DELIVERED_IDS(458, 545),
     /**
      *
      *
@@ -8927,7 +9235,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PUBLISHER_PROVIDED_SIGNALS_DELIVERED_NAME = 427;</code>
      */
-    PUBLISHER_PROVIDED_SIGNALS_DELIVERED_NAME(444, 427),
+    PUBLISHER_PROVIDED_SIGNALS_DELIVERED_NAME(459, 427),
     /**
      *
      *
@@ -8946,7 +9254,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PUBLISHER_PROVIDED_SIGNALS_DELIVERED_TIER = 428;</code>
      */
-    PUBLISHER_PROVIDED_SIGNALS_DELIVERED_TIER(445, 428),
+    PUBLISHER_PROVIDED_SIGNALS_DELIVERED_TIER(460, 428),
     /**
      *
      *
@@ -8965,7 +9273,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PUBLISHER_PROVIDED_SIGNALS_DELIVERED_TYPE = 429;</code>
      */
-    PUBLISHER_PROVIDED_SIGNALS_DELIVERED_TYPE(446, 429),
+    PUBLISHER_PROVIDED_SIGNALS_DELIVERED_TYPE(461, 429),
     /**
      *
      *
@@ -8984,7 +9292,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PUBLISHER_PROVIDED_SIGNALS_TOP_LEVEL_EXTERNAL_CODE = 415;</code>
      */
-    PUBLISHER_PROVIDED_SIGNALS_TOP_LEVEL_EXTERNAL_CODE(447, 415),
+    PUBLISHER_PROVIDED_SIGNALS_TOP_LEVEL_EXTERNAL_CODE(462, 415),
     /**
      *
      *
@@ -9003,7 +9311,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PUBLISHER_PROVIDED_SIGNALS_TOP_LEVEL_ID = 416;</code>
      */
-    PUBLISHER_PROVIDED_SIGNALS_TOP_LEVEL_ID(448, 416),
+    PUBLISHER_PROVIDED_SIGNALS_TOP_LEVEL_ID(463, 416),
     /**
      *
      *
@@ -9022,7 +9330,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PUBLISHER_PROVIDED_SIGNALS_TOP_LEVEL_NAME = 417;</code>
      */
-    PUBLISHER_PROVIDED_SIGNALS_TOP_LEVEL_NAME(449, 417),
+    PUBLISHER_PROVIDED_SIGNALS_TOP_LEVEL_NAME(464, 417),
     /**
      *
      *
@@ -9041,7 +9349,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PUBLISHER_PROVIDED_SIGNALS_TOP_LEVEL_TIER = 418;</code>
      */
-    PUBLISHER_PROVIDED_SIGNALS_TOP_LEVEL_TIER(450, 418),
+    PUBLISHER_PROVIDED_SIGNALS_TOP_LEVEL_TIER(465, 418),
     /**
      *
      *
@@ -9060,7 +9368,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PUBLISHER_PROVIDED_SIGNALS_TOP_LEVEL_TYPE = 419;</code>
      */
-    PUBLISHER_PROVIDED_SIGNALS_TOP_LEVEL_TYPE(451, 419),
+    PUBLISHER_PROVIDED_SIGNALS_TOP_LEVEL_TYPE(466, 419),
     /**
      *
      *
@@ -9079,7 +9387,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PUBLISHER_PROVIDED_SIGNAL_DATA_PROVIDER_ID = 136;</code>
      */
-    PUBLISHER_PROVIDED_SIGNAL_DATA_PROVIDER_ID(452, 136),
+    PUBLISHER_PROVIDED_SIGNAL_DATA_PROVIDER_ID(467, 136),
     /**
      *
      *
@@ -9098,7 +9406,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PUBLISHER_PROVIDED_SIGNAL_DATA_PROVIDER_NAME = 137;</code>
      */
-    PUBLISHER_PROVIDED_SIGNAL_DATA_PROVIDER_NAME(453, 137),
+    PUBLISHER_PROVIDED_SIGNAL_DATA_PROVIDER_NAME(468, 137),
     /**
      *
      *
@@ -9118,7 +9426,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>REGION_ID = 457;</code>
      */
-    REGION_ID(454, 457),
+    REGION_ID(469, 457),
     /**
      *
      *
@@ -9138,7 +9446,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>REGION_NAME = 458;</code>
      */
-    REGION_NAME(455, 458),
+    REGION_NAME(470, 458),
     /**
      *
      *
@@ -9156,7 +9464,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>REJECTION_CLASS_CATEGORY_NAME = 591;</code>
      */
-    REJECTION_CLASS_CATEGORY_NAME(456, 591),
+    REJECTION_CLASS_CATEGORY_NAME(471, 591),
     /**
      *
      *
@@ -9176,7 +9484,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RENDERED_CREATIVE_SIZE = 343;</code>
      */
-    RENDERED_CREATIVE_SIZE(457, 343),
+    RENDERED_CREATIVE_SIZE(472, 343),
     /**
      *
      *
@@ -9194,7 +9502,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>REQUESTED_AD_SIZES = 352;</code>
      */
-    REQUESTED_AD_SIZES(458, 352),
+    REQUESTED_AD_SIZES(473, 352),
     /**
      *
      *
@@ -9213,7 +9521,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>REQUESTED_CREATIVE_ORIENTATION = 828;</code>
      */
-    REQUESTED_CREATIVE_ORIENTATION(459, 828),
+    REQUESTED_CREATIVE_ORIENTATION(474, 828),
     /**
      *
      *
@@ -9231,7 +9539,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>REQUESTED_CREATIVE_ORIENTATION_NAME = 829;</code>
      */
-    REQUESTED_CREATIVE_ORIENTATION_NAME(460, 829),
+    REQUESTED_CREATIVE_ORIENTATION_NAME(475, 829),
     /**
      *
      *
@@ -9250,7 +9558,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>REQUEST_TYPE = 146;</code>
      */
-    REQUEST_TYPE(461, 146),
+    REQUEST_TYPE(476, 146),
     /**
      *
      *
@@ -9268,7 +9576,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>REQUEST_TYPE_NAME = 147;</code>
      */
-    REQUEST_TYPE_NAME(462, 147),
+    REQUEST_TYPE_NAME(477, 147),
     /**
      *
      *
@@ -9286,7 +9594,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>REVENUE_VERIFICATION_ID = 645;</code>
      */
-    REVENUE_VERIFICATION_ID(463, 645),
+    REVENUE_VERIFICATION_ID(478, 645),
     /**
      *
      *
@@ -9304,7 +9612,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>SERVER_SIDE_UNWRAPPING_ELIGIBLE = 597;</code>
      */
-    SERVER_SIDE_UNWRAPPING_ELIGIBLE(464, 597),
+    SERVER_SIDE_UNWRAPPING_ELIGIBLE(479, 597),
     /**
      *
      *
@@ -9323,7 +9631,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>SERVING_RESTRICTION = 631;</code>
      */
-    SERVING_RESTRICTION(465, 631),
+    SERVING_RESTRICTION(480, 631),
     /**
      *
      *
@@ -9341,7 +9649,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>SERVING_RESTRICTION_NAME = 632;</code>
      */
-    SERVING_RESTRICTION_NAME(466, 632),
+    SERVING_RESTRICTION_NAME(481, 632),
     /**
      *
      *
@@ -9360,7 +9668,278 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>SITE = 387;</code>
      */
-    SITE(467, 387),
+    SITE(482, 387),
+    /**
+     *
+     *
+     * <pre>
+     * The brand of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product brand" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_BRAND = 807;</code>
+     */
+    SPONSORED_PRODUCT_BRAND(483, 807),
+    /**
+     *
+     *
+     * <pre>
+     * The category of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product category" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_CATEGORY = 808;</code>
+     */
+    SPONSORED_PRODUCT_CATEGORY(484, 808),
+    /**
+     *
+     *
+     * <pre>
+     * The level 1 category of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product category level 1" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_CATEGORY_LEVEL1 = 809;</code>
+     */
+    SPONSORED_PRODUCT_CATEGORY_LEVEL1(485, 809),
+    /**
+     *
+     *
+     * <pre>
+     * The level 2 category of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product category level 2" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_CATEGORY_LEVEL2 = 810;</code>
+     */
+    SPONSORED_PRODUCT_CATEGORY_LEVEL2(486, 810),
+    /**
+     *
+     *
+     * <pre>
+     * The level 3 category of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product category level 3" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_CATEGORY_LEVEL3 = 811;</code>
+     */
+    SPONSORED_PRODUCT_CATEGORY_LEVEL3(487, 811),
+    /**
+     *
+     *
+     * <pre>
+     * The level 4 category of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product category level 4" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_CATEGORY_LEVEL4 = 812;</code>
+     */
+    SPONSORED_PRODUCT_CATEGORY_LEVEL4(488, 812),
+    /**
+     *
+     *
+     * <pre>
+     * The level 5 category of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product category level 5" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_CATEGORY_LEVEL5 = 813;</code>
+     */
+    SPONSORED_PRODUCT_CATEGORY_LEVEL5(489, 813),
+    /**
+     *
+     *
+     * <pre>
+     * The GTIN of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product GTIN" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_GTIN = 814;</code>
+     */
+    SPONSORED_PRODUCT_GTIN(490, 814),
+    /**
+     *
+     *
+     * <pre>
+     * The ID of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product ID" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_ID = 815;</code>
+     */
+    SPONSORED_PRODUCT_ID(491, 815),
+    /**
+     *
+     *
+     * <pre>
+     * Enum value of the sponsored product inventory.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product inventory value" in the Ad Manager UI
+     * (when showing API fields).
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `ENUM`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_INVENTORY = 822;</code>
+     */
+    SPONSORED_PRODUCT_INVENTORY(492, 822),
+    /**
+     *
+     *
+     * <pre>
+     * The name of the sponsored product inventory.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product inventory" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_INVENTORY_NAME = 823;</code>
+     */
+    SPONSORED_PRODUCT_INVENTORY_NAME(493, 823),
+    /**
+     *
+     *
+     * <pre>
+     * The item group ID of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product item group ID" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_ITEM_GROUP_ID = 816;</code>
+     */
+    SPONSORED_PRODUCT_ITEM_GROUP_ID(494, 816),
+    /**
+     *
+     *
+     * <pre>
+     * The merchant ID of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product merchant ID" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `IDENTIFIER`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_MERCHANT_ID = 817;</code>
+     */
+    SPONSORED_PRODUCT_MERCHANT_ID(495, 817),
+    /**
+     *
+     *
+     * <pre>
+     * The title of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product title" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_TITLE = 818;</code>
+     */
+    SPONSORED_PRODUCT_TITLE(496, 818),
+    /**
+     *
+     *
+     * <pre>
+     * The update time of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product update time" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `TIMESTAMP`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_UPDATE_TIME = 819;</code>
+     */
+    SPONSORED_PRODUCT_UPDATE_TIME(497, 819),
     /**
      *
      *
@@ -9380,7 +9959,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>TARGETING_ID = 232;</code>
      */
-    TARGETING_ID(468, 232),
+    TARGETING_ID(498, 232),
     /**
      *
      *
@@ -9399,7 +9978,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>TARGETING_NAME = 233;</code>
      */
-    TARGETING_NAME(469, 233),
+    TARGETING_NAME(499, 233),
     /**
      *
      *
@@ -9418,7 +9997,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>TARGETING_TYPE = 385;</code>
      */
-    TARGETING_TYPE(470, 385),
+    TARGETING_TYPE(500, 385),
     /**
      *
      *
@@ -9436,7 +10015,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>TARGETING_TYPE_NAME = 386;</code>
      */
-    TARGETING_TYPE_NAME(471, 386),
+    TARGETING_TYPE_NAME(501, 386),
     /**
      *
      *
@@ -9455,7 +10034,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>TARGETS_CUSTOMER_MATCHING_LIST = 789;</code>
      */
-    TARGETS_CUSTOMER_MATCHING_LIST(472, 789),
+    TARGETS_CUSTOMER_MATCHING_LIST(502, 789),
     /**
      *
      *
@@ -9475,7 +10054,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>THIRD_PARTY_ID_STATUS = 402;</code>
      */
-    THIRD_PARTY_ID_STATUS(473, 402),
+    THIRD_PARTY_ID_STATUS(503, 402),
     /**
      *
      *
@@ -9494,11 +10073,12 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>THIRD_PARTY_ID_STATUS_NAME = 403;</code>
      */
-    THIRD_PARTY_ID_STATUS_NAME(474, 403),
+    THIRD_PARTY_ID_STATUS_NAME(504, 403),
     /**
      *
      *
      * <pre>
+     * Deprecated: No longer supported.
      * Reports the status of Topics in the ad request.
      *
      *
@@ -9511,13 +10091,15 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      * Data format: `ENUM`
      * </pre>
      *
-     * <code>TOPICS_STATUS = 504;</code>
+     * <code>TOPICS_STATUS = 504 [deprecated = true];</code>
      */
-    TOPICS_STATUS(475, 504),
+    @java.lang.Deprecated
+    TOPICS_STATUS(505, 504),
     /**
      *
      *
      * <pre>
+     * Deprecated: No longer supported.
      * The localized name of the status of Topics in the ad request.
      *
      *
@@ -9529,9 +10111,10 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      * Data format: `STRING`
      * </pre>
      *
-     * <code>TOPICS_STATUS_NAME = 505;</code>
+     * <code>TOPICS_STATUS_NAME = 505 [deprecated = true];</code>
      */
-    TOPICS_STATUS_NAME(476, 505),
+    @java.lang.Deprecated
+    TOPICS_STATUS_NAME(506, 505),
     /**
      *
      *
@@ -9550,7 +10133,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>TOP_PRIVATE_DOMAIN = 444;</code>
      */
-    TOP_PRIVATE_DOMAIN(477, 444),
+    TOP_PRIVATE_DOMAIN(507, 444),
     /**
      *
      *
@@ -9569,7 +10152,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>TRAFFIC_SOURCE = 388;</code>
      */
-    TRAFFIC_SOURCE(478, 388),
+    TRAFFIC_SOURCE(508, 388),
     /**
      *
      *
@@ -9587,7 +10170,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>TRAFFIC_SOURCE_NAME = 389;</code>
      */
-    TRAFFIC_SOURCE_NAME(479, 389),
+    TRAFFIC_SOURCE_NAME(509, 389),
     /**
      *
      *
@@ -9605,7 +10188,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>URL = 506;</code>
      */
-    URL(480, 506),
+    URL(510, 506),
     /**
      *
      *
@@ -9623,7 +10206,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>URL_ID = 507;</code>
      */
-    URL_ID(481, 507),
+    URL_ID(511, 507),
     /**
      *
      *
@@ -9642,7 +10225,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_CHOICE = 702;</code>
      */
-    USER_MESSAGES_CHOICE(482, 702),
+    USER_MESSAGES_CHOICE(512, 702),
     /**
      *
      *
@@ -9660,7 +10243,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_CHOICE_NAME = 703;</code>
      */
-    USER_MESSAGES_CHOICE_NAME(483, 703),
+    USER_MESSAGES_CHOICE_NAME(513, 703),
     /**
      *
      *
@@ -9679,7 +10262,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_ENTITLEMENT_SOURCE = 635;</code>
      */
-    USER_MESSAGES_ENTITLEMENT_SOURCE(484, 635),
+    USER_MESSAGES_ENTITLEMENT_SOURCE(514, 635),
     /**
      *
      *
@@ -9697,7 +10280,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_ENTITLEMENT_SOURCE_NAME = 636;</code>
      */
-    USER_MESSAGES_ENTITLEMENT_SOURCE_NAME(485, 636),
+    USER_MESSAGES_ENTITLEMENT_SOURCE_NAME(515, 636),
     /**
      *
      *
@@ -9716,7 +10299,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_OPERATING_SYSTEM_CRITERIA_ID = 637;</code>
      */
-    USER_MESSAGES_OPERATING_SYSTEM_CRITERIA_ID(486, 637),
+    USER_MESSAGES_OPERATING_SYSTEM_CRITERIA_ID(516, 637),
     /**
      *
      *
@@ -9734,7 +10317,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_OPERATING_SYSTEM_CRITERIA_NAME = 638;</code>
      */
-    USER_MESSAGES_OPERATING_SYSTEM_CRITERIA_NAME(487, 638),
+    USER_MESSAGES_OPERATING_SYSTEM_CRITERIA_NAME(517, 638),
     /**
      *
      *
@@ -9753,7 +10336,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VAST_VERSION = 554;</code>
      */
-    VAST_VERSION(488, 554),
+    VAST_VERSION(518, 554),
     /**
      *
      *
@@ -9772,7 +10355,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VAST_VERSION_NAME = 555;</code>
      */
-    VAST_VERSION_NAME(489, 555),
+    VAST_VERSION_NAME(519, 555),
     /**
      *
      *
@@ -9791,7 +10374,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_AD_BREAK_TYPE = 556;</code>
      */
-    VIDEO_AD_BREAK_TYPE(490, 556),
+    VIDEO_AD_BREAK_TYPE(520, 556),
     /**
      *
      *
@@ -9809,7 +10392,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_AD_BREAK_TYPE_NAME = 557;</code>
      */
-    VIDEO_AD_BREAK_TYPE_NAME(491, 557),
+    VIDEO_AD_BREAK_TYPE_NAME(521, 557),
     /**
      *
      *
@@ -9827,7 +10410,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_AD_DURATION = 450;</code>
      */
-    VIDEO_AD_DURATION(492, 450),
+    VIDEO_AD_DURATION(522, 450),
     /**
      *
      *
@@ -9846,7 +10429,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_AD_FORMATS_RULE = 561;</code>
      */
-    VIDEO_AD_FORMATS_RULE(493, 561),
+    VIDEO_AD_FORMATS_RULE(523, 561),
     /**
      *
      *
@@ -9865,7 +10448,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_AD_FORMATS_RULE_ID = 560;</code>
      */
-    VIDEO_AD_FORMATS_RULE_ID(494, 560),
+    VIDEO_AD_FORMATS_RULE_ID(524, 560),
     /**
      *
      *
@@ -9884,7 +10467,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_AD_REQUEST_DURATION = 558;</code>
      */
-    VIDEO_AD_REQUEST_DURATION(495, 558),
+    VIDEO_AD_REQUEST_DURATION(525, 558),
     /**
      *
      *
@@ -9902,7 +10485,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_AD_REQUEST_DURATION_MIDPOINT_NAME = 751;</code>
      */
-    VIDEO_AD_REQUEST_DURATION_MIDPOINT_NAME(496, 751),
+    VIDEO_AD_REQUEST_DURATION_MIDPOINT_NAME(526, 751),
     /**
      *
      *
@@ -9920,7 +10503,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_AD_REQUEST_DURATION_NAME = 559;</code>
      */
-    VIDEO_AD_REQUEST_DURATION_NAME(497, 559),
+    VIDEO_AD_REQUEST_DURATION_NAME(527, 559),
     /**
      *
      *
@@ -9940,7 +10523,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_AD_REQUEST_SOURCE = 438;</code>
      */
-    VIDEO_AD_REQUEST_SOURCE(498, 438),
+    VIDEO_AD_REQUEST_SOURCE(528, 438),
     /**
      *
      *
@@ -9959,7 +10542,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_AD_REQUEST_SOURCE_NAME = 439;</code>
      */
-    VIDEO_AD_REQUEST_SOURCE_NAME(499, 439),
+    VIDEO_AD_REQUEST_SOURCE_NAME(529, 439),
     /**
      *
      *
@@ -9978,7 +10561,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_AD_TYPE = 432;</code>
      */
-    VIDEO_AD_TYPE(500, 432),
+    VIDEO_AD_TYPE(530, 432),
     /**
      *
      *
@@ -9996,7 +10579,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_AD_TYPE_NAME = 433;</code>
      */
-    VIDEO_AD_TYPE_NAME(501, 433),
+    VIDEO_AD_TYPE_NAME(531, 433),
     /**
      *
      *
@@ -10015,7 +10598,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_CONTINUOUS_PLAY_TYPE = 721;</code>
      */
-    VIDEO_CONTINUOUS_PLAY_TYPE(502, 721),
+    VIDEO_CONTINUOUS_PLAY_TYPE(532, 721),
     /**
      *
      *
@@ -10033,7 +10616,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_CONTINUOUS_PLAY_TYPE_NAME = 722;</code>
      */
-    VIDEO_CONTINUOUS_PLAY_TYPE_NAME(503, 722),
+    VIDEO_CONTINUOUS_PLAY_TYPE_NAME(533, 722),
     /**
      *
      *
@@ -10051,7 +10634,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_FALLBACK_POSITION = 530;</code>
      */
-    VIDEO_FALLBACK_POSITION(504, 530),
+    VIDEO_FALLBACK_POSITION(534, 530),
     /**
      *
      *
@@ -10069,7 +10652,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_LIVE_STREAM_EVENT_AD_BREAK_DURATION = 547;</code>
      */
-    VIDEO_LIVE_STREAM_EVENT_AD_BREAK_DURATION(505, 547),
+    VIDEO_LIVE_STREAM_EVENT_AD_BREAK_DURATION(535, 547),
     /**
      *
      *
@@ -10088,7 +10671,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_LIVE_STREAM_EVENT_AD_BREAK_ID = 548;</code>
      */
-    VIDEO_LIVE_STREAM_EVENT_AD_BREAK_ID(506, 548),
+    VIDEO_LIVE_STREAM_EVENT_AD_BREAK_ID(536, 548),
     /**
      *
      *
@@ -10107,7 +10690,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_LIVE_STREAM_EVENT_AD_BREAK_NAME = 549;</code>
      */
-    VIDEO_LIVE_STREAM_EVENT_AD_BREAK_NAME(507, 549),
+    VIDEO_LIVE_STREAM_EVENT_AD_BREAK_NAME(537, 549),
     /**
      *
      *
@@ -10126,7 +10709,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_LIVE_STREAM_EVENT_AD_BREAK_TIME = 550;</code>
      */
-    VIDEO_LIVE_STREAM_EVENT_AD_BREAK_TIME(508, 550),
+    VIDEO_LIVE_STREAM_EVENT_AD_BREAK_TIME(538, 550),
     /**
      *
      *
@@ -10145,7 +10728,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_LIVE_STREAM_EVENT_ID = 551;</code>
      */
-    VIDEO_LIVE_STREAM_EVENT_ID(509, 551),
+    VIDEO_LIVE_STREAM_EVENT_ID(539, 551),
     /**
      *
      *
@@ -10164,7 +10747,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_LIVE_STREAM_EVENT_NAME = 552;</code>
      */
-    VIDEO_LIVE_STREAM_EVENT_NAME(510, 552),
+    VIDEO_LIVE_STREAM_EVENT_NAME(540, 552),
     /**
      *
      *
@@ -10183,7 +10766,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_MEASUREMENT_SOURCE = 601;</code>
      */
-    VIDEO_MEASUREMENT_SOURCE(511, 601),
+    VIDEO_MEASUREMENT_SOURCE(541, 601),
     /**
      *
      *
@@ -10201,7 +10784,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_MEASUREMENT_SOURCE_NAME = 602;</code>
      */
-    VIDEO_MEASUREMENT_SOURCE_NAME(512, 602),
+    VIDEO_MEASUREMENT_SOURCE_NAME(542, 602),
     /**
      *
      *
@@ -10220,7 +10803,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_PLCMT = 172;</code>
      */
-    VIDEO_PLCMT(513, 172),
+    VIDEO_PLCMT(543, 172),
     /**
      *
      *
@@ -10238,7 +10821,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_PLCMT_NAME = 173;</code>
      */
-    VIDEO_PLCMT_NAME(514, 173),
+    VIDEO_PLCMT_NAME(544, 173),
     /**
      *
      *
@@ -10256,7 +10839,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_POSITION_IN_POD = 538;</code>
      */
-    VIDEO_POSITION_IN_POD(515, 538),
+    VIDEO_POSITION_IN_POD(545, 538),
     /**
      *
      *
@@ -10276,7 +10859,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_POSITION_OF_POD = 539;</code>
      */
-    VIDEO_POSITION_OF_POD(516, 539),
+    VIDEO_POSITION_OF_POD(546, 539),
     /**
      *
      *
@@ -10296,7 +10879,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_SDK_VERSION = 440;</code>
      */
-    VIDEO_SDK_VERSION(517, 440),
+    VIDEO_SDK_VERSION(547, 440),
     /**
      *
      *
@@ -10315,7 +10898,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_SDK_VERSION_NAME = 441;</code>
      */
-    VIDEO_SDK_VERSION_NAME(518, 441),
+    VIDEO_SDK_VERSION_NAME(548, 441),
     /**
      *
      *
@@ -10334,7 +10917,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_STITCHER_TYPE = 752;</code>
      */
-    VIDEO_STITCHER_TYPE(519, 752),
+    VIDEO_STITCHER_TYPE(549, 752),
     /**
      *
      *
@@ -10352,7 +10935,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_STITCHER_TYPE_NAME = 753;</code>
      */
-    VIDEO_STITCHER_TYPE_NAME(520, 753),
+    VIDEO_STITCHER_TYPE_NAME(550, 753),
     /**
      *
      *
@@ -10371,7 +10954,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>WEB_INTERSTITIAL_TRIGGER_TYPE = 826;</code>
      */
-    WEB_INTERSTITIAL_TRIGGER_TYPE(521, 826),
+    WEB_INTERSTITIAL_TRIGGER_TYPE(551, 826),
     /**
      *
      *
@@ -10389,7 +10972,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>WEB_INTERSTITIAL_TRIGGER_TYPE_NAME = 827;</code>
      */
-    WEB_INTERSTITIAL_TRIGGER_TYPE_NAME(522, 827),
+    WEB_INTERSTITIAL_TRIGGER_TYPE_NAME(552, 827),
     /**
      *
      *
@@ -10407,7 +10990,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>WEB_PROPERTY_CODE = 730;</code>
      */
-    WEB_PROPERTY_CODE(523, 730),
+    WEB_PROPERTY_CODE(553, 730),
     /**
      *
      *
@@ -10427,7 +11010,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>WEEK = 5;</code>
      */
-    WEEK(524, 5),
+    WEEK(554, 5),
     /**
      *
      *
@@ -10445,7 +11028,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>YIELD_GROUP_BUYER_NAME = 184;</code>
      */
-    YIELD_GROUP_BUYER_NAME(525, 184),
+    YIELD_GROUP_BUYER_NAME(555, 184),
     /**
      *
      *
@@ -10463,7 +11046,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>YIELD_GROUP_BUYER_TAG_NAME = 627;</code>
      */
-    YIELD_GROUP_BUYER_TAG_NAME(526, 627),
+    YIELD_GROUP_BUYER_TAG_NAME(556, 627),
     /**
      *
      *
@@ -10482,7 +11065,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>YIELD_GROUP_ID = 182;</code>
      */
-    YIELD_GROUP_ID(527, 182),
+    YIELD_GROUP_ID(557, 182),
     /**
      *
      *
@@ -10501,7 +11084,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>YIELD_GROUP_NAME = 183;</code>
      */
-    YIELD_GROUP_NAME(528, 183),
+    YIELD_GROUP_NAME(558, 183),
     /**
      *
      *
@@ -10520,7 +11103,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>YOUTUBE_AD_DURATION_BUCKET = 430;</code>
      */
-    YOUTUBE_AD_DURATION_BUCKET(529, 430),
+    YOUTUBE_AD_DURATION_BUCKET(559, 430),
     /**
      *
      *
@@ -10538,7 +11121,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>YOUTUBE_AD_DURATION_BUCKET_NAME = 431;</code>
      */
-    YOUTUBE_AD_DURATION_BUCKET_NAME(530, 431),
+    YOUTUBE_AD_DURATION_BUCKET_NAME(560, 431),
     /**
      *
      *
@@ -10557,7 +11140,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>YOUTUBE_AD_TYPE = 399;</code>
      */
-    YOUTUBE_AD_TYPE(531, 399),
+    YOUTUBE_AD_TYPE(561, 399),
     /**
      *
      *
@@ -10575,7 +11158,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>YOUTUBE_AD_TYPE_NAME = 400;</code>
      */
-    YOUTUBE_AD_TYPE_NAME(532, 400),
+    YOUTUBE_AD_TYPE_NAME(562, 400),
     /**
      *
      *
@@ -10586,7 +11169,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_0_OPTION_ID = 10000;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_0_OPTION_ID(533, 10000),
+    LINE_ITEM_CUSTOM_FIELD_0_OPTION_ID(564, 10000),
     /**
      *
      *
@@ -10597,7 +11180,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_1_OPTION_ID = 10001;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_1_OPTION_ID(534, 10001),
+    LINE_ITEM_CUSTOM_FIELD_1_OPTION_ID(565, 10001),
     /**
      *
      *
@@ -10608,7 +11191,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_2_OPTION_ID = 10002;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_2_OPTION_ID(535, 10002),
+    LINE_ITEM_CUSTOM_FIELD_2_OPTION_ID(566, 10002),
     /**
      *
      *
@@ -10619,7 +11202,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_3_OPTION_ID = 10003;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_3_OPTION_ID(536, 10003),
+    LINE_ITEM_CUSTOM_FIELD_3_OPTION_ID(567, 10003),
     /**
      *
      *
@@ -10630,7 +11213,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_4_OPTION_ID = 10004;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_4_OPTION_ID(537, 10004),
+    LINE_ITEM_CUSTOM_FIELD_4_OPTION_ID(568, 10004),
     /**
      *
      *
@@ -10641,7 +11224,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_5_OPTION_ID = 10005;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_5_OPTION_ID(538, 10005),
+    LINE_ITEM_CUSTOM_FIELD_5_OPTION_ID(569, 10005),
     /**
      *
      *
@@ -10652,7 +11235,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_6_OPTION_ID = 10006;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_6_OPTION_ID(539, 10006),
+    LINE_ITEM_CUSTOM_FIELD_6_OPTION_ID(570, 10006),
     /**
      *
      *
@@ -10663,7 +11246,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_7_OPTION_ID = 10007;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_7_OPTION_ID(540, 10007),
+    LINE_ITEM_CUSTOM_FIELD_7_OPTION_ID(571, 10007),
     /**
      *
      *
@@ -10674,7 +11257,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_8_OPTION_ID = 10008;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_8_OPTION_ID(541, 10008),
+    LINE_ITEM_CUSTOM_FIELD_8_OPTION_ID(572, 10008),
     /**
      *
      *
@@ -10685,7 +11268,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_9_OPTION_ID = 10009;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_9_OPTION_ID(542, 10009),
+    LINE_ITEM_CUSTOM_FIELD_9_OPTION_ID(573, 10009),
     /**
      *
      *
@@ -10696,7 +11279,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_10_OPTION_ID = 10010;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_10_OPTION_ID(543, 10010),
+    LINE_ITEM_CUSTOM_FIELD_10_OPTION_ID(574, 10010),
     /**
      *
      *
@@ -10707,7 +11290,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_11_OPTION_ID = 10011;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_11_OPTION_ID(544, 10011),
+    LINE_ITEM_CUSTOM_FIELD_11_OPTION_ID(575, 10011),
     /**
      *
      *
@@ -10718,7 +11301,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_12_OPTION_ID = 10012;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_12_OPTION_ID(545, 10012),
+    LINE_ITEM_CUSTOM_FIELD_12_OPTION_ID(576, 10012),
     /**
      *
      *
@@ -10729,7 +11312,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_13_OPTION_ID = 10013;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_13_OPTION_ID(546, 10013),
+    LINE_ITEM_CUSTOM_FIELD_13_OPTION_ID(577, 10013),
     /**
      *
      *
@@ -10740,7 +11323,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_14_OPTION_ID = 10014;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_14_OPTION_ID(547, 10014),
+    LINE_ITEM_CUSTOM_FIELD_14_OPTION_ID(578, 10014),
     /**
      *
      *
@@ -10753,7 +11336,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_0_VALUE = 11000;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_0_VALUE(548, 11000),
+    LINE_ITEM_CUSTOM_FIELD_0_VALUE(579, 11000),
     /**
      *
      *
@@ -10766,7 +11349,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_1_VALUE = 11001;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_1_VALUE(549, 11001),
+    LINE_ITEM_CUSTOM_FIELD_1_VALUE(580, 11001),
     /**
      *
      *
@@ -10779,7 +11362,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_2_VALUE = 11002;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_2_VALUE(550, 11002),
+    LINE_ITEM_CUSTOM_FIELD_2_VALUE(581, 11002),
     /**
      *
      *
@@ -10792,7 +11375,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_3_VALUE = 11003;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_3_VALUE(551, 11003),
+    LINE_ITEM_CUSTOM_FIELD_3_VALUE(582, 11003),
     /**
      *
      *
@@ -10805,7 +11388,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_4_VALUE = 11004;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_4_VALUE(552, 11004),
+    LINE_ITEM_CUSTOM_FIELD_4_VALUE(583, 11004),
     /**
      *
      *
@@ -10818,7 +11401,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_5_VALUE = 11005;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_5_VALUE(553, 11005),
+    LINE_ITEM_CUSTOM_FIELD_5_VALUE(584, 11005),
     /**
      *
      *
@@ -10831,7 +11414,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_6_VALUE = 11006;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_6_VALUE(554, 11006),
+    LINE_ITEM_CUSTOM_FIELD_6_VALUE(585, 11006),
     /**
      *
      *
@@ -10844,7 +11427,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_7_VALUE = 11007;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_7_VALUE(555, 11007),
+    LINE_ITEM_CUSTOM_FIELD_7_VALUE(586, 11007),
     /**
      *
      *
@@ -10857,7 +11440,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_8_VALUE = 11008;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_8_VALUE(556, 11008),
+    LINE_ITEM_CUSTOM_FIELD_8_VALUE(587, 11008),
     /**
      *
      *
@@ -10870,7 +11453,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_9_VALUE = 11009;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_9_VALUE(557, 11009),
+    LINE_ITEM_CUSTOM_FIELD_9_VALUE(588, 11009),
     /**
      *
      *
@@ -10883,7 +11466,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_10_VALUE = 11010;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_10_VALUE(558, 11010),
+    LINE_ITEM_CUSTOM_FIELD_10_VALUE(589, 11010),
     /**
      *
      *
@@ -10896,7 +11479,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_11_VALUE = 11011;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_11_VALUE(559, 11011),
+    LINE_ITEM_CUSTOM_FIELD_11_VALUE(590, 11011),
     /**
      *
      *
@@ -10909,7 +11492,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_12_VALUE = 11012;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_12_VALUE(560, 11012),
+    LINE_ITEM_CUSTOM_FIELD_12_VALUE(591, 11012),
     /**
      *
      *
@@ -10922,7 +11505,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_13_VALUE = 11013;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_13_VALUE(561, 11013),
+    LINE_ITEM_CUSTOM_FIELD_13_VALUE(592, 11013),
     /**
      *
      *
@@ -10935,7 +11518,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_14_VALUE = 11014;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_14_VALUE(562, 11014),
+    LINE_ITEM_CUSTOM_FIELD_14_VALUE(593, 11014),
     /**
      *
      *
@@ -10948,7 +11531,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_0_VALUE_DOUBLE = 11015;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_0_VALUE_DOUBLE(563, 11015),
+    LINE_ITEM_CUSTOM_FIELD_0_VALUE_DOUBLE(594, 11015),
     /**
      *
      *
@@ -10961,7 +11544,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_1_VALUE_DOUBLE = 11016;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_1_VALUE_DOUBLE(564, 11016),
+    LINE_ITEM_CUSTOM_FIELD_1_VALUE_DOUBLE(595, 11016),
     /**
      *
      *
@@ -10974,7 +11557,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_2_VALUE_DOUBLE = 11017;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_2_VALUE_DOUBLE(565, 11017),
+    LINE_ITEM_CUSTOM_FIELD_2_VALUE_DOUBLE(596, 11017),
     /**
      *
      *
@@ -10987,7 +11570,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_3_VALUE_DOUBLE = 11018;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_3_VALUE_DOUBLE(566, 11018),
+    LINE_ITEM_CUSTOM_FIELD_3_VALUE_DOUBLE(597, 11018),
     /**
      *
      *
@@ -11000,7 +11583,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_4_VALUE_DOUBLE = 11019;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_4_VALUE_DOUBLE(567, 11019),
+    LINE_ITEM_CUSTOM_FIELD_4_VALUE_DOUBLE(598, 11019),
     /**
      *
      *
@@ -11013,7 +11596,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_5_VALUE_DOUBLE = 11020;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_5_VALUE_DOUBLE(568, 11020),
+    LINE_ITEM_CUSTOM_FIELD_5_VALUE_DOUBLE(599, 11020),
     /**
      *
      *
@@ -11026,7 +11609,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_6_VALUE_DOUBLE = 11021;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_6_VALUE_DOUBLE(569, 11021),
+    LINE_ITEM_CUSTOM_FIELD_6_VALUE_DOUBLE(600, 11021),
     /**
      *
      *
@@ -11039,7 +11622,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_7_VALUE_DOUBLE = 11022;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_7_VALUE_DOUBLE(570, 11022),
+    LINE_ITEM_CUSTOM_FIELD_7_VALUE_DOUBLE(601, 11022),
     /**
      *
      *
@@ -11052,7 +11635,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_8_VALUE_DOUBLE = 11023;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_8_VALUE_DOUBLE(571, 11023),
+    LINE_ITEM_CUSTOM_FIELD_8_VALUE_DOUBLE(602, 11023),
     /**
      *
      *
@@ -11065,7 +11648,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_9_VALUE_DOUBLE = 11024;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_9_VALUE_DOUBLE(572, 11024),
+    LINE_ITEM_CUSTOM_FIELD_9_VALUE_DOUBLE(603, 11024),
     /**
      *
      *
@@ -11078,7 +11661,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_10_VALUE_DOUBLE = 11025;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_10_VALUE_DOUBLE(573, 11025),
+    LINE_ITEM_CUSTOM_FIELD_10_VALUE_DOUBLE(604, 11025),
     /**
      *
      *
@@ -11091,7 +11674,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_11_VALUE_DOUBLE = 11026;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_11_VALUE_DOUBLE(574, 11026),
+    LINE_ITEM_CUSTOM_FIELD_11_VALUE_DOUBLE(605, 11026),
     /**
      *
      *
@@ -11104,7 +11687,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_12_VALUE_DOUBLE = 11027;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_12_VALUE_DOUBLE(575, 11027),
+    LINE_ITEM_CUSTOM_FIELD_12_VALUE_DOUBLE(606, 11027),
     /**
      *
      *
@@ -11117,7 +11700,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_13_VALUE_DOUBLE = 11028;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_13_VALUE_DOUBLE(576, 11028),
+    LINE_ITEM_CUSTOM_FIELD_13_VALUE_DOUBLE(607, 11028),
     /**
      *
      *
@@ -11130,7 +11713,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_14_VALUE_DOUBLE = 11029;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_14_VALUE_DOUBLE(577, 11029),
+    LINE_ITEM_CUSTOM_FIELD_14_VALUE_DOUBLE(608, 11029),
     /**
      *
      *
@@ -11143,7 +11726,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_0_VALUE_BOOL = 11030;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_0_VALUE_BOOL(578, 11030),
+    LINE_ITEM_CUSTOM_FIELD_0_VALUE_BOOL(609, 11030),
     /**
      *
      *
@@ -11156,7 +11739,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_1_VALUE_BOOL = 11031;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_1_VALUE_BOOL(579, 11031),
+    LINE_ITEM_CUSTOM_FIELD_1_VALUE_BOOL(610, 11031),
     /**
      *
      *
@@ -11169,7 +11752,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_2_VALUE_BOOL = 11032;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_2_VALUE_BOOL(580, 11032),
+    LINE_ITEM_CUSTOM_FIELD_2_VALUE_BOOL(611, 11032),
     /**
      *
      *
@@ -11182,7 +11765,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_3_VALUE_BOOL = 11033;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_3_VALUE_BOOL(581, 11033),
+    LINE_ITEM_CUSTOM_FIELD_3_VALUE_BOOL(612, 11033),
     /**
      *
      *
@@ -11195,7 +11778,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_4_VALUE_BOOL = 11034;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_4_VALUE_BOOL(582, 11034),
+    LINE_ITEM_CUSTOM_FIELD_4_VALUE_BOOL(613, 11034),
     /**
      *
      *
@@ -11208,7 +11791,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_5_VALUE_BOOL = 11035;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_5_VALUE_BOOL(583, 11035),
+    LINE_ITEM_CUSTOM_FIELD_5_VALUE_BOOL(614, 11035),
     /**
      *
      *
@@ -11221,7 +11804,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_6_VALUE_BOOL = 11036;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_6_VALUE_BOOL(584, 11036),
+    LINE_ITEM_CUSTOM_FIELD_6_VALUE_BOOL(615, 11036),
     /**
      *
      *
@@ -11234,7 +11817,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_7_VALUE_BOOL = 11037;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_7_VALUE_BOOL(585, 11037),
+    LINE_ITEM_CUSTOM_FIELD_7_VALUE_BOOL(616, 11037),
     /**
      *
      *
@@ -11247,7 +11830,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_8_VALUE_BOOL = 11038;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_8_VALUE_BOOL(586, 11038),
+    LINE_ITEM_CUSTOM_FIELD_8_VALUE_BOOL(617, 11038),
     /**
      *
      *
@@ -11260,7 +11843,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_9_VALUE_BOOL = 11039;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_9_VALUE_BOOL(587, 11039),
+    LINE_ITEM_CUSTOM_FIELD_9_VALUE_BOOL(618, 11039),
     /**
      *
      *
@@ -11273,7 +11856,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_10_VALUE_BOOL = 11040;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_10_VALUE_BOOL(588, 11040),
+    LINE_ITEM_CUSTOM_FIELD_10_VALUE_BOOL(619, 11040),
     /**
      *
      *
@@ -11286,7 +11869,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_11_VALUE_BOOL = 11041;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_11_VALUE_BOOL(589, 11041),
+    LINE_ITEM_CUSTOM_FIELD_11_VALUE_BOOL(620, 11041),
     /**
      *
      *
@@ -11299,7 +11882,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_12_VALUE_BOOL = 11042;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_12_VALUE_BOOL(590, 11042),
+    LINE_ITEM_CUSTOM_FIELD_12_VALUE_BOOL(621, 11042),
     /**
      *
      *
@@ -11312,7 +11895,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_13_VALUE_BOOL = 11043;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_13_VALUE_BOOL(591, 11043),
+    LINE_ITEM_CUSTOM_FIELD_13_VALUE_BOOL(622, 11043),
     /**
      *
      *
@@ -11325,7 +11908,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>LINE_ITEM_CUSTOM_FIELD_14_VALUE_BOOL = 11044;</code>
      */
-    LINE_ITEM_CUSTOM_FIELD_14_VALUE_BOOL(592, 11044),
+    LINE_ITEM_CUSTOM_FIELD_14_VALUE_BOOL(623, 11044),
     /**
      *
      *
@@ -11336,7 +11919,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_0_OPTION_ID = 12000;</code>
      */
-    ORDER_CUSTOM_FIELD_0_OPTION_ID(593, 12000),
+    ORDER_CUSTOM_FIELD_0_OPTION_ID(624, 12000),
     /**
      *
      *
@@ -11347,7 +11930,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_1_OPTION_ID = 12001;</code>
      */
-    ORDER_CUSTOM_FIELD_1_OPTION_ID(594, 12001),
+    ORDER_CUSTOM_FIELD_1_OPTION_ID(625, 12001),
     /**
      *
      *
@@ -11358,7 +11941,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_2_OPTION_ID = 12002;</code>
      */
-    ORDER_CUSTOM_FIELD_2_OPTION_ID(595, 12002),
+    ORDER_CUSTOM_FIELD_2_OPTION_ID(626, 12002),
     /**
      *
      *
@@ -11369,7 +11952,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_3_OPTION_ID = 12003;</code>
      */
-    ORDER_CUSTOM_FIELD_3_OPTION_ID(596, 12003),
+    ORDER_CUSTOM_FIELD_3_OPTION_ID(627, 12003),
     /**
      *
      *
@@ -11380,7 +11963,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_4_OPTION_ID = 12004;</code>
      */
-    ORDER_CUSTOM_FIELD_4_OPTION_ID(597, 12004),
+    ORDER_CUSTOM_FIELD_4_OPTION_ID(628, 12004),
     /**
      *
      *
@@ -11391,7 +11974,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_5_OPTION_ID = 12005;</code>
      */
-    ORDER_CUSTOM_FIELD_5_OPTION_ID(598, 12005),
+    ORDER_CUSTOM_FIELD_5_OPTION_ID(629, 12005),
     /**
      *
      *
@@ -11402,7 +11985,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_6_OPTION_ID = 12006;</code>
      */
-    ORDER_CUSTOM_FIELD_6_OPTION_ID(599, 12006),
+    ORDER_CUSTOM_FIELD_6_OPTION_ID(630, 12006),
     /**
      *
      *
@@ -11413,7 +11996,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_7_OPTION_ID = 12007;</code>
      */
-    ORDER_CUSTOM_FIELD_7_OPTION_ID(600, 12007),
+    ORDER_CUSTOM_FIELD_7_OPTION_ID(631, 12007),
     /**
      *
      *
@@ -11424,7 +12007,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_8_OPTION_ID = 12008;</code>
      */
-    ORDER_CUSTOM_FIELD_8_OPTION_ID(601, 12008),
+    ORDER_CUSTOM_FIELD_8_OPTION_ID(632, 12008),
     /**
      *
      *
@@ -11435,7 +12018,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_9_OPTION_ID = 12009;</code>
      */
-    ORDER_CUSTOM_FIELD_9_OPTION_ID(602, 12009),
+    ORDER_CUSTOM_FIELD_9_OPTION_ID(633, 12009),
     /**
      *
      *
@@ -11446,7 +12029,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_10_OPTION_ID = 12010;</code>
      */
-    ORDER_CUSTOM_FIELD_10_OPTION_ID(603, 12010),
+    ORDER_CUSTOM_FIELD_10_OPTION_ID(634, 12010),
     /**
      *
      *
@@ -11457,7 +12040,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_11_OPTION_ID = 12011;</code>
      */
-    ORDER_CUSTOM_FIELD_11_OPTION_ID(604, 12011),
+    ORDER_CUSTOM_FIELD_11_OPTION_ID(635, 12011),
     /**
      *
      *
@@ -11468,7 +12051,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_12_OPTION_ID = 12012;</code>
      */
-    ORDER_CUSTOM_FIELD_12_OPTION_ID(605, 12012),
+    ORDER_CUSTOM_FIELD_12_OPTION_ID(636, 12012),
     /**
      *
      *
@@ -11479,7 +12062,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_13_OPTION_ID = 12013;</code>
      */
-    ORDER_CUSTOM_FIELD_13_OPTION_ID(606, 12013),
+    ORDER_CUSTOM_FIELD_13_OPTION_ID(637, 12013),
     /**
      *
      *
@@ -11490,7 +12073,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_14_OPTION_ID = 12014;</code>
      */
-    ORDER_CUSTOM_FIELD_14_OPTION_ID(607, 12014),
+    ORDER_CUSTOM_FIELD_14_OPTION_ID(638, 12014),
     /**
      *
      *
@@ -11503,7 +12086,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_0_VALUE = 13000;</code>
      */
-    ORDER_CUSTOM_FIELD_0_VALUE(608, 13000),
+    ORDER_CUSTOM_FIELD_0_VALUE(639, 13000),
     /**
      *
      *
@@ -11516,7 +12099,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_1_VALUE = 13001;</code>
      */
-    ORDER_CUSTOM_FIELD_1_VALUE(609, 13001),
+    ORDER_CUSTOM_FIELD_1_VALUE(640, 13001),
     /**
      *
      *
@@ -11529,7 +12112,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_2_VALUE = 13002;</code>
      */
-    ORDER_CUSTOM_FIELD_2_VALUE(610, 13002),
+    ORDER_CUSTOM_FIELD_2_VALUE(641, 13002),
     /**
      *
      *
@@ -11542,7 +12125,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_3_VALUE = 13003;</code>
      */
-    ORDER_CUSTOM_FIELD_3_VALUE(611, 13003),
+    ORDER_CUSTOM_FIELD_3_VALUE(642, 13003),
     /**
      *
      *
@@ -11555,7 +12138,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_4_VALUE = 13004;</code>
      */
-    ORDER_CUSTOM_FIELD_4_VALUE(612, 13004),
+    ORDER_CUSTOM_FIELD_4_VALUE(643, 13004),
     /**
      *
      *
@@ -11568,7 +12151,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_5_VALUE = 13005;</code>
      */
-    ORDER_CUSTOM_FIELD_5_VALUE(613, 13005),
+    ORDER_CUSTOM_FIELD_5_VALUE(644, 13005),
     /**
      *
      *
@@ -11581,7 +12164,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_6_VALUE = 13006;</code>
      */
-    ORDER_CUSTOM_FIELD_6_VALUE(614, 13006),
+    ORDER_CUSTOM_FIELD_6_VALUE(645, 13006),
     /**
      *
      *
@@ -11594,7 +12177,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_7_VALUE = 13007;</code>
      */
-    ORDER_CUSTOM_FIELD_7_VALUE(615, 13007),
+    ORDER_CUSTOM_FIELD_7_VALUE(646, 13007),
     /**
      *
      *
@@ -11607,7 +12190,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_8_VALUE = 13008;</code>
      */
-    ORDER_CUSTOM_FIELD_8_VALUE(616, 13008),
+    ORDER_CUSTOM_FIELD_8_VALUE(647, 13008),
     /**
      *
      *
@@ -11620,7 +12203,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_9_VALUE = 13009;</code>
      */
-    ORDER_CUSTOM_FIELD_9_VALUE(617, 13009),
+    ORDER_CUSTOM_FIELD_9_VALUE(648, 13009),
     /**
      *
      *
@@ -11633,7 +12216,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_10_VALUE = 13010;</code>
      */
-    ORDER_CUSTOM_FIELD_10_VALUE(618, 13010),
+    ORDER_CUSTOM_FIELD_10_VALUE(649, 13010),
     /**
      *
      *
@@ -11646,7 +12229,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_11_VALUE = 13011;</code>
      */
-    ORDER_CUSTOM_FIELD_11_VALUE(619, 13011),
+    ORDER_CUSTOM_FIELD_11_VALUE(650, 13011),
     /**
      *
      *
@@ -11659,7 +12242,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_12_VALUE = 13012;</code>
      */
-    ORDER_CUSTOM_FIELD_12_VALUE(620, 13012),
+    ORDER_CUSTOM_FIELD_12_VALUE(651, 13012),
     /**
      *
      *
@@ -11672,7 +12255,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_13_VALUE = 13013;</code>
      */
-    ORDER_CUSTOM_FIELD_13_VALUE(621, 13013),
+    ORDER_CUSTOM_FIELD_13_VALUE(652, 13013),
     /**
      *
      *
@@ -11685,7 +12268,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_14_VALUE = 13014;</code>
      */
-    ORDER_CUSTOM_FIELD_14_VALUE(622, 13014),
+    ORDER_CUSTOM_FIELD_14_VALUE(653, 13014),
     /**
      *
      *
@@ -11698,7 +12281,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_0_VALUE_DOUBLE = 13015;</code>
      */
-    ORDER_CUSTOM_FIELD_0_VALUE_DOUBLE(623, 13015),
+    ORDER_CUSTOM_FIELD_0_VALUE_DOUBLE(654, 13015),
     /**
      *
      *
@@ -11711,7 +12294,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_1_VALUE_DOUBLE = 13016;</code>
      */
-    ORDER_CUSTOM_FIELD_1_VALUE_DOUBLE(624, 13016),
+    ORDER_CUSTOM_FIELD_1_VALUE_DOUBLE(655, 13016),
     /**
      *
      *
@@ -11724,7 +12307,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_2_VALUE_DOUBLE = 13017;</code>
      */
-    ORDER_CUSTOM_FIELD_2_VALUE_DOUBLE(625, 13017),
+    ORDER_CUSTOM_FIELD_2_VALUE_DOUBLE(656, 13017),
     /**
      *
      *
@@ -11737,7 +12320,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_3_VALUE_DOUBLE = 13018;</code>
      */
-    ORDER_CUSTOM_FIELD_3_VALUE_DOUBLE(626, 13018),
+    ORDER_CUSTOM_FIELD_3_VALUE_DOUBLE(657, 13018),
     /**
      *
      *
@@ -11750,7 +12333,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_4_VALUE_DOUBLE = 13019;</code>
      */
-    ORDER_CUSTOM_FIELD_4_VALUE_DOUBLE(627, 13019),
+    ORDER_CUSTOM_FIELD_4_VALUE_DOUBLE(658, 13019),
     /**
      *
      *
@@ -11763,7 +12346,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_5_VALUE_DOUBLE = 13020;</code>
      */
-    ORDER_CUSTOM_FIELD_5_VALUE_DOUBLE(628, 13020),
+    ORDER_CUSTOM_FIELD_5_VALUE_DOUBLE(659, 13020),
     /**
      *
      *
@@ -11776,7 +12359,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_6_VALUE_DOUBLE = 13021;</code>
      */
-    ORDER_CUSTOM_FIELD_6_VALUE_DOUBLE(629, 13021),
+    ORDER_CUSTOM_FIELD_6_VALUE_DOUBLE(660, 13021),
     /**
      *
      *
@@ -11789,7 +12372,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_7_VALUE_DOUBLE = 13022;</code>
      */
-    ORDER_CUSTOM_FIELD_7_VALUE_DOUBLE(630, 13022),
+    ORDER_CUSTOM_FIELD_7_VALUE_DOUBLE(661, 13022),
     /**
      *
      *
@@ -11802,7 +12385,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_8_VALUE_DOUBLE = 13023;</code>
      */
-    ORDER_CUSTOM_FIELD_8_VALUE_DOUBLE(631, 13023),
+    ORDER_CUSTOM_FIELD_8_VALUE_DOUBLE(662, 13023),
     /**
      *
      *
@@ -11815,7 +12398,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_9_VALUE_DOUBLE = 13024;</code>
      */
-    ORDER_CUSTOM_FIELD_9_VALUE_DOUBLE(632, 13024),
+    ORDER_CUSTOM_FIELD_9_VALUE_DOUBLE(663, 13024),
     /**
      *
      *
@@ -11828,7 +12411,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_10_VALUE_DOUBLE = 13025;</code>
      */
-    ORDER_CUSTOM_FIELD_10_VALUE_DOUBLE(633, 13025),
+    ORDER_CUSTOM_FIELD_10_VALUE_DOUBLE(664, 13025),
     /**
      *
      *
@@ -11841,7 +12424,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_11_VALUE_DOUBLE = 13026;</code>
      */
-    ORDER_CUSTOM_FIELD_11_VALUE_DOUBLE(634, 13026),
+    ORDER_CUSTOM_FIELD_11_VALUE_DOUBLE(665, 13026),
     /**
      *
      *
@@ -11854,7 +12437,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_12_VALUE_DOUBLE = 13027;</code>
      */
-    ORDER_CUSTOM_FIELD_12_VALUE_DOUBLE(635, 13027),
+    ORDER_CUSTOM_FIELD_12_VALUE_DOUBLE(666, 13027),
     /**
      *
      *
@@ -11867,7 +12450,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_13_VALUE_DOUBLE = 13028;</code>
      */
-    ORDER_CUSTOM_FIELD_13_VALUE_DOUBLE(636, 13028),
+    ORDER_CUSTOM_FIELD_13_VALUE_DOUBLE(667, 13028),
     /**
      *
      *
@@ -11880,7 +12463,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_14_VALUE_DOUBLE = 13029;</code>
      */
-    ORDER_CUSTOM_FIELD_14_VALUE_DOUBLE(637, 13029),
+    ORDER_CUSTOM_FIELD_14_VALUE_DOUBLE(668, 13029),
     /**
      *
      *
@@ -11893,7 +12476,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_0_VALUE_BOOL = 13030;</code>
      */
-    ORDER_CUSTOM_FIELD_0_VALUE_BOOL(638, 13030),
+    ORDER_CUSTOM_FIELD_0_VALUE_BOOL(669, 13030),
     /**
      *
      *
@@ -11906,7 +12489,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_1_VALUE_BOOL = 13031;</code>
      */
-    ORDER_CUSTOM_FIELD_1_VALUE_BOOL(639, 13031),
+    ORDER_CUSTOM_FIELD_1_VALUE_BOOL(670, 13031),
     /**
      *
      *
@@ -11919,7 +12502,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_2_VALUE_BOOL = 13032;</code>
      */
-    ORDER_CUSTOM_FIELD_2_VALUE_BOOL(640, 13032),
+    ORDER_CUSTOM_FIELD_2_VALUE_BOOL(671, 13032),
     /**
      *
      *
@@ -11932,7 +12515,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_3_VALUE_BOOL = 13033;</code>
      */
-    ORDER_CUSTOM_FIELD_3_VALUE_BOOL(641, 13033),
+    ORDER_CUSTOM_FIELD_3_VALUE_BOOL(672, 13033),
     /**
      *
      *
@@ -11945,7 +12528,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_4_VALUE_BOOL = 13034;</code>
      */
-    ORDER_CUSTOM_FIELD_4_VALUE_BOOL(642, 13034),
+    ORDER_CUSTOM_FIELD_4_VALUE_BOOL(673, 13034),
     /**
      *
      *
@@ -11958,7 +12541,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_5_VALUE_BOOL = 13035;</code>
      */
-    ORDER_CUSTOM_FIELD_5_VALUE_BOOL(643, 13035),
+    ORDER_CUSTOM_FIELD_5_VALUE_BOOL(674, 13035),
     /**
      *
      *
@@ -11971,7 +12554,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_6_VALUE_BOOL = 13036;</code>
      */
-    ORDER_CUSTOM_FIELD_6_VALUE_BOOL(644, 13036),
+    ORDER_CUSTOM_FIELD_6_VALUE_BOOL(675, 13036),
     /**
      *
      *
@@ -11984,7 +12567,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_7_VALUE_BOOL = 13037;</code>
      */
-    ORDER_CUSTOM_FIELD_7_VALUE_BOOL(645, 13037),
+    ORDER_CUSTOM_FIELD_7_VALUE_BOOL(676, 13037),
     /**
      *
      *
@@ -11997,7 +12580,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_8_VALUE_BOOL = 13038;</code>
      */
-    ORDER_CUSTOM_FIELD_8_VALUE_BOOL(646, 13038),
+    ORDER_CUSTOM_FIELD_8_VALUE_BOOL(677, 13038),
     /**
      *
      *
@@ -12010,7 +12593,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_9_VALUE_BOOL = 13039;</code>
      */
-    ORDER_CUSTOM_FIELD_9_VALUE_BOOL(647, 13039),
+    ORDER_CUSTOM_FIELD_9_VALUE_BOOL(678, 13039),
     /**
      *
      *
@@ -12023,7 +12606,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_10_VALUE_BOOL = 13040;</code>
      */
-    ORDER_CUSTOM_FIELD_10_VALUE_BOOL(648, 13040),
+    ORDER_CUSTOM_FIELD_10_VALUE_BOOL(679, 13040),
     /**
      *
      *
@@ -12036,7 +12619,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_11_VALUE_BOOL = 13041;</code>
      */
-    ORDER_CUSTOM_FIELD_11_VALUE_BOOL(649, 13041),
+    ORDER_CUSTOM_FIELD_11_VALUE_BOOL(680, 13041),
     /**
      *
      *
@@ -12049,7 +12632,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_12_VALUE_BOOL = 13042;</code>
      */
-    ORDER_CUSTOM_FIELD_12_VALUE_BOOL(650, 13042),
+    ORDER_CUSTOM_FIELD_12_VALUE_BOOL(681, 13042),
     /**
      *
      *
@@ -12062,7 +12645,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_13_VALUE_BOOL = 13043;</code>
      */
-    ORDER_CUSTOM_FIELD_13_VALUE_BOOL(651, 13043),
+    ORDER_CUSTOM_FIELD_13_VALUE_BOOL(682, 13043),
     /**
      *
      *
@@ -12075,7 +12658,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ORDER_CUSTOM_FIELD_14_VALUE_BOOL = 13044;</code>
      */
-    ORDER_CUSTOM_FIELD_14_VALUE_BOOL(652, 13044),
+    ORDER_CUSTOM_FIELD_14_VALUE_BOOL(683, 13044),
     /**
      *
      *
@@ -12086,7 +12669,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_0_OPTION_ID = 14000;</code>
      */
-    CREATIVE_CUSTOM_FIELD_0_OPTION_ID(653, 14000),
+    CREATIVE_CUSTOM_FIELD_0_OPTION_ID(684, 14000),
     /**
      *
      *
@@ -12097,7 +12680,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_1_OPTION_ID = 14001;</code>
      */
-    CREATIVE_CUSTOM_FIELD_1_OPTION_ID(654, 14001),
+    CREATIVE_CUSTOM_FIELD_1_OPTION_ID(685, 14001),
     /**
      *
      *
@@ -12108,7 +12691,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_2_OPTION_ID = 14002;</code>
      */
-    CREATIVE_CUSTOM_FIELD_2_OPTION_ID(655, 14002),
+    CREATIVE_CUSTOM_FIELD_2_OPTION_ID(686, 14002),
     /**
      *
      *
@@ -12119,7 +12702,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_3_OPTION_ID = 14003;</code>
      */
-    CREATIVE_CUSTOM_FIELD_3_OPTION_ID(656, 14003),
+    CREATIVE_CUSTOM_FIELD_3_OPTION_ID(687, 14003),
     /**
      *
      *
@@ -12130,7 +12713,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_4_OPTION_ID = 14004;</code>
      */
-    CREATIVE_CUSTOM_FIELD_4_OPTION_ID(657, 14004),
+    CREATIVE_CUSTOM_FIELD_4_OPTION_ID(688, 14004),
     /**
      *
      *
@@ -12141,7 +12724,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_5_OPTION_ID = 14005;</code>
      */
-    CREATIVE_CUSTOM_FIELD_5_OPTION_ID(658, 14005),
+    CREATIVE_CUSTOM_FIELD_5_OPTION_ID(689, 14005),
     /**
      *
      *
@@ -12152,7 +12735,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_6_OPTION_ID = 14006;</code>
      */
-    CREATIVE_CUSTOM_FIELD_6_OPTION_ID(659, 14006),
+    CREATIVE_CUSTOM_FIELD_6_OPTION_ID(690, 14006),
     /**
      *
      *
@@ -12163,7 +12746,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_7_OPTION_ID = 14007;</code>
      */
-    CREATIVE_CUSTOM_FIELD_7_OPTION_ID(660, 14007),
+    CREATIVE_CUSTOM_FIELD_7_OPTION_ID(691, 14007),
     /**
      *
      *
@@ -12174,7 +12757,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_8_OPTION_ID = 14008;</code>
      */
-    CREATIVE_CUSTOM_FIELD_8_OPTION_ID(661, 14008),
+    CREATIVE_CUSTOM_FIELD_8_OPTION_ID(692, 14008),
     /**
      *
      *
@@ -12185,7 +12768,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_9_OPTION_ID = 14009;</code>
      */
-    CREATIVE_CUSTOM_FIELD_9_OPTION_ID(662, 14009),
+    CREATIVE_CUSTOM_FIELD_9_OPTION_ID(693, 14009),
     /**
      *
      *
@@ -12196,7 +12779,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_10_OPTION_ID = 14010;</code>
      */
-    CREATIVE_CUSTOM_FIELD_10_OPTION_ID(663, 14010),
+    CREATIVE_CUSTOM_FIELD_10_OPTION_ID(694, 14010),
     /**
      *
      *
@@ -12207,7 +12790,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_11_OPTION_ID = 14011;</code>
      */
-    CREATIVE_CUSTOM_FIELD_11_OPTION_ID(664, 14011),
+    CREATIVE_CUSTOM_FIELD_11_OPTION_ID(695, 14011),
     /**
      *
      *
@@ -12218,7 +12801,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_12_OPTION_ID = 14012;</code>
      */
-    CREATIVE_CUSTOM_FIELD_12_OPTION_ID(665, 14012),
+    CREATIVE_CUSTOM_FIELD_12_OPTION_ID(696, 14012),
     /**
      *
      *
@@ -12229,7 +12812,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_13_OPTION_ID = 14013;</code>
      */
-    CREATIVE_CUSTOM_FIELD_13_OPTION_ID(666, 14013),
+    CREATIVE_CUSTOM_FIELD_13_OPTION_ID(697, 14013),
     /**
      *
      *
@@ -12240,7 +12823,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_14_OPTION_ID = 14014;</code>
      */
-    CREATIVE_CUSTOM_FIELD_14_OPTION_ID(667, 14014),
+    CREATIVE_CUSTOM_FIELD_14_OPTION_ID(698, 14014),
     /**
      *
      *
@@ -12253,7 +12836,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_0_VALUE = 15000;</code>
      */
-    CREATIVE_CUSTOM_FIELD_0_VALUE(668, 15000),
+    CREATIVE_CUSTOM_FIELD_0_VALUE(699, 15000),
     /**
      *
      *
@@ -12266,7 +12849,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_1_VALUE = 15001;</code>
      */
-    CREATIVE_CUSTOM_FIELD_1_VALUE(669, 15001),
+    CREATIVE_CUSTOM_FIELD_1_VALUE(700, 15001),
     /**
      *
      *
@@ -12279,7 +12862,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_2_VALUE = 15002;</code>
      */
-    CREATIVE_CUSTOM_FIELD_2_VALUE(670, 15002),
+    CREATIVE_CUSTOM_FIELD_2_VALUE(701, 15002),
     /**
      *
      *
@@ -12292,7 +12875,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_3_VALUE = 15003;</code>
      */
-    CREATIVE_CUSTOM_FIELD_3_VALUE(671, 15003),
+    CREATIVE_CUSTOM_FIELD_3_VALUE(702, 15003),
     /**
      *
      *
@@ -12305,7 +12888,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_4_VALUE = 15004;</code>
      */
-    CREATIVE_CUSTOM_FIELD_4_VALUE(672, 15004),
+    CREATIVE_CUSTOM_FIELD_4_VALUE(703, 15004),
     /**
      *
      *
@@ -12318,7 +12901,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_5_VALUE = 15005;</code>
      */
-    CREATIVE_CUSTOM_FIELD_5_VALUE(673, 15005),
+    CREATIVE_CUSTOM_FIELD_5_VALUE(704, 15005),
     /**
      *
      *
@@ -12331,7 +12914,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_6_VALUE = 15006;</code>
      */
-    CREATIVE_CUSTOM_FIELD_6_VALUE(674, 15006),
+    CREATIVE_CUSTOM_FIELD_6_VALUE(705, 15006),
     /**
      *
      *
@@ -12344,7 +12927,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_7_VALUE = 15007;</code>
      */
-    CREATIVE_CUSTOM_FIELD_7_VALUE(675, 15007),
+    CREATIVE_CUSTOM_FIELD_7_VALUE(706, 15007),
     /**
      *
      *
@@ -12357,7 +12940,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_8_VALUE = 15008;</code>
      */
-    CREATIVE_CUSTOM_FIELD_8_VALUE(676, 15008),
+    CREATIVE_CUSTOM_FIELD_8_VALUE(707, 15008),
     /**
      *
      *
@@ -12370,7 +12953,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_9_VALUE = 15009;</code>
      */
-    CREATIVE_CUSTOM_FIELD_9_VALUE(677, 15009),
+    CREATIVE_CUSTOM_FIELD_9_VALUE(708, 15009),
     /**
      *
      *
@@ -12383,7 +12966,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_10_VALUE = 15010;</code>
      */
-    CREATIVE_CUSTOM_FIELD_10_VALUE(678, 15010),
+    CREATIVE_CUSTOM_FIELD_10_VALUE(709, 15010),
     /**
      *
      *
@@ -12396,7 +12979,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_11_VALUE = 15011;</code>
      */
-    CREATIVE_CUSTOM_FIELD_11_VALUE(679, 15011),
+    CREATIVE_CUSTOM_FIELD_11_VALUE(710, 15011),
     /**
      *
      *
@@ -12409,7 +12992,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_12_VALUE = 15012;</code>
      */
-    CREATIVE_CUSTOM_FIELD_12_VALUE(680, 15012),
+    CREATIVE_CUSTOM_FIELD_12_VALUE(711, 15012),
     /**
      *
      *
@@ -12422,7 +13005,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_13_VALUE = 15013;</code>
      */
-    CREATIVE_CUSTOM_FIELD_13_VALUE(681, 15013),
+    CREATIVE_CUSTOM_FIELD_13_VALUE(712, 15013),
     /**
      *
      *
@@ -12435,7 +13018,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_14_VALUE = 15014;</code>
      */
-    CREATIVE_CUSTOM_FIELD_14_VALUE(682, 15014),
+    CREATIVE_CUSTOM_FIELD_14_VALUE(713, 15014),
     /**
      *
      *
@@ -12448,7 +13031,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_0_VALUE_DOUBLE = 15015;</code>
      */
-    CREATIVE_CUSTOM_FIELD_0_VALUE_DOUBLE(683, 15015),
+    CREATIVE_CUSTOM_FIELD_0_VALUE_DOUBLE(714, 15015),
     /**
      *
      *
@@ -12461,7 +13044,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_1_VALUE_DOUBLE = 15016;</code>
      */
-    CREATIVE_CUSTOM_FIELD_1_VALUE_DOUBLE(684, 15016),
+    CREATIVE_CUSTOM_FIELD_1_VALUE_DOUBLE(715, 15016),
     /**
      *
      *
@@ -12474,7 +13057,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_2_VALUE_DOUBLE = 15017;</code>
      */
-    CREATIVE_CUSTOM_FIELD_2_VALUE_DOUBLE(685, 15017),
+    CREATIVE_CUSTOM_FIELD_2_VALUE_DOUBLE(716, 15017),
     /**
      *
      *
@@ -12487,7 +13070,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_3_VALUE_DOUBLE = 15018;</code>
      */
-    CREATIVE_CUSTOM_FIELD_3_VALUE_DOUBLE(686, 15018),
+    CREATIVE_CUSTOM_FIELD_3_VALUE_DOUBLE(717, 15018),
     /**
      *
      *
@@ -12500,7 +13083,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_4_VALUE_DOUBLE = 15019;</code>
      */
-    CREATIVE_CUSTOM_FIELD_4_VALUE_DOUBLE(687, 15019),
+    CREATIVE_CUSTOM_FIELD_4_VALUE_DOUBLE(718, 15019),
     /**
      *
      *
@@ -12513,7 +13096,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_5_VALUE_DOUBLE = 15020;</code>
      */
-    CREATIVE_CUSTOM_FIELD_5_VALUE_DOUBLE(688, 15020),
+    CREATIVE_CUSTOM_FIELD_5_VALUE_DOUBLE(719, 15020),
     /**
      *
      *
@@ -12526,7 +13109,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_6_VALUE_DOUBLE = 15021;</code>
      */
-    CREATIVE_CUSTOM_FIELD_6_VALUE_DOUBLE(689, 15021),
+    CREATIVE_CUSTOM_FIELD_6_VALUE_DOUBLE(720, 15021),
     /**
      *
      *
@@ -12539,7 +13122,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_7_VALUE_DOUBLE = 15022;</code>
      */
-    CREATIVE_CUSTOM_FIELD_7_VALUE_DOUBLE(690, 15022),
+    CREATIVE_CUSTOM_FIELD_7_VALUE_DOUBLE(721, 15022),
     /**
      *
      *
@@ -12552,7 +13135,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_8_VALUE_DOUBLE = 15023;</code>
      */
-    CREATIVE_CUSTOM_FIELD_8_VALUE_DOUBLE(691, 15023),
+    CREATIVE_CUSTOM_FIELD_8_VALUE_DOUBLE(722, 15023),
     /**
      *
      *
@@ -12565,7 +13148,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_9_VALUE_DOUBLE = 15024;</code>
      */
-    CREATIVE_CUSTOM_FIELD_9_VALUE_DOUBLE(692, 15024),
+    CREATIVE_CUSTOM_FIELD_9_VALUE_DOUBLE(723, 15024),
     /**
      *
      *
@@ -12578,7 +13161,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_10_VALUE_DOUBLE = 15025;</code>
      */
-    CREATIVE_CUSTOM_FIELD_10_VALUE_DOUBLE(693, 15025),
+    CREATIVE_CUSTOM_FIELD_10_VALUE_DOUBLE(724, 15025),
     /**
      *
      *
@@ -12591,7 +13174,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_11_VALUE_DOUBLE = 15026;</code>
      */
-    CREATIVE_CUSTOM_FIELD_11_VALUE_DOUBLE(694, 15026),
+    CREATIVE_CUSTOM_FIELD_11_VALUE_DOUBLE(725, 15026),
     /**
      *
      *
@@ -12604,7 +13187,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_12_VALUE_DOUBLE = 15027;</code>
      */
-    CREATIVE_CUSTOM_FIELD_12_VALUE_DOUBLE(695, 15027),
+    CREATIVE_CUSTOM_FIELD_12_VALUE_DOUBLE(726, 15027),
     /**
      *
      *
@@ -12617,7 +13200,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_13_VALUE_DOUBLE = 15028;</code>
      */
-    CREATIVE_CUSTOM_FIELD_13_VALUE_DOUBLE(696, 15028),
+    CREATIVE_CUSTOM_FIELD_13_VALUE_DOUBLE(727, 15028),
     /**
      *
      *
@@ -12630,7 +13213,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_14_VALUE_DOUBLE = 15029;</code>
      */
-    CREATIVE_CUSTOM_FIELD_14_VALUE_DOUBLE(697, 15029),
+    CREATIVE_CUSTOM_FIELD_14_VALUE_DOUBLE(728, 15029),
     /**
      *
      *
@@ -12643,7 +13226,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_0_VALUE_BOOL = 15030;</code>
      */
-    CREATIVE_CUSTOM_FIELD_0_VALUE_BOOL(698, 15030),
+    CREATIVE_CUSTOM_FIELD_0_VALUE_BOOL(729, 15030),
     /**
      *
      *
@@ -12656,7 +13239,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_1_VALUE_BOOL = 15031;</code>
      */
-    CREATIVE_CUSTOM_FIELD_1_VALUE_BOOL(699, 15031),
+    CREATIVE_CUSTOM_FIELD_1_VALUE_BOOL(730, 15031),
     /**
      *
      *
@@ -12669,7 +13252,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_2_VALUE_BOOL = 15032;</code>
      */
-    CREATIVE_CUSTOM_FIELD_2_VALUE_BOOL(700, 15032),
+    CREATIVE_CUSTOM_FIELD_2_VALUE_BOOL(731, 15032),
     /**
      *
      *
@@ -12682,7 +13265,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_3_VALUE_BOOL = 15033;</code>
      */
-    CREATIVE_CUSTOM_FIELD_3_VALUE_BOOL(701, 15033),
+    CREATIVE_CUSTOM_FIELD_3_VALUE_BOOL(732, 15033),
     /**
      *
      *
@@ -12695,7 +13278,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_4_VALUE_BOOL = 15034;</code>
      */
-    CREATIVE_CUSTOM_FIELD_4_VALUE_BOOL(702, 15034),
+    CREATIVE_CUSTOM_FIELD_4_VALUE_BOOL(733, 15034),
     /**
      *
      *
@@ -12708,7 +13291,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_5_VALUE_BOOL = 15035;</code>
      */
-    CREATIVE_CUSTOM_FIELD_5_VALUE_BOOL(703, 15035),
+    CREATIVE_CUSTOM_FIELD_5_VALUE_BOOL(734, 15035),
     /**
      *
      *
@@ -12721,7 +13304,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_6_VALUE_BOOL = 15036;</code>
      */
-    CREATIVE_CUSTOM_FIELD_6_VALUE_BOOL(704, 15036),
+    CREATIVE_CUSTOM_FIELD_6_VALUE_BOOL(735, 15036),
     /**
      *
      *
@@ -12734,7 +13317,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_7_VALUE_BOOL = 15037;</code>
      */
-    CREATIVE_CUSTOM_FIELD_7_VALUE_BOOL(705, 15037),
+    CREATIVE_CUSTOM_FIELD_7_VALUE_BOOL(736, 15037),
     /**
      *
      *
@@ -12747,7 +13330,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_8_VALUE_BOOL = 15038;</code>
      */
-    CREATIVE_CUSTOM_FIELD_8_VALUE_BOOL(706, 15038),
+    CREATIVE_CUSTOM_FIELD_8_VALUE_BOOL(737, 15038),
     /**
      *
      *
@@ -12760,7 +13343,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_9_VALUE_BOOL = 15039;</code>
      */
-    CREATIVE_CUSTOM_FIELD_9_VALUE_BOOL(707, 15039),
+    CREATIVE_CUSTOM_FIELD_9_VALUE_BOOL(738, 15039),
     /**
      *
      *
@@ -12773,7 +13356,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_10_VALUE_BOOL = 15040;</code>
      */
-    CREATIVE_CUSTOM_FIELD_10_VALUE_BOOL(708, 15040),
+    CREATIVE_CUSTOM_FIELD_10_VALUE_BOOL(739, 15040),
     /**
      *
      *
@@ -12786,7 +13369,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_11_VALUE_BOOL = 15041;</code>
      */
-    CREATIVE_CUSTOM_FIELD_11_VALUE_BOOL(709, 15041),
+    CREATIVE_CUSTOM_FIELD_11_VALUE_BOOL(740, 15041),
     /**
      *
      *
@@ -12799,7 +13382,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_12_VALUE_BOOL = 15042;</code>
      */
-    CREATIVE_CUSTOM_FIELD_12_VALUE_BOOL(710, 15042),
+    CREATIVE_CUSTOM_FIELD_12_VALUE_BOOL(741, 15042),
     /**
      *
      *
@@ -12812,7 +13395,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_13_VALUE_BOOL = 15043;</code>
      */
-    CREATIVE_CUSTOM_FIELD_13_VALUE_BOOL(711, 15043),
+    CREATIVE_CUSTOM_FIELD_13_VALUE_BOOL(742, 15043),
     /**
      *
      *
@@ -12825,7 +13408,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_CUSTOM_FIELD_14_VALUE_BOOL = 15044;</code>
      */
-    CREATIVE_CUSTOM_FIELD_14_VALUE_BOOL(712, 15044),
+    CREATIVE_CUSTOM_FIELD_14_VALUE_BOOL(743, 15044),
     /**
      *
      *
@@ -12837,7 +13420,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CMS_METADATA_DIMENSION_0_VALUE_ID = 102000;</code>
      */
-    CMS_METADATA_DIMENSION_0_VALUE_ID(713, 102000),
+    CMS_METADATA_DIMENSION_0_VALUE_ID(744, 102000),
     /**
      *
      *
@@ -12849,7 +13432,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CMS_METADATA_DIMENSION_1_VALUE_ID = 102001;</code>
      */
-    CMS_METADATA_DIMENSION_1_VALUE_ID(714, 102001),
+    CMS_METADATA_DIMENSION_1_VALUE_ID(745, 102001),
     /**
      *
      *
@@ -12861,7 +13444,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CMS_METADATA_DIMENSION_2_VALUE_ID = 102002;</code>
      */
-    CMS_METADATA_DIMENSION_2_VALUE_ID(715, 102002),
+    CMS_METADATA_DIMENSION_2_VALUE_ID(746, 102002),
     /**
      *
      *
@@ -12873,7 +13456,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CMS_METADATA_DIMENSION_3_VALUE_ID = 102003;</code>
      */
-    CMS_METADATA_DIMENSION_3_VALUE_ID(716, 102003),
+    CMS_METADATA_DIMENSION_3_VALUE_ID(747, 102003),
     /**
      *
      *
@@ -12885,7 +13468,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CMS_METADATA_DIMENSION_4_VALUE_ID = 102004;</code>
      */
-    CMS_METADATA_DIMENSION_4_VALUE_ID(717, 102004),
+    CMS_METADATA_DIMENSION_4_VALUE_ID(748, 102004),
     /**
      *
      *
@@ -12897,7 +13480,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CMS_METADATA_DIMENSION_5_VALUE_ID = 102005;</code>
      */
-    CMS_METADATA_DIMENSION_5_VALUE_ID(718, 102005),
+    CMS_METADATA_DIMENSION_5_VALUE_ID(749, 102005),
     /**
      *
      *
@@ -12909,7 +13492,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CMS_METADATA_DIMENSION_6_VALUE_ID = 102006;</code>
      */
-    CMS_METADATA_DIMENSION_6_VALUE_ID(719, 102006),
+    CMS_METADATA_DIMENSION_6_VALUE_ID(750, 102006),
     /**
      *
      *
@@ -12921,7 +13504,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CMS_METADATA_DIMENSION_7_VALUE_ID = 102007;</code>
      */
-    CMS_METADATA_DIMENSION_7_VALUE_ID(720, 102007),
+    CMS_METADATA_DIMENSION_7_VALUE_ID(751, 102007),
     /**
      *
      *
@@ -12933,7 +13516,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CMS_METADATA_DIMENSION_8_VALUE_ID = 102008;</code>
      */
-    CMS_METADATA_DIMENSION_8_VALUE_ID(721, 102008),
+    CMS_METADATA_DIMENSION_8_VALUE_ID(752, 102008),
     /**
      *
      *
@@ -12945,7 +13528,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CMS_METADATA_DIMENSION_9_VALUE_ID = 102009;</code>
      */
-    CMS_METADATA_DIMENSION_9_VALUE_ID(722, 102009),
+    CMS_METADATA_DIMENSION_9_VALUE_ID(753, 102009),
     /**
      *
      *
@@ -12957,7 +13540,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CMS_METADATA_DIMENSION_0_VALUE = 103000;</code>
      */
-    CMS_METADATA_DIMENSION_0_VALUE(723, 103000),
+    CMS_METADATA_DIMENSION_0_VALUE(754, 103000),
     /**
      *
      *
@@ -12969,7 +13552,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CMS_METADATA_DIMENSION_1_VALUE = 103001;</code>
      */
-    CMS_METADATA_DIMENSION_1_VALUE(724, 103001),
+    CMS_METADATA_DIMENSION_1_VALUE(755, 103001),
     /**
      *
      *
@@ -12981,7 +13564,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CMS_METADATA_DIMENSION_2_VALUE = 103002;</code>
      */
-    CMS_METADATA_DIMENSION_2_VALUE(725, 103002),
+    CMS_METADATA_DIMENSION_2_VALUE(756, 103002),
     /**
      *
      *
@@ -12993,7 +13576,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CMS_METADATA_DIMENSION_3_VALUE = 103003;</code>
      */
-    CMS_METADATA_DIMENSION_3_VALUE(726, 103003),
+    CMS_METADATA_DIMENSION_3_VALUE(757, 103003),
     /**
      *
      *
@@ -13005,7 +13588,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CMS_METADATA_DIMENSION_4_VALUE = 103004;</code>
      */
-    CMS_METADATA_DIMENSION_4_VALUE(727, 103004),
+    CMS_METADATA_DIMENSION_4_VALUE(758, 103004),
     /**
      *
      *
@@ -13017,7 +13600,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CMS_METADATA_DIMENSION_5_VALUE = 103005;</code>
      */
-    CMS_METADATA_DIMENSION_5_VALUE(728, 103005),
+    CMS_METADATA_DIMENSION_5_VALUE(759, 103005),
     /**
      *
      *
@@ -13029,7 +13612,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CMS_METADATA_DIMENSION_6_VALUE = 103006;</code>
      */
-    CMS_METADATA_DIMENSION_6_VALUE(729, 103006),
+    CMS_METADATA_DIMENSION_6_VALUE(760, 103006),
     /**
      *
      *
@@ -13041,7 +13624,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CMS_METADATA_DIMENSION_7_VALUE = 103007;</code>
      */
-    CMS_METADATA_DIMENSION_7_VALUE(730, 103007),
+    CMS_METADATA_DIMENSION_7_VALUE(761, 103007),
     /**
      *
      *
@@ -13053,7 +13636,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CMS_METADATA_DIMENSION_8_VALUE = 103008;</code>
      */
-    CMS_METADATA_DIMENSION_8_VALUE(731, 103008),
+    CMS_METADATA_DIMENSION_8_VALUE(762, 103008),
     /**
      *
      *
@@ -13065,7 +13648,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CMS_METADATA_DIMENSION_9_VALUE = 103009;</code>
      */
-    CMS_METADATA_DIMENSION_9_VALUE(732, 103009),
+    CMS_METADATA_DIMENSION_9_VALUE(763, 103009),
     /**
      *
      *
@@ -13076,7 +13659,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_DIMENSION_0_VALUE_ID = 100000;</code>
      */
-    CUSTOM_DIMENSION_0_VALUE_ID(733, 100000),
+    CUSTOM_DIMENSION_0_VALUE_ID(764, 100000),
     /**
      *
      *
@@ -13087,7 +13670,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_DIMENSION_1_VALUE_ID = 100001;</code>
      */
-    CUSTOM_DIMENSION_1_VALUE_ID(734, 100001),
+    CUSTOM_DIMENSION_1_VALUE_ID(765, 100001),
     /**
      *
      *
@@ -13098,7 +13681,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_DIMENSION_2_VALUE_ID = 100002;</code>
      */
-    CUSTOM_DIMENSION_2_VALUE_ID(735, 100002),
+    CUSTOM_DIMENSION_2_VALUE_ID(766, 100002),
     /**
      *
      *
@@ -13109,7 +13692,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_DIMENSION_3_VALUE_ID = 100003;</code>
      */
-    CUSTOM_DIMENSION_3_VALUE_ID(736, 100003),
+    CUSTOM_DIMENSION_3_VALUE_ID(767, 100003),
     /**
      *
      *
@@ -13120,7 +13703,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_DIMENSION_4_VALUE_ID = 100004;</code>
      */
-    CUSTOM_DIMENSION_4_VALUE_ID(737, 100004),
+    CUSTOM_DIMENSION_4_VALUE_ID(768, 100004),
     /**
      *
      *
@@ -13131,7 +13714,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_DIMENSION_5_VALUE_ID = 100005;</code>
      */
-    CUSTOM_DIMENSION_5_VALUE_ID(738, 100005),
+    CUSTOM_DIMENSION_5_VALUE_ID(769, 100005),
     /**
      *
      *
@@ -13142,7 +13725,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_DIMENSION_6_VALUE_ID = 100006;</code>
      */
-    CUSTOM_DIMENSION_6_VALUE_ID(739, 100006),
+    CUSTOM_DIMENSION_6_VALUE_ID(770, 100006),
     /**
      *
      *
@@ -13153,7 +13736,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_DIMENSION_7_VALUE_ID = 100007;</code>
      */
-    CUSTOM_DIMENSION_7_VALUE_ID(740, 100007),
+    CUSTOM_DIMENSION_7_VALUE_ID(771, 100007),
     /**
      *
      *
@@ -13164,7 +13747,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_DIMENSION_8_VALUE_ID = 100008;</code>
      */
-    CUSTOM_DIMENSION_8_VALUE_ID(741, 100008),
+    CUSTOM_DIMENSION_8_VALUE_ID(772, 100008),
     /**
      *
      *
@@ -13175,7 +13758,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_DIMENSION_9_VALUE_ID = 100009;</code>
      */
-    CUSTOM_DIMENSION_9_VALUE_ID(742, 100009),
+    CUSTOM_DIMENSION_9_VALUE_ID(773, 100009),
     /**
      *
      *
@@ -13186,7 +13769,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_DIMENSION_0_VALUE = 101000;</code>
      */
-    CUSTOM_DIMENSION_0_VALUE(743, 101000),
+    CUSTOM_DIMENSION_0_VALUE(774, 101000),
     /**
      *
      *
@@ -13197,7 +13780,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_DIMENSION_1_VALUE = 101001;</code>
      */
-    CUSTOM_DIMENSION_1_VALUE(744, 101001),
+    CUSTOM_DIMENSION_1_VALUE(775, 101001),
     /**
      *
      *
@@ -13208,7 +13791,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_DIMENSION_2_VALUE = 101002;</code>
      */
-    CUSTOM_DIMENSION_2_VALUE(745, 101002),
+    CUSTOM_DIMENSION_2_VALUE(776, 101002),
     /**
      *
      *
@@ -13219,7 +13802,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_DIMENSION_3_VALUE = 101003;</code>
      */
-    CUSTOM_DIMENSION_3_VALUE(746, 101003),
+    CUSTOM_DIMENSION_3_VALUE(777, 101003),
     /**
      *
      *
@@ -13230,7 +13813,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_DIMENSION_4_VALUE = 101004;</code>
      */
-    CUSTOM_DIMENSION_4_VALUE(747, 101004),
+    CUSTOM_DIMENSION_4_VALUE(778, 101004),
     /**
      *
      *
@@ -13241,7 +13824,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_DIMENSION_5_VALUE = 101005;</code>
      */
-    CUSTOM_DIMENSION_5_VALUE(748, 101005),
+    CUSTOM_DIMENSION_5_VALUE(779, 101005),
     /**
      *
      *
@@ -13252,7 +13835,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_DIMENSION_6_VALUE = 101006;</code>
      */
-    CUSTOM_DIMENSION_6_VALUE(749, 101006),
+    CUSTOM_DIMENSION_6_VALUE(780, 101006),
     /**
      *
      *
@@ -13263,7 +13846,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_DIMENSION_7_VALUE = 101007;</code>
      */
-    CUSTOM_DIMENSION_7_VALUE(750, 101007),
+    CUSTOM_DIMENSION_7_VALUE(781, 101007),
     /**
      *
      *
@@ -13274,7 +13857,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_DIMENSION_8_VALUE = 101008;</code>
      */
-    CUSTOM_DIMENSION_8_VALUE(751, 101008),
+    CUSTOM_DIMENSION_8_VALUE(782, 101008),
     /**
      *
      *
@@ -13285,7 +13868,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CUSTOM_DIMENSION_9_VALUE = 101009;</code>
      */
-    CUSTOM_DIMENSION_9_VALUE(752, 101009),
+    CUSTOM_DIMENSION_9_VALUE(783, 101009),
     /**
      *
      *
@@ -13296,7 +13879,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EKV_DIMENSION_0_VALUE_ID = 105000;</code>
      */
-    EKV_DIMENSION_0_VALUE_ID(753, 105000),
+    EKV_DIMENSION_0_VALUE_ID(784, 105000),
     /**
      *
      *
@@ -13307,7 +13890,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EKV_DIMENSION_1_VALUE_ID = 105001;</code>
      */
-    EKV_DIMENSION_1_VALUE_ID(754, 105001),
+    EKV_DIMENSION_1_VALUE_ID(785, 105001),
     /**
      *
      *
@@ -13318,7 +13901,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EKV_DIMENSION_2_VALUE_ID = 105002;</code>
      */
-    EKV_DIMENSION_2_VALUE_ID(755, 105002),
+    EKV_DIMENSION_2_VALUE_ID(786, 105002),
     /**
      *
      *
@@ -13329,7 +13912,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EKV_DIMENSION_3_VALUE_ID = 105003;</code>
      */
-    EKV_DIMENSION_3_VALUE_ID(756, 105003),
+    EKV_DIMENSION_3_VALUE_ID(787, 105003),
     /**
      *
      *
@@ -13340,7 +13923,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EKV_DIMENSION_4_VALUE_ID = 105004;</code>
      */
-    EKV_DIMENSION_4_VALUE_ID(757, 105004),
+    EKV_DIMENSION_4_VALUE_ID(788, 105004),
     /**
      *
      *
@@ -13351,7 +13934,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EKV_DIMENSION_5_VALUE_ID = 105005;</code>
      */
-    EKV_DIMENSION_5_VALUE_ID(758, 105005),
+    EKV_DIMENSION_5_VALUE_ID(789, 105005),
     /**
      *
      *
@@ -13362,7 +13945,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EKV_DIMENSION_6_VALUE_ID = 105006;</code>
      */
-    EKV_DIMENSION_6_VALUE_ID(759, 105006),
+    EKV_DIMENSION_6_VALUE_ID(790, 105006),
     /**
      *
      *
@@ -13373,7 +13956,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EKV_DIMENSION_7_VALUE_ID = 105007;</code>
      */
-    EKV_DIMENSION_7_VALUE_ID(760, 105007),
+    EKV_DIMENSION_7_VALUE_ID(791, 105007),
     /**
      *
      *
@@ -13384,7 +13967,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EKV_DIMENSION_8_VALUE_ID = 105008;</code>
      */
-    EKV_DIMENSION_8_VALUE_ID(761, 105008),
+    EKV_DIMENSION_8_VALUE_ID(792, 105008),
     /**
      *
      *
@@ -13395,7 +13978,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EKV_DIMENSION_9_VALUE_ID = 105009;</code>
      */
-    EKV_DIMENSION_9_VALUE_ID(762, 105009),
+    EKV_DIMENSION_9_VALUE_ID(793, 105009),
     /**
      *
      *
@@ -13406,7 +13989,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EKV_DIMENSION_0_VALUE = 106000;</code>
      */
-    EKV_DIMENSION_0_VALUE(763, 106000),
+    EKV_DIMENSION_0_VALUE(794, 106000),
     /**
      *
      *
@@ -13417,7 +14000,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EKV_DIMENSION_1_VALUE = 106001;</code>
      */
-    EKV_DIMENSION_1_VALUE(764, 106001),
+    EKV_DIMENSION_1_VALUE(795, 106001),
     /**
      *
      *
@@ -13428,7 +14011,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EKV_DIMENSION_2_VALUE = 106002;</code>
      */
-    EKV_DIMENSION_2_VALUE(765, 106002),
+    EKV_DIMENSION_2_VALUE(796, 106002),
     /**
      *
      *
@@ -13439,7 +14022,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EKV_DIMENSION_3_VALUE = 106003;</code>
      */
-    EKV_DIMENSION_3_VALUE(766, 106003),
+    EKV_DIMENSION_3_VALUE(797, 106003),
     /**
      *
      *
@@ -13450,7 +14033,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EKV_DIMENSION_4_VALUE = 106004;</code>
      */
-    EKV_DIMENSION_4_VALUE(767, 106004),
+    EKV_DIMENSION_4_VALUE(798, 106004),
     /**
      *
      *
@@ -13461,7 +14044,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EKV_DIMENSION_5_VALUE = 106005;</code>
      */
-    EKV_DIMENSION_5_VALUE(768, 106005),
+    EKV_DIMENSION_5_VALUE(799, 106005),
     /**
      *
      *
@@ -13472,7 +14055,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EKV_DIMENSION_6_VALUE = 106006;</code>
      */
-    EKV_DIMENSION_6_VALUE(769, 106006),
+    EKV_DIMENSION_6_VALUE(800, 106006),
     /**
      *
      *
@@ -13483,7 +14066,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EKV_DIMENSION_7_VALUE = 106007;</code>
      */
-    EKV_DIMENSION_7_VALUE(770, 106007),
+    EKV_DIMENSION_7_VALUE(801, 106007),
     /**
      *
      *
@@ -13494,7 +14077,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EKV_DIMENSION_8_VALUE = 106008;</code>
      */
-    EKV_DIMENSION_8_VALUE(771, 106008),
+    EKV_DIMENSION_8_VALUE(802, 106008),
     /**
      *
      *
@@ -13505,7 +14088,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EKV_DIMENSION_9_VALUE = 106009;</code>
      */
-    EKV_DIMENSION_9_VALUE(772, 106009),
+    EKV_DIMENSION_9_VALUE(803, 106009),
     UNRECOGNIZED(-1, -1),
     ;
 
@@ -13523,13 +14106,13 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The landing page domain name of the advertiser.
-     * This will eventually replace ADVERTISER_DOMAIN_NAME.
+     * Deprecated: Use `LANDING_PAGE_DOMAIN` instead.
+     * The domain name of the advertiser.
      * </pre>
      *
-     * <code>LANDING_PAGE_DOMAIN = 242;</code>
+     * <code>ADVERTISER_DOMAIN_NAME = 242 [deprecated = true];</code>
      */
-    public static final Dimension LANDING_PAGE_DOMAIN = ADVERTISER_DOMAIN_NAME;
+    public static final Dimension ADVERTISER_DOMAIN_NAME = LANDING_PAGE_DOMAIN;
 
     /**
      *
@@ -13621,25 +14204,6 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      * <code>ADVERTISER_CREDIT_STATUS_NAME = 476;</code>
      */
     public static final int ADVERTISER_CREDIT_STATUS_NAME_VALUE = 476;
-
-    /**
-     *
-     *
-     * <pre>
-     * The domain name of the advertiser.
-     *
-     *
-     *
-     * Corresponds to "Landing page domain" in the Ad Manager UI.
-     *
-     * Compatible with the following report types: `HISTORICAL`, `REACH`
-     *
-     * Data format: `STRING`
-     * </pre>
-     *
-     * <code>ADVERTISER_DOMAIN_NAME = 242 [deprecated = true];</code>
-     */
-    @java.lang.Deprecated public static final int ADVERTISER_DOMAIN_NAME_VALUE = 242;
 
     /**
      *
@@ -13980,6 +14544,158 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      * <code>AD_LOCATION_NAME = 391;</code>
      */
     public static final int AD_LOCATION_NAME_VALUE = 391;
+
+    /**
+     *
+     *
+     * <pre>
+     * The ID of an ad product add-on.
+     *
+     *
+     *
+     * Corresponds to "Ad product add-on ID" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `IDENTIFIER`
+     * </pre>
+     *
+     * <code>AD_PRODUCT_ADD_ON_ID = 846;</code>
+     */
+    public static final int AD_PRODUCT_ADD_ON_ID_VALUE = 846;
+
+    /**
+     *
+     *
+     * <pre>
+     * The list of IDs of ad product add-ons.
+     *
+     *
+     *
+     * Corresponds to "Ad product add-on ID (all)" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `IDENTIFIER_LIST`
+     * </pre>
+     *
+     * <code>AD_PRODUCT_ADD_ON_ID_ALL = 847;</code>
+     */
+    public static final int AD_PRODUCT_ADD_ON_ID_ALL_VALUE = 847;
+
+    /**
+     *
+     *
+     * <pre>
+     * The name of an ad product add-on.
+     *
+     *
+     *
+     * Corresponds to "Ad product add-on" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>AD_PRODUCT_ADD_ON_NAME = 848;</code>
+     */
+    public static final int AD_PRODUCT_ADD_ON_NAME_VALUE = 848;
+
+    /**
+     *
+     *
+     * <pre>
+     * The list of names of ad product add-ons.
+     *
+     *
+     *
+     * Corresponds to "Ad product add-on (all)" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING_LIST`
+     * </pre>
+     *
+     * <code>AD_PRODUCT_ADD_ON_NAME_ALL = 849;</code>
+     */
+    public static final int AD_PRODUCT_ADD_ON_NAME_ALL_VALUE = 849;
+
+    /**
+     *
+     *
+     * <pre>
+     * The ID of an ad product.
+     *
+     *
+     *
+     * Corresponds to "Ad product ID" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `IDENTIFIER`
+     * </pre>
+     *
+     * <code>AD_PRODUCT_ID = 850;</code>
+     */
+    public static final int AD_PRODUCT_ID_VALUE = 850;
+
+    /**
+     *
+     *
+     * <pre>
+     * The name of an ad product.
+     *
+     *
+     *
+     * Corresponds to "Ad product" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>AD_PRODUCT_NAME = 851;</code>
+     */
+    public static final int AD_PRODUCT_NAME_VALUE = 851;
+
+    /**
+     *
+     *
+     * <pre>
+     * The ID of an ad product rate card.
+     *
+     *
+     *
+     * Corresponds to "Ad product rate card ID" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `IDENTIFIER`
+     * </pre>
+     *
+     * <code>AD_PRODUCT_RATE_CARD_ID = 852;</code>
+     */
+    public static final int AD_PRODUCT_RATE_CARD_ID_VALUE = 852;
+
+    /**
+     *
+     *
+     * <pre>
+     * The name of an ad product rate card.
+     *
+     *
+     *
+     * Corresponds to "Ad product rate card" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>AD_PRODUCT_RATE_CARD_NAME = 853;</code>
+     */
+    public static final int AD_PRODUCT_RATE_CARD_NAME_VALUE = 853;
 
     /**
      *
@@ -16073,6 +16789,28 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
+     * Represents a single Bidder integration, like Open Bidding, SDK
+     * Bidding, or Authorized Buying.
+     *
+     *
+     *
+     * Corresponds to "Bidder ID" in the Ad Manager UI (when showing API
+     * fields).
+     *
+     * Compatible with the following report types: `HISTORICAL`,
+     * `REVENUE_VERIFICATION`, `ADS_TRAFFIC_NAVIGATOR`
+     *
+     * Data format: `IDENTIFIER`
+     * </pre>
+     *
+     * <code>BIDDER_ID = 445;</code>
+     */
+    public static final int BIDDER_ID_VALUE = 445;
+
+    /**
+     *
+     *
+     * <pre>
      * The name of the bidder.
      *
      *
@@ -17138,6 +17876,9 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      * Compatible with the following report types: `HISTORICAL`
      *
      * Data format: `ENUM`
+     *
+     * Values:
+     * [CreativeSslOverride][google.ads.admanager.v1.CreativeSslOverrideEnum.CreativeSslOverride]
      * </pre>
      *
      * <code>CREATIVE_SSL_COMPLIANCE_OVERRIDE = 784;</code>
@@ -17177,6 +17918,9 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      * Compatible with the following report types: `HISTORICAL`
      *
      * Data format: `ENUM`
+     *
+     * Values:
+     * [CreativeSslScanResult][google.ads.admanager.v1.CreativeSslScanResultEnum.CreativeSslScanResult]
      * </pre>
      *
      * <code>CREATIVE_SSL_SCAN_RESULT = 785;</code>
@@ -17879,6 +18623,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
+     * Deprecated: Use `DEVICE_MANUFACTURER_ID` and `DEVICE_MODEL_ID` instead.
      * The device on which an ad was served.
      *
      *
@@ -17891,9 +18636,9 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      * Data format: `ENUM`
      * </pre>
      *
-     * <code>DEVICE = 226;</code>
+     * <code>DEVICE = 226 [deprecated = true];</code>
      */
-    public static final int DEVICE_VALUE = 226;
+    @java.lang.Deprecated public static final int DEVICE_VALUE = 226;
 
     /**
      *
@@ -18021,6 +18766,8 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
+     * Deprecated: Use `DEVICE_MANUFACTURER_NAME` and `DEVICE_MODEL_NAME`
+     * instead.
      * The localized name of the device on which an ad was served.
      *
      *
@@ -19041,7 +19788,14 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * The landing page domain name of the advertiser.
-     * This will eventually replace ADVERTISER_DOMAIN_NAME.
+     *
+     *
+     *
+     * Corresponds to "Landing page domain" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`, `REACH`
+     *
+     * Data format: `STRING`
      * </pre>
      *
      * <code>LANDING_PAGE_DOMAIN = 242;</code>
@@ -20202,6 +20956,66 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
+     * Expanded line item type ENUM value in the Ads traffic navigator report.
+     *
+     *
+     *
+     * Corresponds to "Expanded line item type value" in the Ad Manager UI (when
+     * showing API fields).
+     *
+     * Compatible with the following report types: `ADS_TRAFFIC_NAVIGATOR`
+     *
+     * Data format: `ENUM`
+     * </pre>
+     *
+     * <code>LINE_ITEM_TYPE_EXTENDED = 874;</code>
+     */
+    public static final int LINE_ITEM_TYPE_EXTENDED_VALUE = 874;
+
+    /**
+     *
+     *
+     * <pre>
+     * List of expanded line item types considered at auction in the Ads traffic
+     * navigator report.
+     *
+     *
+     *
+     * Corresponds to "Expanded line item type (all)" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `ADS_TRAFFIC_NAVIGATOR`
+     *
+     * Data format: `STRING_LIST`
+     * </pre>
+     *
+     * <code>LINE_ITEM_TYPE_EXTENDED_ALL = 875;</code>
+     */
+    public static final int LINE_ITEM_TYPE_EXTENDED_ALL_VALUE = 875;
+
+    /**
+     *
+     *
+     * <pre>
+     * Localized expanded line item type name in the Ads traffic navigator
+     * report.
+     *
+     *
+     *
+     * Corresponds to "Expanded line item type" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `ADS_TRAFFIC_NAVIGATOR`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>LINE_ITEM_TYPE_EXTENDED_NAME = 876;</code>
+     */
+    public static final int LINE_ITEM_TYPE_EXTENDED_NAME_VALUE = 876;
+
+    /**
+     *
+     *
+     * <pre>
      * Localized line item type name.
      *
      *
@@ -20994,6 +21808,49 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      * <code>NIELSEN_SITE_URL = 700;</code>
      */
     public static final int NIELSEN_SITE_URL_VALUE = 700;
+
+    /**
+     *
+     *
+     * <pre>
+     * Deal priority tier for non-guaranteed deals.
+     *
+     *
+     *
+     * Corresponds to "Non-guaranteed deal priority tier" in the Ad Manager UI
+     * (when showing API fields).
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `ENUM`
+     *
+     * Values:
+     * [DealPriorityTier][google.ads.admanager.v1.DealPriorityTierEnum.DealPriorityTier]
+     * </pre>
+     *
+     * <code>NON_GUARANTEED_DEAL_PRIORITY_TIER = 859;</code>
+     */
+    public static final int NON_GUARANTEED_DEAL_PRIORITY_TIER_VALUE = 859;
+
+    /**
+     *
+     *
+     * <pre>
+     * The localized name of the deal priority tier for non-guaranteed deals.
+     *
+     *
+     *
+     * Corresponds to "Non-guaranteed deal priority tier (Name)" in the Ad
+     * Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>NON_GUARANTEED_DEAL_PRIORITY_TIER_NAME = 860;</code>
+     */
+    public static final int NON_GUARANTEED_DEAL_PRIORITY_TIER_NAME_VALUE = 860;
 
     /**
      *
@@ -21837,6 +22694,44 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      * <code>PARTNER_MANAGEMENT_PARTNER_NAME = 656;</code>
      */
     public static final int PARTNER_MANAGEMENT_PARTNER_NAME_VALUE = 656;
+
+    /**
+     *
+     *
+     * <pre>
+     * The ID of the payment profile.
+     *
+     *
+     *
+     * Corresponds to "Payment profile ID" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `IDENTIFIER`
+     * </pre>
+     *
+     * <code>PAYMENT_PROFILE_ID = 858;</code>
+     */
+    public static final int PAYMENT_PROFILE_ID_VALUE = 858;
+
+    /**
+     *
+     *
+     * <pre>
+     * The name of the payment profile.
+     *
+     *
+     *
+     * Corresponds to "Payment profile" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>PAYMENT_PROFILE_NAME = 857;</code>
+     */
+    public static final int PAYMENT_PROFILE_NAME_VALUE = 857;
 
     /**
      *
@@ -22879,6 +23774,292 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
+     * The brand of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product brand" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_BRAND = 807;</code>
+     */
+    public static final int SPONSORED_PRODUCT_BRAND_VALUE = 807;
+
+    /**
+     *
+     *
+     * <pre>
+     * The category of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product category" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_CATEGORY = 808;</code>
+     */
+    public static final int SPONSORED_PRODUCT_CATEGORY_VALUE = 808;
+
+    /**
+     *
+     *
+     * <pre>
+     * The level 1 category of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product category level 1" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_CATEGORY_LEVEL1 = 809;</code>
+     */
+    public static final int SPONSORED_PRODUCT_CATEGORY_LEVEL1_VALUE = 809;
+
+    /**
+     *
+     *
+     * <pre>
+     * The level 2 category of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product category level 2" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_CATEGORY_LEVEL2 = 810;</code>
+     */
+    public static final int SPONSORED_PRODUCT_CATEGORY_LEVEL2_VALUE = 810;
+
+    /**
+     *
+     *
+     * <pre>
+     * The level 3 category of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product category level 3" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_CATEGORY_LEVEL3 = 811;</code>
+     */
+    public static final int SPONSORED_PRODUCT_CATEGORY_LEVEL3_VALUE = 811;
+
+    /**
+     *
+     *
+     * <pre>
+     * The level 4 category of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product category level 4" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_CATEGORY_LEVEL4 = 812;</code>
+     */
+    public static final int SPONSORED_PRODUCT_CATEGORY_LEVEL4_VALUE = 812;
+
+    /**
+     *
+     *
+     * <pre>
+     * The level 5 category of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product category level 5" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_CATEGORY_LEVEL5 = 813;</code>
+     */
+    public static final int SPONSORED_PRODUCT_CATEGORY_LEVEL5_VALUE = 813;
+
+    /**
+     *
+     *
+     * <pre>
+     * The GTIN of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product GTIN" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_GTIN = 814;</code>
+     */
+    public static final int SPONSORED_PRODUCT_GTIN_VALUE = 814;
+
+    /**
+     *
+     *
+     * <pre>
+     * The ID of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product ID" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_ID = 815;</code>
+     */
+    public static final int SPONSORED_PRODUCT_ID_VALUE = 815;
+
+    /**
+     *
+     *
+     * <pre>
+     * Enum value of the sponsored product inventory.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product inventory value" in the Ad Manager UI
+     * (when showing API fields).
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `ENUM`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_INVENTORY = 822;</code>
+     */
+    public static final int SPONSORED_PRODUCT_INVENTORY_VALUE = 822;
+
+    /**
+     *
+     *
+     * <pre>
+     * The name of the sponsored product inventory.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product inventory" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_INVENTORY_NAME = 823;</code>
+     */
+    public static final int SPONSORED_PRODUCT_INVENTORY_NAME_VALUE = 823;
+
+    /**
+     *
+     *
+     * <pre>
+     * The item group ID of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product item group ID" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_ITEM_GROUP_ID = 816;</code>
+     */
+    public static final int SPONSORED_PRODUCT_ITEM_GROUP_ID_VALUE = 816;
+
+    /**
+     *
+     *
+     * <pre>
+     * The merchant ID of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product merchant ID" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `IDENTIFIER`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_MERCHANT_ID = 817;</code>
+     */
+    public static final int SPONSORED_PRODUCT_MERCHANT_ID_VALUE = 817;
+
+    /**
+     *
+     *
+     * <pre>
+     * The title of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product title" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `STRING`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_TITLE = 818;</code>
+     */
+    public static final int SPONSORED_PRODUCT_TITLE_VALUE = 818;
+
+    /**
+     *
+     *
+     * <pre>
+     * The update time of the sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product update time" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `TIMESTAMP`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_UPDATE_TIME = 819;</code>
+     */
+    public static final int SPONSORED_PRODUCT_UPDATE_TIME_VALUE = 819;
+
+    /**
+     *
+     *
+     * <pre>
      * The ID of the browser, device or other environment into which a line item
      * or creative was served.
      *
@@ -23020,6 +24201,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
+     * Deprecated: No longer supported.
      * Reports the status of Topics in the ad request.
      *
      *
@@ -23032,14 +24214,15 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      * Data format: `ENUM`
      * </pre>
      *
-     * <code>TOPICS_STATUS = 504;</code>
+     * <code>TOPICS_STATUS = 504 [deprecated = true];</code>
      */
-    public static final int TOPICS_STATUS_VALUE = 504;
+    @java.lang.Deprecated public static final int TOPICS_STATUS_VALUE = 504;
 
     /**
      *
      *
      * <pre>
+     * Deprecated: No longer supported.
      * The localized name of the status of Topics in the ad request.
      *
      *
@@ -23051,9 +24234,9 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      * Data format: `STRING`
      * </pre>
      *
-     * <code>TOPICS_STATUS_NAME = 505;</code>
+     * <code>TOPICS_STATUS_NAME = 505 [deprecated = true];</code>
      */
-    public static final int TOPICS_STATUS_NAME_VALUE = 505;
+    @java.lang.Deprecated public static final int TOPICS_STATUS_NAME_VALUE = 505;
 
     /**
      *
@@ -24154,6 +25337,18 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      * <code>YOUTUBE_AD_TYPE_NAME = 400;</code>
      */
     public static final int YOUTUBE_AD_TYPE_NAME_VALUE = 400;
+
+    /**
+     *
+     *
+     * <pre>
+     * Deprecated: Use `LANDING_PAGE_DOMAIN` instead.
+     * The domain name of the advertiser.
+     * </pre>
+     *
+     * <code>ADVERTISER_DOMAIN_NAME = 242 [deprecated = true];</code>
+     */
+    @java.lang.Deprecated public static final int ADVERTISER_DOMAIN_NAME_VALUE = 242;
 
     /**
      *
@@ -27359,8 +28554,6 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
           return ADVERTISER_CREDIT_STATUS;
         case 476:
           return ADVERTISER_CREDIT_STATUS_NAME;
-        case 242:
-          return ADVERTISER_DOMAIN_NAME;
         case 228:
           return ADVERTISER_EXTERNAL_ID;
         case 131:
@@ -27395,6 +28588,22 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
           return AD_LOCATION;
         case 391:
           return AD_LOCATION_NAME;
+        case 846:
+          return AD_PRODUCT_ADD_ON_ID;
+        case 847:
+          return AD_PRODUCT_ADD_ON_ID_ALL;
+        case 848:
+          return AD_PRODUCT_ADD_ON_NAME;
+        case 849:
+          return AD_PRODUCT_ADD_ON_NAME_ALL;
+        case 850:
+          return AD_PRODUCT_ID;
+        case 851:
+          return AD_PRODUCT_NAME;
+        case 852:
+          return AD_PRODUCT_RATE_CARD_ID;
+        case 853:
+          return AD_PRODUCT_RATE_CARD_NAME;
         case 541:
           return AD_REQUEST_SIZES;
         case 620:
@@ -27601,6 +28810,8 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
           return AUTO_REFRESHED_TRAFFIC_NAME;
         case 493:
           return BIDDER_ENCRYPTED_ID;
+        case 445:
+          return BIDDER_ID;
         case 494:
           return BIDDER_NAME;
         case 679:
@@ -27901,6 +29112,8 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
           return KEY_VALUES_NAME;
         case 713:
           return KEY_VALUES_SET;
+        case 242:
+          return LANDING_PAGE_DOMAIN;
         case 663:
           return LINE_ITEM_AGENCY;
         case 188:
@@ -28013,6 +29226,12 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
           return LINE_ITEM_TRAFFICKER;
         case 193:
           return LINE_ITEM_TYPE;
+        case 874:
+          return LINE_ITEM_TYPE_EXTENDED;
+        case 875:
+          return LINE_ITEM_TYPE_EXTENDED_ALL;
+        case 876:
+          return LINE_ITEM_TYPE_EXTENDED_NAME;
         case 194:
           return LINE_ITEM_TYPE_NAME;
         case 187:
@@ -28093,6 +29312,10 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
           return NIELSEN_SEGMENT;
         case 700:
           return NIELSEN_SITE_URL;
+        case 859:
+          return NON_GUARANTEED_DEAL_PRIORITY_TIER;
+        case 860:
+          return NON_GUARANTEED_DEAL_PRIORITY_TIER_NAME;
         case 587:
           return NO_FILL_REASON_CATEGORY_NAME;
         case 804:
@@ -28179,6 +29402,10 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
           return PARTNER_MANAGEMENT_PARTNER_ID;
         case 656:
           return PARTNER_MANAGEMENT_PARTNER_NAME;
+        case 858:
+          return PAYMENT_PROFILE_ID;
+        case 857:
+          return PAYMENT_PROFILE_NAME;
         case 113:
           return PLACEMENT_ID;
         case 144:
@@ -28283,6 +29510,36 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
           return SERVING_RESTRICTION_NAME;
         case 387:
           return SITE;
+        case 807:
+          return SPONSORED_PRODUCT_BRAND;
+        case 808:
+          return SPONSORED_PRODUCT_CATEGORY;
+        case 809:
+          return SPONSORED_PRODUCT_CATEGORY_LEVEL1;
+        case 810:
+          return SPONSORED_PRODUCT_CATEGORY_LEVEL2;
+        case 811:
+          return SPONSORED_PRODUCT_CATEGORY_LEVEL3;
+        case 812:
+          return SPONSORED_PRODUCT_CATEGORY_LEVEL4;
+        case 813:
+          return SPONSORED_PRODUCT_CATEGORY_LEVEL5;
+        case 814:
+          return SPONSORED_PRODUCT_GTIN;
+        case 815:
+          return SPONSORED_PRODUCT_ID;
+        case 822:
+          return SPONSORED_PRODUCT_INVENTORY;
+        case 823:
+          return SPONSORED_PRODUCT_INVENTORY_NAME;
+        case 816:
+          return SPONSORED_PRODUCT_ITEM_GROUP_ID;
+        case 817:
+          return SPONSORED_PRODUCT_MERCHANT_ID;
+        case 818:
+          return SPONSORED_PRODUCT_TITLE;
+        case 819:
+          return SPONSORED_PRODUCT_UPDATE_TIME;
         case 232:
           return TARGETING_ID;
         case 233:
@@ -28934,7 +30191,6 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
         ACTIVE_VIEW_MEASUREMENT_SOURCE_NAME,
         ADVERTISER_CREDIT_STATUS,
         ADVERTISER_CREDIT_STATUS_NAME,
-        ADVERTISER_DOMAIN_NAME,
         ADVERTISER_EXTERNAL_ID,
         ADVERTISER_ID,
         ADVERTISER_LABELS,
@@ -28952,6 +30208,14 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
         AD_EXPERIENCES_TYPE_NAME,
         AD_LOCATION,
         AD_LOCATION_NAME,
+        AD_PRODUCT_ADD_ON_ID,
+        AD_PRODUCT_ADD_ON_ID_ALL,
+        AD_PRODUCT_ADD_ON_NAME,
+        AD_PRODUCT_ADD_ON_NAME_ALL,
+        AD_PRODUCT_ID,
+        AD_PRODUCT_NAME,
+        AD_PRODUCT_RATE_CARD_ID,
+        AD_PRODUCT_RATE_CARD_NAME,
         AD_REQUEST_SIZES,
         AD_TECHNOLOGY_PROVIDER_DOMAIN,
         AD_TECHNOLOGY_PROVIDER_ID,
@@ -29055,6 +30319,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
         AUTO_REFRESHED_TRAFFIC,
         AUTO_REFRESHED_TRAFFIC_NAME,
         BIDDER_ENCRYPTED_ID,
+        BIDDER_ID,
         BIDDER_NAME,
         BID_RANGE,
         BID_REJECTION_REASON,
@@ -29262,6 +30527,9 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
         LINE_ITEM_START_DATE_TIME,
         LINE_ITEM_TRAFFICKER,
         LINE_ITEM_TYPE,
+        LINE_ITEM_TYPE_EXTENDED,
+        LINE_ITEM_TYPE_EXTENDED_ALL,
+        LINE_ITEM_TYPE_EXTENDED_NAME,
         LINE_ITEM_TYPE_NAME,
         LINE_ITEM_UNLIMITED_END,
         LINE_ITEM_VALUE_COST_PER_UNIT,
@@ -29302,6 +30570,8 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
         NIELSEN_RESTATEMENT_DATE,
         NIELSEN_SEGMENT,
         NIELSEN_SITE_URL,
+        NON_GUARANTEED_DEAL_PRIORITY_TIER,
+        NON_GUARANTEED_DEAL_PRIORITY_TIER_NAME,
         NO_FILL_REASON_CATEGORY_NAME,
         NUM_ADS_IN_POD,
         OPERATING_SYSTEM_CATEGORY,
@@ -29345,6 +30615,8 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
         PARTNER_MANAGEMENT_ASSIGNMENT_NAME,
         PARTNER_MANAGEMENT_PARTNER_ID,
         PARTNER_MANAGEMENT_PARTNER_NAME,
+        PAYMENT_PROFILE_ID,
+        PAYMENT_PROFILE_NAME,
         PLACEMENT_ID,
         PLACEMENT_ID_ALL,
         PLACEMENT_NAME,
@@ -29397,6 +30669,21 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
         SERVING_RESTRICTION,
         SERVING_RESTRICTION_NAME,
         SITE,
+        SPONSORED_PRODUCT_BRAND,
+        SPONSORED_PRODUCT_CATEGORY,
+        SPONSORED_PRODUCT_CATEGORY_LEVEL1,
+        SPONSORED_PRODUCT_CATEGORY_LEVEL2,
+        SPONSORED_PRODUCT_CATEGORY_LEVEL3,
+        SPONSORED_PRODUCT_CATEGORY_LEVEL4,
+        SPONSORED_PRODUCT_CATEGORY_LEVEL5,
+        SPONSORED_PRODUCT_GTIN,
+        SPONSORED_PRODUCT_ID,
+        SPONSORED_PRODUCT_INVENTORY,
+        SPONSORED_PRODUCT_INVENTORY_NAME,
+        SPONSORED_PRODUCT_ITEM_GROUP_ID,
+        SPONSORED_PRODUCT_MERCHANT_ID,
+        SPONSORED_PRODUCT_TITLE,
+        SPONSORED_PRODUCT_UPDATE_TIME,
         TARGETING_ID,
         TARGETING_NAME,
         TARGETING_TYPE,
@@ -29462,6 +30749,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
         YOUTUBE_AD_DURATION_BUCKET_NAME,
         YOUTUBE_AD_TYPE,
         YOUTUBE_AD_TYPE_NAME,
+        ADVERTISER_DOMAIN_NAME,
         LINE_ITEM_CUSTOM_FIELD_0_OPTION_ID,
         LINE_ITEM_CUSTOM_FIELD_1_OPTION_ID,
         LINE_ITEM_CUSTOM_FIELD_2_OPTION_ID,
@@ -30518,6 +31806,25 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
+     * Total impressions counted when creative begins to render for AdSense.
+     *
+     *
+     *
+     * Corresponds to "AdSense begin to render impressions" in the Ad Manager
+     * UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>ADSENSE_BEGIN_TO_RENDER_IMPRESSIONS = 749;</code>
+     */
+    ADSENSE_BEGIN_TO_RENDER_IMPRESSIONS(41, 749),
+    /**
+     *
+     *
+     * <pre>
      * Number of clicks delivered by AdSense demand channel.
      *
      *
@@ -30531,7 +31838,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ADSENSE_CLICKS = 23;</code>
      */
-    ADSENSE_CLICKS(41, 23),
+    ADSENSE_CLICKS(42, 23),
     /**
      *
      *
@@ -30551,7 +31858,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ADSENSE_CTR = 24;</code>
      */
-    ADSENSE_CTR(42, 24),
+    ADSENSE_CTR(43, 24),
     /**
      *
      *
@@ -30569,7 +31876,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ADSENSE_IMPRESSIONS = 22;</code>
      */
-    ADSENSE_IMPRESSIONS(43, 22),
+    ADSENSE_IMPRESSIONS(44, 22),
     /**
      *
      *
@@ -30588,7 +31895,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ADSENSE_PERCENT_CLICKS = 28;</code>
      */
-    ADSENSE_PERCENT_CLICKS(44, 28),
+    ADSENSE_PERCENT_CLICKS(45, 28),
     /**
      *
      *
@@ -30607,7 +31914,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ADSENSE_PERCENT_IMPRESSIONS = 27;</code>
      */
-    ADSENSE_PERCENT_IMPRESSIONS(45, 27),
+    ADSENSE_PERCENT_IMPRESSIONS(46, 27),
     /**
      *
      *
@@ -30626,7 +31933,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ADSENSE_PERCENT_REVENUE = 29;</code>
      */
-    ADSENSE_PERCENT_REVENUE(46, 29),
+    ADSENSE_PERCENT_REVENUE(47, 29),
     /**
      *
      *
@@ -30645,7 +31952,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ADSENSE_PERCENT_REVENUE_WITHOUT_CPD = 30;</code>
      */
-    ADSENSE_PERCENT_REVENUE_WITHOUT_CPD(47, 30),
+    ADSENSE_PERCENT_REVENUE_WITHOUT_CPD(48, 30),
     /**
      *
      *
@@ -30663,7 +31970,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ADSENSE_RESPONSES_SERVED = 41;</code>
      */
-    ADSENSE_RESPONSES_SERVED(48, 41),
+    ADSENSE_RESPONSES_SERVED(49, 41),
     /**
      *
      *
@@ -30682,7 +31989,26 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ADSENSE_REVENUE = 25;</code>
      */
-    ADSENSE_REVENUE(49, 25),
+    ADSENSE_REVENUE(50, 25),
+    /**
+     *
+     *
+     * <pre>
+     * The cost per item purchased.
+     *
+     *
+     *
+     * Corresponds to "Advertiser cost per attributed item purchased" in the Ad
+     * Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `MONEY`
+     * </pre>
+     *
+     * <code>ADVERTISER_COST_PER_ATTRIBUTED_ITEM_PURCHASED = 747;</code>
+     */
+    ADVERTISER_COST_PER_ATTRIBUTED_ITEM_PURCHASED(51, 747),
     /**
      *
      *
@@ -30702,7 +32028,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_ACTIVE_VIEW_AVERAGE_VIEWABLE_TIME = 79;</code>
      */
-    AD_EXCHANGE_ACTIVE_VIEW_AVERAGE_VIEWABLE_TIME(50, 79),
+    AD_EXCHANGE_ACTIVE_VIEW_AVERAGE_VIEWABLE_TIME(52, 79),
     /**
      *
      *
@@ -30722,7 +32048,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_ACTIVE_VIEW_ELIGIBLE_IMPRESSIONS = 76;</code>
      */
-    AD_EXCHANGE_ACTIVE_VIEW_ELIGIBLE_IMPRESSIONS(51, 76),
+    AD_EXCHANGE_ACTIVE_VIEW_ELIGIBLE_IMPRESSIONS(53, 76),
     /**
      *
      *
@@ -30742,7 +32068,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_ACTIVE_VIEW_MEASURABLE_IMPRESSIONS = 75;</code>
      */
-    AD_EXCHANGE_ACTIVE_VIEW_MEASURABLE_IMPRESSIONS(52, 75),
+    AD_EXCHANGE_ACTIVE_VIEW_MEASURABLE_IMPRESSIONS(54, 75),
     /**
      *
      *
@@ -30763,7 +32089,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_ACTIVE_VIEW_MEASURABLE_IMPRESSIONS_RATE = 78;</code>
      */
-    AD_EXCHANGE_ACTIVE_VIEW_MEASURABLE_IMPRESSIONS_RATE(53, 78),
+    AD_EXCHANGE_ACTIVE_VIEW_MEASURABLE_IMPRESSIONS_RATE(55, 78),
     /**
      *
      *
@@ -30782,7 +32108,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_ACTIVE_VIEW_NON_MEASURABLE_IMPRESSIONS = 654;</code>
      */
-    AD_EXCHANGE_ACTIVE_VIEW_NON_MEASURABLE_IMPRESSIONS(54, 654),
+    AD_EXCHANGE_ACTIVE_VIEW_NON_MEASURABLE_IMPRESSIONS(56, 654),
     /**
      *
      *
@@ -30801,7 +32127,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_ACTIVE_VIEW_NON_VIEWABLE_IMPRESSIONS = 655;</code>
      */
-    AD_EXCHANGE_ACTIVE_VIEW_NON_VIEWABLE_IMPRESSIONS(55, 655),
+    AD_EXCHANGE_ACTIVE_VIEW_NON_VIEWABLE_IMPRESSIONS(57, 655),
     /**
      *
      *
@@ -30820,7 +32146,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_ACTIVE_VIEW_NON_VIEWABLE_IMPRESSIONS_DISTRIBUTION = 656;</code>
      */
-    AD_EXCHANGE_ACTIVE_VIEW_NON_VIEWABLE_IMPRESSIONS_DISTRIBUTION(56, 656),
+    AD_EXCHANGE_ACTIVE_VIEW_NON_VIEWABLE_IMPRESSIONS_DISTRIBUTION(58, 656),
     /**
      *
      *
@@ -30839,7 +32165,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_ACTIVE_VIEW_UNDETERMINED_IMPRESSIONS_DISTRIBUTION = 657;</code>
      */
-    AD_EXCHANGE_ACTIVE_VIEW_UNDETERMINED_IMPRESSIONS_DISTRIBUTION(57, 657),
+    AD_EXCHANGE_ACTIVE_VIEW_UNDETERMINED_IMPRESSIONS_DISTRIBUTION(59, 657),
     /**
      *
      *
@@ -30859,7 +32185,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS = 74;</code>
      */
-    AD_EXCHANGE_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS(58, 74),
+    AD_EXCHANGE_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS(60, 74),
     /**
      *
      *
@@ -30878,7 +32204,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS_DISTRIBUTION = 658;</code>
      */
-    AD_EXCHANGE_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS_DISTRIBUTION(59, 658),
+    AD_EXCHANGE_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS_DISTRIBUTION(61, 658),
     /**
      *
      *
@@ -30899,7 +32225,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS_RATE = 77;</code>
      */
-    AD_EXCHANGE_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS_RATE(60, 77),
+    AD_EXCHANGE_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS_RATE(62, 77),
     /**
      *
      *
@@ -30918,7 +32244,26 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_AVERAGE_ECPM = 18;</code>
      */
-    AD_EXCHANGE_AVERAGE_ECPM(61, 18),
+    AD_EXCHANGE_AVERAGE_ECPM(63, 18),
+    /**
+     *
+     *
+     * <pre>
+     * The impressions counted when creative begins to render for Ad Exchange.
+     *
+     *
+     *
+     * Corresponds to "Ad Exchange begin to render impressions" in the Ad
+     * Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>AD_EXCHANGE_BEGIN_TO_RENDER_IMPRESSIONS = 706;</code>
+     */
+    AD_EXCHANGE_BEGIN_TO_RENDER_IMPRESSIONS(64, 706),
     /**
      *
      *
@@ -30936,7 +32281,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_CLICKS = 15;</code>
      */
-    AD_EXCHANGE_CLICKS(62, 15),
+    AD_EXCHANGE_CLICKS(65, 15),
     /**
      *
      *
@@ -30955,7 +32300,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_CPC = 244;</code>
      */
-    AD_EXCHANGE_CPC(63, 244),
+    AD_EXCHANGE_CPC(66, 244),
     /**
      *
      *
@@ -30976,7 +32321,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_CTR = 16;</code>
      */
-    AD_EXCHANGE_CTR(64, 16),
+    AD_EXCHANGE_CTR(67, 16),
     /**
      *
      *
@@ -30995,7 +32340,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_DELIVERY_RATE = 245;</code>
      */
-    AD_EXCHANGE_DELIVERY_RATE(65, 245),
+    AD_EXCHANGE_DELIVERY_RATE(68, 245),
     /**
      *
      *
@@ -31013,7 +32358,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_IMPRESSIONS = 14;</code>
      */
-    AD_EXCHANGE_IMPRESSIONS(66, 14),
+    AD_EXCHANGE_IMPRESSIONS(69, 14),
     /**
      *
      *
@@ -31032,7 +32377,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_IMPRESSIONS_PER_AD_VIEWER = 427;</code>
      */
-    AD_EXCHANGE_IMPRESSIONS_PER_AD_VIEWER(67, 427),
+    AD_EXCHANGE_IMPRESSIONS_PER_AD_VIEWER(70, 427),
     /**
      *
      *
@@ -31051,7 +32396,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_IMPRESSIONS_PER_SESSION = 428;</code>
      */
-    AD_EXCHANGE_IMPRESSIONS_PER_SESSION(68, 428),
+    AD_EXCHANGE_IMPRESSIONS_PER_SESSION(71, 428),
     /**
      *
      *
@@ -31071,7 +32416,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_LIFT = 246;</code>
      */
-    AD_EXCHANGE_LIFT(69, 246),
+    AD_EXCHANGE_LIFT(72, 246),
     /**
      *
      *
@@ -31092,7 +32437,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_MATCHED_REQUEST_CTR = 247;</code>
      */
-    AD_EXCHANGE_MATCHED_REQUEST_CTR(70, 247),
+    AD_EXCHANGE_MATCHED_REQUEST_CTR(73, 247),
     /**
      *
      *
@@ -31111,7 +32456,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_MATCHED_REQUEST_ECPM = 248;</code>
      */
-    AD_EXCHANGE_MATCHED_REQUEST_ECPM(71, 248),
+    AD_EXCHANGE_MATCHED_REQUEST_ECPM(74, 248),
     /**
      *
      *
@@ -31130,7 +32475,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_MATCH_RATE = 249;</code>
      */
-    AD_EXCHANGE_MATCH_RATE(72, 249),
+    AD_EXCHANGE_MATCH_RATE(75, 249),
     /**
      *
      *
@@ -31150,7 +32495,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_OPPORTUNITIES_FROM_ERRORS = 250;</code>
      */
-    AD_EXCHANGE_OPPORTUNITIES_FROM_ERRORS(73, 250),
+    AD_EXCHANGE_OPPORTUNITIES_FROM_ERRORS(76, 250),
     /**
      *
      *
@@ -31170,7 +32515,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_OPPORTUNITIES_FROM_IMPRESSIONS = 251;</code>
      */
-    AD_EXCHANGE_OPPORTUNITIES_FROM_IMPRESSIONS(74, 251),
+    AD_EXCHANGE_OPPORTUNITIES_FROM_IMPRESSIONS(77, 251),
     /**
      *
      *
@@ -31189,7 +32534,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_PERCENT_CLICKS = 20;</code>
      */
-    AD_EXCHANGE_PERCENT_CLICKS(75, 20),
+    AD_EXCHANGE_PERCENT_CLICKS(78, 20),
     /**
      *
      *
@@ -31208,7 +32553,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_PERCENT_IMPRESSIONS = 19;</code>
      */
-    AD_EXCHANGE_PERCENT_IMPRESSIONS(76, 19),
+    AD_EXCHANGE_PERCENT_IMPRESSIONS(79, 19),
     /**
      *
      *
@@ -31227,7 +32572,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_PERCENT_REVENUE = 21;</code>
      */
-    AD_EXCHANGE_PERCENT_REVENUE(77, 21),
+    AD_EXCHANGE_PERCENT_REVENUE(80, 21),
     /**
      *
      *
@@ -31246,7 +32591,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_PERCENT_REVENUE_WITHOUT_CPD = 31;</code>
      */
-    AD_EXCHANGE_PERCENT_REVENUE_WITHOUT_CPD(78, 31),
+    AD_EXCHANGE_PERCENT_REVENUE_WITHOUT_CPD(81, 31),
     /**
      *
      *
@@ -31266,7 +32611,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_PLUS_YIELD_GROUP_ECPM = 252;</code>
      */
-    AD_EXCHANGE_PLUS_YIELD_GROUP_ECPM(79, 252),
+    AD_EXCHANGE_PLUS_YIELD_GROUP_ECPM(82, 252),
     /**
      *
      *
@@ -31285,7 +32630,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_PLUS_YIELD_GROUP_IMPRESSIONS = 253;</code>
      */
-    AD_EXCHANGE_PLUS_YIELD_GROUP_IMPRESSIONS(80, 253),
+    AD_EXCHANGE_PLUS_YIELD_GROUP_IMPRESSIONS(83, 253),
     /**
      *
      *
@@ -31305,7 +32650,25 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_PLUS_YIELD_GROUP_REVENUE = 254;</code>
      */
-    AD_EXCHANGE_PLUS_YIELD_GROUP_REVENUE(81, 254),
+    AD_EXCHANGE_PLUS_YIELD_GROUP_REVENUE(84, 254),
+    /**
+     *
+     *
+     * <pre>
+     * The ratio of impressions to responses served in Ad Exchange.
+     *
+     *
+     *
+     * Corresponds to "Ad Exchange render rate" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `PERCENT`
+     * </pre>
+     *
+     * <code>AD_EXCHANGE_RENDER_RATE = 759;</code>
+     */
+    AD_EXCHANGE_RENDER_RATE(85, 759),
     /**
      *
      *
@@ -31323,7 +32686,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_RESPONSES_SERVED = 42;</code>
      */
-    AD_EXCHANGE_RESPONSES_SERVED(82, 42),
+    AD_EXCHANGE_RESPONSES_SERVED(86, 42),
     /**
      *
      *
@@ -31342,7 +32705,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_REVENUE = 17;</code>
      */
-    AD_EXCHANGE_REVENUE(83, 17),
+    AD_EXCHANGE_REVENUE(87, 17),
     /**
      *
      *
@@ -31363,7 +32726,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_REVENUE_PAID_THROUGH_MCM_AUTOPAYMENT = 212;</code>
      */
-    AD_EXCHANGE_REVENUE_PAID_THROUGH_MCM_AUTOPAYMENT(84, 212),
+    AD_EXCHANGE_REVENUE_PAID_THROUGH_MCM_AUTOPAYMENT(88, 212),
     /**
      *
      *
@@ -31382,7 +32745,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_REVENUE_PER_AD_VIEWER = 429;</code>
      */
-    AD_EXCHANGE_REVENUE_PER_AD_VIEWER(85, 429),
+    AD_EXCHANGE_REVENUE_PER_AD_VIEWER(89, 429),
     /**
      *
      *
@@ -31400,7 +32763,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_TOTAL_REQUESTS = 255;</code>
      */
-    AD_EXCHANGE_TOTAL_REQUESTS(86, 255),
+    AD_EXCHANGE_TOTAL_REQUESTS(90, 255),
     /**
      *
      *
@@ -31421,7 +32784,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_TOTAL_REQUEST_CTR = 256;</code>
      */
-    AD_EXCHANGE_TOTAL_REQUEST_CTR(87, 256),
+    AD_EXCHANGE_TOTAL_REQUEST_CTR(91, 256),
     /**
      *
      *
@@ -31441,7 +32804,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXCHANGE_TOTAL_REQUEST_ECPM = 257;</code>
      */
-    AD_EXCHANGE_TOTAL_REQUEST_ECPM(88, 257),
+    AD_EXCHANGE_TOTAL_REQUEST_ECPM(92, 257),
     /**
      *
      *
@@ -31460,7 +32823,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_EXPOSURE_SECONDS = 241;</code>
      */
-    AD_EXPOSURE_SECONDS(89, 241),
+    AD_EXPOSURE_SECONDS(93, 241),
     /**
      *
      *
@@ -31479,7 +32842,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_REQUESTS = 38;</code>
      */
-    AD_REQUESTS(90, 38),
+    AD_REQUESTS(94, 38),
     /**
      *
      *
@@ -31499,7 +32862,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_ACTIVE_VIEW_AVERAGE_VIEWABLE_TIME = 67;</code>
      */
-    AD_SERVER_ACTIVE_VIEW_AVERAGE_VIEWABLE_TIME(91, 67),
+    AD_SERVER_ACTIVE_VIEW_AVERAGE_VIEWABLE_TIME(95, 67),
     /**
      *
      *
@@ -31519,7 +32882,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_ACTIVE_VIEW_ELIGIBLE_IMPRESSIONS = 64;</code>
      */
-    AD_SERVER_ACTIVE_VIEW_ELIGIBLE_IMPRESSIONS(92, 64),
+    AD_SERVER_ACTIVE_VIEW_ELIGIBLE_IMPRESSIONS(96, 64),
     /**
      *
      *
@@ -31539,7 +32902,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_ACTIVE_VIEW_MEASURABLE_IMPRESSIONS = 63;</code>
      */
-    AD_SERVER_ACTIVE_VIEW_MEASURABLE_IMPRESSIONS(93, 63),
+    AD_SERVER_ACTIVE_VIEW_MEASURABLE_IMPRESSIONS(97, 63),
     /**
      *
      *
@@ -31560,7 +32923,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_ACTIVE_VIEW_MEASURABLE_IMPRESSIONS_RATE = 66;</code>
      */
-    AD_SERVER_ACTIVE_VIEW_MEASURABLE_IMPRESSIONS_RATE(94, 66),
+    AD_SERVER_ACTIVE_VIEW_MEASURABLE_IMPRESSIONS_RATE(98, 66),
     /**
      *
      *
@@ -31580,7 +32943,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_ACTIVE_VIEW_NON_MEASURABLE_IMPRESSIONS = 332;</code>
      */
-    AD_SERVER_ACTIVE_VIEW_NON_MEASURABLE_IMPRESSIONS(95, 332),
+    AD_SERVER_ACTIVE_VIEW_NON_MEASURABLE_IMPRESSIONS(99, 332),
     /**
      *
      *
@@ -31600,7 +32963,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_ACTIVE_VIEW_NON_VIEWABLE_IMPRESSIONS = 331;</code>
      */
-    AD_SERVER_ACTIVE_VIEW_NON_VIEWABLE_IMPRESSIONS(96, 331),
+    AD_SERVER_ACTIVE_VIEW_NON_VIEWABLE_IMPRESSIONS(100, 331),
     /**
      *
      *
@@ -31620,7 +32983,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_ACTIVE_VIEW_NON_VIEWABLE_IMPRESSIONS_DISTRIBUTION = 334;</code>
      */
-    AD_SERVER_ACTIVE_VIEW_NON_VIEWABLE_IMPRESSIONS_DISTRIBUTION(97, 334),
+    AD_SERVER_ACTIVE_VIEW_NON_VIEWABLE_IMPRESSIONS_DISTRIBUTION(101, 334),
     /**
      *
      *
@@ -31638,7 +33001,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_ACTIVE_VIEW_REVENUE = 704;</code>
      */
-    AD_SERVER_ACTIVE_VIEW_REVENUE(98, 704),
+    AD_SERVER_ACTIVE_VIEW_REVENUE(102, 704),
     /**
      *
      *
@@ -31658,7 +33021,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_ACTIVE_VIEW_UNDETERMINED_IMPRESSIONS_DISTRIBUTION = 335;</code>
      */
-    AD_SERVER_ACTIVE_VIEW_UNDETERMINED_IMPRESSIONS_DISTRIBUTION(99, 335),
+    AD_SERVER_ACTIVE_VIEW_UNDETERMINED_IMPRESSIONS_DISTRIBUTION(103, 335),
     /**
      *
      *
@@ -31678,7 +33041,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS = 62;</code>
      */
-    AD_SERVER_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS(100, 62),
+    AD_SERVER_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS(104, 62),
     /**
      *
      *
@@ -31698,7 +33061,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS_DISTRIBUTION = 333;</code>
      */
-    AD_SERVER_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS_DISTRIBUTION(101, 333),
+    AD_SERVER_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS_DISTRIBUTION(105, 333),
     /**
      *
      *
@@ -31719,7 +33082,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS_RATE = 65;</code>
      */
-    AD_SERVER_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS_RATE(102, 65),
+    AD_SERVER_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS_RATE(106, 65),
     /**
      *
      *
@@ -31738,7 +33101,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_AVERAGE_ECPM = 34;</code>
      */
-    AD_SERVER_AVERAGE_ECPM(103, 34),
+    AD_SERVER_AVERAGE_ECPM(107, 34),
     /**
      *
      *
@@ -31757,7 +33120,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_AVERAGE_ECPM_WITHOUT_CPD = 10;</code>
      */
-    AD_SERVER_AVERAGE_ECPM_WITHOUT_CPD(104, 10),
+    AD_SERVER_AVERAGE_ECPM_WITHOUT_CPD(108, 10),
     /**
      *
      *
@@ -31777,7 +33140,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_BEGIN_TO_RENDER_IMPRESSIONS = 262;</code>
      */
-    AD_SERVER_BEGIN_TO_RENDER_IMPRESSIONS(105, 262),
+    AD_SERVER_BEGIN_TO_RENDER_IMPRESSIONS(109, 262),
     /**
      *
      *
@@ -31797,7 +33160,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_CLICKS = 7;</code>
      */
-    AD_SERVER_CLICKS(106, 7),
+    AD_SERVER_CLICKS(110, 7),
     /**
      *
      *
@@ -31815,7 +33178,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_COMPLETED_VIEWS = 431;</code>
      */
-    AD_SERVER_COMPLETED_VIEWS(107, 431),
+    AD_SERVER_COMPLETED_VIEWS(111, 431),
     /**
      *
      *
@@ -31833,7 +33196,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_COVIEWED_IMPRESSIONS = 554;</code>
      */
-    AD_SERVER_COVIEWED_IMPRESSIONS(108, 554),
+    AD_SERVER_COVIEWED_IMPRESSIONS(112, 554),
     /**
      *
      *
@@ -31853,7 +33216,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_CPD_REVENUE = 32;</code>
      */
-    AD_SERVER_CPD_REVENUE(109, 32),
+    AD_SERVER_CPD_REVENUE(113, 32),
     /**
      *
      *
@@ -31874,7 +33237,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_CTR = 8;</code>
      */
-    AD_SERVER_CTR(110, 8),
+    AD_SERVER_CTR(114, 8),
     /**
      *
      *
@@ -31895,7 +33258,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_GROSS_REVENUE = 483;</code>
      */
-    AD_SERVER_GROSS_REVENUE(111, 483),
+    AD_SERVER_GROSS_REVENUE(115, 483),
     /**
      *
      *
@@ -31917,7 +33280,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_GROSS_REVENUE_WITHOUT_CPD = 484;</code>
      */
-    AD_SERVER_GROSS_REVENUE_WITHOUT_CPD(112, 484),
+    AD_SERVER_GROSS_REVENUE_WITHOUT_CPD(116, 484),
     /**
      *
      *
@@ -31935,7 +33298,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_IMPRESSIONS = 6;</code>
      */
-    AD_SERVER_IMPRESSIONS(113, 6),
+    AD_SERVER_IMPRESSIONS(117, 6),
     /**
      *
      *
@@ -31954,7 +33317,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_IMPRESSIONS_WITH_COMPANION = 222;</code>
      */
-    AD_SERVER_IMPRESSIONS_WITH_COMPANION(114, 222),
+    AD_SERVER_IMPRESSIONS_WITH_COMPANION(118, 222),
     /**
      *
      *
@@ -31976,7 +33339,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_INACTIVE_BEGIN_TO_RENDER_IMPRESSIONS = 338;</code>
      */
-    AD_SERVER_INACTIVE_BEGIN_TO_RENDER_IMPRESSIONS(115, 338),
+    AD_SERVER_INACTIVE_BEGIN_TO_RENDER_IMPRESSIONS(119, 338),
     /**
      *
      *
@@ -31996,7 +33359,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_OPPORTUNITIES_FROM_ERRORS = 461;</code>
      */
-    AD_SERVER_OPPORTUNITIES_FROM_ERRORS(116, 461),
+    AD_SERVER_OPPORTUNITIES_FROM_ERRORS(120, 461),
     /**
      *
      *
@@ -32016,7 +33379,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_OPPORTUNITIES_FROM_IMPRESSIONS = 462;</code>
      */
-    AD_SERVER_OPPORTUNITIES_FROM_IMPRESSIONS(117, 462),
+    AD_SERVER_OPPORTUNITIES_FROM_IMPRESSIONS(121, 462),
     /**
      *
      *
@@ -32035,7 +33398,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_PERCENT_CLICKS = 12;</code>
      */
-    AD_SERVER_PERCENT_CLICKS(118, 12),
+    AD_SERVER_PERCENT_CLICKS(122, 12),
     /**
      *
      *
@@ -32054,7 +33417,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_PERCENT_IMPRESSIONS = 11;</code>
      */
-    AD_SERVER_PERCENT_IMPRESSIONS(119, 11),
+    AD_SERVER_PERCENT_IMPRESSIONS(123, 11),
     /**
      *
      *
@@ -32073,7 +33436,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_PERCENT_REVENUE = 35;</code>
      */
-    AD_SERVER_PERCENT_REVENUE(120, 35),
+    AD_SERVER_PERCENT_REVENUE(124, 35),
     /**
      *
      *
@@ -32092,7 +33455,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_PERCENT_REVENUE_WITHOUT_CPD = 13;</code>
      */
-    AD_SERVER_PERCENT_REVENUE_WITHOUT_CPD(121, 13),
+    AD_SERVER_PERCENT_REVENUE_WITHOUT_CPD(125, 13),
     /**
      *
      *
@@ -32110,7 +33473,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_RESPONSES_SERVED = 40;</code>
      */
-    AD_SERVER_RESPONSES_SERVED(122, 40),
+    AD_SERVER_RESPONSES_SERVED(126, 40),
     /**
      *
      *
@@ -32130,7 +33493,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_REVENUE = 33;</code>
      */
-    AD_SERVER_REVENUE(123, 33),
+    AD_SERVER_REVENUE(127, 33),
     /**
      *
      *
@@ -32151,7 +33514,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_REVENUE_PAID_THROUGH_MCM_AUTOPAYMENT = 213;</code>
      */
-    AD_SERVER_REVENUE_PAID_THROUGH_MCM_AUTOPAYMENT(124, 213),
+    AD_SERVER_REVENUE_PAID_THROUGH_MCM_AUTOPAYMENT(128, 213),
     /**
      *
      *
@@ -32171,7 +33534,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_REVENUE_WITHOUT_CPD = 9;</code>
      */
-    AD_SERVER_REVENUE_WITHOUT_CPD(125, 9),
+    AD_SERVER_REVENUE_WITHOUT_CPD(129, 9),
     /**
      *
      *
@@ -32190,7 +33553,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_TARGETED_CLICKS = 274;</code>
      */
-    AD_SERVER_TARGETED_CLICKS(126, 274),
+    AD_SERVER_TARGETED_CLICKS(130, 274),
     /**
      *
      *
@@ -32209,7 +33572,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_TARGETED_IMPRESSIONS = 275;</code>
      */
-    AD_SERVER_TARGETED_IMPRESSIONS(127, 275),
+    AD_SERVER_TARGETED_IMPRESSIONS(131, 275),
     /**
      *
      *
@@ -32227,7 +33590,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_TRACKED_ADS = 264;</code>
      */
-    AD_SERVER_TRACKED_ADS(128, 264),
+    AD_SERVER_TRACKED_ADS(132, 264),
     /**
      *
      *
@@ -32248,7 +33611,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_UNFILTERED_BEGIN_TO_RENDER_IMPRESSIONS = 261;</code>
      */
-    AD_SERVER_UNFILTERED_BEGIN_TO_RENDER_IMPRESSIONS(129, 261),
+    AD_SERVER_UNFILTERED_BEGIN_TO_RENDER_IMPRESSIONS(133, 261),
     /**
      *
      *
@@ -32266,7 +33629,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_UNFILTERED_CLICKS = 259;</code>
      */
-    AD_SERVER_UNFILTERED_CLICKS(130, 259),
+    AD_SERVER_UNFILTERED_CLICKS(134, 259),
     /**
      *
      *
@@ -32286,7 +33649,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_UNFILTERED_DOWNLOADED_IMPRESSIONS = 260;</code>
      */
-    AD_SERVER_UNFILTERED_DOWNLOADED_IMPRESSIONS(131, 260),
+    AD_SERVER_UNFILTERED_DOWNLOADED_IMPRESSIONS(135, 260),
     /**
      *
      *
@@ -32305,7 +33668,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_SERVER_UNFILTERED_TRACKED_ADS = 263;</code>
      */
-    AD_SERVER_UNFILTERED_TRACKED_ADS(133, 263),
+    AD_SERVER_UNFILTERED_TRACKED_ADS(137, 263),
     /**
      *
      *
@@ -32324,7 +33687,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_UNIT_EXPOSURE_SECONDS = 242;</code>
      */
-    AD_UNIT_EXPOSURE_SECONDS(134, 242),
+    AD_UNIT_EXPOSURE_SECONDS(138, 242),
     /**
      *
      *
@@ -32343,7 +33706,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AD_VIEWERS = 425;</code>
      */
-    AD_VIEWERS(135, 425),
+    AD_VIEWERS(139, 425),
     /**
      *
      *
@@ -32362,7 +33725,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_ADS_FAILED_TO_RENDER = 430;</code>
      */
-    ATN_ADS_FAILED_TO_RENDER(136, 430),
+    ATN_ADS_FAILED_TO_RENDER(140, 430),
     /**
      *
      *
@@ -32381,7 +33744,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_ELIGIBLE_LINE_ITEMS = 342;</code>
      */
-    ATN_ELIGIBLE_LINE_ITEMS(137, 342),
+    ATN_ELIGIBLE_LINE_ITEMS(141, 342),
     /**
      *
      *
@@ -32401,7 +33764,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_ELIGIBLE_LINE_ITEMS_AD_REQUESTS = 343;</code>
      */
-    ATN_ELIGIBLE_LINE_ITEMS_AD_REQUESTS(138, 343),
+    ATN_ELIGIBLE_LINE_ITEMS_AD_REQUESTS(142, 343),
     /**
      *
      *
@@ -32421,7 +33784,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_HBT_ALLOWED_AD_REQUESTS = 344;</code>
      */
-    ATN_HBT_ALLOWED_AD_REQUESTS(139, 344),
+    ATN_HBT_ALLOWED_AD_REQUESTS(143, 344),
     /**
      *
      *
@@ -32441,7 +33804,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_HBT_BIDS_IN_AUCTION = 345;</code>
      */
-    ATN_HBT_BIDS_IN_AUCTION(140, 345),
+    ATN_HBT_BIDS_IN_AUCTION(144, 345),
     /**
      *
      *
@@ -32461,7 +33824,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_HBT_BIDS_IN_AUCTION_AD_REQUESTS = 346;</code>
      */
-    ATN_HBT_BIDS_IN_AUCTION_AD_REQUESTS(141, 346),
+    ATN_HBT_BIDS_IN_AUCTION_AD_REQUESTS(145, 346),
     /**
      *
      *
@@ -32480,7 +33843,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_HBT_CANDIDATE_BIDS = 347;</code>
      */
-    ATN_HBT_CANDIDATE_BIDS(142, 347),
+    ATN_HBT_CANDIDATE_BIDS(146, 347),
     /**
      *
      *
@@ -32500,7 +33863,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_HBT_INVALID_AD_REQUESTS = 348;</code>
      */
-    ATN_HBT_INVALID_AD_REQUESTS(143, 348),
+    ATN_HBT_INVALID_AD_REQUESTS(147, 348),
     /**
      *
      *
@@ -32520,7 +33883,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_HBT_NO_BIDS_AD_REQUESTS = 472;</code>
      */
-    ATN_HBT_NO_BIDS_AD_REQUESTS(144, 472),
+    ATN_HBT_NO_BIDS_AD_REQUESTS(148, 472),
     /**
      *
      *
@@ -32540,7 +33903,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_HBT_REJECTED_BIDS = 349;</code>
      */
-    ATN_HBT_REJECTED_BIDS(145, 349),
+    ATN_HBT_REJECTED_BIDS(149, 349),
     /**
      *
      *
@@ -32560,7 +33923,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_HBT_VALID_AD_REQUESTS = 350;</code>
      */
-    ATN_HBT_VALID_AD_REQUESTS(146, 350),
+    ATN_HBT_VALID_AD_REQUESTS(150, 350),
     /**
      *
      *
@@ -32580,7 +33943,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_HBT_WITH_BIDS_AD_REQUESTS = 473;</code>
      */
-    ATN_HBT_WITH_BIDS_AD_REQUESTS(147, 473),
+    ATN_HBT_WITH_BIDS_AD_REQUESTS(151, 473),
     /**
      *
      *
@@ -32598,7 +33961,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_INVALID_AD_REQUESTS = 351;</code>
      */
-    ATN_INVALID_AD_REQUESTS(148, 351),
+    ATN_INVALID_AD_REQUESTS(152, 351),
     /**
      *
      *
@@ -32618,7 +33981,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_LINE_ITEMS_CREATIVE_NOT_RETRIEVED = 476;</code>
      */
-    ATN_LINE_ITEMS_CREATIVE_NOT_RETRIEVED(149, 476),
+    ATN_LINE_ITEMS_CREATIVE_NOT_RETRIEVED(153, 476),
     /**
      *
      *
@@ -32637,7 +34000,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_LINE_ITEMS_IN_AUCTION = 352;</code>
      */
-    ATN_LINE_ITEMS_IN_AUCTION(150, 352),
+    ATN_LINE_ITEMS_IN_AUCTION(154, 352),
     /**
      *
      *
@@ -32656,7 +34019,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_LINE_ITEMS_NOT_COMPETING = 515;</code>
      */
-    ATN_LINE_ITEMS_NOT_COMPETING(151, 515),
+    ATN_LINE_ITEMS_NOT_COMPETING(155, 515),
     /**
      *
      *
@@ -32675,7 +34038,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_LINE_ITEMS_NOT_SELECTED = 353;</code>
      */
-    ATN_LINE_ITEMS_NOT_SELECTED(152, 353),
+    ATN_LINE_ITEMS_NOT_SELECTED(156, 353),
     /**
      *
      *
@@ -32695,7 +34058,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_LINE_ITEM_IN_AUCTION_AD_REQUESTS = 354;</code>
      */
-    ATN_LINE_ITEM_IN_AUCTION_AD_REQUESTS(153, 354),
+    ATN_LINE_ITEM_IN_AUCTION_AD_REQUESTS(157, 354),
     /**
      *
      *
@@ -32715,7 +34078,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_LINE_ITEM_TARGETED_AD_REQUESTS = 355;</code>
      */
-    ATN_LINE_ITEM_TARGETED_AD_REQUESTS(154, 355),
+    ATN_LINE_ITEM_TARGETED_AD_REQUESTS(158, 355),
     /**
      *
      *
@@ -32734,7 +34097,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_MEDIATION_ALLOWED_AD_REQUESTS = 356;</code>
      */
-    ATN_MEDIATION_ALLOWED_AD_REQUESTS(155, 356),
+    ATN_MEDIATION_ALLOWED_AD_REQUESTS(159, 356),
     /**
      *
      *
@@ -32754,7 +34117,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_MEDIATION_INVALID_AD_REQUESTS = 357;</code>
      */
-    ATN_MEDIATION_INVALID_AD_REQUESTS(156, 357),
+    ATN_MEDIATION_INVALID_AD_REQUESTS(160, 357),
     /**
      *
      *
@@ -32773,7 +34136,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_MEDIATION_LOADED_ADS_FROM_CHAINS = 358;</code>
      */
-    ATN_MEDIATION_LOADED_ADS_FROM_CHAINS(157, 358),
+    ATN_MEDIATION_LOADED_ADS_FROM_CHAINS(161, 358),
     /**
      *
      *
@@ -32793,7 +34156,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_MEDIATION_NO_PARTNER_AD_REQUESTS = 474;</code>
      */
-    ATN_MEDIATION_NO_PARTNER_AD_REQUESTS(158, 474),
+    ATN_MEDIATION_NO_PARTNER_AD_REQUESTS(162, 474),
     /**
      *
      *
@@ -32812,7 +34175,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_MEDIATION_PARTNERS_IN_AUCTION = 359;</code>
      */
-    ATN_MEDIATION_PARTNERS_IN_AUCTION(159, 359),
+    ATN_MEDIATION_PARTNERS_IN_AUCTION(163, 359),
     /**
      *
      *
@@ -32832,7 +34195,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_MEDIATION_PARTNERS_IN_AUCTION_AD_REQUESTS = 360;</code>
      */
-    ATN_MEDIATION_PARTNERS_IN_AUCTION_AD_REQUESTS(160, 360),
+    ATN_MEDIATION_PARTNERS_IN_AUCTION_AD_REQUESTS(164, 360),
     /**
      *
      *
@@ -32851,7 +34214,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_MEDIATION_REJECTED_PARTNERS = 361;</code>
      */
-    ATN_MEDIATION_REJECTED_PARTNERS(161, 361),
+    ATN_MEDIATION_REJECTED_PARTNERS(165, 361),
     /**
      *
      *
@@ -32870,7 +34233,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_MEDIATION_TARGETED_PARTNERS = 362;</code>
      */
-    ATN_MEDIATION_TARGETED_PARTNERS(162, 362),
+    ATN_MEDIATION_TARGETED_PARTNERS(166, 362),
     /**
      *
      *
@@ -32888,7 +34251,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_MEDIATION_TOTAL_ADS_IN_CHAINS = 703;</code>
      */
-    ATN_MEDIATION_TOTAL_ADS_IN_CHAINS(163, 703),
+    ATN_MEDIATION_TOTAL_ADS_IN_CHAINS(167, 703),
     /**
      *
      *
@@ -32907,7 +34270,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_MEDIATION_UNLOADED_ADS_FROM_CHAINS = 363;</code>
      */
-    ATN_MEDIATION_UNLOADED_ADS_FROM_CHAINS(164, 363),
+    ATN_MEDIATION_UNLOADED_ADS_FROM_CHAINS(168, 363),
     /**
      *
      *
@@ -32926,7 +34289,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_MEDIATION_UNUSED_BIDS_OR_PARTNERS = 364;</code>
      */
-    ATN_MEDIATION_UNUSED_BIDS_OR_PARTNERS(165, 364),
+    ATN_MEDIATION_UNUSED_BIDS_OR_PARTNERS(169, 364),
     /**
      *
      *
@@ -32945,7 +34308,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_MEDIATION_VALID_AD_REQUESTS = 365;</code>
      */
-    ATN_MEDIATION_VALID_AD_REQUESTS(166, 365),
+    ATN_MEDIATION_VALID_AD_REQUESTS(170, 365),
     /**
      *
      *
@@ -32965,7 +34328,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_MEDIATION_WITH_PARTNERS_AD_REQUESTS = 475;</code>
      */
-    ATN_MEDIATION_WITH_PARTNERS_AD_REQUESTS(167, 475),
+    ATN_MEDIATION_WITH_PARTNERS_AD_REQUESTS(171, 475),
     /**
      *
      *
@@ -32984,7 +34347,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_PROGRAMMATIC_AD_REQUESTS_WITH_BIDS = 366;</code>
      */
-    ATN_PROGRAMMATIC_AD_REQUESTS_WITH_BIDS(168, 366),
+    ATN_PROGRAMMATIC_AD_REQUESTS_WITH_BIDS(172, 366),
     /**
      *
      *
@@ -33003,7 +34366,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_PROGRAMMATIC_AD_REQUESTS_WITH_BID_REQUESTS_SENT = 367;</code>
      */
-    ATN_PROGRAMMATIC_AD_REQUESTS_WITH_BID_REQUESTS_SENT(169, 367),
+    ATN_PROGRAMMATIC_AD_REQUESTS_WITH_BID_REQUESTS_SENT(173, 367),
     /**
      *
      *
@@ -33022,7 +34385,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_PROGRAMMATIC_ALLOWED_AD_REQUESTS = 368;</code>
      */
-    ATN_PROGRAMMATIC_ALLOWED_AD_REQUESTS(170, 368),
+    ATN_PROGRAMMATIC_ALLOWED_AD_REQUESTS(174, 368),
     /**
      *
      *
@@ -33041,7 +34404,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_PROGRAMMATIC_BIDS_IN_AUCTION = 369;</code>
      */
-    ATN_PROGRAMMATIC_BIDS_IN_AUCTION(171, 369),
+    ATN_PROGRAMMATIC_BIDS_IN_AUCTION(175, 369),
     /**
      *
      *
@@ -33061,7 +34424,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_PROGRAMMATIC_BID_IN_AUCTION_AD_REQUESTS = 370;</code>
      */
-    ATN_PROGRAMMATIC_BID_IN_AUCTION_AD_REQUESTS(172, 370),
+    ATN_PROGRAMMATIC_BID_IN_AUCTION_AD_REQUESTS(176, 370),
     /**
      *
      *
@@ -33080,7 +34443,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_PROGRAMMATIC_BID_REQUESTS_SENT = 371;</code>
      */
-    ATN_PROGRAMMATIC_BID_REQUESTS_SENT(173, 371),
+    ATN_PROGRAMMATIC_BID_REQUESTS_SENT(177, 371),
     /**
      *
      *
@@ -33099,7 +34462,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_PROGRAMMATIC_BID_REQUESTS_WITH_RESPONSE = 372;</code>
      */
-    ATN_PROGRAMMATIC_BID_REQUESTS_WITH_RESPONSE(174, 372),
+    ATN_PROGRAMMATIC_BID_REQUESTS_WITH_RESPONSE(178, 372),
     /**
      *
      *
@@ -33118,7 +34481,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_PROGRAMMATIC_BID_REQUEST_CANDIDATES = 373;</code>
      */
-    ATN_PROGRAMMATIC_BID_REQUEST_CANDIDATES(175, 373),
+    ATN_PROGRAMMATIC_BID_REQUEST_CANDIDATES(179, 373),
     /**
      *
      *
@@ -33137,7 +34500,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_PROGRAMMATIC_BID_REQUEST_ERRORS = 374;</code>
      */
-    ATN_PROGRAMMATIC_BID_REQUEST_ERRORS(176, 374),
+    ATN_PROGRAMMATIC_BID_REQUEST_ERRORS(180, 374),
     /**
      *
      *
@@ -33157,7 +34520,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_PROGRAMMATIC_INELIGIBLE_AD_REQUESTS = 375;</code>
      */
-    ATN_PROGRAMMATIC_INELIGIBLE_AD_REQUESTS(177, 375),
+    ATN_PROGRAMMATIC_INELIGIBLE_AD_REQUESTS(181, 375),
     /**
      *
      *
@@ -33176,7 +34539,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_PROGRAMMATIC_REJECTED_BIDS = 376;</code>
      */
-    ATN_PROGRAMMATIC_REJECTED_BIDS(178, 376),
+    ATN_PROGRAMMATIC_REJECTED_BIDS(182, 376),
     /**
      *
      *
@@ -33195,7 +34558,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_PROGRAMMATIC_SKIPPED_BID_REQUESTS = 377;</code>
      */
-    ATN_PROGRAMMATIC_SKIPPED_BID_REQUESTS(179, 377),
+    ATN_PROGRAMMATIC_SKIPPED_BID_REQUESTS(183, 377),
     /**
      *
      *
@@ -33214,7 +34577,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_PROGRAMMATIC_TOTAL_BIDS = 378;</code>
      */
-    ATN_PROGRAMMATIC_TOTAL_BIDS(180, 378),
+    ATN_PROGRAMMATIC_TOTAL_BIDS(184, 378),
     /**
      *
      *
@@ -33234,7 +34597,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_PROGRAMMATIC_VALID_AD_REQUESTS = 379;</code>
      */
-    ATN_PROGRAMMATIC_VALID_AD_REQUESTS(181, 379),
+    ATN_PROGRAMMATIC_VALID_AD_REQUESTS(185, 379),
     /**
      *
      *
@@ -33253,7 +34616,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_REJECTED_LINE_ITEMS = 380;</code>
      */
-    ATN_REJECTED_LINE_ITEMS(182, 380),
+    ATN_REJECTED_LINE_ITEMS(186, 380),
     /**
      *
      *
@@ -33272,7 +34635,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_SERVED_MEDIATION_CHAINS = 381;</code>
      */
-    ATN_SERVED_MEDIATION_CHAINS(183, 381),
+    ATN_SERVED_MEDIATION_CHAINS(187, 381),
     /**
      *
      *
@@ -33290,7 +34653,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_SERVED_SINGLE_ADS = 382;</code>
      */
-    ATN_SERVED_SINGLE_ADS(184, 382),
+    ATN_SERVED_SINGLE_ADS(188, 382),
     /**
      *
      *
@@ -33309,7 +34672,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_TARGETED_LINE_ITEMS = 383;</code>
      */
-    ATN_TARGETED_LINE_ITEMS(185, 383),
+    ATN_TARGETED_LINE_ITEMS(189, 383),
     /**
      *
      *
@@ -33329,7 +34692,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_TOTAL_AD_REQUESTS = 384;</code>
      */
-    ATN_TOTAL_AD_REQUESTS(186, 384),
+    ATN_TOTAL_AD_REQUESTS(190, 384),
     /**
      *
      *
@@ -33347,7 +34710,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_TOTAL_LOADED_ADS = 387;</code>
      */
-    ATN_TOTAL_LOADED_ADS(187, 387),
+    ATN_TOTAL_LOADED_ADS(191, 387),
     /**
      *
      *
@@ -33365,7 +34728,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_VALID_AD_REQUESTS = 389;</code>
      */
-    ATN_VALID_AD_REQUESTS(188, 389),
+    ATN_VALID_AD_REQUESTS(192, 389),
     /**
      *
      *
@@ -33384,7 +34747,46 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ATN_YIELD_GROUP_MEDIATION_PASSBACKS = 390;</code>
      */
-    ATN_YIELD_GROUP_MEDIATION_PASSBACKS(189, 390),
+    ATN_YIELD_GROUP_MEDIATION_PASSBACKS(193, 390),
+    /**
+     *
+     *
+     * <pre>
+     * The number of purchased items that were attributed to a view or click as
+     * defined by the sponsored product ad's line item settings.
+     *
+     *
+     *
+     * Corresponds to "Attributed items purchased" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>ATTRIBUTED_ITEMS_PURCHASED = 745;</code>
+     */
+    ATTRIBUTED_ITEMS_PURCHASED(194, 745),
+    /**
+     *
+     *
+     * <pre>
+     * The percent of revenue the retailer made on attributed items purchased
+     * compared to the advertiser's ad spend for those items. Return on Ad
+     * Spend
+     *
+     *
+     *
+     * Corresponds to "Attributed items purchased ROAS" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `PERCENT`
+     * </pre>
+     *
+     * <code>ATTRIBUTED_ITEMS_PURCHASED_ROAS = 748;</code>
+     */
+    ATTRIBUTED_ITEMS_PURCHASED_ROAS(195, 748),
     /**
      *
      *
@@ -33402,7 +34804,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AUDIENCE_SEGMENT_COST = 558;</code>
      */
-    AUDIENCE_SEGMENT_COST(190, 558),
+    AUDIENCE_SEGMENT_COST(196, 558),
     /**
      *
      *
@@ -33421,7 +34823,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AVERAGE_ECPM = 37;</code>
      */
-    AVERAGE_ECPM(191, 37),
+    AVERAGE_ECPM(197, 37),
     /**
      *
      *
@@ -33440,7 +34842,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AVERAGE_ECPM_WITHOUT_CPD = 5;</code>
      */
-    AVERAGE_ECPM_WITHOUT_CPD(192, 5),
+    AVERAGE_ECPM_WITHOUT_CPD(198, 5),
     /**
      *
      *
@@ -33459,7 +34861,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AVERAGE_ENGAGEMENT_SECONDS_PER_SESSION = 224;</code>
      */
-    AVERAGE_ENGAGEMENT_SECONDS_PER_SESSION(193, 224),
+    AVERAGE_ENGAGEMENT_SECONDS_PER_SESSION(199, 224),
     /**
      *
      *
@@ -33478,7 +34880,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AVERAGE_ENGAGEMENT_SECONDS_PER_USER = 225;</code>
      */
-    AVERAGE_ENGAGEMENT_SECONDS_PER_USER(194, 225),
+    AVERAGE_ENGAGEMENT_SECONDS_PER_USER(200, 225),
     /**
      *
      *
@@ -33496,7 +34898,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AVERAGE_IMPRESSIONS_PER_UNIQUE_VISITOR = 418;</code>
      */
-    AVERAGE_IMPRESSIONS_PER_UNIQUE_VISITOR(195, 418),
+    AVERAGE_IMPRESSIONS_PER_UNIQUE_VISITOR(201, 418),
     /**
      *
      *
@@ -33514,7 +34916,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AVERAGE_PURCHASE_REVENUE_PER_PAYING_USER = 226;</code>
      */
-    AVERAGE_PURCHASE_REVENUE_PER_PAYING_USER(196, 226),
+    AVERAGE_PURCHASE_REVENUE_PER_PAYING_USER(202, 226),
     /**
      *
      *
@@ -33532,7 +34934,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AVERAGE_REVENUE_PER_USER = 227;</code>
      */
-    AVERAGE_REVENUE_PER_USER(197, 227),
+    AVERAGE_REVENUE_PER_USER(203, 227),
     /**
      *
      *
@@ -33550,7 +34952,25 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>AVERAGE_SESSION_SECONDS = 228;</code>
      */
-    AVERAGE_SESSION_SECONDS(198, 228),
+    AVERAGE_SESSION_SECONDS(204, 228),
+    /**
+     *
+     *
+     * <pre>
+     * Total impressions counted when creative begins to render.
+     *
+     *
+     *
+     * Corresponds to "Total begin to render impressions" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>BEGIN_TO_RENDER_IMPRESSIONS = 751;</code>
+     */
+    BEGIN_TO_RENDER_IMPRESSIONS(205, 751),
     /**
      *
      *
@@ -33568,7 +34988,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>BIDS = 443;</code>
      */
-    BIDS(199, 443),
+    BIDS(206, 443),
     /**
      *
      *
@@ -33586,7 +35006,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>BID_AVERAGE_CPM = 444;</code>
      */
-    BID_AVERAGE_CPM(200, 444),
+    BID_AVERAGE_CPM(207, 444),
     /**
      *
      *
@@ -33604,7 +35024,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>BOUNCE_RATE = 433;</code>
      */
-    BOUNCE_RATE(201, 433),
+    BOUNCE_RATE(208, 433),
     /**
      *
      *
@@ -33623,7 +35043,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CLICKS = 2;</code>
      */
-    CLICKS(202, 2),
+    CLICKS(209, 2),
     /**
      *
      *
@@ -33643,7 +35063,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CODE_SERVED_COUNT = 44;</code>
      */
-    CODE_SERVED_COUNT(203, 44),
+    CODE_SERVED_COUNT(210, 44),
     /**
      *
      *
@@ -33661,7 +35081,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CPC_REVENUE = 440;</code>
      */
-    CPC_REVENUE(204, 440),
+    CPC_REVENUE(211, 440),
     /**
      *
      *
@@ -33679,7 +35099,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CPM_REVENUE = 441;</code>
      */
-    CPM_REVENUE(205, 441),
+    CPM_REVENUE(212, 441),
     /**
      *
      *
@@ -33697,7 +35117,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_LOAD_TIME_0_500_PERCENT = 324;</code>
      */
-    CREATIVE_LOAD_TIME_0_500_PERCENT(206, 324),
+    CREATIVE_LOAD_TIME_0_500_PERCENT(213, 324),
     /**
      *
      *
@@ -33715,7 +35135,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_LOAD_TIME_1000_2000_PERCENT = 326;</code>
      */
-    CREATIVE_LOAD_TIME_1000_2000_PERCENT(207, 326),
+    CREATIVE_LOAD_TIME_1000_2000_PERCENT(214, 326),
     /**
      *
      *
@@ -33733,7 +35153,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_LOAD_TIME_2000_4000_PERCENT = 327;</code>
      */
-    CREATIVE_LOAD_TIME_2000_4000_PERCENT(208, 327),
+    CREATIVE_LOAD_TIME_2000_4000_PERCENT(215, 327),
     /**
      *
      *
@@ -33751,7 +35171,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_LOAD_TIME_4000_8000_PERCENT = 328;</code>
      */
-    CREATIVE_LOAD_TIME_4000_8000_PERCENT(209, 328),
+    CREATIVE_LOAD_TIME_4000_8000_PERCENT(216, 328),
     /**
      *
      *
@@ -33769,7 +35189,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_LOAD_TIME_500_1000_PERCENT = 325;</code>
      */
-    CREATIVE_LOAD_TIME_500_1000_PERCENT(210, 325),
+    CREATIVE_LOAD_TIME_500_1000_PERCENT(217, 325),
     /**
      *
      *
@@ -33787,7 +35207,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CREATIVE_LOAD_TIME_GT_8000_PERCENT = 329;</code>
      */
-    CREATIVE_LOAD_TIME_GT_8000_PERCENT(211, 329),
+    CREATIVE_LOAD_TIME_GT_8000_PERCENT(218, 329),
     /**
      *
      *
@@ -33807,7 +35227,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CTR = 3;</code>
      */
-    CTR(212, 3),
+    CTR(219, 3),
     /**
      *
      *
@@ -33829,7 +35249,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>CTR_WITH_COMPANION = 742;</code>
      */
-    CTR_WITH_COMPANION(213, 742),
+    CTR_WITH_COMPANION(220, 742),
     /**
      *
      *
@@ -33847,7 +35267,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DEALS_BIDS = 542;</code>
      */
-    DEALS_BIDS(214, 542),
+    DEALS_BIDS(221, 542),
     /**
      *
      *
@@ -33865,7 +35285,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DEALS_BID_RATE = 543;</code>
      */
-    DEALS_BID_RATE(215, 543),
+    DEALS_BID_RATE(222, 543),
     /**
      *
      *
@@ -33883,7 +35303,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DEALS_BID_REQUESTS = 544;</code>
      */
-    DEALS_BID_REQUESTS(216, 544),
+    DEALS_BID_REQUESTS(223, 544),
     /**
      *
      *
@@ -33901,7 +35321,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DEALS_WINNING_BIDS = 545;</code>
      */
-    DEALS_WINNING_BIDS(217, 545),
+    DEALS_WINNING_BIDS(224, 545),
     /**
      *
      *
@@ -33919,7 +35339,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DEALS_WIN_RATE = 546;</code>
      */
-    DEALS_WIN_RATE(218, 546),
+    DEALS_WIN_RATE(225, 546),
     /**
      *
      *
@@ -33938,7 +35358,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DOM_LOAD_TO_FIRST_AD_REQUEST_0_500_PERCENT = 521;</code>
      */
-    DOM_LOAD_TO_FIRST_AD_REQUEST_0_500_PERCENT(219, 521),
+    DOM_LOAD_TO_FIRST_AD_REQUEST_0_500_PERCENT(226, 521),
     /**
      *
      *
@@ -33957,7 +35377,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DOM_LOAD_TO_FIRST_AD_REQUEST_1000_2000_PERCENT = 522;</code>
      */
-    DOM_LOAD_TO_FIRST_AD_REQUEST_1000_2000_PERCENT(220, 522),
+    DOM_LOAD_TO_FIRST_AD_REQUEST_1000_2000_PERCENT(227, 522),
     /**
      *
      *
@@ -33976,7 +35396,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DOM_LOAD_TO_FIRST_AD_REQUEST_2000_4000_PERCENT = 523;</code>
      */
-    DOM_LOAD_TO_FIRST_AD_REQUEST_2000_4000_PERCENT(221, 523),
+    DOM_LOAD_TO_FIRST_AD_REQUEST_2000_4000_PERCENT(228, 523),
     /**
      *
      *
@@ -33995,7 +35415,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DOM_LOAD_TO_FIRST_AD_REQUEST_4000_8000_PERCENT = 524;</code>
      */
-    DOM_LOAD_TO_FIRST_AD_REQUEST_4000_8000_PERCENT(222, 524),
+    DOM_LOAD_TO_FIRST_AD_REQUEST_4000_8000_PERCENT(229, 524),
     /**
      *
      *
@@ -34014,7 +35434,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DOM_LOAD_TO_FIRST_AD_REQUEST_500_1000_PERCENT = 525;</code>
      */
-    DOM_LOAD_TO_FIRST_AD_REQUEST_500_1000_PERCENT(223, 525),
+    DOM_LOAD_TO_FIRST_AD_REQUEST_500_1000_PERCENT(230, 525),
     /**
      *
      *
@@ -34033,7 +35453,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DOM_LOAD_TO_FIRST_AD_REQUEST_GT_8000_PERCENT = 520;</code>
      */
-    DOM_LOAD_TO_FIRST_AD_REQUEST_GT_8000_PERCENT(224, 520),
+    DOM_LOAD_TO_FIRST_AD_REQUEST_GT_8000_PERCENT(231, 520),
     /**
      *
      *
@@ -34052,7 +35472,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DOM_LOAD_TO_TAG_LOAD_TIME_0_500_PERCENT = 526;</code>
      */
-    DOM_LOAD_TO_TAG_LOAD_TIME_0_500_PERCENT(225, 526),
+    DOM_LOAD_TO_TAG_LOAD_TIME_0_500_PERCENT(232, 526),
     /**
      *
      *
@@ -34071,7 +35491,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DOM_LOAD_TO_TAG_LOAD_TIME_1000_2000_PERCENT = 527;</code>
      */
-    DOM_LOAD_TO_TAG_LOAD_TIME_1000_2000_PERCENT(226, 527),
+    DOM_LOAD_TO_TAG_LOAD_TIME_1000_2000_PERCENT(233, 527),
     /**
      *
      *
@@ -34090,7 +35510,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DOM_LOAD_TO_TAG_LOAD_TIME_2000_4000_PERCENT = 528;</code>
      */
-    DOM_LOAD_TO_TAG_LOAD_TIME_2000_4000_PERCENT(227, 528),
+    DOM_LOAD_TO_TAG_LOAD_TIME_2000_4000_PERCENT(234, 528),
     /**
      *
      *
@@ -34109,7 +35529,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DOM_LOAD_TO_TAG_LOAD_TIME_4000_8000_PERCENT = 529;</code>
      */
-    DOM_LOAD_TO_TAG_LOAD_TIME_4000_8000_PERCENT(228, 529),
+    DOM_LOAD_TO_TAG_LOAD_TIME_4000_8000_PERCENT(235, 529),
     /**
      *
      *
@@ -34128,7 +35548,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DOM_LOAD_TO_TAG_LOAD_TIME_500_1000_PERCENT = 531;</code>
      */
-    DOM_LOAD_TO_TAG_LOAD_TIME_500_1000_PERCENT(229, 531),
+    DOM_LOAD_TO_TAG_LOAD_TIME_500_1000_PERCENT(236, 531),
     /**
      *
      *
@@ -34147,7 +35567,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DOM_LOAD_TO_TAG_LOAD_TIME_GT_8000_PERCENT = 530;</code>
      */
-    DOM_LOAD_TO_TAG_LOAD_TIME_GT_8000_PERCENT(230, 530),
+    DOM_LOAD_TO_TAG_LOAD_TIME_GT_8000_PERCENT(237, 530),
     /**
      *
      *
@@ -34165,7 +35585,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>DROPOFF_RATE = 415;</code>
      */
-    DROPOFF_RATE(231, 415),
+    DROPOFF_RATE(238, 415),
     /**
      *
      *
@@ -34183,7 +35603,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ENGAGED_SESSIONS = 229;</code>
      */
-    ENGAGED_SESSIONS(232, 229),
+    ENGAGED_SESSIONS(239, 229),
     /**
      *
      *
@@ -34201,7 +35621,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ENGAGED_SESSIONS_PER_USER = 230;</code>
      */
-    ENGAGED_SESSIONS_PER_USER(233, 230),
+    ENGAGED_SESSIONS_PER_USER(240, 230),
     /**
      *
      *
@@ -34219,7 +35639,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ENGAGEMENT_RATE = 426;</code>
      */
-    ENGAGEMENT_RATE(234, 426),
+    ENGAGEMENT_RATE(241, 426),
     /**
      *
      *
@@ -34238,7 +35658,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EUROPEAN_REGULATIONS_CONSENT_RATE = 270;</code>
      */
-    EUROPEAN_REGULATIONS_CONSENT_RATE(235, 270),
+    EUROPEAN_REGULATIONS_CONSENT_RATE(242, 270),
     /**
      *
      *
@@ -34258,7 +35678,27 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EUROPEAN_REGULATIONS_CUSTOM_CONSENT_RATE = 271;</code>
      */
-    EUROPEAN_REGULATIONS_CUSTOM_CONSENT_RATE(236, 271),
+    EUROPEAN_REGULATIONS_CUSTOM_CONSENT_RATE(243, 271),
+    /**
+     *
+     *
+     * <pre>
+     * Number of times a European regulations fallback message was shown to
+     * users.
+     *
+     *
+     *
+     * Corresponds to "European regulations fallback messages shown" in the Ad
+     * Manager UI.
+     *
+     * Compatible with the following report types: `PRIVACY_AND_MESSAGING`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>EUROPEAN_REGULATIONS_FALLBACK_MESSAGES_SHOWN = 766;</code>
+     */
+    EUROPEAN_REGULATIONS_FALLBACK_MESSAGES_SHOWN(244, 766),
     /**
      *
      *
@@ -34277,7 +35717,27 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EUROPEAN_REGULATIONS_MESSAGES_SHOWN = 272;</code>
      */
-    EUROPEAN_REGULATIONS_MESSAGES_SHOWN(237, 272),
+    EUROPEAN_REGULATIONS_MESSAGES_SHOWN(245, 272),
+    /**
+     *
+     *
+     * <pre>
+     * Number of times a non-blocking European regulations message was shown to
+     * users.
+     *
+     *
+     *
+     * Corresponds to "European regulations non-blocking messages shown" in the
+     * Ad Manager UI.
+     *
+     * Compatible with the following report types: `PRIVACY_AND_MESSAGING`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>EUROPEAN_REGULATIONS_NON_BLOCKING_MESSAGES_SHOWN = 767;</code>
+     */
+    EUROPEAN_REGULATIONS_NON_BLOCKING_MESSAGES_SHOWN(246, 767),
     /**
      *
      *
@@ -34297,7 +35757,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>EUROPEAN_REGULATIONS_NO_CONSENT_RATE = 273;</code>
      */
-    EUROPEAN_REGULATIONS_NO_CONSENT_RATE(238, 273),
+    EUROPEAN_REGULATIONS_NO_CONSENT_RATE(247, 273),
     /**
      *
      *
@@ -34316,7 +35776,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>FILL_RATE = 258;</code>
      */
-    FILL_RATE(239, 258),
+    FILL_RATE(248, 258),
     /**
      *
      *
@@ -34334,7 +35794,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>GOOGLE_ANALYTICS_CLICKS = 231;</code>
      */
-    GOOGLE_ANALYTICS_CLICKS(240, 231),
+    GOOGLE_ANALYTICS_CLICKS(249, 231),
     /**
      *
      *
@@ -34352,7 +35812,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>GOOGLE_ANALYTICS_CTR = 232;</code>
      */
-    GOOGLE_ANALYTICS_CTR(241, 232),
+    GOOGLE_ANALYTICS_CTR(250, 232),
     /**
      *
      *
@@ -34370,7 +35830,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>GOOGLE_ANALYTICS_ECPM = 233;</code>
      */
-    GOOGLE_ANALYTICS_ECPM(242, 233),
+    GOOGLE_ANALYTICS_ECPM(251, 233),
     /**
      *
      *
@@ -34388,7 +35848,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>GOOGLE_ANALYTICS_IMPRESSIONS = 234;</code>
      */
-    GOOGLE_ANALYTICS_IMPRESSIONS(243, 234),
+    GOOGLE_ANALYTICS_IMPRESSIONS(252, 234),
     /**
      *
      *
@@ -34406,7 +35866,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>GOOGLE_ANALYTICS_REVENUE = 235;</code>
      */
-    GOOGLE_ANALYTICS_REVENUE(244, 235),
+    GOOGLE_ANALYTICS_REVENUE(253, 235),
     /**
      *
      *
@@ -34424,7 +35884,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>GOOGLE_ANALYTICS_VIEWS = 236;</code>
      */
-    GOOGLE_ANALYTICS_VIEWS(245, 236),
+    GOOGLE_ANALYTICS_VIEWS(254, 236),
     /**
      *
      *
@@ -34442,7 +35902,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>GOOGLE_ANALYTICS_VIEWS_PER_USER = 237;</code>
      */
-    GOOGLE_ANALYTICS_VIEWS_PER_USER(246, 237),
+    GOOGLE_ANALYTICS_VIEWS_PER_USER(255, 237),
     /**
      *
      *
@@ -34461,7 +35921,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>GOOGLE_SOLD_AUCTION_COVIEWED_IMPRESSIONS = 129;</code>
      */
-    GOOGLE_SOLD_AUCTION_COVIEWED_IMPRESSIONS(247, 129),
+    GOOGLE_SOLD_AUCTION_COVIEWED_IMPRESSIONS(256, 129),
     /**
      *
      *
@@ -34479,7 +35939,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>GOOGLE_SOLD_AUCTION_IMPRESSIONS = 128;</code>
      */
-    GOOGLE_SOLD_AUCTION_IMPRESSIONS(248, 128),
+    GOOGLE_SOLD_AUCTION_IMPRESSIONS(257, 128),
     /**
      *
      *
@@ -34498,7 +35958,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>GOOGLE_SOLD_COVIEWED_IMPRESSIONS = 131;</code>
      */
-    GOOGLE_SOLD_COVIEWED_IMPRESSIONS(249, 131),
+    GOOGLE_SOLD_COVIEWED_IMPRESSIONS(258, 131),
     /**
      *
      *
@@ -34516,7 +35976,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>GOOGLE_SOLD_IMPRESSIONS = 130;</code>
      */
-    GOOGLE_SOLD_IMPRESSIONS(250, 130),
+    GOOGLE_SOLD_IMPRESSIONS(259, 130),
     /**
      *
      *
@@ -34535,7 +35995,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>GOOGLE_SOLD_RESERVATION_COVIEWED_IMPRESSIONS = 127;</code>
      */
-    GOOGLE_SOLD_RESERVATION_COVIEWED_IMPRESSIONS(251, 127),
+    GOOGLE_SOLD_RESERVATION_COVIEWED_IMPRESSIONS(260, 127),
     /**
      *
      *
@@ -34554,7 +36014,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>GOOGLE_SOLD_RESERVATION_IMPRESSIONS = 126;</code>
      */
-    GOOGLE_SOLD_RESERVATION_IMPRESSIONS(252, 126),
+    GOOGLE_SOLD_RESERVATION_IMPRESSIONS(261, 126),
     /**
      *
      *
@@ -34574,7 +36034,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>IMPRESSIONS = 1;</code>
      */
-    IMPRESSIONS(253, 1),
+    IMPRESSIONS(262, 1),
     /**
      *
      *
@@ -34594,7 +36054,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>IMPRESSIONS_WITH_COMPANION = 741;</code>
      */
-    IMPRESSIONS_WITH_COMPANION(254, 741),
+    IMPRESSIONS_WITH_COMPANION(263, 741),
     /**
      *
      *
@@ -34616,7 +36076,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>INACTIVE_BEGIN_TO_RENDER_IMPRESSIONS = 407;</code>
      */
-    INACTIVE_BEGIN_TO_RENDER_IMPRESSIONS(255, 407),
+    INACTIVE_BEGIN_TO_RENDER_IMPRESSIONS(264, 407),
     /**
      *
      *
@@ -34634,7 +36094,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>INVENTORY_SHARES = 547;</code>
      */
-    INVENTORY_SHARES(256, 547),
+    INVENTORY_SHARES(265, 547),
     /**
      *
      *
@@ -34654,7 +36114,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>INVENTORY_SHARE_PARTNER_UNFILLED_OPPORTUNITIES = 548;</code>
      */
-    INVENTORY_SHARE_PARTNER_UNFILLED_OPPORTUNITIES(257, 548),
+    INVENTORY_SHARE_PARTNER_UNFILLED_OPPORTUNITIES(266, 548),
     /**
      *
      *
@@ -34672,7 +36132,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>INVOICED_IMPRESSIONS = 404;</code>
      */
-    INVOICED_IMPRESSIONS(258, 404),
+    INVOICED_IMPRESSIONS(267, 404),
     /**
      *
      *
@@ -34690,7 +36150,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>INVOICED_UNFILLED_IMPRESSIONS = 405;</code>
      */
-    INVOICED_UNFILLED_IMPRESSIONS(259, 405),
+    INVOICED_UNFILLED_IMPRESSIONS(268, 405),
     /**
      *
      *
@@ -34708,7 +36168,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MEDIATION_CHAINS_FILLED = 584;</code>
      */
-    MEDIATION_CHAINS_FILLED(260, 584),
+    MEDIATION_CHAINS_FILLED(269, 584),
     /**
      *
      *
@@ -34726,7 +36186,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MUTED_IMPRESSIONS = 412;</code>
      */
-    MUTED_IMPRESSIONS(261, 412),
+    MUTED_IMPRESSIONS(270, 412),
     /**
      *
      *
@@ -34744,7 +36204,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>MUTE_ELIGIBLE_IMPRESSIONS = 409;</code>
      */
-    MUTE_ELIGIBLE_IMPRESSIONS(262, 409),
+    MUTE_ELIGIBLE_IMPRESSIONS(271, 409),
     /**
      *
      *
@@ -34763,7 +36223,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NIELSEN_AUDIENCE_INDEX = 568;</code>
      */
-    NIELSEN_AUDIENCE_INDEX(263, 568),
+    NIELSEN_AUDIENCE_INDEX(272, 568),
     /**
      *
      *
@@ -34782,7 +36242,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NIELSEN_AVERAGE_FREQUENCY = 569;</code>
      */
-    NIELSEN_AVERAGE_FREQUENCY(264, 569),
+    NIELSEN_AVERAGE_FREQUENCY(273, 569),
     /**
      *
      *
@@ -34800,7 +36260,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NIELSEN_AVERAGE_NUMBER_OF_VIEWERS = 570;</code>
      */
-    NIELSEN_AVERAGE_NUMBER_OF_VIEWERS(265, 570),
+    NIELSEN_AVERAGE_NUMBER_OF_VIEWERS(274, 570),
     /**
      *
      *
@@ -34819,7 +36279,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NIELSEN_GROSS_RATING_POINTS = 571;</code>
      */
-    NIELSEN_GROSS_RATING_POINTS(266, 571),
+    NIELSEN_GROSS_RATING_POINTS(275, 571),
     /**
      *
      *
@@ -34838,7 +36298,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NIELSEN_IMPRESSIONS = 572;</code>
      */
-    NIELSEN_IMPRESSIONS(267, 572),
+    NIELSEN_IMPRESSIONS(276, 572),
     /**
      *
      *
@@ -34857,7 +36317,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NIELSEN_IMPRESSIONS_INDEX = 573;</code>
      */
-    NIELSEN_IMPRESSIONS_INDEX(268, 573),
+    NIELSEN_IMPRESSIONS_INDEX(277, 573),
     /**
      *
      *
@@ -34876,7 +36336,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NIELSEN_IN_TARGET_RATIO = 576;</code>
      */
-    NIELSEN_IN_TARGET_RATIO(269, 576),
+    NIELSEN_IN_TARGET_RATIO(278, 576),
     /**
      *
      *
@@ -34895,7 +36355,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NIELSEN_PERCENT_AUDIENCE_REACH = 578;</code>
      */
-    NIELSEN_PERCENT_AUDIENCE_REACH(270, 578),
+    NIELSEN_PERCENT_AUDIENCE_REACH(279, 578),
     /**
      *
      *
@@ -34913,7 +36373,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NIELSEN_PERCENT_AUDIENCE_SHARE = 579;</code>
      */
-    NIELSEN_PERCENT_AUDIENCE_SHARE(271, 579),
+    NIELSEN_PERCENT_AUDIENCE_SHARE(280, 579),
     /**
      *
      *
@@ -34931,7 +36391,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NIELSEN_PERCENT_IMPRESSIONS_SHARE = 580;</code>
      */
-    NIELSEN_PERCENT_IMPRESSIONS_SHARE(272, 580),
+    NIELSEN_PERCENT_IMPRESSIONS_SHARE(281, 580),
     /**
      *
      *
@@ -34950,7 +36410,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NIELSEN_PERCENT_POPULATION_SHARE = 581;</code>
      */
-    NIELSEN_PERCENT_POPULATION_SHARE(273, 581),
+    NIELSEN_PERCENT_POPULATION_SHARE(282, 581),
     /**
      *
      *
@@ -34968,7 +36428,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NIELSEN_POPULATION_BASE = 582;</code>
      */
-    NIELSEN_POPULATION_BASE(274, 582),
+    NIELSEN_POPULATION_BASE(283, 582),
     /**
      *
      *
@@ -34987,7 +36447,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>NIELSEN_UNIQUE_AUDIENCE = 583;</code>
      */
-    NIELSEN_UNIQUE_AUDIENCE(275, 583),
+    NIELSEN_UNIQUE_AUDIENCE(284, 583),
     /**
      *
      *
@@ -35007,7 +36467,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>OFF_PROPERTY_ACTIVE_VIEW_MEASURABLE_IMPRESSIONS = 395;</code>
      */
-    OFF_PROPERTY_ACTIVE_VIEW_MEASURABLE_IMPRESSIONS(276, 395),
+    OFF_PROPERTY_ACTIVE_VIEW_MEASURABLE_IMPRESSIONS(285, 395),
     /**
      *
      *
@@ -35027,7 +36487,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>OFF_PROPERTY_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS = 396;</code>
      */
-    OFF_PROPERTY_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS(277, 396),
+    OFF_PROPERTY_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS(286, 396),
     /**
      *
      *
@@ -35047,7 +36507,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>OFF_PROPERTY_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS_RATE = 397;</code>
      */
-    OFF_PROPERTY_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS_RATE(278, 397),
+    OFF_PROPERTY_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS_RATE(287, 397),
     /**
      *
      *
@@ -35065,7 +36525,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>OFF_PROPERTY_CLICKS = 398;</code>
      */
-    OFF_PROPERTY_CLICKS(279, 398),
+    OFF_PROPERTY_CLICKS(288, 398),
     /**
      *
      *
@@ -35085,7 +36545,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>OFF_PROPERTY_CTR = 399;</code>
      */
-    OFF_PROPERTY_CTR(280, 399),
+    OFF_PROPERTY_CTR(289, 399),
     /**
      *
      *
@@ -35103,7 +36563,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>OFF_PROPERTY_IMPRESSIONS = 400;</code>
      */
-    OFF_PROPERTY_IMPRESSIONS(281, 400),
+    OFF_PROPERTY_IMPRESSIONS(290, 400),
     /**
      *
      *
@@ -35122,7 +36582,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>OFF_PROPERTY_REVENUE = 401;</code>
      */
-    OFF_PROPERTY_REVENUE(282, 401),
+    OFF_PROPERTY_REVENUE(291, 401),
     /**
      *
      *
@@ -35141,7 +36601,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>OFF_PROPERTY_SPEND = 402;</code>
      */
-    OFF_PROPERTY_SPEND(283, 402),
+    OFF_PROPERTY_SPEND(292, 402),
     /**
      *
      *
@@ -35160,7 +36620,121 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>OFF_PROPERTY_SPEND_ECPM = 403;</code>
      */
-    OFF_PROPERTY_SPEND_ECPM(284, 403),
+    OFF_PROPERTY_SPEND_ECPM(293, 403),
+    /**
+     *
+     *
+     * <pre>
+     * The number of times the video played to completion for off-property
+     * campaigns.
+     *
+     *
+     *
+     * Corresponds to "Off-property completes" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `OFF_PROPERTY_CAMPAIGNS`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>OFF_PROPERTY_VIDEO_COMPLETES = 754;</code>
+     */
+    OFF_PROPERTY_VIDEO_COMPLETES(294, 754),
+    /**
+     *
+     *
+     * <pre>
+     * The number of engaged views for off-property campaigns: ad is viewed
+     * to completion or for 30s, whichever comes first.
+     *
+     *
+     *
+     * Corresponds to "Off-property engaged views" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `OFF_PROPERTY_CAMPAIGNS`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>OFF_PROPERTY_VIDEO_ENGAGED_VIEWS = 755;</code>
+     */
+    OFF_PROPERTY_VIDEO_ENGAGED_VIEWS(295, 755),
+    /**
+     *
+     *
+     * <pre>
+     * The number of times the video played to 25% of its length for
+     * off-property campaigns.
+     *
+     *
+     *
+     * Corresponds to "Off-property first quartiles" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `OFF_PROPERTY_CAMPAIGNS`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>OFF_PROPERTY_VIDEO_FIRST_QUARTILES = 756;</code>
+     */
+    OFF_PROPERTY_VIDEO_FIRST_QUARTILES(296, 756),
+    /**
+     *
+     *
+     * <pre>
+     * The number of times the video reached its midpoint during play for off-
+     * property campaigns.
+     *
+     *
+     *
+     * Corresponds to "Off-property midpoints" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `OFF_PROPERTY_CAMPAIGNS`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>OFF_PROPERTY_VIDEO_MIDPOINTS = 757;</code>
+     */
+    OFF_PROPERTY_VIDEO_MIDPOINTS(297, 757),
+    /**
+     *
+     *
+     * <pre>
+     * The number of impressions where the video was played for off-property
+     * campaigns.
+     *
+     *
+     *
+     * Corresponds to "Off-property starts" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `OFF_PROPERTY_CAMPAIGNS`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>OFF_PROPERTY_VIDEO_STARTS = 753;</code>
+     */
+    OFF_PROPERTY_VIDEO_STARTS(298, 753),
+    /**
+     *
+     *
+     * <pre>
+     * The number of times the video played to 75% of its length for
+     * off-property campaigns.
+     *
+     *
+     *
+     * Corresponds to "Off-property third quartiles" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `OFF_PROPERTY_CAMPAIGNS`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>OFF_PROPERTY_VIDEO_THIRD_QUARTILES = 758;</code>
+     */
+    OFF_PROPERTY_VIDEO_THIRD_QUARTILES(299, 758),
     /**
      *
      *
@@ -35179,7 +36753,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ON_PLATFORM_MULTIPLE_CALL_ECPM = 678;</code>
      */
-    ON_PLATFORM_MULTIPLE_CALL_ECPM(285, 678),
+    ON_PLATFORM_MULTIPLE_CALL_ECPM(300, 678),
     /**
      *
      *
@@ -35198,7 +36772,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ON_PLATFORM_MULTIPLE_CALL_IMPRESSIONS = 676;</code>
      */
-    ON_PLATFORM_MULTIPLE_CALL_IMPRESSIONS(286, 676),
+    ON_PLATFORM_MULTIPLE_CALL_IMPRESSIONS(301, 676),
     /**
      *
      *
@@ -35216,7 +36790,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>ON_PLATFORM_MULTIPLE_CALL_REVENUE = 677;</code>
      */
-    ON_PLATFORM_MULTIPLE_CALL_REVENUE(287, 677),
+    ON_PLATFORM_MULTIPLE_CALL_REVENUE(302, 677),
     /**
      *
      *
@@ -35234,7 +36808,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>OPPORTUNITIES = 463;</code>
      */
-    OPPORTUNITIES(288, 463),
+    OPPORTUNITIES(303, 463),
     /**
      *
      *
@@ -35252,7 +36826,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>OVERDELIVERED_IMPRESSIONS = 432;</code>
      */
-    OVERDELIVERED_IMPRESSIONS(289, 432),
+    OVERDELIVERED_IMPRESSIONS(304, 432),
     /**
      *
      *
@@ -35270,7 +36844,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_FINANCE_GROSS_REVENUE = 648;</code>
      */
-    PARTNER_FINANCE_GROSS_REVENUE(290, 648),
+    PARTNER_FINANCE_GROSS_REVENUE(305, 648),
     /**
      *
      *
@@ -35288,7 +36862,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_FINANCE_HOST_ECPM = 649;</code>
      */
-    PARTNER_FINANCE_HOST_ECPM(291, 649),
+    PARTNER_FINANCE_HOST_ECPM(306, 649),
     /**
      *
      *
@@ -35306,7 +36880,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_FINANCE_HOST_IMPRESSIONS = 650;</code>
      */
-    PARTNER_FINANCE_HOST_IMPRESSIONS(292, 650),
+    PARTNER_FINANCE_HOST_IMPRESSIONS(307, 650),
     /**
      *
      *
@@ -35324,7 +36898,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_FINANCE_HOST_REVENUE = 651;</code>
      */
-    PARTNER_FINANCE_HOST_REVENUE(293, 651),
+    PARTNER_FINANCE_HOST_REVENUE(308, 651),
     /**
      *
      *
@@ -35342,7 +36916,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_FINANCE_PARTNER_ECPM = 652;</code>
      */
-    PARTNER_FINANCE_PARTNER_ECPM(294, 652),
+    PARTNER_FINANCE_PARTNER_ECPM(309, 652),
     /**
      *
      *
@@ -35360,7 +36934,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_FINANCE_PARTNER_REVENUE = 653;</code>
      */
-    PARTNER_FINANCE_PARTNER_REVENUE(295, 653),
+    PARTNER_FINANCE_PARTNER_REVENUE(310, 653),
     /**
      *
      *
@@ -35378,7 +36952,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_MANAGEMENT_GROSS_REVENUE = 533;</code>
      */
-    PARTNER_MANAGEMENT_GROSS_REVENUE(296, 533),
+    PARTNER_MANAGEMENT_GROSS_REVENUE(311, 533),
     /**
      *
      *
@@ -35396,7 +36970,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_MANAGEMENT_HOST_CLICKS = 534;</code>
      */
-    PARTNER_MANAGEMENT_HOST_CLICKS(297, 534),
+    PARTNER_MANAGEMENT_HOST_CLICKS(312, 534),
     /**
      *
      *
@@ -35414,7 +36988,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_MANAGEMENT_HOST_CTR = 535;</code>
      */
-    PARTNER_MANAGEMENT_HOST_CTR(298, 535),
+    PARTNER_MANAGEMENT_HOST_CTR(313, 535),
     /**
      *
      *
@@ -35433,7 +37007,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_MANAGEMENT_HOST_IMPRESSIONS = 536;</code>
      */
-    PARTNER_MANAGEMENT_HOST_IMPRESSIONS(299, 536),
+    PARTNER_MANAGEMENT_HOST_IMPRESSIONS(314, 536),
     /**
      *
      *
@@ -35451,7 +37025,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_MANAGEMENT_PARTNER_CLICKS = 537;</code>
      */
-    PARTNER_MANAGEMENT_PARTNER_CLICKS(300, 537),
+    PARTNER_MANAGEMENT_PARTNER_CLICKS(315, 537),
     /**
      *
      *
@@ -35469,7 +37043,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_MANAGEMENT_PARTNER_CTR = 538;</code>
      */
-    PARTNER_MANAGEMENT_PARTNER_CTR(301, 538),
+    PARTNER_MANAGEMENT_PARTNER_CTR(316, 538),
     /**
      *
      *
@@ -35488,7 +37062,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_MANAGEMENT_PARTNER_IMPRESSIONS = 539;</code>
      */
-    PARTNER_MANAGEMENT_PARTNER_IMPRESSIONS(302, 539),
+    PARTNER_MANAGEMENT_PARTNER_IMPRESSIONS(317, 539),
     /**
      *
      *
@@ -35507,7 +37081,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_MANAGEMENT_TOTAL_CONTENT_VIEWS = 540;</code>
      */
-    PARTNER_MANAGEMENT_TOTAL_CONTENT_VIEWS(303, 540),
+    PARTNER_MANAGEMENT_TOTAL_CONTENT_VIEWS(318, 540),
     /**
      *
      *
@@ -35527,7 +37101,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_MANAGEMENT_UNFILLED_IMPRESSIONS = 541;</code>
      */
-    PARTNER_MANAGEMENT_UNFILLED_IMPRESSIONS(304, 541),
+    PARTNER_MANAGEMENT_UNFILLED_IMPRESSIONS(319, 541),
     /**
      *
      *
@@ -35546,7 +37120,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_SALES_FILLED_POD_REQUESTS = 135;</code>
      */
-    PARTNER_SALES_FILLED_POD_REQUESTS(305, 135),
+    PARTNER_SALES_FILLED_POD_REQUESTS(320, 135),
     /**
      *
      *
@@ -35565,7 +37139,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_SALES_FILL_RATE = 136;</code>
      */
-    PARTNER_SALES_FILL_RATE(306, 136),
+    PARTNER_SALES_FILL_RATE(321, 136),
     /**
      *
      *
@@ -35584,7 +37158,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_SALES_PARTNER_MATCH_RATE = 137;</code>
      */
-    PARTNER_SALES_PARTNER_MATCH_RATE(307, 137),
+    PARTNER_SALES_PARTNER_MATCH_RATE(322, 137),
     /**
      *
      *
@@ -35602,7 +37176,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_SALES_QUERIES = 132;</code>
      */
-    PARTNER_SALES_QUERIES(308, 132),
+    PARTNER_SALES_QUERIES(323, 132),
     /**
      *
      *
@@ -35622,7 +37196,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_SALES_UNFILLED_IMPRESSIONS = 133;</code>
      */
-    PARTNER_SALES_UNFILLED_IMPRESSIONS(309, 133),
+    PARTNER_SALES_UNFILLED_IMPRESSIONS(324, 133),
     /**
      *
      *
@@ -35642,7 +37216,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_SALES_UNMATCHED_QUERIES = 134;</code>
      */
-    PARTNER_SALES_UNMATCHED_QUERIES(310, 134),
+    PARTNER_SALES_UNMATCHED_QUERIES(325, 134),
     /**
      *
      *
@@ -35660,7 +37234,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_SOLD_CODE_SERVED = 125;</code>
      */
-    PARTNER_SOLD_CODE_SERVED(311, 125),
+    PARTNER_SOLD_CODE_SERVED(326, 125),
     /**
      *
      *
@@ -35679,7 +37253,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_SOLD_COVIEWED_IMPRESSIONS = 124;</code>
      */
-    PARTNER_SOLD_COVIEWED_IMPRESSIONS(312, 124),
+    PARTNER_SOLD_COVIEWED_IMPRESSIONS(327, 124),
     /**
      *
      *
@@ -35697,7 +37271,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PARTNER_SOLD_IMPRESSIONS = 123;</code>
      */
-    PARTNER_SOLD_IMPRESSIONS(313, 123),
+    PARTNER_SOLD_IMPRESSIONS(328, 123),
     /**
      *
      *
@@ -35715,7 +37289,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>POD_ECPM = 738;</code>
      */
-    POD_ECPM(314, 738),
+    POD_ECPM(329, 738),
     /**
      *
      *
@@ -35733,7 +37307,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>POD_ECPM_WITHOUT_CPD = 739;</code>
      */
-    POD_ECPM_WITHOUT_CPD(315, 739),
+    POD_ECPM_WITHOUT_CPD(330, 739),
     /**
      *
      *
@@ -35751,7 +37325,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>POD_VIEWS = 740;</code>
      */
-    POD_VIEWS(316, 740),
+    POD_VIEWS(331, 740),
     /**
      *
      *
@@ -35771,7 +37345,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PROGRAMMATIC_ELIGIBLE_AD_REQUESTS = 177;</code>
      */
-    PROGRAMMATIC_ELIGIBLE_AD_REQUESTS(317, 177),
+    PROGRAMMATIC_ELIGIBLE_AD_REQUESTS(332, 177),
     /**
      *
      *
@@ -35791,7 +37365,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PROGRAMMATIC_MATCH_RATE = 178;</code>
      */
-    PROGRAMMATIC_MATCH_RATE(318, 178),
+    PROGRAMMATIC_MATCH_RATE(333, 178),
     /**
      *
      *
@@ -35813,7 +37387,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>PROGRAMMATIC_RESPONSES_SERVED = 176;</code>
      */
-    PROGRAMMATIC_RESPONSES_SERVED(319, 176),
+    PROGRAMMATIC_RESPONSES_SERVED(334, 176),
     /**
      *
      *
@@ -35831,7 +37405,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>REACH_IMPRESSIONS = 416;</code>
      */
-    REACH_IMPRESSIONS(320, 416),
+    REACH_IMPRESSIONS(335, 416),
     /**
      *
      *
@@ -35850,7 +37424,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RESPONSES_SERVED = 39;</code>
      */
-    RESPONSES_SERVED(321, 39),
+    RESPONSES_SERVED(336, 39),
     /**
      *
      *
@@ -35868,7 +37442,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RETENTION = 238;</code>
      */
-    RETENTION(322, 238),
+    RETENTION(337, 238),
     /**
      *
      *
@@ -35888,7 +37462,28 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>REVENUE = 36;</code>
      */
-    REVENUE(323, 36),
+    REVENUE(338, 36),
+    /**
+     *
+     *
+     * <pre>
+     * The total amount users paid for items that were attributed to a view or
+     * click as defined by the sponsored product ad's line item settings. This
+     * value is revenue for the retailer.
+     *
+     *
+     *
+     * Corresponds to "Revenue on attributed items purchased" in the Ad Manager
+     * UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `MONEY`
+     * </pre>
+     *
+     * <code>REVENUE_ON_ATTRIBUTED_ITEMS_PURCHASED = 746;</code>
+     */
+    REVENUE_ON_ATTRIBUTED_ITEMS_PURCHASED(339, 746),
     /**
      *
      *
@@ -35909,7 +37504,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>REVENUE_PAID_THROUGH_MCM_AUTOPAYMENT = 214;</code>
      */
-    REVENUE_PAID_THROUGH_MCM_AUTOPAYMENT(324, 214),
+    REVENUE_PAID_THROUGH_MCM_AUTOPAYMENT(340, 214),
     /**
      *
      *
@@ -35927,7 +37522,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>REVENUE_VERIFICATION_CPD_REVENUE = 560;</code>
      */
-    REVENUE_VERIFICATION_CPD_REVENUE(325, 560),
+    REVENUE_VERIFICATION_CPD_REVENUE(341, 560),
     /**
      *
      *
@@ -35945,7 +37540,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>REVENUE_VERIFICATION_GROSS_CPD_REVENUE = 559;</code>
      */
-    REVENUE_VERIFICATION_GROSS_CPD_REVENUE(326, 559),
+    REVENUE_VERIFICATION_GROSS_CPD_REVENUE(342, 559),
     /**
      *
      *
@@ -35964,7 +37559,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>REVENUE_VERIFICATION_GROSS_REVENUE_WITHOUT_CPD = 561;</code>
      */
-    REVENUE_VERIFICATION_GROSS_REVENUE_WITHOUT_CPD(327, 561),
+    REVENUE_VERIFICATION_GROSS_REVENUE_WITHOUT_CPD(343, 561),
     /**
      *
      *
@@ -35982,7 +37577,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>REVENUE_VERIFICATION_IMPRESSIONS = 564;</code>
      */
-    REVENUE_VERIFICATION_IMPRESSIONS(328, 564),
+    REVENUE_VERIFICATION_IMPRESSIONS(344, 564),
     /**
      *
      *
@@ -36000,7 +37595,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>REVENUE_VERIFICATION_REVENUE_WITHOUT_CPD = 567;</code>
      */
-    REVENUE_VERIFICATION_REVENUE_WITHOUT_CPD(329, 567),
+    REVENUE_VERIFICATION_REVENUE_WITHOUT_CPD(345, 567),
     /**
      *
      *
@@ -36021,7 +37616,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>REVENUE_WITHOUT_CPD = 4;</code>
      */
-    REVENUE_WITHOUT_CPD(330, 4),
+    REVENUE_WITHOUT_CPD(346, 4),
     /**
      *
      *
@@ -36039,7 +37634,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>REWARDS_GRANTED = 413;</code>
      */
-    REWARDS_GRANTED(331, 413),
+    REWARDS_GRANTED(347, 413),
     /**
      *
      *
@@ -36058,7 +37653,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_AVERAGE_DISPLAY_TIME = 587;</code>
      */
-    RICH_MEDIA_AVERAGE_DISPLAY_TIME(332, 587),
+    RICH_MEDIA_AVERAGE_DISPLAY_TIME(348, 587),
     /**
      *
      *
@@ -36077,7 +37672,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_AVERAGE_INTERACTION_TIME = 588;</code>
      */
-    RICH_MEDIA_AVERAGE_INTERACTION_TIME(333, 588),
+    RICH_MEDIA_AVERAGE_INTERACTION_TIME(349, 588),
     /**
      *
      *
@@ -36096,7 +37691,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_BACKUP_IMAGES = 589;</code>
      */
-    RICH_MEDIA_BACKUP_IMAGES(334, 589),
+    RICH_MEDIA_BACKUP_IMAGES(350, 589),
     /**
      *
      *
@@ -36115,7 +37710,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_CUSTOM_EVENT_COUNT = 599;</code>
      */
-    RICH_MEDIA_CUSTOM_EVENT_COUNT(335, 599),
+    RICH_MEDIA_CUSTOM_EVENT_COUNT(351, 599),
     /**
      *
      *
@@ -36134,7 +37729,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_CUSTOM_EVENT_TIME = 600;</code>
      */
-    RICH_MEDIA_CUSTOM_EVENT_TIME(336, 600),
+    RICH_MEDIA_CUSTOM_EVENT_TIME(352, 600),
     /**
      *
      *
@@ -36153,7 +37748,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_DISPLAY_TIME = 590;</code>
      */
-    RICH_MEDIA_DISPLAY_TIME(337, 590),
+    RICH_MEDIA_DISPLAY_TIME(353, 590),
     /**
      *
      *
@@ -36172,7 +37767,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_EXPANDING_TIME = 591;</code>
      */
-    RICH_MEDIA_EXPANDING_TIME(338, 591),
+    RICH_MEDIA_EXPANDING_TIME(354, 591),
     /**
      *
      *
@@ -36190,7 +37785,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_EXPANSIONS = 592;</code>
      */
-    RICH_MEDIA_EXPANSIONS(339, 592),
+    RICH_MEDIA_EXPANSIONS(355, 592),
     /**
      *
      *
@@ -36208,7 +37803,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_FULL_SCREEN_IMPRESSIONS = 593;</code>
      */
-    RICH_MEDIA_FULL_SCREEN_IMPRESSIONS(340, 593),
+    RICH_MEDIA_FULL_SCREEN_IMPRESSIONS(356, 593),
     /**
      *
      *
@@ -36226,7 +37821,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_INTERACTION_COUNT = 594;</code>
      */
-    RICH_MEDIA_INTERACTION_COUNT(341, 594),
+    RICH_MEDIA_INTERACTION_COUNT(357, 594),
     /**
      *
      *
@@ -36245,7 +37840,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_INTERACTION_RATE = 595;</code>
      */
-    RICH_MEDIA_INTERACTION_RATE(342, 595),
+    RICH_MEDIA_INTERACTION_RATE(358, 595),
     /**
      *
      *
@@ -36264,7 +37859,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_INTERACTION_TIME = 596;</code>
      */
-    RICH_MEDIA_INTERACTION_TIME(343, 596),
+    RICH_MEDIA_INTERACTION_TIME(359, 596),
     /**
      *
      *
@@ -36282,7 +37877,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_INTERACTIVE_IMPRESSIONS = 597;</code>
      */
-    RICH_MEDIA_INTERACTIVE_IMPRESSIONS(344, 597),
+    RICH_MEDIA_INTERACTIVE_IMPRESSIONS(360, 597),
     /**
      *
      *
@@ -36300,7 +37895,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_MANUAL_CLOSES = 598;</code>
      */
-    RICH_MEDIA_MANUAL_CLOSES(345, 598),
+    RICH_MEDIA_MANUAL_CLOSES(361, 598),
     /**
      *
      *
@@ -36318,7 +37913,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_VIDEO_COMPLETES = 503;</code>
      */
-    RICH_MEDIA_VIDEO_COMPLETES(346, 503),
+    RICH_MEDIA_VIDEO_COMPLETES(362, 503),
     /**
      *
      *
@@ -36338,7 +37933,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_VIDEO_INTERACTIONS = 505;</code>
      */
-    RICH_MEDIA_VIDEO_INTERACTIONS(347, 505),
+    RICH_MEDIA_VIDEO_INTERACTIONS(363, 505),
     /**
      *
      *
@@ -36357,7 +37952,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_VIDEO_INTERACTION_RATE = 504;</code>
      */
-    RICH_MEDIA_VIDEO_INTERACTION_RATE(348, 504),
+    RICH_MEDIA_VIDEO_INTERACTION_RATE(364, 504),
     /**
      *
      *
@@ -36375,7 +37970,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_VIDEO_MIDPOINTS = 506;</code>
      */
-    RICH_MEDIA_VIDEO_MIDPOINTS(349, 506),
+    RICH_MEDIA_VIDEO_MIDPOINTS(365, 506),
     /**
      *
      *
@@ -36393,7 +37988,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_VIDEO_MUTES = 507;</code>
      */
-    RICH_MEDIA_VIDEO_MUTES(350, 507),
+    RICH_MEDIA_VIDEO_MUTES(366, 507),
     /**
      *
      *
@@ -36411,7 +38006,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_VIDEO_PAUSES = 508;</code>
      */
-    RICH_MEDIA_VIDEO_PAUSES(351, 508),
+    RICH_MEDIA_VIDEO_PAUSES(367, 508),
     /**
      *
      *
@@ -36429,7 +38024,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_VIDEO_PLAYS = 509;</code>
      */
-    RICH_MEDIA_VIDEO_PLAYS(352, 509),
+    RICH_MEDIA_VIDEO_PLAYS(368, 509),
     /**
      *
      *
@@ -36447,7 +38042,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_VIDEO_REPLAYS = 510;</code>
      */
-    RICH_MEDIA_VIDEO_REPLAYS(353, 510),
+    RICH_MEDIA_VIDEO_REPLAYS(369, 510),
     /**
      *
      *
@@ -36465,7 +38060,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_VIDEO_STOPS = 511;</code>
      */
-    RICH_MEDIA_VIDEO_STOPS(354, 511),
+    RICH_MEDIA_VIDEO_STOPS(370, 511),
     /**
      *
      *
@@ -36483,7 +38078,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_VIDEO_UNMUTES = 512;</code>
      */
-    RICH_MEDIA_VIDEO_UNMUTES(355, 512),
+    RICH_MEDIA_VIDEO_UNMUTES(371, 512),
     /**
      *
      *
@@ -36501,7 +38096,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_VIDEO_VIEW_RATE = 513;</code>
      */
-    RICH_MEDIA_VIDEO_VIEW_RATE(356, 513),
+    RICH_MEDIA_VIDEO_VIEW_RATE(372, 513),
     /**
      *
      *
@@ -36520,7 +38115,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>RICH_MEDIA_VIDEO_VIEW_TIME = 514;</code>
      */
-    RICH_MEDIA_VIDEO_VIEW_TIME(357, 514),
+    RICH_MEDIA_VIDEO_VIEW_TIME(373, 514),
     /**
      *
      *
@@ -36538,7 +38133,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>SELL_THROUGH_AVAILABLE_IMPRESSIONS = 477;</code>
      */
-    SELL_THROUGH_AVAILABLE_IMPRESSIONS(358, 477),
+    SELL_THROUGH_AVAILABLE_IMPRESSIONS(374, 477),
     /**
      *
      *
@@ -36556,7 +38151,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>SELL_THROUGH_FORECASTED_IMPRESSIONS = 478;</code>
      */
-    SELL_THROUGH_FORECASTED_IMPRESSIONS(359, 478),
+    SELL_THROUGH_FORECASTED_IMPRESSIONS(375, 478),
     /**
      *
      *
@@ -36574,7 +38169,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>SELL_THROUGH_RESERVED_IMPRESSIONS = 479;</code>
      */
-    SELL_THROUGH_RESERVED_IMPRESSIONS(360, 479),
+    SELL_THROUGH_RESERVED_IMPRESSIONS(376, 479),
     /**
      *
      *
@@ -36592,7 +38187,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>SELL_THROUGH_SELL_THROUGH_RATE = 480;</code>
      */
-    SELL_THROUGH_SELL_THROUGH_RATE(361, 480),
+    SELL_THROUGH_SELL_THROUGH_RATE(377, 480),
     /**
      *
      *
@@ -36615,7 +38210,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>SERVER_SIDE_UNWRAPPING_AVERAGE_LATENCY_MS = 434;</code>
      */
-    SERVER_SIDE_UNWRAPPING_AVERAGE_LATENCY_MS(362, 434),
+    SERVER_SIDE_UNWRAPPING_AVERAGE_LATENCY_MS(378, 434),
     /**
      *
      *
@@ -36633,7 +38228,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>SERVER_SIDE_UNWRAPPING_CALLOUTS = 435;</code>
      */
-    SERVER_SIDE_UNWRAPPING_CALLOUTS(363, 435),
+    SERVER_SIDE_UNWRAPPING_CALLOUTS(379, 435),
     /**
      *
      *
@@ -36653,7 +38248,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>SERVER_SIDE_UNWRAPPING_EMPTY_RESPONSES = 436;</code>
      */
-    SERVER_SIDE_UNWRAPPING_EMPTY_RESPONSES(364, 436),
+    SERVER_SIDE_UNWRAPPING_EMPTY_RESPONSES(380, 436),
     /**
      *
      *
@@ -36673,7 +38268,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>SERVER_SIDE_UNWRAPPING_ERROR_RESPONSES = 437;</code>
      */
-    SERVER_SIDE_UNWRAPPING_ERROR_RESPONSES(365, 437),
+    SERVER_SIDE_UNWRAPPING_ERROR_RESPONSES(381, 437),
     /**
      *
      *
@@ -36694,7 +38289,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>SERVER_SIDE_UNWRAPPING_SUCCESSFUL_RESPONSES = 438;</code>
      */
-    SERVER_SIDE_UNWRAPPING_SUCCESSFUL_RESPONSES(366, 438),
+    SERVER_SIDE_UNWRAPPING_SUCCESSFUL_RESPONSES(382, 438),
     /**
      *
      *
@@ -36713,7 +38308,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>SERVER_SIDE_UNWRAPPING_TIMEOUTS = 439;</code>
      */
-    SERVER_SIDE_UNWRAPPING_TIMEOUTS(367, 439),
+    SERVER_SIDE_UNWRAPPING_TIMEOUTS(383, 439),
     /**
      *
      *
@@ -36731,7 +38326,102 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>SESSIONS = 239;</code>
      */
-    SESSIONS(368, 239),
+    SESSIONS(384, 239),
+    /**
+     *
+     *
+     * <pre>
+     * The number of successfully matched ad requests for sponsored placement.
+     *
+     *
+     *
+     * Corresponds to "Sponsored placement matched ad requests" in the Ad
+     * Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>SPONSORED_PLACEMENT_MATCHED_AD_REQUESTS = 725;</code>
+     */
+    SPONSORED_PLACEMENT_MATCHED_AD_REQUESTS(385, 725),
+    /**
+     *
+     *
+     * <pre>
+     * The number of successfully matched requests for sponsored placement
+     * divided by the total number of requests for sponsored placement.
+     *
+     *
+     *
+     * Corresponds to "Sponsored placement slot fill rate" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `PERCENT`
+     * </pre>
+     *
+     * <code>SPONSORED_PLACEMENT_SLOT_FILL_RATE = 726;</code>
+     */
+    SPONSORED_PLACEMENT_SLOT_FILL_RATE(386, 726),
+    /**
+     *
+     *
+     * <pre>
+     * The total number of ad requests for sponsored placement.
+     *
+     *
+     *
+     * Corresponds to "Sponsored placement total ad requests" in the Ad Manager
+     * UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>SPONSORED_PLACEMENT_TOTAL_AD_REQUESTS = 727;</code>
+     */
+    SPONSORED_PLACEMENT_TOTAL_AD_REQUESTS(387, 727),
+    /**
+     *
+     *
+     * <pre>
+     * The number of unmatched ad requests for sponsored placement.
+     *
+     *
+     *
+     * Corresponds to "Sponsored placement unmatched ad requests" in the Ad
+     * Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>SPONSORED_PLACEMENT_UNMATCHED_AD_REQUESTS = 728;</code>
+     */
+    SPONSORED_PLACEMENT_UNMATCHED_AD_REQUESTS(388, 728),
+    /**
+     *
+     *
+     * <pre>
+     * The number of successfully matched requests for sponsored product
+     * divided by the total number of requests for sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product match rate" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `PERCENT`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_MATCH_RATE = 729;</code>
+     */
+    SPONSORED_PRODUCT_MATCH_RATE(389, 729),
     /**
      *
      *
@@ -36750,7 +38440,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>TAG_LOAD_TO_FIRST_AD_REQUEST_0_500_PERCENT = 455;</code>
      */
-    TAG_LOAD_TO_FIRST_AD_REQUEST_0_500_PERCENT(369, 455),
+    TAG_LOAD_TO_FIRST_AD_REQUEST_0_500_PERCENT(390, 455),
     /**
      *
      *
@@ -36769,7 +38459,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>TAG_LOAD_TO_FIRST_AD_REQUEST_1000_2000_PERCENT = 457;</code>
      */
-    TAG_LOAD_TO_FIRST_AD_REQUEST_1000_2000_PERCENT(370, 457),
+    TAG_LOAD_TO_FIRST_AD_REQUEST_1000_2000_PERCENT(391, 457),
     /**
      *
      *
@@ -36788,7 +38478,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>TAG_LOAD_TO_FIRST_AD_REQUEST_2000_4000_PERCENT = 458;</code>
      */
-    TAG_LOAD_TO_FIRST_AD_REQUEST_2000_4000_PERCENT(371, 458),
+    TAG_LOAD_TO_FIRST_AD_REQUEST_2000_4000_PERCENT(392, 458),
     /**
      *
      *
@@ -36807,7 +38497,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>TAG_LOAD_TO_FIRST_AD_REQUEST_4000_8000_PERCENT = 459;</code>
      */
-    TAG_LOAD_TO_FIRST_AD_REQUEST_4000_8000_PERCENT(372, 459),
+    TAG_LOAD_TO_FIRST_AD_REQUEST_4000_8000_PERCENT(393, 459),
     /**
      *
      *
@@ -36826,7 +38516,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>TAG_LOAD_TO_FIRST_AD_REQUEST_500_1000_PERCENT = 456;</code>
      */
-    TAG_LOAD_TO_FIRST_AD_REQUEST_500_1000_PERCENT(373, 456),
+    TAG_LOAD_TO_FIRST_AD_REQUEST_500_1000_PERCENT(394, 456),
     /**
      *
      *
@@ -36845,7 +38535,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>TAG_LOAD_TO_FIRST_AD_REQUEST_GT_8000_PERCENT = 460;</code>
      */
-    TAG_LOAD_TO_FIRST_AD_REQUEST_GT_8000_PERCENT(374, 460),
+    TAG_LOAD_TO_FIRST_AD_REQUEST_GT_8000_PERCENT(395, 460),
     /**
      *
      *
@@ -36864,7 +38554,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>TARGETED_CLICKS = 276;</code>
      */
-    TARGETED_CLICKS(375, 276),
+    TARGETED_CLICKS(396, 276),
     /**
      *
      *
@@ -36883,7 +38573,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>TARGETED_IMPRESSIONS = 277;</code>
      */
-    TARGETED_IMPRESSIONS(376, 277),
+    TARGETED_IMPRESSIONS(397, 277),
     /**
      *
      *
@@ -36902,7 +38592,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>UNFILLED_IMPRESSIONS = 45;</code>
      */
-    UNFILLED_IMPRESSIONS(377, 45),
+    UNFILLED_IMPRESSIONS(398, 45),
     /**
      *
      *
@@ -36920,7 +38610,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>UNIQUE_VISITORS = 417;</code>
      */
-    UNIQUE_VISITORS(378, 417),
+    UNIQUE_VISITORS(399, 417),
     /**
      *
      *
@@ -36940,7 +38630,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>UNLOADED_IMPRESSIONS_DUE_TO_CPU = 408;</code>
      */
-    UNLOADED_IMPRESSIONS_DUE_TO_CPU(379, 408),
+    UNLOADED_IMPRESSIONS_DUE_TO_CPU(400, 408),
     /**
      *
      *
@@ -36960,7 +38650,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>UNLOADED_IMPRESSIONS_DUE_TO_NETWORK = 406;</code>
      */
-    UNLOADED_IMPRESSIONS_DUE_TO_NETWORK(380, 406),
+    UNLOADED_IMPRESSIONS_DUE_TO_NETWORK(401, 406),
     /**
      *
      *
@@ -36978,7 +38668,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>UNMATCHED_AD_REQUESTS = 43;</code>
      */
-    UNMATCHED_AD_REQUESTS(381, 43),
+    UNMATCHED_AD_REQUESTS(402, 43),
     /**
      *
      *
@@ -36997,7 +38687,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>UNVIEWED_REASON_OTHER_PERCENT = 550;</code>
      */
-    UNVIEWED_REASON_OTHER_PERCENT(382, 550),
+    UNVIEWED_REASON_OTHER_PERCENT(403, 550),
     /**
      *
      *
@@ -37016,7 +38706,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>UNVIEWED_REASON_SLOT_NEVER_ENTERED_VIEWPORT_PERCENT = 553;</code>
      */
-    UNVIEWED_REASON_SLOT_NEVER_ENTERED_VIEWPORT_PERCENT(383, 553),
+    UNVIEWED_REASON_SLOT_NEVER_ENTERED_VIEWPORT_PERCENT(404, 553),
     /**
      *
      *
@@ -37035,7 +38725,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>UNVIEWED_REASON_USER_SCROLLED_BEFORE_AD_FILLED_PERCENT = 551;</code>
      */
-    UNVIEWED_REASON_USER_SCROLLED_BEFORE_AD_FILLED_PERCENT(384, 551),
+    UNVIEWED_REASON_USER_SCROLLED_BEFORE_AD_FILLED_PERCENT(405, 551),
     /**
      *
      *
@@ -37055,7 +38745,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>UNVIEWED_REASON_USER_SCROLLED_BEFORE_AD_LOADED_PERCENT = 552;</code>
      */
-    UNVIEWED_REASON_USER_SCROLLED_BEFORE_AD_LOADED_PERCENT(385, 552),
+    UNVIEWED_REASON_USER_SCROLLED_BEFORE_AD_LOADED_PERCENT(406, 552),
     /**
      *
      *
@@ -37075,7 +38765,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>UNVIEWED_REASON_USER_SCROLLED_BEFORE_ONE_SECOND_PERCENT = 549;</code>
      */
-    UNVIEWED_REASON_USER_SCROLLED_BEFORE_ONE_SECOND_PERCENT(386, 549),
+    UNVIEWED_REASON_USER_SCROLLED_BEFORE_ONE_SECOND_PERCENT(407, 549),
     /**
      *
      *
@@ -37094,7 +38784,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_ENGAGEMENT_DURATION_IN_SECONDS = 240;</code>
      */
-    USER_ENGAGEMENT_DURATION_IN_SECONDS(387, 240),
+    USER_ENGAGEMENT_DURATION_IN_SECONDS(408, 240),
     /**
      *
      *
@@ -37113,7 +38803,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_AD_BLOCKING_EXTENSION_RATE = 486;</code>
      */
-    USER_MESSAGES_AD_BLOCKING_EXTENSION_RATE(388, 486),
+    USER_MESSAGES_AD_BLOCKING_EXTENSION_RATE(409, 486),
     /**
      *
      *
@@ -37133,7 +38823,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_AD_BLOCKING_RECOVERY_ALLOWLISTED_COUNT = 487;</code>
      */
-    USER_MESSAGES_AD_BLOCKING_RECOVERY_ALLOWLISTED_COUNT(389, 487),
+    USER_MESSAGES_AD_BLOCKING_RECOVERY_ALLOWLISTED_COUNT(410, 487),
     /**
      *
      *
@@ -37152,7 +38842,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_AD_BLOCKING_RECOVERY_MESSAGES_SHOWN = 488;</code>
      */
-    USER_MESSAGES_AD_BLOCKING_RECOVERY_MESSAGES_SHOWN(390, 488),
+    USER_MESSAGES_AD_BLOCKING_RECOVERY_MESSAGES_SHOWN(411, 488),
     /**
      *
      *
@@ -37172,7 +38862,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_ALLOW_ADS_PAGEVIEWS = 489;</code>
      */
-    USER_MESSAGES_ALLOW_ADS_PAGEVIEWS(391, 489),
+    USER_MESSAGES_ALLOW_ADS_PAGEVIEWS(412, 489),
     /**
      *
      *
@@ -37191,7 +38881,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_IDFA_ATT_ALERTS_SHOWN = 491;</code>
      */
-    USER_MESSAGES_IDFA_ATT_ALERTS_SHOWN(392, 491),
+    USER_MESSAGES_IDFA_ATT_ALERTS_SHOWN(413, 491),
     /**
      *
      *
@@ -37210,7 +38900,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_IDFA_ATT_CONSENT = 492;</code>
      */
-    USER_MESSAGES_IDFA_ATT_CONSENT(393, 492),
+    USER_MESSAGES_IDFA_ATT_CONSENT(414, 492),
     /**
      *
      *
@@ -37229,7 +38919,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_IDFA_ATT_CONSENT_RATE = 493;</code>
      */
-    USER_MESSAGES_IDFA_ATT_CONSENT_RATE(394, 493),
+    USER_MESSAGES_IDFA_ATT_CONSENT_RATE(415, 493),
     /**
      *
      *
@@ -37248,7 +38938,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_IDFA_ATT_DECLINE_CONSENT = 494;</code>
      */
-    USER_MESSAGES_IDFA_ATT_DECLINE_CONSENT(395, 494),
+    USER_MESSAGES_IDFA_ATT_DECLINE_CONSENT(416, 494),
     /**
      *
      *
@@ -37267,7 +38957,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_IDFA_ATT_DECLINE_RATE = 495;</code>
      */
-    USER_MESSAGES_IDFA_ATT_DECLINE_RATE(396, 495),
+    USER_MESSAGES_IDFA_ATT_DECLINE_RATE(417, 495),
     /**
      *
      *
@@ -37285,7 +38975,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_IDFA_EXPLAINERS_SHOWN = 496;</code>
      */
-    USER_MESSAGES_IDFA_EXPLAINERS_SHOWN(397, 496),
+    USER_MESSAGES_IDFA_EXPLAINERS_SHOWN(418, 496),
     /**
      *
      *
@@ -37304,7 +38994,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_IDFA_IAB_MESSAGES_SHOWN = 497;</code>
      */
-    USER_MESSAGES_IDFA_IAB_MESSAGES_SHOWN(398, 497),
+    USER_MESSAGES_IDFA_IAB_MESSAGES_SHOWN(419, 497),
     /**
      *
      *
@@ -37322,7 +39012,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_IDFA_NO_DECISION = 498;</code>
      */
-    USER_MESSAGES_IDFA_NO_DECISION(399, 498),
+    USER_MESSAGES_IDFA_NO_DECISION(420, 498),
     /**
      *
      *
@@ -37340,7 +39030,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_OFFERWALL_MESSAGES_SHOWN = 121;</code>
      */
-    USER_MESSAGES_OFFERWALL_MESSAGES_SHOWN(400, 121),
+    USER_MESSAGES_OFFERWALL_MESSAGES_SHOWN(421, 121),
     /**
      *
      *
@@ -37358,7 +39048,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_OFFERWALL_SUCCESSFUL_ENGAGEMENTS = 122;</code>
      */
-    USER_MESSAGES_OFFERWALL_SUCCESSFUL_ENGAGEMENTS(401, 122),
+    USER_MESSAGES_OFFERWALL_SUCCESSFUL_ENGAGEMENTS(422, 122),
     /**
      *
      *
@@ -37377,7 +39067,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_POST_OFFERWALL_PAGEVIEWS = 499;</code>
      */
-    USER_MESSAGES_POST_OFFERWALL_PAGEVIEWS(402, 499),
+    USER_MESSAGES_POST_OFFERWALL_PAGEVIEWS(423, 499),
     /**
      *
      *
@@ -37396,7 +39086,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_TOTAL_ESTIMATED_REVENUE = 500;</code>
      */
-    USER_MESSAGES_TOTAL_ESTIMATED_REVENUE(403, 500),
+    USER_MESSAGES_TOTAL_ESTIMATED_REVENUE(424, 500),
     /**
      *
      *
@@ -37415,7 +39105,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_UPTC_MESSAGES_SHOWN = 501;</code>
      */
-    USER_MESSAGES_UPTC_MESSAGES_SHOWN(404, 501),
+    USER_MESSAGES_UPTC_MESSAGES_SHOWN(425, 501),
     /**
      *
      *
@@ -37434,7 +39124,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_UPTC_PERSONALIZATION_OPT_OUT_RATIO = 502;</code>
      */
-    USER_MESSAGES_UPTC_PERSONALIZATION_OPT_OUT_RATIO(405, 502),
+    USER_MESSAGES_UPTC_PERSONALIZATION_OPT_OUT_RATIO(426, 502),
     /**
      *
      *
@@ -37452,7 +39142,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_US_STATES_MESSAGES_SHOWN = 490;</code>
      */
-    USER_MESSAGES_US_STATES_MESSAGES_SHOWN(406, 490),
+    USER_MESSAGES_US_STATES_MESSAGES_SHOWN(427, 490),
     /**
      *
      *
@@ -37470,7 +39160,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>USER_MESSAGES_US_STATES_OPT_OUT_SELECTIONS = 586;</code>
      */
-    USER_MESSAGES_US_STATES_OPT_OUT_SELECTIONS(407, 586),
+    USER_MESSAGES_US_STATES_OPT_OUT_SELECTIONS(428, 586),
     /**
      *
      *
@@ -37488,7 +39178,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_100_COUNT = 180;</code>
      */
-    VIDEO_ERROR_100_COUNT(408, 180),
+    VIDEO_ERROR_100_COUNT(429, 180),
     /**
      *
      *
@@ -37506,7 +39196,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_101_COUNT = 181;</code>
      */
-    VIDEO_ERROR_101_COUNT(409, 181),
+    VIDEO_ERROR_101_COUNT(430, 181),
     /**
      *
      *
@@ -37524,7 +39214,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_102_COUNT = 182;</code>
      */
-    VIDEO_ERROR_102_COUNT(410, 182),
+    VIDEO_ERROR_102_COUNT(431, 182),
     /**
      *
      *
@@ -37542,7 +39232,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_200_COUNT = 183;</code>
      */
-    VIDEO_ERROR_200_COUNT(411, 183),
+    VIDEO_ERROR_200_COUNT(432, 183),
     /**
      *
      *
@@ -37560,7 +39250,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_201_COUNT = 184;</code>
      */
-    VIDEO_ERROR_201_COUNT(412, 184),
+    VIDEO_ERROR_201_COUNT(433, 184),
     /**
      *
      *
@@ -37578,7 +39268,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_202_COUNT = 185;</code>
      */
-    VIDEO_ERROR_202_COUNT(413, 185),
+    VIDEO_ERROR_202_COUNT(434, 185),
     /**
      *
      *
@@ -37596,7 +39286,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_203_COUNT = 186;</code>
      */
-    VIDEO_ERROR_203_COUNT(414, 186),
+    VIDEO_ERROR_203_COUNT(435, 186),
     /**
      *
      *
@@ -37614,7 +39304,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_300_COUNT = 187;</code>
      */
-    VIDEO_ERROR_300_COUNT(415, 187),
+    VIDEO_ERROR_300_COUNT(436, 187),
     /**
      *
      *
@@ -37632,7 +39322,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_301_COUNT = 188;</code>
      */
-    VIDEO_ERROR_301_COUNT(416, 188),
+    VIDEO_ERROR_301_COUNT(437, 188),
     /**
      *
      *
@@ -37650,7 +39340,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_302_COUNT = 189;</code>
      */
-    VIDEO_ERROR_302_COUNT(417, 189),
+    VIDEO_ERROR_302_COUNT(438, 189),
     /**
      *
      *
@@ -37668,7 +39358,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_303_COUNT = 190;</code>
      */
-    VIDEO_ERROR_303_COUNT(418, 190),
+    VIDEO_ERROR_303_COUNT(439, 190),
     /**
      *
      *
@@ -37686,7 +39376,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_400_COUNT = 191;</code>
      */
-    VIDEO_ERROR_400_COUNT(419, 191),
+    VIDEO_ERROR_400_COUNT(440, 191),
     /**
      *
      *
@@ -37704,7 +39394,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_401_COUNT = 192;</code>
      */
-    VIDEO_ERROR_401_COUNT(420, 192),
+    VIDEO_ERROR_401_COUNT(441, 192),
     /**
      *
      *
@@ -37722,7 +39412,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_402_COUNT = 193;</code>
      */
-    VIDEO_ERROR_402_COUNT(421, 193),
+    VIDEO_ERROR_402_COUNT(442, 193),
     /**
      *
      *
@@ -37740,7 +39430,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_403_COUNT = 194;</code>
      */
-    VIDEO_ERROR_403_COUNT(422, 194),
+    VIDEO_ERROR_403_COUNT(443, 194),
     /**
      *
      *
@@ -37758,7 +39448,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_405_COUNT = 195;</code>
      */
-    VIDEO_ERROR_405_COUNT(423, 195),
+    VIDEO_ERROR_405_COUNT(444, 195),
     /**
      *
      *
@@ -37776,7 +39466,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_406_COUNT = 196;</code>
      */
-    VIDEO_ERROR_406_COUNT(424, 196),
+    VIDEO_ERROR_406_COUNT(445, 196),
     /**
      *
      *
@@ -37794,7 +39484,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_407_COUNT = 197;</code>
      */
-    VIDEO_ERROR_407_COUNT(425, 197),
+    VIDEO_ERROR_407_COUNT(446, 197),
     /**
      *
      *
@@ -37812,7 +39502,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_408_COUNT = 198;</code>
      */
-    VIDEO_ERROR_408_COUNT(426, 198),
+    VIDEO_ERROR_408_COUNT(447, 198),
     /**
      *
      *
@@ -37830,7 +39520,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_409_COUNT = 199;</code>
      */
-    VIDEO_ERROR_409_COUNT(427, 199),
+    VIDEO_ERROR_409_COUNT(448, 199),
     /**
      *
      *
@@ -37848,7 +39538,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_410_COUNT = 200;</code>
      */
-    VIDEO_ERROR_410_COUNT(428, 200),
+    VIDEO_ERROR_410_COUNT(449, 200),
     /**
      *
      *
@@ -37866,7 +39556,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_500_COUNT = 201;</code>
      */
-    VIDEO_ERROR_500_COUNT(429, 201),
+    VIDEO_ERROR_500_COUNT(450, 201),
     /**
      *
      *
@@ -37884,7 +39574,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_501_COUNT = 202;</code>
      */
-    VIDEO_ERROR_501_COUNT(430, 202),
+    VIDEO_ERROR_501_COUNT(451, 202),
     /**
      *
      *
@@ -37902,7 +39592,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_502_COUNT = 203;</code>
      */
-    VIDEO_ERROR_502_COUNT(431, 203),
+    VIDEO_ERROR_502_COUNT(452, 203),
     /**
      *
      *
@@ -37920,7 +39610,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_503_COUNT = 204;</code>
      */
-    VIDEO_ERROR_503_COUNT(432, 204),
+    VIDEO_ERROR_503_COUNT(453, 204),
     /**
      *
      *
@@ -37938,7 +39628,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_600_COUNT = 205;</code>
      */
-    VIDEO_ERROR_600_COUNT(433, 205),
+    VIDEO_ERROR_600_COUNT(454, 205),
     /**
      *
      *
@@ -37956,7 +39646,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_601_COUNT = 206;</code>
      */
-    VIDEO_ERROR_601_COUNT(434, 206),
+    VIDEO_ERROR_601_COUNT(455, 206),
     /**
      *
      *
@@ -37974,7 +39664,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_602_COUNT = 207;</code>
      */
-    VIDEO_ERROR_602_COUNT(435, 207),
+    VIDEO_ERROR_602_COUNT(456, 207),
     /**
      *
      *
@@ -37992,7 +39682,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_603_COUNT = 208;</code>
      */
-    VIDEO_ERROR_603_COUNT(436, 208),
+    VIDEO_ERROR_603_COUNT(457, 208),
     /**
      *
      *
@@ -38010,7 +39700,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_604_COUNT = 209;</code>
      */
-    VIDEO_ERROR_604_COUNT(437, 209),
+    VIDEO_ERROR_604_COUNT(458, 209),
     /**
      *
      *
@@ -38028,7 +39718,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_900_COUNT = 210;</code>
      */
-    VIDEO_ERROR_900_COUNT(438, 210),
+    VIDEO_ERROR_900_COUNT(459, 210),
     /**
      *
      *
@@ -38046,7 +39736,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_ERROR_901_COUNT = 211;</code>
      */
-    VIDEO_ERROR_901_COUNT(439, 211),
+    VIDEO_ERROR_901_COUNT(460, 211),
     /**
      *
      *
@@ -38065,7 +39755,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_INTERACTION_AVERAGE_INTERACTION_RATE = 92;</code>
      */
-    VIDEO_INTERACTION_AVERAGE_INTERACTION_RATE(440, 92),
+    VIDEO_INTERACTION_AVERAGE_INTERACTION_RATE(461, 92),
     /**
      *
      *
@@ -38084,7 +39774,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_INTERACTION_COLLAPSES = 93;</code>
      */
-    VIDEO_INTERACTION_COLLAPSES(441, 93),
+    VIDEO_INTERACTION_COLLAPSES(462, 93),
     /**
      *
      *
@@ -38102,7 +39792,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_INTERACTION_EXPANDS = 95;</code>
      */
-    VIDEO_INTERACTION_EXPANDS(442, 95),
+    VIDEO_INTERACTION_EXPANDS(463, 95),
     /**
      *
      *
@@ -38120,7 +39810,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_INTERACTION_FULL_SCREENS = 96;</code>
      */
-    VIDEO_INTERACTION_FULL_SCREENS(443, 96),
+    VIDEO_INTERACTION_FULL_SCREENS(464, 96),
     /**
      *
      *
@@ -38139,7 +39829,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_INTERACTION_MUTES = 97;</code>
      */
-    VIDEO_INTERACTION_MUTES(444, 97),
+    VIDEO_INTERACTION_MUTES(465, 97),
     /**
      *
      *
@@ -38157,7 +39847,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_INTERACTION_PAUSES = 98;</code>
      */
-    VIDEO_INTERACTION_PAUSES(445, 98),
+    VIDEO_INTERACTION_PAUSES(466, 98),
     /**
      *
      *
@@ -38175,7 +39865,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_INTERACTION_RESUMES = 99;</code>
      */
-    VIDEO_INTERACTION_RESUMES(446, 99),
+    VIDEO_INTERACTION_RESUMES(467, 99),
     /**
      *
      *
@@ -38193,7 +39883,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_INTERACTION_REWINDS = 100;</code>
      */
-    VIDEO_INTERACTION_REWINDS(447, 100),
+    VIDEO_INTERACTION_REWINDS(468, 100),
     /**
      *
      *
@@ -38211,7 +39901,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_INTERACTION_UNMUTES = 101;</code>
      */
-    VIDEO_INTERACTION_UNMUTES(448, 101),
+    VIDEO_INTERACTION_UNMUTES(469, 101),
     /**
      *
      *
@@ -38229,7 +39919,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_INTERACTION_VIDEO_SKIPS = 102;</code>
      */
-    VIDEO_INTERACTION_VIDEO_SKIPS(449, 102),
+    VIDEO_INTERACTION_VIDEO_SKIPS(470, 102),
     /**
      *
      *
@@ -38247,7 +39937,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_MONETIZABLE_CONTENT_VIEWS = 601;</code>
      */
-    VIDEO_MONETIZABLE_CONTENT_VIEWS(450, 601),
+    VIDEO_MONETIZABLE_CONTENT_VIEWS(471, 601),
     /**
      *
      *
@@ -38265,7 +39955,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_CREATIVE_SERVES = 139;</code>
      */
-    VIDEO_REAL_TIME_CREATIVE_SERVES(451, 139),
+    VIDEO_REAL_TIME_CREATIVE_SERVES(472, 139),
     /**
      *
      *
@@ -38283,7 +39973,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_100_COUNT = 143;</code>
      */
-    VIDEO_REAL_TIME_ERROR_100_COUNT(452, 143),
+    VIDEO_REAL_TIME_ERROR_100_COUNT(473, 143),
     /**
      *
      *
@@ -38301,7 +39991,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_101_COUNT = 144;</code>
      */
-    VIDEO_REAL_TIME_ERROR_101_COUNT(453, 144),
+    VIDEO_REAL_TIME_ERROR_101_COUNT(474, 144),
     /**
      *
      *
@@ -38319,7 +40009,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_102_COUNT = 145;</code>
      */
-    VIDEO_REAL_TIME_ERROR_102_COUNT(454, 145),
+    VIDEO_REAL_TIME_ERROR_102_COUNT(475, 145),
     /**
      *
      *
@@ -38337,7 +40027,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_200_COUNT = 146;</code>
      */
-    VIDEO_REAL_TIME_ERROR_200_COUNT(455, 146),
+    VIDEO_REAL_TIME_ERROR_200_COUNT(476, 146),
     /**
      *
      *
@@ -38355,7 +40045,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_201_COUNT = 147;</code>
      */
-    VIDEO_REAL_TIME_ERROR_201_COUNT(456, 147),
+    VIDEO_REAL_TIME_ERROR_201_COUNT(477, 147),
     /**
      *
      *
@@ -38373,7 +40063,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_202_COUNT = 148;</code>
      */
-    VIDEO_REAL_TIME_ERROR_202_COUNT(457, 148),
+    VIDEO_REAL_TIME_ERROR_202_COUNT(478, 148),
     /**
      *
      *
@@ -38391,7 +40081,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_203_COUNT = 149;</code>
      */
-    VIDEO_REAL_TIME_ERROR_203_COUNT(458, 149),
+    VIDEO_REAL_TIME_ERROR_203_COUNT(479, 149),
     /**
      *
      *
@@ -38409,7 +40099,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_300_COUNT = 150;</code>
      */
-    VIDEO_REAL_TIME_ERROR_300_COUNT(459, 150),
+    VIDEO_REAL_TIME_ERROR_300_COUNT(480, 150),
     /**
      *
      *
@@ -38427,7 +40117,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_301_COUNT = 151;</code>
      */
-    VIDEO_REAL_TIME_ERROR_301_COUNT(460, 151),
+    VIDEO_REAL_TIME_ERROR_301_COUNT(481, 151),
     /**
      *
      *
@@ -38445,7 +40135,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_302_COUNT = 152;</code>
      */
-    VIDEO_REAL_TIME_ERROR_302_COUNT(461, 152),
+    VIDEO_REAL_TIME_ERROR_302_COUNT(482, 152),
     /**
      *
      *
@@ -38463,7 +40153,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_303_COUNT = 153;</code>
      */
-    VIDEO_REAL_TIME_ERROR_303_COUNT(462, 153),
+    VIDEO_REAL_TIME_ERROR_303_COUNT(483, 153),
     /**
      *
      *
@@ -38481,7 +40171,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_400_COUNT = 154;</code>
      */
-    VIDEO_REAL_TIME_ERROR_400_COUNT(463, 154),
+    VIDEO_REAL_TIME_ERROR_400_COUNT(484, 154),
     /**
      *
      *
@@ -38499,7 +40189,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_401_COUNT = 155;</code>
      */
-    VIDEO_REAL_TIME_ERROR_401_COUNT(464, 155),
+    VIDEO_REAL_TIME_ERROR_401_COUNT(485, 155),
     /**
      *
      *
@@ -38517,7 +40207,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_402_COUNT = 156;</code>
      */
-    VIDEO_REAL_TIME_ERROR_402_COUNT(465, 156),
+    VIDEO_REAL_TIME_ERROR_402_COUNT(486, 156),
     /**
      *
      *
@@ -38535,7 +40225,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_403_COUNT = 157;</code>
      */
-    VIDEO_REAL_TIME_ERROR_403_COUNT(466, 157),
+    VIDEO_REAL_TIME_ERROR_403_COUNT(487, 157),
     /**
      *
      *
@@ -38553,7 +40243,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_405_COUNT = 158;</code>
      */
-    VIDEO_REAL_TIME_ERROR_405_COUNT(467, 158),
+    VIDEO_REAL_TIME_ERROR_405_COUNT(488, 158),
     /**
      *
      *
@@ -38571,7 +40261,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_406_COUNT = 159;</code>
      */
-    VIDEO_REAL_TIME_ERROR_406_COUNT(468, 159),
+    VIDEO_REAL_TIME_ERROR_406_COUNT(489, 159),
     /**
      *
      *
@@ -38589,7 +40279,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_407_COUNT = 160;</code>
      */
-    VIDEO_REAL_TIME_ERROR_407_COUNT(469, 160),
+    VIDEO_REAL_TIME_ERROR_407_COUNT(490, 160),
     /**
      *
      *
@@ -38607,7 +40297,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_408_COUNT = 161;</code>
      */
-    VIDEO_REAL_TIME_ERROR_408_COUNT(470, 161),
+    VIDEO_REAL_TIME_ERROR_408_COUNT(491, 161),
     /**
      *
      *
@@ -38625,7 +40315,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_409_COUNT = 162;</code>
      */
-    VIDEO_REAL_TIME_ERROR_409_COUNT(471, 162),
+    VIDEO_REAL_TIME_ERROR_409_COUNT(492, 162),
     /**
      *
      *
@@ -38643,7 +40333,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_410_COUNT = 163;</code>
      */
-    VIDEO_REAL_TIME_ERROR_410_COUNT(472, 163),
+    VIDEO_REAL_TIME_ERROR_410_COUNT(493, 163),
     /**
      *
      *
@@ -38661,7 +40351,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_500_COUNT = 164;</code>
      */
-    VIDEO_REAL_TIME_ERROR_500_COUNT(473, 164),
+    VIDEO_REAL_TIME_ERROR_500_COUNT(494, 164),
     /**
      *
      *
@@ -38679,7 +40369,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_501_COUNT = 165;</code>
      */
-    VIDEO_REAL_TIME_ERROR_501_COUNT(474, 165),
+    VIDEO_REAL_TIME_ERROR_501_COUNT(495, 165),
     /**
      *
      *
@@ -38697,7 +40387,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_502_COUNT = 166;</code>
      */
-    VIDEO_REAL_TIME_ERROR_502_COUNT(475, 166),
+    VIDEO_REAL_TIME_ERROR_502_COUNT(496, 166),
     /**
      *
      *
@@ -38715,7 +40405,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_503_COUNT = 167;</code>
      */
-    VIDEO_REAL_TIME_ERROR_503_COUNT(476, 167),
+    VIDEO_REAL_TIME_ERROR_503_COUNT(497, 167),
     /**
      *
      *
@@ -38733,7 +40423,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_600_COUNT = 168;</code>
      */
-    VIDEO_REAL_TIME_ERROR_600_COUNT(477, 168),
+    VIDEO_REAL_TIME_ERROR_600_COUNT(498, 168),
     /**
      *
      *
@@ -38751,7 +40441,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_601_COUNT = 169;</code>
      */
-    VIDEO_REAL_TIME_ERROR_601_COUNT(478, 169),
+    VIDEO_REAL_TIME_ERROR_601_COUNT(499, 169),
     /**
      *
      *
@@ -38769,7 +40459,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_602_COUNT = 170;</code>
      */
-    VIDEO_REAL_TIME_ERROR_602_COUNT(479, 170),
+    VIDEO_REAL_TIME_ERROR_602_COUNT(500, 170),
     /**
      *
      *
@@ -38787,7 +40477,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_603_COUNT = 171;</code>
      */
-    VIDEO_REAL_TIME_ERROR_603_COUNT(480, 171),
+    VIDEO_REAL_TIME_ERROR_603_COUNT(501, 171),
     /**
      *
      *
@@ -38805,7 +40495,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_604_COUNT = 172;</code>
      */
-    VIDEO_REAL_TIME_ERROR_604_COUNT(481, 172),
+    VIDEO_REAL_TIME_ERROR_604_COUNT(502, 172),
     /**
      *
      *
@@ -38823,7 +40513,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_900_COUNT = 173;</code>
      */
-    VIDEO_REAL_TIME_ERROR_900_COUNT(482, 173),
+    VIDEO_REAL_TIME_ERROR_900_COUNT(503, 173),
     /**
      *
      *
@@ -38841,7 +40531,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_ERROR_901_COUNT = 174;</code>
      */
-    VIDEO_REAL_TIME_ERROR_901_COUNT(483, 174),
+    VIDEO_REAL_TIME_ERROR_901_COUNT(504, 174),
     /**
      *
      *
@@ -38859,7 +40549,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_IMPRESSIONS = 138;</code>
      */
-    VIDEO_REAL_TIME_IMPRESSIONS(484, 138),
+    VIDEO_REAL_TIME_IMPRESSIONS(505, 138),
     /**
      *
      *
@@ -38877,7 +40567,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_MATCHED_QUERIES = 140;</code>
      */
-    VIDEO_REAL_TIME_MATCHED_QUERIES(485, 140),
+    VIDEO_REAL_TIME_MATCHED_QUERIES(506, 140),
     /**
      *
      *
@@ -38895,7 +40585,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_TOTAL_ERROR_COUNT = 175;</code>
      */
-    VIDEO_REAL_TIME_TOTAL_ERROR_COUNT(486, 175),
+    VIDEO_REAL_TIME_TOTAL_ERROR_COUNT(507, 175),
     /**
      *
      *
@@ -38913,7 +40603,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_TOTAL_QUERIES = 142;</code>
      */
-    VIDEO_REAL_TIME_TOTAL_QUERIES(487, 142),
+    VIDEO_REAL_TIME_TOTAL_QUERIES(508, 142),
     /**
      *
      *
@@ -38931,7 +40621,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_REAL_TIME_UNMATCHED_QUERIES = 141;</code>
      */
-    VIDEO_REAL_TIME_UNMATCHED_QUERIES(488, 141),
+    VIDEO_REAL_TIME_UNMATCHED_QUERIES(509, 141),
     /**
      *
      *
@@ -38950,7 +40640,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_TRUE_OPPORTUNITIES_TOTAL_BREAK_END = 279;</code>
      */
-    VIDEO_TRUE_OPPORTUNITIES_TOTAL_BREAK_END(489, 279),
+    VIDEO_TRUE_OPPORTUNITIES_TOTAL_BREAK_END(510, 279),
     /**
      *
      *
@@ -38969,7 +40659,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_TRUE_OPPORTUNITIES_TOTAL_BREAK_START = 280;</code>
      */
-    VIDEO_TRUE_OPPORTUNITIES_TOTAL_BREAK_START(490, 280),
+    VIDEO_TRUE_OPPORTUNITIES_TOTAL_BREAK_START(511, 280),
     /**
      *
      *
@@ -38988,7 +40678,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_TRUE_OPPORTUNITIES_TOTAL_CAPPED_OPPORTUNITIES_ADBREAK = 281;</code>
      */
-    VIDEO_TRUE_OPPORTUNITIES_TOTAL_CAPPED_OPPORTUNITIES_ADBREAK(491, 281),
+    VIDEO_TRUE_OPPORTUNITIES_TOTAL_CAPPED_OPPORTUNITIES_ADBREAK(512, 281),
     /**
      *
      *
@@ -39007,7 +40697,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_TRUE_OPPORTUNITIES_TOTAL_CAPPED_OPPORTUNITIES_SUBPOD = 282;</code>
      */
-    VIDEO_TRUE_OPPORTUNITIES_TOTAL_CAPPED_OPPORTUNITIES_SUBPOD(492, 282),
+    VIDEO_TRUE_OPPORTUNITIES_TOTAL_CAPPED_OPPORTUNITIES_SUBPOD(513, 282),
     /**
      *
      *
@@ -39025,7 +40715,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_TRUE_OPPORTUNITIES_TOTAL_DURATION_ADBREAK = 283;</code>
      */
-    VIDEO_TRUE_OPPORTUNITIES_TOTAL_DURATION_ADBREAK(493, 283),
+    VIDEO_TRUE_OPPORTUNITIES_TOTAL_DURATION_ADBREAK(514, 283),
     /**
      *
      *
@@ -39043,7 +40733,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_TRUE_OPPORTUNITIES_TOTAL_DURATION_SUBPOD = 284;</code>
      */
-    VIDEO_TRUE_OPPORTUNITIES_TOTAL_DURATION_SUBPOD(494, 284),
+    VIDEO_TRUE_OPPORTUNITIES_TOTAL_DURATION_SUBPOD(515, 284),
     /**
      *
      *
@@ -39061,7 +40751,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_TRUE_OPPORTUNITIES_TOTAL_MATCHED_DURATION_ADBREAK = 285;</code>
      */
-    VIDEO_TRUE_OPPORTUNITIES_TOTAL_MATCHED_DURATION_ADBREAK(495, 285),
+    VIDEO_TRUE_OPPORTUNITIES_TOTAL_MATCHED_DURATION_ADBREAK(516, 285),
     /**
      *
      *
@@ -39079,7 +40769,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_TRUE_OPPORTUNITIES_TOTAL_MATCHED_DURATION_SUBPOD = 286;</code>
      */
-    VIDEO_TRUE_OPPORTUNITIES_TOTAL_MATCHED_DURATION_SUBPOD(496, 286),
+    VIDEO_TRUE_OPPORTUNITIES_TOTAL_MATCHED_DURATION_SUBPOD(517, 286),
     /**
      *
      *
@@ -39097,7 +40787,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_TRUE_OPPORTUNITIES_TOTAL_MATCHED_OPPORTUNITIES_ADBREAK = 287;</code>
      */
-    VIDEO_TRUE_OPPORTUNITIES_TOTAL_MATCHED_OPPORTUNITIES_ADBREAK(497, 287),
+    VIDEO_TRUE_OPPORTUNITIES_TOTAL_MATCHED_OPPORTUNITIES_ADBREAK(518, 287),
     /**
      *
      *
@@ -39115,7 +40805,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_TRUE_OPPORTUNITIES_TOTAL_MATCHED_OPPORTUNITIES_SUBPOD = 288;</code>
      */
-    VIDEO_TRUE_OPPORTUNITIES_TOTAL_MATCHED_OPPORTUNITIES_SUBPOD(498, 288),
+    VIDEO_TRUE_OPPORTUNITIES_TOTAL_MATCHED_OPPORTUNITIES_SUBPOD(519, 288),
     /**
      *
      *
@@ -39133,7 +40823,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_TRUE_OPPORTUNITIES_TOTAL_VIEWED_OPPORTUNITIES_ADBREAK = 289;</code>
      */
-    VIDEO_TRUE_OPPORTUNITIES_TOTAL_VIEWED_OPPORTUNITIES_ADBREAK(499, 289),
+    VIDEO_TRUE_OPPORTUNITIES_TOTAL_VIEWED_OPPORTUNITIES_ADBREAK(520, 289),
     /**
      *
      *
@@ -39151,7 +40841,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_TRUE_OPPORTUNITIES_TOTAL_VIEWED_OPPORTUNITIES_SUBPOD = 290;</code>
      */
-    VIDEO_TRUE_OPPORTUNITIES_TOTAL_VIEWED_OPPORTUNITIES_SUBPOD(500, 290),
+    VIDEO_TRUE_OPPORTUNITIES_TOTAL_VIEWED_OPPORTUNITIES_SUBPOD(521, 290),
     /**
      *
      *
@@ -39169,7 +40859,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_TRUE_VIEWS = 392;</code>
      */
-    VIDEO_TRUE_VIEWS(501, 392),
+    VIDEO_TRUE_VIEWS(522, 392),
     /**
      *
      *
@@ -39187,7 +40877,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_TRUE_VIEW_SKIP_RATE = 393;</code>
      */
-    VIDEO_TRUE_VIEW_SKIP_RATE(502, 393),
+    VIDEO_TRUE_VIEW_SKIP_RATE(523, 393),
     /**
      *
      *
@@ -39206,7 +40896,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_TRUE_VIEW_VIEW_THROUGH_RATE = 394;</code>
      */
-    VIDEO_TRUE_VIEW_VIEW_THROUGH_RATE(503, 394),
+    VIDEO_TRUE_VIEW_VIEW_THROUGH_RATE(524, 394),
     /**
      *
      *
@@ -39225,7 +40915,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_VIEWERSHIP_AUTO_PLAYS = 103;</code>
      */
-    VIDEO_VIEWERSHIP_AUTO_PLAYS(504, 103),
+    VIDEO_VIEWERSHIP_AUTO_PLAYS(525, 103),
     /**
      *
      *
@@ -39243,7 +40933,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_VIEWERSHIP_AVERAGE_VIEW_RATE = 104;</code>
      */
-    VIDEO_VIEWERSHIP_AVERAGE_VIEW_RATE(505, 104),
+    VIDEO_VIEWERSHIP_AVERAGE_VIEW_RATE(526, 104),
     /**
      *
      *
@@ -39261,7 +40951,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_VIEWERSHIP_AVERAGE_VIEW_TIME = 105;</code>
      */
-    VIDEO_VIEWERSHIP_AVERAGE_VIEW_TIME(506, 105),
+    VIDEO_VIEWERSHIP_AVERAGE_VIEW_TIME(527, 105),
     /**
      *
      *
@@ -39280,7 +40970,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_VIEWERSHIP_CLICK_TO_PLAYS = 106;</code>
      */
-    VIDEO_VIEWERSHIP_CLICK_TO_PLAYS(507, 106),
+    VIDEO_VIEWERSHIP_CLICK_TO_PLAYS(528, 106),
     /**
      *
      *
@@ -39298,7 +40988,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_VIEWERSHIP_COMPLETES = 107;</code>
      */
-    VIDEO_VIEWERSHIP_COMPLETES(508, 107),
+    VIDEO_VIEWERSHIP_COMPLETES(529, 107),
     /**
      *
      *
@@ -39316,7 +41006,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_VIEWERSHIP_COMPLETION_RATE = 108;</code>
      */
-    VIDEO_VIEWERSHIP_COMPLETION_RATE(509, 108),
+    VIDEO_VIEWERSHIP_COMPLETION_RATE(530, 108),
     /**
      *
      *
@@ -39335,7 +41025,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_VIEWERSHIP_ENGAGED_VIEWS = 109;</code>
      */
-    VIDEO_VIEWERSHIP_ENGAGED_VIEWS(510, 109),
+    VIDEO_VIEWERSHIP_ENGAGED_VIEWS(531, 109),
     /**
      *
      *
@@ -39353,7 +41043,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_VIEWERSHIP_FIRST_QUARTILES = 110;</code>
      */
-    VIDEO_VIEWERSHIP_FIRST_QUARTILES(511, 110),
+    VIDEO_VIEWERSHIP_FIRST_QUARTILES(532, 110),
     /**
      *
      *
@@ -39371,7 +41061,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_VIEWERSHIP_MIDPOINTS = 111;</code>
      */
-    VIDEO_VIEWERSHIP_MIDPOINTS(512, 111),
+    VIDEO_VIEWERSHIP_MIDPOINTS(533, 111),
     /**
      *
      *
@@ -39389,7 +41079,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_VIEWERSHIP_SKIP_BUTTONS_SHOWN = 112;</code>
      */
-    VIDEO_VIEWERSHIP_SKIP_BUTTONS_SHOWN(513, 112),
+    VIDEO_VIEWERSHIP_SKIP_BUTTONS_SHOWN(534, 112),
     /**
      *
      *
@@ -39407,7 +41097,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_VIEWERSHIP_STARTS = 113;</code>
      */
-    VIDEO_VIEWERSHIP_STARTS(514, 113),
+    VIDEO_VIEWERSHIP_STARTS(535, 113),
     /**
      *
      *
@@ -39425,7 +41115,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_VIEWERSHIP_THIRD_QUARTILES = 114;</code>
      */
-    VIDEO_VIEWERSHIP_THIRD_QUARTILES(515, 114),
+    VIDEO_VIEWERSHIP_THIRD_QUARTILES(536, 114),
     /**
      *
      *
@@ -39444,7 +41134,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_VIEWERSHIP_TOTAL_ERROR_COUNT = 115;</code>
      */
-    VIDEO_VIEWERSHIP_TOTAL_ERROR_COUNT(516, 115),
+    VIDEO_VIEWERSHIP_TOTAL_ERROR_COUNT(537, 115),
     /**
      *
      *
@@ -39462,7 +41152,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_VIEWERSHIP_TOTAL_ERROR_RATE = 94;</code>
      */
-    VIDEO_VIEWERSHIP_TOTAL_ERROR_RATE(517, 94),
+    VIDEO_VIEWERSHIP_TOTAL_ERROR_RATE(538, 94),
     /**
      *
      *
@@ -39480,7 +41170,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_VIEWERSHIP_VIDEO_LENGTH = 116;</code>
      */
-    VIDEO_VIEWERSHIP_VIDEO_LENGTH(518, 116),
+    VIDEO_VIEWERSHIP_VIDEO_LENGTH(539, 116),
     /**
      *
      *
@@ -39498,7 +41188,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>VIDEO_VIEWERSHIP_VIEW_THROUGH_RATE = 117;</code>
      */
-    VIDEO_VIEWERSHIP_VIEW_THROUGH_RATE(519, 117),
+    VIDEO_VIEWERSHIP_VIEW_THROUGH_RATE(540, 117),
     /**
      *
      *
@@ -39517,7 +41207,26 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>YIELD_GROUP_AUCTIONS_WON = 80;</code>
      */
-    YIELD_GROUP_AUCTIONS_WON(520, 80),
+    YIELD_GROUP_AUCTIONS_WON(541, 80),
+    /**
+     *
+     *
+     * <pre>
+     * Total yield group impressions counted when creative begins to render.
+     *
+     *
+     *
+     * Corresponds to "Yield group begin to render impressions" in the Ad
+     * Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>YIELD_GROUP_BEGIN_TO_RENDER_IMPRESSIONS = 743;</code>
+     */
+    YIELD_GROUP_BEGIN_TO_RENDER_IMPRESSIONS(542, 743),
     /**
      *
      *
@@ -39536,7 +41245,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>YIELD_GROUP_BIDS = 81;</code>
      */
-    YIELD_GROUP_BIDS(521, 81),
+    YIELD_GROUP_BIDS(543, 81),
     /**
      *
      *
@@ -39555,7 +41264,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>YIELD_GROUP_BIDS_IN_AUCTION = 82;</code>
      */
-    YIELD_GROUP_BIDS_IN_AUCTION(522, 82),
+    YIELD_GROUP_BIDS_IN_AUCTION(544, 82),
     /**
      *
      *
@@ -39574,7 +41283,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>YIELD_GROUP_CALLOUTS = 83;</code>
      */
-    YIELD_GROUP_CALLOUTS(523, 83),
+    YIELD_GROUP_CALLOUTS(545, 83),
     /**
      *
      *
@@ -39593,7 +41302,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>YIELD_GROUP_ESTIMATED_CPM = 88;</code>
      */
-    YIELD_GROUP_ESTIMATED_CPM(524, 88),
+    YIELD_GROUP_ESTIMATED_CPM(546, 88),
     /**
      *
      *
@@ -39612,7 +41321,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>YIELD_GROUP_ESTIMATED_REVENUE = 87;</code>
      */
-    YIELD_GROUP_ESTIMATED_REVENUE(525, 87),
+    YIELD_GROUP_ESTIMATED_REVENUE(547, 87),
     /**
      *
      *
@@ -39631,7 +41340,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>YIELD_GROUP_IMPRESSIONS = 85;</code>
      */
-    YIELD_GROUP_IMPRESSIONS(526, 85),
+    YIELD_GROUP_IMPRESSIONS(548, 85),
     /**
      *
      *
@@ -39650,7 +41359,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>YIELD_GROUP_MEDIATION_FILL_RATE = 89;</code>
      */
-    YIELD_GROUP_MEDIATION_FILL_RATE(527, 89),
+    YIELD_GROUP_MEDIATION_FILL_RATE(549, 89),
     /**
      *
      *
@@ -39669,7 +41378,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>YIELD_GROUP_MEDIATION_MATCHED_QUERIES = 86;</code>
      */
-    YIELD_GROUP_MEDIATION_MATCHED_QUERIES(528, 86),
+    YIELD_GROUP_MEDIATION_MATCHED_QUERIES(550, 86),
     /**
      *
      *
@@ -39687,7 +41396,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>YIELD_GROUP_MEDIATION_PASSBACKS = 118;</code>
      */
-    YIELD_GROUP_MEDIATION_PASSBACKS(529, 118),
+    YIELD_GROUP_MEDIATION_PASSBACKS(551, 118),
     /**
      *
      *
@@ -39707,7 +41416,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>YIELD_GROUP_MEDIATION_THIRD_PARTY_ECPM = 90;</code>
      */
-    YIELD_GROUP_MEDIATION_THIRD_PARTY_ECPM(530, 90),
+    YIELD_GROUP_MEDIATION_THIRD_PARTY_ECPM(552, 90),
     /**
      *
      *
@@ -39728,7 +41437,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>YIELD_GROUP_REVENUE_PAID_THROUGH_MCM_AUTOPAYMENT = 215;</code>
      */
-    YIELD_GROUP_REVENUE_PAID_THROUGH_MCM_AUTOPAYMENT(531, 215),
+    YIELD_GROUP_REVENUE_PAID_THROUGH_MCM_AUTOPAYMENT(553, 215),
     /**
      *
      *
@@ -39747,7 +41456,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      * <code>YIELD_GROUP_SUCCESSFUL_RESPONSES = 84;</code>
      */
-    YIELD_GROUP_SUCCESSFUL_RESPONSES(532, 84),
+    YIELD_GROUP_SUCCESSFUL_RESPONSES(554, 84),
     UNRECOGNIZED(-1, -1),
     ;
 
@@ -39765,7 +41474,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Deprecated. This metric has been renamed to
+     * Deprecated: This metric has been renamed to
      * `AD_SERVER_UNFILTERED_DOWNLOADED_IMPRESSIONS`.
      * The server will normalize any requests using this value to
      * `AD_SERVER_UNFILTERED_DOWNLOADED_IMPRESSIONS`.
@@ -40600,6 +42309,26 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
+     * Total impressions counted when creative begins to render for AdSense.
+     *
+     *
+     *
+     * Corresponds to "AdSense begin to render impressions" in the Ad Manager
+     * UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>ADSENSE_BEGIN_TO_RENDER_IMPRESSIONS = 749;</code>
+     */
+    public static final int ADSENSE_BEGIN_TO_RENDER_IMPRESSIONS_VALUE = 749;
+
+    /**
+     *
+     *
+     * <pre>
      * Number of clicks delivered by AdSense demand channel.
      *
      *
@@ -40773,6 +42502,26 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      * <code>ADSENSE_REVENUE = 25;</code>
      */
     public static final int ADSENSE_REVENUE_VALUE = 25;
+
+    /**
+     *
+     *
+     * <pre>
+     * The cost per item purchased.
+     *
+     *
+     *
+     * Corresponds to "Advertiser cost per attributed item purchased" in the Ad
+     * Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `MONEY`
+     * </pre>
+     *
+     * <code>ADVERTISER_COST_PER_ATTRIBUTED_ITEM_PURCHASED = 747;</code>
+     */
+    public static final int ADVERTISER_COST_PER_ATTRIBUTED_ITEM_PURCHASED_VALUE = 747;
 
     /**
      *
@@ -41023,6 +42772,26 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      * <code>AD_EXCHANGE_AVERAGE_ECPM = 18;</code>
      */
     public static final int AD_EXCHANGE_AVERAGE_ECPM_VALUE = 18;
+
+    /**
+     *
+     *
+     * <pre>
+     * The impressions counted when creative begins to render for Ad Exchange.
+     *
+     *
+     *
+     * Corresponds to "Ad Exchange begin to render impressions" in the Ad
+     * Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>AD_EXCHANGE_BEGIN_TO_RENDER_IMPRESSIONS = 706;</code>
+     */
+    public static final int AD_EXCHANGE_BEGIN_TO_RENDER_IMPRESSIONS_VALUE = 706;
 
     /**
      *
@@ -41430,6 +43199,25 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      * <code>AD_EXCHANGE_PLUS_YIELD_GROUP_REVENUE = 254;</code>
      */
     public static final int AD_EXCHANGE_PLUS_YIELD_GROUP_REVENUE_VALUE = 254;
+
+    /**
+     *
+     *
+     * <pre>
+     * The ratio of impressions to responses served in Ad Exchange.
+     *
+     *
+     *
+     * Corresponds to "Ad Exchange render rate" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `PERCENT`
+     * </pre>
+     *
+     * <code>AD_EXCHANGE_RENDER_RATE = 759;</code>
+     */
+    public static final int AD_EXCHANGE_RENDER_RATE_VALUE = 759;
 
     /**
      *
@@ -42466,7 +44254,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Deprecated. This metric has been renamed to
+     * Deprecated: This metric has been renamed to
      * `AD_SERVER_UNFILTERED_DOWNLOADED_IMPRESSIONS`.
      * The server will normalize any requests using this value to
      * `AD_SERVER_UNFILTERED_DOWNLOADED_IMPRESSIONS`.
@@ -43636,6 +45424,47 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
+     * The number of purchased items that were attributed to a view or click as
+     * defined by the sponsored product ad's line item settings.
+     *
+     *
+     *
+     * Corresponds to "Attributed items purchased" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>ATTRIBUTED_ITEMS_PURCHASED = 745;</code>
+     */
+    public static final int ATTRIBUTED_ITEMS_PURCHASED_VALUE = 745;
+
+    /**
+     *
+     *
+     * <pre>
+     * The percent of revenue the retailer made on attributed items purchased
+     * compared to the advertiser's ad spend for those items. Return on Ad
+     * Spend
+     *
+     *
+     *
+     * Corresponds to "Attributed items purchased ROAS" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `PERCENT`
+     * </pre>
+     *
+     * <code>ATTRIBUTED_ITEMS_PURCHASED_ROAS = 748;</code>
+     */
+    public static final int ATTRIBUTED_ITEMS_PURCHASED_ROAS_VALUE = 748;
+
+    /**
+     *
+     *
+     * <pre>
      * Cost of the audience segment.
      *
      *
@@ -43806,6 +45635,25 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      * <code>AVERAGE_SESSION_SECONDS = 228;</code>
      */
     public static final int AVERAGE_SESSION_SECONDS_VALUE = 228;
+
+    /**
+     *
+     *
+     * <pre>
+     * Total impressions counted when creative begins to render.
+     *
+     *
+     *
+     * Corresponds to "Total begin to render impressions" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>BEGIN_TO_RENDER_IMPRESSIONS = 751;</code>
+     */
+    public static final int BEGIN_TO_RENDER_IMPRESSIONS_VALUE = 751;
 
     /**
      *
@@ -44557,6 +46405,27 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
+     * Number of times a European regulations fallback message was shown to
+     * users.
+     *
+     *
+     *
+     * Corresponds to "European regulations fallback messages shown" in the Ad
+     * Manager UI.
+     *
+     * Compatible with the following report types: `PRIVACY_AND_MESSAGING`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>EUROPEAN_REGULATIONS_FALLBACK_MESSAGES_SHOWN = 766;</code>
+     */
+    public static final int EUROPEAN_REGULATIONS_FALLBACK_MESSAGES_SHOWN_VALUE = 766;
+
+    /**
+     *
+     *
+     * <pre>
      * Number of times a European regulations message was shown to users.
      *
      *
@@ -44572,6 +46441,27 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      * <code>EUROPEAN_REGULATIONS_MESSAGES_SHOWN = 272;</code>
      */
     public static final int EUROPEAN_REGULATIONS_MESSAGES_SHOWN_VALUE = 272;
+
+    /**
+     *
+     *
+     * <pre>
+     * Number of times a non-blocking European regulations message was shown to
+     * users.
+     *
+     *
+     *
+     * Corresponds to "European regulations non-blocking messages shown" in the
+     * Ad Manager UI.
+     *
+     * Compatible with the following report types: `PRIVACY_AND_MESSAGING`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>EUROPEAN_REGULATIONS_NON_BLOCKING_MESSAGES_SHOWN = 767;</code>
+     */
+    public static final int EUROPEAN_REGULATIONS_NON_BLOCKING_MESSAGES_SHOWN_VALUE = 767;
 
     /**
      *
@@ -45507,6 +47397,126 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
+     * The number of times the video played to completion for off-property
+     * campaigns.
+     *
+     *
+     *
+     * Corresponds to "Off-property completes" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `OFF_PROPERTY_CAMPAIGNS`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>OFF_PROPERTY_VIDEO_COMPLETES = 754;</code>
+     */
+    public static final int OFF_PROPERTY_VIDEO_COMPLETES_VALUE = 754;
+
+    /**
+     *
+     *
+     * <pre>
+     * The number of engaged views for off-property campaigns: ad is viewed
+     * to completion or for 30s, whichever comes first.
+     *
+     *
+     *
+     * Corresponds to "Off-property engaged views" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `OFF_PROPERTY_CAMPAIGNS`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>OFF_PROPERTY_VIDEO_ENGAGED_VIEWS = 755;</code>
+     */
+    public static final int OFF_PROPERTY_VIDEO_ENGAGED_VIEWS_VALUE = 755;
+
+    /**
+     *
+     *
+     * <pre>
+     * The number of times the video played to 25% of its length for
+     * off-property campaigns.
+     *
+     *
+     *
+     * Corresponds to "Off-property first quartiles" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `OFF_PROPERTY_CAMPAIGNS`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>OFF_PROPERTY_VIDEO_FIRST_QUARTILES = 756;</code>
+     */
+    public static final int OFF_PROPERTY_VIDEO_FIRST_QUARTILES_VALUE = 756;
+
+    /**
+     *
+     *
+     * <pre>
+     * The number of times the video reached its midpoint during play for off-
+     * property campaigns.
+     *
+     *
+     *
+     * Corresponds to "Off-property midpoints" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `OFF_PROPERTY_CAMPAIGNS`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>OFF_PROPERTY_VIDEO_MIDPOINTS = 757;</code>
+     */
+    public static final int OFF_PROPERTY_VIDEO_MIDPOINTS_VALUE = 757;
+
+    /**
+     *
+     *
+     * <pre>
+     * The number of impressions where the video was played for off-property
+     * campaigns.
+     *
+     *
+     *
+     * Corresponds to "Off-property starts" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `OFF_PROPERTY_CAMPAIGNS`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>OFF_PROPERTY_VIDEO_STARTS = 753;</code>
+     */
+    public static final int OFF_PROPERTY_VIDEO_STARTS_VALUE = 753;
+
+    /**
+     *
+     *
+     * <pre>
+     * The number of times the video played to 75% of its length for
+     * off-property campaigns.
+     *
+     *
+     *
+     * Corresponds to "Off-property third quartiles" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `OFF_PROPERTY_CAMPAIGNS`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>OFF_PROPERTY_VIDEO_THIRD_QUARTILES = 758;</code>
+     */
+    public static final int OFF_PROPERTY_VIDEO_THIRD_QUARTILES_VALUE = 758;
+
+    /**
+     *
+     *
+     * <pre>
      * Average effective cost-per-thousand-impressions earned from the mediation
      * on-platform multiple call, excluding CPD value.
      *
@@ -46269,6 +48279,28 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      * <code>REVENUE = 36;</code>
      */
     public static final int REVENUE_VALUE = 36;
+
+    /**
+     *
+     *
+     * <pre>
+     * The total amount users paid for items that were attributed to a view or
+     * click as defined by the sponsored product ad's line item settings. This
+     * value is revenue for the retailer.
+     *
+     *
+     *
+     * Corresponds to "Revenue on attributed items purchased" in the Ad Manager
+     * UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `MONEY`
+     * </pre>
+     *
+     * <code>REVENUE_ON_ATTRIBUTED_ITEMS_PURCHASED = 746;</code>
+     */
+    public static final int REVENUE_ON_ATTRIBUTED_ITEMS_PURCHASED_VALUE = 746;
 
     /**
      *
@@ -47157,6 +49189,106 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      * <code>SESSIONS = 239;</code>
      */
     public static final int SESSIONS_VALUE = 239;
+
+    /**
+     *
+     *
+     * <pre>
+     * The number of successfully matched ad requests for sponsored placement.
+     *
+     *
+     *
+     * Corresponds to "Sponsored placement matched ad requests" in the Ad
+     * Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>SPONSORED_PLACEMENT_MATCHED_AD_REQUESTS = 725;</code>
+     */
+    public static final int SPONSORED_PLACEMENT_MATCHED_AD_REQUESTS_VALUE = 725;
+
+    /**
+     *
+     *
+     * <pre>
+     * The number of successfully matched requests for sponsored placement
+     * divided by the total number of requests for sponsored placement.
+     *
+     *
+     *
+     * Corresponds to "Sponsored placement slot fill rate" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `PERCENT`
+     * </pre>
+     *
+     * <code>SPONSORED_PLACEMENT_SLOT_FILL_RATE = 726;</code>
+     */
+    public static final int SPONSORED_PLACEMENT_SLOT_FILL_RATE_VALUE = 726;
+
+    /**
+     *
+     *
+     * <pre>
+     * The total number of ad requests for sponsored placement.
+     *
+     *
+     *
+     * Corresponds to "Sponsored placement total ad requests" in the Ad Manager
+     * UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>SPONSORED_PLACEMENT_TOTAL_AD_REQUESTS = 727;</code>
+     */
+    public static final int SPONSORED_PLACEMENT_TOTAL_AD_REQUESTS_VALUE = 727;
+
+    /**
+     *
+     *
+     * <pre>
+     * The number of unmatched ad requests for sponsored placement.
+     *
+     *
+     *
+     * Corresponds to "Sponsored placement unmatched ad requests" in the Ad
+     * Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>SPONSORED_PLACEMENT_UNMATCHED_AD_REQUESTS = 728;</code>
+     */
+    public static final int SPONSORED_PLACEMENT_UNMATCHED_AD_REQUESTS_VALUE = 728;
+
+    /**
+     *
+     *
+     * <pre>
+     * The number of successfully matched requests for sponsored product
+     * divided by the total number of requests for sponsored product.
+     *
+     *
+     *
+     * Corresponds to "Sponsored product match rate" in the Ad Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `PERCENT`
+     * </pre>
+     *
+     * <code>SPONSORED_PRODUCT_MATCH_RATE = 729;</code>
+     */
+    public static final int SPONSORED_PRODUCT_MATCH_RATE_VALUE = 729;
 
     /**
      *
@@ -50101,6 +52233,26 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
+     * Total yield group impressions counted when creative begins to render.
+     *
+     *
+     *
+     * Corresponds to "Yield group begin to render impressions" in the Ad
+     * Manager UI.
+     *
+     * Compatible with the following report types: `HISTORICAL`
+     *
+     * Data format: `INTEGER`
+     * </pre>
+     *
+     * <code>YIELD_GROUP_BEGIN_TO_RENDER_IMPRESSIONS = 743;</code>
+     */
+    public static final int YIELD_GROUP_BEGIN_TO_RENDER_IMPRESSIONS_VALUE = 743;
+
+    /**
+     *
+     *
+     * <pre>
      * Number of bids received from Open Bidding buyers, regardless of whether
      * the returned bid competes in an auction.
      *
@@ -50445,6 +52597,8 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
           return ADSENSE_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS_RATE;
         case 26:
           return ADSENSE_AVERAGE_ECPM;
+        case 749:
+          return ADSENSE_BEGIN_TO_RENDER_IMPRESSIONS;
         case 23:
           return ADSENSE_CLICKS;
         case 24:
@@ -50463,6 +52617,8 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
           return ADSENSE_RESPONSES_SERVED;
         case 25:
           return ADSENSE_REVENUE;
+        case 747:
+          return ADVERTISER_COST_PER_ATTRIBUTED_ITEM_PURCHASED;
         case 79:
           return AD_EXCHANGE_ACTIVE_VIEW_AVERAGE_VIEWABLE_TIME;
         case 76:
@@ -50487,6 +52643,8 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
           return AD_EXCHANGE_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS_RATE;
         case 18:
           return AD_EXCHANGE_AVERAGE_ECPM;
+        case 706:
+          return AD_EXCHANGE_BEGIN_TO_RENDER_IMPRESSIONS;
         case 15:
           return AD_EXCHANGE_CLICKS;
         case 244:
@@ -50527,6 +52685,8 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
           return AD_EXCHANGE_PLUS_YIELD_GROUP_IMPRESSIONS;
         case 254:
           return AD_EXCHANGE_PLUS_YIELD_GROUP_REVENUE;
+        case 759:
+          return AD_EXCHANGE_RENDER_RATE;
         case 42:
           return AD_EXCHANGE_RESPONSES_SERVED;
         case 17:
@@ -50741,6 +52901,10 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
           return ATN_VALID_AD_REQUESTS;
         case 390:
           return ATN_YIELD_GROUP_MEDIATION_PASSBACKS;
+        case 745:
+          return ATTRIBUTED_ITEMS_PURCHASED;
+        case 748:
+          return ATTRIBUTED_ITEMS_PURCHASED_ROAS;
         case 558:
           return AUDIENCE_SEGMENT_COST;
         case 37:
@@ -50759,6 +52923,8 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
           return AVERAGE_REVENUE_PER_USER;
         case 228:
           return AVERAGE_SESSION_SECONDS;
+        case 751:
+          return BEGIN_TO_RENDER_IMPRESSIONS;
         case 443:
           return BIDS;
         case 444:
@@ -50835,8 +53001,12 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
           return EUROPEAN_REGULATIONS_CONSENT_RATE;
         case 271:
           return EUROPEAN_REGULATIONS_CUSTOM_CONSENT_RATE;
+        case 766:
+          return EUROPEAN_REGULATIONS_FALLBACK_MESSAGES_SHOWN;
         case 272:
           return EUROPEAN_REGULATIONS_MESSAGES_SHOWN;
+        case 767:
+          return EUROPEAN_REGULATIONS_NON_BLOCKING_MESSAGES_SHOWN;
         case 273:
           return EUROPEAN_REGULATIONS_NO_CONSENT_RATE;
         case 258:
@@ -50931,6 +53101,18 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
           return OFF_PROPERTY_SPEND;
         case 403:
           return OFF_PROPERTY_SPEND_ECPM;
+        case 754:
+          return OFF_PROPERTY_VIDEO_COMPLETES;
+        case 755:
+          return OFF_PROPERTY_VIDEO_ENGAGED_VIEWS;
+        case 756:
+          return OFF_PROPERTY_VIDEO_FIRST_QUARTILES;
+        case 757:
+          return OFF_PROPERTY_VIDEO_MIDPOINTS;
+        case 753:
+          return OFF_PROPERTY_VIDEO_STARTS;
+        case 758:
+          return OFF_PROPERTY_VIDEO_THIRD_QUARTILES;
         case 678:
           return ON_PLATFORM_MULTIPLE_CALL_ECPM;
         case 676:
@@ -51009,6 +53191,8 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
           return RETENTION;
         case 36:
           return REVENUE;
+        case 746:
+          return REVENUE_ON_ATTRIBUTED_ITEMS_PURCHASED;
         case 214:
           return REVENUE_PAID_THROUGH_MCM_AUTOPAYMENT;
         case 560:
@@ -51099,6 +53283,16 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
           return SERVER_SIDE_UNWRAPPING_TIMEOUTS;
         case 239:
           return SESSIONS;
+        case 725:
+          return SPONSORED_PLACEMENT_MATCHED_AD_REQUESTS;
+        case 726:
+          return SPONSORED_PLACEMENT_SLOT_FILL_RATE;
+        case 727:
+          return SPONSORED_PLACEMENT_TOTAL_AD_REQUESTS;
+        case 728:
+          return SPONSORED_PLACEMENT_UNMATCHED_AD_REQUESTS;
+        case 729:
+          return SPONSORED_PRODUCT_MATCH_RATE;
         case 455:
           return TAG_LOAD_TO_FIRST_AD_REQUEST_0_500_PERCENT;
         case 457:
@@ -51403,6 +53597,8 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
           return VIDEO_VIEWERSHIP_VIEW_THROUGH_RATE;
         case 80:
           return YIELD_GROUP_AUCTIONS_WON;
+        case 743:
+          return YIELD_GROUP_BEGIN_TO_RENDER_IMPRESSIONS;
         case 81:
           return YIELD_GROUP_BIDS;
         case 82:
@@ -51504,6 +53700,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
         ADSENSE_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS_DISTRIBUTION,
         ADSENSE_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS_RATE,
         ADSENSE_AVERAGE_ECPM,
+        ADSENSE_BEGIN_TO_RENDER_IMPRESSIONS,
         ADSENSE_CLICKS,
         ADSENSE_CTR,
         ADSENSE_IMPRESSIONS,
@@ -51513,6 +53710,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
         ADSENSE_PERCENT_REVENUE_WITHOUT_CPD,
         ADSENSE_RESPONSES_SERVED,
         ADSENSE_REVENUE,
+        ADVERTISER_COST_PER_ATTRIBUTED_ITEM_PURCHASED,
         AD_EXCHANGE_ACTIVE_VIEW_AVERAGE_VIEWABLE_TIME,
         AD_EXCHANGE_ACTIVE_VIEW_ELIGIBLE_IMPRESSIONS,
         AD_EXCHANGE_ACTIVE_VIEW_MEASURABLE_IMPRESSIONS,
@@ -51525,6 +53723,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
         AD_EXCHANGE_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS_DISTRIBUTION,
         AD_EXCHANGE_ACTIVE_VIEW_VIEWABLE_IMPRESSIONS_RATE,
         AD_EXCHANGE_AVERAGE_ECPM,
+        AD_EXCHANGE_BEGIN_TO_RENDER_IMPRESSIONS,
         AD_EXCHANGE_CLICKS,
         AD_EXCHANGE_CPC,
         AD_EXCHANGE_CTR,
@@ -51545,6 +53744,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
         AD_EXCHANGE_PLUS_YIELD_GROUP_ECPM,
         AD_EXCHANGE_PLUS_YIELD_GROUP_IMPRESSIONS,
         AD_EXCHANGE_PLUS_YIELD_GROUP_REVENUE,
+        AD_EXCHANGE_RENDER_RATE,
         AD_EXCHANGE_RESPONSES_SERVED,
         AD_EXCHANGE_REVENUE,
         AD_EXCHANGE_REVENUE_PAID_THROUGH_MCM_AUTOPAYMENT,
@@ -51653,6 +53853,8 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
         ATN_TOTAL_LOADED_ADS,
         ATN_VALID_AD_REQUESTS,
         ATN_YIELD_GROUP_MEDIATION_PASSBACKS,
+        ATTRIBUTED_ITEMS_PURCHASED,
+        ATTRIBUTED_ITEMS_PURCHASED_ROAS,
         AUDIENCE_SEGMENT_COST,
         AVERAGE_ECPM,
         AVERAGE_ECPM_WITHOUT_CPD,
@@ -51662,6 +53864,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
         AVERAGE_PURCHASE_REVENUE_PER_PAYING_USER,
         AVERAGE_REVENUE_PER_USER,
         AVERAGE_SESSION_SECONDS,
+        BEGIN_TO_RENDER_IMPRESSIONS,
         BIDS,
         BID_AVERAGE_CPM,
         BOUNCE_RATE,
@@ -51700,7 +53903,9 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
         ENGAGEMENT_RATE,
         EUROPEAN_REGULATIONS_CONSENT_RATE,
         EUROPEAN_REGULATIONS_CUSTOM_CONSENT_RATE,
+        EUROPEAN_REGULATIONS_FALLBACK_MESSAGES_SHOWN,
         EUROPEAN_REGULATIONS_MESSAGES_SHOWN,
+        EUROPEAN_REGULATIONS_NON_BLOCKING_MESSAGES_SHOWN,
         EUROPEAN_REGULATIONS_NO_CONSENT_RATE,
         FILL_RATE,
         GOOGLE_ANALYTICS_CLICKS,
@@ -51748,6 +53953,12 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
         OFF_PROPERTY_REVENUE,
         OFF_PROPERTY_SPEND,
         OFF_PROPERTY_SPEND_ECPM,
+        OFF_PROPERTY_VIDEO_COMPLETES,
+        OFF_PROPERTY_VIDEO_ENGAGED_VIEWS,
+        OFF_PROPERTY_VIDEO_FIRST_QUARTILES,
+        OFF_PROPERTY_VIDEO_MIDPOINTS,
+        OFF_PROPERTY_VIDEO_STARTS,
+        OFF_PROPERTY_VIDEO_THIRD_QUARTILES,
         ON_PLATFORM_MULTIPLE_CALL_ECPM,
         ON_PLATFORM_MULTIPLE_CALL_IMPRESSIONS,
         ON_PLATFORM_MULTIPLE_CALL_REVENUE,
@@ -51787,6 +53998,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
         RESPONSES_SERVED,
         RETENTION,
         REVENUE,
+        REVENUE_ON_ATTRIBUTED_ITEMS_PURCHASED,
         REVENUE_PAID_THROUGH_MCM_AUTOPAYMENT,
         REVENUE_VERIFICATION_CPD_REVENUE,
         REVENUE_VERIFICATION_GROSS_CPD_REVENUE,
@@ -51832,6 +54044,11 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
         SERVER_SIDE_UNWRAPPING_SUCCESSFUL_RESPONSES,
         SERVER_SIDE_UNWRAPPING_TIMEOUTS,
         SESSIONS,
+        SPONSORED_PLACEMENT_MATCHED_AD_REQUESTS,
+        SPONSORED_PLACEMENT_SLOT_FILL_RATE,
+        SPONSORED_PLACEMENT_TOTAL_AD_REQUESTS,
+        SPONSORED_PLACEMENT_UNMATCHED_AD_REQUESTS,
+        SPONSORED_PRODUCT_MATCH_RATE,
         TAG_LOAD_TO_FIRST_AD_REQUEST_0_500_PERCENT,
         TAG_LOAD_TO_FIRST_AD_REQUEST_1000_2000_PERCENT,
         TAG_LOAD_TO_FIRST_AD_REQUEST_2000_4000_PERCENT,
@@ -51984,6 +54201,7 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
         VIDEO_VIEWERSHIP_VIDEO_LENGTH,
         VIDEO_VIEWERSHIP_VIEW_THROUGH_RATE,
         YIELD_GROUP_AUCTIONS_WON,
+        YIELD_GROUP_BEGIN_TO_RENDER_IMPRESSIONS,
         YIELD_GROUP_BIDS,
         YIELD_GROUP_BIDS_IN_AUCTION,
         YIELD_GROUP_CALLOUTS,
@@ -65462,8 +67680,8 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
    * <pre>
    * A flag for a report. Flags are used show if certain thresholds are met.
    * Result rows that match the filter will have the corresponding
-   * [MetricValueGroup.flagValues][MetricValueGroup] index set to true.
-   * For more information about flags see:
+   * [ReportDataTable.MetricValueGroup.flagValues][google.ads.admanager.v1.ReportDataTable.MetricValueGroup.flag_values]
+   * index set to true. For more information about flags see:
    * https://support.google.com/admanager/answer/15079975
    * </pre>
    *
@@ -65833,8 +68051,8 @@ public final class ReportDefinition extends com.google.protobuf.GeneratedMessage
      * <pre>
      * A flag for a report. Flags are used show if certain thresholds are met.
      * Result rows that match the filter will have the corresponding
-     * [MetricValueGroup.flagValues][MetricValueGroup] index set to true.
-     * For more information about flags see:
+     * [ReportDataTable.MetricValueGroup.flagValues][google.ads.admanager.v1.ReportDataTable.MetricValueGroup.flag_values]
+     * index set to true. For more information about flags see:
      * https://support.google.com/admanager/answer/15079975
      * </pre>
      *

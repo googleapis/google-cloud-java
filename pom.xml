@@ -37,21 +37,14 @@
     <module>java-apphub</module>
     <module>java-appoptimize</module>
     <module>java-apptopology</module>
-    <module>java-area120-tables</module>
     <module>java-artifact-registry</module>
     <module>java-asset</module>
     <module>java-assured-workloads</module>
     <module>java-auditmanager</module>
-    <module>java-automl</module>
     <module>java-backstory</module>
     <module>java-backupdr</module>
     <module>java-bare-metal-solution</module>
     <module>java-batch</module>
-    <module>java-beyondcorp-appconnections</module>
-    <module>java-beyondcorp-appconnectors</module>
-    <module>java-beyondcorp-appgateways</module>
-    <module>java-beyondcorp-clientconnectorservices</module>
-    <module>java-beyondcorp-clientgateways</module>
     <module>java-biglake</module>
     <module>java-biglake-hive</module>
     <module>java-bigquery</module>
@@ -103,6 +96,7 @@
     <module>java-datastore</module>
     <module>java-datastream</module>
     <module>java-deploy</module>
+    <module>java-designcenter</module>
     <module>java-developerconnect</module>
     <module>java-developerknowledge</module>
     <module>java-devicestreaming</module>
@@ -145,8 +139,6 @@
     <module>java-ids</module>
     <module>java-infra-manager</module>
     <module>java-iot</module>
-    <module>java-java-shopping-merchant-issue-resolution</module>
-    <module>java-java-shopping-merchant-order-tracking</module>
     <module>java-kms</module>
     <module>java-kmsinventory</module>
     <module>java-language</module>
@@ -188,6 +180,7 @@
     <module>java-networkservices</module>
     <module>java-notebooks</module>
     <module>java-notification</module>
+    <module>java-observability</module>
     <module>java-optimization</module>
     <module>java-oracledatabase</module>
     <module>java-orchestration-airflow</module>
@@ -236,9 +229,11 @@
     <module>java-shopping-merchant-conversions</module>
     <module>java-shopping-merchant-datasources</module>
     <module>java-shopping-merchant-inventories</module>
+    <module>java-shopping-merchant-issue-resolution</module>
     <module>java-shopping-merchant-lfp</module>
     <module>java-shopping-merchant-loyaltycustomers</module>
     <module>java-shopping-merchant-notifications</module>
+    <module>java-shopping-merchant-order-tracking</module>
     <module>java-shopping-merchant-product-studio</module>
     <module>java-shopping-merchant-products</module>
     <module>java-shopping-merchant-promotions</module>

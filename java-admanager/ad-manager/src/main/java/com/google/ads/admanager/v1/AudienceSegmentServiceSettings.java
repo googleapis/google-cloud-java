@@ -105,6 +105,32 @@ public class AudienceSegmentServiceSettings extends ClientSettings<AudienceSegme
     return ((AudienceSegmentServiceStubSettings) getStubSettings()).listAudienceSegmentsSettings();
   }
 
+  /** Returns the object with the settings used for calls to createAudienceSegment. */
+  public UnaryCallSettings<CreateAudienceSegmentRequest, AudienceSegment>
+      createAudienceSegmentSettings() {
+    return ((AudienceSegmentServiceStubSettings) getStubSettings()).createAudienceSegmentSettings();
+  }
+
+  /** Returns the object with the settings used for calls to batchCreateAudienceSegments. */
+  public UnaryCallSettings<BatchCreateAudienceSegmentsRequest, BatchCreateAudienceSegmentsResponse>
+      batchCreateAudienceSegmentsSettings() {
+    return ((AudienceSegmentServiceStubSettings) getStubSettings())
+        .batchCreateAudienceSegmentsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateAudienceSegment. */
+  public UnaryCallSettings<UpdateAudienceSegmentRequest, AudienceSegment>
+      updateAudienceSegmentSettings() {
+    return ((AudienceSegmentServiceStubSettings) getStubSettings()).updateAudienceSegmentSettings();
+  }
+
+  /** Returns the object with the settings used for calls to batchUpdateAudienceSegments. */
+  public UnaryCallSettings<BatchUpdateAudienceSegmentsRequest, BatchUpdateAudienceSegmentsResponse>
+      batchUpdateAudienceSegmentsSettings() {
+    return ((AudienceSegmentServiceStubSettings) getStubSettings())
+        .batchUpdateAudienceSegmentsSettings();
+  }
+
   /** Returns the object with the settings used for calls to batchActivateAudienceSegments. */
   public UnaryCallSettings<
           BatchActivateAudienceSegmentsRequest, BatchActivateAudienceSegmentsResponse>
@@ -255,6 +281,32 @@ public class AudienceSegmentServiceSettings extends ClientSettings<AudienceSegme
             ListAudienceSegmentsPagedResponse>
         listAudienceSegmentsSettings() {
       return getStubSettingsBuilder().listAudienceSegmentsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createAudienceSegment. */
+    public UnaryCallSettings.Builder<CreateAudienceSegmentRequest, AudienceSegment>
+        createAudienceSegmentSettings() {
+      return getStubSettingsBuilder().createAudienceSegmentSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to batchCreateAudienceSegments. */
+    public UnaryCallSettings.Builder<
+            BatchCreateAudienceSegmentsRequest, BatchCreateAudienceSegmentsResponse>
+        batchCreateAudienceSegmentsSettings() {
+      return getStubSettingsBuilder().batchCreateAudienceSegmentsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateAudienceSegment. */
+    public UnaryCallSettings.Builder<UpdateAudienceSegmentRequest, AudienceSegment>
+        updateAudienceSegmentSettings() {
+      return getStubSettingsBuilder().updateAudienceSegmentSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to batchUpdateAudienceSegments. */
+    public UnaryCallSettings.Builder<
+            BatchUpdateAudienceSegmentsRequest, BatchUpdateAudienceSegmentsResponse>
+        batchUpdateAudienceSegmentsSettings() {
+      return getStubSettingsBuilder().batchUpdateAudienceSegmentsSettings();
     }
 
     /** Returns the builder for the settings used for calls to batchActivateAudienceSegments. */

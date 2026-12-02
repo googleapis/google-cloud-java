@@ -209,7 +209,7 @@ public class TransactionMockServerTest extends AbstractMockServerTest {
     SpannerPool.closeSpannerPool();
     for (Dialect dialect : new Dialect[] {Dialect.POSTGRESQL, Dialect.GOOGLE_STANDARD_SQL}) {
       mockSpanner.putStatementResult(
-          MockSpannerServiceImpl.StatementResult.detectMetadataResult(dialect));
+          MockSpannerServiceImpl.StatementResult.detectDialectResult(dialect));
 
       try (Connection connection = super.createConnection()) {
         for (IsolationLevel isolationLevel :
@@ -260,7 +260,7 @@ public class TransactionMockServerTest extends AbstractMockServerTest {
   public void testSetTransactionIsolationLevel() {
     SpannerPool.closeSpannerPool();
     mockSpanner.putStatementResult(
-        MockSpannerServiceImpl.StatementResult.detectMetadataResult(Dialect.POSTGRESQL));
+        MockSpannerServiceImpl.StatementResult.detectDialectResult(Dialect.POSTGRESQL));
 
     try (Connection connection = super.createConnection()) {
       for (boolean autocommit : new boolean[] {true, false}) {
@@ -299,6 +299,72 @@ public class TransactionMockServerTest extends AbstractMockServerTest {
       }
     }
     SpannerPool.closeSpannerPool();
+  }
+
+  @Test
+  public void testShowTransactionIsolationLevel() {
+    try {
+      for (IsolationLevel databaseDefault :
+          new IsolationLevel[] {
+            IsolationLevel.ISOLATION_LEVEL_UNSPECIFIED, IsolationLevel.REPEATABLE_READ
+          }) {
+        SpannerPool.closeSpannerPool();
+        mockSpanner.putStatementResult(
+            MockSpannerServiceImpl.StatementResult.detectDialectResult(
+                Dialect.POSTGRESQL, databaseDefault));
+        IsolationLevel effective =
+            isolationLevel == IsolationLevel.ISOLATION_LEVEL_UNSPECIFIED
+                ? databaseDefault
+                : isolationLevel;
+        String expected =
+            effective == IsolationLevel.REPEATABLE_READ ? "repeatable read" : "serializable";
+
+        try (Connection connection = createConnection()) {
+          assertEquals(expected, getSingleString(connection, "show transaction isolation level"));
+          assertEquals(expected, getSingleString(connection, "show transaction_isolation"));
+          assertEquals(expected, getSingleString(connection, "show default_transaction_isolation"));
+
+          connection.execute(Statement.of("set transaction isolation level repeatable read"));
+          assertEquals(
+              "repeatable read", getSingleString(connection, "show transaction_isolation"));
+          assertEquals(expected, getSingleString(connection, "show default_transaction_isolation"));
+        }
+      }
+    } finally {
+      SpannerPool.closeSpannerPool();
+      mockSpanner.putStatementResult(
+          MockSpannerServiceImpl.StatementResult.detectDialectResult(Dialect.GOOGLE_STANDARD_SQL));
+    }
+  }
+
+  @Test
+  public void testShowTransactionIsolationLevelWithUnrecognizedDatabaseDefault() {
+    try {
+      SpannerPool.closeSpannerPool();
+      mockSpanner.putStatementResult(
+          MockSpannerServiceImpl.StatementResult.detectDialectResult(
+              Dialect.POSTGRESQL, "READ COMMITTED"));
+      String expected =
+          isolationLevel == IsolationLevel.ISOLATION_LEVEL_UNSPECIFIED
+              ? "read committed"
+              : (isolationLevel == IsolationLevel.REPEATABLE_READ
+                  ? "repeatable read"
+                  : "serializable");
+
+      try (Connection connection = createConnection()) {
+        assertEquals(expected, getSingleString(connection, "show transaction isolation level"));
+        assertEquals(expected, getSingleString(connection, "show transaction_isolation"));
+        assertEquals(expected, getSingleString(connection, "show default_transaction_isolation"));
+
+        connection.execute(Statement.of("set transaction isolation level repeatable read"));
+        assertEquals("repeatable read", getSingleString(connection, "show transaction_isolation"));
+        assertEquals(expected, getSingleString(connection, "show default_transaction_isolation"));
+      }
+    } finally {
+      SpannerPool.closeSpannerPool();
+      mockSpanner.putStatementResult(
+          MockSpannerServiceImpl.StatementResult.detectDialectResult(Dialect.GOOGLE_STANDARD_SQL));
+    }
   }
 
   @Test
@@ -397,6 +463,13 @@ public class TransactionMockServerTest extends AbstractMockServerTest {
         assertFalse(result.next());
       }
       connection.commit();
+    }
+  }
+
+  private static String getSingleString(Connection connection, String sql) {
+    try (ResultSet resultSet = connection.executeQuery(Statement.of(sql))) {
+      assertTrue(resultSet.next());
+      return resultSet.getString(0);
     }
   }
 }

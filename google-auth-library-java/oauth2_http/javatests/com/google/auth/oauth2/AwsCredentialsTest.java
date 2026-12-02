@@ -165,10 +165,19 @@ class AwsCredentialsTest extends BaseSerializationTest {
     assertEquals(
         transportFactory.transport.getServiceAccountAccessToken(), accessToken.getTokenValue());
 
-    // Validate metrics header is set correctly on the sts request.
+    // Requests 0..2 are the AWS metadata calls from sourceCredentials (no duplicate outer fetch),
+    // request 3 is the STS token exchange, and request 4 is the IAM generateAccessToken call.
+    assertEquals(5, transportFactory.transport.getRequests().size());
+    assertEquals(
+        transportFactory.transport.getStsUrl(),
+        transportFactory.transport.getRequests().get(3).getUrl());
     Map<String, List<String>> headers =
-        transportFactory.transport.getRequests().get(6).getHeaders();
+        transportFactory.transport.getRequests().get(3).getHeaders();
     ExternalAccountCredentialsTest.validateMetricsHeader(headers, "aws", true, false);
+
+    // A second refresh while the intermediate STS token is still valid should only call IAM.
+    awsCredential.refreshAccessToken();
+    assertEquals(6, transportFactory.transport.getRequests().size());
   }
 
   @Test
@@ -206,7 +215,7 @@ class AwsCredentialsTest extends BaseSerializationTest {
 
       // Validate metrics header is set correctly on the sts request.
       Map<String, List<String>> headers =
-          transportFactory.transport.getRequests().get(6).getHeaders();
+          transportFactory.transport.getRequests().get(3).getHeaders();
       ExternalAccountCredentialsTest.validateMetricsHeader(headers, "aws", true, true);
     }
   }
@@ -1246,6 +1255,45 @@ class AwsCredentialsTest extends BaseSerializationTest {
     assertEquals(testCredentials.hashCode(), deserializedCredentials.hashCode());
     assertEquals(testCredentials.toString(), deserializedCredentials.toString());
     assertSame(Clock.SYSTEM, deserializedCredentials.clock);
+    assertNotNull(deserializedCredentials.getServiceAccountEmail());
+    assertEquals(
+        testCredentials.getServiceAccountEmail(), deserializedCredentials.getServiceAccountEmail());
+    AwsCredentials deserializedInnerSource =
+        serializeAndDeserialize(
+            (AwsCredentials) testCredentials.getImpersonatedCredentials().getSourceCredentials());
+    assertNull(deserializedInnerSource.getServiceAccountImpersonationUrl());
+    assertEquals(
+        testCredentials.getServiceAccountEmail(), deserializedInnerSource.getServiceAccountEmail());
+  }
+
+  /**
+   * Verifies that {@link AwsCredentials} can successfully refresh access tokens after being
+   * serialized and deserialized.
+   */
+  @Test
+  void serialize_refreshAccessToken_success() throws IOException, ClassNotFoundException {
+    // Uses an in-memory MockHttpTransport (no network calls) that returns canned HTTP responses
+    // for both AWS IMDS metadata endpoints and the GCP STS token exchange endpoint.
+    MockExternalAccountCredentialsTransportFactory transportFactory =
+        new MockExternalAccountCredentialsTransportFactory();
+
+    // Use an IMDS credential source so that token refresh is forced to retrieve AWS credentials
+    // and region from the metadata server via HTTP, exercising the supplier's transportFactory.
+    AwsCredentials awsCredential =
+        AwsCredentials.newBuilder(AWS_CREDENTIAL)
+            .setTokenUrl(transportFactory.transport.getStsUrl())
+            .setHttpTransportFactory(transportFactory)
+            .setCredentialSource(buildAwsCredentialSource(transportFactory))
+            .build();
+
+    AwsCredentials deserialized = serializeAndDeserialize(awsCredential);
+
+    // refreshAccessToken() calls getCredentials(), getRegion(), and the STS token endpoint,
+    // verifying that the restored transportFactory is used for all HTTP requests.
+    AccessToken accessToken = deserialized.refreshAccessToken();
+
+    // Verifies the access token returned from the simulated STS exchange matches the mock.
+    assertEquals(transportFactory.transport.getAccessToken(), accessToken.getTokenValue());
   }
 
   private static void ValidateRequest(

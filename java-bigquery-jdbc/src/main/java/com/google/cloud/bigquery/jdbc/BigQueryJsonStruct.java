@@ -36,11 +36,15 @@ class BigQueryJsonStruct extends BigQueryBaseStruct {
   private final List<FieldValue> values;
 
   public BigQueryJsonStruct(FieldList schema, FieldValue values) {
-    this(schema, values, BigQueryJdbcResultSetLogger.getLogger(BigQueryJsonStruct.class));
+    this(schema, values, false, BigQueryJdbcResultSetLogger.getLogger(BigQueryJsonStruct.class));
   }
 
-  public BigQueryJsonStruct(FieldList schema, FieldValue values, BigQueryJdbcResultSetLogger log) {
-    super(log);
+  public BigQueryJsonStruct(
+      FieldList schema,
+      FieldValue values,
+      boolean enableTimestampPicos,
+      BigQueryJdbcResultSetLogger log) {
+    super(enableTimestampPicos, log);
     this.schema = schema;
     this.values = (values == null || values.isNull()) ? null : values.getRecordValue();
   }
@@ -55,11 +59,13 @@ class BigQueryJsonStruct extends BigQueryBaseStruct {
     LOG.finestTrace("getAttributes");
     int size = schema.size();
     Object[] attributes = (Object[]) Array.newInstance(Object.class, size);
+    if (this.values == null) {
+      return attributes;
+    }
 
     for (int index = 0; index < size; index++) {
       Field currentSchema = schema.get(index);
-      FieldValue currentValue = values == null ? null : values.get(index);
-      Object coercedValue = getValue(currentSchema, currentValue);
+      Object coercedValue = getValue(currentSchema, getRawAttribute(index));
       Array.set(attributes, index, coercedValue);
     }
     return attributes;
@@ -67,14 +73,34 @@ class BigQueryJsonStruct extends BigQueryBaseStruct {
 
   private Object getValue(Field currentSchema, FieldValue currentValue) throws SQLException {
     LOG.finestTrace("getValue");
-    if (isArray(currentSchema)) {
-      return new BigQueryJsonArray(currentSchema, currentValue, this.LOG.getJsonArrayLogger());
-    } else if (isStruct(currentSchema)) {
-      return new BigQueryJsonStruct(
-          currentSchema.getSubFields(), currentValue, this.LOG.getJsonStructLogger());
-    } else {
-      return BigQueryTypeRegistry.convert(
-          currentValue, currentSchema.getType().getStandardType(), null);
+    if (currentValue == null) {
+      return null;
     }
+    if (isArray(currentSchema)) {
+      return new BigQueryJsonArray(
+          currentSchema, currentValue, this.enableTimestampPicos, this.LOG.getJsonArrayLogger());
+    }
+    if (isStruct(currentSchema)) {
+      return new BigQueryJsonStruct(
+          currentSchema.getSubFields(),
+          currentValue,
+          this.enableTimestampPicos,
+          this.LOG.getJsonStructLogger());
+    }
+    if (this.enableTimestampPicos && BigQueryTemporalUtility.isPicosecondTimestamp(currentSchema)) {
+      return BigQueryTemporalUtility.formatTimestampValue(currentValue.getStringValue(), true);
+    }
+    if (BigQueryTemporalUtility.isRange(currentSchema)) {
+      return BigQueryTemporalUtility.formatRange(
+          currentSchema, currentValue, this.enableTimestampPicos);
+    }
+    return BigQueryTypeRegistry.convert(
+        currentValue, currentSchema.getType().getStandardType(), null);
+  }
+
+  @Override
+  FieldValue getRawAttribute(int index) {
+    FieldValue currentValue = this.values.get(index);
+    return (currentValue == null || currentValue.isNull()) ? null : currentValue;
   }
 }

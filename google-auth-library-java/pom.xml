@@ -5,7 +5,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.google.auth</groupId>
   <artifactId>google-auth-library-parent</artifactId>
-  <version>1.52.0-SNAPSHOT</version><!-- {x-version-update:google-auth-library-parent:current} -->
+  <version>1.58.0</version><!-- {x-version-update:google-auth-library-parent:current} -->
   <packaging>pom</packaging>
   <name>Google Auth Library for Java</name>
   <description>Client libraries providing authentication and
@@ -26,10 +26,9 @@
       <url>https://google.oss.sonatype.org/content/repositories/snapshots</url>
     </snapshotRepository>
     <site>
-      <id>googleapis.dev</id>
-      <name>Google self-hosted documentation site</name>
-      <url>https://googleapis.dev/java/google-auth-library/${project.version}
-      </url>
+      <id>docs.cloud.google.com</id>
+      <name>Google Cloud Java API Reference</name>
+      <url>https://docs.cloud.google.com/java/docs/reference/google-auth-library/latest/overview</url>
     </site>
   </distributionManagement>
 
@@ -76,7 +75,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.google.http.version>2.2.0</project.google.http.version>
     <project.junit.version>5.11.4</project.junit.version>
-    <project.guava.version>33.6.0-jre</project.guava.version>
+    <project.guava.version>33.7.2-jre</project.guava.version>
     <project.appengine.version>2.0.33</project.appengine.version>
     <project.findbugs.version>3.0.2</project.findbugs.version>
     <deploy.autorelease>false</deploy.autorelease>
@@ -86,11 +85,11 @@
     <project.tink.version>1.15.0</project.tink.version>
     <project.slf4j.version>2.0.17</project.slf4j.version>
     <project.gson.version>2.14.0</project.gson.version>
-    <project.api-common.version>2.68.0-SNAPSHOT</project.api-common.version><!-- {x-version-update:api-common:current} -->
+    <project.api-common.version>2.74.0</project.api-common.version><!-- {x-version-update:api-common:current} -->
     <project.commons-codec.version>1.18.0</project.commons-codec.version>
     <surefire.version>3.5.2</surefire.version>
     <clirr.skip>true</clirr.skip>
-    <project.jspecify.version>1.0.0</project.jspecify.version>
+    <project.jspecify.version>1.0.1</project.jspecify.version>
   </properties>
 
   <dependencyManagement>
@@ -164,6 +163,12 @@
         <groupId>com.google.api</groupId>
         <artifactId>api-common</artifactId>
         <version>${project.api-common.version}</version>
+        <exclusions>
+          <exclusion>
+            <groupId>javax.annotation</groupId>
+            <artifactId>javax.annotation-api</artifactId>
+          </exclusion>
+        </exclusions>
       </dependency>
       <dependency>
         <groupId>dev.cel</groupId>
@@ -393,22 +398,6 @@
         </executions>
       </plugin>
       <plugin>
-        <groupId>org.codehaus.mojo</groupId>
-        <artifactId>clirr-maven-plugin</artifactId>
-        <configuration>
-          <ignoredDifferencesFile>clirr-ignored-differences.xml
-          </ignoredDifferencesFile>
-          <logResults>true</logResults>
-        </configuration>
-        <executions>
-          <execution>
-            <goals>
-              <goal>check</goal>
-            </goals>
-          </execution>
-        </executions>
-      </plugin>
-      <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-resources-plugin</artifactId>
         <version>3.3.1</version>
@@ -424,7 +413,6 @@
             <ignoredUnusedDeclaredDependency>junit:junit</ignoredUnusedDeclaredDependency>
             <!-- maven-dependency-plugin cannot detect the runtime usage of junit-jupiter-engine for executing JUnit 5+ tests. -->
             <ignoredUnusedDeclaredDependency>org.junit.jupiter:junit-jupiter-engine</ignoredUnusedDeclaredDependency>
-            <ignoredUnusedDeclaredDependency>javax.annotation:javax.annotation-api</ignoredUnusedDeclaredDependency>
           </ignoredUnusedDeclaredDependencies>
         </configuration>
       </plugin>
@@ -432,6 +420,36 @@
   </build>
 
   <profiles>
+    <profile>
+      <!-- CLIRR in a profile with the same id as java-shared-config, so the release scripts
+           (-P=-clirr-compatibility-check) do not resolve clirr-maven-plugin 2.8. Its dependency
+           tree (plexus-components 1.1.4, classworlds 1.1-alpha-2, ...) is not in Airlock
+           (b/568717591). The JDK activation keeps CLIRR on by default for CI. -->
+      <id>clirr-compatibility-check</id>
+      <activation>
+        <jdk>[1.8,)</jdk>
+      </activation>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>clirr-maven-plugin</artifactId>
+            <configuration>
+              <ignoredDifferencesFile>clirr-ignored-differences.xml
+              </ignoredDifferencesFile>
+              <logResults>true</logResults>
+            </configuration>
+            <executions>
+              <execution>
+                <goals>
+                  <goal>check</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
     <profile>
       <id>slf4j2x-test</id>
       <!--  This profile is for logging test only, use instead of the default slf4j2x  -->

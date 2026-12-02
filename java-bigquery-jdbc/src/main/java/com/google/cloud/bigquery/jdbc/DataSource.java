@@ -18,6 +18,7 @@ package com.google.cloud.bigquery.jdbc;
 
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryPropertyUtility;
 import com.google.common.base.Joiner;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
@@ -42,7 +43,8 @@ import java.util.regex.Pattern;
  * registered with a naming service based on the Java™ Naming and Directory (JNDI) API.
  */
 public class DataSource implements javax.sql.DataSource {
-  private final BigQueryJdbcCustomLogger LOG = new BigQueryJdbcCustomLogger(this.toString());
+  private static final BigQueryJdbcCustomLogger LOG =
+      new BigQueryJdbcCustomLogger(DataSource.class.getName());
   private String URL;
   static final ImmutableSet<Integer> VALID_JOB_CREATION_MODES = ImmutableSet.of(1, 2);
 
@@ -58,6 +60,7 @@ public class DataSource implements javax.sql.DataSource {
   private Map<String, String> queryProperties;
   private String logLevel;
   private Boolean enableSession;
+  private Boolean enableTimestampPicos;
   private String logPath;
   private String gcpTelemetryProjectId;
   private String gcpTelemetryCredentials;
@@ -127,6 +130,8 @@ public class DataSource implements javax.sql.DataSource {
       BigQueryJdbcUrlUtility.DEFAULT_ENABLE_GCP_LOG_EXPORTER_VALUE;
   private OpenTelemetry customOpenTelemetry;
   private boolean useGlobalOpenTelemetry = BigQueryJdbcUrlUtility.DEFAULT_USE_GLOBAL_OTEL_VALUE;
+  private Boolean enableDiagnosticTelemetry;
+  private Boolean enableGraphMetadata;
 
   // Make sure the JDBC driver class is loaded.
   static {
@@ -153,13 +158,13 @@ public class DataSource implements javax.sql.DataSource {
               BigQueryJdbcUrlUtility.ENABLE_HTAPI_PROPERTY_NAME,
               (ds, val) ->
                   ds.setEnableHighThroughputAPI(
-                      BigQueryJdbcUrlUtility.convertIntToBoolean(
+                      BigQueryJdbcUrlUtility.convertToBoolean(
                           val, BigQueryJdbcUrlUtility.ENABLE_HTAPI_PROPERTY_NAME)))
           .put(
               BigQueryJdbcUrlUtility.UNSUPPORTED_HTAPI_FALLBACK_PROPERTY_NAME,
               (ds, val) ->
                   ds.setUnsupportedHTAPIFallback(
-                      BigQueryJdbcUrlUtility.convertIntToBoolean(
+                      BigQueryJdbcUrlUtility.convertToBoolean(
                           val, BigQueryJdbcUrlUtility.UNSUPPORTED_HTAPI_FALLBACK_PROPERTY_NAME)))
           .put(
               BigQueryJdbcUrlUtility.HTAPI_MIN_TABLE_SIZE_PROPERTY_NAME,
@@ -178,8 +183,14 @@ public class DataSource implements javax.sql.DataSource {
               BigQueryJdbcUrlUtility.ENABLE_SESSION_PROPERTY_NAME,
               (ds, val) ->
                   ds.setEnableSession(
-                      BigQueryJdbcUrlUtility.convertIntToBoolean(
+                      BigQueryJdbcUrlUtility.convertToBoolean(
                           val, BigQueryJdbcUrlUtility.ENABLE_SESSION_PROPERTY_NAME)))
+          .put(
+              BigQueryJdbcUrlUtility.ENABLE_TIMESTAMP_PICOS_PROPERTY_NAME,
+              (ds, val) ->
+                  ds.setEnableTimestampPicos(
+                      BigQueryJdbcUrlUtility.convertToBoolean(
+                          val, BigQueryJdbcUrlUtility.ENABLE_TIMESTAMP_PICOS_PROPERTY_NAME)))
           .put(BigQueryJdbcUrlUtility.LOG_LEVEL_PROPERTY_NAME, DataSource::setLogLevel)
           .put(BigQueryJdbcUrlUtility.LOG_PATH_PROPERTY_NAME, DataSource::setLogPath)
           .put(
@@ -199,7 +210,7 @@ public class DataSource implements javax.sql.DataSource {
               BigQueryJdbcUrlUtility.OAUTH_ACCESS_TOKEN_READONLY_PROPERTY_NAME,
               (ds, val) ->
                   ds.setOAuthAccessTokenReadonly(
-                      BigQueryJdbcUrlUtility.convertIntToBoolean(
+                      BigQueryJdbcUrlUtility.convertToBoolean(
                           val, BigQueryJdbcUrlUtility.OAUTH_ACCESS_TOKEN_READONLY_PROPERTY_NAME)))
           .put(
               BigQueryJdbcUrlUtility.OAUTH_REFRESH_TOKEN_PROPERTY_NAME,
@@ -208,14 +219,14 @@ public class DataSource implements javax.sql.DataSource {
               BigQueryJdbcUrlUtility.USE_QUERY_CACHE_PROPERTY_NAME,
               (ds, val) ->
                   ds.setUseQueryCache(
-                      BigQueryJdbcUrlUtility.convertIntToBoolean(
+                      BigQueryJdbcUrlUtility.convertToBoolean(
                           val, BigQueryJdbcUrlUtility.USE_QUERY_CACHE_PROPERTY_NAME)))
           .put(BigQueryJdbcUrlUtility.QUERY_DIALECT_PROPERTY_NAME, DataSource::setQueryDialect)
           .put(
               BigQueryJdbcUrlUtility.ALLOW_LARGE_RESULTS_PROPERTY_NAME,
               (ds, val) ->
                   ds.setAllowLargeResults(
-                      BigQueryJdbcUrlUtility.convertIntToBoolean(
+                      BigQueryJdbcUrlUtility.convertToBoolean(
                           val, BigQueryJdbcUrlUtility.ALLOW_LARGE_RESULTS_PROPERTY_NAME)))
           .put(
               BigQueryJdbcUrlUtility.LARGE_RESULTS_TABLE_PROPERTY_NAME,
@@ -248,7 +259,7 @@ public class DataSource implements javax.sql.DataSource {
               BigQueryJdbcUrlUtility.ENABLE_WRITE_API_PROPERTY_NAME,
               (ds, val) ->
                   ds.setEnableWriteAPI(
-                      BigQueryJdbcUrlUtility.convertIntToBoolean(
+                      BigQueryJdbcUrlUtility.convertToBoolean(
                           val, BigQueryJdbcUrlUtility.ENABLE_WRITE_API_PROPERTY_NAME)))
           .put(
               BigQueryJdbcUrlUtility.ADDITIONAL_PROJECTS_PROPERTY_NAME,
@@ -257,14 +268,14 @@ public class DataSource implements javax.sql.DataSource {
               BigQueryJdbcUrlUtility.FILTER_TABLES_ON_DEFAULT_DATASET_PROPERTY_NAME,
               (ds, val) ->
                   ds.setFilterTablesOnDefaultDataset(
-                      BigQueryJdbcUrlUtility.convertIntToBoolean(
+                      BigQueryJdbcUrlUtility.convertToBoolean(
                           val,
                           BigQueryJdbcUrlUtility.FILTER_TABLES_ON_DEFAULT_DATASET_PROPERTY_NAME)))
           .put(
               BigQueryJdbcUrlUtility.ENABLE_PROJECT_DISCOVERY_PROPERTY_NAME,
               (ds, val) ->
                   ds.setEnableProjectDiscovery(
-                      BigQueryJdbcUrlUtility.convertIntToBoolean(
+                      BigQueryJdbcUrlUtility.convertToBoolean(
                           val, BigQueryJdbcUrlUtility.ENABLE_PROJECT_DISCOVERY_PROPERTY_NAME)))
           .put(
               BigQueryJdbcUrlUtility.REQUEST_GOOGLE_DRIVE_SCOPE_PROPERTY_NAME,
@@ -366,20 +377,32 @@ public class DataSource implements javax.sql.DataSource {
               BigQueryJdbcUrlUtility.ENABLE_GCP_TRACE_EXPORTER_PROPERTY_NAME,
               (ds, val) ->
                   ds.setEnableGcpTraceExporter(
-                      BigQueryJdbcUrlUtility.convertIntToBoolean(
+                      BigQueryJdbcUrlUtility.convertToBoolean(
                           val, BigQueryJdbcUrlUtility.ENABLE_GCP_TRACE_EXPORTER_PROPERTY_NAME)))
           .put(
               BigQueryJdbcUrlUtility.ENABLE_GCP_LOG_EXPORTER_PROPERTY_NAME,
               (ds, val) ->
                   ds.setEnableGcpLogExporter(
-                      BigQueryJdbcUrlUtility.convertIntToBoolean(
+                      BigQueryJdbcUrlUtility.convertToBoolean(
                           val, BigQueryJdbcUrlUtility.ENABLE_GCP_LOG_EXPORTER_PROPERTY_NAME)))
           .put(
               BigQueryJdbcUrlUtility.USE_GLOBAL_OTEL_PROPERTY_NAME,
               (ds, val) ->
                   ds.setUseGlobalOpenTelemetry(
-                      BigQueryJdbcUrlUtility.convertIntToBoolean(
+                      BigQueryJdbcUrlUtility.convertToBoolean(
                           val, BigQueryJdbcUrlUtility.USE_GLOBAL_OTEL_PROPERTY_NAME)))
+          .put(
+              BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME,
+              (ds, val) ->
+                  ds.setEnableDiagnosticTelemetry(
+                      BigQueryJdbcUrlUtility.convertToBoolean(
+                          val, BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME)))
+          .put(
+              BigQueryJdbcUrlUtility.ENABLE_GRAPH_METADATA_PROPERTY_NAME,
+              (ds, val) ->
+                  ds.setEnableGraphMetadata(
+                      BigQueryJdbcUrlUtility.convertToBoolean(
+                          val, BigQueryJdbcUrlUtility.ENABLE_GRAPH_METADATA_PROPERTY_NAME)))
           .build();
 
   public static DataSource fromUrl(String url) {
@@ -489,6 +512,11 @@ public class DataSource implements javax.sql.DataSource {
     if (this.enableSession != null) {
       connectionProperties.setProperty(
           BigQueryJdbcUrlUtility.ENABLE_SESSION_PROPERTY_NAME, String.valueOf(this.enableSession));
+    }
+    if (this.enableTimestampPicos != null) {
+      connectionProperties.setProperty(
+          BigQueryJdbcUrlUtility.ENABLE_TIMESTAMP_PICOS_PROPERTY_NAME,
+          String.valueOf(this.enableTimestampPicos));
     }
     if (this.logLevel != null) {
       connectionProperties.setProperty(
@@ -717,6 +745,14 @@ public class DataSource implements javax.sql.DataSource {
           BigQueryJdbcUrlUtility.USE_GLOBAL_OTEL_PROPERTY_NAME,
           String.valueOf(this.useGlobalOpenTelemetry));
     }
+    if (this.enableGraphMetadata != null) {
+      connectionProperties.setProperty(
+          BigQueryJdbcUrlUtility.ENABLE_GRAPH_METADATA_PROPERTY_NAME,
+          String.valueOf(this.enableGraphMetadata));
+    }
+    connectionProperties.setProperty(
+        BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME,
+        String.valueOf(getEnableDiagnosticTelemetry()));
     return connectionProperties;
   }
 
@@ -935,6 +971,16 @@ public class DataSource implements javax.sql.DataSource {
     this.enableSession = enableSession;
   }
 
+  public Boolean getEnableTimestampPicos() {
+    return enableTimestampPicos != null
+        ? enableTimestampPicos
+        : BigQueryJdbcUrlUtility.DEFAULT_ENABLE_TIMESTAMP_PICOS_VALUE;
+  }
+
+  public void setEnableTimestampPicos(Boolean enableTimestampPicos) {
+    this.enableTimestampPicos = enableTimestampPicos;
+  }
+
   public String getLogLevel() {
     return logLevel;
   }
@@ -967,10 +1013,18 @@ public class DataSource implements javax.sql.DataSource {
     this.gcpTelemetryCredentials = gcpTelemetryCredentials;
   }
 
+  /** Returns the universe domain explicitly set via URL or setter, or {@code null} if omitted. */
   public String getUniverseDomain() {
-    return universeDomain != null
-        ? universeDomain
-        : BigQueryJdbcUrlUtility.DEFAULT_UNIVERSE_DOMAIN_VALUE;
+    return BigQueryJdbcUrlUtility.normalizeUniverseDomain(universeDomain);
+  }
+
+  /**
+   * Resolves the client-endpoint universe domain from the explicit URL/DataSource setting or {@code
+   * GOOGLE_CLOUD_UNIVERSE_DOMAIN}, returning {@code null} when neither is set.
+   */
+  String resolveUniverseDomain() {
+    String explicit = getUniverseDomain();
+    return explicit != null ? explicit : BigQueryJdbcUrlUtility.getEnvUniverseDomain();
   }
 
   public void setUniverseDomain(String universeDomain) {
@@ -1477,10 +1531,14 @@ public class DataSource implements javax.sql.DataSource {
     this.byoidSubjectTokenType = byoidSubjectTokenType;
   }
 
+  /**
+   * Returns the explicit BYOID token URI if configured; otherwise derives {@code
+   * https://sts.<universeDomain>/v1/token} from the explicit universe domain.
+   */
   public String getByoidTokenUri() {
     return byoidTokenUri != null
         ? byoidTokenUri
-        : BigQueryJdbcUrlUtility.DEFAULT_BYOID_TOKEN_URI_VALUE;
+        : BigQueryJdbcUrlUtility.formatByoidTokenUri(getUniverseDomain());
   }
 
   public void setByoidTokenUri(String byoidTokenUri) {
@@ -1501,6 +1559,16 @@ public class DataSource implements javax.sql.DataSource {
 
   public void setPrivateServiceConnect(String privateServiceConnect) {
     this.privateServiceConnect = privateServiceConnect;
+  }
+
+  public boolean getEnableGraphMetadata() {
+    return enableGraphMetadata != null
+        ? enableGraphMetadata
+        : BigQueryJdbcUrlUtility.DEFAULT_ENABLE_GRAPH_METADATA_VALUE;
+  }
+
+  public void setEnableGraphMetadata(Boolean enableGraphMetadata) {
+    this.enableGraphMetadata = enableGraphMetadata;
   }
 
   @Override
@@ -1552,5 +1620,16 @@ public class DataSource implements javax.sql.DataSource {
           String.format(
               "Invalid value for %s. It must be greater than or equal to %d.", propertyName, min));
     }
+  }
+
+  public Boolean getEnableDiagnosticTelemetry() {
+    if (this.enableDiagnosticTelemetry != null) {
+      return this.enableDiagnosticTelemetry;
+    }
+    return TelemetryPropertyUtility.DEFAULT_ENABLE_DIAGNOSTIC_TELEMETRY_VALUE;
+  }
+
+  public void setEnableDiagnosticTelemetry(Boolean enableDiagnosticTelemetry) {
+    this.enableDiagnosticTelemetry = enableDiagnosticTelemetry;
   }
 }

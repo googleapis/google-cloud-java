@@ -25,9 +25,10 @@ import com.google.cloud.bigquery.FieldValue;
 import com.google.cloud.bigquery.FieldValue.Attribute;
 import com.google.cloud.bigquery.Job;
 import com.google.cloud.bigquery.Schema;
-import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
+import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.ZoneId;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.Future;
 
@@ -45,6 +46,7 @@ class BigQueryJsonResultSet extends BigQueryBaseResultSet {
   private final int fromIndex;
   private final int toIndexExclusive;
   private final Future<?>[] ownedTasks;
+  private final boolean enableTimestampPicos;
 
   private BigQueryJsonResultSet(
       Schema schema,
@@ -57,7 +59,8 @@ class BigQueryJsonResultSet extends BigQueryBaseResultSet {
       int toIndexExclusive,
       Future<?>[] ownedTasks,
       BigQuery bigQuery,
-      Job job) {
+      Job job,
+      boolean enableTimestampPicos) {
     super(bigQuery, statement, schema, isNested, job);
     this.totalRows = totalRows;
     this.buffer = buffer;
@@ -66,6 +69,7 @@ class BigQueryJsonResultSet extends BigQueryBaseResultSet {
     this.toIndexExclusive = toIndexExclusive;
     this.nestedRowIndex = fromIndex - 1;
     this.ownedTasks = ownedTasks;
+    this.enableTimestampPicos = enableTimestampPicos;
   }
 
   /**
@@ -95,7 +99,18 @@ class BigQueryJsonResultSet extends BigQueryBaseResultSet {
       Job job) {
 
     return new BigQueryJsonResultSet(
-        schema, totalRows, buffer, statement, false, null, -1, -1, ownedTasks, bigQuery, job);
+        schema,
+        totalRows,
+        buffer,
+        statement,
+        false,
+        null,
+        -1,
+        -1,
+        ownedTasks,
+        bigQuery,
+        job,
+        statement != null && statement.isEnableTimestampPicos());
   }
 
   static BigQueryJsonResultSet of(
@@ -106,7 +121,18 @@ class BigQueryJsonResultSet extends BigQueryBaseResultSet {
       Future<?>[] ownedTasks) {
 
     return new BigQueryJsonResultSet(
-        schema, totalRows, buffer, statement, false, null, -1, -1, ownedTasks, null, null);
+        schema,
+        totalRows,
+        buffer,
+        statement,
+        false,
+        null,
+        -1,
+        -1,
+        ownedTasks,
+        null,
+        null,
+        statement != null && statement.isEnableTimestampPicos());
   }
 
   static BigQueryJsonResultSet of(
@@ -127,12 +153,17 @@ class BigQueryJsonResultSet extends BigQueryBaseResultSet {
   }
 
   BigQueryJsonResultSet() {
-    super(null, null, null, false);
+    this(null);
+  }
+
+  BigQueryJsonResultSet(Schema schema) {
+    super(null, null, schema, false);
     totalRows = 0;
     buffer = null;
     fromIndex = 0;
     ownedTasks = new Future<?>[0];
     toIndexExclusive = 0;
+    this.enableTimestampPicos = false;
   }
 
   //
@@ -145,10 +176,15 @@ class BigQueryJsonResultSet extends BigQueryBaseResultSet {
    * @param cursor Points to the current record
    * @param fromIndex starting index under consideration
    * @param toIndexExclusive last index under consideration
+   * @param enableTimestampPicos whether picosecond timestamp precision is enabled
    * @return The BigQueryJsonResultSet
    */
   static BigQueryJsonResultSet getNestedResultSet(
-      Schema schema, BigQueryFieldValueListWrapper cursor, int fromIndex, int toIndexExclusive) {
+      Schema schema,
+      BigQueryFieldValueListWrapper cursor,
+      int fromIndex,
+      int toIndexExclusive,
+      boolean enableTimestampPicos) {
     return new BigQueryJsonResultSet(
         schema,
         -1,
@@ -160,7 +196,8 @@ class BigQueryJsonResultSet extends BigQueryBaseResultSet {
         toIndexExclusive,
         null,
         null,
-        null);
+        null,
+        enableTimestampPicos);
   }
 
   /* Advances the result set to the next row, returning false if no such row exists. Potentially blocking operation */
@@ -192,8 +229,9 @@ class BigQueryJsonResultSet extends BigQueryBaseResultSet {
       try {
         // Advance the cursor,Potentially blocking operation
         this.cursor = this.buffer.take();
+        checkClosed();
         if (this.cursor.getException() != null) {
-          throw new BigQueryJdbcRuntimeException(this.cursor.getException());
+          throw backgroundFetchError(this.cursor.getException());
         }
         this.rowCnt++;
         // Check for end of stream
@@ -206,9 +244,10 @@ class BigQueryJsonResultSet extends BigQueryBaseResultSet {
         return true;
 
       } catch (InterruptedException e) {
-
-        throw new BigQueryJdbcRuntimeException(
-            "Error occurred while advancing the cursor. This could happen when connection is closed while we call the next method",
+        Thread.currentThread().interrupt();
+        throw new BigQueryJdbcException(
+            "Error occurred while advancing the cursor. This could happen when connection is closed"
+                + " while we call the next method",
             e);
       }
     }
@@ -216,6 +255,11 @@ class BigQueryJsonResultSet extends BigQueryBaseResultSet {
 
   @Override
   public Object getObject(int columnIndex) throws SQLException {
+    return getObject(columnIndex, (ZoneId) null);
+  }
+
+  @Override
+  protected Object getObject(int columnIndex, ZoneId zone) throws SQLException {
     // columnIndex is SQL index starting at 1
     checkClosed();
     LOG.finestTrace("getObject");
@@ -232,21 +276,39 @@ class BigQueryJsonResultSet extends BigQueryBaseResultSet {
       Field arrayField = this.schema.getFields().get(0);
       if (isStruct(arrayField)) {
         return new BigQueryJsonStruct(
-            arrayField.getSubFields(), value, this.LOG.getJsonStructLogger());
+            arrayField.getSubFields(),
+            value,
+            this.enableTimestampPicos,
+            this.LOG.getJsonStructLogger());
       }
-      return BigQueryTypeRegistry.convert(value, arrayField.getType().getStandardType(), null);
+      if (this.enableTimestampPicos && BigQueryTemporalUtility.isPicosecondTimestamp(arrayField)) {
+        return BigQueryTemporalUtility.formatTimestampValue(value.getStringValue(), true);
+      }
+      if (BigQueryTemporalUtility.isRange(arrayField)) {
+        return BigQueryTemporalUtility.formatRange(arrayField, value, this.enableTimestampPicos);
+      }
+      return BigQueryTypeRegistry.convert(value, arrayField.getType().getStandardType(), zone);
     }
 
-    int extraIndex = this.isNested ? 2 : 1;
-    Field fieldSchema = this.schemaFieldList.get(columnIndex - extraIndex);
+    Field fieldSchema = this.schemaFieldList.get(columnIndex - 1);
     if (isArray(fieldSchema)) {
-      return new BigQueryJsonArray(fieldSchema, value, this.LOG.getJsonArrayLogger());
-    } else if (isStruct(fieldSchema)) {
-      return new BigQueryJsonStruct(
-          fieldSchema.getSubFields(), value, this.LOG.getJsonStructLogger());
-    } else {
-      return BigQueryTypeRegistry.convert(value, fieldSchema.getType().getStandardType(), null);
+      return new BigQueryJsonArray(
+          fieldSchema, value, this.enableTimestampPicos, this.LOG.getJsonArrayLogger());
     }
+    if (isStruct(fieldSchema)) {
+      return new BigQueryJsonStruct(
+          fieldSchema.getSubFields(),
+          value,
+          this.enableTimestampPicos,
+          this.LOG.getJsonStructLogger());
+    }
+    if (BigQueryTemporalUtility.isRange(fieldSchema)) {
+      return BigQueryTemporalUtility.formatRange(fieldSchema, value, this.enableTimestampPicos);
+    }
+    if (this.enableTimestampPicos && BigQueryTemporalUtility.isPicosecondTimestamp(fieldSchema)) {
+      return BigQueryTemporalUtility.formatTimestampValue(value.getStringValue(), true);
+    }
+    return BigQueryTypeRegistry.convert(value, fieldSchema.getType().getStandardType(), zone);
   }
 
   /**
@@ -257,7 +319,8 @@ class BigQueryJsonResultSet extends BigQueryBaseResultSet {
    * @param columnIndex the first column is 1, the second is 2, ...
    * @return an instance of {@link FieldValue} represents value at <code>columnIndex</code> column.
    */
-  private FieldValue getObjectInternal(int columnIndex) throws SQLException {
+  @Override
+  FieldValue getObjectInternal(int columnIndex) throws SQLException {
     checkClosed();
     LOG.finestTrace("getObjectInternal");
     FieldValue value;
@@ -301,16 +364,28 @@ class BigQueryJsonResultSet extends BigQueryBaseResultSet {
 
   @Override
   public void close() {
+    if (this.isClosed) {
+      return;
+    }
     LOG.fineTrace("close", () -> String.format("Closing BigqueryJsonResultSet %s.", this));
     this.isClosed = true;
-    if (ownedTasks != null) {
-      for (Future<?> ownedTask : ownedTasks) {
-        if (ownedTask != null) {
-          ownedTask.cancel(true);
+    try {
+      if (ownedTasks != null) {
+        for (Future<?> ownedTask : ownedTasks) {
+          if (ownedTask != null) {
+            ownedTask.cancel(true);
+          }
         }
       }
+      if (this.buffer != null) {
+        this.buffer.clear();
+        // Unblock any consumer thread currently waiting on buffer.take() in next()
+        this.buffer.offer(BigQueryFieldValueListWrapper.ofEndOfStream(null));
+      }
+      this.cursor = null;
+    } finally {
+      super.close();
     }
-    super.close();
   }
 
   @Override

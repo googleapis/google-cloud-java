@@ -72,6 +72,7 @@ import com.google.spanner.v1.StructType;
 import com.google.spanner.v1.StructType.Field;
 import com.google.spanner.v1.Transaction;
 import com.google.spanner.v1.TransactionOptions;
+import com.google.spanner.v1.TransactionOptions.IsolationLevel;
 import com.google.spanner.v1.TransactionOptions.ModeCase;
 import com.google.spanner.v1.TransactionOptions.ReadWrite;
 import com.google.spanner.v1.TransactionSelector;
@@ -94,6 +95,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Deque;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
@@ -267,7 +269,6 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
 
   /** The result of a statement that is executed on a {@link MockSpannerServiceImpl}. */
   public static class StatementResult {
-
     private enum StatementResultType {
       RESULT_SET,
       UPDATE_COUNT,
@@ -318,26 +319,60 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
       return new StatementResult(statement, exception);
     }
 
-    /**
-     * Creates a result for the query that detects the dialect that is used for the database.
-     * Delegates to {@link #detectMetadataResult(Dialect)} as dialect detection uses database
-     * metadata.
-     */
+    /** Creates a result for the query that detects the dialect that is used for the database. */
     public static StatementResult detectDialectResult(Dialect resultDialect) {
-      return detectMetadataResult(resultDialect);
-    }
-
-    /** Creates a result for the query that detects the database metadata. */
-    public static StatementResult detectMetadataResult(Dialect resultDialect) {
-      return detectMetadataResult(resultDialect, "serializable", "pessimistic");
+      return detectDialectResult(resultDialect, IsolationLevel.ISOLATION_LEVEL_UNSPECIFIED);
     }
 
     /**
-     * Creates a result for the query that detects the database metadata with custom isolation and
-     * lock mode.
+     * Creates a result for the query that detects the dialect and default transaction isolation
+     * level of the database. The isolation level is returned in the same format as Spanner. {@link
+     * IsolationLevel#ISOLATION_LEVEL_UNSPECIFIED} means that the database option has not been set.
      */
-    public static StatementResult detectMetadataResult(
-        Dialect resultDialect, String defaultTxnIsolation, String defaultReadLockMode) {
+    public static StatementResult detectDialectResult(
+        Dialect resultDialect, IsolationLevel defaultIsolationLevel) {
+      Map<String, String> options = new LinkedHashMap<>();
+      options.put(DatabaseMetadata.DATABASE_DIALECT_OPTION, resultDialect.toString());
+      switch (defaultIsolationLevel) {
+        case ISOLATION_LEVEL_UNSPECIFIED:
+          break;
+        case SERIALIZABLE:
+          options.put(
+              DatabaseMetadata.DEFAULT_TRANSACTION_ISOLATION_OPTION,
+              DatabaseMetadata.SERIALIZABLE_VALUE);
+          break;
+        case REPEATABLE_READ:
+          options.put(
+              DatabaseMetadata.DEFAULT_TRANSACTION_ISOLATION_OPTION,
+              DatabaseMetadata.REPEATABLE_READ_VALUE);
+          break;
+        default:
+          throw new IllegalArgumentException(
+              "Unsupported isolation level: " + defaultIsolationLevel);
+      }
+      return detectDatabaseMetadataResult(options);
+    }
+
+    /**
+     * Creates a result for the query that detects the dialect and default transaction isolation
+     * level of the database, with the given value for the default transaction isolation level. Use
+     * this to return a value that is not known to the client.
+     */
+    public static StatementResult detectDialectResult(
+        Dialect resultDialect, String defaultIsolationLevelValue) {
+      Map<String, String> options = new LinkedHashMap<>();
+      options.put(DatabaseMetadata.DATABASE_DIALECT_OPTION, resultDialect.toString());
+      options.put(
+          DatabaseMetadata.DEFAULT_TRANSACTION_ISOLATION_OPTION, defaultIsolationLevelValue);
+      return detectDatabaseMetadataResult(options);
+    }
+
+    /**
+     * Creates a result for the query that reads the database options that are cached by the client.
+     * The result contains one row for each option in the given map. Options that are not in the map
+     * are treated as not set.
+     */
+    private static StatementResult detectDatabaseMetadataResult(Map<String, String> options) {
       ResultSet.Builder builder =
           ResultSet.newBuilder()
               .setMetadata(
@@ -356,47 +391,18 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
                                       .build())
                               .build())
                       .build());
-      if (resultDialect != null) {
+      for (Entry<String, String> option : options.entrySet()) {
         builder.addRows(
             ListValue.newBuilder()
                 .addValues(
-                    com.google.protobuf.Value.newBuilder()
-                        .setStringValue("database_dialect")
-                        .build())
+                    com.google.protobuf.Value.newBuilder().setStringValue(option.getKey()).build())
                 .addValues(
                     com.google.protobuf.Value.newBuilder()
-                        .setStringValue(resultDialect.toString())
+                        .setStringValue(option.getValue())
                         .build())
                 .build());
       }
-      if (defaultTxnIsolation != null) {
-        builder.addRows(
-            ListValue.newBuilder()
-                .addValues(
-                    com.google.protobuf.Value.newBuilder()
-                        .setStringValue("default_transaction_isolation")
-                        .build())
-                .addValues(
-                    com.google.protobuf.Value.newBuilder()
-                        .setStringValue(defaultTxnIsolation)
-                        .build())
-                .build());
-      }
-      if (defaultReadLockMode != null) {
-        builder.addRows(
-            ListValue.newBuilder()
-                .addValues(
-                    com.google.protobuf.Value.newBuilder()
-                        .setStringValue("default_read_lock_mode")
-                        .build())
-                .addValues(
-                    com.google.protobuf.Value.newBuilder()
-                        .setStringValue(defaultReadLockMode)
-                        .build())
-                .build());
-      }
-      return StatementResult.query(
-          MultiplexedSessionDatabaseClient.DETERMINE_METADATA_STATEMENT, builder.build());
+      return StatementResult.query(DatabaseMetadata.STATEMENT, builder.build());
     }
 
     private static class KeepLastElementDeque<E> extends LinkedList<E> {
@@ -573,6 +579,19 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
           0, 0, Collections.singletonList(exception), false, Collections.singleton(streamIndex));
     }
 
+    /**
+     * Creates a {@link SimulatedExecutionTime} that throws the given exceptions at the given
+     * indices in the returned stream. The exceptions and stream indices are matched by position:
+     * the first exception is thrown when the first call reaches the first stream index, the second
+     * exception when the next call reaches the second stream index, and so on. The stream index is
+     * reset for each (retried) call.
+     */
+    public static SimulatedExecutionTime ofStreamExceptions(
+        Collection<? extends Exception> exceptions, Collection<Long> streamIndices) {
+      Preconditions.checkArgument(exceptions.size() == streamIndices.size());
+      return new SimulatedExecutionTime(0, 0, exceptions, false, streamIndices);
+    }
+
     public static SimulatedExecutionTime stickyDatabaseNotFoundException(String name) {
       return ofStickyException(
           SpannerExceptionFactoryTest.newStatusDatabaseNotFoundException(name));
@@ -653,10 +672,9 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
   private double abortProbability = 0.0010D;
 
   /**
-   * Flip this switch to true if you want the {@link
-   * MultiplexedSessionDatabaseClient#DETERMINE_METADATA_STATEMENT} statement to be included in the
-   * recorded requests on the mock server. It is ignored by default to prevent tests that do not
-   * expect this request to suddenly start failing.
+   * Flip this switch to true if you want the {@link DatabaseMetadata#STATEMENT} statement to be
+   * included in the recorded requests on the mock server. It is ignored by default to prevent tests
+   * that do not expect this request to suddenly start failing.
    */
   private boolean includeDetermineDialectStatementInRequests = false;
 
@@ -714,7 +732,7 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
   private SimulatedExecutionTime streamingReadExecutionTime = NO_EXECUTION_TIME;
 
   public MockSpannerServiceImpl() {
-    putStatementResult(StatementResult.detectMetadataResult(Dialect.GOOGLE_STANDARD_SQL));
+    putStatementResult(StatementResult.detectDialectResult(Dialect.GOOGLE_STANDARD_SQL));
   }
 
   private String generateSessionName(String database) {
@@ -820,9 +838,8 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
   }
 
   /**
-   * Set this to true if you want the {@link
-   * MultiplexedSessionDatabaseClient#DETERMINE_METADATA_STATEMENT} statement to be included in the
-   * recorded requests on the mock server. It is ignored by default to prevent tests that do not
+   * Set this to true if you want the {@link DatabaseMetadata#STATEMENT} statement to be included in
+   * the recorded requests on the mock server. It is ignored by default to prevent tests that do not
    * expect this request to suddenly start failing.
    */
   public void setIncludeDetermineDialectStatementInRequests(boolean include) {
@@ -894,7 +911,16 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
     freezeAfterNumRequests.set(numRequests);
   }
 
+  private volatile boolean recordRequests = true;
+
+  public void setRecordRequests(boolean recordRequests) {
+    this.recordRequests = recordRequests;
+  }
+
   private void maybeFreezeAndRecordRequest(AbstractMessage request) {
+    if (!recordRequests) {
+      return;
+    }
     synchronized (lock) {
       if (freezeAfterNumRequests.get() >= 0) {
         if (freezeAfterNumRequests.decrementAndGet() == -1) {
@@ -1116,14 +1142,7 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
 
   @Override
   public void executeSql(ExecuteSqlRequest request, StreamObserver<ResultSet> responseObserver) {
-    boolean isDetermineMetadata =
-        !includeDetermineDialectStatementInRequests
-            && request
-                .getSql()
-                .equals(MultiplexedSessionDatabaseClient.DETERMINE_METADATA_STATEMENT.getSql());
-    if (!isDetermineMetadata) {
-      maybeFreezeAndRecordRequest(request);
-    }
+    maybeFreezeAndRecordRequest(request);
     Preconditions.checkNotNull(request.getSession());
     Session session = getSession(request.getSession());
     if (session == null) {
@@ -1132,10 +1151,7 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
     }
     sessionLastUsed.put(session.getName(), Instant.now());
     try {
-      if (!isDetermineMetadata) {
-        executeSqlExecutionTime.simulateExecutionTime(
-            exceptions, stickyGlobalExceptions, freezeLock);
-      }
+      executeSqlExecutionTime.simulateExecutionTime(exceptions, stickyGlobalExceptions, freezeLock);
       ByteString transactionId = getTransactionId(session, request.getTransaction());
       simulateAbort(session, transactionId);
       Statement statement =
@@ -1326,12 +1342,8 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
   @Override
   public void executeStreamingSql(
       ExecuteSqlRequest request, StreamObserver<PartialResultSet> responseObserver) {
-    boolean isDetermineMetadata =
-        !includeDetermineDialectStatementInRequests
-            && request
-                .getSql()
-                .equals(MultiplexedSessionDatabaseClient.DETERMINE_METADATA_STATEMENT.getSql());
-    if (!isDetermineMetadata) {
+    if (includeDetermineDialectStatementInRequests
+        || !request.getSql().equals(DatabaseMetadata.STATEMENT.getSql())) {
       maybeFreezeAndRecordRequest(request);
     }
     Preconditions.checkNotNull(request.getSession());
@@ -1366,10 +1378,8 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
             break;
         }
       }
-      if (!isDetermineMetadata) {
-        executeStreamingSqlExecutionTime.simulateExecutionTime(
-            exceptions, stickyGlobalExceptions, freezeLock);
-      }
+      executeStreamingSqlExecutionTime.simulateExecutionTime(
+          exceptions, stickyGlobalExceptions, freezeLock);
       // Get or start transaction
       if (!request.getPartitionToken().isEmpty()) {
         List<ByteString> tokens =
@@ -1395,7 +1405,7 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
               request.getTransaction(),
               request.getResumeToken(),
               responseObserver,
-              isDetermineMetadata ? NO_EXECUTION_TIME : getExecuteStreamingSqlExecutionTime(),
+              getExecuteStreamingSqlExecutionTime(),
               session.getMultiplexed());
           break;
         case UPDATE_COUNT:
@@ -1888,7 +1898,10 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
               .setTransaction(
                   ignoreInlineBeginRequest.get()
                       ? Transaction.getDefaultInstance()
-                      : Transaction.newBuilder().setId(transactionId).build())
+                      : (transactionSelector.hasBegin()
+                          ? transactions.getOrDefault(
+                              transactionId, Transaction.newBuilder().setId(transactionId).build())
+                          : Transaction.newBuilder().setId(transactionId).build()))
               .build();
     }
     resultSet = resultSet.toBuilder().setMetadata(metadata).build();

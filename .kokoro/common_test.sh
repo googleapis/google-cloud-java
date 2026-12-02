@@ -184,6 +184,20 @@ function test_should_test_all_modules {
     exit 1
   fi
 
+  # Shared config
+  TEST_MODIFIED_FILES="java-shared-config/java-shared-config/pom.xml"
+  if ! should_test_all_modules; then
+    echo "should_test_all_modules should return true for java-shared-config change"
+    exit 1
+  fi
+
+  # Prefix collision check: sibling paths starting with java-shared-config must not match
+  TEST_MODIFIED_FILES="java-shared-config-extra/pom.xml"
+  if should_test_all_modules; then
+    echo "should_test_all_modules should return false for java-shared-config prefix match"
+    exit 1
+  fi
+
   # Core SDK platform
   TEST_MODIFIED_FILES="sdk-platform-java/gapic-generator/src/main/Foo.java"
   if ! should_test_all_modules; then
@@ -411,6 +425,141 @@ java-bigquery/google-cloud-bigquery/Bar.java"
   unset TEST_MODIFIED_FILES
 }
 
+# Test that the nightly GraalVM jobs can test every module in
+# graalvm_nightly_modules: each one is a module of the root pom.xml and has
+# tests that the 'native' Maven profile runs (IT*.java or *ClientTest.java).
+function test_graalvm_nightly_modules {
+  pushd "${scriptDir}/.." >/dev/null
+
+  if (( ${#graalvm_nightly_modules[@]} == 0 )); then
+    echo "graalvm_nightly_modules is empty"
+    exit 1
+  fi
+
+  local root_modules
+  root_modules=$(extract_pom_modules pom.xml)
+  local module
+  for module in "${graalvm_nightly_modules[@]}"; do
+    if [[ ! " ${root_modules} " == *" ${module} "* ]]; then
+      echo "graalvm_nightly_modules has ${module}, which is not a module of the root pom.xml"
+      exit 1
+    fi
+    if ! find "${module}" -path '*/src/test/java/*' \( -name 'IT*.java' -o -name '*ClientTest.java' \) -print -quit 2>/dev/null | grep -q .; then
+      echo "graalvm_nightly_modules has ${module}, which has no tests that the native profile runs"
+      exit 1
+    fi
+  done
+
+  generate_graalvm_nightly_modules_list
+  local expected
+  expected=$(printf '%s,' "${graalvm_nightly_modules[@]}")
+  if [[ "${module_list}" != "${expected%,}" ]]; then
+    echo "generate_graalvm_nightly_modules_list failed: got ${module_list}"
+    exit 1
+  fi
+
+  popd >/dev/null
+}
+
+# Test that cleanup_non_report_targets deletes compiled build outputs under
+# **/target/ while preserving pre- and post-coerced sponge logs and non-target files.
+function test_cleanup_non_report_targets {
+  local tmp_root
+  tmp_root=$(mktemp -d)
+
+  mkdir -p \
+    "${tmp_root}/mod-a/target/classes/com/example" \
+    "${tmp_root}/mod-a/target/failsafe-reports/job/MyIT" \
+    "${tmp_root}/mod-b/sub/target/classes" \
+    "${tmp_root}/mod-a/src/main/java" \
+    "${tmp_root}/mod-a/my-target" \
+    "${tmp_root}/.git/target" \
+    "${tmp_root}/mod-c"
+
+  touch \
+    "${tmp_root}/mod-a/target/classes/com/example/Foo.class" \
+    "${tmp_root}/mod-a/target/mod-a-1.0.jar" \
+    "${tmp_root}/mod-a/target/.flattened-pom.xml" \
+    "${tmp_root}/mod-a/target/failsafe-reports/job/MyIT/sponge_log.xml" \
+    "${tmp_root}/mod-a/target/failsafe-reports/job/MyIT/sponge_log.txt" \
+    "${tmp_root}/mod-a/target/failsafe-reports/TEST-MyIT-sponge_log.xml" \
+    "${tmp_root}/mod-a/target/failsafe-reports/MyIT-sponge_log.txt" \
+    "${tmp_root}/mod-a/target/failsafe-reports/failsafe-summary.xml" \
+    "${tmp_root}/mod-b/sub/target/classes/Bar.class" \
+    "${tmp_root}/mod-a/src/main/java/Foo.java" \
+    "${tmp_root}/mod-a/my-target/keep.txt" \
+    "${tmp_root}/.git/target/keep-git.txt" \
+    "${tmp_root}/mod-c/target"
+
+  if ! (set -eo pipefail; cleanup_non_report_targets "${tmp_root}") >/dev/null; then
+    echo "cleanup_non_report_targets failed under set -eo pipefail"
+    rm -rf "${tmp_root}"
+    exit 1
+  fi
+
+  local p
+  for p in \
+    "${tmp_root}/mod-a/target/classes" \
+    "${tmp_root}/mod-a/target/mod-a-1.0.jar" \
+    "${tmp_root}/mod-a/target/.flattened-pom.xml" \
+    "${tmp_root}/mod-a/target/failsafe-reports/failsafe-summary.xml" \
+    "${tmp_root}/mod-b/sub/target"; do
+    if [[ -e "${p}" ]]; then
+      echo "cleanup_non_report_targets failed to remove ${p}"
+      rm -rf "${tmp_root}"
+      exit 1
+    fi
+  done
+
+  for p in \
+    "${tmp_root}/mod-a/target/failsafe-reports/job/MyIT/sponge_log.xml" \
+    "${tmp_root}/mod-a/target/failsafe-reports/job/MyIT/sponge_log.txt" \
+    "${tmp_root}/mod-a/target/failsafe-reports/TEST-MyIT-sponge_log.xml" \
+    "${tmp_root}/mod-a/target/failsafe-reports/MyIT-sponge_log.txt" \
+    "${tmp_root}/mod-a/src/main/java/Foo.java" \
+    "${tmp_root}/mod-a/my-target/keep.txt" \
+    "${tmp_root}/.git/target/keep-git.txt" \
+    "${tmp_root}/mod-c/target"; do
+    if [[ ! -f "${p}" ]]; then
+      echo "cleanup_non_report_targets unexpectedly removed ${p}"
+      rm -rf "${tmp_root}"
+      exit 1
+    fi
+  done
+  rm -rf "${tmp_root}"
+
+  # Verify no target/ directories and default '.' argument both succeed cleanly
+  local empty_root
+  empty_root=$(mktemp -d)
+  mkdir -p "${empty_root}/mod-a/src/main/java"
+  touch "${empty_root}/mod-a/src/main/java/Keep.java"
+  if ! (set -eo pipefail; cleanup_non_report_targets "${empty_root}") >/dev/null || \
+     [[ ! -f "${empty_root}/mod-a/src/main/java/Keep.java" ]]; then
+    echo "cleanup_non_report_targets failed on tree without target/ dirs"
+    rm -rf "${empty_root}"
+    exit 1
+  fi
+
+  mkdir -p "${empty_root}/mod-default/target/classes"
+  touch "${empty_root}/mod-default/target/classes/Default.class"
+  if ! (set -eo pipefail; cd "${empty_root}" && cleanup_non_report_targets) >/dev/null || \
+     [[ -e "${empty_root}/mod-default/target" ]]; then
+    echo "cleanup_non_report_targets failed with default '.' root"
+    rm -rf "${empty_root}"
+    exit 1
+  fi
+  rm -rf "${empty_root}"
+
+  # Verify root and empty paths are refused safely
+  local unsafe_root
+  for unsafe_root in "" "/" "/.."; do
+    if (cleanup_non_report_targets "${unsafe_root}") >/dev/null 2>&1; then
+      echo "cleanup_non_report_targets should refuse unsafe root '${unsafe_root}'"
+      exit 1
+    fi
+  done
+}
+
 test_find_all_poms_with_versioned_dependency
 test_update_pom_dependency
 test_parse_pom_version
@@ -421,3 +570,5 @@ test_should_test_all_modules
 test_is_module_modified
 test_is_upstream_module_modified
 test_generate_modified_modules_list
+test_graalvm_nightly_modules
+test_cleanup_non_report_targets

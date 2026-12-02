@@ -48,6 +48,7 @@ import com.google.cloud.bigtable.data.v2.models.sql.ResultSet;
 import com.google.cloud.bigtable.data.v2.models.sql.SqlType;
 import com.google.cloud.bigtable.data.v2.stub.EnhancedBigtableStubSettings;
 import com.google.cloud.bigtable.testproxy.CloudBigtableV2TestProxyGrpc.CloudBigtableV2TestProxyImplBase;
+import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Preconditions;
 import com.google.protobuf.ByteString;
 import com.google.protobuf.util.Durations;
@@ -320,6 +321,11 @@ public class CbtTestProxy extends CloudBigtableV2TestProxyImplBase implements Cl
       client.dataClient().bulkMutateRows(batch);
     } catch (MutateRowsException e) {
       MutateRowsResult.Builder resultBuilder = MutateRowsResult.newBuilder();
+      com.google.rpc.Status topLevelStatus =
+          com.google.rpc.Status.newBuilder()
+              .setCode(e.getStatusCode().getCode().ordinal())
+              .setMessage(e.getMessage())
+              .build();
       for (MutateRowsException.FailedMutation failed : e.getFailedMutations()) {
         resultBuilder
             .addEntriesBuilder()
@@ -329,15 +335,14 @@ public class CbtTestProxy extends CloudBigtableV2TestProxyImplBase implements Cl
                     .setCode(failed.getError().getStatusCode().getCode().ordinal())
                     .setMessage(failed.getError().getMessage())
                     .build());
+
+        topLevelStatus =
+            com.google.rpc.Status.newBuilder()
+                .setCode(failed.getError().getStatusCode().getCode().ordinal())
+                .setMessage(failed.getError().getMessage())
+                .build();
       }
-      responseObserver.onNext(
-          resultBuilder
-              .setStatus(
-                  com.google.rpc.Status.newBuilder()
-                      .setCode(e.getStatusCode().getCode().ordinal())
-                      .setMessage(e.getMessage())
-                      .build())
-              .build());
+      responseObserver.onNext(resultBuilder.setStatus(topLevelStatus).build());
       responseObserver.onCompleted();
       return;
     } catch (ApiException e) {
@@ -391,6 +396,9 @@ public class CbtTestProxy extends CloudBigtableV2TestProxyImplBase implements Cl
             resultBuilder.setStatus(com.google.rpc.Status.getDefaultInstance()).build());
       } else {
         logger.info(String.format("readRow() did not find row: %s", request.getRowKey()));
+        responseObserver.onNext(
+            // Note that the default instance == OK
+            RowResult.newBuilder().setStatus(com.google.rpc.Status.getDefaultInstance()).build());
       }
     } catch (ApiException e) {
       responseObserver.onNext(RowResult.newBuilder().setStatus(convertStatus(e)).build());
@@ -636,6 +644,9 @@ public class CbtTestProxy extends CloudBigtableV2TestProxyImplBase implements Cl
         logger.info(
             String.format(
                 "readModifyWriteRow() did not find row: %s", request.getRequest().getRowKey()));
+        responseObserver.onNext(
+            // Note that the default instance == OK
+            RowResult.newBuilder().setStatus(com.google.rpc.Status.getDefaultInstance()).build());
       }
     } catch (ApiException e) {
       responseObserver.onNext(RowResult.newBuilder().setStatus(convertStatus(e)).build());
@@ -811,7 +822,7 @@ public class CbtTestProxy extends CloudBigtableV2TestProxyImplBase implements Cl
         OAuth2Credentials.create(new AccessToken(accessToken, null)));
   }
 
-  private final ConcurrentHashMap<String, CbtClient> idClientMap;
+  @VisibleForTesting final ConcurrentHashMap<String, CbtClient> idClientMap;
 
   private static final Pattern tablePattern =
       Pattern.compile("projects/([^/]+)/instances/([^/]+)/tables/([^/]+)");

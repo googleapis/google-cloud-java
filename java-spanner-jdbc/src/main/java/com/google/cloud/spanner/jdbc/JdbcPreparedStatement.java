@@ -189,7 +189,9 @@ class JdbcPreparedStatement extends AbstractJdbcPreparedStatement
         connection -> {
           if (getParameters().getHighestIndex() < 1 || getParameters().getParameter(1) == null) {
             throw JdbcSqlExceptionFactory.of(
-                "No query parameter has been set. runPartition() requires the partition ID to be set as a query parameter with index 1. Call PreparedStatement#setString(1, \"some-partition-id\") before calling runPartition().",
+                "No query parameter has been set. runPartition() requires the partition ID to be"
+                    + " set as a query parameter with index 1. Call PreparedStatement#setString(1,"
+                    + " \"some-partition-id\") before calling runPartition().",
                 Code.FAILED_PRECONDITION);
           }
           String partitionId = getParameters().getParameter(1).toString();

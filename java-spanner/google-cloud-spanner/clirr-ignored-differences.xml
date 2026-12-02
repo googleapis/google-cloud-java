@@ -1062,6 +1062,11 @@
     <className>com/google/cloud/spanner/connection/Connection</className>
     <method>java.lang.Object getConnectionPropertyValue(com.google.cloud.spanner.connection.ConnectionProperty)</method>
   </difference>
+  <difference>
+    <differenceType>7012</differenceType>
+    <className>com/google/cloud/spanner/connection/Connection</className>
+    <method>com.google.spanner.v1.TransactionOptions$IsolationLevel getTransactionIsolationLevel()</method>
+  </difference>
   <!-- (Remove since these methods has no usage. CompositeTracer interface is annotated as internal API) -->
   <difference>
     <differenceType>7002</differenceType>
@@ -1138,5 +1143,40 @@
     <differenceType>6001</differenceType>
     <className>com/google/cloud/spanner/XGoogSpannerRequestId</className>
     <field>REQUEST_ID</field>
+  </difference>
+  <!-- ChannelFinder is @InternalApi: findServer and fillRoutingHint(CommitRequest.Builder) were
+       renamed to findServerAndFillRoutingHint. -->
+  <difference>
+    <differenceType>7002</differenceType>
+    <className>com/google/cloud/spanner/spi/v1/ChannelFinder</className>
+    <method>com.google.cloud.spanner.spi.v1.ChannelEndpoint fillRoutingHint(com.google.spanner.v1.CommitRequest$Builder)</method>
+  </difference>
+  <difference>
+    <differenceType>7002</differenceType>
+    <className>com/google/cloud/spanner/spi/v1/ChannelFinder</className>
+    <method>com.google.cloud.spanner.spi.v1.ChannelEndpoint fillRoutingHint(com.google.spanner.v1.CommitRequest$Builder, java.util.function.Predicate)</method>
+  </difference>
+  <difference>
+    <differenceType>7002</differenceType>
+    <className>com/google/cloud/spanner/spi/v1/ChannelFinder</className>
+    <method>* findServer(*)</method>
+  </difference>
+  <!-- Database default isolation level -->
+  <difference>
+    <differenceType>7012</differenceType>
+    <className>com/google/cloud/spanner/DatabaseClient</className>
+    <method>com.google.spanner.v1.TransactionOptions$IsolationLevel getDatabaseDefaultIsolationLevel()</method>
+  </difference>
+  <difference>
+    <differenceType>7012</differenceType>
+    <className>com/google/cloud/spanner/DatabaseClient</className>
+    <method>java.lang.String getDatabaseDefaultIsolationLevelValue()</method>
+  </difference>
+
+  <!-- Added universe domain environment option -->
+  <difference>
+    <differenceType>7012</differenceType>
+    <className>com/google/cloud/spanner/SpannerOptions$SpannerEnvironment</className>
+    <method>java.lang.String getUniverseDomain()</method>
   </difference>
 </differences>

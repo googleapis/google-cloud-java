@@ -16,11 +16,13 @@
 
 package com.google.cloud.spanner.spi.v1;
 
+import static com.google.cloud.spanner.XGoogSpannerRequestId.REQUEST_ID_CALL_OPTIONS_KEY;
 import static com.google.common.truth.Truth.assertThat;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
@@ -32,6 +34,7 @@ import com.google.api.gax.core.GaxProperties;
 import com.google.api.gax.grpc.GrpcCallContext;
 import com.google.api.gax.grpc.GrpcTransportChannel;
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
+import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.gax.rpc.ApiCallContext;
 import com.google.api.gax.rpc.ApiClientHeaderProvider;
 import com.google.api.gax.rpc.HeaderProvider;
@@ -50,6 +53,8 @@ import com.google.cloud.grpc.GcpManagedChannelOptions.GcpChannelPoolOptions;
 import com.google.cloud.grpc.GcpManagedChannelOptions.GcpMetricsOptions;
 import com.google.cloud.grpc.fallback.GcpFallbackChannelOptions;
 import com.google.cloud.grpc.fallback.GcpFallbackOpenTelemetry;
+import com.google.cloud.grpc.fallback.GcpFallbackState;
+import com.google.cloud.spanner.BuiltInMetricsConstant;
 import com.google.cloud.spanner.DatabaseClient;
 import com.google.cloud.spanner.DatabaseId;
 import com.google.cloud.spanner.Dialect;
@@ -63,6 +68,7 @@ import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.SpannerExceptionFactory;
 import com.google.cloud.spanner.SpannerOptions;
 import com.google.cloud.spanner.SpannerOptions.CallContextConfigurator;
+import com.google.cloud.spanner.SpannerOptions.SpannerCallContextTimeoutConfigurator;
 import com.google.cloud.spanner.SpannerOptionsHelper;
 import com.google.cloud.spanner.Statement;
 import com.google.cloud.spanner.TransactionRunner;
@@ -71,19 +77,36 @@ import com.google.cloud.spanner.spi.v1.GapicSpannerRpc.AdminRequestsLimitExceede
 import com.google.cloud.spanner.spi.v1.SpannerRpc.Option;
 import com.google.common.collect.ImmutableList;
 import com.google.common.util.concurrent.Futures;
+import com.google.protobuf.ByteString;
 import com.google.protobuf.ListValue;
 import com.google.rpc.ErrorInfo;
+import com.google.spanner.admin.database.v1.DatabaseAdminGrpc;
+import com.google.spanner.admin.database.v1.ListDatabaseRolesRequest;
+import com.google.spanner.v1.BeginTransactionRequest;
+import com.google.spanner.v1.CommitRequest;
 import com.google.spanner.v1.CreateSessionRequest;
+import com.google.spanner.v1.ExecuteBatchDmlRequest;
+import com.google.spanner.v1.ExecuteBatchDmlResponse;
 import com.google.spanner.v1.ExecuteSqlRequest;
 import com.google.spanner.v1.GetSessionRequest;
+import com.google.spanner.v1.PartialResultSet;
+import com.google.spanner.v1.ReadRequest;
 import com.google.spanner.v1.ResultSetMetadata;
 import com.google.spanner.v1.Session;
 import com.google.spanner.v1.SpannerGrpc;
 import com.google.spanner.v1.StructType;
 import com.google.spanner.v1.StructType.Field;
+import com.google.spanner.v1.TransactionOptions;
+import com.google.spanner.v1.TransactionSelector;
 import com.google.spanner.v1.TypeCode;
+import io.grpc.CallCredentials;
+import io.grpc.CallOptions;
+import io.grpc.Channel;
+import io.grpc.ClientCall;
+import io.grpc.ClientInterceptor;
 import io.grpc.Context;
 import io.grpc.Contexts;
+import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
 import io.grpc.Metadata;
 import io.grpc.Metadata.Key;
@@ -97,18 +120,24 @@ import io.grpc.auth.MoreCallCredentials;
 import io.grpc.netty.shaded.io.grpc.netty.NettyChannelBuilder;
 import io.grpc.netty.shaded.io.grpc.netty.NettyServerBuilder;
 import io.grpc.protobuf.lite.ProtoLiteUtils;
+import io.grpc.stub.StreamObserver;
 import io.opentelemetry.api.OpenTelemetry;
+import io.opentelemetry.api.common.Attributes;
+import io.opentelemetry.api.metrics.Meter;
 import io.opentelemetry.api.trace.propagation.W3CTraceContextPropagator;
 import io.opentelemetry.context.propagation.ContextPropagators;
 import io.opentelemetry.sdk.OpenTelemetrySdk;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
 import io.opentelemetry.sdk.metrics.data.MetricData;
 import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
+import io.opentelemetry.sdk.testing.exporter.InMemorySpanExporter;
 import io.opentelemetry.sdk.trace.SdkTracerProvider;
+import io.opentelemetry.sdk.trace.export.SimpleSpanProcessor;
 import io.opentelemetry.sdk.trace.samplers.Sampler;
 import java.io.IOException;
 import java.lang.reflect.Array;
 import java.lang.reflect.Modifier;
+import java.lang.reflect.Proxy;
 import java.net.InetSocketAddress;
 import java.net.URLEncoder;
 import java.time.Duration;
@@ -131,7 +160,10 @@ import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BooleanSupplier;
+import java.util.function.Consumer;
 import javax.annotation.Nullable;
 import org.junit.After;
 import org.junit.Before;
@@ -305,6 +337,7 @@ public class GapicSpannerRpcTest {
 
   @After
   public void reset() throws InterruptedException {
+    SpannerOptionsHelper.resetActiveTracingFramework();
     if (mockSpanner != null) {
       mockSpanner.reset();
     }
@@ -664,6 +697,83 @@ public class GapicSpannerRpcTest {
   }
 
   @Test
+  public void testStreamingRetrySettingsNormalizedIndependently() {
+    for (boolean customizeRead : new boolean[] {true, false}) {
+      SpannerOptions.Builder builder = createSpannerOptions().toBuilder();
+      RetrySettings customSettings =
+          RetrySettings.newBuilder()
+              .setMaxAttempts(3)
+              .setTotalTimeoutDuration(Duration.ofSeconds(5))
+              .setInitialRetryDelayDuration(Duration.ofMillis(20))
+              .setMaxRetryDelayDuration(Duration.ofMillis(200))
+              .setRetryDelayMultiplier(2.0)
+              .build();
+      if (customizeRead) {
+        builder
+            .getSpannerStubSettingsBuilder()
+            .streamingReadSettings()
+            .setRetrySettings(customSettings);
+      } else {
+        builder
+            .getSpannerStubSettingsBuilder()
+            .executeStreamingSqlSettings()
+            .setRetrySettings(customSettings);
+      }
+      GapicSpannerRpc rpc = new GapicSpannerRpc(builder.build(), true);
+      try {
+        assertEquals(
+            customizeRead ? customSettings : GapicSpannerRpc.DEFAULT_STREAMING_RETRY_SETTINGS,
+            rpc.getReadRetrySettings());
+        assertEquals(
+            customizeRead ? GapicSpannerRpc.DEFAULT_STREAMING_RETRY_SETTINGS : customSettings,
+            rpc.getExecuteQueryRetrySettings());
+      } finally {
+        rpc.shutdown();
+      }
+    }
+  }
+
+  @Test
+  public void testCustomStreamingRetrySettingsRetainExplicitTimeout() {
+    for (boolean unlimited : new boolean[] {true, false}) {
+      SpannerOptions.Builder builder = createSpannerOptions().toBuilder();
+      RetrySettings.Builder readSettings =
+          builder
+              .getSpannerStubSettingsBuilder()
+              .streamingReadSettings()
+              .getRetrySettings()
+              .toBuilder()
+              .setMaxAttempts(2);
+      RetrySettings.Builder querySettings =
+          builder
+              .getSpannerStubSettingsBuilder()
+              .executeStreamingSqlSettings()
+              .getRetrySettings()
+              .toBuilder()
+              .setMaxAttempts(3);
+      if (unlimited) {
+        readSettings.setTotalTimeoutDuration(Duration.ZERO);
+        querySettings.setTotalTimeoutDuration(Duration.ZERO);
+      }
+      builder
+          .getSpannerStubSettingsBuilder()
+          .streamingReadSettings()
+          .setRetrySettings(readSettings.build());
+      builder
+          .getSpannerStubSettingsBuilder()
+          .executeStreamingSqlSettings()
+          .setRetrySettings(querySettings.build());
+      GapicSpannerRpc rpc = new GapicSpannerRpc(builder.build(), true);
+      try {
+        assertEquals(readSettings.build(), rpc.getReadRetrySettings());
+        assertEquals(querySettings.build(), rpc.getExecuteQueryRetrySettings());
+      } finally {
+        rpc.shutdown();
+      }
+    }
+  }
+
+  @Test
   public void testCallCredentialsProviderPreferenceAboveCredentials() {
     SpannerOptions options =
         SpannerOptions.newBuilder()
@@ -682,6 +792,38 @@ public class GapicSpannerRpcTest {
                 SpannerGrpc.getGetSessionMethod())
             .getCallOptions()
             .getCredentials());
+    rpc.shutdown();
+  }
+
+  @Test
+  public void
+      testCallCredentialsProviderPreservedWhenConfiguratorReturnsDeltaContextWithCustomCallOptions() {
+    CallOptions.Key<String> customKey = CallOptions.Key.create("customKey");
+    CallContextConfigurator configurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            return GrpcCallContext.createDefault()
+                .withCallOptions(CallOptions.DEFAULT.withOption(customKey, "customVal"));
+          }
+        };
+    SpannerOptions options =
+        SpannerOptions.newBuilder()
+            .setProjectId("some-project")
+            .setCredentials(STATIC_CREDENTIALS)
+            .setCallCredentialsProvider(() -> MoreCallCredentials.from(VARIABLE_CREDENTIALS))
+            .setCallContextConfigurator(configurator)
+            .build();
+    GapicSpannerRpc rpc = new GapicSpannerRpc(options, false);
+    GrpcCallContext callContext =
+        rpc.newCallContext(
+            optionsMap,
+            "/some/resource",
+            GetSessionRequest.getDefaultInstance(),
+            SpannerGrpc.getGetSessionMethod());
+    assertNotNull(callContext.getCallOptions().getCredentials());
+    assertEquals("customVal", callContext.getCallOptions().getOption(customKey));
     rpc.shutdown();
   }
 
@@ -835,10 +977,694 @@ public class GapicSpannerRpcTest {
   }
 
   @Test
+  public void testClientLevelCallContextConfiguratorEndToEnd() {
+    final TimeoutHolder timeoutHolder = new TimeoutHolder();
+    CallContextConfigurator configurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            if (request instanceof ExecuteSqlRequest
+                && method.equals(SpannerGrpc.getExecuteSqlMethod())) {
+              ExecuteSqlRequest sqlRequest = (ExecuteSqlRequest) request;
+              if (sqlRequest.getSeqno() > 0L) {
+                return context.withTimeoutDuration(timeoutHolder.timeout);
+              }
+            }
+            return null;
+          }
+        };
+
+    mockSpanner.setExecuteSqlExecutionTime(SimulatedExecutionTime.ofMinimumAndRandomTime(10, 0));
+    SpannerOptions options =
+        createSpannerOptions().toBuilder().setCallContextConfigurator(configurator).build();
+    try (Spanner customSpanner = options.getService()) {
+      DatabaseClient client =
+          customSpanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "[INSTANCE]", "[DATABASE]"));
+
+      // 1. A 1ns timeout causes a DEADLINE_EXCEEDED exception end-to-end.
+      timeoutHolder.timeout = Duration.ofNanos(1L);
+      SpannerException e =
+          assertThrows(
+              SpannerException.class,
+              () ->
+                  client
+                      .readWriteTransaction()
+                      .run(transaction -> transaction.executeUpdate(UPDATE_FOO_STATEMENT)));
+      assertEquals(ErrorCode.DEADLINE_EXCEEDED, e.getErrorCode());
+
+      // 2. A longer timeout succeeds.
+      timeoutHolder.timeout = Duration.ofMinutes(1L);
+      long updateCount =
+          client
+              .readWriteTransaction()
+              .run(transaction -> transaction.executeUpdate(UPDATE_FOO_STATEMENT));
+      assertEquals(1L, updateCount);
+    }
+  }
+
+  @Test
+  public void testThreadLevelOverridesClientLevelCallContextConfiguratorEndToEnd() {
+    // Client-level configurator sets a 1-minute timeout which normally succeeds.
+    CallContextConfigurator clientConfigurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            if (request instanceof ExecuteSqlRequest
+                && method.equals(SpannerGrpc.getExecuteSqlMethod())) {
+              ExecuteSqlRequest sqlRequest = (ExecuteSqlRequest) request;
+              if (sqlRequest.getSeqno() > 0L) {
+                return context.withTimeoutDuration(Duration.ofMinutes(1L));
+              }
+            }
+            return null;
+          }
+        };
+
+    // Thread-level configurator overrides the timeout to 1ns.
+    CallContextConfigurator threadConfigurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            if (request instanceof ExecuteSqlRequest
+                && method.equals(SpannerGrpc.getExecuteSqlMethod())) {
+              ExecuteSqlRequest sqlRequest = (ExecuteSqlRequest) request;
+              if (sqlRequest.getSeqno() > 0L) {
+                return context.withTimeoutDuration(Duration.ofNanos(1L));
+              }
+            }
+            return null;
+          }
+        };
+
+    mockSpanner.setExecuteSqlExecutionTime(SimulatedExecutionTime.ofMinimumAndRandomTime(10, 0));
+    SpannerOptions options =
+        createSpannerOptions().toBuilder().setCallContextConfigurator(clientConfigurator).build();
+    try (Spanner customSpanner = options.getService()) {
+      DatabaseClient client =
+          customSpanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "[INSTANCE]", "[DATABASE]"));
+
+      // Without thread-level configurator, the client-level 1m timeout succeeds.
+      long updateCount =
+          client
+              .readWriteTransaction()
+              .run(transaction -> transaction.executeUpdate(UPDATE_FOO_STATEMENT));
+      assertEquals(1L, updateCount);
+
+      // With thread-level configurator, the 1ns timeout overrides client-level and causes
+      // DEADLINE_EXCEEDED.
+      Context context =
+          Context.current()
+              .withValue(SpannerOptions.CALL_CONTEXT_CONFIGURATOR_KEY, threadConfigurator);
+      context.run(
+          () -> {
+            SpannerException e =
+                assertThrows(
+                    SpannerException.class,
+                    () ->
+                        client
+                            .readWriteTransaction()
+                            .run(transaction -> transaction.executeUpdate(UPDATE_FOO_STATEMENT)));
+            assertEquals(ErrorCode.DEADLINE_EXCEEDED, e.getErrorCode());
+          });
+    }
+  }
+
+  @Test
   public void testNewCallContextWithNullRequestAndNullMethod() {
     SpannerOptions options = SpannerOptions.newBuilder().setProjectId("some-project").build();
     GapicSpannerRpc rpc = new GapicSpannerRpc(options, false);
     assertNotNull(rpc.newCallContext(optionsMap, "/some/resource", null, null));
+    rpc.shutdown();
+  }
+
+  @Test
+  public void testNewCallContextWithClientLevelConfigurator() {
+    CallContextConfigurator configurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            if (method.equals(SpannerGrpc.getExecuteStreamingSqlMethod())) {
+              return context
+                  .withTimeoutDuration(Duration.ofSeconds(60))
+                  .withStreamWaitTimeoutDuration(Duration.ofSeconds(30));
+            }
+            return null;
+          }
+        };
+    SpannerOptions options =
+        SpannerOptions.newBuilder()
+            .setProjectId("some-project")
+            .setCallContextConfigurator(configurator)
+            .build();
+    GapicSpannerRpc rpc = new GapicSpannerRpc(options, false);
+    GrpcCallContext callContext =
+        rpc.newCallContext(
+            optionsMap,
+            "/some/resource",
+            ExecuteSqlRequest.getDefaultInstance(),
+            SpannerGrpc.getExecuteStreamingSqlMethod());
+    assertEquals(Duration.ofSeconds(60), callContext.getTimeoutDuration());
+    assertEquals(Duration.ofSeconds(30), callContext.getStreamWaitTimeoutDuration());
+    assertNotNull(callContext.getCallOptions().getOption(REQUEST_ID_CALL_OPTIONS_KEY));
+    assertEquals(
+        ImmutableList.of("projects/some-project"),
+        callContext.getExtraHeaders().get(ApiClientHeaderProvider.getDefaultResourceHeaderKey()));
+    rpc.shutdown();
+  }
+
+  @Test
+  public void testNewCallContextWithThreadLevelOverridesClientLevelConfigurator() {
+    CallContextConfigurator clientConfigurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            return context.withTimeoutDuration(Duration.ofSeconds(60));
+          }
+        };
+    CallContextConfigurator threadConfigurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            return context.withTimeoutDuration(Duration.ofSeconds(10));
+          }
+        };
+    SpannerOptions options =
+        SpannerOptions.newBuilder()
+            .setProjectId("some-project")
+            .setCallContextConfigurator(clientConfigurator)
+            .build();
+    GapicSpannerRpc rpc = new GapicSpannerRpc(options, false);
+    Context context =
+        Context.current()
+            .withValue(SpannerOptions.CALL_CONTEXT_CONFIGURATOR_KEY, threadConfigurator);
+    context.run(
+        () -> {
+          GrpcCallContext callContext =
+              rpc.newCallContext(
+                  optionsMap,
+                  "/some/resource",
+                  ExecuteSqlRequest.getDefaultInstance(),
+                  SpannerGrpc.getExecuteStreamingSqlMethod());
+          assertEquals(Duration.ofSeconds(10), callContext.getTimeoutDuration());
+          assertNotNull(callContext.getCallOptions().getOption(REQUEST_ID_CALL_OPTIONS_KEY));
+          assertEquals(
+              ImmutableList.of("projects/some-project"),
+              callContext
+                  .getExtraHeaders()
+                  .get(ApiClientHeaderProvider.getDefaultResourceHeaderKey()));
+        });
+    rpc.shutdown();
+  }
+
+  @Test
+  public void testNewCallContextWithBothClientAndThreadLevelConfiguratorsMerged() {
+    CallContextConfigurator clientConfigurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            return context.withStreamWaitTimeoutDuration(Duration.ofSeconds(30));
+          }
+        };
+    CallContextConfigurator threadConfigurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            return context.withTimeoutDuration(Duration.ofSeconds(10));
+          }
+        };
+    SpannerOptions options =
+        SpannerOptions.newBuilder()
+            .setProjectId("some-project")
+            .setCallContextConfigurator(clientConfigurator)
+            .build();
+    GapicSpannerRpc rpc = new GapicSpannerRpc(options, false);
+    Context context =
+        Context.current()
+            .withValue(SpannerOptions.CALL_CONTEXT_CONFIGURATOR_KEY, threadConfigurator);
+    context.run(
+        () -> {
+          GrpcCallContext callContext =
+              rpc.newCallContext(
+                  optionsMap,
+                  "/some/resource",
+                  ExecuteSqlRequest.getDefaultInstance(),
+                  SpannerGrpc.getExecuteStreamingSqlMethod());
+          assertEquals(Duration.ofSeconds(10), callContext.getTimeoutDuration());
+          assertEquals(Duration.ofSeconds(30), callContext.getStreamWaitTimeoutDuration());
+          assertNotNull(callContext.getCallOptions().getOption(REQUEST_ID_CALL_OPTIONS_KEY));
+          assertEquals(
+              ImmutableList.of("projects/some-project"),
+              callContext
+                  .getExtraHeaders()
+                  .get(ApiClientHeaderProvider.getDefaultResourceHeaderKey()));
+        });
+    rpc.shutdown();
+  }
+
+  @Test
+  public void testNewCallContextWithSpannerCallContextTimeoutConfiguratorClientLevel() {
+    SpannerCallContextTimeoutConfigurator configurator =
+        SpannerCallContextTimeoutConfigurator.create()
+            .withExecuteQueryTimeoutDuration(Duration.ofSeconds(45));
+    SpannerOptions options =
+        SpannerOptions.newBuilder()
+            .setProjectId("some-project")
+            .setCallContextConfigurator(configurator)
+            .build();
+    GapicSpannerRpc rpc = new GapicSpannerRpc(options, false);
+    GrpcCallContext callContext =
+        rpc.newCallContext(
+            optionsMap,
+            "/some/resource",
+            ExecuteSqlRequest.getDefaultInstance(),
+            SpannerGrpc.getExecuteStreamingSqlMethod());
+    assertEquals(Duration.ofSeconds(45), callContext.getTimeoutDuration());
+    assertEquals(Duration.ofSeconds(45), callContext.getStreamWaitTimeoutDuration());
+    assertNotNull(callContext.getCallOptions().getOption(REQUEST_ID_CALL_OPTIONS_KEY));
+    assertEquals(
+        ImmutableList.of("projects/some-project"),
+        callContext.getExtraHeaders().get(ApiClientHeaderProvider.getDefaultResourceHeaderKey()));
+    rpc.shutdown();
+  }
+
+  @Test
+  public void testNewCallContextWithDerivedContextNoDuplicateHeaders() {
+    CallContextConfigurator clientConfigurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            return context.withTimeoutDuration(Duration.ofSeconds(60));
+          }
+        };
+    CallContextConfigurator threadConfigurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            return context.withTimeoutDuration(Duration.ofSeconds(10));
+          }
+        };
+    SpannerOptions options =
+        SpannerOptions.newBuilder()
+            .setProjectId("some-project")
+            .enableLeaderAwareRouting()
+            .setCallContextConfigurator(clientConfigurator)
+            .build();
+    GapicSpannerRpc rpc = new GapicSpannerRpc(options, false);
+    Context context =
+        Context.current()
+            .withValue(SpannerOptions.CALL_CONTEXT_CONFIGURATOR_KEY, threadConfigurator);
+    context.run(
+        () -> {
+          GrpcCallContext callContext =
+              rpc.newCallContext(
+                  optionsMap,
+                  /* requestId= */ null,
+                  "/some/resource",
+                  ExecuteSqlRequest.getDefaultInstance(),
+                  SpannerGrpc.getExecuteStreamingSqlMethod(),
+                  /* routeToLeader= */ true);
+          assertEquals(Duration.ofSeconds(10), callContext.getTimeoutDuration());
+          assertEquals(
+              ImmutableList.of("true"),
+              callContext.getExtraHeaders().get("x-goog-spanner-route-to-leader"));
+          assertEquals(
+              ImmutableList.of("projects/some-project"),
+              callContext
+                  .getExtraHeaders()
+                  .get(ApiClientHeaderProvider.getDefaultResourceHeaderKey()));
+          assertNotNull(callContext.getCallOptions().getOption(REQUEST_ID_CALL_OPTIONS_KEY));
+        });
+    rpc.shutdown();
+  }
+
+  @Test
+  public void testNewCallContextPreservesCustomCallOptionsAndUserHeaders() {
+    CallOptions.Key<String> customOptionKey = CallOptions.Key.create("customOptionKey");
+    CallContextConfigurator configurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            return ((GrpcCallContext) context)
+                .withCallOptions(
+                    ((GrpcCallContext) context)
+                        .getCallOptions()
+                        .withOption(customOptionKey, "customValue"))
+                .withExtraHeaders(
+                    Collections.singletonMap("custom-header", ImmutableList.of("customValue")));
+          }
+        };
+    SpannerOptions options =
+        SpannerOptions.newBuilder()
+            .setProjectId("some-project")
+            .setCallContextConfigurator(configurator)
+            .build();
+    GapicSpannerRpc rpc = new GapicSpannerRpc(options, false);
+    GrpcCallContext callContext =
+        rpc.newCallContext(
+            optionsMap,
+            "/some/resource",
+            ExecuteSqlRequest.getDefaultInstance(),
+            SpannerGrpc.getExecuteStreamingSqlMethod());
+    assertEquals("customValue", callContext.getCallOptions().getOption(customOptionKey));
+    assertNotNull(callContext.getCallOptions().getOption(REQUEST_ID_CALL_OPTIONS_KEY));
+    assertEquals(
+        ImmutableList.of("customValue"), callContext.getExtraHeaders().get("custom-header"));
+    assertEquals(
+        ImmutableList.of("projects/some-project"),
+        callContext.getExtraHeaders().get(ApiClientHeaderProvider.getDefaultResourceHeaderKey()));
+    rpc.shutdown();
+  }
+
+  @Test
+  public void testNewCallContextWithInvalidContextThrowsIllegalArgumentException() {
+    ApiCallContext invalidContext =
+        (ApiCallContext)
+            Proxy.newProxyInstance(
+                ApiCallContext.class.getClassLoader(),
+                new Class<?>[] {ApiCallContext.class},
+                (proxy, method, args) -> null);
+    CallContextConfigurator configurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            return invalidContext;
+          }
+        };
+    SpannerOptions options =
+        SpannerOptions.newBuilder()
+            .setProjectId("some-project")
+            .setCallContextConfigurator(configurator)
+            .build();
+    GapicSpannerRpc rpc = new GapicSpannerRpc(options, false);
+    assertThrows(
+        IllegalArgumentException.class,
+        () ->
+            rpc.newCallContext(
+                optionsMap,
+                "/some/resource",
+                ExecuteSqlRequest.getDefaultInstance(),
+                SpannerGrpc.getExecuteStreamingSqlMethod()));
+    rpc.shutdown();
+  }
+
+  @Test
+  public void testNewCallContextWithConfiguratorReturningNullReturnsDefault() {
+    CallContextConfigurator configurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            return null;
+          }
+        };
+    SpannerOptions options =
+        SpannerOptions.newBuilder()
+            .setProjectId("some-project")
+            .setCallContextConfigurator(configurator)
+            .build();
+    GapicSpannerRpc rpc = new GapicSpannerRpc(options, false);
+    GrpcCallContext callContext =
+        rpc.newCallContext(
+            optionsMap,
+            "/some/resource",
+            ExecuteSqlRequest.getDefaultInstance(),
+            SpannerGrpc.getExecuteStreamingSqlMethod());
+    assertNotNull(callContext);
+    assertNull(callContext.getTimeoutDuration());
+    assertEquals(Duration.ofMinutes(30), callContext.getStreamWaitTimeoutDuration());
+    assertNotNull(callContext.getCallOptions().getOption(REQUEST_ID_CALL_OPTIONS_KEY));
+    assertEquals(
+        ImmutableList.of("projects/some-project"),
+        callContext.getExtraHeaders().get(ApiClientHeaderProvider.getDefaultResourceHeaderKey()));
+    rpc.shutdown();
+  }
+
+  @Test
+  public void testNewCallContextWithSpannerCallContextTimeoutConfiguratorForRead() {
+    SpannerCallContextTimeoutConfigurator configurator =
+        SpannerCallContextTimeoutConfigurator.create()
+            .withReadTimeoutDuration(Duration.ofSeconds(45));
+    SpannerOptions options =
+        SpannerOptions.newBuilder()
+            .setProjectId("some-project")
+            .setCallContextConfigurator(configurator)
+            .build();
+    GapicSpannerRpc rpc = new GapicSpannerRpc(options, false);
+    GrpcCallContext callContext =
+        rpc.newCallContext(
+            optionsMap,
+            "/some/resource",
+            ReadRequest.getDefaultInstance(),
+            SpannerGrpc.getStreamingReadMethod());
+    assertEquals(Duration.ofSeconds(45), callContext.getTimeoutDuration());
+    assertEquals(Duration.ofSeconds(45), callContext.getStreamWaitTimeoutDuration());
+    assertNotNull(callContext.getCallOptions().getOption(REQUEST_ID_CALL_OPTIONS_KEY));
+    rpc.shutdown();
+  }
+
+  @Test
+  public void testNewCallContextWithSpannerCallContextTimeoutConfiguratorForCommit() {
+    SpannerCallContextTimeoutConfigurator configurator =
+        SpannerCallContextTimeoutConfigurator.create()
+            .withCommitTimeoutDuration(Duration.ofSeconds(20));
+    SpannerOptions options =
+        SpannerOptions.newBuilder()
+            .setProjectId("some-project")
+            .setCallContextConfigurator(configurator)
+            .build();
+    GapicSpannerRpc rpc = new GapicSpannerRpc(options, false);
+    GrpcCallContext callContext =
+        rpc.newCallContext(
+            optionsMap,
+            "/some/resource",
+            CommitRequest.getDefaultInstance(),
+            SpannerGrpc.getCommitMethod());
+    assertEquals(Duration.ofSeconds(20), callContext.getTimeoutDuration());
+    assertNotNull(callContext.getCallOptions().getOption(REQUEST_ID_CALL_OPTIONS_KEY));
+    rpc.shutdown();
+  }
+
+  @Test
+  public void
+      testNewCallContextPreservesCustomCallOptionsWhenThreadConfiguratorReturnsDeltaContext() {
+    CallOptions.Key<String> customOptionKey = CallOptions.Key.create("customOptionKey");
+    CallContextConfigurator clientConfigurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            return ((GrpcCallContext) context)
+                .withCallOptions(
+                    ((GrpcCallContext) context)
+                        .getCallOptions()
+                        .withOption(customOptionKey, "customValue"));
+          }
+        };
+    // Thread configurator returns a standalone delta context with default CallOptions.
+    CallContextConfigurator threadConfigurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            return GrpcCallContext.createDefault().withTimeoutDuration(Duration.ofSeconds(10));
+          }
+        };
+    SpannerOptions options =
+        SpannerOptions.newBuilder()
+            .setProjectId("some-project")
+            .setCallContextConfigurator(clientConfigurator)
+            .build();
+    GapicSpannerRpc rpc = new GapicSpannerRpc(options, false);
+    Context context =
+        Context.current()
+            .withValue(SpannerOptions.CALL_CONTEXT_CONFIGURATOR_KEY, threadConfigurator);
+    context.run(
+        () -> {
+          GrpcCallContext callContext =
+              rpc.newCallContext(
+                  optionsMap,
+                  "/some/resource",
+                  ExecuteSqlRequest.getDefaultInstance(),
+                  SpannerGrpc.getExecuteStreamingSqlMethod());
+          assertEquals(Duration.ofSeconds(10), callContext.getTimeoutDuration());
+          assertEquals("customValue", callContext.getCallOptions().getOption(customOptionKey));
+          assertNotNull(callContext.getCallOptions().getOption(REQUEST_ID_CALL_OPTIONS_KEY));
+        });
+    rpc.shutdown();
+  }
+
+  @Test
+  public void testNewCallContextWithDeltaContextCustomIdleTimeout() {
+    CallContextConfigurator configurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            return GrpcCallContext.createDefault()
+                .withStreamIdleTimeoutDuration(Duration.ofSeconds(15));
+          }
+        };
+    SpannerOptions options =
+        SpannerOptions.newBuilder()
+            .setProjectId("some-project")
+            .setCallContextConfigurator(configurator)
+            .build();
+    GapicSpannerRpc rpc = new GapicSpannerRpc(options, false);
+    GrpcCallContext callContext =
+        rpc.newCallContext(
+            optionsMap,
+            "/some/resource",
+            ExecuteSqlRequest.getDefaultInstance(),
+            SpannerGrpc.getExecuteStreamingSqlMethod());
+    assertEquals(Duration.ofSeconds(15), callContext.getStreamIdleTimeoutDuration());
+    assertEquals(Duration.ofMinutes(30), callContext.getStreamWaitTimeoutDuration());
+    assertNotNull(callContext.getCallOptions().getOption(REQUEST_ID_CALL_OPTIONS_KEY));
+    rpc.shutdown();
+  }
+
+  @Test
+  public void testNewCallContextClientDeltaWithCustomCallOptionsAndThreadDerivedContext() {
+    CallOptions.Key<String> clientKey = CallOptions.Key.create("clientKey");
+    CallContextConfigurator clientConfigurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            return GrpcCallContext.createDefault()
+                .withCallOptions(CallOptions.DEFAULT.withOption(clientKey, "clientValue"))
+                .withExtraHeaders(
+                    Collections.singletonMap("custom-header", ImmutableList.of("headerValue")));
+          }
+        };
+    CallContextConfigurator threadConfigurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            return context.withTimeoutDuration(Duration.ofSeconds(15));
+          }
+        };
+    SpannerOptions options =
+        SpannerOptions.newBuilder()
+            .setProjectId("some-project")
+            .setCallContextConfigurator(clientConfigurator)
+            .build();
+    GapicSpannerRpc rpc = new GapicSpannerRpc(options, false);
+    Context context =
+        Context.current()
+            .withValue(SpannerOptions.CALL_CONTEXT_CONFIGURATOR_KEY, threadConfigurator);
+    context.run(
+        () -> {
+          GrpcCallContext callContext =
+              rpc.newCallContext(
+                  optionsMap,
+                  "/some/resource",
+                  ExecuteSqlRequest.getDefaultInstance(),
+                  SpannerGrpc.getExecuteStreamingSqlMethod());
+          assertEquals(Duration.ofSeconds(15), callContext.getTimeoutDuration());
+          assertEquals("clientValue", callContext.getCallOptions().getOption(clientKey));
+          assertEquals(
+              ImmutableList.of("headerValue"), callContext.getExtraHeaders().get("custom-header"));
+          assertNotNull(callContext.getCallOptions().getOption(REQUEST_ID_CALL_OPTIONS_KEY));
+        });
+    rpc.shutdown();
+  }
+
+  @Test
+  public void testNewCallContextWithNullMethodDoesNotThrowNpe() {
+    CallContextConfigurator configurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            if (method.equals(SpannerGrpc.getExecuteStreamingSqlMethod())) {
+              return context.withTimeoutDuration(Duration.ofSeconds(10));
+            }
+            return null;
+          }
+        };
+    SpannerOptions options =
+        SpannerOptions.newBuilder()
+            .setProjectId("some-project")
+            .setCallContextConfigurator(configurator)
+            .build();
+    GapicSpannerRpc rpc = new GapicSpannerRpc(options, false);
+    GrpcCallContext callContext = rpc.newCallContext(optionsMap, "/some/resource", null, null);
+    assertNotNull(callContext);
+    rpc.shutdown();
+  }
+
+  @Test
+  public void testNewCallContextConfiguratorThrowsExceptionWrapsInSpannerException() {
+    CallContextConfigurator configurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            throw new RuntimeException("custom configurator failure");
+          }
+        };
+    SpannerOptions options =
+        SpannerOptions.newBuilder()
+            .setProjectId("some-project")
+            .setCallContextConfigurator(configurator)
+            .build();
+    GapicSpannerRpc rpc = new GapicSpannerRpc(options, false);
+    SpannerException e =
+        assertThrows(
+            SpannerException.class,
+            () ->
+                rpc.newCallContext(
+                    optionsMap,
+                    "/some/resource",
+                    ExecuteSqlRequest.getDefaultInstance(),
+                    SpannerGrpc.getExecuteStreamingSqlMethod()));
+    assertTrue(e.getMessage().contains("custom configurator failure"));
+    rpc.shutdown();
+  }
+
+  @Test
+  public void testNewCallContextWithAdminMethodAppliesConfigurator() {
+    CallContextConfigurator configurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            if (method == DatabaseAdminGrpc.getListDatabaseRolesMethod()) {
+              return context.withTimeoutDuration(Duration.ofSeconds(42));
+            }
+            return null;
+          }
+        };
+    SpannerOptions options =
+        SpannerOptions.newBuilder()
+            .setProjectId("some-project")
+            .setCallContextConfigurator(configurator)
+            .build();
+    GapicSpannerRpc rpc = new GapicSpannerRpc(options, false);
+    ListDatabaseRolesRequest request =
+        ListDatabaseRolesRequest.newBuilder()
+            .setParent("projects/p/instances/i/databases/d")
+            .build();
+    GrpcCallContext callContext =
+        rpc.newCallContext(
+            /* options= */ null,
+            "projects/p/instances/i/databases/d",
+            request,
+            DatabaseAdminGrpc.getListDatabaseRolesMethod());
+    assertEquals(Duration.ofSeconds(42), callContext.getTimeoutDuration());
     rpc.shutdown();
   }
 
@@ -1105,7 +1931,11 @@ public class GapicSpannerRpcTest {
     OpenTelemetry openTelemetry =
         OpenTelemetrySdk.builder()
             .setPropagators(ContextPropagators.create(W3CTraceContextPropagator.getInstance()))
-            .setTracerProvider(SdkTracerProvider.builder().setSampler(Sampler.alwaysOn()).build())
+            .setTracerProvider(
+                SdkTracerProvider.builder()
+                    .addSpanProcessor(SimpleSpanProcessor.create(InMemorySpanExporter.create()))
+                    .setSampler(Sampler.alwaysOn())
+                    .build())
             .build();
 
     final SpannerOptions options =
@@ -1130,7 +1960,11 @@ public class GapicSpannerRpcTest {
     OpenTelemetry openTelemetry =
         OpenTelemetrySdk.builder()
             .setPropagators(ContextPropagators.create(W3CTraceContextPropagator.getInstance()))
-            .setTracerProvider(SdkTracerProvider.builder().setSampler(Sampler.alwaysOn()).build())
+            .setTracerProvider(
+                SdkTracerProvider.builder()
+                    .addSpanProcessor(SimpleSpanProcessor.create(InMemorySpanExporter.create()))
+                    .setSampler(Sampler.alwaysOn())
+                    .build())
             .build();
 
     final SpannerOptions options =
@@ -1188,7 +2022,6 @@ public class GapicSpannerRpcTest {
     try (Spanner spanner = options.getService()) {
       final DatabaseClient databaseClient =
           spanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "[INSTANCE]", "[DATABASE]"));
-      databaseClient.getDialect();
       TransactionRunner runner = databaseClient.readWriteTransaction();
       runner.run(
           transaction -> {
@@ -1407,6 +2240,154 @@ public class GapicSpannerRpcTest {
   }
 
   @Test
+  public void testPartitionedDmlUsesDefaultChannelWithoutEnteringKeyAwareChannel()
+      throws Exception {
+    AtomicInteger keyAwareRoutedCalls = new AtomicInteger();
+    ChannelEndpointCacheFactory factory =
+        baseProvider -> {
+          GrpcChannelEndpointCache delegateCache = new GrpcChannelEndpointCache(baseProvider);
+          ChannelEndpoint delegateDefault = delegateCache.defaultChannel();
+          ChannelEndpoint countingDefault =
+              new ChannelEndpoint() {
+                @Override
+                public String getAddress() {
+                  return delegateDefault.getAddress();
+                }
+
+                @Override
+                public boolean isHealthy() {
+                  return delegateDefault.isHealthy();
+                }
+
+                @Override
+                public boolean isTransientFailure() {
+                  return delegateDefault.isTransientFailure();
+                }
+
+                @Override
+                public ManagedChannel getChannel() {
+                  return delegateDefault.getChannel();
+                }
+
+                @Override
+                public void incrementActiveRequests() {
+                  keyAwareRoutedCalls.incrementAndGet();
+                  delegateDefault.incrementActiveRequests();
+                }
+
+                @Override
+                public void decrementActiveRequests() {
+                  delegateDefault.decrementActiveRequests();
+                }
+
+                @Override
+                public int getActiveRequestCount() {
+                  return delegateDefault.getActiveRequestCount();
+                }
+              };
+          return new ChannelEndpointCache() {
+            @Override
+            public ChannelEndpoint defaultChannel() {
+              return countingDefault;
+            }
+
+            @Override
+            public ChannelEndpoint get(String addr) {
+              return addr.equals(countingDefault.getAddress())
+                  ? countingDefault
+                  : delegateCache.get(addr);
+            }
+
+            @Override
+            @Nullable
+            public ChannelEndpoint getIfPresent(String addr) {
+              return addr.equals(countingDefault.getAddress())
+                  ? countingDefault
+                  : delegateCache.getIfPresent(addr);
+            }
+
+            @Override
+            public void evict(String addr) {
+              delegateCache.evict(addr);
+            }
+
+            @Override
+            public void shutdown() {
+              delegateCache.shutdown();
+            }
+          };
+        };
+
+    try {
+      SpannerOptions.useEnvironment(
+          new SpannerOptions.SpannerEnvironment() {
+            @Override
+            public boolean isEnableLocationApi() {
+              return true;
+            }
+          });
+      SpannerOptions options =
+          createSpannerOptions().toBuilder().setChannelEndpointCacheFactory(factory).build();
+      try (Spanner testSpanner = options.getService()) {
+        DatabaseClient client = testSpanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "i", "d"));
+        try (ResultSet rs = client.singleUse().executeQuery(SELECT1AND2)) {
+          while (rs.next()) {}
+        }
+        assertThat(keyAwareRoutedCalls.get()).isGreaterThan(0);
+
+        mockSpanner.clearRequests();
+        keyAwareRoutedCalls.set(0);
+
+        // End-to-end Partitioned DML: BeginTransaction goes through spannerStub (1 call), while
+        // ExecuteStreamingSql goes through partitionedDmlStub directly on the default channel (0
+        // KeyAwareClientCall entries).
+        long updateCount = client.executePartitionedUpdate(UPDATE_FOO_STATEMENT);
+        assertEquals(1L, updateCount);
+        assertEquals(1, keyAwareRoutedCalls.get());
+        List<ExecuteSqlRequest> pdmlStreamingRequests =
+            mockSpanner.getRequestsOfType(ExecuteSqlRequest.class);
+        assertEquals(1, pdmlStreamingRequests.size());
+        assertFalse(pdmlStreamingRequests.get(0).hasRoutingHint());
+
+        // Direct unary and streaming Partitioned DML RPCs must never enter KeyAwareChannel at all.
+        GapicSpannerRpc rpc = getRpc(testSpanner);
+        String sessionName =
+            mockSpanner.getRequestsOfType(BeginTransactionRequest.class).get(0).getSession();
+        BeginTransactionRequest beginPdmlRequest =
+            BeginTransactionRequest.newBuilder()
+                .setSession(sessionName)
+                .setOptions(
+                    TransactionOptions.newBuilder()
+                        .setPartitionedDml(TransactionOptions.PartitionedDml.getDefaultInstance()))
+                .build();
+        ByteString unaryTxId = rpc.beginTransaction(beginPdmlRequest, optionsMap, true).getId();
+        ByteString streamingTxId = rpc.beginTransaction(beginPdmlRequest, optionsMap, true).getId();
+        keyAwareRoutedCalls.set(0);
+        rpc.executePartitionedDml(
+            ExecuteSqlRequest.newBuilder()
+                .setSession(sessionName)
+                .setSql(UPDATE_FOO_STATEMENT.getSql())
+                .setTransaction(TransactionSelector.newBuilder().setId(unaryTxId))
+                .build(),
+            optionsMap);
+        for (PartialResultSet ignored :
+            rpc.executeStreamingPartitionedDml(
+                ExecuteSqlRequest.newBuilder()
+                    .setSession(sessionName)
+                    .setSql(UPDATE_FOO_STATEMENT.getSql())
+                    .setTransaction(TransactionSelector.newBuilder().setId(streamingTxId))
+                    .build(),
+                optionsMap,
+                rpc.getRequestIdCreator().nextRequestId(0),
+                Duration.ofSeconds(10))) {}
+        assertEquals(0, keyAwareRoutedCalls.get());
+      }
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
   public void testLocationApiDoesNotOverrideExplicitChannelProvider() {
     AtomicBoolean factoryCalled = new AtomicBoolean(false);
     ChannelEndpointCacheFactory factory =
@@ -1582,15 +2563,107 @@ public class GapicSpannerRpcTest {
             "maybeEnableGrpcGcpExtension",
             InstantiatingGrpcChannelProvider.Builder.class,
             SpannerOptions.class,
-            DynamicChannelPoolPrimer.class);
+            DynamicChannelPoolPrimer.class,
+            GapicSpannerRpc.BuiltInChannelPoolMetrics.class,
+            String.class);
     method.setAccessible(true);
-    method.invoke(null, channelProviderBuilder, options, null);
+    method.invoke(null, channelProviderBuilder, options, null, null, null);
 
     ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder> chainedConfigurator =
         channelProviderBuilder.getChannelConfigurator();
     chainedConfigurator.apply(NettyChannelBuilder.forAddress("localhost", 1));
 
     assertTrue(baseConfiguratorCalled.get());
+  }
+
+  @Test
+  public void testBuiltInChannelPoolMetricsAreSetWithLaneAndPoolIndex() {
+    Meter meter = OpenTelemetry.noop().getMeter("grpc-gcp");
+    SpannerOptions options =
+        SpannerOptions.newBuilder().setProjectId("[PROJECT]").enableGrpcGcpExtension().build();
+
+    GcpMetricsOptions metricsOptions =
+        GapicSpannerRpc.grpcGcpOptionsWithMetricsAndDcp(
+                options,
+                /* channelPrimer= */ null,
+                new GapicSpannerRpc.BuiltInChannelPoolMetrics(meter, "3"),
+                BuiltInMetricsConstant.LANE_DIRECTPATH)
+            .getMetricsOptions();
+
+    assertSame(meter, metricsOptions.getBuiltInMetricsMeter());
+    assertEquals(
+        Attributes.of(BuiltInMetricsConstant.LANE_KEY, BuiltInMetricsConstant.LANE_DIRECTPATH),
+        metricsOptions.getBuiltInMetricsAttributes());
+    assertEquals("3", metricsOptions.getBuiltInMetricsPoolIndex());
+  }
+
+  @Test
+  public void testEndpointPoolsDoNotGetBuiltInChannelPoolMetrics() {
+    SpannerOptions options =
+        SpannerOptions.newBuilder()
+            .setProjectId("[PROJECT]")
+            .enableGrpcGcpExtension(
+                GcpManagedChannelOptions.newBuilder()
+                    .withMetricsOptions(
+                        GcpMetricsOptions.newBuilder()
+                            .withBuiltInMetrics(
+                                OpenTelemetry.noop().getMeter("application"), Attributes.empty())
+                            .withBuiltInMetricsPoolIndex("9")
+                            .build())
+                    .build())
+            .build();
+
+    GrpcGcpEndpointChannelConfigurator configurator =
+        GapicSpannerRpc.createGrpcGcpEndpointChannelConfigurator(
+            InstantiatingGrpcChannelProvider.newBuilder(), options);
+
+    GcpMetricsOptions metricsOptions = configurator.getGrpcGcpOptions().getMetricsOptions();
+    assertNull(metricsOptions.getBuiltInMetricsMeter());
+    assertNull(metricsOptions.getBuiltInMetricsPoolIndex());
+  }
+
+  @Test
+  public void testApplicationCannotConfigureBuiltInChannelPoolMetrics() {
+    Meter applicationMeter = OpenTelemetry.noop().getMeter("application");
+    SpannerOptions options =
+        SpannerOptions.newBuilder()
+            .setProjectId("[PROJECT]")
+            .enableGrpcGcpExtension(
+                GcpManagedChannelOptions.newBuilder()
+                    .withMetricsOptions(
+                        GcpMetricsOptions.newBuilder()
+                            .withBuiltInMetrics(
+                                applicationMeter,
+                                Attributes.of(BuiltInMetricsConstant.LANE_KEY, "wrong"))
+                            .withBuiltInMetricsPoolIndex("9")
+                            .build())
+                    .build())
+            .build();
+    Meter builtInMeter = OpenTelemetry.noop().getMeter("grpc-gcp");
+
+    GcpMetricsOptions withoutBuiltInMetrics =
+        GapicSpannerRpc.grpcGcpOptionsWithMetricsAndDcp(
+                options,
+                /* channelPrimer= */ null,
+                /* builtInChannelPoolMetrics= */ null,
+                /* lane= */ null)
+            .getMetricsOptions();
+    GcpMetricsOptions withBuiltInMetrics =
+        GapicSpannerRpc.grpcGcpOptionsWithMetricsAndDcp(
+                options,
+                /* channelPrimer= */ null,
+                new GapicSpannerRpc.BuiltInChannelPoolMetrics(builtInMeter, "1"),
+                BuiltInMetricsConstant.LANE_CLOUDPATH)
+            .getMetricsOptions();
+
+    assertNull(withoutBuiltInMetrics.getBuiltInMetricsMeter());
+    assertEquals(Attributes.empty(), withoutBuiltInMetrics.getBuiltInMetricsAttributes());
+    assertNull(withoutBuiltInMetrics.getBuiltInMetricsPoolIndex());
+    assertSame(builtInMeter, withBuiltInMetrics.getBuiltInMetricsMeter());
+    assertEquals(
+        Attributes.of(BuiltInMetricsConstant.LANE_KEY, BuiltInMetricsConstant.LANE_CLOUDPATH),
+        withBuiltInMetrics.getBuiltInMetricsAttributes());
+    assertEquals("1", withBuiltInMetrics.getBuiltInMetricsPoolIndex());
   }
 
   @Test
@@ -1747,6 +2820,21 @@ public class GapicSpannerRpcTest {
   }
 
   @Test
+  public void testGetFallbackOpenTelemetryReturnsNoopWithNoCredentials() {
+    SpannerOptions options =
+        SpannerOptions.newBuilder()
+            .setProjectId("[PROJECT]")
+            .setCredentials(NoCredentials.getInstance())
+            .setEmulatorHost(null)
+            .setBuiltInMetricsEnabled(true)
+            .setEnableDirectAccess(true)
+            .build();
+    GapicSpannerRpc rpc = new GapicSpannerRpc(options, /* initializeStubs= */ false);
+
+    assertSame(OpenTelemetry.noop(), rpc.getFallbackOpenTelemetry(options));
+  }
+
+  @Test
   public void testSetEmulatorHostIsDetectedWithoutEnvironmentVariable() throws Exception {
     SpannerOptions emulatorOptions =
         SpannerOptions.newBuilder()
@@ -1883,6 +2971,36 @@ public class GapicSpannerRpcTest {
       GrpcGcpObjectCounts counts = countGrpcGcpObjectsFromChannelz().minus(before);
       assertEquals(counts.debugString(), 6, counts.gcpManagedChannels);
       assertEquals(counts.debugString(), 48, counts.channelRefs);
+    } finally {
+      if (rpc != null) {
+        rpc.shutdown();
+      }
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testDirectPathFallbackRecoveryWrapsFallbackChannelsInGrpcGcpPool() {
+    SpannerOptions.useEnvironment(
+        new SpannerOptions.SpannerEnvironment() {
+          @Override
+          public boolean isEnableGcpFallbackRecovery() {
+            return true;
+          }
+        });
+    GapicSpannerRpc rpc = null;
+    try {
+      SpannerOptions options = createDirectPathFallbackObjectCountOptions().build();
+      assumeTrue(
+          "GCP fallback must be enabled for this DirectPath fallback test",
+          options.isEnableGcpFallback());
+      GrpcGcpObjectCounts before = countGrpcGcpObjectsFromChannelz();
+      rpc = new GapicSpannerRpc(options);
+      GrpcGcpObjectCounts counts = countGrpcGcpObjectsFromChannelz().minus(before);
+      assertEquals(counts.debugString(), 3, counts.gcpManagedChannels);
+      assertEquals(counts.debugString(), 24, counts.channelRefs);
+      // One fallback state per pool.
+      assertEquals(3, new HashSet<>(rpc.getFallbackStates()).size());
     } finally {
       if (rpc != null) {
         rpc.shutdown();
@@ -2045,11 +3163,12 @@ public class GapicSpannerRpcTest {
 
     @Override
     GcpFallbackChannelOptions createFallbackChannelOptions(
-        GcpFallbackOpenTelemetry fallbackTelemetry, int minFailedCalls) {
+        GcpFallbackOpenTelemetry fallbackTelemetry,
+        int minFailedCalls,
+        @Nullable GcpFallbackState fallbackState) {
       // Override default 1-minute period to 10ms for instant testing
       return GcpFallbackChannelOptions.newBuilder()
-          .setPrimaryChannelName("directpath")
-          .setFallbackChannelName("cloudpath")
+          .setSharedState(fallbackState)
           .setMinFailedCalls(10)
           .setPeriod(Duration.ofMillis(5))
           .setGcpFallbackOpenTelemetry(fallbackTelemetry)
@@ -2124,11 +3243,12 @@ public class GapicSpannerRpcTest {
 
     @Override
     GcpFallbackChannelOptions createFallbackChannelOptions(
-        GcpFallbackOpenTelemetry fallbackTelemetry, int minFailedCalls) {
+        GcpFallbackOpenTelemetry fallbackTelemetry,
+        int minFailedCalls,
+        @Nullable GcpFallbackState fallbackState) {
       // Override default 1-minute period to 10ms for instant testing
       return GcpFallbackChannelOptions.newBuilder()
-          .setPrimaryChannelName("directpath")
-          .setFallbackChannelName("cloudpath")
+          .setSharedState(fallbackState)
           .setMinFailedCalls(1)
           .setPeriod(Duration.ofMillis(5))
           .setGcpFallbackOpenTelemetry(fallbackTelemetry)
@@ -2194,7 +3314,311 @@ public class GapicSpannerRpcTest {
     }
   }
 
+  @Test
+  public void testShutdownOneOfTwoRpcsDoesNotCloseOptionsBuiltInMetrics() {
+    SpannerOptions.useEnvironment(
+        new SpannerOptions.SpannerEnvironment() {
+          @SuppressWarnings("deprecation")
+          @Override
+          public String getMonitoringHost() {
+            return "monitoring.googleapis.com:443";
+          }
+        });
+    try {
+      SpannerOptions options =
+          SpannerOptions.newBuilder()
+              .setProjectId("[PROJECT]")
+              .setHost("http://localhost:1")
+              .setChannelConfigurator(ManagedChannelBuilder::usePlaintext)
+              .setCredentials(STATIC_CREDENTIALS)
+              .setEmulatorHost(null)
+              .build();
+      GapicSpannerRpc rpc1 = new GapicSpannerRpc(options);
+      GapicSpannerRpc rpc2 = new GapicSpannerRpc(options);
+      try {
+        OpenTelemetry beforeShutdown = options.getBuiltInOpenTelemetry();
+        assertNotNull(beforeShutdown);
+
+        rpc2.shutdown();
+
+        assertSame(beforeShutdown, options.getBuiltInOpenTelemetry());
+
+        rpc1.shutdown();
+        options.getService().close();
+
+        OpenTelemetry afterSpannerClose = options.getBuiltInOpenTelemetry();
+        assertNotNull(afterSpannerClose);
+        assertNotSame(beforeShutdown, afterSpannerClose);
+      } finally {
+        if (!rpc1.isClosed()) {
+          rpc1.shutdown();
+        }
+        if (!rpc2.isClosed()) {
+          rpc2.shutdown();
+        }
+        options.getService().close();
+      }
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
   private boolean hasValue(MetricData metricData) {
     return metricData.getLongSumData().getPoints().stream().anyMatch(point -> point.getValue() > 0);
+  }
+
+  @Test
+  public void testFallbackPreservesCallCredentialsProvider() throws Exception {
+    runFallbackCredentialsScenario(
+        STATIC_CREDENTIALS,
+        builder ->
+            builder.setCallCredentialsProvider(
+                () -> MoreCallCredentials.from(VARIABLE_CREDENTIALS)),
+        GapicSpannerRpcTest::executeFallbackTestBatchDml,
+        "Bearer " + VARIABLE_OAUTH_TOKEN);
+  }
+
+  @Test
+  public void testFallbackPreservesClientCallContextConfiguratorCredentials() throws Exception {
+    CallContextConfigurator configurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            GrpcCallContext grpcContext = (GrpcCallContext) context;
+            return grpcContext.withCallOptions(
+                grpcContext
+                    .getCallOptions()
+                    .withCallCredentials(MoreCallCredentials.from(VARIABLE_CREDENTIALS)));
+          }
+        };
+    runFallbackCredentialsScenario(
+        STATIC_CREDENTIALS,
+        builder -> builder.setCallContextConfigurator(configurator),
+        GapicSpannerRpcTest::executeFallbackTestBatchDml,
+        "Bearer " + VARIABLE_OAUTH_TOKEN);
+  }
+
+  @Test
+  public void testFallbackPreservesThreadCallContextConfiguratorCredentials() throws Exception {
+    CallContextConfigurator threadConfigurator =
+        new CallContextConfigurator() {
+          @Override
+          public <ReqT, RespT> ApiCallContext configure(
+              ApiCallContext context, ReqT request, MethodDescriptor<ReqT, RespT> method) {
+            GrpcCallContext grpcContext = (GrpcCallContext) context;
+            return grpcContext.withCallOptions(
+                grpcContext
+                    .getCallOptions()
+                    .withCallCredentials(MoreCallCredentials.from(VARIABLE_CREDENTIALS)));
+          }
+        };
+    runFallbackCredentialsScenario(
+        STATIC_CREDENTIALS,
+        builder -> {},
+        rpc ->
+            Context.current()
+                .withValue(SpannerOptions.CALL_CONTEXT_CONFIGURATOR_KEY, threadConfigurator)
+                .run(() -> executeFallbackTestBatchDml(rpc)),
+        "Bearer " + VARIABLE_OAUTH_TOKEN);
+  }
+
+  @Test
+  public void testFallbackRecoveryModePreservesCallCredentialsProvider() throws Exception {
+    SpannerOptions.useEnvironment(
+        new SpannerOptions.SpannerEnvironment() {
+          @Override
+          public boolean isEnableGcpFallbackRecovery() {
+            return true;
+          }
+        });
+    try {
+      runFallbackCredentialsScenario(
+          STATIC_CREDENTIALS,
+          builder ->
+              builder.setCallCredentialsProvider(
+                  () -> MoreCallCredentials.from(VARIABLE_CREDENTIALS)),
+          GapicSpannerRpcTest::executeFallbackTestBatchDml,
+          "Bearer " + VARIABLE_OAUTH_TOKEN);
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testFallbackUsesDefaultCredentialsWhenProviderReturnsNull() throws Exception {
+    runFallbackCredentialsScenario(
+        STATIC_CREDENTIALS,
+        builder -> builder.setCallCredentialsProvider(() -> null),
+        GapicSpannerRpcTest::executeFallbackTestBatchDml,
+        "Bearer " + STATIC_OAUTH_TOKEN);
+  }
+
+  @Test
+  public void testFallbackWithoutDefaultCredentialsPreservesProviderCredentials() throws Exception {
+    runFallbackCredentialsScenario(
+        NoCredentials.getInstance(),
+        builder ->
+            builder.setCallCredentialsProvider(
+                () -> MoreCallCredentials.from(VARIABLE_CREDENTIALS)),
+        GapicSpannerRpcTest::executeFallbackTestBatchDml,
+        "Bearer " + VARIABLE_OAUTH_TOKEN);
+  }
+
+  @Test
+  public void testFallbackDefaultCredentialsInterceptorAttachesDefaultWhenAbsent() {
+    CallCredentials defaultCredentials = MoreCallCredentials.from(STATIC_CREDENTIALS);
+    ClientInterceptor interceptor =
+        GapicSpannerRpc.createFallbackDefaultCredentialsInterceptor(defaultCredentials);
+    AtomicReference<CallOptions> capturedOptions = new AtomicReference<>();
+    Channel capturingChannel = createCapturingChannel(capturedOptions);
+
+    interceptor.interceptCall(
+        SpannerGrpc.getExecuteBatchDmlMethod(), CallOptions.DEFAULT, capturingChannel);
+
+    assertNotNull(capturedOptions.get());
+    assertSame(defaultCredentials, capturedOptions.get().getCredentials());
+  }
+
+  @Test
+  public void testFallbackDefaultCredentialsInterceptorPreservesExistingCredentials() {
+    CallCredentials defaultCredentials = MoreCallCredentials.from(STATIC_CREDENTIALS);
+    CallCredentials perCallCredentials = MoreCallCredentials.from(VARIABLE_CREDENTIALS);
+    ClientInterceptor interceptor =
+        GapicSpannerRpc.createFallbackDefaultCredentialsInterceptor(defaultCredentials);
+    AtomicReference<CallOptions> capturedOptions = new AtomicReference<>();
+    Channel capturingChannel = createCapturingChannel(capturedOptions);
+
+    interceptor.interceptCall(
+        SpannerGrpc.getExecuteBatchDmlMethod(),
+        CallOptions.DEFAULT.withCallCredentials(perCallCredentials),
+        capturingChannel);
+
+    assertNotNull(capturedOptions.get());
+    assertSame(perCallCredentials, capturedOptions.get().getCredentials());
+  }
+
+  private static Channel createCapturingChannel(AtomicReference<CallOptions> capturedOptions) {
+    return new Channel() {
+      @Override
+      public <RequestT, ResponseT> ClientCall<RequestT, ResponseT> newCall(
+          MethodDescriptor<RequestT, ResponseT> methodDescriptor, CallOptions callOptions) {
+        capturedOptions.set(callOptions);
+        return null;
+      }
+
+      @Override
+      public String authority() {
+        return "localhost";
+      }
+    };
+  }
+
+  private static void executeFallbackTestBatchDml(GapicSpannerRpc rpc) {
+    rpc.executeBatchDml(
+        ExecuteBatchDmlRequest.newBuilder()
+            .setSession("projects/p/instances/i/databases/d/sessions/s")
+            .build(),
+        null);
+  }
+
+  private void runFallbackCredentialsScenario(
+      Credentials defaultCredentials,
+      Consumer<SpannerOptions.Builder> optionsCustomizer,
+      Consumer<GapicSpannerRpc> postFallbackRpcInvoker,
+      String expectedAuthHeader)
+      throws Exception {
+    AtomicBoolean failCalls = new AtomicBoolean(true);
+    List<List<String>> recordedAuthHeaders = new CopyOnWriteArrayList<>();
+    Server fallbackServer =
+        NettyServerBuilder.forAddress(new InetSocketAddress("localhost", 0))
+            .addService(
+                new SpannerGrpc.SpannerImplBase() {
+                  @Override
+                  public void executeBatchDml(
+                      ExecuteBatchDmlRequest request,
+                      StreamObserver<ExecuteBatchDmlResponse> responseObserver) {
+                    responseObserver.onNext(ExecuteBatchDmlResponse.getDefaultInstance());
+                    responseObserver.onCompleted();
+                  }
+                })
+            .intercept(
+                new ServerInterceptor() {
+                  @Override
+                  public <ReqT, RespT> ServerCall.Listener<ReqT> interceptCall(
+                      ServerCall<ReqT, RespT> call,
+                      Metadata headers,
+                      ServerCallHandler<ReqT, RespT> next) {
+                    List<String> authValues =
+                        copyAsciiHeaders(headers)
+                            .getOrDefault("authorization", Collections.emptyList());
+                    recordedAuthHeaders.add(authValues);
+                    if (failCalls.get()) {
+                      call.close(
+                          Status.UNAVAILABLE.withDescription("simulated primary failure"),
+                          new Metadata());
+                      return new ServerCall.Listener<ReqT>() {};
+                    }
+                    return next.startCall(call, headers);
+                  }
+                })
+            .build()
+            .start();
+
+    InMemoryMetricReader metricReader = InMemoryMetricReader.create();
+    SdkMeterProvider meterProvider =
+        SdkMeterProvider.builder().registerMetricReader(metricReader).build();
+    OpenTelemetrySdk openTelemetry =
+        OpenTelemetrySdk.builder().setMeterProvider(meterProvider).build();
+
+    TestableGapicSpannerRpcWithLowerMinFailedCalls rpc = null;
+    try {
+      SpannerOptions.Builder builder =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setEnableDirectAccess(true)
+              .setHost("http://localhost:" + fallbackServer.getPort())
+              .setChannelConfigurator(ManagedChannelBuilder::usePlaintext)
+              .setCredentials(defaultCredentials)
+              .setOpenTelemetry(openTelemetry);
+      builder
+          .getSpannerStubSettingsBuilder()
+          .executeBatchDmlSettings()
+          .setSimpleTimeoutNoRetriesDuration(Duration.ofSeconds(10));
+      optionsCustomizer.accept(builder);
+      SpannerOptions options = builder.build();
+      assumeTrue(
+          "GCP fallback must be enabled for this DirectPath fallback test",
+          options.isEnableGcpFallback());
+
+      rpc = new TestableGapicSpannerRpcWithLowerMinFailedCalls(options);
+
+      TestableGapicSpannerRpcWithLowerMinFailedCalls activeRpc = rpc;
+      SpannerException exception =
+          assertThrows(SpannerException.class, () -> executeFallbackTestBatchDml(activeRpc));
+      assertEquals(ErrorCode.UNAVAILABLE, exception.getErrorCode());
+
+      awaitCondition(
+          () ->
+              metricReader.collectAllMetrics().stream()
+                  .anyMatch(md -> md.getName().contains("fallback_count") && hasValue(md)),
+          Duration.ofSeconds(5));
+
+      // Clear headers from pre-fallback primary calls so only the post-fallback CloudPath RPC is
+      // asserted below.
+      failCalls.set(false);
+      recordedAuthHeaders.clear();
+
+      postFallbackRpcInvoker.accept(rpc);
+
+      assertThat(recordedAuthHeaders)
+          .containsExactly(Collections.singletonList(expectedAuthHeader));
+    } finally {
+      if (rpc != null) {
+        rpc.shutdown();
+      }
+      fallbackServer.shutdown();
+      fallbackServer.awaitTermination(5, TimeUnit.SECONDS);
+    }
   }
 }

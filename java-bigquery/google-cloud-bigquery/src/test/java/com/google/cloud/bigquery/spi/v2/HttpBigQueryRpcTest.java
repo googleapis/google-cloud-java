@@ -46,7 +46,10 @@ import com.google.api.services.bigquery.model.Table;
 import com.google.api.services.bigquery.model.TableDataInsertAllRequest;
 import com.google.api.services.bigquery.model.TableReference;
 import com.google.cloud.NoCredentials;
+import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.BigQueryOptions;
+import com.google.cloud.bigquery.DataFormatOptions;
+import com.google.cloud.bigquery.DataFormatOptions.TimestampFormatOptions;
 import com.google.cloud.bigquery.telemetry.BigQueryTelemetryTracer;
 import com.google.cloud.bigquery.telemetry.HttpTracingRequestInitializer;
 import io.opentelemetry.api.common.AttributeKey;
@@ -267,7 +270,8 @@ public class HttpBigQueryRpcTest {
     @Test
     public void testListDatasetsTelemetry() throws Exception {
       setMockResponse(
-          "{\"kind\":\"bigquery#datasetList\",\"datasets\":[], \"nextPageToken\":\"next-page-token\"}");
+          "{\"kind\":\"bigquery#datasetList\",\"datasets\":[],"
+              + " \"nextPageToken\":\"next-page-token\"}");
 
       rpc.listDatasetsSkipExceptionTranslation(PROJECT_ID, new HashMap<>());
 
@@ -283,7 +287,8 @@ public class HttpBigQueryRpcTest {
     @Test
     public void testListProjects() throws Exception {
       setMockResponse(
-          "{\"kind\":\"bigquery#projectList\",\"projects\":[{\"id\":\"p1\",\"friendlyName\":\"Project 1\"}], \"nextPageToken\":\"token2\"}");
+          "{\"kind\":\"bigquery#projectList\",\"projects\":[{\"id\":\"p1\",\"friendlyName\":\"Project"
+              + " 1\"}], \"nextPageToken\":\"token2\"}");
 
       Map<BigQueryRpc.Option, Object> options = new java.util.HashMap<>();
       options.put(BigQueryRpc.Option.MAX_RESULTS, 10L);
@@ -590,7 +595,8 @@ public class HttpBigQueryRpcTest {
     @Test
     public void testListRoutinesTelemetry() throws Exception {
       setMockResponse(
-          "{\"kind\":\"bigquery#routineList\",\"routines\":[], \"nextPageToken\":\"next-page-token\"}");
+          "{\"kind\":\"bigquery#routineList\",\"routines\":[],"
+              + " \"nextPageToken\":\"next-page-token\"}");
 
       rpc.listRoutinesSkipExceptionTranslation(PROJECT_ID, DATASET_ID, new HashMap<>());
 
@@ -1114,7 +1120,9 @@ public class HttpBigQueryRpcTest {
       mockResponse.setStatusCode(400);
       mockResponse.setContentType(Json.MEDIA_TYPE);
       mockResponse.setContent(
-          "{\"error\":{\"code\":400,\"message\":\"Invalid request\",\"errors\":[{\"message\":\"Invalid request\",\"domain\":\"global\",\"reason\":\"invalid\"}]}}");
+          "{\"error\":{\"code\":400,\"message\":\"Invalid"
+              + " request\",\"errors\":[{\"message\":\"Invalid"
+              + " request\",\"domain\":\"global\",\"reason\":\"invalid\"}]}}");
 
       assertThrows(
           IOException.class,
@@ -1565,7 +1573,35 @@ public class HttpBigQueryRpcTest {
       verifyRequest(
           "GET",
           "/projects/" + PROJECT_ID + "/datasets/" + DATASET_ID + "/tables/" + TABLE_ID + "/data");
+      assertThat(lastRequestUrl).doesNotContain("formatOptions");
       verifyNoSpans();
+    }
+
+    @Test
+    public void testListTableDataWithDataFormatOptions() throws Exception {
+      setMockResponse("{\"kind\":\"bigquery#tableDataList\",\"rows\":[]}");
+
+      BigQueryOptions customOptions =
+          BigQueryOptions.newBuilder()
+              .setProjectId(PROJECT_ID)
+              .setCredentials(NoCredentials.getInstance())
+              .setTransportOptions(
+                  BigQueryOptions.getDefaultHttpTransportOptions().toBuilder()
+                      .setHttpTransportFactory(() -> mockTransport)
+                      .build())
+              .setDataFormatOptions(
+                  DataFormatOptions.newBuilder()
+                      .useInt64Timestamp(true)
+                      .timestampFormatOptions(TimestampFormatOptions.ISO8601_STRING)
+                      .build())
+              .build();
+      HttpBigQueryRpc customRpc = new HttpBigQueryRpc(customOptions);
+
+      customRpc.listTableDataSkipExceptionTranslation(
+          PROJECT_ID, DATASET_ID, TABLE_ID, new HashMap<>());
+
+      assertThat(lastRequestUrl).contains("formatOptions.useInt64Timestamp=true");
+      assertThat(lastRequestUrl).contains("formatOptions.timestampOutputFormat=ISO8601_STRING");
     }
 
     @Test
@@ -1782,6 +1818,90 @@ public class HttpBigQueryRpcTest {
       }
 
       verifyNoSpans();
+    }
+  }
+
+  @Nested
+  class UniverseDomainValidationTests {
+
+    private HttpBigQueryRpc rpcWithMismatchedUniverseDomain;
+
+    /** Initializes an {@link HttpBigQueryRpc} with a mismatched universe domain configuration. */
+    @BeforeEach
+    public void setUp() {
+      setUpServer();
+      BigQueryOptions options =
+          BigQueryOptions.newBuilder()
+              .setProjectId(PROJECT_ID)
+              .setUniverseDomain("custom-universe.com")
+              .setCredentials(NoCredentials.getInstance())
+              .setTransportOptions(
+                  BigQueryOptions.getDefaultHttpTransportOptions().toBuilder()
+                      .setHttpTransportFactory(() -> mockTransport)
+                      .build())
+              .build();
+      rpcWithMismatchedUniverseDomain = new HttpBigQueryRpc(options);
+    }
+
+    @Test
+    public void testOpenFailsOnMismatchedUniverseDomain() {
+      BigQueryException exception =
+          assertThrows(
+              BigQueryException.class, () -> rpcWithMismatchedUniverseDomain.open(new Job()));
+
+      assertEquals(401, exception.getCode());
+      assertNull(lastRequestUrl);
+    }
+
+    @Test
+    public void testOpenSkipExceptionTranslationFailsOnMismatchedUniverseDomain() {
+      BigQueryException exception =
+          assertThrows(
+              BigQueryException.class,
+              () -> rpcWithMismatchedUniverseDomain.openSkipExceptionTranslation(new Job()));
+
+      assertEquals(401, exception.getCode());
+      assertNull(lastRequestUrl);
+    }
+
+    @Test
+    public void testWriteFailsOnMismatchedUniverseDomain() {
+      BigQueryException exception =
+          assertThrows(
+              BigQueryException.class,
+              () ->
+                  rpcWithMismatchedUniverseDomain.write(
+                      "https://bigquery.googleapis.com/upload/bigquery/v2/projects/"
+                          + PROJECT_ID
+                          + "/jobs?uploadType=resumable",
+                      new byte[] {1, 2, 3},
+                      0,
+                      0,
+                      3,
+                      true));
+
+      assertEquals(401, exception.getCode());
+      assertNull(lastRequestUrl);
+    }
+
+    @Test
+    public void testWriteSkipExceptionTranslationFailsOnMismatchedUniverseDomain() {
+      BigQueryException exception =
+          assertThrows(
+              BigQueryException.class,
+              () ->
+                  rpcWithMismatchedUniverseDomain.writeSkipExceptionTranslation(
+                      "https://bigquery.googleapis.com/upload/bigquery/v2/projects/"
+                          + PROJECT_ID
+                          + "/jobs?uploadType=resumable",
+                      new byte[] {1, 2, 3},
+                      0,
+                      0,
+                      3,
+                      true));
+
+      assertEquals(401, exception.getCode());
+      assertNull(lastRequestUrl);
     }
   }
 }

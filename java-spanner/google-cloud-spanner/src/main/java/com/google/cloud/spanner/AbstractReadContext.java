@@ -18,7 +18,6 @@ package com.google.cloud.spanner;
 
 import static com.google.cloud.spanner.SessionClient.optionMap;
 import static com.google.cloud.spanner.SpannerExceptionFactory.newSpannerException;
-import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 import static com.google.common.base.Preconditions.checkState;
 
@@ -27,24 +26,19 @@ import com.google.api.core.ApiFutureCallback;
 import com.google.api.core.ApiFutures;
 import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.core.ExecutorProvider;
-import com.google.cloud.Timestamp;
 import com.google.cloud.grpc.GcpManagedChannel.ChannelAffinityRef;
 import com.google.cloud.spanner.AbstractResultSet.CloseableIterator;
 import com.google.cloud.spanner.AsyncResultSet.CallbackResponse;
 import com.google.cloud.spanner.AsyncResultSet.ReadyCallback;
+import com.google.cloud.spanner.AsyncResultSet.StreamMessageListener;
 import com.google.cloud.spanner.Options.QueryOption;
 import com.google.cloud.spanner.Options.ReadOption;
 import com.google.cloud.spanner.SessionClient.SessionOption;
 import com.google.cloud.spanner.SessionImpl.SessionTransaction;
 import com.google.cloud.spanner.spi.v1.SpannerRpc;
-import com.google.cloud.spanner.spi.v1.SpannerRpc.Option;
 import com.google.common.annotations.VisibleForTesting;
-import com.google.common.base.Preconditions;
-import com.google.common.base.Supplier;
-import com.google.common.collect.ImmutableMap;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.protobuf.ByteString;
-import com.google.spanner.v1.BeginTransactionRequest;
 import com.google.spanner.v1.DirectedReadOptions;
 import com.google.spanner.v1.ExecuteBatchDmlRequest;
 import com.google.spanner.v1.ExecuteSqlRequest;
@@ -55,20 +49,13 @@ import com.google.spanner.v1.PartialResultSet;
 import com.google.spanner.v1.ReadRequest;
 import com.google.spanner.v1.RequestOptions;
 import com.google.spanner.v1.Transaction;
-import com.google.spanner.v1.TransactionOptions;
 import com.google.spanner.v1.TransactionSelector;
+import io.opentelemetry.api.common.Attributes;
 import java.util.Map;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.ThreadLocalRandom;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
-import java.util.concurrent.locks.ReentrantLock;
 import java.util.logging.Logger;
-import javax.annotation.Nullable;
 import javax.annotation.concurrent.GuardedBy;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Abstract base class for all {@link ReadContext}s + concrete implementations of read-only {@link
@@ -144,7 +131,7 @@ abstract class AbstractReadContext
     }
 
     B setClock(Clock clock) {
-      this.clock = Preconditions.checkNotNull(clock);
+      this.clock = checkNotNull(clock);
       return self();
     }
 
@@ -167,794 +154,8 @@ abstract class AbstractReadContext
     void removeListener(Runnable listener);
   }
 
-  /**
-   * A {@code ReadContext} for standalone reads. This can only be used for a single operation, since
-   * each standalone read may see a different timestamp of Cloud Spanner data.
-   */
-  static class SingleReadContext extends AbstractReadContext {
-    static class Builder extends AbstractReadContext.Builder<Builder, SingleReadContext> {
-      private TimestampBound bound;
-
-      private Builder() {}
-
-      Builder setTimestampBound(TimestampBound bound) {
-        this.bound = bound;
-        return self();
-      }
-
-      @Override
-      SingleReadContext build() {
-        return new SingleReadContext(this);
-      }
-
-      SingleUseReadOnlyTransaction buildSingleUseReadOnlyTransaction() {
-        return new SingleUseReadOnlyTransaction(this);
-      }
-    }
-
-    static Builder newBuilder() {
-      return new Builder();
-    }
-
-    final TimestampBound bound;
-
-    @GuardedBy("lock")
-    private boolean used;
-
-    private Map<SpannerRpc.Option, ?> channelHint;
-
-    private SingleReadContext(Builder builder) {
-      super(builder);
-      this.bound = builder.bound;
-      // single use transaction have a single RPC and hence there is no need
-      // of a channel hint. GAX will automatically choose a hint when used
-      // with a multiplexed session to perform a round-robin channel selection. We are
-      // passing a hint here to prefer random channel selection instead of doing GAX round-robin.
-      this.channelHint =
-          getChannelHintOptions(
-              session.getOptions(),
-              ThreadLocalRandom.current().nextLong(Long.MAX_VALUE),
-              session.getSpanner().getOptions().isGrpcGcpExtensionEnabled());
-    }
-
-    @Override
-    protected boolean isRouteToLeader() {
-      return false;
-    }
-
-    @GuardedBy("lock")
-    @Override
-    void beforeReadOrQueryLocked() {
-      super.beforeReadOrQueryLocked();
-      checkState(!used, "Cannot use a single-read ReadContext for multiple reads");
-      used = true;
-    }
-
-    @Override
-    @Nullable
-    TransactionSelector getTransactionSelector() {
-      if (bound.getMode() == TimestampBound.Mode.STRONG) {
-        // Default mode: no need to specify a transaction.
-        return null;
-      }
-      return TransactionSelector.newBuilder()
-          .setSingleUse(TransactionOptions.newBuilder().setReadOnly(bound.toProto()))
-          .build();
-    }
-
-    @Override
-    Map<SpannerRpc.Option, ?> getTransactionChannelHint() {
-      return channelHint;
-    }
-
-    @Override
-    boolean prepareRetryOnDifferentGrpcChannel() {
-      ChannelAffinityRef channelAffinityRef =
-          Option.CHANNEL_ID_AFFINITY.getChannelAffinityRef(channelHint);
-      if (session.getIsMultiplexed() && channelAffinityRef != null) {
-        channelAffinityRef.useDifferentChannelOnNextCall();
-        return true;
-      }
-      return super.prepareRetryOnDifferentGrpcChannel();
-    }
-  }
-
-  private static void assertTimestampAvailable(boolean available) {
+  static void assertTimestampAvailable(boolean available) {
     checkState(available, "Method can only be called after read has returned data or finished");
-  }
-
-  static class SingleUseReadOnlyTransaction extends SingleReadContext
-      implements ReadOnlyTransaction {
-
-    @GuardedBy("lock")
-    private Timestamp timestamp;
-
-    private SingleUseReadOnlyTransaction(SingleReadContext.Builder builder) {
-      super(builder);
-    }
-
-    @Override
-    public Timestamp getReadTimestamp() {
-      synchronized (lock) {
-        assertTimestampAvailable(timestamp != null);
-        return timestamp;
-      }
-    }
-
-    @Override
-    @Nullable
-    TransactionSelector getTransactionSelector() {
-      TransactionOptions.Builder options = TransactionOptions.newBuilder();
-      bound.applyToBuilder(options.getReadOnlyBuilder()).setReturnReadTimestamp(true);
-      return TransactionSelector.newBuilder().setSingleUse(options).build();
-    }
-
-    @Override
-    public void onTransactionMetadata(Transaction transaction, boolean shouldIncludeId) {
-      synchronized (lock) {
-        if (!transaction.hasReadTimestamp()) {
-          throw newSpannerException(
-              ErrorCode.INTERNAL, "Missing expected transaction.read_timestamp metadata field");
-        }
-        try {
-          timestamp = Timestamp.fromProto(transaction.getReadTimestamp());
-        } catch (IllegalArgumentException e) {
-          throw newSpannerException(
-              ErrorCode.INTERNAL, "Bad value in transaction.read_timestamp metadata field", e);
-        }
-      }
-    }
-  }
-
-  static class MultiUseReadOnlyTransaction extends AbstractReadContext
-      implements ReadOnlyTransaction {
-    static class Builder extends AbstractReadContext.Builder<Builder, MultiUseReadOnlyTransaction> {
-      private TimestampBound bound;
-      private Timestamp timestamp;
-      private ByteString transactionId;
-      private Options.BeginTransactionOption beginTransactionOption =
-          Options.BeginTransactionOption.EXPLICIT;
-
-      private Builder() {}
-
-      Builder setTimestampBound(TimestampBound bound) {
-        this.bound = bound;
-        return this;
-      }
-
-      Builder setTimestamp(Timestamp timestamp) {
-        this.timestamp = timestamp;
-        return this;
-      }
-
-      Builder setTransactionId(ByteString transactionId) {
-        this.transactionId = transactionId;
-        return this;
-      }
-
-      Builder setBeginTransactionOption(Options.BeginTransactionOption beginTransactionOption) {
-        this.beginTransactionOption = beginTransactionOption;
-        return this;
-      }
-
-      @Override
-      MultiUseReadOnlyTransaction build() {
-        return new MultiUseReadOnlyTransaction(this);
-      }
-    }
-
-    static Builder newBuilder() {
-      return new Builder();
-    }
-
-    private TimestampBound bound;
-    private final ReentrantLock txnLock = new ReentrantLock();
-
-    @GuardedBy("txnLock")
-    private Timestamp timestamp;
-
-    @GuardedBy("txnLock")
-    private ByteString transactionId;
-
-    /**
-     * Future used to synchronize concurrent operations during transaction initialization:
-     *
-     * <ul>
-     *   <li>When using explicit {@code BeginTransaction} (e.g. via {@link #initTransaction()}), the
-     *       first caller creates this future, releases {@code txnLock}, and executes the RPC
-     *       outside the lock. Subsequent concurrent callers wait on this future outside the lock.
-     *   <li>When using inlined {@code BeginTransaction} options, the first query or read operation
-     *       creates this future and includes {@code Begin} in its {@link TransactionSelector}.
-     *       Concurrent queries wait on this future until the first operation's initial response
-     *       arrives and sets the transaction ID via {@link #onTransactionMetadata}.
-     * </ul>
-     */
-    @GuardedBy("txnLock")
-    private SettableApiFuture<ByteString> transactionIdFuture;
-
-    /**
-     * Future completed when all in-flight asynchronous query initializations (tracked by {@link
-     * #pendingStarts}) have finished and the read context has been closed.
-     */
-    @GuardedBy("txnLock")
-    private SettableApiFuture<Void> closeFuture;
-
-    /**
-     * Flag indicating whether the transaction has been closed or is currently closing. Once true,
-     * no new reads or queries (synchronous or asynchronous) are permitted to start on this context.
-     */
-    @GuardedBy("txnLock")
-    private boolean isClosedOrClosing;
-
-    @GuardedBy("txnLock")
-    private boolean closed;
-
-    /**
-     * Counter tracking the number of asynchronous queries created on this transaction whose
-     * delegate {@link ResultSet} suppliers have not yet been executed or closed.
-     */
-    private final AtomicInteger pendingStarts = new AtomicInteger(0);
-
-    private static final long WAIT_FOR_INLINE_BEGIN_TIMEOUT_MILLIS = 60_000L;
-
-    private final Map<SpannerRpc.Option, ?> channelHint;
-    private final Options.BeginTransactionOption beginTransactionOption;
-
-    MultiUseReadOnlyTransaction(Builder builder) {
-      super(builder);
-      checkArgument(
-          !(builder.bound != null && builder.transactionId != null)
-              && !(builder.bound == null && builder.transactionId == null),
-          "Either TimestampBound or TransactionId must be specified");
-      if (builder.bound != null) {
-        checkArgument(
-            builder.bound.getMode() != TimestampBound.Mode.MAX_STALENESS
-                && builder.bound.getMode() != TimestampBound.Mode.MIN_READ_TIMESTAMP,
-            "Bounded staleness mode %s is not supported for multi-use read-only transactions."
-                + " Create a single-use read or read-only transaction instead.",
-            builder.bound.getMode());
-        this.bound = builder.bound;
-      } else {
-        this.timestamp = builder.timestamp;
-        this.transactionId = builder.transactionId;
-      }
-      this.channelHint =
-          getChannelHintOptions(
-              session.getOptions(),
-              ThreadLocalRandom.current().nextLong(Long.MAX_VALUE),
-              session.getSpanner().getOptions().isGrpcGcpExtensionEnabled());
-      this.beginTransactionOption = builder.beginTransactionOption;
-    }
-
-    @Override
-    public Map<SpannerRpc.Option, ?> getTransactionChannelHint() {
-      return channelHint;
-    }
-
-    @Override
-    protected boolean isRouteToLeader() {
-      return false;
-    }
-
-    private boolean shouldUseInlinedBegin() {
-      return beginTransactionOption == Options.BeginTransactionOption.INLINE;
-    }
-
-    @Override
-    void beforeReadOrQuery() {
-      super.beforeReadOrQuery();
-      if (shouldUseInlinedBegin()) {
-        // Keep the same nested transaction guard as the explicit BeginTransaction path. This checks
-        // TransactionRunner's thread-local pending state, not the session's active transaction.
-        SessionImpl.throwIfTransactionsPending();
-      } else {
-        initTransaction();
-      }
-    }
-
-    @Override
-    @Nullable
-    TransactionSelector getTransactionSelector() {
-      if (!shouldUseInlinedBegin()) {
-        // No need for synchronization: super.readInternal() is always preceded by a check of
-        // "transactionId" that provides a happens-before from initialization, and the value is
-        // never changed afterwards.
-        @SuppressWarnings("GuardedByChecker")
-        TransactionSelector selector =
-            TransactionSelector.newBuilder().setId(transactionId).build();
-        return selector;
-      }
-
-      ApiFuture<ByteString> futureToWaitFor = null;
-      txnLock.lock();
-      try {
-        if (transactionId != null) {
-          return TransactionSelector.newBuilder().setId(transactionId).build();
-        }
-        if (transactionIdFuture == null) {
-          transactionIdFuture = SettableApiFuture.create();
-          return TransactionSelector.newBuilder()
-              .setBegin(createReadOnlyTransactionOptions())
-              .build();
-        }
-        futureToWaitFor = transactionIdFuture;
-      } finally {
-        txnLock.unlock();
-      }
-
-      try {
-        return TransactionSelector.newBuilder()
-            .setId(futureToWaitFor.get(WAIT_FOR_INLINE_BEGIN_TIMEOUT_MILLIS, TimeUnit.MILLISECONDS))
-            .build();
-      } catch (ExecutionException e) {
-        throw SpannerExceptionFactory.asSpannerException(e.getCause());
-      } catch (TimeoutException e) {
-        throw SpannerExceptionFactory.newSpannerException(
-            ErrorCode.DEADLINE_EXCEEDED,
-            "Timeout while waiting for an inlined read-only transaction to be returned by another"
-                + " statement.",
-            e);
-      } catch (InterruptedException e) {
-        Thread.currentThread().interrupt();
-        throw SpannerExceptionFactory.newSpannerExceptionForCancellation(null, e);
-      }
-    }
-
-    @GuardedBy("txnLock")
-    private boolean isTransactionInitializingLocked() {
-      return transactionIdFuture != null && !transactionIdFuture.isDone();
-    }
-
-    @GuardedBy("txnLock")
-    private boolean shouldCloseLocked() {
-      return isClosedOrClosing
-          && !closed
-          && pendingStarts.get() <= 0
-          && !isTransactionInitializingLocked();
-    }
-
-    /**
-     * Checks if the transaction can be safely closed, and if so, closes it via {@code
-     * super.close()} and completes {@link #closeFuture}.
-     */
-    private void checkAndClose() {
-      SettableApiFuture<Void> futureToComplete = null;
-      boolean shouldClose = false;
-      txnLock.lock();
-      try {
-        if (shouldCloseLocked()) {
-          closed = true;
-          shouldClose = true;
-          futureToComplete = closeFuture;
-        }
-      } finally {
-        txnLock.unlock();
-      }
-
-      if (shouldClose) {
-        Throwable error = null;
-        try {
-          super.close();
-        } catch (Throwable throwable) {
-          error = throwable;
-        }
-        if (futureToComplete != null) {
-          if (error != null) {
-            futureToComplete.setException(error);
-          } else {
-            futureToComplete.set(null);
-          }
-        }
-      }
-    }
-
-    /**
-     * Decrements the count of pending asynchronous query starts. When the count drops to 0, if the
-     * transaction is in the process of closing (i.e. {@link #closeAsync()} was called), this method
-     * closes the read context via {@code super.close()} and completes {@link #closeFuture}.
-     */
-    private void decrementPendingStartsAndSignal() {
-      pendingStarts.decrementAndGet();
-      checkAndClose();
-    }
-
-    /**
-     * Creates an {@link AsyncResultSetImpl} for an asynchronous read or query. Tracks the query in
-     * {@link #pendingStarts} so that {@link #closeAsync()} will not close the read context until
-     * the query initialization has completed.
-     */
-    private ListenableAsyncResultSet createAsyncResultSet(
-        Supplier<ResultSet> resultSetSupplier, int bufferRows) {
-      txnLock.lock();
-      try {
-        checkState(!isClosedOrClosing, "Context has been closed");
-        pendingStarts.incrementAndGet();
-      } finally {
-        txnLock.unlock();
-      }
-      // Make sure that we decrement the counter exactly once, either
-      // when the query is actually executed, or when the result set is closed,
-      // or if something goes wrong when creating the result set.
-      final AtomicBoolean decremented = new AtomicBoolean(false);
-      try {
-        return new AsyncResultSetImpl(
-            executorProvider,
-            () -> {
-              try {
-                return resultSetSupplier.get();
-              } finally {
-                if (decremented.compareAndSet(false, true)) {
-                  decrementPendingStartsAndSignal();
-                }
-              }
-            },
-            bufferRows) {
-          @Override
-          public void close() {
-            try {
-              super.close();
-            } finally {
-              if (!isUsed() && decremented.compareAndSet(false, true)) {
-                decrementPendingStartsAndSignal();
-              }
-            }
-          }
-        };
-      } catch (Throwable throwable) {
-        if (decremented.compareAndSet(false, true)) {
-          decrementPendingStartsAndSignal();
-        }
-        throw throwable;
-      }
-    }
-
-    /**
-     * Ensures that the transaction is neither closed nor in the process of closing before
-     * initiating a new synchronous read or query.
-     */
-    private void checkClosedOrClosing() {
-      txnLock.lock();
-      try {
-        checkState(!isClosedOrClosing, "Context has been closed");
-      } finally {
-        txnLock.unlock();
-      }
-    }
-
-    @Override
-    ResultSet readInternalWithOptions(
-        String table,
-        @Nullable String index,
-        KeySet keys,
-        Iterable<String> columns,
-        final Options readOptions,
-        ByteString partitionToken) {
-      checkClosedOrClosing();
-      return super.readInternalWithOptions(
-          table, index, keys, columns, readOptions, partitionToken);
-    }
-
-    @Override
-    ResultSet executeQueryInternal(
-        final Statement statement,
-        final com.google.spanner.v1.ExecuteSqlRequest.QueryMode queryMode,
-        final QueryOption... options) {
-      checkClosedOrClosing();
-      return super.executeQueryInternal(statement, queryMode, options);
-    }
-
-    @Override
-    public ListenableAsyncResultSet readAsync(
-        String table, KeySet keys, Iterable<String> columns, ReadOption... options) {
-      Options readOptions = Options.fromReadOptions(options);
-      final int bufferRows =
-          readOptions.hasBufferRows()
-              ? readOptions.bufferRows()
-              : AsyncResultSetImpl.DEFAULT_BUFFER_SIZE;
-      return createAsyncResultSet(
-          () -> super.readInternalWithOptions(table, null, keys, columns, readOptions, null),
-          bufferRows);
-    }
-
-    @Override
-    public ListenableAsyncResultSet readUsingIndexAsync(
-        String table, String index, KeySet keys, Iterable<String> columns, ReadOption... options) {
-      Options readOptions = Options.fromReadOptions(options);
-      final int bufferRows =
-          readOptions.hasBufferRows()
-              ? readOptions.bufferRows()
-              : AsyncResultSetImpl.DEFAULT_BUFFER_SIZE;
-      return createAsyncResultSet(
-          () ->
-              super.readInternalWithOptions(
-                  table, checkNotNull(index), keys, columns, readOptions, null),
-          bufferRows);
-    }
-
-    @Override
-    public ListenableAsyncResultSet executeQueryAsync(Statement statement, QueryOption... options) {
-      Options readOptions = Options.fromQueryOptions(options);
-      final int bufferRows =
-          readOptions.hasBufferRows()
-              ? readOptions.bufferRows()
-              : AsyncResultSetImpl.DEFAULT_BUFFER_SIZE;
-      return createAsyncResultSet(
-          () ->
-              super.executeQueryInternal(
-                  statement, com.google.spanner.v1.ExecuteSqlRequest.QueryMode.NORMAL, options),
-          bufferRows);
-    }
-
-    @Override
-    public void onTransactionMetadata(Transaction transaction, boolean shouldIncludeId) {
-      Timestamp readTimestamp = null;
-      if (transaction.hasReadTimestamp()) {
-        try {
-          readTimestamp = Timestamp.fromProto(transaction.getReadTimestamp());
-        } catch (IllegalArgumentException e) {
-          throw SpannerExceptionFactory.newSpannerException(
-              ErrorCode.INTERNAL, "Bad value in transaction.read_timestamp metadata field", e);
-        }
-      }
-      if (shouldIncludeId && transaction.getId().isEmpty()) {
-        throw SpannerExceptionFactory.newSpannerException(
-            ErrorCode.FAILED_PRECONDITION, NO_TRANSACTION_RETURNED_MSG);
-      }
-      txnLock.lock();
-      try {
-        if (timestamp == null) {
-          if (readTimestamp == null) {
-            throw SpannerExceptionFactory.newSpannerException(
-                ErrorCode.INTERNAL, "Missing expected transaction.read_timestamp metadata field");
-          }
-          timestamp = readTimestamp;
-        }
-        if (shouldIncludeId && transactionId == null) {
-          transactionId = transaction.getId();
-          if (transactionIdFuture != null && !transactionIdFuture.isDone()) {
-            transactionIdFuture.set(transactionId);
-          }
-        }
-      } finally {
-        txnLock.unlock();
-      }
-      checkAndClose();
-    }
-
-    @Override
-    public SpannerException onError(
-        SpannerException e, boolean withBeginTransaction, boolean lastStatement) {
-      e = super.onError(e, withBeginTransaction, lastStatement);
-      if (withBeginTransaction) {
-        failTransactionIdFuture(e);
-      }
-      return e;
-    }
-
-    @Override
-    public void onDone(boolean withBeginTransaction) {
-      if (withBeginTransaction) {
-        failTransactionIdFuture(
-            SpannerExceptionFactory.newSpannerException(
-                ErrorCode.FAILED_PRECONDITION,
-                "ResultSet was closed before a read-only transaction id was returned"));
-      }
-      super.onDone(withBeginTransaction);
-    }
-
-    @Override
-    void onStartFailed(boolean withBeginTransaction, Throwable throwable) {
-      if (withBeginTransaction) {
-        failTransactionIdFuture(throwable);
-      }
-    }
-
-    private void failTransactionIdFuture(Throwable throwable) {
-      txnLock.lock();
-      try {
-        if (transactionIdFuture != null && !transactionIdFuture.isDone()) {
-          transactionIdFuture.setException(throwable);
-        }
-      } finally {
-        txnLock.unlock();
-      }
-      checkAndClose();
-    }
-
-    @Override
-    public Timestamp getReadTimestamp() {
-      txnLock.lock();
-      try {
-        assertTimestampAvailable(timestamp != null);
-        return timestamp;
-      } finally {
-        txnLock.unlock();
-      }
-    }
-
-    ByteString getTransactionId() {
-      txnLock.lock();
-      try {
-        return transactionId;
-      } finally {
-        txnLock.unlock();
-      }
-    }
-
-    /**
-     * Closes the transaction asynchronously.
-     *
-     * <p>If there are no in-flight asynchronous query initializations ({@code pendingStarts == 0}),
-     * the read context is closed immediately and a completed future is returned. If there are
-     * pending starts, this method marks {@code isClosedOrClosing = true} and returns a {@link
-     * SettableApiFuture} that will be completed by {@link #decrementPendingStartsAndSignal()} when
-     * all pending query initializations finish.
-     */
-    @Override
-    public ApiFuture<Void> closeAsync() {
-      boolean shouldCloseImmediately = false;
-      txnLock.lock();
-      try {
-        if (isClosedOrClosing) {
-          return closeFuture;
-        }
-        isClosedOrClosing = true;
-        closeFuture = SettableApiFuture.create();
-        if (shouldCloseLocked()) {
-          closed = true;
-          shouldCloseImmediately = true;
-        } else {
-          return closeFuture;
-        }
-      } finally {
-        txnLock.unlock();
-      }
-
-      if (shouldCloseImmediately) {
-        try {
-          super.close();
-          closeFuture.set(null);
-        } catch (Throwable throwable) {
-          closeFuture.setException(throwable);
-        }
-      }
-      return closeFuture;
-    }
-
-    @Override
-    public void close() {
-      SpannerApiFutures.get(closeAsync());
-    }
-
-    private TransactionOptions createReadOnlyTransactionOptions() {
-      TransactionOptions.Builder options = TransactionOptions.newBuilder();
-      if (timestamp != null) {
-        options
-            .getReadOnlyBuilder()
-            .setReadTimestamp(timestamp.toProto())
-            .setReturnReadTimestamp(true);
-      } else {
-        bound.applyToBuilder(options.getReadOnlyBuilder()).setReturnReadTimestamp(true);
-      }
-      return options.build();
-    }
-
-    /**
-     * Initializes the transaction with the timestamp specified within MultiUseReadOnlyTransaction.
-     * This is used only for fallback of PartitionQueryRequest and PartitionReadRequest with
-     * Multiplexed Session.
-     */
-    void initFallbackTransaction() {
-      initTransaction();
-    }
-
-    /**
-     * Initializes the transaction by issuing a BeginTransaction RPC.
-     *
-     * <p>To prevent blocking concurrent operations (such as {@link #closeAsync()}) while a network
-     * RPC is in-flight, {@code rpc.beginTransaction} is executed <b>outside</b> {@code txnLock}. A
-     * leader/follower pattern using {@link #transactionIdFuture} is used: the first caller acquires
-     * the lock, creates {@code transactionIdFuture}, releases the lock, and executes the RPC.
-     * Subsequent concurrent callers retrieve {@code transactionIdFuture} and wait on it outside the
-     * lock.
-     */
-    void initTransaction() {
-      SessionImpl.throwIfTransactionsPending();
-
-      ApiFuture<ByteString> futureToWaitFor = null;
-      BeginTransactionRequest request = null;
-      txnLock.lock();
-      try {
-        if (transactionId != null) {
-          return;
-        }
-        if (transactionIdFuture != null) {
-          futureToWaitFor = transactionIdFuture;
-        } else {
-          transactionIdFuture = SettableApiFuture.create();
-          span.addAnnotation("Creating Transaction");
-          request =
-              BeginTransactionRequest.newBuilder()
-                  .setSession(session.getName())
-                  .setOptions(createReadOnlyTransactionOptions())
-                  .build();
-        }
-      } finally {
-        txnLock.unlock();
-      }
-
-      if (futureToWaitFor != null) {
-        try {
-          futureToWaitFor.get();
-          return;
-        } catch (ExecutionException executionException) {
-          throw SpannerExceptionFactory.asSpannerException(executionException.getCause());
-        } catch (InterruptedException interruptedException) {
-          Thread.currentThread().interrupt();
-          throw SpannerExceptionFactory.newSpannerExceptionForCancellation(
-              null, interruptedException);
-        }
-      }
-
-      initTransactionInternal(request);
-    }
-
-    /**
-     * Executes the BeginTransaction RPC outside {@code txnLock}, updates transaction state under
-     * {@code txnLock}, and completes or fails {@link #transactionIdFuture} so waiting callers are
-     * notified.
-     */
-    private void initTransactionInternal(BeginTransactionRequest request) {
-      try {
-        Transaction transaction =
-            rpc.beginTransaction(request, getTransactionChannelHint(), isRouteToLeader());
-        if (!transaction.hasReadTimestamp()) {
-          throw SpannerExceptionFactory.newSpannerException(
-              ErrorCode.INTERNAL, "Missing expected transaction.read_timestamp metadata field");
-        }
-        if (transaction.getId().isEmpty()) {
-          throw SpannerExceptionFactory.newSpannerException(
-              ErrorCode.INTERNAL, "Missing expected transaction.id metadata field");
-        }
-        Timestamp readTimestamp;
-        try {
-          readTimestamp = Timestamp.fromProto(transaction.getReadTimestamp());
-        } catch (IllegalArgumentException illegalArgumentException) {
-          throw SpannerExceptionFactory.newSpannerException(
-              ErrorCode.INTERNAL,
-              "Bad value in transaction.read_timestamp metadata field",
-              illegalArgumentException);
-        }
-        txnLock.lock();
-        try {
-          timestamp = readTimestamp;
-          transactionId = transaction.getId();
-          if (transactionIdFuture != null && !transactionIdFuture.isDone()) {
-            transactionIdFuture.set(transactionId);
-          }
-        } finally {
-          txnLock.unlock();
-        }
-        checkAndClose();
-        span.addAnnotation(
-            "Transaction Creation Done",
-            ImmutableMap.of(
-                "Id", transaction.getId().toStringUtf8(), "Timestamp", readTimestamp.toString()));
-      } catch (Throwable throwable) {
-        SpannerException spannerException = SpannerExceptionFactory.asSpannerException(throwable);
-        span.addAnnotation("Transaction Creation Failed", spannerException);
-        txnLock.lock();
-        try {
-          if (transactionIdFuture != null && !transactionIdFuture.isDone()) {
-            transactionIdFuture.setException(spannerException);
-          }
-        } finally {
-          txnLock.unlock();
-        }
-        checkAndClose();
-        throw spannerException;
-      }
-    }
   }
 
   final Object lock = new Object();
@@ -966,7 +167,7 @@ abstract class AbstractReadContext
   TraceWrapper tracer;
   private final int defaultPrefetchChunks;
   private final QueryOptions defaultQueryOptions;
-  private final DirectedReadOptions defaultDirectedReadOptions;
+  final DirectedReadOptions defaultDirectedReadOptions;
   private final DecodeMode defaultDecodeMode;
   private final Clock clock;
   private volatile String cachedRequestTag;
@@ -987,6 +188,9 @@ abstract class AbstractReadContext
 
   protected static final String NO_TRANSACTION_RETURNED_MSG =
       "The statement did not return a transaction even though one was requested";
+
+  protected static final String RESULT_SET_CLOSED_BEFORE_ID_RETURNED_MESSAGE =
+      "ResultSet was closed before a transaction id was returned";
 
   AbstractReadContext(Builder<?, ?> builder) {
     this.session = builder.session;
@@ -1189,25 +393,25 @@ abstract class AbstractReadContext
 
   ExecuteSqlRequest.Builder getExecuteSqlRequestBuilder(
       Statement statement, QueryMode queryMode, Options options, boolean withTransactionSelector) {
+    return getExecuteSqlRequest(
+            statement, queryMode, options, /* partitionToken= */ null, withTransactionSelector)
+        .getBuilder();
+  }
+
+  private ReadOrQueryRequest.Query getExecuteSqlRequest(
+      Statement statement,
+      QueryMode queryMode,
+      Options options,
+      @Nullable ByteString partitionToken,
+      boolean withTransactionSelector) {
     ExecuteSqlRequest.Builder builder =
-        ExecuteSqlRequest.newBuilder()
-            .setSql(statement.getSql())
-            .setQueryMode(queryMode)
-            .setSession(session.getName());
+        ExecuteSqlRequest.newBuilder().setSql(statement.getSql()).setQueryMode(queryMode);
     addParameters(builder, statement.getParameters());
     if (withTransactionSelector) {
       TransactionSelector selector = getTransactionSelector();
       if (selector != null) {
         builder.setTransaction(selector);
       }
-    }
-    if (options.hasDataBoostEnabled()) {
-      builder.setDataBoostEnabled(options.dataBoostEnabled());
-    }
-    if (options.hasDirectedReadOptions()) {
-      builder.setDirectedReadOptions(options.directedReadOptions());
-    } else if (defaultDirectedReadOptions != null) {
-      builder.setDirectedReadOptions(defaultDirectedReadOptions);
     }
     if (!isReadOnly()) {
       builder.setSeqno(getSeqNo());
@@ -1216,8 +420,7 @@ abstract class AbstractReadContext
       builder.setLastStatement(options.isLastStatement());
     }
     builder.setQueryOptions(buildQueryOptions(statement.getQueryOptions()));
-    builder.setRequestOptions(buildRequestOptions(options));
-    return builder;
+    return ReadOrQueryRequest.forQuery(this, builder, statement, options, partitionToken);
   }
 
   static void addParameters(ExecuteSqlRequest.Builder builder, Map<String, Value> stmtParameters) {
@@ -1268,71 +471,91 @@ abstract class AbstractReadContext
     return builder;
   }
 
-  ResultSet executeQueryInternalWithOptions(
-      final Statement statement,
-      final com.google.spanner.v1.ExecuteSqlRequest.QueryMode queryMode,
-      final Options options,
-      final ByteString partitionToken) {
-    beforeReadOrQuery();
+  private ResultSet createStreamingResultSet(
+      ReadOrQueryRequest request, Attributes attributes, Options options) {
     final int prefetchChunks =
-        options.hasPrefetchChunks() ? options.prefetchChunks() : defaultPrefetchChunks;
-    final ExecuteSqlRequest.Builder request =
-        getExecuteSqlRequestBuilder(
-            statement, queryMode, options, /* withTransactionSelector= */ false);
+        options.hasPrefetchChunks() ? options.prefetchChunks() : this.defaultPrefetchChunks;
+    final boolean lastStatement = options.hasLastStatement() && options.isLastStatement();
     ResumableStreamIterator stream =
         new ResumableStreamIterator(
             MAX_BUFFERED_CHUNKS,
-            SpannerImpl.QUERY,
-            span,
-            tracer,
-            tracer.createStatementAttributes(statement, options),
-            session.getErrorHandler(),
-            rpc.getExecuteQueryRetrySettings(),
-            rpc.getExecuteQueryRetryableCodes(),
-            session.getRequestIdCreator()) {
+            request.getOperationName(),
+            this.span,
+            this.tracer,
+            attributes,
+            this.session.getErrorHandler(),
+            request.getRetrySettings(this.rpc),
+            request.getRetryableCodes(this.rpc),
+            this.session.getRequestIdCreator()) {
+          private volatile boolean closed;
+
           @Override
           CloseableIterator<PartialResultSet> startStream(
               @Nullable ByteString resumeToken,
-              AsyncResultSet.StreamMessageListener streamListener,
+              @Nullable StreamMessageListener streamListener,
               XGoogSpannerRequestId requestId) {
+            if (resumeToken != null) {
+              request.setResumeToken(resumeToken);
+            }
+            // 1. When starting the stream for the first time (resumeToken == null and
+            //    !request.hasTransaction()), look up and set the TransactionSelector.
+            //    If the stream is retried before receiving a resumeToken (resumeToken == null)
+            //    and already has a TransactionSelector, we reuse the existing selector. In
+            //    particular, if the initial request included an inlined BeginTransaction, the
+            //    retry must still send BeginTransaction, and calling getTransactionSelector()
+            //    again before the transaction ID has been received would block waiting on its
+            //    own transactionIdFuture.
+            // 2. When resuming a stream after receiving a resumeToken (resumeToken != null),
+            //    the TransactionSelector only changes if the initial request included an
+            //    inlined BeginTransaction (request.isWithBeginTransaction()): receiving a
+            //    resumeToken means the first response chunk (and its Transaction metadata) has
+            //    already been processed, so we replace the BeginTransaction selector with the
+            //    transaction ID selector for the resumed stream.
+            if ((resumeToken == null && !request.hasTransaction())
+                || (resumeToken != null && request.isWithBeginTransaction())) {
+              TransactionSelector selector = getTransactionSelector();
+              if (selector != null) {
+                request.setTransaction(selector);
+              }
+            }
+            boolean withBeginTransaction = request.isWithBeginTransaction();
             GrpcStreamIterator stream =
                 new GrpcStreamIterator(
-                    statement,
-                    request.getLastStatement(),
+                    request.getStatement(),
+                    lastStatement,
                     prefetchChunks,
-                    cancelQueryWhenClientIsClosed);
+                    cancelQueryWhenClientIsClosed,
+                    withBeginTransaction);
             if (streamListener != null) {
               stream.registerListener(streamListener);
             }
-            if (partitionToken != null) {
-              request.setPartitionToken(partitionToken);
+            // setStream() returns false if this ResumableStreamIterator was already closed
+            // concurrently (e.g., via resultSet.close() or transaction.close()). In that case,
+            // setStream() has already invoked stream.close() out-of-lock to prevent leaks. We skip
+            // issuing the RPC call (avoiding unnecessary network I/O) and fail any inlined-begin
+            // future via onClosedBeforeStreamStarted(). We still return the (now closed) stream
+            // instance because startStream() requires a non-null return value to satisfy
+            // checkNotNull() in ResumableStreamIterator.startGrpcStreaming(), which then cleanly
+            // completes stream teardown and wakes any threads waiting on streamLock.
+            if (!setStream(stream)) {
+              onClosedBeforeStreamStarted(withBeginTransaction);
+              return stream;
             }
-            TransactionSelector selector = null;
-            if (resumeToken != null) {
-              request.setResumeToken(resumeToken);
-              selector = getTransactionSelector();
-            } else if (!request.hasTransaction()) {
-              selector = getTransactionSelector();
-            }
-            if (selector != null) {
-              request.setTransaction(selector);
-            }
-            boolean withBeginTransaction = request.getTransaction().hasBegin();
             SpannerRpc.StreamingCall call;
             try {
               call =
-                  rpc.executeQuery(
-                      request.build(),
+                  request.start(
+                      rpc,
                       stream.consumer(),
                       getTransactionChannelHint(),
                       requestId,
                       isRouteToLeader());
-            } catch (RuntimeException | Error t) {
-              onStartFailed(withBeginTransaction, t);
-              throw t;
+            } catch (Throwable throwable) {
+              onStartFailed(withBeginTransaction, lastStatement, throwable);
+              throw throwable;
             }
             session.markUsed(clock.instant());
-            stream.setCall(call, withBeginTransaction);
+            stream.setCall(call);
             return stream;
           }
 
@@ -1340,9 +563,41 @@ abstract class AbstractReadContext
           boolean prepareIteratorForRetryOnDifferentGrpcChannel() {
             return AbstractReadContext.this.prepareRetryOnDifferentGrpcChannel();
           }
+
+          @Override
+          public void close(@Nullable String message) {
+            // Mark closed before super.close() cancels the underlying gRPC call so that a consumer
+            // thread woken by the cancellation never reports an inlined-begin failure for a closed
+            // result set.
+            this.closed = true;
+            super.close(message);
+          }
+
+          @Override
+          public boolean isWithBeginTransaction() {
+            return !this.closed && request.isWithBeginTransaction();
+          }
+
+          @Override
+          public boolean isLastStatement() {
+            return lastStatement;
+          }
         };
     return new GrpcResultSet(
-        stream, this, options.hasDecodeMode() ? options.decodeMode() : defaultDecodeMode);
+        stream, this, options.hasDecodeMode() ? options.decodeMode() : this.defaultDecodeMode);
+  }
+
+  ResultSet executeQueryInternalWithOptions(
+      final Statement statement,
+      final QueryMode queryMode,
+      final Options options,
+      final ByteString partitionToken) {
+    beforeReadOrQuery();
+    return createStreamingResultSet(
+        getExecuteSqlRequest(
+            statement, queryMode, options, partitionToken, /* withTransactionSelector= */ false),
+        this.tracer.createStatementAttributes(statement, options),
+        options);
   }
 
   static Map<SpannerRpc.Option, ?> getChannelHintOptions(
@@ -1428,8 +683,7 @@ abstract class AbstractReadContext
    * Returns the transaction tag for this {@link AbstractReadContext} or <code>null</code> if this
    * {@link AbstractReadContext} does not have a transaction tag.
    */
-  @Nullable
-  String getTransactionTag() {
+  @Nullable String getTransactionTag() {
     return null;
   }
 
@@ -1449,7 +703,9 @@ abstract class AbstractReadContext
     this.session.onReadDone();
   }
 
-  void onStartFailed(boolean withBeginTransaction, Throwable t) {}
+  void onStartFailed(boolean withBeginTransaction, boolean lastStatement, Throwable throwable) {}
+
+  void onClosedBeforeStreamStarted(boolean withBeginTransaction) {}
 
   /**
    * For transactions other than read-write, the MultiplexedSessionPrecommitToken will not be
@@ -1478,31 +734,16 @@ abstract class AbstractReadContext
       ByteString partitionToken) {
     beforeReadOrQuery();
     final ReadRequest.Builder builder =
-        ReadRequest.newBuilder()
-            .setSession(session.getName())
-            .setTable(checkNotNull(table))
-            .addAllColumns(columns);
+        ReadRequest.newBuilder().setTable(checkNotNull(table)).addAllColumns(columns);
     if (readOptions.hasLimit()) {
       builder.setLimit(readOptions.limit());
     }
-
     keys.appendToProto(builder.getKeySetBuilder());
     if (index != null) {
       builder.setIndex(index);
     }
-    if (partitionToken != null) {
-      builder.setPartitionToken(partitionToken);
-    }
-    if (readOptions.hasDataBoostEnabled()) {
-      builder.setDataBoostEnabled(readOptions.dataBoostEnabled());
-    }
     if (readOptions.hasOrderBy()) {
       builder.setOrderBy(readOptions.orderBy());
-    }
-    if (readOptions.hasDirectedReadOptions()) {
-      builder.setDirectedReadOptions(readOptions.directedReadOptions());
-    } else if (defaultDirectedReadOptions != null) {
-      builder.setDirectedReadOptions(defaultDirectedReadOptions);
     }
     if (readOptions.hasLockHint()) {
       if (isReadOnly()) {
@@ -1513,69 +754,10 @@ abstract class AbstractReadContext
         builder.setLockHint(readOptions.lockHint());
       }
     }
-    final int prefetchChunks =
-        readOptions.hasPrefetchChunks() ? readOptions.prefetchChunks() : defaultPrefetchChunks;
-    final boolean lastStatement =
-        readOptions.hasLastStatement() ? readOptions.isLastStatement() : false;
-    ResumableStreamIterator stream =
-        new ResumableStreamIterator(
-            MAX_BUFFERED_CHUNKS,
-            SpannerImpl.READ,
-            span,
-            tracer,
-            tracer.createTableAttributes(table, readOptions),
-            session.getErrorHandler(),
-            rpc.getReadRetrySettings(),
-            rpc.getReadRetryableCodes(),
-            session.getRequestIdCreator()) {
-          @Override
-          CloseableIterator<PartialResultSet> startStream(
-              @Nullable ByteString resumeToken,
-              AsyncResultSet.StreamMessageListener streamListener,
-              XGoogSpannerRequestId requestId) {
-            GrpcStreamIterator stream =
-                new GrpcStreamIterator(
-                    lastStatement, prefetchChunks, cancelQueryWhenClientIsClosed);
-            if (streamListener != null) {
-              stream.registerListener(streamListener);
-            }
-            TransactionSelector selector = null;
-            if (resumeToken != null) {
-              builder.setResumeToken(resumeToken);
-              selector = getTransactionSelector();
-            } else if (!builder.hasTransaction()) {
-              selector = getTransactionSelector();
-            }
-            if (selector != null) {
-              builder.setTransaction(selector);
-            }
-            builder.setRequestOptions(buildRequestOptions(readOptions));
-            boolean withBeginTransaction = builder.getTransaction().hasBegin();
-            SpannerRpc.StreamingCall call;
-            try {
-              call =
-                  rpc.read(
-                      builder.build(),
-                      stream.consumer(),
-                      getTransactionChannelHint(),
-                      requestId,
-                      isRouteToLeader());
-            } catch (RuntimeException | Error t) {
-              onStartFailed(withBeginTransaction, t);
-              throw t;
-            }
-            session.markUsed(clock.instant());
-            stream.setCall(call, withBeginTransaction);
-            return stream;
-          }
-
-          @Override
-          boolean prepareIteratorForRetryOnDifferentGrpcChannel() {
-            return AbstractReadContext.this.prepareRetryOnDifferentGrpcChannel();
-          }
-        };
-    return new GrpcResultSet(
-        stream, this, readOptions.hasDecodeMode() ? readOptions.decodeMode() : defaultDecodeMode);
+    return createStreamingResultSet(
+        ReadOrQueryRequest.forRead(this, builder, readOptions, partitionToken),
+        this.tracer.createTableAttributes(table, readOptions),
+        readOptions);
   }
 
   private Struct consumeSingleRow(ResultSet resultSet) {

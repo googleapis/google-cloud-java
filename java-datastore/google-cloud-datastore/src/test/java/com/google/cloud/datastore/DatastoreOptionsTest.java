@@ -21,11 +21,16 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
 import com.google.api.gax.grpc.ChannelPoolSettings;
+import com.google.api.gax.grpc.GrpcTransportChannel;
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
+import com.google.api.gax.rpc.FixedTransportChannelProvider;
+import com.google.api.gax.rpc.TransportChannel;
+import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.datastore.spi.DatastoreRpcFactory;
 import com.google.cloud.datastore.spi.v1.DatastoreRpc;
@@ -270,6 +275,58 @@ public class DatastoreOptionsTest {
   }
 
   @Test
+  public void testCustomFixedChannelProvider() {
+    TransportChannel transportChannel = EasyMock.createMock(TransportChannel.class);
+    EasyMock.expect(transportChannel.getTransportName())
+        .andReturn(GrpcTransportChannel.getGrpcTransportName())
+        .anyTimes();
+    EasyMock.replay(transportChannel);
+    TransportChannelProvider channelProvider =
+        FixedTransportChannelProvider.create(transportChannel);
+
+    DatastoreOptions datastoreOptions =
+        DatastoreOptions.newBuilder()
+            .setServiceRpcFactory(datastoreRpcFactory)
+            .setProjectId(PROJECT_ID)
+            .setDatabaseId(DATABASE_ID)
+            .setChannelProvider(channelProvider)
+            .setCredentials(NoCredentials.getInstance())
+            .setHost("http://localhost:" + PORT)
+            .build();
+    assertEquals(datastoreOptions.getTransportChannelProvider(), channelProvider);
+  }
+
+  @Test
+  public void testNonGrpcChannelProviderThrows() {
+    TransportChannel transportChannel = EasyMock.createMock(TransportChannel.class);
+    EasyMock.expect(transportChannel.getTransportName()).andReturn("httpjson").anyTimes();
+    EasyMock.replay(transportChannel);
+    TransportChannelProvider channelProvider =
+        FixedTransportChannelProvider.create(transportChannel);
+
+    IllegalArgumentException exception =
+        assertThrows(
+            IllegalArgumentException.class,
+            () ->
+                DatastoreOptions.newBuilder()
+                    .setProjectId(PROJECT_ID)
+                    .setChannelProvider(channelProvider)
+                    .build());
+    assertTrue(exception.getMessage().contains("Only GRPC channels are allowed for Datastore."));
+  }
+
+  @Test
+  public void testToBuilderWithHttpTransportOptions() {
+    DatastoreOptions httpOptions =
+        DatastoreOptions.newBuilder()
+            .setProjectId(PROJECT_ID)
+            .setTransportOptions(HttpTransportOptions.newBuilder().build())
+            .build();
+    DatastoreOptions copy = httpOptions.toBuilder().build();
+    assertEquals(httpOptions, copy);
+  }
+
+  @Test
   public void testTransport() {
     // default grpc transport
     assertThat(options.build().getTransportOptions()).isInstanceOf(GrpcTransportOptions.class);
@@ -355,5 +412,30 @@ public class DatastoreOptionsTest {
                 .getOpenTelemetryOptions()
                 .isExportBuiltinMetricsToGoogleCloudMonitoring())
         .isFalse();
+  }
+
+  @Test
+  public void testGrpcDefaultChannelProviderDefersEndpointToGax() {
+    DatastoreOptions defaultOptions =
+        DatastoreOptions.newBuilder()
+            .setProjectId(PROJECT_ID)
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    InstantiatingGrpcChannelProvider channelProvider =
+        (InstantiatingGrpcChannelProvider) defaultOptions.getTransportChannelProvider();
+    assertTrue(channelProvider.needsEndpoint());
+    assertThat(channelProvider.getEndpoint()).isNull();
+
+    String customHost = "custom-datastore.example.com:443";
+    DatastoreOptions customHostOptions =
+        DatastoreOptions.newBuilder()
+            .setProjectId(PROJECT_ID)
+            .setCredentials(NoCredentials.getInstance())
+            .setHost(customHost)
+            .build();
+    InstantiatingGrpcChannelProvider customChannelProvider =
+        (InstantiatingGrpcChannelProvider) customHostOptions.getTransportChannelProvider();
+    assertFalse(customChannelProvider.needsEndpoint());
+    assertEquals(customHost, customChannelProvider.getEndpoint());
   }
 }

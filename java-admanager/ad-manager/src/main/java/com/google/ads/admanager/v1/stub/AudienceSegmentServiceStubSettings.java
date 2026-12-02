@@ -23,15 +23,21 @@ import com.google.ads.admanager.v1.BatchActivateAudienceSegmentsRequest;
 import com.google.ads.admanager.v1.BatchActivateAudienceSegmentsResponse;
 import com.google.ads.admanager.v1.BatchApproveAudienceSegmentsRequest;
 import com.google.ads.admanager.v1.BatchApproveAudienceSegmentsResponse;
+import com.google.ads.admanager.v1.BatchCreateAudienceSegmentsRequest;
+import com.google.ads.admanager.v1.BatchCreateAudienceSegmentsResponse;
 import com.google.ads.admanager.v1.BatchDeactivateAudienceSegmentsRequest;
 import com.google.ads.admanager.v1.BatchDeactivateAudienceSegmentsResponse;
 import com.google.ads.admanager.v1.BatchPopulateAudienceSegmentsRequest;
 import com.google.ads.admanager.v1.BatchPopulateAudienceSegmentsResponse;
 import com.google.ads.admanager.v1.BatchRejectAudienceSegmentsRequest;
 import com.google.ads.admanager.v1.BatchRejectAudienceSegmentsResponse;
+import com.google.ads.admanager.v1.BatchUpdateAudienceSegmentsRequest;
+import com.google.ads.admanager.v1.BatchUpdateAudienceSegmentsResponse;
+import com.google.ads.admanager.v1.CreateAudienceSegmentRequest;
 import com.google.ads.admanager.v1.GetAudienceSegmentRequest;
 import com.google.ads.admanager.v1.ListAudienceSegmentsRequest;
 import com.google.ads.admanager.v1.ListAudienceSegmentsResponse;
+import com.google.ads.admanager.v1.UpdateAudienceSegmentRequest;
 import com.google.api.core.ApiFunction;
 import com.google.api.core.ApiFuture;
 import com.google.api.core.ObsoleteApi;
@@ -135,6 +141,16 @@ public class AudienceSegmentServiceStubSettings
           ListAudienceSegmentsResponse,
           ListAudienceSegmentsPagedResponse>
       listAudienceSegmentsSettings;
+  private final UnaryCallSettings<CreateAudienceSegmentRequest, AudienceSegment>
+      createAudienceSegmentSettings;
+  private final UnaryCallSettings<
+          BatchCreateAudienceSegmentsRequest, BatchCreateAudienceSegmentsResponse>
+      batchCreateAudienceSegmentsSettings;
+  private final UnaryCallSettings<UpdateAudienceSegmentRequest, AudienceSegment>
+      updateAudienceSegmentSettings;
+  private final UnaryCallSettings<
+          BatchUpdateAudienceSegmentsRequest, BatchUpdateAudienceSegmentsResponse>
+      batchUpdateAudienceSegmentsSettings;
   private final UnaryCallSettings<
           BatchActivateAudienceSegmentsRequest, BatchActivateAudienceSegmentsResponse>
       batchActivateAudienceSegmentsSettings;
@@ -227,6 +243,30 @@ public class AudienceSegmentServiceStubSettings
           ListAudienceSegmentsPagedResponse>
       listAudienceSegmentsSettings() {
     return listAudienceSegmentsSettings;
+  }
+
+  /** Returns the object with the settings used for calls to createAudienceSegment. */
+  public UnaryCallSettings<CreateAudienceSegmentRequest, AudienceSegment>
+      createAudienceSegmentSettings() {
+    return createAudienceSegmentSettings;
+  }
+
+  /** Returns the object with the settings used for calls to batchCreateAudienceSegments. */
+  public UnaryCallSettings<BatchCreateAudienceSegmentsRequest, BatchCreateAudienceSegmentsResponse>
+      batchCreateAudienceSegmentsSettings() {
+    return batchCreateAudienceSegmentsSettings;
+  }
+
+  /** Returns the object with the settings used for calls to updateAudienceSegment. */
+  public UnaryCallSettings<UpdateAudienceSegmentRequest, AudienceSegment>
+      updateAudienceSegmentSettings() {
+    return updateAudienceSegmentSettings;
+  }
+
+  /** Returns the object with the settings used for calls to batchUpdateAudienceSegments. */
+  public UnaryCallSettings<BatchUpdateAudienceSegmentsRequest, BatchUpdateAudienceSegmentsResponse>
+      batchUpdateAudienceSegmentsSettings() {
+    return batchUpdateAudienceSegmentsSettings;
   }
 
   /** Returns the object with the settings used for calls to batchActivateAudienceSegments. */
@@ -347,6 +387,12 @@ public class AudienceSegmentServiceStubSettings
 
     getAudienceSegmentSettings = settingsBuilder.getAudienceSegmentSettings().build();
     listAudienceSegmentsSettings = settingsBuilder.listAudienceSegmentsSettings().build();
+    createAudienceSegmentSettings = settingsBuilder.createAudienceSegmentSettings().build();
+    batchCreateAudienceSegmentsSettings =
+        settingsBuilder.batchCreateAudienceSegmentsSettings().build();
+    updateAudienceSegmentSettings = settingsBuilder.updateAudienceSegmentSettings().build();
+    batchUpdateAudienceSegmentsSettings =
+        settingsBuilder.batchUpdateAudienceSegmentsSettings().build();
     batchActivateAudienceSegmentsSettings =
         settingsBuilder.batchActivateAudienceSegmentsSettings().build();
     batchDeactivateAudienceSegmentsSettings =
@@ -379,6 +425,16 @@ public class AudienceSegmentServiceStubSettings
             ListAudienceSegmentsResponse,
             ListAudienceSegmentsPagedResponse>
         listAudienceSegmentsSettings;
+    private final UnaryCallSettings.Builder<CreateAudienceSegmentRequest, AudienceSegment>
+        createAudienceSegmentSettings;
+    private final UnaryCallSettings.Builder<
+            BatchCreateAudienceSegmentsRequest, BatchCreateAudienceSegmentsResponse>
+        batchCreateAudienceSegmentsSettings;
+    private final UnaryCallSettings.Builder<UpdateAudienceSegmentRequest, AudienceSegment>
+        updateAudienceSegmentSettings;
+    private final UnaryCallSettings.Builder<
+            BatchUpdateAudienceSegmentsRequest, BatchUpdateAudienceSegmentsResponse>
+        batchUpdateAudienceSegmentsSettings;
     private final UnaryCallSettings.Builder<
             BatchActivateAudienceSegmentsRequest, BatchActivateAudienceSegmentsResponse>
         batchActivateAudienceSegmentsSettings;
@@ -424,6 +480,10 @@ public class AudienceSegmentServiceStubSettings
       getAudienceSegmentSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       listAudienceSegmentsSettings =
           PagedCallSettings.newBuilder(LIST_AUDIENCE_SEGMENTS_PAGE_STR_FACT);
+      createAudienceSegmentSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      batchCreateAudienceSegmentsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      updateAudienceSegmentSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      batchUpdateAudienceSegmentsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       batchActivateAudienceSegmentsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       batchDeactivateAudienceSegmentsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       batchApproveAudienceSegmentsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -434,6 +494,10 @@ public class AudienceSegmentServiceStubSettings
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
               getAudienceSegmentSettings,
               listAudienceSegmentsSettings,
+              createAudienceSegmentSettings,
+              batchCreateAudienceSegmentsSettings,
+              updateAudienceSegmentSettings,
+              batchUpdateAudienceSegmentsSettings,
               batchActivateAudienceSegmentsSettings,
               batchDeactivateAudienceSegmentsSettings,
               batchApproveAudienceSegmentsSettings,
@@ -447,6 +511,12 @@ public class AudienceSegmentServiceStubSettings
 
       getAudienceSegmentSettings = settings.getAudienceSegmentSettings.toBuilder();
       listAudienceSegmentsSettings = settings.listAudienceSegmentsSettings.toBuilder();
+      createAudienceSegmentSettings = settings.createAudienceSegmentSettings.toBuilder();
+      batchCreateAudienceSegmentsSettings =
+          settings.batchCreateAudienceSegmentsSettings.toBuilder();
+      updateAudienceSegmentSettings = settings.updateAudienceSegmentSettings.toBuilder();
+      batchUpdateAudienceSegmentsSettings =
+          settings.batchUpdateAudienceSegmentsSettings.toBuilder();
       batchActivateAudienceSegmentsSettings =
           settings.batchActivateAudienceSegmentsSettings.toBuilder();
       batchDeactivateAudienceSegmentsSettings =
@@ -462,6 +532,10 @@ public class AudienceSegmentServiceStubSettings
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
               getAudienceSegmentSettings,
               listAudienceSegmentsSettings,
+              createAudienceSegmentSettings,
+              batchCreateAudienceSegmentsSettings,
+              updateAudienceSegmentSettings,
+              batchUpdateAudienceSegmentsSettings,
               batchActivateAudienceSegmentsSettings,
               batchDeactivateAudienceSegmentsSettings,
               batchApproveAudienceSegmentsSettings,
@@ -489,6 +563,26 @@ public class AudienceSegmentServiceStubSettings
 
       builder
           .listAudienceSegmentsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .createAudienceSegmentSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .batchCreateAudienceSegmentsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .updateAudienceSegmentSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .batchUpdateAudienceSegmentsSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
@@ -548,6 +642,32 @@ public class AudienceSegmentServiceStubSettings
             ListAudienceSegmentsPagedResponse>
         listAudienceSegmentsSettings() {
       return listAudienceSegmentsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to createAudienceSegment. */
+    public UnaryCallSettings.Builder<CreateAudienceSegmentRequest, AudienceSegment>
+        createAudienceSegmentSettings() {
+      return createAudienceSegmentSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to batchCreateAudienceSegments. */
+    public UnaryCallSettings.Builder<
+            BatchCreateAudienceSegmentsRequest, BatchCreateAudienceSegmentsResponse>
+        batchCreateAudienceSegmentsSettings() {
+      return batchCreateAudienceSegmentsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to updateAudienceSegment. */
+    public UnaryCallSettings.Builder<UpdateAudienceSegmentRequest, AudienceSegment>
+        updateAudienceSegmentSettings() {
+      return updateAudienceSegmentSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to batchUpdateAudienceSegments. */
+    public UnaryCallSettings.Builder<
+            BatchUpdateAudienceSegmentsRequest, BatchUpdateAudienceSegmentsResponse>
+        batchUpdateAudienceSegmentsSettings() {
+      return batchUpdateAudienceSegmentsSettings;
     }
 
     /** Returns the builder for the settings used for calls to batchActivateAudienceSegments. */

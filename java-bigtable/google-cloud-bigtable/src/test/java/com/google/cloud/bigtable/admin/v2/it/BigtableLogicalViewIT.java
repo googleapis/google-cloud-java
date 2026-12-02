@@ -32,8 +32,10 @@ import com.google.cloud.bigtable.admin.v2.models.UpdateLogicalViewRequest;
 import com.google.cloud.bigtable.test_helpers.env.EmulatorEnv;
 import com.google.cloud.bigtable.test_helpers.env.PrefixGenerator;
 import com.google.cloud.bigtable.test_helpers.env.TestEnvRule;
+import com.google.common.truth.Correspondence;
 import io.grpc.StatusRuntimeException;
 import java.util.List;
+import java.util.Objects;
 import java.util.logging.Logger;
 import org.junit.After;
 import org.junit.Before;
@@ -49,7 +51,20 @@ public class BigtableLogicalViewIT {
   @ClassRule public static final TestEnvRule testEnvRule = new TestEnvRule();
   @Rule public final PrefixGenerator prefixGenerator = new PrefixGenerator();
   private static final Logger LOGGER = Logger.getLogger(BigtableLogicalViewIT.class.getName());
-  private static final long[] BACKOFF_DURATION = {2, 4, 8, 16, 32, 64, 128, 256, 512, 1024};
+  // Poll for the delete to propagate. A fixed short interval rather than a doubling backoff:
+  // the resource normally disappears within seconds, and a doubling backoff would keep
+  // sleeping for minutes past that point.
+  private static final long DELETE_POLL_INTERVAL_SECONDS = 2;
+  private static final int DELETE_POLL_ATTEMPTS = 60;
+  private static final Correspondence<LogicalView, LogicalView> LOGICAL_VIEW_CORRESPONDENCE =
+      Correspondence.from(
+          (LogicalView actual, LogicalView expected) ->
+              actual != null
+                  && expected != null
+                  && Objects.equals(actual.getId(), expected.getId())
+                  && actual.isDeletionProtected() == expected.isDeletionProtected()
+                  && Objects.equals(actual.getQuery(), expected.getQuery()),
+          "has same id, deletionProtection, and query as");
 
   private static BigtableInstanceAdminClient client;
   private static Table testTable;
@@ -124,6 +139,7 @@ public class BigtableLogicalViewIT {
       List<LogicalView> response = client.listLogicalViews(instanceId);
       assertWithMessage("Got wrong logical view Ids in listLogicalViews")
           .that(response)
+          .comparingElementsUsing(LOGICAL_VIEW_CORRESPONDENCE)
           .contains(logicalView);
     } finally {
       client.deleteLogicalView(instanceId, logicalViewId);
@@ -168,15 +184,11 @@ public class BigtableLogicalViewIT {
     // Now we should be able to successfully delete the LogicalView.
     client.deleteLogicalView(instanceId, logicalViewId);
     try {
-      for (int i = 0; i < BACKOFF_DURATION.length; i++) {
+      for (int i = 0; i < DELETE_POLL_ATTEMPTS; i++) {
         client.getLogicalView(instanceId, logicalViewId);
 
-        LOGGER.info(
-            "Wait for "
-                + BACKOFF_DURATION[i]
-                + " seconds for deleting logical view "
-                + logicalViewId);
-        Thread.sleep(BACKOFF_DURATION[i] * 1000);
+        LOGGER.info("Waiting for logical view " + logicalViewId + " to be deleted");
+        Thread.sleep(DELETE_POLL_INTERVAL_SECONDS * 1000);
       }
       fail("LogicalView was not deleted.");
     } catch (NotFoundException e) {

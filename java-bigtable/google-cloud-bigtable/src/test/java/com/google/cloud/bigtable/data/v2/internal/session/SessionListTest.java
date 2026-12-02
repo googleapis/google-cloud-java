@@ -287,6 +287,56 @@ class SessionListTest {
   }
 
   @Test
+  void testStartingClosingRaceWithSessionStarted() {
+    SessionList list = new SessionList();
+    PoolStats stats = list.getStats();
+
+    fakeSession.state = SessionState.STARTING;
+    SessionHandle handle = list.newHandle(fakeSession);
+
+    handle.onSessionClosing();
+    assertThat(stats.getExpectedCapacity()).isEqualTo(0);
+    assertThat(stats.getStartingCount()).isEqualTo(1);
+
+    // If onSessionStarted arrives after onSessionClosing, it must not mark the session ready.
+    fakeSession.state = SessionState.READY;
+    handle.onSessionStarted();
+
+    assertThat(list.getAfesWithReadySessions()).isEmpty();
+    assertThat(stats.getStartingCount()).isEqualTo(0);
+    assertThat(stats.getReadyCount()).isEqualTo(0);
+    assertThat(stats.getExpectedCapacity()).isEqualTo(0);
+
+    fakeSession.state = SessionState.CLOSED;
+    handle.onSessionClosed(SessionState.WAIT_SERVER_CLOSE);
+    assertThat(list.getAllSessions()).isEmpty();
+  }
+
+  @Test
+  void testInUseClosingRaceWithVRpcFinishBeforeSessionStateUpdates() {
+    SessionList list = new SessionList();
+    PoolStats stats = list.getStats();
+
+    fakeSession.state = SessionState.STARTING;
+    SessionHandle handle = list.newHandle(fakeSession);
+
+    fakeSession.state = SessionState.READY;
+    handle.onSessionStarted();
+
+    handle = list.checkoutSession(list.getAfesWithReadySessions().get(0)).get();
+
+    // Pool initiates close (onSessionClosing), but SessionImpl.close() has not yet transitioned
+    // session.getState() out of READY on sessionSyncContext when onVRpcFinish runs.
+    handle.onSessionClosing();
+    handle.onVRpcFinish(FAKE_VRPC_E2E_LATENCY, OK_RESULT);
+
+    assertThat(list.getAfesWithReadySessions()).isEmpty();
+    assertThat(stats.getReadyCount()).isEqualTo(0);
+    assertThat(stats.getInUseCount()).isEqualTo(0);
+    assertThat(stats.getExpectedCapacity()).isEqualTo(0);
+  }
+
+  @Test
   void testStartingToClosed() {
     SessionList list = new SessionList();
     PoolStats stats = list.getStats();
@@ -413,6 +463,54 @@ class SessionListTest {
   }
 
   @Test
+  void testStartingSessionClosedAfterWaitServerClose_decrementsStartingCount() {
+    SessionList list = new SessionList();
+    PoolStats stats = list.getStats();
+
+    fakeSession.state = SessionState.STARTING;
+    SessionHandle handle = list.newHandle(fakeSession);
+
+    assertThat(stats.getStartingCount()).isEqualTo(1);
+    assertThat(stats.getExpectedCapacity()).isEqualTo(1);
+
+    // When a starting session terminates with WAIT_SERVER_CLOSE (e.g. server sent GOAWAY before
+    // open response, or normal close before open), startingCount and expectedCapacity must
+    // decrement cleanly.
+    handle.onSessionClosed(SessionState.WAIT_SERVER_CLOSE);
+
+    assertThat(list.getAllSessions()).isEmpty();
+    assertThat(stats.getStartingCount()).isEqualTo(0);
+    assertThat(stats.getExpectedCapacity()).isEqualTo(0);
+  }
+
+  @Test
+  void testReadyIdleSessionClosedAfterWaitServerClose_cleansUpReadySessionsAndReadyCount() {
+    SessionList list = new SessionList();
+    PoolStats stats = list.getStats();
+
+    fakeSession.state = SessionState.STARTING;
+    SessionHandle handle = list.newHandle(fakeSession);
+
+    fakeSession.state = SessionState.READY;
+    handle.onSessionStarted();
+
+    assertThat(stats.getReadyCount()).isEqualTo(1);
+    assertThat(list.getAfesWithReadySessions()).hasSize(1);
+    assertThat(stats.getStartingCount()).isEqualTo(0);
+
+    // When an idle session terminates with WAIT_SERVER_CLOSE without prior onSessionClosing()
+    // (e.g. session.close() or direct termination), readyCount and AFE handles must be cleaned up
+    // cleanly.
+    handle.onSessionClosed(SessionState.WAIT_SERVER_CLOSE);
+
+    assertThat(list.getAfesWithReadySessions()).isEmpty();
+    assertThat(list.getAllSessions()).isEmpty();
+    assertThat(stats.getStartingCount()).isEqualTo(0);
+    assertThat(stats.getReadyCount()).isEqualTo(0);
+    assertThat(stats.getExpectedCapacity()).isEqualTo(0);
+  }
+
+  @Test
   void testAwaitCloseToSoftClosed() {
     SessionList list = new SessionList();
     PoolStats stats = list.getStats();
@@ -458,11 +556,6 @@ class SessionListTest {
           .setApplicationFrontendRegion("us-east1")
           .setApplicationFrontendSubzone("xx")
           .build();
-    }
-
-    @Override
-    public Instant getLastStateChange() {
-      throw new UnsupportedOperationException();
     }
 
     @Override

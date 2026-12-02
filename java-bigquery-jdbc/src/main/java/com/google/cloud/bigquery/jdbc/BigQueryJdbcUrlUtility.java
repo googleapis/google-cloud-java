@@ -18,7 +18,9 @@ package com.google.cloud.bigquery.jdbc;
 
 import com.google.api.client.util.escape.CharEscapers;
 import com.google.cloud.bigquery.BigQueryOptions;
+import com.google.cloud.bigquery.DatasetId;
 import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryPropertyUtility;
 import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableList;
 import com.google.common.net.UrlEscapers;
@@ -65,6 +67,8 @@ final class BigQueryJdbcUrlUtility {
   static final String DEFAULT_QUERY_DIALECT_VALUE = "SQL";
   static final String UNIVERSE_DOMAIN_OVERRIDE_PROPERTY_NAME = "universeDomain";
   static final String DEFAULT_UNIVERSE_DOMAIN_VALUE = "googleapis.com";
+  static final String GOOGLE_CLOUD_UNIVERSE_DOMAIN_ENV_VAR = "GOOGLE_CLOUD_UNIVERSE_DOMAIN";
+  private static final String STS_TOKEN_URI_FORMAT = "https://sts.%s/v1/token";
   static final String PROJECT_ID_PROPERTY_NAME = "ProjectId";
   static final String DEFAULT_DATASET_PROPERTY_NAME = "DefaultDataset";
   static final String OAUTH_TYPE_PROPERTY_NAME = "OAuthType";
@@ -121,7 +125,11 @@ final class BigQueryJdbcUrlUtility {
   static final String LOG_PATH_PROPERTY_NAME = "LogPath";
   static final String LOG_LEVEL_ENV_VAR = "BIGQUERY_JDBC_LOG_LEVEL";
   static final String LOG_PATH_ENV_VAR = "BIGQUERY_JDBC_LOG_PATH";
+  static final String ALLOW_URL_LOG_PATH_SYSTEM_PROPERTY =
+      "com.google.cloud.bigquery.jdbc.allowUrlLogPath";
   static final String ENABLE_SESSION_PROPERTY_NAME = "EnableSession";
+  static final String ENABLE_TIMESTAMP_PICOS_PROPERTY_NAME = "EnableTimestampPicos";
+  static final boolean DEFAULT_ENABLE_TIMESTAMP_PICOS_VALUE = false;
   static final String DEFAULT_LOG_PATH = "";
   static final String USE_QUERY_CACHE_PROPERTY_NAME = "UseQueryCache";
   static final boolean DEFAULT_USE_QUERY_CACHE = true;
@@ -172,6 +180,7 @@ final class BigQueryJdbcUrlUtility {
   static final boolean DEFAULT_ENABLE_GCP_LOG_EXPORTER_VALUE = false;
   static final String USE_GLOBAL_OTEL_PROPERTY_NAME = "useGlobalOpenTelemetry";
   static final boolean DEFAULT_USE_GLOBAL_OTEL_VALUE = false;
+  static final String ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME = "EnableDiagnosticTelemetry";
   private static final BigQueryJdbcCustomLogger LOG =
       new BigQueryJdbcCustomLogger(BigQueryJdbcUrlUtility.class.getName());
   static final String FILTER_TABLES_ON_DEFAULT_DATASET_PROPERTY_NAME =
@@ -188,6 +197,8 @@ final class BigQueryJdbcUrlUtility {
   static final String MAX_BYTES_BILLED_PROPERTY_NAME = "MaximumBytesBilled";
   static final Long DEFAULT_MAX_BYTES_BILLED_VALUE = 0L;
   static final String LABELS_PROPERTY_NAME = "Labels";
+  static final String ENABLE_GRAPH_METADATA_PROPERTY_NAME = "EnableGraphMetadata";
+  static final boolean DEFAULT_ENABLE_GRAPH_METADATA_VALUE = false;
   static final List<String> OVERRIDE_PROPERTIES =
       Arrays.asList(
           BIGQUERY_ENDPOINT_OVERRIDE_PROPERTY_NAME,
@@ -370,8 +381,8 @@ final class BigQueryJdbcUrlUtility {
                   BigQueryConnectionProperty.newBuilder()
                       .setName(UNIVERSE_DOMAIN_OVERRIDE_PROPERTY_NAME)
                       .setDescription(
-                          "The name of the partner-operated cloud which is a new instance of Google"
-                              + " production, known as a Trusted Partner Cloud universe.")
+                          "The universe domain for the target cloud environment. Defaults to"
+                              + " googleapis.com.")
                       .setDefaultValue(DEFAULT_UNIVERSE_DOMAIN_VALUE)
                       .build(),
                   BigQueryConnectionProperty.newBuilder()
@@ -444,6 +455,14 @@ final class BigQueryJdbcUrlUtility {
                           "Enable to capture your SQL activities or enable multi statement"
                               + " transactions. Disabled by default.")
                       .setDefaultValue(String.valueOf(DEFAULT_ENABLE_SESSION_VALUE))
+                      .build(),
+                  BigQueryConnectionProperty.newBuilder()
+                      .setName(ENABLE_TIMESTAMP_PICOS_PROPERTY_NAME)
+                      .setDescription(
+                          "Enables picosecond precision for TIMESTAMP data types. When enabled,"
+                              + " TIMESTAMP(12) columns are retrieved with 12-digit picosecond"
+                              + " precision formatted in UTC. Disabled by default.")
+                      .setDefaultValue(String.valueOf(DEFAULT_ENABLE_TIMESTAMP_PICOS_VALUE))
                       .build(),
                   BigQueryConnectionProperty.newBuilder()
                       .setName(LOG_LEVEL_PROPERTY_NAME)
@@ -593,8 +612,9 @@ final class BigQueryJdbcUrlUtility {
                   BigQueryConnectionProperty.newBuilder()
                       .setName(ENABLE_PROJECT_DISCOVERY_PROPERTY_NAME)
                       .setDescription(
-                          "Enables or disables automatic discovery of all accessible Google Cloud projects. "
-                              + "When disabled, only the default ProjectId and AdditionalProjects are listed as catalogs.")
+                          "Enables or disables automatic discovery of all accessible Google Cloud"
+                              + " projects. When disabled, only the default ProjectId and"
+                              + " AdditionalProjects are listed as catalogs.")
                       .setDefaultValue(String.valueOf(DEFAULT_ENABLE_PROJECT_DISCOVERY_VALUE))
                       .build(),
                   BigQueryConnectionProperty.newBuilder()
@@ -621,13 +641,15 @@ final class BigQueryJdbcUrlUtility {
                   BigQueryConnectionProperty.newBuilder()
                       .setName(SSL_TRUST_STORE_TYPE_PROPERTY_NAME)
                       .setDescription(
-                          "The type of the Java TrustStore specified using the property SSLTrustStore.")
+                          "The type of the Java TrustStore specified using the property"
+                              + " SSLTrustStore.")
                       .setLazyDefaultValue(KeyStore::getDefaultType)
                       .build(),
                   BigQueryConnectionProperty.newBuilder()
                       .setName(SSL_TRUST_STORE_PROVIDER_PROPERTY_NAME)
                       .setDescription(
-                          "The security provider of the Java TrustStore specified using the property SSLTrustStore.")
+                          "The security provider of the Java TrustStore specified using the"
+                              + " property SSLTrustStore.")
                       .build(),
                   BigQueryConnectionProperty.newBuilder()
                       .setName(HTTP_CONNECT_TIMEOUT_PROPERTY_NAME)
@@ -648,13 +670,15 @@ final class BigQueryJdbcUrlUtility {
                   BigQueryConnectionProperty.newBuilder()
                       .setName(ENABLE_GCP_TRACE_EXPORTER_PROPERTY_NAME)
                       .setDescription(
-                          "Enables or disables GCP OpenTelemetry Trace exporter. Disabled by default.")
+                          "Enables or disables GCP OpenTelemetry Trace exporter. Disabled by"
+                              + " default.")
                       .setDefaultValue(String.valueOf(DEFAULT_ENABLE_GCP_TRACE_EXPORTER_VALUE))
                       .build(),
                   BigQueryConnectionProperty.newBuilder()
                       .setName(ENABLE_GCP_LOG_EXPORTER_PROPERTY_NAME)
                       .setDescription(
-                          "Enables or disables GCP OpenTelemetry Log exporter. Disabled by default.")
+                          "Enables or disables GCP OpenTelemetry Log exporter. Disabled by"
+                              + " default.")
                       .setDefaultValue(String.valueOf(DEFAULT_ENABLE_GCP_LOG_EXPORTER_VALUE))
                       .build(),
                   BigQueryConnectionProperty.newBuilder()
@@ -668,8 +692,24 @@ final class BigQueryJdbcUrlUtility {
                   BigQueryConnectionProperty.newBuilder()
                       .setName(USE_GLOBAL_OTEL_PROPERTY_NAME)
                       .setDescription(
-                          "Enables usage of the Global OpenTelemetry instance when true. Default is false.")
+                          "Enables usage of the Global OpenTelemetry instance when true. Default is"
+                              + " false.")
                       .setDefaultValue(String.valueOf(DEFAULT_USE_GLOBAL_OTEL_VALUE))
+                      .build(),
+                  BigQueryConnectionProperty.newBuilder()
+                      .setName(ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME)
+                      .setDescription(
+                          "Enables or disables client-side diagnostic telemetry. Enabled by"
+                              + " default.")
+                      .setDefaultValue(
+                          String.valueOf(
+                              TelemetryPropertyUtility.DEFAULT_ENABLE_DIAGNOSTIC_TELEMETRY_VALUE))
+                      .build(),
+                  BigQueryConnectionProperty.newBuilder()
+                      .setName(ENABLE_GRAPH_METADATA_PROPERTY_NAME)
+                      .setDescription(
+                          "Enables or disables discovery of Property Graphs and related metadata in"
+                              + " DatabaseMetaData methods.")
                       .build())));
 
   private static final List<String> NETWORK_PROPERTIES =
@@ -806,7 +846,8 @@ final class BigQueryJdbcUrlUtility {
           throw new BigQueryJdbcRuntimeException(
               String.format("Wrong value or unknown setting: %s", safeRef));
         } else {
-          LOG.warning("Wrong value or unknown setting: %s", safeRef);
+          LOG.warning(
+              "Wrong value or unknown setting: %s", BigQueryConnection.sanitizeForLog(safeRef));
           continue;
         }
       }
@@ -817,6 +858,33 @@ final class BigQueryJdbcUrlUtility {
     return Collections.unmodifiableMap(map);
   }
 
+  static boolean isUrlLogPathAllowed() {
+    try {
+      String prop = System.getProperty(ALLOW_URL_LOG_PATH_SYSTEM_PROPERTY);
+      if (prop == null) {
+        return true;
+      }
+      String trimmed = prop.trim();
+      return trimmed.isEmpty() || "true".equalsIgnoreCase(trimmed) || "1".equals(trimmed);
+    } catch (SecurityException e) {
+      return true;
+    }
+  }
+
+  static String resolveEffectiveLogPath(
+      String urlLogPath, String envLogPath, boolean allowDefaultFallback) {
+    if (!isUrlLogPathAllowed()) {
+      return envLogPath;
+    }
+    if (urlLogPath != null) {
+      return urlLogPath;
+    }
+    if (envLogPath != null) {
+      return envLogPath;
+    }
+    return allowDefaultFallback ? DEFAULT_LOG_PATH : null;
+  }
+
   /**
    * Appends the given properties to the given URL.
    *
@@ -825,22 +893,34 @@ final class BigQueryJdbcUrlUtility {
    * @return The string value of the updated URL.
    */
   static String appendPropertiesToURL(String url, String callerClassName, Properties properties) {
-    LOG.finest("++enter++  " + callerClassName);
+    LOG.finest(() -> "++enter++  " + callerClassName);
+    if (properties == null || properties.isEmpty()) {
+      return url;
+    }
     StringBuilder urlBuilder = new StringBuilder(url);
     for (Entry<Object, Object> entry : properties.entrySet()) {
-      if (entry.getValue() != null && !"".equals(entry.getValue())) {
-        LOG.finest("Appending %s with value %s to URL", entry.getKey(), entry.getValue());
-        String encodedValue =
-            UrlEscapers.urlFormParameterEscaper()
-                .escape((String) entry.getValue())
-                .replace("+", "%20");
-        urlBuilder.append(";").append(entry.getKey()).append("=").append(encodedValue);
+      Object rawKey = entry.getKey();
+      Object rawValue = entry.getValue();
+      if (rawKey != null && rawValue != null) {
+        String key = String.valueOf(rawKey);
+        String valueStr = String.valueOf(rawValue);
+        if (!valueStr.isEmpty()) {
+          LOG.finest(
+              () ->
+                  String.format(
+                      "Appending %s with value %s to URL",
+                      BigQueryConnection.sanitizeForLog(key),
+                      BigQueryConnection.maskPropertyValue(key, valueStr)));
+          String encodedValue =
+              UrlEscapers.urlFormParameterEscaper().escape(valueStr).replace("+", "%20");
+          urlBuilder.append(";").append(key).append("=").append(encodedValue);
+        }
       }
     }
     return urlBuilder.toString();
   }
 
-  static boolean convertIntToBoolean(String value, String propertyName) {
+  static boolean convertToBoolean(String value, String propertyName) {
     int integerValue;
 
     try {
@@ -856,8 +936,8 @@ final class BigQueryJdbcUrlUtility {
       IllegalArgumentException e =
           new IllegalArgumentException(
               String.format(
-                  "Invalid value for %s. For Boolean connection properties, use 0 for false and 1 for"
-                      + " true.",
+                  "Invalid value for %s. For Boolean connection properties, use 0 for false and 1"
+                      + " for true.",
                   propertyName),
               ex);
       LOG.severe(e.getMessage(), e);
@@ -871,8 +951,8 @@ final class BigQueryJdbcUrlUtility {
       IllegalArgumentException ex =
           new IllegalArgumentException(
               String.format(
-                  "Invalid value for %s. For Boolean connection properties, use 0 for false and 1 for"
-                      + " true.",
+                  "Invalid value for %s. For Boolean connection properties, use 0 for false and 1"
+                      + " for true.",
                   propertyName));
       LOG.severe(ex.getMessage(), ex);
       throw ex;
@@ -923,5 +1003,64 @@ final class BigQueryJdbcUrlUtility {
       }
     }
     return propertiesMap;
+  }
+
+  static DatasetId parseDefaultDataset(String defaultDataset) {
+    if (defaultDataset == null || defaultDataset.trim().isEmpty()) {
+      return null;
+    }
+
+    String trimmed = defaultDataset.trim();
+    int colonIdx = trimmed.lastIndexOf(':');
+    if (colonIdx >= 0) {
+      String project = trimmed.substring(0, colonIdx).trim();
+      String dataset = trimmed.substring(colonIdx + 1).trim();
+      if (project.isEmpty() || dataset.isEmpty()) {
+        throw new BigQueryJdbcRuntimeException(
+            "DefaultDataset format is invalid. Supported options are datasetId, "
+                + "catalog.namespace, projectId:datasetId, or projectId:catalog.namespace");
+      }
+      return DatasetId.of(project, dataset);
+    }
+
+    return DatasetId.of(trimmed);
+  }
+
+  /**
+   * Reads {@code GOOGLE_CLOUD_UNIVERSE_DOMAIN} from the environment. Returns {@code null} when the
+   * variable is unset, or {@code googleapis.com} when set to an empty/whitespace string so callers
+   * override GAX EndpointContext's raw {@code System.getenv} read instead of producing an empty
+   * host.
+   */
+  static String getEnvUniverseDomain() {
+    return resolveEnvUniverseDomain(readRawEnvUniverseDomain());
+  }
+
+  static String readRawEnvUniverseDomain() {
+    return System.getenv(GOOGLE_CLOUD_UNIVERSE_DOMAIN_ENV_VAR);
+  }
+
+  static String resolveEnvUniverseDomain(String rawEnvValue) {
+    if (rawEnvValue == null) {
+      return null;
+    }
+    String trimmed = rawEnvValue.trim();
+    return trimmed.isEmpty() ? DEFAULT_UNIVERSE_DOMAIN_VALUE : trimmed;
+  }
+
+  /** Trims a universe domain string and normalizes empty/whitespace values to {@code null}. */
+  static String normalizeUniverseDomain(String universeDomain) {
+    if (universeDomain == null) {
+      return null;
+    }
+    String trimmed = universeDomain.trim();
+    return trimmed.isEmpty() ? null : trimmed;
+  }
+
+  /** Derives the Security Token Service (STS) token URI from the resolved universe domain. */
+  static String formatByoidTokenUri(String universeDomain) {
+    String normalized = normalizeUniverseDomain(universeDomain);
+    String domain = normalized != null ? normalized : DEFAULT_UNIVERSE_DOMAIN_VALUE;
+    return String.format(STS_TOKEN_URI_FORMAT, domain);
   }
 }
