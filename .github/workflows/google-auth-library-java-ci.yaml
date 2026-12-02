@@ -50,6 +50,75 @@ jobs:
           library:
             - 'google-auth-library-java/**'
             - '.github/workflows/google-auth-library-java-ci.yaml'
+  units:
+    needs: filter
+    if: ${{ needs.filter.outputs.library == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        java: [11, 17, 21, 25, 26]
+    steps:
+    - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      with:
+        persist-credentials: false
+    - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4.8.0
+      with:
+        distribution: temurin
+        java-version: ${{matrix.java}}
+        cache: maven
+    - run: java -version
+    - run: .kokoro/build.sh
+      env:
+        BUILD_SUBDIR: google-auth-library-java
+        JOB_TYPE: test
+  units-java8:
+    needs: filter
+    if: ${{ needs.filter.outputs.library == 'true' }}
+    name: "units (8)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+    - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      with:
+        persist-credentials: false
+    - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+      with:
+        java-version: 11
+        distribution: temurin
+        cache: maven
+    - run: java -version
+    - name: Install all modules using Java 11
+      shell: bash
+      run: .kokoro/build.sh
+      env:
+        BUILD_SUBDIR: google-auth-library-java
+        JOB_TYPE: install
+    - name: Cache Temurin JDK 8
+      uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      with:
+        path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/8.*
+        key: ${{ runner.os }}-temurin-jdk8
+    - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+      with:
+        java-version: 8
+        distribution: temurin
+    - run: java -version
+    - name: Run tests in Java 8 with the source compiled in Java 11
+      run: |
+        mvn test \
+          -B -ntp \
+          -Pquick-build \
+          -Dorg.slf4j.simpleLogger.showDateTime=true \
+          -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
+          -Dmaven.wagon.http.retryHandler.count=5 \
+          --also-make \
+          -T 1C
+      env:
+        BUILD_SUBDIR: google-auth-library-java
+        JOB_TYPE: test
+      working-directory: google-auth-library-java
   units-logging:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
@@ -110,7 +179,7 @@ jobs:
     - run: .kokoro/dependencies.sh
 
   required:
-    needs: [ units-logging, clirr, dependencies ]
+    needs: [ filter, units, units-java8, units-logging, clirr, dependencies ]
     name: conditional-required-check
     if: ${{ !cancelled() }} # Run even if any "needs" jobs fail or are skipped, unless cancelled
     runs-on: ubuntu-22.04

@@ -134,8 +134,6 @@ jobs:
         # 2. Java code changes in upstream modules: Auth Library and Sdk-Platform-Java
         # 3. Upstream dependency version changes: Shared-Deps and Gapic-Generator-Pom-Parent
         filters: |
-          google-auth-library-java:
-            - 'google-auth-library-java/**'
           grpc-gcp-java:
             - 'grpc-gcp-java/**'
             - 'java-shared-config/**/pom.xml'
@@ -217,17 +215,6 @@ jobs:
             - 'google-cloud-pom-parent/pom.xml'
             - 'java-shared-config/**/pom.xml'
             - 'pom.xml'
-          java-pubsub:
-            - 'java-pubsub/**'
-            - 'google-auth-library-java/**/*.java'
-            - 'google-auth-library-java/**/pom.xml'
-            - 'sdk-platform-java/**/*.java'
-            - 'sdk-platform-java/java-shared-dependencies/**/pom.xml'
-            - 'sdk-platform-java/gapic-generator-java-pom-parent/pom.xml'
-            - 'google-cloud-jar-parent/pom.xml'
-            - 'google-cloud-pom-parent/pom.xml'
-            - 'java-shared-config/**/pom.xml'
-            - 'pom.xml'
           java-bigtable:
             - 'java-bigtable/**'
             - 'google-auth-library-java/**/*.java'
@@ -239,19 +226,6 @@ jobs:
             - 'google-cloud-pom-parent/pom.xml'
             - 'java-shared-config/**/pom.xml'
             - 'pom.xml'
-          java-firestore:
-            - 'java-firestore/**'
-            - 'google-auth-library-java/**/*.java'
-            - 'google-auth-library-java/**/pom.xml'
-            - 'sdk-platform-java/**/*.java'
-            - 'sdk-platform-java/java-shared-dependencies/**/pom.xml'
-            - 'sdk-platform-java/gapic-generator-java-pom-parent/pom.xml'
-            - 'google-cloud-jar-parent/pom.xml'
-            - 'google-cloud-pom-parent/pom.xml'
-            - 'java-shared-config/**/pom.xml'
-            - 'pom.xml'
-          java-shared-config:
-            - 'java-shared-config/**'
   split-units:
     runs-on: ubuntu-latest
     timeout-minutes: 90
