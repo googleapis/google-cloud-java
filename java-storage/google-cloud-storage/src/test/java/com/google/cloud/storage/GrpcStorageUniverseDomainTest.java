@@ -83,6 +83,8 @@ public final class GrpcStorageUniverseDomainTest {
 
   @Test
   public void hostResolutionWithExplicitUniverseDomain() {
+    StorageOptions.setEnvResolverForTesting(name -> null);
+
     GrpcStorageOptions customHostGrpc =
         StorageOptions.grpc()
             .setProjectId("test-proj")
@@ -102,6 +104,13 @@ public final class GrpcStorageUniverseDomainTest {
             .setUniverseDomain("explicit.example.com")
             .build();
     assertThat(defaultHostGrpc.getHost()).isEqualTo("https://storage.explicit.example.com");
+
+    GrpcStorageOptions defaultUniverseHostGrpc =
+        StorageOptions.grpc()
+            .setProjectId("test-proj")
+            .setHost("https://storage.googleapis.com")
+            .build();
+    assertThat(defaultUniverseHostGrpc.getHost()).isEqualTo("https://storage.googleapis.com");
 
     GrpcStorageOptions rebuiltGrpc =
         StorageOptions.grpc()

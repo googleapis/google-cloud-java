@@ -867,8 +867,8 @@ public final class GrpcStorageOptions extends StorageOptions
         return new GrpcStorageOptions(this, defaults());
       }
       GrpcStorageOptions options = new GrpcStorageOptions(this, defaults());
-      // The former default host literal counts as unset.
-      if (DEFAULT_HOST.equals(options.getHost())) {
+      // The default host literal counts as unset; rebuild only when the resolved host differs.
+      if (DEFAULT_HOST.equals(options.getHost()) && !resolvedHost.equals(options.getHost())) {
         setResolvedHostInternal(resolvedHost);
         return new GrpcStorageOptions(this, defaults());
       }
