@@ -553,6 +553,10 @@ public final class StorageOptionsTest {
     assertThat(httpOptions.getUniverseDomain()).isNull();
     assertThat(httpOptions.getHost()).isEqualTo("https://storage.custom.example.com/");
 
+    HttpStorageOptions rebuiltDefaultHttp =
+        httpOptions.toBuilder().setUniverseDomain("other.example.com").build();
+    assertThat(rebuiltDefaultHttp.getHost()).isEqualTo("https://storage.other.example.com/");
+
     HttpStorageOptions explicitHttp =
         StorageOptions.http()
             .setProjectId("test-proj")

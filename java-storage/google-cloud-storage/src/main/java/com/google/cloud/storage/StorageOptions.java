@@ -356,8 +356,8 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
   }
 
   /**
-   * Whether {@link #getHost()} is the host this transport derives from {@link #getUniverseDomain()}
-   * when no host is set with {@link Builder#setHost(String)}.
+   * Whether {@link #getHost()} is the host this transport derives from {@link
+   * #getResolvedUniverseDomain()} when no host is set with {@link Builder#setHost(String)}.
    */
   boolean usesDefaultHost() {
     return false;

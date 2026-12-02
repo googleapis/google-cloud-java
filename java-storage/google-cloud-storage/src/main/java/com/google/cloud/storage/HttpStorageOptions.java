@@ -313,16 +313,18 @@ public class HttpStorageOptions extends StorageOptions {
 
     @Override
     public HttpStorageOptions build() {
+      if (isHostManuallySet()) {
+        HttpStorageOptions options = new HttpStorageOptions(this, defaults());
+        // The ServiceOptions default host maps to the storage host for the universe domain.
+        if (!SERVICE_OPTIONS_DEFAULT_HOST.equals(options.getHost())) {
+          return options;
+        }
+      }
       String universeDomain =
           MoreObjects.firstNonNull(
               resolveBuilderUniverseDomain(), Credentials.GOOGLE_DEFAULT_UNIVERSE);
-      HttpStorageOptions options = new HttpStorageOptions(this, defaults());
-      // Unless a custom host was set with setHost(), use the storage host for the universe domain.
-      if (!isHostManuallySet() || SERVICE_OPTIONS_DEFAULT_HOST.equals(options.getHost())) {
-        setResolvedHostInternal("https://storage." + universeDomain + "/");
-        return new HttpStorageOptions(this, defaults());
-      }
-      return options;
+      setResolvedHostInternal("https://storage." + universeDomain + "/");
+      return new HttpStorageOptions(this, defaults());
     }
 
     /**
