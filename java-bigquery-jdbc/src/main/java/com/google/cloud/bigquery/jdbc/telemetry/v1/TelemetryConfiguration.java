@@ -172,7 +172,17 @@ final class TelemetryConfiguration {
         String enableStr = connectionProperties.getProperty("EnableDiagnosticTelemetry");
         this.enabled = TelemetryPropertyUtility.convertStringToBoolean(enableStr, this.enabled);
       }
+      return applyGlobalOverrides();
+    }
 
+    Builder resolveEnabled(Boolean explicitEnabled) {
+      if (explicitEnabled != null) {
+        this.enabled = explicitEnabled;
+      }
+      return applyGlobalOverrides();
+    }
+
+    private Builder applyGlobalOverrides() {
       // 2. Environment Variables (overrides connection properties)
       try {
         String envEnabled = System.getenv("BIGQUERY_JDBC_TELEMETRY_ENABLED");
