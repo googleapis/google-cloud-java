@@ -485,7 +485,9 @@ class BigQueryJdbcOpenTelemetry {
                   } catch (Exception e) {
                     LOG.warning(
                         e,
-                        "Failed to resolve telemetry credentials. Telemetry will be exported using default OpenTelemetry configuration (custom authentication headers will not be injected).");
+                        "Failed to resolve telemetry credentials. Telemetry will be exported using"
+                            + " default OpenTelemetry configuration (custom authentication headers"
+                            + " will not be injected).");
                   }
                   return spanExporter;
                 })

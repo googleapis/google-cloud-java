@@ -32,12 +32,12 @@ public class ConnectionPropertiesFileGenerator {
     StringBuilder builder =
         new StringBuilder("# Supported Connection Properties\n\n")
             .append(
-                "This file contains all supported connection properties for the Spanner JDBC driver. "
-                    + "These properties can be specified both in the connection URL and in the Properties map "
-                    + "that is used to create a connection.\n\n"
-                    + "The 'Context' value indicates whether the property can only be set when a connection is "
-                    + "created (STARTUP), or whether the value can also be changed after a connection has been "
-                    + "created.\n\n");
+                "This file contains all supported connection properties for the Spanner JDBC"
+                    + " driver. These properties can be specified both in the connection URL and in"
+                    + " the Properties map that is used to create a connection.\n\n"
+                    + "The 'Context' value indicates whether the property can only be set when a"
+                    + " connection is created (STARTUP), or whether the value can also be changed"
+                    + " after a connection has been created.\n\n");
     builder.append("| Name | Description | Default | Enum values | Context |\n");
     builder.append("|------|-------------|---------|-------------|---------|\n");
     for (ConnectionProperty<?> connectionProperty :

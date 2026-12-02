@@ -284,12 +284,17 @@ case ${JOB_TYPE} in
                     # - samples are handwritten by developers
                     # - benchmarks are handwritten by developers
                     # - proto-*/grpc-* are generated code and should use the compiler format
+                    # - monolithic java-grafeas, proto-data-manager-*, proto-admin-*, and proto-ad-manager-* contain protoc-generated code
                     # - *-bom/parents are POM-only and contain no Java source
                     if [[ "${dir}" != *"samples"* ]] && \
                        [[ "${dir}" != *"java-showcase"* ]] && \
                        [[ "$(basename "${dir}")" != *"benchmark"* ]] && \
                        [[ "$(basename "${dir}")" != "proto-google-"* ]] && \
+                       [[ "$(basename "${dir}")" != "proto-data-manager-"* ]] && \
+                       [[ "$(basename "${dir}")" != "proto-admin-"* ]] && \
+                       [[ "$(basename "${dir}")" != "proto-ad-manager-"* ]] && \
                        [[ "$(basename "${dir}")" != "grpc-google-"* ]] && \
+                       [[ "$(basename "${dir}")" != "java-grafeas" ]] && \
                        [[ "$(basename "${dir}")" != *"-bom" ]] && \
                        [[ "$(basename "${dir}")" != "google-cloud-pom-parent" ]] && \
                        [[ "$(basename "${dir}")" != "dependency-analyzer" ]] && \
@@ -378,6 +383,10 @@ bash .kokoro/coerce_logs.sh
 if [[ "${ENABLE_FLAKYBOT}" == "true" ]]; then
   chmod +x ${KOKORO_GFILE_DIR}/linux_amd64/flakybot
   ${KOKORO_GFILE_DIR}/linux_amd64/flakybot -repo=googleapis/google-cloud-java
+fi
+
+if [[ "${CLEANUP_TARGET_DIRS}" == "true" ]]; then
+  cleanup_non_report_targets "${scriptDir:?}/.."
 fi
 
 echo "exiting with ${RETURN_CODE}"

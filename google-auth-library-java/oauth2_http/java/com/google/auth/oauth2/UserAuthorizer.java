@@ -73,7 +73,8 @@ public class UserAuthorizer {
   /**
    * Represents the client authentication types as specified in RFC 7591.
    *
-   * <p>For more details, see <a href="https://tools.ietf.org/html/rfc7591">RFC 7591</a>.
+   * <p>For more details, see <a href="https://datatracker.ietf.org/doc/html/rfc7591#section-2">RFC
+   * 7591, Section 2</a>.
    */
   public enum ClientAuthenticationType {
     CLIENT_SECRET_POST,

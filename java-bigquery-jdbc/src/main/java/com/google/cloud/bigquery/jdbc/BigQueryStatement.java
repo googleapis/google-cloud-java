@@ -902,7 +902,8 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
         String id =
             (results.getJobId() != null) ? results.getJobId().getJob() : results.getQueryId();
         LOG.warning(
-            "Encountered unmapped SQL statement type [Job/Query ID: %s]. Treating as update statement: %s",
+            "Encountered unmapped SQL statement type [Job/Query ID: %s]. Treating as update"
+                + " statement: %s",
             id, truncatedQuery);
         updateAffectedRowCount(results.getTotalRows());
         break;
@@ -1028,7 +1029,9 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
       }
       if (ex instanceof OutOfMemoryError || ex instanceof RejectedExecutionException) {
         throw new BigQueryJdbcException(
-            "Failed to execute query: Unable to allocate background threads to process the query results. Connection-scoped thread pool limit of 100 threads was reached or system is out of memory.",
+            "Failed to execute query: Unable to allocate background threads to process the query"
+                + " results. Connection-scoped thread pool limit of 100 threads was reached or"
+                + " system is out of memory.",
             ex);
       }
       throw new BigQueryJdbcException(ex.getMessage(), ex);
@@ -1084,7 +1087,8 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
                         for (ReadRowsResponse response : stream) {
                           if (isWorkerShuttingDown()) {
                             throw new InterruptedException(
-                                "Arrow stream reading was interrupted or shut down before completion.");
+                                "Arrow stream reading was interrupted or shut down before"
+                                    + " completion.");
                           }
 
                           ArrowRecordBatch currentBatch = response.getArrowRecordBatch();
@@ -1094,7 +1098,8 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
                         }
                         if (isWorkerShuttingDown()) {
                           throw new InterruptedException(
-                              "Arrow stream reading was interrupted or shut down before completion.");
+                              "Arrow stream reading was interrupted or shut down before"
+                                  + " completion.");
                         }
                         streamCompleted = true;
                         break;
@@ -1116,7 +1121,8 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
                         }
                         retryCount++;
                         LOG.warning(
-                            "Connection interrupted during arrow stream read, retrying. attempt: %d",
+                            "Connection interrupted during arrow stream read, retrying. attempt:"
+                                + " %d",
                             retryCount);
                         Thread.sleep(RETRY_DELAY_MS);
                       } finally {
@@ -1313,7 +1319,9 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
       }
       if (e instanceof RejectedExecutionException || e instanceof OutOfMemoryError) {
         throw new BigQueryJdbcException(
-            "Failed to execute query: Unable to allocate background threads to process the query results. Connection-scoped thread pool limit of 100 threads was reached or system is out of memory.",
+            "Failed to execute query: Unable to allocate background threads to process the query"
+                + " results. Connection-scoped thread pool limit of 100 threads was reached or"
+                + " system is out of memory.",
             e);
       }
       if (e instanceof SQLException) {

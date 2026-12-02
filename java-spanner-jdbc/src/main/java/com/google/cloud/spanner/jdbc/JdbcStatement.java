@@ -375,7 +375,8 @@ class JdbcStatement extends AbstractJdbcStatement implements CloudSpannerJdbcSta
       return BatchType.DML;
     }
     throw JdbcSqlExceptionFactory.of(
-        "The statement is not suitable for batching. Only DML and DDL statements are allowed for batching.",
+        "The statement is not suitable for batching. Only DML and DDL statements are allowed for"
+            + " batching.",
         Code.INVALID_ARGUMENT);
   }
 
