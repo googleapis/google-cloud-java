@@ -395,6 +395,11 @@ public class BigQueryJdbcUrlUtilityTest extends BigQueryJdbcLoggingBaseTest {
     DataSource defaultDs = DataSource.fromUrl(urlWithoutTelemetry);
     assertThat(defaultDs.getEnableDiagnosticTelemetry())
         .isEqualTo(TelemetryPropertyUtility.DEFAULT_ENABLE_DIAGNOSTIC_TELEMETRY_VALUE);
+    assertThat(defaultDs.createProperties().getProperty("EnableDiagnosticTelemetry")).isNull();
+
+    defaultDs.setEnableDiagnosticTelemetry(true);
+    assertThat(defaultDs.createProperties().getProperty("EnableDiagnosticTelemetry"))
+        .isEqualTo("true");
   }
 
   @Test
