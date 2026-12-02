@@ -21,18 +21,28 @@ import static com.google.common.truth.Truth.assertThat;
 
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.api.gax.retrying.ResultRetryAlgorithm;
-import com.google.api.gax.rpc.EndpointContext;
 import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.auth.Credentials;
 import com.google.auth.oauth2.AccessToken;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.NoCredentials;
-import com.google.cloud.ServiceOptions;
 import com.google.cloud.storage.ParallelCompositeUploadBlobWriteSessionConfig.BufferAllocationStrategy;
 import com.google.cloud.storage.ParallelCompositeUploadBlobWriteSessionConfig.ExecutorSupplier;
 import com.google.cloud.storage.ParallelCompositeUploadBlobWriteSessionConfig.PartNamingStrategy;
 import com.google.storage.v2.StorageSettings;
-import org.junit.After;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.concurrent.TimeUnit;
+import org.junit.Assume;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -49,11 +59,6 @@ public final class StorageOptionsBuilderTest {
             .withBufferAllocationStrategy(BufferAllocationStrategy.simple(256 * 1024))
             .withPartNamingStrategy(PartNamingStrategy.prefix("blahblahblah"))
             .withExecutorSupplier(ExecutorSupplier.fixedPool(2));
-  }
-
-  @After
-  public void tearDown() {
-    ServiceOptions.setEnvResolverForTesting(null);
   }
 
   @Test
@@ -168,40 +173,139 @@ public final class StorageOptionsBuilderTest {
     assertThat(grpcOptions.getUseJwtAccessWithScope()).isFalse();
   }
 
-  @Test
-  public void http_universeDomainFromEnvironment_resolvesHost() {
-    ServiceOptions.setEnvResolverForTesting(
-        key -> EndpointContext.GOOGLE_CLOUD_UNIVERSE_DOMAIN.equals(key) ? "example.com" : null);
+  public static final class UniverseDomainEnvProbe {
+    public static void main(String[] args) throws Exception {
+      String mode = args[0];
+      if ("http".equals(mode)) {
+        HttpStorageOptions envOptions = StorageOptions.http().build();
+        System.out.println("host=" + envOptions.getHost());
+        System.out.println("universeDomain=" + envOptions.getUniverseDomain());
+        System.out.println("resolvedUniverseDomain=" + envOptions.resolveUniverseDomain());
+      } else if ("grpc".equals(mode)) {
+        GrpcStorageOptions envOptions =
+            StorageOptions.grpc().setCredentials(NoCredentials.getInstance()).build();
+        StorageSettings envSettings = envOptions.getStorageSettings();
+        InstantiatingGrpcChannelProvider envProvider =
+            (InstantiatingGrpcChannelProvider) envSettings.getTransportChannelProvider();
+        GrpcStorageOptions.Builder reusableBuilder =
+            StorageOptions.grpc().setCredentials(NoCredentials.getInstance());
+        System.out.println("host=" + envOptions.getHost());
+        System.out.println("universeDomain=" + envOptions.getUniverseDomain());
+        System.out.println("resolvedUniverseDomain=" + envOptions.resolveUniverseDomain());
+        System.out.println("rebuiltHost=" + envOptions.toBuilder().build().getHost());
+        System.out.println("settingsEndpoint=" + envSettings.getEndpoint());
+        System.out.println("providerEndpoint=" + envProvider.getEndpoint());
+        System.out.println(
+            "toBuilderExplicitUniverseHost="
+                + envOptions.toBuilder()
+                    .setUniverseDomain("explicit.example.com")
+                    .build()
+                    .getHost());
+        System.out.println("reusableFirstHost=" + reusableBuilder.build().getHost());
+        System.out.println(
+            "reusableExplicitUniverseHost="
+                + reusableBuilder.setUniverseDomain("explicit.example.com").build().getHost());
+      } else if ("empty".equals(mode)) {
+        try {
+          StorageOptions.http().build();
+          throw new AssertionError("Expected IllegalArgumentException for http()");
+        } catch (IllegalArgumentException expected) {
+          System.out.println("httpEmptyError=" + expected.getMessage());
+        }
+        try {
+          StorageOptions.grpc().setCredentials(NoCredentials.getInstance()).build();
+          throw new AssertionError("Expected IllegalArgumentException for grpc()");
+        } catch (IllegalArgumentException expected) {
+          System.out.println("grpcEmptyError=" + expected.getMessage());
+        }
+      } else {
+        throw new IllegalArgumentException("Unknown mode: " + mode);
+      }
+    }
+  }
 
-    HttpStorageOptions envOptions = StorageOptions.http().build();
-    assertThat(envOptions.getHost()).isEqualTo("https://storage.example.com/");
-    assertThat(envOptions.getUniverseDomain()).isNull();
+  private static Map<String, String> runUniverseDomainEnvProbe(
+      String mode, String universeDomainEnv) throws Exception {
+    boolean isWindows = System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("win");
+    File javaExe =
+        new File(new File(System.getProperty("java.home"), "bin"), isWindows ? "java.exe" : "java");
+    Assume.assumeTrue("Java executable not found for subprocess test", javaExe.isFile());
+
+    ProcessBuilder processBuilder =
+        new ProcessBuilder(
+            javaExe.getAbsolutePath(),
+            "-cp",
+            System.getProperty("java.class.path"),
+            UniverseDomainEnvProbe.class.getName(),
+            mode);
+    processBuilder.environment().put("GOOGLE_CLOUD_UNIVERSE_DOMAIN", universeDomainEnv);
+    processBuilder.redirectErrorStream(true);
+
+    Process process = processBuilder.start();
+    List<String> outputLines = Collections.synchronizedList(new ArrayList<>());
+    Thread drainThread =
+        new Thread(
+            () -> {
+              try (BufferedReader reader =
+                  new BufferedReader(
+                      new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                  outputLines.add(line);
+                }
+              } catch (IOException ignore) {
+                // Stream closed on process termination.
+              }
+            },
+            "storage-universe-domain-probe-drain");
+    drainThread.start();
+
+    boolean exited;
+    try {
+      exited = process.waitFor(30, TimeUnit.SECONDS);
+    } finally {
+      if (process.isAlive()) {
+        process.destroyForcibly();
+      }
+    }
+    drainThread.join(TimeUnit.SECONDS.toMillis(5));
+    assertThat(drainThread.isAlive()).isFalse();
+    assertThat(exited).isTrue();
+    assertThat(process.exitValue()).isEqualTo(0);
+
+    Map<String, String> parsed = new HashMap<>();
+    synchronized (outputLines) {
+      for (String line : outputLines) {
+        int idx = line.indexOf('=');
+        if (idx > 0) {
+          parsed.put(line.substring(0, idx), line.substring(idx + 1));
+        }
+      }
+    }
+    return parsed;
+  }
+
+  @Test
+  public void http_universeDomainFromEnvironment_resolvesHost() throws Exception {
+    Map<String, String> parsed = runUniverseDomainEnvProbe("http", "example.com");
+    assertThat(parsed.get("host")).isEqualTo("https://storage.example.com/");
+    assertThat(parsed.get("universeDomain")).isEqualTo("null");
+    assertThat(parsed.get("resolvedUniverseDomain")).isEqualTo("example.com");
   }
 
   @Test
   public void grpc_universeDomainFromEnvironment_resolvesHostAndEndpoint() throws Exception {
-    ServiceOptions.setEnvResolverForTesting(
-        key -> EndpointContext.GOOGLE_CLOUD_UNIVERSE_DOMAIN.equals(key) ? "example.com" : null);
-
-    GrpcStorageOptions envOptions =
-        StorageOptions.grpc().setCredentials(NoCredentials.getInstance()).build();
-    assertThat(envOptions.getHost()).isEqualTo("https://storage.example.com");
-    assertThat(envOptions.getUniverseDomain()).isNull();
-    assertThat(envOptions.getResolvedUniverseDomainForService()).isEqualTo("example.com");
-    assertThat(envOptions.toBuilder().build().getHost()).isEqualTo("https://storage.example.com");
-    StorageSettings envSettings = envOptions.getStorageSettings();
-    assertThat(envSettings.getEndpoint()).isEqualTo("storage.example.com:443");
-    InstantiatingGrpcChannelProvider envProvider =
-        (InstantiatingGrpcChannelProvider) envSettings.getTransportChannelProvider();
-    assertThat(envProvider.getEndpoint()).isEqualTo("storage.example.com:443");
-
-    assertThat(envOptions.toBuilder().setUniverseDomain("explicit.example.com").build().getHost())
+    Map<String, String> parsed = runUniverseDomainEnvProbe("grpc", "example.com");
+    assertThat(parsed.get("host")).isEqualTo("https://storage.example.com");
+    assertThat(parsed.get("universeDomain")).isEqualTo("null");
+    assertThat(parsed.get("resolvedUniverseDomain")).isEqualTo("example.com");
+    assertThat(parsed.get("rebuiltHost")).isEqualTo("https://storage.example.com");
+    assertThat(parsed.get("settingsEndpoint")).isEqualTo("storage.example.com:443");
+    assertThat(parsed.get("providerEndpoint")).isEqualTo("storage.example.com:443");
+    assertThat(parsed.get("toBuilderExplicitUniverseHost"))
         .isEqualTo("https://storage.explicit.example.com");
-
-    GrpcStorageOptions.Builder reusableBuilder =
-        StorageOptions.grpc().setCredentials(NoCredentials.getInstance());
-    assertThat(reusableBuilder.build().getHost()).isEqualTo("https://storage.example.com");
-    assertThat(reusableBuilder.setUniverseDomain("explicit.example.com").build().getHost())
+    assertThat(parsed.get("reusableFirstHost")).isEqualTo("https://storage.example.com");
+    assertThat(parsed.get("reusableExplicitUniverseHost"))
         .isEqualTo("https://storage.explicit.example.com");
 
     GrpcStorageOptions explicitHostAndUniverseOptions =
@@ -227,13 +331,19 @@ public final class StorageOptionsBuilderTest {
                 .getHost())
         .isEqualTo("https://custom.example.com");
 
-    ServiceOptions.setEnvResolverForTesting(null);
     assertThat(
             GrpcStorageOptions.getDefaultInstance().toBuilder()
                 .setUniverseDomain("explicit.example.com")
                 .build()
                 .getHost())
         .isEqualTo("https://storage.explicit.example.com");
+  }
+
+  @Test
+  public void emptyUniverseDomainFromEnvironment_throwsIllegalArgumentException() throws Exception {
+    Map<String, String> parsed = runUniverseDomainEnvProbe("empty", "");
+    assertThat(parsed.get("httpEmptyError")).isEqualTo("The universe domain cannot be empty");
+    assertThat(parsed.get("grpcEmptyError")).isEqualTo("The universe domain cannot be empty");
   }
 
   private static class MyStorageRetryStrategy implements StorageRetryStrategy {

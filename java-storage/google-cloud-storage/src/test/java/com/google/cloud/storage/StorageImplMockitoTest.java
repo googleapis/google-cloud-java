@@ -18,6 +18,7 @@ package com.google.cloud.storage;
 
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
@@ -28,10 +29,10 @@ import static org.mockito.Mockito.mock;
 
 import com.google.api.core.ApiClock;
 import com.google.api.gax.paging.Page;
-import com.google.api.gax.rpc.EndpointContext;
 import com.google.api.services.storage.model.StorageObject;
 import com.google.auth.ServiceAccountSigner;
 import com.google.auth.oauth2.ServiceAccountCredentials;
+import com.google.cloud.NoCredentials;
 import com.google.cloud.ServiceOptions;
 import com.google.cloud.Tuple;
 import com.google.cloud.storage.spi.StorageRpcFactory;
@@ -40,10 +41,14 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Iterables;
 import com.google.common.io.BaseEncoding;
+import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.math.BigInteger;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.Key;
@@ -55,12 +60,16 @@ import java.security.spec.EncodedKeySpec;
 import java.security.spec.InvalidKeySpecException;
 import java.security.spec.PKCS8EncodedKeySpec;
 import java.security.spec.X509EncodedKeySpec;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import javax.crypto.spec.SecretKeySpec;
-import org.junit.After;
+import org.junit.Assume;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
@@ -350,11 +359,6 @@ public class StorageImplMockitoTest {
             .setServiceRpcFactory(rpcFactoryMock)
             .setRetrySettings(ServiceOptions.getNoRetrySettings())
             .build();
-  }
-
-  @After
-  public void tearDown() {
-    ServiceOptions.setEnvResolverForTesting(null);
   }
 
   private void initializeService() {
@@ -1085,39 +1089,108 @@ public class StorageImplMockitoTest {
     assertEquals(true, capturedOptions.get(StorageRpc.Option.DELETE_SOURCE_OBJECTS));
   }
 
+  public static final class SignUrlEnvProbe {
+    public static void main(String[] args) throws Exception {
+      KeyFactory keyFactory = KeyFactory.getInstance("RSA");
+      EncodedKeySpec privateKeySpec =
+          new PKCS8EncodedKeySpec(BaseEncoding.base64().decode(PRIVATE_KEY_STRING));
+      PrivateKey probePrivateKey = keyFactory.generatePrivate(privateKeySpec);
+      ServiceAccountSigner signer =
+          ServiceAccountCredentials.newBuilder()
+              .setClientEmail("signer@example.com")
+              .setPrivateKey(probePrivateKey)
+              .build();
+      Storage envStorage =
+          StorageOptions.http()
+              .setProjectId("projectId")
+              .setCredentials(NoCredentials.getInstance())
+              .setClock(TIME_SOURCE)
+              .setRetrySettings(ServiceOptions.getNoRetrySettings())
+              .build()
+              .getService();
+      URL envSignedUrl =
+          envStorage.signUrl(
+              BLOB_INFO1,
+              1,
+              TimeUnit.HOURS,
+              Storage.SignUrlOption.withV4Signature(),
+              Storage.SignUrlOption.signWith(signer));
+      System.out.println("envSignedUrl=" + envSignedUrl);
+    }
+  }
+
   @Test
-  public void testSignUrlV4_universeDomainFromEnvironment_signsResolvedHost() {
-    ServiceOptions.setEnvResolverForTesting(
-        key -> EndpointContext.GOOGLE_CLOUD_UNIVERSE_DOMAIN.equals(key) ? "example.com" : null);
+  public void testSignUrlV4_universeDomainFromEnvironment_signsResolvedHost() throws Exception {
+    boolean isWindows = System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("win");
+    File javaExe =
+        new File(new File(System.getProperty("java.home"), "bin"), isWindows ? "java.exe" : "java");
+    Assume.assumeTrue("Java executable not found for subprocess test", javaExe.isFile());
+
+    ProcessBuilder processBuilder =
+        new ProcessBuilder(
+            javaExe.getAbsolutePath(),
+            "-cp",
+            System.getProperty("java.class.path"),
+            SignUrlEnvProbe.class.getName());
+    processBuilder.environment().put("GOOGLE_CLOUD_UNIVERSE_DOMAIN", "example.com");
+    processBuilder.redirectErrorStream(true);
+
+    Process process = processBuilder.start();
+    List<String> outputLines = Collections.synchronizedList(new ArrayList<>());
+    Thread drainThread =
+        new Thread(
+            () -> {
+              try (BufferedReader reader =
+                  new BufferedReader(
+                      new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                  outputLines.add(line);
+                }
+              } catch (IOException ignore) {
+                // Stream closed on process termination.
+              }
+            },
+            "storage-signurl-probe-drain");
+    drainThread.start();
+
+    boolean exited;
+    try {
+      exited = process.waitFor(30, TimeUnit.SECONDS);
+    } finally {
+      if (process.isAlive()) {
+        process.destroyForcibly();
+      }
+    }
+    drainThread.join(TimeUnit.SECONDS.toMillis(5));
+    assertFalse("Output drain thread did not terminate", drainThread.isAlive());
+    assertTrue("Subprocess timed out: " + outputLines, exited);
+    assertEquals("Subprocess exited with error: " + outputLines, 0, process.exitValue());
+
+    Map<String, String> parsed = new HashMap<>();
+    synchronized (outputLines) {
+      for (String line : outputLines) {
+        int idx = line.indexOf('=');
+        if (idx > 0) {
+          parsed.put(line.substring(0, idx), line.substring(idx + 1));
+        }
+      }
+    }
+
     ServiceAccountSigner signer =
         ServiceAccountCredentials.newBuilder()
             .setClientEmail("signer@example.com")
             .setPrivateKey(privateKey)
             .build();
-    Storage envStorage =
-        StorageOptions.http()
-            .setProjectId("projectId")
-            .setClock(TIME_SOURCE)
-            .setServiceRpcFactory(rpcFactoryMock)
-            .setRetrySettings(ServiceOptions.getNoRetrySettings())
-            .build()
-            .getService();
-
-    URL envSignedUrl =
-        envStorage.signUrl(
-            BLOB_INFO1,
-            1,
-            TimeUnit.HOURS,
-            Storage.SignUrlOption.withV4Signature(),
-            Storage.SignUrlOption.signWith(signer));
+    initializeService();
     URL explicitHostSignedUrl =
-        envStorage.signUrl(
+        storage.signUrl(
             BLOB_INFO1,
             1,
             TimeUnit.HOURS,
             Storage.SignUrlOption.withV4Signature(),
             Storage.SignUrlOption.signWith(signer),
             Storage.SignUrlOption.withHostName("https://storage.example.com"));
-    assertEquals(explicitHostSignedUrl.toString(), envSignedUrl.toString());
+    assertEquals(explicitHostSignedUrl.toString(), parsed.get("envSignedUrl"));
   }
 }
