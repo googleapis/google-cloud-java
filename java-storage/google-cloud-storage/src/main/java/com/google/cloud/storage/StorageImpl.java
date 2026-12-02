@@ -1217,6 +1217,8 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
             slashlessBucketNameFromBlobInfo(blobInfo) + "." + getBaseStorageHostName(optionMap));
       } else if (optionMap.containsKey(SignUrlOption.Option.HOST_NAME)
           || optionMap.containsKey(SignUrlOption.Option.BUCKET_BOUND_HOST_NAME)
+          // An explicitly set universe (even googleapis.com) or a non-default resolved universe
+          // signs the configured host.
           || getOptions().getUniverseDomain() != null
           || !Credentials.GOOGLE_DEFAULT_UNIVERSE.equals(getOptions().resolveUniverseDomain())) {
         extHeaders.put("host", getBaseStorageHostName(optionMap));

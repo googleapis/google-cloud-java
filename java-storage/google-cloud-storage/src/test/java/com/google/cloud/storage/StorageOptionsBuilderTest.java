@@ -254,10 +254,10 @@ public final class StorageOptionsBuilderTest {
   }
 
   @Test
-  public void http_toBuilder_setUniverseDomain_reresolvesDefaultHost() {
+  public void http_hasExplicitHost_tracksBuilderHost() {
     Assume.assumeTrue(System.getenv("GOOGLE_CLOUD_UNIVERSE_DOMAIN") == null);
 
-    HttpStorageOptions defaults = HttpStorageOptions.getDefaultInstance();
+    HttpStorageOptions defaults = newHttpBuilder().build();
     assertThat(defaults.hasExplicitHost()).isFalse();
 
     HttpStorageOptions.Builder reusable = newHttpBuilder();
@@ -272,8 +272,8 @@ public final class StorageOptionsBuilderTest {
     HttpStorageOptions explicitDefaultHost =
         newHttpBuilder().setHost("https://storage.googleapis.com/").build();
     assertThat(explicitDefaultHost.hasExplicitHost()).isTrue();
-    assertThat(explicitDefaultHost).isEqualTo(newHttpBuilder().build());
-    assertThat(explicitDefaultHost.hashCode()).isEqualTo(newHttpBuilder().build().hashCode());
+    assertThat(explicitDefaultHost).isEqualTo(defaults);
+    assertThat(explicitDefaultHost.hashCode()).isEqualTo(defaults.hashCode());
     assertThat(
             explicitDefaultHost.toBuilder()
                 .setUniverseDomain("explicit.example.com")
@@ -283,17 +283,18 @@ public final class StorageOptionsBuilderTest {
   }
 
   @Test
-  public void grpc_toBuilder_setUniverseDomain_reresolvesDefaultHost() {
+  public void grpc_hasExplicitHost_tracksBuilderHost() {
     Assume.assumeTrue(System.getenv("GOOGLE_CLOUD_UNIVERSE_DOMAIN") == null);
 
     GrpcStorageOptions defaults =
-        StorageOptions.grpc().setCredentials(NoCredentials.getInstance()).build();
+        StorageOptions.grpc().setProjectId("p").setCredentials(NoCredentials.getInstance()).build();
     assertThat(defaults.hasExplicitHost()).isFalse();
     assertThat(defaults.toBuilder().setUniverseDomain("explicit.example.com").build().getHost())
         .isEqualTo("https://storage.explicit.example.com");
 
     GrpcStorageOptions normalizedDefault =
         StorageOptions.grpc()
+            .setProjectId("p")
             .setCredentials(NoCredentials.getInstance())
             .setHost("https://www.googleapis.com")
             .build();
@@ -303,6 +304,7 @@ public final class StorageOptionsBuilderTest {
 
     GrpcStorageOptions explicitDefaultHost =
         StorageOptions.grpc()
+            .setProjectId("p")
             .setCredentials(NoCredentials.getInstance())
             .setHost("https://storage.googleapis.com")
             .build();
