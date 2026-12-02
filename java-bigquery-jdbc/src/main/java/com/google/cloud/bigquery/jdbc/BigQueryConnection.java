@@ -763,9 +763,6 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
     return this.location;
   }
 
-  // Public signature intentionally kept unchanged for G01 to preserve API/binary compatibility
-  // (api-lifecycle) and existing integration test callers (ITPSCBigQueryTest,
-  // ITUniverseDomainBigQueryTest).
   public Map<String, String> getAuthProperties() throws BigQueryJdbcException {
     checkClosed();
     return this.authProperties;

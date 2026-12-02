@@ -667,4 +667,21 @@ public class BigQueryDriverTest extends BigQueryJdbcLoggingBaseTest {
       }
     }
   }
+
+  @Test
+  public void testGetPropertyInfo_reportsTelemetryOptOutFromAnySource() throws SQLException {
+    String urlWithTelemetryOptOut = VALID_TOKEN_URL + "EnableDiagnosticTelemetry=0;";
+    Properties telemetryOptInProperties = new Properties();
+    telemetryOptInProperties.setProperty("EnableDiagnosticTelemetry", "1");
+    boolean telemetryPropertyReported = false;
+    for (DriverPropertyInfo propertyInfo :
+        bigQueryDriver.getPropertyInfo(urlWithTelemetryOptOut, telemetryOptInProperties)) {
+      if (BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME.equals(
+          propertyInfo.name)) {
+        telemetryPropertyReported = true;
+        assertThat(propertyInfo.value).isEqualTo("false");
+      }
+    }
+    assertThat(telemetryPropertyReported).isTrue();
+  }
 }

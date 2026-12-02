@@ -565,7 +565,14 @@ public class BigQueryDriver implements Driver {
     Map<String, String> mergedConnectionProperties =
         new LinkedHashMap<>(parsedUrl.validateAndGetProperties());
     ValidatedConnectionProperties propertiesOverrides = validateAndCanonicalizeProperties(info);
+    removeAliasesOverriddenBy(mergedConnectionProperties, propertiesOverrides.canonicalProperties);
     mergedConnectionProperties.putAll(propertiesOverrides.canonicalProperties);
+    // Mirror connect(): an EnableDiagnosticTelemetry opt-out from any source wins.
+    String telemetryPropertyName = BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME;
+    if (isTelemetryOptOut(parsedUrl.getPreConnectProperty(telemetryPropertyName))
+        || isTelemetryOptOut(propertiesOverrides.canonicalProperties.get(telemetryPropertyName))) {
+      mergedConnectionProperties.put(telemetryPropertyName, "false");
+    }
 
     List<DriverPropertyInfo> propertyInfoList = new ArrayList<>();
     for (BigQueryConnectionProperty connectionProperty : BigQueryJdbcUrlUtility.VALID_PROPERTIES) {
