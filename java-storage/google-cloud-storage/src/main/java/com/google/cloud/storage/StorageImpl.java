@@ -898,7 +898,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
           "Signing key was not provided and could not be derived");
       credentials = (ServiceAccountSigner) this.getOptions().getCredentials();
     }
-    validateSigningCredentialsUniverseDomain(credentials, optionMap);
+    validateSigningCredentialsUniverseDomain(credentials);
 
     long expiration =
         isV4
@@ -1006,7 +1006,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
           "Signing key was not provided and could not be derived");
       credentials = (ServiceAccountSigner) this.getOptions().getCredentials();
     }
-    validateSigningCredentialsUniverseDomain(credentials, optionMap);
+    validateSigningCredentialsUniverseDomain(credentials);
 
     checkArgument(
         !(optionMap.containsKey(SignUrlOption.Option.VIRTUAL_HOSTED_STYLE)
@@ -1116,11 +1116,8 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
         blobInfo, duration, unit, PostFieldsV4.newBuilder().build(), options);
   }
 
-  private void validateSigningCredentialsUniverseDomain(
-      ServiceAccountSigner signer, Map<SignUrlOption.Option, Object> optionMap) {
-    if (!Strings.isNullOrEmpty((String) optionMap.get(SignUrlOption.Option.HOST_NAME))
-        || optionMap.containsKey(SignUrlOption.Option.BUCKET_BOUND_HOST_NAME)
-        || !(signer instanceof Credentials)
+  private void validateSigningCredentialsUniverseDomain(ServiceAccountSigner signer) {
+    if (!(signer instanceof Credentials)
         || signer instanceof GdchCredentials
         || signer instanceof ComputeEngineCredentials) {
       return;

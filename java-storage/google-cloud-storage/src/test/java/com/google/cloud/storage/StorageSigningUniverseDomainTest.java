@@ -32,9 +32,14 @@ import com.google.cloud.storage.Storage.PostPolicyV4Option;
 import com.google.cloud.storage.Storage.SignUrlOption;
 import com.google.cloud.storage.Storage.UriScheme;
 import com.google.common.collect.ObjectArrays;
+import java.io.IOException;
+import java.net.URI;
 import java.net.URL;
 import java.security.KeyPairGenerator;
 import java.security.PrivateKey;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.junit.After;
@@ -120,10 +125,18 @@ public final class StorageSigningUniverseDomainTest {
     assertThat(thrown)
         .hasMessageThat()
         .contains(expectedMismatch(Credentials.GOOGLE_DEFAULT_UNIVERSE, CUSTOM_UNIVERSE));
-    assertThat(
-            signV4(defaultStorage, SignUrlOption.withHostName("https://override.example.com"))
-                .getHost())
-        .isEqualTo("override.example.com");
+    StorageException hostOverrideThrown =
+        assertUnauthenticated(
+            () ->
+                signV4(defaultStorage, SignUrlOption.withHostName("https://override.example.com")));
+    assertThat(hostOverrideThrown)
+        .hasMessageThat()
+        .contains(expectedMismatch(Credentials.GOOGLE_DEFAULT_UNIVERSE, CUSTOM_UNIVERSE));
+    assertUnauthenticated(
+        () ->
+            signV4(
+                defaultStorage,
+                SignUrlOption.withBucketBoundHostname("cdn.custom.example.com", UriScheme.HTTPS)));
 
     setEnvUniverse(CUSTOM_UNIVERSE);
     Storage configuredStorage = createStorage(NoCredentials.getInstance(), null);
@@ -149,6 +162,13 @@ public final class StorageSigningUniverseDomainTest {
     Storage clientCredentialsStorage = createStorage(defaultCredentials, null);
     assertThat(signV4(clientCredentialsStorage, SignUrlOption.signWith(signer)).getHost())
         .isEqualTo("storage.custom.example.com");
+
+    Storage failingCredentialsStorage = createStorage(new FailingUniverseCredentials(), null);
+    StorageException ioThrown = assertUnauthenticated(() -> signV4(failingCredentialsStorage));
+    assertThat(ioThrown)
+        .hasMessageThat()
+        .contains(EndpointContext.UNABLE_TO_RETRIEVE_CREDENTIALS_ERROR_MESSAGE);
+    assertThat(ioThrown.getCause()).hasCauseThat().isInstanceOf(IOException.class);
   }
 
   @Test
@@ -168,6 +188,17 @@ public final class StorageSigningUniverseDomainTest {
     assertThat(thrown)
         .hasMessageThat()
         .contains(expectedMismatch(CUSTOM_UNIVERSE, Credentials.GOOGLE_DEFAULT_UNIVERSE));
+    assertUnauthenticated(
+        () ->
+            customStorage.generateSignedPostPolicyV4(
+                BLOB_INFO,
+                15,
+                TimeUnit.MINUTES,
+                fields,
+                conditions,
+                signWithDefault,
+                PostPolicyV4Option.withBucketBoundHostname(
+                    "cdn.custom.example.com", UriScheme.HTTPS)));
   }
 
   private static URL signV4(Storage storage, SignUrlOption... options) {
@@ -214,6 +245,47 @@ public final class StorageSigningUniverseDomainTest {
         .setProjectId("test-proj")
         .setUniverseDomain(universeDomain)
         .build();
+  }
+
+  private static final class FailingUniverseCredentials extends Credentials
+      implements ServiceAccountSigner {
+    @Override
+    public String getAuthenticationType() {
+      return "OAuth2";
+    }
+
+    @Override
+    public String getUniverseDomain() throws IOException {
+      throw new IOException("failed to retrieve universe domain");
+    }
+
+    @Override
+    public String getAccount() {
+      return "signer@test-proj.iam.gserviceaccount.com";
+    }
+
+    @Override
+    public byte[] sign(byte[] toSign) {
+      return new byte[0];
+    }
+
+    @Override
+    public Map<String, List<String>> getRequestMetadata(@Nullable URI uri) {
+      return Collections.emptyMap();
+    }
+
+    @Override
+    public boolean hasRequestMetadata() {
+      return false;
+    }
+
+    @Override
+    public boolean hasRequestMetadataOnly() {
+      return true;
+    }
+
+    @Override
+    public void refresh() {}
   }
 
   private static PrivateKey generateRsaPrivateKey() {
