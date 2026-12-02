@@ -88,15 +88,6 @@ public interface DatabaseClient {
   }
 
   /**
-   * Returns the value of the {@code default_read_lock_mode} database option as returned by Spanner,
-   * or {@code null} if the option has not been set.
-   */
-  @InternalApi
-  default @Nullable String getDatabaseDefaultReadLockModeValue() {
-    throw new UnsupportedOperationException("method should be overwritten");
-  }
-
-  /**
    * Returns the {@link DatabaseRole} used by the client connection. The database role that is used
    * determines the access permissions that a connection has. This can for example be used to create
    * connections that are only permitted to access certain tables.

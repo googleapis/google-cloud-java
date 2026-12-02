@@ -98,12 +98,6 @@ class DatabaseClientImpl implements DatabaseClient {
     return this.multiplexedSessionDatabaseClient.getDatabaseDefaultReadLockMode();
   }
 
-  @Override
-  @Nullable
-  public String getDatabaseDefaultReadLockModeValue() {
-    return this.multiplexedSessionDatabaseClient.getDatabaseDefaultReadLockModeValue();
-  }
-
   private final AbstractLazyInitializer<StatementFactory> statementFactorySupplier =
       new AbstractLazyInitializer<StatementFactory>() {
         @Override

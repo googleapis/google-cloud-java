@@ -52,19 +52,16 @@ final class DatabaseMetadata {
   private final IsolationLevel defaultIsolationLevel;
   private final @Nullable String defaultIsolationLevelValue;
   private final ReadLockMode defaultReadLockMode;
-  private final @Nullable String defaultReadLockModeValue;
 
   private DatabaseMetadata(
       String dialect,
       IsolationLevel defaultIsolationLevel,
       @Nullable String defaultIsolationLevelValue,
-      ReadLockMode defaultReadLockMode,
-      @Nullable String defaultReadLockModeValue) {
+      ReadLockMode defaultReadLockMode) {
     this.dialect = dialect;
     this.defaultIsolationLevel = defaultIsolationLevel;
     this.defaultIsolationLevelValue = defaultIsolationLevelValue;
     this.defaultReadLockMode = defaultReadLockMode;
-    this.defaultReadLockModeValue = defaultReadLockModeValue;
   }
 
   /**
@@ -76,7 +73,6 @@ final class DatabaseMetadata {
     IsolationLevel defaultIsolationLevel = IsolationLevel.ISOLATION_LEVEL_UNSPECIFIED;
     String defaultIsolationLevelValue = null;
     ReadLockMode defaultReadLockMode = ReadLockMode.READ_LOCK_MODE_UNSPECIFIED;
-    String defaultReadLockModeValue = null;
     while (resultSet.next()) {
       switch (resultSet.getString(0)) {
         case DATABASE_DIALECT_OPTION:
@@ -87,19 +83,15 @@ final class DatabaseMetadata {
           defaultIsolationLevel = parseIsolationLevel(defaultIsolationLevelValue);
           break;
         case DEFAULT_READ_LOCK_MODE_OPTION:
-          defaultReadLockModeValue = resultSet.isNull(1) ? null : resultSet.getString(1);
-          defaultReadLockMode = parseReadLockMode(defaultReadLockModeValue);
+          defaultReadLockMode =
+              parseReadLockMode(resultSet.isNull(1) ? null : resultSet.getString(1));
           break;
         default:
           break;
       }
     }
     return new DatabaseMetadata(
-        dialect,
-        defaultIsolationLevel,
-        defaultIsolationLevelValue,
-        defaultReadLockMode,
-        defaultReadLockModeValue);
+        dialect, defaultIsolationLevel, defaultIsolationLevelValue, defaultReadLockMode);
   }
 
   /**
@@ -155,10 +147,6 @@ final class DatabaseMetadata {
 
   ReadLockMode getDefaultReadLockMode() {
     return defaultReadLockMode;
-  }
-
-  @Nullable String getDefaultReadLockModeValue() {
-    return defaultReadLockModeValue;
   }
 
   @Override

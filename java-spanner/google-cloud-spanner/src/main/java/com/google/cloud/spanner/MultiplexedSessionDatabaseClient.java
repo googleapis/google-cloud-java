@@ -126,11 +126,7 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
         if (this.singleUseChannelHint != NO_CHANNEL_HINT) {
           this.client.channelUsage.clear(this.singleUseChannelHint);
         }
-        // The counter is only incremented when a channel hint is requested, which is skipped when
-        // the grpc-gcp extension is enabled.
-        if (!this.client.sessionClient.getSpanner().getOptions().isGrpcGcpExtensionEnabled()) {
-          this.client.numCurrentSingleUseTransactions.decrementAndGet();
-        }
+        this.client.numCurrentSingleUseTransactions.decrementAndGet();
       }
     }
 
@@ -430,16 +426,6 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
     return this.numSessionsReleased;
   }
 
-  /**
-   * Resets the number of acquired and released sessions. Tests use this to ignore the single-use
-   * transaction that reads the database metadata when a session is created.
-   */
-  @VisibleForTesting
-  void resetNumSessionsAcquiredAndReleased() {
-    this.numSessionsAcquired.set(0L);
-    this.numSessionsReleased.set(0L);
-  }
-
   @VisibleForTesting
   int getChannelUsageCardinality() {
     synchronized (this.channelUsage) {
@@ -597,7 +583,12 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
       new AbstractLazyInitializer<DatabaseMetadata>() {
         @Override
         protected DatabaseMetadata initialize() {
-          try (ResultSet resultSet = singleUse().executeQuery(DatabaseMetadata.STATEMENT)) {
+          Preconditions.checkState(!isClosed, "This client has been closed");
+          // Query the session directly, so this internal query is not counted as a user
+          // transaction and does not claim a single-use channel hint.
+          SessionImpl session =
+              new SessionImpl(sessionClient.getSpanner(), getCurrentSessionReference());
+          try (ResultSet resultSet = session.singleUse().executeQuery(DatabaseMetadata.STATEMENT)) {
             return DatabaseMetadata.fromResultSet(resultSet);
           }
         }
@@ -648,16 +639,6 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
   public ReadLockMode getDatabaseDefaultReadLockMode() {
     try {
       return databaseMetadataSupplier.get().getDefaultReadLockMode();
-    } catch (Exception exception) {
-      throw SpannerExceptionFactory.asSpannerException(exception);
-    }
-  }
-
-  @Override
-  @Nullable
-  public String getDatabaseDefaultReadLockModeValue() {
-    try {
-      return databaseMetadataSupplier.get().getDefaultReadLockModeValue();
     } catch (Exception exception) {
       throw SpannerExceptionFactory.asSpannerException(exception);
     }
