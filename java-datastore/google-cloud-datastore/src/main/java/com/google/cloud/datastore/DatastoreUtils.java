@@ -19,11 +19,16 @@ package com.google.cloud.datastore;
 import com.google.api.core.InternalApi;
 import com.google.cloud.NoCredentials;
 import com.google.common.base.Strings;
+import com.google.common.net.InetAddresses;
 import java.net.InetAddress;
+import java.net.MalformedURLException;
 import java.net.URL;
+import java.net.UnknownHostException;
 
 @InternalApi
 public class DatastoreUtils {
+
+  private static final String DEFAULT_DATASTORE_HOSTNAME = "datastore.googleapis.com";
 
   public static boolean isEmulator(DatastoreOptions datastoreOptions) {
     return isLocalHost(datastoreOptions.getHost())
@@ -34,12 +39,33 @@ public class DatastoreUtils {
     if (Strings.isNullOrEmpty(host)) {
       return false;
     }
+    String hostWithoutScheme = removeScheme(host);
+    if (Strings.isNullOrEmpty(hostWithoutScheme)) {
+      return false;
+    }
     try {
-      String normalizedHost = "http://" + removeScheme(host);
-      InetAddress hostAddr = InetAddress.getByName(new URL(normalizedHost).getHost());
+      String hostname = new URL("http://" + hostWithoutScheme).getHost();
+      // Short-circuit the default Datastore host before DNS resolution so default clients in
+      // air-gapped or non-default-universe networks never look up datastore.googleapis.com.
+      if (Strings.isNullOrEmpty(hostname) || DEFAULT_DATASTORE_HOSTNAME.equals(hostname)) {
+        return false;
+      }
+      // Avoid DNS lookups for literal "localhost" and numeric IPv4/IPv6 addresses (e.g., 127.0.0.1,
+      // 0.0.0.0, [::1]).
+      if ("localhost".equals(hostname)) {
+        return true;
+      }
+      if (InetAddresses.isUriInetAddress(hostname)) {
+        InetAddress hostAddr = InetAddresses.forUriString(hostname);
+        return hostAddr.isAnyLocalAddress() || hostAddr.isLoopbackAddress();
+      }
+      // Fall back to DNS for custom local aliases (e.g., /etc/hosts entries mapped to loopback).
+      InetAddress hostAddr = InetAddress.getByName(hostname);
       return hostAddr.isAnyLocalAddress() || hostAddr.isLoopbackAddress();
-    } catch (Exception e) {
-      throw new RuntimeException(e);
+    } catch (UnknownHostException | MalformedURLException e) {
+      // Unresolvable or malformed hosts are not local emulators; fail open to non-emulator mode
+      // instead of crashing client initialization in air-gapped networks.
+      return false;
     }
   }
 
