@@ -40,12 +40,14 @@ import java.time.Duration;
 import java.util.List;
 
 /**
- * Settings class to configure an instance of {@link EnhancedBigQueryReadStub}. Most applications
- * should configure {@link com.google.cloud.bigquery.storage.v1.BigQueryReadSettings} instead of
- * using this low-level stub settings class directly.
+ * Settings class to configure an instance of {@link
+ * com.google.cloud.bigquery.storage.v1.stub.EnhancedBigQueryReadStub EnhancedBigQueryReadStub}.
+ * Most applications should configure {@link
+ * com.google.cloud.bigquery.storage.v1.BigQueryReadSettings} instead of using this low-level stub
+ * settings class directly.
  *
  * <p>The default instance dynamically reads and applies the default values used by {@link
- * BigQueryReadStubSettings}.
+ * com.google.cloud.bigquery.storage.v1.stub.BigQueryReadStubSettings BigQueryReadStubSettings}.
  *
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object. For
