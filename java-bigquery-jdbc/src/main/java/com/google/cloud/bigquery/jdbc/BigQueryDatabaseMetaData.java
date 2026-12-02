@@ -192,8 +192,7 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
 
   @Override
   public String getURL() {
-    // Returns a sanitized jdbc:bigquery: URL with all non-allowlisted (!SAFE_TO_LOG_PROPERTIES)
-    // URL parameters omitted and out-of-band Properties/DataSource credentials excluded.
+    // Returns only the sanitized jdbc:bigquery: connection endpoint (no connection properties).
     return this.URL;
   }
 

@@ -347,9 +347,7 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
     ExecutorService createdMetadataExecutor = null;
     try (BigQueryJdbcMdc.MdcCloseable mdc = BigQueryJdbcMdc.registerInstance(this.connectionId)) {
       // DatabaseMetaData.getURL() exposes only the connection endpoint, never connection
-      // properties,
-      // regardless of whether the connection was created via Driver, DataSource, or direct
-      // constructor.
+      // properties, whether the connection came from Driver, DataSource, or the constructor.
       this.connectionUrl = BigQueryJdbcUrlUtility.sanitizeUrlForDisplay(url);
       if (LOG.isLoggable(Level.CONFIG)) {
         LOG.config("Connection properties: %s", ds.toMaskedLogMap().toString());
