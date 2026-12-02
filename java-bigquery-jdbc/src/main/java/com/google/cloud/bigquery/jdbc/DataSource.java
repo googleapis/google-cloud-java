@@ -750,9 +750,11 @@ public class DataSource implements javax.sql.DataSource {
           BigQueryJdbcUrlUtility.ENABLE_GRAPH_METADATA_PROPERTY_NAME,
           String.valueOf(this.enableGraphMetadata));
     }
-    connectionProperties.setProperty(
-        BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME,
-        String.valueOf(getEnableDiagnosticTelemetry()));
+    if (this.enableDiagnosticTelemetry != null) {
+      connectionProperties.setProperty(
+          BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME,
+          String.valueOf(this.enableDiagnosticTelemetry));
+    }
     return connectionProperties;
   }
 
