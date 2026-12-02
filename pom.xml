@@ -258,6 +258,7 @@
     <module>java-tpu</module>
     <module>java-trace</module>
     <module>java-translate</module>
+    <module>java-universalledger</module>
     <module>java-valkey</module>
     <module>java-vectorsearch</module>
     <module>java-vertexai</module>
