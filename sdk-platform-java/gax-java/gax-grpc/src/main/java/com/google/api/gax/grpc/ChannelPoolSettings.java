@@ -37,16 +37,16 @@ import java.time.Duration;
 import org.jspecify.annotations.NullMarked;
 
 /**
- * Settings to control {@code ChannelPool} behavior.
+ * Settings to control {@link ChannelPool} behavior.
  *
- * <p>To facilitate low latency/high throughout applications, gax provides a {@code ChannelPool}.
+ * <p>To facilitate low latency/high throughout applications, gax provides a {@link ChannelPool}.
  * The pool is meant to facilitate high throughput/low latency clients. By splitting load across
  * multiple gRPC channels the client can spread load across multiple frontends and overcome gRPC's
- * limit of 100 concurrent RPCs per channel. However oversizing the {@code ChannelPool} can lead to
+ * limit of 100 concurrent RPCs per channel. However oversizing the {@link ChannelPool} can lead to
  * underutilized channels which will lead to high tail latency due to GFEs disconnecting idle
  * channels.
  *
- * <p>The {@code ChannelPool} is designed to adapt to varying traffic patterns by tracking
+ * <p>The {@link ChannelPool} is designed to adapt to varying traffic patterns by tracking
  * outstanding RPCs and resizing the pool size. This class configures the behavior. In general
  * clients should aim to have less than 50 concurrent RPCs per channel and at least 1 outstanding
  * per channel per minute.
@@ -217,8 +217,9 @@ public abstract class ChannelPoolSettings {
     /**
      * Sets the maximum number of channels that can be added or removed in a single resize cycle.
      * This acts as a rate limiter to prevent wild fluctuations. The pool resizes periodically
-     * according to {@code RESIZE_INTERVAL} (default 1 minute). During resizing, this value is
-     * effectively capped by the bound configured via {@link #setMaxChannelCount}.
+     * according to <code>{@link #RESIZE_INTERVAL RESIZE_INTERVAL}</code> (default 1 minute). During
+     * resizing, this value is effectively capped by the bound configured via {@link
+     * #setMaxChannelCount}.
      *
      * <p><b>Warning:</b> Higher values for resize delta may still result in performance degradation
      * during spikes due to rapid scaling.

@@ -486,8 +486,8 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
      * Returns an option to specify the table's fields to be returned by the RPC call. If this
      * option is not provided all table's fields are returned. {@code TableOption.fields} can be
      * used to specify only the fields of interest. {@link TableInfo#getTableId()} and type (which
-     * is part of {@link TableInfo}'s {@code getDefinition()}) are always returned, even if not
-     * specified.
+     * is part of {@link com.google.cloud.bigquery.TableInfo#getDefinition()
+     * TableInfo#getDefinition()}) are always returned, even if not specified.
      */
     public static TableOption fields(TableField... fields) {
       return new TableOption(
@@ -1309,8 +1309,9 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
   /**
    * Lists the tables in the dataset. This method returns partial information on each table: ({@link
    * TableInfo#getTableId()}, {@link TableInfo#getFriendlyName()}, {@link
-   * TableInfo#getGeneratedId()} and type, which is part of {@link TableInfo}'s {@code
-   * getDefinition()}). To get complete information use either {@link #getTable}.
+   * TableInfo#getGeneratedId()} and type, which is part of {@link
+   * com.google.cloud.bigquery.TableInfo#getDefinition() TableInfo#getDefinition()}). To get
+   * complete information use either {@link #getTable}.
    *
    * <p>Example of listing the tables in a dataset, specifying the page size.
    *
@@ -1329,8 +1330,9 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
   /**
    * Lists the tables in the dataset. This method returns partial information on each table: ({@link
    * TableInfo#getTableId()}, {@link TableInfo#getFriendlyName()}, {@link
-   * TableInfo#getGeneratedId()} and type, which is part of {@link TableInfo}'s {@code
-   * getDefinition()}). To get complete information use either {@link #getTable}.
+   * TableInfo#getGeneratedId()} and type, which is part of {@link
+   * com.google.cloud.bigquery.TableInfo#getDefinition() TableInfo#getDefinition()}). To get
+   * complete information use either {@link #getTable}.
    *
    * <p>Example of listing the tables in a dataset.
    *

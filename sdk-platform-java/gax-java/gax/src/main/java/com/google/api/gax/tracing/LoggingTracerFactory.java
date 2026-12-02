@@ -36,7 +36,7 @@ import com.google.common.annotations.VisibleForTesting;
 import org.jspecify.annotations.NullMarked;
 
 /**
- * A {@link ApiTracerFactory} that creates instances of {@code LoggingTracer}. This class is
+ * A {@link ApiTracerFactory} that creates instances of {@link LoggingTracer}. This class is
  * intended for internal framework use only. Manual instantiation is discouraged; the lifecycle is
  * managed automatically by the system, when {@link LoggingUtils#isLoggingEnabled()} returning
  * {@code true}.

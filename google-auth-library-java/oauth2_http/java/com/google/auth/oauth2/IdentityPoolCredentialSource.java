@@ -57,7 +57,7 @@ public class IdentityPoolCredentialSource extends ExternalAccountCredentials.Cre
 
   /**
    * Gets the location of the credential source. This could be a file path or a URL, depending on
-   * the {@code IdentityPoolCredentialSourceType}.
+   * the {@link IdentityPoolCredentialSourceType}.
    *
    * @return The location of the credential source.
    */

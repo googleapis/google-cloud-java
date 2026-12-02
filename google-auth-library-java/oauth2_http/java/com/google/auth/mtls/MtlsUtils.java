@@ -169,7 +169,7 @@ public class MtlsUtils {
    * for EC/ECDSA keys).
    *
    * <p>Certificates with key algorithms other than RSA, EC, or ECDSA return without error so
-   * callers that accept any JCA key algorithm (such as {@code MtlsKeyStoreUtils}) pass through
+   * callers that accept any JCA key algorithm (such as {@link MtlsKeyStoreUtils}) pass through
    * unchanged.
    *
    * @param cert the X.509 certificate whose public key is checked

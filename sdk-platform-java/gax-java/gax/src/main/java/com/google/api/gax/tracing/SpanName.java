@@ -60,7 +60,8 @@ public abstract class SpanName {
   /**
    * Returns a new {@link SpanName} parsed from the given {@link ApiTracerContext}
    *
-   * <p>This is extracted from {@code ApiTracerContext.fullMethodName()} using the {@code
+   * <p>This is extracted from {@link ApiTracerContext#fullMethodName()
+   * ApiTracerContext.fullMethodName()} using the {@link #FULL_METHOD_NAME_REGEX
    * FULL_METHOD_NAME_REGEX}
    *
    * <ul>

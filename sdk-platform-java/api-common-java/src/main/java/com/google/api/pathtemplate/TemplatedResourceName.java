@@ -85,7 +85,8 @@ public class TemplatedResourceName implements Map<String, String> {
 
   /**
    * Sets the resource name resolver which is used by the {@link
-   * #resolve(java.lang.Class,java.lang.String)} method. By default, no resolver is registered.
+   * #resolve(java.lang.Class,java.lang.String) resolve(Class, String)} method. By default, no
+   * resolver is registered.
    */
   public static void registerResourceNameResolver(Resolver resolver) {
     resourceNameResolver = resolver;

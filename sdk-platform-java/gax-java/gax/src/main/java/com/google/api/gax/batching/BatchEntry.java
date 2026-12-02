@@ -37,8 +37,8 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * This class contains the element and its corresponding unresolved future, which would be resolved
- * via {@link com.google.api.gax.batching.BatchingDescriptor BatchingDescriptor}'s {@code
- * splitResponse} (on success) or {@code splitException} (on failure).
+ * when batch is {@link BatchingDescriptor#splitResponse successful} or {@link
+ * BatchingDescriptor#splitException failed}.
  *
  * @param <ElementT> The type of each individual element to be batched.
  * @param <ElementResultT> The type of the result for each individual element.

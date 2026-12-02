@@ -36,7 +36,7 @@ import org.jspecify.annotations.NullMarked;
 
 /**
  * A composite implementation of {@link ApiTracerFactory} that bundles multiple tracing factories
- * and produces a {@code CompositeTracer} out of them.
+ * and produces a {@link CompositeTracer} out of them.
  */
 @NullMarked
 public class CompositeTracerFactory extends BaseApiTracerFactory {

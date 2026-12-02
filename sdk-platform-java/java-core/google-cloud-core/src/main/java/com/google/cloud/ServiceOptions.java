@@ -815,7 +815,7 @@ public abstract class ServiceOptions<
   }
 
   /**
-   * @deprecated Use {@code #newInstance(String, Class)} instead to validate the expected type.
+   * @deprecated Use {@link #newInstance(String, Class)} instead to validate the expected type.
    */
   @Deprecated
   @InternalApi

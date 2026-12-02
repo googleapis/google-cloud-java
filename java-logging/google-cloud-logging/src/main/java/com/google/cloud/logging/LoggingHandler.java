@@ -468,7 +468,7 @@ public class LoggingHandler extends Handler {
   }
 
   /**
-   * Returns {@code true} if log output is redirected to {@link LogTarget#STDOUT}.
+   * Returns {@code true} if log output is redirected to {@link LoggingHandler.LogTarget#STDOUT}.
    *
    * @deprecated Use {@link #getLogTarget()}.
    */

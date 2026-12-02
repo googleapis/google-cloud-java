@@ -33,7 +33,7 @@ import io.opentelemetry.api.OpenTelemetry;
 import org.jspecify.annotations.NullMarked;
 
 /**
- * A {@link ApiTracerFactory} to build instances of {@code OpenTelemetryMetricsTracer}.
+ * A {@link ApiTracerFactory} to build instances of {@link OpenTelemetryMetricsTracer}.
  *
  * <p>This class is expected to be initialized once during client initialization.
  */

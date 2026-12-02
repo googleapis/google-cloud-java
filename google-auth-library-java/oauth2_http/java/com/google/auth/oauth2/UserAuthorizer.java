@@ -60,9 +60,10 @@ import org.jspecify.annotations.Nullable;
  * Handles an interactive 3-Legged-OAuth2 (3LO) user consent authorization.
  *
  * <p>The authorization, token, and revocation endpoints default to Google's. To use a different
- * authorization server, set {@link Builder#setUserAuthUri}, {@link Builder#setTokenServerUri}, and
- * {@link Builder#setTokenRevokeUri} together. {@link #revokeAuthorization} throws if a custom token
- * server URI is set without a revoke URI.
+ * authorization server, set {@link UserAuthorizer.Builder#setUserAuthUri}, {@link
+ * UserAuthorizer.Builder#setTokenServerUri}, and {@link UserAuthorizer.Builder#setTokenRevokeUri}
+ * together. {@link #revokeAuthorization} throws if a custom token server URI is set without a
+ * revoke URI.
  */
 @NullMarked
 public class UserAuthorizer {

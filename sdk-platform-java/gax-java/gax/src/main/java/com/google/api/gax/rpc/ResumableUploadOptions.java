@@ -120,8 +120,9 @@ public abstract class ResumableUploadOptions {
 
     /**
      * Sets the listener notified of upload progress and state transitions. Updates are delivered in
-     * order, beginning with {@code "STARTING"} for new uploads or {@code "RECOVERING"} for resumed
-     * uploads. Callbacks are dispatched on the client's background executor.
+     * order, beginning with <code>{@link ResumableUploadProgress#STATE_STARTING "STARTING"}</code>
+     * for new uploads or <code>{@link ResumableUploadProgress#STATE_RECOVERING "RECOVERING"}</code>
+     * for resumed uploads. Callbacks are dispatched on the client's background executor.
      */
     public abstract Builder setProgressListener(
         @Nullable ResumableUploadProgressListener progressListener);

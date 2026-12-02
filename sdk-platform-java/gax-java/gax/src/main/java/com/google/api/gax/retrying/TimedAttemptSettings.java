@@ -92,7 +92,7 @@ public abstract class TimedAttemptSettings {
 
   /**
    * The start time of the first attempt. Note that this value is dependent on the actual {@link
-   * com.google.api.core.ApiClock} used during the process.
+   * com.google.api.core.ApiClock ApiClock} used during the process.
    */
   public abstract long getFirstAttemptStartTimeNanos();
 
@@ -157,7 +157,7 @@ public abstract class TimedAttemptSettings {
 
     /**
      * Set the start time of the first attempt. Note that this value is dependent on the actual
-     * {@link com.google.api.core.ApiClock} used during the process.
+     * {@link com.google.api.core.ApiClock ApiClock} used during the process.
      */
     public abstract Builder setFirstAttemptStartTimeNanos(long value);
 

@@ -37,8 +37,9 @@ import org.jspecify.annotations.NullMarked;
 
 /**
  * The callback that receives the result of the asynchronous {@link
- * Credentials#getRequestMetadata(java.net.URI,java.util.concurrent.Executor,com.google.auth.RequestMetadataCallback)}.
- * Exactly one method should be called.
+ * Credentials#getRequestMetadata(java.net.URI,java.util.concurrent.Executor,com.google.auth.RequestMetadataCallback)
+ * Credentials#getRequestMetadata(URI,Executor,RequestMetadataCallback)}. Exactly one method should
+ * be called.
  */
 @NullMarked
 public interface RequestMetadataCallback {
