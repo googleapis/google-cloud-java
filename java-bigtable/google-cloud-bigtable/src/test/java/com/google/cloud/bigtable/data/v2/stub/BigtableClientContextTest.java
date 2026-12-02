@@ -402,15 +402,16 @@ class BigtableClientContextTest {
 
   @Test
   void testValidateUniverseDomain_gdchAndComputeEngineSkipValidation() {
-    BigtableClientContext.validateUniverseDomain("s3nsapis.fr", mock(GdchCredentials.class));
     BigtableClientContext.validateUniverseDomain(
-        "s3nsapis.fr", mock(ComputeEngineCredentials.class));
+        "s3nsapis.fr", mock(GdchCredentials.class, withSettings().withoutAnnotations()));
+    BigtableClientContext.validateUniverseDomain(
+        "s3nsapis.fr", mock(ComputeEngineCredentials.class, withSettings().withoutAnnotations()));
   }
 
   @Test
   void testValidateUniverseDomain_ioExceptionMapsToUnavailableOrUnauthenticated()
       throws IOException {
-    Credentials retryableCreds = mock(Credentials.class);
+    Credentials retryableCreds = mock(Credentials.class, withSettings().withoutAnnotations());
     when(retryableCreds.getUniverseDomain()).thenThrow(new RetryableIOException("transient"));
     assertThrows(
         UnavailableException.class,
@@ -418,7 +419,7 @@ class BigtableClientContextTest {
             BigtableClientContext.validateUniverseDomain(
                 Credentials.GOOGLE_DEFAULT_UNIVERSE, retryableCreds));
 
-    Credentials fatalCreds = mock(Credentials.class);
+    Credentials fatalCreds = mock(Credentials.class, withSettings().withoutAnnotations());
     when(fatalCreds.getUniverseDomain()).thenThrow(new IOException("fatal"));
     assertThrows(
         UnauthenticatedException.class,
