@@ -43,6 +43,9 @@ import com.google.api.client.json.JsonFactory;
 import com.google.api.client.json.jackson2.JacksonFactory;
 import com.google.api.client.util.Data;
 import com.google.api.core.InternalApi;
+import com.google.api.gax.core.GaxProperties;
+import com.google.api.gax.rpc.ApiClientHeaderProvider;
+import com.google.api.gax.rpc.HeaderProvider;
 import com.google.api.services.storage.Storage;
 import com.google.api.services.storage.Storage.BucketAccessControls;
 import com.google.api.services.storage.Storage.Buckets;
@@ -78,6 +81,7 @@ import com.google.api.services.storage.model.Policy;
 import com.google.api.services.storage.model.ServiceAccount;
 import com.google.api.services.storage.model.StorageObject;
 import com.google.api.services.storage.model.TestIamPermissionsResponse;
+import com.google.cloud.ServiceOptions;
 import com.google.cloud.Tuple;
 import com.google.cloud.http.CensusHttpModule;
 import com.google.cloud.http.HttpTransportOptions;
@@ -186,7 +190,8 @@ public class HttpStorageRpc implements StorageRpc {
       storageBuilder.setRootUrl(host);
     }
     storage = storageBuilder.build();
-    HttpRequestInitializer timeouts =
+    Map<String, String> signedUrlHeaders = signedUrlHeaders(options);
+    HttpRequestInitializer signedUrlInitializer =
         request -> {
           if (transportOptions.getConnectTimeout() >= 0) {
             request.setConnectTimeout(transportOptions.getConnectTimeout());
@@ -194,11 +199,41 @@ public class HttpStorageRpc implements StorageRpc {
           if (transportOptions.getReadTimeout() >= 0) {
             request.setReadTimeout(transportOptions.getReadTimeout());
           }
+          HttpHeaders headers = request.getHeaders();
+          for (Entry<String, String> e : signedUrlHeaders.entrySet()) {
+            // headers declared as fields on HttpHeaders (e.g. User-Agent) are list valued
+            boolean listValued = headers.getClassInfo().getFieldInfo(e.getKey()) != null;
+            headers.set(e.getKey(), listValued ? ImmutableList.of(e.getValue()) : e.getValue());
+          }
         };
     signedUrlRequestFactory =
         transport.createRequestFactory(
             new InvocationIdInitializer(
-                censusHttpModule.getHttpRequestInitializer(timeouts), applicationName, tm));
+                censusHttpModule.getHttpRequestInitializer(signedUrlInitializer),
+                applicationName,
+                tm));
+  }
+
+  /**
+   * Headers for requests sent to a signed URL. These are the same headers sent on other requests,
+   * except those which carry the client's credentials or quota project.
+   */
+  private static Map<String, String> signedUrlHeaders(StorageOptions options) {
+    HeaderProvider internalHeaderProvider =
+        ApiClientHeaderProvider.newBuilder()
+            .setClientLibToken(
+                ServiceOptions.getGoogApiClientLibName(),
+                GaxProperties.getLibraryVersion(options.getClass()))
+            .build();
+    ImmutableMap.Builder<String, String> headers = ImmutableMap.builder();
+    for (Entry<String, String> e :
+        options.getMergedHeaderProvider(internalHeaderProvider).getHeaders().entrySet()) {
+      String key = e.getKey();
+      if (!"authorization".equalsIgnoreCase(key) && !"x-goog-user-project".equalsIgnoreCase(key)) {
+        headers.put(e);
+      }
+    }
+    return headers.build();
   }
 
   public Storage getStorage() {

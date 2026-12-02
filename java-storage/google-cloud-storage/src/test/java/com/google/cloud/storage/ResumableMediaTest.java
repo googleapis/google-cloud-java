@@ -79,18 +79,18 @@ public final class ResumableMediaTest {
   }
 
   @Test
-  public void writerUrl_requestsDoNotIncludeClientHeaders() throws Exception {
+  public void writerUrl_requestsDoNotIncludeCredentials() throws Exception {
     RecordingTransport transport = new RecordingTransport();
     try (WriteChannel writer = newStorage(transport).writer(new URL(SIGNED_URL_VALID))) {
       writer.write(ByteBuffer.wrap(new byte[10]));
     }
 
     assertThat(transport.methods).containsExactly("POST", "PUT").inOrder();
-    assertNoClientHeaders(transport);
+    assertNoCredentials(transport);
   }
 
   @Test
-  public void writerUrl_restoredWriterRequestsDoNotIncludeClientHeaders() throws Exception {
+  public void writerUrl_restoredWriterRequestsDoNotIncludeCredentials() throws Exception {
     RecordingTransport transport = new RecordingTransport();
     RestorableState<WriteChannel> state =
         newStorage(transport).writer(new URL(SIGNED_URL_VALID)).capture();
@@ -99,7 +99,7 @@ public final class ResumableMediaTest {
     }
 
     assertThat(transport.methods).containsExactly("POST", "PUT").inOrder();
-    assertNoClientHeaders(transport);
+    assertNoCredentials(transport);
   }
 
   @Test
@@ -133,11 +133,11 @@ public final class ResumableMediaTest {
         .getService();
   }
 
-  private static void assertNoClientHeaders(RecordingTransport transport) {
+  private static void assertNoCredentials(RecordingTransport transport) {
     for (Map<String, List<String>> headers : transport.headers) {
       assertThat(headers).doesNotContainKey("authorization");
       assertThat(headers).doesNotContainKey("x-goog-user-project");
-      assertThat(headers).doesNotContainKey("x-custom");
+      assertThat(headers).containsKey("x-custom");
     }
   }
 
