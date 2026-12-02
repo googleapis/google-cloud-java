@@ -23,6 +23,7 @@
     <module>java-advisorynotifications</module>
     <module>java-agentidentity</module>
     <module>java-agentregistry</module>
+    <module>java-agentregistryendpoint</module>
     <module>java-aiplatform</module>
     <module>java-alloydb</module>
     <module>java-alloydb-connectors</module>

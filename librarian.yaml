@@ -118,6 +118,10 @@ libraries:
         java:
           additional_protos:
             - path: google/cloud/location/locations.proto
+  - name: agentregistryendpoint
+    version: 0.1.0-SNAPSHOT
+    apis:
+      - path: google/cloud/agentregistryendpoint/v1
   - name: aiplatform
     version: 3.105.0-SNAPSHOT
     apis:
