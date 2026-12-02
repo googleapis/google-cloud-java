@@ -486,22 +486,27 @@ public class DataSource implements javax.sql.DataSource {
     return configuredSnapshot;
   }
 
+  /** Empty strings mean "not configured", matching the {@code Properties} path. */
+  private static boolean isConfigured(String value) {
+    return value != null && !value.isEmpty();
+  }
+
   /**
-   * Copies every non-null field configured on this {@link DataSource} onto {@code
-   * targetDataSource}, preserving typed {@link Map} values and explicit {@code false} flags without
-   * serializing back into a flat URL string.
+   * Copies every configured field (non-null, and non-empty for strings) on this {@link DataSource}
+   * onto {@code targetDataSource}, preserving typed {@link Map} values and explicit {@code false}
+   * flags without serializing back into a flat URL string.
    */
   void applyConfiguredFieldsTo(DataSource targetDataSource) {
-    if (this.projectId != null) {
+    if (isConfigured(this.projectId)) {
       targetDataSource.projectId = this.projectId;
     }
-    if (this.defaultDataset != null) {
+    if (isConfigured(this.defaultDataset)) {
       targetDataSource.defaultDataset = this.defaultDataset;
     }
-    if (this.location != null) {
+    if (isConfigured(this.location)) {
       targetDataSource.location = this.location;
     }
-    if (this.userAgent != null) {
+    if (isConfigured(this.userAgent)) {
       targetDataSource.userAgent = this.userAgent;
     }
     if (this.enableHighThroughputAPI != null) {
@@ -516,13 +521,13 @@ public class DataSource implements javax.sql.DataSource {
     if (this.unsupportedHTAPIFallback != null) {
       targetDataSource.unsupportedHTAPIFallback = this.unsupportedHTAPIFallback;
     }
-    if (this.kmsKeyName != null) {
+    if (isConfigured(this.kmsKeyName)) {
       targetDataSource.kmsKeyName = this.kmsKeyName;
     }
     if (this.queryProperties != null) {
       targetDataSource.queryProperties = this.queryProperties;
     }
-    if (this.logLevel != null) {
+    if (isConfigured(this.logLevel)) {
       targetDataSource.logLevel = this.logLevel;
     }
     if (this.enableSession != null) {
@@ -531,73 +536,73 @@ public class DataSource implements javax.sql.DataSource {
     if (this.enableTimestampPicos != null) {
       targetDataSource.enableTimestampPicos = this.enableTimestampPicos;
     }
-    if (this.logPath != null) {
+    if (isConfigured(this.logPath)) {
       targetDataSource.logPath = this.logPath;
     }
-    if (this.gcpTelemetryProjectId != null) {
+    if (isConfigured(this.gcpTelemetryProjectId)) {
       targetDataSource.gcpTelemetryProjectId = this.gcpTelemetryProjectId;
     }
-    if (this.gcpTelemetryCredentials != null) {
+    if (isConfigured(this.gcpTelemetryCredentials)) {
       targetDataSource.gcpTelemetryCredentials = this.gcpTelemetryCredentials;
     }
     if (this.oAuthType != null) {
       targetDataSource.oAuthType = this.oAuthType;
     }
-    if (this.oAuthServiceAcctEmail != null) {
+    if (isConfigured(this.oAuthServiceAcctEmail)) {
       targetDataSource.oAuthServiceAcctEmail = this.oAuthServiceAcctEmail;
     }
-    if (this.oAuthPvtKeyPath != null) {
+    if (isConfigured(this.oAuthPvtKeyPath)) {
       targetDataSource.oAuthPvtKeyPath = this.oAuthPvtKeyPath;
     }
-    if (this.oAuthPvtKey != null) {
+    if (isConfigured(this.oAuthPvtKey)) {
       targetDataSource.oAuthPvtKey = this.oAuthPvtKey;
     }
-    if (this.oAuthAccessToken != null) {
+    if (isConfigured(this.oAuthAccessToken)) {
       targetDataSource.oAuthAccessToken = this.oAuthAccessToken;
     }
     if (this.oAuthAccessTokenReadonly != null) {
       targetDataSource.oAuthAccessTokenReadonly = this.oAuthAccessTokenReadonly;
     }
-    if (this.oAuthRefreshToken != null) {
+    if (isConfigured(this.oAuthRefreshToken)) {
       targetDataSource.oAuthRefreshToken = this.oAuthRefreshToken;
     }
     if (this.useQueryCache != null) {
       targetDataSource.useQueryCache = this.useQueryCache;
     }
-    if (this.queryDialect != null) {
+    if (isConfigured(this.queryDialect)) {
       targetDataSource.queryDialect = this.queryDialect;
     }
     if (this.allowLargeResults != null) {
       targetDataSource.allowLargeResults = this.allowLargeResults;
     }
-    if (this.destinationTable != null) {
+    if (isConfigured(this.destinationTable)) {
       targetDataSource.destinationTable = this.destinationTable;
     }
-    if (this.destinationDataset != null) {
+    if (isConfigured(this.destinationDataset)) {
       targetDataSource.destinationDataset = this.destinationDataset;
     }
     if (this.destinationDatasetExpirationTime != null) {
       targetDataSource.destinationDatasetExpirationTime = this.destinationDatasetExpirationTime;
     }
-    if (this.universeDomain != null) {
+    if (isConfigured(this.universeDomain)) {
       targetDataSource.universeDomain = this.universeDomain;
     }
-    if (this.proxyHost != null) {
+    if (isConfigured(this.proxyHost)) {
       targetDataSource.proxyHost = this.proxyHost;
     }
-    if (this.proxyPort != null) {
+    if (isConfigured(this.proxyPort)) {
       targetDataSource.proxyPort = this.proxyPort;
     }
-    if (this.proxyUid != null) {
+    if (isConfigured(this.proxyUid)) {
       targetDataSource.proxyUid = this.proxyUid;
     }
-    if (this.proxyPwd != null) {
+    if (isConfigured(this.proxyPwd)) {
       targetDataSource.proxyPwd = this.proxyPwd;
     }
-    if (this.oAuthClientId != null) {
+    if (isConfigured(this.oAuthClientId)) {
       targetDataSource.oAuthClientId = this.oAuthClientId;
     }
-    if (this.oAuthClientSecret != null) {
+    if (isConfigured(this.oAuthClientSecret)) {
       targetDataSource.oAuthClientSecret = this.oAuthClientSecret;
     }
     if (this.jobCreationMode != null) {
@@ -613,7 +618,7 @@ public class DataSource implements javax.sql.DataSource {
     if (this.enableWriteAPI != null) {
       targetDataSource.enableWriteAPI = this.enableWriteAPI;
     }
-    if (this.additionalProjects != null) {
+    if (isConfigured(this.additionalProjects)) {
       targetDataSource.additionalProjects = this.additionalProjects;
     }
     if (this.filterTablesOnDefaultDataset != null) {
@@ -628,22 +633,22 @@ public class DataSource implements javax.sql.DataSource {
     if (this.metadataFetchThreadCount != null) {
       targetDataSource.metadataFetchThreadCount = this.metadataFetchThreadCount;
     }
-    if (this.sslTrustStorePath != null) {
+    if (isConfigured(this.sslTrustStorePath)) {
       targetDataSource.sslTrustStorePath = this.sslTrustStorePath;
     }
-    if (this.sslTrustStorePassword != null) {
+    if (isConfigured(this.sslTrustStorePassword)) {
       targetDataSource.sslTrustStorePassword = this.sslTrustStorePassword;
     }
-    if (this.sslTrustStoreType != null) {
+    if (isConfigured(this.sslTrustStoreType)) {
       targetDataSource.sslTrustStoreType = this.sslTrustStoreType;
     }
-    if (this.sslTrustStoreProvider != null) {
+    if (isConfigured(this.sslTrustStoreProvider)) {
       targetDataSource.sslTrustStoreProvider = this.sslTrustStoreProvider;
     }
     if (this.labels != null) {
       targetDataSource.labels = this.labels;
     }
-    if (this.requestReason != null) {
+    if (isConfigured(this.requestReason)) {
       targetDataSource.requestReason = this.requestReason;
     }
     if (this.timeout != null) {
@@ -673,46 +678,46 @@ public class DataSource implements javax.sql.DataSource {
     if (this.swaAppendRowCount != null) {
       targetDataSource.swaAppendRowCount = this.swaAppendRowCount;
     }
-    if (this.oAuthP12Password != null) {
+    if (isConfigured(this.oAuthP12Password)) {
       targetDataSource.oAuthP12Password = this.oAuthP12Password;
     }
-    if (this.oAuthSAImpersonationEmail != null) {
+    if (isConfigured(this.oAuthSAImpersonationEmail)) {
       targetDataSource.oAuthSAImpersonationEmail = this.oAuthSAImpersonationEmail;
     }
-    if (this.oAuthSAImpersonationChain != null) {
+    if (isConfigured(this.oAuthSAImpersonationChain)) {
       targetDataSource.oAuthSAImpersonationChain = this.oAuthSAImpersonationChain;
     }
-    if (this.oAuthSAImpersonationScopes != null) {
+    if (isConfigured(this.oAuthSAImpersonationScopes)) {
       targetDataSource.oAuthSAImpersonationScopes = this.oAuthSAImpersonationScopes;
     }
-    if (this.oAuthSAImpersonationTokenLifetime != null) {
+    if (isConfigured(this.oAuthSAImpersonationTokenLifetime)) {
       targetDataSource.oAuthSAImpersonationTokenLifetime = this.oAuthSAImpersonationTokenLifetime;
     }
-    if (this.oAuth2TokenUri != null) {
+    if (isConfigured(this.oAuth2TokenUri)) {
       targetDataSource.oAuth2TokenUri = this.oAuth2TokenUri;
     }
-    if (this.byoidAudienceUri != null) {
+    if (isConfigured(this.byoidAudienceUri)) {
       targetDataSource.byoidAudienceUri = this.byoidAudienceUri;
     }
-    if (this.byoidCredentialSource != null) {
+    if (isConfigured(this.byoidCredentialSource)) {
       targetDataSource.byoidCredentialSource = this.byoidCredentialSource;
     }
-    if (this.byoidPoolUserProject != null) {
+    if (isConfigured(this.byoidPoolUserProject)) {
       targetDataSource.byoidPoolUserProject = this.byoidPoolUserProject;
     }
-    if (this.byoidSAImpersonationUri != null) {
+    if (isConfigured(this.byoidSAImpersonationUri)) {
       targetDataSource.byoidSAImpersonationUri = this.byoidSAImpersonationUri;
     }
-    if (this.byoidSubjectTokenType != null) {
+    if (isConfigured(this.byoidSubjectTokenType)) {
       targetDataSource.byoidSubjectTokenType = this.byoidSubjectTokenType;
     }
-    if (this.byoidTokenUri != null) {
+    if (isConfigured(this.byoidTokenUri)) {
       targetDataSource.byoidTokenUri = this.byoidTokenUri;
     }
-    if (this.endpointOverrides != null) {
+    // EndpointOverrides and PrivateServiceConnectUris are aliases: overriding either replaces
+    // both, so a URL-supplied alias can never shadow the caller's value.
+    if (isConfigured(this.endpointOverrides) || isConfigured(this.privateServiceConnect)) {
       targetDataSource.endpointOverrides = this.endpointOverrides;
-    }
-    if (this.privateServiceConnect != null) {
       targetDataSource.privateServiceConnect = this.privateServiceConnect;
     }
     if (this.connectionPoolSize != null) {
