@@ -40,24 +40,76 @@ import io.opentelemetry.sdk.metrics.data.AggregationTemporality;
 import io.opentelemetry.sdk.metrics.data.MetricData;
 import io.opentelemetry.sdk.metrics.export.MetricExporter;
 import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.Proxy;
+import java.net.ProxySelector;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.net.SocketAddress;
+import java.net.SocketTimeoutException;
+import java.net.URI;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Supplier;
+import java.util.logging.Handler;
+import java.util.logging.Level;
+import java.util.logging.LogRecord;
+import java.util.logging.Logger;
 import javax.annotation.Nullable;
+import org.junit.After;
+import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
 
 @RunWith(JUnit4.class)
 public class BuiltInOpenTelemetryMetricsProviderTest {
+
+  private static final String GCP_CHECK_TIMEOUT_PROPERTY =
+      "spanner.check_is_running_on_gcp_timeout";
+
+  private static final String VALID_GCE_RESPONSE =
+      "HTTP/1.1 200 OK\r\n"
+          + "Metadata-Flavor: Google\r\n"
+          + "Content-Length: 10\r\n\r\n"
+          + "my-project";
+
+  private String previousGcpCheckTimeout;
+  private String previousGcpMetadataUrl;
+
+  @Before
+  public void setUp() {
+    previousGcpCheckTimeout = System.getProperty(GCP_CHECK_TIMEOUT_PROPERTY);
+    previousGcpMetadataUrl = BuiltInMetricsProvider.gcpMetadataProjectIdUrl;
+  }
+
+  @After
+  public void tearDown() {
+    BuiltInMetricsProvider.gcpMetadataProjectIdUrl = previousGcpMetadataUrl;
+    if (previousGcpCheckTimeout == null) {
+      System.clearProperty(GCP_CHECK_TIMEOUT_PROPERTY);
+    } else {
+      System.setProperty(GCP_CHECK_TIMEOUT_PROPERTY, previousGcpCheckTimeout);
+    }
+  }
 
   @Test
   public void testGenerateClientHashWithSimpleUid() {
@@ -645,6 +697,512 @@ public class BuiltInOpenTelemetryMetricsProviderTest {
       allowResolve.countDown();
       BuiltInMetricsProvider.resetLocationForTesting();
     }
+  }
+
+  @Test
+  public void testQuickCheckTimesOutWhenMetadataServerHangsBeforeHeaders() throws Exception {
+    System.setProperty(GCP_CHECK_TIMEOUT_PROPERTY, "200");
+    CountDownLatch accepted = new CountDownLatch(1);
+    CountDownLatch releaseServer = new CountDownLatch(1);
+    List<Socket> acceptedSockets = Collections.synchronizedList(new ArrayList<>());
+    ExecutorService executor = Executors.newFixedThreadPool(2);
+    ServerSocket serverSocket = new ServerSocket(0, 5, InetAddress.getLoopbackAddress());
+    Future<Boolean> probeFuture = null;
+    try {
+      BuiltInMetricsProvider.gcpMetadataProjectIdUrl = loopbackUrl(serverSocket);
+      Future<Integer> serverNextRead =
+          executor.submit(
+              () -> {
+                Socket socket = serverSocket.accept();
+                acceptedSockets.add(socket);
+                socket.setSoTimeout(2000);
+                readHttpRequestHeaders(socket);
+                accepted.countDown();
+                releaseServer.await(5, TimeUnit.SECONDS);
+                return readDisconnectIndicator(socket);
+              });
+
+      probeFuture = executor.submit(BuiltInMetricsProvider::quickCheckIsRunningOnGcp);
+      assertTrue(accepted.await(3, TimeUnit.SECONDS));
+      // Bound strictly below the 5000 ms default so hardcoding 5000 fails this test.
+      assertFalse(probeFuture.get(3, TimeUnit.SECONDS));
+      releaseServer.countDown();
+      assertEquals(Integer.valueOf(-1), serverNextRead.get(3, TimeUnit.SECONDS));
+    } finally {
+      releaseServer.countDown();
+      closeQuietly(acceptedSockets, serverSocket);
+      if (probeFuture != null) {
+        try {
+          probeFuture.get(3, TimeUnit.SECONDS);
+        } catch (Exception ignore) {
+          // Probe exited after server sockets were closed.
+        }
+      }
+      shutdownExecutor(executor);
+    }
+  }
+
+  @Test
+  public void testQuickCheckTimesOutWhenMetadataServerStallsBeforeBody() throws Exception {
+    System.setProperty(GCP_CHECK_TIMEOUT_PROPERTY, "200");
+    CountDownLatch headersSent = new CountDownLatch(1);
+    CountDownLatch releaseServer = new CountDownLatch(1);
+    List<Socket> acceptedSockets = Collections.synchronizedList(new ArrayList<>());
+    ExecutorService executor = Executors.newFixedThreadPool(2);
+    ServerSocket serverSocket = new ServerSocket(0, 5, InetAddress.getLoopbackAddress());
+    Future<Boolean> probeFuture = null;
+    try {
+      BuiltInMetricsProvider.gcpMetadataProjectIdUrl = loopbackUrl(serverSocket);
+      executor.submit(
+          () -> {
+            Socket socket = serverSocket.accept();
+            acceptedSockets.add(socket);
+            socket.setSoTimeout(2000);
+            readHttpRequestHeaders(socket);
+            OutputStream out = socket.getOutputStream();
+            out.write(
+                ("HTTP/1.1 200 OK\r\n"
+                        + "Metadata-Flavor: Google\r\n"
+                        + "Content-Length: 10\r\n\r\n")
+                    .getBytes(StandardCharsets.US_ASCII));
+            out.flush();
+            headersSent.countDown();
+            releaseServer.await(5, TimeUnit.SECONDS);
+            return null;
+          });
+
+      probeFuture = executor.submit(BuiltInMetricsProvider::quickCheckIsRunningOnGcp);
+      assertTrue(headersSent.await(3, TimeUnit.SECONDS));
+      assertFalse(probeFuture.get(3, TimeUnit.SECONDS));
+    } finally {
+      releaseServer.countDown();
+      closeQuietly(acceptedSockets, serverSocket);
+      if (probeFuture != null) {
+        try {
+          probeFuture.get(3, TimeUnit.SECONDS);
+        } catch (Exception ignore) {
+          // Probe exited after server sockets were closed.
+        }
+      }
+      shutdownExecutor(executor);
+    }
+  }
+
+  @Test
+  public void testQuickCheckDisconnectsOnNonGoogle200Response() throws Exception {
+    System.setProperty(GCP_CHECK_TIMEOUT_PROPERTY, "500");
+    List<Socket> acceptedSockets = Collections.synchronizedList(new ArrayList<>());
+    ExecutorService executor = Executors.newSingleThreadExecutor();
+    ServerSocket serverSocket = new ServerSocket(0, 5, InetAddress.getLoopbackAddress());
+    try {
+      BuiltInMetricsProvider.gcpMetadataProjectIdUrl = loopbackUrl(serverSocket);
+      Future<Integer> serverNextRead =
+          executor.submit(
+              () -> {
+                Socket socket = serverSocket.accept();
+                acceptedSockets.add(socket);
+                socket.setSoTimeout(2000);
+                readHttpRequestHeaders(socket);
+                OutputStream out = socket.getOutputStream();
+                out.write(
+                    ("HTTP/1.1 200 OK\r\nContent-Length: 4\r\n\r\ntest")
+                        .getBytes(StandardCharsets.US_ASCII));
+                out.flush();
+                return readDisconnectIndicator(socket);
+              });
+
+      assertFalse(BuiltInMetricsProvider.quickCheckIsRunningOnGcp());
+      // disconnect() in finally tears down the non-drained socket immediately (EOF or TCP RST).
+      assertEquals(Integer.valueOf(-1), serverNextRead.get(3, TimeUnit.SECONDS));
+    } finally {
+      closeQuietly(acceptedSockets, serverSocket);
+      shutdownExecutor(executor);
+    }
+  }
+
+  @Test
+  public void testQuickCheckBypassesConfiguredProxy() throws Exception {
+    System.setProperty(GCP_CHECK_TIMEOUT_PROPERTY, "500");
+    AtomicInteger httpProxySelectorCalls = new AtomicInteger(0);
+    AtomicInteger proxyHits = new AtomicInteger(0);
+    List<Socket> acceptedSockets = Collections.synchronizedList(new ArrayList<>());
+    ExecutorService executor = Executors.newFixedThreadPool(2);
+    ServerSocket metadataServer = new ServerSocket(0, 5, InetAddress.getLoopbackAddress());
+    ServerSocket proxyServer = new ServerSocket(0, 5, InetAddress.getLoopbackAddress());
+    ProxySelector previousProxySelector = ProxySelector.getDefault();
+    try {
+      BuiltInMetricsProvider.gcpMetadataProjectIdUrl = loopbackUrl(metadataServer);
+      ProxySelector.setDefault(
+          new ProxySelector() {
+            @Override
+            public List<Proxy> select(URI uri) {
+              // Scope to HTTP/HTTPS lookups for metadataServer so JDK 8's SocksSocketImpl
+              // socket:// lookups and unrelated JVM threads do not pollute the assertion.
+              if (uri != null
+                  && ("http".equalsIgnoreCase(uri.getScheme())
+                      || "https".equalsIgnoreCase(uri.getScheme()))
+                  && uri.getPort() == metadataServer.getLocalPort()) {
+                httpProxySelectorCalls.incrementAndGet();
+                return Collections.singletonList(
+                    new Proxy(
+                        Proxy.Type.HTTP,
+                        new InetSocketAddress(
+                            InetAddress.getLoopbackAddress(), proxyServer.getLocalPort())));
+              }
+              return Collections.singletonList(Proxy.NO_PROXY);
+            }
+
+            @Override
+            public void connectFailed(URI uri, SocketAddress sa, IOException ioe) {}
+          });
+      executor.submit(
+          () -> {
+            try {
+              Socket socket = proxyServer.accept();
+              acceptedSockets.add(socket);
+              proxyHits.incrementAndGet();
+              socket.close();
+            } catch (IOException ignore) {
+              // Expected when proxyServer is closed in finally without receiving a connection.
+            }
+            return null;
+          });
+      executor.submit(
+          () -> {
+            Socket socket = metadataServer.accept();
+            acceptedSockets.add(socket);
+            socket.setSoTimeout(2000);
+            readHttpRequestHeaders(socket);
+            OutputStream out = socket.getOutputStream();
+            out.write(VALID_GCE_RESPONSE.getBytes(StandardCharsets.US_ASCII));
+            out.flush();
+            return null;
+          });
+
+      assertTrue(BuiltInMetricsProvider.quickCheckIsRunningOnGcp());
+      assertEquals(0, httpProxySelectorCalls.get());
+      assertEquals(0, proxyHits.get());
+    } finally {
+      ProxySelector.setDefault(previousProxySelector);
+      closeQuietly(acceptedSockets, metadataServer, proxyServer);
+      shutdownExecutor(executor);
+    }
+  }
+
+  @Test
+  public void testQuickCheckDoesNotFollowRedirects() throws Exception {
+    System.setProperty(GCP_CHECK_TIMEOUT_PROPERTY, "500");
+    AtomicInteger targetHits = new AtomicInteger(0);
+    List<Socket> acceptedSockets = Collections.synchronizedList(new ArrayList<>());
+    ExecutorService executor = Executors.newFixedThreadPool(2);
+    ServerSocket targetServer = new ServerSocket(0, 5, InetAddress.getLoopbackAddress());
+    ServerSocket redirectServer = new ServerSocket(0, 5, InetAddress.getLoopbackAddress());
+    try {
+      String targetUrl = loopbackUrl(targetServer);
+      BuiltInMetricsProvider.gcpMetadataProjectIdUrl = loopbackUrl(redirectServer);
+
+      executor.submit(
+          () -> {
+            Socket socket = targetServer.accept();
+            acceptedSockets.add(socket);
+            targetHits.incrementAndGet();
+            socket.setSoTimeout(2000);
+            readHttpRequestHeaders(socket);
+            OutputStream out = socket.getOutputStream();
+            out.write(VALID_GCE_RESPONSE.getBytes(StandardCharsets.US_ASCII));
+            out.flush();
+            return null;
+          });
+      serveOnce(
+          executor,
+          redirectServer,
+          acceptedSockets,
+          "HTTP/1.1 302 Found\r\nLocation: " + targetUrl + "\r\nContent-Length: 0\r\n\r\n");
+
+      assertFalse(BuiltInMetricsProvider.quickCheckIsRunningOnGcp());
+      assertEquals(0, targetHits.get());
+    } finally {
+      closeQuietly(acceptedSockets, redirectServer, targetServer);
+      shutdownExecutor(executor);
+    }
+  }
+
+  @Test
+  public void testQuickCheckReturnsTrueForValidGceMetadataResponse() throws Exception {
+    System.setProperty(GCP_CHECK_TIMEOUT_PROPERTY, "500");
+    List<Socket> acceptedSockets = Collections.synchronizedList(new ArrayList<>());
+    ExecutorService executor = Executors.newSingleThreadExecutor();
+    ServerSocket serverSocket = new ServerSocket(0, 5, InetAddress.getLoopbackAddress());
+    try {
+      BuiltInMetricsProvider.gcpMetadataProjectIdUrl = loopbackUrl(serverSocket);
+      Future<List<String>> requestHeaders =
+          serveOnce(executor, serverSocket, acceptedSockets, VALID_GCE_RESPONSE);
+
+      assertTrue(BuiltInMetricsProvider.quickCheckIsRunningOnGcp());
+      List<String> headers = requestHeaders.get(3, TimeUnit.SECONDS);
+      assertTrue(headers.stream().anyMatch(h -> h.equalsIgnoreCase("Metadata-Flavor: Google")));
+    } finally {
+      closeQuietly(acceptedSockets, serverSocket);
+      shutdownExecutor(executor);
+    }
+  }
+
+  @Test
+  public void testQuickCheckReturnsFalseForEmptyOrLeadingNewlineBody() throws Exception {
+    System.setProperty(GCP_CHECK_TIMEOUT_PROPERTY, "500");
+    String[] bodies = new String[] {"", "\n", "\r\n"};
+    for (String body : bodies) {
+      List<Socket> acceptedSockets = Collections.synchronizedList(new ArrayList<>());
+      ExecutorService executor = Executors.newSingleThreadExecutor();
+      ServerSocket serverSocket = new ServerSocket(0, 5, InetAddress.getLoopbackAddress());
+      try {
+        BuiltInMetricsProvider.gcpMetadataProjectIdUrl = loopbackUrl(serverSocket);
+        String response =
+            "HTTP/1.1 200 OK\r\n"
+                + "Metadata-Flavor: Google\r\n"
+                + "Content-Length: "
+                + body.length()
+                + "\r\n\r\n"
+                + body;
+        Future<List<String>> serverFuture =
+            serveOnce(executor, serverSocket, acceptedSockets, response);
+
+        assertFalse(BuiltInMetricsProvider.quickCheckIsRunningOnGcp());
+        serverFuture.get(3, TimeUnit.SECONDS);
+      } finally {
+        closeQuietly(acceptedSockets, serverSocket);
+        shutdownExecutor(executor);
+      }
+    }
+  }
+
+  @Test
+  public void testQuickCheckReturnsFalseForNon200WrongHeaderOrMalformedUrl() throws Exception {
+    System.setProperty(GCP_CHECK_TIMEOUT_PROPERTY, "500");
+    String[] responses =
+        new String[] {
+          "HTTP/1.1 500 Internal Server Error\r\nContent-Length: 0\r\n\r\n",
+          "HTTP/1.1 200 OK\r\nMetadata-Flavor: Other\r\nContent-Length: 10\r\n\r\nmy-project"
+        };
+    for (String response : responses) {
+      List<Socket> acceptedSockets = Collections.synchronizedList(new ArrayList<>());
+      ExecutorService executor = Executors.newSingleThreadExecutor();
+      ServerSocket serverSocket = new ServerSocket(0, 5, InetAddress.getLoopbackAddress());
+      try {
+        BuiltInMetricsProvider.gcpMetadataProjectIdUrl = loopbackUrl(serverSocket);
+        Future<List<String>> serverFuture =
+            serveOnce(executor, serverSocket, acceptedSockets, response);
+
+        assertFalse(BuiltInMetricsProvider.quickCheckIsRunningOnGcp());
+        serverFuture.get(3, TimeUnit.SECONDS);
+      } finally {
+        closeQuietly(acceptedSockets, serverSocket);
+        shutdownExecutor(executor);
+      }
+    }
+
+    BuiltInMetricsProvider.gcpMetadataProjectIdUrl = "not-a-valid-url";
+    assertFalse(BuiltInMetricsProvider.quickCheckIsRunningOnGcp());
+  }
+
+  @Test
+  public void testParseGcpCheckTimeoutMsHandlesAllStates() {
+    Logger logger = Logger.getLogger(BuiltInMetricsProvider.class.getName());
+    List<LogRecord> warnings = new CopyOnWriteArrayList<>();
+    Handler captureHandler =
+        new Handler() {
+          @Override
+          public void publish(LogRecord record) {
+            if (record.getLevel().intValue() >= Level.WARNING.intValue()) {
+              warnings.add(record);
+            }
+          }
+
+          @Override
+          public void flush() {}
+
+          @Override
+          public void close() {}
+        };
+    logger.addHandler(captureHandler);
+    try {
+      System.clearProperty(GCP_CHECK_TIMEOUT_PROPERTY);
+      assertEquals(5000, BuiltInMetricsProvider.parseGcpCheckTimeoutMs());
+      assertTrue(warnings.isEmpty());
+
+      System.setProperty(GCP_CHECK_TIMEOUT_PROPERTY, "250");
+      assertEquals(250, BuiltInMetricsProvider.parseGcpCheckTimeoutMs());
+      assertTrue(warnings.isEmpty());
+
+      System.setProperty(GCP_CHECK_TIMEOUT_PROPERTY, " 250 ");
+      assertEquals(250, BuiltInMetricsProvider.parseGcpCheckTimeoutMs());
+      assertTrue(warnings.isEmpty());
+
+      String[] invalidValues = new String[] {"", "   ", "abc", "999999999999", "0", "-1"};
+      for (String invalid : invalidValues) {
+        warnings.clear();
+        System.setProperty(GCP_CHECK_TIMEOUT_PROPERTY, invalid);
+        assertEquals(5000, BuiltInMetricsProvider.parseGcpCheckTimeoutMs());
+        assertEquals(1, warnings.size());
+        assertEquals(Level.WARNING, warnings.get(0).getLevel());
+      }
+    } finally {
+      logger.removeHandler(captureHandler);
+    }
+  }
+
+  @Test
+  public void testQuickCheckFallsBackToDefaultOnNonPositiveTimeout() throws Exception {
+    String[] nonPositiveValues = new String[] {"-1", "0"};
+    for (String value : nonPositiveValues) {
+      System.setProperty(GCP_CHECK_TIMEOUT_PROPERTY, value);
+      List<Socket> acceptedSockets = Collections.synchronizedList(new ArrayList<>());
+      ExecutorService executor = Executors.newSingleThreadExecutor();
+      ServerSocket serverSocket = new ServerSocket(0, 5, InetAddress.getLoopbackAddress());
+      try {
+        BuiltInMetricsProvider.gcpMetadataProjectIdUrl = loopbackUrl(serverSocket);
+        Future<List<String>> serverFuture =
+            serveOnce(executor, serverSocket, acceptedSockets, VALID_GCE_RESPONSE);
+
+        assertTrue(BuiltInMetricsProvider.quickCheckIsRunningOnGcp());
+        serverFuture.get(3, TimeUnit.SECONDS);
+      } finally {
+        closeQuietly(acceptedSockets, serverSocket);
+        shutdownExecutor(executor);
+      }
+    }
+  }
+
+  @Test
+  public void testGetOrCreateOpenTelemetryReleasesMonitorWhenMetadataProbeHangs() throws Exception {
+    System.setProperty(GCP_CHECK_TIMEOUT_PROPERTY, "200");
+    BuiltInMetricsProvider.resetLocationForTesting();
+    CountDownLatch accepted = new CountDownLatch(1);
+    CountDownLatch releaseServer = new CountDownLatch(1);
+    List<Socket> acceptedSockets = Collections.synchronizedList(new ArrayList<>());
+    ExecutorService executor = Executors.newFixedThreadPool(4);
+    ServerSocket serverSocket = new ServerSocket(0, 5, InetAddress.getLoopbackAddress());
+    // Pin built-in metrics enabled so SPANNER_DISABLE_BUILTIN_METRICS in env cannot skip probing.
+    SpannerOptions options = newTestOptions().toBuilder().setBuiltInMetricsEnabled(true).build();
+    Future<OpenTelemetry> initFuture = null;
+    try {
+      BuiltInMetricsProvider.gcpMetadataProjectIdUrl = loopbackUrl(serverSocket);
+      executor.submit(
+          () -> {
+            Socket socket = serverSocket.accept();
+            acceptedSockets.add(socket);
+            socket.setSoTimeout(2000);
+            readHttpRequestHeaders(socket);
+            accepted.countDown();
+            releaseServer.await(5, TimeUnit.SECONDS);
+            return null;
+          });
+
+      initFuture = executor.submit(options::getBuiltInOpenTelemetry);
+      assertTrue(accepted.await(3, TimeUnit.SECONDS));
+
+      // Contend on both the per-client provider lock and the JVM-wide LOCATION_LOCK held by
+      // Thread 1 while the probe stalls.
+      Future<OpenTelemetry> providerLockFuture =
+          executor.submit(() -> options.builtInMetricsProvider.getOpenTelemetry());
+      Future<String> locationLockFuture =
+          executor.submit(() -> BuiltInMetricsProvider.detectClientLocation());
+
+      OpenTelemetry openTelemetry = initFuture.get(3, TimeUnit.SECONDS);
+      assertNotNull(openTelemetry);
+      assertSame(openTelemetry, providerLockFuture.get(3, TimeUnit.SECONDS));
+      assertEquals("global", locationLockFuture.get(3, TimeUnit.SECONDS));
+    } finally {
+      releaseServer.countDown();
+      closeQuietly(acceptedSockets, serverSocket);
+      if (initFuture != null) {
+        try {
+          initFuture.get(3, TimeUnit.SECONDS);
+        } catch (Exception ignore) {
+          // Ensure Thread 1 releases provider and location locks before teardown.
+        }
+      }
+      shutdownExecutor(executor);
+      options.builtInMetricsProvider.reset();
+      BuiltInMetricsProvider.resetLocationForTesting();
+    }
+  }
+
+  private static String loopbackUrl(ServerSocket serverSocket) {
+    return "http://127.0.0.1:"
+        + serverSocket.getLocalPort()
+        + "/computeMetadata/v1/project/project-id";
+  }
+
+  private static Future<List<String>> serveOnce(
+      ExecutorService executor,
+      ServerSocket serverSocket,
+      List<Socket> acceptedSockets,
+      String response) {
+    return executor.submit(
+        () -> {
+          Socket socket = serverSocket.accept();
+          acceptedSockets.add(socket);
+          socket.setSoTimeout(2000);
+          List<String> headers = readHttpRequestHeaders(socket);
+          OutputStream out = socket.getOutputStream();
+          out.write(response.getBytes(StandardCharsets.US_ASCII));
+          out.flush();
+          return headers;
+        });
+  }
+
+  private static List<String> readHttpRequestHeaders(Socket socket) throws IOException {
+    BufferedReader reader =
+        new BufferedReader(
+            new InputStreamReader(socket.getInputStream(), StandardCharsets.US_ASCII));
+    List<String> lines = new ArrayList<>();
+    String line;
+    while ((line = reader.readLine()) != null && !line.isEmpty()) {
+      lines.add(line);
+    }
+    return lines;
+  }
+
+  /**
+   * Reads from a server-side socket to verify the client tore down the connection, returning {@code
+   * -1} on clean EOF or TCP reset ({@link IOException}) and {@code -2} on {@link
+   * SocketTimeoutException} when the client left the socket open.
+   */
+  private static int readDisconnectIndicator(Socket socket) {
+    try {
+      return socket.getInputStream().read();
+    } catch (SocketTimeoutException stillOpen) {
+      // Client kept the socket open past the server read timeout.
+      return -2;
+    } catch (IOException connectionReset) {
+      // A connection reset (TCP RST when closing with unread body bytes) also proves disconnect.
+      return -1;
+    }
+  }
+
+  private static void closeQuietly(List<Socket> acceptedSockets, ServerSocket... serverSockets) {
+    for (ServerSocket serverSocket : serverSockets) {
+      try {
+        serverSocket.close();
+      } catch (IOException ignore) {
+        // ignore
+      }
+    }
+    synchronized (acceptedSockets) {
+      for (Socket socket : acceptedSockets) {
+        try {
+          socket.close();
+        } catch (IOException ignore) {
+          // ignore
+        }
+      }
+    }
+  }
+
+  private static void shutdownExecutor(ExecutorService executor) throws InterruptedException {
+    executor.shutdownNow();
+    assertTrue(executor.awaitTermination(5, TimeUnit.SECONDS));
   }
 
   private void verifyHash(String hash) {
