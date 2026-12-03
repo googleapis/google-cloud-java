@@ -854,9 +854,10 @@ public final class GrpcStorageOptions extends StorageOptions
     @Override
     public GrpcStorageOptions build() {
       GrpcStorageOptions options = new GrpcStorageOptions(this, defaults());
+      String resolvedUniverseDomain = options.getResolvedUniverseDomain();
       // TODO: Remove when https://github.com/googleapis/sdk-platform-java/issues/2911 is resolved
       if (options.getUniverseDomain() != null) {
-        this.setHost("https://storage." + options.getUniverseDomain());
+        this.setHost("https://storage." + resolvedUniverseDomain);
         return new GrpcStorageOptions(this, defaults());
       }
       return options;
