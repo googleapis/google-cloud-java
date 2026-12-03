@@ -21,14 +21,11 @@ import com.google.api.gax.core.BackgroundResource;
 import com.google.api.gax.core.ExecutorProvider;
 import com.google.api.gax.core.FixedCredentialsProvider;
 import com.google.api.gax.core.FixedExecutorProvider;
-import com.google.api.gax.grpc.GrpcStatusCode;
+import com.google.api.gax.grpc.GrpcCallContext;
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
-import com.google.api.gax.rpc.ApiExceptionFactory;
 import com.google.api.gax.rpc.ClientContext;
 import com.google.api.gax.rpc.EndpointContext;
 import com.google.auth.Credentials;
-import com.google.auth.Retryable;
-import com.google.auth.oauth2.ComputeEngineCredentials;
 import com.google.auth.oauth2.GdchCredentials;
 import com.google.auth.oauth2.ServiceAccountJwtAccessCredentials;
 import com.google.cloud.bigtable.data.v2.internal.JwtCredentialsWithAudience;
@@ -49,7 +46,6 @@ import com.google.cloud.bigtable.gaxx.grpc.BigtableTransportChannelProvider;
 import com.google.cloud.bigtable.gaxx.grpc.ChannelPrimer;
 import com.google.common.annotations.VisibleForTesting;
 import io.grpc.ManagedChannelBuilder;
-import io.grpc.Status;
 import io.opencensus.stats.Stats;
 import io.opencensus.stats.StatsRecorder;
 import io.opencensus.tags.Tagger;
@@ -377,50 +373,25 @@ public class BigtableClientContext {
         });
   }
 
-  // Mirrors GAX's EndpointContext.validateUniverseDomain() and
-  // GrpcCallContext.validateUniverseDomain() so startup RPCs that bypass GrpcClientCalls
-  // (channel priming, DirectAccess checks, and ShimImpl) cannot send credentials to a
-  // mismatched universe.
-  // https://github.com/googleapis/google-cloud-java/blob/main/sdk-platform-java/gax-java/gax/src/main/java/com/google/api/gax/rpc/EndpointContext.java
-  // https://github.com/googleapis/google-cloud-java/blob/main/sdk-platform-java/gax-java/gax-grpc/src/main/java/com/google/api/gax/grpc/GrpcCallContext.java
+  // Delegate to GAX's GrpcCallContext.validateUniverseDomain() up front so startup RPCs that bypass
+  // GrpcClientCalls (channel priming, DirectAccess checks, and ShimImpl) cannot send credentials to
+  // a mismatched universe.
   @VisibleForTesting
   static void validateUniverseDomain(
-      String configuredUniverseDomain, @Nullable Credentials credentials) {
+      String configuredUniverseDomain, @Nullable Credentials credentials) throws IOException {
+    EndpointContext.Builder endpointContextBuilder =
+        EndpointContext.newBuilder().setServiceName("bigtable");
     if (credentials instanceof GdchCredentials) {
-      return;
+      endpointContextBuilder.setUsingGDCH(true);
+    } else {
+      endpointContextBuilder.setUniverseDomain(configuredUniverseDomain);
     }
-    if (credentials instanceof ComputeEngineCredentials) {
-      return;
-    }
-    String credentialsUniverseDomain = Credentials.GOOGLE_DEFAULT_UNIVERSE;
+    GrpcCallContext callContext =
+        GrpcCallContext.createDefault().withEndpointContext(endpointContextBuilder.build());
     if (credentials != null) {
-      try {
-        credentialsUniverseDomain = credentials.getUniverseDomain();
-      } catch (IOException e) {
-        if (e instanceof Retryable) {
-          throw ApiExceptionFactory.createException(
-              EndpointContext.UNABLE_TO_RETRIEVE_CREDENTIALS_ERROR_MESSAGE,
-              e,
-              GrpcStatusCode.of(Status.Code.UNAVAILABLE),
-              ((Retryable) e).isRetryable());
-        }
-        throw ApiExceptionFactory.createException(
-            EndpointContext.UNABLE_TO_RETRIEVE_CREDENTIALS_ERROR_MESSAGE,
-            e,
-            GrpcStatusCode.of(Status.Code.UNAUTHENTICATED),
-            false);
-      }
+      callContext = callContext.withCredentials(credentials);
     }
-    if (!configuredUniverseDomain.equals(credentialsUniverseDomain)) {
-      throw ApiExceptionFactory.createException(
-          new Throwable(
-              String.format(
-                  EndpointContext.INVALID_UNIVERSE_DOMAIN_ERROR_TEMPLATE,
-                  configuredUniverseDomain,
-                  credentialsUniverseDomain)),
-          GrpcStatusCode.of(Status.Code.UNAUTHENTICATED),
-          false);
-    }
+    callContext.validateUniverseDomain();
   }
 
   public Shim getSessionShim() {

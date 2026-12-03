@@ -401,7 +401,7 @@ class BigtableClientContextTest {
   }
 
   @Test
-  void testValidateUniverseDomain_gdchAndComputeEngineSkipValidation() {
+  void testValidateUniverseDomain_gdchAndComputeEngineSkipValidation() throws IOException {
     BigtableClientContext.validateUniverseDomain(
         "s3nsapis.fr", mock(GdchCredentials.class, withSettings().withoutAnnotations()));
     BigtableClientContext.validateUniverseDomain(
