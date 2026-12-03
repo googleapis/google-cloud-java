@@ -137,6 +137,14 @@ public class HttpStorageRpc implements StorageRpc {
 
   private final StorageOptions options;
   private final Storage storage;
+
+  /**
+   * Eagerly constructed request factory for requests sent to a signed URL. Requests built from this
+   * factory carry no client credentials or quota project and intentionally do not run {@link
+   * HttpTransportOptions#getHttpRequestInitializer(ServiceOptions)}; customizations made by
+   * subclasses of {@code HttpTransportOptions} therefore do not apply. The timeout and header
+   * handling in the constructor mirrors that initializer and must be kept in sync with it.
+   */
   private final HttpRequestFactory signedUrlRequestFactory;
   private final Tracer tracer = Tracing.getTracer();
   private final HttpRequestInitializer batchRequestInitializer;
