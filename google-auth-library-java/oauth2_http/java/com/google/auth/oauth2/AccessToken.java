@@ -53,8 +53,16 @@ public class AccessToken implements Serializable {
   private final List<String> scopes;
 
   /**
-   * @param tokenValue String representation of the access token.
-   * @param expirationTime Time when access token will expire.
+   * Creates an {@code AccessToken} with the given raw token string and optional expiration time.
+   *
+   * <p>Passing {@code null} for {@code expirationTime} indicates that the expiration time is
+   * unknown or managed externally. {@link OAuth2Credentials} treats tokens with a {@code null}
+   * expiration time as non-expiring and will not automatically refresh them on {@link
+   * OAuth2Credentials#refreshIfExpired()} or {@link
+   * OAuth2Credentials#getRequestMetadata(java.net.URI)}.
+   *
+   * @param tokenValue string representation of the access token
+   * @param expirationTime time when the access token will expire, or {@code null} if unknown
    */
   public AccessToken(String tokenValue, @Nullable Date expirationTime) {
     this.tokenValue = tokenValue;
@@ -97,9 +105,14 @@ public class AccessToken implements Serializable {
   }
 
   /**
-   * Time when access token will expire.
+   * Returns a copy of the time when this access token will expire, or {@code null} if no expiration
+   * time was set.
    *
-   * @return The expiration time as a {@link Date}.
+   * <p>When this method returns {@code null}, {@link OAuth2Credentials} treats the token as fresh
+   * and does not trigger automatic expiration-based refreshes. Call {@link
+   * OAuth2Credentials#refresh()} explicitly if a new token is needed.
+   *
+   * @return a defensive copy of the expiration {@link Date}, or {@code null} if none is set
    */
   public @Nullable Date getExpirationTime() {
     if (expirationTimeMillis == null) {
@@ -194,6 +207,13 @@ public class AccessToken implements Serializable {
       return this;
     }
 
+    /**
+     * Sets the time when the access token will expire, or {@code null} if unknown (which disables
+     * automatic expiration-based refreshes in {@link OAuth2Credentials}).
+     *
+     * @param expirationTime the expiration time, or {@code null}
+     * @return this builder
+     */
     @CanIgnoreReturnValue
     public Builder setExpirationTime(@Nullable Date expirationTime) {
       this.expirationTime = expirationTime;
