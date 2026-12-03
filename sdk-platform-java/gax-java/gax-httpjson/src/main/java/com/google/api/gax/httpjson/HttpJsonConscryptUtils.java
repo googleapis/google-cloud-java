@@ -31,7 +31,9 @@ package com.google.api.gax.httpjson;
 
 import com.google.api.client.http.javanet.NetHttpTransport;
 import com.google.api.core.InternalApi;
+import com.google.common.annotations.VisibleForTesting;
 import java.security.Provider;
+import java.security.Security;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.conscrypt.Conscrypt;
@@ -41,6 +43,11 @@ import org.conscrypt.Conscrypt;
 public class HttpJsonConscryptUtils {
 
   private static final Logger LOG = Logger.getLogger(HttpJsonConscryptUtils.class.getName());
+
+  static final String DISABLE_CONSCRYPT_PROPERTY = "com.google.api.gax.httpjson.disableConscrypt";
+  static final String DISABLE_CONSCRYPT_ENV = "GOOGLE_SDK_JAVA_DISABLE_CONSCRYPT";
+  private static final String SUN_JSSE_PROVIDER_NAME = "SunJSSE";
+  private static final String CONSCRYPT_PROVIDER_NAME = "Conscrypt";
 
   /**
    * Default TLS 1.3 named groups configured when Conscrypt security provider is present, organized
@@ -89,15 +96,17 @@ public class HttpJsonConscryptUtils {
 
   /**
    * Configures the given {@link NetHttpTransport.Builder} with Conscrypt as the security provider
-   * by default if Conscrypt is available. Users can customize the {@link NetHttpTransport.Builder}
-   * to use a different security provider.
+   * by default when Conscrypt is enabled and available. Skips Conscrypt and leaves the builder
+   * unchanged if disabled via {@code -Dcom.google.api.gax.httpjson.disableConscrypt=true} or {@code
+   * GOOGLE_SDK_JAVA_DISABLE_CONSCRYPT=true}, if the JVM's preferred TLS provider is neither {@code
+   * SunJSSE} nor {@code Conscrypt}, or if Conscrypt is unavailable.
    *
    * @param builder the {@link NetHttpTransport.Builder} to configure
    * @return the configured {@link NetHttpTransport.Builder}
    */
   public static NetHttpTransport.Builder configureConscryptSecurityProvider(
       NetHttpTransport.Builder builder) {
-    Provider conscryptProvider = ConscryptProviderHolder.INSTANCE;
+    Provider conscryptProvider = getConscryptProvider();
     if (conscryptProvider == null) {
       return builder;
     }
@@ -125,12 +134,60 @@ public class HttpJsonConscryptUtils {
   }
 
   /**
-   * Returns the Conscrypt {@link Provider} instance, or {@code null} if Conscrypt is unavailable.
+   * Returns the Conscrypt {@link Provider} instance, or {@code null} if Conscrypt is disabled,
+   * skipped because a non-default JVM TLS provider is preferred, or unavailable.
    *
-   * @return the Conscrypt provider or null
+   * @return the Conscrypt provider or {@code null}
    */
-  static Provider getConscryptProvider() {
+  public static Provider getConscryptProvider() {
+    if (!shouldUseConscrypt(
+        System.getProperty(DISABLE_CONSCRYPT_PROPERTY),
+        System.getenv(DISABLE_CONSCRYPT_ENV),
+        getPreferredTlsProviderName())) {
+      return null;
+    }
     return ConscryptProviderHolder.INSTANCE;
+  }
+
+  @VisibleForTesting
+  static boolean shouldUseConscrypt(
+      String disableProperty, String disableEnv, String preferredTlsProvider) {
+    if (disableProperty != null && !disableProperty.isEmpty()) {
+      if ("true".equalsIgnoreCase(disableProperty)) {
+        LOG.log(
+            Level.FINE,
+            "Conscrypt disabled via system property {0}. Using JVM default TLS provider.",
+            DISABLE_CONSCRYPT_PROPERTY);
+        return false;
+      }
+    } else if ("true".equalsIgnoreCase(disableEnv)) {
+      LOG.log(
+          Level.FINE,
+          "Conscrypt disabled via environment variable {0}. Using JVM default TLS provider.",
+          DISABLE_CONSCRYPT_ENV);
+      return false;
+    }
+
+    if (!SUN_JSSE_PROVIDER_NAME.equals(preferredTlsProvider)
+        && !CONSCRYPT_PROVIDER_NAME.equals(preferredTlsProvider)) {
+      LOG.log(
+          Level.FINE,
+          preferredTlsProvider == null
+              ? "Skipping Conscrypt because no preferred JVM TLS provider was found."
+              : "Skipping Conscrypt because preferred JVM TLS provider is {0}.",
+          preferredTlsProvider);
+      return false;
+    }
+
+    return true;
+  }
+
+  private static String getPreferredTlsProviderName() {
+    Provider[] providers = Security.getProviders("SSLContext.TLS");
+    if (providers == null || providers.length == 0) {
+      return null;
+    }
+    return providers[0].getName();
   }
 
   private HttpJsonConscryptUtils() {}
