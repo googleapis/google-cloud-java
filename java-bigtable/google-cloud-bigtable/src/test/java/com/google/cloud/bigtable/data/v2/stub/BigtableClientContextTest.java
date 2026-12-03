@@ -26,16 +26,34 @@ import static org.mockito.Mockito.withSettings;
 import com.google.api.client.json.gson.GsonFactory;
 import com.google.api.client.json.webtoken.JsonWebSignature;
 import com.google.api.gax.core.CredentialsProvider;
+import com.google.api.gax.core.FixedCredentialsProvider;
 import com.google.api.gax.core.FixedExecutorProvider;
 import com.google.api.gax.core.NoCredentialsProvider;
 import com.google.api.gax.grpc.GrpcTransportChannel;
+import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.api.gax.rpc.FixedTransportChannelProvider;
+import com.google.api.gax.rpc.UnauthenticatedException;
+import com.google.api.gax.rpc.UnavailableException;
 import com.google.auth.CredentialTypeForMetrics;
 import com.google.auth.Credentials;
+import com.google.auth.Retryable;
+import com.google.auth.oauth2.AccessToken;
+import com.google.auth.oauth2.ComputeEngineCredentials;
+import com.google.auth.oauth2.GdchCredentials;
+import com.google.auth.oauth2.OAuth2Credentials;
 import com.google.auth.oauth2.ServiceAccountJwtAccessCredentials;
+import com.google.bigtable.v2.BigtableGrpc;
+import com.google.bigtable.v2.ClientConfiguration;
+import com.google.bigtable.v2.GetClientConfigurationRequest;
+import com.google.bigtable.v2.PingAndWarmRequest;
+import com.google.bigtable.v2.PingAndWarmResponse;
+import com.google.cloud.bigtable.data.v2.FakeServiceBuilder;
 import com.google.cloud.bigtable.data.v2.internal.JwtCredentialsWithAudience;
 import com.google.cloud.bigtable.data.v2.stub.BigtableClientContext.BuiltinOtelFactory;
 import io.grpc.ManagedChannel;
+import io.grpc.ManagedChannelBuilder;
+import io.grpc.Server;
+import io.grpc.stub.StreamObserver;
 import io.opencensus.stats.Stats;
 import io.opencensus.tags.Tags;
 import java.io.IOException;
@@ -49,6 +67,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -156,6 +175,7 @@ class BigtableClientContextTest {
   void testNonJwtCredentialsSharedWithoutWrapping() throws Exception {
     Credentials nonJwtCreds = mock(Credentials.class, withSettings().withoutAnnotations());
     when(nonJwtCreds.getMetricsCredentialType()).thenReturn(CredentialTypeForMetrics.DO_NOT_SEND);
+    when(nonJwtCreds.getUniverseDomain()).thenReturn(Credentials.GOOGLE_DEFAULT_UNIVERSE);
     CredentialsProvider credentialsProvider =
         mock(CredentialsProvider.class, withSettings().withoutAnnotations());
     when(credentialsProvider.getCredentials()).thenReturn(nonJwtCreds);
@@ -209,6 +229,203 @@ class BigtableClientContextTest {
     assertThat(ex).hasMessageThat().contains("invalid JWT audience");
     assertThat(ex).hasCauseThat().isInstanceOf(URISyntaxException.class);
     assertThat(capturedMetricsCredentials).isEmpty();
+  }
+
+  private static class RetryableIOException extends IOException implements Retryable {
+    RetryableIOException(String message) {
+      super(message);
+    }
+
+    @Override
+    public boolean isRetryable() {
+      return true;
+    }
+
+    @Override
+    public int getRetryCount() {
+      return 1;
+    }
+  }
+
+  @Test
+  @SuppressWarnings("deprecation")
+  void testMismatchedUniverseDomainFailsBeforeStartupRpcs() throws Exception {
+    AtomicInteger pingAndWarmCount = new AtomicInteger();
+    AtomicInteger getClientConfigCount = new AtomicInteger();
+    Server server =
+        FakeServiceBuilder.create(
+                new BigtableGrpc.BigtableImplBase() {
+                  @Override
+                  public void pingAndWarm(
+                      PingAndWarmRequest request,
+                      StreamObserver<PingAndWarmResponse> responseObserver) {
+                    pingAndWarmCount.incrementAndGet();
+                    responseObserver.onNext(PingAndWarmResponse.getDefaultInstance());
+                    responseObserver.onCompleted();
+                  }
+
+                  @Override
+                  public void getClientConfiguration(
+                      GetClientConfigurationRequest request,
+                      StreamObserver<ClientConfiguration> responseObserver) {
+                    getClientConfigCount.incrementAndGet();
+                    responseObserver.onNext(ClientConfiguration.getDefaultInstance());
+                    responseObserver.onCompleted();
+                  }
+                })
+            .start();
+
+    try {
+      AtomicInteger metadataFetchCount = new AtomicInteger();
+      Credentials tpcCreds =
+          new OAuth2Credentials(new AccessToken("fake-tpc-token", null)) {
+            @Override
+            public String getUniverseDomain() {
+              return "s3nsapis.fr";
+            }
+
+            @Override
+            public Map<String, List<String>> getRequestMetadata(URI uri) throws IOException {
+              metadataFetchCount.incrementAndGet();
+              return super.getRequestMetadata(uri);
+            }
+          };
+
+      EnhancedBigtableStubSettings settings =
+          EnhancedBigtableStubSettings.newBuilder()
+              .setProjectId("fake-project")
+              .setInstanceId("fake-instance")
+              .setAppProfileId("fake-app-profile")
+              .setEndpoint("localhost:" + server.getPort())
+              .setCredentialsProvider(FixedCredentialsProvider.create(tpcCreds))
+              .setTransportChannelProvider(
+                  InstantiatingGrpcChannelProvider.newBuilder()
+                      .setChannelConfigurator(ManagedChannelBuilder::usePlaintext)
+                      .build())
+              .setBackgroundExecutorProvider(FixedExecutorProvider.create(executor))
+              .setRefreshingChannel(true)
+              .setSessionsEnabled(true)
+              .build();
+
+      UnauthenticatedException ex =
+          assertThrows(
+              UnauthenticatedException.class,
+              () ->
+                  BigtableClientContext.create(
+                      settings, Tags.getTagger(), Stats.getStatsRecorder(), capturingOtelFactory));
+      assertThat(ex).hasMessageThat().contains("googleapis.com");
+      assertThat(ex).hasMessageThat().contains("s3nsapis.fr");
+      assertThat(pingAndWarmCount.get()).isEqualTo(0);
+      assertThat(getClientConfigCount.get()).isEqualTo(0);
+      assertThat(metadataFetchCount.get()).isEqualTo(0);
+      assertThat(capturedMetricsCredentials).isEmpty();
+    } finally {
+      server.shutdownNow();
+    }
+  }
+
+  @Test
+  @SuppressWarnings("deprecation")
+  void testMatchingUniverseDomainAllowsStartupRpcs() throws Exception {
+    AtomicInteger pingAndWarmCount = new AtomicInteger();
+    AtomicInteger getClientConfigCount = new AtomicInteger();
+    Server server =
+        FakeServiceBuilder.create(
+                new BigtableGrpc.BigtableImplBase() {
+                  @Override
+                  public void pingAndWarm(
+                      PingAndWarmRequest request,
+                      StreamObserver<PingAndWarmResponse> responseObserver) {
+                    pingAndWarmCount.incrementAndGet();
+                    responseObserver.onNext(PingAndWarmResponse.getDefaultInstance());
+                    responseObserver.onCompleted();
+                  }
+
+                  @Override
+                  public void getClientConfiguration(
+                      GetClientConfigurationRequest request,
+                      StreamObserver<ClientConfiguration> responseObserver) {
+                    getClientConfigCount.incrementAndGet();
+                    responseObserver.onNext(ClientConfiguration.getDefaultInstance());
+                    responseObserver.onCompleted();
+                  }
+                })
+            .start();
+
+    try {
+      Credentials tpcCreds =
+          new OAuth2Credentials(new AccessToken("fake-tpc-token", null)) {
+            @Override
+            public String getUniverseDomain() {
+              return "s3nsapis.fr";
+            }
+          };
+
+      EnhancedBigtableStubSettings settings =
+          EnhancedBigtableStubSettings.newBuilder()
+              .setProjectId("fake-project")
+              .setInstanceId("fake-instance")
+              .setAppProfileId("fake-app-profile")
+              .setUniverseDomain("s3nsapis.fr")
+              .setEndpoint("localhost:" + server.getPort())
+              .setMtlsEndpoint(null)
+              .setCredentialsProvider(FixedCredentialsProvider.create(tpcCreds))
+              .setTransportChannelProvider(
+                  InstantiatingGrpcChannelProvider.newBuilder()
+                      .setChannelConfigurator(ManagedChannelBuilder::usePlaintext)
+                      .build())
+              .setBackgroundExecutorProvider(FixedExecutorProvider.create(executor))
+              .setRefreshingChannel(true)
+              .setSessionsEnabled(true)
+              .build();
+
+      BigtableClientContext ctx =
+          BigtableClientContext.create(
+              settings, Tags.getTagger(), Stats.getStatsRecorder(), capturingOtelFactory);
+      try {
+        assertThat(pingAndWarmCount.get()).isGreaterThan(0);
+        assertThat(getClientConfigCount.get()).isGreaterThan(0);
+      } finally {
+        ctx.close();
+      }
+    } finally {
+      server.shutdownNow();
+    }
+  }
+
+  @Test
+  void testValidateUniverseDomain_nullCredentialsNonGduThrows() {
+    assertThrows(
+        UnauthenticatedException.class,
+        () -> BigtableClientContext.validateUniverseDomain("s3nsapis.fr", null));
+  }
+
+  @Test
+  void testValidateUniverseDomain_gdchAndComputeEngineSkipValidation() throws IOException {
+    BigtableClientContext.validateUniverseDomain(
+        "s3nsapis.fr", mock(GdchCredentials.class, withSettings().withoutAnnotations()));
+    BigtableClientContext.validateUniverseDomain(
+        "s3nsapis.fr", mock(ComputeEngineCredentials.class, withSettings().withoutAnnotations()));
+  }
+
+  @Test
+  void testValidateUniverseDomain_ioExceptionMapsToUnavailableOrUnauthenticated()
+      throws IOException {
+    Credentials retryableCreds = mock(Credentials.class, withSettings().withoutAnnotations());
+    when(retryableCreds.getUniverseDomain()).thenThrow(new RetryableIOException("transient"));
+    assertThrows(
+        UnavailableException.class,
+        () ->
+            BigtableClientContext.validateUniverseDomain(
+                Credentials.GOOGLE_DEFAULT_UNIVERSE, retryableCreds));
+
+    Credentials fatalCreds = mock(Credentials.class, withSettings().withoutAnnotations());
+    when(fatalCreds.getUniverseDomain()).thenThrow(new IOException("fatal"));
+    assertThrows(
+        UnauthenticatedException.class,
+        () ->
+            BigtableClientContext.validateUniverseDomain(
+                Credentials.GOOGLE_DEFAULT_UNIVERSE, fatalCreds));
   }
 
   @SuppressWarnings("deprecation")
