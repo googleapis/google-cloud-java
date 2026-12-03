@@ -103,6 +103,26 @@ public final class ResumableMediaTest {
   }
 
   @Test
+  public void writerUrl_stripsHeaderProviderQuotaProject() throws Exception {
+    RecordingTransport transport = new RecordingTransport();
+    Storage storage =
+        HttpStorageOptions.newBuilder()
+            .setProjectId("p")
+            .setHost("http://localhost")
+            .setHeaderProvider(
+                FixedHeaderProvider.create(
+                    "x-custom", "v", "Authorization", "Bearer user", "X-Goog-User-Project", "up"))
+            .setTransportOptions(
+                HttpTransportOptions.newBuilder().setHttpTransportFactory(() -> transport).build())
+            .build()
+            .getService();
+    try (WriteChannel writer = storage.writer(new URL(SIGNED_URL_VALID))) {
+      writer.write(ByteBuffer.wrap(new byte[10]));
+    }
+    assertNoCredentials(transport);
+  }
+
+  @Test
   public void writerBlobInfo_requestsIncludeClientHeaders() throws Exception {
     RecordingTransport transport = new RecordingTransport();
     try (WriteChannel writer =
@@ -123,7 +143,8 @@ public final class ResumableMediaTest {
         .setProjectId("p")
         .setHost("http://localhost")
         .setQuotaProjectId("q")
-        .setHeaderProvider(FixedHeaderProvider.create("x-custom", "v"))
+        .setHeaderProvider(
+            FixedHeaderProvider.create("x-custom", "v", "Authorization", "Bearer user"))
         .setCredentials(
             GoogleCredentials.create(
                 new AccessToken("t", new Date(System.currentTimeMillis() + 3_600_000))))
