@@ -16,21 +16,45 @@
 
 package com.google.cloud.datastore;
 
+import static com.google.cloud.datastore.DatastoreUtils.isEmulator;
 import static com.google.cloud.datastore.DatastoreUtils.isLocalHost;
 import static com.google.cloud.datastore.DatastoreUtils.removeScheme;
 import static com.google.common.truth.Truth.assertThat;
 
+import com.google.cloud.NoCredentials;
+import com.google.cloud.datastore.v1.DatastoreSettings;
+import com.google.datastore.v1.client.DatastoreFactory;
 import org.junit.Test;
 
 public class DatastoreUtilsTest {
 
   @Test
+  public void testIsEmulator() {
+    DatastoreOptions noCredsRemoteHost =
+        DatastoreOptions.newBuilder()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .setHost("10.10.10.10:8081")
+            .build();
+    assertThat(isEmulator(noCredsRemoteHost)).isTrue();
+  }
+
+  @Test
   public void testIsLocalHost() {
     assertThat(isLocalHost(null)).isFalse();
     assertThat(isLocalHost("")).isFalse();
+    assertThat(isLocalHost("http://")).isFalse();
+    assertThat(isLocalHost("/path")).isFalse();
     assertThat(isLocalHost("http://localhost:9090")).isTrue();
     assertThat(isLocalHost("https://localhost:9090")).isTrue();
+    assertThat(isLocalHost("127.0.0.1:8081")).isTrue();
+    assertThat(isLocalHost("0.0.0.0:8081")).isTrue();
+    assertThat(isLocalHost("http://[::1]:8081")).isTrue();
     assertThat(isLocalHost("10.10.10.10:9090")).isFalse();
+    assertThat(isLocalHost(DatastoreSettings.getDefaultEndpoint())).isFalse();
+    assertThat(isLocalHost(DatastoreFactory.DEFAULT_HOST)).isFalse();
+    assertThat(isLocalHost("unresolvable.invalid:443")).isFalse();
+    assertThat(isLocalHost(":::invalid")).isFalse();
   }
 
   @Test
