@@ -202,7 +202,7 @@ public interface Dns extends Service<DnsOptions> {
 
     /**
      * Restricts the list to return only record sets of this type. If present, {@link
-     * RecordSetListOption#dnsName(String)} must also be present.
+     * #dnsName(String)} must also be present.
      */
     public static RecordSetListOption type(RecordSet.Type type) {
       return new RecordSetListOption(DnsRpc.Option.DNS_TYPE, type.name());

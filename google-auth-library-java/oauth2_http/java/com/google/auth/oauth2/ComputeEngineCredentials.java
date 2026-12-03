@@ -46,7 +46,6 @@ import com.google.api.client.json.JsonObjectParser;
 import com.google.api.client.util.GenericData;
 import com.google.auth.CredentialTypeForMetrics;
 import com.google.auth.Credentials;
-import com.google.auth.Retryable;
 import com.google.auth.ServiceAccountSigner;
 import com.google.auth.http.HttpTransportFactory;
 import com.google.auth.oauth2.MetricsUtils.RequestType;
@@ -84,7 +83,7 @@ import org.jspecify.annotations.Nullable;
  * <p>Fetches access tokens from the Google Compute Engine metadata server. When a workload
  * certificate for an agent identity is available, requests certificate-bound access tokens and ID
  * tokens by default (see {@code IdTokenProvider.Option.DISABLE_BOUND_ID_TOKEN} and the <a
- * href="https://cloud.google.com/java/getting-started/getting-started-with-google-auth-library#certificate-bound-tokens-for-agent-identities">Google
+ * href="https://docs.cloud.google.com/java/getting-started/getting-started-with-google-auth-library#certificate-bound-tokens-for-agent-identities">Google
  * Auth Library guide</a>).
  *
  * <p>These credentials use the IAM API to sign data. See {@link #sign(byte[])} for more details.
@@ -146,7 +145,8 @@ public class ComputeEngineCredentials extends GoogleCredentials
    *
    * <p>{@link GoogleAuthTransport} specifies how to authenticate to Google APIs.
    *
-   * <p>Behavior of setting {@link GoogleAuthTransport} / {@link BindingEnforcement}:
+   * <p>Behavior of setting {@link GoogleAuthTransport} / {@link
+   * ComputeEngineCredentials.BindingEnforcement}:
    *
    * <p>MTLS-bound token where binding enforcement depends on IAM policy: MTLS / IAM_POLICY
    *
@@ -176,7 +176,8 @@ public class ComputeEngineCredentials extends GoogleCredentials
    *
    * <p>{@link BindingEnforcement} specifies how binding info in tokens will be enforced.
    *
-   * <p>Behavior of setting {@link GoogleAuthTransport} / {@link BindingEnforcement}:
+   * <p>Behavior of setting {@link ComputeEngineCredentials.GoogleAuthTransport} / {@link
+   * BindingEnforcement}:
    *
    * <p>MTLS-bound token where binding enforcement depends on IAM policy: MTLS / {}, {} /
    * IAM_POLICY, MTLS / IAM_POLICY
@@ -303,8 +304,8 @@ public class ComputeEngineCredentials extends GoogleCredentials
    * <p>Any above value is cached for the credential lifetime.
    *
    * @throws IOException if a call to GCE metadata service was unsuccessful. Check if exception
-   *     implements the {@link Retryable} and {@code isRetryable()} will return true if the
-   *     operation may be retried.
+   *     implements the {@link com.google.auth.Retryable Retryable} and {@code isRetryable()} will
+   *     return true if the operation may be retried.
    * @return string representing a universe domain in the format some-domain.xyz
    */
   @Override
@@ -433,7 +434,10 @@ public class ComputeEngineCredentials extends GoogleCredentials
   @Override
   public AccessToken refreshAccessToken() throws IOException {
     String tokenUrl = createTokenUrlWithScopes();
-    String boundTokenPayload = AgentIdentityUtils.getBoundTokenPayload();
+    // Keep the CertInfo (not only its PEM payload) so the returned token records the certificate
+    // it is bound to. Callers that send the token over mTLS present exactly that certificate.
+    AgentIdentityUtils.CertInfo boundCertInfo = AgentIdentityUtils.getAgentIdentityCertInfo();
+    String boundTokenPayload = boundCertInfo != null ? boundCertInfo.getCertContent() : null;
     HttpRequest request =
         boundTokenPayload != null
             ? buildBoundTokenRequest(tokenUrl, boundTokenPayload)
@@ -481,6 +485,9 @@ public class ComputeEngineCredentials extends GoogleCredentials
         OAuth2Utils.validateInt32(responseData, "expires_in", PARSE_ERROR_PREFIX);
     long expiresAtMilliseconds = clock.currentTimeMillis() + expiresInSeconds * 1000;
 
+    if (boundCertInfo != null) {
+      return new BoundAccessToken(accessToken, new Date(expiresAtMilliseconds), boundCertInfo);
+    }
     return new AccessToken(accessToken, new Date(expiresAtMilliseconds));
   }
 
@@ -489,13 +496,13 @@ public class ComputeEngineCredentials extends GoogleCredentials
    *
    * @param targetAudience the aud: field the IdToken should include
    * @param options list of Credential specific options for the token. For example, an IDToken for a
-   *     ComputeEngineCredential could have the full formatted claims returned if
-   *     IdTokenProvider.Option.FORMAT_FULL) is provided as a list option. Valid option values are:
+   *     {@link ComputeEngineCredentials} could have the full formatted claims returned if {@link
+   *     IdTokenProvider.Option#FORMAT_FULL} is provided as a list option. Valid option values are:
    *     <br>
-   *     IdTokenProvider.Option.FORMAT_FULL<br>
-   *     IdTokenProvider.Option.LICENSES_TRUE<br>
-   *     IdTokenProvider.Option.DISABLE_BOUND_ID_TOKEN (request an ID token that is not bound to the
-   *     agent identity certificate)<br>
+   *     {@link IdTokenProvider.Option#FORMAT_FULL}<br>
+   *     {@link IdTokenProvider.Option#LICENSES_TRUE}<br>
+   *     {@link IdTokenProvider.Option#DISABLE_BOUND_ID_TOKEN} (request an ID token that is not
+   *     bound to the agent identity certificate)<br>
    *     If no options are set, the defaults are "&amp;format=standard&amp;licenses=false"
    * @throws IOException if the attempt to get an IdToken failed
    * @return IdToken object which includes the raw id_token, JsonWebSignature
@@ -873,26 +880,35 @@ public class ComputeEngineCredentials extends GoogleCredentials
    * @return signed bytes
    * @throws SigningException if the attempt to sign the provided bytes failed
    * @see <a
-   *     href="https://cloud.google.com/iam/credentials/reference/rest/v1/projects.serviceAccounts/signBlob">Blob
+   *     href="https://docs.cloud.google.com/iam/docs/reference/credentials/rest/v1/projects.serviceAccounts/signBlob">Blob
    *     Signing</a>
    */
   @Override
   public byte[] sign(byte[] toSign) {
     try {
       String account = getAccount();
+      String universeDomain;
+      try {
+        universeDomain = this.getUniverseDomain();
+      } catch (IOException ex) {
+        throw new SigningException("Failed to sign: Error obtaining universe domain", ex);
+      }
+      IamUtils.IamCallTarget target;
+      try {
+        target = IamUtils.resolveCallTarget(this, transportFactory, universeDomain);
+      } catch (IOException ex) {
+        throw new SigningException("Failed to sign: Error refreshing credentials", ex);
+      }
       return IamUtils.sign(
-          account,
-          this,
-          this.getUniverseDomain(),
-          transportFactory.create(),
+          String.format(IamUtils.IAM_SIGN_BLOB_ENDPOINT_FORMAT, target.endpointDomain, account),
+          target.credentials,
+          target.transportFactory.create(),
           toSign,
           Collections.<String, Object>emptyMap());
     } catch (SigningException ex) {
       throw ex;
     } catch (RuntimeException ex) {
       throw new SigningException("Signing failed", ex);
-    } catch (IOException ex) {
-      throw new SigningException("Failed to sign: Error obtaining universe domain", ex);
     }
   }
 

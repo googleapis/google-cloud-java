@@ -238,7 +238,7 @@ public class Job extends JobInfo {
     return getStatus() != null && JobStatus.State.DONE.equals(getStatus().getState());
   }
 
-  /** See {@link #waitFor(BigQueryRetryConfig, RetryOption...)} */
+  /** See {@link #waitFor(BigQueryRetryConfig, RetryOption[])} */
   public Job waitFor(RetryOption... waitOptions) throws InterruptedException {
     return waitForInternal(DEFAULT_RETRY_CONFIG, waitOptions);
   }

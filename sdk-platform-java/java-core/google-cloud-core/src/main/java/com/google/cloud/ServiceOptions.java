@@ -37,16 +37,20 @@ import com.google.api.core.CurrentMillisClock;
 import com.google.api.core.InternalApi;
 import com.google.api.gax.core.GaxProperties;
 import com.google.api.gax.retrying.RetrySettings;
+import com.google.api.gax.rpc.EndpointContext;
 import com.google.api.gax.rpc.FixedHeaderProvider;
 import com.google.api.gax.rpc.HeaderProvider;
 import com.google.api.gax.rpc.NoHeaderProvider;
 import com.google.api.gax.tracing.ApiTracer;
 import com.google.api.gax.tracing.ApiTracerFactory;
+import com.google.auth.ApiKeyCredentials;
 import com.google.auth.Credentials;
+import com.google.auth.http.HttpTransportFactory;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.auth.oauth2.QuotaProjectIdProvider;
 import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.google.cloud.spi.ServiceRpcFactory;
+import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
@@ -86,6 +90,8 @@ public abstract class ServiceOptions<
   private static final String DEFAULT_HOST = "https://www.googleapis.com";
   private static final String LEGACY_PROJECT_ENV_NAME = "GCLOUD_PROJECT";
   private static final String PROJECT_ENV_NAME = "GOOGLE_CLOUD_PROJECT";
+  private static final String GRPC_EXECUTOR_FACTORY_CLASS_NAME =
+      "com.google.cloud.grpc.GrpcTransportOptions$ExecutorFactory";
 
   private static final RetrySettings DEFAULT_RETRY_SETTINGS =
       getDefaultRetrySettingsBuilder().build();
@@ -98,6 +104,7 @@ public abstract class ServiceOptions<
   private final String projectId;
   private final String universeDomain;
   private final String host;
+  private volatile Boolean hasExplicitHost;
   private final RetrySettings retrySettings;
   private final String serviceRpcFactoryClassName;
   private final String serviceFactoryClassName;
@@ -152,7 +159,10 @@ public abstract class ServiceOptions<
     protected Builder(ServiceOptions<ServiceT, OptionsT> options) {
       projectId = options.projectId;
       universeDomain = options.universeDomain;
-      host = options.host;
+      // Copy only an explicit host so toBuilder().setUniverseDomain(...) recomputes defaults.
+      if (options.hasExplicitHost()) {
+        host = options.host;
+      }
       credentials = options.credentials;
       retrySettings = options.retrySettings;
       serviceFactory = options.serviceFactory;
@@ -191,8 +201,8 @@ public abstract class ServiceOptions<
     }
 
     /**
-     * Sets the project ID. If no project ID is set, {@link #getDefaultProjectId()} will be used to
-     * attempt getting the project ID from the environment.
+     * Sets the project ID. If no project ID is set, {@link ServiceOptions#getDefaultProjectId()}
+     * will be used to attempt getting the project ID from the environment.
      *
      * @return the builder
      */
@@ -217,10 +227,10 @@ public abstract class ServiceOptions<
      * Universe Domain value of `googleapis.com` and cloudasset.test.com would have a Universe
      * Domain of `test.com`.
      *
-     * <p>If this value is not set, the resolved UniverseDomain will default to `googleapis.com`.
+     * <p>If this value is not set, the {@code GOOGLE_CLOUD_UNIVERSE_DOMAIN} environment variable is
+     * used if set, otherwise the resolved UniverseDomain defaults to `googleapis.com`.
      *
-     * @throws NullPointerException if {@code universeDomain} is {@code null}. The resolved
-     *     universeDomain will be `googleapis.com` if this value is not set.
+     * @throws NullPointerException if {@code universeDomain} is {@code null}.
      */
     public B setUniverseDomain(String universeDomain) {
       this.universeDomain = checkNotNull(universeDomain);
@@ -358,7 +368,12 @@ public abstract class ServiceOptions<
               + "or the environment.  Please set a project ID using the builder.");
     }
     universeDomain = builder.universeDomain;
-    host = firstNonNull(builder.host, getDefaultHost());
+    hasExplicitHost = builder.host != null;
+    if (builder.host != null) {
+      host = builder.host;
+    } else {
+      host = getDefaultHost();
+    }
     credentials = builder.credentials != null ? builder.credentials : defaultCredentials();
     retrySettings = firstNonNull(builder.retrySettings, getDefaultRetrySettings());
     serviceFactory =
@@ -654,6 +669,15 @@ public abstract class ServiceOptions<
     return host;
   }
 
+  /**
+   * Returns whether a host was explicitly configured via {@link Builder#setHost(String)} rather
+   * than defaulted by {@link #getDefaultHost()}.
+   */
+  @InternalApi
+  public boolean hasExplicitHost() {
+    return Boolean.TRUE.equals(hasExplicitHost);
+  }
+
   /** Returns the authentication credentials. */
   public Credentials getCredentials() {
     return credentials;
@@ -783,16 +807,60 @@ public abstract class ServiceOptions<
 
   private void readObject(ObjectInputStream input) throws IOException, ClassNotFoundException {
     input.defaultReadObject();
-    serviceFactory = newInstance(serviceFactoryClassName);
-    serviceRpcFactory = newInstance(serviceRpcFactoryClassName);
+    serviceFactory = newInstance(serviceFactoryClassName, ServiceFactory.class);
+    serviceRpcFactory = newInstance(serviceRpcFactoryClassName, ServiceRpcFactory.class);
+    if (hasExplicitHost == null) {
+      hasExplicitHost = !Objects.equals(host, getDefaultHost());
+    }
+  }
+
+  /**
+   * @deprecated Use {@link #newInstance(String, Class)} instead to validate the expected type.
+   */
+  @Deprecated
+  @InternalApi
+  public static <T> T newInstance(String className) throws IOException, ClassNotFoundException {
+    ClassLoader classLoader = ServiceOptions.class.getClassLoader();
+    // Avoid running static initializers before verifying the class type.
+    Class<?> clazz = Class.forName(className, false, classLoader);
+    if (!isAllowedFactoryClass(clazz, classLoader)) {
+      throw new IOException("Class " + className + " is not an allowed factory type");
+    }
+    return instantiate(clazz);
+  }
+
+  @InternalApi
+  public static <T> T newInstance(String className, Class<?> expected)
+      throws IOException, ClassNotFoundException {
+    // Avoid running static initializers before verifying the class type.
+    Class<?> clazz = Class.forName(className, false, ServiceOptions.class.getClassLoader());
+    if (!expected.isAssignableFrom(clazz)) {
+      throw new IOException("Class " + className + " is not assignable to " + expected.getName());
+    }
+    return instantiate(clazz);
+  }
+
+  private static boolean isAllowedFactoryClass(Class<?> clazz, ClassLoader classLoader) {
+    if (ServiceFactory.class.isAssignableFrom(clazz)
+        || ServiceRpcFactory.class.isAssignableFrom(clazz)
+        || HttpTransportFactory.class.isAssignableFrom(clazz)) {
+      return true;
+    }
+    // google-cloud-core-grpc depends on google-cloud-core, so resolve ExecutorFactory by name.
+    try {
+      Class<?> executorFactory =
+          Class.forName(GRPC_EXECUTOR_FACTORY_CLASS_NAME, false, classLoader);
+      return executorFactory.isAssignableFrom(clazz);
+    } catch (ClassNotFoundException e) {
+      return false;
+    }
   }
 
   @SuppressWarnings("unchecked")
-  @InternalApi
-  public static <T> T newInstance(String className) throws IOException, ClassNotFoundException {
+  private static <T> T instantiate(Class<?> clazz) throws IOException {
     try {
-      return (T) Class.forName(className).newInstance();
-    } catch (InstantiationException | IllegalAccessException e) {
+      return (T) clazz.getDeclaredConstructor().newInstance();
+    } catch (ReflectiveOperationException e) {
       throw new IOException(e);
     }
   }
@@ -854,27 +922,51 @@ public abstract class ServiceOptions<
   }
 
   /**
+   * Returns the resolved universe domain using the precedence:
+   *
+   * <ol>
+   *   <li>Explicitly configured {@link #getUniverseDomain()}
+   *   <li>{@code GOOGLE_CLOUD_UNIVERSE_DOMAIN} environment variable
+   *   <li>Default {@link Credentials#GOOGLE_DEFAULT_UNIVERSE} ({@code googleapis.com})
+   * </ol>
+   *
+   * @throws IllegalArgumentException if the resolved universe domain is empty
+   */
+  @InternalApi
+  public String resolveUniverseDomain() {
+    String resolved = universeDomain;
+    if (resolved == null) {
+      resolved = getUniverseDomainFromEnv();
+    }
+    if (resolved == null) {
+      return Credentials.GOOGLE_DEFAULT_UNIVERSE;
+    }
+    if (resolved.isEmpty()) {
+      throw new IllegalArgumentException("The universe domain cannot be empty");
+    }
+    return resolved;
+  }
+
+  @VisibleForTesting
+  String getUniverseDomainFromEnv() {
+    return System.getenv(EndpointContext.GOOGLE_CLOUD_UNIVERSE_DOMAIN);
+  }
+
+  /**
    * Returns the resolved host for the Service to connect to Google Cloud
    *
-   * <p>The resolved host will be in `https://{serviceName}.{resolvedUniverseDomain}` format. The
-   * resolvedUniverseDomain will be set to `googleapis.com` if universeDomain is null. The format is
-   * similar to the DEFAULT_HOST value in java-core.
+   * <p>The resolved host will be in `https://{serviceName}.{resolvedUniverseDomain}` format, where
+   * {@code resolvedUniverseDomain} is determined by {@link #resolveUniverseDomain()}. If the user
+   * explicitly configured a host other than {@code DEFAULT_HOST} via {@link
+   * Builder#setHost(String)}, that host is returned as-is.
    *
    * @see <a
    *     href="https://github.com/googleapis/google-cloud-java/blob/e50b96b70826f173e6d23278fea96c2af9b6e817/sdk-platform-java/java-core/google-cloud-core/src/main/java/com/google/cloud/ServiceOptions.java#L86">DEFAULT_HOST</a>
    */
   @InternalApi
   public String getResolvedHost(String serviceName) {
-    if (universeDomain != null && universeDomain.isEmpty()) {
-      throw new IllegalArgumentException("The universe domain cannot be empty");
-    }
-    String resolvedUniverseDomain =
-        universeDomain != null ? universeDomain : Credentials.GOOGLE_DEFAULT_UNIVERSE;
-    // The host value set to DEFAULT_HOST if the user didn't configure a host. If the
-    // user set a host the library uses that value, otherwise, construct the host for the user.
-    // The DEFAULT_HOST value is not a valid host for handwritten libraries and should be
-    // overriden to include the serviceName.
-    if (!DEFAULT_HOST.equals(host)) {
+    String resolvedUniverseDomain = resolveUniverseDomain();
+    if (hasExplicitHost() && !DEFAULT_HOST.equals(host)) {
       return host;
     }
     return "https://" + serviceName + "." + resolvedUniverseDomain;
@@ -885,22 +977,20 @@ public abstract class ServiceOptions<
    * removed in the future when Apiary clients can resolve their endpoints. Returns the host to be
    * used as the rootUrl.
    *
-   * <p>The resolved host will be in `https://{serviceName}.{resolvedUniverseDomain}/` format. The
-   * resolvedUniverseDomain will be set to `googleapis.com` if universeDomain is null.
-   *
-   * <p>The host value is set to DEFAULT_HOST if the user didn't configure a host. Returns the host
-   * value the user set, otherwise constructs the host for the user.
+   * <p>The resolved host will be in `https://{serviceName}.{resolvedUniverseDomain}/` format, where
+   * {@code resolvedUniverseDomain} is determined by {@link #resolveUniverseDomain()}. If the user
+   * explicitly configured a host other than {@code DEFAULT_HOST} via {@link
+   * Builder#setHost(String)}, that host is returned as-is.
    *
    * @see <a
    *     href="https://github.com/googleapis/google-api-java-client/blob/76765d5f9689be9d266a7d62fa6ffb4cabf701f5/google-api-client/src/main/java/com/google/api/client/googleapis/services/AbstractGoogleClient.java#L49">rootUrl</a>
    */
   @InternalApi
   public String getResolvedApiaryHost(String serviceName) {
-    if (!DEFAULT_HOST.equals(host)) {
+    String resolvedUniverseDomain = resolveUniverseDomain();
+    if (hasExplicitHost() && !DEFAULT_HOST.equals(host)) {
       return host;
     }
-    String resolvedUniverseDomain =
-        universeDomain != null ? universeDomain : Credentials.GOOGLE_DEFAULT_UNIVERSE;
     return "https://" + serviceName + "." + resolvedUniverseDomain + "/";
   }
 
@@ -909,12 +999,21 @@ public abstract class ServiceOptions<
    * this is only intended for BigQuery and Storage Apiary Wrapped Libraries.
    *
    * <p>This validation call should be made prior to any RPC invocation. This call is used to gate
-   * the RPC invocation if there is no valid universe domain.
+   * the RPC invocation if there is no valid universe domain. Validation is skipped for {@link
+   * ApiKeyCredentials} because API keys do not carry universe domain metadata.
    */
   @InternalApi
   public boolean hasValidUniverseDomain() throws IOException {
-    String resolvedUniverseDomain =
-        universeDomain != null ? universeDomain : Credentials.GOOGLE_DEFAULT_UNIVERSE;
-    return resolvedUniverseDomain.equals(getCredentials().getUniverseDomain());
+    String resolvedUniverseDomain = resolveUniverseDomain();
+    Credentials credentials = getCredentials();
+    // API keys carry no universe domain metadata. Callers are responsible for ensuring the API key
+    // belongs to the configured universe domain.
+    if (credentials instanceof ApiKeyCredentials) {
+      return true;
+    }
+    // Fall back to GDU when credentials are null to match EndpointContext and HttpTransportOptions.
+    String credentialsUniverseDomain =
+        credentials != null ? credentials.getUniverseDomain() : Credentials.GOOGLE_DEFAULT_UNIVERSE;
+    return resolvedUniverseDomain.equals(credentialsUniverseDomain);
   }
 }

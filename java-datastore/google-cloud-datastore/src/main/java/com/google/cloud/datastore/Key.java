@@ -27,10 +27,10 @@ import java.net.URLEncoder;
 
 /**
  * A key that is guaranteed to be complete and could be used to reference a Google Cloud Datastore
- * {@link Entity}. This class is immutable.
+ * {@link com.google.cloud.datastore.Entity Entity}. This class is immutable.
  *
- * @see <a href="https://cloud.google.com/datastore/docs/concepts/entities">Google Cloud Datastore
- *     Entities, Properties, and Keys</a>
+ * @see <a href="https://docs.cloud.google.com/datastore/docs/concepts/entities">Google Cloud
+ *     Datastore Entities, Properties, and Keys</a>
  */
 public final class Key extends IncompleteKey {
 
