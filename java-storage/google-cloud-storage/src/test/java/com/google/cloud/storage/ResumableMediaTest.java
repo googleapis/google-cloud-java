@@ -49,6 +49,8 @@ public final class ResumableMediaTest {
       "http://localhost/test-bucket/test1.txt?GoogAccessId=testClient-test@test.com&Expires=1553839761&Signature=MJUBXAZ7";
   private static final String SIGNED_URL_VALID =
       "http://localhost/test-bucket/test1.txt?GoogleAccessId=testClient-test@test.com&Expires=1553839761&Signature=MJUBXAZ7";
+  private static final String SIGNED_URL_V4_VALID =
+      "http://localhost/test-bucket/test1.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=c&X-Goog-Date=20260101T000000Z&X-Goog-Expires=60&X-Goog-SignedHeaders=host&X-Goog-Signature=MJUBXAZ7";
 
   @Test
   public void startUploadForSignedUrl_expectStorageException_whenUrlInvalid() throws Exception {
@@ -90,6 +92,17 @@ public final class ResumableMediaTest {
   }
 
   @Test
+  public void writerUrl_v4_requestsDoNotIncludeCredentials() throws Exception {
+    RecordingTransport transport = new RecordingTransport();
+    try (WriteChannel writer = newStorage(transport).writer(new URL(SIGNED_URL_V4_VALID))) {
+      writer.write(ByteBuffer.wrap(new byte[10]));
+    }
+
+    assertThat(transport.methods).containsExactly("POST", "PUT").inOrder();
+    assertSignedUrlHeaders(transport);
+  }
+
+  @Test
   public void writerUrl_restoredWriterRequestsDoNotIncludeCredentials() throws Exception {
     RecordingTransport transport = new RecordingTransport();
     RestorableState<WriteChannel> state =
@@ -119,7 +132,7 @@ public final class ResumableMediaTest {
     try (WriteChannel writer = storage.writer(new URL(SIGNED_URL_VALID))) {
       writer.write(ByteBuffer.wrap(new byte[10]));
     }
-    assertNoCredentials(transport);
+    assertSignedUrlHeaders(transport);
   }
 
   @Test
