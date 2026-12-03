@@ -340,11 +340,21 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
     envResolver = System::getenv;
   }
 
-  static @Nullable String resolveConfiguredUniverseDomain(@Nullable String explicitUniverseDomain) {
-    if (explicitUniverseDomain != null) {
-      return explicitUniverseDomain;
+  /**
+   * Returns the explicitly configured or environment universe domain, or {@code null} if unset.
+   *
+   * @throws IllegalArgumentException if the resolved universe domain is empty
+   */
+  private static @Nullable String resolveConfiguredUniverseDomain(
+      @Nullable String explicitUniverseDomain) {
+    String resolved =
+        explicitUniverseDomain != null
+            ? explicitUniverseDomain
+            : envResolver.apply(EndpointContext.GOOGLE_CLOUD_UNIVERSE_DOMAIN);
+    if (resolved != null && resolved.isEmpty()) {
+      throw new IllegalArgumentException("The universe domain cannot be empty");
     }
-    return envResolver.apply(EndpointContext.GOOGLE_CLOUD_UNIVERSE_DOMAIN);
+    return resolved;
   }
 
   @Nullable String getConfiguredUniverseDomain() {
@@ -354,6 +364,12 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
   @NonNull String getResolvedUniverseDomain() {
     return MoreObjects.firstNonNull(
         getConfiguredUniverseDomain(), Credentials.GOOGLE_DEFAULT_UNIVERSE);
+  }
+
+  @Override
+  @InternalApi
+  public String resolveUniverseDomain() {
+    return getResolvedUniverseDomain();
   }
 
   /**

@@ -573,7 +573,7 @@ public final class StorageOptionsTest {
   }
 
   @Test
-  public void resolvesDefaultHostFromConfiguredUniverseDomain() {
+  public void resolvesDefaultHostFromConfiguredUniverseDomain() throws Exception {
     Map<String, String> env = new HashMap<>();
     env.put(EndpointContext.GOOGLE_CLOUD_UNIVERSE_DOMAIN, "custom.example.com");
     StorageOptions.setEnvResolverForTesting(env::get);
@@ -581,6 +581,23 @@ public final class StorageOptionsTest {
     HttpStorageOptions httpOptions = StorageOptions.http().setProjectId("test-proj").build();
     assertThat(httpOptions.getUniverseDomain()).isNull();
     assertThat(httpOptions.getHost()).isEqualTo("https://storage.custom.example.com/");
+    assertThat(httpOptions.resolveUniverseDomain()).isEqualTo("custom.example.com");
+
+    forEachTransport(
+        builder -> {
+          IllegalArgumentException explicitEmptyError =
+              assertThrows(
+                  IllegalArgumentException.class,
+                  () ->
+                      builder
+                          .setProjectId("test-proj")
+                          .setHost("http://localhost:8080")
+                          .setUniverseDomain("")
+                          .build());
+          assertThat(explicitEmptyError)
+              .hasMessageThat()
+              .isEqualTo("The universe domain cannot be empty");
+        });
 
     HttpStorageOptions rebuiltDefaultHttp =
         httpOptions.toBuilder().setUniverseDomain("other.example.com").build();
@@ -664,5 +681,26 @@ public final class StorageOptionsTest {
             .build()
             .constructUnsignedPayload();
     assertThat(new String(signedPayload.get(), UTF_8)).isEqualTo(expectedExtHeaderPayload);
+
+    env.put(EndpointContext.GOOGLE_CLOUD_UNIVERSE_DOMAIN, "");
+    forEachTransport(
+        builder -> {
+          IllegalArgumentException emptyUniverseError =
+              assertThrows(
+                  IllegalArgumentException.class, () -> builder.setProjectId("test-proj").build());
+          assertThat(emptyUniverseError)
+              .hasMessageThat()
+              .isEqualTo("The universe domain cannot be empty");
+        });
+    forEachTransport(
+        builder -> {
+          IllegalArgumentException emptyUniverseCustomHostError =
+              assertThrows(
+                  IllegalArgumentException.class,
+                  () -> builder.setProjectId("test-proj").setHost("http://localhost:8080").build());
+          assertThat(emptyUniverseCustomHostError)
+              .hasMessageThat()
+              .isEqualTo("The universe domain cannot be empty");
+        });
   }
 }
