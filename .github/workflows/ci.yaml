@@ -453,9 +453,22 @@ jobs:
         distribution: temurin
         cache: maven
     - name: Install Maven modules to local Maven repository
-      run: .kokoro/build.sh
-      env:
-        JOB_TYPE: install
+      shell: bash
+      run: |
+        # validate-bom checks POM and coordinate resolution without reading .class bytecode.
+        mkdir -p "${HOME}/.m2"
+        cp settings.xml "${HOME}/.m2"
+        mvn jar:jar jar:test-jar install:install -B -ntp \
+          -pl sdk-platform-java/java-core/google-cloud-core,java-spanner/google-cloud-spanner
+        mvn install -Pquick-build -B -ntp -T 1C \
+          -Dmaven.main.skip=true \
+          -Dmaven.test.skip=true \
+          -Dmaven.resources.skip=true \
+          -Dmaven.javadoc.skip=true \
+          -Dmaven.source.skip=true \
+          -Dprotoc.skip=true \
+          -Dexec.skip=true \
+          -DskipShade=true
     - name: Validate gapic-libraries-bom
       uses: googleapis/java-cloud-bom/tests/validate-bom@a634dd9327474415b45a6c1c0e42c3375800a249 # v26.84.0
       with:

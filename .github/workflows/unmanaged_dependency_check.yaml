@@ -46,7 +46,18 @@ jobs:
       - name: Install all modules
         shell: bash
         run: |
-          mvn install -Pquick-build -DskipTests -B -ntp -T 1C
+          # UnmanagedDependencyCheck resolves POM metadata and artifact coordinates without reading .class bytecode.
+          mvn jar:jar jar:test-jar install:install -B -ntp \
+            -pl sdk-platform-java/java-core/google-cloud-core,java-spanner/google-cloud-spanner
+          mvn install -Pquick-build -B -ntp -T 1C \
+            -Dmaven.main.skip=true \
+            -Dmaven.test.skip=true \
+            -Dmaven.resources.skip=true \
+            -Dmaven.javadoc.skip=true \
+            -Dmaven.source.skip=true \
+            -Dprotoc.skip=true \
+            -Dexec.skip=true \
+            -DskipShade=true
       - name: Unmanaged dependency check
         uses: ./sdk-platform-java/java-shared-dependencies/unmanaged-dependency-check
         with:

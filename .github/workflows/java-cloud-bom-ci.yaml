@@ -89,7 +89,24 @@ jobs:
         java-version: 11
         cache: maven
     - run: java -version
-    - name: Install modules locally
+    - name: Install modules locally (metadata only)
+      if: github.head_ref != 'release-please--branches--main'
+      # Non-release PRs only run validate-bom, which checks POM and coordinate resolution without reading .class bytecode.
+      run: |
+        mvn jar:jar jar:test-jar install:install -B -ntp \
+          -pl sdk-platform-java/java-core/google-cloud-core,java-spanner/google-cloud-spanner
+        mvn install -B -ntp -Pquick-build -T 1C \
+          -Dmaven.main.skip=true \
+          -Dmaven.test.skip=true \
+          -Dmaven.resources.skip=true \
+          -Dmaven.javadoc.skip=true \
+          -Dmaven.source.skip=true \
+          -Dprotoc.skip=true \
+          -Dexec.skip=true \
+          -DskipShade=true
+    - name: Install modules locally (full compile for release checks)
+      if: github.head_ref == 'release-please--branches--main'
+      # Release PRs run BomContentTest#testLibrariesBom (assertUniqueClasses), which scans compiled .class files.
       # Parallel in-process javac (-T 1C) intermittently hits type-inference races across
       # generated grpc-* modules. Use -fae so independent modules still finish in parallel,
       # then fall back to a single-threaded install (Maven skips already-compiled modules).
