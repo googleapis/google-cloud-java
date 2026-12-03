@@ -1080,6 +1080,12 @@ public class Blob extends BlobInfo {
    *   <li>The default credentials, if no credentials were passed to {@link StorageOptions}
    * </ol>
    *
+   * <p>Warning: By default, {@code signUrl} uses V2 signing. For V2 Signed URLs, query parameters
+   * are not used to compute the signature, so query parameters can be added, removed, or altered
+   * after the URL has been signed. Pass {@link SignUrlOption#withV4Signature()} to use V4 signing
+   * instead, as query parameters cannot be added, removed, or altered after a V4 signature is
+   * generated.
+   *
    * <p>Example of creating a signed URL for the blob that is valid for 2 weeks, using the default
    * credentials for signing the URL:
    *
