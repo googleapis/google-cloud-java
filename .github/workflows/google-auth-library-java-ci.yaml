@@ -134,7 +134,7 @@ jobs:
       env:
         BUILD_SUBDIR: google-auth-library-java
         JOB_TYPE: test
-        SUREFIRE_JVM_OPT: "-P '!slf4j2x,slf4j2x-test'"
+        SUREFIRE_JVM_OPT: "-P !slf4j2x,slf4j2x-test"
   clirr:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
