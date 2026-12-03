@@ -293,10 +293,13 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
   `EnableDiagnosticTelemetry` opt-out (`0` or `false`) in any source always wins.
 - `DatabaseMetaData.getURL()` returns only the connection endpoint, without any
   connection properties, so it cannot be used to open a second connection.
-- `Driver.getPropertyInfo()` returns `null` as the value of credential properties.
+- `Driver.getPropertyInfo()` returns `null` as the value of credentials and of any
+  other property that is not on the driver's safe-to-log list.
 - `Labels` and `QueryProperties` reject duplicate or empty keys.
 - `Properties` keys that contain `;`, `=`, control characters, or leading or
   trailing spaces are ignored with a warning.
+- Empty values (`""`), whether from `Properties` or `DataSource` setters, are
+  treated as unset.
 
 ---
 
