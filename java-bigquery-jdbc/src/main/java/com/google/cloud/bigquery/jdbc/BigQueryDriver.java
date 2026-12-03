@@ -544,31 +544,71 @@ public class BigQueryDriver implements Driver {
    * @param url the BigQuery connection URL
    * @param info a proposed list BigQuery connection properties
    * @return an array of {@code DriverPropertyInfo} objects describing possible properties.
+   * @throws SQLException if the connection URL or properties cannot be parsed
    * @see Driver#getPropertyInfo(String, Properties)
    */
   @Override
-  public DriverPropertyInfo[] getPropertyInfo(String url, Properties info) {
-    LOG.finest("++enter++");
-    String connectionUri =
-        BigQueryJdbcUrlUtility.appendPropertiesToURL(url.substring(5), this.toString(), info);
-    List<DriverPropertyInfo> propertyInfoList = new ArrayList<>();
+  public DriverPropertyInfo[] getPropertyInfo(String url, Properties info) throws SQLException {
+    try {
+      return describeProperties(url, info);
+    } catch (BigQueryJdbcRuntimeException | IllegalArgumentException e) {
+      throw new BigQueryJdbcException("Failed to parse connection URL properties", e);
+    }
+  }
 
-    for (BigQueryConnectionProperty prop : BigQueryJdbcUrlUtility.VALID_PROPERTIES) {
+  private DriverPropertyInfo[] describeProperties(String url, Properties info) {
+    LOG.finest("++enter++");
+    if (url == null || !url.startsWith("jdbc:bigquery:")) {
+      return new DriverPropertyInfo[0];
+    }
+    BigQueryJdbcUrlUtility.ParsedConnectionUrl parsedUrl =
+        BigQueryJdbcUrlUtility.parseConnectionUrl(url);
+    Map<String, String> mergedConnectionProperties =
+        new LinkedHashMap<>(parsedUrl.validateAndGetProperties());
+    ValidatedConnectionProperties propertiesOverrides = validateAndCanonicalizeProperties(info);
+    mergedConnectionProperties.putAll(propertiesOverrides.canonicalProperties);
+    // Mirror connect(): an EnableDiagnosticTelemetry opt-out from any source wins.
+    String telemetryPropertyName = BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME;
+    if (isTelemetryOptOut(parsedUrl.getPreConnectProperty(telemetryPropertyName))
+        || isTelemetryOptOut(propertiesOverrides.canonicalProperties.get(telemetryPropertyName))) {
+      mergedConnectionProperties.put(telemetryPropertyName, "false");
+    }
+
+    List<DriverPropertyInfo> propertyInfoList = new ArrayList<>();
+    for (BigQueryConnectionProperty connectionProperty : BigQueryJdbcUrlUtility.VALID_PROPERTIES) {
+      String propertyName = connectionProperty.getName();
       DriverPropertyInfo driverProperty =
           new DriverPropertyInfo(
-              prop.getName(),
-              BigQueryJdbcUrlUtility.parseUriProperty(connectionUri, prop.getName()));
-      driverProperty.description = prop.getDescription();
+              propertyName,
+              redactPropertyInfoValue(propertyName, mergedConnectionProperties.get(propertyName)));
+      driverProperty.description = connectionProperty.getDescription();
       propertyInfoList.add(driverProperty);
     }
 
-    DataSource ds = DataSource.fromUrl(connectionUri);
-    Map<String, String> oAuthProperties =
-        BigQueryJdbcOAuthUtility.parseOAuthProperties(ds, this.toString());
-    for (Map.Entry<String, String> authProperty : oAuthProperties.entrySet()) {
-      propertyInfoList.add(new DriverPropertyInfo(authProperty.getKey(), authProperty.getValue()));
+    if (mergedConnectionProperties.containsKey(BigQueryJdbcUrlUtility.OAUTH_TYPE_PROPERTY_NAME)) {
+      DataSource parsedDataSource =
+          DataSource.fromCanonicalProperties(
+              parsedUrl.toSanitizedDisplayUrl(), mergedConnectionProperties);
+      Map<String, String> oAuthProperties =
+          BigQueryJdbcOAuthUtility.parseOAuthProperties(parsedDataSource, this.toString());
+      for (Map.Entry<String, String> authProperty : oAuthProperties.entrySet()) {
+        propertyInfoList.add(
+            new DriverPropertyInfo(
+                authProperty.getKey(),
+                redactPropertyInfoValue(authProperty.getKey(), authProperty.getValue())));
+      }
     }
     return propertyInfoList.toArray(new DriverPropertyInfo[0]);
+  }
+
+  private static String redactPropertyInfoValue(String propertyName, String propertyValue) {
+    // Return null (per JDBC Driver.getPropertyInfo contract) for non-allowlisted secret properties
+    // rather than plaintext or "*****", preventing credential disclosure and ensuring GUI/BI tools
+    // never resubmit a masked placeholder as a live credential.
+    if (!BigQueryConnection.isSafeToLogProperty(propertyName)) {
+      return null;
+    }
+    return propertyValue;
   }
 
   @Override

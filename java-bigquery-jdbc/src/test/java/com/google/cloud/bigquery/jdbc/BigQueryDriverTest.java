@@ -96,7 +96,7 @@ public class BigQueryDriverTest extends BigQueryJdbcLoggingBaseTest {
   }
 
   @Test
-  public void testGetPropertyInfoReturnsValidProperties() {
+  public void testGetPropertyInfoReturnsValidProperties() throws SQLException {
     DriverPropertyInfo[] res =
         bigQueryDriver.getPropertyInfo(
             "jdbc:bigquery:https://google.com:8080;projectId=123456;OAuthType=3", new Properties());
@@ -604,5 +604,84 @@ public class BigQueryDriverTest extends BigQueryJdbcLoggingBaseTest {
     Assertions.assertThrows(
         BigQueryJdbcException.class,
         () -> bigQueryDriver.connect(baseConnectionUrl, invalidJobCreationModeProperties));
+  }
+
+  @Test
+  public void testGetPropertyInfo_returnsNullForSecretsAndHandlesInvalidUrls() throws SQLException {
+    String connectionUrl =
+        "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;"
+            + "ProjectId=visible-proj;OAuthType=2;Location=US";
+    Properties credentialProperties = new Properties();
+    credentialProperties.setProperty("OAuthAccessToken", "live_access_secret");
+    credentialProperties.setProperty("SSLTrustStorePwd", "live_ts_secret");
+    credentialProperties.setProperty("gcpTelemetryCredentials", "live_otel_secret");
+    credentialProperties.setProperty(
+        "BYOID_CredentialSource", "{\"headers\":{\"Authorization\":\"Bearer live\"}}");
+
+    DriverPropertyInfo[] propertyInfos =
+        bigQueryDriver.getPropertyInfo(connectionUrl, credentialProperties);
+    String projectIdValue = null;
+    for (DriverPropertyInfo propertyInfo : propertyInfos) {
+      if ("ProjectId".equals(propertyInfo.name)) {
+        projectIdValue = propertyInfo.value;
+      }
+      if (!BigQueryConnection.isSafeToLogProperty(propertyInfo.name)) {
+        assertThat(propertyInfo.value).isNull();
+      }
+      if (propertyInfo.value != null) {
+        assertThat(propertyInfo.value).doesNotContain("live_");
+        assertThat(propertyInfo.value).doesNotContain("Bearer live");
+      }
+    }
+    assertThat(projectIdValue).isEqualTo("visible-proj");
+
+    // Service Account (OAuthType=0) and Refresh Token (OAuthType=2) secrets also return null.
+    Properties serviceAccountProperties = new Properties();
+    serviceAccountProperties.setProperty("OAuthType", "0");
+    serviceAccountProperties.setProperty(
+        "OAuthServiceAcctEmail", "sa@proj.iam.gserviceaccount.com");
+    serviceAccountProperties.setProperty("OAuthPvtKey", "live_private_key_pem");
+    serviceAccountProperties.setProperty("OAuthP12Password", "live_p12_secret");
+    for (DriverPropertyInfo propertyInfo :
+        bigQueryDriver.getPropertyInfo(
+            "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;ProjectId=p",
+            serviceAccountProperties)) {
+      if (!BigQueryConnection.isSafeToLogProperty(propertyInfo.name)) {
+        assertThat(propertyInfo.value).isNull();
+      }
+    }
+
+    // Null, short, or non-jdbc:bigquery URLs must not throw NPE/SIOOBE.
+    assertThat(bigQueryDriver.getPropertyInfo(null, credentialProperties)).isEmpty();
+    assertThat(bigQueryDriver.getPropertyInfo("bad", credentialProperties)).isEmpty();
+    assertThat(bigQueryDriver.getPropertyInfo("jdbc:other://host", credentialProperties)).isEmpty();
+
+    // Key injection in getPropertyInfo Properties is ignored rather than applied.
+    Properties injectedKeyProperties = new Properties();
+    injectedKeyProperties.setProperty(
+        "custom=1;EndpointOverrides", "BIGQUERY=https://127.0.0.1:8443");
+    for (DriverPropertyInfo propertyInfo :
+        bigQueryDriver.getPropertyInfo(connectionUrl, injectedKeyProperties)) {
+      if (BigQueryJdbcUrlUtility.ENDPOINT_OVERRIDES_PROPERTY_NAME.equals(propertyInfo.name)) {
+        assertThat(propertyInfo.value).isNull();
+      }
+    }
+  }
+
+  @Test
+  public void testGetPropertyInfo_reportsTelemetryOptOutFromAnySource() throws SQLException {
+    String urlWithTelemetryOptOut = VALID_TOKEN_URL + "EnableDiagnosticTelemetry=0;";
+    Properties telemetryOptInProperties = new Properties();
+    telemetryOptInProperties.setProperty("EnableDiagnosticTelemetry", "1");
+    boolean telemetryPropertyReported = false;
+    for (DriverPropertyInfo propertyInfo :
+        bigQueryDriver.getPropertyInfo(urlWithTelemetryOptOut, telemetryOptInProperties)) {
+      if (BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME.equals(
+          propertyInfo.name)) {
+        telemetryPropertyReported = true;
+        assertThat(propertyInfo.value).isEqualTo("false");
+      }
+    }
+    assertThat(telemetryPropertyReported).isTrue();
   }
 }
