@@ -57,6 +57,7 @@ import org.jspecify.annotations.Nullable;
  * <pre>{@code
  * String credPath = "/path/to/svc_account.json";
  * String targetAudience = "https://example.com";
+ * IdTokenCredentials tokenCredential;
  *
  * // For Application Default Credentials (as ServiceAccountCredentials)
  * // export GOOGLE_APPLICATION_CREDENTIALS=/path/to/svc.json
@@ -65,7 +66,7 @@ import org.jspecify.annotations.Nullable;
  *   throw new IllegalStateException("Credentials do not support ID tokens.");
  * }
  *
- * IdTokenCredentials tokenCredential =
+ * tokenCredential =
  *     IdTokenCredentials.newBuilder()
  *         .setIdTokenProvider((IdTokenProvider) adcCreds)
  *         .setTargetAudience(targetAudience)
@@ -77,7 +78,7 @@ import org.jspecify.annotations.Nullable;
  * saCreds =
  *     (ServiceAccountCredentials)
  *         saCreds.createScoped(Arrays.asList("https://www.googleapis.com/auth/cloud-platform"));
- * IdTokenCredentials saTokenCredential =
+ * tokenCredential =
  *     IdTokenCredentials.newBuilder()
  *         .setIdTokenProvider(saCreds)
  *         .setTargetAudience(targetAudience)
@@ -85,7 +86,7 @@ import org.jspecify.annotations.Nullable;
  *
  * // For ComputeEngineCredentials
  * ComputeEngineCredentials ceCreds = ComputeEngineCredentials.create();
- * IdTokenCredentials ceTokenCredential =
+ * tokenCredential =
  *     IdTokenCredentials.newBuilder()
  *         .setIdTokenProvider(ceCreds)
  *         .setTargetAudience(targetAudience)
@@ -100,7 +101,7 @@ import org.jspecify.annotations.Nullable;
  *         null,
  *         Arrays.asList("https://www.googleapis.com/auth/cloud-platform"),
  *         300);
- * IdTokenCredentials imTokenCredential =
+ * tokenCredential =
  *     IdTokenCredentials.newBuilder()
  *         .setIdTokenProvider(imCreds)
  *         .setTargetAudience(targetAudience)
