@@ -233,6 +233,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     needs: changes
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -257,6 +258,7 @@ jobs:
     timeout-minutes: 90
     name: "split-units"
     needs: changes
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
