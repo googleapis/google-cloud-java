@@ -121,7 +121,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
 import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.util.logging.LogRecord;
 import java.util.stream.Collectors;
 import org.junit.After;
 import org.junit.AfterClass;
@@ -2838,20 +2838,30 @@ public class DatabaseClientImplTest {
     mockSpanner.setExecuteStreamingSqlExecutionTime(
         SimulatedExecutionTime.ofException(
             Status.INVALID_ARGUMENT.withDescription("Invalid query").asRuntimeException()));
-    Logger logger = Logger.getLogger(GrpcStreamIterator.class.getName());
-    Level currentLevel = logger.getLevel();
-    try (ResultSet rs =
-        client
-            .singleUse()
-            .executeQuery(
-                Statement.newBuilder("SELECT * FROM FOO WHERE ID=@id").bind("id").to(1L).build())) {
-      logger.setLevel(Level.FINEST);
+    try (CapturingLogHandler finestLogs =
+            CapturingLogHandler.install(GrpcStreamIterator.class, Level.FINEST);
+        ResultSet rs =
+            client
+                .singleUse()
+                .executeQuery(
+                    Statement.newBuilder("SELECT * FROM FOO WHERE ID=@id")
+                        .bind("id")
+                        .to(1L)
+                        .build())) {
       SpannerException e = assertThrows(SpannerException.class, rs::next);
-      // With log level set to FINEST the error should also include the parameter values.
+      // Even with log level set to FINEST, the thrown exception must only include SQL and never
+      // bound parameter values; parameter values are emitted solely in the FINEST log record.
       assertThat(e.getErrorCode()).isEqualTo(ErrorCode.INVALID_ARGUMENT);
-      assertThat(e.getMessage()).contains("Statement: 'SELECT * FROM FOO WHERE ID=@id {id: 1}'");
-    } finally {
-      logger.setLevel(currentLevel);
+      assertThat(e.getMessage()).contains("Statement: 'SELECT * FROM FOO WHERE ID=@id'");
+      assertThat(e.getMessage()).doesNotContain("id: 1");
+
+      assertThat(finestLogs.getRecords()).hasSize(1);
+      LogRecord record = finestLogs.getRecords().get(0);
+      assertThat(record.getLevel()).isEqualTo(Level.FINEST);
+      assertThat(record.getMessage())
+          .isEqualTo("Error executing statement: 'SELECT * FROM FOO WHERE ID=@id {id: 1}'");
+      assertSame(e, record.getThrown());
+      assertThat(record.getThrown().getMessage()).doesNotContain("id: 1");
     }
   }
 

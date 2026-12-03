@@ -325,35 +325,44 @@ public class ITJdbcPreparedStatementTest extends ITAbstractJdbcTest {
   }
 
   private String getConcertsInsertQuery(Dialect dialect) {
-    return "INSERT INTO Concerts (VenueId, SingerId, ConcertDate, BeginTime, EndTime, TicketPrices) VALUES (?,?,?,?,?,?);";
+    return "INSERT INTO Concerts (VenueId, SingerId, ConcertDate, BeginTime, EndTime, TicketPrices)"
+        + " VALUES (?,?,?,?,?,?);";
   }
 
   private String getConcertsInsertReturningQuery(Dialect dialect) {
     if (dialect == Dialect.POSTGRESQL) {
-      return "INSERT INTO Concerts (VenueId, SingerId, ConcertDate, BeginTime, EndTime, TicketPrices) VALUES (?,?,?,?,?,?) RETURNING *;";
+      return "INSERT INTO Concerts (VenueId, SingerId, ConcertDate, BeginTime, EndTime,"
+          + " TicketPrices) VALUES (?,?,?,?,?,?) RETURNING *;";
     }
-    return "INSERT INTO Concerts (VenueId, SingerId, ConcertDate, BeginTime, EndTime, TicketPrices) VALUES (?,?,?,?,?,?) THEN RETURN *;";
+    return "INSERT INTO Concerts (VenueId, SingerId, ConcertDate, BeginTime, EndTime, TicketPrices)"
+        + " VALUES (?,?,?,?,?,?) THEN RETURN *;";
   }
 
   private String getSingersInsertReturningQuery(Dialect dialect) {
     if (dialect == Dialect.POSTGRESQL) {
-      return "INSERT INTO Singers (SingerId, FirstName, LastName, SingerInfo, BirthDate) values (?,?,?,?,?) RETURNING *";
+      return "INSERT INTO Singers (SingerId, FirstName, LastName, SingerInfo, BirthDate) values"
+          + " (?,?,?,?,?) RETURNING *";
     }
-    return "INSERT INTO Singers (SingerId, FirstName, LastName, SingerInfo, BirthDate) values (?,?,?,?,?) THEN RETURN *";
+    return "INSERT INTO Singers (SingerId, FirstName, LastName, SingerInfo, BirthDate) values"
+        + " (?,?,?,?,?) THEN RETURN *";
   }
 
   private String getAlbumsInsertReturningQuery(Dialect dialect) {
     if (dialect == Dialect.POSTGRESQL) {
-      return "INSERT INTO Albums (SingerId, AlbumId, AlbumTitle, MarketingBudget) VALUES (?,?,?,?) RETURNING *";
+      return "INSERT INTO Albums (SingerId, AlbumId, AlbumTitle, MarketingBudget) VALUES (?,?,?,?)"
+          + " RETURNING *";
     }
-    return "INSERT INTO Albums (SingerId, AlbumId, AlbumTitle, MarketingBudget) VALUES (?,?,?,?) THEN RETURN *";
+    return "INSERT INTO Albums (SingerId, AlbumId, AlbumTitle, MarketingBudget) VALUES (?,?,?,?)"
+        + " THEN RETURN *";
   }
 
   private String getSongsInsertReturningQuery(Dialect dialect) {
     if (dialect == Dialect.POSTGRESQL) {
-      return "INSERT INTO Songs (SingerId, AlbumId, TrackId, SongName, Duration, SongGenre) VALUES (?,?,?,?,?,?) RETURNING *;";
+      return "INSERT INTO Songs (SingerId, AlbumId, TrackId, SongName, Duration, SongGenre) VALUES"
+          + " (?,?,?,?,?,?) RETURNING *;";
     }
-    return "INSERT INTO Songs (SingerId, AlbumId, TrackId, SongName, Duration, SongGenre) VALUES (?,?,?,?,?,?) THEN RETURN *;";
+    return "INSERT INTO Songs (SingerId, AlbumId, TrackId, SongName, Duration, SongGenre) VALUES"
+        + " (?,?,?,?,?,?) THEN RETURN *;";
   }
 
   @Test
@@ -362,7 +371,8 @@ public class ITJdbcPreparedStatementTest extends ITAbstractJdbcTest {
       connection.setAutoCommit(false);
       try (PreparedStatement ps =
           connection.prepareStatement(
-              "INSERT INTO Singers (SingerId, FirstName, LastName, SingerInfo, BirthDate) values (?,?,?,?,?)")) {
+              "INSERT INTO Singers (SingerId, FirstName, LastName, SingerInfo, BirthDate) values"
+                  + " (?,?,?,?,?)")) {
         assertParameterMetaData(
             ps.getParameterMetaData(),
             ImmutableList.of(
@@ -386,7 +396,8 @@ public class ITJdbcPreparedStatementTest extends ITAbstractJdbcTest {
       }
       try (PreparedStatement ps =
           connection.prepareStatement(
-              "INSERT INTO Albums (SingerId, AlbumId, AlbumTitle, MarketingBudget) VALUES (?,?,?,?)")) {
+              "INSERT INTO Albums (SingerId, AlbumId, AlbumTitle, MarketingBudget) VALUES"
+                  + " (?,?,?,?)")) {
         assertParameterMetaData(
             ps.getParameterMetaData(),
             ImmutableList.of(Types.BIGINT, Types.BIGINT, Types.NVARCHAR, Types.BIGINT),
@@ -407,7 +418,8 @@ public class ITJdbcPreparedStatementTest extends ITAbstractJdbcTest {
       }
       try (PreparedStatement ps =
           connection.prepareStatement(
-              "INSERT INTO Songs (SingerId, AlbumId, TrackId, SongName, Duration, SongGenre) VALUES (?,?,?,?,?,?);")) {
+              "INSERT INTO Songs (SingerId, AlbumId, TrackId, SongName, Duration, SongGenre) VALUES"
+                  + " (?,?,?,?,?,?);")) {
         assertParameterMetaData(
             ps.getParameterMetaData(),
             ImmutableList.of(
@@ -580,7 +592,8 @@ public class ITJdbcPreparedStatementTest extends ITAbstractJdbcTest {
         for (Date testDate : testDates) {
           try (PreparedStatement ps =
               connection.prepareStatement(
-                  "INSERT INTO Concerts (VenueId, SingerId, ConcertDate, BeginTime, EndTime, TicketPrices) VALUES (?,?,?,?,?,?);")) {
+                  "INSERT INTO Concerts (VenueId, SingerId, ConcertDate, BeginTime, EndTime,"
+                      + " TicketPrices) VALUES (?,?,?,?,?,?);")) {
             assertParameterMetaData(
                 ps.getParameterMetaData(),
                 ImmutableList.of(
@@ -698,7 +711,8 @@ public class ITJdbcPreparedStatementTest extends ITAbstractJdbcTest {
         for (Timestamp testTimestamp : testTimestamps) {
           try (PreparedStatement ps =
               connection.prepareStatement(
-                  "INSERT INTO Concerts (VenueId, SingerId, ConcertDate, BeginTime, EndTime, TicketPrices) VALUES (?,?,?,?,?,?);")) {
+                  "INSERT INTO Concerts (VenueId, SingerId, ConcertDate, BeginTime, EndTime,"
+                      + " TicketPrices) VALUES (?,?,?,?,?,?);")) {
             assertParameterMetaData(
                 ps.getParameterMetaData(),
                 ImmutableList.of(
@@ -931,9 +945,11 @@ public class ITJdbcPreparedStatementTest extends ITAbstractJdbcTest {
       // The following statements will fail because the primary key values conflict.
       try (Statement statement = con.createStatement()) {
         statement.addBatch(
-            "INSERT INTO Singers (SingerId, FirstName, LastName, SingerInfo, BirthDate) VALUES (9999, 'Test', 'Test', NULL, NULL)");
+            "INSERT INTO Singers (SingerId, FirstName, LastName, SingerInfo, BirthDate) VALUES"
+                + " (9999, 'Test', 'Test', NULL, NULL)");
         statement.addBatch(
-            "INSERT INTO Singers (SingerId, FirstName, LastName, SingerInfo, BirthDate) VALUES (9999, 'Test', 'Test', NULL, NULL)");
+            "INSERT INTO Singers (SingerId, FirstName, LastName, SingerInfo, BirthDate) VALUES"
+                + " (9999, 'Test', 'Test', NULL, NULL)");
         statement.executeBatch();
         fail();
       } catch (BatchUpdateException e) {
@@ -948,10 +964,12 @@ public class ITJdbcPreparedStatementTest extends ITAbstractJdbcTest {
         "TableWithAllColumnTypes type is not supported on POSTGRESQL dialect",
         dialect.dialect == Dialect.POSTGRESQL);
     String sql =
-        "INSERT INTO TableWithAllColumnTypes ("
-            + "ColInt64, ColFloat64, ColFloat32, ColBool, ColString, ColStringMax, ColBytes, ColBytesMax, ColDate, ColTimestamp, ColCommitTS, ColNumeric, ColJson, "
-            + "ColInt64Array, ColFloat64Array, ColFloat32Array, ColBoolArray, ColStringArray, ColStringMaxArray, ColBytesArray, ColBytesMaxArray, ColDateArray, ColTimestampArray, ColNumericArray, ColJsonArray"
-            + ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, PENDING_COMMIT_TIMESTAMP(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        "INSERT INTO TableWithAllColumnTypes (ColInt64, ColFloat64, ColFloat32, ColBool, ColString,"
+            + " ColStringMax, ColBytes, ColBytesMax, ColDate, ColTimestamp, ColCommitTS,"
+            + " ColNumeric, ColJson, ColInt64Array, ColFloat64Array, ColFloat32Array, ColBoolArray,"
+            + " ColStringArray, ColStringMaxArray, ColBytesArray, ColBytesMaxArray, ColDateArray,"
+            + " ColTimestampArray, ColNumericArray, ColJsonArray) VALUES (?, ?, ?, ?, ?, ?, ?, ?,"
+            + " ?, ?, PENDING_COMMIT_TIMESTAMP(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
     try (Connection con = createConnection(env, database)) {
       try (PreparedStatement ps = con.prepareStatement(sql)) {
         ParameterMetaData metadata = ps.getParameterMetaData();
@@ -1082,9 +1100,9 @@ public class ITJdbcPreparedStatementTest extends ITAbstractJdbcTest {
     assumeTrue(dialect.dialect == Dialect.POSTGRESQL);
 
     String sql =
-        "INSERT INTO TableWithAllColumnTypes ("
-            + "ColInt64, ColFloat64, ColFloat32, ColBool, ColString, ColStringMax, ColBytes, ColDate, ColTimestamp, ColNumeric, ColJson"
-            + ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        "INSERT INTO TableWithAllColumnTypes (ColInt64, ColFloat64, ColFloat32, ColBool, ColString,"
+            + " ColStringMax, ColBytes, ColDate, ColTimestamp, ColNumeric, ColJson) VALUES (?, ?,"
+            + " ?, ?, ?, ?, ?, ?, ?, ?, ?)";
     try (Connection con = createConnection(env, database)) {
       try (PreparedStatement ps = con.prepareStatement(sql)) {
         int index = 0;
@@ -1187,10 +1205,12 @@ public class ITJdbcPreparedStatementTest extends ITAbstractJdbcTest {
         "TableWithAllColumnTypes type is not supported on POSTGRESQL dialect",
         dialect.dialect == Dialect.POSTGRESQL);
     String sql =
-        "INSERT INTO TableWithAllColumnTypes ("
-            + "ColInt64, ColFloat64, ColFloat32, ColBool, ColString, ColStringMax, ColBytes, ColBytesMax, ColDate, ColTimestamp, ColCommitTS, ColNumeric, ColJson, "
-            + "ColInt64Array, ColFloat64Array, ColFloat32Array, ColBoolArray, ColStringArray, ColStringMaxArray, ColBytesArray, ColBytesMaxArray, ColDateArray, ColTimestampArray, ColNumericArray, ColJsonArray"
-            + ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, PENDING_COMMIT_TIMESTAMP(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        "INSERT INTO TableWithAllColumnTypes (ColInt64, ColFloat64, ColFloat32, ColBool, ColString,"
+            + " ColStringMax, ColBytes, ColBytesMax, ColDate, ColTimestamp, ColCommitTS,"
+            + " ColNumeric, ColJson, ColInt64Array, ColFloat64Array, ColFloat32Array, ColBoolArray,"
+            + " ColStringArray, ColStringMaxArray, ColBytesArray, ColBytesMaxArray, ColDateArray,"
+            + " ColTimestampArray, ColNumericArray, ColJsonArray) VALUES (?, ?, ?, ?, ?, ?, ?, ?,"
+            + " ?, ?, PENDING_COMMIT_TIMESTAMP(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
     try (Connection con = createConnection(env, database)) {
       try (PreparedStatement ps = con.prepareStatement(sql)) {
         int index = 1;
@@ -1491,10 +1511,11 @@ public class ITJdbcPreparedStatementTest extends ITAbstractJdbcTest {
     try (Connection connection = createConnection(env, database)) {
       try (PreparedStatement preparedStatement =
           connection.prepareStatement(
-              "insert into all_nullable_types ("
-                  + "ColInt64, ColFloat64, ColFloat32, ColBool, ColString, ColBytes, ColDate, ColTimestamp, ColNumeric, ColJson, "
-                  + "ColInt64Array, ColFloat64Array, ColBoolArray, ColStringArray, ColBytesArray, ColDateArray, ColTimestampArray, ColNumericArray, ColJsonArray) "
-                  + "values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")) {
+              "insert into all_nullable_types (ColInt64, ColFloat64, ColFloat32, ColBool,"
+                  + " ColString, ColBytes, ColDate, ColTimestamp, ColNumeric, ColJson,"
+                  + " ColInt64Array, ColFloat64Array, ColBoolArray, ColStringArray, ColBytesArray,"
+                  + " ColDateArray, ColTimestampArray, ColNumericArray, ColJsonArray) values (?, ?,"
+                  + " ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")) {
         for (int param = 1;
             param <= preparedStatement.getParameterMetaData().getParameterCount();
             param++) {

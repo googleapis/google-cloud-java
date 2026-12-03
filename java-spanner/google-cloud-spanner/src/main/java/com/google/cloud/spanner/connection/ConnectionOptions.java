@@ -220,11 +220,6 @@ public class ConnectionOptions {
   private static final String PLAIN_TEXT_PROTOCOL = "http:";
   private static final String HOST_PROTOCOL = "https:";
   private static final String SPANNER_SERVICE_NAME = "spanner";
-  private static final int MAX_DNS_HOSTNAME_LENGTH = 253;
-  private static final Pattern VALID_UNIVERSE_DOMAIN_PATTERN =
-      Pattern.compile(
-          "^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?"
-              + "(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$");
   private static final String SPANNER_EMULATOR_HOST_ENV_VAR = "SPANNER_EMULATOR_HOST";
   private static final String DEFAULT_EMULATOR_HOST = "http://localhost:9010";
 
@@ -846,7 +841,9 @@ public class ConnectionOptions {
 
     // Create the initial connection state from the parsed properties in the connection URL.
     this.initialConnectionState = new ConnectionState(connectionPropertyValues);
-    validateUniverseDomain(getUniverseDomain());
+    // Validate the effective universe domain (explicit property or GOOGLE_CLOUD_UNIVERSE_DOMAIN)
+    // eagerly so malformed values fail closed during construction, even with a custom host.
+    SpannerOptions.resolveUniverseDomain(getUniverseDomain());
 
     checkGuardedProperty(
         getInitialConnectionPropertyValue(ENCODED_CREDENTIALS),
@@ -1372,38 +1369,27 @@ public class ConnectionOptions {
   }
 
   /**
-   * Validates that a non-empty universe domain is a valid RFC 1123 DNS domain name so it cannot
-   * inject URL components (such as userinfo, port, path, query, or fragment) into constructed
-   * endpoint URLs.
+   * Returns the default host URL derived from the configured universe domain, falling back to
+   * {@code GOOGLE_CLOUD_UNIVERSE_DOMAIN} and then {@link Credentials#GOOGLE_DEFAULT_UNIVERSE} when
+   * null or empty.
    */
-  private static void validateUniverseDomain(@Nullable String universeDomain) {
-    if (Strings.isNullOrEmpty(universeDomain)) {
-      return;
-    }
-    Preconditions.checkArgument(
-        SPANNER_SERVICE_NAME.length() + 1 + universeDomain.length() <= MAX_DNS_HOSTNAME_LENGTH
-            && VALID_UNIVERSE_DOMAIN_PATTERN.matcher(universeDomain).matches(),
-        "Invalid universe domain: %s",
-        universeDomain);
+  private String getDefaultHost() {
+    String universeDomain = SpannerOptions.resolveUniverseDomain(getUniverseDomain());
+    return String.format("%s//%s.%s", HOST_PROTOCOL, SPANNER_SERVICE_NAME, universeDomain);
   }
 
   /**
-   * Returns the default host URL derived from the configured universe domain, falling back to
-   * {@link Credentials#GOOGLE_DEFAULT_UNIVERSE} when null or empty.
+   * Returns the configured external channel provider class name, normalizing an empty string to
+   * {@code null} so omitted and empty values share one pool key while whitespace remains non-null.
    */
-  private String getDefaultHost() {
-    String universeDomain = getUniverseDomain();
-    if (Strings.isNullOrEmpty(universeDomain)) {
-      universeDomain = Credentials.GOOGLE_DEFAULT_UNIVERSE;
-    } else {
-      validateUniverseDomain(universeDomain);
-    }
-    return String.format("%s//%s.%s", HOST_PROTOCOL, SPANNER_SERVICE_NAME, universeDomain);
+  @Nullable
+  String getChannelProviderName() {
+    return Strings.emptyToNull(getInitialConnectionPropertyValue(CHANNEL_PROVIDER));
   }
 
   /** Calls the getChannelProvider() method from the supplied class. */
   public TransportChannelProvider getChannelProvider() {
-    String channelProvider = getInitialConnectionPropertyValue(CHANNEL_PROVIDER);
+    String channelProvider = getChannelProviderName();
     if (channelProvider == null) {
       return null;
     }
@@ -1425,13 +1411,18 @@ public class ConnectionOptions {
     }
   }
 
+  /**
+   * Returns the configured gRPC interceptor provider class name, normalizing an empty string to
+   * {@code null} so omitted and empty values share one pool key while whitespace remains non-null.
+   */
+  @Nullable
   String getGrpcInterceptorProviderName() {
-    return getInitialConnectionPropertyValue(GRPC_INTERCEPTOR_PROVIDER);
+    return Strings.emptyToNull(getInitialConnectionPropertyValue(GRPC_INTERCEPTOR_PROVIDER));
   }
 
   /** Returns the gRPC interceptor provider that has been configured. */
   public GrpcInterceptorProvider getGrpcInterceptorProvider() {
-    String interceptorProvider = getInitialConnectionPropertyValue(GRPC_INTERCEPTOR_PROVIDER);
+    String interceptorProvider = getGrpcInterceptorProviderName();
     if (interceptorProvider == null) {
       return null;
     }
@@ -1553,8 +1544,13 @@ public class ConnectionOptions {
     return getInitialConnectionPropertyValue(ENABLE_DIRECT_ACCESS);
   }
 
+  /**
+   * Returns the explicitly configured universe domain, normalizing an empty string to {@code null}
+   * so omitted and empty values are treated identically across callers and connection pooling.
+   */
+  @Nullable
   String getUniverseDomain() {
-    return getInitialConnectionPropertyValue(UNIVERSE_DOMAIN);
+    return Strings.emptyToNull(getInitialConnectionPropertyValue(UNIVERSE_DOMAIN));
   }
 
   String getClientCertificate() {

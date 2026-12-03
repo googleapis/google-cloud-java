@@ -107,4 +107,38 @@ public interface TwoLeggedOAuthOrBuilder
    * @return The bytes for tokenUrl.
    */
   com.google.protobuf.ByteString getTokenUrlBytes();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Secret Manager secret version for the client secret.
+   * This field is mutually exclusive with `client_secret`. If both are
+   * provided, the request will fail.
+   * </pre>
+   *
+   * <code>
+   * string client_secret_secret_version = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The clientSecretSecretVersion.
+   */
+  java.lang.String getClientSecretSecretVersion();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Secret Manager secret version for the client secret.
+   * This field is mutually exclusive with `client_secret`. If both are
+   * provided, the request will fail.
+   * </pre>
+   *
+   * <code>
+   * string client_secret_secret_version = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The bytes for clientSecretSecretVersion.
+   */
+  com.google.protobuf.ByteString getClientSecretSecretVersionBytes();
 }

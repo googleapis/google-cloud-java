@@ -137,6 +137,7 @@ import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.Au
 import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.BooleanConverter;
 import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.ConnectionStateTypeConverter;
 import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.DdlInTransactionModeConverter;
+import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.DefaultSequenceKindConverter;
 import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.DialectConverter;
 import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.DurationConverter;
 import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.InstanceTypeConverter;
@@ -232,11 +233,13 @@ public class ConnectionProperties {
           BooleanConverter.INSTANCE,
           Context.STARTUP);
   public static final ConnectionProperty<String> UNIVERSE_DOMAIN =
-      createNonNull(
+      createNullable(
           "universeDomain",
           "Configure the connection to try to connect to Spanner using "
-              + "a different partner Google Universe than GDU (googleapis.com).",
-          "googleapis.com",
+              + "a different partner Google Universe than GDU (googleapis.com). "
+              + "If not set, the GOOGLE_CLOUD_UNIVERSE_DOMAIN environment variable is used, "
+              + "falling back to googleapis.com.",
+          null,
           StringValueConverter.INSTANCE,
           Context.STARTUP);
   public static final ConnectionProperty<Boolean> USE_AUTO_SAVEPOINTS_FOR_EMULATOR =
@@ -858,9 +861,11 @@ public class ConnectionProperties {
           DEFAULT_SEQUENCE_KIND_PROPERTY_NAME,
           "The default sequence kind that should be used for the database. "
               + "This property is only used when a DDL statement that requires a default "
-              + "sequence kind is executed on this connection.",
+              + "sequence kind is executed on this connection. Must be an identifier matching "
+              + "[a-zA-Z_][a-zA-Z0-9_]*, or empty/null to unset; invalid values throw "
+              + "INVALID_ARGUMENT.",
           DEFAULT_DEFAULT_SEQUENCE_KIND,
-          StringValueConverter.INSTANCE,
+          DefaultSequenceKindConverter.INSTANCE,
           Context.USER);
   public static final ConnectionProperty<Duration> MAX_COMMIT_DELAY =
       createNullable(
