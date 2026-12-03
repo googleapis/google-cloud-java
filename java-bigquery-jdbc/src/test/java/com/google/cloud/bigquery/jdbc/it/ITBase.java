@@ -73,15 +73,19 @@ public class ITBase extends BigQueryJdbcBaseTest {
           + ");\n";
 
   private static final String DDL_IT_CALLABLE_STMT_PROC_DML_INSERT_TEST =
-      "CREATE OR REPLACE PROCEDURE `%1$s.%2$s.IT_CALLABLE_STMT_PROC_DML_INSERT_TEST`(in_name STRING, in_id INT64, in_result STRING)\n"
+      "CREATE OR REPLACE PROCEDURE `%1$s.%2$s.IT_CALLABLE_STMT_PROC_DML_INSERT_TEST`(in_name"
+          + " STRING, in_id INT64, in_result STRING)\n"
           + "BEGIN\n"
-          + "  INSERT INTO `%1$s.%2$s.IT_CALLABLE_STMT_PROC_DML_TABLE` VALUES(in_name, in_id, in_result);\n"
+          + "  INSERT INTO `%1$s.%2$s.IT_CALLABLE_STMT_PROC_DML_TABLE` VALUES(in_name, in_id,"
+          + " in_result);\n"
           + "END;\n";
 
   private static final String DDL_IT_CALLABLE_STMT_PROC_DML_UPDATE_TEST =
-      "CREATE OR REPLACE PROCEDURE `%1$s.%2$s.IT_CALLABLE_STMT_PROC_DML_UPDATE_TEST`(in_name STRING, in_id INT64, in_result STRING)\n"
+      "CREATE OR REPLACE PROCEDURE `%1$s.%2$s.IT_CALLABLE_STMT_PROC_DML_UPDATE_TEST`(in_name"
+          + " STRING, in_id INT64, in_result STRING)\n"
           + "BEGIN\n"
-          + "  UPDATE `%1$s.%2$s.IT_CALLABLE_STMT_PROC_DML_TABLE` SET name = in_name, result = in_result WHERE id = in_id;\n"
+          + "  UPDATE `%1$s.%2$s.IT_CALLABLE_STMT_PROC_DML_TABLE` SET name = in_name, result ="
+          + " in_result WHERE id = in_id;\n"
           + "END;\n";
 
   private static final String DDL_IT_CALLABLE_STMT_PROC_DML_DELETE_TEST =
@@ -91,7 +95,8 @@ public class ITBase extends BigQueryJdbcBaseTest {
           + "END;\n";
 
   private static final String DDL_IT_CALLABLE_STMT_PROC_TEST =
-      "CREATE OR REPLACE PROCEDURE `%1$s.%2$s.IT_CALLABLE_STMT_PROC_TEST`(name STRING, id INT64, OUT result STRING)\n"
+      "CREATE OR REPLACE PROCEDURE `%1$s.%2$s.IT_CALLABLE_STMT_PROC_TEST`(name STRING, id INT64,"
+          + " OUT result STRING)\n"
           + "BEGIN\n"
           + "  SET result = CONCAT(name, '-', id);\n"
           + "  INSERT INTO `%1$s.%2$s.IT_CALLABLE_STMT_PROC_TABLE` VALUES(name, id, result);\n"
@@ -120,8 +125,10 @@ public class ITBase extends BigQueryJdbcBaseTest {
           + "  second_name STRING,\n"
           + "  address STRING,\n"
           + "  PRIMARY KEY (id) NOT ENFORCED,\n"
-          + "  CONSTRAINT my_fk FOREIGN KEY (name, second_name) REFERENCES `%1$s.%2$s.JDBC_CONSTRAINTS_TEST_TABLE2`(first_name, last_name) NOT ENFORCED,\n"
-          + "  CONSTRAINT my_fk2 FOREIGN KEY (address) REFERENCES `%1$s.%2$s.JDBC_CONSTRAINTS_TEST_TABLE3`(address) NOT ENFORCED\n"
+          + "  CONSTRAINT my_fk FOREIGN KEY (name, second_name) REFERENCES"
+          + " `%1$s.%2$s.JDBC_CONSTRAINTS_TEST_TABLE2`(first_name, last_name) NOT ENFORCED,\n"
+          + "  CONSTRAINT my_fk2 FOREIGN KEY (address) REFERENCES"
+          + " `%1$s.%2$s.JDBC_CONSTRAINTS_TEST_TABLE3`(address) NOT ENFORCED\n"
           + ");\n";
 
   private static final String DDL_ALL_BQ_TYPES =
@@ -140,7 +147,8 @@ public class ITBase extends BigQueryJdbcBaseTest {
           + "  timeMicrosField TIME,\n"
           + "  dateTimeField DATETIME,\n"
           + "  geographyField GEOGRAPHY,\n"
-          + "  recordField STRUCT<name STRING, timeVal TIME, recordNested STRUCT<lastName STRING>>,\n"
+          + "  recordField STRUCT<name STRING, timeVal TIME, recordNested STRUCT<lastName"
+          + " STRING>>,\n"
           + "  rangeField RANGE<DATE>,\n"
           + "  jsonField JSON,\n"
           + "  arrayString ARRAY<STRING>,\n"
@@ -163,16 +171,24 @@ public class ITBase extends BigQueryJdbcBaseTest {
   private static final String DML_ALL_BQ_TYPES =
       "INSERT INTO `%1$s.%2$s.all_bq_types`\n"
           + "(\n"
-          + "  stringField, bytesField, intField, floatField, numericField, bigNumericField, booleanField,\n"
-          + "  timestampFiled, dateField, timeField, timeMicrosField, dateTimeField, geographyField, recordField, rangeField, jsonField,\n"
-          + "  arrayString, arrayRecord, arrayBytes, arrayInteger, arrayNumeric, arrayBignumeric, arrayBoolean,\n"
-          + "  arrayTimestamp, arrayDate, arrayTime, arrayDatetime, arrayGeography, arrayRange, arrayJson, arrayFloat\n"
+          + "  stringField, bytesField, intField, floatField, numericField, bigNumericField,"
+          + " booleanField,\n"
+          + "  timestampFiled, dateField, timeField, timeMicrosField, dateTimeField,"
+          + " geographyField, recordField, rangeField, jsonField,\n"
+          + "  arrayString, arrayRecord, arrayBytes, arrayInteger, arrayNumeric, arrayBignumeric,"
+          + " arrayBoolean,\n"
+          + "  arrayTimestamp, arrayDate, arrayTime, arrayDatetime, arrayGeography, arrayRange,"
+          + " arrayJson, arrayFloat\n"
           + ")\n"
           + "VALUES\n"
           + "(\n"
-          + "  'StringValue', CAST('BytesValue' AS BYTES), 123, 10.5, CAST('12345.67' AS NUMERIC), CAST('98765432109876543210.123456789' AS BIGNUMERIC), true,\n"
-          + "  TIMESTAMP '2023-07-28 12:30:00', DATE '2023-07-28', TIME '12:30:00', TIME '12:30:00.123456', DATETIME '2023-07-28 12:30:00', ST_GEOGFROMTEXT('POINT(-74.006 40.7128)'),\n"
-          + "  STRUCT('NameValue' AS name, TIME '12:30:00.123456' AS timeVal, STRUCT('LastNameValue' AS lastName) AS recordNested),\n"
+          + "  'StringValue', CAST('BytesValue' AS BYTES), 123, 10.5, CAST('12345.67' AS NUMERIC),"
+          + " CAST('98765432109876543210.123456789' AS BIGNUMERIC), true,\n"
+          + "  TIMESTAMP '2023-07-28 12:30:00', DATE '2023-07-28', TIME '12:30:00', TIME"
+          + " '12:30:00.123456', DATETIME '2023-07-28 12:30:00', ST_GEOGFROMTEXT('POINT(-74.006"
+          + " 40.7128)'),\n"
+          + "  STRUCT('NameValue' AS name, TIME '12:30:00.123456' AS timeVal,"
+          + " STRUCT('LastNameValue' AS lastName) AS recordNested),\n"
           + "  RANGE<DATE> '[2023-01-01, 2023-12-01)', JSON '{\"key\":\"value\"}',\n"
           + "  ['abc', 'def', 'ghi'],\n"
           + "  [STRUCT('rec_val1' AS value), STRUCT('rec_val2' AS value)],\n"
@@ -284,6 +300,11 @@ public class ITBase extends BigQueryJdbcBaseTest {
       getBaseConnectionUrl() + "ProjectId=" + DEFAULT_CATALOG + ";OAuthType=3;Timeout=3600;";
   public static final BigQuery bigQuery = BigQueryJdbcBaseTest.getBigQuery(connectionUrl);
 
+  /**
+   * Query template returning rows 1..N; use with {@code String.format(GENERATE_ARRAY_QUERY, n)}.
+   */
+  public static final String GENERATE_ARRAY_QUERY = "SELECT * FROM UNNEST(GENERATE_ARRAY(1, %s));";
+
   public static final String FORCE_READ_API_PROPERTIES =
       ";EnableHighThroughputAPI=1;HighThroughputActivationRatio=0;HighThroughputMinTableSize=0;";
 
@@ -310,15 +331,17 @@ public class ITBase extends BigQueryJdbcBaseTest {
           + "`JsonField` JSON,\n"
           + ");";
   public static final String insertQuery1 =
-      "INSERT INTO "
-          + " `%s.%s.%s` "
-          + " (\n"
-          + "StringField, BytesField,IntegerField,FloatField,NumericField,BigNumericField,BooleanField,\n"
-          + "TimestampField,DateField,TimeField,DateTimeField,GeographyField,RecordField,JsonField )\n"
+      "INSERT INTO  `%s.%s.%s`  (\n"
+          + "StringField,"
+          + " BytesField,IntegerField,FloatField,NumericField,BigNumericField,BooleanField,\n"
+          + "TimestampField,DateField,TimeField,DateTimeField,GeographyField,RecordField,JsonField"
+          + " )\n"
           + "VALUES('string1',CAST ('string1' AS BYTES),111,1.1, CAST('11.1E11' AS NUMERIC), \n"
           + "CAST('1.1E37' AS BIGNUMERIC), TRUE,CAST('2001-05-1 8:05:01' AS TIMESTAMP), \n"
-          + "CAST('2001-05-1' AS DATE),CAST('5:1:11.041' AS TIME), CAST('2001-05-1 11:31:45' AS DATETIME), \n"
-          + "CAST(ST_GEOGFROMTEXT('POINT(1.500989010415034 -1.11471081311336843)') AS GEOGRAPHY), \n"
+          + "CAST('2001-05-1' AS DATE),CAST('5:1:11.041' AS TIME), CAST('2001-05-1 11:31:45' AS"
+          + " DATETIME), \n"
+          + "CAST(ST_GEOGFROMTEXT('POINT(1.500989010415034 -1.11471081311336843)') AS GEOGRAPHY),"
+          + " \n"
           + "CAST(('name1', 1) AS STRUCT<STRING,INT64>), \n"
           + "  JSON \"\"\"{\n"
           + "        \"name\": \"Alice1\",\n"
@@ -329,15 +352,17 @@ public class ITBase extends BigQueryJdbcBaseTest {
           + "    }\"\"\"\n"
           + ");";
   public static final String insertQuery2 =
-      "INSERT INTO "
-          + " `%s.%s.%s` "
-          + " (\n"
-          + "  StringField, BytesField,IntegerField,FloatField,NumericField,BigNumericField,BooleanField,\n"
-          + "  TimestampField,DateField,TimeField,DateTimeField,GeographyField,RecordField,JsonField )\n"
+      "INSERT INTO  `%s.%s.%s`  (\n"
+          + "  StringField,"
+          + " BytesField,IntegerField,FloatField,NumericField,BigNumericField,BooleanField,\n"
+          + "  TimestampField,DateField,TimeField,DateTimeField,GeographyField,RecordField,JsonField"
+          + " )\n"
           + "  VALUES('string2',CAST ('string2' AS BYTES),222,2.2, CAST('22.2E22' AS NUMERIC),\n"
           + "  CAST('2.2E37' AS BIGNUMERIC), TRUE,CAST('2002-05-2 8:05:02' AS TIMESTAMP),\n"
-          + "  CAST('2002-05-2' AS DATE),CAST('5:2:22.042' AS TIME), CAST('2002-05-2 22:32:45' AS DATETIME),\n"
-          + "  CAST(ST_GEOGFROMTEXT('POINT(2.500989020425034 -2.22472082322336843)') AS GEOGRAPHY),\n"
+          + "  CAST('2002-05-2' AS DATE),CAST('5:2:22.042' AS TIME), CAST('2002-05-2 22:32:45' AS"
+          + " DATETIME),\n"
+          + "  CAST(ST_GEOGFROMTEXT('POINT(2.500989020425034 -2.22472082322336843)') AS"
+          + " GEOGRAPHY),\n"
           + "  CAST(('name2', 2) AS STRUCT<STRING,INT64>),\n"
           + "  JSON \"\"\"{\n"
           + "        \"name\": \"Alice2\",\n"
@@ -436,6 +461,11 @@ public class ITBase extends BigQueryJdbcBaseTest {
     JsonObject authJson = getAuthJson();
     return GoogleCredentials.fromStream(
         new ByteArrayInputStream(authJson.toString().getBytes(StandardCharsets.UTF_8)));
+  }
+
+  /** Asserts that the result set was served by the Storage Read (High-Throughput) API. */
+  protected static void assertArrowResultSet(ResultSet resultSet) {
+    assertTrue(resultSet.getClass().getName().contains("BigQueryArrowResultSet"));
   }
 
   protected int resultSetRowCount(ResultSet resultSet) throws SQLException {

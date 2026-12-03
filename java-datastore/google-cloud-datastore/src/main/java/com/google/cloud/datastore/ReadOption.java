@@ -111,7 +111,7 @@ public abstract class ReadOption implements Serializable {
 
   /**
    * Returns a {@code ReadOption} that specifies transaction id, allowing Datastore to execute a
-   * {@link Query} in this transaction.
+   * {@link com.google.cloud.datastore.Query Query} in this transaction.
    */
   @InternalApi
   public static ReadOption transactionId(String transactionId) {
@@ -120,7 +120,7 @@ public abstract class ReadOption implements Serializable {
 
   /**
    * Returns a {@code ReadOption} that specifies transaction id, allowing Datastore to execute a
-   * {@link Query} in this transaction.
+   * {@link com.google.cloud.datastore.Query Query} in this transaction.
    */
   @InternalApi
   public static ReadOption transactionId(ByteString transactionId) {

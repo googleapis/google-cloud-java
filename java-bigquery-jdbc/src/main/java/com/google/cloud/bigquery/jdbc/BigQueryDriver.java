@@ -27,6 +27,7 @@ import io.grpc.internal.PickFirstLoadBalancerProvider;
 import io.opentelemetry.api.OpenTelemetry;
 import java.io.IOException;
 import java.sql.Connection;
+import java.sql.DatabaseMetaData;
 import java.sql.Driver;
 import java.sql.DriverManager;
 import java.sql.DriverPropertyInfo;
@@ -102,7 +103,8 @@ public class BigQueryDriver implements Driver {
     }
     IllegalStateException ex =
         new IllegalStateException(
-            "Driver is not registered (or it has not been registered using Driver.register() method)");
+            "Driver is not registered (or it has not been registered using Driver.register()"
+                + " method)");
     LOG.severe(ex.getMessage(), ex);
     throw ex;
   }
@@ -149,6 +151,7 @@ public class BigQueryDriver implements Driver {
 
         Level logLevel;
         String logPath;
+        boolean ignoredUrlLogPath;
         try {
           // LogLevel
           String logLevelStr =
@@ -160,14 +163,11 @@ public class BigQueryDriver implements Driver {
           logLevel = BigQueryJdbcUrlUtility.parseLogLevel(logLevelStr);
 
           // LogPath
-          logPath =
+          String urlLogPath =
               BigQueryJdbcUrlUtility.parseUriPropertyWithoutValidation(
                   connectionUri, BigQueryJdbcUrlUtility.LOG_PATH_PROPERTY_NAME);
-          if (logPath == null) {
-            logPath = System.getenv(BigQueryJdbcUrlUtility.LOG_PATH_ENV_VAR);
-          }
+          String envLogPath = System.getenv(BigQueryJdbcUrlUtility.LOG_PATH_ENV_VAR);
 
-          // Fallback to default path only if not specified and not in Cloud-Only mode
           String enableGcpLogExporterStr =
               BigQueryJdbcUrlUtility.parseUriPropertyWithoutValidation(
                   connectionUri, BigQueryJdbcUrlUtility.ENABLE_GCP_LOG_EXPORTER_PROPERTY_NAME);
@@ -178,9 +178,10 @@ public class BigQueryDriver implements Driver {
                     enableGcpLogExporterStr,
                     BigQueryJdbcUrlUtility.ENABLE_GCP_LOG_EXPORTER_PROPERTY_NAME);
           }
-          if (logPath == null && !enableGcpLogExporter) {
-            logPath = BigQueryJdbcUrlUtility.DEFAULT_LOG_PATH;
-          }
+          ignoredUrlLogPath = !BigQueryJdbcUrlUtility.isUrlLogPathAllowed() && urlLogPath != null;
+          logPath =
+              BigQueryJdbcUrlUtility.resolveEffectiveLogPath(
+                  urlLogPath, envLogPath, !enableGcpLogExporter);
 
           BigQueryJdbcRootLogger.setLevel(logLevel, logPath);
         } catch (RuntimeException e) {
@@ -189,36 +190,50 @@ public class BigQueryDriver implements Driver {
         }
 
         // Logging starts from here.
-        DataSource ds;
-        try {
-          ds = DataSource.fromUrl(connectionUri);
-        } catch (BigQueryJdbcRuntimeException e) {
-          LOG.log(Level.SEVERE, "Failed to parse connection URL", e);
-          throw new BigQueryJdbcException("Failed to parse connection URL", e);
+        BigQueryConnection connection;
+        try (BigQueryJdbcMdc.MdcCloseable preConnect =
+            BigQueryJdbcRootLogger.openPreConnectScope(logLevel, logPath)) {
+          if (ignoredUrlLogPath) {
+            LOG.warning(
+                "Ignoring URL/Properties %s because system property %s is false.",
+                BigQueryJdbcUrlUtility.LOG_PATH_PROPERTY_NAME,
+                BigQueryJdbcUrlUtility.ALLOW_URL_LOG_PATH_SYSTEM_PROPERTY);
+          }
+          DataSource ds;
+          try {
+            ds = DataSource.fromUrl(connectionUri);
+          } catch (BigQueryJdbcRuntimeException e) {
+            LOG.log(Level.SEVERE, "Failed to parse connection URL", e);
+            throw new BigQueryJdbcException("Failed to parse connection URL", e);
+          }
+          authType = TelemetryManager.toAuthenticationType(ds.getOAuthType());
+          if (customOpenTelemetryObj instanceof OpenTelemetry) {
+            ds.setCustomOpenTelemetry((OpenTelemetry) customOpenTelemetryObj);
+          }
+          connection = new BigQueryConnection(connectionUri, ds);
         }
-        if (customOpenTelemetryObj instanceof OpenTelemetry) {
-          ds.setCustomOpenTelemetry((OpenTelemetry) customOpenTelemetryObj);
+        try (BigQueryJdbcMdc.MdcCloseable mdc =
+            BigQueryJdbcMdc.registerInstance(connection.getConnectionId())) {
+          DatabaseMetaData metaData = connection.getMetaDataInternal();
+          LOG.info(
+              "Driver info : { {Database Product Name : %s}, "
+                  + "{Database Product Version : %s}, "
+                  + "{Driver Name : %s}, "
+                  + "{Driver Version : %s}, "
+                  + "{LogLevel : %s}, "
+                  + "{LogPath : %s}, "
+                  + "{Driver Instance : %s} }",
+              metaData.getDatabaseProductName(),
+              metaData.getDatabaseProductVersion(),
+              metaData.getDriverName(),
+              metaData.getDriverVersion(),
+              logLevel,
+              logPath,
+              this.toString());
         }
-        BigQueryConnection connection = new BigQueryConnection(connectionUri, ds);
-        LOG.info(
-            "Driver info : { {Database Product Name : %s}, "
-                + "{Database Product Version : %s}, "
-                + "{Driver Name : %s}, "
-                + "{Driver Version : %s}, "
-                + "{LogLevel : %s}, "
-                + "{LogPath : %s}, "
-                + "{Driver Instance : %s} }",
-            connection.getMetaData().getDatabaseProductName(),
-            connection.getMetaData().getDatabaseProductVersion(),
-            connection.getMetaData().getDriverName(),
-            connection.getMetaData().getDriverVersion(),
-            logLevel,
-            logPath,
-            this.toString());
 
         Connection wrapped = BigQueryJdbcContextProxy.wrap(connection, Connection.class);
 
-        authType = TelemetryManager.toAuthenticationType(ds.getOAuthType());
         TelemetryManager.recordConnectionAttempt(Status.STATUS_SUCCESS, 0, authType);
         return wrapped;
       } else {
@@ -227,8 +242,7 @@ public class BigQueryDriver implements Driver {
     } catch (IOException e) {
       TelemetryManager.recordConnectionAttempt(
           Status.STATUS_ERROR, TelemetryManager.extractErrorCode(e), authType);
-      LOG.warning("Getting a warning: %s", e.getMessage());
-      return null;
+      throw new BigQueryJdbcException("Failed to establish connection", e);
     } catch (Throwable t) {
       TelemetryManager.recordConnectionAttempt(
           Status.STATUS_ERROR, TelemetryManager.extractErrorCode(t), authType);

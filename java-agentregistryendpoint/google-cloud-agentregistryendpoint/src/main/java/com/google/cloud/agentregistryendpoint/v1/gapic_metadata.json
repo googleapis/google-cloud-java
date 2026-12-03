@@ -1,0 +1,33 @@
+{
+  "schema": "1.0",
+  "comment": "This file maps proto services/RPCs to the corresponding library clients/methods",
+  "language": "java",
+  "protoPackage": "google.cloud.agentregistryendpoint.v1",
+  "libraryPackage": "com.google.cloud.agentregistryendpoint.v1",
+  "services": {
+    "AgentRegistryEndpoint": {
+      "clients": {
+        "grpc": {
+          "libraryClient": "AgentRegistryEndpointClient",
+          "rpcs": {
+            "GetAiApplicationEndpoint": {
+              "methods": ["getAiApplicationEndpoint", "getAiApplicationEndpoint", "getAiApplicationEndpointCallable"]
+            },
+            "GetAiApplicationMcpServer": {
+              "methods": ["getAiApplicationMcpServer", "getAiApplicationMcpServer", "getAiApplicationMcpServerCallable"]
+            },
+            "ListAiApplicationAgents": {
+              "methods": ["listAiApplicationAgents", "listAiApplicationAgents", "listAiApplicationAgentsPagedCallable", "listAiApplicationAgentsCallable"]
+            },
+            "ListAiApplicationEndpoints": {
+              "methods": ["listAiApplicationEndpoints", "listAiApplicationEndpoints", "listAiApplicationEndpointsPagedCallable", "listAiApplicationEndpointsCallable"]
+            },
+            "ListAiApplicationMcpServers": {
+              "methods": ["listAiApplicationMcpServers", "listAiApplicationMcpServers", "listAiApplicationMcpServersPagedCallable", "listAiApplicationMcpServersCallable"]
+            }
+          }
+        }
+      }
+    }
+  }
+}

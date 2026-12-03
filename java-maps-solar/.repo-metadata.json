@@ -12,5 +12,6 @@
   "distribution_name": "com.google.maps:google-maps-solar",
   "api_id": "maps-solar.googleapis.com",
   "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1356349",
   "rpc_documentation": "https://developers.google.com/maps/documentation/solar/reference/rest"
 }

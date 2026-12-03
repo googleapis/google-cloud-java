@@ -30,6 +30,7 @@ import com.google.cloud.bigquery.storage.v1.ArrowSchema;
 import io.opentelemetry.context.Scope;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.nio.channels.Channels;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
@@ -226,16 +227,14 @@ class BigQueryArrowResultSet extends BigQueryBaseResultSet {
           // Clear vectorSchemaRoot before populating a new batch
           vectorSchemaRoot.clear();
         }
-        org.apache.arrow.vector.ipc.message.ArrowRecordBatch deserializedBatch =
+        // Read straight from the ByteString instead of copying it into a heap byte[] first.
+        try (org.apache.arrow.vector.ipc.message.ArrowRecordBatch deserializedBatch =
             MessageSerializer.deserializeRecordBatch(
-                new ReadChannel(
-                    new ByteArrayReadableSeekableByteChannel(
-                        batch.getSerializedRecordBatch().toByteArray())),
-                allocator);
-
-        vectorLoader.load(deserializedBatch);
-        // Release buffers from batch (they are still held in the vectors in root).
-        deserializedBatch.close();
+                new ReadChannel(Channels.newChannel(batch.getSerializedRecordBatch().newInput())),
+                allocator)) {
+          // The vectors keep their own references to the buffers after the batch is closed.
+          vectorLoader.load(deserializedBatch);
+        }
       } catch (RuntimeException | IOException ex) {
         throw new BigQueryJdbcException(ex);
       }
@@ -259,7 +258,8 @@ class BigQueryArrowResultSet extends BigQueryBaseResultSet {
     if (this.isNested) {
       if (this.currentNestedBatch == null || this.currentNestedBatch.getNestedRecords() == null) {
         throw new IllegalStateException(
-            "currentNestedBatch/JsonStringArrayList can not be null working with the nested record");
+            "currentNestedBatch/JsonStringArrayList can not be null working with the nested"
+                + " record");
       }
       if (this.nestedRowIndex < (this.toIndexExclusive - 1)) {
         /* Check if there's a next record in the array which can be read */
@@ -314,12 +314,14 @@ class BigQueryArrowResultSet extends BigQueryBaseResultSet {
         }
       } catch (SQLException ex) {
         throw new BigQueryJdbcException(
-            "Error occurred while advancing the cursor. This could happen when connection is closed while the next method is being called.",
+            "Error occurred while advancing the cursor. This could happen when connection is closed"
+                + " while the next method is being called.",
             ex);
       } catch (InterruptedException ex) {
         Thread.currentThread().interrupt();
         throw new BigQueryJdbcException(
-            "Interrupted while advancing the cursor. This could happen when connection is closed while the next method is being called.",
+            "Interrupted while advancing the cursor. This could happen when connection is closed"
+                + " while the next method is being called.",
             ex);
       }
     }
@@ -346,6 +348,9 @@ class BigQueryArrowResultSet extends BigQueryBaseResultSet {
         LOG.severe(ex.getMessage(), ex);
         throw ex;
       }
+      if (this.afterLast || this.nestedRowIndex < this.fromIndex) {
+        throw new BigQueryJdbcException("The ResultSet is not positioned on a row.");
+      }
       // For Arrays the first column is Index, ref:
       // https://docs.oracle.com/javase/7/docs/api/java/sql/Array.html#getResultSet()
       if (columnIndex == 1) {
@@ -356,6 +361,9 @@ class BigQueryArrowResultSet extends BigQueryBaseResultSet {
         value = this.currentNestedBatch.getNestedRecords().get(this.nestedRowIndex);
       }
     } else {
+      if (this.afterLast || this.vectorSchemaRoot == null || this.currentBatchRowIndex < 0) {
+        throw new BigQueryJdbcException("The ResultSet is not positioned on a row.");
+      }
       // get the current column
       // SQL index to Java Index
       FieldVector currentColumn = this.vectorSchemaRoot.getVector(columnIndex - 1);
@@ -511,9 +519,9 @@ class BigQueryArrowResultSet extends BigQueryBaseResultSet {
     LOG.finestTrace("isFirst");
     checkClosed();
     if (this.isNested) {
-      return this.nestedRowIndex == this.fromIndex;
+      return !this.afterLast && this.nestedRowIndex == this.fromIndex;
     } else {
-      return this.rowCount == 1;
+      return !this.afterLast && this.rowCount == 1;
     }
   }
 
@@ -522,9 +530,9 @@ class BigQueryArrowResultSet extends BigQueryBaseResultSet {
     LOG.finestTrace("isLast");
     checkClosed();
     if (this.isNested) {
-      return this.nestedRowIndex == this.toIndexExclusive - 1;
+      return !this.afterLast && this.nestedRowIndex == this.toIndexExclusive - 1;
     } else {
-      return this.rowCount == this.totalRows;
+      return !this.afterLast && this.rowCount == this.totalRows;
     }
   }
 }

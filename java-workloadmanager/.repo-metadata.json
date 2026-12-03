@@ -12,5 +12,6 @@
   "distribution_name": "com.google.cloud:google-cloud-workloadmanager",
   "api_id": "workloadmanager.googleapis.com",
   "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1631482\u0026template=0",
   "rpc_documentation": "https://docs.cloud.google.com/workload-manager/docs/reference/rest"
 }

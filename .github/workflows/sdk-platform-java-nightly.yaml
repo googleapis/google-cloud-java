@@ -17,6 +17,7 @@ jobs:
         os: [ macos-15, ubuntu-24.04, windows-2025 ]
         java: [ 11, 17, 21, 25, 26 ]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
     steps:
       - run: git config --global core.longpaths true
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -52,6 +53,7 @@ jobs:
       matrix:
         os: [ macos-15-intel, ubuntu-24.04, windows-2025 ]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
     steps:
       - run: git config --global core.longpaths true
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1

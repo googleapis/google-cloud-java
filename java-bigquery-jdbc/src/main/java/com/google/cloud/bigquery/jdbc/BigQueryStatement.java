@@ -76,6 +76,7 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.SQLWarning;
+import java.sql.Statement;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -91,6 +92,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.LinkedBlockingDeque;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 
 /**
@@ -122,7 +124,9 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
   protected JobIdWrapper parentJobId = null;
   protected int currentJobIdIndex = -1;
   protected List<String> batchQueries = new ArrayList<>();
-  protected BigQueryConnection connection;
+  protected volatile BigQueryConnection connection;
+  private volatile Connection logicalConnection;
+  private volatile Statement logicalStatementProxy;
   protected BigQueryParameterHandler parameterHandler = null;
   protected String connectionId;
   protected int maxFieldSize = 0;
@@ -161,6 +165,39 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
 
   protected StatementExecution.Builder currentExecutionBuilder = StatementExecution.newBuilder();
 
+  /**
+   * False for statements the driver creates for its own purposes (connection validation, metadata
+   * queries). Those must not be reported as user activity, neither as feature usage nor as
+   * statement executions.
+   */
+  private final boolean recordTelemetry;
+
+  // Statement#cancel() is cross-thread per JDBC 4.3; AtomicBoolean ensures once-per-object
+  // recording.
+  private final AtomicBoolean cancelRecorded = new AtomicBoolean();
+
+  boolean isRecordingTelemetry() {
+    return this.recordTelemetry;
+  }
+
+  boolean isInternal() {
+    return !this.recordTelemetry;
+  }
+
+  /** Single choke point for execution records so internal statements never reach the batcher. */
+  protected void recordExecution(StatementExecution.Builder builder, long durationMs) {
+    if (this.recordTelemetry) {
+      TelemetryManager.recordStatementExecution(builder, durationMs);
+    }
+  }
+
+  /** Records {@code feature} unless this statement is internal. */
+  protected void recordFeature(DriverFeature feature) {
+    if (this.recordTelemetry) {
+      TelemetryManager.recordFeatureUsage(feature);
+    }
+  }
+
   static {
     BigQueryDaemonPollingTask.startGcDaemonTask(
         referenceQueueArrowRs,
@@ -171,7 +208,12 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
 
   @VisibleForTesting
   public BigQueryStatement(BigQueryConnection connection) throws SQLException {
+    this(connection, true);
+  }
+
+  BigQueryStatement(BigQueryConnection connection, boolean recordTelemetry) throws SQLException {
     this.connection = connection;
+    this.recordTelemetry = recordTelemetry;
     this.connectionId = connection.getConnectionId();
     this.bigQuery = connection.getBigQuery();
     this.querySettings = generateBigQuerySettings();
@@ -406,7 +448,7 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
 
     boolean cancelSucceeded = false;
     try {
-      cancel(); // This attempts to cancel jobs and calls closeStatementResources()
+      cancelInternal(); // Cancels jobs and calls closeStatementResources(); no telemetry.
       cancelSucceeded = true;
     } catch (SQLException e) {
       LOG.warning("Failed to cancel statement during close().", e);
@@ -415,6 +457,8 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
         closeStatementResources();
       }
       this.connection = null;
+      this.logicalConnection = null;
+      this.logicalStatementProxy = null;
     }
   }
 
@@ -467,6 +511,18 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
   @Override
   public void cancel() throws SQLException {
     LOG.finer("Statement %s cancelled", this);
+    cancelInternal();
+    if (this.cancelRecorded.compareAndSet(false, true)) {
+      recordFeature(DriverFeature.DRIVER_FEATURE_STATEMENT_CANCEL);
+    }
+  }
+
+  /**
+   * Cancels running jobs and releases statement resources without recording telemetry. Used by
+   * {@link #close()}, where cancellation is housekeeping, not a user-initiated cancel.
+   */
+  private void cancelInternal() throws SQLException {
+    LOG.finer("Statement %s cancelled internally", this);
     synchronized (cancelLock) {
       this.isCanceled = true;
       for (JobId jobId : this.jobIds) {
@@ -488,8 +544,6 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     // If a ResultSet exists, then it will be closed as well, closing the
     // ownedThreads
     closeStatementResources();
-
-    TelemetryManager.recordFeatureUsage(DriverFeature.DRIVER_FEATURE_STATEMENT_CANCEL);
   }
 
   @Override
@@ -708,7 +762,7 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
             .setErrorCode(errorCode);
       }
 
-      TelemetryManager.recordStatementExecution(this.currentExecutionBuilder, durationMs);
+      recordExecution(this.currentExecutionBuilder, durationMs);
     }
   }
 
@@ -771,9 +825,17 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     return null;
   }
 
-  void handleQueryResult(String query, TableResult results, SqlType queryType)
-      throws SQLException, InterruptedException {
-    handleQueryResult(query, results, queryType, null);
+  SqlType handleQueryResult(String query, Job job) throws SQLException, InterruptedException {
+    JobStatistics statistics = job.getStatistics();
+    StatementType statementType =
+        (statistics instanceof QueryStatistics)
+            ? ((QueryStatistics) statistics).getStatementType()
+            : null;
+    SqlType sqlType = getQueryType(job.getConfiguration(), statementType);
+    TableResult results =
+        job.getQueryResults(QueryResultsOption.pageSize(querySettings.getMaxResultPerPage()));
+    handleQueryResult(query, results, sqlType, job);
+    return sqlType;
   }
 
   void handleQueryResult(String query, TableResult results, SqlType queryType, Job job)
@@ -819,10 +881,7 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
           if (currentJob == null) {
             return;
           }
-          StatementType statementType =
-              ((QueryStatistics) (currentJob.getStatistics())).getStatementType();
-          SqlType sqlType = getQueryType(currentJob.getConfiguration(), statementType);
-          handleQueryResult(query, currentJob.getQueryResults(), sqlType, currentJob);
+          handleQueryResult(query, currentJob);
         } catch (NullPointerException ex) {
           throw new BigQueryJdbcException(ex);
         }
@@ -843,7 +902,8 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
         String id =
             (results.getJobId() != null) ? results.getJobId().getJob() : results.getQueryId();
         LOG.warning(
-            "Encountered unmapped SQL statement type [Job/Query ID: %s]. Treating as update statement: %s",
+            "Encountered unmapped SQL statement type [Job/Query ID: %s]. Treating as update"
+                + " statement: %s",
             id, truncatedQuery);
         updateAffectedRowCount(results.getTotalRows());
         break;
@@ -907,7 +967,7 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     LOG.finer("++enter++");
 
     // set the resultset
-    long totalRows = (getMaxRows() > 0) ? getMaxRows() : results.getTotalRows();
+    long totalRows = getEffectiveTotalRows(results);
     JobId currentJobId = results.getJobId();
     TableId destinationTable = getDestinationTable(currentJobId);
     Schema schema = results.getSchema();
@@ -969,7 +1029,9 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
       }
       if (ex instanceof OutOfMemoryError || ex instanceof RejectedExecutionException) {
         throw new BigQueryJdbcException(
-            "Failed to execute query: Unable to allocate background threads to process the query results. Connection-scoped thread pool limit of 100 threads was reached or system is out of memory.",
+            "Failed to execute query: Unable to allocate background threads to process the query"
+                + " results. Connection-scoped thread pool limit of 100 threads was reached or"
+                + " system is out of memory.",
             ex);
       }
       throw new BigQueryJdbcException(ex.getMessage(), ex);
@@ -1025,7 +1087,8 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
                         for (ReadRowsResponse response : stream) {
                           if (isWorkerShuttingDown()) {
                             throw new InterruptedException(
-                                "Arrow stream reading was interrupted or shut down before completion.");
+                                "Arrow stream reading was interrupted or shut down before"
+                                    + " completion.");
                           }
 
                           ArrowRecordBatch currentBatch = response.getArrowRecordBatch();
@@ -1035,7 +1098,8 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
                         }
                         if (isWorkerShuttingDown()) {
                           throw new InterruptedException(
-                              "Arrow stream reading was interrupted or shut down before completion.");
+                              "Arrow stream reading was interrupted or shut down before"
+                                  + " completion.");
                         }
                         streamCompleted = true;
                         break;
@@ -1057,7 +1121,8 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
                         }
                         retryCount++;
                         LOG.warning(
-                            "Connection interrupted during arrow stream read, retrying. attempt: %d",
+                            "Connection interrupted during arrow stream read, retrying. attempt:"
+                                + " %d",
                             retryCount);
                         Thread.sleep(RETRY_DELAY_MS);
                       } finally {
@@ -1198,11 +1263,20 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     return totalRows / pageSize > querySettings.getHighThroughputActivationRatio();
   }
 
+  /**
+   * Number of rows the result set returns: the query's total, capped by {@link #setMaxRows(int)}.
+   */
+  @VisibleForTesting
+  long getEffectiveTotalRows(TableResult results) {
+    long totalRows = results.getTotalRows();
+    return getMaxRows() > 0 ? Math.min(getMaxRows(), totalRows) : totalRows;
+  }
+
   BigQueryJsonResultSet processJsonResultSet(TableResult results, Job job) throws SQLException {
     List<Future<?>> taskList = new ArrayList<>();
 
     Schema schema = results.getSchema();
-    long totalRows = (getMaxRows() > 0) ? getMaxRows() : results.getTotalRows();
+    long totalRows = getEffectiveTotalRows(results);
     this.bigQueryFieldValueListWrapperBlockingQueue = new LinkedBlockingDeque<>(getBufferSize());
     BlockingQueue<Tuple<TableResult, Boolean>> rpcResponseQueue =
         new LinkedBlockingDeque<>(getPageCacheSize(getBufferSize(), schema));
@@ -1245,7 +1319,9 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
       }
       if (e instanceof RejectedExecutionException || e instanceof OutOfMemoryError) {
         throw new BigQueryJdbcException(
-            "Failed to execute query: Unable to allocate background threads to process the query results. Connection-scoped thread pool limit of 100 threads was reached or system is out of memory.",
+            "Failed to execute query: Unable to allocate background threads to process the query"
+                + " results. Connection-scoped thread pool limit of 100 threads was reached or"
+                + " system is out of memory.",
             e);
       }
       if (e instanceof SQLException) {
@@ -1806,14 +1882,24 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
 
     clearBatch();
 
-    TelemetryManager.recordFeatureUsage(DriverFeature.DRIVER_FEATURE_BATCH_OPERATIONS);
+    recordFeature(DriverFeature.DRIVER_FEATURE_BATCH_OPERATIONS);
 
     return result;
   }
 
+  void attachPooledProxies(Connection logicalConnection, Statement logicalStatementProxy) {
+    this.logicalConnection = logicalConnection;
+    this.logicalStatementProxy = logicalStatementProxy;
+  }
+
+  Statement getLogicalStatementProxy() {
+    return this.logicalStatementProxy;
+  }
+
   @Override
   public Connection getConnection() {
-    return this.connection;
+    Connection owner = this.logicalConnection;
+    return owner != null ? owner : this.connection;
   }
 
   public boolean hasMoreResults() {
@@ -1847,12 +1933,7 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
 
       Job currentJob = getNextJob();
       if (currentJob != null) {
-        StatementType statementType =
-            ((QueryStatistics) (currentJob.getStatistics())).getStatementType();
-        SqlType sqlType = getQueryType(currentJob.getConfiguration(), statementType);
-        handleQueryResult(this.scriptQuery, currentJob.getQueryResults(), sqlType, currentJob);
-
-        return sqlType == SqlType.SELECT;
+        return handleQueryResult(this.scriptQuery, currentJob) == SqlType.SELECT;
       } else {
         resetStatementFields();
         return false;

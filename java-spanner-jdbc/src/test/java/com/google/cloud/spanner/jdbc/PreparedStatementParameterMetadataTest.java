@@ -61,10 +61,11 @@ public class PreparedStatementParameterMetadataTest extends AbstractMockServerTe
         MockSpannerServiceImpl.StatementResult.detectDialectResult(Dialect.GOOGLE_STANDARD_SQL));
 
     String baseSql =
-        "insert into all_types (col_bool, col_bytes, col_date, col_float32, col_float64, col_int64, "
-            + "col_json, col_numeric, col_string, col_timestamp, col_bool_array, col_bytes_array, "
-            + "col_date_array, col_float32_array, col_float64_array, col_int64_array, col_json_array,"
-            + "col_numeric_array, col_string_array, col_timestamp_array) values (%s)";
+        "insert into all_types (col_bool, col_bytes, col_date, col_float32, col_float64, col_int64,"
+            + " col_json, col_numeric, col_string, col_timestamp, col_bool_array, col_bytes_array,"
+            + " col_date_array, col_float32_array, col_float64_array, col_int64_array,"
+            + " col_json_array,col_numeric_array, col_string_array, col_timestamp_array) values"
+            + " (%s)";
     String jdbcSql =
         String.format(
             baseSql,
@@ -144,10 +145,10 @@ public class PreparedStatementParameterMetadataTest extends AbstractMockServerTe
         MockSpannerServiceImpl.StatementResult.detectDialectResult(Dialect.POSTGRESQL));
 
     String baseSql =
-        "insert into all_types (col_bool, col_bytes, col_date, col_float64, col_int64, "
-            + "col_json, col_numeric, col_string, col_timestamp, col_bool_array, col_bytes_array, "
-            + "col_date_array, col_float64_array, col_int64_array, col_json_array, col_numeric_array, "
-            + "col_string_array, col_timestamp_array) values (%s)";
+        "insert into all_types (col_bool, col_bytes, col_date, col_float64, col_int64, col_json,"
+            + " col_numeric, col_string, col_timestamp, col_bool_array, col_bytes_array,"
+            + " col_date_array, col_float64_array, col_int64_array, col_json_array,"
+            + " col_numeric_array, col_string_array, col_timestamp_array) values (%s)";
     String jdbcSql =
         String.format(
             baseSql,
@@ -225,10 +226,11 @@ public class PreparedStatementParameterMetadataTest extends AbstractMockServerTe
     mockSpanner.putStatementResult(
         MockSpannerServiceImpl.StatementResult.detectDialectResult(Dialect.GOOGLE_STANDARD_SQL));
     String baseSql =
-        "insert into all_types (col_bool, col_bytes, col_date, col_float32, col_float64, col_int64, "
-            + "col_json, col_numeric, col_string, col_timestamp, col_bool_array, col_bytes_array, "
-            + "col_date_array, col_float32_array, col_float64_array, col_int64_array, col_json_array,"
-            + "col_numeric_array, col_string_array, col_timestamp_array) values (%s)";
+        "insert into all_types (col_bool, col_bytes, col_date, col_float32, col_float64, col_int64,"
+            + " col_json, col_numeric, col_string, col_timestamp, col_bool_array, col_bytes_array,"
+            + " col_date_array, col_float32_array, col_float64_array, col_int64_array,"
+            + " col_json_array,col_numeric_array, col_string_array, col_timestamp_array) values"
+            + " (%s)";
     String jdbcSql =
         String.format(
             baseSql,
