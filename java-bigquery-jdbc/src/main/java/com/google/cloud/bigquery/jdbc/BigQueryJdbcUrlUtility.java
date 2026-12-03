@@ -828,9 +828,6 @@ final class BigQueryJdbcUrlUtility {
       if (urlPrefix == null) {
         return null;
       }
-      if (urlPrefix.isEmpty()) {
-        return "";
-      }
       String sanitizedUrlPrefix = BigQueryConnection.sanitizeForLog(urlPrefix);
       String normalizedUrlPrefix =
           sanitizedUrlPrefix.startsWith("bigquery:")
