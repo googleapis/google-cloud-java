@@ -216,7 +216,8 @@ public class HttpStorageRpc implements StorageRpc {
 
   /**
    * Headers for requests sent to a signed URL. These are the same headers sent on other requests,
-   * except those which carry the client's credentials or quota project.
+   * except {@code Authorization} and {@code x-goog-user-project}, which are stripped even if
+   * configured through a user {@link HeaderProvider}.
    */
   private static Map<String, String> signedUrlHeaders(StorageOptions options) {
     HeaderProvider internalHeaderProvider =
