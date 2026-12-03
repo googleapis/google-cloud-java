@@ -156,7 +156,7 @@ Run specific integration test
 
 Please reference [Maven documentation](https://maven.apache.org/surefire/maven-surefire-plugin/examples/single-test.html) for details about `<filter>`
 
-Example: `make integration-test test=ITBigQueryJDBCTest#testValidServiceAccountAuthenticationOAuthPvtKey`
+Example: `make integration-test test=ITAuthTests#testValidServiceAccountAuthentication`
 
 ### Dockerized environment
 
