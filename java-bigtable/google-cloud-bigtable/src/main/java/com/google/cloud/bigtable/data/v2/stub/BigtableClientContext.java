@@ -128,7 +128,8 @@ public class BigtableClientContext {
     if (builder.getCredentialsProvider() != null) {
       credentials = builder.getCredentialsProvider().getCredentials();
     }
-    @Nullable Credentials dataCredentials = patchCredentials(settings.getJwtAudience(), credentials);
+    @Nullable
+    Credentials dataCredentials = patchCredentials(settings.getJwtAudience(), credentials);
     builder.setCredentialsProvider(FixedCredentialsProvider.create(dataCredentials));
 
     String universeDomain = settings.getUniverseDomain();
