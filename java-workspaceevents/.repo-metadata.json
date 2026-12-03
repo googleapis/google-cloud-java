@@ -12,5 +12,6 @@
   "distribution_name": "com.google.cloud:google-cloud-workspaceevents",
   "api_id": "workspaceevents.googleapis.com",
   "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1208006\u0026template=1723043",
   "rest_documentation": "https://developers.google.com/workspace/events/reference/rest"
 }

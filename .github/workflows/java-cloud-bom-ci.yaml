@@ -17,29 +17,32 @@ permissions:
   contents: read
 
 on:
-  push:
-    branches:
-    - main
   pull_request:
 name: java-cloud-bom ci
 env:
   BUILD_SUBDIR: java-cloud-bom
   MAVEN_OPTS: -Xmx4g
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   filter:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      pull-requests: read
     outputs:
       library: ${{ steps.filter.outputs.library }}
     steps:
-    - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-      with:
-        persist-credentials: false
     - uses: dorny/paths-filter@d1c1ffe0248fe513906c8e24db8ea791d46f8590 # v3.0.3
       id: filter
       with:
         filters: |
           library:
             - 'java-cloud-bom/**'
+            - '.github/workflows/java-cloud-bom-ci.yaml'
             - 'sdk-platform-java/**'
             - 'google-auth-library-java/**'
             - 'java-shared-config/**'
@@ -47,6 +50,7 @@ jobs:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     strategy:
       matrix:
         java: [17]
@@ -61,13 +65,20 @@ jobs:
         cache: 'maven'
     - run: java -version
     - name: Install modules locally
-      run: mvn install -B -ntp -Pquick-build -DskipTests=true -T 1C
+      # Parallel in-process javac (-T 1C) intermittently hits type-inference races across
+      # generated grpc-* modules. Use -fae so independent modules still finish in parallel,
+      # then fall back to a single-threaded install (Maven skips already-compiled modules).
+      # -Dmaven.javadoc.skip=true avoids unnecessary javadoc generation during local install.
+      run: |
+        mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true -T 1C -fae \
+          || mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true
     - run: .kokoro/dependencies.sh
 
   bom-content-test:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' && github.repository_owner == 'googleapis' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
     - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
       with:
@@ -79,7 +90,13 @@ jobs:
         cache: maven
     - run: java -version
     - name: Install modules locally
-      run: mvn install -B -ntp -Pquick-build -DskipTests=true -T 1C
+      # Parallel in-process javac (-T 1C) intermittently hits type-inference races across
+      # generated grpc-* modules. Use -fae so independent modules still finish in parallel,
+      # then fall back to a single-threaded install (Maven skips already-compiled modules).
+      # -Dmaven.javadoc.skip=true avoids unnecessary javadoc generation during local install.
+      run: |
+        mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true -T 1C -fae \
+          || mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true
     - name: Install BOMs
       run: |
         mvn -B -V -ntp install -f java-cloud-bom/pom.xml -DskipTests
@@ -98,6 +115,7 @@ jobs:
     if: ${{ needs.filter.outputs.library == 'true' && github.repository_owner == 'googleapis' }}
     name: BomContentAssertionsTest (Test for assertion logic in BomContentTest)
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
     - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
       with:
@@ -109,7 +127,13 @@ jobs:
         cache: maven
     - run: java -version
     - name: Install modules locally
-      run: mvn install -B -ntp -Pquick-build -DskipTests=true -T 1C
+      # Parallel in-process javac (-T 1C) intermittently hits type-inference races across
+      # generated grpc-* modules. Use -fae so independent modules still finish in parallel,
+      # then fall back to a single-threaded install (Maven skips already-compiled modules).
+      # -Dmaven.javadoc.skip=true avoids unnecessary javadoc generation during local install.
+      run: |
+        mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true -T 1C -fae \
+          || mvn install -B -ntp -Pquick-build -DskipTests=true -Dmaven.javadoc.skip=true
     - name: Install BOMs
       run: |
         mvn -B -V -ntp install -f java-cloud-bom/pom.xml -DskipTests
@@ -121,6 +145,7 @@ jobs:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
     - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
       with:
@@ -150,6 +175,7 @@ jobs:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
     - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
       with:
@@ -168,6 +194,7 @@ jobs:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' && github.repository_owner == 'googleapis' && github.head_ref == 'release-please--branches--main' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
     - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
       with:

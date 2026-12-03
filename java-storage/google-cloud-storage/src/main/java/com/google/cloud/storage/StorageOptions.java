@@ -302,6 +302,7 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
   private final boolean customMeterProviderConfigured;
   private final boolean customOpenTelemetryConfigured;
   @Nullable private transient StorageClientMetrics storageClientMetrics;
+  private transient boolean storageClientMetricsInitialized;
   private transient boolean storageClientMetricsClosed;
 
   StorageOptions(Builder builder, StorageDefaults serviceDefaults) {
@@ -339,11 +340,21 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
     envResolver = System::getenv;
   }
 
-  static @Nullable String resolveConfiguredUniverseDomain(@Nullable String explicitUniverseDomain) {
-    if (explicitUniverseDomain != null) {
-      return explicitUniverseDomain;
+  /**
+   * Returns the explicitly configured or environment universe domain, or {@code null} if unset.
+   *
+   * @throws IllegalArgumentException if the resolved universe domain is empty
+   */
+  private static @Nullable String resolveConfiguredUniverseDomain(
+      @Nullable String explicitUniverseDomain) {
+    String resolved =
+        explicitUniverseDomain != null
+            ? explicitUniverseDomain
+            : envResolver.apply(EndpointContext.GOOGLE_CLOUD_UNIVERSE_DOMAIN);
+    if (resolved != null && resolved.isEmpty()) {
+      throw new IllegalArgumentException("The universe domain cannot be empty");
     }
-    return envResolver.apply(EndpointContext.GOOGLE_CLOUD_UNIVERSE_DOMAIN);
+    return resolved;
   }
 
   @Nullable String getConfiguredUniverseDomain() {
@@ -355,9 +366,15 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
         getConfiguredUniverseDomain(), Credentials.GOOGLE_DEFAULT_UNIVERSE);
   }
 
+  @Override
+  @InternalApi
+  public String resolveUniverseDomain() {
+    return getResolvedUniverseDomain();
+  }
+
   /**
-   * Whether {@link #getHost()} is the host this transport derives from {@link #getUniverseDomain()}
-   * when no host is set with {@link Builder#setHost(String)}.
+   * Whether {@link #getHost()} is the host this transport derives from {@link
+   * #getResolvedUniverseDomain()} when no host is set with {@link Builder#setHost(String)}.
    */
   boolean usesDefaultHost() {
     return false;
@@ -457,8 +474,9 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
     if (!isEnableOtelMetrics() || storageClientMetricsClosed) {
       return null;
     }
-    if (storageClientMetrics == null) {
+    if (storageClientMetrics == null && !storageClientMetricsInitialized) {
       storageClientMetrics = StorageClientMetrics.fromOptions(this);
+      storageClientMetricsInitialized = true;
     }
     return storageClientMetrics;
   }

@@ -22,7 +22,9 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.junit.Assert.assertThrows;
 
 import com.google.api.gax.rpc.EndpointContext;
+import com.google.auth.Credentials;
 import com.google.auth.ServiceAccountSigner;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.storage.Storage.SignUrlOption;
 import com.google.common.collect.ImmutableMap;
@@ -41,6 +43,7 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.After;
 import org.junit.Test;
@@ -500,6 +503,32 @@ public final class StorageOptionsTest {
   }
 
   @Test
+  public void getStorageClientMetrics_initializedOnceWhenMetricsAreNotExported() throws Exception {
+    forEachTransport(
+        builder -> {
+          AtomicInteger universeDomainRequests = new AtomicInteger();
+          Credentials credentials =
+              new GoogleCredentials() {
+                @Override
+                public String getUniverseDomain() {
+                  universeDomainRequests.incrementAndGet();
+                  return "another-universe.com";
+                }
+              };
+          StorageOptions options =
+              builder
+                  .setProjectId("project")
+                  .setCredentials(credentials)
+                  .setEnableOtelMetrics(true)
+                  .build();
+
+          assertThat(options.getStorageClientMetrics()).isNull();
+          assertThat(options.getStorageClientMetrics()).isNull();
+          assertThat(universeDomainRequests.get()).isEqualTo(1);
+        });
+  }
+
+  @Test
   public void closeStorageClientMetrics_cleansUpMetricsAndClosesSdkOwnedProvider()
       throws Exception {
     Field metricsField = StorageOptions.class.getDeclaredField("storageClientMetrics");
@@ -544,7 +573,7 @@ public final class StorageOptionsTest {
   }
 
   @Test
-  public void resolvesDefaultHostFromConfiguredUniverseDomain() {
+  public void resolvesDefaultHostFromConfiguredUniverseDomain() throws Exception {
     Map<String, String> env = new HashMap<>();
     env.put(EndpointContext.GOOGLE_CLOUD_UNIVERSE_DOMAIN, "custom.example.com");
     StorageOptions.setEnvResolverForTesting(env::get);
@@ -552,6 +581,27 @@ public final class StorageOptionsTest {
     HttpStorageOptions httpOptions = StorageOptions.http().setProjectId("test-proj").build();
     assertThat(httpOptions.getUniverseDomain()).isNull();
     assertThat(httpOptions.getHost()).isEqualTo("https://storage.custom.example.com/");
+    assertThat(httpOptions.resolveUniverseDomain()).isEqualTo("custom.example.com");
+
+    forEachTransport(
+        builder -> {
+          IllegalArgumentException explicitEmptyError =
+              assertThrows(
+                  IllegalArgumentException.class,
+                  () ->
+                      builder
+                          .setProjectId("test-proj")
+                          .setHost("http://localhost:8080")
+                          .setUniverseDomain("")
+                          .build());
+          assertThat(explicitEmptyError)
+              .hasMessageThat()
+              .isEqualTo("The universe domain cannot be empty");
+        });
+
+    HttpStorageOptions rebuiltDefaultHttp =
+        httpOptions.toBuilder().setUniverseDomain("other.example.com").build();
+    assertThat(rebuiltDefaultHttp.getHost()).isEqualTo("https://storage.other.example.com/");
 
     HttpStorageOptions explicitHttp =
         StorageOptions.http()
@@ -631,5 +681,26 @@ public final class StorageOptionsTest {
             .build()
             .constructUnsignedPayload();
     assertThat(new String(signedPayload.get(), UTF_8)).isEqualTo(expectedExtHeaderPayload);
+
+    env.put(EndpointContext.GOOGLE_CLOUD_UNIVERSE_DOMAIN, "");
+    forEachTransport(
+        builder -> {
+          IllegalArgumentException emptyUniverseError =
+              assertThrows(
+                  IllegalArgumentException.class, () -> builder.setProjectId("test-proj").build());
+          assertThat(emptyUniverseError)
+              .hasMessageThat()
+              .isEqualTo("The universe domain cannot be empty");
+        });
+    forEachTransport(
+        builder -> {
+          IllegalArgumentException emptyUniverseCustomHostError =
+              assertThrows(
+                  IllegalArgumentException.class,
+                  () -> builder.setProjectId("test-proj").setHost("http://localhost:8080").build());
+          assertThat(emptyUniverseCustomHostError)
+              .hasMessageThat()
+              .isEqualTo("The universe domain cannot be empty");
+        });
   }
 }

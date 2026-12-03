@@ -133,8 +133,8 @@ public class GcpManagedChannelOptions {
     /**
      * Sets the channel pool configuration for the {@link GcpManagedChannel}.
      *
-     * @param channelPoolOptions a {@link GcpChannelPoolOptions} to use as a channel pool
-     *     configuration.
+     * @param channelPoolOptions a {@link GcpManagedChannelOptions.GcpChannelPoolOptions} to use as
+     *     a channel pool configuration.
      */
     public Builder withChannelPoolOptions(GcpChannelPoolOptions channelPoolOptions) {
       this.channelPoolOptions = channelPoolOptions;
@@ -144,11 +144,11 @@ public class GcpManagedChannelOptions {
     /**
      * Sets the metrics configuration for the {@link GcpManagedChannel}.
      *
-     * <p>If a {@link MetricRegistry} is provided in {@link GcpMetricsOptions} then the
-     * GcpManagedChannel will emit metrics using that registry. The metrics options also allow to
-     * set up labels (tags) and a prefix for metrics names. The GcpManagedChannel will add its own
-     * label "pool_index" with values "pool-0", "pool-1", etc. for each instance of
-     * GcpManagedChannel created.
+     * <p>If a {@link MetricRegistry} is provided in {@link
+     * GcpManagedChannelOptions.GcpMetricsOptions} then the GcpManagedChannel will emit metrics
+     * using that registry. The metrics options also allow to set up labels (tags) and a prefix for
+     * metrics names. The GcpManagedChannel will add its own label "pool_index" with values
+     * "pool-0", "pool-1", etc. for each instance of GcpManagedChannel created.
      *
      * <p>Example usage (e. g. with export to Cloud Monitoring)
      *
@@ -173,7 +173,8 @@ public class GcpManagedChannelOptions {
      * // Use the pool that will emit metrics which will be exported to Cloud Monitoring.
      * </pre>
      *
-     * @param metricsOptions a {@link GcpMetricsOptions} to use as metrics configuration.
+     * @param metricsOptions a {@link GcpManagedChannelOptions.GcpMetricsOptions} to use as metrics
+     *     configuration.
      */
     public Builder withMetricsOptions(GcpMetricsOptions metricsOptions) {
       this.metricsOptions = metricsOptions;
@@ -183,7 +184,8 @@ public class GcpManagedChannelOptions {
     /**
      * Sets the resiliency configuration for the {@link GcpManagedChannel}.
      *
-     * @param resiliencyOptions a {@link GcpResiliencyOptions} to use as resiliency configuration.
+     * @param resiliencyOptions a {@link GcpManagedChannelOptions.GcpResiliencyOptions} to use as
+     *     resiliency configuration.
      */
     public Builder withResiliencyOptions(GcpResiliencyOptions resiliencyOptions) {
       this.resiliencyOptions = resiliencyOptions;
@@ -715,12 +717,14 @@ public class GcpManagedChannelOptions {
       /**
        * Sets the strategy for picking the least busy channel from the pool.
        *
-       * <p>Defaults to {@link ChannelPickStrategy#POWER_OF_TWO} which avoids the thundering herd
-       * problem by sampling two channels with replacement and picking the less busy one. The first
-       * sample wins ties, with no channel-warmth preference. Inactive samples are retried.
+       * <p>Defaults to {@link GcpManagedChannelOptions.ChannelPickStrategy#POWER_OF_TWO} which
+       * avoids the thundering herd problem by sampling two channels with replacement and picking
+       * the less busy one. The first sample wins ties, with no channel-warmth preference. Inactive
+       * samples are retried.
        *
-       * <p>Use {@link ChannelPickStrategy#LINEAR_SCAN} to restore the legacy behavior of scanning
-       * all channels and always picking the one with the lowest picker load.
+       * <p>Use {@link GcpManagedChannelOptions.ChannelPickStrategy#LINEAR_SCAN} to restore the
+       * legacy behavior of scanning all channels and always picking the one with the lowest picker
+       * load.
        *
        * @param strategy the channel pick strategy to use.
        */
@@ -980,7 +984,7 @@ public class GcpManagedChannelOptions {
       /**
        * Sets the value of the {@code pool_index} attribute on the built-in {@code channel_count}
        * metric of this pool. Get the value from {@link
-       * GcpMetricsOptions#nextBuiltInMetricsPoolIndex()}.
+       * GcpManagedChannelOptions.GcpMetricsOptions#nextBuiltInMetricsPoolIndex()}.
        *
        * <p>This is not intended for application use.
        *

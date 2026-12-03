@@ -333,8 +333,7 @@ class RetrySettingsComposerTest {
     builderExpr.accept(writerVisitor);
     String expected =
         LineFormatter.lines(
-            "builder.waitOperationSettings()"
-                + ".setInitialCallSettings(UnaryCallSettings.<WaitRequest,"
+            "builder.waitOperationSettings().setInitialCallSettings(UnaryCallSettings.<WaitRequest,"
                 + " OperationSnapshot>newUnaryCallSettingsBuilder()"
                 + ".setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get(\"no_retry_0_codes\"))"
                 + ".setRetrySettings(RETRY_PARAM_DEFINITIONS.get(\"no_retry_0_params\")).build())"

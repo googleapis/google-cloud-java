@@ -11,5 +11,6 @@
   "repo_short": "java-oracledatabase",
   "distribution_name": "com.google.cloud:google-cloud-oracledatabase",
   "api_id": "oracledatabase.googleapis.com",
-  "library_type": "GAPIC_AUTO"
+  "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1492565"
 }

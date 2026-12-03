@@ -152,7 +152,8 @@ final class BigQueryJdbcProxyUtility {
     if (isProxyAuthSetWithoutProxySettings) {
       IllegalArgumentException ex =
           new IllegalArgumentException(
-              "Proxy authentication provided via connection string with no proxy host or port set.");
+              "Proxy authentication provided via connection string with no proxy host or port"
+                  + " set.");
       LOG.severe(ex.getMessage(), ex);
       throw ex;
     }
