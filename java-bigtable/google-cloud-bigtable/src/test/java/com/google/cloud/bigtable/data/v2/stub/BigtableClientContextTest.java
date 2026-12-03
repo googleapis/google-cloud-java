@@ -134,6 +134,34 @@ class BigtableClientContextTest {
   }
 
   @Test
+  void testServiceAccountJwtCredentialsUseUniverseDomainForDefaultAudience() throws Exception {
+    ServiceAccountJwtAccessCredentials jwtCreds = createServiceAccountJwtCredentials("s3nsapis.fr");
+    CredentialsProvider credentialsProvider =
+        mock(CredentialsProvider.class, withSettings().withoutAnnotations());
+    when(credentialsProvider.getCredentials()).thenReturn(jwtCreds);
+
+    EnhancedBigtableStubSettings settings =
+        baseSettingsBuilder()
+            .setUniverseDomain("s3nsapis.fr")
+            .setCredentialsProvider(credentialsProvider)
+            .build();
+
+    BigtableClientContext ctx =
+        BigtableClientContext.create(
+            settings, Tags.getTagger(), Stats.getStatsRecorder(), capturingOtelFactory);
+    try {
+      Credentials dataCredentials = ctx.getClientContext().getCredentials();
+      assertThat(dataCredentials).isInstanceOf(JwtCredentialsWithAudience.class);
+      Map<String, List<String>> dataAuthHeaders =
+          dataCredentials.getRequestMetadata(
+              URI.create("https://bigtable.s3nsapis.fr/google.bigtable.v2.Bigtable"));
+      assertThat(extractJwtAudience(dataAuthHeaders)).isEqualTo("https://bigtable.s3nsapis.fr/");
+    } finally {
+      ctx.close();
+    }
+  }
+
+  @Test
   void testCustomJwtAudienceAppliedOnlyToDataCredentials() throws Exception {
     ServiceAccountJwtAccessCredentials jwtCreds = createServiceAccountJwtCredentials();
     CredentialsProvider credentialsProvider =
@@ -444,6 +472,11 @@ class BigtableClientContextTest {
 
   private static ServiceAccountJwtAccessCredentials createServiceAccountJwtCredentials()
       throws NoSuchAlgorithmException {
+    return createServiceAccountJwtCredentials(Credentials.GOOGLE_DEFAULT_UNIVERSE);
+  }
+
+  private static ServiceAccountJwtAccessCredentials createServiceAccountJwtCredentials(
+      String universeDomain) throws NoSuchAlgorithmException {
     KeyPairGenerator keyGen = KeyPairGenerator.getInstance("RSA");
     KeyPair keyPair = keyGen.genKeyPair();
     return ServiceAccountJwtAccessCredentials.newBuilder()
@@ -451,6 +484,7 @@ class BigtableClientContextTest {
         .setClientEmail("fake@example.com")
         .setPrivateKey(keyPair.getPrivate())
         .setPrivateKeyId("fake-private-key-id")
+        .setUniverseDomain(universeDomain)
         .build();
   }
 
