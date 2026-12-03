@@ -141,8 +141,8 @@ public class HttpJsonConscryptUtils {
    */
   public static Provider getConscryptProvider() {
     if (!shouldUseConscrypt(
-        System.getProperty(DISABLE_CONSCRYPT_PROPERTY),
-        System.getenv(DISABLE_CONSCRYPT_ENV),
+        getSystemProperty(DISABLE_CONSCRYPT_PROPERTY),
+        getEnv(DISABLE_CONSCRYPT_ENV),
         getPreferredTlsProviderName())) {
       return null;
     }
@@ -180,6 +180,24 @@ public class HttpJsonConscryptUtils {
     }
 
     return true;
+  }
+
+  private static String getSystemProperty(String name) {
+    try {
+      return System.getProperty(name);
+    } catch (SecurityException e) {
+      LOG.log(Level.FINE, "SecurityException reading system property " + name, e);
+      return null;
+    }
+  }
+
+  private static String getEnv(String name) {
+    try {
+      return System.getenv(name);
+    } catch (SecurityException e) {
+      LOG.log(Level.FINE, "SecurityException reading environment variable " + name, e);
+      return null;
+    }
   }
 
   private static String getPreferredTlsProviderName() {
