@@ -115,10 +115,12 @@ Channels continue to operate normally with classical TLS, but post-quantum prote
   ```text
   FINE: Conscrypt native library unavailable. Falling back to default JDK TLS.
   ```
+  On a standard JDK, this is the built-in `SunJSSE` provider. If another JSSE provider (such as `BCJSSE`) is configured ahead of `SunJSSE` in the JVM's security provider list, the JVM uses that provider instead. To check which provider your JVM selects for TLS, inspect the `security.provider.<n>` order in `$JAVA_HOME/conf/security/java.security` (or `$JAVA_HOME/jre/lib/security/java.security` on JDK 8, plus any file passed via `-Djava.security.properties`), or check at runtime with `Security.getProviders("SSLContext.TLS")[0].getName()`.
+
   See [Section 3](#3-how-to-verify-pqc-negotiation) for instructions on enabling internal logging or tracing TLS handshakes to verify whether your application is using PQC.
 - **Common Host and Configuration Triggers**:
-  - **Non-Default Preferred TLS Provider (Auto-Detected)**: If the JVM's preferred `SSLContext.TLS` provider is neither `SunJSSE` nor `Conscrypt` (for example, `BCJSSE` in a Bouncy Castle FIPS configuration or `IBMJSSE2` on IBM JDK 8), `gax-httpjson` skips Conscrypt and uses the JVM's preferred provider instead. PQC over HTTP/JSON is off in this case unless Conscrypt is configured as the preferred provider.
-  - **Explicit Opt-Out Flag**: Setting `-Dcom.google.api.gax.httpjson.disableConscrypt=true` or `GOOGLE_SDK_JAVA_DISABLE_CONSCRYPT=true` skips loading Conscrypt globally for HTTP/JSON transports (see [Section 4.2](#42-custom-httpjson-configurations) and [Section 4.3](#43-fips-140-3-environments)).
+  - **Non-Default Preferred TLS Provider (Auto-Detected)**: If the JVM's preferred `SSLContext.TLS` provider is neither `SunJSSE` nor `Conscrypt` (for example, `BCJSSE` or `IBMJSSE2` on IBM JDK 8), `gax-httpjson` skips Conscrypt and uses the JVM's preferred provider instead. PQC over HTTP/JSON is off in this case unless Conscrypt is configured as the preferred provider.
+  - **Explicit Opt-Out Flag**: Setting `-Dcom.google.api.gax.httpjson.disableConscrypt=true` or `GOOGLE_SDK_JAVA_DISABLE_CONSCRYPT=true` skips loading Conscrypt globally for HTTP/JSON transports (see [Section 4.2](#42-custom-httpjson-configurations) and [Section 4.3](#43-controlling-the-jvm-security-provider-across-both-transports)).
   - **Alpine Linux (`musl` libc)**: Precompiled Conscrypt binaries require `glibc`. On `musl`-based distributions (e.g., `alpine`), Conscrypt cannot load and falls back to classical TLS. Use a `glibc`-compatible base image (such as Debian, Ubuntu, or Wolfi) for PQC.
   - **Hardened Filesystems (`noexec /tmp`)**: If `/tmp` is mounted with `noexec` or is read-only, Conscrypt cannot load extracted native libraries. To enable PQC, specify an executable directory via `-Dorg.conscrypt.native.workdir=/path/to/executable/dir`.
 
@@ -412,9 +414,9 @@ try (SecretManagerServiceClient client = SecretManagerServiceClient.create(setti
 
 ---
 
-### 4.3 FIPS 140-3 Environments
+### 4.3 Controlling the JVM Security Provider Across Both Transports
 
-In FIPS 140-3 deployments where all TLS connections must use the JVM's configured FIPS cryptographic provider, disable bundled BoringSSL engines on both transports:
+If you want all Google Cloud client TLS connections to use the JVM's configured `java.security` provider instead of bundled BoringSSL engines (for example, to enforce a specific JCA provider or meet compliance requirements such as FIPS), disable native BoringSSL on both transports:
 
 ```bash
 java \
@@ -423,7 +425,7 @@ java \
   -jar my-application.jar
 ```
 
-- **HTTP/JSON transport**: When a non-default provider such as `BCJSSE` (Bouncy Castle FIPS) is configured as the JVM's preferred `SSLContext.TLS` provider in `java.security`, `gax-httpjson` detects it automatically and skips Conscrypt. Environments such as RHEL FIPS mode keep `SunJSSE` as the preferred provider, so they are not auto-detected and require `-Dcom.google.api.gax.httpjson.disableConscrypt=true` (or `GOOGLE_SDK_JAVA_DISABLE_CONSCRYPT=true`). Setting the flag explicitly is recommended in all FIPS deployments so Conscrypt is never loaded.
+- **HTTP/JSON transport**: When a non-default provider (such as `BCJSSE`) is configured as the JVM's preferred `SSLContext.TLS` provider in `java.security`, `gax-httpjson` detects it automatically and skips Conscrypt. Set `-Dcom.google.api.gax.httpjson.disableConscrypt=true` (or `GOOGLE_SDK_JAVA_DISABLE_CONSCRYPT=true`) whenever you want to guarantee Conscrypt is never loaded, including in environments where `SunJSSE` remains the preferred provider (such as RHEL FIPS mode).
 - **gRPC transport**: `-Dio.grpc.netty.shaded.io.netty.handler.ssl.noOpenSsl=true` disables Netty's shaded BoringSSL provider so gRPC falls back to the JVM's configured TLS provider.
 
 ---
