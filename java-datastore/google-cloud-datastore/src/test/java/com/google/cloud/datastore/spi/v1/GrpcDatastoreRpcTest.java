@@ -130,26 +130,27 @@ public class GrpcDatastoreRpcTest {
 
   @Test
   public void testToBuilder_httpToGrpcResolvesUniverseDomain() throws Exception {
+    String customUniverseDomain = "custom.example.com";
     DatastoreOptions httpDefault =
         DatastoreOptions.newBuilder()
             .setProjectId(PROJECT_ID)
-            .setCredentials(new FakeUniverseCredentials(CUSTOM_UNIVERSE_DOMAIN))
+            .setCredentials(new FakeUniverseCredentials(customUniverseDomain))
             .setTransportOptions(HttpTransportOptions.newBuilder().build())
             .build();
 
     DatastoreOptions switchedToGrpc =
         httpDefault.toBuilder()
             .setTransportOptions((TransportOptions) GrpcTransportOptions.newBuilder().build())
-            .setUniverseDomain(CUSTOM_UNIVERSE_DOMAIN)
+            .setUniverseDomain(customUniverseDomain)
             .build();
 
     GrpcDatastoreRpc rpc = new GrpcDatastoreRpc(switchedToGrpc);
     try {
       ClientContext clientContext = rpc.getClientContext();
-      assertEquals(CUSTOM_UNIVERSE_DOMAIN, clientContext.getUniverseDomain());
+      assertEquals(customUniverseDomain, clientContext.getUniverseDomain());
       GrpcTransportChannel transportChannel =
           (GrpcTransportChannel) clientContext.getTransportChannel();
-      assertEquals("datastore.s3nsapis.fr:443", transportChannel.getChannel().authority());
+      assertEquals("datastore.custom.example.com:443", transportChannel.getChannel().authority());
     } finally {
       rpc.close();
     }
