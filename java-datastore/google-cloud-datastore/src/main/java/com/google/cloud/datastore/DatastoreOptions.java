@@ -230,7 +230,7 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
       // transports via toBuilder() never carries over a stale default endpoint.
       if (this.host == null || DatastoreUtils.isDefaultHost(this.host)) {
         if (this.transportOptions instanceof GrpcTransportOptions) {
-          this.setHost(DatastoreSettings.getDefaultEndpoint());
+          this.setHost(DatastoreUtils.DEFAULT_GRPC_DATASTORE_ENDPOINT);
         } else if (this.transportOptions instanceof HttpTransportOptions) {
           this.setHost(DEFAULT_HOST);
         }

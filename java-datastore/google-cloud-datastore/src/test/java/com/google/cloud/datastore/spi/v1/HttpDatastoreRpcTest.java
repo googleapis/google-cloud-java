@@ -28,7 +28,7 @@ import com.google.auth.Credentials;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.datastore.DatastoreException;
 import com.google.cloud.datastore.DatastoreOptions;
-import com.google.cloud.datastore.v1.DatastoreSettings;
+import com.google.cloud.datastore.DatastoreUtils;
 import com.google.cloud.http.HttpTransportOptions;
 import com.google.datastore.v1.LookupRequest;
 import com.google.rpc.Code;
@@ -222,7 +222,7 @@ public class HttpDatastoreRpcTest {
   public void testCreateClientOptionsBuilder_grpcDefaultEndpointResolvesUniverseDomain() {
     DatastoreOptions options =
         httpOptionsBuilder()
-            .setHost(DatastoreSettings.getDefaultEndpoint())
+            .setHost(DatastoreUtils.DEFAULT_GRPC_DATASTORE_ENDPOINT)
             .setUniverseDomain(CUSTOM_UNIVERSE_DOMAIN)
             .build();
     HttpRequestInitializer initializer = request -> {};

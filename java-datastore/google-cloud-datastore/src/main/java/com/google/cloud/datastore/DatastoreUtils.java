@@ -18,7 +18,6 @@ package com.google.cloud.datastore;
 
 import com.google.api.core.InternalApi;
 import com.google.cloud.NoCredentials;
-import com.google.cloud.datastore.v1.DatastoreSettings;
 import com.google.common.base.Strings;
 import com.google.common.net.InetAddresses;
 import java.net.InetAddress;
@@ -30,6 +29,9 @@ import java.net.UnknownHostException;
 public class DatastoreUtils {
 
   private static final String DEFAULT_DATASTORE_HOSTNAME = "datastore.googleapis.com";
+  // Default gRPC endpoint kept as a constant to avoid depending on the obsolete
+  // DatastoreStubSettings.getDefaultEndpoint().
+  public static final String DEFAULT_GRPC_DATASTORE_ENDPOINT = DEFAULT_DATASTORE_HOSTNAME + ":443";
 
   public static boolean isEmulator(DatastoreOptions datastoreOptions) {
     // Short-circuit on NoCredentials before inspecting the host to avoid URL parsing or DNS
@@ -53,7 +55,7 @@ public class DatastoreUtils {
     // removeScheme() lowercases the input before stripping http:// or https://.
     String normalized = removeScheme(host);
     return DEFAULT_DATASTORE_HOSTNAME.equals(normalized)
-        || DatastoreSettings.getDefaultEndpoint().equals(normalized);
+        || DEFAULT_GRPC_DATASTORE_ENDPOINT.equals(normalized);
   }
 
   public static boolean isLocalHost(String host) {

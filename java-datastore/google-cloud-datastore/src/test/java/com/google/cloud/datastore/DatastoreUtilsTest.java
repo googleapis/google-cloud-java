@@ -44,7 +44,7 @@ public class DatastoreUtilsTest {
   public void testIsDefaultHost() {
     assertThat(isDefaultHost(null)).isFalse();
     assertThat(isDefaultHost("")).isFalse();
-    assertThat(isDefaultHost(DatastoreSettings.getDefaultEndpoint())).isTrue();
+    assertThat(isDefaultHost(DatastoreUtils.DEFAULT_GRPC_DATASTORE_ENDPOINT)).isTrue();
     assertThat(isDefaultHost(DatastoreFactory.DEFAULT_HOST)).isTrue();
     assertThat(isDefaultHost("https://datastore.googleapis.com:443")).isTrue();
     assertThat(isDefaultHost("DATASTORE.GOOGLEAPIS.COM:443")).isTrue();

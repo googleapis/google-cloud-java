@@ -447,7 +447,7 @@ public class DatastoreOptionsTest {
             .setProjectId(PROJECT_ID)
             .setCredentials(NoCredentials.getInstance())
             .build();
-    assertThat(grpcDefault.getHost()).isEqualTo(DatastoreSettings.getDefaultEndpoint());
+    assertThat(grpcDefault.getHost()).isEqualTo(DatastoreUtils.DEFAULT_GRPC_DATASTORE_ENDPOINT);
 
     DatastoreOptions switchedToHttp =
         grpcDefault.toBuilder()
@@ -475,7 +475,7 @@ public class DatastoreOptionsTest {
             .setUniverseDomain("custom.example.com")
             .build();
     assertThat(switchedToGrpc.getTransportOptions()).isInstanceOf(GrpcTransportOptions.class);
-    assertThat(switchedToGrpc.getHost()).isEqualTo(DatastoreSettings.getDefaultEndpoint());
+    assertThat(switchedToGrpc.getHost()).isEqualTo(DatastoreUtils.DEFAULT_GRPC_DATASTORE_ENDPOINT);
     InstantiatingGrpcChannelProvider channelProvider =
         (InstantiatingGrpcChannelProvider) switchedToGrpc.getTransportChannelProvider();
     assertTrue(channelProvider.needsEndpoint());
