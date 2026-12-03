@@ -627,6 +627,74 @@ public class TelemetryBatcherTest {
     assertFalse(counts.containsKey("c"));
   }
 
+  @Test
+  public void testCloseWithoutFlush_duringInFlightFailedSendDoesNotBlockOrRequeue()
+      throws Exception {
+    CountDownLatch sendStarted = new CountDownLatch(1);
+    CountDownLatch allowSendToReturn = new CountDownLatch(1);
+    AtomicInteger requestCount = new AtomicInteger();
+    MockHttpTransport blockingTransport =
+        new MockHttpTransport() {
+          @Override
+          public LowLevelHttpRequest buildRequest(String method, String url) {
+            requestCount.incrementAndGet();
+            return new MockLowLevelHttpRequest(url) {
+              @Override
+              public LowLevelHttpResponse execute() throws IOException {
+                sendStarted.countDown();
+                try {
+                  assertTrue(allowSendToReturn.await(5, TimeUnit.SECONDS));
+                } catch (InterruptedException e) {
+                  Thread.currentThread().interrupt();
+                  throw new IOException("Interrupted during in-flight send", e);
+                }
+                MockLowLevelHttpResponse response = new MockLowLevelHttpResponse();
+                response.setStatusCode(500);
+                return response;
+              }
+            };
+          }
+        };
+    TelemetryConfiguration config =
+        TelemetryConfiguration.newBuilder()
+            .setEnabled(true)
+            .setDriverEnvironment(driverEnvironment)
+            .build();
+    TelemetryBatcher batcher =
+        new TelemetryBatcher(
+            config, new ClearcutTransport(blockingTransport, config), executorService, true);
+    batcher.offer(featureNamed("inFlightFeature"));
+
+    AtomicReference<TransportResult> inFlightResult = new AtomicReference<>();
+    CountDownLatch flushDone = new CountDownLatch(1);
+    Thread flushThread =
+        new Thread(
+            () -> {
+              inFlightResult.set(batcher.flush());
+              flushDone.countDown();
+            },
+            "test-in-flight-flush");
+    flushThread.setDaemon(true);
+    flushThread.start();
+
+    try {
+      assertTrue(sendStarted.await(5, TimeUnit.SECONDS));
+
+      // close(false) must not block waiting on flushLock held by the in-flight flush.
+      batcher.close(false);
+      assertEquals(1, flushDone.getCount());
+      assertTrue(executorService.isShutdown());
+    } finally {
+      allowSendToReturn.countDown();
+    }
+
+    assertTrue(flushDone.await(5, TimeUnit.SECONDS));
+    assertFalse(inFlightResult.get().isSuccess());
+    assertEquals(1, requestCount.get());
+    assertFalse(batcher.flush().isSuccess());
+    assertEquals(1, requestCount.get());
+  }
+
   private static Message featureNamed(String name) {
     return FeatureUsage.newBuilder()
         .setDriverFeature(DriverFeature.DRIVER_FEATURE_CUSTOM)
