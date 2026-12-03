@@ -21,9 +21,12 @@ import com.google.api.gax.core.BackgroundResource;
 import com.google.api.gax.core.ExecutorProvider;
 import com.google.api.gax.core.FixedCredentialsProvider;
 import com.google.api.gax.core.FixedExecutorProvider;
+import com.google.api.gax.grpc.GrpcCallContext;
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.api.gax.rpc.ClientContext;
+import com.google.api.gax.rpc.EndpointContext;
 import com.google.auth.Credentials;
+import com.google.auth.oauth2.GdchCredentials;
 import com.google.auth.oauth2.ServiceAccountJwtAccessCredentials;
 import com.google.cloud.bigtable.data.v2.internal.JwtCredentialsWithAudience;
 import com.google.cloud.bigtable.data.v2.internal.api.InstanceName;
@@ -128,10 +131,12 @@ public class BigtableClientContext {
     if (builder.getCredentialsProvider() != null) {
       credentials = builder.getCredentialsProvider().getCredentials();
     }
-    @Nullable Credentials dataCredentials = patchCredentials(builder.getJwtAudience(), credentials);
+    @Nullable
+    Credentials dataCredentials = patchCredentials(settings.getJwtAudience(), credentials);
     builder.setCredentialsProvider(FixedCredentialsProvider.create(dataCredentials));
 
     String universeDomain = settings.getUniverseDomain();
+    validateUniverseDomain(universeDomain, dataCredentials);
 
     boolean shouldAutoClose = settings.getBackgroundExecutorProvider().shouldAutoClose();
     ScheduledExecutorService backgroundExecutor =
@@ -367,6 +372,31 @@ public class BigtableClientContext {
           }
           return managedChannelBuilder;
         });
+  }
+
+  // Validate up front so startup RPCs that bypass GrpcClientCalls (channel priming, DirectAccess
+  // checks, and ShimImpl) cannot send credentials to a mismatched universe.
+  @VisibleForTesting
+  static void validateUniverseDomain(
+      String configuredUniverseDomain, @Nullable Credentials credentials) throws IOException {
+    // GDC-H has no universe domain; GAX skips validation for it.
+    if (credentials instanceof GdchCredentials) {
+      return;
+    }
+    // StubSettings.getEndpointContext() is package-private in GAX, and ClientContext's default call
+    // context is only available after ClientContext.create() has already primed channels.
+    EndpointContext endpointContext =
+        EndpointContext.newBuilder()
+            .setServiceName("bigtable")
+            .setUniverseDomain(configuredUniverseDomain)
+            .build();
+    GrpcCallContext callContext =
+        GrpcCallContext.createDefault().withEndpointContext(endpointContext);
+    // withCredentials() rejects null; leaving it unset tells GAX to treat credentials as GDU.
+    if (credentials != null) {
+      callContext = callContext.withCredentials(credentials);
+    }
+    callContext.validateUniverseDomain();
   }
 
   public Shim getSessionShim() {

@@ -18,10 +18,12 @@ package com.google.cloud.storage;
 
 import static com.google.common.truth.Truth.assertThat;
 
+import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.api.gax.rpc.EndpointContext;
 import com.google.auth.Credentials;
 import com.google.auth.oauth2.AccessToken;
 import com.google.auth.oauth2.GoogleCredentials;
+import com.google.cloud.storage.OpenTelemetryBootstrappingUtils.ChannelConfigurator;
 import com.google.storage.v2.StorageSettings;
 import java.util.HashMap;
 import java.util.Map;
@@ -52,14 +54,24 @@ public final class GrpcStorageUniverseDomainTest {
         StorageOptions.grpc()
             .setProjectId("test-proj")
             .setCredentials(customCreds)
-            .setEnableGrpcClientMetrics(false)
+            .setEnableOtelMetrics(true)
             .build();
-    assertThat(grpcOptions.getUniverseDomain()).isNull();
-    assertThat(grpcOptions.getHost()).isEqualTo("https://storage.custom.example.com");
+    try {
+      assertThat(grpcOptions.getUniverseDomain()).isNull();
+      assertThat(grpcOptions.getHost()).isEqualTo("https://storage.custom.example.com");
 
-    StorageSettings settings = grpcOptions.getStorageSettings();
-    assertThat(settings.getEndpoint()).isEqualTo("storage.custom.example.com:443");
-    assertThat(settings.getUniverseDomain()).isEqualTo(CUSTOM_UNIVERSE);
+      StorageSettings settings = grpcOptions.getStorageSettings();
+      assertThat(settings.getEndpoint()).isEqualTo("storage.custom.example.com:443");
+      assertThat(settings.getUniverseDomain()).isEqualTo(CUSTOM_UNIVERSE);
+
+      InstantiatingGrpcChannelProvider provider =
+          (InstantiatingGrpcChannelProvider) settings.getTransportChannelProvider();
+      assertThat(provider.toBuilder().getChannelConfigurator())
+          .isNotSameInstanceAs(ChannelConfigurator.identity());
+      assertThat(grpcOptions.getStorageClientMetrics()).isNotNull();
+    } finally {
+      grpcOptions.closeStorageClientMetrics();
+    }
 
     Credentials explicitCreds =
         GoogleCredentials.newBuilder()
@@ -82,7 +94,7 @@ public final class GrpcStorageUniverseDomainTest {
   }
 
   @Test
-  public void hostResolutionWithExplicitUniverseDomain() {
+  public void hostResolutionWithExplicitUniverseDomain() throws Exception {
     StorageOptions.setEnvResolverForTesting(name -> null);
 
     GrpcStorageOptions customHostGrpc =
@@ -121,5 +133,25 @@ public final class GrpcStorageUniverseDomainTest {
             .setUniverseDomain("explicit.example.com")
             .build();
     assertThat(rebuiltGrpc.getHost()).isEqualTo("https://storage.explicit.example.com");
+
+    if (System.getenv(EndpointContext.GOOGLE_CLOUD_UNIVERSE_DOMAIN) == null) {
+      GrpcStorageOptions httpsCustomHostGrpc =
+          StorageOptions.grpc()
+              .setProjectId("test-proj")
+              .setHost("https://localhost:8080")
+              .setCredentials(GoogleCredentials.create(new AccessToken("test-token", null)))
+              .setEnableOtelMetrics(true)
+              .build();
+      try {
+        InstantiatingGrpcChannelProvider customHostProvider =
+            (InstantiatingGrpcChannelProvider)
+                httpsCustomHostGrpc.getStorageSettings().getTransportChannelProvider();
+        assertThat(customHostProvider.toBuilder().getChannelConfigurator())
+            .isSameInstanceAs(ChannelConfigurator.identity());
+        assertThat(httpsCustomHostGrpc.getStorageClientMetrics()).isNull();
+      } finally {
+        httpsCustomHostGrpc.closeStorageClientMetrics();
+      }
+    }
   }
 }
