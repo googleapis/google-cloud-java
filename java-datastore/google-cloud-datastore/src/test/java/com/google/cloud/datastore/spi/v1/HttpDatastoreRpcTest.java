@@ -40,7 +40,7 @@ import org.junit.Test;
 public class HttpDatastoreRpcTest {
 
   private static final String PROJECT_ID = "test-project";
-  private static final String CUSTOM_UNIVERSE_DOMAIN = "s3nsapis.fr";
+  private static final String CUSTOM_UNIVERSE_DOMAIN = "custom.example.com";
 
   /** Minimal Credentials implementation with a configurable universe domain for unit testing. */
   private static class FakeUniverseCredentials extends Credentials {
