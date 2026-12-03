@@ -29,12 +29,33 @@ import java.net.UnknownHostException;
 public class DatastoreUtils {
 
   private static final String DEFAULT_DATASTORE_HOSTNAME = "datastore.googleapis.com";
+  // Default gRPC endpoint kept as a constant to avoid depending on the obsolete
+  // DatastoreStubSettings.getDefaultEndpoint().
+  public static final String DEFAULT_GRPC_DATASTORE_ENDPOINT = DEFAULT_DATASTORE_HOSTNAME + ":443";
 
   public static boolean isEmulator(DatastoreOptions datastoreOptions) {
     // Short-circuit on NoCredentials before inspecting the host to avoid URL parsing or DNS
     // lookups when credentials already indicate an emulator.
     return NoCredentials.getInstance().equals(datastoreOptions.getCredentials())
         || isLocalHost(datastoreOptions.getHost());
+  }
+
+  /**
+   * Returns {@code true} if {@code host} matches the default Datastore service host for either HTTP
+   * ({@code https://datastore.googleapis.com}) or gRPC ({@code datastore.googleapis.com:443}).
+   *
+   * <p>Recognizing both transport defaults allows transport switches via {@code toBuilder()} and
+   * custom universe-domain endpoint resolution to distinguish default hosts from explicit custom
+   * host overrides.
+   */
+  public static boolean isDefaultHost(String host) {
+    if (Strings.isNullOrEmpty(host)) {
+      return false;
+    }
+    // removeScheme() lowercases the input before stripping http:// or https://.
+    String normalized = removeScheme(host);
+    return DEFAULT_DATASTORE_HOSTNAME.equals(normalized)
+        || DEFAULT_GRPC_DATASTORE_ENDPOINT.equals(normalized);
   }
 
   public static boolean isLocalHost(String host) {

@@ -226,11 +226,11 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
      */
     @Override
     public DatastoreOptions build() {
-      if (this.host == null) {
-        // Use whatever host value the user passes in, otherwise use the transport specific default
-        // host values
+      // Normalize null or transport-default hosts to the active transport's default so switching
+      // transports via toBuilder() never carries over a stale default endpoint.
+      if (this.host == null || DatastoreUtils.isDefaultHost(this.host)) {
         if (this.transportOptions instanceof GrpcTransportOptions) {
-          this.setHost(DatastoreSettings.getDefaultEndpoint());
+          this.setHost(DatastoreUtils.DEFAULT_GRPC_DATASTORE_ENDPOINT);
         } else if (this.transportOptions instanceof HttpTransportOptions) {
           this.setHost(DEFAULT_HOST);
         }
@@ -317,7 +317,7 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
                 .setChannelPoolSettings(datastoreChannelPoolSettings);
         // Only pin the endpoint when a custom host is configured; otherwise leave it unset
         // so GAX resolves datastore.<universeDomain>:443 automatically.
-        if (getHost() != null && !DatastoreSettings.getDefaultEndpoint().equals(getHost())) {
+        if (getHost() != null && !DatastoreUtils.isDefaultHost(getHost())) {
           channelProviderBuilder.setEndpoint(getHost());
         }
         if (traceUtil.getChannelConfigurator() != null) {

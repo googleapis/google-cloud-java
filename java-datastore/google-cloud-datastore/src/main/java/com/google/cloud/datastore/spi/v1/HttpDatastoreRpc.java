@@ -16,6 +16,7 @@
 
 package com.google.cloud.datastore.spi.v1;
 
+import static com.google.cloud.datastore.DatastoreUtils.isDefaultHost;
 import static com.google.cloud.datastore.DatastoreUtils.isLocalHost;
 import static com.google.cloud.datastore.DatastoreUtils.removeScheme;
 
@@ -116,9 +117,9 @@ public class HttpDatastoreRpc implements DatastoreRpc {
 
     if (isLocalHost(normalizedHost)) {
       clientBuilder = clientBuilder.localHost(removeScheme(normalizedHost));
-    } else if (!removeScheme(normalizedHost)
-            .equals(removeScheme(com.google.datastore.v1.client.DatastoreFactory.DEFAULT_HOST))
-        && !normalizedHost.isEmpty()) {
+    } else if (!isDefaultHost(normalizedHost) && !normalizedHost.isEmpty()) {
+      // Only treat non-default hosts as custom overrides; both HTTP and gRPC default hosts fall
+      // through to universe-domain host resolution below.
       // DatastoreFactory.create(...) automatically builds the valid endpoint URL using the host,
       // so we only need to set the host without any suffix.
       clientBuilder = clientBuilder.host(removeScheme(normalizedHost));
