@@ -379,15 +379,16 @@ public class BigtableClientContext {
   @VisibleForTesting
   static void validateUniverseDomain(
       String configuredUniverseDomain, @Nullable Credentials credentials) throws IOException {
-    EndpointContext.Builder endpointContextBuilder =
-        EndpointContext.newBuilder().setServiceName("bigtable");
     if (credentials instanceof GdchCredentials) {
-      endpointContextBuilder.setUsingGDCH(true);
-    } else {
-      endpointContextBuilder.setUniverseDomain(configuredUniverseDomain);
+      return;
     }
+    EndpointContext endpointContext =
+        EndpointContext.newBuilder()
+            .setServiceName("bigtable")
+            .setUniverseDomain(configuredUniverseDomain)
+            .build();
     GrpcCallContext callContext =
-        GrpcCallContext.createDefault().withEndpointContext(endpointContextBuilder.build());
+        GrpcCallContext.createDefault().withEndpointContext(endpointContext);
     if (credentials != null) {
       callContext = callContext.withCredentials(credentials);
     }
