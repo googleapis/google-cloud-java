@@ -154,6 +154,8 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
               BigQueryJdbcUrlUtility.ENABLE_PROJECT_DISCOVERY_PROPERTY_NAME,
               BigQueryJdbcUrlUtility.REQUEST_GOOGLE_DRIVE_SCOPE_PROPERTY_NAME,
               BigQueryJdbcUrlUtility.SSL_TRUST_STORE_PROPERTY_NAME,
+              BigQueryJdbcUrlUtility.SSL_TRUST_STORE_TYPE_PROPERTY_NAME,
+              BigQueryJdbcUrlUtility.SSL_TRUST_STORE_PROVIDER_PROPERTY_NAME,
               BigQueryJdbcUrlUtility.MAX_BYTES_BILLED_PROPERTY_NAME,
               BigQueryJdbcUrlUtility.LABELS_PROPERTY_NAME,
               BigQueryJdbcUrlUtility.REQUEST_REASON_PROPERTY_NAME,
@@ -171,6 +173,10 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
               BigQueryJdbcUrlUtility.OAUTH_SA_EMAIL_PROPERTY_NAME,
               BigQueryJdbcUrlUtility.OAUTH_PVT_KEY_PATH_PROPERTY_NAME,
               BigQueryJdbcUrlUtility.OAUTH_CLIENT_ID_PROPERTY_NAME,
+              BigQueryJdbcUrlUtility.GCP_TELEMETRY_PROJECT_ID_PROPERTY_NAME,
+              BigQueryJdbcUrlUtility.ENABLE_GCP_TRACE_EXPORTER_PROPERTY_NAME,
+              BigQueryJdbcUrlUtility.ENABLE_GCP_LOG_EXPORTER_PROPERTY_NAME,
+              BigQueryJdbcUrlUtility.USE_GLOBAL_OTEL_PROPERTY_NAME,
               BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME,
               BigQueryJdbcUrlUtility.ENABLE_GRAPH_METADATA_PROPERTY_NAME)
           .build();
@@ -297,11 +303,19 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
     return sb == null ? value : sb.toString();
   }
 
+  /**
+   * Returns whether {@code propertyName} is in the fail-closed {@link #SAFE_TO_LOG_PROPERTIES}
+   * allowlist. Any unknown or sensitive property returns {@code false}.
+   */
+  static boolean isSafeToLogProperty(String propertyName) {
+    return propertyName != null && SAFE_TO_LOG_PROPERTIES.contains(propertyName);
+  }
+
   static String maskPropertyValue(String key, Object value) {
     if (value == null) {
       return null;
     }
-    if (key == null || !SAFE_TO_LOG_PROPERTIES.contains(key)) {
+    if (!isSafeToLogProperty(key)) {
       return "*****";
     }
     return sanitizeForLog(String.valueOf(value));
