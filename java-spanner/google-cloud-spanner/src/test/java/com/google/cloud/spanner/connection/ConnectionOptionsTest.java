@@ -3588,4 +3588,92 @@ public class ConnectionOptionsTest {
           assertEquals("   ", whitespace.getGrpcInterceptorProviderName());
         });
   }
+
+  @Test
+  public void testDefaultSequenceKindUriValidation() {
+    String baseUri =
+        "cloudspanner:/projects/test-project/instances/test-instance/databases/test-db";
+
+    for (String valid :
+        new String[] {
+          "",
+          "bit_reversed_positive",
+          "BIT_REVERSED_POSITIVE",
+          "bit_reversed_positive_v2",
+          "_CUSTOM_KIND_2"
+        }) {
+      ConnectionOptions options =
+          ConnectionOptions.newBuilder()
+              .setUri(baseUri + "?defaultSequenceKind=" + valid)
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertEquals(
+          valid,
+          options
+              .getInitialConnectionPropertyValues()
+              .get(ConnectionProperties.DEFAULT_SEQUENCE_KIND.getKey())
+              .getValue());
+    }
+
+    // Programmatic override takes precedence over explicit empty URI value.
+    ConnectionOptions overriddenEmpty =
+        ConnectionOptions.newBuilder()
+            .setUri(baseUri + ";defaultSequenceKind=")
+            .setConnectionPropertyValue(
+                ConnectionProperties.DEFAULT_SEQUENCE_KIND, "bit_reversed_positive")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    assertEquals(
+        "bit_reversed_positive",
+        overriddenEmpty
+            .getInitialConnectionPropertyValues()
+            .get(ConnectionProperties.DEFAULT_SEQUENCE_KIND.getKey())
+            .getValue());
+
+    String[] invalidValues =
+        new String[] {
+          "bit_reversed_positive', enable_drop_protection=false, version_retention_period='1h",
+          "bit_reversed_positive%27%2C%20enable_drop_protection%3Dfalse",
+          "1_invalid",
+          "bit-reversed",
+          "bit_reversed_positivé",
+          " bit_reversed_positive "
+        };
+    for (String invalid : invalidValues) {
+      SpannerException exception =
+          assertThrows(
+              "Expected invalid URI defaultSequenceKind to fail: " + invalid,
+              SpannerException.class,
+              () ->
+                  ConnectionOptions.newBuilder()
+                      .setUri(baseUri + "?defaultSequenceKind=" + invalid)
+                      .setCredentials(NoCredentials.getInstance())
+                      .build());
+      assertEquals(ErrorCode.INVALID_ARGUMENT, exception.getErrorCode());
+
+      // lenient=true must not bypass validation of known properties.
+      SpannerException lenientException =
+          assertThrows(
+              SpannerException.class,
+              () ->
+                  ConnectionOptions.newBuilder()
+                      .setUri(baseUri + "?lenient=true;defaultSequenceKind=" + invalid)
+                      .setCredentials(NoCredentials.getInstance())
+                      .build());
+      assertEquals(ErrorCode.INVALID_ARGUMENT, lenientException.getErrorCode());
+
+      // Invalid URI value must still fail closed even when a programmatic override is set.
+      SpannerException overrideException =
+          assertThrows(
+              SpannerException.class,
+              () ->
+                  ConnectionOptions.newBuilder()
+                      .setConnectionPropertyValue(
+                          ConnectionProperties.DEFAULT_SEQUENCE_KIND, "bit_reversed_positive")
+                      .setUri(baseUri + "?defaultSequenceKind=" + invalid)
+                      .setCredentials(NoCredentials.getInstance())
+                      .build());
+      assertEquals(ErrorCode.INVALID_ARGUMENT, overrideException.getErrorCode());
+    }
+  }
 }

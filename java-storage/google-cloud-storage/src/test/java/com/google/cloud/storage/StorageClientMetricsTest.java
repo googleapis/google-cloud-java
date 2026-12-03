@@ -18,7 +18,9 @@ package com.google.cloud.storage;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import com.google.cloud.NoCredentials;
+import com.google.auth.Credentials;
+import com.google.auth.oauth2.AccessToken;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.common.collect.ImmutableList;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
@@ -417,10 +419,15 @@ public final class StorageClientMetricsTest {
 
   @Test
   public void fromOptions_usesResolvedUniverseDomain() {
+    Credentials credentials =
+        GoogleCredentials.newBuilder()
+            .setAccessToken(new AccessToken("token", null))
+            .setUniverseDomain("example.com")
+            .build();
     HttpStorageOptions options =
         Mockito.spy(
             StorageOptions.http()
-                .setCredentials(NoCredentials.getInstance())
+                .setCredentials(credentials)
                 .setProjectId("test-project")
                 .setEnableOtelMetrics(true)
                 .build());

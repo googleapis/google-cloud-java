@@ -68,6 +68,7 @@ import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.SpannerExceptionFactory;
 import com.google.cloud.spanner.SpannerOptions;
 import com.google.cloud.spanner.SpannerOptions.CallContextConfigurator;
+import com.google.cloud.spanner.SpannerOptions.CallCredentialsProvider;
 import com.google.cloud.spanner.SpannerOptions.SpannerCallContextTimeoutConfigurator;
 import com.google.cloud.spanner.SpannerOptionsHelper;
 import com.google.cloud.spanner.Statement;
@@ -82,6 +83,9 @@ import com.google.protobuf.ListValue;
 import com.google.rpc.ErrorInfo;
 import com.google.spanner.admin.database.v1.DatabaseAdminGrpc;
 import com.google.spanner.admin.database.v1.ListDatabaseRolesRequest;
+import com.google.spanner.admin.instance.v1.InstanceAdminGrpc;
+import com.google.spanner.admin.instance.v1.ListInstanceConfigsRequest;
+import com.google.spanner.admin.instance.v1.ListInstanceConfigsResponse;
 import com.google.spanner.v1.BeginTransactionRequest;
 import com.google.spanner.v1.CommitRequest;
 import com.google.spanner.v1.CreateSessionRequest;
@@ -3365,6 +3369,232 @@ public class GapicSpannerRpcTest {
 
   private boolean hasValue(MetricData metricData) {
     return metricData.getLongSumData().getPoints().stream().anyMatch(point -> point.getValue() > 0);
+  }
+
+  private static final Metadata.Key<String> AUTHORIZATION_HEADER_KEY =
+      Metadata.Key.of("authorization", Metadata.ASCII_STRING_MARSHALLER);
+
+  private static CallCredentials createPlainTextPermissiveCallCredentials(String token) {
+    return new CallCredentials() {
+      @Override
+      public void applyRequestMetadata(
+          RequestInfo requestInfo, Executor appExecutor, MetadataApplier applier) {
+        Metadata headers = new Metadata();
+        headers.put(AUTHORIZATION_HEADER_KEY, "Bearer " + token);
+        applier.apply(headers);
+      }
+
+      @Override
+      public void thisUsesUnstableApi() {}
+    };
+  }
+
+  private static CallCredentialsProvider createTrackingCallCredentialsProvider(
+      String token, AtomicInteger invocations) {
+    CallCredentials leakyCreds = createPlainTextPermissiveCallCredentials(token);
+    return () -> {
+      invocations.incrementAndGet();
+      return leakyCreds;
+    };
+  }
+
+  private static final class IsolatedPlainTextServer implements AutoCloseable {
+    final MockSpannerServiceImpl mockSpanner = new MockSpannerServiceImpl();
+    final List<Metadata> capturedHeaders = new CopyOnWriteArrayList<>();
+    final Server server;
+    final String endpoint;
+
+    IsolatedPlainTextServer() throws IOException {
+      InstanceAdminGrpc.InstanceAdminImplBase mockInstanceAdmin =
+          new InstanceAdminGrpc.InstanceAdminImplBase() {
+            @Override
+            public void listInstanceConfigs(
+                ListInstanceConfigsRequest request,
+                StreamObserver<ListInstanceConfigsResponse> responseObserver) {
+              responseObserver.onNext(ListInstanceConfigsResponse.getDefaultInstance());
+              responseObserver.onCompleted();
+            }
+          };
+      this.server =
+          NettyServerBuilder.forAddress(new InetSocketAddress("localhost", 0))
+              .addService(mockSpanner)
+              .addService(mockInstanceAdmin)
+              .intercept(
+                  new ServerInterceptor() {
+                    @Override
+                    public <ReqT, RespT> ServerCall.Listener<ReqT> interceptCall(
+                        ServerCall<ReqT, RespT> call,
+                        Metadata headers,
+                        ServerCallHandler<ReqT, RespT> next) {
+                      Metadata copy = new Metadata();
+                      copy.merge(headers);
+                      capturedHeaders.add(copy);
+                      return next.startCall(call, headers);
+                    }
+                  })
+              .build()
+              .start();
+      this.endpoint = "localhost:" + server.getPort();
+    }
+
+    void assertNoAuthorizationHeaderSent(
+        int minExpectedCalls, AtomicInteger providerInvocations, String failureMessage) {
+      assertEquals(0, providerInvocations.get());
+      assertTrue(capturedHeaders.size() >= minExpectedCalls);
+      for (Metadata headers : capturedHeaders) {
+        assertNull(failureMessage, headers.get(AUTHORIZATION_HEADER_KEY));
+      }
+    }
+
+    @Override
+    public void close() throws InterruptedException {
+      server.shutdownNow();
+      server.awaitTermination(5, TimeUnit.SECONDS);
+    }
+  }
+
+  @Test
+  public void testUsePlainTextDoesNotSendCallCredentialsProviderOverWire() throws Exception {
+    try (IsolatedPlainTextServer plainTextServer = new IsolatedPlainTextServer()) {
+      AtomicInteger providerInvocations = new AtomicInteger();
+      CallCredentialsProvider provider =
+          createTrackingCallCredentialsProvider("leaked-secret-token", providerInvocations);
+
+      SpannerOptions[] variants =
+          new SpannerOptions[] {
+            SpannerOptions.newBuilder()
+                .setProjectId("[PROJECT]")
+                .setHost("http://" + plainTextServer.endpoint)
+                .setEnableDirectAccess(false)
+                .setCallCredentialsProvider(provider)
+                .usePlainText()
+                .build(),
+            SpannerOptions.newBuilder()
+                .setProjectId("[PROJECT]")
+                .setHost("http://" + plainTextServer.endpoint)
+                .setEnableDirectAccess(false)
+                .usePlainText()
+                .setCallCredentialsProvider(provider)
+                .build()
+          };
+
+      for (SpannerOptions options : variants) {
+        plainTextServer.capturedHeaders.clear();
+        GapicSpannerRpc rpc = new GapicSpannerRpc(options);
+        try {
+          Session session =
+              rpc.createSession(
+                  "projects/[PROJECT]/instances/[INSTANCE]/databases/[DATABASE]",
+                  /* labels= */ null,
+                  /* databaseRole= */ null,
+                  /* options= */ null);
+          assertNotNull(session);
+        } finally {
+          rpc.shutdown();
+        }
+        plainTextServer.assertNoAuthorizationHeaderSent(
+            /* minExpectedCalls= */ 1,
+            providerInvocations,
+            "Authorization header must not be sent over plaintext");
+      }
+    }
+  }
+
+  @Test
+  public void testEmulatorHostDoesNotSendCallCredentialsProviderOverWire() throws Exception {
+    try (IsolatedPlainTextServer plainTextServer = new IsolatedPlainTextServer()) {
+      AtomicInteger providerInvocations = new AtomicInteger();
+      CallCredentialsProvider provider =
+          createTrackingCallCredentialsProvider("leaked-emulator-token", providerInvocations);
+
+      SpannerOptions options =
+          SpannerOptions.newBuilder()
+              .setProjectId("[PROJECT]")
+              .setEnableDirectAccess(false)
+              .setEmulatorHost(plainTextServer.endpoint)
+              .setCallCredentialsProvider(provider)
+              .build();
+      GapicSpannerRpc rpc = new GapicSpannerRpc(options);
+      try {
+        Session session =
+            rpc.createSession(
+                "projects/[PROJECT]/instances/[INSTANCE]/databases/[DATABASE]",
+                /* labels= */ null,
+                /* databaseRole= */ null,
+                /* options= */ null);
+        assertNotNull(session);
+      } finally {
+        rpc.shutdown();
+      }
+
+      // Expect at least checkEmulatorConnection (ListInstanceConfigs) + CreateSession.
+      plainTextServer.assertNoAuthorizationHeaderSent(
+          /* minExpectedCalls= */ 2,
+          providerInvocations,
+          "Authorization header must not be sent to emulator");
+    }
+  }
+
+  @Test
+  public void testDynamicChannelPoolPrimerDoesNotSendCallCredentialsOnPlainTextOrEmulator()
+      throws Exception {
+    try (IsolatedPlainTextServer plainTextServer = new IsolatedPlainTextServer()) {
+      plainTextServer.mockSpanner.putStatementResult(
+          StatementResult.query(
+              Statement.of(DynamicChannelPoolPrimer.PRIME_SQL), SELECT1_RESULTSET));
+      AtomicInteger providerInvocations = new AtomicInteger();
+      CallCredentialsProvider provider =
+          createTrackingCallCredentialsProvider("leaked-primer-token", providerInvocations);
+
+      SpannerOptions[] variants =
+          new SpannerOptions[] {
+            SpannerOptions.newBuilder()
+                .setProjectId("[PROJECT]")
+                .setHost("http://" + plainTextServer.endpoint)
+                .setEnableDirectAccess(false)
+                .enableDynamicChannelPool()
+                .usePlainText()
+                .setCallCredentialsProvider(provider)
+                .build(),
+            SpannerOptions.newBuilder()
+                .setProjectId("[PROJECT]")
+                .setEnableDirectAccess(false)
+                .enableDynamicChannelPool()
+                .setEmulatorHost(plainTextServer.endpoint)
+                .setCallCredentialsProvider(provider)
+                .build()
+          };
+
+      for (SpannerOptions options : variants) {
+        plainTextServer.capturedHeaders.clear();
+        GapicSpannerRpc rpc = new GapicSpannerRpc(options);
+        ManagedChannel channel =
+            NettyChannelBuilder.forAddress("localhost", plainTextServer.server.getPort())
+                .usePlaintext()
+                .build();
+        try {
+          Session session =
+              rpc.createSession(
+                  "projects/[PROJECT]/instances/[INSTANCE]/databases/[DATABASE]",
+                  /* labels= */ null,
+                  /* databaseRole= */ null,
+                  /* options= */ null);
+          plainTextServer.capturedHeaders.clear();
+          DynamicChannelPoolPrimer primer = rpc.getChannelPrimer();
+          assertNotNull(primer);
+          primer.registerPrimeSessionSource(session::getName);
+          primer.prime(channel).get(10, TimeUnit.SECONDS);
+        } finally {
+          channel.shutdownNow();
+          channel.awaitTermination(5, TimeUnit.SECONDS);
+          rpc.shutdown();
+        }
+        plainTextServer.assertNoAuthorizationHeaderSent(
+            /* minExpectedCalls= */ 1,
+            providerInvocations,
+            "Authorization header must not be sent during channel priming");
+      }
+    }
   }
 
   @Test

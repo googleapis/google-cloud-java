@@ -357,6 +357,7 @@ public final class GrpcStorageOptions extends StorageOptions
               endpoint,
               this.getProjectId(),
               this.resolveUniverseDomain(),
+              this.getCredentials(),
               !grpcClientMetricsManuallyEnabled);
       channelProviderBuilder.setChannelConfigurator(channelConfigurator);
     }
