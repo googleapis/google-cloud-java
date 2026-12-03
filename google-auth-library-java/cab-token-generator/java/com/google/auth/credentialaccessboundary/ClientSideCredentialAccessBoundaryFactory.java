@@ -146,12 +146,13 @@ import org.jspecify.annotations.Nullable;
  * that obtains a fresh token from {@link #generateToken(CredentialAccessBoundary)} (typically via a
  * token broker, or directly in-process by wrapping checked exceptions in {@link IOException}). When
  * operating in a non-default universe domain, this factory inherits the universe domain from the
- * source credential by default (or validates it against {@link Builder#setUniverseDomain(String)}
- * when explicitly set). On the consumer side, configure {@link
- * OAuth2CredentialsWithRefresh.Builder#setUniverseDomain(String)} for automatic refreshes, or wrap
- * a single token with {@link GoogleCredentials#create(String, AccessToken)} (which does not
- * auto-refresh and throws {@link IllegalStateException} from {@code refreshAccessToken()}, so
- * callers must obtain a new token and create a new credential before expiry).
+ * source credential by default (or validates it against {@link
+ * ClientSideCredentialAccessBoundaryFactory.Builder#setUniverseDomain} when explicitly set). On the
+ * consumer side, configure {@link OAuth2CredentialsWithRefresh.Builder#setUniverseDomain} for
+ * automatic refreshes, or wrap a single token with {@link
+ * GoogleCredentials#create(String,AccessToken)} (which does not auto-refresh and throws {@link
+ * IllegalStateException} from {@code refreshAccessToken()}, so callers must obtain a new token and
+ * create a new credential before expiry).
  */
 @NullMarked
 public class ClientSideCredentialAccessBoundaryFactory {
@@ -198,7 +199,7 @@ public class ClientSideCredentialAccessBoundaryFactory {
    *
    * <p>If no intermediate access token is cached, or if its remaining lifetime is within {@code
    * minimumTokenLifetime}, this method synchronously refreshes the source credential and exchanges
-   * it at the STS endpoint ({@code https://sts.<universeDomain>/v1/token}) for a new intermediate
+   * it at the STS endpoint ({@code https://sts.{universeDomain}/v1/token}) for a new intermediate
    * access token and session key before generating the token. If the remaining lifetime is between
    * {@code minimumTokenLifetime} and {@code refreshMargin}, it starts an asynchronous background
    * refresh and uses the currently cached intermediate token and session key for this call. It then
@@ -641,17 +642,20 @@ public class ClientSideCredentialAccessBoundaryFactory {
     /**
      * Sets the required source credential.
      *
-     * <p>In non-default universe domains, {@link ServiceAccountCredentials} cannot be used directly
-     * because Credential Access Boundaries require an OAuth 2.0 access token (see <a
+     * <p>{@link UserCredentials} are not supported for client-side Credential Access Boundaries in
+     * any universe domain. In non-default universe domains, {@link ServiceAccountCredentials} also
+     * cannot be used directly because Credential Access Boundaries require an OAuth 2.0 access
+     * token (see <a
      * href="https://docs.cloud.google.com/iam/docs/create-downscoped-short-lived-credentials#before-you-begin">Create
      * a downscoped short-lived credential</a>) and service account OAuth2 token refresh is only
-     * supported in {@link Credentials#GOOGLE_DEFAULT_UNIVERSE}. {@link UserCredentials} are also
-     * only supported in {@link Credentials#GOOGLE_DEFAULT_UNIVERSE}. Wrap a service account in
-     * {@link com.google.auth.oauth2.ImpersonatedCredentials ImpersonatedCredentials}, or use
-     * credentials such as {@link com.google.auth.oauth2.ComputeEngineCredentials
-     * ComputeEngineCredentials} or {@link com.google.auth.oauth2.ExternalAccountCredentials
-     * ExternalAccountCredentials} (for Workforce Identity Federation, service account impersonation
-     * must be configured).
+     * supported in {@link Credentials#GOOGLE_DEFAULT_UNIVERSE}. Wrap a service account in {@link
+     * com.google.auth.oauth2.ImpersonatedCredentials ImpersonatedCredentials}, or use credentials
+     * such as {@link com.google.auth.oauth2.ComputeEngineCredentials ComputeEngineCredentials} or
+     * {@link com.google.auth.oauth2.ExternalAccountCredentials ExternalAccountCredentials} (for
+     * Workforce Identity Federation, service account impersonation must be configured). Interactive
+     * {@link com.google.auth.oauth2.ExternalAccountAuthorizedUserCredentials
+     * ExternalAccountAuthorizedUserCredentials} must also be wrapped in {@link
+     * com.google.auth.oauth2.ImpersonatedCredentials ImpersonatedCredentials}.
      *
      * @param sourceCredential the {@code GoogleCredentials} to set. This is a
      *     <strong>required</strong> parameter.
@@ -767,9 +771,9 @@ public class ClientSideCredentialAccessBoundaryFactory {
      *     or Tink AEAD registration fails.
      * @throws IllegalArgumentException if the source credential's universe domain is {@code null}
      *     or blank, if an explicitly configured universe domain does not match the source
-     *     credential, if a {@link ServiceAccountCredentials} or {@link UserCredentials} is used
-     *     directly in a non-default universe domain, or if the refresh margin is not at least one
-     *     minute longer than the minimum token lifetime.
+     *     credential, if a {@link UserCredentials} is used as the source credential, if a {@link
+     *     ServiceAccountCredentials} is used directly in a non-default universe domain, or if the
+     *     refresh margin is not at least one minute longer than the minimum token lifetime.
      */
     public ClientSideCredentialAccessBoundaryFactory build() {
       checkNotNull(sourceCredential, "Source credential must not be null.");
@@ -794,47 +798,41 @@ public class ClientSideCredentialAccessBoundaryFactory {
             "The source credential's universe domain must not be null or empty.");
       }
 
-      String resolvedUniverseDomain;
-      if (universeDomain == null || universeDomain.trim().isEmpty()) {
-        // Inherit the source credential's universe domain when not explicitly supplied.
-        resolvedUniverseDomain = sourceUniverseDomain;
-      } else {
-        // Validate explicit universe domain against the source credential.
-        if (!universeDomain.equals(sourceUniverseDomain)) {
-          throw new IllegalArgumentException(
-              "The client side access boundary credential's universe domain must be the same as the source "
-                  + "credential.");
-        }
-        resolvedUniverseDomain = universeDomain;
+      if (universeDomain != null
+          && !universeDomain.trim().isEmpty()
+          && !universeDomain.equals(sourceUniverseDomain)) {
+        throw new IllegalArgumentException(
+            "The client side access boundary credential's universe domain must be the same as the"
+                + " source credential.");
       }
 
-      if (!Credentials.GOOGLE_DEFAULT_UNIVERSE.equals(resolvedUniverseDomain)) {
+      if (sourceCredential instanceof UserCredentials) {
+        throw new IllegalArgumentException(
+            "UserCredentials cannot be used as a source credential for"
+                + " ClientSideCredentialAccessBoundaryFactory because client-side Credential"
+                + " Access Boundaries do not support user account credentials. Use credentials"
+                + " such as ServiceAccountCredentials (in "
+                + Credentials.GOOGLE_DEFAULT_UNIVERSE
+                + "), ImpersonatedCredentials, ComputeEngineCredentials, or"
+                + " ExternalAccountCredentials (for Workforce Identity Federation, service account"
+                + " impersonation must be configured) instead.");
+      }
+
+      if (!Credentials.GOOGLE_DEFAULT_UNIVERSE.equals(sourceUniverseDomain)
+          && sourceCredential instanceof ServiceAccountCredentials) {
         // Credential Access Boundaries require a Google-issued OAuth 2.0 access token, not a
         // self-signed JWT
         // (https://docs.cloud.google.com/iam/docs/create-downscoped-short-lived-credentials#before-you-begin).
-        if (sourceCredential instanceof ServiceAccountCredentials) {
-          throw new IllegalArgumentException(
-              String.format(
-                  "ServiceAccountCredentials cannot be used directly as a source credential for"
-                      + " ClientSideCredentialAccessBoundaryFactory in universe domain %s because"
-                      + " OAuth2 access token refresh is only supported in %s. Wrap the service"
-                      + " account in ImpersonatedCredentials, or use credentials such as"
-                      + " ComputeEngineCredentials or ExternalAccountCredentials (for Workforce"
-                      + " Identity Federation, service account impersonation must be configured)"
-                      + " instead.",
-                  resolvedUniverseDomain, Credentials.GOOGLE_DEFAULT_UNIVERSE));
-        }
-        if (sourceCredential instanceof UserCredentials) {
-          throw new IllegalArgumentException(
-              String.format(
-                  "UserCredentials cannot be used as a source credential for"
-                      + " ClientSideCredentialAccessBoundaryFactory in universe domain %s because"
-                      + " UserCredentials are only supported in %s. Use credentials such as"
-                      + " ImpersonatedCredentials, ComputeEngineCredentials, or"
-                      + " ExternalAccountCredentials (for Workforce Identity Federation, service"
-                      + " account impersonation must be configured) instead.",
-                  resolvedUniverseDomain, Credentials.GOOGLE_DEFAULT_UNIVERSE));
-        }
+        throw new IllegalArgumentException(
+            String.format(
+                "ServiceAccountCredentials cannot be used directly as a source credential for"
+                    + " ClientSideCredentialAccessBoundaryFactory in universe domain %s because"
+                    + " OAuth2 access token refresh is only supported in %s. Wrap the service"
+                    + " account in ImpersonatedCredentials, or use credentials such as"
+                    + " ComputeEngineCredentials or ExternalAccountCredentials (for Workforce"
+                    + " Identity Federation, service account impersonation must be configured)"
+                    + " instead.",
+                sourceUniverseDomain, Credentials.GOOGLE_DEFAULT_UNIVERSE));
       }
 
       // Use default values for refreshMargin if not provided.
@@ -854,7 +852,7 @@ public class ClientSideCredentialAccessBoundaryFactory {
             "Refresh margin must be at least one minute longer than the minimum token lifetime.");
       }
 
-      this.tokenExchangeEndpoint = String.format(TOKEN_EXCHANGE_URL_FORMAT, resolvedUniverseDomain);
+      this.tokenExchangeEndpoint = String.format(TOKEN_EXCHANGE_URL_FORMAT, sourceUniverseDomain);
       return new ClientSideCredentialAccessBoundaryFactory(this);
     }
   }

@@ -559,14 +559,7 @@ class DownscopedCredentialsTest extends BaseSerializationTest {
   private static GoogleCredentials getServiceAccountSourceCredentials(boolean canRefresh)
       throws IOException {
     MockTokenServerTransportFactory transportFactory = new MockTokenServerTransportFactory();
-    if (!canRefresh) {
-      transportFactory.transport.setError(new IOException());
-    }
-    return getServiceAccountSourceCredentials(transportFactory);
-  }
 
-  private static GoogleCredentials getServiceAccountSourceCredentials(
-      MockTokenServerTransportFactory transportFactory) throws IOException {
     String email = "service-account@google.com";
 
     ServiceAccountCredentials sourceCredentials =
@@ -579,6 +572,10 @@ class DownscopedCredentialsTest extends BaseSerializationTest {
             .build();
 
     transportFactory.transport.addServiceAccount(email, "accessToken");
+
+    if (!canRefresh) {
+      transportFactory.transport.setError(new IOException());
+    }
 
     return sourceCredentials.createScoped(OAuth2Utils.CLOUD_PLATFORM_SCOPE);
   }

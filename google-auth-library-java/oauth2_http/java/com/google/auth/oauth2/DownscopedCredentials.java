@@ -100,13 +100,14 @@ import org.jspecify.annotations.Nullable;
  * OAuth2CredentialsWithRefresh.OAuth2RefreshHandler} that requests a fresh token from the broker
  * (backed by {@link #refreshAccessToken()}). When operating in a non-default universe domain,
  * {@code DownscopedCredentials} inherits the universe domain from the source credential by default
- * (or validates it against {@link Builder#setUniverseDomain(String)} when explicitly set). On the
- * consumer side, configure {@link OAuth2CredentialsWithRefresh.Builder#setUniverseDomain(String)}
- * for automatic refreshes, or wrap a single token with {@link GoogleCredentials#create(String,
- * AccessToken)} (which does not auto-refresh and throws {@link IllegalStateException} from {@code
- * refreshAccessToken()}, so callers must obtain a new token and create a new credential before
- * expiry). Callers running in the same process can also use {@code DownscopedCredentials} directly,
- * as it automatically refreshes tokens and preserves the universe domain.
+ * (or validates it against {@link DownscopedCredentials.Builder#setUniverseDomain} when explicitly
+ * set). On the consumer side, configure {@link
+ * OAuth2CredentialsWithRefresh.Builder#setUniverseDomain} for automatic refreshes, or wrap a single
+ * token with {@link GoogleCredentials#create(String,AccessToken)} (which does not auto-refresh and
+ * throws {@link IllegalStateException} from {@code refreshAccessToken()}, so callers must obtain a
+ * new token and create a new credential before expiry). Callers running in the same process can
+ * also use {@code DownscopedCredentials} directly, as it automatically refreshes tokens and
+ * preserves the universe domain.
  */
 @NullMarked
 public final class DownscopedCredentials extends OAuth2Credentials {
@@ -146,24 +147,20 @@ public final class DownscopedCredentials extends OAuth2Credentials {
           "The source credential's universe domain must not be null or empty.");
     }
 
-    if (builder.universeDomain == null || builder.universeDomain.trim().isEmpty()) {
-      // Inherit the source credential's universe domain when not explicitly supplied.
-      this.universeDomain = sourceUniverseDomain;
-    } else {
-      // Validate explicit universe domain against the source credential.
-      if (!builder.universeDomain.equals(sourceUniverseDomain)) {
-        throw new IllegalArgumentException(
-            "The downscoped credential's universe domain must be the same as the source "
-                + "credential.");
-      }
-      this.universeDomain = builder.universeDomain;
+    if (builder.universeDomain != null
+        && !builder.universeDomain.trim().isEmpty()
+        && !builder.universeDomain.equals(sourceUniverseDomain)) {
+      throw new IllegalArgumentException(
+          "The downscoped credential's universe domain must be the same as the source "
+              + "credential.");
     }
+    this.universeDomain = sourceUniverseDomain;
 
     if (!Credentials.GOOGLE_DEFAULT_UNIVERSE.equals(this.universeDomain)) {
-      // Credential Access Boundaries require a Google-issued OAuth 2.0 access token, not a
-      // self-signed JWT
-      // (https://docs.cloud.google.com/iam/docs/create-downscoped-short-lived-credentials#before-you-begin).
       if (this.sourceCredential instanceof ServiceAccountCredentials) {
+        // Credential Access Boundaries require a Google-issued OAuth 2.0 access token, not a
+        // self-signed JWT
+        // (https://docs.cloud.google.com/iam/docs/create-downscoped-short-lived-credentials#before-you-begin).
         throw new IllegalArgumentException(
             String.format(
                 "ServiceAccountCredentials cannot be used directly as a source credential for"
@@ -304,7 +301,9 @@ public final class DownscopedCredentials extends OAuth2Credentials {
      * only supported in {@link Credentials#GOOGLE_DEFAULT_UNIVERSE}. Wrap a service account in
      * {@link ImpersonatedCredentials}, or use credentials such as {@link ComputeEngineCredentials}
      * or {@link ExternalAccountCredentials} (for Workforce Identity Federation, service account
-     * impersonation must be configured).
+     * impersonation must be configured). Interactive {@link
+     * ExternalAccountAuthorizedUserCredentials} must also be wrapped in {@link
+     * ImpersonatedCredentials}.
      *
      * @param sourceCredential the {@code GoogleCredentials} to set
      * @return this {@code Builder} object

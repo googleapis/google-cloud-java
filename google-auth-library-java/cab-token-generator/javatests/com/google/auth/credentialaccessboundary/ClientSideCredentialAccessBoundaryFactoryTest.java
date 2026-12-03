@@ -277,7 +277,7 @@ class ClientSideCredentialAccessBoundaryFactoryTest {
   @Test
   void fetchIntermediateCredentials_wrappedNonDefaultUniverseUserCredentials_failsClosed() {
     String universeDomain = "example.com";
-    GoogleCredentials delegate = getNonDefaultUniverseUserCredentials(universeDomain);
+    GoogleCredentials delegate = getUserCredentials(universeDomain);
     ClientSideCredentialAccessBoundaryFactory factory =
         ClientSideCredentialAccessBoundaryFactory.newBuilder()
             .setSourceCredential(wrapCredentials(universeDomain, delegate))
@@ -786,9 +786,8 @@ class ClientSideCredentialAccessBoundaryFactoryTest {
   }
 
   @Test
-  void builder_nonDefaultUniverseUserCredentials_throws() {
-    String universeDomain = "example.com";
-    GoogleCredentials sourceCredentials = getNonDefaultUniverseUserCredentials(universeDomain);
+  void builder_defaultUniverseUserCredentials_throws() {
+    GoogleCredentials sourceCredentials = getUserCredentials(Credentials.GOOGLE_DEFAULT_UNIVERSE);
 
     IllegalArgumentException error =
         assertThrows(
@@ -800,7 +799,27 @@ class ClientSideCredentialAccessBoundaryFactoryTest {
                     .build());
 
     assertTrue(error.getMessage().contains("UserCredentials"));
-    assertTrue(error.getMessage().contains(universeDomain));
+    assertTrue(error.getMessage().contains("user account credentials"));
+    assertTrue(error.getMessage().contains("ServiceAccountCredentials"));
+    assertTrue(error.getMessage().contains("Workforce Identity Federation"));
+  }
+
+  @Test
+  void builder_nonDefaultUniverseUserCredentials_throws() {
+    GoogleCredentials sourceCredentials = getUserCredentials("example.com");
+
+    IllegalArgumentException error =
+        assertThrows(
+            IllegalArgumentException.class,
+            () ->
+                ClientSideCredentialAccessBoundaryFactory.newBuilder()
+                    .setSourceCredential(sourceCredentials)
+                    .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY)
+                    .build());
+
+    assertTrue(error.getMessage().contains("UserCredentials"));
+    assertTrue(error.getMessage().contains("user account credentials"));
+    assertTrue(error.getMessage().contains("ServiceAccountCredentials"));
     assertTrue(error.getMessage().contains("Workforce Identity Federation"));
   }
 
@@ -931,7 +950,7 @@ class ClientSideCredentialAccessBoundaryFactoryTest {
     };
   }
 
-  private static GoogleCredentials getNonDefaultUniverseUserCredentials(String universeDomain) {
+  private static GoogleCredentials getUserCredentials(String universeDomain) {
     return UserCredentials.newBuilder()
         .setClientId("test-client-id")
         .setClientSecret("test-client-secret")
