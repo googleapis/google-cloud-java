@@ -43,10 +43,20 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
- * A refreshable alternative to {@link OAuth2Credentials}.
- *
- * <p>To enable automatic token refreshes, you must provide an {@link
+ * A refreshable alternative to {@link OAuth2Credentials} backed by a caller-supplied {@link
  * OAuth2CredentialsWithRefresh.OAuth2RefreshHandler}.
+ *
+ * <p>Use this class instead of non-refreshing {@link OAuth2Credentials#create(AccessToken)} when
+ * you have custom token-acquisition logic and want thread-safe caching, shared refreshes across
+ * concurrent callers, and proactive refreshing before tokens expire.
+ *
+ * <p>Providing an initial {@link AccessToken} on the builder is optional. When omitted, the first
+ * {@link OAuth2Credentials#refreshIfExpired()} or {@link
+ * OAuth2Credentials#getRequestMetadata(java.net.URI)} call fetches a token lazily from the handler.
+ * If an initial token is provided, it must include a non-null expiration time or {@link
+ * OAuth2CredentialsWithRefresh.Builder#build()} throws {@link IllegalArgumentException}. If
+ * instances will be Java-serialized, the provided refresh handler must also implement {@link
+ * java.io.Serializable}.
  *
  * <p>Because {@link OAuth2CredentialsWithRefresh.OAuth2RefreshHandler} returns {@link AccessToken}
  * values without universe domain metadata, credentials default to {@link
@@ -54,6 +64,19 @@ import org.jspecify.annotations.Nullable;
  * should configure it explicitly via {@link
  * OAuth2CredentialsWithRefresh.Builder#setUniverseDomain}. If lazy or delegated universe domain
  * resolution is needed, subclass this class and override {@link #getUniverseDomain()}.
+ *
+ * <pre>{@code
+ * OAuth2CredentialsWithRefresh credentials =
+ *     OAuth2CredentialsWithRefresh.newBuilder()
+ *         .setRefreshHandler(
+ *             () ->
+ *                 new AccessToken(
+ *                     fetchTokenFromCustomProvider(),
+ *                     Date.from(Instant.now().plusSeconds(3600))))
+ *         .build();
+ * credentials.refreshIfExpired();
+ * AccessToken token = credentials.getAccessToken();
+ * }</pre>
  */
 @NullMarked
 public class OAuth2CredentialsWithRefresh extends OAuth2Credentials {
@@ -61,8 +84,20 @@ public class OAuth2CredentialsWithRefresh extends OAuth2Credentials {
   // Matches the computed serialVersionUID prior to adding universeDomain.
   private static final long serialVersionUID = -5362111100740719676L;
 
-  /** Interface for the refresh handler. */
+  /**
+   * Callback interface used by {@link OAuth2CredentialsWithRefresh} to obtain fresh access tokens.
+   *
+   * <p>Returned tokens should include a non-null expiration time so {@link OAuth2Credentials} can
+   * schedule subsequent automatic refreshes. If a returned token has a {@code null} expiration
+   * time, it is treated as non-expiring and will not refresh automatically.
+   */
   public interface OAuth2RefreshHandler {
+    /**
+     * Fetches and returns a fresh {@link AccessToken}.
+     *
+     * @return a fresh access token with an expiration time
+     * @throws IOException if fetching a new token fails
+     */
     AccessToken refreshAccessToken() throws IOException;
   }
 
@@ -157,8 +192,9 @@ public class OAuth2CredentialsWithRefresh extends OAuth2Credentials {
     private Builder() {}
 
     /**
-     * Sets the {@link AccessToken} to be consumed. It must contain an expiration time otherwise an
-     * {@link IllegalArgumentException} will be thrown.
+     * Sets the optional initial {@link AccessToken} to be consumed. If provided, it must contain a
+     * non-null expiration time or {@link #build()} throws {@link IllegalArgumentException}. When
+     * omitted, the first refresh fetches a token lazily from the configured refresh handler.
      */
     @Override
     @CanIgnoreReturnValue
@@ -168,8 +204,8 @@ public class OAuth2CredentialsWithRefresh extends OAuth2Credentials {
     }
 
     /**
-     * Sets the {@link OAuth2CredentialsWithRefresh.OAuth2RefreshHandler} to be used for token
-     * refreshes.
+     * Sets the required {@link OAuth2CredentialsWithRefresh.OAuth2RefreshHandler} used for token
+     * refreshes. Must be non-null or {@link #build()} throws {@link NullPointerException}.
      */
     @CanIgnoreReturnValue
     public Builder setRefreshHandler(OAuth2RefreshHandler handler) {

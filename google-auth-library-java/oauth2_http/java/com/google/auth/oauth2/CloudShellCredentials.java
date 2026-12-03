@@ -46,7 +46,16 @@ import java.util.Objects;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-/** OAuth2 credentials representing the built-in service account for Google Cloud Shell. */
+/**
+ * OAuth2 credentials representing the built-in user account for Google Cloud Shell.
+ *
+ * <p>The local Cloud Shell authorization channel returns access tokens without an expiration time
+ * ({@link AccessToken#getExpirationTime()} is {@code null}). As a result, {@link OAuth2Credentials}
+ * treats a cached token as non-expiring after the first fetch, and {@link
+ * OAuth2Credentials#refreshIfExpired()} will not automatically refresh it. Call {@link
+ * OAuth2Credentials#refresh()} explicitly (or rely on an HTTP 401 retry handler such as {@link
+ * com.google.auth.http.HttpCredentialsAdapter}) when a fresh token is required.
+ */
 @NullMarked
 public class CloudShellCredentials extends GoogleCredentials {
 
@@ -80,6 +89,15 @@ public class CloudShellCredentials extends GoogleCredentials {
     return this.authPort;
   }
 
+  /**
+   * Fetches a fresh access token from the local Cloud Shell authorization proxy.
+   *
+   * <p>The returned {@link AccessToken} has a {@code null} expiration time, so {@link
+   * OAuth2Credentials} will not refresh it automatically after caching.
+   *
+   * @return a new access token with a {@code null} expiration time
+   * @throws IOException if communicating with the local Cloud Shell auth port fails
+   */
   @Override
   public AccessToken refreshAccessToken() throws IOException {
     Socket socket = new Socket("localhost", this.getAuthPort());
