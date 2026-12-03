@@ -250,6 +250,59 @@ public class SerializationTest extends BaseSerializationTest {
     }
   }
 
+  @Test
+  public void storageOptions_serializationPreservesUniverseDomainHostResolution()
+      throws IOException, ClassNotFoundException {
+    StorageOptions.setEnvResolverForTesting(name -> null);
+    try {
+      GrpcStorageOptions grpcDefault =
+          StorageOptions.grpc()
+              .setProjectId("test-proj")
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      GrpcStorageOptions grpcCustom =
+          StorageOptions.grpc()
+              .setProjectId("test-proj")
+              .setCredentials(NoCredentials.getInstance())
+              .setHost("http://localhost:8080")
+              .build();
+
+      GrpcStorageOptions grpcDefaultCopy = serializeAndDeserialize(grpcDefault);
+      GrpcStorageOptions grpcCustomCopy = serializeAndDeserialize(grpcCustom);
+
+      assertThat(
+              grpcDefaultCopy.toBuilder().setUniverseDomain("other.example.com").build().getHost())
+          .isEqualTo("https://storage.other.example.com");
+      assertThat(
+              grpcCustomCopy.toBuilder().setUniverseDomain("other.example.com").build().getHost())
+          .isEqualTo("http://localhost:8080");
+
+      HttpStorageOptions httpDefault =
+          StorageOptions.http()
+              .setProjectId("test-proj")
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      HttpStorageOptions httpCustom =
+          StorageOptions.http()
+              .setProjectId("test-proj")
+              .setCredentials(NoCredentials.getInstance())
+              .setHost("http://localhost:9000")
+              .build();
+
+      HttpStorageOptions httpDefaultCopy = serializeAndDeserialize(httpDefault);
+      HttpStorageOptions httpCustomCopy = serializeAndDeserialize(httpCustom);
+
+      assertThat(
+              httpDefaultCopy.toBuilder().setUniverseDomain("other.example.com").build().getHost())
+          .isEqualTo("https://storage.other.example.com/");
+      assertThat(
+              httpCustomCopy.toBuilder().setUniverseDomain("other.example.com").build().getHost())
+          .isEqualTo("http://localhost:9000");
+    } finally {
+      StorageOptions.resetEnvResolverForTesting();
+    }
+  }
+
   @Override
   @SuppressWarnings("resource")
   protected Restorable<?>[] restorableObjects() {
