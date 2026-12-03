@@ -18,6 +18,7 @@ package com.google.cloud.storage;
 
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assume.assumeTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -28,6 +29,7 @@ import com.google.api.client.testing.http.MockLowLevelHttpResponse;
 import com.google.api.gax.rpc.FixedHeaderProvider;
 import com.google.auth.oauth2.AccessToken;
 import com.google.auth.oauth2.GoogleCredentials;
+import com.google.cloud.NoCredentials;
 import com.google.cloud.RestorableState;
 import com.google.cloud.WriteChannel;
 import com.google.cloud.http.HttpTransportOptions;
@@ -117,6 +119,9 @@ public final class ResumableMediaTest {
 
   @Test
   public void writerUrl_stripsHeaderProviderQuotaProject() throws Exception {
+    // A quota project read from the ADC file would collide with the X-Goog-User-Project header
+    // configured below and fail client construction.
+    assumeTrue(System.getenv("GOOGLE_APPLICATION_CREDENTIALS") == null);
     RecordingTransport transport = new RecordingTransport();
     Storage storage =
         HttpStorageOptions.newBuilder()
@@ -125,6 +130,7 @@ public final class ResumableMediaTest {
             .setHeaderProvider(
                 FixedHeaderProvider.create(
                     "x-custom", "v", "Authorization", "Bearer user", "X-Goog-User-Project", "up"))
+            .setCredentials(NoCredentials.getInstance())
             .setTransportOptions(
                 HttpTransportOptions.newBuilder().setHttpTransportFactory(() -> transport).build())
             .build()
