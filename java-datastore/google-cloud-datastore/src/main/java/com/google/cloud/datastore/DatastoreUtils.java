@@ -31,20 +31,19 @@ public class DatastoreUtils {
   private static final String DEFAULT_DATASTORE_HOSTNAME = "datastore.googleapis.com";
 
   public static boolean isEmulator(DatastoreOptions datastoreOptions) {
-    return isLocalHost(datastoreOptions.getHost())
-        || NoCredentials.getInstance().equals(datastoreOptions.getCredentials());
+    // Short-circuit on NoCredentials before inspecting the host to avoid URL parsing or DNS
+    // lookups when credentials already indicate an emulator.
+    return NoCredentials.getInstance().equals(datastoreOptions.getCredentials())
+        || isLocalHost(datastoreOptions.getHost());
   }
 
   public static boolean isLocalHost(String host) {
     if (Strings.isNullOrEmpty(host)) {
       return false;
     }
-    String hostWithoutScheme = removeScheme(host);
-    if (Strings.isNullOrEmpty(hostWithoutScheme)) {
-      return false;
-    }
     try {
-      String hostname = new URL("http://" + hostWithoutScheme).getHost();
+      String normalizedHost = "http://" + removeScheme(host);
+      String hostname = new URL(normalizedHost).getHost();
       // Short-circuit the default Datastore host before DNS resolution so default clients in
       // air-gapped or non-default-universe networks never look up datastore.googleapis.com.
       if (Strings.isNullOrEmpty(hostname) || DEFAULT_DATASTORE_HOSTNAME.equals(hostname)) {
