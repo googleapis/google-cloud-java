@@ -193,12 +193,16 @@ public class OAuth2Credentials extends Credentials {
    *   <li>Fresh (outside the refresh margin, or {@code null} expiration time): invokes {@code
    *       callback} immediately with cached metadata without refreshing.
    *   <li>Stale (within the refresh margin, outside the expiration margin): invokes {@code
-   *       callback} immediately with the still-valid cached metadata while scheduling a single
+   *       callback} immediately with the still-valid cached metadata while scheduling one shared
    *       background refresh on {@code executor}.
-   *   <li>Expired (no token cached, or within or past the expiration margin): runs a single-flight
+   *   <li>Expired (no token cached, or within or past the expiration margin): runs one shared
    *       refresh on {@code executor} and delivers the refreshed metadata (or error) to {@code
    *       callback} when complete.
    * </ul>
+   *
+   * @param uri URI of the entry point for the request
+   * @param executor executor used to run asynchronous token refreshes
+   * @param callback callback invoked with the request metadata or failure
    */
   @Override
   public void getRequestMetadata(
@@ -217,13 +221,14 @@ public class OAuth2Credentials extends Credentials {
    * <p>Unlike the asynchronous overload, if the cached token is stale (within the refresh margin
    * but outside the expiration margin), this method executes the refresh synchronously on the
    * calling thread before returning. If that refresh fails while the cached token is still outside
-   * the expiration margin, the still-valid cached metadata is returned. Once expired, refresh
-   * failures propagate as {@link IOException} (or {@link IllegalStateException} for non-refreshable
-   * credentials).
+   * the expiration margin, the still-valid cached metadata is returned. Once the token is missing
+   * or within the expiration margin, refresh failures propagate as {@link IOException} (or {@link
+   * IllegalStateException} for non-refreshable credentials).
    *
    * @param uri the target request URI, or {@code null} if not applicable
    * @return request metadata headers including the bearer {@code Authorization} header
-   * @throws IOException if token refresh fails when no unexpired token is available
+   * @throws IOException if token refresh fails when the token is missing or within the expiration
+   *     margin
    * @throws IllegalStateException if a refresh is required and this credential does not support
    *     refreshing
    */
@@ -236,8 +241,11 @@ public class OAuth2Credentials extends Credentials {
    * Unconditionally requests a new access token regardless of the current token state.
    *
    * <p>Prefer {@link #refreshIfExpired()} in application code so valid cached tokens are reused.
-   * Concurrent calls coalesce onto a single in-flight refresh, and while the refresh is running,
-   * other callers continue to receive the existing token if it is not yet expired.
+   * Concurrent refresh calls share a single refresh request instead of making duplicate network
+   * calls. While a refresh is running, callers requesting metadata continue to receive the existing
+   * token if it has not yet expired. Throws {@link IllegalStateException} on non-refreshable
+   * credentials (such as instances returned by {@link #create(AccessToken)}), even if the cached
+   * token is unexpired or has a {@code null} expiration time.
    *
    * @throws IOException if token refresh fails
    * @throws IllegalStateException if this credential type does not support refreshing (for example,
@@ -257,12 +265,14 @@ public class OAuth2Credentials extends Credentials {
    *
    * <p>Prefer this method over {@link #refresh()} in application code so valid cached tokens are
    * reused. Tokens with a {@code null} expiration time are treated as fresh and never trigger an
-   * automatic refresh. Concurrent callers share a single in-flight refresh. When the cached token
-   * is stale (within the refresh margin but outside the expiration margin), this method runs the
+   * automatic refresh. Concurrent calls share a single refresh request. When the cached token is
+   * stale (within the refresh margin but outside the expiration margin), this method runs the
    * refresh synchronously on the calling thread and falls back to the still-valid cached token if
-   * that refresh fails.
+   * that refresh fails. Once the token is missing or within the expiration margin, non-refreshable
+   * credentials throw {@link IllegalStateException}.
    *
-   * @throws IOException if token refresh fails when no unexpired token is available
+   * @throws IOException if token refresh fails when the token is missing or within the expiration
+   *     margin
    * @throws IllegalStateException if a refresh is required and this credential type does not
    *     support refreshing
    */
@@ -459,7 +469,7 @@ public class OAuth2Credentials extends Credentials {
    * after a token refresh completes, so listeners should remain fast and non-blocking. Any {@link
    * IOException} or {@link RuntimeException} thrown by a listener is caught and suppressed without
    * failing the refresh, and stops notification of any remaining listeners for that refresh.
-   * Registered listeners are transient and are not preserved across Java serialization.
+   * Registered listeners are not preserved when credentials are serialized.
    *
    * @param listener the listener to be added
    */
@@ -811,8 +821,8 @@ public class OAuth2Credentials extends Credentials {
      * Sets how far before token expiration a cached token is considered stale, triggering a
      * proactive refresh while still allowing callers to use the cached token.
      *
-     * <p>Must be non-null and non-negative, and should be greater than or equal to the expiration
-     * margin so proactive refreshes occur before the token is treated as expired.
+     * <p>Must be non-null and non-negative, and must be greater than the expiration margin for
+     * proactive refreshes to occur before the token is treated as expired.
      *
      * @param refreshMargin the non-negative proactive refresh margin
      * @return this builder

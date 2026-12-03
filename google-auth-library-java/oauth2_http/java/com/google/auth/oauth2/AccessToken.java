@@ -105,14 +105,14 @@ public class AccessToken implements Serializable {
   }
 
   /**
-   * Returns a copy of the time when this access token will expire, or {@code null} if no expiration
-   * time was set.
+   * Returns the time when this access token will expire, or {@code null} if no expiration time was
+   * set.
    *
    * <p>When this method returns {@code null}, {@link OAuth2Credentials} treats the token as fresh
    * and does not trigger automatic expiration-based refreshes. Call {@link
    * OAuth2Credentials#refresh()} explicitly if a new token is needed.
    *
-   * @return a defensive copy of the expiration {@link Date}, or {@code null} if none is set
+   * @return a new {@link Date} copy of the expiration time, or {@code null} if none is set
    */
   public @Nullable Date getExpirationTime() {
     if (expirationTimeMillis == null) {

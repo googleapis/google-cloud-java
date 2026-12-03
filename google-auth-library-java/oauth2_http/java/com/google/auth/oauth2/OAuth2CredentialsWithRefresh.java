@@ -47,8 +47,8 @@ import org.jspecify.annotations.Nullable;
  * OAuth2CredentialsWithRefresh.OAuth2RefreshHandler}.
  *
  * <p>Use this class instead of non-refreshing {@link OAuth2Credentials#create(AccessToken)} when
- * you have custom token-acquisition logic and want thread-safe caching, single-flight refresh
- * coordination, and margin-based refreshing.
+ * you have custom token-acquisition logic and want thread-safe caching, shared refreshes across
+ * concurrent callers, and proactive refreshing before tokens expire.
  *
  * <p>Providing an initial {@link AccessToken} on the builder is optional. When omitted, the first
  * {@link OAuth2Credentials#refreshIfExpired()} or {@link
