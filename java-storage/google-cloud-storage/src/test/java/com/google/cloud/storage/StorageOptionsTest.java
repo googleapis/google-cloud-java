@@ -22,7 +22,9 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.junit.Assert.assertThrows;
 
 import com.google.api.gax.rpc.EndpointContext;
+import com.google.auth.Credentials;
 import com.google.auth.ServiceAccountSigner;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.storage.Storage.SignUrlOption;
 import com.google.common.collect.ImmutableMap;
@@ -41,6 +43,7 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.After;
 import org.junit.Test;
@@ -496,6 +499,32 @@ public final class StorageOptionsTest {
           assertThat(options.isCustomOpenTelemetryConfigured()).isTrue();
           StorageClientMetrics metrics = options.getStorageClientMetrics();
           assertThat(metrics).isNotNull();
+        });
+  }
+
+  @Test
+  public void getStorageClientMetrics_initializedOnceWhenMetricsAreNotExported() throws Exception {
+    forEachTransport(
+        builder -> {
+          AtomicInteger universeDomainRequests = new AtomicInteger();
+          Credentials credentials =
+              new GoogleCredentials() {
+                @Override
+                public String getUniverseDomain() {
+                  universeDomainRequests.incrementAndGet();
+                  return "another-universe.com";
+                }
+              };
+          StorageOptions options =
+              builder
+                  .setProjectId("project")
+                  .setCredentials(credentials)
+                  .setEnableOtelMetrics(true)
+                  .build();
+
+          assertThat(options.getStorageClientMetrics()).isNull();
+          assertThat(options.getStorageClientMetrics()).isNull();
+          assertThat(universeDomainRequests.get()).isEqualTo(1);
         });
   }
 

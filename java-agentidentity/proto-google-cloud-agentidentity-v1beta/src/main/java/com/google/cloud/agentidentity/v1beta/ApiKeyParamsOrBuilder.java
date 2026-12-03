@@ -55,4 +55,38 @@ public interface ApiKeyParamsOrBuilder
    * @return The bytes for apiKey.
    */
   com.google.protobuf.ByteString getApiKeyBytes();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Secret Manager secret version for the API key.
+   * This field is mutually exclusive with `api_key`. If both are provided,
+   * the request will fail.
+   * </pre>
+   *
+   * <code>
+   * string api_key_secret_version = 2 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The apiKeySecretVersion.
+   */
+  java.lang.String getApiKeySecretVersion();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Secret Manager secret version for the API key.
+   * This field is mutually exclusive with `api_key`. If both are provided,
+   * the request will fail.
+   * </pre>
+   *
+   * <code>
+   * string api_key_secret_version = 2 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The bytes for apiKeySecretVersion.
+   */
+  com.google.protobuf.ByteString getApiKeySecretVersionBytes();
 }

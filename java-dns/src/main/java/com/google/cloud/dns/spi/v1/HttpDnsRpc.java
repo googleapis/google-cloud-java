@@ -189,7 +189,7 @@ public class HttpDnsRpc implements DnsRpc {
     HttpRequestInitializer initializer = transportOptions.getHttpRequestInitializer(options);
     this.dns =
         new Dns.Builder(transport, new JacksonFactory(), initializer)
-            .setRootUrl(options.getHost())
+            .setRootUrl(options.getResolvedHost("dns"))
             .setApplicationName(options.getApplicationName())
             .build();
     this.options = options;
