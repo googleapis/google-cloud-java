@@ -16,9 +16,9 @@
 
 package com.google.cloud.firestore.pipeline.expressions;
 
+import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 import com.google.firestore.v1.Value;
-import java.util.Objects;
 import java.util.stream.Collectors;
 
 /** A class that represents an aggregate function. */
@@ -322,7 +322,7 @@ public class AggregateFunction {
    * @return A new {@link WindowFunction} wrapping this aggregate.
    */
   public WindowFunction over(WindowSpec window) {
-    Objects.requireNonNull(window, "window must not be null");
+    Preconditions.checkNotNull(window, "window must not be null");
     return WindowFunction.fromAggregate(this, window);
   }
 

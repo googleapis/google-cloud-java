@@ -22,6 +22,7 @@ import com.google.api.core.InternalApi;
 import com.google.cloud.firestore.pipeline.expressions.AliasedWindowFunction;
 import com.google.cloud.firestore.pipeline.expressions.Field;
 import com.google.cloud.firestore.pipeline.expressions.WindowSpec;
+import com.google.common.base.Preconditions;
 import com.google.firestore.v1.Value;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -45,8 +46,8 @@ public final class AddWindowFields extends Stage {
 
   AddWindowFields(WindowSpec window, AliasedWindowFunction[] fields, InternalOptions options) {
     super("add_window_fields", options);
-    this.window = Objects.requireNonNull(window, "window must not be null");
-    this.fields = Objects.requireNonNull(fields, "fields must not be null").clone();
+    this.window = Preconditions.checkNotNull(window, "window must not be null");
+    this.fields = Preconditions.checkNotNull(fields, "fields must not be null").clone();
 
     Set<String> seenAliases = new HashSet<>();
     for (AliasedWindowFunction field : fields) {

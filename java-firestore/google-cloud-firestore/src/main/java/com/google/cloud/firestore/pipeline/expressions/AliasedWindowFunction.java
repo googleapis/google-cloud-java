@@ -17,6 +17,7 @@
 package com.google.cloud.firestore.pipeline.expressions;
 
 import com.google.api.core.InternalApi;
+import com.google.common.base.Preconditions;
 import com.google.firestore.v1.Value;
 import java.util.Objects;
 
@@ -26,8 +27,8 @@ public final class AliasedWindowFunction {
   private final WindowFunction expr;
 
   AliasedWindowFunction(String alias, WindowFunction expr) {
-    this.alias = Objects.requireNonNull(alias, "alias must not be null");
-    this.expr = Objects.requireNonNull(expr, "expr must not be null");
+    this.alias = Preconditions.checkNotNull(alias, "alias must not be null");
+    this.expr = Preconditions.checkNotNull(expr, "expr must not be null");
   }
 
   @InternalApi
