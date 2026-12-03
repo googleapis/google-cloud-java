@@ -77,6 +77,26 @@ public final class StorageSigningUniverseDomainTest {
 
   @Test
   public void formatsSignedUrlsAndPostPolicyV4ForConfiguredUniverseDomain() {
+    ServiceAccountCredentials defaultSigner =
+        createServiceAccountCredentials(Credentials.GOOGLE_DEFAULT_UNIVERSE);
+    Storage customHostStorage =
+        StorageOptions.http()
+            .setProjectId("test-proj")
+            .setCredentials(defaultSigner)
+            .setClock(FIXED_CLOCK)
+            .setHost("https://custom.example.com")
+            .setUniverseDomain(Credentials.GOOGLE_DEFAULT_UNIVERSE)
+            .build()
+            .getService();
+    URL customHostUrl = signV4(customHostStorage);
+    assertThat(customHostUrl.getHost()).isEqualTo("custom.example.com");
+    assertThat(customHostUrl.getQuery())
+        .isEqualTo(
+            signV4(
+                    createStorage(defaultSigner, null),
+                    SignUrlOption.withHostName("https://custom.example.com"))
+                .getQuery());
+
     setEnvUniverse(CUSTOM_UNIVERSE);
     ServiceAccountCredentials customSigner = createServiceAccountCredentials(CUSTOM_UNIVERSE);
     Storage storage = createStorage(customSigner, null);
