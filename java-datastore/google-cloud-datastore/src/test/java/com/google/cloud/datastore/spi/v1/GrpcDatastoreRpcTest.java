@@ -32,7 +32,7 @@ import org.junit.Test;
 public class GrpcDatastoreRpcTest {
 
   private static final String PROJECT_ID = "test-project";
-  private static final String CUSTOM_UNIVERSE_DOMAIN = "s3nsapis.fr";
+  private static final String CUSTOM_UNIVERSE_DOMAIN = "custom.example.com";
 
   /** Minimal Credentials implementation with a configurable universe domain for unit testing. */
   private static class FakeUniverseCredentials extends Credentials {
@@ -86,12 +86,12 @@ public class GrpcDatastoreRpcTest {
       assertEquals(CUSTOM_UNIVERSE_DOMAIN, clientContext.getUniverseDomain());
       GrpcTransportChannel transportChannel =
           (GrpcTransportChannel) clientContext.getTransportChannel();
-      assertEquals("datastore.s3nsapis.fr:443", transportChannel.getChannel().authority());
+      assertEquals("datastore.custom.example.com:443", transportChannel.getChannel().authority());
 
       DatastoreStubSettings stubSettings =
           GrpcDatastoreRpc.createDatastoreStubSettings(options, clientContext);
       assertEquals(CUSTOM_UNIVERSE_DOMAIN, stubSettings.getUniverseDomain());
-      assertEquals("datastore.s3nsapis.fr:443", stubSettings.getEndpoint());
+      assertEquals("datastore.custom.example.com:443", stubSettings.getEndpoint());
     } finally {
       rpc.close();
     }
