@@ -201,8 +201,8 @@ public abstract class ServiceOptions<
     }
 
     /**
-     * Sets the project ID. If no project ID is set, {@link #getDefaultProjectId()} will be used to
-     * attempt getting the project ID from the environment.
+     * Sets the project ID. If no project ID is set, {@link ServiceOptions#getDefaultProjectId()}
+     * will be used to attempt getting the project ID from the environment.
      *
      * @return the builder
      */

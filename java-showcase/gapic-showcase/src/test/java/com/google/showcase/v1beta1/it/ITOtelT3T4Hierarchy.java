@@ -31,13 +31,23 @@
 package com.google.showcase.v1beta1.it;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.ERROR_TYPE_KEY;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.GRPC_RESEND_COUNT_KEY;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.HTTP_RESEND_COUNT_KEY;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.HTTP_RESPONSE_STATUS_KEY;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.HTTP_URL_TEMPLATE_KEY;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.RPC_RESPONSE_STATUS_KEY;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.SHOWCASE_SERVICE_NAME;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.STATUS_MESSAGE_KEY;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.findSingleT3Span;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.findSortedT4Spans;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.waitAndCollectSpans;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.google.api.client.http.javanet.NetHttpTransport;
 import com.google.api.gax.core.NoCredentialsProvider;
 import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.gax.rpc.ResourceExhaustedException;
-import com.google.api.gax.tracing.ObservabilityAttributes;
 import com.google.api.gax.tracing.OpenTelemetryTracingFactory;
 import com.google.common.collect.ImmutableSet;
 import com.google.rpc.Code;
@@ -50,7 +60,6 @@ import com.google.showcase.v1beta1.SequenceServiceSettings;
 import com.google.showcase.v1beta1.it.util.TestClientInitializer;
 import com.google.showcase.v1beta1.stub.SequenceServiceStubSettings;
 import io.grpc.ManagedChannelBuilder;
-import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.trace.SpanKind;
 import io.opentelemetry.api.trace.StatusCode;
 import io.opentelemetry.sdk.OpenTelemetrySdk;
@@ -60,11 +69,8 @@ import io.opentelemetry.sdk.trace.data.SpanData;
 import io.opentelemetry.sdk.trace.export.SimpleSpanProcessor;
 import java.io.IOException;
 import java.time.Duration;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
-import org.awaitility.Awaitility;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -77,23 +83,7 @@ import org.junit.jupiter.api.Test;
  * child of T3.
  */
 class ITOtelT3T4Hierarchy {
-  private static final String SHOWCASE_SERVICE_NAME = "showcase";
   private static final String SEQUENCE_URL_TEMPLATE = "v1beta1/{name=sequences/*}";
-
-  private static final AttributeKey<String> RPC_RESPONSE_STATUS_KEY =
-      AttributeKey.stringKey(ObservabilityAttributes.RPC_RESPONSE_STATUS_ATTRIBUTE);
-  private static final AttributeKey<Long> HTTP_RESPONSE_STATUS_KEY =
-      AttributeKey.longKey(ObservabilityAttributes.HTTP_RESPONSE_STATUS_ATTRIBUTE);
-  private static final AttributeKey<String> HTTP_URL_TEMPLATE_KEY =
-      AttributeKey.stringKey(ObservabilityAttributes.HTTP_URL_TEMPLATE_ATTRIBUTE);
-  private static final AttributeKey<String> STATUS_MESSAGE_KEY =
-      AttributeKey.stringKey(ObservabilityAttributes.STATUS_MESSAGE_ATTRIBUTE);
-  private static final AttributeKey<String> ERROR_TYPE_KEY =
-      AttributeKey.stringKey(ObservabilityAttributes.ERROR_TYPE_ATTRIBUTE);
-  private static final AttributeKey<Long> HTTP_RESEND_COUNT_KEY =
-      AttributeKey.longKey(ObservabilityAttributes.HTTP_RESEND_COUNT_ATTRIBUTE);
-  private static final AttributeKey<Long> GRPC_RESEND_COUNT_KEY =
-      AttributeKey.longKey(ObservabilityAttributes.GRPC_RESEND_COUNT_ATTRIBUTE);
 
   private InMemorySpanExporter spanExporter;
   private OpenTelemetrySdk openTelemetrySdk;
@@ -150,7 +140,7 @@ class ITOtelT3T4Hierarchy {
       client.attemptSequence(
           AttemptSequenceRequest.newBuilder().setName(createdSequence.getName()).build());
 
-      List<SpanData> spans = waitAndCollectSpans(3);
+      List<SpanData> spans = waitAndCollectSpans(spanExporter, 3);
       assertThat(spans).hasSize(3);
       SpanData t3Span = findSingleT3Span(spans);
       List<SpanData> t4Spans = findSortedT4Spans(spans, 2);
@@ -230,7 +220,7 @@ class ITOtelT3T4Hierarchy {
               client.attemptSequence(
                   AttemptSequenceRequest.newBuilder().setName(createdSequence.getName()).build()));
 
-      List<SpanData> spans = waitAndCollectSpans(3);
+      List<SpanData> spans = waitAndCollectSpans(spanExporter, 3);
       assertThat(spans).hasSize(3);
       SpanData t3Span = findSingleT3Span(spans);
       List<SpanData> t4Spans = findSortedT4Spans(spans, 2);
@@ -306,7 +296,7 @@ class ITOtelT3T4Hierarchy {
       client.attemptSequence(
           AttemptSequenceRequest.newBuilder().setName(createdSequence.getName()).build());
 
-      List<SpanData> spans = waitAndCollectSpans(3);
+      List<SpanData> spans = waitAndCollectSpans(spanExporter, 3);
       assertThat(spans).hasSize(3);
       SpanData t3Span = findSingleT3Span(spans);
       List<SpanData> t4Spans = findSortedT4Spans(spans, 2);
@@ -381,7 +371,7 @@ class ITOtelT3T4Hierarchy {
               client.attemptSequence(
                   AttemptSequenceRequest.newBuilder().setName(createdSequence.getName()).build()));
 
-      List<SpanData> spans = waitAndCollectSpans(3);
+      List<SpanData> spans = waitAndCollectSpans(spanExporter, 3);
       assertThat(spans).hasSize(3);
       SpanData t3Span = findSingleT3Span(spans);
       List<SpanData> t4Spans = findSortedT4Spans(spans, 2);
@@ -433,49 +423,6 @@ class ITOtelT3T4Hierarchy {
         .setTotalTimeoutDuration(Duration.ofMillis(3000L))
         .setMaxAttempts(maxAttempts)
         .build();
-  }
-
-  /**
-   * Finds and asserts that there is exactly one T3 {@link SpanKind#INTERNAL} span.
-   *
-   * @param spans the collected spans
-   * @return the single T3 {@link SpanData}
-   */
-  private SpanData findSingleT3Span(List<SpanData> spans) {
-    List<SpanData> t3Spans =
-        spans.stream().filter(s -> s.getKind() == SpanKind.INTERNAL).collect(Collectors.toList());
-    assertThat(t3Spans).hasSize(1);
-    return t3Spans.get(0);
-  }
-
-  /**
-   * Finds T4 {@link SpanKind#CLIENT} spans sorted by start timestamp and asserts the expected size.
-   *
-   * @param spans the collected spans
-   * @param expectedSize expected number of T4 spans
-   * @return sorted list of T4 {@link SpanData}
-   */
-  private List<SpanData> findSortedT4Spans(List<SpanData> spans, int expectedSize) {
-    List<SpanData> t4Spans =
-        spans.stream()
-            .filter(s -> s.getKind() == SpanKind.CLIENT)
-            .sorted(Comparator.comparingLong(SpanData::getStartEpochNanos))
-            .collect(Collectors.toList());
-    assertThat(t4Spans).hasSize(expectedSize);
-    return t4Spans;
-  }
-
-  /**
-   * Waits until the in-memory span exporter records at least {@code minSpans} completed spans.
-   *
-   * @param minSpans the minimum number of spans expected
-   * @return the list of completed {@link SpanData} items
-   */
-  private List<SpanData> waitAndCollectSpans(int minSpans) {
-    Awaitility.await()
-        .atMost(Duration.ofSeconds(5))
-        .until(() -> spanExporter.getFinishedSpanItems().size() >= minSpans);
-    return spanExporter.getFinishedSpanItems();
   }
 
   /**

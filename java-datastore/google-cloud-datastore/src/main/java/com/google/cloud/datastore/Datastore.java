@@ -82,11 +82,11 @@ public interface Datastore extends Service<DatastoreOptions>, DatastoreReaderWri
   }
 
   /**
-   * Invokes the callback's {@link Datastore.TransactionCallable#run} method with a {@link
-   * DatastoreReaderWriter} that is associated with a new transaction. The transaction will be
-   * committed upon successful invocation. Any thrown exception will cause the transaction to
-   * rollback and will be propagated as a {@link DatastoreException} with the original exception as
-   * its root cause.
+   * Invokes the callback's {@link Datastore.TransactionCallable#run(DatastoreReaderWriter)} method
+   * with a {@link DatastoreReaderWriter} that is associated with a new transaction. The transaction
+   * will be committed upon successful invocation. Any thrown exception will cause the transaction
+   * to rollback and will be propagated as a {@link com.google.cloud.datastore.DatastoreException
+   * DatastoreException} with the original exception as its root cause.
    *
    * <p>Example of running in a transaction.
    *
@@ -107,12 +107,13 @@ public interface Datastore extends Service<DatastoreOptions>, DatastoreReaderWri
   <T> T runInTransaction(TransactionCallable<T> callable);
 
   /**
-   * Invokes the callback's {@link Datastore.TransactionCallable#run} method with a {@link
-   * DatastoreReaderWriter} that is associated with a new transaction. The transaction will be
-   * committed upon successful invocation. Any thrown exception will cause the transaction to
-   * rollback and will be propagated as a {@link DatastoreException} with the original exception as
-   * its root cause. If {@link TransactionOptions} is set to read-write mode, previous transaction
-   * Id in the options will be automatically populated each time a transaction is retried.
+   * Invokes the callback's {@link Datastore.TransactionCallable#run(DatastoreReaderWriter)} method
+   * with a {@link DatastoreReaderWriter} that is associated with a new transaction. The transaction
+   * will be committed upon successful invocation. Any thrown exception will cause the transaction
+   * to rollback and will be propagated as a {@link com.google.cloud.datastore.DatastoreException
+   * DatastoreException} with the original exception as its root cause. If {@link
+   * TransactionOptions} is set to read-write mode, previous transaction Id in the options will be
+   * automatically populated each time a transaction is retried.
    *
    * <p>Example of running in a transaction.
    *
@@ -235,8 +236,8 @@ public interface Datastore extends Service<DatastoreOptions>, DatastoreReaderWri
    * {@inheritDoc}
    *
    * <p>If an entity for {@code entity.getKey()} does not exist, {@code entity} is inserted.
-   * Otherwise, a {@link DatastoreException} is thrown with {@link DatastoreException#getReason()}
-   * equal to {@code "ALREADY_EXISTS"}.
+   * Otherwise, a {@link com.google.cloud.datastore.DatastoreException DatastoreException} is thrown
+   * with {@link DatastoreException#getReason()} equal to {@code "ALREADY_EXISTS"}.
    *
    * <p>Example of adding a single entity.
    *
@@ -275,10 +276,10 @@ public interface Datastore extends Service<DatastoreOptions>, DatastoreReaderWri
    * {@inheritDoc}
    *
    * <p>If none of entities' keys exist, all entities are inserted. If any of entities' keys already
-   * exists the method throws a {@link DatastoreException} with {@link
-   * DatastoreException#getReason()} equal to {@code "ALREADY_EXISTS"}. All entities in {@code
-   * entities} whose key did not exist are inserted. To achieve a transactional behavior, use {@link
-   * Transaction}.
+   * exists the method throws a {@link com.google.cloud.datastore.DatastoreException
+   * DatastoreException} with {@link DatastoreException#getReason()} equal to {@code
+   * "ALREADY_EXISTS"}. All entities in {@code entities} whose key did not exist are inserted. To
+   * achieve a transactional behavior, use {@link Transaction}.
    *
    * <p>Example of adding multiple entities.
    *
@@ -472,7 +473,7 @@ public interface Datastore extends Service<DatastoreOptions>, DatastoreReaderWri
    * }</pre>
    *
    * @throws DatastoreException upon failure
-   * @see #get(Key)
+   * @see DatastoreReader#get(Key)
    */
   Iterator<Entity> get(Iterable<Key> keys, ReadOption... options);
 
@@ -487,8 +488,8 @@ public interface Datastore extends Service<DatastoreOptions>, DatastoreReaderWri
 
   /**
    * Returns a list with a value for each given key (ordered by input). {@code null} values are
-   * returned for nonexistent keys. When possible prefer using {@link #get(Key...)} to avoid eagerly
-   * loading the results. {@link ReadOption}s can be specified if desired.
+   * returned for nonexistent keys. When possible prefer using {@link DatastoreReader#get(Key[])} to
+   * avoid eagerly loading the results. {@link ReadOption}s can be specified if desired.
    *
    * <p>Example of fetching a list of Entity objects.
    *
@@ -604,7 +605,7 @@ public interface Datastore extends Service<DatastoreOptions>, DatastoreReaderWri
    * }
    * }</pre>
    *
-   * <p>{@link GqlQuery} example:
+   * <p>{@link com.google.cloud.datastore.GqlQuery GqlQuery} example:
    *
    * <pre>{@code
    * GqlQuery<?> selectAllGqlQuery = Query.newGqlQueryBuilder(

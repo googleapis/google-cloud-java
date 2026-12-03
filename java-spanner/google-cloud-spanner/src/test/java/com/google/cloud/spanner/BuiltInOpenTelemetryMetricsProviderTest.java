@@ -44,6 +44,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
+import java.net.Inet6Address;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.Proxy;
@@ -913,13 +914,15 @@ public class BuiltInOpenTelemetryMetricsProviderTest {
             out.flush();
             return null;
           });
-      serveOnce(
-          executor,
-          redirectServer,
-          acceptedSockets,
-          "HTTP/1.1 302 Found\r\nLocation: " + targetUrl + "\r\nContent-Length: 0\r\n\r\n");
+      Future<List<String>> redirectHeaders =
+          serveOnce(
+              executor,
+              redirectServer,
+              acceptedSockets,
+              "HTTP/1.1 302 Found\r\nLocation: " + targetUrl + "\r\nContent-Length: 0\r\n\r\n");
 
       assertFalse(BuiltInMetricsProvider.quickCheckIsRunningOnGcp());
+      assertFalse(redirectHeaders.get(3, TimeUnit.SECONDS).isEmpty());
       assertEquals(0, targetHits.get());
     } finally {
       closeQuietly(acceptedSockets, redirectServer, targetServer);
@@ -1129,7 +1132,15 @@ public class BuiltInOpenTelemetryMetricsProviderTest {
   }
 
   private static String loopbackUrl(ServerSocket serverSocket) {
-    return "http://127.0.0.1:"
+    // Match the bound address: getLoopbackAddress() is ::1 when IPv6 addresses are preferred.
+    InetAddress address = serverSocket.getInetAddress();
+    String host = address.getHostAddress();
+    if (address instanceof Inet6Address) {
+      host = "[" + host + "]";
+    }
+    return "http://"
+        + host
+        + ":"
         + serverSocket.getLocalPort()
         + "/computeMetadata/v1/project/project-id";
   }
