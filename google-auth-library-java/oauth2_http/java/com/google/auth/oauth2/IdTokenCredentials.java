@@ -59,7 +59,9 @@ import org.jspecify.annotations.Nullable;
  * String targetAudience = "https://example.com";
  * IdTokenCredentials tokenCredential;
  *
- * // For Application Default Credentials (as ServiceAccountCredentials)
+ * // Choose one of the following ways to create IdTokenCredentials:
+ *
+ * // 1. From Application Default Credentials (as ServiceAccountCredentials)
  * // export GOOGLE_APPLICATION_CREDENTIALS=/path/to/svc.json
  * GoogleCredentials adcCreds = GoogleCredentials.getApplicationDefault();
  * if (!(adcCreds instanceof IdTokenProvider)) {
@@ -72,7 +74,7 @@ import org.jspecify.annotations.Nullable;
  *         .setTargetAudience(targetAudience)
  *         .build();
  *
- * // For ServiceAccountCredentials
+ * // 2. From ServiceAccountCredentials
  * ServiceAccountCredentials saCreds =
  *     ServiceAccountCredentials.fromStream(new FileInputStream(credPath));
  * saCreds =
@@ -84,7 +86,7 @@ import org.jspecify.annotations.Nullable;
  *         .setTargetAudience(targetAudience)
  *         .build();
  *
- * // For ComputeEngineCredentials
+ * // 3. From ComputeEngineCredentials
  * ComputeEngineCredentials ceCreds = ComputeEngineCredentials.create();
  * tokenCredential =
  *     IdTokenCredentials.newBuilder()
@@ -93,7 +95,7 @@ import org.jspecify.annotations.Nullable;
  *         .setOptions(Arrays.asList(IdTokenProvider.Option.FORMAT_FULL))
  *         .build();
  *
- * // For ImpersonatedCredentials
+ * // 4. From ImpersonatedCredentials (using saCreds from option 2 as source credentials)
  * ImpersonatedCredentials imCreds =
  *     ImpersonatedCredentials.create(
  *         saCreds,
