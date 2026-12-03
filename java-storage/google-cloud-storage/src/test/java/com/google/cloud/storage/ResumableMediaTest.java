@@ -86,7 +86,7 @@ public final class ResumableMediaTest {
     }
 
     assertThat(transport.methods).containsExactly("POST", "PUT").inOrder();
-    assertNoCredentials(transport);
+    assertSignedUrlHeaders(transport);
   }
 
   @Test
@@ -99,7 +99,7 @@ public final class ResumableMediaTest {
     }
 
     assertThat(transport.methods).containsExactly("POST", "PUT").inOrder();
-    assertNoCredentials(transport);
+    assertSignedUrlHeaders(transport);
   }
 
   @Test
@@ -154,7 +154,7 @@ public final class ResumableMediaTest {
         .getService();
   }
 
-  private static void assertNoCredentials(RecordingTransport transport) {
+  private static void assertSignedUrlHeaders(RecordingTransport transport) {
     for (Map<String, List<String>> headers : transport.headers) {
       assertThat(headers).doesNotContainKey("authorization");
       assertThat(headers).doesNotContainKey("x-goog-user-project");
