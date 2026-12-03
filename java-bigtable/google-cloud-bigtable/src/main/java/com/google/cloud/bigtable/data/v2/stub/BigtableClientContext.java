@@ -373,15 +373,17 @@ public class BigtableClientContext {
         });
   }
 
-  // Delegate to GAX's GrpcCallContext.validateUniverseDomain() up front so startup RPCs that bypass
-  // GrpcClientCalls (channel priming, DirectAccess checks, and ShimImpl) cannot send credentials to
-  // a mismatched universe.
+  // Validate up front so startup RPCs that bypass GrpcClientCalls (channel priming, DirectAccess
+  // checks, and ShimImpl) cannot send credentials to a mismatched universe.
   @VisibleForTesting
   static void validateUniverseDomain(
       String configuredUniverseDomain, @Nullable Credentials credentials) throws IOException {
+    // GDC-H has no universe domain; GAX skips validation for it.
     if (credentials instanceof GdchCredentials) {
       return;
     }
+    // StubSettings.getEndpointContext() is package-private in GAX, and ClientContext's default call
+    // context is only available after ClientContext.create() has already primed channels.
     EndpointContext endpointContext =
         EndpointContext.newBuilder()
             .setServiceName("bigtable")
@@ -389,6 +391,7 @@ public class BigtableClientContext {
             .build();
     GrpcCallContext callContext =
         GrpcCallContext.createDefault().withEndpointContext(endpointContext);
+    // withCredentials() rejects null; leaving it unset tells GAX to treat credentials as GDU.
     if (credentials != null) {
       callContext = callContext.withCredentials(credentials);
     }
