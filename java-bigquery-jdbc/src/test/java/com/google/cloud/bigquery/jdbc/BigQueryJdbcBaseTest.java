@@ -22,7 +22,10 @@ import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryTestUtils;
 import com.google.cloud.bigquery.jdbc.utils.TestUtilities;
 import com.google.cloud.bigquery.jdbc.utils.URIBuilder;
 import com.google.gson.JsonObject;
+import java.io.File;
 import java.lang.reflect.Method;
+import java.net.URISyntaxException;
+import java.net.URL;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import org.junit.jupiter.api.AfterEach;
@@ -123,5 +126,13 @@ public class BigQueryJdbcBaseTest {
     saJson.addProperty("token_uri", "https://oauth2." + universeDomain + "/token");
     saJson.addProperty("universe_domain", universeDomain);
     return saJson;
+  }
+
+  protected static String getTestResourcePath(String resourceName) throws URISyntaxException {
+    URL resourceUrl = BigQueryJdbcBaseTest.class.getClassLoader().getResource(resourceName);
+    if (resourceUrl == null) {
+      throw new IllegalStateException("Test resource not found: " + resourceName);
+    }
+    return new File(resourceUrl.toURI()).getAbsolutePath();
   }
 }
