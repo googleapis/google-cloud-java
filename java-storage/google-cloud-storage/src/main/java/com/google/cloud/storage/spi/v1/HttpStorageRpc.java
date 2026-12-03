@@ -201,7 +201,8 @@ public class HttpStorageRpc implements StorageRpc {
           }
           HttpHeaders headers = request.getHeaders();
           for (Entry<String, String> e : signedUrlHeaders.entrySet()) {
-            // headers declared as fields on HttpHeaders (e.g. User-Agent) are list valued
+            // Mirrors com.google.api.gax.httpjson.HttpHeadersUtils#setHeader (without Long
+            // conversion for Age/Content-Length): fields declared on HttpHeaders are list valued.
             boolean listValued = headers.getClassInfo().getFieldInfo(e.getKey()) != null;
             headers.set(e.getKey(), listValued ? ImmutableList.of(e.getValue()) : e.getValue());
           }
