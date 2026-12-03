@@ -483,7 +483,7 @@ public class ComputeEngineCredentials extends GoogleCredentials
         OAuth2Utils.validateString(responseData, "access_token", PARSE_ERROR_PREFIX);
     int expiresInSeconds =
         OAuth2Utils.validateInt32(responseData, "expires_in", PARSE_ERROR_PREFIX);
-    long expiresAtMilliseconds = clock.currentTimeMillis() + expiresInSeconds * 1000;
+    long expiresAtMilliseconds = clock.currentTimeMillis() + expiresInSeconds * 1000L;
 
     if (boundCertInfo != null) {
       return new BoundAccessToken(accessToken, new Date(expiresAtMilliseconds), boundCertInfo);
