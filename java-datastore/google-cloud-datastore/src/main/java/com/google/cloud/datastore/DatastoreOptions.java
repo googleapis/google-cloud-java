@@ -82,10 +82,6 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
   @Deprecated public static final int MAX_CHANNEL_COUNT = 10;
 
   private transient TransportChannelProvider channelProvider = null;
-  // Tracks whether host was explicitly overridden by the caller vs. populated as a transport
-  // default in build(), so switching transports via toBuilder() does not carry over a stale
-  // default endpoint (e.g., gRPC's datastore.googleapis.com:443 into HTTP transport).
-  private final boolean hasCustomHost;
 
   private final String namespace;
   private final String databaseId;
@@ -140,7 +136,6 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
     private ImmutableList<String> requestTags = ImmutableList.of();
     private TransportChannelProvider channelProvider = null;
     private String host;
-    private boolean hasCustomHost = false;
 
     @Nonnull
     private TransportOptions transportOptions =
@@ -158,7 +153,6 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
       this.openTelemetryOptions = options.openTelemetryOptions;
       this.channelProvider = options.channelProvider;
       this.host = options.getHost();
-      this.hasCustomHost = options.hasCustomHost;
       this.transportOptions = options.getTransportOptions();
     }
 
@@ -178,15 +172,7 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
         throw new IllegalArgumentException(
             "Only http and grpc transport are allowed for " + API_SHORT_NAME + ".");
       }
-      boolean transportChanged =
-          !this.transportOptions.getClass().equals(transportOptions.getClass());
       this.transportOptions = transportOptions;
-      if (transportChanged && !this.hasCustomHost) {
-        // Reset transport-defaulted host (e.g., gRPC's datastore.googleapis.com:443 or HTTP's
-        // https://datastore.googleapis.com) so build() populates the new transport's default.
-        this.host = null;
-        super.setHost(null);
-      }
       return super.setTransportOptions(transportOptions);
     }
 
@@ -206,9 +192,6 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
     @Override
     public Builder setHost(String host) {
       this.host = host;
-      // Treat null or default Datastore endpoints as non-custom so universe-domain resolution and
-      // transport switching still apply.
-      this.hasCustomHost = host != null && !DatastoreUtils.isDefaultHost(host);
       return super.setHost(host);
     }
 
@@ -243,16 +226,13 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
      */
     @Override
     public DatastoreOptions build() {
-      if (this.host == null) {
-        // Populate the transport-specific default host via super.setHost() instead of
-        // this.setHost()
-        // so hasCustomHost remains false and future toBuilder() transport switches can reset it.
+      // Normalize null or transport-default hosts to the active transport's default so switching
+      // transports via toBuilder() never carries over a stale default endpoint.
+      if (this.host == null || DatastoreUtils.isDefaultHost(this.host)) {
         if (this.transportOptions instanceof GrpcTransportOptions) {
-          this.host = DatastoreSettings.getDefaultEndpoint();
-          super.setHost(this.host);
+          this.setHost(DatastoreSettings.getDefaultEndpoint());
         } else if (this.transportOptions instanceof HttpTransportOptions) {
-          this.host = DEFAULT_HOST;
-          super.setHost(this.host);
+          this.setHost(DEFAULT_HOST);
         }
       }
       return new DatastoreOptions(this);
@@ -301,7 +281,6 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
   private DatastoreOptions(Builder builder) {
     super(DatastoreFactory.class, DatastoreRpcFactory.class, builder, new DatastoreDefaults());
 
-    this.hasCustomHost = builder.hasCustomHost;
     this.openTelemetryOptions =
         builder.openTelemetryOptions != null
             ? builder.openTelemetryOptions
