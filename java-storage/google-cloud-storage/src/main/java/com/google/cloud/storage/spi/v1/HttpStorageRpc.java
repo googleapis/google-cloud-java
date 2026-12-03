@@ -146,6 +146,7 @@ public class HttpStorageRpc implements StorageRpc {
    * handling in the constructor mirrors that initializer and must be kept in sync with it.
    */
   private final HttpRequestFactory signedUrlRequestFactory;
+
   private final Tracer tracer = Tracing.getTracer();
   private final HttpRequestInitializer batchRequestInitializer;
 
