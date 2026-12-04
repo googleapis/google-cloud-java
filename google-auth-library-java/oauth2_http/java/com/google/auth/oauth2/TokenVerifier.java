@@ -81,17 +81,18 @@ import org.jspecify.annotations.Nullable;
  * Verifies Google-signed JWTs, such as OpenID Connect (OIDC) ID tokens and Identity-Aware Proxy
  * (IAP) assertions.
  *
- * <p>Always configure both the expected {@link TokenVerifier.Builder#setAudience(String) audience}
- * and {@link TokenVerifier.Builder#setIssuer(String) issuer} before calling {@link
- * #verify(String)}. Both checks are optional: if either is left unset, {@code TokenVerifier} skips
- * checking that claim and accepts any valid Google-signed token regardless of audience or issuer.
+ * <p>Configure both the expected {@link TokenVerifier.Builder#setAudience(String) audience} and
+ * {@link TokenVerifier.Builder#setIssuer(String) issuer} in production. Neither check is enabled by
+ * default: if either is left unset, {@code TokenVerifier} skips validating that claim and accepts
+ * any token with a valid signature regardless of audience or issuer.
  *
  * <p>Only {@code RS256} and {@code ES256} signing algorithms are supported. Unless a fixed key is
- * configured with {@link TokenVerifier.Builder#setPublicKey(PublicKey)}, public keys are fetched
- * from {@link TokenVerifier.Builder#setCertificatesLocation(String)} (defaulting to {@code
- * https://www.googleapis.com/oauth2/v3/certs} for {@code RS256} and {@code
- * https://www.gstatic.com/iap/verify/public_key-jwk} for {@code ES256}) and cached in memory for 1
- * hour. Both JWKS and X.509 PEM certificate endpoints are supported.
+ * configured with {@link TokenVerifier.Builder#setPublicKey(PublicKey) setPublicKey}, public keys
+ * are fetched from {@link TokenVerifier.Builder#setCertificatesLocation(String)
+ * setCertificatesLocation} (defaulting to {@code https://www.googleapis.com/oauth2/v3/certs} for
+ * {@code RS256} and {@code https://www.gstatic.com/iap/verify/public_key-jwk} for {@code ES256})
+ * and cached in memory for 1 hour without refreshing on unknown key IDs. Both JWKS and X.509 PEM
+ * certificate endpoints are supported.
  *
  * <p>Instances are thread-safe and cache fetched public keys internally. Reuse a single {@code
  * TokenVerifier} instance across requests rather than building a new one for each token.
@@ -109,7 +110,10 @@ import org.jspecify.annotations.Nullable;
  * }</pre>
  *
  * <p>For more information, see <a
- * href="https://docs.cloud.google.com/docs/authentication/get-id-token">Get an ID token</a> and <a
+ * href="https://docs.cloud.google.com/docs/authentication/token-types#identity-tokens">Identity
+ * tokens</a>, <a
+ * href="https://developers.google.com/identity/openid-connect/openid-connect#validatinganidtoken">Validating
+ * an ID token</a>, and <a
  * href="https://docs.cloud.google.com/iap/docs/signed-headers-howto">Securing your app with signed
  * headers</a>.
  *
@@ -162,21 +166,30 @@ public class TokenVerifier {
    * <p>Checks performed:
    *
    * <ul>
-   *   <li>Audience exact match, if {@link TokenVerifier.Builder#setAudience(String)} was
+   *   <li>Audience exact match, if {@link TokenVerifier.Builder#setAudience(String) setAudience}
+   *       was configured.
+   *   <li>Issuer exact match, if {@link TokenVerifier.Builder#setIssuer(String) setIssuer} was
    *       configured.
-   *   <li>Issuer exact match, if {@link TokenVerifier.Builder#setIssuer(String)} was configured.
    *   <li>Expiration ({@code exp} claim), rejecting tokens expired at or before the current second
    *       according to the configured clock. If the token has no {@code exp} claim, this check is
    *       skipped.
    *   <li>Signing algorithm is {@code RS256} or {@code ES256}.
    *   <li>Cryptographic signature against the configured {@link
-   *       TokenVerifier.Builder#setPublicKey(PublicKey)} or the public key matching the JWT
-   *       header's {@code kid} from the certificate endpoint.
+   *       TokenVerifier.Builder#setPublicKey(PublicKey) publicKey} or the public key matching the
+   *       JWT header's {@code kid} from the certificate URL.
    * </ul>
+   *
+   * <p>This method does not validate {@code iat} or {@code nbf} claims and applies no clock skew
+   * tolerance to {@code exp}. Inspect additional claims on the returned {@link JsonWebSignature} as
+   * needed.
+   *
+   * <p>Throws {@code IllegalArgumentException} if {@code token} does not have three dot-separated
+   * JWT segments or lacks an {@code alg} header, and {@code NullPointerException} if {@code token}
+   * is {@code null}, rather than {@link TokenVerifier.VerificationException VerificationException}.
    *
    * @param token the encoded JWT string to verify
    * @return the verified {@link JsonWebSignature} for reading additional claims
-   * @throws VerificationException if parsing, claim checks, key retrieval, or signature
+   * @throws VerificationException if JSON parsing, claim checks, key retrieval, or signature
    *     verification fails
    */
   public JsonWebSignature verify(String token) throws VerificationException {
@@ -249,6 +262,14 @@ public class TokenVerifier {
     throw new VerificationException("Unknown algorithm");
   }
 
+  /**
+   * Builder for {@link TokenVerifier}.
+   *
+   * <p>Obtain an instance via {@link TokenVerifier#newBuilder() TokenVerifier.newBuilder()}, which
+   * configures the default system clock and HTTP transport factory. Calling {@code new
+   * TokenVerifier.Builder()} directly leaves those unset and causes {@link
+   * TokenVerifier#verify(String) verify(String)} to throw {@code NullPointerException}.
+   */
   public static class Builder {
     private String audience;
     private String certificatesLocation;
@@ -258,7 +279,8 @@ public class TokenVerifier {
     private HttpTransportFactory httpTransportFactory;
 
     /**
-     * Sets the expected {@code aud} claim to verify using exact string equality.
+     * Sets the expected {@code aud} claim to verify using exact string equality (tokens whose
+     * {@code aud} claim is a JSON array will not match).
      *
      * <p>If not set, audience verification is skipped.
      *
@@ -275,7 +297,7 @@ public class TokenVerifier {
      *
      * <p>If not set, defaults to {@code https://www.googleapis.com/oauth2/v3/certs} for {@code
      * RS256} tokens and {@code https://www.gstatic.com/iap/verify/public_key-jwk} for {@code ES256}
-     * tokens. Ignored if {@link #setPublicKey(PublicKey)} is also set.
+     * tokens. Ignored if {@link #setPublicKey(PublicKey) setPublicKey} is also set.
      *
      * @param certificatesLocation URL serving published public keys
      * @return this builder
@@ -303,8 +325,8 @@ public class TokenVerifier {
     /**
      * Sets a fixed {@link PublicKey} for verifying the JWT signature.
      *
-     * <p>When set, this key is used directly and both {@link #setCertificatesLocation(String)} and
-     * the JWT header's {@code kid} are ignored.
+     * <p>When set, this key is used directly and both {@link #setCertificatesLocation(String)
+     * setCertificatesLocation} and the JWT header's {@code kid} are ignored.
      *
      * @param publicKey the public key to validate the signature
      * @return this builder
@@ -315,10 +337,11 @@ public class TokenVerifier {
     }
 
     /**
-     * Set the clock for checking token expiry. Used for testing.
+     * Sets the {@link Clock} used to check token expiration. Defaults to {@code Clock.SYSTEM} when
+     * created with {@link TokenVerifier#newBuilder() TokenVerifier.newBuilder()}.
      *
-     * @param clock the clock to use. Defaults to the system clock
-     * @return the builder
+     * @param clock the clock to use
+     * @return this builder
      */
     public Builder setClock(Clock clock) {
       this.clock = clock;
@@ -326,11 +349,12 @@ public class TokenVerifier {
     }
 
     /**
-     * Set the HttpTransportFactory used for requesting public keys from the certificate URL. Used
-     * mostly for testing.
+     * Sets the {@link HttpTransportFactory} used to request public keys from the certificate URL.
+     * Defaults to the library's default transport factory when created with {@link
+     * TokenVerifier#newBuilder() TokenVerifier.newBuilder()}.
      *
-     * @param httpTransportFactory the HttpTransportFactory used to build certificate URL requests
-     * @return the builder
+     * @param httpTransportFactory the transport factory used to build certificate URL requests
+     * @return this builder
      */
     public Builder setHttpTransportFactory(HttpTransportFactory httpTransportFactory) {
       this.httpTransportFactory = httpTransportFactory;
@@ -338,9 +362,9 @@ public class TokenVerifier {
     }
 
     /**
-     * Build the custom TokenVerifier for verifying tokens.
+     * Builds a {@link TokenVerifier} from this builder.
      *
-     * @return the customized TokenVerifier
+     * @return the configured {@link TokenVerifier}
      */
     public TokenVerifier build() {
       return new TokenVerifier(this);

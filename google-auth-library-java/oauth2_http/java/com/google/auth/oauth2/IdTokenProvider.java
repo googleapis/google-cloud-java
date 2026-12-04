@@ -40,8 +40,9 @@ import org.jspecify.annotations.Nullable;
  * Interface for credentials that can issue Google-signed OpenID Connect (OIDC) ID tokens.
  *
  * <p>Implementations include {@link ServiceAccountCredentials}, {@link ComputeEngineCredentials},
- * {@link ImpersonatedCredentials}, and {@link UserCredentials}. Wrap a provider in {@link
- * IdTokenCredentials} to cache, automatically refresh, and attach ID tokens to outgoing requests.
+ * {@link ImpersonatedCredentials}, and {@link UserCredentials} (which ignores {@code
+ * targetAudience}). Wrap a provider in {@link IdTokenCredentials} to cache, automatically refresh,
+ * and attach ID tokens to outgoing requests.
  *
  * <p>For details on getting ID tokens in different environments, see <a
  * href="https://docs.cloud.google.com/docs/authentication/get-id-token">Get an ID token</a>.
@@ -58,10 +59,11 @@ public interface IdTokenProvider {
    * <p>Each {@link IdTokenProvider} honors only the options it supports and ignores all others:
    *
    * <ul>
-   *   <li>{@link ComputeEngineCredentials}: {@link #FORMAT_FULL}, {@link #LICENSES_TRUE}, and
-   *       {@link #DISABLE_BOUND_ID_TOKEN}
-   *   <li>{@link ImpersonatedCredentials}: {@link #INCLUDE_EMAIL}
-   *   <li>{@link ServiceAccountCredentials} and {@link UserCredentials}: ignore all options
+   *   <li>{@link ComputeEngineCredentials}: {@link #FORMAT_FULL FORMAT_FULL}, {@link #LICENSES_TRUE
+   *       LICENSES_TRUE}, and {@link #DISABLE_BOUND_ID_TOKEN DISABLE_BOUND_ID_TOKEN}
+   *   <li>{@link ImpersonatedCredentials}: {@link #INCLUDE_EMAIL INCLUDE_EMAIL}
+   *   <li>{@link ServiceAccountCredentials} (which includes {@code email} by default) and {@link
+   *       UserCredentials}: ignore all options
    * </ul>
    */
   public enum Option {
@@ -121,9 +123,10 @@ public interface IdTokenProvider {
   /**
    * Returns a Google-signed OpenID Connect (OIDC) ID token for the given target audience.
    *
-   * <p>Most providers require a non-null {@code targetAudience} and set it as the token's {@code
-   * aud} claim. {@link UserCredentials} is an exception: it ignores {@code targetAudience} and
-   * returns an ID token whose {@code aud} claim is the credential's OAuth client ID.
+   * <p>All built-in providers except {@link UserCredentials} require a non-null {@code
+   * targetAudience} and set it as the token's {@code aud} claim. {@code UserCredentials} ignores
+   * {@code targetAudience} and returns an ID token whose {@code aud} claim is the credential's
+   * OAuth client ID.
    *
    * @param targetAudience the single target audience string for the issued ID token (multiple
    *     audiences are not supported). Ignored by {@link UserCredentials}.

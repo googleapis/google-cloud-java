@@ -46,13 +46,15 @@ import org.jspecify.annotations.Nullable;
 /**
  * Represents a temporary Google-signed OpenID Connect (OIDC) ID token.
  *
- * <p>This class extends {@link AccessToken}: {@link AccessToken#getTokenValue()} returns the raw
- * encoded JWT string, and {@link AccessToken#getExpirationTime()} returns the expiration time
- * parsed from the token's {@code exp} claim.
+ * <p>This class extends {@link AccessToken}. Calling {@link AccessToken#getTokenValue()
+ * getTokenValue()} returns the raw encoded JWT string, and calling {@link
+ * AccessToken#getExpirationTime() getExpirationTime()} returns the expiration time parsed from the
+ * token's {@code exp} claim. Other JWT claims are not exposed directly on this class. Use {@link
+ * TokenVerifier} to verify and read claims from an incoming token, or {@code
+ * JsonWebSignature.parse} to inspect claims.
  *
- * <p>The {@link #create(String)} factory methods parse the JWT structure only. They do not verify
- * the cryptographic signature, audience, issuer, or expiration. To verify an incoming ID token, use
- * {@link TokenVerifier}.
+ * <p>The {@link #create(String) create} factory methods parse the JWT structure only. They do not
+ * verify the cryptographic signature, audience, issuer, or expiration.
  *
  * <p>For more information on identity tokens, see <a
  * href="https://docs.cloud.google.com/docs/authentication/token-types#identity-tokens">Identity
@@ -81,12 +83,14 @@ public class IdToken extends AccessToken implements Serializable {
    * Parses an encoded JWT into an {@link IdToken} using the default JSON factory.
    *
    * <p>This method does not verify the token's signature or claims. Use {@link TokenVerifier} to
-   * validate incoming tokens. Throws {@code NullPointerException} if the parsed JWT payload does
-   * not contain an {@code exp} claim.
+   * validate incoming tokens. Throws {@code IllegalArgumentException} if {@code tokenValue} does
+   * not have three dot-separated JWT segments or lacks an {@code alg} header, and {@code
+   * NullPointerException} if {@code tokenValue} is {@code null} or the parsed JWT payload does not
+   * contain an {@code exp} claim.
    *
    * @param tokenValue the encoded JWT string
    * @return the parsed {@link IdToken}
-   * @throws IOException if parsing the JWT fails
+   * @throws IOException if parsing the JWT JSON fails
    */
   public static IdToken create(String tokenValue) throws IOException {
     return create(tokenValue, OAuth2Utils.JSON_FACTORY);
@@ -96,13 +100,15 @@ public class IdToken extends AccessToken implements Serializable {
    * Parses an encoded JWT into an {@link IdToken} using the specified {@link JsonFactory}.
    *
    * <p>This method does not verify the token's signature or claims. Use {@link TokenVerifier} to
-   * validate incoming tokens. Throws {@code NullPointerException} if the parsed JWT payload does
-   * not contain an {@code exp} claim.
+   * validate incoming tokens. Throws {@code IllegalArgumentException} if {@code tokenValue} does
+   * not have three dot-separated JWT segments or lacks an {@code alg} header, and {@code
+   * NullPointerException} if either argument is {@code null} or the parsed JWT payload does not
+   * contain an {@code exp} claim.
    *
    * @param tokenValue the encoded JWT string
    * @param jsonFactory the {@link JsonFactory} used to parse the JWT
    * @return the parsed {@link IdToken}
-   * @throws IOException if parsing the JWT fails
+   * @throws IOException if parsing the JWT JSON fails
    */
   public static IdToken create(String tokenValue, JsonFactory jsonFactory) throws IOException {
     return new IdToken(tokenValue, JsonWebSignature.parse(jsonFactory, tokenValue));

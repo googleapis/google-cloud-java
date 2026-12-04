@@ -227,9 +227,11 @@ public class UserCredentials extends GoogleCredentials implements IdTokenProvide
    *
    * <p>Both {@code targetAudience} and {@code options} are ignored. The issued ID token's {@code
    * aud} claim is always this credential's OAuth client ID, so services that validate the audience
-   * claim (such as Cloud Run and Identity-Aware Proxy) will reject it. To obtain an audience-scoped
-   * ID token during local development, wrap these credentials in {@link ImpersonatedCredentials} or
-   * run {@code gcloud auth application-default login --impersonate-service-account}.
+   * claim against their own URL or resource ID (such as Identity-Aware Proxy, or Cloud Run when
+   * using {@code gcloud auth application-default login}) reject it. To obtain an audience-scoped ID
+   * token during local development, wrap these credentials in {@link ImpersonatedCredentials} or
+   * run {@code gcloud auth application-default login
+   * --impersonate-service-account=SERVICE_ACCOUNT_EMAIL}.
    *
    * <p>Throws {@code IllegalStateException} if this credential has no refresh token.
    *
