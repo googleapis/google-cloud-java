@@ -17,23 +17,461 @@
 package com.google.cloud.spanner.spi.v1;
 
 import static com.google.common.truth.Truth.assertThat;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
 
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
+import com.google.api.gax.rpc.FixedHeaderProvider;
+import com.google.auth.oauth2.AccessToken;
+import com.google.auth.oauth2.GoogleCredentials;
+import com.google.cloud.NoCredentials;
+import com.google.cloud.spanner.MockSpannerServiceImpl;
+import com.google.cloud.spanner.MockSpannerServiceImpl.StatementResult;
 import com.google.cloud.spanner.SpannerException;
+import com.google.cloud.spanner.SpannerOptions;
+import com.google.cloud.spanner.Statement;
+import com.google.common.base.Strings;
+import com.google.common.collect.ImmutableList;
+import com.google.protobuf.ListValue;
+import com.google.protobuf.Value;
+import com.google.spanner.v1.CreateSessionRequest;
+import com.google.spanner.v1.ExecuteSqlRequest;
+import com.google.spanner.v1.ResultSet;
+import com.google.spanner.v1.ResultSetMetadata;
+import com.google.spanner.v1.Session;
+import com.google.spanner.v1.SpannerGrpc;
+import com.google.spanner.v1.SpannerGrpc.SpannerBlockingStub;
+import com.google.spanner.v1.StructType;
+import com.google.spanner.v1.StructType.Field;
+import com.google.spanner.v1.Type;
+import com.google.spanner.v1.TypeCode;
+import io.grpc.BindableService;
+import io.grpc.CallOptions;
+import io.grpc.Channel;
+import io.grpc.ChannelCredentials;
+import io.grpc.ClientCall;
+import io.grpc.ClientInterceptor;
+import io.grpc.ForwardingServerCall.SimpleForwardingServerCall;
+import io.grpc.Grpc;
+import io.grpc.HandlerRegistry;
+import io.grpc.InsecureChannelCredentials;
+import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
+import io.grpc.Metadata;
+import io.grpc.MethodDescriptor;
+import io.grpc.Server;
+import io.grpc.ServerCall;
+import io.grpc.ServerCallHandler;
+import io.grpc.ServerInterceptor;
+import io.grpc.ServerInterceptors;
+import io.grpc.ServerMethodDefinition;
+import io.grpc.TlsChannelCredentials;
+import io.grpc.alts.AltsChannelCredentials;
+import io.grpc.internal.GrpcUtil;
+import io.grpc.netty.shaded.io.grpc.netty.NettyChannelBuilder;
+import io.grpc.netty.shaded.io.grpc.netty.NettyServerBuilder;
+import io.grpc.stub.MetadataUtils;
+import java.io.IOException;
+import java.net.InetSocketAddress;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
+import javax.annotation.Nullable;
+import org.junit.After;
 import org.junit.Test;
 
 public class GrpcChannelEndpointCacheTest {
   private static final String DEFAULT_ENDPOINT = "default.invalid:1234";
   private static final String ROUTED_ENDPOINT_A = "replica-a.invalid:1111";
   private static final String ROUTED_ENDPOINT_B = "replica-b.invalid:2222";
+  private static final String DIRECT_PATH_ENDPOINT = "spanner.googleapis.com:443";
+  private static final String DATABASE =
+      "projects/test-project/instances/test-instance/databases/test-database";
+  private static final String ALTS_HANDSHAKE_METHOD = "grpc.gcp.HandshakerService/DoHandshake";
+  private static final long RPC_TIMEOUT_SECONDS = 30;
+
+  /**
+   * Length of a query result value that is larger than gRPC's default inbound message limit, so
+   * that a routed channel without the provider's maxInboundMessageSize rejects the result.
+   */
+  private static final int LARGE_VALUE_LENGTH = GrpcUtil.DEFAULT_MAX_MESSAGE_SIZE + 1024 * 1024;
+
+  /**
+   * Length of a response header value that is larger than gRPC's default inbound metadata limit, so
+   * that a routed channel without the provider's maxInboundMetadataSize rejects the response.
+   */
+  private static final int LARGE_HEADER_LENGTH = GrpcUtil.DEFAULT_MAX_HEADER_LIST_SIZE + 1024;
+
+  private static final Metadata.Key<String> API_CLIENT_KEY =
+      Metadata.Key.of("x-goog-api-client", Metadata.ASCII_STRING_MARSHALLER);
+  private static final String API_CLIENT = "gl-java/17.0.2 gccl/6.121.0 gax/2.92.0 grpc/1.86.0";
+
+  private static final Metadata.Key<String> LARGE_HEADER_KEY =
+      Metadata.Key.of("x-large-header", Metadata.ASCII_STRING_MARSHALLER);
 
   private static InstantiatingGrpcChannelProvider createProvider(String endpoint) {
     return InstantiatingGrpcChannelProvider.newBuilder()
         .setEndpoint(endpoint)
         .setChannelConfigurator(ManagedChannelBuilder::usePlaintext)
         .build();
+  }
+
+  /**
+   * Returns a provider for which {@code canUseDirectPath()} is true on any machine. DirectPath over
+   * Interconnect skips the Compute Engine check in {@code canUseDirectPath()}, so tests that use
+   * this provider do not need to run on Google Cloud.
+   */
+  private static InstantiatingGrpcChannelProvider createDirectPathProvider() {
+    InstantiatingGrpcChannelProvider provider =
+        InstantiatingGrpcChannelProvider.newBuilder()
+            .setEndpoint(DIRECT_PATH_ENDPOINT)
+            .setAttemptDirectPath(true)
+            .setAttemptDirectPathXdsOverInterconnect(true)
+            // canUseDirectPath() is false while the provider still needs credentials.
+            .setCredentials(GoogleCredentials.create(new AccessToken("token", null)))
+            .setMaxInboundMessageSize(2 * LARGE_VALUE_LENGTH)
+            .setMaxInboundMetadataSize(2 * LARGE_HEADER_LENGTH)
+            .build();
+    assertTrue(provider.canUseDirectPath());
+    return provider;
+  }
+
+  private final List<Server> servers = new ArrayList<>();
+
+  @After
+  public void stopServers() throws InterruptedException {
+    for (Server server : servers) {
+      server.shutdownNow();
+    }
+    for (Server server : servers) {
+      server.awaitTermination(5, TimeUnit.SECONDS);
+    }
+  }
+
+  private Server startSpannerServer(BindableService spanner, ServerInterceptor... interceptors)
+      throws IOException {
+    Server server =
+        NettyServerBuilder.forAddress(new InetSocketAddress("localhost", 0))
+            .addService(ServerInterceptors.intercept(spanner, interceptors))
+            .build();
+    servers.add(server);
+    return server.start();
+  }
+
+  private Server startHandshakerServer(RecordingHandshaker handshaker) throws IOException {
+    Server server =
+        NettyServerBuilder.forAddress(new InetSocketAddress("localhost", 0))
+            .fallbackHandlerRegistry(handshaker)
+            .build();
+    servers.add(server);
+    return server.start();
+  }
+
+  private static String addressOf(Server server) {
+    return "localhost:" + server.getPort();
+  }
+
+  private static SpannerBlockingStub spannerStub(ChannelEndpoint endpoint) {
+    return SpannerGrpc.newBlockingStub(endpoint.getChannel())
+        .withDeadlineAfter(RPC_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+  }
+
+  /**
+   * A fake ALTS handshaker service that records each method a client calls on it, so that a test
+   * can tell whether a channel started an ALTS handshake.
+   */
+  private static final class RecordingHandshaker extends HandlerRegistry {
+    private final BlockingQueue<String> calledMethods = new LinkedBlockingQueue<>();
+
+    @Override
+    @Nullable
+    public ServerMethodDefinition<?, ?> lookupMethod(
+        String methodName, @Nullable String authority) {
+      calledMethods.add(methodName);
+      // Returning no method definition makes the server answer UNIMPLEMENTED, which ends the
+      // handshake. The tests only check that the handshake started.
+      return null;
+    }
+  }
+
+  private static ChannelCredentials altsCredentialsUsing(Server handshaker) {
+    return AltsChannelCredentials.newBuilder()
+        // Without enableUntrustedAltsForTesting(), ALTS refuses to connect outside Google Cloud
+        // and never calls the handshaker.
+        .enableUntrustedAltsForTesting()
+        .setHandshakerAddressForTesting(addressOf(handshaker))
+        .build();
+  }
+
+  private static ClientInterceptor recordingMethodNames(BlockingQueue<String> interceptedMethods) {
+    return new ClientInterceptor() {
+      @Override
+      public <ReqT, RespT> ClientCall<ReqT, RespT> interceptCall(
+          MethodDescriptor<ReqT, RespT> method, CallOptions callOptions, Channel next) {
+        interceptedMethods.add(method.getFullMethodName());
+        return next.newCall(method, callOptions);
+      }
+    };
+  }
+
+  private static ServerInterceptor addingResponseHeader(Metadata.Key<String> key, String value) {
+    return new ServerInterceptor() {
+      @Override
+      public <ReqT, RespT> ServerCall.Listener<ReqT> interceptCall(
+          ServerCall<ReqT, RespT> call, Metadata headers, ServerCallHandler<ReqT, RespT> next) {
+        return next.startCall(
+            new SimpleForwardingServerCall<ReqT, RespT>(call) {
+              @Override
+              public void sendHeaders(Metadata responseHeaders) {
+                responseHeaders.put(key, value);
+                super.sendHeaders(responseHeaders);
+              }
+            },
+            headers);
+      }
+    };
+  }
+
+  private static ResultSet singleStringRow(String column, String value) {
+    return ResultSet.newBuilder()
+        .setMetadata(
+            ResultSetMetadata.newBuilder()
+                .setRowType(
+                    StructType.newBuilder()
+                        .addFields(
+                            Field.newBuilder()
+                                .setName(column)
+                                .setType(Type.newBuilder().setCode(TypeCode.STRING)))))
+        .addRows(ListValue.newBuilder().addValues(Value.newBuilder().setStringValue(value)))
+        .build();
+  }
+
+  @Test
+  public void routedChannelUsesAltsWhenBaseProviderCanUseDirectPath() throws Exception {
+    RecordingHandshaker handshaker = new RecordingHandshaker();
+    Server handshakerServer = startHandshakerServer(handshaker);
+    Server routedServer = startSpannerServer(new MockSpannerServiceImpl());
+    GrpcChannelEndpointCache cache =
+        new GrpcChannelEndpointCache(
+            createDirectPathProvider(), null, () -> altsCredentialsUsing(handshakerServer));
+    try {
+      // getState(true) makes the channel connect, which starts the ALTS handshake.
+      cache.get(addressOf(routedServer)).getChannel().getState(true);
+
+      assertEquals(
+          ALTS_HANDSHAKE_METHOD,
+          handshaker.calledMethods.poll(RPC_TIMEOUT_SECONDS, TimeUnit.SECONDS));
+    } finally {
+      cache.shutdown();
+    }
+  }
+
+  @Test
+  public void routedChannelSkipsAltsWhenBaseProviderCannotUseDirectPath() throws Exception {
+    RecordingHandshaker handshaker = new RecordingHandshaker();
+    Server handshakerServer = startHandshakerServer(handshaker);
+    Server routedServer = startSpannerServer(new MockSpannerServiceImpl());
+    InstantiatingGrpcChannelProvider provider = createProvider(DEFAULT_ENDPOINT);
+    assertFalse(provider.canUseDirectPath());
+    GrpcChannelEndpointCache cache =
+        new GrpcChannelEndpointCache(provider, null, () -> altsCredentialsUsing(handshakerServer));
+    try {
+      Session session =
+          spannerStub(cache.get(addressOf(routedServer)))
+              .createSession(CreateSessionRequest.newBuilder().setDatabase(DATABASE).build());
+
+      assertTrue(session.getName(), session.getName().startsWith(DATABASE + "/sessions/"));
+      assertEquals(ImmutableList.of(), ImmutableList.copyOf(handshaker.calledMethods));
+    } finally {
+      cache.shutdown();
+    }
+  }
+
+  @Test
+  public void routedDirectPathChannelReusesDefaultAuthority() throws Exception {
+    GrpcChannelEndpointCache cache =
+        new GrpcChannelEndpointCache(
+            createDirectPathProvider(), null, InsecureChannelCredentials::create);
+    try {
+      ChannelEndpoint routed = cache.get(ROUTED_ENDPOINT_A);
+
+      assertEquals(
+          cache.defaultChannel().getChannel().authority(), routed.getChannel().authority());
+    } finally {
+      cache.shutdown();
+    }
+  }
+
+  @Test
+  public void routedDirectPathChannelKeepsInboundMessageSizeLimit() throws Exception {
+    MockSpannerServiceImpl mockSpanner = new MockSpannerServiceImpl();
+    Statement query = Statement.of("SELECT Bio FROM Singers WHERE SingerId = 1");
+    String bio = Strings.repeat("x", LARGE_VALUE_LENGTH);
+    mockSpanner.putStatementResult(StatementResult.query(query, singleStringRow("Bio", bio)));
+    Server routedServer = startSpannerServer(mockSpanner);
+    GrpcChannelEndpointCache cache =
+        new GrpcChannelEndpointCache(
+            createDirectPathProvider(), null, InsecureChannelCredentials::create);
+    try {
+      SpannerBlockingStub stub = spannerStub(cache.get(addressOf(routedServer)));
+      Session session =
+          stub.createSession(CreateSessionRequest.newBuilder().setDatabase(DATABASE).build());
+
+      ResultSet resultSet =
+          stub.executeSql(
+              ExecuteSqlRequest.newBuilder()
+                  .setSession(session.getName())
+                  .setSql(query.getSql())
+                  .build());
+
+      assertEquals(LARGE_VALUE_LENGTH, resultSet.getRows(0).getValues(0).getStringValue().length());
+    } finally {
+      cache.shutdown();
+    }
+  }
+
+  @Test
+  public void routedDirectPathChannelKeepsInboundMetadataSizeLimit() throws Exception {
+    String largeHeaderValue = Strings.repeat("x", LARGE_HEADER_LENGTH);
+    Server routedServer =
+        startSpannerServer(
+            new MockSpannerServiceImpl(), addingResponseHeader(LARGE_HEADER_KEY, largeHeaderValue));
+    GrpcChannelEndpointCache cache =
+        new GrpcChannelEndpointCache(
+            createDirectPathProvider(), null, InsecureChannelCredentials::create);
+    try {
+      AtomicReference<Metadata> responseHeaders = new AtomicReference<>();
+      AtomicReference<Metadata> responseTrailers = new AtomicReference<>();
+      spannerStub(cache.get(addressOf(routedServer)))
+          .withInterceptors(
+              MetadataUtils.newCaptureMetadataInterceptor(responseHeaders, responseTrailers))
+          .createSession(CreateSessionRequest.newBuilder().setDatabase(DATABASE).build());
+
+      assertEquals(largeHeaderValue, responseHeaders.get().get(LARGE_HEADER_KEY));
+    } finally {
+      cache.shutdown();
+    }
+  }
+
+  @Test
+  public void routedDirectPathChannelRunsBaseChannelConfigurator() throws Exception {
+    BlockingQueue<String> interceptedMethods = new LinkedBlockingQueue<>();
+    InstantiatingGrpcChannelProvider provider =
+        createDirectPathProvider().toBuilder()
+            .setChannelConfigurator(
+                channelBuilder ->
+                    channelBuilder.intercept(recordingMethodNames(interceptedMethods)))
+            .build();
+    Server routedServer = startSpannerServer(new MockSpannerServiceImpl());
+    GrpcChannelEndpointCache cache =
+        new GrpcChannelEndpointCache(provider, null, InsecureChannelCredentials::create);
+    try {
+      spannerStub(cache.get(addressOf(routedServer)))
+          .createSession(CreateSessionRequest.newBuilder().setDatabase(DATABASE).build());
+
+      assertEquals(
+          ImmutableList.of(SpannerGrpc.getCreateSessionMethod().getFullMethodName()),
+          ImmutableList.copyOf(interceptedMethods));
+    } finally {
+      cache.shutdown();
+    }
+  }
+
+  @Test
+  public void routedDirectPathChannelRunsProviderInterceptorsAndSendsProviderHeaders()
+      throws Exception {
+    AtomicReference<String> receivedApiClient = new AtomicReference<>();
+    ServerInterceptor apiClientCapture =
+        new ServerInterceptor() {
+          @Override
+          public <ReqT, RespT> ServerCall.Listener<ReqT> interceptCall(
+              ServerCall<ReqT, RespT> call, Metadata headers, ServerCallHandler<ReqT, RespT> next) {
+            receivedApiClient.set(headers.get(API_CLIENT_KEY));
+            return next.startCall(call, headers);
+          }
+        };
+    Server routedServer = startSpannerServer(new MockSpannerServiceImpl(), apiClientCapture);
+    BlockingQueue<String> interceptedMethods = new LinkedBlockingQueue<>();
+    InstantiatingGrpcChannelProvider.Builder providerBuilder =
+        createDirectPathProvider().toBuilder()
+            .setInterceptorProvider(
+                () -> ImmutableList.of(recordingMethodNames(interceptedMethods)))
+            .setHeaderProvider(FixedHeaderProvider.create(API_CLIENT_KEY.name(), API_CLIENT));
+    // GapicSpannerRpc passes this configurator to GrpcChannelEndpointCache when grpc-gcp is on,
+    // which is the default in SpannerOptions.
+    GrpcGcpEndpointChannelConfigurator grpcGcpConfigurator =
+        GapicSpannerRpc.createGrpcGcpEndpointChannelConfigurator(
+            providerBuilder,
+            SpannerOptions.newBuilder()
+                .setProjectId("test-project")
+                .setCredentials(NoCredentials.getInstance())
+                .build());
+    GrpcChannelEndpointCache cache =
+        new GrpcChannelEndpointCache(
+            providerBuilder.build(), grpcGcpConfigurator, InsecureChannelCredentials::create);
+    try {
+      spannerStub(cache.get(addressOf(routedServer)))
+          .createSession(CreateSessionRequest.newBuilder().setDatabase(DATABASE).build());
+
+      assertEquals(
+          ImmutableList.of(SpannerGrpc.getCreateSessionMethod().getFullMethodName()),
+          ImmutableList.copyOf(interceptedMethods));
+      assertEquals(API_CLIENT, receivedApiClient.get());
+    } finally {
+      cache.shutdown();
+    }
+  }
+
+  @Test
+  public void directPathCredentialsReplaceBuilderCreatedWithChannelCredentials() throws Exception {
+    MockSpannerServiceImpl mockSpanner = new MockSpannerServiceImpl();
+    Statement query = Statement.of("SELECT Bio FROM Singers WHERE SingerId = 1");
+    String bio = Strings.repeat("x", LARGE_VALUE_LENGTH);
+    mockSpanner.putStatementResult(StatementResult.query(query, singleStringRow("Bio", bio)));
+    String largeHeaderValue = Strings.repeat("x", LARGE_HEADER_LENGTH);
+    Server routedServer =
+        startSpannerServer(mockSpanner, addingResponseHeader(LARGE_HEADER_KEY, largeHeaderValue));
+    // gax creates its builder with ChannelCredentials for mTLS, as this test does with TLS
+    // credentials. gRPC does not let useDirectPathCredentials change the security of such a
+    // builder.
+    ManagedChannelBuilder<?> mtlsBuilder =
+        Grpc.newChannelBuilder(addressOf(routedServer), TlsChannelCredentials.create());
+    assertTrue(mtlsBuilder.getClass().getName(), mtlsBuilder instanceof NettyChannelBuilder);
+    ManagedChannel channel =
+        GrpcChannelEndpointCache.useDirectPathCredentials(
+                mtlsBuilder,
+                addressOf(routedServer),
+                InsecureChannelCredentials.create(),
+                2 * LARGE_VALUE_LENGTH,
+                2 * LARGE_HEADER_LENGTH)
+            .build();
+    try {
+      AtomicReference<Metadata> responseHeaders = new AtomicReference<>();
+      AtomicReference<Metadata> responseTrailers = new AtomicReference<>();
+      SpannerBlockingStub stub =
+          SpannerGrpc.newBlockingStub(channel)
+              .withDeadlineAfter(RPC_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+              .withInterceptors(
+                  MetadataUtils.newCaptureMetadataInterceptor(responseHeaders, responseTrailers));
+      Session session =
+          stub.createSession(CreateSessionRequest.newBuilder().setDatabase(DATABASE).build());
+      ResultSet resultSet =
+          stub.executeSql(
+              ExecuteSqlRequest.newBuilder()
+                  .setSession(session.getName())
+                  .setSql(query.getSql())
+                  .build());
+
+      assertEquals(largeHeaderValue, responseHeaders.get().get(LARGE_HEADER_KEY));
+      assertEquals(LARGE_VALUE_LENGTH, resultSet.getRows(0).getValues(0).getStringValue().length());
+    } finally {
+      channel.shutdownNow().awaitTermination(5, TimeUnit.SECONDS);
+    }
   }
 
   @Test
