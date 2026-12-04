@@ -37,12 +37,15 @@ import com.google.api.gax.grpc.GrpcCallContext;
 import com.google.api.gax.paging.AbstractPage;
 import com.google.api.gax.paging.Page;
 import com.google.api.gax.retrying.ResultRetryAlgorithm;
+import com.google.api.gax.rpc.ApiCallContext;
 import com.google.api.gax.rpc.ApiException;
 import com.google.api.gax.rpc.ApiExceptions;
+import com.google.api.gax.rpc.ApiStreamObserver;
 import com.google.api.gax.rpc.ClientStreamingCallable;
 import com.google.api.gax.rpc.NotFoundException;
 import com.google.api.gax.rpc.UnaryCallable;
 import com.google.cloud.BaseService;
+import com.google.cloud.BaseServiceException;
 import com.google.cloud.Policy;
 import com.google.cloud.WriteChannel;
 import com.google.cloud.storage.Acl.Entity;
@@ -282,7 +285,7 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
           UnbufferedWritableByteChannelSession<WriteObjectResponse> session =
               ResumableMedia.gapic()
                   .write()
-                  .byteChannel(storageClient.writeObjectCallable().withDefaultCallContext(merge))
+                  .byteChannel(writeObjectCallable(merge, metricsContext))
                   .setByteStringStrategy(ByteStringStrategy.noCopy())
                   .setHasher(hasher)
                   .direct()
@@ -333,7 +336,7 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
       WriteObjectRequest req = getWriteObjectRequest(info, opts);
 
       ClientStreamingCallable<WriteObjectRequest, WriteObjectResponse> write =
-          storageClient.writeObjectCallable().withDefaultCallContext(callContextWithMetrics);
+          writeObjectCallable(grpcCallContext, multiContext);
 
       ApiFuture<ResumableWrite> start =
           startResumableWrite(grpcCallContext, req, opts, multiContext);
@@ -393,8 +396,6 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
       Opts<ObjectTargetOpt> opts = Opts.unwrap(options).resolveFrom(blobInfo).prepend(defaultOpts);
       GrpcCallContext grpcCallContext =
           opts.grpcMetadataMapper().apply(GrpcCallContext.createDefault());
-      GrpcCallContext callContextWithMetrics =
-          multiContext != null ? multiContext.attach(grpcCallContext) : grpcCallContext;
       WriteObjectRequest req = getWriteObjectRequest(blobInfo, opts);
 
       ApiFuture<ResumableWrite> start =
@@ -403,10 +404,7 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
       BufferedWritableByteChannelSession<WriteObjectResponse> session =
           ResumableMedia.gapic()
               .write()
-              .byteChannel(
-                  storageClient
-                      .writeObjectCallable()
-                      .withDefaultCallContext(callContextWithMetrics))
+              .byteChannel(writeObjectCallable(grpcCallContext, multiContext))
               .setHasher(opts.getHasher())
               .setByteStringStrategy(ByteStringStrategy.noCopy())
               .resumable()
@@ -845,28 +843,8 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
 
   @Override
   public byte[] readAllBytes(BlobId blob, BlobSourceOption... options) {
-    StorageMetricsContext metricsContext =
-        StorageClientMetrics.createMultiStepContext(
-            getOptions().getStorageClientMetrics(), "ReadObject");
-    UnbufferedReadableByteChannelSession<Object> session =
-        unbufferedReadSession(blob, options, metricsContext);
-
     ByteArrayOutputStream baos = new ByteArrayOutputStream();
-    Throwable error = null;
-    try (UnbufferedReadableByteChannel r = session.open();
-        WritableByteChannel w = Channels.newChannel(baos)) {
-      ByteStreams.copy(r, w);
-    } catch (ApiException | IOException e) {
-      error = e;
-      throw StorageException.coalesce(e);
-    } catch (Exception e) {
-      error = e;
-      throw e;
-    } finally {
-      if (metricsContext != null) {
-        metricsContext.recordOperation(getOptions().getStorageClientMetrics(), error);
-      }
-    }
+    readToChannel(blob, () -> Channels.newChannel(baos), options);
     return baos.toByteArray();
   }
 
@@ -887,8 +865,8 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     StorageMetricsContext metricsContext =
         StorageClientMetrics.createMultiStepContext(
             getOptions().getStorageClientMetrics(), "ReadObject");
-    GrpcCallContext subAttemptContext = Retrying.newCallContext(metricsContext);
-    GrpcCallContext grpcCallContext = opts.grpcMetadataMapper().apply(subAttemptContext);
+    GrpcCallContext callContext = Retrying.newCallContext(metricsContext);
+    GrpcCallContext grpcCallContext = opts.grpcMetadataMapper().apply(callContext);
 
     return new GrpcBlobReadChannel(
         readObjectCallable(grpcCallContext),
@@ -902,22 +880,34 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
 
   @Override
   public void downloadTo(BlobId blob, Path path, BlobSourceOption... options) {
+    readToChannel(blob, () -> Files.newByteChannel(path, WRITE_OPS), options);
+  }
+
+  @Override
+  public void downloadTo(BlobId blob, OutputStream outputStream, BlobSourceOption... options) {
+    readToChannel(blob, () -> Channels.newChannel(outputStream), options);
+  }
+
+  private void readToChannel(
+      BlobId blob, WritableChannelSupplier targetSupplier, BlobSourceOption... options) {
     StorageMetricsContext metricsContext =
         StorageClientMetrics.createMultiStepContext(
             getOptions().getStorageClientMetrics(), "ReadObject");
-    UnbufferedReadableByteChannelSession<Object> session =
-        unbufferedReadSession(blob, options, metricsContext);
-
     Throwable error = null;
-    try (UnbufferedReadableByteChannel r = session.open();
-        WritableByteChannel w = Files.newByteChannel(path, WRITE_OPS)) {
-      ByteStreams.copy(r, w);
+    try {
+      UnbufferedReadableByteChannelSession<Object> session =
+          unbufferedReadSession(blob, options, metricsContext);
+      try (UnbufferedReadableByteChannel r = session.open();
+          WritableByteChannel w = targetSupplier.get()) {
+        ByteStreams.copy(r, w);
+      }
     } catch (ApiException | IOException e) {
-      error = e;
-      throw StorageException.coalesce(e);
-    } catch (Exception e) {
-      error = e;
-      throw e;
+      BaseServiceException se = StorageException.coalesce(e);
+      error = se;
+      throw se;
+    } catch (Throwable t) {
+      error = t;
+      throw t;
     } finally {
       if (metricsContext != null) {
         metricsContext.recordOperation(getOptions().getStorageClientMetrics(), error);
@@ -925,29 +915,9 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     }
   }
 
-  @Override
-  public void downloadTo(BlobId blob, OutputStream outputStream, BlobSourceOption... options) {
-    StorageMetricsContext metricsContext =
-        StorageClientMetrics.createMultiStepContext(
-            getOptions().getStorageClientMetrics(), "ReadObject");
-    UnbufferedReadableByteChannelSession<Object> session =
-        unbufferedReadSession(blob, options, metricsContext);
-
-    Throwable error = null;
-    try (UnbufferedReadableByteChannel r = session.open();
-        WritableByteChannel w = Channels.newChannel(outputStream)) {
-      ByteStreams.copy(r, w);
-    } catch (ApiException | IOException e) {
-      error = e;
-      throw StorageException.coalesce(e);
-    } catch (Exception e) {
-      error = e;
-      throw e;
-    } finally {
-      if (metricsContext != null) {
-        metricsContext.recordOperation(getOptions().getStorageClientMetrics(), error);
-      }
-    }
+  @FunctionalInterface
+  private interface WritableChannelSupplier {
+    WritableByteChannel get() throws IOException;
   }
 
   @Override
@@ -977,10 +947,8 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     }
     //  3. wrap the result in another future container before constructing the BlobWriteChannel
     ApiFuture<ResumableWrite> wrapped = ApiFutures.immediateFuture(resumableWrite);
-    GrpcCallContext callContextWithMetrics =
-        multiContext != null ? multiContext.attach(grpcCallContext) : grpcCallContext;
     return new GrpcBlobWriteChannel(
-        storageClient.writeObjectCallable().withDefaultCallContext(callContextWithMetrics),
+        writeObjectCallable(grpcCallContext, multiContext),
         retrier.withAlg(retryAlgorithmManager.idempotent(), multiContext),
         () -> wrapped,
         hasher,
@@ -1015,7 +983,7 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
           UnbufferedWritableByteChannelSession<WriteObjectResponse> session =
               ResumableMedia.gapic()
                   .write()
-                  .byteChannel(storageClient.writeObjectCallable().withDefaultCallContext(merge))
+                  .byteChannel(writeObjectCallable(merge, metricsContext))
                   .setByteStringStrategy(ByteStringStrategy.noCopy())
                   .setHasher(hasher)
                   .direct()
@@ -1212,9 +1180,9 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
       } else {
         throw se;
       }
-    } catch (Exception e) {
-      error = e;
-      throw e;
+    } catch (Throwable t) {
+      error = t;
+      throw t;
     } finally {
       if (multiContext != null) {
         multiContext.recordOperation(getOptions().getStorageClientMetrics(), error);
@@ -1277,9 +1245,9 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     } catch (NotFoundException e) {
       error = e;
       throw StorageException.coalesce(e);
-    } catch (Exception e) {
-      error = e;
-      throw e;
+    } catch (Throwable t) {
+      error = t;
+      throw t;
     } finally {
       if (multiContext != null) {
         multiContext.recordOperation(getOptions().getStorageClientMetrics(), error);
@@ -1382,9 +1350,9 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
       } else {
         throw se;
       }
-    } catch (Exception e) {
-      error = e;
-      throw e;
+    } catch (Throwable t) {
+      error = t;
+      throw t;
     } finally {
       if (multiContext != null) {
         multiContext.recordOperation(getOptions().getStorageClientMetrics(), error);
@@ -1436,9 +1404,9 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     } catch (NotFoundException e) {
       error = e;
       throw StorageException.coalesce(e);
-    } catch (Exception e) {
-      error = e;
-      throw e;
+    } catch (Throwable t) {
+      error = t;
+      throw t;
     } finally {
       if (multiContext != null) {
         multiContext.recordOperation(getOptions().getStorageClientMetrics(), error);
@@ -1530,9 +1498,9 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
       } else {
         throw se;
       }
-    } catch (Exception e) {
-      error = e;
-      throw e;
+    } catch (Throwable t) {
+      error = t;
+      throw t;
     } finally {
       if (multiContext != null) {
         multiContext.recordOperation(getOptions().getStorageClientMetrics(), error);
@@ -1584,9 +1552,9 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     } catch (NotFoundException e) {
       error = e;
       throw StorageException.coalesce(e);
-    } catch (Exception e) {
-      error = e;
-      throw e;
+    } catch (Throwable t) {
+      error = t;
+      throw t;
     } finally {
       if (multiContext != null) {
         multiContext.recordOperation(getOptions().getStorageClientMetrics(), error);
@@ -2223,8 +2191,8 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
 
     Opts<ObjectSourceOpt> opts = Opts.unwrap(options).resolveFrom(blob).prepend(defaultOpts);
     ReadObjectRequest readObjectRequest = getReadObjectRequest(blob, opts);
-    GrpcCallContext subAttemptContext = Retrying.newCallContext(metricsContext);
-    GrpcCallContext grpcCallContext = opts.grpcMetadataMapper().apply(subAttemptContext);
+    GrpcCallContext callContext = Retrying.newCallContext(metricsContext);
+    GrpcCallContext grpcCallContext = opts.grpcMetadataMapper().apply(callContext);
     return ResumableMedia.gapic()
         .read()
         .byteChannel(
@@ -2516,6 +2484,32 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     } catch (NotFoundException e) {
       return null;
     }
+  }
+
+  private ClientStreamingCallable<WriteObjectRequest, WriteObjectResponse> writeObjectCallable(
+      GrpcCallContext baseContext, @Nullable StorageMetricsContext metricsContext) {
+    ClientStreamingCallable<WriteObjectRequest, WriteObjectResponse> baseCallable =
+        storageClient.writeObjectCallable();
+    if (metricsContext == null) {
+      return baseCallable.withDefaultCallContext(baseContext);
+    }
+    // Re-attach StorageMetricsContext inside clientStreamingCall because downstream channels and
+    // GrpcResumableSession call withDefaultCallContext(...), and GrpcCallContext.merge drops custom
+    // CallOptions.Key values from the left-hand context.
+    ClientStreamingCallable<WriteObjectRequest, WriteObjectResponse> withMetrics =
+        new ClientStreamingCallable<WriteObjectRequest, WriteObjectResponse>() {
+          @Override
+          public ApiStreamObserver<WriteObjectRequest> clientStreamingCall(
+              ApiStreamObserver<WriteObjectResponse> responseObserver, ApiCallContext context) {
+            GrpcCallContext grpcContext =
+                context instanceof GrpcCallContext
+                    ? (GrpcCallContext) context
+                    : GrpcCallContext.createDefault();
+            return baseCallable.clientStreamingCall(
+                responseObserver, metricsContext.attach(grpcContext));
+          }
+        };
+    return withMetrics.withDefaultCallContext(baseContext);
   }
 
   private ZeroCopyServerStreamingCallable<ReadObjectRequest, ReadObjectResponse> readObjectCallable(
