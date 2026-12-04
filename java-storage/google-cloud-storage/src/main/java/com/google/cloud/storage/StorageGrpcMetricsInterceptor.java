@@ -74,6 +74,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
     return new SimpleForwardingClientCall<ReqT, RespT>(next.newCall(method, callOptions)) {
       private final AtomicBoolean ttfbRecorded = new AtomicBoolean(false);
+      private final AtomicBoolean ttfbReanchored = new AtomicBoolean(false);
       private final AtomicLong ttfbStartNanos = new AtomicLong();
       private final AtomicBoolean activeReleased = new AtomicBoolean(false);
 
@@ -117,7 +118,9 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
                 // The first response message from the server (including metadata-only
                 // responses for 0-byte objects) marks Time To First Byte (TTFB).
                 if (ttfbRecorded.compareAndSet(false, true)) {
-                  double ttfbSeconds = (clock.nanoTime() - ttfbStartNanos.get()) / 1_000_000_000.0;
+                  long ttfbStart = ttfbStartNanos.get();
+                  long now = clock.nanoTime();
+                  double ttfbSeconds = Math.max(0L, now - ttfbStart) / 1_000_000_000.0;
                   String networkPath = detectNetworkPath(getAttributes());
                   metrics.recordTtfb(otelContext, operationName, ttfbSeconds, networkPath);
                 }
@@ -155,10 +158,22 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
       @Override
       public void sendMessage(ReqT message) {
-        if (!ttfbRecorded.get() && isWriteFlush(message)) {
+        if (!ttfbRecorded.get()
+            && isWriteFlush(message)
+            && ttfbReanchored.compareAndSet(false, true)) {
           ttfbStartNanos.set(clock.nanoTime());
         }
         super.sendMessage(message);
+      }
+
+      @Override
+      public void halfClose() {
+        if (method.getType() == MethodDescriptor.MethodType.CLIENT_STREAMING
+            && !ttfbRecorded.get()
+            && ttfbReanchored.compareAndSet(false, true)) {
+          ttfbStartNanos.set(clock.nanoTime());
+        }
+        super.halfClose();
       }
     };
   }

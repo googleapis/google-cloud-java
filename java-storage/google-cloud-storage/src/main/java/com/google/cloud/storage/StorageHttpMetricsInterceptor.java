@@ -19,6 +19,7 @@ package com.google.cloud.storage;
 import static java.util.Objects.requireNonNull;
 
 import com.google.api.client.http.GenericUrl;
+import com.google.api.client.http.HttpContent;
 import com.google.api.client.http.HttpExecuteInterceptor;
 import com.google.api.client.http.HttpIOExceptionHandler;
 import com.google.api.client.http.HttpRequest;
@@ -30,6 +31,7 @@ import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import io.opentelemetry.context.Context;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -50,7 +52,8 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>{@code gcp.storage.client.ttfb} is recorded here across all HTTP operations and response
  * status codes when response headers arrive, resolving {@code gcp.storage.operation} from {@link
- * StorageMetricsContext#current()} when active or falling back to route-based resolution.
+ * StorageMetricsContext#current()} when active or falling back to route-based resolution. For media
+ * uploads with request content, TTFB is measured from when writing the request body completes.
  */
 @NullMarked
 final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
@@ -137,6 +140,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     HttpIOExceptionHandler existingIoHandler = request.getIOExceptionHandler();
 
     AtomicLong startTimeNanos = new AtomicLong();
+    AtomicLong bodyWriteEndNanos = new AtomicLong();
     AtomicBoolean recorded = new AtomicBoolean(true);
     AtomicReference<Context> activeOtelContext = new AtomicReference<>(Context.root());
     AtomicReference<String> activeOperationName = new AtomicReference<>("");
@@ -153,12 +157,19 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           if (existingExec != null) {
             existingExec.intercept(req);
           }
+          bodyWriteEndNanos.set(0L);
+          HttpContent content = req.getContent();
+          if (content != null
+              && !(content instanceof BodyWriteTrackingContent)
+              && isMediaUploadRequest(req)) {
+            req.setContent(new BodyWriteTrackingContent(content, bodyWriteEndNanos, clock));
+          }
           startTimeNanos.set(clock.nanoTime());
           boolean started = recorded.compareAndSet(true, false);
           if (started && metrics.getRequestActive() != null) {
             StorageMetricsContext ctx = StorageMetricsContext.current();
             Context otelContext = ctx != null ? ctx.getOtelContext() : Context.current();
-            String operationName = resolveOperationName(req, extractUrlTemplate(req.getUrl()));
+            String operationName = resolveOperationName(req, extractUrlTemplate(req.getUrl()), ctx);
             activeOtelContext.set(otelContext);
             activeOperationName.set(operationName);
             metrics.recordRequestActive(otelContext, operationName, 1L);
@@ -171,22 +182,25 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
             long endNanos = clock.nanoTime();
             boolean handled = false;
             boolean completedNormally = false;
+            boolean ownResponse = response.getRequest() == req;
             try {
               handled = existingUnsuccessfulHandler.handleResponse(req, response, supportsRetry);
               completedNormally = true;
             } finally {
               if ((handled || !completedNormally)
-                  && response.getRequest() == req
+                  && ownResponse
                   && recorded.compareAndSet(false, true)) {
                 metrics.recordRequestActive(
                     activeOtelContext.get(), activeOperationName.get(), -1L);
-                recordResponse(req, startTimeNanos.get(), endNanos, response.getStatusCode());
+                recordResponse(
+                    req,
+                    startTimeNanos.get(),
+                    bodyWriteEndNanos.get(),
+                    endNanos,
+                    response.getStatusCode());
               }
             }
-            if (handled
-                && supportsRetry
-                && response.getRequest() == req
-                && response.getStatusCode() >= 400) {
+            if (handled && supportsRetry && ownResponse && response.getStatusCode() >= 400) {
               pendingRetryStatusCode.set(response.getStatusCode());
             }
             return handled;
@@ -203,7 +217,12 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           } finally {
             if (response.getRequest() == request && recorded.compareAndSet(false, true)) {
               metrics.recordRequestActive(activeOtelContext.get(), activeOperationName.get(), -1L);
-              recordResponse(request, startTimeNanos.get(), endNanos, response.getStatusCode());
+              recordResponse(
+                  request,
+                  startTimeNanos.get(),
+                  bodyWriteEndNanos.get(),
+                  endNanos,
+                  response.getStatusCode());
             }
           }
         });
@@ -215,10 +234,11 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
         (req, supportsRetry) -> {
           if (recorded.compareAndSet(false, true)) {
             metrics.recordRequestActive(activeOtelContext.get(), activeOperationName.get(), -1L);
-            double durationSeconds = (clock.nanoTime() - startTimeNanos.get()) / 1_000_000_000.0;
-            recordDuration(
-                req,
+            double durationSeconds =
+                Math.max(0L, clock.nanoTime() - startTimeNanos.get()) / 1_000_000_000.0;
+            metrics.recordHttpRequestDuration(
                 durationSeconds,
+                req.getRequestMethod(),
                 0L,
                 extractUrlTemplate(req.getUrl()),
                 StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
@@ -247,19 +267,24 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     }
     metrics.recordRetry(
         otelContext,
-        resolveOperationName(request, extractUrlTemplate(request.getUrl())),
+        resolveOperationName(request, extractUrlTemplate(request.getUrl()), ctx),
         StorageClientMetrics.NETWORK_PATH_CLOUDPATH,
         errorType);
   }
 
-  private void recordResponse(HttpRequest request, long startNanos, long endNanos, int statusCode) {
-    double durationSeconds = (endNanos - startNanos) / 1_000_000_000.0;
+  private void recordResponse(
+      HttpRequest request, long startNanos, long writeEndNanos, long endNanos, int statusCode) {
+    double durationSeconds = Math.max(0L, endNanos - startNanos) / 1_000_000_000.0;
     String urlTemplate = extractUrlTemplate(request.getUrl());
     String errorType =
         statusCode >= 400
             ? StorageErrorTypeMapper.mapHttpResponseCode(statusCode)
             : StorageErrorTypeMapper.STATUS_OK;
-    recordDuration(request, durationSeconds, statusCode, urlTemplate, errorType);
+    metrics.recordHttpRequestDuration(
+        durationSeconds, request.getRequestMethod(), statusCode, urlTemplate, errorType);
+    long ttfbStartNanos =
+        isMediaUploadRequest(request) && writeEndNanos > 0L ? writeEndNanos : startNanos;
+    double ttfbSeconds = Math.max(0L, endNanos - ttfbStartNanos) / 1_000_000_000.0;
     // Evaluate request URL and query parameters at response time rather than in
     // initialize(HttpRequest), because callers such as MediaHttpDownloader or MediaHttpUploader
     // may append query parameters (e.g. alt=media, uploadType) after buildRequest().
@@ -267,24 +292,51 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     Context otelContext = ctx != null ? ctx.getOtelContext() : Context.current();
     metrics.recordTtfb(
         otelContext,
-        resolveOperationName(request, urlTemplate),
-        durationSeconds,
+        resolveOperationName(request, urlTemplate, ctx),
+        ttfbSeconds,
         StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
   }
 
-  private void recordDuration(
-      HttpRequest request,
-      double durationSeconds,
-      long statusCode,
-      String urlTemplate,
-      String errorType) {
-    metrics.recordHttpRequestDuration(
-        durationSeconds, request.getRequestMethod(), statusCode, urlTemplate, errorType);
+  static String resolveOperationName(HttpRequest request, String urlTemplate) {
+    return resolveOperationName(request, urlTemplate, StorageMetricsContext.current());
   }
 
-  static String resolveOperationName(HttpRequest request, String urlTemplate) {
-    StorageMetricsContext ctx = StorageMetricsContext.current();
+  private static String resolveOperationName(
+      HttpRequest request, String urlTemplate, @Nullable StorageMetricsContext ctx) {
     return ctx != null ? ctx.getOperationName() : defaultOperationName(request, urlTemplate);
+  }
+
+  private static final class BodyWriteTrackingContent implements HttpContent {
+    private final HttpContent delegate;
+    private final AtomicLong bodyWriteEndNanos;
+    private final ApiClock clock;
+
+    BodyWriteTrackingContent(HttpContent delegate, AtomicLong bodyWriteEndNanos, ApiClock clock) {
+      this.delegate = delegate;
+      this.bodyWriteEndNanos = bodyWriteEndNanos;
+      this.clock = clock;
+    }
+
+    @Override
+    public long getLength() throws IOException {
+      return delegate.getLength();
+    }
+
+    @Override
+    public @Nullable String getType() {
+      return delegate.getType();
+    }
+
+    @Override
+    public boolean retrySupported() {
+      return delegate.retrySupported();
+    }
+
+    @Override
+    public void writeTo(OutputStream out) throws IOException {
+      delegate.writeTo(out);
+      bodyWriteEndNanos.set(clock.nanoTime());
+    }
   }
 
   static boolean isMediaDownloadRequest(HttpRequest request) {
