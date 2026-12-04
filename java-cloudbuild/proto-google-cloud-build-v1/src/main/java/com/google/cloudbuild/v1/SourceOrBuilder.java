@@ -229,5 +229,45 @@ public interface SourceOrBuilder
    */
   com.google.cloudbuild.v1.ConnectedRepositoryOrBuilder getConnectedRepositoryOrBuilder();
 
+  /**
+   *
+   *
+   * <pre>
+   * If provided, get the source from this Developer Connect config.
+   * </pre>
+   *
+   * <code>.google.devtools.cloudbuild.v1.DeveloperConnectConfig developer_connect_config = 10;
+   * </code>
+   *
+   * @return Whether the developerConnectConfig field is set.
+   */
+  boolean hasDeveloperConnectConfig();
+
+  /**
+   *
+   *
+   * <pre>
+   * If provided, get the source from this Developer Connect config.
+   * </pre>
+   *
+   * <code>.google.devtools.cloudbuild.v1.DeveloperConnectConfig developer_connect_config = 10;
+   * </code>
+   *
+   * @return The developerConnectConfig.
+   */
+  com.google.cloudbuild.v1.DeveloperConnectConfig getDeveloperConnectConfig();
+
+  /**
+   *
+   *
+   * <pre>
+   * If provided, get the source from this Developer Connect config.
+   * </pre>
+   *
+   * <code>.google.devtools.cloudbuild.v1.DeveloperConnectConfig developer_connect_config = 10;
+   * </code>
+   */
+  com.google.cloudbuild.v1.DeveloperConnectConfigOrBuilder getDeveloperConnectConfigOrBuilder();
+
   com.google.cloudbuild.v1.Source.SourceCase getSourceCase();
 }

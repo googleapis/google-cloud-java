@@ -55,6 +55,7 @@ public final class BuiltImage extends com.google.protobuf.GeneratedMessage
     name_ = "";
     digest_ = "";
     artifactRegistryPackage_ = "";
+    ociMediaType_ = 0;
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
@@ -70,6 +71,181 @@ public final class BuiltImage extends com.google.protobuf.GeneratedMessage
         .ensureFieldAccessorsInitialized(
             com.google.cloudbuild.v1.BuiltImage.class,
             com.google.cloudbuild.v1.BuiltImage.Builder.class);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Possible values for the OCI media type of the artifact.
+   * See https://specs.opencontainers.org/image-spec/media-types/ for more
+   * details.
+   * </pre>
+   *
+   * Protobuf enum {@code google.devtools.cloudbuild.v1.BuiltImage.OCIMediaType}
+   */
+  public enum OCIMediaType implements com.google.protobuf.ProtocolMessageEnum {
+    /**
+     *
+     *
+     * <pre>
+     * Default value.
+     * </pre>
+     *
+     * <code>OCI_MEDIA_TYPE_UNSPECIFIED = 0;</code>
+     */
+    OCI_MEDIA_TYPE_UNSPECIFIED(0),
+    /**
+     *
+     *
+     * <pre>
+     * The artifact is an image manifest, which represents a single image with
+     * all its layers.
+     * </pre>
+     *
+     * <code>IMAGE_MANIFEST = 1;</code>
+     */
+    IMAGE_MANIFEST(1),
+    /**
+     *
+     *
+     * <pre>
+     * The artifact is an image index, which can contain a list of image
+     * manifests.
+     * </pre>
+     *
+     * <code>IMAGE_INDEX = 2;</code>
+     */
+    IMAGE_INDEX(2),
+    UNRECOGNIZED(-1),
+    ;
+
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+          com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+          /* major= */ 4,
+          /* minor= */ 33,
+          /* patch= */ 6,
+          /* suffix= */ "",
+          "OCIMediaType");
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Default value.
+     * </pre>
+     *
+     * <code>OCI_MEDIA_TYPE_UNSPECIFIED = 0;</code>
+     */
+    public static final int OCI_MEDIA_TYPE_UNSPECIFIED_VALUE = 0;
+
+    /**
+     *
+     *
+     * <pre>
+     * The artifact is an image manifest, which represents a single image with
+     * all its layers.
+     * </pre>
+     *
+     * <code>IMAGE_MANIFEST = 1;</code>
+     */
+    public static final int IMAGE_MANIFEST_VALUE = 1;
+
+    /**
+     *
+     *
+     * <pre>
+     * The artifact is an image index, which can contain a list of image
+     * manifests.
+     * </pre>
+     *
+     * <code>IMAGE_INDEX = 2;</code>
+     */
+    public static final int IMAGE_INDEX_VALUE = 2;
+
+    public final int getNumber() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalArgumentException(
+            "Can't get the number of an unknown enum value.");
+      }
+      return value;
+    }
+
+    /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
+     * @deprecated Use {@link #forNumber(int)} instead.
+     */
+    @java.lang.Deprecated
+    public static OCIMediaType valueOf(int value) {
+      return forNumber(value);
+    }
+
+    /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
+     */
+    public static OCIMediaType forNumber(int value) {
+      switch (value) {
+        case 0:
+          return OCI_MEDIA_TYPE_UNSPECIFIED;
+        case 1:
+          return IMAGE_MANIFEST;
+        case 2:
+          return IMAGE_INDEX;
+        default:
+          return null;
+      }
+    }
+
+    public static com.google.protobuf.Internal.EnumLiteMap<OCIMediaType> internalGetValueMap() {
+      return internalValueMap;
+    }
+
+    private static final com.google.protobuf.Internal.EnumLiteMap<OCIMediaType> internalValueMap =
+        new com.google.protobuf.Internal.EnumLiteMap<OCIMediaType>() {
+          public OCIMediaType findValueByNumber(int number) {
+            return OCIMediaType.forNumber(number);
+          }
+        };
+
+    public final com.google.protobuf.Descriptors.EnumValueDescriptor getValueDescriptor() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalStateException(
+            "Can't get the descriptor of an unrecognized enum value.");
+      }
+      return getDescriptor().getValues().get(ordinal());
+    }
+
+    public final com.google.protobuf.Descriptors.EnumDescriptor getDescriptorForType() {
+      return getDescriptor();
+    }
+
+    public static com.google.protobuf.Descriptors.EnumDescriptor getDescriptor() {
+      return com.google.cloudbuild.v1.BuiltImage.getDescriptor().getEnumTypes().get(0);
+    }
+
+    private static final OCIMediaType[] VALUES = values();
+
+    public static OCIMediaType valueOf(com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
+      if (desc.getType() != getDescriptor()) {
+        throw new java.lang.IllegalArgumentException("EnumValueDescriptor is not for this type.");
+      }
+      if (desc.getIndex() == -1) {
+        return UNRECOGNIZED;
+      }
+      return VALUES[desc.getIndex()];
+    }
+
+    private final int value;
+
+    private OCIMediaType(int value) {
+      this.value = value;
+    }
+
+    // @@protoc_insertion_point(enum_scope:google.devtools.cloudbuild.v1.BuiltImage.OCIMediaType)
   }
 
   private int bitField0_;
@@ -293,6 +469,49 @@ public final class BuiltImage extends com.google.protobuf.GeneratedMessage
     }
   }
 
+  public static final int OCI_MEDIA_TYPE_FIELD_NUMBER = 6;
+  private int ociMediaType_ = 0;
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The OCI media type of the artifact. Non-OCI images, such as
+   * Docker images, will have an unspecified value.
+   * </pre>
+   *
+   * <code>
+   * .google.devtools.cloudbuild.v1.BuiltImage.OCIMediaType oci_media_type = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The enum numeric value on the wire for ociMediaType.
+   */
+  @java.lang.Override
+  public int getOciMediaTypeValue() {
+    return ociMediaType_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The OCI media type of the artifact. Non-OCI images, such as
+   * Docker images, will have an unspecified value.
+   * </pre>
+   *
+   * <code>
+   * .google.devtools.cloudbuild.v1.BuiltImage.OCIMediaType oci_media_type = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The ociMediaType.
+   */
+  @java.lang.Override
+  public com.google.cloudbuild.v1.BuiltImage.OCIMediaType getOciMediaType() {
+    com.google.cloudbuild.v1.BuiltImage.OCIMediaType result =
+        com.google.cloudbuild.v1.BuiltImage.OCIMediaType.forNumber(ociMediaType_);
+    return result == null ? com.google.cloudbuild.v1.BuiltImage.OCIMediaType.UNRECOGNIZED : result;
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -319,6 +538,11 @@ public final class BuiltImage extends com.google.protobuf.GeneratedMessage
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(artifactRegistryPackage_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 5, artifactRegistryPackage_);
     }
+    if (ociMediaType_
+        != com.google.cloudbuild.v1.BuiltImage.OCIMediaType.OCI_MEDIA_TYPE_UNSPECIFIED
+            .getNumber()) {
+      output.writeEnum(6, ociMediaType_);
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -339,6 +563,11 @@ public final class BuiltImage extends com.google.protobuf.GeneratedMessage
     }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(artifactRegistryPackage_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(5, artifactRegistryPackage_);
+    }
+    if (ociMediaType_
+        != com.google.cloudbuild.v1.BuiltImage.OCIMediaType.OCI_MEDIA_TYPE_UNSPECIFIED
+            .getNumber()) {
+      size += com.google.protobuf.CodedOutputStream.computeEnumSize(6, ociMediaType_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -362,6 +591,7 @@ public final class BuiltImage extends com.google.protobuf.GeneratedMessage
       if (!getPushTiming().equals(other.getPushTiming())) return false;
     }
     if (!getArtifactRegistryPackage().equals(other.getArtifactRegistryPackage())) return false;
+    if (ociMediaType_ != other.ociMediaType_) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -383,6 +613,8 @@ public final class BuiltImage extends com.google.protobuf.GeneratedMessage
     }
     hash = (37 * hash) + ARTIFACT_REGISTRY_PACKAGE_FIELD_NUMBER;
     hash = (53 * hash) + getArtifactRegistryPackage().hashCode();
+    hash = (37 * hash) + OCI_MEDIA_TYPE_FIELD_NUMBER;
+    hash = (53 * hash) + ociMediaType_;
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -539,6 +771,7 @@ public final class BuiltImage extends com.google.protobuf.GeneratedMessage
         pushTimingBuilder_ = null;
       }
       artifactRegistryPackage_ = "";
+      ociMediaType_ = 0;
       return this;
     }
 
@@ -588,6 +821,9 @@ public final class BuiltImage extends com.google.protobuf.GeneratedMessage
       if (((from_bitField0_ & 0x00000008) != 0)) {
         result.artifactRegistryPackage_ = artifactRegistryPackage_;
       }
+      if (((from_bitField0_ & 0x00000010) != 0)) {
+        result.ociMediaType_ = ociMediaType_;
+      }
       result.bitField0_ |= to_bitField0_;
     }
 
@@ -620,6 +856,9 @@ public final class BuiltImage extends com.google.protobuf.GeneratedMessage
         artifactRegistryPackage_ = other.artifactRegistryPackage_;
         bitField0_ |= 0x00000008;
         onChanged();
+      }
+      if (other.ociMediaType_ != 0) {
+        setOciMediaTypeValue(other.getOciMediaTypeValue());
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -672,6 +911,12 @@ public final class BuiltImage extends com.google.protobuf.GeneratedMessage
                 bitField0_ |= 0x00000008;
                 break;
               } // case 42
+            case 48:
+              {
+                ociMediaType_ = input.readEnum();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 48
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -1242,6 +1487,118 @@ public final class BuiltImage extends com.google.protobuf.GeneratedMessage
       checkByteStringIsUtf8(value);
       artifactRegistryPackage_ = value;
       bitField0_ |= 0x00000008;
+      onChanged();
+      return this;
+    }
+
+    private int ociMediaType_ = 0;
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The OCI media type of the artifact. Non-OCI images, such as
+     * Docker images, will have an unspecified value.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.BuiltImage.OCIMediaType oci_media_type = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The enum numeric value on the wire for ociMediaType.
+     */
+    @java.lang.Override
+    public int getOciMediaTypeValue() {
+      return ociMediaType_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The OCI media type of the artifact. Non-OCI images, such as
+     * Docker images, will have an unspecified value.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.BuiltImage.OCIMediaType oci_media_type = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @param value The enum numeric value on the wire for ociMediaType to set.
+     * @return This builder for chaining.
+     */
+    public Builder setOciMediaTypeValue(int value) {
+      ociMediaType_ = value;
+      bitField0_ |= 0x00000010;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The OCI media type of the artifact. Non-OCI images, such as
+     * Docker images, will have an unspecified value.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.BuiltImage.OCIMediaType oci_media_type = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The ociMediaType.
+     */
+    @java.lang.Override
+    public com.google.cloudbuild.v1.BuiltImage.OCIMediaType getOciMediaType() {
+      com.google.cloudbuild.v1.BuiltImage.OCIMediaType result =
+          com.google.cloudbuild.v1.BuiltImage.OCIMediaType.forNumber(ociMediaType_);
+      return result == null
+          ? com.google.cloudbuild.v1.BuiltImage.OCIMediaType.UNRECOGNIZED
+          : result;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The OCI media type of the artifact. Non-OCI images, such as
+     * Docker images, will have an unspecified value.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.BuiltImage.OCIMediaType oci_media_type = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @param value The ociMediaType to set.
+     * @return This builder for chaining.
+     */
+    public Builder setOciMediaType(com.google.cloudbuild.v1.BuiltImage.OCIMediaType value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      bitField0_ |= 0x00000010;
+      ociMediaType_ = value.getNumber();
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The OCI media type of the artifact. Non-OCI images, such as
+     * Docker images, will have an unspecified value.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.BuiltImage.OCIMediaType oci_media_type = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearOciMediaType() {
+      bitField0_ = (bitField0_ & ~0x00000010);
+      ociMediaType_ = 0;
       onChanged();
       return this;
     }
