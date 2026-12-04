@@ -825,11 +825,11 @@ public class ConnectionOptions {
     } else {
       matcher = Builder.SPANNER_URI_PATTERN.matcher(builder.uri);
     }
-    String sanitizedUri = redactUri(builder.uri);
+    ParsedUriProperties parsedProperties = parseUriProperties(builder.uri);
+    String sanitizedUri = redactUri(builder.uri, parsedProperties);
     Preconditions.checkArgument(
         matcher.find(), "Invalid connection URI specified: %s", sanitizedUri);
 
-    ParsedUriProperties parsedProperties = parseUriProperties(builder.uri);
     this.warnings =
         checkValidProperties(
             builder.isLenient(parsedProperties), parsedProperties, builder.startupPropertyPolicy);
@@ -1157,64 +1157,50 @@ public class ConnectionOptions {
 
   /**
    * Returns a sanitized copy of {@code uri} with sensitive query parameter values ({@code
-   * oauthToken}, {@code encodedCredentials}, {@code password}) and malformed valueless segments
-   * replaced with {@value #REDACTED_VALUE}. Returns {@code uri} unchanged without allocating a
-   * {@link StringBuilder} when no sensitive or malformed segments are present.
+   * oauthToken}, {@code encodedCredentials}, {@code password}) replaced with {@value
+   * #REDACTED_VALUE}. Returns {@code uri} unchanged without allocating a {@link StringBuilder} when
+   * no sensitive properties are present.
    */
   @VisibleForTesting
   @Nullable
   static String redactUri(@Nullable String uri) {
-    if (Strings.isNullOrEmpty(uri)) {
+    return redactUri(uri, parseUriProperties(uri));
+  }
+
+  @Nullable
+  private static String redactUri(@Nullable String uri, ParsedUriProperties parsedProperties) {
+    if (Strings.isNullOrEmpty(uri) || !hasSensitiveProperty(parsedProperties)) {
       return uri;
     }
-    int startIndex = findNextPropertyDelimiterIndex(uri, 0);
-    if (startIndex < 0 || startIndex + 1 >= uri.length()) {
-      return uri;
-    }
-    StringBuilder sanitized = null;
-    int copiedUpTo = 0;
-    int index = startIndex + 1;
-    int length = uri.length();
-    while (index < length) {
-      int end = findNextPropertyDelimiterIndex(uri, index);
-      if (end < 0) {
-        end = length;
+    int delimiterIndex = findNextPropertyDelimiterIndex(uri, 0);
+    StringBuilder sanitized = new StringBuilder(uri.length());
+    sanitized.append(uri, 0, delimiterIndex);
+    char delimiter = uri.charAt(delimiterIndex);
+    for (Map.Entry<String, String> token : parsedProperties.getTokens()) {
+      sanitized.append(delimiter);
+      delimiter = ';';
+      if (token.getValue() == null) {
+        sanitized.append(token.getKey());
+      } else if (isSensitiveProperty(token.getKey())) {
+        sanitized.append(token.getKey()).append('=').append(REDACTED_VALUE);
+      } else {
+        sanitized.append(token.getKey()).append('=').append(token.getValue());
       }
-      if (end > index) {
-        int equalsIndex = -1;
-        for (int i = index; i < end; i++) {
-          if (uri.charAt(i) == '=') {
-            equalsIndex = i;
-            break;
-          }
-        }
-        int redactFrom = -1;
-        if (equalsIndex > index) {
-          String normalizedKey =
-              uri.substring(index, equalsIndex).trim().toLowerCase(Locale.ENGLISH);
-          if (SENSITIVE_URI_PROPERTIES.contains(normalizedKey)) {
-            redactFrom = equalsIndex + 1;
-          }
-        } else {
-          // Redact malformed segments (missing '=' or empty key) because they may contain the tail
-          // of a secret value that included an unescaped ';' or '?' delimiter.
-          redactFrom = index;
-        }
-        if (redactFrom >= 0) {
-          if (sanitized == null) {
-            sanitized = new StringBuilder(length);
-          }
-          sanitized.append(uri, copiedUpTo, redactFrom).append(REDACTED_VALUE);
-          copiedUpTo = end;
-        }
-      }
-      index = end + 1;
     }
-    if (sanitized == null) {
-      return uri;
-    }
-    sanitized.append(uri, copiedUpTo, length);
     return sanitized.toString();
+  }
+
+  private static boolean hasSensitiveProperty(ParsedUriProperties parsedProperties) {
+    for (Map.Entry<String, String> token : parsedProperties.getTokens()) {
+      if (token.getValue() != null && isSensitiveProperty(token.getKey())) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  private static boolean isSensitiveProperty(String key) {
+    return SENSITIVE_URI_PROPERTIES.contains(key.toLowerCase(Locale.ENGLISH));
   }
 
   @VisibleForTesting
@@ -1252,9 +1238,7 @@ public class ConnectionOptions {
         } else {
           invalidProperties.append(", ");
         }
-        // Omit raw text of malformed tokens (missing '=' or empty key) because they may contain
-        // the tail of a secret value that included an unescaped ';' or '?' delimiter.
-        invalidProperties.append(token.getValue() == null ? REDACTED_VALUE : property);
+        invalidProperties.append(property);
       } else if (startupPropertyPolicy == StartupPropertyPolicy.REJECT
           && connectionProperty.getContext() == Context.STARTUP) {
         if (startupPropertiesInUri == null) {
@@ -1312,8 +1296,8 @@ public class ConnectionOptions {
 
   /**
    * The sanitized URI of this {@link ConnectionOptions}, with sensitive query parameter values
-   * ({@code oauthToken}, {@code encodedCredentials}, {@code password}) and malformed valueless
-   * segments replaced with {@code REDACTED}.
+   * ({@code oauthToken}, {@code encodedCredentials}, {@code password}) replaced with {@code
+   * REDACTED}.
    */
   public String getUri() {
     return uri;
