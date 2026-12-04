@@ -34,6 +34,10 @@ jobs:
     # Set job outputs to values from filter step
     outputs:
       units: ${{ steps.filter.outputs.src == 'true' || steps.filter.outputs.ci == 'true' }}
+      # build is true when module sources, Maven POMs, or CI build scripts change (skips docs-only PRs).
+      build: ${{ steps.filter.outputs.build == 'true' || steps.filter.outputs.pom == 'true' || steps.filter.outputs.ci == 'true' }}
+      # pom is true when Maven POMs, BOM files, or CI build scripts change (skips docs-only and Java-only PRs).
+      pom: ${{ steps.filter.outputs.pom == 'true' || steps.filter.outputs.ci == 'true' }}
       # runnable is true if there are changes outside the .github/workflows directory OR if ci.yaml itself (or kokoro scripts) is modified.
       runnable: ${{ fromJSON(steps.filter.outputs.all_count) > fromJSON(steps.filter.outputs.workflows_count) || fromJSON(steps.filter.outputs.ci_count) > 0 }}
     steps:
@@ -53,6 +57,15 @@ jobs:
             - '!(google-auth-library-java|grpc-gcp-java|java-bigquery|java-bigquery-jdbc|java-bigquerystorage|java-bigtable|java-cloud-bom|java-datastore|java-firestore|java-logging|java-logging-logback|java-pubsub|java-showcase|java-spanner|java-storage)/**/*.java'
             - '!(google-auth-library-java|grpc-gcp-java|java-bigquery|java-bigquery-jdbc|java-bigquerystorage|java-bigtable|java-cloud-bom|java-datastore|java-firestore|java-logging|java-logging-logback|java-pubsub|java-showcase|java-spanner|java-storage)/**/pom.xml'
             - 'pom.xml'
+          # Module source trees that require a Windows compile check.
+          build:
+            - '**/src/**'
+          # Maven POM, BOM, and Maven wrapper config changes that affect dependency/BOM validation.
+          pom:
+            - '**/pom.xml'
+            - 'pom.xml'
+            - 'gapic-libraries-bom/**'
+            - '.mvn/**'
           ci:
             - '.github/workflows/ci.yaml'
             - '.kokoro/**'
@@ -351,7 +364,7 @@ jobs:
     needs: [ generated-libraries-filter, changes, split-units, split-clirr, split-dependencies ]
     name: conditional-required-check
     if: ${{ !cancelled() }} # Run even if any "needs" jobs fail or are skipped, unless cancelled
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 90
     steps:
       - name: Fail if any previous failure or cancellation
@@ -361,7 +374,7 @@ jobs:
         run: echo "Success!"
   windows:
     needs: generated-libraries-filter
-    if: ${{ needs.generated-libraries-filter.outputs.runnable == 'true' }}
+    if: ${{ needs.generated-libraries-filter.outputs.build == 'true' }}
     runs-on: windows-latest
     timeout-minutes: 90
     steps:
@@ -404,7 +417,7 @@ jobs:
         BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
   enforcer:
     needs: generated-libraries-filter
-    if: ${{ needs.generated-libraries-filter.outputs.runnable == 'true' }}
+    if: ${{ needs.generated-libraries-filter.outputs.pom == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -444,7 +457,7 @@ jobs:
     - run: mvn -B -ntp enforcer:enforce@enforce-banned-duplicate-classes -T 1C
   gapic-libraries-bom:
     needs: generated-libraries-filter
-    if: ${{ needs.generated-libraries-filter.outputs.runnable == 'true' }}
+    if: ${{ needs.generated-libraries-filter.outputs.pom == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
