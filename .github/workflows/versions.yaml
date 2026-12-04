@@ -25,7 +25,26 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  filter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      pull-requests: read
+    outputs:
+      pom: ${{ steps.filter.outputs.pom }}
+    steps:
+    - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+      id: filter
+      with:
+        filters: |
+          pom:
+            - '**/pom.xml'
+            - 'generation/check_non_release_please_versions.sh'
+            - '.github/workflows/versions.yaml'
+
   unmanaged-versions-check:
+    needs: filter
+    if: ${{ needs.filter.outputs.pom == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
