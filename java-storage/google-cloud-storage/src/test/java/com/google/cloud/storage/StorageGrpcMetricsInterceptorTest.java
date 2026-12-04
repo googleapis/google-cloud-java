@@ -464,7 +464,7 @@ public final class StorageGrpcMetricsInterceptorTest {
 
   @Test
   public void decodeServerDurationSeconds_cases() {
-    Object[][] cases = {
+    java.lang.Object[][] cases = {
       {"valid 125ms", encodeServerStats(0, 0, 125_000_000L), 0.125},
       {
         "raw LE wire bytes 250ms",
@@ -483,7 +483,7 @@ public final class StorageGrpcMetricsInterceptorTest {
       {"wrong field id", encodeServerStats(0, 1, 125_000_000L), -1.0},
       {"negative nanos overflow", encodeServerStats(0, 0, Long.MIN_VALUE), -1.0},
     };
-    for (Object[] testCase : cases) {
+    for (java.lang.Object[] testCase : cases) {
       String label = (String) testCase[0];
       byte[] payload = (byte[]) testCase[1];
       double expected = (double) testCase[2];
