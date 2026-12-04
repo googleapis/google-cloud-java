@@ -76,7 +76,6 @@ import com.google.cloud.bigquery.storage.v1.BigQueryReadClient;
 import com.google.cloud.bigquery.storage.v1.BigQueryReadSettings;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteClient;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteSettings;
-import com.google.cloud.logging.Logging;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import io.opentelemetry.api.OpenTelemetry;
@@ -665,7 +664,7 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
     OpenTelemetry mockCustomOtel = mock(OpenTelemetry.class);
     OpenTelemetry mockGlobalOtel = mock(OpenTelemetry.class);
     OpenTelemetry mockDriverManagedOtel = mock(OpenTelemetry.class);
-    Logging mockLogging = mock(Logging.class);
+    GcpLogWriter mockLogWriter = mock(GcpLogWriter.class);
     when(mockCustomOtel.getTracer(anyString())).thenReturn(mock(Tracer.class));
     when(mockGlobalOtel.getTracer(anyString())).thenReturn(mock(Tracer.class));
     when(mockDriverManagedOtel.getTracer(anyString())).thenReturn(mock(Tracer.class));
@@ -676,6 +675,7 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
 
     try (MockedStatic<BigQueryJdbcOpenTelemetry> mockedOtel =
             mockStatic(BigQueryJdbcOpenTelemetry.class);
+        MockedStatic<GcpLogWriter> mockedLogWriter = mockStatic(GcpLogWriter.class);
         MockedStatic<BigQueryJdbcOAuthUtility> mockedAuth =
             mockStatic(BigQueryJdbcOAuthUtility.class);
         MockedStatic<GoogleCredentials> mockedCreds = mockStatic(GoogleCredentials.class)) {
@@ -700,12 +700,9 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
           .when(() -> BigQueryJdbcOAuthUtility.getCredentials(any(), any(), any(), any(), any()))
           .thenReturn(mock(GoogleCredentials.class));
 
-      mockedOtel
-          .when(
-              () ->
-                  BigQueryJdbcOpenTelemetry.createLoggingClient(
-                      anyBoolean(), any(), any(), any(), any(), any(), any()))
-          .thenReturn(mockLogging);
+      mockedLogWriter
+          .when(() -> GcpLogWriter.create(any(), any(TelemetryTransportConfig.class)))
+          .thenReturn(mockLogWriter);
 
       // Stub getOpenTelemetry to return the expected mock based on inputs
       mockedOtel
@@ -748,14 +745,14 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
           }
 
           boolean expectUseDirectGcp = "DRIVER_MANAGED".equals(expectLog);
-          Logging expectedLogClient = expectUseDirectGcp ? mockLogging : null;
+          GcpLogWriter expectedLogWriter = expectUseDirectGcp ? mockLogWriter : null;
 
           mockedOtel.verify(
               () ->
                   BigQueryJdbcOpenTelemetry.registerConnection(
                       anyString(),
                       eq(expectedOtelInstance),
-                      eq(expectedLogClient),
+                      eq(expectedLogWriter),
                       eq(expectUseDirectGcp)));
         }
       }
@@ -2122,6 +2119,7 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
       assertEquals("testpassword", config.sslTrustStorePassword);
       assertEquals("JKS", config.sslTrustStoreType);
       assertNotNull(config.httpTransportFactory);
+      assertNotNull(config.transportChannelProvider);
     }
   }
 
@@ -2176,5 +2174,32 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
     BigQueryJdbcException ex =
         assertThrows(BigQueryJdbcException.class, () -> new BigQueryConnection(BASE_URL, ds));
     assertTrue(ex.getMessage().contains("Application Default Credentials"));
+  }
+
+  @Test
+  public void testConnect_releasesCachedSdkWhenLogWriterCreationFails() throws Exception {
+    BigQueryJdbcOpenTelemetry.shutdownAllSdks();
+    try {
+      DataSource ds =
+          serviceAccountDataSource("sa@cleanup-proj.iam.gserviceaccount.com", "cleanup-proj", null);
+      ds.setEnableGcpTraceExporter(true);
+      ds.setEnableGcpLogExporter(true);
+
+      try (MockedStatic<GcpLogWriter> mockedLogWriter = mockStatic(GcpLogWriter.class)) {
+        mockedLogWriter
+            .when(() -> GcpLogWriter.create(any(), any(TelemetryTransportConfig.class)))
+            .thenThrow(new BigQueryJdbcException("simulated log init failure"));
+
+        BigQueryJdbcException ex =
+            assertThrows(BigQueryJdbcException.class, () -> new BigQueryConnection(BASE_URL, ds));
+        assertTrue(ex.getMessage().contains("simulated log init failure"));
+      }
+      assertEquals(
+          0,
+          BigQueryJdbcOpenTelemetry.getSdkCacheSizeForTest(),
+          "Constructor finally must release the cached SDK when GcpLogWriter.create fails");
+    } finally {
+      BigQueryJdbcOpenTelemetry.shutdownAllSdks();
+    }
   }
 }
