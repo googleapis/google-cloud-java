@@ -145,11 +145,11 @@ public class PartitionCodecTest {
 
     Statement statement =
         Statement.newBuilder(
-                "SELECT * FROM AllTypes WHERE bool_col = @p_bool AND int_col = @p_int AND float_col ="
-                    + " @p_float AND float32_col = @p_float32 AND str_col = @p_str AND bytes_col ="
-                    + " @p_bytes AND timestamp_col = @p_ts AND date_col = @p_date AND numeric_col ="
-                    + " @p_num AND json_col = @p_json AND proto_col = @p_proto AND proto_enum_col ="
-                    + " @p_enum AND string_arr = @p_string_array AND int64_arr_null ="
+                "SELECT * FROM AllTypes WHERE bool_col = @p_bool AND int_col = @p_int AND float_col"
+                    + " = @p_float AND float32_col = @p_float32 AND str_col = @p_str AND bytes_col"
+                    + " = @p_bytes AND timestamp_col = @p_ts AND date_col = @p_date AND numeric_col"
+                    + " = @p_num AND json_col = @p_json AND proto_col = @p_proto AND proto_enum_col"
+                    + " = @p_enum AND string_arr = @p_string_array AND int64_arr_null ="
                     + " @p_int64_array_null")
             .bind("p_bool")
             .to(true)
