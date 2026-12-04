@@ -485,6 +485,19 @@ public final class StorageHttpMetricsInterceptorTest {
         .isEqualTo(StorageErrorTypeMapper.STATUS_OK);
   }
 
+  @Test
+  public void decorateWithMetrics_whenMetricsDisabled_returnsSameInitializer() {
+    HttpStorageOptions disabledOptions =
+        StorageOptions.http()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .setEnableOtelMetrics(false)
+            .build();
+    HttpRequestInitializer init = request -> {};
+    assertThat(disabledOptions.decorateWithMetrics(init)).isSameInstanceAs(init);
+    assertThat(disabledOptions.decorateWithMetrics(null)).isNull();
+  }
+
   private List<HistogramPointData> durationPoints() {
     return reader.collectAllMetrics().stream()
         .filter(m -> m.getName().equals(StorageClientMetrics.METRIC_HTTP_CLIENT_REQUEST_DURATION))
