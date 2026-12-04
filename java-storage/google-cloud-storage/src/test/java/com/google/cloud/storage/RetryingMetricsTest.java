@@ -26,11 +26,14 @@ import static com.google.cloud.storage.StorageClientMetrics.METRIC_GCP_STORAGE_C
 import static com.google.cloud.storage.StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS;
 import static com.google.cloud.storage.StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS;
 import static com.google.cloud.storage.StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RETRIES;
+import static com.google.cloud.storage.StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED;
+import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_CONNECTION_ERROR;
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_DEADLINE_EXCEEDED;
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_DNS_FAILURE;
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_NOT_FOUND;
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_OK;
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_TIMEOUT;
+import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_TLS_FAILURE;
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_UNAVAILABLE;
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_UNKNOWN;
 import static com.google.common.truth.Truth.assertThat;
@@ -58,12 +61,15 @@ import io.opentelemetry.sdk.metrics.data.HistogramPointData;
 import io.opentelemetry.sdk.metrics.data.LongPointData;
 import io.opentelemetry.sdk.metrics.data.MetricData;
 import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
+import java.io.IOException;
+import java.net.ConnectException;
 import java.net.SocketTimeoutException;
 import java.net.UnknownHostException;
 import java.time.Duration;
 import java.util.Collection;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.UnaryOperator;
+import javax.net.ssl.SSLException;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.junit.Before;
 import org.junit.Test;
@@ -594,6 +600,116 @@ public final class RetryingMetricsTest {
                     StorageClientMetrics.NETWORK_PATH_DIRECTPATH)
                 .put(StorageClientMetrics.KEY_ERROR_TYPE, STATUS_UNAVAILABLE)
                 .build());
+  }
+
+  @Test
+  public void httpRetrier_preServerIoExceptions_recordsServerUnreachedWithSpecificErrorTypes() {
+    HttpStorageOptions httpOptions =
+        StorageOptions.http()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .setRetrySettings(RETRY_SETTINGS)
+            .setEnableOtelMetrics(true)
+            .setMeterProvider(provider)
+            .build();
+    Retrier httpRetrier = httpOptions.createRetrier();
+    StorageMetricsContext ctx = httpOptions.getStorageClientMetrics().createContext("GetObject");
+
+    AtomicInteger attempts = new AtomicInteger(0);
+    String result =
+        httpRetrier.run(
+            Retrying.alwaysRetry(),
+            () -> {
+              int attempt = attempts.incrementAndGet();
+              if (attempt == 1) {
+                throw StorageException.translate(
+                    new UnknownHostException("storage.googleapis.com"));
+              } else if (attempt == 2) {
+                throw StorageException.translate(new SSLException("handshake failed"));
+              }
+              return "recovered";
+            },
+            Decoder.identity(),
+            ctx);
+    assertThat(result).isEqualTo("recovered");
+
+    StorageMetricsContext connCtx =
+        httpOptions.getStorageClientMetrics().createContext("GetObject");
+    assertThrows(
+        StorageException.class,
+        () ->
+            httpRetrier.run(
+                Retrying.neverRetry(),
+                () -> {
+                  throw StorageException.translate(new ConnectException("connection refused"));
+                },
+                Decoder.identity(),
+                connCtx));
+
+    assertThat(getCounterValue(collect(), METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED))
+        .isEqualTo(3L);
+    assertAttr(METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED, KEY_ERROR_TYPE, STATUS_DNS_FAILURE, 1L);
+    assertAttr(METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED, KEY_ERROR_TYPE, STATUS_TLS_FAILURE, 1L);
+    assertAttr(
+        METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED, KEY_ERROR_TYPE, STATUS_CONNECTION_ERROR, 1L);
+  }
+
+  @Test
+  public void httpRetrier_socketTimeoutException_doesNotRecordServerUnreached() {
+    HttpStorageOptions httpOptions =
+        StorageOptions.http()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .setRetrySettings(RETRY_SETTINGS)
+            .setEnableOtelMetrics(true)
+            .setMeterProvider(provider)
+            .build();
+    StorageMetricsContext ctx = httpOptions.getStorageClientMetrics().createContext("GetObject");
+
+    assertThrows(
+        StorageException.class,
+        () ->
+            httpOptions
+                .createRetrier()
+                .run(
+                    Retrying.neverRetry(),
+                    () -> {
+                      throw StorageException.translate(
+                          new SocketTimeoutException("Read timed out"));
+                    },
+                    Decoder.identity(),
+                    ctx));
+
+    assertThat(findMetric(collect(), METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED)).isNull();
+  }
+
+  @Test
+  public void httpRetrier_ioExceptionAfterHttpResponseReceived_doesNotRecordServerUnreached() {
+    HttpStorageOptions httpOptions =
+        StorageOptions.http()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .setRetrySettings(RETRY_SETTINGS)
+            .setEnableOtelMetrics(true)
+            .setMeterProvider(provider)
+            .build();
+    StorageMetricsContext ctx = httpOptions.getStorageClientMetrics().createContext("GetObject");
+
+    assertThrows(
+        StorageException.class,
+        () ->
+            httpOptions
+                .createRetrier()
+                .run(
+                    Retrying.neverRetry(),
+                    () -> {
+                      ctx.markHttpResponseReceived();
+                      throw StorageException.translate(new IOException("Premature EOF"));
+                    },
+                    Decoder.identity(),
+                    ctx));
+
+    assertThat(findMetric(collect(), METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED)).isNull();
   }
 
   private void assertCreateRetrierWiresMetricsWhenEnabled(StorageOptions options) {

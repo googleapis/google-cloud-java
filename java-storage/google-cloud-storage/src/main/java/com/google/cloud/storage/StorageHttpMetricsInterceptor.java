@@ -24,6 +24,7 @@ import com.google.api.client.http.HttpExecuteInterceptor;
 import com.google.api.client.http.HttpIOExceptionHandler;
 import com.google.api.client.http.HttpRequest;
 import com.google.api.client.http.HttpRequestInitializer;
+import com.google.api.client.http.HttpResponse;
 import com.google.api.client.http.HttpResponseInterceptor;
 import com.google.api.client.http.HttpUnsuccessfulResponseHandler;
 import com.google.api.core.ApiClock;
@@ -57,6 +58,9 @@ import org.jspecify.annotations.Nullable;
  */
 @NullMarked
 final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
+
+  static final String HEADER_UPLOADER_UPLOAD_ID = "X-GUploader-UploadID";
+  static final String HEADER_GFE_SERVICE_TIME = "X-Goog-Gfe-Service-Time";
 
   private static final ImmutableSet<String> OBJECT_SUB_RESOURCES =
       ImmutableSet.of("acl", "compose", "restore");
@@ -154,6 +158,10 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           if (priorStatusCode != NO_PENDING_RETRY) {
             recordInternalRetry(req, priorStatusCode);
           }
+          StorageMetricsContext ctx = StorageMetricsContext.current();
+          if (ctx != null) {
+            ctx.resetHttpResponseReceived();
+          }
           if (existingExec != null) {
             existingExec.intercept(req);
           }
@@ -167,7 +175,6 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           startTimeNanos.set(clock.nanoTime());
           boolean started = recorded.compareAndSet(true, false);
           if (started && metrics.getRequestActive() != null) {
-            StorageMetricsContext ctx = StorageMetricsContext.current();
             Context otelContext = ctx != null ? ctx.getOtelContext() : Context.current();
             String operationName = resolveOperationName(req, extractUrlTemplate(req.getUrl()), ctx);
             activeOtelContext.set(otelContext);
@@ -193,11 +200,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
                 metrics.recordRequestActive(
                     activeOtelContext.get(), activeOperationName.get(), -1L);
                 recordResponse(
-                    req,
-                    startTimeNanos.get(),
-                    bodyWriteEndNanos.get(),
-                    endNanos,
-                    response.getStatusCode());
+                    req, response, startTimeNanos.get(), bodyWriteEndNanos.get(), endNanos);
               }
             }
             if (handled && supportsRetry && ownResponse && response.getStatusCode() >= 400) {
@@ -218,29 +221,28 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
             if (response.getRequest() == request && recorded.compareAndSet(false, true)) {
               metrics.recordRequestActive(activeOtelContext.get(), activeOperationName.get(), -1L);
               recordResponse(
-                  request,
-                  startTimeNanos.get(),
-                  bodyWriteEndNanos.get(),
-                  endNanos,
-                  response.getStatusCode());
+                  request, response, startTimeNanos.get(), bodyWriteEndNanos.get(), endNanos);
             }
           }
         });
 
     // HttpIOExceptionHandler does not receive the thrown IOException instance from
-    // google-http-client, so transport-level IOExceptions default to STATUS_CONNECTION_ERROR here
-    // (specific subtypes like TIMEOUT, DNS_FAILURE, and TLS_FAILURE are mapped in Retrying).
+    // google-http-client and also fires on SocketTimeoutException read timeouts, so
+    // server.unreached is NOT recorded here; HTTP pre-server IOExceptions (DNS_FAILURE,
+    // TLS_FAILURE, CONNECTION_ERROR, AUTHENTICATION_ERROR) are recorded with the actual
+    // exception in StorageMetricsContext#recordAttemptFailure.
     request.setIOExceptionHandler(
         (req, supportsRetry) -> {
           if (recorded.compareAndSet(false, true)) {
             metrics.recordRequestActive(activeOtelContext.get(), activeOperationName.get(), -1L);
             double durationSeconds =
                 Math.max(0L, clock.nanoTime() - startTimeNanos.get()) / 1_000_000_000.0;
+            String urlTemplate = extractUrlTemplate(req.getUrl());
             metrics.recordHttpRequestDuration(
                 durationSeconds,
                 req.getRequestMethod(),
                 0L,
-                extractUrlTemplate(req.getUrl()),
+                urlTemplate,
                 StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
           }
           boolean handled =
@@ -273,7 +275,12 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
   }
 
   private void recordResponse(
-      HttpRequest request, long startNanos, long writeEndNanos, long endNanos, int statusCode) {
+      HttpRequest request,
+      HttpResponse response,
+      long startNanos,
+      long writeEndNanos,
+      long endNanos) {
+    int statusCode = response.getStatusCode();
     double durationSeconds = Math.max(0L, endNanos - startNanos) / 1_000_000_000.0;
     String urlTemplate = extractUrlTemplate(request.getUrl());
     String errorType =
@@ -289,12 +296,20 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     // initialize(HttpRequest), because callers such as MediaHttpDownloader or MediaHttpUploader
     // may append query parameters (e.g. alt=media, uploadType) after buildRequest().
     StorageMetricsContext ctx = StorageMetricsContext.current();
+    if (ctx != null) {
+      ctx.markHttpResponseReceived();
+    }
     Context otelContext = ctx != null ? ctx.getOtelContext() : Context.current();
+    String operationName = resolveOperationName(request, urlTemplate, ctx);
     metrics.recordTtfb(
-        otelContext,
-        resolveOperationName(request, urlTemplate, ctx),
-        ttfbSeconds,
-        StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
+        otelContext, operationName, ttfbSeconds, StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
+    boolean reached =
+        hasNonEmptyHeader(response, HEADER_UPLOADER_UPLOAD_ID)
+            || hasNonEmptyHeader(response, HEADER_GFE_SERVICE_TIME);
+    if (!reached) {
+      metrics.recordServerUnreached(
+          otelContext, operationName, StorageClientMetrics.NETWORK_PATH_CLOUDPATH, errorType);
+    }
   }
 
   static String resolveOperationName(HttpRequest request, String urlTemplate) {
@@ -474,5 +489,10 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
       return "/storage/v1/b/{bucket}/o/{object}/" + action;
     }
     return "/storage/v1/b/{bucket}/o/{object}";
+  }
+
+  private static boolean hasNonEmptyHeader(HttpResponse response, String headerName) {
+    String value = response.getHeaders().getFirstHeaderStringValue(headerName);
+    return value != null && !value.isEmpty();
   }
 }
