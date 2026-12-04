@@ -16,6 +16,8 @@
 
 package com.google.cloud.storage;
 
+import com.google.api.core.ApiClock;
+import com.google.api.core.NanoClock;
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
@@ -141,11 +143,13 @@ final class StorageClientMetrics implements AutoCloseable {
     if (serverAddress != null && !serverAddress.isEmpty()) {
       baseBuilder.put(KEY_SERVER_ADDRESS, serverAddress);
     }
+    ApiClock clock = options.getClock() != null ? options.getClock() : NanoClock.getDefaultClock();
     return new StorageClientMetrics(
         meter,
         clientAttributes,
         baseBuilder.build(),
         ownedMeterProvider,
+        clock,
         /* enableOtelMetrics= */ true,
         options.isEnableOtelDebugMetrics());
   }
@@ -177,6 +181,7 @@ final class StorageClientMetrics implements AutoCloseable {
         clientAttributes,
         clientAttributes,
         ownedMeterProvider,
+        NanoClock.getDefaultClock(),
         enableOtelMetrics,
         enableOtelDebugMetrics);
   }
@@ -202,17 +207,20 @@ final class StorageClientMetrics implements AutoCloseable {
   private final Attributes clientAttributes;
   private final Attributes baseAttributes;
   @Nullable private final SdkMeterProvider ownedMeterProvider;
+  private final ApiClock clock;
 
   private StorageClientMetrics(
       Meter meter,
       Attributes clientAttributes,
       Attributes baseAttributes,
       @Nullable SdkMeterProvider ownedMeterProvider,
+      ApiClock clock,
       boolean enableOtelMetrics,
       boolean enableOtelDebugMetrics) {
     this.clientAttributes = clientAttributes;
     this.baseAttributes = baseAttributes;
     this.ownedMeterProvider = ownedMeterProvider;
+    this.clock = clock;
 
     if (enableOtelMetrics) {
       this.rpcClientCallDuration =
@@ -453,11 +461,11 @@ final class StorageClientMetrics implements AutoCloseable {
   }
 
   StorageMetricsContext createContext(String operationName) {
-    return StorageMetricsContext.create(this, operationName, baseAttributes);
+    return StorageMetricsContext.create(this, operationName, baseAttributes, clock);
   }
 
   StorageMetricsContext createMultiStepContext(String operationName) {
-    return StorageMetricsContext.createForMultiStep(this, operationName, baseAttributes);
+    return StorageMetricsContext.createForMultiStep(this, operationName, baseAttributes, clock);
   }
 
   void recordRpcCallDuration(

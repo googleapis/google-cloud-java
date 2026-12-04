@@ -27,6 +27,8 @@ import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.common.AttributesBuilder;
 import io.opentelemetry.context.Context;
 import io.opentelemetry.context.Scope;
+import java.io.IOException;
+import java.io.OutputStream;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
@@ -397,13 +399,65 @@ final class StorageMetricsContext {
         || !StorageErrorTypeMapper.hasSocketTimeoutCause(e)) {
       return;
     }
-    double stallSeconds = (clock.nanoTime() - lastActivityNanos.get()) / 1_000_000_000.0;
+    long lastActivity = lastActivityNanos.get();
+    long elapsedNanos = Math.max(0L, clock.nanoTime() - lastActivity);
+    double stallSeconds = elapsedNanos / 1_000_000_000.0;
     metrics.recordStallDuration(
         otelContext, stallSeconds, operationName, READ_OBJECT_RPC_METHOD, resolveNetworkPath());
   }
 
   void markActivity() {
+    if (metrics == null || metrics.getStallDuration() == null) {
+      return;
+    }
     lastActivityNanos.set(clock.nanoTime());
+  }
+
+  OutputStream wrapActivityTracking(OutputStream out) {
+    if (metrics == null
+        || metrics.getStallDuration() == null
+        || out instanceof ActivityTrackingOutputStream) {
+      return out;
+    }
+    return new ActivityTrackingOutputStream(out, this);
+  }
+
+  private static final class ActivityTrackingOutputStream extends OutputStream {
+    private final OutputStream delegate;
+    private final StorageMetricsContext metricsContext;
+
+    ActivityTrackingOutputStream(OutputStream delegate, StorageMetricsContext metricsContext) {
+      this.delegate = delegate;
+      this.metricsContext = metricsContext;
+    }
+
+    @Override
+    public void write(int b) throws IOException {
+      delegate.write(b);
+      metricsContext.markActivity();
+    }
+
+    @Override
+    public void write(byte[] b) throws IOException {
+      delegate.write(b);
+      metricsContext.markActivity();
+    }
+
+    @Override
+    public void write(byte[] b, int off, int len) throws IOException {
+      delegate.write(b, off, len);
+      metricsContext.markActivity();
+    }
+
+    @Override
+    public void flush() throws IOException {
+      delegate.flush();
+    }
+
+    @Override
+    public void close() throws IOException {
+      delegate.close();
+    }
   }
 
   private void recordErrorCounter(
@@ -526,7 +580,7 @@ final class StorageMetricsContext {
   }
 
   int incrementAttempts() {
-    lastActivityNanos.set(clock.nanoTime());
+    markActivity();
     return attemptCount.incrementAndGet();
   }
 

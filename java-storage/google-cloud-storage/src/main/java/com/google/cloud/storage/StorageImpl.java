@@ -812,13 +812,16 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
     ResultRetryAlgorithm<?> algorithm = retryAlgorithmManager.getForObjectsGet(pb, optionsMap);
     StorageMetricsContext metricsContext =
         StorageClientMetrics.createContext(getOptions().getStorageClientMetrics(), "ReadObject");
+    OutputStream streamingOutput =
+        metricsContext != null
+            ? metricsContext.wrapActivityTracking(countingOutputStream)
+            : countingOutputStream;
     retrier.run(
         algorithm,
         callable(
             () -> {
               try {
-                storageRpc.read(
-                    pb, optionsMap, countingOutputStream.getCount(), countingOutputStream);
+                storageRpc.read(pb, optionsMap, countingOutputStream.getCount(), streamingOutput);
               } finally {
                 if (metricsContext != null) {
                   metricsContext.setResponseBytes(countingOutputStream.getCount());
