@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ macos-15, ubuntu-24.04, windows-2025 ]
+        os: [ macos-15, ubuntu-26.04, windows-2025 ]
         java: [ 11, 17, 21, 25, 26 ]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
@@ -51,7 +51,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ macos-15-intel, ubuntu-24.04, windows-2025 ]
+        os: [ macos-15-intel, ubuntu-26.04, windows-2025 ]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
