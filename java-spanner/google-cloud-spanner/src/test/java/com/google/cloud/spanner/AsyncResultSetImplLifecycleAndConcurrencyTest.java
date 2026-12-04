@@ -1297,6 +1297,12 @@ public class AsyncResultSetImplLifecycleAndConcurrencyTest {
               cursor -> {
                 assertEquals(CursorState.OK, cursor.tryNext());
                 assertEquals(1L, cursor.getLong(0));
+                try {
+                  assertTrue(producerInRow2Latch.await(30, TimeUnit.SECONDS));
+                } catch (InterruptedException interruptedException) {
+                  Thread.currentThread().interrupt();
+                  throw new AssertionError(interruptedException);
+                }
                 callbackInvokedLatch.countDown();
                 return CallbackResponse.DONE;
               });
