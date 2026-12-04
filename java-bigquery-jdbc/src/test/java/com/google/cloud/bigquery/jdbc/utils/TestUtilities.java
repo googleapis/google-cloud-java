@@ -16,6 +16,8 @@
 
 package com.google.cloud.bigquery.jdbc.utils;
 
+import com.google.auth.oauth2.AccessToken;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.Tuple;
 import com.google.cloud.bigquery.Field;
 import com.google.cloud.bigquery.Field.Mode;
@@ -36,6 +38,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Date;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 import javax.net.ssl.KeyManagerFactory;
 import javax.net.ssl.SSLContext;
@@ -217,5 +221,11 @@ public class TestUtilities {
     SSLContext serverSslContext = SSLContext.getInstance("TLS");
     serverSslContext.init(kmf.getKeyManagers(), null, null);
     return serverSslContext;
+  }
+
+  public static GoogleCredentials createTokenCredentials(String tokenValue) {
+    return GoogleCredentials.create(
+        new AccessToken(
+            tokenValue, new Date(System.currentTimeMillis() + TimeUnit.HOURS.toMillis(1))));
   }
 }
