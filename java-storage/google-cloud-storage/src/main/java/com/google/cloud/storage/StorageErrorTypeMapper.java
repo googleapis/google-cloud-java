@@ -25,6 +25,7 @@ import io.grpc.Status;
 import io.grpc.StatusException;
 import io.grpc.StatusRuntimeException;
 import java.io.IOException;
+import java.io.InterruptedIOException;
 import java.net.SocketTimeoutException;
 import java.net.UnknownHostException;
 import java.util.concurrent.CancellationException;
@@ -141,6 +142,29 @@ final class StorageErrorTypeMapper {
 
   static String mapThrowable(@Nullable Throwable t) {
     return mapThrowable(t, 0);
+  }
+
+  static String mapAuthErrorType(@Nullable Throwable t) {
+    Throwable current = t;
+    int depth = 0;
+    while (current != null && depth < MAX_CAUSE_DEPTH) {
+      // Check SocketTimeoutException before InterruptedIOException since it is a subclass.
+      if (current instanceof SocketTimeoutException || current instanceof TimeoutException) {
+        return STATUS_TIMEOUT;
+      }
+      if (current instanceof CancellationException
+          || current instanceof InterruptedException
+          || current instanceof InterruptedIOException) {
+        return STATUS_CANCELLED;
+      }
+      Throwable next = current.getCause();
+      if (next == current) {
+        break;
+      }
+      current = next;
+      depth++;
+    }
+    return STATUS_AUTHENTICATION_ERROR;
   }
 
   static boolean hasSocketTimeoutCause(@Nullable Throwable t) {
