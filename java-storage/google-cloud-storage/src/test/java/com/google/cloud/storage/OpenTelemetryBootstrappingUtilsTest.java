@@ -468,6 +468,8 @@ public final class OpenTelemetryBootstrappingUtilsTest {
     assertThat(result.getMeterProvider()).isInstanceOf(SdkMeterProvider.class);
     try (SdkMeterProvider provider = (SdkMeterProvider) result.getMeterProvider()) {
       assertThat(provider.toString()).contains("project_id=\"test-project\"");
+      assertThat(provider.toString())
+          .contains(OpenTelemetryBootstrappingUtils.CHANNEL_CREATION_LATENCY_VIEW_NAME);
       ManagedChannelBuilder<?> builder = ManagedChannelBuilder.forTarget("localhost:8080");
       assertThat(result.getChannelConfigurator().apply(builder)).isSameInstanceAs(builder);
       assertThat(callerInvoked.get()).isTrue();
