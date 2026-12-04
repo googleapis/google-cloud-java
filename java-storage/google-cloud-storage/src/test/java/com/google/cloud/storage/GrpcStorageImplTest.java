@@ -40,7 +40,6 @@ import com.google.api.gax.rpc.ClientStreamingCallable;
 import com.google.api.gax.rpc.NotFoundException;
 import com.google.api.gax.rpc.ResponseObserver;
 import com.google.api.gax.rpc.ServerStreamingCallable;
-import com.google.api.gax.rpc.StreamController;
 import com.google.api.gax.rpc.UnaryCallable;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.WriteChannel;
@@ -92,6 +91,7 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.util.Collection;
 import java.util.concurrent.atomic.AtomicReference;
@@ -762,6 +762,24 @@ public final class GrpcStorageImplTest {
     assertOperationCount("WriteObject", STATUS_OK, 1L);
   }
 
+  @Test
+  public void createFromPath_nonExistentFile_throwsWithoutRecordingZeroRequestBodySize() {
+    Path missing = tmpDir.getRoot().toPath().resolve("missing.bin");
+    assertThrows(
+        NoSuchFileException.class,
+        () -> grpcStorage.createFrom(BlobInfo.newBuilder(BUCKET_NAME, BLOB_NAME).build(), missing));
+
+    Collection<MetricData> collected = reader.collectAllMetrics();
+    assertThat(
+            collected.stream()
+                .anyMatch(
+                    md ->
+                        md.getName()
+                            .equals(
+                                StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE)))
+        .isFalse();
+  }
+
   private void stubMidStreamReadFailure(Throwable streamError) {
     storageStub.readObjectCallable =
         new ServerStreamingCallable<ReadObjectRequest, ReadObjectResponse>() {
@@ -770,8 +788,7 @@ public final class GrpcStorageImplTest {
               ReadObjectRequest request,
               ResponseObserver<ReadObjectResponse> responseObserver,
               ApiCallContext context) {
-            StreamController controller = Mockito.mock(StreamController.class);
-            responseObserver.onStart(controller);
+            responseObserver.onStart(TestUtils.nullStreamController());
             responseObserver.onResponse(
                 ReadObjectResponse.newBuilder()
                     .setChecksummedData(
