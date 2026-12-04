@@ -206,9 +206,9 @@ final class GrpcChannelTelemetry {
     return endpoint;
   }
 
-  static ChannelPrimer configureChannelTelemetry(
+  static void configureChannelTelemetry(
       InstantiatingGrpcChannelProvider.Builder channelProviderBuilder,
-      @Nullable Credentials credentials,
+      Credentials credentials,
       boolean attemptDirectPathXdsOverInterconnect,
       @Nullable MeterProvider grpcMeterProvider,
       ApiClock clock) {
@@ -228,22 +228,20 @@ final class GrpcChannelTelemetry {
             clock,
             GrpcChannelTelemetry::newTelemetryScheduler);
     channelProviderBuilder.setChannelPrimer(primer);
-    return primer;
   }
 
   static String logChannelConfiguration(
       InstantiatingGrpcChannelProvider baseProvider,
-      @Nullable Credentials credentials,
+      Credentials credentials,
       boolean attemptDirectPathXdsOverInterconnect) {
     InstantiatingGrpcChannelProvider telemetryProvider =
-        (credentials == null || credentials instanceof NoCredentials)
+        credentials instanceof NoCredentials
             ? baseProvider
             : (InstantiatingGrpcChannelProvider) baseProvider.withCredentials(credentials);
     boolean interconnectEnabled =
         isDirectPathInterconnectEnabled(attemptDirectPathXdsOverInterconnect);
-    boolean grpcSupportsForceXds = grpcForceXdsIsSupported();
     String effectiveTarget = resolveEffectiveTarget(telemetryProvider, interconnectEnabled);
-    logChannelConfiguration(effectiveTarget, interconnectEnabled, grpcSupportsForceXds);
+    logChannelConfiguration(effectiveTarget, interconnectEnabled, grpcForceXdsIsSupported());
     return effectiveTarget;
   }
 
@@ -253,18 +251,6 @@ final class GrpcChannelTelemetry {
     String effectiveAuthority = extractHost(effectiveEndpoint);
     String grpcVersion = GrpcUtil.getGrpcBuildVersion().toString();
 
-    if (!grpcSupportsForceXds
-        && (interconnectEnabled || requestedTransport == TransportType.DIRECT_PATH_INTERCONNECT)) {
-      LOG.log(
-          Level.WARNING,
-          "DirectPath over Interconnect requires a gRPC version supporting force-xds (found "
-              + grpcVersion
-              + "). The force-xds query parameter will be ignored by the google-c2p resolver;"
-              + " outside GCE this channel will fall back to CloudPath, and on GCE it will use"
-              + " standard DirectPath. endpoint="
-              + effectiveEndpoint);
-      return;
-    }
     if (interconnectEnabled && requestedTransport != TransportType.DIRECT_PATH_INTERCONNECT) {
       LOG.log(
           Level.WARNING,
@@ -272,6 +258,19 @@ final class GrpcChannelTelemetry {
               + " it. Check whether a custom endpoint, non-default universe domain, disabled"
               + " DirectPath, or unauthenticated credentials overrode the DirectPath over"
               + " Interconnect target. requested_transport_type="
+              + requestedTransport
+              + ", endpoint="
+              + effectiveEndpoint);
+      return;
+    }
+    if (!grpcSupportsForceXds && requestedTransport == TransportType.DIRECT_PATH_INTERCONNECT) {
+      LOG.log(
+          Level.WARNING,
+          "DirectPath over Interconnect requires a gRPC version supporting force-xds (found "
+              + grpcVersion
+              + "). The force-xds query parameter will be ignored by the google-c2p resolver;"
+              + " outside GCE this channel will fall back to CloudPath, and on GCE it will use"
+              + " standard DirectPath. requested_transport_type="
               + requestedTransport
               + ", endpoint="
               + effectiveEndpoint);
@@ -296,8 +295,10 @@ final class GrpcChannelTelemetry {
               + grpcVersion);
       return;
     }
+    Level level =
+        requestedTransport == TransportType.DIRECT_PATH_INTERCONNECT ? Level.INFO : Level.CONFIG;
     LOG.log(
-        Level.INFO,
+        level,
         "Configured gRPC transport. requested_transport_type="
             + requestedTransport
             + ", endpoint="
@@ -318,9 +319,18 @@ final class GrpcChannelTelemetry {
     String lb = (lbPolicyName == null || lbPolicyName.isEmpty()) ? "unknown" : lbPolicyName;
     String note = channelReadyNote(requestedTransport, selectedTransport, lbPolicyName, ready);
     long elapsedMs = elapsed.toMillis();
+    boolean anomaly = !ready || !note.isEmpty();
+    Level level;
+    if (anomaly && requestedTransport != TransportType.CLOUD_PATH) {
+      level = Level.WARNING;
+    } else if (requestedTransport == TransportType.DIRECT_PATH_INTERCONNECT) {
+      level = Level.INFO;
+    } else {
+      level = Level.CONFIG;
+    }
     if (ready) {
       LOG.log(
-          Level.INFO,
+          level,
           "gRPC channel [0] is ready. transport_type="
               + selectedTransport
               + ", requested_transport_type="
@@ -332,7 +342,7 @@ final class GrpcChannelTelemetry {
               + note);
     } else {
       LOG.log(
-          Level.INFO,
+          level,
           "gRPC channel [0] did not become ready before deadline. transport_type="
               + selectedTransport
               + ", requested_transport_type="
@@ -504,10 +514,14 @@ final class GrpcChannelTelemetry {
 
   private static boolean detectGrpcForceXdsSupport() {
     try {
-      Class<?> clazz = Class.forName("io.grpc.googleapis.GoogleCloudToProdNameResolver");
+      Class<?> clazz =
+          Class.forName(
+              "io.grpc.googleapis.GoogleCloudToProdNameResolver",
+              /* initialize= */ false,
+              GrpcChannelTelemetry.class.getClassLoader());
       clazz.getDeclaredField("forceXds");
       return true;
-    } catch (Throwable e) {
+    } catch (ReflectiveOperationException | LinkageError | SecurityException e) {
       return false;
     }
   }
