@@ -78,7 +78,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        java: [11, 17, 21, 25, 26]
+        java: [11, 17, 21, 25, 27]
     steps:
     - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       if: ${{ needs.generated-libraries-filter.outputs.units == 'true' }}
@@ -251,7 +251,7 @@ jobs:
       fail-fast: false
       matrix:
         package: ${{ fromJSON(needs.changes.outputs.packages) }}
-        java: [11, 17, 21, 25, 26]
+        java: [11, 17, 21, 25, 27]
     steps:
     - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       with:
