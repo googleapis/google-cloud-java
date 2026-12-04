@@ -28,7 +28,7 @@
         cd "${GITHUB_ACTION_PATH}"
         echo "Running Unmanaged Dependency Check against ${bom_absolute_path}"
         if ! unmanaged_dependencies=$(mvn exec:java -Dexec.args="../pom.xml ${bom_absolute_path}" -q -e); then
-          echo "${unmanaged_dependencies}"
+          printf '%s\n' "${unmanaged_dependencies}"
           exit 1
         fi
         if [[ "${unmanaged_dependencies}" != "[]" ]]; then
