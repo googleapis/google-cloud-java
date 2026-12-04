@@ -34,6 +34,7 @@ import com.google.api.core.InternalApi;
 import com.google.common.annotations.VisibleForTesting;
 import java.security.Provider;
 import java.security.Security;
+import java.util.function.Supplier;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.conscrypt.Conscrypt;
@@ -48,6 +49,9 @@ public class HttpJsonConscryptUtils {
   static final String DISABLE_CONSCRYPT_ENV = "GOOGLE_SDK_JAVA_DISABLE_CONSCRYPT";
   private static final String SUN_JSSE_PROVIDER_NAME = "SunJSSE";
   private static final String CONSCRYPT_PROVIDER_NAME = "Conscrypt";
+
+  private static volatile String lastSkipLogMessage;
+  private static volatile String lastWarningLogMessage;
 
   /**
    * Default TLS 1.3 named groups configured when Conscrypt security provider is present, organized
@@ -106,7 +110,11 @@ public class HttpJsonConscryptUtils {
    */
   public static NetHttpTransport.Builder configureConscryptSecurityProvider(
       NetHttpTransport.Builder builder) {
-    Provider conscryptProvider = getConscryptProvider();
+    return configureConscryptSecurityProvider(builder, getConscryptProvider());
+  }
+
+  static NetHttpTransport.Builder configureConscryptSecurityProvider(
+      NetHttpTransport.Builder builder, Provider conscryptProvider) {
     if (conscryptProvider == null) {
       return builder;
     }
@@ -140,46 +148,107 @@ public class HttpJsonConscryptUtils {
    * @return the Conscrypt provider or {@code null}
    */
   public static Provider getConscryptProvider() {
-    if (!shouldUseConscrypt(
-        getSystemProperty(DISABLE_CONSCRYPT_PROPERTY),
-        getEnv(DISABLE_CONSCRYPT_ENV),
-        getPreferredTlsProviderName())) {
+    if (isDisabledByConfig() || !isDefaultOrConscryptTlsProvider(getPreferredTlsProviderName())) {
       return null;
     }
+    lastSkipLogMessage = null;
     return ConscryptProviderHolder.INSTANCE;
   }
 
+  private static boolean isDisabledByConfig() {
+    return isDisabledByConfig(
+        getSystemProperty(DISABLE_CONSCRYPT_PROPERTY), () -> getEnv(DISABLE_CONSCRYPT_ENV));
+  }
+
   @VisibleForTesting
-  static boolean shouldUseConscrypt(
-      String disableProperty, String disableEnv, String preferredTlsProvider) {
-    if (disableProperty != null && !disableProperty.isEmpty()) {
-      if ("true".equalsIgnoreCase(disableProperty)) {
-        LOG.log(
-            Level.FINE,
-            "Conscrypt disabled via system property {0}. Using JVM default TLS provider.",
-            DISABLE_CONSCRYPT_PROPERTY);
-        return false;
+  static boolean isDisabledByConfig(String disableProperty, String disableEnv) {
+    return isDisabledByConfig(disableProperty, () -> disableEnv);
+  }
+
+  private static boolean isDisabledByConfig(
+      String disableProperty, Supplier<String> disableEnvSupplier) {
+    Boolean propertyValue =
+        parseBooleanFlag(disableProperty, "system property", DISABLE_CONSCRYPT_PROPERTY);
+    if (propertyValue != null) {
+      if (propertyValue) {
+        logSkipOnce(
+            "Conscrypt disabled via system property "
+                + DISABLE_CONSCRYPT_PROPERTY
+                + ". Using JVM default TLS provider.");
       }
-    } else if ("true".equalsIgnoreCase(disableEnv)) {
-      LOG.log(
-          Level.FINE,
-          "Conscrypt disabled via environment variable {0}. Using JVM default TLS provider.",
-          DISABLE_CONSCRYPT_ENV);
-      return false;
+      return propertyValue;
     }
 
-    if (!SUN_JSSE_PROVIDER_NAME.equals(preferredTlsProvider)
-        && !CONSCRYPT_PROVIDER_NAME.equals(preferredTlsProvider)) {
-      LOG.log(
-          Level.FINE,
-          preferredTlsProvider == null
-              ? "Skipping Conscrypt because no preferred JVM TLS provider was found."
-              : "Skipping Conscrypt because preferred JVM TLS provider is {0}.",
-          preferredTlsProvider);
-      return false;
+    Boolean envValue =
+        parseBooleanFlag(disableEnvSupplier.get(), "environment variable", DISABLE_CONSCRYPT_ENV);
+    if (Boolean.TRUE.equals(envValue)) {
+      logSkipOnce(
+          "Conscrypt disabled via environment variable "
+              + DISABLE_CONSCRYPT_ENV
+              + ". Using JVM default TLS provider.");
+      return true;
     }
+    return false;
+  }
 
-    return true;
+  private static Boolean parseBooleanFlag(String rawValue, String sourceKind, String name) {
+    if (rawValue == null) {
+      return null;
+    }
+    String trimmed = rawValue.trim();
+    if (trimmed.isEmpty()) {
+      return null;
+    }
+    if ("true".equalsIgnoreCase(trimmed)) {
+      return Boolean.TRUE;
+    }
+    if ("false".equalsIgnoreCase(trimmed)) {
+      return Boolean.FALSE;
+    }
+    logWarningOnce(
+        "Ignoring unrecognized boolean value \""
+            + rawValue
+            + "\" for "
+            + sourceKind
+            + " "
+            + name
+            + ". Expected \"true\" or \"false\".");
+    return null;
+  }
+
+  @VisibleForTesting
+  static boolean isDefaultOrConscryptTlsProvider(String preferredTlsProvider) {
+    if (SUN_JSSE_PROVIDER_NAME.equals(preferredTlsProvider)
+        || CONSCRYPT_PROVIDER_NAME.equals(preferredTlsProvider)) {
+      return true;
+    }
+    if (preferredTlsProvider == null) {
+      logSkipOnce("Skipping Conscrypt because no preferred JVM TLS provider was found.");
+    } else {
+      logSkipOnce(
+          "Skipping Conscrypt because preferred JVM TLS provider is " + preferredTlsProvider + ".");
+    }
+    return false;
+  }
+
+  private static void logSkipOnce(String message) {
+    if (!message.equals(lastSkipLogMessage)) {
+      lastSkipLogMessage = message;
+      LOG.log(Level.FINE, message);
+    }
+  }
+
+  private static void logWarningOnce(String message) {
+    if (!message.equals(lastWarningLogMessage)) {
+      lastWarningLogMessage = message;
+      LOG.log(Level.WARNING, message);
+    }
+  }
+
+  @VisibleForTesting
+  static void resetLogStateForTesting() {
+    lastSkipLogMessage = null;
+    lastWarningLogMessage = null;
   }
 
   private static String getSystemProperty(String name) {

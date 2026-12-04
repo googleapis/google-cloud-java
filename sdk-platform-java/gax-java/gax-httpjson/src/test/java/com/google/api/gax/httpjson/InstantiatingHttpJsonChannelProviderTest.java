@@ -44,20 +44,41 @@ import com.google.api.gax.rpc.testing.FakeMtlsProvider;
 import com.google.auth.mtls.CertificateSourceUnavailableException;
 import com.google.auth.mtls.MtlsProvider;
 import java.io.IOException;
+import java.lang.reflect.Field;
+import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.GeneralSecurityException;
+import java.security.KeyManagementException;
 import java.security.KeyStore;
+import java.security.NoSuchAlgorithmException;
+import java.security.NoSuchProviderException;
+import java.security.Provider;
+import java.security.SecureRandom;
+import java.security.Security;
 import java.util.Collections;
 import java.util.Map;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
+import javax.net.ssl.KeyManager;
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.SSLContextSpi;
+import javax.net.ssl.SSLEngine;
+import javax.net.ssl.SSLServerSocketFactory;
+import javax.net.ssl.SSLSessionContext;
+import javax.net.ssl.SSLSocket;
+import javax.net.ssl.SSLSocketFactory;
+import javax.net.ssl.TrustManager;
+import org.conscrypt.Conscrypt;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.api.parallel.ResourceLock;
+import org.junit.jupiter.api.parallel.Resources;
 import org.mockito.Mockito;
 
 class InstantiatingHttpJsonChannelProviderTest extends AbstractMtlsTransportChannelTest {
@@ -591,6 +612,159 @@ class InstantiatingHttpJsonChannelProviderTest extends AbstractMtlsTransportChan
     NetHttpTransport.Builder result =
         HttpJsonConscryptUtils.configureConscryptSecurityProvider(builder);
     assertThat(result).isSameInstanceAs(builder);
+  }
+
+  @Test
+  @ResourceLock(Resources.SYSTEM_PROPERTIES)
+  void testCreateHttpTransport_withMtls_disabledBySystemProperty_skipsConscrypt() throws Exception {
+    String previous = System.getProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY);
+    try {
+      System.setProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY, "true");
+      Mockito.when(certificateBasedAccess.useMtlsClientCertificate()).thenReturn(true);
+      MtlsProvider mtlsProvider =
+          new FakeMtlsProvider(FakeMtlsProvider.createTestMtlsKeyStore(), "", false);
+      InstantiatingHttpJsonChannelProvider channelProvider =
+          InstantiatingHttpJsonChannelProvider.newBuilder()
+              .setEndpoint(DEFAULT_ENDPOINT)
+              .setMtlsProvider(mtlsProvider)
+              .setCertificateBasedAccess(certificateBasedAccess)
+              .setHeaderProvider(Collections::emptyMap)
+              .setExecutor(Runnable::run)
+              .build();
+
+      NetHttpTransport transport = (NetHttpTransport) channelProvider.createHttpTransport();
+      assertThat(transport.isMtls()).isTrue();
+      SSLSocketFactory socketFactory = getSslSocketFactory(transport);
+      assertThat(socketFactory).isNotNull();
+      try (Socket socket = socketFactory.createSocket()) {
+        assertThat(socket).isInstanceOf(SSLSocket.class);
+        assertThat(Conscrypt.isConscrypt((SSLSocket) socket)).isFalse();
+      }
+    } finally {
+      restoreSystemProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY, previous);
+    }
+  }
+
+  @Test
+  @ResourceLock(Resources.SYSTEM_PROPERTIES)
+  @ResourceLock("java.security.providers")
+  void testCreateHttpTransport_withMtls_customTlsProviderPreferred_skipsConscrypt()
+      throws Exception {
+    String providerName = "TestMtlsCustomJSSE";
+    String previous = System.getProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY);
+    DelegatingTlsProvider customProvider = new DelegatingTlsProvider(providerName);
+    try {
+      System.setProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY, "false");
+      Security.insertProviderAt(customProvider, 1);
+      Mockito.when(certificateBasedAccess.useMtlsClientCertificate()).thenReturn(true);
+      MtlsProvider mtlsProvider =
+          new FakeMtlsProvider(FakeMtlsProvider.createTestMtlsKeyStore(), "", false);
+      InstantiatingHttpJsonChannelProvider channelProvider =
+          InstantiatingHttpJsonChannelProvider.newBuilder()
+              .setEndpoint(DEFAULT_ENDPOINT)
+              .setMtlsProvider(mtlsProvider)
+              .setCertificateBasedAccess(certificateBasedAccess)
+              .setHeaderProvider(Collections::emptyMap)
+              .setExecutor(Runnable::run)
+              .build();
+
+      NetHttpTransport transport = (NetHttpTransport) channelProvider.createHttpTransport();
+      assertThat(transport.isMtls()).isTrue();
+      assertThat(customProvider.wasSslContextRequested()).isTrue();
+      SSLSocketFactory socketFactory = getSslSocketFactory(transport);
+      assertThat(socketFactory).isNotNull();
+      try (Socket socket = socketFactory.createSocket()) {
+        assertThat(socket).isInstanceOf(SSLSocket.class);
+        assertThat(Conscrypt.isConscrypt((SSLSocket) socket)).isFalse();
+      }
+    } finally {
+      Security.removeProvider(providerName);
+      restoreSystemProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY, previous);
+    }
+  }
+
+  private static SSLSocketFactory getSslSocketFactory(NetHttpTransport transport) throws Exception {
+    Field field = NetHttpTransport.class.getDeclaredField("sslSocketFactory");
+    field.setAccessible(true);
+    return (SSLSocketFactory) field.get(transport);
+  }
+
+  private static void restoreSystemProperty(String key, String previousValue) {
+    if (previousValue == null) {
+      System.clearProperty(key);
+    } else {
+      System.setProperty(key, previousValue);
+    }
+  }
+
+  private static final class DelegatingTlsProvider extends Provider {
+    private final AtomicBoolean sslContextRequested = new AtomicBoolean(false);
+
+    @SuppressWarnings("deprecation")
+    DelegatingTlsProvider(String name) {
+      super(name, 1.0, "Test delegating TLS provider");
+      putService(
+          new Service(
+              this, "SSLContext", "TLS", DelegatingSslContextSpi.class.getName(), null, null) {
+            @Override
+            public Object newInstance(Object constructorParameter) throws NoSuchAlgorithmException {
+              sslContextRequested.set(true);
+              return new DelegatingSslContextSpi();
+            }
+          });
+    }
+
+    boolean wasSslContextRequested() {
+      return sslContextRequested.get();
+    }
+  }
+
+  private static final class DelegatingSslContextSpi extends SSLContextSpi {
+    private final SSLContext delegate;
+
+    DelegatingSslContextSpi() throws NoSuchAlgorithmException {
+      try {
+        this.delegate = SSLContext.getInstance("TLS", "SunJSSE");
+      } catch (NoSuchProviderException e) {
+        throw new NoSuchAlgorithmException(e);
+      }
+    }
+
+    @Override
+    protected void engineInit(KeyManager[] km, TrustManager[] tm, SecureRandom sr)
+        throws KeyManagementException {
+      delegate.init(km, tm, sr);
+    }
+
+    @Override
+    protected SSLSocketFactory engineGetSocketFactory() {
+      return delegate.getSocketFactory();
+    }
+
+    @Override
+    protected SSLServerSocketFactory engineGetServerSocketFactory() {
+      return delegate.getServerSocketFactory();
+    }
+
+    @Override
+    protected SSLEngine engineCreateSSLEngine() {
+      return delegate.createSSLEngine();
+    }
+
+    @Override
+    protected SSLEngine engineCreateSSLEngine(String host, int port) {
+      return delegate.createSSLEngine(host, port);
+    }
+
+    @Override
+    protected SSLSessionContext engineGetServerSessionContext() {
+      return delegate.getServerSessionContext();
+    }
+
+    @Override
+    protected SSLSessionContext engineGetClientSessionContext() {
+      return delegate.getClientSessionContext();
+    }
   }
 
   @Override

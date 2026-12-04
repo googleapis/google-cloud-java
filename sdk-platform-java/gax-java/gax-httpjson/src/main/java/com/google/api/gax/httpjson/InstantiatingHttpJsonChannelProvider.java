@@ -197,25 +197,30 @@ public final class InstantiatingHttpJsonChannelProvider implements TransportChan
 
   HttpTransport createHttpTransport() throws IOException, GeneralSecurityException {
     NetHttpTransport.Builder builder = new NetHttpTransport.Builder();
-    configureMtls(builder);
-    HttpJsonConscryptUtils.configureConscryptSecurityProvider(builder);
+    KeyStore mtlsKeyStore = getMtlsKeyStore();
+    Provider conscryptProvider = HttpJsonConscryptUtils.getConscryptProvider();
+    if (mtlsKeyStore != null) {
+      configureMtls(builder, mtlsKeyStore, conscryptProvider);
+    }
+    HttpJsonConscryptUtils.configureConscryptSecurityProvider(builder, conscryptProvider);
     return builder.build();
   }
 
-  private NetHttpTransport.Builder configureMtls(NetHttpTransport.Builder builder)
-      throws IOException, GeneralSecurityException {
+  private KeyStore getMtlsKeyStore() throws IOException, GeneralSecurityException {
     if (mtlsProvider == null || !certificateBasedAccess.useMtlsClientCertificate()) {
-      return builder;
+      return null;
     }
-    KeyStore mtlsKeyStore = mtlsProvider.getKeyStore();
-    if (mtlsKeyStore == null) {
-      return builder;
-    }
+    return mtlsProvider.getKeyStore();
+  }
+
+  private void configureMtls(
+      NetHttpTransport.Builder builder, KeyStore mtlsKeyStore, Provider conscryptProvider)
+      throws IOException, GeneralSecurityException {
     builder.trustCertificates(null, mtlsKeyStore, "");
-    Provider conscryptProvider = HttpJsonConscryptUtils.getConscryptProvider();
     if (conscryptProvider == null) {
-      // Fall back to standard JDK JSSE if Conscrypt provider is unavailable
-      return builder;
+      // Fall back to the JVM's default TLS provider if Conscrypt is disabled, skipped, or
+      // unavailable.
+      return;
     }
     // NetHttpTransport.Builder.trustCertificates() in google-http-client initializes with the
     // default SunX509 KeyManagerFactory (via SslUtils.getDefaultKeyManagerFactory()), which is not
@@ -240,7 +245,6 @@ public final class InstantiatingHttpJsonChannelProvider implements TransportChan
         "",
         KeyManagerFactory.getInstance("PKIX", conscryptProvider));
     builder.setSslSocketFactory(sslContext.getSocketFactory());
-    return builder;
   }
 
   private HttpTransport createChannelHttpTransport() throws IOException, GeneralSecurityException {

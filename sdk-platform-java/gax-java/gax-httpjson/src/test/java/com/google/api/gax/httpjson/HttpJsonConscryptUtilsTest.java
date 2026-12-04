@@ -44,16 +44,27 @@ import java.lang.reflect.Method;
 import java.net.Socket;
 import java.security.Provider;
 import java.security.Security;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.logging.Handler;
+import java.util.logging.Level;
+import java.util.logging.LogRecord;
+import java.util.logging.Logger;
 import javax.net.ssl.HttpsURLConnection;
 import javax.net.ssl.SSLSocket;
 import javax.net.ssl.SSLSocketFactory;
 import org.conscrypt.Conscrypt;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.parallel.ResourceLock;
+import org.junit.jupiter.api.parallel.Resources;
 
+@ResourceLock(Resources.SYSTEM_PROPERTIES)
+@ResourceLock("java.security.providers")
 class HttpJsonConscryptUtilsTest {
 
   private static final String TEST_TLS_PROVIDER_NAME = "TestCustomJSSE";
@@ -63,6 +74,8 @@ class HttpJsonConscryptUtilsTest {
   @BeforeEach
   void setUp() {
     previousDisableProperty = System.getProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY);
+    System.clearProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY);
+    HttpJsonConscryptUtils.resetLogStateForTesting();
   }
 
   @AfterEach
@@ -74,6 +87,7 @@ class HttpJsonConscryptUtilsTest {
           HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY, previousDisableProperty);
     }
     Security.removeProvider(TEST_TLS_PROVIDER_NAME);
+    HttpJsonConscryptUtils.resetLogStateForTesting();
   }
 
   @Test
@@ -94,9 +108,10 @@ class HttpJsonConscryptUtilsTest {
 
   @Test
   void testConfigureConscryptSecurityProvider_usesConscryptWhenAvailable() throws Exception {
-    if (HttpJsonConscryptUtils.getConscryptProvider() == null) {
-      return;
-    }
+    System.setProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY, "false");
+    Assumptions.assumeTrue(
+        HttpJsonConscryptUtils.getConscryptProvider() != null,
+        "Conscrypt native library is unavailable in this environment");
     SSLSocketFactory captured = captureConfiguredSslSocketFactory();
     assertThat(captured).isNotNull();
     try (Socket socket = captured.createSocket()) {
@@ -114,55 +129,68 @@ class HttpJsonConscryptUtilsTest {
   }
 
   @Test
-  void testShouldUseConscrypt_allowsSunJsseWhenUnset() {
-    assertThat(HttpJsonConscryptUtils.shouldUseConscrypt(null, null, "SunJSSE")).isTrue();
+  void testIsDefaultOrConscryptTlsProvider_allowsSunJsseAndConscrypt() {
+    assertThat(HttpJsonConscryptUtils.isDefaultOrConscryptTlsProvider("SunJSSE")).isTrue();
+    assertThat(HttpJsonConscryptUtils.isDefaultOrConscryptTlsProvider("Conscrypt")).isTrue();
   }
 
   @Test
-  void testShouldUseConscrypt_allowsConscryptWhenUnset() {
-    assertThat(HttpJsonConscryptUtils.shouldUseConscrypt(null, null, "Conscrypt")).isTrue();
+  void testIsDefaultOrConscryptTlsProvider_skipsNonDefaultOrMissingProvider() {
+    assertThat(HttpJsonConscryptUtils.isDefaultOrConscryptTlsProvider("BCJSSE")).isFalse();
+    assertThat(HttpJsonConscryptUtils.isDefaultOrConscryptTlsProvider("IBMJSSE2")).isFalse();
+    assertThat(HttpJsonConscryptUtils.isDefaultOrConscryptTlsProvider(null)).isFalse();
   }
 
   @Test
-  void testShouldUseConscrypt_skipsNonDefaultTlsProvider() {
-    assertThat(HttpJsonConscryptUtils.shouldUseConscrypt(null, null, "BCJSSE")).isFalse();
-    assertThat(HttpJsonConscryptUtils.shouldUseConscrypt(null, null, "IBMJSSE2")).isFalse();
+  void testIsDisabledByConfig_disabledBySystemProperty() {
+    assertThat(HttpJsonConscryptUtils.isDisabledByConfig("true", null)).isTrue();
+    assertThat(HttpJsonConscryptUtils.isDisabledByConfig("TRUE", "false")).isTrue();
+    assertThat(HttpJsonConscryptUtils.isDisabledByConfig(" true ", null)).isTrue();
+    assertThat(HttpJsonConscryptUtils.isDisabledByConfig("true\n", null)).isTrue();
   }
 
   @Test
-  void testShouldUseConscrypt_skipsWhenNoTlsProviderFound() {
-    assertThat(HttpJsonConscryptUtils.shouldUseConscrypt(null, null, null)).isFalse();
+  void testIsDisabledByConfig_disabledByEnvVarWhenPropertyUnsetOrBlank() {
+    assertThat(HttpJsonConscryptUtils.isDisabledByConfig(null, "true")).isTrue();
+    assertThat(HttpJsonConscryptUtils.isDisabledByConfig("", "TRUE")).isTrue();
+    assertThat(HttpJsonConscryptUtils.isDisabledByConfig("   ", "true ")).isTrue();
   }
 
   @Test
-  void testShouldUseConscrypt_disabledBySystemProperty() {
-    assertThat(HttpJsonConscryptUtils.shouldUseConscrypt("true", null, "SunJSSE")).isFalse();
-    assertThat(HttpJsonConscryptUtils.shouldUseConscrypt("TRUE", "false", "Conscrypt")).isFalse();
+  void testIsDisabledByConfig_falseSystemPropertyOverridesEnvVar() {
+    assertThat(HttpJsonConscryptUtils.isDisabledByConfig("false", "true")).isFalse();
+    assertThat(HttpJsonConscryptUtils.isDisabledByConfig(" FALSE ", "true")).isFalse();
   }
 
   @Test
-  void testShouldUseConscrypt_disabledByEnvVarWhenPropertyUnsetOrEmpty() {
-    assertThat(HttpJsonConscryptUtils.shouldUseConscrypt(null, "true", "SunJSSE")).isFalse();
-    assertThat(HttpJsonConscryptUtils.shouldUseConscrypt("", "TRUE", "Conscrypt")).isFalse();
+  void testIsDisabledByConfig_ignoresUnrecognizedValuesAndLogsWarning() {
+    CapturingLogHandler handler = attachLogHandler(Level.FINE);
+    try {
+      assertThat(HttpJsonConscryptUtils.isDisabledByConfig(null, "false")).isFalse();
+      assertThat(HttpJsonConscryptUtils.isDisabledByConfig(null, "")).isFalse();
+      assertThat(HttpJsonConscryptUtils.isDisabledByConfig(null, "   ")).isFalse();
+      assertThat(handler.warnings()).isEmpty();
+
+      assertThat(HttpJsonConscryptUtils.isDisabledByConfig(null, "1")).isFalse();
+      assertThat(HttpJsonConscryptUtils.isDisabledByConfig(null, "yes")).isFalse();
+      assertThat(HttpJsonConscryptUtils.isDisabledByConfig("invalid", null)).isFalse();
+      assertThat(handler.warnings()).hasSize(3);
+    } finally {
+      detachLogHandler(handler);
+    }
   }
 
   @Test
-  void testShouldUseConscrypt_ignoresNonTrueEnvVarValues() {
-    assertThat(HttpJsonConscryptUtils.shouldUseConscrypt(null, "false", "SunJSSE")).isTrue();
-    assertThat(HttpJsonConscryptUtils.shouldUseConscrypt(null, "invalid", "SunJSSE")).isTrue();
-    assertThat(HttpJsonConscryptUtils.shouldUseConscrypt(null, "", "SunJSSE")).isTrue();
-  }
-
-  @Test
-  void testShouldUseConscrypt_systemPropertyOverridesEnvVar() {
-    assertThat(HttpJsonConscryptUtils.shouldUseConscrypt("false", "true", "SunJSSE")).isTrue();
-    assertThat(HttpJsonConscryptUtils.shouldUseConscrypt("invalid", "true", "SunJSSE")).isTrue();
-  }
-
-  @Test
-  void testShouldUseConscrypt_falseSystemPropertyStillRespectsAutoDetect() {
-    assertThat(HttpJsonConscryptUtils.shouldUseConscrypt("false", null, "BCJSSE")).isFalse();
-    assertThat(HttpJsonConscryptUtils.shouldUseConscrypt("false", "true", "BCJSSE")).isFalse();
+  void testIsDisabledByConfig_unrecognizedSystemPropertyDoesNotOverrideEnvVar() {
+    CapturingLogHandler handler = attachLogHandler(Level.FINE);
+    try {
+      assertThat(HttpJsonConscryptUtils.isDisabledByConfig("invalid", "true")).isTrue();
+      assertThat(HttpJsonConscryptUtils.isDisabledByConfig("1", "true")).isTrue();
+      assertThat(HttpJsonConscryptUtils.isDisabledByConfig("yes", "true")).isTrue();
+      assertThat(handler.warnings()).hasSize(3);
+    } finally {
+      detachLogHandler(handler);
+    }
   }
 
   @Test
@@ -180,25 +208,68 @@ class HttpJsonConscryptUtilsTest {
 
   @Test
   void testGetConscryptProvider_customTlsProviderPreferred_returnsNull() {
-    Security.insertProviderAt(createTestTlsProvider(), 1);
+    System.setProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY, "false");
+    Security.insertProviderAt(new TestTlsProvider(), 1);
     assertThat(HttpJsonConscryptUtils.getConscryptProvider()).isNull();
   }
 
   @Test
   void testConfigureConscryptSecurityProvider_customTlsProviderPreferred_skipsConscrypt()
       throws Exception {
-    Security.insertProviderAt(createTestTlsProvider(), 1);
+    System.setProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY, "false");
+    Security.insertProviderAt(new TestTlsProvider(), 1);
     assertThat(captureConfiguredSslSocketFactory()).isNull();
   }
 
   @Test
-  void testGetConscryptProvider_disabledBySystemProperty_doesNotLoadConscrypt() throws Exception {
+  void testGetConscryptProvider_deduplicatesSkipLogsUntilReasonChanges() {
+    CapturingLogHandler handler = attachLogHandler(Level.FINE);
+    try {
+      System.setProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY, "true");
+      assertThat(HttpJsonConscryptUtils.getConscryptProvider()).isNull();
+      assertThat(HttpJsonConscryptUtils.getConscryptProvider()).isNull();
+      assertThat(handler.fineMessages()).hasSize(1);
+      assertThat(handler.fineMessages().get(0))
+          .contains(
+              "Conscrypt disabled via system property "
+                  + HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY);
+
+      System.setProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY, "false");
+      Security.insertProviderAt(new TestTlsProvider(), 1);
+      assertThat(HttpJsonConscryptUtils.getConscryptProvider()).isNull();
+      assertThat(HttpJsonConscryptUtils.getConscryptProvider()).isNull();
+      assertThat(handler.fineMessages()).hasSize(2);
+      assertThat(handler.fineMessages().get(1)).contains(TEST_TLS_PROVIDER_NAME);
+    } finally {
+      detachLogHandler(handler);
+    }
+  }
+
+  @Test
+  void testDisabledBySystemProperty_doesNotLoadConscrypt() throws Exception {
     System.setProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY, "true");
+    assertConscryptNotLoadedInIsolatedClassLoader();
+  }
+
+  @Test
+  void testCustomTlsProviderPreferred_doesNotLoadConscrypt() throws Exception {
+    System.setProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY, "false");
+    Security.insertProviderAt(new TestTlsProvider(), 1);
+    assertConscryptNotLoadedInIsolatedClassLoader();
+  }
+
+  private static void assertConscryptNotLoadedInIsolatedClassLoader() throws Exception {
     ClassLoader loader =
         new ConscryptBlockingClassLoader(HttpJsonConscryptUtils.class.getClassLoader());
     Class<?> utilsClass = loader.loadClass(HttpJsonConscryptUtils.class.getName());
     Method getProvider = utilsClass.getMethod("getConscryptProvider");
     assertThat(getProvider.invoke(null)).isNull();
+
+    NetHttpTransport.Builder builder = new NetHttpTransport.Builder();
+    Method configure =
+        utilsClass.getMethod("configureConscryptSecurityProvider", NetHttpTransport.Builder.class);
+    assertThat(configure.invoke(null, builder)).isSameInstanceAs(builder);
+    assertThat(builder.build()).isNotNull();
   }
 
   private static SSLSocketFactory captureConfiguredSslSocketFactory() throws IOException {
@@ -225,13 +296,67 @@ class HttpJsonConscryptUtilsTest {
     return captured.get();
   }
 
-  @SuppressWarnings("deprecation")
-  private static Provider createTestTlsProvider() {
-    return new Provider(TEST_TLS_PROVIDER_NAME, 1.0, "Test TLS provider") {
-      {
-        put("SSLContext.TLS", "com.example.UnusedSslContextSpi");
+  private static CapturingLogHandler attachLogHandler(Level level) {
+    Logger logger = Logger.getLogger(HttpJsonConscryptUtils.class.getName());
+    CapturingLogHandler handler = new CapturingLogHandler(logger.getLevel());
+    handler.setLevel(level);
+    logger.setLevel(level);
+    logger.addHandler(handler);
+    return handler;
+  }
+
+  private static void detachLogHandler(CapturingLogHandler handler) {
+    Logger logger = Logger.getLogger(HttpJsonConscryptUtils.class.getName());
+    logger.removeHandler(handler);
+    logger.setLevel(handler.previousLevel);
+  }
+
+  private static final class CapturingLogHandler extends Handler {
+    private final Level previousLevel;
+    private final List<LogRecord> records = new ArrayList<>();
+
+    CapturingLogHandler(Level previousLevel) {
+      this.previousLevel = previousLevel;
+    }
+
+    @Override
+    public void publish(LogRecord record) {
+      records.add(record);
+    }
+
+    @Override
+    public void flush() {}
+
+    @Override
+    public void close() {}
+
+    List<String> fineMessages() {
+      List<String> messages = new ArrayList<>();
+      for (LogRecord record : records) {
+        if (Level.FINE.equals(record.getLevel())) {
+          messages.add(record.getMessage());
+        }
       }
-    };
+      return messages;
+    }
+
+    List<String> warnings() {
+      List<String> messages = new ArrayList<>();
+      for (LogRecord record : records) {
+        if (Level.WARNING.equals(record.getLevel())) {
+          messages.add(record.getMessage());
+        }
+      }
+      return messages;
+    }
+  }
+
+  private static final class TestTlsProvider extends Provider {
+    @SuppressWarnings("deprecation")
+    TestTlsProvider() {
+      super(TEST_TLS_PROVIDER_NAME, 1.0, "Test TLS provider");
+      put("SSLContext.TLS", "com.example.UnusedSslContextSpi");
+    }
   }
 
   private static final class ConscryptBlockingClassLoader extends ClassLoader {
