@@ -94,6 +94,9 @@ the old tests made must still be made, possibly through a helper. Don't drop
 cases or weaken assertions (for example, changing `assertEquals` to
 `assertNotNull`).
 
+For a bug fix, write the test first and run it against the unfixed code. A test
+that passes before the fix doesn't test the fix.
+
 ## 4. Integration tests: shared pieces belong in `ITBase`
 
 - Read `ITBase` before you add a query template or a check. It is the source of
@@ -111,8 +114,12 @@ cases or weaken assertions (for example, changing `assertEquals` to
   misleads the reader.
 - Use try-with-resources for `Connection`, `Statement`, and `ResultSet`, or close
   them explicitly. IT suites share quotas.
-- `@Tag("disable_universe_domain")` excludes a test from custom universe domain
-  runs. Remove it only when the feature is known to work against a custom
+- `@Tag("disable_universe_domain")` marks a test that doesn't work against a
+  custom universe domain. Nothing in this repository excludes the tag by
+  itself: a run skips those tests only when it is started with
+  `excludedGroups=disable_universe_domain`, for example
+  `make integration-test test=<ITClass> excludedGroups=disable_universe_domain`.
+  Remove the tag only when the feature is known to work against a custom
   universe domain, and in that case add an assertion that proves the intended
   path was used (for example `assertArrowResultSet`).
 
