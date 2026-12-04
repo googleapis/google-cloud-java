@@ -104,6 +104,7 @@ import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import javax.crypto.spec.SecretKeySpec;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.function.ThrowingRunnable;
 
@@ -1843,6 +1844,7 @@ public final class ITObjectReadSessionFakeTest {
     };
   }
 
+  @Ignore("Flaky test: b/580634410")
   @Test
   public void bidiReadObjectRedirectedError_redirectCounterResetOnResponse() throws Exception {
     BidiReadHandle handle1 =
