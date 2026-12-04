@@ -608,7 +608,7 @@ public final class StorageGrpcMetricsInterceptorTest {
     Metadata trailerNonEmpty = new Metadata();
     trailerNonEmpty.put(Metadata.Key.of("x-custom-trailer", Metadata.ASCII_STRING_MARSHALLER), "v");
 
-    // DirectPath & unknown: only pre-server errors with no headers/trailers/stats/OK are unreached.
+    // DirectPath: only pre-server errors with no headers/trailers/stats/OK are unreached.
     assertServerUnreached(
         "dp connection error",
         directPathAttrs,
@@ -676,7 +676,17 @@ public final class StorageGrpcMetricsInterceptorTest {
     assertServerUnreached(
         "dp OK without headers", directPathAttrs, null, new Metadata(), Status.OK, null, null);
 
-    // CloudPath: unreached when no stats-bin and no x-guploader-uploadid, excluding client aborts.
+    // CloudPath & unknown: unreached when no stats-bin and no x-guploader-uploadid, excluding
+    // client
+    // aborts (pre-connect failures have Attributes.EMPTY -> unknown).
+    assertServerUnreached(
+        "unknown path bare UNAVAILABLE without markers",
+        Attributes.EMPTY,
+        null,
+        new Metadata(),
+        Status.UNAVAILABLE,
+        StorageClientMetrics.NETWORK_PATH_UNKNOWN,
+        StorageErrorTypeMapper.STATUS_UNAVAILABLE);
     assertServerUnreached(
         "cp UNAVAILABLE without markers",
         cloudPathAttrs,

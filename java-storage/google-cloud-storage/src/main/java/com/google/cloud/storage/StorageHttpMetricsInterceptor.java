@@ -158,6 +158,10 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           if (priorStatusCode != NO_PENDING_RETRY) {
             recordInternalRetry(req, priorStatusCode);
           }
+          StorageMetricsContext ctx = StorageMetricsContext.current();
+          if (ctx != null) {
+            ctx.resetHttpResponseReceived();
+          }
           if (existingExec != null) {
             existingExec.intercept(req);
           }
@@ -171,7 +175,6 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           startTimeNanos.set(clock.nanoTime());
           boolean started = recorded.compareAndSet(true, false);
           if (started && metrics.getRequestActive() != null) {
-            StorageMetricsContext ctx = StorageMetricsContext.current();
             Context otelContext = ctx != null ? ctx.getOtelContext() : Context.current();
             String operationName = resolveOperationName(req, extractUrlTemplate(req.getUrl()), ctx);
             activeOtelContext.set(otelContext);
@@ -197,11 +200,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
                 metrics.recordRequestActive(
                     activeOtelContext.get(), activeOperationName.get(), -1L);
                 recordResponse(
-                    req,
-                    response,
-                    startTimeNanos.get(),
-                    bodyWriteEndNanos.get(),
-                    endNanos);
+                    req, response, startTimeNanos.get(), bodyWriteEndNanos.get(), endNanos);
               }
             }
             if (handled && supportsRetry && ownResponse && response.getStatusCode() >= 400) {
@@ -222,18 +221,16 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
             if (response.getRequest() == request && recorded.compareAndSet(false, true)) {
               metrics.recordRequestActive(activeOtelContext.get(), activeOperationName.get(), -1L);
               recordResponse(
-                  request,
-                  response,
-                  startTimeNanos.get(),
-                  bodyWriteEndNanos.get(),
-                  endNanos);
+                  request, response, startTimeNanos.get(), bodyWriteEndNanos.get(), endNanos);
             }
           }
         });
 
     // HttpIOExceptionHandler does not receive the thrown IOException instance from
-    // google-http-client, so transport-level IOExceptions default to STATUS_CONNECTION_ERROR here
-    // (specific subtypes like TIMEOUT, DNS_FAILURE, and TLS_FAILURE are mapped in Retrying).
+    // google-http-client and also fires on SocketTimeoutException read timeouts, so
+    // server.unreached is NOT recorded here; HTTP pre-server IOExceptions (DNS_FAILURE,
+    // TLS_FAILURE, CONNECTION_ERROR, AUTHENTICATION_ERROR) are recorded with the actual
+    // exception in StorageMetricsContext#recordAttemptFailure.
     request.setIOExceptionHandler(
         (req, supportsRetry) -> {
           if (recorded.compareAndSet(false, true)) {
@@ -246,12 +243,6 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
                 req.getRequestMethod(),
                 0L,
                 urlTemplate,
-                StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
-            StorageMetricsContext ctx = StorageMetricsContext.current();
-            metrics.recordServerUnreached(
-                ctx != null ? ctx.getOtelContext() : Context.current(),
-                resolveOperationName(req, urlTemplate),
-                StorageClientMetrics.NETWORK_PATH_CLOUDPATH,
                 StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
           }
           boolean handled =
@@ -305,6 +296,9 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     // initialize(HttpRequest), because callers such as MediaHttpDownloader or MediaHttpUploader
     // may append query parameters (e.g. alt=media, uploadType) after buildRequest().
     StorageMetricsContext ctx = StorageMetricsContext.current();
+    if (ctx != null) {
+      ctx.markHttpResponseReceived();
+    }
     Context otelContext = ctx != null ? ctx.getOtelContext() : Context.current();
     String operationName = resolveOperationName(request, urlTemplate, ctx);
     metrics.recordTtfb(

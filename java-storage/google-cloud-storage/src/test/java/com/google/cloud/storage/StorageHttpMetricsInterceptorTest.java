@@ -55,7 +55,11 @@ import io.opentelemetry.sdk.metrics.data.MetricData;
 import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.ConnectException;
+import java.net.SocketTimeoutException;
+import java.net.UnknownHostException;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -63,6 +67,7 @@ import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
+import javax.net.ssl.SSLException;
 import org.jspecify.annotations.Nullable;
 import org.junit.Before;
 import org.junit.Test;
@@ -710,7 +715,8 @@ public final class StorageHttpMetricsInterceptorTest {
     assertThat(retries.get(0).getValue()).isEqualTo(1L);
     assertThat(retries.get(0).getAttributes())
         .isEqualTo(
-            expectedRetryAttributes("ReadObject", StorageErrorTypeMapper.STATUS_CONNECTION_ERROR));
+            expectedOperationErrorAttributes(
+                "ReadObject", StorageErrorTypeMapper.STATUS_CONNECTION_ERROR));
     assertInternallyRetriedAttempt(StorageErrorTypeMapper.STATUS_CONNECTION_ERROR, 0L);
   }
 
@@ -1076,13 +1082,162 @@ public final class StorageHttpMetricsInterceptorTest {
         StorageHttpMetricsInterceptor.HEADER_UPLOADER_UPLOAD_ID,
         "",
         StorageErrorTypeMapper.STATUS_UNAVAILABLE);
-    assertServerUnreached(
-        "transport IOException",
-        false,
-        0,
-        null,
-        null,
+  }
+
+  @Test
+  public void initialize_ioExceptionWithoutRetrier_doesNotRecordServerUnreached() {
+    StorageHttpMetricsInterceptor interceptor =
+        new StorageHttpMetricsInterceptor(null, metrics, clock);
+    for (IOException ioe :
+        ImmutableList.of(
+            new IOException("connection refused"), new SocketTimeoutException("read timed out"))) {
+      HttpTransport transport =
+          new MockHttpTransport() {
+            @Override
+            public LowLevelHttpRequest buildRequest(String method, String url) {
+              return new MockLowLevelHttpRequest() {
+                @Override
+                public LowLevelHttpResponse execute() throws IOException {
+                  throw ioe;
+                }
+              };
+            }
+          };
+      HttpRequest req;
+      try {
+        req =
+            transport
+                .createRequestFactory(interceptor)
+                .buildGetRequest(
+                    new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
+      } catch (IOException e) {
+        throw new AssertionError(e);
+      }
+      assertThrows(IOException.class, req::execute);
+    }
+    assertThat(findMetric(reader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED))
+        .isNull();
+  }
+
+  @Test
+  public void endToEnd_httpPreServerIoExceptions_recordsSpecificServerUnreachedErrorTypes()
+      throws Exception {
+    assertEndToEndPreServerUnreached(
+        "dns failure",
+        new UnknownHostException("storage.googleapis.com"),
+        StorageErrorTypeMapper.STATUS_DNS_FAILURE);
+    assertEndToEndPreServerUnreached(
+        "tls failure",
+        new SSLException("handshake failed"),
+        StorageErrorTypeMapper.STATUS_TLS_FAILURE);
+    assertEndToEndPreServerUnreached(
+        "connection error",
+        new ConnectException("connection refused"),
         StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
+  }
+
+  @Test
+  public void endToEnd_httpSocketTimeoutException_doesNotRecordServerUnreached() throws Exception {
+    assertEndToEndPreServerUnreached(
+        "socket read timeout", new SocketTimeoutException("Read timed out"), null);
+  }
+
+  @Test
+  public void
+      endToEnd_httpResponseWithMarkerFollowedByBodyIoException_doesNotRecordServerUnreached()
+          throws Exception {
+    InMemoryMetricReader caseReader = InMemoryMetricReader.create();
+    SdkMeterProvider caseProvider =
+        SdkMeterProvider.builder().registerMetricReader(caseReader).build();
+    HttpTransport transport =
+        new MockHttpTransport() {
+          @Override
+          public LowLevelHttpRequest buildRequest(String method, String url) {
+            return new MockLowLevelHttpRequest() {
+              @Override
+              public LowLevelHttpResponse execute() {
+                MockLowLevelHttpResponse resp = new MockLowLevelHttpResponse();
+                resp.setStatusCode(200);
+                resp.addHeader(StorageHttpMetricsInterceptor.HEADER_GFE_SERVICE_TIME, "5.0");
+                resp.setContent(
+                    new InputStream() {
+                      @Override
+                      public int read() throws IOException {
+                        throw new IOException("Premature EOF");
+                      }
+                    });
+                return resp;
+              }
+            };
+          }
+        };
+
+    try (Storage storage =
+        StorageOptions.http()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .setClock(clock)
+            .setEnableOtelMetrics(true)
+            .setMeterProvider(caseProvider)
+            .setTransportOptions(
+                HttpTransportOptions.newBuilder().setHttpTransportFactory(() -> transport).build())
+            .setRetrySettings(ServiceOptions.getNoRetrySettings())
+            .build()
+            .getService()) {
+      assertThrows(StorageException.class, () -> storage.readAllBytes(BlobId.of("my-b", "my-obj")));
+    }
+
+    assertThat(
+            findMetric(caseReader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED))
+        .isNull();
+  }
+
+  private void assertEndToEndPreServerUnreached(
+      String label, IOException failure, @Nullable String expectedErrorType) throws Exception {
+    InMemoryMetricReader caseReader = InMemoryMetricReader.create();
+    SdkMeterProvider caseProvider =
+        SdkMeterProvider.builder().registerMetricReader(caseReader).build();
+    HttpTransport transport =
+        new MockHttpTransport() {
+          @Override
+          public LowLevelHttpRequest buildRequest(String method, String url) {
+            return new MockLowLevelHttpRequest() {
+              @Override
+              public LowLevelHttpResponse execute() throws IOException {
+                throw failure;
+              }
+            };
+          }
+        };
+
+    try (Storage storage =
+        StorageOptions.http()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .setClock(clock)
+            .setEnableOtelMetrics(true)
+            .setMeterProvider(caseProvider)
+            .setTransportOptions(
+                HttpTransportOptions.newBuilder().setHttpTransportFactory(() -> transport).build())
+            .setRetrySettings(ServiceOptions.getNoRetrySettings())
+            .build()
+            .getService()) {
+      assertThrows(StorageException.class, () -> storage.get(BlobId.of("my-b", "my-obj")));
+    }
+
+    MetricData unreached =
+        findMetric(caseReader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED);
+    if (expectedErrorType == null) {
+      assertWithMessage(label).that(unreached).isNull();
+      return;
+    }
+    assertWithMessage(label).that(unreached).isNotNull();
+    assertWithMessage(label).that(unreached.getLongSumData().getPoints()).hasSize(1);
+    LongPointData point = unreached.getLongSumData().getPoints().iterator().next();
+    assertWithMessage(label).that(point.getValue()).isEqualTo(1L);
+    assertWithMessage(label)
+        .that(point.getAttributes())
+        .isEqualTo(expectedOperationErrorAttributes("GetObject", expectedErrorType));
   }
 
   @Test
@@ -1608,12 +1763,8 @@ public final class StorageHttpMetricsInterceptorTest {
         transport
             .createRequestFactory(interceptor)
             .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
-    if (statusCode == 0) {
-      assertThrows(IOException.class, req::execute);
-    } else {
-      req.setThrowExceptionOnExecuteError(false);
-      req.execute();
-    }
+    req.setThrowExceptionOnExecuteError(false);
+    req.execute();
 
     assertWithMessage(label)
         .that(

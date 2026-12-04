@@ -277,7 +277,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
     if (StorageClientMetrics.NETWORK_PATH_DIRECTPATH.equals(networkPath)) {
       boolean reached =
           hasServerDuration || receivedServerHeaders || !trailers.keys().isEmpty() || status.isOk();
-      return !reached && isPreServerErrorType(errorType);
+      return !reached && StorageErrorTypeMapper.isPreServerErrorType(errorType);
     }
     boolean hasUploadId =
         headerHasUploadId || hasNonEmptyMetadata(trailers, UPLOADER_UPLOAD_ID_KEY);
@@ -289,13 +289,6 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
     return StorageErrorTypeMapper.STATUS_CANCELLED.equals(errorType)
         || StorageErrorTypeMapper.STATUS_TIMEOUT.equals(errorType)
         || StorageErrorTypeMapper.STATUS_DEADLINE_EXCEEDED.equals(errorType);
-  }
-
-  private static boolean isPreServerErrorType(String errorType) {
-    return StorageErrorTypeMapper.STATUS_AUTHENTICATION_ERROR.equals(errorType)
-        || StorageErrorTypeMapper.STATUS_TLS_FAILURE.equals(errorType)
-        || StorageErrorTypeMapper.STATUS_DNS_FAILURE.equals(errorType)
-        || StorageErrorTypeMapper.STATUS_CONNECTION_ERROR.equals(errorType);
   }
 
   private static boolean hasNonEmptyMetadata(Metadata metadata, Metadata.Key<String> key) {
