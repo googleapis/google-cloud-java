@@ -22,10 +22,12 @@ import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.fail;
 
 import com.google.cloud.spanner.Dialect;
+import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.MockSpannerServiceImpl;
 import com.google.cloud.spanner.ResultSet;
 import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.Statement;
+import com.google.cloud.spanner.connection.StatementResult.ClientSideStatementType;
 import com.google.protobuf.Struct;
 import com.google.protobuf.Value;
 import com.google.spanner.v1.ExecuteSqlRequest;
@@ -326,5 +328,32 @@ public class ExplainTest extends AbstractMockServerTest {
 
     String statement8 = " explain  (analyze true , verbose , costs    " + EXPLAIN_STATEMENT_QUERY;
     assertThrows(SpannerException.class, () -> testExplain(statement8));
+  }
+
+  @Test
+  public void testValidExplainWithLeadingComments() {
+    testExplain("/* comment */ explain " + EXPLAIN_STATEMENT_QUERY);
+    testExplain("-- single line comment\nexplain (" + EXPLAIN_STATEMENT_QUERY + ")");
+    testExplain("/* outer /* nested */ */ explain (analyze false) " + EXPLAIN_STATEMENT_QUERY);
+    testExplainAnalyze("/* comment */ explain analyze " + EXPLAIN_STATEMENT_QUERY);
+    testExplainAnalyze("/* c1 */ -- c2\n explain (analyze true) (" + EXPLAIN_STATEMENT_QUERY + ")");
+  }
+
+  @Test
+  public void testExplainExecutorFailsClosedOnNonMatchingSql() throws Exception {
+    AbstractStatementParser parser = AbstractStatementParser.getInstance(Dialect.POSTGRESQL);
+    ClientSideStatementImpl explainStatement =
+        parser.getClientSideStatements().stream()
+            .filter(s -> s.getStatementType() == ClientSideStatementType.EXPLAIN)
+            .findFirst()
+            .orElseThrow(AssertionError::new);
+    ClientSideStatementExplainExecutor executor =
+        new ClientSideStatementExplainExecutor(explainStatement);
+
+    SpannerException exception =
+        assertThrows(
+            SpannerException.class,
+            () -> executor.getParameterValue(parser.parse(Statement.of("SELECT 1"))));
+    assertEquals(ErrorCode.INVALID_ARGUMENT, exception.getErrorCode());
   }
 }

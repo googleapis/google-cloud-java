@@ -50,12 +50,12 @@ class ClientSideStatementExplainExecutor implements ClientSideStatementExecutor 
   @Override
   public StatementResult execute(ConnectionStatementExecutor connection, ParsedStatement statement)
       throws Exception {
-    return (StatementResult) method.invoke(connection, getParameterValue(statement.getSql()));
+    return (StatementResult) method.invoke(connection, getParameterValue(statement));
   }
 
-  String getParameterValue(String sql) {
-    Matcher matcher = statement.getPattern().matcher(sql);
-    if (matcher.find() && matcher.groupCount() >= 1) {
+  String getParameterValue(ParsedStatement parsedStatement) {
+    Matcher matcher = statement.match(parsedStatement);
+    if (matcher.groupCount() >= 1) {
       String value = matcher.group(0);
       if (value != null) {
         String res = converter.convert(value.trim());
@@ -66,6 +66,8 @@ class ClientSideStatementExplainExecutor implements ClientSideStatementExecutor 
             ErrorCode.INVALID_ARGUMENT, String.format("Invalid argument for EXPLAIN: %s", value));
       }
     }
-    return null;
+    throw SpannerExceptionFactory.newSpannerException(
+        ErrorCode.INVALID_ARGUMENT,
+        String.format("Invalid argument for EXPLAIN: %s", parsedStatement.getSql()));
   }
 }
