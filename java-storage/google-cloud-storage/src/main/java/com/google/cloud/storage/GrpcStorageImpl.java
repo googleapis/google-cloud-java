@@ -294,11 +294,13 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
                   .setRequest(req)
                   .build();
 
-          CountingInputStream countingStream = new CountingInputStream(inputStreamParam);
+          CountingInputStream countingStream =
+              metricsContext != null ? new CountingInputStream(inputStreamParam) : null;
           try (UnbufferedWritableByteChannel c = session.open()) {
-            ByteStreams.copy(Channels.newChannel(countingStream), c);
+            ByteStreams.copy(
+                Channels.newChannel(countingStream != null ? countingStream : inputStreamParam), c);
           } finally {
-            if (metricsContext != null) {
+            if (metricsContext != null && countingStream != null) {
               metricsContext.setRequestBytes(countingStream.getCount());
             }
           }
@@ -329,13 +331,13 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     if (Files.isDirectory(path)) {
       throw new StorageException(0, path + " is a directory");
     }
+    long size = Files.size(path);
 
     StorageMetricsContext multiContext =
         StorageClientMetrics.createMultiStepContext(
             getOptions().getStorageClientMetrics(), "WriteObject");
     Throwable error = null;
     try {
-      long size = Files.size(path);
       if (multiContext != null) {
         multiContext.setRequestBytes(size);
       }
@@ -424,15 +426,17 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
               .build();
 
       // Specifically not in the try-with, so we don't close the provided stream
+      InputStream inputStreamParam = firstNonNull(in, new ByteArrayInputStream(ZERO_BYTES));
       CountingInputStream countingStream =
-          new CountingInputStream(firstNonNull(in, new ByteArrayInputStream(ZERO_BYTES)));
-      ReadableByteChannel src = Channels.newChannel(countingStream);
+          multiContext != null ? new CountingInputStream(inputStreamParam) : null;
+      ReadableByteChannel src =
+          Channels.newChannel(countingStream != null ? countingStream : inputStreamParam);
       try (BufferedWritableByteChannel dst = session.open()) {
         ByteStreams.copy(src, dst);
       } catch (Exception e) {
         throw StorageException.coalesce(e);
       } finally {
-        if (multiContext != null) {
+        if (multiContext != null && countingStream != null) {
           multiContext.setRequestBytes(countingStream.getCount());
         }
       }
