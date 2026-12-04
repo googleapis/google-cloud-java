@@ -16,6 +16,8 @@
 
 package com.google.cloud.storage;
 
+import com.google.api.gax.rpc.ClientStreamingCallable;
+import com.google.api.gax.rpc.ServerStreamingCallable;
 import com.google.api.gax.rpc.UnaryCallable;
 import com.google.protobuf.Empty;
 import com.google.storage.v2.Bucket;
@@ -30,11 +32,19 @@ import com.google.storage.v2.ListObjectsRequest;
 import com.google.storage.v2.ListObjectsResponse;
 import com.google.storage.v2.MoveObjectRequest;
 import com.google.storage.v2.Object;
+import com.google.storage.v2.QueryWriteStatusRequest;
+import com.google.storage.v2.QueryWriteStatusResponse;
+import com.google.storage.v2.ReadObjectRequest;
+import com.google.storage.v2.ReadObjectResponse;
 import com.google.storage.v2.RestoreObjectRequest;
 import com.google.storage.v2.RewriteObjectRequest;
 import com.google.storage.v2.RewriteResponse;
+import com.google.storage.v2.StartResumableWriteRequest;
+import com.google.storage.v2.StartResumableWriteResponse;
 import com.google.storage.v2.StorageClient.ListBucketsPagedResponse;
 import com.google.storage.v2.UpdateObjectRequest;
+import com.google.storage.v2.WriteObjectRequest;
+import com.google.storage.v2.WriteObjectResponse;
 import com.google.storage.v2.stub.StorageStub;
 import java.util.concurrent.TimeUnit;
 import org.mockito.Mockito;
@@ -52,6 +62,11 @@ class TestStorageStub extends StorageStub {
   UnaryCallable<MoveObjectRequest, Object> moveObjectCallable;
   UnaryCallable<RewriteObjectRequest, RewriteResponse> rewriteObjectCallable;
   UnaryCallable<ListObjectsRequest, ListObjectsResponse> listObjectsCallable;
+  ServerStreamingCallable<ReadObjectRequest, ReadObjectResponse> readObjectCallable;
+  ClientStreamingCallable<WriteObjectRequest, WriteObjectResponse> writeObjectCallable;
+  UnaryCallable<StartResumableWriteRequest, StartResumableWriteResponse>
+      startResumableWriteCallable;
+  UnaryCallable<QueryWriteStatusRequest, QueryWriteStatusResponse> queryWriteStatusCallable;
 
   @SuppressWarnings("unchecked")
   static <ReqT, RespT> UnaryCallable<ReqT, RespT> mockCallable() {
@@ -116,6 +131,28 @@ class TestStorageStub extends StorageStub {
   @Override
   public UnaryCallable<ListObjectsRequest, ListObjectsResponse> listObjectsCallable() {
     return listObjectsCallable;
+  }
+
+  @Override
+  public ServerStreamingCallable<ReadObjectRequest, ReadObjectResponse> readObjectCallable() {
+    return readObjectCallable;
+  }
+
+  @Override
+  public ClientStreamingCallable<WriteObjectRequest, WriteObjectResponse> writeObjectCallable() {
+    return writeObjectCallable;
+  }
+
+  @Override
+  public UnaryCallable<StartResumableWriteRequest, StartResumableWriteResponse>
+      startResumableWriteCallable() {
+    return startResumableWriteCallable;
+  }
+
+  @Override
+  public UnaryCallable<QueryWriteStatusRequest, QueryWriteStatusResponse>
+      queryWriteStatusCallable() {
+    return queryWriteStatusCallable;
   }
 
   @Override
