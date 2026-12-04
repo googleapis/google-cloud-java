@@ -75,15 +75,14 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
             ? metricsCtx.getOperationName()
             : defaultOperationName(method.getBareMethodName());
 
-    NetworkIoTracerFactory networkIoTracerFactory =
-        metrics.getNetworkIo() != null ? new NetworkIoTracerFactory() : null;
     CallOptions effectiveCallOptions =
-        networkIoTracerFactory != null
-            ? callOptions.withStreamTracerFactory(networkIoTracerFactory)
+        metrics.getNetworkIo() != null
+            ? callOptions.withStreamTracerFactory(new NetworkIoTracerFactory(metrics, otelContext))
             : callOptions;
 
     return new SimpleForwardingClientCall<ReqT, RespT>(next.newCall(method, effectiveCallOptions)) {
       private final AtomicBoolean ttfbRecorded = new AtomicBoolean(false);
+      private final AtomicBoolean ttfbReanchored = new AtomicBoolean(false);
       private final AtomicLong ttfbStartNanos = new AtomicLong();
       private final AtomicBoolean activeReleased = new AtomicBoolean(false);
 
@@ -134,7 +133,9 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
                 // The first response message from the server (including metadata-only
                 // responses for 0-byte objects) marks Time To First Byte (TTFB).
                 if (ttfbRecorded.compareAndSet(false, true)) {
-                  double ttfbSeconds = (clock.nanoTime() - ttfbStartNanos.get()) / 1_000_000_000.0;
+                  long ttfbStart = ttfbStartNanos.get();
+                  long now = clock.nanoTime();
+                  double ttfbSeconds = Math.max(0L, now - ttfbStart) / 1_000_000_000.0;
                   String networkPath = detectNetworkPath(getAttributes());
                   metrics.recordTtfb(otelContext, operationName, ttfbSeconds, networkPath);
                 }
@@ -170,13 +171,6 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
                     metrics.recordServerUnreached(
                         otelContext, operationName, networkPath, errorType);
                   }
-                  if (networkIoTracerFactory != null) {
-                    metrics.recordNetworkIo(
-                        otelContext,
-                        networkPath,
-                        networkIoTracerFactory.getOutboundBytes(),
-                        networkIoTracerFactory.getInboundBytes());
-                  }
                 } finally {
                   releaseActive();
                   super.onClose(status, trailers);
@@ -188,10 +182,22 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
       @Override
       public void sendMessage(ReqT message) {
-        if (!ttfbRecorded.get() && isWriteFlush(message)) {
+        if (!ttfbRecorded.get()
+            && isWriteFlush(message)
+            && ttfbReanchored.compareAndSet(false, true)) {
           ttfbStartNanos.set(clock.nanoTime());
         }
         super.sendMessage(message);
+      }
+
+      @Override
+      public void halfClose() {
+        if (method.getType() == MethodDescriptor.MethodType.CLIENT_STREAMING
+            && !ttfbRecorded.get()
+            && ttfbReanchored.compareAndSet(false, true)) {
+          ttfbStartNanos.set(clock.nanoTime());
+        }
+        super.halfClose();
       }
     };
   }
@@ -277,7 +283,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
     if (StorageClientMetrics.NETWORK_PATH_DIRECTPATH.equals(networkPath)) {
       boolean reached =
           hasServerDuration || receivedServerHeaders || !trailers.keys().isEmpty() || status.isOk();
-      return !reached && isPreServerErrorType(errorType);
+      return !reached && StorageErrorTypeMapper.isPreServerErrorType(errorType);
     }
     boolean hasUploadId =
         headerHasUploadId || hasNonEmptyMetadata(trailers, UPLOADER_UPLOAD_ID_KEY);
@@ -291,26 +297,43 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
         || StorageErrorTypeMapper.STATUS_DEADLINE_EXCEEDED.equals(errorType);
   }
 
-  private static boolean isPreServerErrorType(String errorType) {
-    return StorageErrorTypeMapper.STATUS_AUTHENTICATION_ERROR.equals(errorType)
-        || StorageErrorTypeMapper.STATUS_TLS_FAILURE.equals(errorType)
-        || StorageErrorTypeMapper.STATUS_DNS_FAILURE.equals(errorType)
-        || StorageErrorTypeMapper.STATUS_CONNECTION_ERROR.equals(errorType);
-  }
-
   private static boolean hasNonEmptyMetadata(Metadata metadata, Metadata.Key<String> key) {
     String value = metadata.get(key);
     return value != null && !value.isEmpty();
   }
 
+  /**
+   * {@link ClientStreamTracer.Factory} that tracks gRPC framed/deframed message wire bytes per
+   * stream via {@link ClientStreamTracer#outboundWireSize} and {@link
+   * ClientStreamTracer#inboundWireSize} (excluding unconsumed HTTP/2 flow-control window bytes and
+   * TLS overhead). Uses the public gRPC {@link ClientStreamTracer} API rather than hooking {@code
+   * grpc-netty-shaded} socket internals, matching {@code grpc-java} OpenTelemetry conventions, and
+   * attributes bytes to each stream's transport {@code network.path} on {@link
+   * ClientStreamTracer#streamClosed}.
+   */
   private static final class NetworkIoTracerFactory extends ClientStreamTracer.Factory {
-    private final AtomicLong outboundBytes = new AtomicLong();
-    private final AtomicLong inboundBytes = new AtomicLong();
+    private final StorageClientMetrics metrics;
+    private final Context otelContext;
+
+    NetworkIoTracerFactory(StorageClientMetrics metrics, Context otelContext) {
+      this.metrics = metrics;
+      this.otelContext = otelContext;
+    }
 
     @Override
     public ClientStreamTracer newClientStreamTracer(
         ClientStreamTracer.StreamInfo info, Metadata headers) {
       return new ClientStreamTracer() {
+        private final AtomicLong outboundBytes = new AtomicLong();
+        private final AtomicLong inboundBytes = new AtomicLong();
+        private final AtomicBoolean flushed = new AtomicBoolean(false);
+        private volatile String streamNetworkPath = StorageClientMetrics.NETWORK_PATH_UNKNOWN;
+
+        @Override
+        public void streamCreated(Attributes transportAttrs, Metadata headers) {
+          streamNetworkPath = detectNetworkPath(transportAttrs);
+        }
+
         @Override
         public void outboundWireSize(long bytes) {
           if (bytes > 0) {
@@ -324,15 +347,15 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
             inboundBytes.addAndGet(bytes);
           }
         }
+
+        @Override
+        public void streamClosed(Status status) {
+          if (flushed.compareAndSet(false, true)) {
+            metrics.recordNetworkIo(
+                otelContext, streamNetworkPath, outboundBytes.get(), inboundBytes.get());
+          }
+        }
       };
-    }
-
-    long getOutboundBytes() {
-      return outboundBytes.get();
-    }
-
-    long getInboundBytes() {
-      return inboundBytes.get();
     }
   }
 }
