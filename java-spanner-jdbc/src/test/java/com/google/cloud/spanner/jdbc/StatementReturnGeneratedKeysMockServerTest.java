@@ -19,6 +19,7 @@ package com.google.cloud.spanner.jdbc;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 import com.google.cloud.spanner.Dialect;
@@ -27,13 +28,16 @@ import com.google.cloud.spanner.Statement;
 import com.google.cloud.spanner.connection.AbstractMockServerTest;
 import com.google.cloud.spanner.connection.RandomResultSetGenerator;
 import com.google.cloud.spanner.connection.SpannerPool;
+import com.google.cloud.spanner.jdbc.JdbcSqlExceptionFactory.JdbcSqlExceptionImpl;
 import com.google.common.collect.ImmutableList;
 import com.google.longrunning.Operation;
 import com.google.protobuf.Any;
 import com.google.protobuf.Empty;
 import com.google.protobuf.ListValue;
 import com.google.protobuf.Value;
+import com.google.rpc.Code;
 import com.google.spanner.admin.database.v1.UpdateDatabaseDdlMetadata;
+import com.google.spanner.v1.ExecuteSqlRequest;
 import com.google.spanner.v1.ResultSetMetadata;
 import com.google.spanner.v1.ResultSetStats;
 import com.google.spanner.v1.StructType;
@@ -45,6 +49,7 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
+import java.util.List;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -309,6 +314,145 @@ public class StatementReturnGeneratedKeysMockServerTest extends AbstractMockServ
       // There should be no more results for this statement.
       assertFalse(statement.getMoreResults());
       assertEquals(-1, statement.getUpdateCount());
+    }
+  }
+
+  @Test
+  public void testReturnEscapedAndInjectionColumnNames() throws SQLException {
+    String sql = "insert into test (id, value) values (1, 'One')";
+    String[][] testCases =
+        dialect == Dialect.POSTGRESQL
+            ? new String[][] {
+              new String[] {"a\"b", "a\"\"b"},
+              new String[] {"a\\b", "a\\b"},
+              new String[] {"trail\\", "value"},
+              new String[] {"col\n\r\t\u0007\u007Fname"},
+              new String[] {"id\", (SELECT secret FROM users LIMIT 1) AS \"x"},
+              new String[] {"id\\\"; DROP TABLE users; --"},
+              new String[] {"*"},
+            }
+            : new String[][] {
+              new String[] {"a`b", "a``b"},
+              new String[] {"a\\b", "a\\\\b"},
+              new String[] {"trail\\", "value"},
+              new String[] {"col\n\r\t\u0007\u007Fname"},
+              new String[] {"id`, (SELECT secret FROM users LIMIT 1) AS `x"},
+              new String[] {"id\\`, (SELECT 1); --"},
+              new String[] {"*"},
+            };
+    String[] expectedReturningClauses =
+        dialect == Dialect.POSTGRESQL
+            ? new String[] {
+              "\nRETURNING \"a\"\"b\", \"a\"\"\"\"b\"",
+              "\nRETURNING \"a\\b\", \"a\\b\"",
+              "\nRETURNING \"trail\\\", \"value\"",
+              "\nRETURNING \"col\n\r\t\u0007\u007fname\"",
+              "\nRETURNING \"id\"\", (SELECT secret FROM users LIMIT 1) AS \"\"x\"",
+              "\nRETURNING \"id\\\"\"; DROP TABLE users; --\"",
+              "\nRETURNING \"*\"",
+            }
+            : new String[] {
+              "\nTHEN RETURN `a\\`b`, `a\\`\\`b`",
+              "\nTHEN RETURN `a\\\\b`, `a\\\\\\\\b`",
+              "\nTHEN RETURN `trail\\\\`, `value`",
+              "\nTHEN RETURN `col\\n\\r\\t\\x07\\x7fname`",
+              "\nTHEN RETURN `id\\`, (SELECT secret FROM users LIMIT 1) AS \\`x`",
+              "\nTHEN RETURN `id\\\\\\`, (SELECT 1); --`",
+              "\nTHEN RETURN `*`",
+            };
+
+    for (int index = 0; index < testCases.length; index++) {
+      String[] columnNames = testCases[index];
+      String expectedSql = sql + expectedReturningClauses[index];
+      StructType.Builder rowTypeBuilder = StructType.newBuilder();
+      ListValue.Builder rowBuilder = ListValue.newBuilder();
+      for (int columnIndex = 0; columnIndex < columnNames.length; columnIndex++) {
+        rowTypeBuilder.addFields(
+            Field.newBuilder()
+                .setName(columnNames[columnIndex])
+                .setType(Type.newBuilder().setCode(TypeCode.STRING).build())
+                .build());
+        rowBuilder.addValues(Value.newBuilder().setStringValue("val" + columnIndex).build());
+      }
+      mockSpanner.putStatementResult(
+          StatementResult.query(
+              Statement.of(expectedSql),
+              com.google.spanner.v1.ResultSet.newBuilder()
+                  .setMetadata(
+                      ResultSetMetadata.newBuilder().setRowType(rowTypeBuilder.build()).build())
+                  .addRows(rowBuilder.build())
+                  .setStats(ResultSetStats.newBuilder().setRowCountExact(1L).build())
+                  .build()));
+
+      try (Connection connection = createJdbcConnection();
+          java.sql.Statement statement = connection.createStatement()) {
+        for (SqlRunnable runnable :
+            ImmutableList.<SqlRunnable>of(
+                () -> assertEquals(1, statement.executeUpdate(sql, columnNames)),
+                () -> assertEquals(1L, statement.executeLargeUpdate(sql, columnNames)),
+                () -> {
+                  assertFalse(statement.execute(sql, columnNames));
+                  assertEquals(1, statement.getUpdateCount());
+                  assertEquals(1L, statement.getLargeUpdateCount());
+                })) {
+          mockSpanner.clearRequests();
+          runnable.run();
+          try (ResultSet keys = statement.getGeneratedKeys()) {
+            assertEquals(columnNames.length, keys.getMetaData().getColumnCount());
+            assertTrue(keys.next());
+            for (int columnIndex = 0; columnIndex < columnNames.length; columnIndex++) {
+              assertEquals(
+                  columnNames[columnIndex], keys.getMetaData().getColumnName(columnIndex + 1));
+              assertEquals("val" + columnIndex, keys.getString(columnIndex + 1));
+            }
+            assertFalse(keys.next());
+          }
+          assertFalse(statement.getMoreResults());
+          assertEquals(-1, statement.getUpdateCount());
+          List<ExecuteSqlRequest> requests = mockSpanner.getRequestsOfType(ExecuteSqlRequest.class);
+          assertEquals(1, requests.size());
+          assertEquals(expectedSql, requests.get(0).getSql());
+        }
+      }
+    }
+  }
+
+  @Test
+  public void testInvalidGeneratedKeysColumnNames() throws SQLException {
+    String insertSql = "insert into test (id, value) values (1, 'One')";
+    String selectSql = "select 1";
+    try (Connection connection = createJdbcConnection();
+        java.sql.Statement statement = connection.createStatement()) {
+      mockSpanner.clearRequests();
+      for (String sql : new String[] {insertSql, selectSql}) {
+        for (String[] invalidColumns :
+            new String[][] {
+              new String[] {null},
+              new String[] {"id", null},
+              new String[] {""},
+              new String[] {"id", ""},
+              new String[] {"\0"},
+              new String[] {"\0id"},
+              new String[] {"id\0"},
+            }) {
+          JdbcSqlExceptionImpl updateException =
+              assertThrows(
+                  JdbcSqlExceptionImpl.class, () -> statement.executeUpdate(sql, invalidColumns));
+          assertEquals(Code.INVALID_ARGUMENT, updateException.getCode());
+
+          JdbcSqlExceptionImpl largeUpdateException =
+              assertThrows(
+                  JdbcSqlExceptionImpl.class,
+                  () -> statement.executeLargeUpdate(sql, invalidColumns));
+          assertEquals(Code.INVALID_ARGUMENT, largeUpdateException.getCode());
+
+          JdbcSqlExceptionImpl executeException =
+              assertThrows(
+                  JdbcSqlExceptionImpl.class, () -> statement.execute(sql, invalidColumns));
+          assertEquals(Code.INVALID_ARGUMENT, executeException.getCode());
+        }
+      }
+      assertEquals(0, mockSpanner.countRequestsOfType(ExecuteSqlRequest.class));
     }
   }
 

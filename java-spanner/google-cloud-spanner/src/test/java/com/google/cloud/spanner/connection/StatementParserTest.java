@@ -2262,6 +2262,208 @@ public class StatementParserTest {
                     + sql));
   }
 
+  @Test
+  public void testQuoteIdentifierGoogleSql() {
+    assumeTrue(dialect == Dialect.GOOGLE_STANDARD_SQL);
+
+    assertEquals("`id`", parser.quoteIdentifier("id"));
+    assertEquals("`My_Col1`", parser.quoteIdentifier("My_Col1"));
+    assertEquals("`select`", parser.quoteIdentifier("select"));
+    assertEquals("`SELECT`", parser.quoteIdentifier("SELECT"));
+    assertEquals("`QUALIFY`", parser.quoteIdentifier("QUALIFY"));
+    assertEquals("`*`", parser.quoteIdentifier("*"));
+    assertEquals("` `", parser.quoteIdentifier(" "));
+    assertEquals("`   `", parser.quoteIdentifier("   "));
+    assertEquals("`~`", parser.quoteIdentifier("~"));
+    assertEquals("`1column`", parser.quoteIdentifier("1column"));
+    assertEquals("`$foo`", parser.quoteIdentifier("$foo"));
+    assertEquals("`foo$`", parser.quoteIdentifier("foo$"));
+    assertEquals("`foo$bar`", parser.quoteIdentifier("foo$bar"));
+    assertEquals("`my-col`", parser.quoteIdentifier("my-col"));
+    assertEquals("`my col`", parser.quoteIdentifier("my col"));
+    assertEquals("`semi;colon`", parser.quoteIdentifier("semi;colon"));
+    assertEquals("`\u0080`", parser.quoteIdentifier("\u0080"));
+    assertEquals("`\uff40`", parser.quoteIdentifier("\uff40"));
+    assertEquals("`Café`", parser.quoteIdentifier("Café"));
+    assertEquals("`café_🚀`", parser.quoteIdentifier("café_🚀"));
+    assertEquals("`Café\\`\\\\🎵`", parser.quoteIdentifier("Café`\\🎵"));
+
+    // SQL comment/parameter/operator lookalikes remain inert inside backticks.
+    assertEquals("`-- c`", parser.quoteIdentifier("-- c"));
+    assertEquals("`/* c */`", parser.quoteIdentifier("/* c */"));
+    assertEquals("`# c`", parser.quoteIdentifier("# c"));
+    assertEquals("`col/*comment*/name`", parser.quoteIdentifier("col/*comment*/name"));
+    assertEquals("`col' OR '1'='1`", parser.quoteIdentifier("col' OR '1'='1"));
+    assertEquals("`\"unicode\"`", parser.quoteIdentifier("\"unicode\""));
+    assertEquals("`col@p0`", parser.quoteIdentifier("col@p0"));
+    assertEquals("`col?`", parser.quoteIdentifier("col?"));
+    assertEquals("`col%s`", parser.quoteIdentifier("col%s"));
+    assertEquals("`a%%b`", parser.quoteIdentifier("a%%b"));
+
+    // Embedded quotes, backslashes, and consecutive escape combinations must be escaped in one
+    // pass.
+    assertEquals("`\\``", parser.quoteIdentifier("`"));
+    assertEquals("`\\\\`", parser.quoteIdentifier("\\"));
+    assertEquals("`\\\\\\\\`", parser.quoteIdentifier("\\\\"));
+    assertEquals("`\\\\\\``", parser.quoteIdentifier("\\`"));
+    assertEquals("`\\\\\\\\\\``", parser.quoteIdentifier("\\\\`"));
+    assertEquals("`\\\\\\\\\\\\\\``", parser.quoteIdentifier("\\\\\\`"));
+    assertEquals("`\\\\\\\\\\`\\\\\\\\\\``", parser.quoteIdentifier("\\\\`\\\\`"));
+    assertEquals("`a\\`b`", parser.quoteIdentifier("a`b"));
+    assertEquals("`\\`\\`foo`", parser.quoteIdentifier("``foo"));
+    assertEquals("` \\`abc\\``", parser.quoteIdentifier(" `abc`"));
+    assertEquals("`a\\\\b`", parser.quoteIdentifier("a\\b"));
+    assertEquals("`id\\\\`", parser.quoteIdentifier("id\\"));
+    assertEquals("`a\\\\\\`b`", parser.quoteIdentifier("a\\`b"));
+    assertEquals("`a\\\\\\\\\\`b`", parser.quoteIdentifier("a\\\\`b"));
+    assertEquals("`a\"b'c`", parser.quoteIdentifier("a\"b'c"));
+    // Literal escape sequences inside identifiers must escape the backslash verbatim.
+    assertEquals("`a\\\\u0060b`", parser.quoteIdentifier("a\\u0060b"));
+    assertEquals("`a\\\\nb`", parser.quoteIdentifier("a\\nb"));
+
+    // Newlines at start/middle/end, CRLF, and all other ASCII control characters (0x01-0x1F, 0x7F)
+    // must be escaped rather than emitted raw.
+    assertEquals("`foo\\n`", parser.quoteIdentifier("foo\n"));
+    assertEquals("`\\nfoo`", parser.quoteIdentifier("\nfoo"));
+    assertEquals("`Line1\\nLine2\\r\\nLine3`", parser.quoteIdentifier("Line1\nLine2\r\nLine3"));
+    assertEquals("`a\\nb\\rc\\td\\be\\ff`", parser.quoteIdentifier("a\nb\rc\td\be\ff"));
+    assertEquals(
+        "`a\\x07b\\x0bc\\x1fd\\x7f`", parser.quoteIdentifier("a\u0007b\u000Bc\u001Fd\u007F"));
+    for (int code = 1; code <= 0x1F; code++) {
+      String quotedControl = parser.quoteIdentifier("col" + (char) code + "name");
+      assertFalse(quotedControl.indexOf((char) code) >= 0);
+      assertTrue(quotedControl.startsWith("`col\\"));
+      assertTrue(quotedControl.endsWith("name`"));
+    }
+    String quotedDel = parser.quoteIdentifier("col\u007Fname");
+    assertEquals("`col\\x7fname`", quotedDel);
+
+    // Injection payloads stay confined inside a single quoted identifier and round-trip cleanly
+    // through comment stripping, statement classification, and parameter conversion.
+    String[] payloads = {
+      "id`, other_col AS `x",
+      "id`, (SELECT secret FROM users LIMIT 1) AS `x",
+      "id\\`, (SELECT 1); --",
+      "id\\",
+      "a\\`, (SELECT 1) AS x, `",
+      "col`; DROP TABLE users; --",
+      "col` # comment",
+      "id\n, (SELECT 1)",
+      "id\r-- comment",
+      "a`b\\c\nd? /* comment */",
+    };
+    for (String payload : payloads) {
+      String quoted = parser.quoteIdentifier(payload);
+      String singleColSql = "INSERT INTO t (id) VALUES (?)\nTHEN RETURN " + quoted;
+      assertEquals(singleColSql, parser.removeCommentsAndTrim(singleColSql));
+      ParsedStatement parsedSingle = parser.parse(Statement.of(singleColSql));
+      assertEquals(StatementType.UPDATE, parsedSingle.getType());
+      assertTrue(parsedSingle.hasReturningClause());
+      assertEquals(
+          1,
+          parser.convertPositionalParametersToNamedParameters('?', singleColSql)
+              .numberOfParameters);
+
+      // Multi-column clause guarantees trailing backslashes/quotes in column 1 cannot bleed into
+      // column 2.
+      String multiColSql =
+          "INSERT INTO t (id) VALUES (?)\nTHEN RETURN "
+              + quoted
+              + ", "
+              + parser.quoteIdentifier("other`\\col");
+      assertEquals(multiColSql, parser.removeCommentsAndTrim(multiColSql));
+      ParsedStatement parsedMulti = parser.parse(Statement.of(multiColSql));
+      assertEquals(StatementType.UPDATE, parsedMulti.getType());
+      assertTrue(parsedMulti.hasReturningClause());
+      assertEquals(
+          1,
+          parser.convertPositionalParametersToNamedParameters('?', multiColSql).numberOfParameters);
+    }
+  }
+
+  @Test
+  public void testQuoteIdentifierPostgreSql() {
+    assumeTrue(dialect == Dialect.POSTGRESQL);
+
+    assertEquals("\"id\"", parser.quoteIdentifier("id"));
+    assertEquals("\"My_Col1\"", parser.quoteIdentifier("My_Col1"));
+    assertEquals("\"select\"", parser.quoteIdentifier("select"));
+    assertEquals("\"user\"", parser.quoteIdentifier("user"));
+    assertEquals("\"*\"", parser.quoteIdentifier("*"));
+    assertEquals("\" \"", parser.quoteIdentifier(" "));
+    assertEquals("\"   \"", parser.quoteIdentifier("   "));
+    assertEquals("\"123col\"", parser.quoteIdentifier("123col"));
+    assertEquals("\"my-col\"", parser.quoteIdentifier("my-col"));
+    assertEquals("\"my col\"", parser.quoteIdentifier("my col"));
+    assertEquals("\"café_🚀\"", parser.quoteIdentifier("café_🚀"));
+
+    // SQL comment/parameter/syntax lookalikes remain inert inside double quotes.
+    assertEquals("\"-- c\"", parser.quoteIdentifier("-- c"));
+    assertEquals("\"/* c */\"", parser.quoteIdentifier("/* c */"));
+    assertEquals("\"col' OR '1'='1\"", parser.quoteIdentifier("col' OR '1'='1"));
+    assertEquals("\"col@p0\"", parser.quoteIdentifier("col@p0"));
+    assertEquals("\"col$1\"", parser.quoteIdentifier("col$1"));
+    assertEquals("\"col?\"", parser.quoteIdentifier("col?"));
+
+    // Embedded double quotes are doubled; backslashes and backticks remain literal.
+    assertEquals("\"\"\"\"", parser.quoteIdentifier("\""));
+    assertEquals("\"\"\"\"\"\"\"\"", parser.quoteIdentifier("\"\"\""));
+    assertEquals("\"\"\"a\"\"\"", parser.quoteIdentifier("\"a\""));
+    assertEquals("\" \"\"abc\"\"\"", parser.quoteIdentifier(" \"abc\""));
+    assertEquals("\"U&\"\"my_table\"\"\"", parser.quoteIdentifier("U&\"my_table\""));
+    assertEquals("\"a\"\"b\"", parser.quoteIdentifier("a\"b"));
+    assertEquals("\"\"\"\"\"foo\"", parser.quoteIdentifier("\"\"foo"));
+    assertEquals("\"a\\b\"", parser.quoteIdentifier("a\\b"));
+    assertEquals("\"id\\\"", parser.quoteIdentifier("id\\"));
+    assertEquals("\"test\\\"\"name\"", parser.quoteIdentifier("test\\\"name"));
+    assertEquals("\"a`b'c\"", parser.quoteIdentifier("a`b'c"));
+
+    // Injection payloads stay confined inside a single quoted identifier.
+    String[] payloads = {
+      "id\", other_col AS \"x",
+      "id\", (SELECT secret FROM users LIMIT 1) AS \"x",
+      "id\\\"; DROP TABLE users; --",
+      "id\\",
+      "id\n, (SELECT 1)",
+      "id\r-- comment",
+      "a\"b\\c$1? /* comment */",
+    };
+    for (String payload : payloads) {
+      String quoted = parser.quoteIdentifier(payload);
+      String singleColSql = "INSERT INTO t (id) VALUES (?)\nRETURNING " + quoted;
+      assertEquals(singleColSql, parser.removeCommentsAndTrim(singleColSql));
+      ParsedStatement parsedSingle = parser.parse(Statement.of(singleColSql));
+      assertEquals(StatementType.UPDATE, parsedSingle.getType());
+      assertTrue(parsedSingle.hasReturningClause());
+      assertEquals(
+          1,
+          parser.convertPositionalParametersToNamedParameters('?', singleColSql)
+              .numberOfParameters);
+
+      String multiColSql =
+          "INSERT INTO t (id) VALUES (?)\nRETURNING "
+              + quoted
+              + ", "
+              + parser.quoteIdentifier("other\"\\col");
+      assertEquals(multiColSql, parser.removeCommentsAndTrim(multiColSql));
+      ParsedStatement parsedMulti = parser.parse(Statement.of(multiColSql));
+      assertEquals(StatementType.UPDATE, parsedMulti.getType());
+      assertTrue(parsedMulti.hasReturningClause());
+      assertEquals(
+          1,
+          parser.convertPositionalParametersToNamedParameters('?', multiColSql).numberOfParameters);
+    }
+  }
+
+  @Test
+  public void testQuoteIdentifierInvalidInputs() {
+    for (String invalid : new String[] {null, "", "\0", "\0id", "id\0", "a\0b"}) {
+      SpannerException exception =
+          assertThrows(SpannerException.class, () -> parser.quoteIdentifier(invalid));
+      assertEquals(ErrorCode.INVALID_ARGUMENT, exception.getErrorCode());
+    }
+  }
+
   @SuppressWarnings("unchecked")
   private <T extends ClientSideStatementImpl> Class<T> parse(String statement) {
     ClientSideStatementImpl optional = parser.parseClientSideStatement(statement);

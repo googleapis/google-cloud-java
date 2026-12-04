@@ -20,6 +20,7 @@ import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.junit.Assume.assumeFalse;
@@ -1537,6 +1538,193 @@ public class ITJdbcPreparedStatementTest extends ITAbstractJdbcTest {
         preparedStatement.setLong(1, 2L);
         assertEquals(1, preparedStatement.executeUpdate());
       }
+    }
+  }
+
+  @Test
+  public void test14_GeneratedKeys() throws SQLException {
+    boolean isPostgres = getDialect() == Dialect.POSTGRESQL;
+    // PostgreSQL folds unquoted DDL column names to lowercase.
+    String singerIdColumn = isPostgres ? "singerid" : "SingerId";
+    String firstNameColumn = isPostgres ? "firstname" : "FirstName";
+    String lastNameColumn = isPostgres ? "lastname" : "LastName";
+
+    try (Connection connection = createConnection(env, database)) {
+      try {
+        // PreparedStatement: INSERT with RETURN_GENERATED_KEYS, UPDATE and DELETE with columnNames
+        try (PreparedStatement insertStatement =
+            connection.prepareStatement(
+                "INSERT INTO Singers (SingerId, FirstName, LastName) VALUES (?, ?, ?)",
+                Statement.RETURN_GENERATED_KEYS)) {
+          insertStatement.setLong(1, 99999L);
+          insertStatement.setString(2, "Generated");
+          insertStatement.setString(3, "Keys");
+          assertEquals(1, insertStatement.executeUpdate());
+          try (ResultSet keys = insertStatement.getGeneratedKeys()) {
+            assertEquals(5, keys.getMetaData().getColumnCount());
+            assertTrue(keys.next());
+            assertEquals(99999L, keys.getLong(singerIdColumn));
+            assertEquals("Generated", keys.getString(firstNameColumn));
+            assertEquals("Keys", keys.getString(lastNameColumn));
+            assertFalse(keys.next());
+          }
+        }
+
+        try (PreparedStatement updateStatement =
+            connection.prepareStatement(
+                "UPDATE Singers SET FirstName = ? WHERE SingerId = ?",
+                new String[] {firstNameColumn, lastNameColumn})) {
+          updateStatement.setString(1, "Updated");
+          updateStatement.setLong(2, 99999L);
+          assertEquals(1L, updateStatement.executeLargeUpdate());
+          try (ResultSet keys = updateStatement.getGeneratedKeys()) {
+            assertEquals(2, keys.getMetaData().getColumnCount());
+            assertTrue(keys.next());
+            assertEquals("Updated", keys.getString(1));
+            assertEquals("Keys", keys.getString(2));
+            assertFalse(keys.next());
+          }
+        }
+
+        try (PreparedStatement deleteStatement =
+            connection.prepareStatement(
+                "DELETE FROM Singers WHERE SingerId = ?", new String[] {singerIdColumn})) {
+          deleteStatement.setLong(1, 99999L);
+          assertFalse(deleteStatement.execute());
+          assertEquals(1, deleteStatement.getUpdateCount());
+          try (ResultSet keys = deleteStatement.getGeneratedKeys()) {
+            assertEquals(1, keys.getMetaData().getColumnCount());
+            assertTrue(keys.next());
+            assertEquals(99999L, keys.getLong(1));
+            assertFalse(keys.next());
+          }
+        }
+
+        // Statement: INSERT with RETURN_GENERATED_KEYS, UPDATE and DELETE with columnNames
+        try (Statement statement = connection.createStatement()) {
+          assertEquals(
+              1,
+              statement.executeUpdate(
+                  "INSERT INTO Singers (SingerId, FirstName, LastName) "
+                      + "VALUES (99998, 'StmtFirst', 'StmtLast')",
+                  Statement.RETURN_GENERATED_KEYS));
+          try (ResultSet keys = statement.getGeneratedKeys()) {
+            assertEquals(5, keys.getMetaData().getColumnCount());
+            assertTrue(keys.next());
+            assertEquals(99998L, keys.getLong(singerIdColumn));
+            assertEquals("StmtFirst", keys.getString(firstNameColumn));
+            assertEquals("StmtLast", keys.getString(lastNameColumn));
+            assertFalse(keys.next());
+          }
+
+          assertEquals(
+              1L,
+              statement.executeLargeUpdate(
+                  "UPDATE Singers SET FirstName = 'StmtUpdated' WHERE SingerId = 99998",
+                  new String[] {firstNameColumn}));
+          try (ResultSet keys = statement.getGeneratedKeys()) {
+            assertEquals(1, keys.getMetaData().getColumnCount());
+            assertTrue(keys.next());
+            assertEquals("StmtUpdated", keys.getString(1));
+            assertFalse(keys.next());
+          }
+
+          assertFalse(
+              statement.execute(
+                  "DELETE FROM Singers WHERE SingerId = 99998",
+                  new String[] {singerIdColumn, lastNameColumn}));
+          assertEquals(1, statement.getUpdateCount());
+          try (ResultSet keys = statement.getGeneratedKeys()) {
+            assertEquals(2, keys.getMetaData().getColumnCount());
+            assertTrue(keys.next());
+            assertEquals(99998L, keys.getLong(1));
+            assertEquals("StmtLast", keys.getString(2));
+            assertFalse(keys.next());
+          }
+        }
+
+        // Verify literal "*" and injection/control-character payloads are quoted as literal
+        // column identifiers and fail with an unrecognized column error (not wildcard expansion,
+        // SQL injection breakout, or SQL syntax error).
+        String[] payloads =
+            isPostgres
+                ? new String[] {
+                  "*",
+                  "singerid\", (SELECT 1) AS \"x",
+                  "SingerId\\`, (SELECT 1); --",
+                  "singerid\\\"; (SELECT 1); --",
+                  "col\n\r\t\u0007\u007Fname",
+                }
+                : new String[] {
+                  "*",
+                  "SingerId`, (SELECT 1) AS `x",
+                  "SingerId\\`, (SELECT 1); --",
+                  "col\n\r\t\u0007\u007Fname",
+                };
+
+        for (String payload : payloads) {
+          try (PreparedStatement insertStatement =
+              connection.prepareStatement(
+                  "INSERT INTO Singers (SingerId, FirstName, LastName) VALUES (?, ?, ?)",
+                  new String[] {payload})) {
+            insertStatement.setLong(1, 99997L);
+            insertStatement.setString(2, "Injected");
+            insertStatement.setString(3, "Test");
+            SQLException exception =
+                assertThrows(SQLException.class, insertStatement::executeUpdate);
+            assertUnrecognizedColumnException(exception);
+          }
+        }
+
+        try (Statement statement = connection.createStatement()) {
+          for (String payload : payloads) {
+            SQLException exception =
+                assertThrows(
+                    SQLException.class,
+                    () ->
+                        statement.executeUpdate(
+                            "INSERT INTO Singers (SingerId, FirstName, LastName) "
+                                + "VALUES (99997, 'Injected', 'Test')",
+                            new String[] {payload}));
+            assertUnrecognizedColumnException(exception);
+          }
+        }
+
+        try (PreparedStatement checkStatement =
+            connection.prepareStatement("SELECT COUNT(*) FROM Singers WHERE SingerId = ?")) {
+          checkStatement.setLong(1, 99997L);
+          try (ResultSet resultSet = checkStatement.executeQuery()) {
+            assertTrue(resultSet.next());
+            assertEquals(0L, resultSet.getLong(1));
+          }
+        }
+      } finally {
+        try (PreparedStatement cleanupStatement =
+            connection.prepareStatement("DELETE FROM Singers WHERE SingerId IN (?, ?, ?)")) {
+          cleanupStatement.setLong(1, 99997L);
+          cleanupStatement.setLong(2, 99998L);
+          cleanupStatement.setLong(3, 99999L);
+          cleanupStatement.executeUpdate();
+        }
+      }
+    }
+  }
+
+  private void assertUnrecognizedColumnException(SQLException exception) {
+    String message = exception.getMessage() == null ? "" : exception.getMessage();
+    String lowerCaseMessage = message.toLowerCase();
+    assertFalse(
+        "Unexpected SQL syntax error: " + message, lowerCaseMessage.contains("syntax error"));
+    if (getDialect() == Dialect.POSTGRESQL) {
+      assertTrue(
+          "Expected unrecognized column error, got: " + message,
+          lowerCaseMessage.contains("does not exist")
+              || lowerCaseMessage.contains("unrecognized name")
+              || lowerCaseMessage.contains("not found"));
+    } else {
+      assertTrue(
+          "Expected unrecognized column error, got: " + message,
+          message.contains("Unrecognized name") || lowerCaseMessage.contains("not found"));
     }
   }
 
