@@ -180,17 +180,16 @@ final class GrpcChannelTelemetry {
 
   static String logChannelConfiguration(
       InstantiatingGrpcChannelProvider baseProvider,
-      @Nullable Credentials credentials,
+      Credentials credentials,
       boolean attemptDirectPathXdsOverInterconnect) {
     InstantiatingGrpcChannelProvider telemetryProvider =
-        (credentials == null || credentials instanceof NoCredentials)
+        credentials instanceof NoCredentials
             ? baseProvider
             : (InstantiatingGrpcChannelProvider) baseProvider.withCredentials(credentials);
     boolean interconnectEnabled =
         isDirectPathInterconnectEnabled(attemptDirectPathXdsOverInterconnect);
-    boolean grpcSupportsForceXds = grpcForceXdsIsSupported();
     String effectiveTarget = resolveEffectiveTarget(telemetryProvider, interconnectEnabled);
-    logChannelConfiguration(effectiveTarget, interconnectEnabled, grpcSupportsForceXds);
+    logChannelConfiguration(effectiveTarget, interconnectEnabled, grpcForceXdsIsSupported());
     return effectiveTarget;
   }
 
@@ -200,18 +199,6 @@ final class GrpcChannelTelemetry {
     String effectiveAuthority = extractHost(effectiveEndpoint);
     String grpcVersion = GrpcUtil.getGrpcBuildVersion().toString();
 
-    if (!grpcSupportsForceXds
-        && (interconnectEnabled || requestedTransport == TransportType.DIRECT_PATH_INTERCONNECT)) {
-      LOG.log(
-          Level.WARNING,
-          "DirectPath over Interconnect requires a gRPC version supporting force-xds (found "
-              + grpcVersion
-              + "). The force-xds query parameter will be ignored by the google-c2p resolver;"
-              + " outside GCE this channel will fall back to CloudPath, and on GCE it will use"
-              + " standard DirectPath. endpoint="
-              + effectiveEndpoint);
-      return;
-    }
     if (interconnectEnabled && requestedTransport != TransportType.DIRECT_PATH_INTERCONNECT) {
       LOG.log(
           Level.WARNING,
@@ -219,6 +206,19 @@ final class GrpcChannelTelemetry {
               + " it. Check whether a custom endpoint, non-default universe domain, disabled"
               + " DirectPath, or unauthenticated credentials overrode the DirectPath over"
               + " Interconnect target. requested_transport_type="
+              + requestedTransport
+              + ", endpoint="
+              + effectiveEndpoint);
+      return;
+    }
+    if (!grpcSupportsForceXds && requestedTransport == TransportType.DIRECT_PATH_INTERCONNECT) {
+      LOG.log(
+          Level.WARNING,
+          "DirectPath over Interconnect requires a gRPC version supporting force-xds (found "
+              + grpcVersion
+              + "). The force-xds query parameter will be ignored by the google-c2p resolver;"
+              + " outside GCE this channel will fall back to CloudPath, and on GCE it will use"
+              + " standard DirectPath. requested_transport_type="
               + requestedTransport
               + ", endpoint="
               + effectiveEndpoint);
@@ -243,8 +243,10 @@ final class GrpcChannelTelemetry {
               + grpcVersion);
       return;
     }
+    Level level =
+        requestedTransport == TransportType.DIRECT_PATH_INTERCONNECT ? Level.INFO : Level.CONFIG;
     LOG.log(
-        Level.INFO,
+        level,
         "Configured gRPC transport. requested_transport_type="
             + requestedTransport
             + ", endpoint="
@@ -259,10 +261,14 @@ final class GrpcChannelTelemetry {
 
   private static boolean detectGrpcForceXdsSupport() {
     try {
-      Class<?> clazz = Class.forName("io.grpc.googleapis.GoogleCloudToProdNameResolver");
+      Class<?> clazz =
+          Class.forName(
+              "io.grpc.googleapis.GoogleCloudToProdNameResolver",
+              /* initialize= */ false,
+              GrpcChannelTelemetry.class.getClassLoader());
       clazz.getDeclaredField("forceXds");
       return true;
-    } catch (Throwable e) {
+    } catch (ReflectiveOperationException | LinkageError | SecurityException e) {
       return false;
     }
   }

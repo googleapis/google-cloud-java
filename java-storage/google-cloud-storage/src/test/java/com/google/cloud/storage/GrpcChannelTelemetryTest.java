@@ -31,6 +31,7 @@ import java.util.List;
 import java.util.logging.Handler;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
+import org.checkerframework.checker.nullness.qual.Nullable;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -139,19 +140,34 @@ public final class GrpcChannelTelemetryTest {
   }
 
   @Test
-  public void logChannelConfiguration_validConfigurations_logInfo() {
+  public void logChannelConfiguration_validConfigurations_logExpectedLevel() {
     Object[][] cases = {
-      {"storage.googleapis.com:443", false, "CloudPath", "storage.googleapis.com"},
-      {"google-c2p:///storage.googleapis.com", false, "DirectPath", "storage.googleapis.com"},
+      {"storage.googleapis.com:443", false, Level.CONFIG, "CloudPath", "storage.googleapis.com"},
+      {
+        "google-c2p:///storage.googleapis.com",
+        false,
+        Level.CONFIG,
+        "DirectPath",
+        "storage.googleapis.com"
+      },
       {
         "google-c2p:///storage-direct.googleapis.com?force-xds",
         true,
+        Level.INFO,
+        "DirectPathInterconnect",
+        "storage-direct.googleapis.com"
+      },
+      {
+        "google-c2p:///storage-direct.googleapis.com?force-xds",
+        false,
+        Level.INFO,
         "DirectPathInterconnect",
         "storage-direct.googleapis.com"
       },
       {
         "google-c2p:///storage-preprod-direct.sandbox.googleapis.com?force-xds",
         true,
+        Level.INFO,
         "DirectPathInterconnect",
         "storage-preprod-direct.sandbox.googleapis.com"
       }
@@ -159,11 +175,12 @@ public final class GrpcChannelTelemetryTest {
     for (int i = 0; i < cases.length; i++) {
       String endpoint = (String) cases[i][0];
       boolean interconnectEnabled = (Boolean) cases[i][1];
-      String expectedTransport = (String) cases[i][2];
-      String expectedAuthority = (String) cases[i][3];
+      Level expectedLevel = (Level) cases[i][2];
+      String expectedTransport = (String) cases[i][3];
+      String expectedAuthority = (String) cases[i][4];
       GrpcChannelTelemetry.logChannelConfiguration(endpoint, interconnectEnabled, true);
       LogRecord record = logHandler.records.get(i);
-      assertWithMessage(endpoint).that(record.getLevel()).isEqualTo(Level.INFO);
+      assertWithMessage(endpoint).that(record.getLevel()).isEqualTo(expectedLevel);
       assertWithMessage(endpoint)
           .that(record.getMessage())
           .contains("Configured gRPC transport. requested_transport_type=" + expectedTransport);
@@ -171,51 +188,51 @@ public final class GrpcChannelTelemetryTest {
           .that(record.getMessage())
           .contains("authority=" + expectedAuthority);
     }
+    assertThat(logHandler.records).hasSize(cases.length);
   }
 
   @Test
   public void logChannelConfiguration_unsupportedGrpcForceXds_logsWarning() {
     GrpcChannelTelemetry.logChannelConfiguration(
         "google-c2p:///storage-direct.googleapis.com?force-xds", true, false);
-    assertThat(logHandler.records).hasSize(1);
-    assertThat(logHandler.records.get(0).getLevel()).isEqualTo(Level.WARNING);
-    assertThat(logHandler.records.get(0).getMessage())
-        .contains("DirectPath over Interconnect requires a gRPC version supporting force-xds");
+    assertSingleRecord(
+        Level.WARNING,
+        "DirectPath over Interconnect requires a gRPC version supporting force-xds",
+        "requested_transport_type=DirectPathInterconnect",
+        "endpoint=google-c2p:///storage-direct.googleapis.com?force-xds");
   }
 
   @Test
-  public void logChannelConfiguration_interconnectOverriddenByCloudPath_logsWarning() {
-    GrpcChannelTelemetry.logChannelConfiguration("storage.googleapis.com:443", true, true);
-    assertThat(logHandler.records).hasSize(1);
-    assertThat(logHandler.records.get(0).getLevel()).isEqualTo(Level.WARNING);
-    assertThat(logHandler.records.get(0).getMessage())
-        .contains(
-            "DirectPath over Interconnect is enabled, but the effective endpoint does not request"
-                + " it.");
-    assertThat(logHandler.records.get(0).getMessage())
-        .contains("requested_transport_type=CloudPath");
-  }
-
-  @Test
-  public void logChannelConfiguration_interconnectOverriddenByDirectPath_logsWarning() {
-    GrpcChannelTelemetry.logChannelConfiguration(
-        "google-c2p:///storage.googleapis.com", true, true);
-    assertThat(logHandler.records).hasSize(1);
-    assertThat(logHandler.records.get(0).getLevel()).isEqualTo(Level.WARNING);
-    assertThat(logHandler.records.get(0).getMessage())
-        .contains("requested_transport_type=DirectPath");
+  public void logChannelConfiguration_interconnectOverridden_logsOverrideWarning() {
+    Object[][] cases = {
+      {"storage.googleapis.com:443", false, "CloudPath"},
+      {"storage.googleapis.com:443", true, "CloudPath"},
+      {"google-c2p:///storage.googleapis.com", true, "DirectPath"}
+    };
+    for (Object[] c : cases) {
+      logHandler.records.clear();
+      String endpoint = (String) c[0];
+      boolean grpcSupportsForceXds = (Boolean) c[1];
+      String expectedTransport = (String) c[2];
+      GrpcChannelTelemetry.logChannelConfiguration(endpoint, true, grpcSupportsForceXds);
+      assertSingleRecord(
+          "endpoint=" + endpoint + ", forceXds=" + grpcSupportsForceXds,
+          Level.WARNING,
+          "DirectPath over Interconnect is enabled, but the effective endpoint does not request"
+              + " it.",
+          "requested_transport_type=" + expectedTransport,
+          "endpoint=" + endpoint);
+    }
   }
 
   @Test
   public void logChannelConfiguration_nonDirectAuthorityWithForceXds_logsWarning() {
     GrpcChannelTelemetry.logChannelConfiguration(
         "google-c2p:///storage.googleapis.com?force-xds", true, true);
-    assertThat(logHandler.records).hasSize(1);
-    assertThat(logHandler.records.get(0).getLevel()).isEqualTo(Level.WARNING);
-    assertThat(logHandler.records.get(0).getMessage())
-        .contains(
-            "DirectPath over Interconnect is active, but the channel authority is not a DirectPath"
-                + " over Interconnect host");
+    assertSingleRecord(
+        Level.WARNING,
+        "DirectPath over Interconnect is active, but the channel authority is not a DirectPath"
+            + " over Interconnect host");
   }
 
   @Test
@@ -257,47 +274,34 @@ public final class GrpcChannelTelemetryTest {
     assertThat(provider.canUseDirectPath()).isFalse();
     assertThat(GrpcChannelTelemetry.resolveEffectiveTarget(provider, true))
         .isEqualTo("storage.googleapis.com:443");
-    assertThat(logHandler.records).hasSize(1);
-    assertThat(logHandler.records.get(0).getLevel()).isEqualTo(Level.WARNING);
+    assertSingleRecord(
+        Level.WARNING,
+        "DirectPath over Interconnect is enabled, but the effective endpoint does not request it.",
+        "requested_transport_type=CloudPath",
+        "endpoint=storage.googleapis.com:443");
   }
 
   @Test
   public void grpcStorageOptions_directPathOverInterconnect_resolvesProdDirectTarget()
       throws Exception {
-    assumeDirectPathNotDisabledByEnv();
-    GrpcStorageOptions options =
-        StorageOptions.grpc()
-            .setAttemptDirectPathXdsOverInterconnect(true)
-            .setCredentials(GoogleCredentials.create(new AccessToken("fake-token", null)))
-            .build();
-    InstantiatingGrpcChannelProvider provider =
-        (InstantiatingGrpcChannelProvider)
-            options
-                .getStorageSettings()
-                .getTransportChannelProvider()
-                .withCredentials(options.getCredentials());
-    assertThat(GrpcChannelTelemetry.resolveEffectiveTarget(provider, true))
-        .isEqualTo("google-c2p:///storage-direct.googleapis.com?force-xds");
+    assertDirectPathOverInterconnectTarget(
+        null, "google-c2p:///storage-direct.googleapis.com?force-xds");
   }
 
   @Test
   public void grpcStorageOptions_directPathOverInterconnect_resolvesPreprodDirectTarget()
       throws Exception {
-    assumeDirectPathNotDisabledByEnv();
-    GrpcStorageOptions options =
-        StorageOptions.grpc()
-            .setHost("https://storage-preprod.sandbox.googleapis.com")
-            .setAttemptDirectPathXdsOverInterconnect(true)
-            .setCredentials(GoogleCredentials.create(new AccessToken("fake-token", null)))
-            .build();
-    InstantiatingGrpcChannelProvider provider =
-        (InstantiatingGrpcChannelProvider)
-            options
-                .getStorageSettings()
-                .getTransportChannelProvider()
-                .withCredentials(options.getCredentials());
-    assertThat(GrpcChannelTelemetry.resolveEffectiveTarget(provider, true))
-        .isEqualTo("google-c2p:///storage-preprod-direct.sandbox.googleapis.com?force-xds");
+    assertDirectPathOverInterconnectTarget(
+        "https://storage-preprod.sandbox.googleapis.com",
+        "google-c2p:///storage-preprod-direct.sandbox.googleapis.com?force-xds");
+  }
+
+  @Test
+  public void grpcStorageOptions_directPathOverInterconnect_doesNotDoubleRewriteDirectHost()
+      throws Exception {
+    assertDirectPathOverInterconnectTarget(
+        "https://storage-direct.googleapis.com",
+        "google-c2p:///storage-direct.googleapis.com?force-xds");
   }
 
   @Test
@@ -313,6 +317,50 @@ public final class GrpcChannelTelemetryTest {
             options.getStorageSettings().getTransportChannelProvider();
     assertThat(GrpcChannelTelemetry.resolveEffectiveTarget(provider, true))
         .isEqualTo("storage.googleapis.com:443");
+    assertSingleRecord(
+        Level.WARNING,
+        "DirectPath over Interconnect is enabled, but the effective endpoint does not request it.",
+        "requested_transport_type=CloudPath",
+        "endpoint=storage.googleapis.com:443");
+  }
+
+  private void assertDirectPathOverInterconnectTarget(
+      @Nullable String host, String expectedEndpoint) throws Exception {
+    assumeDirectPathNotDisabledByEnv();
+    GrpcStorageOptions.Builder builder =
+        StorageOptions.grpc()
+            .setAttemptDirectPathXdsOverInterconnect(true)
+            .setCredentials(GoogleCredentials.create(new AccessToken("fake-token", null)));
+    if (host != null) {
+      builder.setHost(host);
+    }
+    GrpcStorageOptions options = builder.build();
+    InstantiatingGrpcChannelProvider provider =
+        (InstantiatingGrpcChannelProvider)
+            options
+                .getStorageSettings()
+                .getTransportChannelProvider()
+                .withCredentials(options.getCredentials());
+    assertThat(GrpcChannelTelemetry.resolveEffectiveTarget(provider, true))
+        .isEqualTo(expectedEndpoint);
+    assertSingleRecord(
+        GrpcChannelTelemetry.grpcForceXdsIsSupported() ? Level.INFO : Level.WARNING,
+        "requested_transport_type=DirectPathInterconnect",
+        "endpoint=" + expectedEndpoint);
+  }
+
+  private void assertSingleRecord(Level expectedLevel, String... expectedFragments) {
+    assertSingleRecord("logRecord", expectedLevel, expectedFragments);
+  }
+
+  private void assertSingleRecord(
+      String context, Level expectedLevel, String... expectedFragments) {
+    assertWithMessage(context).that(logHandler.records).hasSize(1);
+    LogRecord record = logHandler.records.get(0);
+    assertWithMessage(context).that(record.getLevel()).isEqualTo(expectedLevel);
+    for (String fragment : expectedFragments) {
+      assertWithMessage(context).that(record.getMessage()).contains(fragment);
+    }
   }
 
   private static void assumeDirectPathNotDisabledByEnv() {
