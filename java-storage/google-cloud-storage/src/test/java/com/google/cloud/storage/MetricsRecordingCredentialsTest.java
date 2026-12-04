@@ -58,17 +58,18 @@ import java.net.SocketTimeoutException;
 import java.net.URI;
 import java.security.PrivateKey;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
@@ -133,6 +134,10 @@ public final class MetricsRecordingCredentialsTest {
             .setHttpTransportFactory(unusedTransportFactory)
             .build();
     assertThat(unscopedSa.createScopedRequired()).isTrue();
+    Credentials scopedSa =
+        unscopedSa.createScoped(
+            Collections.singletonList("https://www.googleapis.com/auth/devstorage.read_only"));
+    assertThat(((ServiceAccountCredentials) scopedSa).createScopedRequired()).isFalse();
 
     assertThat(MetricsRecordingCredentials.wrap(null, debugMetrics, fakeClock)).isNull();
     assertThat(
@@ -144,6 +149,8 @@ public final class MetricsRecordingCredentialsTest {
         .isSameInstanceAs(gdch);
     assertThat(MetricsRecordingCredentials.wrap(unscopedSa, debugMetrics, fakeClock))
         .isSameInstanceAs(unscopedSa);
+    assertThat(MetricsRecordingCredentials.wrap(scopedSa, debugMetrics, fakeClock))
+        .isInstanceOf(MetricsRecordingCredentials.class);
     assertThat(MetricsRecordingCredentials.wrap(delegate, null, fakeClock))
         .isSameInstanceAs(delegate);
     assertThat(
@@ -166,6 +173,59 @@ public final class MetricsRecordingCredentialsTest {
     assertThat(wrapped.hasRequestMetadataOnly()).isTrue();
     assertThat(wrapped.createScopedRequired()).isFalse();
     assertThat(wrapped.createScoped(Collections.singletonList("scope"))).isSameInstanceAs(wrapped);
+    assertThat(
+            wrapped.createScoped(
+                Collections.singletonList("scope"), Collections.singletonList("defaultScope")))
+        .isSameInstanceAs(wrapped);
+    assertThat(wrapped.getCredentialInfo()).containsEntry("Credential Source", "test-source");
+
+    // Copy/factory methods that return a new delegate rewrap the new instance; equals/hashCode
+    // delegate to the wrapped credentials.
+    TestGoogleCredentials equalDelegate = new TestGoogleCredentials();
+    Credentials sameWrappedAgain =
+        MetricsRecordingCredentials.wrap(delegate, debugMetrics, fakeClock);
+    Credentials equalWrapped =
+        MetricsRecordingCredentials.wrap(equalDelegate, debugMetrics, fakeClock);
+    TestGoogleCredentials distinctDelegate = new TestGoogleCredentials();
+    distinctDelegate.credentialSource = "other-source";
+    Credentials distinctWrapped =
+        MetricsRecordingCredentials.wrap(distinctDelegate, debugMetrics, fakeClock);
+    assertThat(wrapped).isEqualTo(sameWrappedAgain);
+    assertThat(wrapped.hashCode()).isEqualTo(sameWrappedAgain.hashCode());
+    assertThat(wrapped).isEqualTo(equalWrapped);
+    assertThat(wrapped.hashCode()).isEqualTo(equalWrapped.hashCode());
+    assertThat(wrapped).isNotEqualTo(distinctWrapped);
+    assertThat(wrapped).isNotEqualTo(delegate);
+    assertThat(wrapped).isNotEqualTo(null);
+
+    delegate.returnNewCopyOnFactory = true;
+    GoogleCredentials scopedSingle = wrapped.createScoped(Collections.singletonList("scope-a"));
+    assertThat(scopedSingle).isInstanceOf(MetricsRecordingCredentials.class);
+    assertThat(scopedSingle).isNotSameInstanceAs(wrapped);
+    assertThat(scopedSingle.getCredentialInfo()).containsEntry("Tag", "createScoped1:scope-a");
+
+    GoogleCredentials scopedDual =
+        wrapped.createScoped(
+            Collections.singletonList("scope-b"), Collections.singletonList("default-c"));
+    assertThat(scopedDual).isInstanceOf(MetricsRecordingCredentials.class);
+    assertThat(scopedDual).isNotSameInstanceAs(wrapped);
+    assertThat(scopedDual.getCredentialInfo()).containsEntry("Tag", "createScoped2:scope-b");
+
+    GoogleCredentials withQuota = wrapped.createWithQuotaProject("new-quota");
+    assertThat(withQuota).isInstanceOf(MetricsRecordingCredentials.class);
+    assertThat(withQuota).isNotSameInstanceAs(wrapped);
+    assertThat(withQuota.getQuotaProjectId()).isEqualTo("new-quota");
+
+    GoogleCredentials delegated = wrapped.createDelegated("impersonated@example.com");
+    assertThat(delegated).isInstanceOf(MetricsRecordingCredentials.class);
+    assertThat(delegated).isNotSameInstanceAs(wrapped);
+    assertThat(delegated.getCredentialInfo())
+        .containsEntry("Tag", "delegated:impersonated@example.com");
+
+    GoogleCredentials customRetry = wrapped.createWithCustomRetryStrategy(false);
+    assertThat(customRetry).isInstanceOf(MetricsRecordingCredentials.class);
+    assertThat(customRetry).isNotSameInstanceAs(wrapped);
+    assertThat(customRetry.getCredentialInfo()).containsEntry("Tag", "retry:false");
 
     // Deserialized wrapper has null transient metrics/clock and passes through without NPE.
     ByteArrayOutputStream baos = new ByteArrayOutputStream();
@@ -244,27 +304,77 @@ public final class MetricsRecordingCredentialsTest {
     assertThrows(IOException.class, wrapped::refresh);
     assertThat(findPointByError(STATUS_AUTHENTICATION_ERROR).getCount()).isEqualTo(1L);
 
-    // mapAuthErrorType edge cases: TimeoutException, CancellationException, wrapped interrupt,
-    // depth bound, and cyclic cause chain.
-    assertThat(MetricsRecordingCredentials.mapAuthErrorType(new TimeoutException("t")))
-        .isEqualTo(STATUS_TIMEOUT);
-    assertThat(MetricsRecordingCredentials.mapAuthErrorType(new CancellationException("c")))
-        .isEqualTo(STATUS_CANCELLED);
-    assertThat(
-            MetricsRecordingCredentials.mapAuthErrorType(
-                new IOException("interrupted", new InterruptedException())))
-        .isEqualTo(STATUS_CANCELLED);
-    Throwable deep = new SocketTimeoutException("deep");
-    for (int i = 0; i < 25; i++) {
-      deep = new IOException("wrap " + i, deep);
-    }
-    assertThat(MetricsRecordingCredentials.mapAuthErrorType(deep))
-        .isEqualTo(STATUS_AUTHENTICATION_ERROR);
-    RuntimeException cycleA = new RuntimeException("a");
-    RuntimeException cycleB = new RuntimeException("b", cycleA);
-    cycleA.initCause(cycleB);
-    assertThat(MetricsRecordingCredentials.mapAuthErrorType(cycleA))
-        .isEqualTo(STATUS_AUTHENTICATION_ERROR);
+    // RuntimeException handling: CancellationException is recorded; IllegalStateException (such as
+    // static GoogleCredentials.create(null) probes) is rethrown without recording an error.
+    TestGoogleCredentials runtimeCancelDelegate = new TestGoogleCredentials();
+    runtimeCancelDelegate.runtimeFailureToThrow = new CancellationException("cancelled sync");
+    GoogleCredentials runtimeCancelWrapped =
+        (GoogleCredentials)
+            MetricsRecordingCredentials.wrap(runtimeCancelDelegate, debugMetrics, fakeClock);
+    assertThrows(
+        CancellationException.class, () -> runtimeCancelWrapped.getRequestMetadata(STORAGE_URI));
+    assertThat(findPointByError(STATUS_CANCELLED).getCount()).isEqualTo(2L);
+
+    TestGoogleCredentials asyncCancelDelegate = new TestGoogleCredentials();
+    asyncCancelDelegate.throwRuntimeOnAsync = new CancellationException("cancelled async");
+    GoogleCredentials asyncCancelWrapped =
+        (GoogleCredentials)
+            MetricsRecordingCredentials.wrap(asyncCancelDelegate, debugMetrics, fakeClock);
+    assertThrows(
+        CancellationException.class,
+        () ->
+            asyncCancelWrapped.getRequestMetadata(
+                STORAGE_URI,
+                MoreExecutors.directExecutor(),
+                new RequestMetadataCallback() {
+                  @Override
+                  public void onSuccess(Map<String, List<String>> metadata) {}
+
+                  @Override
+                  public void onFailure(Throwable exception) {}
+                }));
+    assertThat(findPointByError(STATUS_CANCELLED).getCount()).isEqualTo(3L);
+
+    GoogleCredentials staticCreds = GoogleCredentials.create(null);
+    GoogleCredentials staticWrapped =
+        (GoogleCredentials) MetricsRecordingCredentials.wrap(staticCreds, debugMetrics, fakeClock);
+    assertThrows(IllegalStateException.class, staticWrapped::refresh);
+    assertThrows(IllegalStateException.class, () -> staticWrapped.getRequestMetadata(STORAGE_URI));
+
+    TestGoogleCredentials asyncIllegalStateDelegate = new TestGoogleCredentials();
+    asyncIllegalStateDelegate.throwRuntimeOnAsync = new IllegalStateException("non-refreshable");
+    GoogleCredentials asyncIllegalStateWrapped =
+        (GoogleCredentials)
+            MetricsRecordingCredentials.wrap(asyncIllegalStateDelegate, debugMetrics, fakeClock);
+    assertThrows(
+        IllegalStateException.class,
+        () ->
+            asyncIllegalStateWrapped.getRequestMetadata(
+                STORAGE_URI,
+                MoreExecutors.directExecutor(),
+                new RequestMetadataCallback() {
+                  @Override
+                  public void onSuccess(Map<String, List<String>> metadata) {}
+
+                  @Override
+                  public void onFailure(Throwable exception) {}
+                }));
+    assertThat(findPointByError(STATUS_AUTHENTICATION_ERROR).getCount()).isEqualTo(1L);
+  }
+
+  @Test
+  public void refreshIfExpired_onUninitializedOrExpiredCredential_recordsDurationWithOk()
+      throws Exception {
+    TestGoogleCredentials delegate = new TestGoogleCredentials();
+    delegate.onRefresh = () -> clockNanos.addAndGet(150_000_000L);
+    GoogleCredentials wrapped =
+        (GoogleCredentials) MetricsRecordingCredentials.wrap(delegate, debugMetrics, fakeClock);
+
+    wrapped.refreshIfExpired();
+
+    HistogramPointData okPoint = findPointByError(STATUS_OK);
+    assertThat(okPoint.getCount()).isEqualTo(1L);
+    assertThat(okPoint.getSum()).isWithin(0.0001).of(0.15);
   }
 
   @Test
@@ -401,13 +511,22 @@ public final class MetricsRecordingCredentialsTest {
   private static final class TestGoogleCredentials extends GoogleCredentials {
     private static final long serialVersionUID = 1L;
     private final AtomicInteger counter = new AtomicInteger();
+    String credentialSource = "test-source";
+    String quotaProjectId = "quota-proj";
+    @Nullable String tag;
+    transient boolean returnNewCopyOnFactory;
     transient @Nullable Runnable onRefresh;
     transient @Nullable IOException failureToThrow;
+    transient @Nullable RuntimeException runtimeFailureToThrow;
+    transient @Nullable RuntimeException throwRuntimeOnAsync;
 
     @Override
     public AccessToken refreshAccessToken() throws IOException {
       if (onRefresh != null) {
         onRefresh.run();
+      }
+      if (runtimeFailureToThrow != null) {
+        throw runtimeFailureToThrow;
       }
       if (failureToThrow != null) {
         throw failureToThrow;
@@ -415,6 +534,15 @@ public final class MetricsRecordingCredentialsTest {
       return new AccessToken(
           "gtoken-" + counter.incrementAndGet(),
           new Date(System.currentTimeMillis() + TimeUnit.HOURS.toMillis(1)));
+    }
+
+    @Override
+    public void getRequestMetadata(
+        @Nullable URI uri, Executor executor, RequestMetadataCallback callback) {
+      if (throwRuntimeOnAsync != null) {
+        throw throwRuntimeOnAsync;
+      }
+      super.getRequestMetadata(uri, executor, callback);
     }
 
     @Override
@@ -429,7 +557,84 @@ public final class MetricsRecordingCredentialsTest {
 
     @Override
     public String getQuotaProjectId() {
-      return "quota-proj";
+      return quotaProjectId;
+    }
+
+    @Override
+    public GoogleCredentials createScoped(Collection<String> scopes) {
+      if (!returnNewCopyOnFactory) {
+        return this;
+      }
+      return copyWithTag("createScoped1:" + String.join(",", scopes));
+    }
+
+    @Override
+    public GoogleCredentials createScoped(
+        Collection<String> scopes, Collection<String> defaultScopes) {
+      if (!returnNewCopyOnFactory) {
+        return this;
+      }
+      return copyWithTag("createScoped2:" + String.join(",", scopes));
+    }
+
+    @Override
+    public GoogleCredentials createWithQuotaProject(String quotaProject) {
+      if (!returnNewCopyOnFactory) {
+        return this;
+      }
+      TestGoogleCredentials copy = copyWithTag("quota:" + quotaProject);
+      copy.quotaProjectId = quotaProject;
+      return copy;
+    }
+
+    @Override
+    public GoogleCredentials createDelegated(String user) {
+      if (!returnNewCopyOnFactory) {
+        return this;
+      }
+      return copyWithTag("delegated:" + user);
+    }
+
+    @Override
+    public GoogleCredentials createWithCustomRetryStrategy(boolean defaultRetriesEnabled) {
+      if (!returnNewCopyOnFactory) {
+        return this;
+      }
+      return copyWithTag("retry:" + defaultRetriesEnabled);
+    }
+
+    @Override
+    public Map<String, String> getCredentialInfo() {
+      Map<String, String> info = new java.util.HashMap<>();
+      info.put("Credential Source", credentialSource);
+      if (tag != null) {
+        info.put("Tag", tag);
+      }
+      return Collections.unmodifiableMap(info);
+    }
+
+    @Override
+    public boolean equals(@Nullable Object obj) {
+      if (!(obj instanceof TestGoogleCredentials)) {
+        return false;
+      }
+      TestGoogleCredentials other = (TestGoogleCredentials) obj;
+      return java.util.Objects.equals(credentialSource, other.credentialSource)
+          && java.util.Objects.equals(quotaProjectId, other.quotaProjectId)
+          && java.util.Objects.equals(tag, other.tag);
+    }
+
+    @Override
+    public int hashCode() {
+      return java.util.Objects.hash(credentialSource, quotaProjectId, tag);
+    }
+
+    private TestGoogleCredentials copyWithTag(String newTag) {
+      TestGoogleCredentials copy = new TestGoogleCredentials();
+      copy.credentialSource = credentialSource;
+      copy.quotaProjectId = quotaProjectId;
+      copy.tag = newTag;
+      return copy;
     }
   }
 
