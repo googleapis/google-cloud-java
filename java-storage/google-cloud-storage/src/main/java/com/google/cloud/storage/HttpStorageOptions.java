@@ -19,6 +19,7 @@ package com.google.cloud.storage;
 import static com.google.common.base.Preconditions.checkArgument;
 import static java.util.Objects.requireNonNull;
 
+import com.google.api.client.http.HttpRequestInitializer;
 import com.google.api.core.ApiClock;
 import com.google.api.core.BetaApi;
 import com.google.api.core.InternalApi;
@@ -163,6 +164,16 @@ public class HttpStorageOptions extends StorageOptions {
   @InternalApi
   RetryingDependencies asRetryDependencies() {
     return retryDepsAdapter;
+  }
+
+  @InternalApi
+  @Nullable
+  public HttpRequestInitializer decorateWithMetrics(@Nullable HttpRequestInitializer initializer) {
+    StorageClientMetrics metrics = getStorageClientMetrics();
+    if (metrics == null) {
+      return initializer;
+    }
+    return new StorageHttpMetricsInterceptor(initializer, metrics, getClock());
   }
 
   public static class Builder extends StorageOptions.Builder {

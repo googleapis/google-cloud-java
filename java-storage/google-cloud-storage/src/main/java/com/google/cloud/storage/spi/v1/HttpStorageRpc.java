@@ -80,6 +80,7 @@ import com.google.api.services.storage.model.TestIamPermissionsResponse;
 import com.google.cloud.Tuple;
 import com.google.cloud.http.CensusHttpModule;
 import com.google.cloud.http.HttpTransportOptions;
+import com.google.cloud.storage.HttpStorageOptions;
 import com.google.cloud.storage.HttpStorageRpcHasherHelper;
 import com.google.cloud.storage.StorageException;
 import com.google.cloud.storage.StorageOptions;
@@ -161,9 +162,14 @@ public class HttpStorageRpc implements StorageRpc {
     initializer = censusHttpModule.getHttpRequestInitializer(initializer);
     initializer = new InvocationIdInitializer(initializer, applicationName, tm);
     HttpRequestInitializer batchPartInitializer = initializer;
-    initializer = options.decorateWithMetrics(initializer);
-    batchRequestInitializer =
-        options.decorateWithMetrics(censusHttpModule.getHttpRequestInitializer(null));
+    if (options instanceof HttpStorageOptions) {
+      HttpStorageOptions httpOptions = (HttpStorageOptions) options;
+      initializer = httpOptions.decorateWithMetrics(initializer);
+      batchRequestInitializer =
+          httpOptions.decorateWithMetrics(censusHttpModule.getHttpRequestInitializer(null));
+    } else {
+      batchRequestInitializer = censusHttpModule.getHttpRequestInitializer(null);
+    }
     String host = options.getHost();
     Storage.Builder storageBuilder =
         new Storage.Builder(transport, jsonFactory, initializer)

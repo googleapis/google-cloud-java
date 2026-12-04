@@ -571,7 +571,7 @@ public final class GapicUnbufferedReadableByteChannelTest {
     IOException ioe = new IOException("connection reset");
     assertMidStreamRetryRecorded(
         readWithMidStreamError(ioe, Retrying.alwaysRetry(), true),
-        StorageErrorTypeMapper.mapThrowable(StorageException.coalesce(ioe)));
+        StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
   }
 
   @Test
@@ -584,6 +584,72 @@ public final class GapicUnbufferedReadableByteChannelTest {
     assertThat(errorPoint.getValue()).isEqualTo(1L);
     assertThat(errorPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
         .isEqualTo("PERMISSION_DENIED");
+    assertThat(collected.stream().map(MetricData::getName))
+        .doesNotContain(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RETRIES);
+  }
+
+  @Test
+  public void validateCumulativeChecksum_eofMismatch_recordsErrorWithoutRetry() throws IOException {
+    InMemoryMetricReader reader = InMemoryMetricReader.create();
+    SdkMeterProvider provider = SdkMeterProvider.builder().registerMetricReader(reader).build();
+    GrpcStorageOptions options =
+        StorageOptions.grpc()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .setEnableOtelMetrics(true)
+            .setMeterProvider(provider)
+            .build();
+    StorageMetricsContext ctx =
+        options.getStorageClientMetrics().createMultiStepContext("ReadObject");
+    ctx.setNetworkPath(StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
+
+    byte[] data = DataGenerator.base64Characters().genBytes(10);
+    ChecksummedTestContent content = ChecksummedTestContent.of(data);
+    Object metadata =
+        Object.newBuilder()
+            .setSize(content.length())
+            .setChecksums(ObjectChecksums.newBuilder().setCrc32C(content.getCrc32c() + 1).build())
+            .build();
+
+    try (GapicUnbufferedReadableByteChannel c =
+        new GapicUnbufferedReadableByteChannel(
+            SettableApiFuture.create(),
+            new ZeroCopyServerStreamingCallable<>(
+                new ServerStreamingCallable<ReadObjectRequest, ReadObjectResponse>() {
+                  @Override
+                  public void call(
+                      ReadObjectRequest request,
+                      ResponseObserver<ReadObjectResponse> respond,
+                      ApiCallContext context) {
+                    respond.onStart(TestUtils.nullStreamController());
+                    respond.onResponse(
+                        ReadObjectResponse.newBuilder()
+                            .setChecksummedData(content.asChecksummedData())
+                            .setMetadata(metadata)
+                            .build());
+                    respond.onComplete();
+                  }
+                },
+                ResponseContentLifecycleManager.noop()),
+            ReadObjectRequest.getDefaultInstance(),
+            Hasher.defaultHasher(),
+            options.createRetrier().withMetricsContext(ctx),
+            Retrying.neverRetry())) {
+      ByteBuffer buffer = ByteBuffer.allocate(20);
+      IOException exception = assertThrows(IOException.class, () -> c.read(buffer));
+      assertThat(exception.getCause()).isInstanceOf(StorageException.class);
+      assertThat(exception.getCause().getCause())
+          .isInstanceOf(UncheckedCumulativeChecksumMismatchException.class);
+    }
+
+    Collection<MetricData> collected = reader.collectAllMetrics();
+    LongPointData errorPoint =
+        findSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS);
+    assertThat(errorPoint.getValue()).isEqualTo(1L);
+    assertThat(errorPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+        .isEqualTo(StorageErrorTypeMapper.STATUS_CHECKSUM_MISMATCH);
+    assertThat(errorPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
+        .isEqualTo("ReadObject");
     assertThat(collected.stream().map(MetricData::getName))
         .doesNotContain(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RETRIES);
   }
@@ -757,6 +823,39 @@ public final class GapicUnbufferedReadableByteChannelTest {
       assertThat(watchdogNotified.get()).isTrue();
     } finally {
       scheduler.shutdownNow();
+    }
+  }
+
+  @Test
+  public void read_nonWatchdogCancellation_doesNotNotifyWatchdogScope() throws IOException {
+    AtomicBoolean watchdogNotified = new AtomicBoolean(false);
+    try (GapicUnbufferedReadableByteChannel c =
+        new GapicUnbufferedReadableByteChannel(
+            SettableApiFuture.create(),
+            new ZeroCopyServerStreamingCallable<>(
+                new ServerStreamingCallable<ReadObjectRequest, ReadObjectResponse>() {
+                  @Override
+                  public void call(
+                      ReadObjectRequest request,
+                      ResponseObserver<ReadObjectResponse> respond,
+                      ApiCallContext context) {
+                    respond.onStart(TestUtils.nullStreamController());
+                    try (Scope ignore =
+                        StorageMetricsContext.enterWatchdogScope(
+                            () -> watchdogNotified.set(true))) {
+                      respond.onError(new CancellationException("user cancelled"));
+                    }
+                  }
+                },
+                ResponseContentLifecycleManager.noop()),
+            ReadObjectRequest.getDefaultInstance(),
+            Hasher.noop(),
+            Retrier.attemptOnce(),
+            Retrying.neverRetry())) {
+      StorageException se =
+          assertThrows(StorageException.class, () -> c.read(ByteBuffer.allocate(16)));
+      assertThat(se.getCause()).isInstanceOf(CancellationException.class);
+      assertThat(watchdogNotified.get()).isFalse();
     }
   }
 
