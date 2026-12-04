@@ -29,6 +29,7 @@ import com.google.cloud.bigquery.Field;
 import com.google.cloud.bigquery.FieldList;
 import com.google.cloud.bigquery.Schema;
 import com.google.cloud.bigquery.StandardSQLTypeName;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryTestUtils;
 import com.google.cloud.bigquery.jdbc.utils.TestUtilities;
 import com.google.cloud.bigquery.jdbc.utils.URIBuilder;
 import java.io.IOException;
@@ -90,6 +91,7 @@ public class PerConnectionFileHandlerTest {
     }
     BigQueryJdbcMdc.clear();
     BigQueryJdbcRootLogger.getRootLogger().setLevel(originalLevel);
+    TelemetryTestUtils.reset();
   }
 
   private Optional<Path> findLogFile(String suffix) throws IOException {

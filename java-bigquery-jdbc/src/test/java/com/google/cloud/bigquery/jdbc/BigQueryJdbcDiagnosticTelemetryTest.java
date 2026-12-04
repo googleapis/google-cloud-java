@@ -1,0 +1,224 @@
+/*
+ * Copyright 2026 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.google.cloud.bigquery.jdbc;
+
+import static com.google.common.truth.Truth.assertThat;
+import static org.mockito.Mockito.CALLS_REAL_METHODS;
+import static org.mockito.Mockito.mockStatic;
+
+import com.google.auth.Credentials;
+import com.google.auth.oauth2.AccessToken;
+import com.google.auth.oauth2.ComputeEngineCredentials;
+import com.google.auth.oauth2.GoogleCredentials;
+import com.google.auth.oauth2.ImpersonatedCredentials;
+import com.google.auth.oauth2.ServiceAccountCredentials;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.AuthenticationType;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryTestUtils;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.net.URI;
+import java.nio.charset.StandardCharsets;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.mockito.MockedStatic;
+
+public class BigQueryJdbcDiagnosticTelemetryTest extends BigQueryJdbcBaseTest {
+
+  private static final String DEFAULT_UNIVERSE = "googleapis.com";
+  private static final String RAW_URI_PREFIX =
+      "bigquery://https://www.googleapis.com/bigquery/v2:443";
+
+  @BeforeEach
+  public void resetBeforeTest() {
+    TelemetryTestUtils.reset();
+  }
+
+  @Test
+  public void testIsSuppressed_nonDefaultUniverseAndOverridesAndPsc() {
+    DataSource defaultDs = new DataSource();
+    defaultDs.setUniverseDomain(DEFAULT_UNIVERSE);
+    assertThat(BigQueryJdbcDiagnosticTelemetry.isSuppressed(defaultDs, null)).isFalse();
+
+    DataSource customUniverseDs = new DataSource();
+    customUniverseDs.setUniverseDomain(CUSTOM_UNIVERSE_DOMAIN);
+    assertThat(BigQueryJdbcDiagnosticTelemetry.isSuppressed(customUniverseDs, null)).isTrue();
+
+    DataSource endpointOverrideDs = new DataSource();
+    endpointOverrideDs.setEndpointOverrides("BIGQUERY=https://override.example.com");
+    assertThat(BigQueryJdbcDiagnosticTelemetry.isSuppressed(endpointOverrideDs, null)).isTrue();
+
+    DataSource pscDs = new DataSource();
+    pscDs.setPrivateServiceConnect("BIGQUERY=https://psc.example.com");
+    assertThat(BigQueryJdbcDiagnosticTelemetry.isSuppressed(pscDs, null)).isTrue();
+
+    DataSource blankOverridesDs = new DataSource();
+    blankOverridesDs.setUniverseDomain("  GOOGLEAPIS.COM  ");
+    blankOverridesDs.setEndpointOverrides("   ");
+    blankOverridesDs.setPrivateServiceConnect("");
+    assertThat(BigQueryJdbcDiagnosticTelemetry.isSuppressed(blankOverridesDs, null)).isFalse();
+  }
+
+  @Test
+  public void testIsSuppressed_envUniverseDomainPrecedence() {
+    try (MockedStatic<BigQueryJdbcUrlUtility> urlUtil =
+        mockStatic(BigQueryJdbcUrlUtility.class, CALLS_REAL_METHODS)) {
+      urlUtil.when(BigQueryJdbcUrlUtility::getEnvUniverseDomain).thenReturn(CUSTOM_UNIVERSE_DOMAIN);
+
+      // Omitted explicit universe inherits non-default env universe -> suppressed
+      assertThat(BigQueryJdbcDiagnosticTelemetry.isSuppressed(new DataSource(), null)).isTrue();
+
+      // Explicit googleapis.com overrides non-default env universe -> not suppressed
+      DataSource explicitDefault = new DataSource();
+      explicitDefault.setUniverseDomain(DEFAULT_UNIVERSE);
+      assertThat(BigQueryJdbcDiagnosticTelemetry.isSuppressed(explicitDefault, null)).isFalse();
+
+      // Blank/null env universe behaves as default -> not suppressed
+      urlUtil.when(BigQueryJdbcUrlUtility::getEnvUniverseDomain).thenReturn(null);
+      assertThat(BigQueryJdbcDiagnosticTelemetry.isSuppressed(new DataSource(), null)).isFalse();
+    }
+  }
+
+  @Test
+  public void testIsNonDefaultCredentialUniverse_allCredentialTypes() throws Exception {
+    assertThat(BigQueryJdbcDiagnosticTelemetry.isNonDefaultCredentialUniverse(null)).isFalse();
+    assertThat(
+            BigQueryJdbcDiagnosticTelemetry.isNonDefaultCredentialUniverse(
+                GoogleCredentials.create(new AccessToken("token", null))))
+        .isFalse();
+
+    ServiceAccountCredentials defaultSa = buildServiceAccountCredentials(DEFAULT_UNIVERSE);
+    assertThat(BigQueryJdbcDiagnosticTelemetry.isNonDefaultCredentialUniverse(defaultSa)).isFalse();
+
+    ServiceAccountCredentials customSa = buildServiceAccountCredentials(CUSTOM_UNIVERSE_DOMAIN);
+    assertThat(BigQueryJdbcDiagnosticTelemetry.isNonDefaultCredentialUniverse(customSa)).isTrue();
+
+    ComputeEngineCredentials computeCreds = ComputeEngineCredentials.create();
+    assertThat(BigQueryJdbcDiagnosticTelemetry.isNonDefaultCredentialUniverse(computeCreds))
+        .isFalse();
+
+    ImpersonatedCredentials impersonatedFromCompute =
+        ImpersonatedCredentials.newBuilder()
+            .setSourceCredentials(computeCreds)
+            .setTargetPrincipal("target@test-project.iam.gserviceaccount.com")
+            .setScopes(Collections.singletonList("https://www.googleapis.com/auth/bigquery"))
+            .build();
+    assertThat(
+            BigQueryJdbcDiagnosticTelemetry.isNonDefaultCredentialUniverse(impersonatedFromCompute))
+        .isFalse();
+
+    ImpersonatedCredentials impersonatedFromCustomSa =
+        ImpersonatedCredentials.newBuilder()
+            .setSourceCredentials(customSa)
+            .setTargetPrincipal("target@test-project.iam.gserviceaccount.com")
+            .setScopes(Collections.singletonList("https://www.googleapis.com/auth/bigquery"))
+            .build();
+    assertThat(
+            BigQueryJdbcDiagnosticTelemetry.isNonDefaultCredentialUniverse(
+                impersonatedFromCustomSa))
+        .isTrue();
+
+    assertThat(
+            BigQueryJdbcDiagnosticTelemetry.isNonDefaultCredentialUniverse(
+                stubCredentials(() -> null)))
+        .isFalse();
+    assertThat(
+            BigQueryJdbcDiagnosticTelemetry.isNonDefaultCredentialUniverse(
+                stubCredentials(() -> "   ")))
+        .isFalse();
+    assertThat(
+            BigQueryJdbcDiagnosticTelemetry.isNonDefaultCredentialUniverse(
+                stubCredentials(
+                    () -> {
+                      throw new IOException("simulated lookup error");
+                    })))
+        .isTrue();
+  }
+
+  @ParameterizedTest
+  @ValueSource(
+      strings = {
+        "EnableDiagnosticTelemetry=0;",
+        "EnableDiagnosticTelemetry=no;",
+        "EnableDiagnosticTelemetry=bad%escape;",
+        "universeDomain=" + CUSTOM_UNIVERSE_DOMAIN + ";",
+        "universeDomain=bad%escape;",
+        "EndpointOverrides=https://bad%escape.example.com;",
+        "PrivateServiceConnectUris=https://bad%escape.example.com;"
+      })
+  public void testRecordFailedConnection_rawUriSuppressionAndInvalidOptOutDisablesActiveManager(
+      String rawSuffix) {
+    assertThat(TelemetryManager.getInstance()).isNotNull();
+    assertThat(TelemetryManager.isInitialized()).isTrue();
+
+    String rawUri = RAW_URI_PREFIX + ";" + rawSuffix;
+    BigQueryJdbcDiagnosticTelemetry.recordFailedConnection(
+        rawUri, null, AuthenticationType.AUTHENTICATION_TYPE_UNSPECIFIED, new RuntimeException());
+
+    assertThat(TelemetryManager.isInitialized()).isFalse();
+    assertThat(TelemetryManager.isGloballyDisabled()).isTrue();
+  }
+
+  private static ServiceAccountCredentials buildServiceAccountCredentials(String universeDomain)
+      throws IOException {
+    return ServiceAccountCredentials.fromStream(
+        new ByteArrayInputStream(
+            serviceAccountJson(universeDomain).toString().getBytes(StandardCharsets.UTF_8)));
+  }
+
+  @FunctionalInterface
+  private interface UniverseSupplier {
+    String get() throws IOException;
+  }
+
+  private static Credentials stubCredentials(UniverseSupplier universeSupplier) {
+    return new Credentials() {
+      @Override
+      public String getAuthenticationType() {
+        return "test";
+      }
+
+      @Override
+      public Map<String, List<String>> getRequestMetadata(URI uri) {
+        return Collections.emptyMap();
+      }
+
+      @Override
+      public boolean hasRequestMetadata() {
+        return false;
+      }
+
+      @Override
+      public boolean hasRequestMetadataOnly() {
+        return false;
+      }
+
+      @Override
+      public void refresh() {}
+
+      @Override
+      public String getUniverseDomain() throws IOException {
+        return universeSupplier.get();
+      }
+    };
+  }
+}

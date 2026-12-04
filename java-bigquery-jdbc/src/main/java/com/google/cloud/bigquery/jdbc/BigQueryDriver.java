@@ -130,24 +130,16 @@ public class BigQueryDriver implements Driver {
   public Connection connect(String url, Properties info) throws SQLException {
     LOG.finest("++enter++");
     AuthenticationType authType = AuthenticationType.AUTHENTICATION_TYPE_UNSPECIFIED;
+    String connectionUri = null;
+    DataSource ds = null;
     try {
       if (acceptsURL(url)) {
         Properties connectInfo = info == null ? new Properties() : (Properties) info.clone();
         Object customOpenTelemetryObj = connectInfo.remove("customOpenTelemetry");
 
-        String connectionUri =
+        connectionUri =
             BigQueryJdbcUrlUtility.appendPropertiesToURL(
                 url.substring(5), this.toString(), connectInfo);
-
-        String telemetryOptOut =
-            BigQueryJdbcUrlUtility.parseUriPropertyWithoutValidation(
-                connectionUri, BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME);
-
-        if (telemetryOptOut != null) {
-          connectInfo.setProperty(
-              BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME, telemetryOptOut);
-        }
-        TelemetryManager.getInstance(connectInfo);
 
         Level logLevel;
         String logPath;
@@ -199,7 +191,6 @@ public class BigQueryDriver implements Driver {
                 BigQueryJdbcUrlUtility.LOG_PATH_PROPERTY_NAME,
                 BigQueryJdbcUrlUtility.ALLOW_URL_LOG_PATH_SYSTEM_PROPERTY);
           }
-          DataSource ds;
           try {
             ds = DataSource.fromUrl(connectionUri);
           } catch (BigQueryJdbcRuntimeException e) {
@@ -240,12 +231,10 @@ public class BigQueryDriver implements Driver {
         return null;
       }
     } catch (IOException e) {
-      TelemetryManager.recordConnectionAttempt(
-          Status.STATUS_ERROR, TelemetryManager.extractErrorCode(e), authType);
+      BigQueryJdbcDiagnosticTelemetry.recordFailedConnection(connectionUri, ds, authType, e);
       throw new BigQueryJdbcException("Failed to establish connection", e);
     } catch (Throwable t) {
-      TelemetryManager.recordConnectionAttempt(
-          Status.STATUS_ERROR, TelemetryManager.extractErrorCode(t), authType);
+      BigQueryJdbcDiagnosticTelemetry.recordFailedConnection(connectionUri, ds, authType, t);
       throw t;
     }
   }
