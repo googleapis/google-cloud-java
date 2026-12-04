@@ -670,16 +670,13 @@ public final class ApiaryUnbufferedReadableByteChannelTest {
             storageClient,
             SettableApiFuture.create(),
             options.createRetrier().withMetricsContext(ctx),
-            new BasicResultRetryAlgorithm<Object>() {
-              @Override
-              public boolean shouldRetry(Throwable previousThrowable, Object previousResponse) {
-                return previousThrowable != null
-                    && !String.valueOf(previousThrowable.getMessage()).contains("terminal")
-                    && (previousThrowable.getCause() == null
-                        || !String.valueOf(previousThrowable.getCause().getMessage())
-                            .contains("terminal"));
-              }
-            },
+            retryIf(
+                previousThrowable ->
+                    previousThrowable != null
+                        && !String.valueOf(previousThrowable.getMessage()).contains("terminal")
+                        && (previousThrowable.getCause() == null
+                            || !String.valueOf(previousThrowable.getCause().getMessage())
+                                .contains("terminal"))),
             Hasher.noop())) {
       ByteBuffer firstChunk = ByteBuffer.allocate(5);
       assertThat(channel.read(new ByteBuffer[] {firstChunk}, 0, 1)).isEqualTo(5L);

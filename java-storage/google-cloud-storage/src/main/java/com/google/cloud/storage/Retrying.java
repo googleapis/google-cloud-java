@@ -270,6 +270,7 @@ final class Retrying {
             attemptAgain.set(false);
             if (metricsContext != null) {
               metricsContext.incrementAttempts();
+              metricsContext.resetHttpResponseReceived();
             }
             try {
               Response result = c.call();

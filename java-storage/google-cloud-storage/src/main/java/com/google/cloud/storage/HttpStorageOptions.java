@@ -19,6 +19,7 @@ package com.google.cloud.storage;
 import static com.google.common.base.Preconditions.checkArgument;
 import static java.util.Objects.requireNonNull;
 
+import com.google.api.client.http.HttpRequestInitializer;
 import com.google.api.core.ApiClock;
 import com.google.api.core.BetaApi;
 import com.google.api.core.InternalApi;
@@ -45,6 +46,7 @@ import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.metrics.MeterProvider;
 import java.io.IOException;
 import java.io.ObjectInputStream;
+import java.io.OutputStream;
 import java.io.Serializable;
 import java.time.Clock;
 import java.time.Duration;
@@ -173,6 +175,22 @@ public class HttpStorageOptions extends StorageOptions {
   @InternalApi
   RetryingDependencies asRetryDependencies() {
     return retryDepsAdapter;
+  }
+
+  @InternalApi
+  @Nullable
+  public HttpRequestInitializer decorateWithMetrics(@Nullable HttpRequestInitializer initializer) {
+    StorageClientMetrics metrics = getStorageClientMetrics();
+    if (metrics == null) {
+      return initializer;
+    }
+    return new StorageHttpMetricsInterceptor(initializer, metrics, getClock());
+  }
+
+  @InternalApi
+  public static OutputStream trackCurrentMetricsActivity(OutputStream out) {
+    StorageMetricsContext ctx = StorageMetricsContext.current();
+    return ctx != null ? ctx.wrapActivityTracking(out) : out;
   }
 
   public static class Builder extends StorageOptions.Builder {

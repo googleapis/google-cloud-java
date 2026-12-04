@@ -169,18 +169,7 @@ public final class StorageMetricsContextTest {
   @Test
   public void create_withApiClock_usesClockForStartAndElapsedTime() {
     AtomicLong fakeNanos = new AtomicLong(1_000_000_000L);
-    ApiClock fakeClock =
-        new ApiClock() {
-          @Override
-          public long nanoTime() {
-            return fakeNanos.get();
-          }
-
-          @Override
-          public long millisTime() {
-            return fakeNanos.get() / 1_000_000L;
-          }
-        };
+    ApiClock fakeClock = fakeClock(fakeNanos);
 
     StorageMetricsContext context =
         StorageMetricsContext.create(metrics, "GetObject", Attributes.empty(), fakeClock);
@@ -362,18 +351,7 @@ public final class StorageMetricsContextTest {
   @Test
   public void recordAttemptFailure_httpStallDuration_recordsOnlyHttpReadSocketTimeout() {
     AtomicLong nanos = new AtomicLong(1_000_000_000L);
-    ApiClock fakeClock =
-        new ApiClock() {
-          @Override
-          public long nanoTime() {
-            return nanos.get();
-          }
-
-          @Override
-          public long millisTime() {
-            return nanos.get() / 1_000_000L;
-          }
-        };
+    ApiClock fakeClock = fakeClock(nanos);
     StorageClientMetrics httpDebugMetrics =
         StorageOptions.http()
             .setProjectId("test-project")
@@ -445,6 +423,72 @@ public final class StorageMetricsContextTest {
             StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_STALL_DURATION);
     assertThat(point.getCount()).isEqualTo(1L);
     assertThat(point.getSum()).isWithin(0.0001).of(1.5);
+  }
+
+  @Test
+  public void markActivity_skipsClockWhenStallMetricsDisabled_andClampsNegativeSkew() {
+    AtomicInteger clockCalls = new AtomicInteger();
+    ApiClock countingClock =
+        new ApiClock() {
+          @Override
+          public long nanoTime() {
+            clockCalls.incrementAndGet();
+            return 1_000_000_000L;
+          }
+
+          @Override
+          public long millisTime() {
+            return 1_000L;
+          }
+        };
+    StorageMetricsContext standardCtx =
+        StorageMetricsContext.create(metrics, "ReadObject", Attributes.empty(), countingClock);
+    int callsAfterCreate = clockCalls.get();
+    standardCtx.markActivity();
+    standardCtx.incrementAttempts();
+    assertThat(clockCalls.get()).isEqualTo(callsAfterCreate);
+
+    StorageClientMetrics httpDebugMetrics =
+        StorageOptions.http()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .setEnableOtelMetrics(true)
+            .setEnableOtelDebugMetrics(true)
+            .setMeterProvider(provider)
+            .build()
+            .getStorageClientMetrics();
+    AtomicLong nanos = new AtomicLong(5_000_000_000L);
+    StorageMetricsContext debugCtx =
+        StorageMetricsContext.create(
+            httpDebugMetrics,
+            "ReadObject",
+            httpDebugMetrics.createContext("ReadObject").getBaseAttributes(),
+            fakeClock(nanos));
+    debugCtx.markActivity();
+    // Backward clock skew must clamp stall.duration to 0.0 instead of recording negative values.
+    nanos.set(4_000_000_000L);
+    debugCtx.recordAttemptFailure(new SocketTimeoutException("skewed timeout"));
+
+    HistogramPointData point =
+        getSingleHistogramPoint(
+            reader.collectAllMetrics(),
+            StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_STALL_DURATION);
+    assertThat(point.getCount()).isEqualTo(1L);
+    assertThat(point.getSum()).isEqualTo(0.0);
+  }
+
+  private static ApiClock fakeClock(AtomicLong nanos) {
+    return new ApiClock() {
+      @Override
+      public long nanoTime() {
+        return nanos.get();
+      }
+
+      @Override
+      public long millisTime() {
+        return nanos.get() / 1_000_000L;
+      }
+    };
   }
 
   @Test
@@ -1339,8 +1383,8 @@ public final class StorageMetricsContextTest {
         // 6. 3-arg internalDirectUpload (PCU hook) -> must NOT record request.body.size
         storage.internalDirectUpload(blobInfo, Opts.empty(), ByteBuffer.wrap(new byte[777]));
 
-        // 7. internalCreateFrom with nonexistent Path -> throws NoSuchFileException inside try
-        // block and still records the failed WriteObject operation metric
+        // 7. internalCreateFrom with nonexistent Path -> throws NoSuchFileException before creating
+        // multiContext, so it must NOT record a 0 B request.body.size sample or a WriteObject op
         Path missingPath = tempFolder.getRoot().toPath().resolve("does-not-exist.bin");
         assertThrows(
             NoSuchFileException.class,
@@ -1350,9 +1394,8 @@ public final class StorageMetricsContextTest {
         HistogramPointData bodyPoint =
             getSingleHistogramPoint(
                 collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE);
-        // 5 successful WriteObject ops (1600 B total) + 1 failed internalCreateFrom(missingPath) (0
-        // B)
-        assertThat(bodyPoint.getCount()).isEqualTo(6L);
+        // 5 successful WriteObject ops (1600 B total); missingPath threw before creating context
+        assertThat(bodyPoint.getCount()).isEqualTo(5L);
         assertThat(bodyPoint.getSum()).isEqualTo(1600.0);
         Attributes attrs = bodyPoint.getAttributes();
         assertThat(attrs.asMap().keySet())
@@ -1377,8 +1420,7 @@ public final class StorageMetricsContextTest {
             opsMetric.getLongSumData().getPoints().stream()
                 .mapToLong(LongPointData::getValue)
                 .sum();
-        // 5 successful WriteObject ops + 1 failed internalCreateFrom(missingPath) op = 6 ops
-        assertThat(totalOps).isEqualTo(6L);
+        assertThat(totalOps).isEqualTo(5L);
       }
     } finally {
       server.shutdownNow().awaitTermination(5, TimeUnit.SECONDS);

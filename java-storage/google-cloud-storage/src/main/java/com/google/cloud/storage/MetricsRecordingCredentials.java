@@ -26,12 +26,9 @@ import com.google.auth.oauth2.AccessToken;
 import com.google.auth.oauth2.GdchCredentials;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.auth.oauth2.ServiceAccountCredentials;
-import com.google.common.annotations.VisibleForTesting;
 import io.opentelemetry.context.Context;
 import java.io.IOException;
-import java.io.InterruptedIOException;
 import java.io.ObjectInputStream;
-import java.net.SocketTimeoutException;
 import java.net.URI;
 import java.util.Collection;
 import java.util.List;
@@ -39,7 +36,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.Executor;
-import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicReference;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
@@ -56,7 +52,6 @@ import org.jspecify.annotations.Nullable;
 final class MetricsRecordingCredentials extends GoogleCredentials {
 
   private static final long serialVersionUID = 1L;
-  private static final int MAX_CAUSE_DEPTH = 20;
   private static final String APP_ENGINE_CREDENTIALS_CLASS =
       "com.google.auth.appengine.AppEngineCredentials";
   private static final String LEGACY_APP_ENGINE_CREDENTIALS_CLASS =
@@ -94,28 +89,21 @@ final class MetricsRecordingCredentials extends GoogleCredentials {
     return new MetricsRecordingCredentials((GoogleCredentials) credentials, metrics, clock);
   }
 
-  @VisibleForTesting
-  static String mapAuthErrorType(@Nullable Throwable t) {
-    Throwable current = t;
-    int depth = 0;
-    while (current != null && depth < MAX_CAUSE_DEPTH) {
-      // Check SocketTimeoutException before InterruptedIOException since it is a subclass.
-      if (current instanceof SocketTimeoutException || current instanceof TimeoutException) {
-        return StorageErrorTypeMapper.STATUS_TIMEOUT;
-      }
-      if (current instanceof CancellationException
-          || current instanceof InterruptedException
-          || current instanceof InterruptedIOException) {
-        return StorageErrorTypeMapper.STATUS_CANCELLED;
-      }
-      Throwable next = current.getCause();
-      if (next == current) {
-        break;
-      }
-      current = next;
-      depth++;
+  @Override
+  public boolean equals(@Nullable Object obj) {
+    if (this == obj) {
+      return true;
     }
-    return StorageErrorTypeMapper.STATUS_AUTHENTICATION_ERROR;
+    if (!(obj instanceof MetricsRecordingCredentials)) {
+      return false;
+    }
+    MetricsRecordingCredentials other = (MetricsRecordingCredentials) obj;
+    return Objects.equals(delegate, other.delegate);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hashCode(delegate);
   }
 
   @Override
@@ -170,23 +158,28 @@ final class MetricsRecordingCredentials extends GoogleCredentials {
   }
 
   @Override
+  public GoogleCredentials createWithQuotaProject(String quotaProject) {
+    return rewrap(delegate.createWithQuotaProject(quotaProject));
+  }
+
+  @Override
+  public GoogleCredentials createDelegated(String user) {
+    return rewrap(delegate.createDelegated(user));
+  }
+
+  @Override
+  public GoogleCredentials createWithCustomRetryStrategy(boolean defaultRetriesEnabled) {
+    return rewrap(delegate.createWithCustomRetryStrategy(defaultRetriesEnabled));
+  }
+
+  @Override
+  public Map<String, String> getCredentialInfo() {
+    return delegate.getCredentialInfo();
+  }
+
+  @Override
   public Map<String, List<String>> getRequestMetadata(@Nullable URI uri) throws IOException {
-    StorageClientMetrics m = this.metrics;
-    ApiClock c = this.clock;
-    if (m == null || c == null) {
-      return delegate.getRequestMetadata(uri);
-    }
-    Context otelContext = Context.current();
-    AccessToken before = delegate.getAccessToken();
-    long startNanos = c.nanoTime();
-    try {
-      Map<String, List<String>> metadata = delegate.getRequestMetadata(uri);
-      maybeRecordTokenChange(m, c, otelContext, startNanos, before);
-      return metadata;
-    } catch (IOException e) {
-      record(m, c, otelContext, startNanos, mapAuthErrorType(e));
-      throw e;
-    }
+    return runRecorded(() -> delegate.getRequestMetadata(uri));
   }
 
   @Override
@@ -201,22 +194,36 @@ final class MetricsRecordingCredentials extends GoogleCredentials {
     Context otelContext = Context.current();
     AccessToken before = delegate.getAccessToken();
     long startNanos = c.nanoTime();
-    delegate.getRequestMetadata(
-        uri,
-        executor,
-        new RequestMetadataCallback() {
-          @Override
-          public void onSuccess(Map<String, List<String>> metadata) {
-            maybeRecordTokenChange(m, c, otelContext, startNanos, before);
-            callback.onSuccess(metadata);
-          }
+    try {
+      delegate.getRequestMetadata(
+          uri,
+          executor,
+          new RequestMetadataCallback() {
+            @Override
+            public void onSuccess(Map<String, List<String>> metadata) {
+              maybeRecordTokenChange(m, c, otelContext, startNanos, before);
+              callback.onSuccess(metadata);
+            }
 
-          @Override
-          public void onFailure(Throwable exception) {
-            record(m, c, otelContext, startNanos, mapAuthErrorType(exception));
-            callback.onFailure(exception);
-          }
-        });
+            @Override
+            public void onFailure(Throwable exception) {
+              if (shouldRecordFailure(exception)) {
+                record(
+                    m,
+                    c,
+                    otelContext,
+                    startNanos,
+                    StorageErrorTypeMapper.mapAuthErrorType(exception));
+              }
+              callback.onFailure(exception);
+            }
+          });
+    } catch (RuntimeException e) {
+      if (shouldRecordFailure(e)) {
+        record(m, c, otelContext, startNanos, StorageErrorTypeMapper.mapAuthErrorType(e));
+      }
+      throw e;
+    }
   }
 
   @Override
@@ -230,22 +237,44 @@ final class MetricsRecordingCredentials extends GoogleCredentials {
   }
 
   private void runRecorded(IoAction action) throws IOException {
+    runRecorded(
+        () -> {
+          action.run();
+          return null;
+        });
+  }
+
+  private <T extends @Nullable Object> T runRecorded(IoSupplier<T> supplier) throws IOException {
     StorageClientMetrics m = this.metrics;
     ApiClock c = this.clock;
     if (m == null || c == null) {
-      action.run();
-      return;
+      return supplier.get();
     }
     Context otelContext = Context.current();
     AccessToken before = delegate.getAccessToken();
     long startNanos = c.nanoTime();
     try {
-      action.run();
+      T result = supplier.get();
       maybeRecordTokenChange(m, c, otelContext, startNanos, before);
-    } catch (IOException e) {
-      record(m, c, otelContext, startNanos, mapAuthErrorType(e));
+      return result;
+    } catch (IOException | RuntimeException e) {
+      if (shouldRecordFailure(e)) {
+        record(m, c, otelContext, startNanos, StorageErrorTypeMapper.mapAuthErrorType(e));
+      }
       throw e;
     }
+  }
+
+  // Static non-refreshable credentials (e.g., GoogleCredentials.create(null)) throw
+  // IllegalStateException on probes and must not emit spurious AUTHENTICATION_ERROR metrics.
+  // CancellationException extends IllegalStateException and must still be recorded.
+  private static boolean shouldRecordFailure(Throwable t) {
+    return !(t instanceof IllegalStateException) || t instanceof CancellationException;
+  }
+
+  @FunctionalInterface
+  private interface IoSupplier<T extends @Nullable Object> {
+    T get() throws IOException;
   }
 
   @FunctionalInterface
