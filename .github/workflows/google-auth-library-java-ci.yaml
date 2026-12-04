@@ -174,7 +174,7 @@ jobs:
     needs: [ filter, units, units-java8, units-logging, clirr, dependencies ]
     name: conditional-required-check
     if: ${{ !cancelled() }} # Run even if any "needs" jobs fail or are skipped, unless cancelled
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 90
     steps:
       - name: Fail if any previous failure or cancellation
