@@ -225,13 +225,16 @@ public class UserCredentials extends GoogleCredentials implements IdTokenProvide
   /**
    * Returns the OIDC ID token included in an OAuth 2.0 token refresh response.
    *
-   * <p>Both {@code targetAudience} and {@code options} are ignored. The issued ID token's {@code
-   * aud} claim is always this credential's OAuth client ID, so services that validate the audience
-   * claim against their own URL or resource ID (such as Identity-Aware Proxy, or Cloud Run when
-   * using {@code gcloud auth application-default login}) reject it. To obtain an audience-scoped ID
-   * token during local development, wrap these credentials in {@link ImpersonatedCredentials} or
-   * run {@code gcloud auth application-default login
-   * --impersonate-service-account=SERVICE_ACCOUNT_EMAIL}.
+   * <p>Both {@code targetAudience} and {@code options} are ignored because <a
+   * href="https://docs.cloud.google.com/docs/authentication/token-types#user-id-tokens">user ID
+   * tokens</a> are always scoped to the OAuth client ID rather than a custom audience. To obtain an
+   * audience-scoped ID token during local development, wrap these credentials in {@link
+   * ImpersonatedCredentials} (see <a
+   * href="https://docs.cloud.google.com/docs/authentication/get-id-token#impersonation">Generate an
+   * ID token by impersonating a service account</a>) or configure <a
+   * href="https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment#sa-impersonation">ADC
+   * with service account impersonation</a> ({@code gcloud auth application-default login
+   * --impersonate-service-account=SERVICE_ACCOUNT_EMAIL}).
    *
    * <p>Throws {@code IllegalStateException} if this credential has no refresh token.
    *

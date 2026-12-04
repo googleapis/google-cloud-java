@@ -69,17 +69,27 @@ public interface IdTokenProvider {
   public enum Option {
     /**
      * Requests full metadata claims ({@code format=full}) in the ID token, including project and
-     * instance details. Supported only by {@link ComputeEngineCredentials}.
+     * instance details. Supported only by {@link ComputeEngineCredentials} because {@code format}
+     * is a query parameter of the Compute Engine metadata server's <a
+     * href="https://docs.cloud.google.com/compute/docs/instances/verifying-instance-identity#request_signature">instance
+     * identity endpoint</a>.
      */
     FORMAT_FULL("formatFull"),
     /**
      * Requests VM license codes ({@code licenses=TRUE}, which also enables {@code format=full}) in
-     * the ID token. Supported only by {@link ComputeEngineCredentials}.
+     * the ID token. Supported only by {@link ComputeEngineCredentials} because {@code licenses} is
+     * a query parameter of the Compute Engine metadata server's <a
+     * href="https://docs.cloud.google.com/compute/docs/instances/verifying-instance-identity#request_signature">instance
+     * identity endpoint</a>.
      */
     LICENSES_TRUE("licensesTrue"),
     /**
-     * Requests that the impersonated service account email address be included in the ID token
-     * claims ({@code includeEmail=true}). Supported only by {@link ImpersonatedCredentials}.
+     * Requests that the impersonated service account's {@code email} and {@code email_verified}
+     * claims be included in the ID token ({@code includeEmail=true}). Supported only by {@link
+     * ImpersonatedCredentials} because {@code includeEmail} is a request field of the IAM
+     * Credentials API's <a
+     * href="https://docs.cloud.google.com/iam/docs/reference/credentials/rest/v1/projects.serviceAccounts/generateIdToken#body.request_body.FIELDS.include_email">projects.serviceAccounts.generateIdToken</a>
+     * method.
      */
     INCLUDE_EMAIL("includeEmail"),
     /**
@@ -101,6 +111,10 @@ public interface IdTokenProvider {
      * whether to bind the ID token. Currently, it is bound whenever an agent identity certificate
      * is available and token binding is not globally disabled by {@code
      * GOOGLE_API_ENABLE_RUNTIME_BOUND_TOKEN=false}.
+     *
+     * <p>For more information, see <a
+     * href="https://docs.cloud.google.com/java/getting-started/getting-started-with-google-auth-library#request-unbound-id-tokens-for-specific-targets">Request
+     * unbound ID tokens for specific targets</a>.
      */
     DISABLE_BOUND_ID_TOKEN("disableBoundIdToken");
 

@@ -117,8 +117,6 @@ import org.jspecify.annotations.Nullable;
  * href="https://docs.cloud.google.com/iap/docs/signed-headers-howto">Securing your app with signed
  * headers</a>.
  *
- * @author Jeff Ching
- * @since 0.21.0
  * @see IdTokenCredentials
  * @see IdToken
  */

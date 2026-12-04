@@ -50,13 +50,17 @@ import org.jspecify.annotations.Nullable;
  * ComputeEngineCredentials}, and {@link ImpersonatedCredentials}.
  *
  * <p>Although {@link UserCredentials} implements {@code IdTokenProvider}, it ignores {@code
- * targetAudience} and issues tokens whose {@code aud} claim is the OAuth client ID. Services that
- * validate the audience claim against their own URL or resource ID (such as IAP, or Cloud Run when
- * using {@code gcloud auth application-default login}) reject these tokens. For local development
- * with {@code gcloud} user ADC, wrap the credentials in {@link ImpersonatedCredentials} or run
- * {@code gcloud auth application-default login --impersonate-service-account=SERVICE_ACCOUNT_EMAIL}
- * so ADC loads impersonated credentials instead. {@link ExternalAccountCredentials} does not
- * implement {@code IdTokenProvider} directly and must also be wrapped in {@code
+ * targetAudience} because <a
+ * href="https://docs.cloud.google.com/docs/authentication/token-types#user-id-tokens">user ID
+ * tokens</a> are always scoped to the OAuth client ID rather than a custom audience. To obtain an
+ * audience-scoped ID token during local development with {@code gcloud} user ADC, wrap the
+ * credentials in {@link ImpersonatedCredentials} (see <a
+ * href="https://docs.cloud.google.com/docs/authentication/get-id-token#impersonation">Generate an
+ * ID token by impersonating a service account</a>) or configure <a
+ * href="https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment#sa-impersonation">ADC
+ * with service account impersonation</a> ({@code gcloud auth application-default login
+ * --impersonate-service-account=SERVICE_ACCOUNT_EMAIL}). {@link ExternalAccountCredentials} does
+ * not implement {@code IdTokenProvider} directly and must also be wrapped in {@code
  * ImpersonatedCredentials} to obtain ID tokens.
  *
  * <p>Like {@link OAuth2Credentials}, tokens are fetched lazily. Calling {@link #getIdToken()
