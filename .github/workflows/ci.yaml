@@ -233,6 +233,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     needs: changes
+    if: ${{ needs.changes.outputs.packages != '[]' }}
     strategy:
       fail-fast: false
       matrix:
@@ -257,6 +258,7 @@ jobs:
     timeout-minutes: 90
     name: "split-units"
     needs: changes
+    if: ${{ needs.changes.outputs.packages != '[]' }}
     strategy:
       fail-fast: false
       matrix:
@@ -307,6 +309,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     needs: changes
+    if: ${{ needs.changes.outputs.packages != '[]' }}
     strategy:
       matrix:
         package: ${{ fromJSON(needs.changes.outputs.packages) }}
@@ -328,6 +331,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     needs: changes
+    if: ${{ needs.changes.outputs.packages != '[]' }}
     strategy:
       matrix:
         package: ${{ fromJSON(needs.changes.outputs.packages) }}

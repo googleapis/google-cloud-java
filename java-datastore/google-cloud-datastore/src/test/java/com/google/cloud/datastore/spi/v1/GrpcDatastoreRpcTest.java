@@ -21,8 +21,11 @@ import static org.junit.Assert.assertEquals;
 import com.google.api.gax.grpc.GrpcTransportChannel;
 import com.google.api.gax.rpc.ClientContext;
 import com.google.auth.Credentials;
+import com.google.cloud.TransportOptions;
 import com.google.cloud.datastore.DatastoreOptions;
 import com.google.cloud.datastore.v1.stub.DatastoreStubSettings;
+import com.google.cloud.grpc.GrpcTransportOptions;
+import com.google.cloud.http.HttpTransportOptions;
 import java.net.URI;
 import java.util.Collections;
 import java.util.List;
@@ -32,7 +35,7 @@ import org.junit.Test;
 public class GrpcDatastoreRpcTest {
 
   private static final String PROJECT_ID = "test-project";
-  private static final String CUSTOM_UNIVERSE_DOMAIN = "s3nsapis.fr";
+  private static final String CUSTOM_UNIVERSE_DOMAIN = "custom.example.com";
 
   /** Minimal Credentials implementation with a configurable universe domain for unit testing. */
   private static class FakeUniverseCredentials extends Credentials {
@@ -86,12 +89,12 @@ public class GrpcDatastoreRpcTest {
       assertEquals(CUSTOM_UNIVERSE_DOMAIN, clientContext.getUniverseDomain());
       GrpcTransportChannel transportChannel =
           (GrpcTransportChannel) clientContext.getTransportChannel();
-      assertEquals("datastore.s3nsapis.fr:443", transportChannel.getChannel().authority());
+      assertEquals("datastore.custom.example.com:443", transportChannel.getChannel().authority());
 
       DatastoreStubSettings stubSettings =
           GrpcDatastoreRpc.createDatastoreStubSettings(options, clientContext);
       assertEquals(CUSTOM_UNIVERSE_DOMAIN, stubSettings.getUniverseDomain());
-      assertEquals("datastore.s3nsapis.fr:443", stubSettings.getEndpoint());
+      assertEquals("datastore.custom.example.com:443", stubSettings.getEndpoint());
     } finally {
       rpc.close();
     }
@@ -120,6 +123,34 @@ public class GrpcDatastoreRpcTest {
           GrpcDatastoreRpc.createDatastoreStubSettings(options, clientContext);
       assertEquals(CUSTOM_UNIVERSE_DOMAIN, stubSettings.getUniverseDomain());
       assertEquals(customHost, stubSettings.getEndpoint());
+    } finally {
+      rpc.close();
+    }
+  }
+
+  @Test
+  public void testToBuilder_httpToGrpcResolvesUniverseDomain() throws Exception {
+    String customUniverseDomain = "custom.example.com";
+    DatastoreOptions httpDefault =
+        DatastoreOptions.newBuilder()
+            .setProjectId(PROJECT_ID)
+            .setCredentials(new FakeUniverseCredentials(customUniverseDomain))
+            .setTransportOptions(HttpTransportOptions.newBuilder().build())
+            .build();
+
+    DatastoreOptions switchedToGrpc =
+        httpDefault.toBuilder()
+            .setTransportOptions((TransportOptions) GrpcTransportOptions.newBuilder().build())
+            .setUniverseDomain(customUniverseDomain)
+            .build();
+
+    GrpcDatastoreRpc rpc = new GrpcDatastoreRpc(switchedToGrpc);
+    try {
+      ClientContext clientContext = rpc.getClientContext();
+      assertEquals(customUniverseDomain, clientContext.getUniverseDomain());
+      GrpcTransportChannel transportChannel =
+          (GrpcTransportChannel) clientContext.getTransportChannel();
+      assertEquals("datastore.custom.example.com:443", transportChannel.getChannel().authority());
     } finally {
       rpc.close();
     }
