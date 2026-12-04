@@ -40,7 +40,6 @@ import com.google.api.gax.rpc.ClientStreamingCallable;
 import com.google.api.gax.rpc.NotFoundException;
 import com.google.api.gax.rpc.ResponseObserver;
 import com.google.api.gax.rpc.ServerStreamingCallable;
-import com.google.api.gax.rpc.StreamController;
 import com.google.api.gax.rpc.UnaryCallable;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.WriteChannel;
@@ -770,8 +769,7 @@ public final class GrpcStorageImplTest {
               ReadObjectRequest request,
               ResponseObserver<ReadObjectResponse> responseObserver,
               ApiCallContext context) {
-            StreamController controller = Mockito.mock(StreamController.class);
-            responseObserver.onStart(controller);
+            responseObserver.onStart(TestUtils.nullStreamController());
             responseObserver.onResponse(
                 ReadObjectResponse.newBuilder()
                     .setChecksummedData(
