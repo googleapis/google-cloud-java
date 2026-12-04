@@ -57,9 +57,9 @@ import javax.net.ssl.SSLSocket;
 import javax.net.ssl.SSLSocketFactory;
 import org.conscrypt.Conscrypt;
 import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIf;
 import org.junit.jupiter.api.parallel.ResourceLock;
 import org.junit.jupiter.api.parallel.Resources;
 
@@ -106,12 +106,26 @@ class HttpJsonConscryptUtilsTest {
     assertThat(configured).isSameInstanceAs(builder);
   }
 
+  static boolean isConscryptAvailable() {
+    String previous = System.getProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY);
+    try {
+      System.setProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY, "false");
+      return HttpJsonConscryptUtils.getConscryptProvider() != null;
+    } finally {
+      if (previous == null) {
+        System.clearProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY);
+      } else {
+        System.setProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY, previous);
+      }
+    }
+  }
+
   @Test
+  @EnabledIf(
+      value = "isConscryptAvailable",
+      disabledReason = "Conscrypt native library is unavailable in this environment")
   void testConfigureConscryptSecurityProvider_usesConscryptWhenAvailable() throws Exception {
     System.setProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY, "false");
-    Assumptions.assumeTrue(
-        HttpJsonConscryptUtils.getConscryptProvider() != null,
-        "Conscrypt native library is unavailable in this environment");
     SSLSocketFactory captured = captureConfiguredSslSocketFactory();
     assertThat(captured).isNotNull();
     try (Socket socket = captured.createSocket()) {

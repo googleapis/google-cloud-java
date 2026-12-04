@@ -310,7 +310,7 @@ try (SecretManagerServiceClient client = SecretManagerServiceClient.create(setti
 #### Option 1: Disabling Conscrypt Globally
 Requires `gax-httpjson` `2.92.0+` (`libraries-bom` `26.95.0+`). Older versions silently ignore unknown system properties and environment variables, so verify that Conscrypt is skipped with `FINE` logging (see [Section 3.2](#32-verifying-httpjson-connections)).
 
-To disable Conscrypt across HTTP/JSON transports created by `gax-httpjson` and `google-cloud-core-http` (including handwritten clients, GAPIC REST channels, and mTLS transports) without changing application code, set either the JVM system property or environment variable before creating clients:
+To disable Conscrypt across HTTP/JSON transports created by `gax-httpjson` and `google-cloud-core-http` (including handwritten clients, GAPIC REST channels, and mTLS transports) without changing application code, set either the JVM system property or environment variable before client or transport initialization (changing the property at runtime does not reconfigure already-constructed clients or cached transports):
 
 ```bash
 # Via JVM system property (takes precedence if both are set)
