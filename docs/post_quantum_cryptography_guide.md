@@ -121,7 +121,7 @@ Channels continue to operate normally with classical TLS, but post-quantum prote
 
   See [Section 3](#3-how-to-verify-pqc-negotiation) for instructions on enabling internal logging or tracing TLS handshakes to verify whether your application is using PQC.
 - **Common Host and Configuration Triggers**:
-  - **Non-Default Preferred TLS Provider (Auto-Detected, `gax-httpjson` `2.92.0+`)**: If the JVM's preferred `SSLContext.TLS` provider is neither `SunJSSE` nor `Conscrypt` (for example, `BCJSSE` or `IBMJSSE2` on IBM JDK 8), `gax-httpjson` skips Conscrypt and uses the JVM's preferred provider instead. PQC over HTTP/JSON is off in this case unless Conscrypt is configured as the preferred provider. This auto-detection applies only to HTTP/JSON (`gax-httpjson`). gRPC (`grpc-netty-shaded`) does not auto-detect `BCJSSE` and still uses bundled BoringSSL unless `-Dio.grpc.netty.shaded.io.netty.handler.ssl.noOpenSsl=true` is set.
+  - **Non-Default Preferred TLS Provider or Custom Socket Factory (Auto-Detected, `gax-httpjson` `2.92.0+`)**: If the JVM's preferred `SSLContext.TLS` provider is neither `SunJSSE` nor `Conscrypt` (for example, `BCJSSE` or `IBMJSSE2` on IBM JDK 8), or if the `ssl.SocketFactory.provider` security property is set, `gax-httpjson` skips Conscrypt and uses the JVM's default TLS configuration instead. `gax-httpjson` also falls back to JVM default TLS if the configured default `TrustManagerFactory` algorithm or default trust store cannot be initialized with Conscrypt. PQC over HTTP/JSON is off in these cases unless Conscrypt is configured as the preferred provider. This auto-detection applies only to HTTP/JSON (`gax-httpjson`). gRPC (`grpc-netty-shaded`) does not auto-detect `BCJSSE` and still uses bundled BoringSSL unless `-Dio.grpc.netty.shaded.io.netty.handler.ssl.noOpenSsl=true` is set.
   - **Explicit Opt-Out Flag (`gax-httpjson` `2.92.0+`)**: Setting `-Dcom.google.api.gax.httpjson.disableConscrypt=true` or `GOOGLE_SDK_JAVA_DISABLE_CONSCRYPT=true` skips loading Conscrypt globally for HTTP/JSON transports (see [Section 4.2](#42-custom-httpjson-configurations) and [Section 4.3](#43-controlling-the-jvm-security-provider-across-both-transports)).
   - **Alpine Linux (`musl` libc)**: Precompiled Conscrypt binaries require `glibc`. On `musl`-based distributions (e.g., `alpine`), Conscrypt cannot load and falls back to classical TLS. Use a `glibc`-compatible base image (such as Debian, Ubuntu, or Wolfi) for PQC.
   - **Hardened Filesystems (`noexec /tmp`)**: If `/tmp` is mounted with `noexec` or is read-only, Conscrypt cannot load extracted native libraries. To enable PQC, specify an executable directory via `-Dorg.conscrypt.native.workdir=/path/to/executable/dir`.
@@ -183,11 +183,13 @@ Logger.getLogger("com.google.api.gax.httpjson.HttpJsonConscryptUtils").setLevel(
   FINE: Conscrypt native library unavailable. Falling back to default JDK TLS.
   java.lang.UnsatisfiedLinkError: ...
   ```
-- **When Conscrypt is disabled or skipped**: You will observe a `FINE` message naming the opt-out flag or the detected preferred TLS provider:
+- **When Conscrypt is disabled or skipped**: You will observe a `FINE` message naming the opt-out flag, the detected preferred TLS provider, or the incompatible JVM TLS setting:
   ```text
   FINE: Conscrypt disabled via system property com.google.api.gax.httpjson.disableConscrypt. Using JVM default TLS provider.
   FINE: Conscrypt disabled via environment variable GOOGLE_SDK_JAVA_DISABLE_CONSCRYPT. Using JVM default TLS provider.
   FINE: Skipping Conscrypt because preferred JVM TLS provider is BCJSSE.
+  FINE: Skipping Conscrypt because security property ssl.SocketFactory.provider is set to com.example.CustomSslSocketFactory.
+  FINE: Skipping Conscrypt because default TrustManagerFactory algorithm SunX509 is not supported by Conscrypt.
   ```
 
 #### Method 2: JVM TLS Handshake Tracing (`-Djavax.net.debug`)
@@ -320,7 +322,7 @@ java -Dcom.google.api.gax.httpjson.disableConscrypt=true -jar my-application.jar
 GOOGLE_SDK_JAVA_DISABLE_CONSCRYPT=true java -jar my-application.jar
 ```
 
-When enabled, `gax-httpjson` skips loading Conscrypt and leaves TLS to the JVM's default configured security provider. Values are trimmed and matched case-insensitively: `true` disables Conscrypt, `false` leaves default auto-detection active (and overrides `GOOGLE_SDK_JAVA_DISABLE_CONSCRYPT=true` when set via the system property), and unrecognized non-blank values log a warning and are ignored. Note that `google-cloud-bigquery-jdbc` proxy and custom truststore transports are tracked in a separate follow-up and do not yet honor this opt-out.
+When enabled, `gax-httpjson` skips loading Conscrypt and leaves TLS to the JVM's default configured security provider. Values are trimmed and matched case-insensitively: `true` disables Conscrypt, `false` leaves default auto-detection active (and overrides `GOOGLE_SDK_JAVA_DISABLE_CONSCRYPT=true` when set via the system property), and unrecognized non-blank values log a warning and are ignored. Applications that configure a custom default `SSLContext` or `SSLSocketFactory` programmatically via `SSLContext.setDefault(...)` or `HttpsURLConnection.setDefaultSSLSocketFactory(...)` should also set `-Dcom.google.api.gax.httpjson.disableConscrypt=true` so HTTP/JSON transports do not bypass those defaults. Note that `google-cloud-bigquery-jdbc` proxy and custom truststore transports are tracked in a separate follow-up and do not yet honor this opt-out.
 
 #### Option 2: Forcing Classical-Only Key Exchange (Disabling PQC)
 If you need to use Conscrypt for high-performance TLS but want to explicitly disable post-quantum hybrid groups (see [Common Reasons to Disable PQC](#common-reasons-to-disable-pqc)):

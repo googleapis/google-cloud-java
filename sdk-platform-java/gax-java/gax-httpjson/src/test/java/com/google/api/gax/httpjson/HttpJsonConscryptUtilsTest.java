@@ -42,6 +42,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Method;
 import java.net.Socket;
+import java.security.KeyStore;
+import java.security.KeyStoreException;
 import java.security.Provider;
 import java.security.Security;
 import java.util.ArrayList;
@@ -53,8 +55,11 @@ import java.util.logging.Level;
 import java.util.logging.LogRecord;
 import java.util.logging.Logger;
 import javax.net.ssl.HttpsURLConnection;
+import javax.net.ssl.ManagerFactoryParameters;
 import javax.net.ssl.SSLSocket;
 import javax.net.ssl.SSLSocketFactory;
+import javax.net.ssl.TrustManager;
+import javax.net.ssl.TrustManagerFactorySpi;
 import org.conscrypt.Conscrypt;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -68,13 +73,21 @@ import org.junit.jupiter.api.parallel.Resources;
 class HttpJsonConscryptUtilsTest {
 
   private static final String TEST_TLS_PROVIDER_NAME = "TestCustomJSSE";
+  private static final String TRUST_MANAGER_ALGORITHM_PROPERTY =
+      "ssl.TrustManagerFactory.algorithm";
 
   private String previousDisableProperty;
+  private String previousSslSocketFactoryProvider;
+  private String previousTrustManagerAlgorithm;
 
   @BeforeEach
   void setUp() {
     previousDisableProperty = System.getProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY);
+    previousSslSocketFactoryProvider =
+        Security.getProperty(HttpJsonConscryptUtils.SSL_SOCKET_FACTORY_PROVIDER_PROPERTY);
+    previousTrustManagerAlgorithm = Security.getProperty(TRUST_MANAGER_ALGORITHM_PROPERTY);
     System.clearProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY);
+    Security.setProperty(HttpJsonConscryptUtils.SSL_SOCKET_FACTORY_PROVIDER_PROPERTY, "");
     HttpJsonConscryptUtils.resetLogStateForTesting();
   }
 
@@ -85,6 +98,12 @@ class HttpJsonConscryptUtilsTest {
     } else {
       System.setProperty(
           HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY, previousDisableProperty);
+    }
+    Security.setProperty(
+        HttpJsonConscryptUtils.SSL_SOCKET_FACTORY_PROVIDER_PROPERTY,
+        previousSslSocketFactoryProvider == null ? "" : previousSslSocketFactoryProvider);
+    if (previousTrustManagerAlgorithm != null) {
+      Security.setProperty(TRUST_MANAGER_ALGORITHM_PROPERTY, previousTrustManagerAlgorithm);
     }
     Security.removeProvider(TEST_TLS_PROVIDER_NAME);
     HttpJsonConscryptUtils.resetLogStateForTesting();
@@ -272,6 +291,80 @@ class HttpJsonConscryptUtilsTest {
     assertConscryptNotLoadedInIsolatedClassLoader();
   }
 
+  @Test
+  void testHasCustomSslSocketFactoryProvider() {
+    assertThat(HttpJsonConscryptUtils.hasCustomSslSocketFactoryProvider(null)).isFalse();
+    assertThat(HttpJsonConscryptUtils.hasCustomSslSocketFactoryProvider("")).isFalse();
+    assertThat(HttpJsonConscryptUtils.hasCustomSslSocketFactoryProvider("   ")).isFalse();
+    assertThat(
+            HttpJsonConscryptUtils.hasCustomSslSocketFactoryProvider(
+                "com.example.CustomSslSocketFactory"))
+        .isTrue();
+    assertThat(
+            HttpJsonConscryptUtils.hasCustomSslSocketFactoryProvider(
+                " com.example.CustomSslSocketFactory "))
+        .isTrue();
+  }
+
+  @Test
+  void testCustomSslSocketFactoryProvider_skipsAndDoesNotLoadConscrypt() throws Exception {
+    System.setProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY, "false");
+    Security.setProperty(
+        HttpJsonConscryptUtils.SSL_SOCKET_FACTORY_PROVIDER_PROPERTY,
+        "com.example.CustomSslSocketFactory");
+    assertThat(HttpJsonConscryptUtils.getConscryptProvider()).isNull();
+    assertThat(captureConfiguredSslSocketFactory()).isNull();
+    assertConscryptNotLoadedInIsolatedClassLoader();
+  }
+
+  @Test
+  void testSupportsDefaultTrustManagerAlgorithm() {
+    Provider pkixOnlyProvider = new PkixOnlyProvider();
+    assertThat(
+            HttpJsonConscryptUtils.supportsDefaultTrustManagerAlgorithm(pkixOnlyProvider, "PKIX"))
+        .isTrue();
+    assertThat(
+            HttpJsonConscryptUtils.supportsDefaultTrustManagerAlgorithm(pkixOnlyProvider, "X509"))
+        .isTrue();
+    assertThat(
+            HttpJsonConscryptUtils.supportsDefaultTrustManagerAlgorithm(
+                pkixOnlyProvider, "SunX509"))
+        .isFalse();
+    assertThat(
+            HttpJsonConscryptUtils.supportsDefaultTrustManagerAlgorithm(
+                pkixOnlyProvider, "CustomTMF"))
+        .isFalse();
+    assertThat(HttpJsonConscryptUtils.supportsDefaultTrustManagerAlgorithm(pkixOnlyProvider, null))
+        .isFalse();
+  }
+
+  @Test
+  void testGetConscryptProvider_unsupportedTrustManagerAlgorithm_returnsNull() throws Exception {
+    System.setProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY, "false");
+    Security.setProperty(TRUST_MANAGER_ALGORITHM_PROPERTY, "SunX509");
+    assertThat(HttpJsonConscryptUtils.getConscryptProvider()).isNull();
+    assertThat(captureConfiguredSslSocketFactory()).isNull();
+  }
+
+  @Test
+  void testCanInitializeDefaultTrustManagerFactory_whenInitFails_returnsFalse() {
+    assertThat(
+            HttpJsonConscryptUtils.canInitializeDefaultTrustManagerFactory(
+                new FailingTrustManagerProvider()))
+        .isFalse();
+  }
+
+  @Test
+  @EnabledIf(
+      value = "isConscryptAvailable",
+      disabledReason = "Conscrypt native library is unavailable in this environment")
+  void testCanInitializeDefaultTrustManagerFactory_withConscrypt_returnsTrue() {
+    System.setProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY, "false");
+    Provider provider = HttpJsonConscryptUtils.getConscryptProvider();
+    assertThat(provider).isNotNull();
+    assertThat(HttpJsonConscryptUtils.canInitializeDefaultTrustManagerFactory(provider)).isTrue();
+  }
+
   private static void assertConscryptNotLoadedInIsolatedClassLoader() throws Exception {
     ClassLoader loader =
         new ConscryptBlockingClassLoader(HttpJsonConscryptUtils.class.getClassLoader());
@@ -370,6 +463,50 @@ class HttpJsonConscryptUtilsTest {
     TestTlsProvider() {
       super(TEST_TLS_PROVIDER_NAME, 1.0, "Test TLS provider");
       put("SSLContext.TLS", "com.example.UnusedSslContextSpi");
+    }
+  }
+
+  private static final class PkixOnlyProvider extends Provider {
+    @SuppressWarnings("deprecation")
+    PkixOnlyProvider() {
+      super("PkixOnlyTestProvider", 1.0, "Test provider supporting PKIX/X509 TrustManagerFactory");
+      put("TrustManagerFactory.PKIX", "com.example.UnusedTrustManagerFactorySpi");
+      put("Alg.Alias.TrustManagerFactory.X509", "PKIX");
+    }
+  }
+
+  private static final class FailingTrustManagerProvider extends Provider {
+    @SuppressWarnings("deprecation")
+    FailingTrustManagerProvider() {
+      super("FailingTmfTestProvider", 1.0, "Test provider whose TrustManagerFactory fails init");
+      putService(
+          new Service(
+              this,
+              "TrustManagerFactory",
+              "PKIX",
+              FailingTrustManagerFactorySpi.class.getName(),
+              null,
+              null) {
+            @Override
+            public Object newInstance(Object constructorParameter) {
+              return new FailingTrustManagerFactorySpi();
+            }
+          });
+    }
+  }
+
+  private static final class FailingTrustManagerFactorySpi extends TrustManagerFactorySpi {
+    @Override
+    protected void engineInit(KeyStore ks) throws KeyStoreException {
+      throw new KeyStoreException("Simulated read-only default KeyStore failure");
+    }
+
+    @Override
+    protected void engineInit(ManagerFactoryParameters spec) {}
+
+    @Override
+    protected TrustManager[] engineGetTrustManagers() {
+      return new TrustManager[0];
     }
   }
 

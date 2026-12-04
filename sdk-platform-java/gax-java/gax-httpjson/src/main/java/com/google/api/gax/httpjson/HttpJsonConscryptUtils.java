@@ -32,11 +32,14 @@ package com.google.api.gax.httpjson;
 import com.google.api.client.http.javanet.NetHttpTransport;
 import com.google.api.core.InternalApi;
 import com.google.common.annotations.VisibleForTesting;
+import java.security.GeneralSecurityException;
+import java.security.KeyStore;
 import java.security.Provider;
 import java.security.Security;
 import java.util.function.Supplier;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.net.ssl.TrustManagerFactory;
 import org.conscrypt.Conscrypt;
 
 /** Utility class for creating and configuring {@link NetHttpTransport} instances. */
@@ -47,6 +50,7 @@ public class HttpJsonConscryptUtils {
 
   static final String DISABLE_CONSCRYPT_PROPERTY = "com.google.api.gax.httpjson.disableConscrypt";
   static final String DISABLE_CONSCRYPT_ENV = "GOOGLE_SDK_JAVA_DISABLE_CONSCRYPT";
+  static final String SSL_SOCKET_FACTORY_PROVIDER_PROPERTY = "ssl.SocketFactory.provider";
   private static final String SUN_JSSE_PROVIDER_NAME = "SunJSSE";
   private static final String CONSCRYPT_PROVIDER_NAME = "Conscrypt";
 
@@ -86,8 +90,9 @@ public class HttpJsonConscryptUtils {
     private static final Provider INSTANCE = createProvider();
 
     private static Provider createProvider() {
+      Provider provider;
       try {
-        return Conscrypt.newProvider();
+        provider = Conscrypt.newProvider();
       } catch (SecurityException | LinkageError t) {
         LOG.log(
             Level.FINE,
@@ -95,6 +100,10 @@ public class HttpJsonConscryptUtils {
             t);
         return null;
       }
+      if (!canInitializeDefaultTrustManagerFactory(provider)) {
+        return null;
+      }
+      return provider;
     }
   }
 
@@ -102,8 +111,10 @@ public class HttpJsonConscryptUtils {
    * Configures the given {@link NetHttpTransport.Builder} with Conscrypt as the security provider
    * by default when Conscrypt is enabled and available. Skips Conscrypt and leaves the builder
    * unchanged if disabled via {@code -Dcom.google.api.gax.httpjson.disableConscrypt=true} or {@code
-   * GOOGLE_SDK_JAVA_DISABLE_CONSCRYPT=true}, if the JVM's preferred TLS provider is neither {@code
-   * SunJSSE} nor {@code Conscrypt}, or if Conscrypt is unavailable.
+   * GOOGLE_SDK_JAVA_DISABLE_CONSCRYPT=true}, if {@code ssl.SocketFactory.provider} is configured,
+   * if the JVM's preferred TLS provider is neither {@code SunJSSE} nor {@code Conscrypt}, if the
+   * JVM's default {@link TrustManagerFactory} is incompatible with Conscrypt, or if Conscrypt is
+   * unavailable.
    *
    * @param builder the {@link NetHttpTransport.Builder} to configure
    * @return the configured {@link NetHttpTransport.Builder}
@@ -143,16 +154,26 @@ public class HttpJsonConscryptUtils {
 
   /**
    * Returns the Conscrypt {@link Provider} instance, or {@code null} if Conscrypt is disabled,
-   * skipped because a non-default JVM TLS provider is preferred, or unavailable.
+   * skipped because a custom JVM TLS provider or socket factory is configured, incompatible with
+   * the JVM's default {@link TrustManagerFactory}, or unavailable.
    *
    * @return the Conscrypt provider or {@code null}
    */
   public static Provider getConscryptProvider() {
-    if (isDisabledByConfig() || !isDefaultOrConscryptTlsProvider(getPreferredTlsProviderName())) {
+    if (isDisabledByConfig()
+        || hasCustomSslSocketFactoryProvider(
+            getSecurityProperty(SSL_SOCKET_FACTORY_PROVIDER_PROPERTY))
+        || !isDefaultOrConscryptTlsProvider(getPreferredTlsProviderName())) {
+      return null;
+    }
+    Provider conscryptProvider = ConscryptProviderHolder.INSTANCE;
+    if (conscryptProvider == null
+        || !supportsDefaultTrustManagerAlgorithm(
+            conscryptProvider, TrustManagerFactory.getDefaultAlgorithm())) {
       return null;
     }
     lastSkipLogMessage = null;
-    return ConscryptProviderHolder.INSTANCE;
+    return conscryptProvider;
   }
 
   private static boolean isDisabledByConfig() {
@@ -217,6 +238,20 @@ public class HttpJsonConscryptUtils {
   }
 
   @VisibleForTesting
+  static boolean hasCustomSslSocketFactoryProvider(String sslSocketFactoryProvider) {
+    if (sslSocketFactoryProvider == null || sslSocketFactoryProvider.trim().isEmpty()) {
+      return false;
+    }
+    logSkipOnce(
+        "Skipping Conscrypt because security property "
+            + SSL_SOCKET_FACTORY_PROVIDER_PROPERTY
+            + " is set to "
+            + sslSocketFactoryProvider.trim()
+            + ".");
+    return true;
+  }
+
+  @VisibleForTesting
   static boolean isDefaultOrConscryptTlsProvider(String preferredTlsProvider) {
     if (SUN_JSSE_PROVIDER_NAME.equals(preferredTlsProvider)
         || CONSCRYPT_PROVIDER_NAME.equals(preferredTlsProvider)) {
@@ -229,6 +264,34 @@ public class HttpJsonConscryptUtils {
           "Skipping Conscrypt because preferred JVM TLS provider is " + preferredTlsProvider + ".");
     }
     return false;
+  }
+
+  @VisibleForTesting
+  static boolean supportsDefaultTrustManagerAlgorithm(Provider provider, String defaultAlgorithm) {
+    if (defaultAlgorithm != null
+        && provider.getService("TrustManagerFactory", defaultAlgorithm) != null) {
+      return true;
+    }
+    logSkipOnce(
+        "Skipping Conscrypt because default TrustManagerFactory algorithm "
+            + defaultAlgorithm
+            + " is not supported by Conscrypt.");
+    return false;
+  }
+
+  @VisibleForTesting
+  static boolean canInitializeDefaultTrustManagerFactory(Provider provider) {
+    try {
+      TrustManagerFactory trustManagerFactory = TrustManagerFactory.getInstance("PKIX", provider);
+      trustManagerFactory.init((KeyStore) null);
+      return true;
+    } catch (GeneralSecurityException | RuntimeException e) {
+      LOG.log(
+          Level.FINE,
+          "Conscrypt default TrustManagerFactory unavailable. Falling back to default JVM TLS.",
+          e);
+      return false;
+    }
   }
 
   private static void logSkipOnce(String message) {
@@ -265,6 +328,15 @@ public class HttpJsonConscryptUtils {
       return System.getenv(name);
     } catch (SecurityException e) {
       LOG.log(Level.FINE, "SecurityException reading environment variable " + name, e);
+      return null;
+    }
+  }
+
+  private static String getSecurityProperty(String name) {
+    try {
+      return Security.getProperty(name);
+    } catch (SecurityException e) {
+      LOG.log(Level.FINE, "SecurityException reading security property " + name, e);
       return null;
     }
   }
