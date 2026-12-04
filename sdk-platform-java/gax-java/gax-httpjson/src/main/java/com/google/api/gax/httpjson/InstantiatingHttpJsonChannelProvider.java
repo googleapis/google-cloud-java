@@ -198,6 +198,8 @@ public final class InstantiatingHttpJsonChannelProvider implements TransportChan
   HttpTransport createHttpTransport() throws IOException, GeneralSecurityException {
     NetHttpTransport.Builder builder = new NetHttpTransport.Builder();
     KeyStore mtlsKeyStore = getMtlsKeyStore();
+    // Resolve the Conscrypt provider once per transport so mTLS and transport-level TLS
+    // configuration share the same decision without repeating JCA provider lookups.
     Provider conscryptProvider = HttpJsonConscryptUtils.getConscryptProvider();
     if (mtlsKeyStore != null) {
       configureMtls(builder, mtlsKeyStore, conscryptProvider);

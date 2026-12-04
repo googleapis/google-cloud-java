@@ -645,6 +645,10 @@ class InstantiatingHttpJsonChannelProviderTest extends AbstractMtlsTransportChan
     }
   }
 
+  /**
+   * Verifies that when a custom JCA TLS provider is prioritized at position 1, mTLS transport
+   * creation skips Conscrypt and uses the preferred provider's {@link SSLContext}.
+   */
   @Test
   @ResourceLock(Resources.SYSTEM_PROPERTIES)
   @ResourceLock("java.security.providers")
@@ -683,6 +687,10 @@ class InstantiatingHttpJsonChannelProviderTest extends AbstractMtlsTransportChan
     }
   }
 
+  /**
+   * Reads {@link NetHttpTransport}'s private {@code sslSocketFactory} field via reflection because
+   * {@code NetHttpTransport} does not expose a getter for it.
+   */
   private static SSLSocketFactory getSslSocketFactory(NetHttpTransport transport) throws Exception {
     Field field = NetHttpTransport.class.getDeclaredField("sslSocketFactory");
     field.setAccessible(true);
@@ -697,6 +705,12 @@ class InstantiatingHttpJsonChannelProviderTest extends AbstractMtlsTransportChan
     }
   }
 
+  /**
+   * Custom JCA {@link Provider} registered at position 1 to simulate a preferred TLS provider (such
+   * as BCJSSE) during mTLS transport construction. Delegates to {@code SunJSSE} so {@link
+   * NetHttpTransport.Builder#trustCertificates} can build a working {@link SSLContext}, while
+   * recording whether {@code SSLContext.TLS} was actually resolved from this provider.
+   */
   private static final class DelegatingTlsProvider extends Provider {
     private final AtomicBoolean sslContextRequested = new AtomicBoolean(false);
 

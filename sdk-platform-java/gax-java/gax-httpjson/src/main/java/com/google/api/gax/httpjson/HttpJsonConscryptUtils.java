@@ -42,7 +42,29 @@ import java.util.logging.Logger;
 import javax.net.ssl.TrustManagerFactory;
 import org.conscrypt.Conscrypt;
 
-/** Utility class for creating and configuring {@link NetHttpTransport} instances. */
+/**
+ * Utility class for configuring {@link NetHttpTransport} instances to use Conscrypt for TLS
+ * (including post-quantum hybrid key exchange groups) when appropriate.
+ *
+ * <p>When {@link #getConscryptProvider()} evaluates whether to use Conscrypt, it checks conditions
+ * in the following order:
+ *
+ * <ol>
+ *   <li>Explicit opt-out configuration ({@code -Dcom.google.api.gax.httpjson.disableConscrypt=true}
+ *       or {@code GOOGLE_SDK_JAVA_DISABLE_CONSCRYPT=true}), where a valid system property overrides
+ *       the environment variable.
+ *   <li>Custom JVM socket factory configuration ({@code ssl.SocketFactory.provider} security
+ *       property).
+ *   <li>Highest-priority JCA {@code SSLContext.TLS} provider (proceeds only when the preferred
+ *       provider is {@code SunJSSE} or {@code Conscrypt}).
+ *   <li>Lazy Conscrypt native library load and default {@link TrustManagerFactory} initialization
+ *       probe.
+ *   <li>Dynamic compatibility check against {@link TrustManagerFactory#getDefaultAlgorithm()}.
+ * </ol>
+ *
+ * <p>Checks 1 through 3 run before touching {@code ConscryptProviderHolder}, so opting out or
+ * configuring a custom JVM TLS provider avoids loading Conscrypt's native library altogether.
+ */
 @InternalApi
 public class HttpJsonConscryptUtils {
 
@@ -54,6 +76,8 @@ public class HttpJsonConscryptUtils {
   private static final String SUN_JSSE_PROVIDER_NAME = "SunJSSE";
   private static final String CONSCRYPT_PROVIDER_NAME = "Conscrypt";
 
+  // Tracks the last emitted skip/warning message so repeated transport creation does not spam logs,
+  // while still logging again whenever the reason changes at runtime.
   private static volatile String lastSkipLogMessage;
   private static volatile String lastWarningLogMessage;
 
@@ -81,6 +105,11 @@ public class HttpJsonConscryptUtils {
    *
    * <p>Caches the Conscrypt {@link Provider} instance (or {@code null} if initialization fails) to
    * avoid repeated expensive JNI initialization operations on every transport creation.
+   *
+   * <p>Also probes initializing Conscrypt's default {@code PKIX} {@link TrustManagerFactory} once
+   * during creation so environments with incompatible or read-only default {@link KeyStore} types
+   * (such as {@code PKCS11} or {@code Windows-ROOT}) fall back cleanly to default JVM TLS instead
+   * of failing inside {@link NetHttpTransport.Builder#build()}.
    *
    * <p>Returns {@code null} on failure so that transport creation can fall back to default JDK TLS,
    * ensuring that setting Conscrypt as the default security provider does not cause breaking
@@ -124,6 +153,11 @@ public class HttpJsonConscryptUtils {
     return configureConscryptSecurityProvider(builder, getConscryptProvider());
   }
 
+  /**
+   * Package-private overload accepting a pre-resolved {@link Provider} so callers (such as {@link
+   * InstantiatingHttpJsonChannelProvider}) can resolve {@link #getConscryptProvider()} once and
+   * reuse the same decision across mTLS and builder configuration without redundant JCA lookups.
+   */
   static NetHttpTransport.Builder configureConscryptSecurityProvider(
       NetHttpTransport.Builder builder, Provider conscryptProvider) {
     if (conscryptProvider == null) {
@@ -160,6 +194,8 @@ public class HttpJsonConscryptUtils {
    * @return the Conscrypt provider or {@code null}
    */
   public static Provider getConscryptProvider() {
+    // Evaluate cheap configuration and JCA preference checks first so opted-out or custom-TLS
+    // environments never initialize ConscryptProviderHolder or load Conscrypt's native library.
     if (isDisabledByConfig()
         || hasCustomSslSocketFactoryProvider(
             getSecurityProperty(SSL_SOCKET_FACTORY_PROVIDER_PROPERTY))
@@ -167,11 +203,14 @@ public class HttpJsonConscryptUtils {
       return null;
     }
     Provider conscryptProvider = ConscryptProviderHolder.INSTANCE;
+    // Check TrustManagerFactory.getDefaultAlgorithm() dynamically rather than caching it in
+    // ConscryptProviderHolder because ssl.TrustManagerFactory.algorithm can change at runtime.
     if (conscryptProvider == null
         || !supportsDefaultTrustManagerAlgorithm(
             conscryptProvider, TrustManagerFactory.getDefaultAlgorithm())) {
       return null;
     }
+    // Clear skip-log deduplication state so a future transition back to skipped logs again.
     lastSkipLogMessage = null;
     return conscryptProvider;
   }
@@ -186,6 +225,15 @@ public class HttpJsonConscryptUtils {
     return isDisabledByConfig(disableProperty, () -> disableEnv);
   }
 
+  /**
+   * Evaluates explicit Conscrypt opt-out configuration.
+   *
+   * <p>The system property takes precedence over the environment variable only when it parses to a
+   * valid boolean ({@code "true"} or {@code "false"}). Blank or unrecognized system property values
+   * fall through to the environment variable so a typo cannot silently bypass {@code
+   * GOOGLE_SDK_JAVA_DISABLE_CONSCRYPT=true}. The environment variable is supplied lazily so it is
+   * not read when the system property already decides the outcome.
+   */
   private static boolean isDisabledByConfig(
       String disableProperty, Supplier<String> disableEnvSupplier) {
     Boolean propertyValue =
@@ -212,6 +260,11 @@ public class HttpJsonConscryptUtils {
     return false;
   }
 
+  /**
+   * Parses a trimmed, case-insensitive boolean flag. Returns {@code Boolean.TRUE} for {@code
+   * "true"}, {@code Boolean.FALSE} for {@code "false"}, and {@code null} for unset, blank, or
+   * unrecognized values (logging a one-time warning for unrecognized non-blank values).
+   */
   private static Boolean parseBooleanFlag(String rawValue, String sourceKind, String name) {
     if (rawValue == null) {
       return null;
@@ -237,6 +290,14 @@ public class HttpJsonConscryptUtils {
     return null;
   }
 
+  /**
+   * Returns {@code true} when the JVM {@code ssl.SocketFactory.provider} security property is set.
+   *
+   * <p>Reading this security property has no global side effects. Programmatic defaults set via
+   * {@code SSLContext.setDefault(...)} or {@code HttpsURLConnection.setDefaultSSLSocketFactory} are
+   * intentionally not inspected here because calling their getters lazily initializes and
+   * permanently caches the JVM default SSL context and truststore.
+   */
   @VisibleForTesting
   static boolean hasCustomSslSocketFactoryProvider(String sslSocketFactoryProvider) {
     if (sslSocketFactoryProvider == null || sslSocketFactoryProvider.trim().isEmpty()) {
@@ -251,6 +312,12 @@ public class HttpJsonConscryptUtils {
     return true;
   }
 
+  /**
+   * Returns {@code true} only when the JVM's highest-priority {@code SSLContext.TLS} provider is
+   * {@code SunJSSE} or {@code Conscrypt}. Any other preferred provider (such as {@code BCJSSE} or
+   * {@code IBMJSSE2}) or a missing provider causes Conscrypt to be skipped so the JVM's preferred
+   * TLS provider is honored.
+   */
   @VisibleForTesting
   static boolean isDefaultOrConscryptTlsProvider(String preferredTlsProvider) {
     if (SUN_JSSE_PROVIDER_NAME.equals(preferredTlsProvider)
@@ -266,6 +333,17 @@ public class HttpJsonConscryptUtils {
     return false;
   }
 
+  /**
+   * Checks whether {@code provider} supports the JVM's default {@link TrustManagerFactory}
+   * algorithm via a zero-I/O service lookup (which also resolves aliases such as {@code X509} to
+   * {@code PKIX}).
+   *
+   * <p>{@link NetHttpTransport.Builder} requests {@code
+   * TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm(), provider)}. Because
+   * Conscrypt only registers {@code PKIX} (and alias {@code X509}), algorithms such as {@code
+   * SunX509} or custom implementations would throw {@code NoSuchAlgorithmException} during
+   * transport construction if Conscrypt were selected.
+   */
   @VisibleForTesting
   static boolean supportsDefaultTrustManagerAlgorithm(Provider provider, String defaultAlgorithm) {
     if (defaultAlgorithm != null
@@ -279,6 +357,16 @@ public class HttpJsonConscryptUtils {
     return false;
   }
 
+  /**
+   * Probes whether Conscrypt can initialize a default {@code PKIX} {@link TrustManagerFactory} from
+   * the JVM default truststore ({@code init((KeyStore) null)}).
+   *
+   * <p>Probes {@code "PKIX"} explicitly rather than {@link
+   * TrustManagerFactory#getDefaultAlgorithm()} so a temporary non-PKIX algorithm does not
+   * permanently poison {@code ConscryptProviderHolder.INSTANCE}, while still catching read-only or
+   * incompatible default {@link KeyStore} types (such as {@code PKCS11} or {@code Windows-ROOT})
+   * that fail inside Conscrypt's default truststore setup.
+   */
   @VisibleForTesting
   static boolean canInitializeDefaultTrustManagerFactory(Provider provider) {
     try {
@@ -294,6 +382,7 @@ public class HttpJsonConscryptUtils {
     }
   }
 
+  /** Logs a {@code FINE} skip reason only when it differs from the previous skip message. */
   private static void logSkipOnce(String message) {
     if (!message.equals(lastSkipLogMessage)) {
       lastSkipLogMessage = message;
@@ -301,6 +390,7 @@ public class HttpJsonConscryptUtils {
     }
   }
 
+  /** Logs a {@code WARNING} only when it differs from the previous warning message. */
   private static void logWarningOnce(String message) {
     if (!message.equals(lastWarningLogMessage)) {
       lastWarningLogMessage = message;
@@ -341,6 +431,11 @@ public class HttpJsonConscryptUtils {
     }
   }
 
+  /**
+   * Returns the name of the highest-priority JCA provider offering {@code SSLContext.TLS}, or
+   * {@code null} if none is registered. {@link Security#getProviders(String)} returns providers in
+   * configured priority order and does not trigger a {@link SecurityManager} check.
+   */
   private static String getPreferredTlsProviderName() {
     Provider[] providers = Security.getProviders("SSLContext.TLS");
     if (providers == null || providers.length == 0) {

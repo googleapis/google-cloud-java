@@ -68,6 +68,13 @@ import org.junit.jupiter.api.condition.EnabledIf;
 import org.junit.jupiter.api.parallel.ResourceLock;
 import org.junit.jupiter.api.parallel.Resources;
 
+/**
+ * Unit tests for {@link HttpJsonConscryptUtils}.
+ *
+ * <p>Locked on system properties and JCA security providers because tests mutate JVM-global
+ * configuration ({@link System#setProperty}, {@link Security#setProperty}, and {@link
+ * Security#insertProviderAt}).
+ */
 @ResourceLock(Resources.SYSTEM_PROPERTIES)
 @ResourceLock("java.security.providers")
 class HttpJsonConscryptUtilsTest {
@@ -87,6 +94,7 @@ class HttpJsonConscryptUtilsTest {
         Security.getProperty(HttpJsonConscryptUtils.SSL_SOCKET_FACTORY_PROVIDER_PROPERTY);
     previousTrustManagerAlgorithm = Security.getProperty(TRUST_MANAGER_ALGORITHM_PROPERTY);
     System.clearProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY);
+    // Security.setProperty rejects null, so clear ssl.SocketFactory.provider with an empty string.
     Security.setProperty(HttpJsonConscryptUtils.SSL_SOCKET_FACTORY_PROVIDER_PROPERTY, "");
     HttpJsonConscryptUtils.resetLogStateForTesting();
   }
@@ -102,6 +110,9 @@ class HttpJsonConscryptUtilsTest {
     Security.setProperty(
         HttpJsonConscryptUtils.SSL_SOCKET_FACTORY_PROVIDER_PROPERTY,
         previousSslSocketFactoryProvider == null ? "" : previousSslSocketFactoryProvider);
+    // Only restore ssl.TrustManagerFactory.algorithm when it had a prior non-null value. Setting it
+    // to "" breaks TrustManagerFactory.getDefaultAlgorithm(), which only falls back to "SunX509" on
+    // null.
     if (previousTrustManagerAlgorithm != null) {
       Security.setProperty(TRUST_MANAGER_ALGORITHM_PROPERTY, previousTrustManagerAlgorithm);
     }
@@ -125,6 +136,14 @@ class HttpJsonConscryptUtilsTest {
     assertThat(configured).isSameInstanceAs(builder);
   }
 
+  /**
+   * Condition method for {@link EnabledIf} on tests that require the Conscrypt native library.
+   *
+   * <p>Used instead of JUnit's {@code Assumptions} to avoid a compile dependency on {@code
+   * org.opentest4j}, which is not on the Bazel test classpath. Temporarily sets the disable
+   * property to {@code "false"} so the check still succeeds if the host sets {@code
+   * GOOGLE_SDK_JAVA_DISABLE_CONSCRYPT=true}.
+   */
   static boolean isConscryptAvailable() {
     String previous = System.getProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY);
     try {
@@ -365,6 +384,11 @@ class HttpJsonConscryptUtilsTest {
     assertThat(HttpJsonConscryptUtils.canInitializeDefaultTrustManagerFactory(provider)).isTrue();
   }
 
+  /**
+   * Reloads {@link HttpJsonConscryptUtils} in a fresh child-first {@link
+   * ConscryptBlockingClassLoader} and invokes both entry points to prove that skip paths return
+   * without touching {@code org.conscrypt.*} or loading Conscrypt's native library.
+   */
   private static void assertConscryptNotLoadedInIsolatedClassLoader() throws Exception {
     ClassLoader loader =
         new ConscryptBlockingClassLoader(HttpJsonConscryptUtils.class.getClassLoader());
@@ -379,6 +403,12 @@ class HttpJsonConscryptUtilsTest {
     assertThat(builder.build()).isNotNull();
   }
 
+  /**
+   * Builds a {@link NetHttpTransport} configured by {@link HttpJsonConscryptUtils} against a mocked
+   * {@link HttpsURLConnection} and returns the {@link SSLSocketFactory} applied to the connection,
+   * or {@code null} if Conscrypt was skipped and TLS was left to {@link HttpsURLConnection}'s
+   * default factory.
+   */
   private static SSLSocketFactory captureConfiguredSslSocketFactory() throws IOException {
     AtomicReference<SSLSocketFactory> captured = new AtomicReference<>();
     HttpsURLConnection connection = mock(HttpsURLConnection.class);
@@ -458,6 +488,7 @@ class HttpJsonConscryptUtilsTest {
     }
   }
 
+  /** Stub JCA provider simulating a custom highest-priority TLS provider such as BCJSSE. */
   private static final class TestTlsProvider extends Provider {
     @SuppressWarnings("deprecation")
     TestTlsProvider() {
@@ -466,6 +497,10 @@ class HttpJsonConscryptUtilsTest {
     }
   }
 
+  /**
+   * Stub JCA provider mirroring Conscrypt's {@code TrustManagerFactory} registrations ({@code PKIX}
+   * with alias {@code X509}, without {@code SunX509}).
+   */
   private static final class PkixOnlyProvider extends Provider {
     @SuppressWarnings("deprecation")
     PkixOnlyProvider() {
@@ -475,6 +510,10 @@ class HttpJsonConscryptUtilsTest {
     }
   }
 
+  /**
+   * Stub JCA provider whose {@code PKIX} {@link javax.net.ssl.TrustManagerFactory} fails {@code
+   * init((KeyStore) null)}, simulating environments with a read-only default {@link KeyStore} type.
+   */
   private static final class FailingTrustManagerProvider extends Provider {
     @SuppressWarnings("deprecation")
     FailingTrustManagerProvider() {
@@ -510,6 +549,11 @@ class HttpJsonConscryptUtilsTest {
     }
   }
 
+  /**
+   * Child-first classloader that defines fresh copies of {@link HttpJsonConscryptUtils} and its
+   * nested holder class while failing with {@link AssertionError} if any {@code org.conscrypt.*}
+   * class is requested.
+   */
   private static final class ConscryptBlockingClassLoader extends ClassLoader {
     ConscryptBlockingClassLoader(ClassLoader parent) {
       super(parent);
