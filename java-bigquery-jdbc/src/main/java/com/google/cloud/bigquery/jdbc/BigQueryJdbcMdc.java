@@ -180,7 +180,8 @@ class BigQueryJdbcMdc {
       if (queueSize >= warnThreshold) {
         if (warningLogged.compareAndSet(false, true)) {
           LOG.warning(
-              "[%s] Thread pool is saturating. Max pool size: %d, Active threads: %d, Queued tasks: %d. Consider increasing the metadataFetchThreadCount property.",
+              "[%s] Thread pool is saturating. Max pool size: %d, Active threads: %d, Queued tasks:"
+                  + " %d. Consider increasing the metadataFetchThreadCount property.",
               poolName, maxPoolSize, getActiveCount(), queueSize);
         }
       } else if (queueSize <= recoveryThreshold) {

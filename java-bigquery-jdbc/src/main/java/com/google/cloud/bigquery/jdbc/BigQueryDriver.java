@@ -103,7 +103,8 @@ public class BigQueryDriver implements Driver {
     }
     IllegalStateException ex =
         new IllegalStateException(
-            "Driver is not registered (or it has not been registered using Driver.register() method)");
+            "Driver is not registered (or it has not been registered using Driver.register()"
+                + " method)");
     LOG.severe(ex.getMessage(), ex);
     throw ex;
   }

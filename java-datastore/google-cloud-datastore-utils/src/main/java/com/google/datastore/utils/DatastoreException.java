@@ -17,7 +17,7 @@ package com.google.datastore.utils;
 
 import com.google.rpc.Code;
 
-/** Indicates an error in a {@link Datastore} call. */
+/** Indicates an error in a {@link com.google.datastore.utils.Datastore Datastore} call. */
 public class DatastoreException extends Exception {
   private final String methodName;
   private final Code code;

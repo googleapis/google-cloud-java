@@ -11,5 +11,6 @@
   "repo_short": "java-securityposture",
   "distribution_name": "com.google.cloud:google-cloud-securityposture",
   "api_id": "securityposture.googleapis.com",
-  "library_type": "GAPIC_AUTO"
+  "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=936838\u0026template=1502786"
 }

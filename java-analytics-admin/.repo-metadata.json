@@ -12,5 +12,6 @@
   "distribution_name": "com.google.analytics:google-analytics-admin",
   "api_id": "analyticsadmin.googleapis.com",
   "library_type": "GAPIC_AUTO",
-  "codeowner_team": "@googleapis/analytics-dpe"
+  "codeowner_team": "@googleapis/analytics-dpe",
+  "issue_tracker": "https://issuetracker.google.com/issues?q=componentid:187400"
 }

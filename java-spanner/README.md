@@ -41,7 +41,7 @@ If you are using Maven without the BOM, add this to your dependencies:
 <dependency>
   <groupId>com.google.cloud</groupId>
   <artifactId>google-cloud-spanner</artifactId>
-  <version>6.127.0</version>
+  <version>6.128.0</version>
 </dependency>
 ```
 
@@ -56,13 +56,13 @@ implementation 'com.google.cloud:google-cloud-spanner'
 If you are using Gradle without BOM, add this to your dependencies:
 
 ```Groovy
-implementation 'com.google.cloud:google-cloud-spanner:6.127.0'
+implementation 'com.google.cloud:google-cloud-spanner:6.128.0'
 ```
 
 If you are using SBT, add this to your dependencies:
 
 ```Scala
-libraryDependencies += "com.google.cloud" % "google-cloud-spanner" % "6.127.0"
+libraryDependencies += "com.google.cloud" % "google-cloud-spanner" % "6.128.0"
 ```
 
 ## Authentication
@@ -165,7 +165,14 @@ SpannerOptions options = SpannerOptions.newBuilder()
 
 You can also disable the default Cloud Monitoring export by setting `SPANNER_DISABLE_BUILTIN_METRICS` to `true`. These controls affect only the Cloud Monitoring export. They do not affect a caller-owned client-metrics export configured with `CustomOpenTelemetryMetricsProvider`.
 
-When a custom non-`*.googleapis.com` host is configured via `SpannerOptions.Builder.setHost(...)` (or a JDBC/Connection URL host or `endpoint` property) without setting `setUniverseDomain(...)`, `GOOGLE_CLOUD_UNIVERSE_DOMAIN`, `setMonitoringHost(...)`, or `SPANNER_MONITORING_HOST`, the default Cloud Monitoring export is automatically disabled so telemetry and credentials are not sent to `monitoring.googleapis.com`.
+The default Cloud Monitoring export is only enabled automatically when connecting to the standard Spanner endpoint for your configured universe domain (`https://spanner.<universeDomain>[:443]`).
+
+Cloud Monitoring export is automatically disabled so credentials and telemetry are not sent to `monitoring.googleapis.com` if you configure:
+
+* A non-standard host or endpoint (such as a regional, private/restricted, or custom-port endpoint) via `SpannerOptions.Builder.setHost(...)` or a Connection/JDBC URL.
+* A custom `TransportChannelProvider` via `SpannerOptions.Builder.setChannelProvider(...)` or the Connection/JDBC `channelProvider` property, unless it is an `InstantiatingGrpcChannelProvider` targeting `spanner.<universeDomain>:443`.
+
+If you still want to export built-in metrics in those cases, set `SPANNER_MONITORING_HOST` or `SpannerOptions.Builder.setMonitoringHost(...)` (note that `setMonitoringHost` is currently deprecated, though it remains the explicit opt-in for non-standard endpoints).
 
 > Note: Client-side metrics needs `monitoring.timeSeries.create` IAM permission to export metrics data to Cloud Monitoring. Ask your administrator to grant your service account the [Monitoring Metric Writer](https://cloud.google.com/iam/docs/roles-permissions/monitoring#monitoring.metricWriter) (roles/monitoring.metricWriter) IAM role on the project.
 
@@ -592,7 +599,7 @@ Java is a registered trademark of Oracle and/or its affiliates.
 [javadocs]: https://cloud.google.com/java/docs/reference/google-cloud-spanner/latest/history
 [stability-image]: https://img.shields.io/badge/stability-stable-green
 [maven-version-image]: https://img.shields.io/maven-central/v/com.google.cloud/google-cloud-spanner.svg
-[maven-version-link]: https://central.sonatype.com/artifact/com.google.cloud/google-cloud-spanner/6.127.0
+[maven-version-link]: https://central.sonatype.com/artifact/com.google.cloud/google-cloud-spanner/6.128.0
 [authentication]: https://github.com/googleapis/google-cloud-java#authentication
 [auth-scopes]: https://developers.google.com/identity/protocols/oauth2/scopes
 [predefined-iam-roles]: https://cloud.google.com/iam/docs/understanding-roles#predefined_roles

@@ -11,5 +11,6 @@
   "repo_short": "java-devicestreaming",
   "distribution_name": "com.google.cloud:google-cloud-devicestreaming",
   "api_id": "devicestreaming.googleapis.com",
-  "library_type": "GAPIC_AUTO"
+  "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1767292\u0026template=2112325"
 }
