@@ -348,8 +348,10 @@ final class StorageClientMetrics implements AutoCloseable {
           meter
               .counterBuilder(METRIC_GCP_STORAGE_CLIENT_NETWORK_IO)
               .setDescription(
-                  "Bytes read from and written to the TCP connections to Cloud Storage, by"
-                      + " network.io.direction (receive, transmit). gRPC only.")
+                  "gRPC framed/deframed message wire bytes exchanged with Cloud Storage via"
+                      + " ClientStreamTracer (excluding unconsumed HTTP/2 flow-control window"
+                      + " bytes and TLS overhead), by network.io.direction (receive, transmit)."
+                      + " gRPC only.")
               .setUnit("By")
               .build();
       this.credentialRefreshDuration =

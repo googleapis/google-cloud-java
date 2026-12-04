@@ -66,6 +66,13 @@ final class StorageErrorTypeMapper {
   static final String STATUS_AUTHENTICATION_ERROR = "AUTHENTICATION_ERROR";
   static final String STATUS_CHECKSUM_MISMATCH = "CHECKSUM_MISMATCH";
 
+  static boolean isPreServerErrorType(String errorType) {
+    return STATUS_AUTHENTICATION_ERROR.equals(errorType)
+        || STATUS_TLS_FAILURE.equals(errorType)
+        || STATUS_DNS_FAILURE.equals(errorType)
+        || STATUS_CONNECTION_ERROR.equals(errorType);
+  }
+
   static String mapGrpcStatus(@Nullable Status status) {
     return mapGrpcStatus(status, 0);
   }

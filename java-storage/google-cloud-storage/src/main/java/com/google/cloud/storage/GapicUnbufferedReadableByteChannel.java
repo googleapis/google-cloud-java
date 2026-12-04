@@ -374,7 +374,9 @@ final class GapicUnbufferedReadableByteChannel
       try {
         cumulativeHasher.validateCumulativeChecksum(metadata);
       } catch (UncheckedCumulativeChecksumMismatchException exception) {
-        throw new IOException(StorageException.coalesce(exception));
+        BaseServiceException coalesce = StorageException.coalesce(exception);
+        recordMidStreamError(coalesce);
+        throw new IOException(coalesce);
       }
     }
   }
