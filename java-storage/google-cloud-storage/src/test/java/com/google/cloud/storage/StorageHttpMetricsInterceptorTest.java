@@ -399,7 +399,9 @@ public final class StorageHttpMetricsInterceptorTest {
     HttpRequest req =
         transport
             .createRequestFactory(interceptor)
-            .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
+            .buildGetRequest(
+                new GenericUrl(
+                    "https://storage.googleapis.com/download/storage/v1/b/my-b/o/my-obj?alt=media"));
     req.execute();
 
     List<HistogramPointData> points = durationPoints();
@@ -419,7 +421,13 @@ public final class StorageHttpMetricsInterceptorTest {
     assertThat(okPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
         .isEqualTo(StorageErrorTypeMapper.STATUS_OK);
 
-    assertThat(ttfbPoints()).isEmpty();
+    List<HistogramPointData> ttfb = ttfbPoints();
+    assertThat(ttfb).hasSize(1);
+    HistogramPointData ttfbPoint = ttfb.get(0);
+    assertThat(ttfbPoint.getCount()).isEqualTo(1L);
+    assertThat(ttfbPoint.getSum()).isWithin(1e-6).of(0.20);
+    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
+        .isEqualTo("ReadObject");
   }
 
   @Test
@@ -590,6 +598,19 @@ public final class StorageHttpMetricsInterceptorTest {
     assertThat(attrs.get(StorageClientMetrics.KEY_ERROR_TYPE))
         .isEqualTo(StorageErrorTypeMapper.STATUS_OK);
     assertThat(ttfbPoints()).isEmpty();
+  }
+
+  @Test
+  public void decorateWithMetrics_whenMetricsDisabled_returnsSameInitializer() {
+    HttpStorageOptions disabledOptions =
+        StorageOptions.http()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .setEnableOtelMetrics(false)
+            .build();
+    HttpRequestInitializer init = request -> {};
+    assertThat(disabledOptions.decorateWithMetrics(init)).isSameInstanceAs(init);
+    assertThat(disabledOptions.decorateWithMetrics(null)).isNull();
   }
 
   private List<HistogramPointData> durationPoints() {

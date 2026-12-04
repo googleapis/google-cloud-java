@@ -1186,8 +1186,8 @@ public final class StorageMetricsContextTest {
         // 6. 3-arg internalDirectUpload (PCU hook) -> must NOT record request.body.size
         storage.internalDirectUpload(blobInfo, Opts.empty(), ByteBuffer.wrap(new byte[777]));
 
-        // 7. internalCreateFrom with nonexistent Path -> throws NoSuchFileException inside try
-        // block and still records the failed WriteObject operation metric
+        // 7. internalCreateFrom with nonexistent Path -> throws NoSuchFileException before creating
+        // multiContext, so it must NOT record a 0 B request.body.size sample or a WriteObject op
         Path missingPath = tempFolder.getRoot().toPath().resolve("does-not-exist.bin");
         assertThrows(
             NoSuchFileException.class,
@@ -1197,9 +1197,8 @@ public final class StorageMetricsContextTest {
         HistogramPointData bodyPoint =
             getSingleHistogramPoint(
                 collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE);
-        // 5 successful WriteObject ops (1600 B total) + 1 failed internalCreateFrom(missingPath) (0
-        // B)
-        assertThat(bodyPoint.getCount()).isEqualTo(6L);
+        // 5 successful WriteObject ops (1600 B total); missingPath threw before creating context
+        assertThat(bodyPoint.getCount()).isEqualTo(5L);
         assertThat(bodyPoint.getSum()).isEqualTo(1600.0);
         Attributes attrs = bodyPoint.getAttributes();
         assertThat(attrs.asMap().keySet())
@@ -1224,8 +1223,7 @@ public final class StorageMetricsContextTest {
             opsMetric.getLongSumData().getPoints().stream()
                 .mapToLong(LongPointData::getValue)
                 .sum();
-        // 5 successful WriteObject ops + 1 failed internalCreateFrom(missingPath) op = 6 ops
-        assertThat(totalOps).isEqualTo(6L);
+        assertThat(totalOps).isEqualTo(5L);
       }
     } finally {
       server.shutdownNow().awaitTermination(5, TimeUnit.SECONDS);
