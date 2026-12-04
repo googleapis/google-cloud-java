@@ -34,7 +34,7 @@ import com.google.common.collect.ImmutableList;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.jspecify.annotations.NullMarked;
@@ -56,8 +56,6 @@ import org.jspecify.annotations.NullMarked;
 @InternalApi
 class CompositeTracer extends BaseApiTracer {
   private static final Logger LOGGER = Logger.getLogger(CompositeTracer.class.getName());
-  private static final AtomicBoolean SCOPE_FAILURE_WARNED = new AtomicBoolean();
-  private static final Scope NOOP_CALLBACK_SCOPE = () -> {};
 
   private final List<ApiTracer> children;
 
@@ -113,64 +111,53 @@ class CompositeTracer extends BaseApiTracer {
   }
 
   /**
-   * Best-effort {@link #inScope()} for completion callbacks.
+   * Dispatches a completion callback to all child tracers in reverse order inside a best-effort
+   * {@link #inScope()}.
    *
    * <p>Completion callbacks are invoked from {@code BasicRetryingFuture.handleAttempt} and from
    * future listeners. If entering or closing the scope threw there, the remaining callbacks would
    * be skipped and, on the attempt path, the RPC future would never complete. Failures are logged
-   * and the callbacks are dispatched without the scope instead.
+   * at {@link Level#FINE} and the callbacks are dispatched without the scope instead.
    */
-  private Scope enterCallbackScope() {
-    final Scope scope;
+  private void dispatchCompletionCallback(Consumer<ApiTracer> callback) {
+    Scope scope = null;
     try {
       scope = inScope();
     } catch (RuntimeException e) {
-      logScopeFailure("Failed to enter tracer scope; dispatching callbacks without it", e);
-      return NOOP_CALLBACK_SCOPE;
+      // Log at FINE and continue without a scope so completion callbacks still run.
+      LOGGER.log(Level.FINE, "Failed to enter tracer scope; dispatching callbacks without it", e);
     }
-    return () -> {
-      try {
-        scope.close();
-      } catch (RuntimeException e) {
-        logScopeFailure("Failed to close tracer scope", e);
-      }
-    };
-  }
 
-  /**
-   * Logs a best-effort scope failure at {@link Level#WARNING} once, and at {@link Level#FINE}
-   * thereafter to avoid log flooding.
-   */
-  private static void logScopeFailure(String message, RuntimeException e) {
-    Level level = SCOPE_FAILURE_WARNED.compareAndSet(false, true) ? Level.WARNING : Level.FINE;
-    LOGGER.log(level, message, e);
+    try {
+      // Iterate in reverse (LIFO) order to mirror child initialization order.
+      for (int i = children.size() - 1; i >= 0; i--) {
+        callback.accept(children.get(i));
+      }
+    } finally {
+      if (scope != null) {
+        try {
+          scope.close();
+        } catch (RuntimeException e) {
+          // Log at FINE so scope-close errors cannot interrupt callback completion.
+          LOGGER.log(Level.FINE, "Failed to close tracer scope", e);
+        }
+      }
+    }
   }
 
   @Override
   public void operationSucceeded() {
-    try (Scope ignored = enterCallbackScope()) {
-      for (int i = children.size() - 1; i >= 0; i--) {
-        children.get(i).operationSucceeded();
-      }
-    }
+    dispatchCompletionCallback(ApiTracer::operationSucceeded);
   }
 
   @Override
   public void operationCancelled() {
-    try (Scope ignored = enterCallbackScope()) {
-      for (int i = children.size() - 1; i >= 0; i--) {
-        children.get(i).operationCancelled();
-      }
-    }
+    dispatchCompletionCallback(ApiTracer::operationCancelled);
   }
 
   @Override
   public void operationFailed(Throwable error) {
-    try (Scope ignored = enterCallbackScope()) {
-      for (int i = children.size() - 1; i >= 0; i--) {
-        children.get(i).operationFailed(error);
-      }
-    }
+    dispatchCompletionCallback(child -> child.operationFailed(error));
   }
 
   @Override
@@ -197,56 +184,32 @@ class CompositeTracer extends BaseApiTracer {
 
   @Override
   public void attemptSucceeded() {
-    try (Scope ignored = enterCallbackScope()) {
-      for (int i = children.size() - 1; i >= 0; i--) {
-        children.get(i).attemptSucceeded();
-      }
-    }
+    dispatchCompletionCallback(ApiTracer::attemptSucceeded);
   }
 
   @Override
   public void attemptCancelled() {
-    try (Scope ignored = enterCallbackScope()) {
-      for (int i = children.size() - 1; i >= 0; i--) {
-        children.get(i).attemptCancelled();
-      }
-    }
+    dispatchCompletionCallback(ApiTracer::attemptCancelled);
   }
 
   @Override
   public void attemptFailed(Throwable error, org.threeten.bp.Duration delay) {
-    try (Scope ignored = enterCallbackScope()) {
-      for (int i = children.size() - 1; i >= 0; i--) {
-        children.get(i).attemptFailed(error, delay);
-      }
-    }
+    dispatchCompletionCallback(child -> child.attemptFailed(error, delay));
   }
 
   @Override
   public void attemptFailedDuration(Throwable error, java.time.Duration delay) {
-    try (Scope ignored = enterCallbackScope()) {
-      for (int i = children.size() - 1; i >= 0; i--) {
-        children.get(i).attemptFailedDuration(error, delay);
-      }
-    }
+    dispatchCompletionCallback(child -> child.attemptFailedDuration(error, delay));
   }
 
   @Override
   public void attemptFailedRetriesExhausted(Throwable error) {
-    try (Scope ignored = enterCallbackScope()) {
-      for (int i = children.size() - 1; i >= 0; i--) {
-        children.get(i).attemptFailedRetriesExhausted(error);
-      }
-    }
+    dispatchCompletionCallback(child -> child.attemptFailedRetriesExhausted(error));
   }
 
   @Override
   public void attemptPermanentFailure(Throwable error) {
-    try (Scope ignored = enterCallbackScope()) {
-      for (int i = children.size() - 1; i >= 0; i--) {
-        children.get(i).attemptPermanentFailure(error);
-      }
-    }
+    dispatchCompletionCallback(child -> child.attemptPermanentFailure(error));
   }
 
   @Override
