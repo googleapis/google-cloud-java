@@ -34,6 +34,7 @@ import io.grpc.Metadata;
 import io.grpc.MethodDescriptor;
 import io.grpc.Status;
 import io.opentelemetry.context.Context;
+import io.opentelemetry.context.Scope;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;
@@ -115,6 +116,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
             new SimpleForwardingClientCallListener<RespT>(responseListener) {
               private boolean receivedServerHeaders;
               private boolean headerHasUploadId;
+              private long lastActivityNanos = startTimeNanos;
 
               @Override
               public void onHeaders(Metadata headers) {
@@ -139,19 +141,65 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
                   String networkPath = detectNetworkPath(getAttributes());
                   metrics.recordTtfb(otelContext, operationName, ttfbSeconds, networkPath);
                 }
-                super.onMessage(message);
+                try {
+                  super.onMessage(message);
+                } finally {
+                  lastActivityNanos = clock.nanoTime();
+                }
               }
 
               @Override
               public void onClose(Status status, Metadata trailers) {
-                try {
-                  double durationSeconds = (clock.nanoTime() - startTimeNanos) / 1_000_000_000.0;
-                  String networkPath = detectNetworkPath(getAttributes());
-                  if (metricsCtx != null) {
-                    metricsCtx.setNetworkPath(networkPath);
+                long endTimeNanos = clock.nanoTime();
+                String networkPath = detectNetworkPath(getAttributes());
+                if (metricsCtx != null) {
+                  metricsCtx.setNetworkPath(networkPath);
+                }
+                if (status.getCode() != Status.Code.CANCELLED) {
+                  try {
+                    recordOnCloseMetrics(
+                        /* watchdogTimedOut= */ false, endTimeNanos, networkPath, status, trailers);
+                  } finally {
+                    super.onClose(status, trailers);
                   }
+                  return;
+                }
+                boolean[] recordedOnClose = {false};
+                Runnable onWatchdogTimeout =
+                    () -> {
+                      if (!recordedOnClose[0]) {
+                        recordedOnClose[0] = true;
+                        recordOnCloseMetrics(
+                            /* watchdogTimedOut= */ true,
+                            endTimeNanos,
+                            networkPath,
+                            status,
+                            trailers);
+                      }
+                    };
+                try (Scope ignore = StorageMetricsContext.enterWatchdogScope(onWatchdogTimeout)) {
+                  super.onClose(status, trailers);
+                } finally {
+                  if (!recordedOnClose[0]) {
+                    recordOnCloseMetrics(
+                        /* watchdogTimedOut= */ false, endTimeNanos, networkPath, status, trailers);
+                  }
+                }
+              }
+
+              private void recordOnCloseMetrics(
+                  boolean watchdogTimedOut,
+                  long endTimeNanos,
+                  String networkPath,
+                  Status status,
+                  Metadata trailers) {
+                try {
+                  double durationSeconds = (endTimeNanos - startTimeNanos) / 1_000_000_000.0;
                   String statusCode = status.getCode().name();
-                  String errorType = StorageErrorTypeMapper.mapGrpcStatus(status);
+                  String errorType =
+                      watchdogTimedOut
+                          ? StorageErrorTypeMapper.STATUS_TIMEOUT
+                          : StorageErrorTypeMapper.mapGrpcStatus(status);
 
                   metrics.recordRpcCallDuration(
                       otelContext, durationSeconds, rpcMethod, statusCode, networkPath, errorType);
@@ -171,9 +219,14 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
                     metrics.recordServerUnreached(
                         otelContext, operationName, networkPath, errorType);
                   }
+                  if (watchdogTimedOut) {
+                    double stallSeconds =
+                        Math.max(0L, endTimeNanos - lastActivityNanos) / 1_000_000_000.0;
+                    metrics.recordStallDuration(
+                        otelContext, stallSeconds, operationName, rpcMethod, networkPath);
+                  }
                 } finally {
                   releaseActive();
-                  super.onClose(status, trailers);
                 }
               }
             },
