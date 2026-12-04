@@ -155,4 +155,62 @@ public class GrpcDatastoreRpcTest {
       rpc.close();
     }
   }
+
+  @Test
+  public void testToBuilder_customHostClearedResolvesUniverseDomain() throws Exception {
+    String customUniverseDomain = "custom.example.com";
+    DatastoreOptions initial =
+        DatastoreOptions.newBuilder()
+            .setProjectId(PROJECT_ID)
+            .setCredentials(new FakeUniverseCredentials(customUniverseDomain))
+            .setHost("10.10.10.10:443")
+            .build();
+
+    DatastoreOptions updated =
+        initial.toBuilder().setHost(null).setUniverseDomain(customUniverseDomain).build();
+
+    GrpcDatastoreRpc rpc = new GrpcDatastoreRpc(updated);
+    try {
+      ClientContext clientContext = rpc.getClientContext();
+      assertEquals(customUniverseDomain, clientContext.getUniverseDomain());
+      GrpcTransportChannel transportChannel =
+          (GrpcTransportChannel) clientContext.getTransportChannel();
+      assertEquals("datastore.custom.example.com:443", transportChannel.getChannel().authority());
+
+      DatastoreStubSettings stubSettings =
+          GrpcDatastoreRpc.createDatastoreStubSettings(updated, clientContext);
+      assertEquals("datastore.custom.example.com:443", stubSettings.getEndpoint());
+    } finally {
+      rpc.close();
+    }
+  }
+
+  @Test
+  public void testToBuilder_customHostUpdatedRoutesToNewHost() throws Exception {
+    String customUniverseDomain = "custom.example.com";
+    DatastoreOptions initial =
+        DatastoreOptions.newBuilder()
+            .setProjectId(PROJECT_ID)
+            .setCredentials(new FakeUniverseCredentials(customUniverseDomain))
+            .setUniverseDomain(customUniverseDomain)
+            .setHost("10.10.10.10:443")
+            .build();
+
+    String newHost = "10.10.10.11:8443";
+    DatastoreOptions updated = initial.toBuilder().setHost(newHost).build();
+
+    GrpcDatastoreRpc rpc = new GrpcDatastoreRpc(updated);
+    try {
+      ClientContext clientContext = rpc.getClientContext();
+      GrpcTransportChannel transportChannel =
+          (GrpcTransportChannel) clientContext.getTransportChannel();
+      assertEquals(newHost, transportChannel.getChannel().authority());
+
+      DatastoreStubSettings stubSettings =
+          GrpcDatastoreRpc.createDatastoreStubSettings(updated, clientContext);
+      assertEquals(newHost, stubSettings.getEndpoint());
+    } finally {
+      rpc.close();
+    }
+  }
 }
