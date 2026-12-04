@@ -223,13 +223,21 @@ public class UserCredentials extends GoogleCredentials implements IdTokenProvide
   }
 
   /**
-   * Returns a Google ID Token from the refresh token response.
+   * Returns the OIDC ID token included in an OAuth 2.0 token refresh response.
    *
-   * @param targetAudience This can't be used for UserCredentials.
-   * @param options list of Credential specific options for the token. Currently unused for
-   *     UserCredentials.
-   * @throws IOException if the attempt to get an IdToken failed
-   * @return IdToken object which includes the raw id_token, expiration and audience
+   * <p>Both {@code targetAudience} and {@code options} are ignored. The issued ID token's {@code
+   * aud} claim is always this credential's OAuth client ID, so services that validate the audience
+   * claim (such as Cloud Run and Identity-Aware Proxy) will reject it. To obtain an audience-scoped
+   * ID token during local development, wrap these credentials in {@link ImpersonatedCredentials} or
+   * run {@code gcloud auth application-default login --impersonate-service-account}.
+   *
+   * <p>Throws {@code IllegalStateException} if this credential has no refresh token.
+   *
+   * @param targetAudience ignored by {@code UserCredentials}
+   * @param options ignored by {@code UserCredentials}
+   * @return the {@link IdToken} returned by the refresh token response
+   * @throws IOException if the refresh request fails, the configured universe domain is not the
+   *     default Google universe, or the token response does not include an {@code id_token}
    */
   @Override
   public IdToken idTokenWithAudience(String targetAudience, List<Option> options)

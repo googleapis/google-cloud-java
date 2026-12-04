@@ -78,10 +78,45 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Handle verification of Google-signed JWT tokens.
+ * Verifies Google-signed JWTs, such as OpenID Connect (OIDC) ID tokens and Identity-Aware Proxy
+ * (IAP) assertions.
+ *
+ * <p>Always configure both the expected {@link TokenVerifier.Builder#setAudience(String) audience}
+ * and {@link TokenVerifier.Builder#setIssuer(String) issuer} before calling {@link
+ * #verify(String)}. Both checks are optional: if either is left unset, {@code TokenVerifier} skips
+ * checking that claim and accepts any valid Google-signed token regardless of audience or issuer.
+ *
+ * <p>Only {@code RS256} and {@code ES256} signing algorithms are supported. Unless a fixed key is
+ * configured with {@link TokenVerifier.Builder#setPublicKey(PublicKey)}, public keys are fetched
+ * from {@link TokenVerifier.Builder#setCertificatesLocation(String)} (defaulting to {@code
+ * https://www.googleapis.com/oauth2/v3/certs} for {@code RS256} and {@code
+ * https://www.gstatic.com/iap/verify/public_key-jwk} for {@code ES256}) and cached in memory for 1
+ * hour. Both JWKS and X.509 PEM certificate endpoints are supported.
+ *
+ * <p>Instances are thread-safe and cache fetched public keys internally. Reuse a single {@code
+ * TokenVerifier} instance across requests rather than building a new one for each token.
+ *
+ * <p>Usage:
+ *
+ * <pre>{@code
+ * TokenVerifier verifier =
+ *     TokenVerifier.newBuilder()
+ *         .setAudience("https://my-service.a.run.app")
+ *         .setIssuer("https://accounts.google.com")
+ *         .build();
+ * JsonWebSignature verified = verifier.verify(rawJwt);
+ * String subject = verified.getPayload().getSubject();
+ * }</pre>
+ *
+ * <p>For more information, see <a
+ * href="https://docs.cloud.google.com/docs/authentication/get-id-token">Get an ID token</a> and <a
+ * href="https://docs.cloud.google.com/iap/docs/signed-headers-howto">Securing your app with signed
+ * headers</a>.
  *
  * @author Jeff Ching
  * @since 0.21.0
+ * @see IdTokenCredentials
+ * @see IdToken
  */
 @NullMarked
 public class TokenVerifier {
@@ -109,6 +144,12 @@ public class TokenVerifier {
             .build(new PublicKeyLoader(builder.httpTransportFactory));
   }
 
+  /**
+   * Creates a new builder configured with {@code Clock.SYSTEM} and the default HTTP transport
+   * factory.
+   *
+   * @return a new {@link TokenVerifier.Builder}
+   */
   public static Builder newBuilder() {
     return new Builder()
         .setClock(Clock.SYSTEM)
@@ -116,11 +157,27 @@ public class TokenVerifier {
   }
 
   /**
-   * Verify an encoded JWT token.
+   * Parses and verifies an encoded JWT.
    *
-   * @param token encoded JWT token
-   * @return the parsed JsonWebSignature instance for additional validation if necessary
-   * @throws VerificationException thrown if any verification fails
+   * <p>Checks performed:
+   *
+   * <ul>
+   *   <li>Audience exact match, if {@link TokenVerifier.Builder#setAudience(String)} was
+   *       configured.
+   *   <li>Issuer exact match, if {@link TokenVerifier.Builder#setIssuer(String)} was configured.
+   *   <li>Expiration ({@code exp} claim), rejecting tokens expired at or before the current second
+   *       according to the configured clock. If the token has no {@code exp} claim, this check is
+   *       skipped.
+   *   <li>Signing algorithm is {@code RS256} or {@code ES256}.
+   *   <li>Cryptographic signature against the configured {@link
+   *       TokenVerifier.Builder#setPublicKey(PublicKey)} or the public key matching the JWT
+   *       header's {@code kid} from the certificate endpoint.
+   * </ul>
+   *
+   * @param token the encoded JWT string to verify
+   * @return the verified {@link JsonWebSignature} for reading additional claims
+   * @throws VerificationException if parsing, claim checks, key retrieval, or signature
+   *     verification fails
    */
   public JsonWebSignature verify(String token) throws VerificationException {
     JsonWebSignature jsonWebSignature;
@@ -201,10 +258,12 @@ public class TokenVerifier {
     private HttpTransportFactory httpTransportFactory;
 
     /**
-     * Set a target audience to verify.
+     * Sets the expected {@code aud} claim to verify using exact string equality.
      *
-     * @param audience the audience claim to verify
-     * @return the builder
+     * <p>If not set, audience verification is skipped.
+     *
+     * @param audience the expected audience claim
+     * @return this builder
      */
     public Builder setAudience(String audience) {
       this.audience = audience;
@@ -212,11 +271,14 @@ public class TokenVerifier {
     }
 
     /**
-     * Override the location URL that contains published public keys. Defaults to well-known Google
-     * locations.
+     * Overrides the URL used to fetch published public keys (JWKS or X.509 PEM certificate map).
      *
-     * @param certificatesLocation URL to published public keys
-     * @return the builder
+     * <p>If not set, defaults to {@code https://www.googleapis.com/oauth2/v3/certs} for {@code
+     * RS256} tokens and {@code https://www.gstatic.com/iap/verify/public_key-jwk} for {@code ES256}
+     * tokens. Ignored if {@link #setPublicKey(PublicKey)} is also set.
+     *
+     * @param certificatesLocation URL serving published public keys
+     * @return this builder
      */
     public Builder setCertificatesLocation(String certificatesLocation) {
       this.certificatesLocation = certificatesLocation;
@@ -224,10 +286,14 @@ public class TokenVerifier {
     }
 
     /**
-     * Set the issuer to verify.
+     * Sets the expected {@code iss} claim to verify using exact string equality (for example,
+     * {@code "https://accounts.google.com"} for Google OIDC ID tokens or {@code
+     * "https://cloud.google.com/iap"} for IAP assertions).
      *
-     * @param issuer the issuer claim to verify
-     * @return the builder
+     * <p>If not set, issuer verification is skipped.
+     *
+     * @param issuer the expected issuer claim
+     * @return this builder
      */
     public Builder setIssuer(String issuer) {
       this.issuer = issuer;
@@ -235,11 +301,13 @@ public class TokenVerifier {
     }
 
     /**
-     * Set the PublicKey for verifying the signature. This will ignore the key id from the JWT token
-     * header.
+     * Sets a fixed {@link PublicKey} for verifying the JWT signature.
+     *
+     * <p>When set, this key is used directly and both {@link #setCertificatesLocation(String)} and
+     * the JWT header's {@code kid} are ignored.
      *
      * @param publicKey the public key to validate the signature
-     * @return the builder
+     * @return this builder
      */
     public Builder setPublicKey(PublicKey publicKey) {
       this.publicKey = publicKey;

@@ -42,12 +42,26 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
- * IdTokenCredentials provides a Google-issued OpenID Connect (OIDC) ID token.
+ * Credentials that provide a Google-signed OpenID Connect (OIDC) ID token as a bearer token.
  *
- * <p>Use an ID token to access services that require presenting an ID token for authentication,
- * such as Cloud Functions or Cloud Run. The following credential subclasses support ID tokens:
- * {@link ServiceAccountCredentials}, {@link ComputeEngineCredentials}, and {@link
- * ImpersonatedCredentials}.
+ * <p>Use an ID token to call services that verify the caller's audience, such as Cloud Run, Cloud
+ * Run functions, or Identity-Aware Proxy (IAP). The following {@link IdTokenProvider}
+ * implementations support setting a target audience: {@link ServiceAccountCredentials}, {@link
+ * ComputeEngineCredentials}, and {@link ImpersonatedCredentials}.
+ *
+ * <p>Although {@link UserCredentials} implements {@link IdTokenProvider}, it ignores {@code
+ * targetAudience} and issues tokens whose {@code aud} claim is the OAuth client ID. Services that
+ * check the audience claim, such as Cloud Run and IAP, reject those tokens with HTTP 401 or 403.
+ * For local development with {@code gcloud} user ADC, wrap the credentials in {@link
+ * ImpersonatedCredentials} or run {@code gcloud auth application-default login
+ * --impersonate-service-account}. {@link ExternalAccountCredentials} does not implement {@link
+ * IdTokenProvider} directly and must also be wrapped in {@link ImpersonatedCredentials} to obtain
+ * ID tokens.
+ *
+ * <p>Like {@link OAuth2Credentials}, tokens are fetched lazily. Calling {@link #getIdToken()}
+ * returns {@code null} until {@link OAuth2Credentials#refreshIfExpired()}, {@link
+ * OAuth2Credentials#refresh()}, or {@link OAuth2Credentials#getRequestMetadata(java.net.URI)} has
+ * fetched a token.
  *
  * <p>For more information, see <a
  * href="https://docs.cloud.google.com/docs/authentication/get-id-token">Get an ID token</a>.
@@ -127,6 +141,10 @@ import org.jspecify.annotations.Nullable;
  * System.out.println(jws.getPayload().getAudienceAsList());
  * System.out.println(jws.getPayload().getExpirationTimeSeconds());
  * }</pre>
+ *
+ * @see IdTokenProvider
+ * @see IdToken
+ * @see TokenVerifier
  */
 @NullMarked
 public class IdTokenCredentials extends OAuth2Credentials {
@@ -148,11 +166,28 @@ public class IdTokenCredentials extends OAuth2Credentials {
     this.options = builder.getOptions();
   }
 
+  /**
+   * Requests a fresh {@link IdToken} from the underlying {@link IdTokenProvider} using the
+   * configured target audience and options.
+   *
+   * @return the newly fetched {@link IdToken}
+   * @throws IOException if the underlying provider fails to issue an ID token
+   */
   @Override
   public AccessToken refreshAccessToken() throws IOException {
     return this.idTokenProvider.idTokenWithAudience(targetAudience, options);
   }
 
+  /**
+   * Returns the most recently fetched {@link IdToken}, or {@code null} if no token has been fetched
+   * yet.
+   *
+   * <p>Tokens are fetched lazily. Call {@link OAuth2Credentials#refreshIfExpired()} or {@link
+   * OAuth2Credentials#refresh()} before calling this method to ensure a non-null, non-expired
+   * token.
+   *
+   * @return the current {@link IdToken}, or {@code null} before the first refresh
+   */
   public @Nullable IdToken getIdToken() {
     return (IdToken) getAccessToken();
   }
@@ -217,6 +252,8 @@ public class IdTokenCredentials extends OAuth2Credentials {
     /**
      * Sets the provider for the ID token.
      *
+     * <p>Throws {@code NullPointerException} if {@code idTokenProvider} is {@code null}.
+     *
      * @param idTokenProvider the provider for the ID token, cannot be null
      * @return the builder object
      */
@@ -226,6 +263,11 @@ public class IdTokenCredentials extends OAuth2Credentials {
       return this;
     }
 
+    /**
+     * Returns the configured ID token provider, or {@code null} if not set.
+     *
+     * @return the ID token provider, or {@code null}
+     */
     public @Nullable IdTokenProvider getIdTokenProvider() {
       return this.idTokenProvider;
     }
@@ -233,8 +275,11 @@ public class IdTokenCredentials extends OAuth2Credentials {
     /**
      * Sets the target audience for the ID token.
      *
-     * @param targetAudience the target audience, cannot be null for non-UserCredentials. If set for
-     *     UserCredentials, the value will be ignored.
+     * <p>Required when {@link #build()} is called with any provider other than {@link
+     * UserCredentials}. If set for {@link UserCredentials}, this value is ignored.
+     *
+     * @param targetAudience the target audience, cannot be null for providers other than {@link
+     *     UserCredentials}
      * @return the builder object
      */
     @CanIgnoreReturnValue
@@ -243,14 +288,21 @@ public class IdTokenCredentials extends OAuth2Credentials {
       return this;
     }
 
+    /**
+     * Returns the configured target audience, or {@code null} if not set.
+     *
+     * @return the target audience, or {@code null}
+     */
     public @Nullable String getTargetAudience() {
       return this.targetAudience;
     }
 
     /**
-     * Sets the options for the ID token.
+     * Sets the provider-specific options for the ID token.
      *
-     * @param options list of options, can be null or empty if no options are needed.
+     * <p>Each {@link IdTokenProvider} honors only its supported options and ignores others.
+     *
+     * @param options list of options, or {@code null} or empty if no options are needed
      * @return the builder object
      */
     @CanIgnoreReturnValue
@@ -259,10 +311,23 @@ public class IdTokenCredentials extends OAuth2Credentials {
       return this;
     }
 
+    /**
+     * Returns the configured provider options, or {@code null} if not set.
+     *
+     * @return the list of options, or {@code null}
+     */
     public @Nullable List<IdTokenProvider.Option> getOptions() {
       return this.options;
     }
 
+    /**
+     * Builds an {@link IdTokenCredentials} instance from this builder.
+     *
+     * <p>Throws {@code NullPointerException} if no {@link IdTokenProvider} was set, or if no target
+     * audience was set for a provider other than {@link UserCredentials}.
+     *
+     * @return a new {@link IdTokenCredentials} instance
+     */
     @Override
     public IdTokenCredentials build() {
       return new IdTokenCredentials(this);

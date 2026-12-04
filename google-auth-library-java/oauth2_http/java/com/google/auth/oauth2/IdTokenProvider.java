@@ -36,31 +36,49 @@ import java.util.List;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-/** Interface for an Google OIDC token provider. This type represents a google issued OIDC token. */
+/**
+ * Interface for credentials that can issue Google-signed OpenID Connect (OIDC) ID tokens.
+ *
+ * <p>Implementations include {@link ServiceAccountCredentials}, {@link ComputeEngineCredentials},
+ * {@link ImpersonatedCredentials}, and {@link UserCredentials}. Wrap a provider in {@link
+ * IdTokenCredentials} to cache, automatically refresh, and attach ID tokens to outgoing requests.
+ *
+ * <p>For details on getting ID tokens in different environments, see <a
+ * href="https://docs.cloud.google.com/docs/authentication/get-id-token">Get an ID token</a>.
+ *
+ * @see IdTokenCredentials
+ * @see IdToken
+ */
 @NullMarked
 public interface IdTokenProvider {
 
   /**
-   * Enum of various credential-specific options to apply to the token.
+   * Credential-specific options that customize the requested ID token.
    *
-   * <p><b>ComputeEngineCredentials</b>
-   *
-   * <ul>
-   *   <li>FORMAT_FULL
-   *   <li>LICENSES_TRUE
-   *   <li>DISABLE_BOUND_ID_TOKEN
-   * </ul>
-   *
-   * <br>
-   * <b>ImpersonatedCredential</b>
+   * <p>Each {@link IdTokenProvider} honors only the options it supports and ignores all others:
    *
    * <ul>
-   *   <li>INCLUDE_EMAIL
+   *   <li>{@link ComputeEngineCredentials}: {@link #FORMAT_FULL}, {@link #LICENSES_TRUE}, and
+   *       {@link #DISABLE_BOUND_ID_TOKEN}
+   *   <li>{@link ImpersonatedCredentials}: {@link #INCLUDE_EMAIL}
+   *   <li>{@link ServiceAccountCredentials} and {@link UserCredentials}: ignore all options
    * </ul>
    */
   public enum Option {
+    /**
+     * Requests full metadata claims ({@code format=full}) in the ID token, including project and
+     * instance details. Supported only by {@link ComputeEngineCredentials}.
+     */
     FORMAT_FULL("formatFull"),
+    /**
+     * Requests VM license codes ({@code licenses=TRUE}, which also enables {@code format=full}) in
+     * the ID token. Supported only by {@link ComputeEngineCredentials}.
+     */
     LICENSES_TRUE("licensesTrue"),
+    /**
+     * Requests that the impersonated service account email address be included in the ID token
+     * claims ({@code includeEmail=true}). Supported only by {@link ImpersonatedCredentials}.
+     */
     INCLUDE_EMAIL("includeEmail"),
     /**
      * Requests an ID token that is not bound to the workload's agent identity certificate.
@@ -90,21 +108,29 @@ public interface IdTokenProvider {
       this.option = option;
     }
 
+    /**
+     * Returns the string identifier for this option.
+     *
+     * @return the option identifier
+     */
     public String getOption() {
       return option;
     }
   }
 
   /**
-   * Returns a Google OpenID Token with the provided audience field.
+   * Returns a Google-signed OpenID Connect (OIDC) ID token for the given target audience.
    *
-   * @param targetAudience List of audiences the issued ID Token should be valid for. targetAudience
-   *     accepts a single string value (multiple audiences are not supported)
-   * @param options List of Credential specific options for the token. For example, an IDToken for a
-   *     {@link ComputeEngineCredentials} can return platform specific claims if {@link
-   *     IdTokenProvider.Option#FORMAT_FULL} is provided as a list option.
-   * @throws IOException if token creation fails
-   * @return IdToken object which includes the raw id_token, expiration and audience.
+   * <p>Most providers require a non-null {@code targetAudience} and set it as the token's {@code
+   * aud} claim. {@link UserCredentials} is an exception: it ignores {@code targetAudience} and
+   * returns an ID token whose {@code aud} claim is the credential's OAuth client ID.
+   *
+   * @param targetAudience the single target audience string for the issued ID token (multiple
+   *     audiences are not supported). Ignored by {@link UserCredentials}.
+   * @param options optional provider-specific options, or {@code null} to use provider defaults.
+   *     Unsupported options are ignored.
+   * @return the issued {@link IdToken}, including the encoded JWT and its expiration time
+   * @throws IOException if requesting or parsing the ID token fails
    */
   IdToken idTokenWithAudience(@Nullable String targetAudience, @Nullable List<Option> options)
       throws IOException;
