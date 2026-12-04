@@ -20,6 +20,7 @@ import static com.google.cloud.bigquery.jdbc.utils.ArrowUtilities.serializeSchem
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -29,7 +30,10 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.withSettings;
 
@@ -46,6 +50,7 @@ import com.google.cloud.bigquery.BigQuery.QueryResultsOption;
 import com.google.cloud.bigquery.BigQuery.TableDataListOption;
 import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.BigQueryOptions;
+import com.google.cloud.bigquery.Dataset;
 import com.google.cloud.bigquery.DatasetId;
 import com.google.cloud.bigquery.DatasetInfo;
 import com.google.cloud.bigquery.Field;
@@ -67,6 +72,7 @@ import com.google.cloud.bigquery.StandardSQLTypeName;
 import com.google.cloud.bigquery.TableId;
 import com.google.cloud.bigquery.TableResult;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
+import com.google.cloud.bigquery.exception.BigQueryJdbcSqlSyntaxErrorException;
 import com.google.cloud.bigquery.jdbc.BigQueryStatement.JobIdWrapper;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.DriverFeature;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
@@ -93,6 +99,7 @@ import io.opentelemetry.sdk.trace.data.SpanData;
 import java.io.IOException;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -102,6 +109,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -110,6 +118,8 @@ import java.util.concurrent.Future;
 import java.util.concurrent.LinkedBlockingDeque;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import org.apache.arrow.memory.RootAllocator;
 import org.apache.arrow.vector.BitVector;
@@ -524,7 +534,7 @@ public class BigQueryStatementTest {
   }
 
   @Test
-  public void testGetJobConfigWithExtraLabels() {
+  public void testGetJobConfigWithExtraLabels() throws SQLException {
     Map<String, String> extraLabels = new HashMap<>();
     extraLabels.put("extraKey1", "extraVal1");
     extraLabels.put("key1", "overrideVal1"); // Override connection label
@@ -814,8 +824,12 @@ public class BigQueryStatementTest {
 
     statementSpy.cancel();
 
-    // Cancel should call bigquery.cancel() but not rollback the transaction
+    // Cancel should call bigquery.cancel(), keep the open statement tracked, and not rollback
     verify(bigquery).cancel(eq(jobId));
+    verify(bigQueryConnection, Mockito.never()).rollback();
+    verify(bigQueryConnection, Mockito.never()).removeStatement(statementSpy);
+
+    statementSpy.close();
     verify(bigQueryConnection, Mockito.never()).rollback();
     verify(bigQueryConnection).removeStatement(statementSpy);
   }
@@ -1965,5 +1979,653 @@ public class BigQueryStatementTest {
   @FunctionalInterface
   private interface SqlRunnable {
     void run() throws SQLException;
+  }
+
+  private static final Pattern GENERATED_TEMP_TABLE_PATTERN =
+      Pattern.compile(
+          "^temp_table_\\d+_[0-9a-f]{8}_[0-9a-f]{4}_[0-9a-f]{4}_[0-9a-f]{4}_[0-9a-f]{12}$");
+  private static final String SCRATCH_DATASET = "scratch_dataset";
+  private static final long DEFAULT_DATASET_EXPIRATION_MS =
+      BigQueryJdbcUrlUtility.DEFAULT_DESTINATION_DATASET_EXPIRATION_TIME_VALUE;
+
+  private void configureLargeResults(
+      String datasetName, String tableName, long expirationMs, Long existingDatasetDefaultTtlMs) {
+    doReturn(true).when(bigQueryConnection).isAllowLargeResults();
+    doReturn(datasetName).when(bigQueryConnection).getDestinationDataset();
+    doReturn(tableName).when(bigQueryConnection).getDestinationTable();
+    doReturn(expirationMs).when(bigQueryConnection).getDestinationDatasetExpirationTime();
+    Dataset dataset = mock(Dataset.class);
+    doReturn(existingDatasetDefaultTtlMs).when(dataset).getDefaultTableLifetime();
+    doReturn(dataset).when(bigquery).getDataset(eq(DatasetId.of(datasetName)));
+  }
+
+  private static final class StubbedLargeResultJob {
+    private final Job job;
+    private final AtomicReference<JobId> jobIdRef;
+    private final AtomicReference<QueryJobConfiguration> configRef;
+
+    private StubbedLargeResultJob(
+        Job job,
+        AtomicReference<JobId> jobIdRef,
+        AtomicReference<QueryJobConfiguration> configRef) {
+      this.job = job;
+      this.jobIdRef = jobIdRef;
+      this.configRef = configRef;
+    }
+
+    private void bind(QueryJobConfiguration config, JobId effectiveJobId) {
+      this.jobIdRef.set(effectiveJobId);
+      this.configRef.set(config);
+    }
+  }
+
+  private StubbedLargeResultJob createStubbedLargeResultJob(
+      StatementType type, Long dmlAffectedRows) throws Exception {
+    AtomicReference<JobId> jobIdRef = new AtomicReference<>();
+    AtomicReference<QueryJobConfiguration> configRef = new AtomicReference<>();
+
+    Job jobMock = mock(Job.class);
+    QueryStatistics statistics = mock(QueryStatistics.class);
+    doReturn(statistics).when(jobMock).getStatistics();
+    doReturn(type).when(statistics).getStatementType();
+    if (dmlAffectedRows != null) {
+      doReturn(dmlAffectedRows).when(statistics).getNumDmlAffectedRows();
+    }
+    TableResult tableResultMock = mock(TableResult.class);
+    doReturn(Schema.of()).when(tableResultMock).getSchema();
+    doReturn(type).when(tableResultMock).getStatementType();
+    if (dmlAffectedRows != null) {
+      doReturn(dmlAffectedRows).when(tableResultMock).getNumDmlAffectedRows();
+    }
+    Mockito.doAnswer(invocation -> jobIdRef.get()).when(tableResultMock).getJobId();
+    Mockito.doAnswer(invocation -> jobIdRef.get()).when(jobMock).getJobId();
+    Mockito.doAnswer(invocation -> configRef.get()).when(jobMock).getConfiguration();
+    doReturn(tableResultMock).when(jobMock).getQueryResults(any(QueryResultsOption.class));
+    doReturn(jobMock).when(jobMock).waitFor();
+    return new StubbedLargeResultJob(jobMock, jobIdRef, configRef);
+  }
+
+  private Job setupMockLargeResultJobQuery(StatementType type, Long dmlAffectedRows)
+      throws Exception {
+    StubbedLargeResultJob stubbedJob = createStubbedLargeResultJob(type, dmlAffectedRows);
+    Map<JobId, Job> jobsById = new ConcurrentHashMap<>();
+    Mockito.doAnswer(invocation -> jobsById.get(invocation.getArgument(0)))
+        .when(bigquery)
+        .getJob(any(JobId.class));
+
+    Mockito.doAnswer(
+            invocation -> {
+              QueryJobConfiguration config = invocation.getArgument(0);
+              JobId submittedJobId = invocation.getArgument(1);
+              JobId effectiveJobId =
+                  submittedJobId != null && submittedJobId.getJob() != null
+                      ? submittedJobId
+                      : JobId.of("server-generated-" + UUID.randomUUID());
+              stubbedJob.bind(config, effectiveJobId);
+              jobsById.put(effectiveJobId, stubbedJob.job);
+              return stubbedJob.job;
+            })
+        .when(bigquery)
+        .queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
+
+    Job dryRunJobMock = getJobMock(null, null, type);
+    doReturn(dryRunJobMock).when(bigquery).create(any(JobInfo.class));
+    return stubbedJob.job;
+  }
+
+  private BigQueryConnection createConnectionWithMockedBigQuery(String url) throws SQLException {
+    BigQueryConnection conn = new BigQueryConnection(url);
+    conn.bigQuery = this.bigquery;
+    return conn;
+  }
+
+  @Test
+  public void testLargeResultDataset_usesUuidNameWriteEmptyAndClientJobId() throws Exception {
+    // 1. Without destinationTable, executeJob must leave JobId.job unset so jobless fast-query
+    // remains eligible.
+    setupMockQueryResults(null, StatementType.SELECT, null);
+    try (BigQueryStatement joblessStmt = new BigQueryStatement(bigQueryConnection);
+        ResultSet rs = joblessStmt.executeQuery("SELECT 0")) {
+      assertNotNull(rs);
+    }
+    ArgumentCaptor<JobId> joblessIdCaptor = ArgumentCaptor.forClass(JobId.class);
+    verify(bigquery)
+        .queryWithTimeout(any(QueryJobConfiguration.class), joblessIdCaptor.capture(), any());
+    assertNull(joblessIdCaptor.getValue().getJob());
+
+    // 2. With LargeResultDataset, executeJob takes the Job path with a client JobId so
+    // WRITE_EMPTY retries are idempotent.
+    Mockito.clearInvocations(bigquery);
+    configureLargeResults(
+        SCRATCH_DATASET, null, DEFAULT_DATASET_EXPIRATION_MS, DEFAULT_DATASET_EXPIRATION_MS);
+    setupMockLargeResultJobQuery(StatementType.SELECT, null);
+
+    try (BigQueryStatement statement = new BigQueryStatement(bigQueryConnection)) {
+      try (ResultSet rs1 = statement.executeQuery("SELECT 1")) {
+        assertNotNull(rs1);
+      }
+      assertTrue(statement.execute("SELECT 2"));
+      try (ResultSet rs2 = statement.getResultSet()) {
+        assertNotNull(rs2);
+      }
+    }
+
+    ArgumentCaptor<QueryJobConfiguration> configCaptor =
+        ArgumentCaptor.forClass(QueryJobConfiguration.class);
+    ArgumentCaptor<JobId> jobIdCaptor = ArgumentCaptor.forClass(JobId.class);
+    verify(bigquery, times(2))
+        .queryWithTimeout(configCaptor.capture(), jobIdCaptor.capture(), any());
+    List<QueryJobConfiguration> configs = configCaptor.getAllValues();
+    List<JobId> jobIds = jobIdCaptor.getAllValues();
+
+    for (int i = 0; i < configs.size(); i++) {
+      QueryJobConfiguration config = configs.get(i);
+      assertEquals(SCRATCH_DATASET, config.getDestinationTable().getDataset());
+      assertTrue(
+          GENERATED_TEMP_TABLE_PATTERN.matcher(config.getDestinationTable().getTable()).matches());
+      assertEquals(JobInfo.WriteDisposition.WRITE_EMPTY, config.getWriteDisposition());
+      assertEquals(JobInfo.CreateDisposition.CREATE_IF_NEEDED, config.getCreateDisposition());
+      assertNotNull(jobIds.get(i).getJob());
+      assertTrue(jobIds.get(i).getJob().startsWith("google-jdbc-"));
+    }
+    assertNotEquals(
+        configs.get(0).getDestinationTable().getTable(),
+        configs.get(1).getDestinationTable().getTable());
+    assertNotEquals(jobIds.get(0).getJob(), jobIds.get(1).getJob());
+  }
+
+  @Test
+  public void testLargeResultTable_explicitTableUsesWriteTruncate() throws Exception {
+    configureLargeResults(
+        SCRATCH_DATASET, "explicit_results_table", DEFAULT_DATASET_EXPIRATION_MS, null);
+    setupMockLargeResultJobQuery(StatementType.SELECT, null);
+
+    try (BigQueryStatement statement = new BigQueryStatement(bigQueryConnection);
+        ResultSet rs = statement.executeQuery("SELECT 1")) {
+      assertNotNull(rs);
+    }
+
+    ArgumentCaptor<QueryJobConfiguration> captor =
+        ArgumentCaptor.forClass(QueryJobConfiguration.class);
+    ArgumentCaptor<JobId> jobIdCaptor = ArgumentCaptor.forClass(JobId.class);
+    verify(bigquery).queryWithTimeout(captor.capture(), jobIdCaptor.capture(), any());
+    QueryJobConfiguration capturedConfig = captor.getValue();
+    assertEquals(
+        TableId.of(SCRATCH_DATASET, "explicit_results_table"),
+        capturedConfig.getDestinationTable());
+    assertEquals(JobInfo.WriteDisposition.WRITE_TRUNCATE, capturedConfig.getWriteDisposition());
+    assertNotNull(jobIdCaptor.getValue().getJob());
+    assertTrue(jobIdCaptor.getValue().getJob().startsWith("google-jdbc-"));
+  }
+
+  @Test
+  public void testInternalStatement_ignoresLargeResultDatasetAndLargeResultTable()
+      throws Exception {
+    String url =
+        BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+            .append("ProjectId", PROJECT)
+            .append("LargeResultDataset", SCRATCH_DATASET)
+            .append("LargeResultTable", "explicit_user_table")
+            .append("LargeResultsDatasetExpirationTime", "7200000")
+            .toString();
+    TableResult validResult = setupMockQueryResults(null, StatementType.SELECT, null);
+    FieldList oneIntField = FieldList.of(Field.of("f0_", StandardSQLTypeName.INT64));
+    FieldValueList oneRow =
+        FieldValueList.of(
+            Collections.singletonList(FieldValue.of(FieldValue.Attribute.PRIMITIVE, "1")),
+            oneIntField);
+    doReturn(Schema.of(oneIntField)).when(validResult).getSchema();
+    doReturn(1L).when(validResult).getTotalRows();
+    doReturn(1L).when(validResult).getRowsInPage();
+    doReturn(Collections.singletonList(oneRow)).when(validResult).getValues();
+
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url)) {
+      assertTrue(conn.isValid(5));
+      try (BigQueryStatement internalStmt = conn.createStatementInternal();
+          ResultSet rs = internalStmt.executeQuery("SELECT 1")) {
+        assertNotNull(rs);
+        assertEquals(
+            DEFAULT_DATASET_EXPIRATION_MS,
+            internalStmt.querySettings.getDestinationDatasetExpirationTime());
+      }
+    }
+
+    verify(bigquery, never()).getDataset(any(DatasetId.class));
+    ArgumentCaptor<QueryJobConfiguration> configCaptor =
+        ArgumentCaptor.forClass(QueryJobConfiguration.class);
+    ArgumentCaptor<JobId> jobIdCaptor = ArgumentCaptor.forClass(JobId.class);
+    verify(bigquery, times(2))
+        .queryWithTimeout(configCaptor.capture(), jobIdCaptor.capture(), any());
+    for (int i = 0; i < 2; i++) {
+      assertNull(configCaptor.getAllValues().get(i).getDestinationTable());
+      assertNull(jobIdCaptor.getAllValues().get(i).getJob());
+    }
+  }
+
+  @Test
+  public void testLargeResultTable_withoutLargeResultDatasetUnderStandardSqlThrowsJdbcException()
+      throws Exception {
+    String url =
+        BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+            .append("ProjectId", PROJECT)
+            .append("LargeResultTable", "explicit_only_table")
+            .toString();
+
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url);
+        Statement stmt = conn.createStatement()) {
+      BigQueryJdbcException queryEx =
+          assertThrows(BigQueryJdbcException.class, () -> stmt.executeQuery("SELECT 1"));
+      assertThat(queryEx.getMessage()).contains("LargeResultDataset");
+      BigQueryJdbcException executeEx =
+          assertThrows(BigQueryJdbcException.class, () -> stmt.execute("SELECT 1"));
+      assertThat(executeEx.getMessage()).contains("LargeResultDataset");
+    }
+    verify(bigquery, never()).create(any(JobInfo.class));
+    verify(bigquery, never()).queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
+  }
+
+  @Test
+  public void testStatement_closeOnCompletionAndReexecution() throws Exception {
+    configureLargeResults(
+        SCRATCH_DATASET, null, DEFAULT_DATASET_EXPIRATION_MS, DEFAULT_DATASET_EXPIRATION_MS);
+    setupMockLargeResultJobQuery(StatementType.SELECT, null);
+
+    BigQueryStatement statement = new BigQueryStatement(bigQueryConnection);
+    statement.closeOnCompletion();
+
+    ResultSet rs1 = statement.executeQuery("SELECT 1");
+    ResultSet rs2 = statement.executeQuery("SELECT 2");
+    assertFalse(statement.isClosed());
+    assertTrue(rs1.isClosed());
+    assertFalse(rs2.isClosed());
+
+    rs2.close();
+    assertTrue(statement.isClosed());
+  }
+
+  @Test
+  public void testPreparedStatement_executeBatchClosesOpenResultSet() throws Exception {
+    configureLargeResults(
+        SCRATCH_DATASET, null, DEFAULT_DATASET_EXPIRATION_MS, DEFAULT_DATASET_EXPIRATION_MS);
+    setupMockLargeResultJobQuery(StatementType.SELECT, null);
+
+    try (BigQueryPreparedStatement ps =
+        new BigQueryPreparedStatement(bigQueryConnection, "SELECT 1", true)) {
+      ResultSet psRs = ps.executeQuery();
+      assertFalse(psRs.isClosed());
+      assertEquals(0, ps.executeBatch().length);
+      assertTrue(psRs.isClosed());
+    }
+  }
+
+  @Test
+  public void testStatement_scriptCloseOnCompletionAdvancesUntilFinalResult() throws Exception {
+    Job childJob1 =
+        createScriptChildJobMock("script-child-1", StatementType.SELECT, 1L, 1L, false, null);
+    Job childJob2 =
+        createScriptChildJobMock("script-child-2", StatementType.SELECT, 1L, 1L, false, null);
+    @SuppressWarnings("unchecked")
+    Page<Job> childJobsPage = mock(Page.class);
+    doReturn(Arrays.asList(childJob2, childJob1)).when(childJobsPage).iterateAll();
+    doReturn(childJobsPage).when(bigquery).listJobs(any(JobListOption.class));
+    setupMockQueryResults(JobId.of("script-parent-job"), StatementType.SCRIPT, null);
+
+    BigQueryStatement scriptStmt = new BigQueryStatement(bigQueryConnection);
+    scriptStmt.closeOnCompletion();
+    assertTrue(scriptStmt.execute("SELECT 1; SELECT 2;"));
+    assertFalse(scriptStmt.isClosed());
+    assertTrue(scriptStmt.getMoreResults());
+    assertFalse(scriptStmt.isClosed());
+    assertFalse(scriptStmt.getMoreResults());
+    assertTrue(scriptStmt.isClosed());
+  }
+
+  @Test
+  public void testStatement_bestEffortJobCancelFailureDoesNotMaskQueryException() throws Exception {
+    configureLargeResults(
+        SCRATCH_DATASET, null, DEFAULT_DATASET_EXPIRATION_MS, DEFAULT_DATASET_EXPIRATION_MS);
+    Job failingCancelJob = setupMockLargeResultJobQuery(StatementType.SELECT, null);
+    doThrow(new BigQueryException(500, "Query failed"))
+        .when(failingCancelJob)
+        .getQueryResults(any(QueryResultsOption.class));
+    doThrow(new BigQueryException(400, "Job is already in state DONE"))
+        .when(failingCancelJob)
+        .cancel();
+    try (BigQueryStatement cancelFailStmt = new BigQueryStatement(bigQueryConnection)) {
+      BigQueryJdbcException ex =
+          assertThrows(BigQueryJdbcException.class, () -> cancelFailStmt.executeQuery("SELECT 9"));
+      assertTrue(ex.getCause().getMessage().contains("Query failed"));
+    }
+  }
+
+  @Test
+  public void testStatement_concurrentCancelKeepsStatementOpenUntilConnectionClose()
+      throws Exception {
+    String url =
+        BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+            .append("ProjectId", PROJECT)
+            .append("LargeResultDataset", SCRATCH_DATASET)
+            .toString();
+    Dataset datasetWithTtl = mock(Dataset.class);
+    doReturn(DEFAULT_DATASET_EXPIRATION_MS).when(datasetWithTtl).getDefaultTableLifetime();
+    doReturn(datasetWithTtl).when(bigquery).getDataset(eq(DatasetId.of(SCRATCH_DATASET)));
+
+    Job jobMock = setupMockLargeResultJobQuery(StatementType.SELECT, null);
+    TableResult completedResult = mock(TableResult.class);
+    doReturn(Schema.of()).when(completedResult).getSchema();
+    doReturn(StatementType.SELECT).when(completedResult).getStatementType();
+
+    CountDownLatch enteredGetQueryResults = new CountDownLatch(1);
+    CountDownLatch allowGetQueryResultsReturn = new CountDownLatch(1);
+    Mockito.when(jobMock.getQueryResults(any(QueryResultsOption.class)))
+        .thenAnswer(
+            invocation -> {
+              enteredGetQueryResults.countDown();
+              assertTrue(allowGetQueryResultsReturn.await(5, TimeUnit.SECONDS));
+              return completedResult;
+            });
+
+    ExecutorService callerPool = Executors.newSingleThreadExecutor();
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url)) {
+      Statement stmt = conn.createStatement();
+      BigQueryStatement unwrappedStmt = stmt.unwrap(BigQueryStatement.class);
+
+      Future<ResultSet> queryFuture = callerPool.submit(() -> stmt.executeQuery("SELECT 1"));
+      assertTrue(enteredGetQueryResults.await(5, TimeUnit.SECONDS));
+
+      stmt.cancel();
+      verify(bigquery).cancel(any(JobId.class));
+      assertTrue(conn.openStatements.contains(stmt));
+      assertFalse(unwrappedStmt.isClosed());
+
+      allowGetQueryResultsReturn.countDown();
+      ExecutionException execEx =
+          assertThrows(ExecutionException.class, () -> queryFuture.get(5, TimeUnit.SECONDS));
+      assertThat(execEx.getCause()).isInstanceOf(BigQueryJdbcException.class);
+      assertNull(unwrappedStmt.getResultSet());
+
+      conn.close();
+      assertTrue(unwrappedStmt.isClosed());
+    } finally {
+      callerPool.shutdownNow();
+    }
+  }
+
+  @ParameterizedTest
+  @ValueSource(booleans = {true, false})
+  public void testStatement_concurrentCloseOrCancelDuringHandleQueryResultCancelsWorker(
+      boolean closeStatement) throws Exception {
+    configureLargeResults(
+        SCRATCH_DATASET, null, DEFAULT_DATASET_EXPIRATION_MS, DEFAULT_DATASET_EXPIRATION_MS);
+    setupMockLargeResultJobQuery(StatementType.SELECT, null);
+
+    BigQueryStatement stmtSpy = Mockito.spy(new BigQueryStatement(bigQueryConnection));
+    Future<?> workerFuture = mock(Future.class);
+    doReturn(workerFuture).when(stmtSpy).runNextPageTaskAsync(any(), any(), any(), any(), any());
+    CountDownLatch enteredResultSetCreation = new CountDownLatch(1);
+    CountDownLatch abortFinished = new CountDownLatch(1);
+    Mockito.doAnswer(
+            invocation -> {
+              BigQueryJsonResultSet resultSet = (BigQueryJsonResultSet) invocation.callRealMethod();
+              enteredResultSetCreation.countDown();
+              assertTrue(abortFinished.await(5, TimeUnit.SECONDS));
+              return resultSet;
+            })
+        .when(stmtSpy)
+        .processJsonResultSet(any(TableResult.class), any());
+
+    ExecutorService callerPool = Executors.newSingleThreadExecutor();
+    try {
+      Future<ResultSet> queryFuture = callerPool.submit(() -> stmtSpy.executeQuery("SELECT 1"));
+      assertTrue(enteredResultSetCreation.await(5, TimeUnit.SECONDS));
+
+      if (closeStatement) {
+        stmtSpy.close();
+      } else {
+        stmtSpy.cancel();
+      }
+      abortFinished.countDown();
+
+      ExecutionException execEx =
+          assertThrows(ExecutionException.class, () -> queryFuture.get(5, TimeUnit.SECONDS));
+      assertThat(execEx.getCause()).isInstanceOf(BigQueryJdbcException.class);
+      assertThat(execEx.getCause().getMessage()).contains(closeStatement ? "closed" : "cancelled");
+      assertEquals(closeStatement, stmtSpy.isClosed());
+      assertNull(stmtSpy.getResultSet());
+      verify(workerFuture).cancel(true);
+    } finally {
+      callerPool.shutdownNow();
+    }
+  }
+
+  @Test
+  public void testStatement_concurrentCloseBeforeRunQueryAbortsWithoutSubmittingJob()
+      throws Exception {
+    configureLargeResults(
+        SCRATCH_DATASET, null, DEFAULT_DATASET_EXPIRATION_MS, DEFAULT_DATASET_EXPIRATION_MS);
+    Dataset datasetWithTtl = mock(Dataset.class);
+    doReturn(DEFAULT_DATASET_EXPIRATION_MS).when(datasetWithTtl).getDefaultTableLifetime();
+
+    CountDownLatch enteredGetDataset = new CountDownLatch(1);
+    CountDownLatch closeFinished = new CountDownLatch(1);
+    Mockito.when(bigquery.getDataset(eq(DatasetId.of(SCRATCH_DATASET))))
+        .thenAnswer(
+            invocation -> {
+              enteredGetDataset.countDown();
+              assertTrue(closeFinished.await(5, TimeUnit.SECONDS));
+              return datasetWithTtl;
+            });
+
+    BigQueryStatement statement = Mockito.spy(new BigQueryStatement(bigQueryConnection));
+    ExecutorService callerPool = Executors.newSingleThreadExecutor();
+    try {
+      Future<ResultSet> queryFuture = callerPool.submit(() -> statement.executeQuery("SELECT 1"));
+      assertTrue(enteredGetDataset.await(5, TimeUnit.SECONDS));
+
+      statement.close();
+      closeFinished.countDown();
+
+      ExecutionException execEx =
+          assertThrows(ExecutionException.class, () -> queryFuture.get(5, TimeUnit.SECONDS));
+      assertThat(execEx.getCause()).isInstanceOf(BigQueryJdbcException.class);
+      verify(bigquery, never()).queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
+      verify(statement, never()).recordExecution(any(), anyLong());
+    } finally {
+      callerPool.shutdownNow();
+    }
+  }
+
+  @Test
+  public void testStatement_concurrentCloseDuringGetJobThrowsClosedNoNpe() throws Exception {
+    String url =
+        BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+            .append("ProjectId", PROJECT)
+            .append("LargeResultDataset", SCRATCH_DATASET)
+            .toString();
+    Dataset datasetWithTtl = mock(Dataset.class);
+    doReturn(DEFAULT_DATASET_EXPIRATION_MS).when(datasetWithTtl).getDefaultTableLifetime();
+    doReturn(datasetWithTtl).when(bigquery).getDataset(eq(DatasetId.of(SCRATCH_DATASET)));
+
+    StubbedLargeResultJob stubbedJob = createStubbedLargeResultJob(StatementType.SELECT, null);
+    Map<JobId, Job> jobsById = new ConcurrentHashMap<>();
+    CountDownLatch enteredGetJob = new CountDownLatch(1);
+    CountDownLatch closeFinished = new CountDownLatch(1);
+
+    Mockito.doAnswer(
+            invocation -> {
+              QueryJobConfiguration config = invocation.getArgument(0);
+              JobId submittedJobId = invocation.getArgument(1);
+              stubbedJob.bind(config, submittedJobId);
+              jobsById.put(submittedJobId, stubbedJob.job);
+              return stubbedJob.job;
+            })
+        .when(bigquery)
+        .queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
+    Mockito.doAnswer(
+            invocation -> {
+              enteredGetJob.countDown();
+              assertTrue(closeFinished.await(5, TimeUnit.SECONDS));
+              return jobsById.get(invocation.getArgument(0));
+            })
+        .when(bigquery)
+        .getJob(any(JobId.class));
+
+    ExecutorService callerPool = Executors.newSingleThreadExecutor();
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url)) {
+      Statement stmt = conn.createStatement();
+      Future<ResultSet> queryFuture = callerPool.submit(() -> stmt.executeQuery("SELECT 1"));
+      assertTrue(enteredGetJob.await(5, TimeUnit.SECONDS));
+
+      stmt.close();
+      closeFinished.countDown();
+
+      ExecutionException execEx =
+          assertThrows(ExecutionException.class, () -> queryFuture.get(5, TimeUnit.SECONDS));
+      assertThat(execEx.getCause()).isInstanceOf(BigQueryJdbcException.class);
+      assertEquals("Statement was closed.", execEx.getCause().getMessage());
+      assertNull(execEx.getCause().getCause());
+      assertTrue(stmt.isClosed());
+      assertNull(stmt.getResultSet());
+    } finally {
+      callerPool.shutdownNow();
+    }
+  }
+
+  @Test
+  public void testStatement_concurrentCloseInsideResultSetCreationThrowsClosedNoNpe()
+      throws Exception {
+    configureLargeResults(
+        SCRATCH_DATASET, null, DEFAULT_DATASET_EXPIRATION_MS, DEFAULT_DATASET_EXPIRATION_MS);
+
+    // 1. JSON path: Statement.close() lands inside processJsonResultSet before
+    // requireOpenConnection() runs in runNextPageTaskAsync() -> clean "Statement was closed."
+    // with no NPE and no leaked background worker.
+    setupMockLargeResultJobQuery(StatementType.SELECT, null);
+    BigQueryStatement jsonStmtSpy = Mockito.spy(new BigQueryStatement(bigQueryConnection));
+    Mockito.doAnswer(
+            invocation -> {
+              jsonStmtSpy.close();
+              return invocation.callRealMethod();
+            })
+        .when(jsonStmtSpy)
+        .getEffectiveTotalRows(any(TableResult.class));
+
+    BigQueryJdbcException jsonEx =
+        assertThrows(BigQueryJdbcException.class, () -> jsonStmtSpy.executeQuery("SELECT 1"));
+    assertEquals("Statement was closed.", jsonEx.getMessage());
+    assertTrue(jsonStmtSpy.isClosed());
+    assertNull(jsonStmtSpy.getResultSet());
+
+    // 2. Arrow path: Statement.close() lands inside processArrowResultSet before
+    // getBigQueryReadClient() -> requireOpenConnection() throws "Statement was closed." without
+    // opening a Storage Read API session or NPE.
+    Mockito.clearInvocations(bigquery);
+    doReturn(true).when(bigQueryConnection).isEnableHighThroughputAPI();
+    doReturn(100).when(bigQueryConnection).getHighThroughputMinTableSize();
+    doReturn(2).when(bigQueryConnection).getHighThroughputActivationRatio();
+    BigQueryReadClient readClient = mock(BigQueryReadClient.class);
+    doReturn(readClient).when(bigQueryConnection).getBigQueryReadClient();
+
+    Job arrowJob = setupMockLargeResultJobQuery(StatementType.SELECT, null);
+    TableResult arrowTableResult = arrowJob.getQueryResults(QueryResultsOption.pageSize(1000L));
+    doReturn(Schema.of(fieldList)).when(arrowTableResult).getSchema();
+    doReturn(2000L).when(arrowTableResult).getTotalRows();
+    doReturn(500L).when(arrowTableResult).getRowsInPage();
+    doReturn(true).when(arrowTableResult).hasNextPage();
+
+    BigQueryStatement arrowStmtSpy = Mockito.spy(new BigQueryStatement(bigQueryConnection));
+    Mockito.doAnswer(
+            invocation -> {
+              arrowStmtSpy.close();
+              return TABLE_ID;
+            })
+        .when(arrowStmtSpy)
+        .getDestinationTable(any());
+
+    BigQueryJdbcException arrowEx =
+        assertThrows(BigQueryJdbcException.class, () -> arrowStmtSpy.executeQuery("SELECT 2"));
+    assertEquals("Statement was closed.", arrowEx.getMessage());
+    assertTrue(arrowStmtSpy.isClosed());
+    verify(readClient, never()).createReadSession(any(CreateReadSessionRequest.class));
+  }
+
+  @Test
+  public void testStatement_oomDuringResultSetCreationNotSwallowedOnClose() throws Exception {
+    setupMockQueryResults(JobId.of("oom-job"), StatementType.SELECT, null);
+    BigQueryStatement stmtSpy = Mockito.spy(new BigQueryStatement(bigQueryConnection));
+    OutOfMemoryError oom = new OutOfMemoryError("heap exhausted");
+    Mockito.doAnswer(
+            invocation -> {
+              stmtSpy.close();
+              throw oom;
+            })
+        .when(stmtSpy)
+        .runNextPageTaskAsync(any(), any(), any(), any(), any());
+
+    BigQueryJdbcException ex =
+        assertThrows(BigQueryJdbcException.class, () -> stmtSpy.executeQuery("SELECT 1"));
+    assertThat(ex.getCause()).isSameInstanceAs(oom);
+  }
+
+  @Test
+  public void testStatement_scriptHasNoMoreResultsAfterCancelOrClose() throws Exception {
+    Job childJob1 =
+        createScriptChildJobMock(
+            "script-cancel-child-1", StatementType.SELECT, 1L, 1L, false, null);
+    Job childJob2 =
+        createScriptChildJobMock(
+            "script-cancel-child-2", StatementType.SELECT, 1L, 1L, false, null);
+    @SuppressWarnings("unchecked")
+    Page<Job> childJobsPage = mock(Page.class);
+    doReturn(Arrays.asList(childJob2, childJob1)).when(childJobsPage).iterateAll();
+    doReturn(childJobsPage).when(bigquery).listJobs(any(JobListOption.class));
+    setupMockQueryResults(JobId.of("script-parent-job"), StatementType.SCRIPT, null);
+
+    // 1. After cancel(), both hasMoreResults() and getMoreResults() return false.
+    try (BigQueryStatement cancelStmt = new BigQueryStatement(bigQueryConnection)) {
+      assertTrue(cancelStmt.execute("SELECT 1; SELECT 2;"));
+      assertTrue(cancelStmt.hasMoreResults());
+      cancelStmt.cancel();
+      assertFalse(cancelStmt.hasMoreResults());
+      assertFalse(cancelStmt.getMoreResults());
+    }
+
+    // 2. After close(), hasMoreResults() returns false and getNextJob() returns null.
+    BigQueryStatement closeStmt = new BigQueryStatement(bigQueryConnection);
+    assertTrue(closeStmt.execute("SELECT 1; SELECT 2;"));
+    closeStmt.close();
+    assertFalse(closeStmt.hasMoreResults());
+    assertNull(closeStmt.getNextJob());
+  }
+
+  @Test
+  public void testStatement_nonTerminalQueryWithTimeoutFailureCancelsClientJobId()
+      throws Exception {
+    configureLargeResults(
+        SCRATCH_DATASET, null, DEFAULT_DATASET_EXPIRATION_MS, DEFAULT_DATASET_EXPIRATION_MS);
+
+    // 1. Non-terminal 503 during queryWithTimeout -> best-effort cancel using client JobId.
+    doThrow(new BigQueryException(503, "Backend timeout"))
+        .when(bigquery)
+        .queryWithTimeout(any(QueryJobConfiguration.class), any(JobId.class), any());
+    try (BigQueryStatement stmt = new BigQueryStatement(bigQueryConnection)) {
+      assertThrows(BigQueryJdbcException.class, () -> stmt.executeQuery("SELECT 1"));
+    }
+    ArgumentCaptor<JobId> nonTerminalJobIdCaptor = ArgumentCaptor.forClass(JobId.class);
+    verify(bigquery)
+        .queryWithTimeout(
+            any(QueryJobConfiguration.class), nonTerminalJobIdCaptor.capture(), any());
+    verify(bigquery, times(1)).cancel(eq(nonTerminalJobIdCaptor.getValue()));
+
+    // 2. Terminal 400 during queryWithTimeout -> must NOT call bigquery.cancel(jobId).
+    Mockito.clearInvocations(bigquery);
+    doThrow(new BigQueryException(400, "Syntax error: invalid SQL"))
+        .when(bigquery)
+        .queryWithTimeout(any(QueryJobConfiguration.class), any(JobId.class), any());
+    try (BigQueryStatement stmt = new BigQueryStatement(bigQueryConnection)) {
+      assertThrows(
+          BigQueryJdbcSqlSyntaxErrorException.class, () -> stmt.executeQuery("SELECT BAD"));
+    }
+    verify(bigquery, never()).cancel(any(JobId.class));
   }
 }
