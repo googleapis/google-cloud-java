@@ -27,6 +27,8 @@ import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.common.AttributesBuilder;
 import io.opentelemetry.context.Context;
 import io.opentelemetry.context.Scope;
+import java.io.IOException;
+import java.io.OutputStream;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
@@ -47,6 +49,8 @@ final class StorageMetricsContext {
   private static final ThreadLocal<Runnable> WATCHDOG_TIMEOUT_CALLBACK = new ThreadLocal<>();
   private static final long HTTP_STATUS_OK = 200L;
   private static final long HTTP_STATUS_UNSET = 0L;
+  private static final String READ_OBJECT_OPERATION = "ReadObject";
+  private static final String READ_OBJECT_RPC_METHOD = "google.storage.v2.Storage/ReadObject";
 
   @Nullable private final StorageClientMetrics metrics;
   private final String operationName;
@@ -60,6 +64,7 @@ final class StorageMetricsContext {
   private final AtomicInteger attemptCount = new AtomicInteger(0);
   private final AtomicLong requestBytes = new AtomicLong(0L);
   private final AtomicLong responseBytes = new AtomicLong(0L);
+  private final AtomicLong lastActivityNanos;
   @Nullable private volatile String networkPath;
 
   private StorageMetricsContext(
@@ -75,6 +80,7 @@ final class StorageMetricsContext {
     this.baseAttributes = requireNonNull(baseAttributes, "baseAttributes cannot be null");
     this.clock = requireNonNull(clock, "clock cannot be null");
     this.startTimeNanos = startTimeNanos;
+    this.lastActivityNanos = new AtomicLong(startTimeNanos);
     this.otelContext = requireNonNull(otelContext, "otelContext cannot be null");
     this.recordOperationOnRetrierExit = recordOperationOnRetrierExit;
   }
@@ -283,7 +289,7 @@ final class StorageMetricsContext {
       return;
     }
     long respBytes = responseBytes.get();
-    if ("ReadObject".equals(operationName) && respBytes >= 0) {
+    if (READ_OBJECT_OPERATION.equals(operationName) && respBytes >= 0) {
       metrics.getResponseBodySize().record(respBytes, bodySizeAttributes, otelContext);
     }
   }
@@ -335,6 +341,7 @@ final class StorageMetricsContext {
       String networkPath = resolveNetworkPath();
       Attributes attemptBase = buildAttemptBaseAttributes(metrics);
       recordErrorCounter(metrics, attemptBase, errorType, networkPath);
+      recordHttpReadStallIfTimeout(metrics, e);
       if (metrics.getAttempts() != null) {
         AttributesBuilder builder =
             attemptBase.toBuilder()
@@ -377,6 +384,80 @@ final class StorageMetricsContext {
         operationName,
         resolveNetworkPath(),
         StorageErrorTypeMapper.mapThrowable(priorError));
+  }
+
+  void recordHttpReadStallIfTimeout(Throwable e) {
+    recordHttpReadStallIfTimeout(this.metrics, e);
+  }
+
+  private void recordHttpReadStallIfTimeout(
+      @Nullable StorageClientMetrics metrics, @Nullable Throwable e) {
+    if (metrics == null
+        || metrics.getStallDuration() == null
+        || !READ_OBJECT_OPERATION.equals(operationName)
+        || !"http".equals(baseAttributes.get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
+        || !StorageErrorTypeMapper.hasSocketTimeoutCause(e)) {
+      return;
+    }
+    long lastActivity = lastActivityNanos.get();
+    long elapsedNanos = Math.max(0L, clock.nanoTime() - lastActivity);
+    double stallSeconds = elapsedNanos / 1_000_000_000.0;
+    metrics.recordStallDuration(
+        otelContext, stallSeconds, operationName, READ_OBJECT_RPC_METHOD, resolveNetworkPath());
+  }
+
+  void markActivity() {
+    if (metrics == null || metrics.getStallDuration() == null) {
+      return;
+    }
+    lastActivityNanos.set(clock.nanoTime());
+  }
+
+  OutputStream wrapActivityTracking(OutputStream out) {
+    if (metrics == null
+        || metrics.getStallDuration() == null
+        || out instanceof ActivityTrackingOutputStream) {
+      return out;
+    }
+    return new ActivityTrackingOutputStream(out, this);
+  }
+
+  private static final class ActivityTrackingOutputStream extends OutputStream {
+    private final OutputStream delegate;
+    private final StorageMetricsContext metricsContext;
+
+    ActivityTrackingOutputStream(OutputStream delegate, StorageMetricsContext metricsContext) {
+      this.delegate = delegate;
+      this.metricsContext = metricsContext;
+    }
+
+    @Override
+    public void write(int b) throws IOException {
+      delegate.write(b);
+      metricsContext.markActivity();
+    }
+
+    @Override
+    public void write(byte[] b) throws IOException {
+      delegate.write(b);
+      metricsContext.markActivity();
+    }
+
+    @Override
+    public void write(byte[] b, int off, int len) throws IOException {
+      delegate.write(b, off, len);
+      metricsContext.markActivity();
+    }
+
+    @Override
+    public void flush() throws IOException {
+      delegate.flush();
+    }
+
+    @Override
+    public void close() throws IOException {
+      delegate.close();
+    }
   }
 
   private void recordErrorCounter(
@@ -499,6 +580,7 @@ final class StorageMetricsContext {
   }
 
   int incrementAttempts() {
+    markActivity();
     return attemptCount.incrementAndGet();
   }
 

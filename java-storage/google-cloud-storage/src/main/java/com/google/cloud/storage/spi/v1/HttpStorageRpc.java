@@ -902,8 +902,10 @@ public class HttpStorageRpc implements StorageRpc {
       }
       HttpResponse response = getRequest.executeMedia();
       ByteArrayOutputStream out = new ByteArrayOutputStream();
+      OutputStream trackedOut = HttpStorageOptions.trackCurrentMetricsActivity(out);
       boolean shouldValidate = HttpStorageRpcHasherHelper.INSTANCE.shouldValidate(response);
-      OutputStream activeStream = HttpStorageRpcHasherHelper.INSTANCE.wrap(out, shouldValidate);
+      OutputStream activeStream =
+          HttpStorageRpcHasherHelper.INSTANCE.wrap(trackedOut, shouldValidate);
       response.download(activeStream);
       byte[] content = out.toByteArray();
       HttpStorageRpcHasherHelper.INSTANCE.validate(response, activeStream);
@@ -966,9 +968,10 @@ public class HttpStorageRpc implements StorageRpc {
       mediaHttpDownloader.setDirectDownloadEnabled(true);
 
       HttpResponse response = req.executeMedia();
+      OutputStream trackedOut = HttpStorageOptions.trackCurrentMetricsActivity(outputStream);
       boolean shouldValidate = HttpStorageRpcHasherHelper.INSTANCE.shouldValidate(response);
       OutputStream activeStream =
-          HttpStorageRpcHasherHelper.INSTANCE.wrap(outputStream, shouldValidate);
+          HttpStorageRpcHasherHelper.INSTANCE.wrap(trackedOut, shouldValidate);
       response.download(activeStream);
       // Validate checksum
       HttpStorageRpcHasherHelper.INSTANCE.validate(response, activeStream);
