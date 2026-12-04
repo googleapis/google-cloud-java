@@ -32,45 +32,54 @@ import java.util.TreeMap;
  * Cache key for driver-managed {@code OpenTelemetrySdk} instances.
  *
  * <p>Log-only SDKs ({@link #forLogOnly(String)}) configure no exporters and key solely on {@code
- * projectId}. Trace-exporting SDKs ({@link #forTrace(String, TelemetryTransportConfig)}) isolate
- * across project, protocol, OAuth2 token URI override, proxy host/port, and driver authentication
- * settings without reading key file bytes on cache hits.
+ * projectId}. Trace-exporting SDKs ({@link #forTrace(String, String, TelemetryTransportConfig)})
+ * isolate across project, target universe domain, protocol, OAuth2 token URI override, proxy
+ * host/port, TrustStore file metadata and password hash, and driver authentication settings without
+ * reading key or TrustStore bytes on cache hits.
  */
 final class TelemetrySdkCacheKey {
 
   private final String projectId;
   private final boolean enableTrace;
+  private final String targetUniverseDomain;
   private final String protocol;
   private final String otlpEndpointOverride;
   private final String credentialIdentity;
   private final String oauth2TokenUriOverride;
   private final String proxyHost;
   private final String proxyPort;
+  private final String trustStoreIdentity;
 
   private TelemetrySdkCacheKey(
       String projectId,
       boolean enableTrace,
+      String targetUniverseDomain,
       String protocol,
       String otlpEndpointOverride,
       String credentialIdentity,
       String oauth2TokenUriOverride,
       String proxyHost,
-      String proxyPort) {
+      String proxyPort,
+      String trustStoreIdentity) {
     this.projectId = projectId;
     this.enableTrace = enableTrace;
+    this.targetUniverseDomain = targetUniverseDomain;
     this.protocol = protocol;
     this.otlpEndpointOverride = otlpEndpointOverride;
     this.credentialIdentity = credentialIdentity;
     this.oauth2TokenUriOverride = oauth2TokenUriOverride;
     this.proxyHost = proxyHost;
     this.proxyPort = proxyPort;
+    this.trustStoreIdentity = trustStoreIdentity;
   }
 
   static TelemetrySdkCacheKey forLogOnly(String projectId) {
-    return new TelemetrySdkCacheKey(projectId, false, null, null, null, null, null, null);
+    return new TelemetrySdkCacheKey(
+        projectId, false, null, null, null, null, null, null, null, null);
   }
 
-  static TelemetrySdkCacheKey forTrace(String protocol, TelemetryTransportConfig transportConfig) {
+  static TelemetrySdkCacheKey forTrace(
+      String targetUniverseDomain, String protocol, TelemetryTransportConfig transportConfig) {
     String proxyHost =
         transportConfig.proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME);
     String proxyPort =
@@ -79,16 +88,19 @@ final class TelemetrySdkCacheKey {
         transportConfig.overrideProperties.get(
             BigQueryJdbcUrlUtility.OAUTH2_TOKEN_URI_PROPERTY_NAME);
     String credentialIdentity = computeCredentialIdentity(transportConfig);
+    String trustStoreIdentity = computeTrustStoreIdentity(transportConfig);
 
     return new TelemetrySdkCacheKey(
         transportConfig.projectId,
         true,
+        targetUniverseDomain,
         protocol,
         transportConfig.otlpEndpointOverride,
         credentialIdentity,
         oauth2Override,
         proxyHost,
-        proxyPort);
+        proxyPort,
+        trustStoreIdentity);
   }
 
   private static String computeCredentialIdentity(TelemetryTransportConfig transportConfig) {
@@ -130,6 +142,22 @@ final class TelemetrySdkCacheKey {
     return hasher.hash().toString();
   }
 
+  private static String computeTrustStoreIdentity(TelemetryTransportConfig transportConfig) {
+    if (!transportConfig.hasSslTrustStore()) {
+      return null;
+    }
+    Hasher hasher = Hashing.sha256().newHasher();
+    if (BigQueryJdbcOAuthUtility.isFileExists(transportConfig.sslTrustStorePath)) {
+      putFileMetadata(hasher, "truststore-file", transportConfig.sslTrustStorePath);
+    } else {
+      putTaggedString(hasher, "truststore-path", transportConfig.sslTrustStorePath);
+    }
+    putTaggedString(hasher, "truststore-type", transportConfig.sslTrustStoreType);
+    putTaggedString(hasher, "truststore-provider", transportConfig.sslTrustStoreProvider);
+    putTaggedString(hasher, "truststore-pwd", transportConfig.sslTrustStorePassword);
+    return hasher.hash().toString();
+  }
+
   private static void putFileMetadata(Hasher hasher, String tag, String filePath) {
     Path path = Paths.get(filePath).toAbsolutePath().normalize();
     putTaggedString(hasher, tag, path.toString());
@@ -167,12 +195,14 @@ final class TelemetrySdkCacheKey {
     TelemetrySdkCacheKey that = (TelemetrySdkCacheKey) o;
     return enableTrace == that.enableTrace
         && Objects.equals(projectId, that.projectId)
+        && Objects.equals(targetUniverseDomain, that.targetUniverseDomain)
         && Objects.equals(protocol, that.protocol)
         && Objects.equals(otlpEndpointOverride, that.otlpEndpointOverride)
         && Objects.equals(credentialIdentity, that.credentialIdentity)
         && Objects.equals(oauth2TokenUriOverride, that.oauth2TokenUriOverride)
         && Objects.equals(proxyHost, that.proxyHost)
-        && Objects.equals(proxyPort, that.proxyPort);
+        && Objects.equals(proxyPort, that.proxyPort)
+        && Objects.equals(trustStoreIdentity, that.trustStoreIdentity);
   }
 
   @Override
@@ -180,11 +210,13 @@ final class TelemetrySdkCacheKey {
     return Objects.hash(
         projectId,
         enableTrace,
+        targetUniverseDomain,
         protocol,
         otlpEndpointOverride,
         credentialIdentity,
         oauth2TokenUriOverride,
         proxyHost,
-        proxyPort);
+        proxyPort,
+        trustStoreIdentity);
   }
 }
