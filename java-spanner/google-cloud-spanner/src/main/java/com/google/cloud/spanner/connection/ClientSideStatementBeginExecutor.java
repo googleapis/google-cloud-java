@@ -46,14 +46,14 @@ class ClientSideStatementBeginExecutor implements ClientSideStatementExecutor {
   @Override
   public StatementResult execute(ConnectionStatementExecutor connection, ParsedStatement statement)
       throws Exception {
-    return (StatementResult) method.invoke(connection, getParameterValue(statement.getSql()));
+    return (StatementResult) method.invoke(connection, getParameterValue(statement));
   }
 
-  IsolationLevel getParameterValue(String sql) {
-    Matcher matcher = statement.getPattern().matcher(sql);
+  IsolationLevel getParameterValue(ParsedStatement parsedStatement) {
+    Matcher matcher = statement.match(parsedStatement);
     // Match the 'isolation level (serializable|repeatable read)' part.
     // Group 1 is the isolation level.
-    if (matcher.find() && matcher.groupCount() >= 1) {
+    if (matcher.groupCount() >= 1) {
       String value = matcher.group(1);
       if (value != null) {
         // Convert the text to an isolation level enum.

@@ -17,7 +17,6 @@
 package com.google.cloud.spanner.connection;
 
 import com.google.cloud.Tuple;
-import com.google.cloud.spanner.Dialect;
 import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.SpannerExceptionFactory;
 import com.google.cloud.spanner.connection.AbstractStatementParser.ParsedStatement;
@@ -28,7 +27,6 @@ import com.google.common.cache.CacheBuilder;
 import com.google.common.util.concurrent.UncheckedExecutionException;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
-import java.nio.CharBuffer;
 import java.util.concurrent.ExecutionException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -104,10 +102,7 @@ class ClientSideStatementSetExecutor<T> implements ClientSideStatementExecutor {
       throws Exception {
     Tuple<T, Boolean> value;
     try {
-      value =
-          this.cache.get(
-              statement.getSql(),
-              () -> getParameterValue(connection.getDialect(), statement.getSql()));
+      value = this.cache.get(statement.getSql(), () -> getParameterValue(statement));
     } catch (ExecutionException | UncheckedExecutionException executionException) {
       throw SpannerExceptionFactory.asSpannerException(executionException.getCause());
     }
@@ -117,12 +112,8 @@ class ClientSideStatementSetExecutor<T> implements ClientSideStatementExecutor {
     return (StatementResult) method.invoke(connection, value.x());
   }
 
-  Tuple<T, Boolean> getParameterValue(Dialect dialect, String sql) {
-    // Get rid of any spaces/comments at the start of the string.
-    SimpleParser simpleParser = new SimpleParser(dialect, sql);
-    simpleParser.skipWhitespaces();
-    // Create a wrapper around the SQL string from the point after the first whitespace.
-    CharBuffer sqlAfterWhitespaces = CharBuffer.wrap(sql, simpleParser.getPos(), sql.length());
+  Tuple<T, Boolean> getParameterValue(ParsedStatement parsedStatement) {
+    CharSequence sqlAfterWhitespaces = parsedStatement.getSqlWithoutLeadingWhitespaces();
     Matcher matcher = allowedValuesPattern.matcher(sqlAfterWhitespaces);
     if (matcher.find() && matcher.groupCount() >= 2) {
       boolean local = matcher.group(1) != null && "local".equalsIgnoreCase(matcher.group(1).trim());
@@ -149,6 +140,7 @@ class ClientSideStatementSetExecutor<T> implements ClientSideStatementExecutor {
       }
     }
     throw SpannerExceptionFactory.newSpannerException(
-        ErrorCode.INVALID_ARGUMENT, String.format("Unknown statement: %s", sql));
+        ErrorCode.INVALID_ARGUMENT,
+        String.format("Unknown statement: %s", parsedStatement.getSql()));
   }
 }
