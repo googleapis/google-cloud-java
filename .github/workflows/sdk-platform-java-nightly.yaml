@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ macos-15, ubuntu-26.04, windows-2025 ]
-        java: [ 11, 17, 21, 25, 26 ]
+        java: [ 11, 17, 21, 25, 27 ]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
