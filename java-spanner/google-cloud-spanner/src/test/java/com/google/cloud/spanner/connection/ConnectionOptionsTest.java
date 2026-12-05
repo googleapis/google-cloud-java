@@ -1031,8 +1031,6 @@ public class ConnectionOptionsTest {
             + "?oauthToken=REDACTED;autocommit=false";
     assertEquals(expectedRedactedOAuthUri, oauthOptions.getUri());
     assertEquals(expectedRedactedOAuthUri, oauthOptions.toString());
-    assertFalse(oauthOptions.getUri().contains("super-secret-oauth-token"));
-    assertFalse(oauthOptions.toString().contains("super-secret-oauth-token"));
     assertFalse(oauthOptions.isAutocommit());
     assertEquals(
         "oauth:"
@@ -1051,7 +1049,6 @@ public class ConnectionOptionsTest {
             + ";usePlainText=true;type=omni;username=test_user;password=REDACTED";
     assertEquals(expectedRedactedOmniUri, omniOptions.getUri());
     assertEquals(expectedRedactedOmniUri, omniOptions.toString());
-    assertFalse(omniOptions.getUri().contains("super-secret-password"));
     assertTrue(omniOptions.getCredentials() instanceof SpannerOmniCredentials);
 
     runWithSystemPropertyEnabled(
@@ -1071,7 +1068,6 @@ public class ConnectionOptionsTest {
                   + "?encodedCredentials=REDACTED;readonly=true";
           assertEquals(expectedRedactedEncodedUri, encodedOptions.getUri());
           assertEquals(expectedRedactedEncodedUri, encodedOptions.toString());
-          assertFalse(encodedOptions.getUri().contains(encoded));
           assertTrue(encodedOptions.isReadOnly());
           assertEquals(
               "encoded:" + Hashing.sha256().hashString(encoded, StandardCharsets.UTF_8).toString(),
@@ -1082,69 +1078,69 @@ public class ConnectionOptionsTest {
         });
   }
 
+  private static String redactUri(String uri) {
+    return ConnectionOptions.redactUri(uri, ConnectionOptions.parseUriProperties(uri));
+  }
+
   @Test
   public void testRedactUriEdgeCases() {
     String baseUri = "cloudspanner:/projects/p/instances/i/databases/d";
-    assertNull(ConnectionOptions.redactUri(null));
-    assertEquals("", ConnectionOptions.redactUri(""));
-    assertSame(baseUri, ConnectionOptions.redactUri(baseUri));
+    assertNull(redactUri(null));
+    assertEquals("", redactUri(""));
+    assertSame(baseUri, redactUri(baseUri));
 
     String trailingQuestion = baseUri + "?";
-    assertSame(trailingQuestion, ConnectionOptions.redactUri(trailingQuestion));
+    assertSame(trailingQuestion, redactUri(trailingQuestion));
     String trailingSemicolon = baseUri + ";";
-    assertSame(trailingSemicolon, ConnectionOptions.redactUri(trailingSemicolon));
+    assertSame(trailingSemicolon, redactUri(trailingSemicolon));
 
     String nonSensitiveUri = baseUri + "?autocommit=true;;readonly=false;";
-    assertSame(nonSensitiveUri, ConnectionOptions.redactUri(nonSensitiveUri));
+    assertSame(nonSensitiveUri, redactUri(nonSensitiveUri));
 
     String pathWithSecretNames =
         "cloudspanner:/projects/password/instances/oauthtoken/databases/encodedcredentials"
             + "?autocommit=true";
-    assertSame(pathWithSecretNames, ConnectionOptions.redactUri(pathWithSecretNames));
+    assertSame(pathWithSecretNames, redactUri(pathWithSecretNames));
 
     String nonSensitiveValueContainingSecretName =
         baseUri + "?optimizerVersion=password=not-a-secret;userAgent=oauthToken=ok";
     assertSame(
-        nonSensitiveValueContainingSecretName,
-        ConnectionOptions.redactUri(nonSensitiveValueContainingSecretName));
+        nonSensitiveValueContainingSecretName, redactUri(nonSensitiveValueContainingSecretName));
 
     assertEquals(
         baseUri
             + ";usePlainText=true;PASSWORD=REDACTED;OAuthToken=REDACTED;EncodedCredentials=REDACTED"
             + ";autocommit=false",
-        ConnectionOptions.redactUri(
+        redactUri(
             baseUri
                 + ";usePlainText=true;PASSWORD=p=1;OAuthToken=tok;EncodedCredentials=YWJj=="
                 + ";autocommit=false"));
 
     assertEquals(
         baseUri + "?oauthToken=REDACTED;autocommit=true;OAUTHTOKEN=REDACTED",
-        ConnectionOptions.redactUri(
-            baseUri + "?oauthToken=first-secret;autocommit=true;OAUTHTOKEN=second-secret"));
+        redactUri(baseUri + "?oauthToken=first-secret;autocommit=true;OAUTHTOKEN=second-secret"));
 
     assertEquals(
         baseUri + "?password=REDACTED;autocommit=true",
-        ConnectionOptions.redactUri(baseUri + "?password=;autocommit=true"));
+        redactUri(baseUri + "?password=;autocommit=true"));
 
     assertEquals(
         baseUri + "?autocommit=true;password=REDACTED;readonly=true",
-        ConnectionOptions.redactUri(baseUri + "?autocommit=true;;password=secret;;readonly=true;"));
+        redactUri(baseUri + "?autocommit=true;;password=secret;;readonly=true;"));
 
     assertEquals(
         baseUri + "?password=REDACTED;cd;lenient=true",
-        ConnectionOptions.redactUri(baseUri + "?password=ab;cd;lenient=true"));
+        redactUri(baseUri + "?password=ab;cd;lenient=true"));
 
-    assertEquals(
-        baseUri + "?password=REDACTED;cd",
-        ConnectionOptions.redactUri(baseUri + "?password=ab?cd"));
+    assertEquals(baseUri + "?password=REDACTED;cd", redactUri(baseUri + "?password=ab?cd"));
 
     String valuelessTokenUri = baseUri + "?password";
-    assertSame(valuelessTokenUri, ConnectionOptions.redactUri(valuelessTokenUri));
+    assertSame(valuelessTokenUri, redactUri(valuelessTokenUri));
     String emptyKeyUri = baseUri + "?=raw-secret;autocommit=true";
-    assertSame(emptyKeyUri, ConnectionOptions.redactUri(emptyKeyUri));
+    assertSame(emptyKeyUri, redactUri(emptyKeyUri));
     assertEquals(
         baseUri + "?flag;oauthToken=REDACTED",
-        ConnectionOptions.redactUri(baseUri + "?flag;oauthToken=secret-value"));
+        redactUri(baseUri + "?flag;oauthToken=secret-value"));
   }
 
   @Test

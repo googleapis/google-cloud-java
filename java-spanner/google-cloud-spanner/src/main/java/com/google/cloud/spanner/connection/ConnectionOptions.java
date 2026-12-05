@@ -403,10 +403,12 @@ public class ConnectionOptions {
 
   private static final String REDACTED_VALUE = "REDACTED";
 
-  // Built from ConnectionOptions' own compile-time constants rather than ConnectionProperties
-  // fields because ConnectionProperties.<clinit> reads non-constant ConnectionOptions statics
-  // (such as DEFAULT_CLIENT_CERTIFICATE = null), so referencing ConnectionProperties here would
-  // create a class-initialization cycle.
+  /**
+   * Lowercase names of URI query properties whose values are replaced with {@link #REDACTED_VALUE}.
+   *
+   * <p>Defined using local property-name constants instead of {@link ConnectionProperties} because
+   * {@link ConnectionProperties} depends on {@link ConnectionOptions} during static initialization.
+   */
   private static final ImmutableSet<String> SENSITIVE_URI_PROPERTIES =
       ImmutableSet.of(
           OAUTH_TOKEN_PROPERTY_NAME.toLowerCase(Locale.ENGLISH),
@@ -1163,12 +1165,7 @@ public class ConnectionOptions {
    */
   @VisibleForTesting
   @Nullable
-  static String redactUri(@Nullable String uri) {
-    return redactUri(uri, parseUriProperties(uri));
-  }
-
-  @Nullable
-  private static String redactUri(@Nullable String uri, ParsedUriProperties parsedProperties) {
+  static String redactUri(@Nullable String uri, ParsedUriProperties parsedProperties) {
     if (Strings.isNullOrEmpty(uri) || !hasSensitiveProperty(parsedProperties)) {
       return uri;
     }
