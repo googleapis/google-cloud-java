@@ -609,6 +609,30 @@
  * }
  * }</pre>
  *
+ * <p>======================= SemanticGovernancePolicyServiceClient =======================
+ *
+ * <p>Service Description: Manages SemanticGovernancePolicies. A SemanticGovernancePolicy is a
+ * resource that represents a user-specified policy applied to an Agent and optionally a specific
+ * Tool within that Agent.
+ *
+ * <p>Sample for SemanticGovernancePolicyServiceClient:
+ *
+ * <pre>{@code
+ * // This snippet has been automatically generated and should be regarded as a code template only.
+ * // It will require modifications to work:
+ * // - It may require correct/in-range values for request initialization.
+ * // - It may require specifying regional endpoints when creating the service client as shown in
+ * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * try (SemanticGovernancePolicyServiceClient semanticGovernancePolicyServiceClient =
+ *     SemanticGovernancePolicyServiceClient.create()) {
+ *   SemanticGovernancePolicyName name =
+ *       SemanticGovernancePolicyName.of(
+ *           "[PROJECT]", "[LOCATION]", "[SEMANTIC_GOVERNANCE_POLICY]");
+ *   SemanticGovernancePolicy response =
+ *       semanticGovernancePolicyServiceClient.getSemanticGovernancePolicy(name);
+ * }
+ * }</pre>
+ *
  * <p>======================= SessionServiceClient =======================
  *
  * <p>Service Description: The service that manages Vertex Session related resources.
