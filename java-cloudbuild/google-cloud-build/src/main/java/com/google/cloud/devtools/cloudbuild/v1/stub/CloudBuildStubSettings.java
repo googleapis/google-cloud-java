@@ -16,6 +16,8 @@
 
 package com.google.cloud.devtools.cloudbuild.v1.stub;
 
+import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListBitbucketServerConfigsPagedResponse;
+import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListBitbucketServerRepositoriesPagedResponse;
 import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListBuildTriggersPagedResponse;
 import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListBuildsPagedResponse;
 import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListWorkerPoolsPagedResponse;
@@ -52,35 +54,64 @@ import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.api.gax.rpc.UnaryCallSettings;
 import com.google.api.gax.rpc.UnaryCallable;
 import com.google.cloudbuild.v1.ApproveBuildRequest;
+import com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesRequest;
+import com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesResponse;
+import com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata;
+import com.google.cloudbuild.v1.BitbucketServerConfig;
+import com.google.cloudbuild.v1.BitbucketServerRepository;
 import com.google.cloudbuild.v1.Build;
 import com.google.cloudbuild.v1.BuildOperationMetadata;
 import com.google.cloudbuild.v1.BuildTrigger;
 import com.google.cloudbuild.v1.CancelBuildRequest;
+import com.google.cloudbuild.v1.CreateBitbucketServerConfigOperationMetadata;
+import com.google.cloudbuild.v1.CreateBitbucketServerConfigRequest;
 import com.google.cloudbuild.v1.CreateBuildRequest;
 import com.google.cloudbuild.v1.CreateBuildTriggerRequest;
+import com.google.cloudbuild.v1.CreateGitHubEnterpriseConfigOperationMetadata;
+import com.google.cloudbuild.v1.CreateGitHubEnterpriseConfigRequest;
 import com.google.cloudbuild.v1.CreateWorkerPoolOperationMetadata;
 import com.google.cloudbuild.v1.CreateWorkerPoolRequest;
 import com.google.cloudbuild.v1.DefaultServiceAccount;
+import com.google.cloudbuild.v1.DeleteBitbucketServerConfigOperationMetadata;
+import com.google.cloudbuild.v1.DeleteBitbucketServerConfigRequest;
 import com.google.cloudbuild.v1.DeleteBuildTriggerRequest;
+import com.google.cloudbuild.v1.DeleteGitHubEnterpriseConfigOperationMetadata;
+import com.google.cloudbuild.v1.DeleteGitHubEnterpriseConfigRequest;
 import com.google.cloudbuild.v1.DeleteWorkerPoolOperationMetadata;
 import com.google.cloudbuild.v1.DeleteWorkerPoolRequest;
+import com.google.cloudbuild.v1.GetBitbucketServerConfigRequest;
 import com.google.cloudbuild.v1.GetBuildRequest;
 import com.google.cloudbuild.v1.GetBuildTriggerRequest;
 import com.google.cloudbuild.v1.GetDefaultServiceAccountRequest;
+import com.google.cloudbuild.v1.GetGitHubEnterpriseConfigRequest;
 import com.google.cloudbuild.v1.GetWorkerPoolRequest;
+import com.google.cloudbuild.v1.GitHubEnterpriseConfig;
+import com.google.cloudbuild.v1.ListBitbucketServerConfigsRequest;
+import com.google.cloudbuild.v1.ListBitbucketServerConfigsResponse;
+import com.google.cloudbuild.v1.ListBitbucketServerRepositoriesRequest;
+import com.google.cloudbuild.v1.ListBitbucketServerRepositoriesResponse;
 import com.google.cloudbuild.v1.ListBuildTriggersRequest;
 import com.google.cloudbuild.v1.ListBuildTriggersResponse;
 import com.google.cloudbuild.v1.ListBuildsRequest;
 import com.google.cloudbuild.v1.ListBuildsResponse;
+import com.google.cloudbuild.v1.ListGithubEnterpriseConfigsRequest;
+import com.google.cloudbuild.v1.ListGithubEnterpriseConfigsResponse;
 import com.google.cloudbuild.v1.ListWorkerPoolsRequest;
 import com.google.cloudbuild.v1.ListWorkerPoolsResponse;
 import com.google.cloudbuild.v1.ReceiveTriggerWebhookRequest;
 import com.google.cloudbuild.v1.ReceiveTriggerWebhookResponse;
+import com.google.cloudbuild.v1.RegionalWebhookRequest;
+import com.google.cloudbuild.v1.RemoveBitbucketServerConnectedRepositoryRequest;
 import com.google.cloudbuild.v1.RetryBuildRequest;
 import com.google.cloudbuild.v1.RunBuildTriggerRequest;
+import com.google.cloudbuild.v1.UpdateBitbucketServerConfigOperationMetadata;
+import com.google.cloudbuild.v1.UpdateBitbucketServerConfigRequest;
 import com.google.cloudbuild.v1.UpdateBuildTriggerRequest;
+import com.google.cloudbuild.v1.UpdateGitHubEnterpriseConfigOperationMetadata;
+import com.google.cloudbuild.v1.UpdateGitHubEnterpriseConfigRequest;
 import com.google.cloudbuild.v1.UpdateWorkerPoolOperationMetadata;
 import com.google.cloudbuild.v1.UpdateWorkerPoolRequest;
+import com.google.cloudbuild.v1.WebhookRequest;
 import com.google.cloudbuild.v1.WorkerPool;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
@@ -202,8 +233,75 @@ public class CloudBuildStubSettings extends StubSettings<CloudBuildStubSettings>
   private final UnaryCallSettings<RunBuildTriggerRequest, Operation> runBuildTriggerSettings;
   private final OperationCallSettings<RunBuildTriggerRequest, Build, BuildOperationMetadata>
       runBuildTriggerOperationSettings;
+  private final UnaryCallSettings<WebhookRequest, Empty> receiveGitHubDotComWebhookSettings;
+  private final UnaryCallSettings<RegionalWebhookRequest, Empty> receiveRegionalWebhookSettings;
+  private final UnaryCallSettings<WebhookRequest, Empty> receiveWebhookSettings;
   private final UnaryCallSettings<ReceiveTriggerWebhookRequest, ReceiveTriggerWebhookResponse>
       receiveTriggerWebhookSettings;
+  private final UnaryCallSettings<CreateBitbucketServerConfigRequest, Operation>
+      createBitbucketServerConfigSettings;
+  private final OperationCallSettings<
+          CreateBitbucketServerConfigRequest,
+          BitbucketServerConfig,
+          CreateBitbucketServerConfigOperationMetadata>
+      createBitbucketServerConfigOperationSettings;
+  private final UnaryCallSettings<UpdateBitbucketServerConfigRequest, Operation>
+      updateBitbucketServerConfigSettings;
+  private final OperationCallSettings<
+          UpdateBitbucketServerConfigRequest,
+          BitbucketServerConfig,
+          UpdateBitbucketServerConfigOperationMetadata>
+      updateBitbucketServerConfigOperationSettings;
+  private final UnaryCallSettings<GetBitbucketServerConfigRequest, BitbucketServerConfig>
+      getBitbucketServerConfigSettings;
+  private final PagedCallSettings<
+          ListBitbucketServerConfigsRequest,
+          ListBitbucketServerConfigsResponse,
+          ListBitbucketServerConfigsPagedResponse>
+      listBitbucketServerConfigsSettings;
+  private final UnaryCallSettings<DeleteBitbucketServerConfigRequest, Operation>
+      deleteBitbucketServerConfigSettings;
+  private final OperationCallSettings<
+          DeleteBitbucketServerConfigRequest, Empty, DeleteBitbucketServerConfigOperationMetadata>
+      deleteBitbucketServerConfigOperationSettings;
+  private final PagedCallSettings<
+          ListBitbucketServerRepositoriesRequest,
+          ListBitbucketServerRepositoriesResponse,
+          ListBitbucketServerRepositoriesPagedResponse>
+      listBitbucketServerRepositoriesSettings;
+  private final UnaryCallSettings<RemoveBitbucketServerConnectedRepositoryRequest, Empty>
+      removeBitbucketServerConnectedRepositorySettings;
+  private final UnaryCallSettings<BatchCreateBitbucketServerConnectedRepositoriesRequest, Operation>
+      batchCreateBitbucketServerConnectedRepositoriesSettings;
+  private final OperationCallSettings<
+          BatchCreateBitbucketServerConnectedRepositoriesRequest,
+          BatchCreateBitbucketServerConnectedRepositoriesResponse,
+          BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata>
+      batchCreateBitbucketServerConnectedRepositoriesOperationSettings;
+  private final UnaryCallSettings<CreateGitHubEnterpriseConfigRequest, Operation>
+      createGitHubEnterpriseConfigSettings;
+  private final OperationCallSettings<
+          CreateGitHubEnterpriseConfigRequest,
+          GitHubEnterpriseConfig,
+          CreateGitHubEnterpriseConfigOperationMetadata>
+      createGitHubEnterpriseConfigOperationSettings;
+  private final UnaryCallSettings<UpdateGitHubEnterpriseConfigRequest, Operation>
+      updateGitHubEnterpriseConfigSettings;
+  private final OperationCallSettings<
+          UpdateGitHubEnterpriseConfigRequest,
+          GitHubEnterpriseConfig,
+          UpdateGitHubEnterpriseConfigOperationMetadata>
+      updateGitHubEnterpriseConfigOperationSettings;
+  private final UnaryCallSettings<GetGitHubEnterpriseConfigRequest, GitHubEnterpriseConfig>
+      getGitHubEnterpriseConfigSettings;
+  private final UnaryCallSettings<
+          ListGithubEnterpriseConfigsRequest, ListGithubEnterpriseConfigsResponse>
+      listGitHubEnterpriseConfigsSettings;
+  private final UnaryCallSettings<DeleteGitHubEnterpriseConfigRequest, Operation>
+      deleteGitHubEnterpriseConfigSettings;
+  private final OperationCallSettings<
+          DeleteGitHubEnterpriseConfigRequest, Empty, DeleteGitHubEnterpriseConfigOperationMetadata>
+      deleteGitHubEnterpriseConfigOperationSettings;
   private final UnaryCallSettings<CreateWorkerPoolRequest, Operation> createWorkerPoolSettings;
   private final OperationCallSettings<
           CreateWorkerPoolRequest, WorkerPool, CreateWorkerPoolOperationMetadata>
@@ -296,6 +394,100 @@ public class CloudBuildStubSettings extends StubSettings<CloudBuildStubSettings>
           };
 
   private static final PagedListDescriptor<
+          ListBitbucketServerConfigsRequest,
+          ListBitbucketServerConfigsResponse,
+          BitbucketServerConfig>
+      LIST_BITBUCKET_SERVER_CONFIGS_PAGE_STR_DESC =
+          new PagedListDescriptor<
+              ListBitbucketServerConfigsRequest,
+              ListBitbucketServerConfigsResponse,
+              BitbucketServerConfig>() {
+            @Override
+            public String emptyToken() {
+              return "";
+            }
+
+            @Override
+            public ListBitbucketServerConfigsRequest injectToken(
+                ListBitbucketServerConfigsRequest payload, String token) {
+              return ListBitbucketServerConfigsRequest.newBuilder(payload)
+                  .setPageToken(token)
+                  .build();
+            }
+
+            @Override
+            public ListBitbucketServerConfigsRequest injectPageSize(
+                ListBitbucketServerConfigsRequest payload, int pageSize) {
+              return ListBitbucketServerConfigsRequest.newBuilder(payload)
+                  .setPageSize(pageSize)
+                  .build();
+            }
+
+            @Override
+            public Integer extractPageSize(ListBitbucketServerConfigsRequest payload) {
+              return payload.getPageSize();
+            }
+
+            @Override
+            public String extractNextToken(ListBitbucketServerConfigsResponse payload) {
+              return payload.getNextPageToken();
+            }
+
+            @Override
+            public Iterable<BitbucketServerConfig> extractResources(
+                ListBitbucketServerConfigsResponse payload) {
+              return payload.getBitbucketServerConfigsList();
+            }
+          };
+
+  private static final PagedListDescriptor<
+          ListBitbucketServerRepositoriesRequest,
+          ListBitbucketServerRepositoriesResponse,
+          BitbucketServerRepository>
+      LIST_BITBUCKET_SERVER_REPOSITORIES_PAGE_STR_DESC =
+          new PagedListDescriptor<
+              ListBitbucketServerRepositoriesRequest,
+              ListBitbucketServerRepositoriesResponse,
+              BitbucketServerRepository>() {
+            @Override
+            public String emptyToken() {
+              return "";
+            }
+
+            @Override
+            public ListBitbucketServerRepositoriesRequest injectToken(
+                ListBitbucketServerRepositoriesRequest payload, String token) {
+              return ListBitbucketServerRepositoriesRequest.newBuilder(payload)
+                  .setPageToken(token)
+                  .build();
+            }
+
+            @Override
+            public ListBitbucketServerRepositoriesRequest injectPageSize(
+                ListBitbucketServerRepositoriesRequest payload, int pageSize) {
+              return ListBitbucketServerRepositoriesRequest.newBuilder(payload)
+                  .setPageSize(pageSize)
+                  .build();
+            }
+
+            @Override
+            public Integer extractPageSize(ListBitbucketServerRepositoriesRequest payload) {
+              return payload.getPageSize();
+            }
+
+            @Override
+            public String extractNextToken(ListBitbucketServerRepositoriesResponse payload) {
+              return payload.getNextPageToken();
+            }
+
+            @Override
+            public Iterable<BitbucketServerRepository> extractResources(
+                ListBitbucketServerRepositoriesResponse payload) {
+              return payload.getBitbucketServerRepositoriesList();
+            }
+          };
+
+  private static final PagedListDescriptor<
           ListWorkerPoolsRequest, ListWorkerPoolsResponse, WorkerPool>
       LIST_WORKER_POOLS_PAGE_STR_DESC =
           new PagedListDescriptor<ListWorkerPoolsRequest, ListWorkerPoolsResponse, WorkerPool>() {
@@ -367,6 +559,67 @@ public class CloudBuildStubSettings extends StubSettings<CloudBuildStubSettings>
                       PageContext.create(
                           callable, LIST_BUILD_TRIGGERS_PAGE_STR_DESC, request, context);
               return ListBuildTriggersPagedResponse.createAsync(pageContext, futureResponse);
+            }
+          };
+
+  private static final PagedListResponseFactory<
+          ListBitbucketServerConfigsRequest,
+          ListBitbucketServerConfigsResponse,
+          ListBitbucketServerConfigsPagedResponse>
+      LIST_BITBUCKET_SERVER_CONFIGS_PAGE_STR_FACT =
+          new PagedListResponseFactory<
+              ListBitbucketServerConfigsRequest,
+              ListBitbucketServerConfigsResponse,
+              ListBitbucketServerConfigsPagedResponse>() {
+            @Override
+            public ApiFuture<ListBitbucketServerConfigsPagedResponse> getFuturePagedResponse(
+                UnaryCallable<ListBitbucketServerConfigsRequest, ListBitbucketServerConfigsResponse>
+                    callable,
+                ListBitbucketServerConfigsRequest request,
+                ApiCallContext context,
+                ApiFuture<ListBitbucketServerConfigsResponse> futureResponse) {
+              PageContext<
+                      ListBitbucketServerConfigsRequest,
+                      ListBitbucketServerConfigsResponse,
+                      BitbucketServerConfig>
+                  pageContext =
+                      PageContext.create(
+                          callable, LIST_BITBUCKET_SERVER_CONFIGS_PAGE_STR_DESC, request, context);
+              return ListBitbucketServerConfigsPagedResponse.createAsync(
+                  pageContext, futureResponse);
+            }
+          };
+
+  private static final PagedListResponseFactory<
+          ListBitbucketServerRepositoriesRequest,
+          ListBitbucketServerRepositoriesResponse,
+          ListBitbucketServerRepositoriesPagedResponse>
+      LIST_BITBUCKET_SERVER_REPOSITORIES_PAGE_STR_FACT =
+          new PagedListResponseFactory<
+              ListBitbucketServerRepositoriesRequest,
+              ListBitbucketServerRepositoriesResponse,
+              ListBitbucketServerRepositoriesPagedResponse>() {
+            @Override
+            public ApiFuture<ListBitbucketServerRepositoriesPagedResponse> getFuturePagedResponse(
+                UnaryCallable<
+                        ListBitbucketServerRepositoriesRequest,
+                        ListBitbucketServerRepositoriesResponse>
+                    callable,
+                ListBitbucketServerRepositoriesRequest request,
+                ApiCallContext context,
+                ApiFuture<ListBitbucketServerRepositoriesResponse> futureResponse) {
+              PageContext<
+                      ListBitbucketServerRepositoriesRequest,
+                      ListBitbucketServerRepositoriesResponse,
+                      BitbucketServerRepository>
+                  pageContext =
+                      PageContext.create(
+                          callable,
+                          LIST_BITBUCKET_SERVER_REPOSITORIES_PAGE_STR_DESC,
+                          request,
+                          context);
+              return ListBitbucketServerRepositoriesPagedResponse.createAsync(
+                  pageContext, futureResponse);
             }
           };
 
@@ -474,10 +727,177 @@ public class CloudBuildStubSettings extends StubSettings<CloudBuildStubSettings>
     return runBuildTriggerOperationSettings;
   }
 
+  /** Returns the object with the settings used for calls to receiveGitHubDotComWebhook. */
+  public UnaryCallSettings<WebhookRequest, Empty> receiveGitHubDotComWebhookSettings() {
+    return receiveGitHubDotComWebhookSettings;
+  }
+
+  /** Returns the object with the settings used for calls to receiveRegionalWebhook. */
+  public UnaryCallSettings<RegionalWebhookRequest, Empty> receiveRegionalWebhookSettings() {
+    return receiveRegionalWebhookSettings;
+  }
+
+  /** Returns the object with the settings used for calls to receiveWebhook. */
+  public UnaryCallSettings<WebhookRequest, Empty> receiveWebhookSettings() {
+    return receiveWebhookSettings;
+  }
+
   /** Returns the object with the settings used for calls to receiveTriggerWebhook. */
   public UnaryCallSettings<ReceiveTriggerWebhookRequest, ReceiveTriggerWebhookResponse>
       receiveTriggerWebhookSettings() {
     return receiveTriggerWebhookSettings;
+  }
+
+  /** Returns the object with the settings used for calls to createBitbucketServerConfig. */
+  public UnaryCallSettings<CreateBitbucketServerConfigRequest, Operation>
+      createBitbucketServerConfigSettings() {
+    return createBitbucketServerConfigSettings;
+  }
+
+  /** Returns the object with the settings used for calls to createBitbucketServerConfig. */
+  public OperationCallSettings<
+          CreateBitbucketServerConfigRequest,
+          BitbucketServerConfig,
+          CreateBitbucketServerConfigOperationMetadata>
+      createBitbucketServerConfigOperationSettings() {
+    return createBitbucketServerConfigOperationSettings;
+  }
+
+  /** Returns the object with the settings used for calls to updateBitbucketServerConfig. */
+  public UnaryCallSettings<UpdateBitbucketServerConfigRequest, Operation>
+      updateBitbucketServerConfigSettings() {
+    return updateBitbucketServerConfigSettings;
+  }
+
+  /** Returns the object with the settings used for calls to updateBitbucketServerConfig. */
+  public OperationCallSettings<
+          UpdateBitbucketServerConfigRequest,
+          BitbucketServerConfig,
+          UpdateBitbucketServerConfigOperationMetadata>
+      updateBitbucketServerConfigOperationSettings() {
+    return updateBitbucketServerConfigOperationSettings;
+  }
+
+  /** Returns the object with the settings used for calls to getBitbucketServerConfig. */
+  public UnaryCallSettings<GetBitbucketServerConfigRequest, BitbucketServerConfig>
+      getBitbucketServerConfigSettings() {
+    return getBitbucketServerConfigSettings;
+  }
+
+  /** Returns the object with the settings used for calls to listBitbucketServerConfigs. */
+  public PagedCallSettings<
+          ListBitbucketServerConfigsRequest,
+          ListBitbucketServerConfigsResponse,
+          ListBitbucketServerConfigsPagedResponse>
+      listBitbucketServerConfigsSettings() {
+    return listBitbucketServerConfigsSettings;
+  }
+
+  /** Returns the object with the settings used for calls to deleteBitbucketServerConfig. */
+  public UnaryCallSettings<DeleteBitbucketServerConfigRequest, Operation>
+      deleteBitbucketServerConfigSettings() {
+    return deleteBitbucketServerConfigSettings;
+  }
+
+  /** Returns the object with the settings used for calls to deleteBitbucketServerConfig. */
+  public OperationCallSettings<
+          DeleteBitbucketServerConfigRequest, Empty, DeleteBitbucketServerConfigOperationMetadata>
+      deleteBitbucketServerConfigOperationSettings() {
+    return deleteBitbucketServerConfigOperationSettings;
+  }
+
+  /** Returns the object with the settings used for calls to listBitbucketServerRepositories. */
+  public PagedCallSettings<
+          ListBitbucketServerRepositoriesRequest,
+          ListBitbucketServerRepositoriesResponse,
+          ListBitbucketServerRepositoriesPagedResponse>
+      listBitbucketServerRepositoriesSettings() {
+    return listBitbucketServerRepositoriesSettings;
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * removeBitbucketServerConnectedRepository.
+   */
+  public UnaryCallSettings<RemoveBitbucketServerConnectedRepositoryRequest, Empty>
+      removeBitbucketServerConnectedRepositorySettings() {
+    return removeBitbucketServerConnectedRepositorySettings;
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * batchCreateBitbucketServerConnectedRepositories.
+   */
+  public UnaryCallSettings<BatchCreateBitbucketServerConnectedRepositoriesRequest, Operation>
+      batchCreateBitbucketServerConnectedRepositoriesSettings() {
+    return batchCreateBitbucketServerConnectedRepositoriesSettings;
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * batchCreateBitbucketServerConnectedRepositories.
+   */
+  public OperationCallSettings<
+          BatchCreateBitbucketServerConnectedRepositoriesRequest,
+          BatchCreateBitbucketServerConnectedRepositoriesResponse,
+          BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata>
+      batchCreateBitbucketServerConnectedRepositoriesOperationSettings() {
+    return batchCreateBitbucketServerConnectedRepositoriesOperationSettings;
+  }
+
+  /** Returns the object with the settings used for calls to createGitHubEnterpriseConfig. */
+  public UnaryCallSettings<CreateGitHubEnterpriseConfigRequest, Operation>
+      createGitHubEnterpriseConfigSettings() {
+    return createGitHubEnterpriseConfigSettings;
+  }
+
+  /** Returns the object with the settings used for calls to createGitHubEnterpriseConfig. */
+  public OperationCallSettings<
+          CreateGitHubEnterpriseConfigRequest,
+          GitHubEnterpriseConfig,
+          CreateGitHubEnterpriseConfigOperationMetadata>
+      createGitHubEnterpriseConfigOperationSettings() {
+    return createGitHubEnterpriseConfigOperationSettings;
+  }
+
+  /** Returns the object with the settings used for calls to updateGitHubEnterpriseConfig. */
+  public UnaryCallSettings<UpdateGitHubEnterpriseConfigRequest, Operation>
+      updateGitHubEnterpriseConfigSettings() {
+    return updateGitHubEnterpriseConfigSettings;
+  }
+
+  /** Returns the object with the settings used for calls to updateGitHubEnterpriseConfig. */
+  public OperationCallSettings<
+          UpdateGitHubEnterpriseConfigRequest,
+          GitHubEnterpriseConfig,
+          UpdateGitHubEnterpriseConfigOperationMetadata>
+      updateGitHubEnterpriseConfigOperationSettings() {
+    return updateGitHubEnterpriseConfigOperationSettings;
+  }
+
+  /** Returns the object with the settings used for calls to getGitHubEnterpriseConfig. */
+  public UnaryCallSettings<GetGitHubEnterpriseConfigRequest, GitHubEnterpriseConfig>
+      getGitHubEnterpriseConfigSettings() {
+    return getGitHubEnterpriseConfigSettings;
+  }
+
+  /** Returns the object with the settings used for calls to listGitHubEnterpriseConfigs. */
+  public UnaryCallSettings<ListGithubEnterpriseConfigsRequest, ListGithubEnterpriseConfigsResponse>
+      listGitHubEnterpriseConfigsSettings() {
+    return listGitHubEnterpriseConfigsSettings;
+  }
+
+  /** Returns the object with the settings used for calls to deleteGitHubEnterpriseConfig. */
+  public UnaryCallSettings<DeleteGitHubEnterpriseConfigRequest, Operation>
+      deleteGitHubEnterpriseConfigSettings() {
+    return deleteGitHubEnterpriseConfigSettings;
+  }
+
+  /** Returns the object with the settings used for calls to deleteGitHubEnterpriseConfig. */
+  public OperationCallSettings<
+          DeleteGitHubEnterpriseConfigRequest, Empty, DeleteGitHubEnterpriseConfigOperationMetadata>
+      deleteGitHubEnterpriseConfigOperationSettings() {
+    return deleteGitHubEnterpriseConfigOperationSettings;
   }
 
   /** Returns the object with the settings used for calls to createWorkerPool. */
@@ -660,7 +1080,49 @@ public class CloudBuildStubSettings extends StubSettings<CloudBuildStubSettings>
     updateBuildTriggerSettings = settingsBuilder.updateBuildTriggerSettings().build();
     runBuildTriggerSettings = settingsBuilder.runBuildTriggerSettings().build();
     runBuildTriggerOperationSettings = settingsBuilder.runBuildTriggerOperationSettings().build();
+    receiveGitHubDotComWebhookSettings =
+        settingsBuilder.receiveGitHubDotComWebhookSettings().build();
+    receiveRegionalWebhookSettings = settingsBuilder.receiveRegionalWebhookSettings().build();
+    receiveWebhookSettings = settingsBuilder.receiveWebhookSettings().build();
     receiveTriggerWebhookSettings = settingsBuilder.receiveTriggerWebhookSettings().build();
+    createBitbucketServerConfigSettings =
+        settingsBuilder.createBitbucketServerConfigSettings().build();
+    createBitbucketServerConfigOperationSettings =
+        settingsBuilder.createBitbucketServerConfigOperationSettings().build();
+    updateBitbucketServerConfigSettings =
+        settingsBuilder.updateBitbucketServerConfigSettings().build();
+    updateBitbucketServerConfigOperationSettings =
+        settingsBuilder.updateBitbucketServerConfigOperationSettings().build();
+    getBitbucketServerConfigSettings = settingsBuilder.getBitbucketServerConfigSettings().build();
+    listBitbucketServerConfigsSettings =
+        settingsBuilder.listBitbucketServerConfigsSettings().build();
+    deleteBitbucketServerConfigSettings =
+        settingsBuilder.deleteBitbucketServerConfigSettings().build();
+    deleteBitbucketServerConfigOperationSettings =
+        settingsBuilder.deleteBitbucketServerConfigOperationSettings().build();
+    listBitbucketServerRepositoriesSettings =
+        settingsBuilder.listBitbucketServerRepositoriesSettings().build();
+    removeBitbucketServerConnectedRepositorySettings =
+        settingsBuilder.removeBitbucketServerConnectedRepositorySettings().build();
+    batchCreateBitbucketServerConnectedRepositoriesSettings =
+        settingsBuilder.batchCreateBitbucketServerConnectedRepositoriesSettings().build();
+    batchCreateBitbucketServerConnectedRepositoriesOperationSettings =
+        settingsBuilder.batchCreateBitbucketServerConnectedRepositoriesOperationSettings().build();
+    createGitHubEnterpriseConfigSettings =
+        settingsBuilder.createGitHubEnterpriseConfigSettings().build();
+    createGitHubEnterpriseConfigOperationSettings =
+        settingsBuilder.createGitHubEnterpriseConfigOperationSettings().build();
+    updateGitHubEnterpriseConfigSettings =
+        settingsBuilder.updateGitHubEnterpriseConfigSettings().build();
+    updateGitHubEnterpriseConfigOperationSettings =
+        settingsBuilder.updateGitHubEnterpriseConfigOperationSettings().build();
+    getGitHubEnterpriseConfigSettings = settingsBuilder.getGitHubEnterpriseConfigSettings().build();
+    listGitHubEnterpriseConfigsSettings =
+        settingsBuilder.listGitHubEnterpriseConfigsSettings().build();
+    deleteGitHubEnterpriseConfigSettings =
+        settingsBuilder.deleteGitHubEnterpriseConfigSettings().build();
+    deleteGitHubEnterpriseConfigOperationSettings =
+        settingsBuilder.deleteGitHubEnterpriseConfigOperationSettings().build();
     createWorkerPoolSettings = settingsBuilder.createWorkerPoolSettings().build();
     createWorkerPoolOperationSettings = settingsBuilder.createWorkerPoolOperationSettings().build();
     getWorkerPoolSettings = settingsBuilder.getWorkerPoolSettings().build();
@@ -714,9 +1176,82 @@ public class CloudBuildStubSettings extends StubSettings<CloudBuildStubSettings>
     private final OperationCallSettings.Builder<
             RunBuildTriggerRequest, Build, BuildOperationMetadata>
         runBuildTriggerOperationSettings;
+    private final UnaryCallSettings.Builder<WebhookRequest, Empty>
+        receiveGitHubDotComWebhookSettings;
+    private final UnaryCallSettings.Builder<RegionalWebhookRequest, Empty>
+        receiveRegionalWebhookSettings;
+    private final UnaryCallSettings.Builder<WebhookRequest, Empty> receiveWebhookSettings;
     private final UnaryCallSettings.Builder<
             ReceiveTriggerWebhookRequest, ReceiveTriggerWebhookResponse>
         receiveTriggerWebhookSettings;
+    private final UnaryCallSettings.Builder<CreateBitbucketServerConfigRequest, Operation>
+        createBitbucketServerConfigSettings;
+    private final OperationCallSettings.Builder<
+            CreateBitbucketServerConfigRequest,
+            BitbucketServerConfig,
+            CreateBitbucketServerConfigOperationMetadata>
+        createBitbucketServerConfigOperationSettings;
+    private final UnaryCallSettings.Builder<UpdateBitbucketServerConfigRequest, Operation>
+        updateBitbucketServerConfigSettings;
+    private final OperationCallSettings.Builder<
+            UpdateBitbucketServerConfigRequest,
+            BitbucketServerConfig,
+            UpdateBitbucketServerConfigOperationMetadata>
+        updateBitbucketServerConfigOperationSettings;
+    private final UnaryCallSettings.Builder<GetBitbucketServerConfigRequest, BitbucketServerConfig>
+        getBitbucketServerConfigSettings;
+    private final PagedCallSettings.Builder<
+            ListBitbucketServerConfigsRequest,
+            ListBitbucketServerConfigsResponse,
+            ListBitbucketServerConfigsPagedResponse>
+        listBitbucketServerConfigsSettings;
+    private final UnaryCallSettings.Builder<DeleteBitbucketServerConfigRequest, Operation>
+        deleteBitbucketServerConfigSettings;
+    private final OperationCallSettings.Builder<
+            DeleteBitbucketServerConfigRequest, Empty, DeleteBitbucketServerConfigOperationMetadata>
+        deleteBitbucketServerConfigOperationSettings;
+    private final PagedCallSettings.Builder<
+            ListBitbucketServerRepositoriesRequest,
+            ListBitbucketServerRepositoriesResponse,
+            ListBitbucketServerRepositoriesPagedResponse>
+        listBitbucketServerRepositoriesSettings;
+    private final UnaryCallSettings.Builder<RemoveBitbucketServerConnectedRepositoryRequest, Empty>
+        removeBitbucketServerConnectedRepositorySettings;
+    private final UnaryCallSettings.Builder<
+            BatchCreateBitbucketServerConnectedRepositoriesRequest, Operation>
+        batchCreateBitbucketServerConnectedRepositoriesSettings;
+    private final OperationCallSettings.Builder<
+            BatchCreateBitbucketServerConnectedRepositoriesRequest,
+            BatchCreateBitbucketServerConnectedRepositoriesResponse,
+            BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata>
+        batchCreateBitbucketServerConnectedRepositoriesOperationSettings;
+    private final UnaryCallSettings.Builder<CreateGitHubEnterpriseConfigRequest, Operation>
+        createGitHubEnterpriseConfigSettings;
+    private final OperationCallSettings.Builder<
+            CreateGitHubEnterpriseConfigRequest,
+            GitHubEnterpriseConfig,
+            CreateGitHubEnterpriseConfigOperationMetadata>
+        createGitHubEnterpriseConfigOperationSettings;
+    private final UnaryCallSettings.Builder<UpdateGitHubEnterpriseConfigRequest, Operation>
+        updateGitHubEnterpriseConfigSettings;
+    private final OperationCallSettings.Builder<
+            UpdateGitHubEnterpriseConfigRequest,
+            GitHubEnterpriseConfig,
+            UpdateGitHubEnterpriseConfigOperationMetadata>
+        updateGitHubEnterpriseConfigOperationSettings;
+    private final UnaryCallSettings.Builder<
+            GetGitHubEnterpriseConfigRequest, GitHubEnterpriseConfig>
+        getGitHubEnterpriseConfigSettings;
+    private final UnaryCallSettings.Builder<
+            ListGithubEnterpriseConfigsRequest, ListGithubEnterpriseConfigsResponse>
+        listGitHubEnterpriseConfigsSettings;
+    private final UnaryCallSettings.Builder<DeleteGitHubEnterpriseConfigRequest, Operation>
+        deleteGitHubEnterpriseConfigSettings;
+    private final OperationCallSettings.Builder<
+            DeleteGitHubEnterpriseConfigRequest,
+            Empty,
+            DeleteGitHubEnterpriseConfigOperationMetadata>
+        deleteGitHubEnterpriseConfigOperationSettings;
     private final UnaryCallSettings.Builder<CreateWorkerPoolRequest, Operation>
         createWorkerPoolSettings;
     private final OperationCallSettings.Builder<
@@ -807,7 +1342,35 @@ public class CloudBuildStubSettings extends StubSettings<CloudBuildStubSettings>
       updateBuildTriggerSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       runBuildTriggerSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       runBuildTriggerOperationSettings = OperationCallSettings.newBuilder();
+      receiveGitHubDotComWebhookSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      receiveRegionalWebhookSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      receiveWebhookSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       receiveTriggerWebhookSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      createBitbucketServerConfigSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      createBitbucketServerConfigOperationSettings = OperationCallSettings.newBuilder();
+      updateBitbucketServerConfigSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      updateBitbucketServerConfigOperationSettings = OperationCallSettings.newBuilder();
+      getBitbucketServerConfigSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      listBitbucketServerConfigsSettings =
+          PagedCallSettings.newBuilder(LIST_BITBUCKET_SERVER_CONFIGS_PAGE_STR_FACT);
+      deleteBitbucketServerConfigSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      deleteBitbucketServerConfigOperationSettings = OperationCallSettings.newBuilder();
+      listBitbucketServerRepositoriesSettings =
+          PagedCallSettings.newBuilder(LIST_BITBUCKET_SERVER_REPOSITORIES_PAGE_STR_FACT);
+      removeBitbucketServerConnectedRepositorySettings =
+          UnaryCallSettings.newUnaryCallSettingsBuilder();
+      batchCreateBitbucketServerConnectedRepositoriesSettings =
+          UnaryCallSettings.newUnaryCallSettingsBuilder();
+      batchCreateBitbucketServerConnectedRepositoriesOperationSettings =
+          OperationCallSettings.newBuilder();
+      createGitHubEnterpriseConfigSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      createGitHubEnterpriseConfigOperationSettings = OperationCallSettings.newBuilder();
+      updateGitHubEnterpriseConfigSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      updateGitHubEnterpriseConfigOperationSettings = OperationCallSettings.newBuilder();
+      getGitHubEnterpriseConfigSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      listGitHubEnterpriseConfigsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      deleteGitHubEnterpriseConfigSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      deleteGitHubEnterpriseConfigOperationSettings = OperationCallSettings.newBuilder();
       createWorkerPoolSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       createWorkerPoolOperationSettings = OperationCallSettings.newBuilder();
       getWorkerPoolSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -832,7 +1395,23 @@ public class CloudBuildStubSettings extends StubSettings<CloudBuildStubSettings>
               deleteBuildTriggerSettings,
               updateBuildTriggerSettings,
               runBuildTriggerSettings,
+              receiveGitHubDotComWebhookSettings,
+              receiveRegionalWebhookSettings,
+              receiveWebhookSettings,
               receiveTriggerWebhookSettings,
+              createBitbucketServerConfigSettings,
+              updateBitbucketServerConfigSettings,
+              getBitbucketServerConfigSettings,
+              listBitbucketServerConfigsSettings,
+              deleteBitbucketServerConfigSettings,
+              listBitbucketServerRepositoriesSettings,
+              removeBitbucketServerConnectedRepositorySettings,
+              batchCreateBitbucketServerConnectedRepositoriesSettings,
+              createGitHubEnterpriseConfigSettings,
+              updateGitHubEnterpriseConfigSettings,
+              getGitHubEnterpriseConfigSettings,
+              listGitHubEnterpriseConfigsSettings,
+              deleteGitHubEnterpriseConfigSettings,
               createWorkerPoolSettings,
               getWorkerPoolSettings,
               deleteWorkerPoolSettings,
@@ -861,7 +1440,47 @@ public class CloudBuildStubSettings extends StubSettings<CloudBuildStubSettings>
       updateBuildTriggerSettings = settings.updateBuildTriggerSettings.toBuilder();
       runBuildTriggerSettings = settings.runBuildTriggerSettings.toBuilder();
       runBuildTriggerOperationSettings = settings.runBuildTriggerOperationSettings.toBuilder();
+      receiveGitHubDotComWebhookSettings = settings.receiveGitHubDotComWebhookSettings.toBuilder();
+      receiveRegionalWebhookSettings = settings.receiveRegionalWebhookSettings.toBuilder();
+      receiveWebhookSettings = settings.receiveWebhookSettings.toBuilder();
       receiveTriggerWebhookSettings = settings.receiveTriggerWebhookSettings.toBuilder();
+      createBitbucketServerConfigSettings =
+          settings.createBitbucketServerConfigSettings.toBuilder();
+      createBitbucketServerConfigOperationSettings =
+          settings.createBitbucketServerConfigOperationSettings.toBuilder();
+      updateBitbucketServerConfigSettings =
+          settings.updateBitbucketServerConfigSettings.toBuilder();
+      updateBitbucketServerConfigOperationSettings =
+          settings.updateBitbucketServerConfigOperationSettings.toBuilder();
+      getBitbucketServerConfigSettings = settings.getBitbucketServerConfigSettings.toBuilder();
+      listBitbucketServerConfigsSettings = settings.listBitbucketServerConfigsSettings.toBuilder();
+      deleteBitbucketServerConfigSettings =
+          settings.deleteBitbucketServerConfigSettings.toBuilder();
+      deleteBitbucketServerConfigOperationSettings =
+          settings.deleteBitbucketServerConfigOperationSettings.toBuilder();
+      listBitbucketServerRepositoriesSettings =
+          settings.listBitbucketServerRepositoriesSettings.toBuilder();
+      removeBitbucketServerConnectedRepositorySettings =
+          settings.removeBitbucketServerConnectedRepositorySettings.toBuilder();
+      batchCreateBitbucketServerConnectedRepositoriesSettings =
+          settings.batchCreateBitbucketServerConnectedRepositoriesSettings.toBuilder();
+      batchCreateBitbucketServerConnectedRepositoriesOperationSettings =
+          settings.batchCreateBitbucketServerConnectedRepositoriesOperationSettings.toBuilder();
+      createGitHubEnterpriseConfigSettings =
+          settings.createGitHubEnterpriseConfigSettings.toBuilder();
+      createGitHubEnterpriseConfigOperationSettings =
+          settings.createGitHubEnterpriseConfigOperationSettings.toBuilder();
+      updateGitHubEnterpriseConfigSettings =
+          settings.updateGitHubEnterpriseConfigSettings.toBuilder();
+      updateGitHubEnterpriseConfigOperationSettings =
+          settings.updateGitHubEnterpriseConfigOperationSettings.toBuilder();
+      getGitHubEnterpriseConfigSettings = settings.getGitHubEnterpriseConfigSettings.toBuilder();
+      listGitHubEnterpriseConfigsSettings =
+          settings.listGitHubEnterpriseConfigsSettings.toBuilder();
+      deleteGitHubEnterpriseConfigSettings =
+          settings.deleteGitHubEnterpriseConfigSettings.toBuilder();
+      deleteGitHubEnterpriseConfigOperationSettings =
+          settings.deleteGitHubEnterpriseConfigOperationSettings.toBuilder();
       createWorkerPoolSettings = settings.createWorkerPoolSettings.toBuilder();
       createWorkerPoolOperationSettings = settings.createWorkerPoolOperationSettings.toBuilder();
       getWorkerPoolSettings = settings.getWorkerPoolSettings.toBuilder();
@@ -886,7 +1505,23 @@ public class CloudBuildStubSettings extends StubSettings<CloudBuildStubSettings>
               deleteBuildTriggerSettings,
               updateBuildTriggerSettings,
               runBuildTriggerSettings,
+              receiveGitHubDotComWebhookSettings,
+              receiveRegionalWebhookSettings,
+              receiveWebhookSettings,
               receiveTriggerWebhookSettings,
+              createBitbucketServerConfigSettings,
+              updateBitbucketServerConfigSettings,
+              getBitbucketServerConfigSettings,
+              listBitbucketServerConfigsSettings,
+              deleteBitbucketServerConfigSettings,
+              listBitbucketServerRepositoriesSettings,
+              removeBitbucketServerConnectedRepositorySettings,
+              batchCreateBitbucketServerConnectedRepositoriesSettings,
+              createGitHubEnterpriseConfigSettings,
+              updateGitHubEnterpriseConfigSettings,
+              getGitHubEnterpriseConfigSettings,
+              listGitHubEnterpriseConfigsSettings,
+              deleteGitHubEnterpriseConfigSettings,
               createWorkerPoolSettings,
               getWorkerPoolSettings,
               deleteWorkerPoolSettings,
@@ -981,7 +1616,87 @@ public class CloudBuildStubSettings extends StubSettings<CloudBuildStubSettings>
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_1_params"));
 
       builder
+          .receiveGitHubDotComWebhookSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .receiveRegionalWebhookSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .receiveWebhookSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
           .receiveTriggerWebhookSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .createBitbucketServerConfigSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .updateBitbucketServerConfigSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .getBitbucketServerConfigSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .listBitbucketServerConfigsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .deleteBitbucketServerConfigSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .listBitbucketServerRepositoriesSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .removeBitbucketServerConnectedRepositorySettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .batchCreateBitbucketServerConnectedRepositoriesSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .createGitHubEnterpriseConfigSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .updateGitHubEnterpriseConfigSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .getGitHubEnterpriseConfigSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .listGitHubEnterpriseConfigsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .deleteGitHubEnterpriseConfigSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
@@ -1097,6 +1812,189 @@ public class CloudBuildStubSettings extends StubSettings<CloudBuildStubSettings>
               ProtoOperationTransformers.ResponseTransformer.create(Build.class))
           .setMetadataTransformer(
               ProtoOperationTransformers.MetadataTransformer.create(BuildOperationMetadata.class))
+          .setPollingAlgorithm(
+              OperationTimedPollAlgorithm.create(
+                  RetrySettings.newBuilder()
+                      .setInitialRetryDelayDuration(Duration.ofMillis(5000L))
+                      .setRetryDelayMultiplier(1.5)
+                      .setMaxRetryDelayDuration(Duration.ofMillis(45000L))
+                      .setInitialRpcTimeoutDuration(Duration.ZERO)
+                      .setRpcTimeoutMultiplier(1.0)
+                      .setMaxRpcTimeoutDuration(Duration.ZERO)
+                      .setTotalTimeoutDuration(Duration.ofMillis(300000L))
+                      .build()));
+
+      builder
+          .createBitbucketServerConfigOperationSettings()
+          .setInitialCallSettings(
+              UnaryCallSettings
+                  .<CreateBitbucketServerConfigRequest, OperationSnapshot>
+                      newUnaryCallSettingsBuilder()
+                  .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+                  .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"))
+                  .build())
+          .setResponseTransformer(
+              ProtoOperationTransformers.ResponseTransformer.create(BitbucketServerConfig.class))
+          .setMetadataTransformer(
+              ProtoOperationTransformers.MetadataTransformer.create(
+                  CreateBitbucketServerConfigOperationMetadata.class))
+          .setPollingAlgorithm(
+              OperationTimedPollAlgorithm.create(
+                  RetrySettings.newBuilder()
+                      .setInitialRetryDelayDuration(Duration.ofMillis(5000L))
+                      .setRetryDelayMultiplier(1.5)
+                      .setMaxRetryDelayDuration(Duration.ofMillis(45000L))
+                      .setInitialRpcTimeoutDuration(Duration.ZERO)
+                      .setRpcTimeoutMultiplier(1.0)
+                      .setMaxRpcTimeoutDuration(Duration.ZERO)
+                      .setTotalTimeoutDuration(Duration.ofMillis(300000L))
+                      .build()));
+
+      builder
+          .updateBitbucketServerConfigOperationSettings()
+          .setInitialCallSettings(
+              UnaryCallSettings
+                  .<UpdateBitbucketServerConfigRequest, OperationSnapshot>
+                      newUnaryCallSettingsBuilder()
+                  .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+                  .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"))
+                  .build())
+          .setResponseTransformer(
+              ProtoOperationTransformers.ResponseTransformer.create(BitbucketServerConfig.class))
+          .setMetadataTransformer(
+              ProtoOperationTransformers.MetadataTransformer.create(
+                  UpdateBitbucketServerConfigOperationMetadata.class))
+          .setPollingAlgorithm(
+              OperationTimedPollAlgorithm.create(
+                  RetrySettings.newBuilder()
+                      .setInitialRetryDelayDuration(Duration.ofMillis(5000L))
+                      .setRetryDelayMultiplier(1.5)
+                      .setMaxRetryDelayDuration(Duration.ofMillis(45000L))
+                      .setInitialRpcTimeoutDuration(Duration.ZERO)
+                      .setRpcTimeoutMultiplier(1.0)
+                      .setMaxRpcTimeoutDuration(Duration.ZERO)
+                      .setTotalTimeoutDuration(Duration.ofMillis(300000L))
+                      .build()));
+
+      builder
+          .deleteBitbucketServerConfigOperationSettings()
+          .setInitialCallSettings(
+              UnaryCallSettings
+                  .<DeleteBitbucketServerConfigRequest, OperationSnapshot>
+                      newUnaryCallSettingsBuilder()
+                  .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+                  .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"))
+                  .build())
+          .setResponseTransformer(
+              ProtoOperationTransformers.ResponseTransformer.create(Empty.class))
+          .setMetadataTransformer(
+              ProtoOperationTransformers.MetadataTransformer.create(
+                  DeleteBitbucketServerConfigOperationMetadata.class))
+          .setPollingAlgorithm(
+              OperationTimedPollAlgorithm.create(
+                  RetrySettings.newBuilder()
+                      .setInitialRetryDelayDuration(Duration.ofMillis(5000L))
+                      .setRetryDelayMultiplier(1.5)
+                      .setMaxRetryDelayDuration(Duration.ofMillis(45000L))
+                      .setInitialRpcTimeoutDuration(Duration.ZERO)
+                      .setRpcTimeoutMultiplier(1.0)
+                      .setMaxRpcTimeoutDuration(Duration.ZERO)
+                      .setTotalTimeoutDuration(Duration.ofMillis(300000L))
+                      .build()));
+
+      builder
+          .batchCreateBitbucketServerConnectedRepositoriesOperationSettings()
+          .setInitialCallSettings(
+              UnaryCallSettings
+                  .<BatchCreateBitbucketServerConnectedRepositoriesRequest, OperationSnapshot>
+                      newUnaryCallSettingsBuilder()
+                  .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+                  .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"))
+                  .build())
+          .setResponseTransformer(
+              ProtoOperationTransformers.ResponseTransformer.create(
+                  BatchCreateBitbucketServerConnectedRepositoriesResponse.class))
+          .setMetadataTransformer(
+              ProtoOperationTransformers.MetadataTransformer.create(
+                  BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata.class))
+          .setPollingAlgorithm(
+              OperationTimedPollAlgorithm.create(
+                  RetrySettings.newBuilder()
+                      .setInitialRetryDelayDuration(Duration.ofMillis(5000L))
+                      .setRetryDelayMultiplier(1.5)
+                      .setMaxRetryDelayDuration(Duration.ofMillis(45000L))
+                      .setInitialRpcTimeoutDuration(Duration.ZERO)
+                      .setRpcTimeoutMultiplier(1.0)
+                      .setMaxRpcTimeoutDuration(Duration.ZERO)
+                      .setTotalTimeoutDuration(Duration.ofMillis(300000L))
+                      .build()));
+
+      builder
+          .createGitHubEnterpriseConfigOperationSettings()
+          .setInitialCallSettings(
+              UnaryCallSettings
+                  .<CreateGitHubEnterpriseConfigRequest, OperationSnapshot>
+                      newUnaryCallSettingsBuilder()
+                  .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+                  .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"))
+                  .build())
+          .setResponseTransformer(
+              ProtoOperationTransformers.ResponseTransformer.create(GitHubEnterpriseConfig.class))
+          .setMetadataTransformer(
+              ProtoOperationTransformers.MetadataTransformer.create(
+                  CreateGitHubEnterpriseConfigOperationMetadata.class))
+          .setPollingAlgorithm(
+              OperationTimedPollAlgorithm.create(
+                  RetrySettings.newBuilder()
+                      .setInitialRetryDelayDuration(Duration.ofMillis(5000L))
+                      .setRetryDelayMultiplier(1.5)
+                      .setMaxRetryDelayDuration(Duration.ofMillis(45000L))
+                      .setInitialRpcTimeoutDuration(Duration.ZERO)
+                      .setRpcTimeoutMultiplier(1.0)
+                      .setMaxRpcTimeoutDuration(Duration.ZERO)
+                      .setTotalTimeoutDuration(Duration.ofMillis(300000L))
+                      .build()));
+
+      builder
+          .updateGitHubEnterpriseConfigOperationSettings()
+          .setInitialCallSettings(
+              UnaryCallSettings
+                  .<UpdateGitHubEnterpriseConfigRequest, OperationSnapshot>
+                      newUnaryCallSettingsBuilder()
+                  .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+                  .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"))
+                  .build())
+          .setResponseTransformer(
+              ProtoOperationTransformers.ResponseTransformer.create(GitHubEnterpriseConfig.class))
+          .setMetadataTransformer(
+              ProtoOperationTransformers.MetadataTransformer.create(
+                  UpdateGitHubEnterpriseConfigOperationMetadata.class))
+          .setPollingAlgorithm(
+              OperationTimedPollAlgorithm.create(
+                  RetrySettings.newBuilder()
+                      .setInitialRetryDelayDuration(Duration.ofMillis(5000L))
+                      .setRetryDelayMultiplier(1.5)
+                      .setMaxRetryDelayDuration(Duration.ofMillis(45000L))
+                      .setInitialRpcTimeoutDuration(Duration.ZERO)
+                      .setRpcTimeoutMultiplier(1.0)
+                      .setMaxRpcTimeoutDuration(Duration.ZERO)
+                      .setTotalTimeoutDuration(Duration.ofMillis(300000L))
+                      .build()));
+
+      builder
+          .deleteGitHubEnterpriseConfigOperationSettings()
+          .setInitialCallSettings(
+              UnaryCallSettings
+                  .<DeleteGitHubEnterpriseConfigRequest, OperationSnapshot>
+                      newUnaryCallSettingsBuilder()
+                  .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+                  .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"))
+                  .build())
+          .setResponseTransformer(
+              ProtoOperationTransformers.ResponseTransformer.create(Empty.class))
+          .setMetadataTransformer(
+              ProtoOperationTransformers.MetadataTransformer.create(
+                  DeleteGitHubEnterpriseConfigOperationMetadata.class))
           .setPollingAlgorithm(
               OperationTimedPollAlgorithm.create(
                   RetrySettings.newBuilder()
@@ -1293,10 +2191,182 @@ public class CloudBuildStubSettings extends StubSettings<CloudBuildStubSettings>
       return runBuildTriggerOperationSettings;
     }
 
+    /** Returns the builder for the settings used for calls to receiveGitHubDotComWebhook. */
+    public UnaryCallSettings.Builder<WebhookRequest, Empty> receiveGitHubDotComWebhookSettings() {
+      return receiveGitHubDotComWebhookSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to receiveRegionalWebhook. */
+    public UnaryCallSettings.Builder<RegionalWebhookRequest, Empty>
+        receiveRegionalWebhookSettings() {
+      return receiveRegionalWebhookSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to receiveWebhook. */
+    public UnaryCallSettings.Builder<WebhookRequest, Empty> receiveWebhookSettings() {
+      return receiveWebhookSettings;
+    }
+
     /** Returns the builder for the settings used for calls to receiveTriggerWebhook. */
     public UnaryCallSettings.Builder<ReceiveTriggerWebhookRequest, ReceiveTriggerWebhookResponse>
         receiveTriggerWebhookSettings() {
       return receiveTriggerWebhookSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to createBitbucketServerConfig. */
+    public UnaryCallSettings.Builder<CreateBitbucketServerConfigRequest, Operation>
+        createBitbucketServerConfigSettings() {
+      return createBitbucketServerConfigSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to createBitbucketServerConfig. */
+    public OperationCallSettings.Builder<
+            CreateBitbucketServerConfigRequest,
+            BitbucketServerConfig,
+            CreateBitbucketServerConfigOperationMetadata>
+        createBitbucketServerConfigOperationSettings() {
+      return createBitbucketServerConfigOperationSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to updateBitbucketServerConfig. */
+    public UnaryCallSettings.Builder<UpdateBitbucketServerConfigRequest, Operation>
+        updateBitbucketServerConfigSettings() {
+      return updateBitbucketServerConfigSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to updateBitbucketServerConfig. */
+    public OperationCallSettings.Builder<
+            UpdateBitbucketServerConfigRequest,
+            BitbucketServerConfig,
+            UpdateBitbucketServerConfigOperationMetadata>
+        updateBitbucketServerConfigOperationSettings() {
+      return updateBitbucketServerConfigOperationSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to getBitbucketServerConfig. */
+    public UnaryCallSettings.Builder<GetBitbucketServerConfigRequest, BitbucketServerConfig>
+        getBitbucketServerConfigSettings() {
+      return getBitbucketServerConfigSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to listBitbucketServerConfigs. */
+    public PagedCallSettings.Builder<
+            ListBitbucketServerConfigsRequest,
+            ListBitbucketServerConfigsResponse,
+            ListBitbucketServerConfigsPagedResponse>
+        listBitbucketServerConfigsSettings() {
+      return listBitbucketServerConfigsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to deleteBitbucketServerConfig. */
+    public UnaryCallSettings.Builder<DeleteBitbucketServerConfigRequest, Operation>
+        deleteBitbucketServerConfigSettings() {
+      return deleteBitbucketServerConfigSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to deleteBitbucketServerConfig. */
+    public OperationCallSettings.Builder<
+            DeleteBitbucketServerConfigRequest, Empty, DeleteBitbucketServerConfigOperationMetadata>
+        deleteBitbucketServerConfigOperationSettings() {
+      return deleteBitbucketServerConfigOperationSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to listBitbucketServerRepositories. */
+    public PagedCallSettings.Builder<
+            ListBitbucketServerRepositoriesRequest,
+            ListBitbucketServerRepositoriesResponse,
+            ListBitbucketServerRepositoriesPagedResponse>
+        listBitbucketServerRepositoriesSettings() {
+      return listBitbucketServerRepositoriesSettings;
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * removeBitbucketServerConnectedRepository.
+     */
+    public UnaryCallSettings.Builder<RemoveBitbucketServerConnectedRepositoryRequest, Empty>
+        removeBitbucketServerConnectedRepositorySettings() {
+      return removeBitbucketServerConnectedRepositorySettings;
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * batchCreateBitbucketServerConnectedRepositories.
+     */
+    public UnaryCallSettings.Builder<
+            BatchCreateBitbucketServerConnectedRepositoriesRequest, Operation>
+        batchCreateBitbucketServerConnectedRepositoriesSettings() {
+      return batchCreateBitbucketServerConnectedRepositoriesSettings;
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * batchCreateBitbucketServerConnectedRepositories.
+     */
+    public OperationCallSettings.Builder<
+            BatchCreateBitbucketServerConnectedRepositoriesRequest,
+            BatchCreateBitbucketServerConnectedRepositoriesResponse,
+            BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata>
+        batchCreateBitbucketServerConnectedRepositoriesOperationSettings() {
+      return batchCreateBitbucketServerConnectedRepositoriesOperationSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to createGitHubEnterpriseConfig. */
+    public UnaryCallSettings.Builder<CreateGitHubEnterpriseConfigRequest, Operation>
+        createGitHubEnterpriseConfigSettings() {
+      return createGitHubEnterpriseConfigSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to createGitHubEnterpriseConfig. */
+    public OperationCallSettings.Builder<
+            CreateGitHubEnterpriseConfigRequest,
+            GitHubEnterpriseConfig,
+            CreateGitHubEnterpriseConfigOperationMetadata>
+        createGitHubEnterpriseConfigOperationSettings() {
+      return createGitHubEnterpriseConfigOperationSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to updateGitHubEnterpriseConfig. */
+    public UnaryCallSettings.Builder<UpdateGitHubEnterpriseConfigRequest, Operation>
+        updateGitHubEnterpriseConfigSettings() {
+      return updateGitHubEnterpriseConfigSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to updateGitHubEnterpriseConfig. */
+    public OperationCallSettings.Builder<
+            UpdateGitHubEnterpriseConfigRequest,
+            GitHubEnterpriseConfig,
+            UpdateGitHubEnterpriseConfigOperationMetadata>
+        updateGitHubEnterpriseConfigOperationSettings() {
+      return updateGitHubEnterpriseConfigOperationSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to getGitHubEnterpriseConfig. */
+    public UnaryCallSettings.Builder<GetGitHubEnterpriseConfigRequest, GitHubEnterpriseConfig>
+        getGitHubEnterpriseConfigSettings() {
+      return getGitHubEnterpriseConfigSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to listGitHubEnterpriseConfigs. */
+    public UnaryCallSettings.Builder<
+            ListGithubEnterpriseConfigsRequest, ListGithubEnterpriseConfigsResponse>
+        listGitHubEnterpriseConfigsSettings() {
+      return listGitHubEnterpriseConfigsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to deleteGitHubEnterpriseConfig. */
+    public UnaryCallSettings.Builder<DeleteGitHubEnterpriseConfigRequest, Operation>
+        deleteGitHubEnterpriseConfigSettings() {
+      return deleteGitHubEnterpriseConfigSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to deleteGitHubEnterpriseConfig. */
+    public OperationCallSettings.Builder<
+            DeleteGitHubEnterpriseConfigRequest,
+            Empty,
+            DeleteGitHubEnterpriseConfigOperationMetadata>
+        deleteGitHubEnterpriseConfigOperationSettings() {
+      return deleteGitHubEnterpriseConfigOperationSettings;
     }
 
     /** Returns the builder for the settings used for calls to createWorkerPool. */

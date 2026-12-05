@@ -24,7 +24,17 @@ package com.google.cloud.universalledger.v1;
  *
  *
  * <pre>
- * Indices map key to value. For example, `keys[0]` key maps to `values[0]`.
+ * Represents a dictionary value as parallel lists of keys and values.
+ *
+ * The `keys` and `values` lists must have the same length. Matching indices
+ * pair each key with its value; that is, `keys[i]` maps to `values[i]`.
+ *
+ * Dictionary entries preserve insertion order:
+ *
+ * - When passed as a contract constructor or method argument, entries are
+ * inserted in the order they appear in `keys` and `values`.
+ * - When returned in ledger state queries, entries appear in the dictionary's
+ * insertion order.
  * </pre>
  *
  * Protobuf type {@code google.cloud.universalledger.v1.DictValue}
@@ -953,7 +963,17 @@ public final class DictValue extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Indices map key to value. For example, `keys[0]` key maps to `values[0]`.
+   * Represents a dictionary value as parallel lists of keys and values.
+   *
+   * The `keys` and `values` lists must have the same length. Matching indices
+   * pair each key with its value; that is, `keys[i]` maps to `values[i]`.
+   *
+   * Dictionary entries preserve insertion order:
+   *
+   * - When passed as a contract constructor or method argument, entries are
+   * inserted in the order they appear in `keys` and `values`.
+   * - When returned in ledger state queries, entries appear in the dictionary's
+   * insertion order.
    * </pre>
    *
    * Protobuf type {@code google.cloud.universalledger.v1.DictValue}
