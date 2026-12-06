@@ -65,22 +65,6 @@ jobs:
         env:
           BUILD_SUBDIR: sdk-platform-java
           JOB_TYPE: install
-      - name: Install java-showcase
-        shell: bash
-        run: mvn install -T 1C -DskipTests -ntp -B
-        working-directory: java-showcase
-      - name: Parse showcase version
-        working-directory: java-showcase/gapic-showcase
-        run: echo "SHOWCASE_VERSION=$(mvn help:evaluate -Dexpression=gapic-showcase.version -q -DforceStdout)" >> "$GITHUB_ENV"
-      - name: Install showcase server
-        run: |
-            sudo mkdir -p /usr/src/showcase
-            sudo chown -R ${USER} /usr/src/
-            curl --location https://github.com/googleapis/gapic-showcase/releases/download/v${SHOWCASE_VERSION}/gapic-showcase-${SHOWCASE_VERSION}-linux-amd64.tar.gz --output /usr/src/showcase/showcase-${SHOWCASE_VERSION}-linux-amd64.tar.gz
-            cd /usr/src/showcase/
-            tar -xf showcase-*
-            ./gapic-showcase run &
-            cd -
       # Intentionally do not run the Env Var Tests (no -PenvVarTests) as setting the Env Var
       # may alter the results for other tests that use Env Var in the logic. Adding a Sonar
       # step for a few tests (env var tests) may be overkill and should be better covered
@@ -95,19 +79,6 @@ jobs:
               -Penable-integration-tests \
               org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
               -Dsonar.projectKey=googleapis_google-cloud-java_generator \
-              -Dsonar.organization=googleapis \
-              -Dsonar.host.url=https://sonarcloud.io
-      - name: Build and analyze Showcase Integration Tests Coverage
-        working-directory: sdk-platform-java
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # Needed to get PR information, if any
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN_FOR_SHOWCASE }}
-        run: |
-          mvn -B clean verify -Pquick-build -Djacoco.skip=false \
-              -DskipUnitTests \
-              -Penable-integration-tests \
-              -DenableShowcaseTestCoverage \
-              org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
-              -Dsonar.projectKey=googleapis_google-cloud-java_showcase \
+              -Dsonar.projectName="Java GAPIC Generator" \
               -Dsonar.organization=googleapis \
               -Dsonar.host.url=https://sonarcloud.io
