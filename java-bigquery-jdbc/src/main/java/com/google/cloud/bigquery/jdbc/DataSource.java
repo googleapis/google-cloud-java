@@ -1168,6 +1168,9 @@ public class DataSource implements javax.sql.DataSource {
   }
 
   public void setDestinationDatasetExpirationTime(long destinationDatasetExpirationTime) {
+    validateNonNegative(
+        destinationDatasetExpirationTime,
+        BigQueryJdbcUrlUtility.DESTINATION_DATASET_EXPIRATION_TIME_PROPERTY_NAME);
     this.destinationDatasetExpirationTime = destinationDatasetExpirationTime;
   }
 
