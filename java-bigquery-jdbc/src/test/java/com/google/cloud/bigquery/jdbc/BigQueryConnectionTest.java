@@ -715,10 +715,7 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
                       eq(enableTrace),
                       eq(enableLog),
                       hasCustom ? eq(mockCustomOtel) : isNull(),
-                      any(),
-                      any(),
-                      any(),
-                      any()))
+                      any(TelemetryTransportConfig.class)))
           .thenAnswer(
               invocation -> {
                 if (hasCustom) return mockCustomOtel;
@@ -2086,5 +2083,45 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
         workers.shutdownNow();
       }
     }
+  }
+
+  @Test
+  public void testCreateTelemetryTransportConfig_propagatesConnectionTransportSettings()
+      throws Exception {
+    String url =
+        getUriOAuthToken()
+            .append("ProjectId", "test-project")
+            .append("EndpointOverrides", "OAUTH2=https://oauth.custom.test/token")
+            .append("ProxyHost", "127.0.0.1")
+            .append("ProxyPort", "8080")
+            .append("ProxyUid", "puser")
+            .append("ProxyPwd", "ppass")
+            .toString();
+
+    try (BigQueryConnection conn = new BigQueryConnection(url)) {
+      TelemetryTransportConfig config = conn.createTelemetryTransportConfig();
+      assertEquals("test-project", config.projectId);
+      assertNotNull(config.fallbackCredentials);
+      assertEquals("https://oauth.custom.test/token", config.overrideProperties.get("OAUTH2"));
+      assertEquals(
+          BigQueryJdbcOAuthUtility.AuthType.PRE_GENERATED_TOKEN.name(),
+          config.authProperties.get(BigQueryJdbcUrlUtility.OAUTH_TYPE_PROPERTY_NAME));
+      assertEquals("127.0.0.1", config.proxyProperties.get("ProxyHost"));
+      assertEquals("8080", config.proxyProperties.get("ProxyPort"));
+      assertEquals("puser", config.proxyProperties.get("ProxyUid"));
+      assertEquals("ppass", config.proxyProperties.get("ProxyPwd"));
+      assertNotNull(config.httpTransportFactory);
+    }
+  }
+
+  @Test
+  public void testConnect_unsupportedAuthTypeWithTraceExporterThrowsCheckedSqlException()
+      throws Exception {
+    DataSource ds = DataSource.fromUrl(getUriOAuthToken().append("ProjectId", "p").toString());
+    ds.setEnableGcpTraceExporter(true);
+
+    BigQueryJdbcException ex =
+        assertThrows(BigQueryJdbcException.class, () -> new BigQueryConnection(BASE_URL, ds));
+    assertTrue(ex.getMessage().contains("Application Default Credentials"));
   }
 }
