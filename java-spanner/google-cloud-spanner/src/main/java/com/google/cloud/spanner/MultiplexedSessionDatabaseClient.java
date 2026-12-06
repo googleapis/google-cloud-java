@@ -763,6 +763,7 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
   static ScheduledThreadPoolExecutor createMaintainerService(
       long keepAliveTime, TimeUnit timeUnit) {
     Preconditions.checkArgument(keepAliveTime > 0, "keepAliveTime must be > 0");
+    Preconditions.checkNotNull(timeUnit, "timeUnit must not be null");
     ScheduledThreadPoolExecutor executor =
         new ScheduledThreadPoolExecutor(
             /* corePoolSize= */ 1,

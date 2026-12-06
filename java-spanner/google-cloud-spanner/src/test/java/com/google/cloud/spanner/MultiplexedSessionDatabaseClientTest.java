@@ -782,6 +782,11 @@ public class MultiplexedSessionDatabaseClientTest {
             IllegalArgumentException.class,
             () -> MultiplexedSessionDatabaseClient.createMaintainerService(-1L, TimeUnit.SECONDS));
     assertTrue(negativeException.getMessage().contains("keepAliveTime must be > 0"));
+    NullPointerException nullUnitException =
+        assertThrows(
+            NullPointerException.class,
+            () -> MultiplexedSessionDatabaseClient.createMaintainerService(60L, null));
+    assertTrue(nullUnitException.getMessage().contains("timeUnit must not be null"));
 
     ScheduledThreadPoolExecutor executor =
         MultiplexedSessionDatabaseClient.createMaintainerService(50L, TimeUnit.MILLISECONDS);

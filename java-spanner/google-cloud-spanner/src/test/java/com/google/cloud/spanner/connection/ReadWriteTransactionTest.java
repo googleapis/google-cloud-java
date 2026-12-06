@@ -917,6 +917,11 @@ public class ReadWriteTransactionTest {
             IllegalArgumentException.class,
             () -> ReadWriteTransaction.createKeepAliveService(-1L, TimeUnit.SECONDS));
     assertTrue(negativeException.getMessage().contains("keepAliveTime must be > 0"));
+    NullPointerException nullUnitException =
+        assertThrows(
+            NullPointerException.class,
+            () -> ReadWriteTransaction.createKeepAliveService(60L, null));
+    assertTrue(nullUnitException.getMessage().contains("timeUnit must not be null"));
 
     ScheduledThreadPoolExecutor executor =
         ReadWriteTransaction.createKeepAliveService(50L, TimeUnit.MILLISECONDS);

@@ -112,6 +112,7 @@ class ReadWriteTransaction extends AbstractMultiUseTransaction {
   @VisibleForTesting
   static ScheduledThreadPoolExecutor createKeepAliveService(long keepAliveTime, TimeUnit timeUnit) {
     Preconditions.checkArgument(keepAliveTime > 0, "keepAliveTime must be > 0");
+    Preconditions.checkNotNull(timeUnit, "timeUnit must not be null");
     ScheduledThreadPoolExecutor executor =
         new ScheduledThreadPoolExecutor(1, KEEP_ALIVE_THREAD_FACTORY);
     executor.setRemoveOnCancelPolicy(true);

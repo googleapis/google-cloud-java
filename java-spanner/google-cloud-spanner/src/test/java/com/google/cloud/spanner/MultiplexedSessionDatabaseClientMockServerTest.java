@@ -71,6 +71,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.locks.LockSupport;
 import java.util.stream.Collectors;
 import org.junit.Before;
 import org.junit.BeforeClass;
@@ -2596,7 +2597,7 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
         if (watch.elapsed(TimeUnit.MILLISECONDS) > 5000) {
           break;
         }
-        Thread.yield();
+        LockSupport.parkNanos(TimeUnit.MILLISECONDS.toNanos(1L));
       }
       assertFalse(
           MultiplexedSessionDatabaseClient.getMaintainerService().getQueue().contains(thirdFuture));
