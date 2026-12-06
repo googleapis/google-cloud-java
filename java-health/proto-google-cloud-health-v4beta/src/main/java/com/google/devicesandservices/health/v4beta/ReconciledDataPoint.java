@@ -114,6 +114,11 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
     ACTIVE_ENERGY_BURNED(44),
     BLOOD_GLUCOSE(46),
     SKIN_TEMPERATURE_SENSORS(30),
+    MINDFULNESS_SESSION(61),
+    SPEED(62),
+    STEP_CADENCE(63),
+    STRIDE_LENGTH(64),
+    RUNNING_VERTICAL_OSCILLATION(65),
     DATA_NOT_SET(0);
     private final int value;
 
@@ -203,6 +208,16 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
           return BLOOD_GLUCOSE;
         case 30:
           return SKIN_TEMPERATURE_SENSORS;
+        case 61:
+          return MINDFULNESS_SESSION;
+        case 62:
+          return SPEED;
+        case 63:
+          return STEP_CADENCE;
+        case 64:
+          return STRIDE_LENGTH;
+        case 65:
+          return RUNNING_VERTICAL_OSCILLATION;
         case 0:
           return DATA_NOT_SET;
         default:
@@ -2257,6 +2272,298 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
     return com.google.devicesandservices.health.v4beta.SkinTemperatureSensors.getDefaultInstance();
   }
 
+  public static final int MINDFULNESS_SESSION_FIELD_NUMBER = 61;
+
+  /**
+   *
+   *
+   * <pre>
+   * Data for points in the `mindfulness-session` session data type
+   * collection.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.MindfulnessSession mindfulness_session = 61;
+   * </code>
+   *
+   * @return Whether the mindfulnessSession field is set.
+   */
+  @java.lang.Override
+  public boolean hasMindfulnessSession() {
+    return dataCase_ == 61;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Data for points in the `mindfulness-session` session data type
+   * collection.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.MindfulnessSession mindfulness_session = 61;
+   * </code>
+   *
+   * @return The mindfulnessSession.
+   */
+  @java.lang.Override
+  public com.google.devicesandservices.health.v4beta.MindfulnessSession getMindfulnessSession() {
+    if (dataCase_ == 61) {
+      return (com.google.devicesandservices.health.v4beta.MindfulnessSession) data_;
+    }
+    return com.google.devicesandservices.health.v4beta.MindfulnessSession.getDefaultInstance();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Data for points in the `mindfulness-session` session data type
+   * collection.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.MindfulnessSession mindfulness_session = 61;
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.devicesandservices.health.v4beta.MindfulnessSessionOrBuilder
+      getMindfulnessSessionOrBuilder() {
+    if (dataCase_ == 61) {
+      return (com.google.devicesandservices.health.v4beta.MindfulnessSession) data_;
+    }
+    return com.google.devicesandservices.health.v4beta.MindfulnessSession.getDefaultInstance();
+  }
+
+  public static final int SPEED_FIELD_NUMBER = 62;
+
+  /**
+   *
+   *
+   * <pre>
+   * Data for points in the `speed` sample data type collection.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.Speed speed = 62;</code>
+   *
+   * @return Whether the speed field is set.
+   */
+  @java.lang.Override
+  public boolean hasSpeed() {
+    return dataCase_ == 62;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Data for points in the `speed` sample data type collection.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.Speed speed = 62;</code>
+   *
+   * @return The speed.
+   */
+  @java.lang.Override
+  public com.google.devicesandservices.health.v4beta.Speed getSpeed() {
+    if (dataCase_ == 62) {
+      return (com.google.devicesandservices.health.v4beta.Speed) data_;
+    }
+    return com.google.devicesandservices.health.v4beta.Speed.getDefaultInstance();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Data for points in the `speed` sample data type collection.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.Speed speed = 62;</code>
+   */
+  @java.lang.Override
+  public com.google.devicesandservices.health.v4beta.SpeedOrBuilder getSpeedOrBuilder() {
+    if (dataCase_ == 62) {
+      return (com.google.devicesandservices.health.v4beta.Speed) data_;
+    }
+    return com.google.devicesandservices.health.v4beta.Speed.getDefaultInstance();
+  }
+
+  public static final int STEP_CADENCE_FIELD_NUMBER = 63;
+
+  /**
+   *
+   *
+   * <pre>
+   * Data for points in the `step-cadence` sample data type collection.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.StepCadence step_cadence = 63;</code>
+   *
+   * @return Whether the stepCadence field is set.
+   */
+  @java.lang.Override
+  public boolean hasStepCadence() {
+    return dataCase_ == 63;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Data for points in the `step-cadence` sample data type collection.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.StepCadence step_cadence = 63;</code>
+   *
+   * @return The stepCadence.
+   */
+  @java.lang.Override
+  public com.google.devicesandservices.health.v4beta.StepCadence getStepCadence() {
+    if (dataCase_ == 63) {
+      return (com.google.devicesandservices.health.v4beta.StepCadence) data_;
+    }
+    return com.google.devicesandservices.health.v4beta.StepCadence.getDefaultInstance();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Data for points in the `step-cadence` sample data type collection.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.StepCadence step_cadence = 63;</code>
+   */
+  @java.lang.Override
+  public com.google.devicesandservices.health.v4beta.StepCadenceOrBuilder
+      getStepCadenceOrBuilder() {
+    if (dataCase_ == 63) {
+      return (com.google.devicesandservices.health.v4beta.StepCadence) data_;
+    }
+    return com.google.devicesandservices.health.v4beta.StepCadence.getDefaultInstance();
+  }
+
+  public static final int STRIDE_LENGTH_FIELD_NUMBER = 64;
+
+  /**
+   *
+   *
+   * <pre>
+   * Data for points in the `stride-length` sample data type collection.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.StrideLength stride_length = 64;</code>
+   *
+   * @return Whether the strideLength field is set.
+   */
+  @java.lang.Override
+  public boolean hasStrideLength() {
+    return dataCase_ == 64;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Data for points in the `stride-length` sample data type collection.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.StrideLength stride_length = 64;</code>
+   *
+   * @return The strideLength.
+   */
+  @java.lang.Override
+  public com.google.devicesandservices.health.v4beta.StrideLength getStrideLength() {
+    if (dataCase_ == 64) {
+      return (com.google.devicesandservices.health.v4beta.StrideLength) data_;
+    }
+    return com.google.devicesandservices.health.v4beta.StrideLength.getDefaultInstance();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Data for points in the `stride-length` sample data type collection.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.StrideLength stride_length = 64;</code>
+   */
+  @java.lang.Override
+  public com.google.devicesandservices.health.v4beta.StrideLengthOrBuilder
+      getStrideLengthOrBuilder() {
+    if (dataCase_ == 64) {
+      return (com.google.devicesandservices.health.v4beta.StrideLength) data_;
+    }
+    return com.google.devicesandservices.health.v4beta.StrideLength.getDefaultInstance();
+  }
+
+  public static final int RUNNING_VERTICAL_OSCILLATION_FIELD_NUMBER = 65;
+
+  /**
+   *
+   *
+   * <pre>
+   * Data for points in the `running-vertical-oscillation` sample data type
+   * collection.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.RunningVerticalOscillation running_vertical_oscillation = 65;
+   * </code>
+   *
+   * @return Whether the runningVerticalOscillation field is set.
+   */
+  @java.lang.Override
+  public boolean hasRunningVerticalOscillation() {
+    return dataCase_ == 65;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Data for points in the `running-vertical-oscillation` sample data type
+   * collection.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.RunningVerticalOscillation running_vertical_oscillation = 65;
+   * </code>
+   *
+   * @return The runningVerticalOscillation.
+   */
+  @java.lang.Override
+  public com.google.devicesandservices.health.v4beta.RunningVerticalOscillation
+      getRunningVerticalOscillation() {
+    if (dataCase_ == 65) {
+      return (com.google.devicesandservices.health.v4beta.RunningVerticalOscillation) data_;
+    }
+    return com.google.devicesandservices.health.v4beta.RunningVerticalOscillation
+        .getDefaultInstance();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Data for points in the `running-vertical-oscillation` sample data type
+   * collection.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.RunningVerticalOscillation running_vertical_oscillation = 65;
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.devicesandservices.health.v4beta.RunningVerticalOscillationOrBuilder
+      getRunningVerticalOscillationOrBuilder() {
+    if (dataCase_ == 65) {
+      return (com.google.devicesandservices.health.v4beta.RunningVerticalOscillation) data_;
+    }
+    return com.google.devicesandservices.health.v4beta.RunningVerticalOscillation
+        .getDefaultInstance();
+  }
+
   public static final int DATA_POINT_NAME_FIELD_NUMBER = 1;
 
   @SuppressWarnings("serial")
@@ -2290,9 +2597,7 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
    * data][google.devicesandservices.health.v4beta.DataPoint] union
    * field, e.g. `heart-rate` for the `heart_rate` field.
    *
-   * The `{data_point}` ID can be client-provided or system-generated.
-   * If client-provided, it must be a string of 4-63 characters,
-   * containing only lowercase letters, numbers, and hyphens.
+   * The `{data_point}` ID is system-generated.
    * </pre>
    *
    * <code>string data_point_name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>
@@ -2340,9 +2645,7 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
    * data][google.devicesandservices.health.v4beta.DataPoint] union
    * field, e.g. `heart-rate` for the `heart_rate` field.
    *
-   * The `{data_point}` ID can be client-provided or system-generated.
-   * If client-provided, it must be a string of 4-63 characters,
-   * containing only lowercase letters, numbers, and hyphens.
+   * The `{data_point}` ID is system-generated.
    * </pre>
    *
    * <code>string data_point_name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>
@@ -2497,6 +2800,23 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
     }
     if (dataCase_ == 46) {
       output.writeMessage(46, (com.google.devicesandservices.health.v4beta.BloodGlucose) data_);
+    }
+    if (dataCase_ == 61) {
+      output.writeMessage(
+          61, (com.google.devicesandservices.health.v4beta.MindfulnessSession) data_);
+    }
+    if (dataCase_ == 62) {
+      output.writeMessage(62, (com.google.devicesandservices.health.v4beta.Speed) data_);
+    }
+    if (dataCase_ == 63) {
+      output.writeMessage(63, (com.google.devicesandservices.health.v4beta.StepCadence) data_);
+    }
+    if (dataCase_ == 64) {
+      output.writeMessage(64, (com.google.devicesandservices.health.v4beta.StrideLength) data_);
+    }
+    if (dataCase_ == 65) {
+      output.writeMessage(
+          65, (com.google.devicesandservices.health.v4beta.RunningVerticalOscillation) data_);
     }
     getUnknownFields().writeTo(output);
   }
@@ -2686,6 +3006,31 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
           com.google.protobuf.CodedOutputStream.computeMessageSize(
               46, (com.google.devicesandservices.health.v4beta.BloodGlucose) data_);
     }
+    if (dataCase_ == 61) {
+      size +=
+          com.google.protobuf.CodedOutputStream.computeMessageSize(
+              61, (com.google.devicesandservices.health.v4beta.MindfulnessSession) data_);
+    }
+    if (dataCase_ == 62) {
+      size +=
+          com.google.protobuf.CodedOutputStream.computeMessageSize(
+              62, (com.google.devicesandservices.health.v4beta.Speed) data_);
+    }
+    if (dataCase_ == 63) {
+      size +=
+          com.google.protobuf.CodedOutputStream.computeMessageSize(
+              63, (com.google.devicesandservices.health.v4beta.StepCadence) data_);
+    }
+    if (dataCase_ == 64) {
+      size +=
+          com.google.protobuf.CodedOutputStream.computeMessageSize(
+              64, (com.google.devicesandservices.health.v4beta.StrideLength) data_);
+    }
+    if (dataCase_ == 65) {
+      size +=
+          com.google.protobuf.CodedOutputStream.computeMessageSize(
+              65, (com.google.devicesandservices.health.v4beta.RunningVerticalOscillation) data_);
+    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -2812,6 +3157,22 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
         break;
       case 30:
         if (!getSkinTemperatureSensors().equals(other.getSkinTemperatureSensors())) return false;
+        break;
+      case 61:
+        if (!getMindfulnessSession().equals(other.getMindfulnessSession())) return false;
+        break;
+      case 62:
+        if (!getSpeed().equals(other.getSpeed())) return false;
+        break;
+      case 63:
+        if (!getStepCadence().equals(other.getStepCadence())) return false;
+        break;
+      case 64:
+        if (!getStrideLength().equals(other.getStrideLength())) return false;
+        break;
+      case 65:
+        if (!getRunningVerticalOscillation().equals(other.getRunningVerticalOscillation()))
+          return false;
         break;
       case 0:
       default:
@@ -2969,6 +3330,26 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
       case 30:
         hash = (37 * hash) + SKIN_TEMPERATURE_SENSORS_FIELD_NUMBER;
         hash = (53 * hash) + getSkinTemperatureSensors().hashCode();
+        break;
+      case 61:
+        hash = (37 * hash) + MINDFULNESS_SESSION_FIELD_NUMBER;
+        hash = (53 * hash) + getMindfulnessSession().hashCode();
+        break;
+      case 62:
+        hash = (37 * hash) + SPEED_FIELD_NUMBER;
+        hash = (53 * hash) + getSpeed().hashCode();
+        break;
+      case 63:
+        hash = (37 * hash) + STEP_CADENCE_FIELD_NUMBER;
+        hash = (53 * hash) + getStepCadence().hashCode();
+        break;
+      case 64:
+        hash = (37 * hash) + STRIDE_LENGTH_FIELD_NUMBER;
+        hash = (53 * hash) + getStrideLength().hashCode();
+        break;
+      case 65:
+        hash = (37 * hash) + RUNNING_VERTICAL_OSCILLATION_FIELD_NUMBER;
+        hash = (53 * hash) + getRunningVerticalOscillation().hashCode();
         break;
       case 0:
       default:
@@ -3220,6 +3601,21 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
       if (skinTemperatureSensorsBuilder_ != null) {
         skinTemperatureSensorsBuilder_.clear();
       }
+      if (mindfulnessSessionBuilder_ != null) {
+        mindfulnessSessionBuilder_.clear();
+      }
+      if (speedBuilder_ != null) {
+        speedBuilder_.clear();
+      }
+      if (stepCadenceBuilder_ != null) {
+        stepCadenceBuilder_.clear();
+      }
+      if (strideLengthBuilder_ != null) {
+        strideLengthBuilder_.clear();
+      }
+      if (runningVerticalOscillationBuilder_ != null) {
+        runningVerticalOscillationBuilder_.clear();
+      }
       dataPointName_ = "";
       dataCase_ = 0;
       data_ = null;
@@ -3270,7 +3666,7 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
     private void buildPartial1(
         com.google.devicesandservices.health.v4beta.ReconciledDataPoint result) {
       int from_bitField1_ = bitField1_;
-      if (((from_bitField1_ & 0x00000008) != 0)) {
+      if (((from_bitField1_ & 0x00000100) != 0)) {
         result.dataPointName_ = dataPointName_;
       }
     }
@@ -3384,6 +3780,21 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
       if (dataCase_ == 30 && skinTemperatureSensorsBuilder_ != null) {
         result.data_ = skinTemperatureSensorsBuilder_.build();
       }
+      if (dataCase_ == 61 && mindfulnessSessionBuilder_ != null) {
+        result.data_ = mindfulnessSessionBuilder_.build();
+      }
+      if (dataCase_ == 62 && speedBuilder_ != null) {
+        result.data_ = speedBuilder_.build();
+      }
+      if (dataCase_ == 63 && stepCadenceBuilder_ != null) {
+        result.data_ = stepCadenceBuilder_.build();
+      }
+      if (dataCase_ == 64 && strideLengthBuilder_ != null) {
+        result.data_ = strideLengthBuilder_.build();
+      }
+      if (dataCase_ == 65 && runningVerticalOscillationBuilder_ != null) {
+        result.data_ = runningVerticalOscillationBuilder_.build();
+      }
     }
 
     @java.lang.Override
@@ -3403,7 +3814,7 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
         return this;
       if (!other.getDataPointName().isEmpty()) {
         dataPointName_ = other.dataPointName_;
-        bitField1_ |= 0x00000008;
+        bitField1_ |= 0x00000100;
         onChanged();
       }
       switch (other.getDataCase()) {
@@ -3582,6 +3993,31 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
             mergeSkinTemperatureSensors(other.getSkinTemperatureSensors());
             break;
           }
+        case MINDFULNESS_SESSION:
+          {
+            mergeMindfulnessSession(other.getMindfulnessSession());
+            break;
+          }
+        case SPEED:
+          {
+            mergeSpeed(other.getSpeed());
+            break;
+          }
+        case STEP_CADENCE:
+          {
+            mergeStepCadence(other.getStepCadence());
+            break;
+          }
+        case STRIDE_LENGTH:
+          {
+            mergeStrideLength(other.getStrideLength());
+            break;
+          }
+        case RUNNING_VERTICAL_OSCILLATION:
+          {
+            mergeRunningVerticalOscillation(other.getRunningVerticalOscillation());
+            break;
+          }
         case DATA_NOT_SET:
           {
             break;
@@ -3616,7 +4052,7 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
             case 10:
               {
                 dataPointName_ = input.readStringRequireUtf8();
-                bitField1_ |= 0x00000008;
+                bitField1_ |= 0x00000100;
                 break;
               } // case 10
             case 34:
@@ -3861,6 +4297,41 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
                 dataCase_ = 46;
                 break;
               } // case 370
+            case 490:
+              {
+                input.readMessage(
+                    internalGetMindfulnessSessionFieldBuilder().getBuilder(), extensionRegistry);
+                dataCase_ = 61;
+                break;
+              } // case 490
+            case 498:
+              {
+                input.readMessage(internalGetSpeedFieldBuilder().getBuilder(), extensionRegistry);
+                dataCase_ = 62;
+                break;
+              } // case 498
+            case 506:
+              {
+                input.readMessage(
+                    internalGetStepCadenceFieldBuilder().getBuilder(), extensionRegistry);
+                dataCase_ = 63;
+                break;
+              } // case 506
+            case 514:
+              {
+                input.readMessage(
+                    internalGetStrideLengthFieldBuilder().getBuilder(), extensionRegistry);
+                dataCase_ = 64;
+                break;
+              } // case 514
+            case 522:
+              {
+                input.readMessage(
+                    internalGetRunningVerticalOscillationFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                dataCase_ = 65;
+                break;
+              } // case 522
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -12080,6 +12551,1168 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
       return skinTemperatureSensorsBuilder_;
     }
 
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.devicesandservices.health.v4beta.MindfulnessSession,
+            com.google.devicesandservices.health.v4beta.MindfulnessSession.Builder,
+            com.google.devicesandservices.health.v4beta.MindfulnessSessionOrBuilder>
+        mindfulnessSessionBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `mindfulness-session` session data type
+     * collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.MindfulnessSession mindfulness_session = 61;
+     * </code>
+     *
+     * @return Whether the mindfulnessSession field is set.
+     */
+    @java.lang.Override
+    public boolean hasMindfulnessSession() {
+      return dataCase_ == 61;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `mindfulness-session` session data type
+     * collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.MindfulnessSession mindfulness_session = 61;
+     * </code>
+     *
+     * @return The mindfulnessSession.
+     */
+    @java.lang.Override
+    public com.google.devicesandservices.health.v4beta.MindfulnessSession getMindfulnessSession() {
+      if (mindfulnessSessionBuilder_ == null) {
+        if (dataCase_ == 61) {
+          return (com.google.devicesandservices.health.v4beta.MindfulnessSession) data_;
+        }
+        return com.google.devicesandservices.health.v4beta.MindfulnessSession.getDefaultInstance();
+      } else {
+        if (dataCase_ == 61) {
+          return mindfulnessSessionBuilder_.getMessage();
+        }
+        return com.google.devicesandservices.health.v4beta.MindfulnessSession.getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `mindfulness-session` session data type
+     * collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.MindfulnessSession mindfulness_session = 61;
+     * </code>
+     */
+    public Builder setMindfulnessSession(
+        com.google.devicesandservices.health.v4beta.MindfulnessSession value) {
+      if (mindfulnessSessionBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        data_ = value;
+        onChanged();
+      } else {
+        mindfulnessSessionBuilder_.setMessage(value);
+      }
+      dataCase_ = 61;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `mindfulness-session` session data type
+     * collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.MindfulnessSession mindfulness_session = 61;
+     * </code>
+     */
+    public Builder setMindfulnessSession(
+        com.google.devicesandservices.health.v4beta.MindfulnessSession.Builder builderForValue) {
+      if (mindfulnessSessionBuilder_ == null) {
+        data_ = builderForValue.build();
+        onChanged();
+      } else {
+        mindfulnessSessionBuilder_.setMessage(builderForValue.build());
+      }
+      dataCase_ = 61;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `mindfulness-session` session data type
+     * collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.MindfulnessSession mindfulness_session = 61;
+     * </code>
+     */
+    public Builder mergeMindfulnessSession(
+        com.google.devicesandservices.health.v4beta.MindfulnessSession value) {
+      if (mindfulnessSessionBuilder_ == null) {
+        if (dataCase_ == 61
+            && data_
+                != com.google.devicesandservices.health.v4beta.MindfulnessSession
+                    .getDefaultInstance()) {
+          data_ =
+              com.google.devicesandservices.health.v4beta.MindfulnessSession.newBuilder(
+                      (com.google.devicesandservices.health.v4beta.MindfulnessSession) data_)
+                  .mergeFrom(value)
+                  .buildPartial();
+        } else {
+          data_ = value;
+        }
+        onChanged();
+      } else {
+        if (dataCase_ == 61) {
+          mindfulnessSessionBuilder_.mergeFrom(value);
+        } else {
+          mindfulnessSessionBuilder_.setMessage(value);
+        }
+      }
+      dataCase_ = 61;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `mindfulness-session` session data type
+     * collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.MindfulnessSession mindfulness_session = 61;
+     * </code>
+     */
+    public Builder clearMindfulnessSession() {
+      if (mindfulnessSessionBuilder_ == null) {
+        if (dataCase_ == 61) {
+          dataCase_ = 0;
+          data_ = null;
+          onChanged();
+        }
+      } else {
+        if (dataCase_ == 61) {
+          dataCase_ = 0;
+          data_ = null;
+        }
+        mindfulnessSessionBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `mindfulness-session` session data type
+     * collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.MindfulnessSession mindfulness_session = 61;
+     * </code>
+     */
+    public com.google.devicesandservices.health.v4beta.MindfulnessSession.Builder
+        getMindfulnessSessionBuilder() {
+      return internalGetMindfulnessSessionFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `mindfulness-session` session data type
+     * collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.MindfulnessSession mindfulness_session = 61;
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.devicesandservices.health.v4beta.MindfulnessSessionOrBuilder
+        getMindfulnessSessionOrBuilder() {
+      if ((dataCase_ == 61) && (mindfulnessSessionBuilder_ != null)) {
+        return mindfulnessSessionBuilder_.getMessageOrBuilder();
+      } else {
+        if (dataCase_ == 61) {
+          return (com.google.devicesandservices.health.v4beta.MindfulnessSession) data_;
+        }
+        return com.google.devicesandservices.health.v4beta.MindfulnessSession.getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `mindfulness-session` session data type
+     * collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.MindfulnessSession mindfulness_session = 61;
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.devicesandservices.health.v4beta.MindfulnessSession,
+            com.google.devicesandservices.health.v4beta.MindfulnessSession.Builder,
+            com.google.devicesandservices.health.v4beta.MindfulnessSessionOrBuilder>
+        internalGetMindfulnessSessionFieldBuilder() {
+      if (mindfulnessSessionBuilder_ == null) {
+        if (!(dataCase_ == 61)) {
+          data_ =
+              com.google.devicesandservices.health.v4beta.MindfulnessSession.getDefaultInstance();
+        }
+        mindfulnessSessionBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.devicesandservices.health.v4beta.MindfulnessSession,
+                com.google.devicesandservices.health.v4beta.MindfulnessSession.Builder,
+                com.google.devicesandservices.health.v4beta.MindfulnessSessionOrBuilder>(
+                (com.google.devicesandservices.health.v4beta.MindfulnessSession) data_,
+                getParentForChildren(),
+                isClean());
+        data_ = null;
+      }
+      dataCase_ = 61;
+      onChanged();
+      return mindfulnessSessionBuilder_;
+    }
+
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.devicesandservices.health.v4beta.Speed,
+            com.google.devicesandservices.health.v4beta.Speed.Builder,
+            com.google.devicesandservices.health.v4beta.SpeedOrBuilder>
+        speedBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `speed` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.Speed speed = 62;</code>
+     *
+     * @return Whether the speed field is set.
+     */
+    @java.lang.Override
+    public boolean hasSpeed() {
+      return dataCase_ == 62;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `speed` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.Speed speed = 62;</code>
+     *
+     * @return The speed.
+     */
+    @java.lang.Override
+    public com.google.devicesandservices.health.v4beta.Speed getSpeed() {
+      if (speedBuilder_ == null) {
+        if (dataCase_ == 62) {
+          return (com.google.devicesandservices.health.v4beta.Speed) data_;
+        }
+        return com.google.devicesandservices.health.v4beta.Speed.getDefaultInstance();
+      } else {
+        if (dataCase_ == 62) {
+          return speedBuilder_.getMessage();
+        }
+        return com.google.devicesandservices.health.v4beta.Speed.getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `speed` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.Speed speed = 62;</code>
+     */
+    public Builder setSpeed(com.google.devicesandservices.health.v4beta.Speed value) {
+      if (speedBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        data_ = value;
+        onChanged();
+      } else {
+        speedBuilder_.setMessage(value);
+      }
+      dataCase_ = 62;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `speed` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.Speed speed = 62;</code>
+     */
+    public Builder setSpeed(
+        com.google.devicesandservices.health.v4beta.Speed.Builder builderForValue) {
+      if (speedBuilder_ == null) {
+        data_ = builderForValue.build();
+        onChanged();
+      } else {
+        speedBuilder_.setMessage(builderForValue.build());
+      }
+      dataCase_ = 62;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `speed` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.Speed speed = 62;</code>
+     */
+    public Builder mergeSpeed(com.google.devicesandservices.health.v4beta.Speed value) {
+      if (speedBuilder_ == null) {
+        if (dataCase_ == 62
+            && data_ != com.google.devicesandservices.health.v4beta.Speed.getDefaultInstance()) {
+          data_ =
+              com.google.devicesandservices.health.v4beta.Speed.newBuilder(
+                      (com.google.devicesandservices.health.v4beta.Speed) data_)
+                  .mergeFrom(value)
+                  .buildPartial();
+        } else {
+          data_ = value;
+        }
+        onChanged();
+      } else {
+        if (dataCase_ == 62) {
+          speedBuilder_.mergeFrom(value);
+        } else {
+          speedBuilder_.setMessage(value);
+        }
+      }
+      dataCase_ = 62;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `speed` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.Speed speed = 62;</code>
+     */
+    public Builder clearSpeed() {
+      if (speedBuilder_ == null) {
+        if (dataCase_ == 62) {
+          dataCase_ = 0;
+          data_ = null;
+          onChanged();
+        }
+      } else {
+        if (dataCase_ == 62) {
+          dataCase_ = 0;
+          data_ = null;
+        }
+        speedBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `speed` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.Speed speed = 62;</code>
+     */
+    public com.google.devicesandservices.health.v4beta.Speed.Builder getSpeedBuilder() {
+      return internalGetSpeedFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `speed` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.Speed speed = 62;</code>
+     */
+    @java.lang.Override
+    public com.google.devicesandservices.health.v4beta.SpeedOrBuilder getSpeedOrBuilder() {
+      if ((dataCase_ == 62) && (speedBuilder_ != null)) {
+        return speedBuilder_.getMessageOrBuilder();
+      } else {
+        if (dataCase_ == 62) {
+          return (com.google.devicesandservices.health.v4beta.Speed) data_;
+        }
+        return com.google.devicesandservices.health.v4beta.Speed.getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `speed` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.Speed speed = 62;</code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.devicesandservices.health.v4beta.Speed,
+            com.google.devicesandservices.health.v4beta.Speed.Builder,
+            com.google.devicesandservices.health.v4beta.SpeedOrBuilder>
+        internalGetSpeedFieldBuilder() {
+      if (speedBuilder_ == null) {
+        if (!(dataCase_ == 62)) {
+          data_ = com.google.devicesandservices.health.v4beta.Speed.getDefaultInstance();
+        }
+        speedBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.devicesandservices.health.v4beta.Speed,
+                com.google.devicesandservices.health.v4beta.Speed.Builder,
+                com.google.devicesandservices.health.v4beta.SpeedOrBuilder>(
+                (com.google.devicesandservices.health.v4beta.Speed) data_,
+                getParentForChildren(),
+                isClean());
+        data_ = null;
+      }
+      dataCase_ = 62;
+      onChanged();
+      return speedBuilder_;
+    }
+
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.devicesandservices.health.v4beta.StepCadence,
+            com.google.devicesandservices.health.v4beta.StepCadence.Builder,
+            com.google.devicesandservices.health.v4beta.StepCadenceOrBuilder>
+        stepCadenceBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `step-cadence` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StepCadence step_cadence = 63;</code>
+     *
+     * @return Whether the stepCadence field is set.
+     */
+    @java.lang.Override
+    public boolean hasStepCadence() {
+      return dataCase_ == 63;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `step-cadence` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StepCadence step_cadence = 63;</code>
+     *
+     * @return The stepCadence.
+     */
+    @java.lang.Override
+    public com.google.devicesandservices.health.v4beta.StepCadence getStepCadence() {
+      if (stepCadenceBuilder_ == null) {
+        if (dataCase_ == 63) {
+          return (com.google.devicesandservices.health.v4beta.StepCadence) data_;
+        }
+        return com.google.devicesandservices.health.v4beta.StepCadence.getDefaultInstance();
+      } else {
+        if (dataCase_ == 63) {
+          return stepCadenceBuilder_.getMessage();
+        }
+        return com.google.devicesandservices.health.v4beta.StepCadence.getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `step-cadence` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StepCadence step_cadence = 63;</code>
+     */
+    public Builder setStepCadence(com.google.devicesandservices.health.v4beta.StepCadence value) {
+      if (stepCadenceBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        data_ = value;
+        onChanged();
+      } else {
+        stepCadenceBuilder_.setMessage(value);
+      }
+      dataCase_ = 63;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `step-cadence` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StepCadence step_cadence = 63;</code>
+     */
+    public Builder setStepCadence(
+        com.google.devicesandservices.health.v4beta.StepCadence.Builder builderForValue) {
+      if (stepCadenceBuilder_ == null) {
+        data_ = builderForValue.build();
+        onChanged();
+      } else {
+        stepCadenceBuilder_.setMessage(builderForValue.build());
+      }
+      dataCase_ = 63;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `step-cadence` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StepCadence step_cadence = 63;</code>
+     */
+    public Builder mergeStepCadence(com.google.devicesandservices.health.v4beta.StepCadence value) {
+      if (stepCadenceBuilder_ == null) {
+        if (dataCase_ == 63
+            && data_
+                != com.google.devicesandservices.health.v4beta.StepCadence.getDefaultInstance()) {
+          data_ =
+              com.google.devicesandservices.health.v4beta.StepCadence.newBuilder(
+                      (com.google.devicesandservices.health.v4beta.StepCadence) data_)
+                  .mergeFrom(value)
+                  .buildPartial();
+        } else {
+          data_ = value;
+        }
+        onChanged();
+      } else {
+        if (dataCase_ == 63) {
+          stepCadenceBuilder_.mergeFrom(value);
+        } else {
+          stepCadenceBuilder_.setMessage(value);
+        }
+      }
+      dataCase_ = 63;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `step-cadence` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StepCadence step_cadence = 63;</code>
+     */
+    public Builder clearStepCadence() {
+      if (stepCadenceBuilder_ == null) {
+        if (dataCase_ == 63) {
+          dataCase_ = 0;
+          data_ = null;
+          onChanged();
+        }
+      } else {
+        if (dataCase_ == 63) {
+          dataCase_ = 0;
+          data_ = null;
+        }
+        stepCadenceBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `step-cadence` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StepCadence step_cadence = 63;</code>
+     */
+    public com.google.devicesandservices.health.v4beta.StepCadence.Builder getStepCadenceBuilder() {
+      return internalGetStepCadenceFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `step-cadence` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StepCadence step_cadence = 63;</code>
+     */
+    @java.lang.Override
+    public com.google.devicesandservices.health.v4beta.StepCadenceOrBuilder
+        getStepCadenceOrBuilder() {
+      if ((dataCase_ == 63) && (stepCadenceBuilder_ != null)) {
+        return stepCadenceBuilder_.getMessageOrBuilder();
+      } else {
+        if (dataCase_ == 63) {
+          return (com.google.devicesandservices.health.v4beta.StepCadence) data_;
+        }
+        return com.google.devicesandservices.health.v4beta.StepCadence.getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `step-cadence` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StepCadence step_cadence = 63;</code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.devicesandservices.health.v4beta.StepCadence,
+            com.google.devicesandservices.health.v4beta.StepCadence.Builder,
+            com.google.devicesandservices.health.v4beta.StepCadenceOrBuilder>
+        internalGetStepCadenceFieldBuilder() {
+      if (stepCadenceBuilder_ == null) {
+        if (!(dataCase_ == 63)) {
+          data_ = com.google.devicesandservices.health.v4beta.StepCadence.getDefaultInstance();
+        }
+        stepCadenceBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.devicesandservices.health.v4beta.StepCadence,
+                com.google.devicesandservices.health.v4beta.StepCadence.Builder,
+                com.google.devicesandservices.health.v4beta.StepCadenceOrBuilder>(
+                (com.google.devicesandservices.health.v4beta.StepCadence) data_,
+                getParentForChildren(),
+                isClean());
+        data_ = null;
+      }
+      dataCase_ = 63;
+      onChanged();
+      return stepCadenceBuilder_;
+    }
+
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.devicesandservices.health.v4beta.StrideLength,
+            com.google.devicesandservices.health.v4beta.StrideLength.Builder,
+            com.google.devicesandservices.health.v4beta.StrideLengthOrBuilder>
+        strideLengthBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `stride-length` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StrideLength stride_length = 64;</code>
+     *
+     * @return Whether the strideLength field is set.
+     */
+    @java.lang.Override
+    public boolean hasStrideLength() {
+      return dataCase_ == 64;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `stride-length` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StrideLength stride_length = 64;</code>
+     *
+     * @return The strideLength.
+     */
+    @java.lang.Override
+    public com.google.devicesandservices.health.v4beta.StrideLength getStrideLength() {
+      if (strideLengthBuilder_ == null) {
+        if (dataCase_ == 64) {
+          return (com.google.devicesandservices.health.v4beta.StrideLength) data_;
+        }
+        return com.google.devicesandservices.health.v4beta.StrideLength.getDefaultInstance();
+      } else {
+        if (dataCase_ == 64) {
+          return strideLengthBuilder_.getMessage();
+        }
+        return com.google.devicesandservices.health.v4beta.StrideLength.getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `stride-length` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StrideLength stride_length = 64;</code>
+     */
+    public Builder setStrideLength(com.google.devicesandservices.health.v4beta.StrideLength value) {
+      if (strideLengthBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        data_ = value;
+        onChanged();
+      } else {
+        strideLengthBuilder_.setMessage(value);
+      }
+      dataCase_ = 64;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `stride-length` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StrideLength stride_length = 64;</code>
+     */
+    public Builder setStrideLength(
+        com.google.devicesandservices.health.v4beta.StrideLength.Builder builderForValue) {
+      if (strideLengthBuilder_ == null) {
+        data_ = builderForValue.build();
+        onChanged();
+      } else {
+        strideLengthBuilder_.setMessage(builderForValue.build());
+      }
+      dataCase_ = 64;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `stride-length` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StrideLength stride_length = 64;</code>
+     */
+    public Builder mergeStrideLength(
+        com.google.devicesandservices.health.v4beta.StrideLength value) {
+      if (strideLengthBuilder_ == null) {
+        if (dataCase_ == 64
+            && data_
+                != com.google.devicesandservices.health.v4beta.StrideLength.getDefaultInstance()) {
+          data_ =
+              com.google.devicesandservices.health.v4beta.StrideLength.newBuilder(
+                      (com.google.devicesandservices.health.v4beta.StrideLength) data_)
+                  .mergeFrom(value)
+                  .buildPartial();
+        } else {
+          data_ = value;
+        }
+        onChanged();
+      } else {
+        if (dataCase_ == 64) {
+          strideLengthBuilder_.mergeFrom(value);
+        } else {
+          strideLengthBuilder_.setMessage(value);
+        }
+      }
+      dataCase_ = 64;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `stride-length` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StrideLength stride_length = 64;</code>
+     */
+    public Builder clearStrideLength() {
+      if (strideLengthBuilder_ == null) {
+        if (dataCase_ == 64) {
+          dataCase_ = 0;
+          data_ = null;
+          onChanged();
+        }
+      } else {
+        if (dataCase_ == 64) {
+          dataCase_ = 0;
+          data_ = null;
+        }
+        strideLengthBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `stride-length` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StrideLength stride_length = 64;</code>
+     */
+    public com.google.devicesandservices.health.v4beta.StrideLength.Builder
+        getStrideLengthBuilder() {
+      return internalGetStrideLengthFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `stride-length` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StrideLength stride_length = 64;</code>
+     */
+    @java.lang.Override
+    public com.google.devicesandservices.health.v4beta.StrideLengthOrBuilder
+        getStrideLengthOrBuilder() {
+      if ((dataCase_ == 64) && (strideLengthBuilder_ != null)) {
+        return strideLengthBuilder_.getMessageOrBuilder();
+      } else {
+        if (dataCase_ == 64) {
+          return (com.google.devicesandservices.health.v4beta.StrideLength) data_;
+        }
+        return com.google.devicesandservices.health.v4beta.StrideLength.getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `stride-length` sample data type collection.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StrideLength stride_length = 64;</code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.devicesandservices.health.v4beta.StrideLength,
+            com.google.devicesandservices.health.v4beta.StrideLength.Builder,
+            com.google.devicesandservices.health.v4beta.StrideLengthOrBuilder>
+        internalGetStrideLengthFieldBuilder() {
+      if (strideLengthBuilder_ == null) {
+        if (!(dataCase_ == 64)) {
+          data_ = com.google.devicesandservices.health.v4beta.StrideLength.getDefaultInstance();
+        }
+        strideLengthBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.devicesandservices.health.v4beta.StrideLength,
+                com.google.devicesandservices.health.v4beta.StrideLength.Builder,
+                com.google.devicesandservices.health.v4beta.StrideLengthOrBuilder>(
+                (com.google.devicesandservices.health.v4beta.StrideLength) data_,
+                getParentForChildren(),
+                isClean());
+        data_ = null;
+      }
+      dataCase_ = 64;
+      onChanged();
+      return strideLengthBuilder_;
+    }
+
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.devicesandservices.health.v4beta.RunningVerticalOscillation,
+            com.google.devicesandservices.health.v4beta.RunningVerticalOscillation.Builder,
+            com.google.devicesandservices.health.v4beta.RunningVerticalOscillationOrBuilder>
+        runningVerticalOscillationBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `running-vertical-oscillation` sample data type
+     * collection.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.RunningVerticalOscillation running_vertical_oscillation = 65;
+     * </code>
+     *
+     * @return Whether the runningVerticalOscillation field is set.
+     */
+    @java.lang.Override
+    public boolean hasRunningVerticalOscillation() {
+      return dataCase_ == 65;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `running-vertical-oscillation` sample data type
+     * collection.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.RunningVerticalOscillation running_vertical_oscillation = 65;
+     * </code>
+     *
+     * @return The runningVerticalOscillation.
+     */
+    @java.lang.Override
+    public com.google.devicesandservices.health.v4beta.RunningVerticalOscillation
+        getRunningVerticalOscillation() {
+      if (runningVerticalOscillationBuilder_ == null) {
+        if (dataCase_ == 65) {
+          return (com.google.devicesandservices.health.v4beta.RunningVerticalOscillation) data_;
+        }
+        return com.google.devicesandservices.health.v4beta.RunningVerticalOscillation
+            .getDefaultInstance();
+      } else {
+        if (dataCase_ == 65) {
+          return runningVerticalOscillationBuilder_.getMessage();
+        }
+        return com.google.devicesandservices.health.v4beta.RunningVerticalOscillation
+            .getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `running-vertical-oscillation` sample data type
+     * collection.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.RunningVerticalOscillation running_vertical_oscillation = 65;
+     * </code>
+     */
+    public Builder setRunningVerticalOscillation(
+        com.google.devicesandservices.health.v4beta.RunningVerticalOscillation value) {
+      if (runningVerticalOscillationBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        data_ = value;
+        onChanged();
+      } else {
+        runningVerticalOscillationBuilder_.setMessage(value);
+      }
+      dataCase_ = 65;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `running-vertical-oscillation` sample data type
+     * collection.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.RunningVerticalOscillation running_vertical_oscillation = 65;
+     * </code>
+     */
+    public Builder setRunningVerticalOscillation(
+        com.google.devicesandservices.health.v4beta.RunningVerticalOscillation.Builder
+            builderForValue) {
+      if (runningVerticalOscillationBuilder_ == null) {
+        data_ = builderForValue.build();
+        onChanged();
+      } else {
+        runningVerticalOscillationBuilder_.setMessage(builderForValue.build());
+      }
+      dataCase_ = 65;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `running-vertical-oscillation` sample data type
+     * collection.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.RunningVerticalOscillation running_vertical_oscillation = 65;
+     * </code>
+     */
+    public Builder mergeRunningVerticalOscillation(
+        com.google.devicesandservices.health.v4beta.RunningVerticalOscillation value) {
+      if (runningVerticalOscillationBuilder_ == null) {
+        if (dataCase_ == 65
+            && data_
+                != com.google.devicesandservices.health.v4beta.RunningVerticalOscillation
+                    .getDefaultInstance()) {
+          data_ =
+              com.google.devicesandservices.health.v4beta.RunningVerticalOscillation.newBuilder(
+                      (com.google.devicesandservices.health.v4beta.RunningVerticalOscillation)
+                          data_)
+                  .mergeFrom(value)
+                  .buildPartial();
+        } else {
+          data_ = value;
+        }
+        onChanged();
+      } else {
+        if (dataCase_ == 65) {
+          runningVerticalOscillationBuilder_.mergeFrom(value);
+        } else {
+          runningVerticalOscillationBuilder_.setMessage(value);
+        }
+      }
+      dataCase_ = 65;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `running-vertical-oscillation` sample data type
+     * collection.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.RunningVerticalOscillation running_vertical_oscillation = 65;
+     * </code>
+     */
+    public Builder clearRunningVerticalOscillation() {
+      if (runningVerticalOscillationBuilder_ == null) {
+        if (dataCase_ == 65) {
+          dataCase_ = 0;
+          data_ = null;
+          onChanged();
+        }
+      } else {
+        if (dataCase_ == 65) {
+          dataCase_ = 0;
+          data_ = null;
+        }
+        runningVerticalOscillationBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `running-vertical-oscillation` sample data type
+     * collection.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.RunningVerticalOscillation running_vertical_oscillation = 65;
+     * </code>
+     */
+    public com.google.devicesandservices.health.v4beta.RunningVerticalOscillation.Builder
+        getRunningVerticalOscillationBuilder() {
+      return internalGetRunningVerticalOscillationFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `running-vertical-oscillation` sample data type
+     * collection.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.RunningVerticalOscillation running_vertical_oscillation = 65;
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.devicesandservices.health.v4beta.RunningVerticalOscillationOrBuilder
+        getRunningVerticalOscillationOrBuilder() {
+      if ((dataCase_ == 65) && (runningVerticalOscillationBuilder_ != null)) {
+        return runningVerticalOscillationBuilder_.getMessageOrBuilder();
+      } else {
+        if (dataCase_ == 65) {
+          return (com.google.devicesandservices.health.v4beta.RunningVerticalOscillation) data_;
+        }
+        return com.google.devicesandservices.health.v4beta.RunningVerticalOscillation
+            .getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Data for points in the `running-vertical-oscillation` sample data type
+     * collection.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.RunningVerticalOscillation running_vertical_oscillation = 65;
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.devicesandservices.health.v4beta.RunningVerticalOscillation,
+            com.google.devicesandservices.health.v4beta.RunningVerticalOscillation.Builder,
+            com.google.devicesandservices.health.v4beta.RunningVerticalOscillationOrBuilder>
+        internalGetRunningVerticalOscillationFieldBuilder() {
+      if (runningVerticalOscillationBuilder_ == null) {
+        if (!(dataCase_ == 65)) {
+          data_ =
+              com.google.devicesandservices.health.v4beta.RunningVerticalOscillation
+                  .getDefaultInstance();
+        }
+        runningVerticalOscillationBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.devicesandservices.health.v4beta.RunningVerticalOscillation,
+                com.google.devicesandservices.health.v4beta.RunningVerticalOscillation.Builder,
+                com.google.devicesandservices.health.v4beta.RunningVerticalOscillationOrBuilder>(
+                (com.google.devicesandservices.health.v4beta.RunningVerticalOscillation) data_,
+                getParentForChildren(),
+                isClean());
+        data_ = null;
+      }
+      dataCase_ = 65;
+      onChanged();
+      return runningVerticalOscillationBuilder_;
+    }
+
     private java.lang.Object dataPointName_ = "";
 
     /**
@@ -12110,9 +13743,7 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
      * data][google.devicesandservices.health.v4beta.DataPoint] union
      * field, e.g. `heart-rate` for the `heart_rate` field.
      *
-     * The `{data_point}` ID can be client-provided or system-generated.
-     * If client-provided, it must be a string of 4-63 characters,
-     * containing only lowercase letters, numbers, and hyphens.
+     * The `{data_point}` ID is system-generated.
      * </pre>
      *
      * <code>string data_point_name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>
@@ -12159,9 +13790,7 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
      * data][google.devicesandservices.health.v4beta.DataPoint] union
      * field, e.g. `heart-rate` for the `heart_rate` field.
      *
-     * The `{data_point}` ID can be client-provided or system-generated.
-     * If client-provided, it must be a string of 4-63 characters,
-     * containing only lowercase letters, numbers, and hyphens.
+     * The `{data_point}` ID is system-generated.
      * </pre>
      *
      * <code>string data_point_name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>
@@ -12208,9 +13837,7 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
      * data][google.devicesandservices.health.v4beta.DataPoint] union
      * field, e.g. `heart-rate` for the `heart_rate` field.
      *
-     * The `{data_point}` ID can be client-provided or system-generated.
-     * If client-provided, it must be a string of 4-63 characters,
-     * containing only lowercase letters, numbers, and hyphens.
+     * The `{data_point}` ID is system-generated.
      * </pre>
      *
      * <code>string data_point_name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>
@@ -12223,7 +13850,7 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
         throw new NullPointerException();
       }
       dataPointName_ = value;
-      bitField1_ |= 0x00000008;
+      bitField1_ |= 0x00000100;
       onChanged();
       return this;
     }
@@ -12256,9 +13883,7 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
      * data][google.devicesandservices.health.v4beta.DataPoint] union
      * field, e.g. `heart-rate` for the `heart_rate` field.
      *
-     * The `{data_point}` ID can be client-provided or system-generated.
-     * If client-provided, it must be a string of 4-63 characters,
-     * containing only lowercase letters, numbers, and hyphens.
+     * The `{data_point}` ID is system-generated.
      * </pre>
      *
      * <code>string data_point_name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>
@@ -12267,7 +13892,7 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
      */
     public Builder clearDataPointName() {
       dataPointName_ = getDefaultInstance().getDataPointName();
-      bitField1_ = (bitField1_ & ~0x00000008);
+      bitField1_ = (bitField1_ & ~0x00000100);
       onChanged();
       return this;
     }
@@ -12300,9 +13925,7 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
      * data][google.devicesandservices.health.v4beta.DataPoint] union
      * field, e.g. `heart-rate` for the `heart_rate` field.
      *
-     * The `{data_point}` ID can be client-provided or system-generated.
-     * If client-provided, it must be a string of 4-63 characters,
-     * containing only lowercase letters, numbers, and hyphens.
+     * The `{data_point}` ID is system-generated.
      * </pre>
      *
      * <code>string data_point_name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>
@@ -12316,7 +13939,7 @@ public final class ReconciledDataPoint extends com.google.protobuf.GeneratedMess
       }
       checkByteStringIsUtf8(value);
       dataPointName_ = value;
-      bitField1_ |= 0x00000008;
+      bitField1_ |= 0x00000100;
       onChanged();
       return this;
     }

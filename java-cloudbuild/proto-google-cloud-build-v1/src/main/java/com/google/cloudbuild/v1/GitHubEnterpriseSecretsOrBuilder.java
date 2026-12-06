@@ -30,6 +30,150 @@ public interface GitHubEnterpriseSecretsOrBuilder
    *
    *
    * <pre>
+   * The resource name for the private key secret.
+   * </pre>
+   *
+   * <code>
+   * string private_key_name = 1 [deprecated = true, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.private_key_name is
+   *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3848
+   * @return The privateKeyName.
+   */
+  @java.lang.Deprecated
+  java.lang.String getPrivateKeyName();
+
+  /**
+   *
+   *
+   * <pre>
+   * The resource name for the private key secret.
+   * </pre>
+   *
+   * <code>
+   * string private_key_name = 1 [deprecated = true, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.private_key_name is
+   *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3848
+   * @return The bytes for privateKeyName.
+   */
+  @java.lang.Deprecated
+  com.google.protobuf.ByteString getPrivateKeyNameBytes();
+
+  /**
+   *
+   *
+   * <pre>
+   * The resource name for the webhook secret in Secret Manager.
+   * </pre>
+   *
+   * <code>
+   * string webhook_secret_name = 2 [deprecated = true, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.webhook_secret_name is
+   *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3856
+   * @return The webhookSecretName.
+   */
+  @java.lang.Deprecated
+  java.lang.String getWebhookSecretName();
+
+  /**
+   *
+   *
+   * <pre>
+   * The resource name for the webhook secret in Secret Manager.
+   * </pre>
+   *
+   * <code>
+   * string webhook_secret_name = 2 [deprecated = true, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.webhook_secret_name is
+   *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3856
+   * @return The bytes for webhookSecretName.
+   */
+  @java.lang.Deprecated
+  com.google.protobuf.ByteString getWebhookSecretNameBytes();
+
+  /**
+   *
+   *
+   * <pre>
+   * The resource name for the OAuth secret in Secret Manager.
+   * </pre>
+   *
+   * <code>
+   * string oauth_secret_name = 3 [deprecated = true, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.oauth_secret_name is
+   *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3864
+   * @return The oauthSecretName.
+   */
+  @java.lang.Deprecated
+  java.lang.String getOauthSecretName();
+
+  /**
+   *
+   *
+   * <pre>
+   * The resource name for the OAuth secret in Secret Manager.
+   * </pre>
+   *
+   * <code>
+   * string oauth_secret_name = 3 [deprecated = true, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.oauth_secret_name is
+   *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3864
+   * @return The bytes for oauthSecretName.
+   */
+  @java.lang.Deprecated
+  com.google.protobuf.ByteString getOauthSecretNameBytes();
+
+  /**
+   *
+   *
+   * <pre>
+   * The resource name for the OAuth client ID secret in Secret Manager.
+   * </pre>
+   *
+   * <code>
+   * string oauth_client_id_name = 4 [deprecated = true, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.oauth_client_id_name is
+   *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3872
+   * @return The oauthClientIdName.
+   */
+  @java.lang.Deprecated
+  java.lang.String getOauthClientIdName();
+
+  /**
+   *
+   *
+   * <pre>
+   * The resource name for the OAuth client ID secret in Secret Manager.
+   * </pre>
+   *
+   * <code>
+   * string oauth_client_id_name = 4 [deprecated = true, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.oauth_client_id_name is
+   *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3872
+   * @return The bytes for oauthClientIdName.
+   */
+  @java.lang.Deprecated
+  com.google.protobuf.ByteString getOauthClientIdNameBytes();
+
+  /**
+   *
+   *
+   * <pre>
    * The resource name for the private key secret version.
    * </pre>
    *
