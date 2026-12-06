@@ -38,6 +38,7 @@ import org.junit.runners.JUnit4;
 
 @RunWith(JUnit4.class)
 public class MutateRowIT {
+  // Temporary no-op edit to trigger Bigtable Data IT shards for CLEANUP_TARGET_DIRS verification.
   @ClassRule public static TestEnvRule testEnvRule = new TestEnvRule();
 
   @Test
