@@ -1021,6 +1021,276 @@ public class ConnectionOptionsTest {
   }
 
   @Test
+  public void testUriSecretsRedactedInGetUriAndToString() throws Throwable {
+    String oauthUri =
+        "cloudspanner:/projects/test-project/instances/test-instance/databases/test-database"
+            + "?oauthToken=super-secret-oauth-token;autocommit=false";
+    ConnectionOptions oauthOptions = ConnectionOptions.newBuilder().setUri(oauthUri).build();
+    String expectedRedactedOAuthUri =
+        "cloudspanner:/projects/test-project/instances/test-instance/databases/test-database"
+            + "?oauthToken=REDACTED;autocommit=false";
+    assertEquals(expectedRedactedOAuthUri, oauthOptions.getUri());
+    assertEquals(expectedRedactedOAuthUri, oauthOptions.toString());
+    assertFalse(oauthOptions.isAutocommit());
+    assertEquals(
+        "oauth:"
+            + Hashing.sha256()
+                .hashString("super-secret-oauth-token", StandardCharsets.UTF_8)
+                .toString(),
+        oauthOptions.getOAuthTokenHash());
+    assertNotNull(oauthOptions.getCredentials());
+
+    String omniUri =
+        "spanner://localhost:15000/projects/default/instances/default/databases/singers-db"
+            + ";usePlainText=true;type=omni;username=test_user;password=super-secret-password";
+    ConnectionOptions omniOptions = ConnectionOptions.newBuilder().setUri(omniUri).build();
+    String expectedRedactedOmniUri =
+        "spanner://localhost:15000/projects/default/instances/default/databases/singers-db"
+            + ";usePlainText=true;type=omni;username=test_user;password=REDACTED";
+    assertEquals(expectedRedactedOmniUri, omniOptions.getUri());
+    assertEquals(expectedRedactedOmniUri, omniOptions.toString());
+    assertTrue(omniOptions.getCredentials() instanceof SpannerOmniCredentials);
+
+    runWithSystemPropertyEnabled(
+        ConnectionOptions.ENABLE_ENCODED_CREDENTIALS_SYSTEM_PROPERTY,
+        () -> {
+          String encoded =
+              BaseEncoding.base64Url().encode(Files.asByteSource(new File(FILE_TEST_PATH)).read());
+          String encodedUri =
+              String.format(
+                  "cloudspanner:/projects/test-project/instances/test-instance/databases/test-database"
+                      + "?encodedCredentials=%s;readonly=true",
+                  encoded);
+          ConnectionOptions encodedOptions =
+              ConnectionOptions.newBuilder().setUri(encodedUri).build();
+          String expectedRedactedEncodedUri =
+              "cloudspanner:/projects/test-project/instances/test-instance/databases/test-database"
+                  + "?encodedCredentials=REDACTED;readonly=true";
+          assertEquals(expectedRedactedEncodedUri, encodedOptions.getUri());
+          assertEquals(expectedRedactedEncodedUri, encodedOptions.toString());
+          assertTrue(encodedOptions.isReadOnly());
+          assertEquals(
+              "encoded:" + Hashing.sha256().hashString(encoded, StandardCharsets.UTF_8).toString(),
+              encodedOptions.getEncodedCredentialsHash());
+          assertEquals(
+              new CredentialsService().createCredentials(FILE_TEST_PATH),
+              encodedOptions.getCredentials());
+        });
+  }
+
+  private static String redactUri(String uri) {
+    return ConnectionOptions.redactUri(uri, ConnectionOptions.parseUriProperties(uri));
+  }
+
+  @Test
+  public void testRedactUriEdgeCases() {
+    String baseUri = "cloudspanner:/projects/p/instances/i/databases/d";
+    assertNull(redactUri(null));
+    assertEquals("", redactUri(""));
+    assertSame(baseUri, redactUri(baseUri));
+
+    String trailingQuestion = baseUri + "?";
+    assertSame(trailingQuestion, redactUri(trailingQuestion));
+    String trailingSemicolon = baseUri + ";";
+    assertSame(trailingSemicolon, redactUri(trailingSemicolon));
+
+    String nonSensitiveUri = baseUri + "?autocommit=true;;readonly=false;";
+    assertSame(nonSensitiveUri, redactUri(nonSensitiveUri));
+
+    String pathWithSecretNames =
+        "cloudspanner:/projects/password/instances/oauthtoken/databases/encodedcredentials"
+            + "?autocommit=true";
+    assertSame(pathWithSecretNames, redactUri(pathWithSecretNames));
+
+    String nonSensitiveValueContainingSecretName =
+        baseUri + "?optimizerVersion=password=not-a-secret;userAgent=oauthToken=ok";
+    assertSame(
+        nonSensitiveValueContainingSecretName, redactUri(nonSensitiveValueContainingSecretName));
+
+    assertEquals(
+        baseUri
+            + ";usePlainText=true;PASSWORD=REDACTED;OAuthToken=REDACTED;EncodedCredentials=REDACTED"
+            + ";autocommit=false",
+        redactUri(
+            baseUri
+                + ";usePlainText=true;PASSWORD=p=1;OAuthToken=tok;EncodedCredentials=YWJj=="
+                + ";autocommit=false"));
+
+    assertEquals(
+        baseUri + "?oauthToken=REDACTED;autocommit=true;OAUTHTOKEN=REDACTED",
+        redactUri(baseUri + "?oauthToken=first-secret;autocommit=true;OAUTHTOKEN=second-secret"));
+
+    assertEquals(
+        baseUri + "?password=REDACTED;autocommit=true",
+        redactUri(baseUri + "?password=;autocommit=true"));
+
+    assertEquals(
+        baseUri + "?autocommit=true;password=REDACTED;readonly=true",
+        redactUri(baseUri + "?autocommit=true;;password=secret;;readonly=true;"));
+
+    assertEquals(
+        baseUri + "?password=REDACTED;cd;lenient=true",
+        redactUri(baseUri + "?password=ab;cd;lenient=true"));
+
+    assertEquals(baseUri + "?password=REDACTED;cd", redactUri(baseUri + "?password=ab?cd"));
+
+    String valuelessTokenUri = baseUri + "?password";
+    assertSame(valuelessTokenUri, redactUri(valuelessTokenUri));
+    String emptyKeyUri = baseUri + "?=raw-secret;autocommit=true";
+    assertSame(emptyKeyUri, redactUri(emptyKeyUri));
+    assertEquals(
+        baseUri + "?flag;oauthToken=REDACTED",
+        redactUri(baseUri + "?flag;oauthToken=secret-value"));
+  }
+
+  @Test
+  public void testInitialConnectionStateClearsValueAndResetValueAcrossAllBranches()
+      throws Throwable {
+    String baseUri = "cloudspanner:/projects/test-project/instances/test-instance/databases/db";
+
+    ConnectionOptions oauthOptions =
+        ConnectionOptions.newBuilder().setUri(baseUri + "?oauthToken=secret-oauth").build();
+    ConnectionPropertyValue<?> oauthProp =
+        oauthOptions
+            .getInitialConnectionPropertyValues()
+            .get(ConnectionProperties.OAUTH_TOKEN.getKey());
+    assertNull(oauthProp.getValue());
+    assertNull(oauthProp.getResetValue());
+
+    ConnectionOptions programmaticOAuth =
+        ConnectionOptions.newBuilder().setUri(baseUri).setOAuthToken("programmatic-oauth").build();
+    ConnectionPropertyValue<?> programmaticOAuthProp =
+        programmaticOAuth
+            .getInitialConnectionPropertyValues()
+            .get(ConnectionProperties.OAUTH_TOKEN.getKey());
+    assertNull(programmaticOAuthProp.getValue());
+    assertNull(programmaticOAuthProp.getResetValue());
+
+    ConnectionOptions omniOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(
+                "spanner://localhost:15000/projects/default/instances/default/databases/db"
+                    + ";usePlainText=true;type=omni;username=alice;password=omni-secret")
+            .build();
+    ConnectionPropertyValue<?> omniPassProp =
+        omniOptions
+            .getInitialConnectionPropertyValues()
+            .get(ConnectionProperties.PASSWORD.getKey());
+    assertEquals("", omniPassProp.getValue());
+    assertEquals("", omniPassProp.getResetValue());
+
+    ConnectionOptions nonOmniPasswordOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(baseUri + "?usePlainText=true;password=non-omni-secret")
+            .build();
+    ConnectionPropertyValue<?> nonOmniPassProp =
+        nonOmniPasswordOptions
+            .getInitialConnectionPropertyValues()
+            .get(ConnectionProperties.PASSWORD.getKey());
+    assertEquals("", nonOmniPassProp.getValue());
+    assertEquals("", nonOmniPassProp.getResetValue());
+
+    ConnectionOptions omniMissingUsernameOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(
+                "spanner://localhost:15000/projects/default/instances/default/databases/db"
+                    + ";usePlainText=true;type=omni;password=no-user-secret")
+            .build();
+    ConnectionPropertyValue<?> noUserPassProp =
+        omniMissingUsernameOptions
+            .getInitialConnectionPropertyValues()
+            .get(ConnectionProperties.PASSWORD.getKey());
+    assertEquals("", noUserPassProp.getValue());
+    assertEquals("", noUserPassProp.getResetValue());
+
+    ConnectionOptions programmaticPasswordOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(baseUri + "?usePlainText=true")
+            .setConnectionPropertyValue(ConnectionProperties.PASSWORD, "programmatic-secret")
+            .build();
+    ConnectionPropertyValue<?> progPassProp =
+        programmaticPasswordOptions
+            .getInitialConnectionPropertyValues()
+            .get(ConnectionProperties.PASSWORD.getKey());
+    assertEquals("", progPassProp.getValue());
+    assertEquals("", progPassProp.getResetValue());
+
+    runWithSystemPropertyEnabled(
+        ConnectionOptions.ENABLE_ENCODED_CREDENTIALS_SYSTEM_PROPERTY,
+        () -> {
+          String encoded =
+              BaseEncoding.base64Url().encode(Files.asByteSource(new File(FILE_TEST_PATH)).read());
+          ConnectionOptions encodedOptions =
+              ConnectionOptions.newBuilder()
+                  .setUri(baseUri + "?encodedCredentials=" + encoded)
+                  .build();
+          ConnectionPropertyValue<?> encodedProp =
+              encodedOptions
+                  .getInitialConnectionPropertyValues()
+                  .get(ConnectionProperties.ENCODED_CREDENTIALS.getKey());
+          assertNull(encodedProp.getValue());
+          assertNull(encodedProp.getResetValue());
+
+          ConnectionOptions fixedCredsWithEncoded =
+              ConnectionOptions.newBuilder()
+                  .setUri(baseUri + "?encodedCredentials=" + encoded)
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          ConnectionPropertyValue<?> fixedEncodedProp =
+              fixedCredsWithEncoded
+                  .getInitialConnectionPropertyValues()
+                  .get(ConnectionProperties.ENCODED_CREDENTIALS.getKey());
+          assertNull(fixedEncodedProp.getValue());
+          assertNull(fixedEncodedProp.getResetValue());
+        });
+  }
+
+  @Test
+  public void testBuilderReuseWithSecretUriPreservesRedactionAndCredentials() {
+    String secretUri =
+        "cloudspanner:/projects/test-project/instances/test-instance/databases/test-database"
+            + "?oauthToken=reused-builder-secret";
+    String expectedRedactedUri =
+        "cloudspanner:/projects/test-project/instances/test-instance/databases/test-database"
+            + "?oauthToken=REDACTED";
+    ConnectionOptions.Builder builder = ConnectionOptions.newBuilder().setUri(secretUri);
+
+    ConnectionOptions first = builder.build();
+    ConnectionOptions second = builder.build();
+
+    assertEquals(expectedRedactedUri, first.getUri());
+    assertEquals(expectedRedactedUri, first.toString());
+    assertEquals(expectedRedactedUri, second.getUri());
+    assertEquals(expectedRedactedUri, second.toString());
+    assertEquals(first.getOAuthTokenHash(), second.getOAuthTokenHash());
+    assertNotNull(first.getCredentials());
+    assertNotNull(second.getCredentials());
+  }
+
+  @Test
+  public void testInvalidAndMalformedSecretUriDoesNotLeakInExceptionsOrWarnings() {
+    String baseUri =
+        "cloudspanner:/projects/test-project/instances/test-instance/databases/test-database";
+
+    IllegalArgumentException invalidFormatException =
+        assertThrows(
+            IllegalArgumentException.class,
+            () ->
+                ConnectionOptions.newBuilder()
+                    .setUri("invalid:/uri?oauthToken=bad-secret;password=bad-pass"));
+    assertFalse(invalidFormatException.getMessage().contains("bad-secret"));
+    assertFalse(invalidFormatException.getMessage().contains("bad-pass"));
+
+    ConnectionOptions lenientUnknownKeyValue =
+        ConnectionOptions.newBuilder()
+            .setUri(baseUri + "?usePlainText=true;unknownProp=foo;lenient=true")
+            .build();
+    assertEquals(
+        "Invalid properties found in connection URI: unknownProp",
+        lenientUnknownKeyValue.getWarnings());
+  }
+
+  @Test
   public void testValidEncodedCredentials_WithoutEnablingProperty() throws Throwable {
     runWithSystemPropertyDisabled(
         ConnectionOptions.ENABLE_ENCODED_CREDENTIALS_SYSTEM_PROPERTY,

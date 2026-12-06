@@ -253,6 +253,16 @@ class ConnectionState {
     currentProperties.put(property.getKey(), newValue);
   }
 
+  /**
+   * Replaces the stored {@link ConnectionPropertyValue} for a startup property with a fresh default
+   * instance so neither its current value nor its reset value retains sensitive data.
+   */
+  <T> void clearValue(ConnectionProperty<T> property) {
+    synchronized (lock) {
+      properties.put(property.getKey(), property.createInitialValue(null));
+    }
+  }
+
   static <T> void checkValidValue(ConnectionProperty<T> property, T value) {
     if (property.getValidValues() == null || property.getValidValues().length == 0) {
       return;

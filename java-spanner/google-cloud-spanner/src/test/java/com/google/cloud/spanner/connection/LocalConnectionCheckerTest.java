@@ -18,8 +18,14 @@ package com.google.cloud.spanner.connection;
 import static com.google.cloud.spanner.MockSpannerTestUtil.SELECT1;
 import static com.google.cloud.spanner.MockSpannerTestUtil.SELECT1_RESULTSET;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
+import com.google.cloud.NoCredentials;
+import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.MockSpannerServiceImpl;
 import com.google.cloud.spanner.ResultSet;
 import com.google.cloud.spanner.SpannerException;
@@ -97,5 +103,72 @@ public class LocalConnectionCheckerTest {
               + "Please check the connection string and/or that the emulator is running.",
           e.getMessage());
     }
+  }
+
+  @Test
+  public void testNoRunningEmulatorRedactsUriSecrets() {
+    final int port = server.getPort() - 1;
+    final String rawSecret = "super-secret-password";
+    final String uri =
+        String.format(
+            "spanner://localhost:%d/projects/proj/instances/inst/databases/db"
+                + ";usePlainText=true;type=omni;username=test_user;password=%s",
+            port, rawSecret);
+    final ConnectionOptions connectionOptions = ConnectionOptions.newBuilder().setUri(uri).build();
+
+    SpannerException exception =
+        assertThrows(
+            SpannerException.class,
+            () -> connectionChecker.checkLocalConnection(connectionOptions));
+    assertEquals(ErrorCode.UNAVAILABLE, exception.getErrorCode());
+    assertTrue(exception.getMessage().contains("password=REDACTED"));
+    assertFalse(exception.getMessage().contains(rawSecret));
+  }
+
+  @Test
+  public void testConnectionPropertyValuesDropSecretsAcrossAllBranches() throws Throwable {
+    final int port = server.getPort();
+
+    ConnectionOptions nonOmniPasswordOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(
+                String.format(
+                    "cloudspanner://localhost:%d/projects/proj/instances/inst/databases/db"
+                        + "?usePlainText=true;password=super-secret-password",
+                    port))
+            .build();
+    try (Connection connection = nonOmniPasswordOptions.getConnection()) {
+      assertEquals("", connection.getConnectionPropertyValue(ConnectionProperties.PASSWORD));
+    }
+
+    ConnectionOptions oauthOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(
+                String.format(
+                    "cloudspanner://localhost:%d/projects/proj/instances/inst/databases/db"
+                        + "?usePlainText=true;oauthToken=super-secret-oauth-token",
+                    port))
+            .build();
+    try (Connection connection = oauthOptions.getConnection()) {
+      assertNull(connection.getConnectionPropertyValue(ConnectionProperties.OAUTH_TOKEN));
+    }
+
+    ConnectionOptionsTest.runWithSystemPropertyEnabled(
+        ConnectionOptions.ENABLE_ENCODED_CREDENTIALS_SYSTEM_PROPERTY,
+        () -> {
+          ConnectionOptions fixedWithEncodedOptions =
+              ConnectionOptions.newBuilder()
+                  .setUri(
+                      String.format(
+                          "cloudspanner://localhost:%d/projects/proj/instances/inst/databases/db"
+                              + "?usePlainText=true;encodedCredentials=c3VwZXItc2VjcmV0LWtleQ==",
+                          port))
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          try (Connection connection = fixedWithEncodedOptions.getConnection()) {
+            assertNull(
+                connection.getConnectionPropertyValue(ConnectionProperties.ENCODED_CREDENTIALS));
+          }
+        });
   }
 }
