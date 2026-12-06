@@ -322,4 +322,67 @@ public class SpannerStatementParser extends AbstractStatementParser {
     }
     return false;
   }
+
+  @Override
+  String quoteIdentifierInternal(String identifier) {
+    validateIdentifier(identifier);
+    int length = identifier.length();
+    int firstEscapeIndex = -1;
+    for (int index = 0; index < length; index++) {
+      char character = identifier.charAt(index);
+      if (needsGoogleSqlIdentifierEscape(character)) {
+        firstEscapeIndex = index;
+        break;
+      }
+    }
+    if (firstEscapeIndex == -1) {
+      return "`" + identifier + "`";
+    }
+    StringBuilder quoted = new StringBuilder(length + 8);
+    quoted.append(BACKTICK_QUOTE);
+    quoted.append(identifier, 0, firstEscapeIndex);
+    for (int index = firstEscapeIndex; index < length; index++) {
+      char character = identifier.charAt(index);
+      switch (character) {
+        case BACKSLASH:
+          quoted.append("\\\\");
+          break;
+        case BACKTICK_QUOTE:
+          quoted.append("\\`");
+          break;
+        case '\b':
+          quoted.append("\\b");
+          break;
+        case '\f':
+          quoted.append("\\f");
+          break;
+        case '\n':
+          quoted.append("\\n");
+          break;
+        case '\r':
+          quoted.append("\\r");
+          break;
+        case '\t':
+          quoted.append("\\t");
+          break;
+        default:
+          if (isAsciiControlChar(character)) {
+            quoted.append("\\x");
+            if (character < 0x10) {
+              quoted.append('0');
+            }
+            quoted.append(Integer.toHexString(character));
+          } else {
+            quoted.append(character);
+          }
+          break;
+      }
+    }
+    quoted.append(BACKTICK_QUOTE);
+    return quoted.toString();
+  }
+
+  private static boolean needsGoogleSqlIdentifierEscape(char character) {
+    return character == BACKSLASH || character == BACKTICK_QUOTE || isAsciiControlChar(character);
+  }
 }

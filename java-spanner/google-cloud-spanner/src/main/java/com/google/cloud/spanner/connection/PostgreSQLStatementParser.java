@@ -297,4 +297,27 @@ public class PostgreSQLStatementParser extends AbstractStatementParser {
     }
     return false;
   }
+
+  @Override
+  String quoteIdentifierInternal(String identifier) {
+    validateIdentifier(identifier);
+    int length = identifier.length();
+    int firstQuoteIndex = identifier.indexOf(DOUBLE_QUOTE);
+    if (firstQuoteIndex == -1) {
+      return "\"" + identifier + "\"";
+    }
+    StringBuilder quoted = new StringBuilder(length + 4);
+    quoted.append(DOUBLE_QUOTE);
+    quoted.append(identifier, 0, firstQuoteIndex);
+    for (int index = firstQuoteIndex; index < length; index++) {
+      char character = identifier.charAt(index);
+      if (character == DOUBLE_QUOTE) {
+        quoted.append("\"\"");
+      } else {
+        quoted.append(character);
+      }
+    }
+    quoted.append(DOUBLE_QUOTE);
+    return quoted.toString();
+  }
 }
