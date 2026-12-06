@@ -1171,6 +1171,18 @@ public class DataSource implements javax.sql.DataSource {
     validateNonNegative(
         destinationDatasetExpirationTime,
         BigQueryJdbcUrlUtility.DESTINATION_DATASET_EXPIRATION_TIME_PROPERTY_NAME);
+    if (destinationDatasetExpirationTime > 0
+        && destinationDatasetExpirationTime
+            < BigQueryJdbcUrlUtility.MIN_DESTINATION_DATASET_EXPIRATION_TIME_VALUE) {
+      LOG.warning(
+          "Clamping %s from %d ms to BigQuery minimum %d ms.",
+          BigQueryJdbcUrlUtility.DESTINATION_DATASET_EXPIRATION_TIME_PROPERTY_NAME,
+          destinationDatasetExpirationTime,
+          BigQueryJdbcUrlUtility.MIN_DESTINATION_DATASET_EXPIRATION_TIME_VALUE);
+      this.destinationDatasetExpirationTime =
+          BigQueryJdbcUrlUtility.MIN_DESTINATION_DATASET_EXPIRATION_TIME_VALUE;
+      return;
+    }
     this.destinationDatasetExpirationTime = destinationDatasetExpirationTime;
   }
 

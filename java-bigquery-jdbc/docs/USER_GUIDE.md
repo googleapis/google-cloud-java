@@ -198,8 +198,8 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 | `MaxResults` | `10000` | Maximum number of rows returned per page during standard REST result set iteration. |
 | `AllowLargeResults` | `true` | Allows large query results (required when using legacy SQL destination tables). |
 | `LargeResultTable` | `null` | Destination table name for query result sets. When specified, results are written with `WRITE_TRUNCATE`. When omitted while `LargeResultDataset` is set, the driver generates a unique temporary table (`temp_table_<epochMs>_<uuid>`) with `WRITE_EMPTY`. |
-| `LargeResultDataset` | `null` | Destination dataset name for query result sets. If the specified dataset does not exist, the driver automatically creates it. Under Legacy SQL mode when `LargeResultTable` is set without `LargeResultDataset`, defaults to `_google_jdbc`. |
-| `LargeResultsDatasetExpirationTime` | `3600000` (1 hour) | Non-negative expiration time (in milliseconds) for temporary destination tables in auto-created destination datasets (`0` uses the default `3600000` ms). |
+| `LargeResultDataset` | `null` | Destination dataset name for query result sets. If the specified dataset does not exist, the driver automatically creates it with a default table expiration of at least 1 hour (`3600000` ms). Under Legacy SQL mode when `LargeResultTable` is set without `LargeResultDataset`, defaults to `_google_jdbc`. |
+| `LargeResultsDatasetExpirationTime` | `3600000` (1 hour) | Non-negative expiration time (in milliseconds) for temporary destination tables in auto-created destination datasets (`0` uses the default `3600000` ms; positive values under 1 hour are clamped to `3600000` ms with a warning). |
 | `KMSKeyName` | `null` | Cloud KMS key resource name used for encrypting query results and destination tables. |
 
 ### Session & Transaction Properties
