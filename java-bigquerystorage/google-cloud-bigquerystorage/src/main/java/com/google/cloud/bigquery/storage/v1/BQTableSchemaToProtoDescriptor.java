@@ -29,8 +29,10 @@ import com.google.protobuf.Descriptors.FileDescriptor;
 import com.google.protobuf.Message;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.logging.Logger;
 
 /**
@@ -42,6 +44,7 @@ public class BQTableSchemaToProtoDescriptor {
 
   private static final Logger LOG =
       Logger.getLogger(BQTableSchemaToProtoDescriptor.class.getName());
+  private static final String ROOT_NAME = "root";
 
   private static Map<Mode, FieldDescriptorProto.Label> DEFAULT_BQ_TABLE_SCHEMA_MODE_MAP =
       ImmutableMap.of(
@@ -80,7 +83,10 @@ public class BQTableSchemaToProtoDescriptor {
       throws Descriptors.DescriptorValidationException {
     Preconditions.checkNotNull(BQTableSchema, "BQTableSchema is null.");
     return convertBQTableSchemaToProtoDescriptorImpl(
-        BQTableSchema, "root", new HashMap<ImmutableList<TableFieldSchema>, Descriptor>());
+        BQTableSchema,
+        ROOT_NAME,
+        new HashMap<ImmutableList<TableFieldSchema>, Descriptor>(),
+        new HashSet<String>());
   }
 
   /**
@@ -90,21 +96,33 @@ public class BQTableSchemaToProtoDescriptor {
    * @param scope Keeps track of current scope to prevent repeated naming while constructing
    *     descriptor.
    * @param dependencyMap Stores already constructed descriptors to prevent reconstruction
+   * @param usedNames Stores root field and nested message names in the writer schema
    * @throws Descriptors.DescriptorValidationException
    */
   private static Descriptor convertBQTableSchemaToProtoDescriptorImpl(
       TableSchema BQTableSchema,
       String scope,
-      HashMap<ImmutableList<TableFieldSchema>, Descriptor> dependencyMap)
+      HashMap<ImmutableList<TableFieldSchema>, Descriptor> dependencyMap,
+      Set<String> usedNames)
       throws Descriptors.DescriptorValidationException, IllegalArgumentException {
+    String messageName = scope;
+    if (ROOT_NAME.equals(scope)) {
+      // ProtoSchemaConverter hoists nested messages into the same scope as these fields.
+      for (TableFieldSchema field : BQTableSchema.getFieldsList()) {
+        usedNames.add(toProtoIdentifier(lowercaseFieldName(field)));
+      }
+    } else {
+      // Different paths can flatten to one name (a__b and a.b). Keep scope for child paths.
+      int suffix = 1;
+      while (!usedNames.add(messageName)) {
+        messageName = scope + "__" + suffix++;
+      }
+    }
     List<FileDescriptor> dependenciesList = new ArrayList<FileDescriptor>();
     List<FieldDescriptorProto> fields = new ArrayList<FieldDescriptorProto>();
     int index = 1;
     for (TableFieldSchema BQTableField : BQTableSchema.getFieldsList()) {
-      String scopeName =
-          BigQuerySchemaUtil.isProtoCompatible(BQTableField.getName())
-              ? BQTableField.getName()
-              : BigQuerySchemaUtil.generatePlaceholderFieldName(BQTableField.getName());
+      String scopeName = toProtoIdentifier(BQTableField.getName());
       String currentScope = scope + "__" + scopeName;
       switch (BQTableField.getType()) {
         case STRUCT:
@@ -120,10 +138,12 @@ public class BQTableSchemaToProtoDescriptor {
                 convertBQTableSchemaToProtoDescriptorImpl(
                     TableSchema.newBuilder().addAllFields(fieldList).build(),
                     currentScope,
-                    dependencyMap);
+                    dependencyMap,
+                    usedNames);
             dependenciesList.add(descriptor.getFile());
             dependencyMap.put(fieldList, descriptor);
-            fields.add(convertBQTableFieldToProtoField(BQTableField, index++, currentScope));
+            fields.add(
+                convertBQTableFieldToProtoField(BQTableField, index++, descriptor.getName()));
           }
           break;
         case RANGE:
@@ -166,10 +186,12 @@ public class BQTableSchemaToProtoDescriptor {
                 convertBQTableSchemaToProtoDescriptorImpl(
                     TableSchema.newBuilder().addAllFields(rangeFields).build(),
                     currentScope,
-                    dependencyMap);
+                    dependencyMap,
+                    usedNames);
             dependenciesList.add(descriptor.getFile());
             dependencyMap.put(rangeFields, descriptor);
-            fields.add(convertBQTableFieldToProtoField(BQTableField, index++, currentScope));
+            fields.add(
+                convertBQTableFieldToProtoField(BQTableField, index++, descriptor.getName()));
           }
           break;
         default:
@@ -180,13 +202,23 @@ public class BQTableSchemaToProtoDescriptor {
     FileDescriptor[] dependenciesArray = new FileDescriptor[dependenciesList.size()];
     dependenciesArray = dependenciesList.toArray(dependenciesArray);
     DescriptorProto descriptorProto =
-        DescriptorProto.newBuilder().setName(scope).addAllField(fields).build();
+        DescriptorProto.newBuilder().setName(messageName).addAllField(fields).build();
     FileDescriptorProto fileDescriptorProto =
         FileDescriptorProto.newBuilder().addMessageType(descriptorProto).build();
     FileDescriptor fileDescriptor =
         FileDescriptor.buildFrom(fileDescriptorProto, dependenciesArray);
-    Descriptor descriptor = fileDescriptor.findMessageTypeByName(scope);
+    Descriptor descriptor = fileDescriptor.findMessageTypeByName(messageName);
     return descriptor;
+  }
+
+  private static String lowercaseFieldName(TableFieldSchema field) {
+    return field.getName().toLowerCase();
+  }
+
+  private static String toProtoIdentifier(String name) {
+    return BigQuerySchemaUtil.isProtoCompatible(name)
+        ? name
+        : BigQuerySchemaUtil.generatePlaceholderFieldName(name);
   }
 
   /**
@@ -199,11 +231,12 @@ public class BQTableSchemaToProtoDescriptor {
   static FieldDescriptorProto convertBQTableFieldToProtoField(
       TableFieldSchema BQTableField, int index, String scope) {
     TableFieldSchema.Mode mode = BQTableField.getMode();
-    String fieldName = BQTableField.getName().toLowerCase();
+    String fieldName = lowercaseFieldName(BQTableField);
+    String protoName = toProtoIdentifier(fieldName);
 
     FieldDescriptorProto.Builder fieldDescriptor =
         FieldDescriptorProto.newBuilder()
-            .setName(fieldName)
+            .setName(protoName)
             .setNumber(index)
             .setLabel((FieldDescriptorProto.Label) DEFAULT_BQ_TABLE_SCHEMA_MODE_MAP.get(mode));
 
@@ -248,9 +281,7 @@ public class BQTableSchemaToProtoDescriptor {
     }
 
     // Sets columnName annotation when field name is not proto comptaible.
-    if (!BigQuerySchemaUtil.isProtoCompatible(fieldName)) {
-      fieldDescriptor.setName(BigQuerySchemaUtil.generatePlaceholderFieldName(fieldName));
-
+    if (!protoName.equals(fieldName)) {
       // The following work around (instead of setting FieldOptions directly) for when
       // FieldOptions.Builder changes from GeneratedMessageV3 in 3.25 to GeneratedMessage in 4.28 as
       // it no longer depends on FieldOptions.
