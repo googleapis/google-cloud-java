@@ -212,7 +212,7 @@ public class BQTableSchemaToProtoDescriptor {
   }
 
   private static String lowercaseFieldName(TableFieldSchema field) {
-    return field.getName().toLowerCase();
+    return field.getName().toLowerCase(java.util.Locale.ROOT);
   }
 
   private static String toProtoIdentifier(String name) {
