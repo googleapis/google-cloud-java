@@ -414,4 +414,19 @@ public class BigQueryDriverTest extends BigQueryJdbcLoggingBaseTest {
       }
     }
   }
+
+  @Test
+  public void testDataSource_urlOptOutNotClobberedByDefaultDataSource() throws SQLException {
+    DataSource ds = new DataSource();
+    ds.setURL(
+        getUriOAuthToken()
+            .append("ProjectId", "MyBigQueryProject")
+            .append("EnableDiagnosticTelemetry", 0)
+            .toString());
+
+    try (Connection conn = ds.getConnection()) {
+      assertThat(conn.isClosed()).isFalse();
+    }
+    assertThat(TelemetryManager.isInitialized()).isFalse();
+  }
 }
