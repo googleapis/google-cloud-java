@@ -102,30 +102,15 @@ public final class StorageClass extends StringEnumValue {
   public static final StorageClass DURABLE_REDUCED_AVAILABILITY =
       type.createAndRegister("DURABLE_REDUCED_AVAILABILITY");
 
-  /**
-   * Standard Enterprise storage class.
-   *
-   * @see <a
-   *     href="https://cloud.google.com/storage/docs/storage-classes">https://cloud.google.com/storage/docs/storage-classes</a>
-   */
+  /** Standard Enterprise storage class. */
   public static final StorageClass STANDARD_ENTERPRISE =
       type.createAndRegister("STANDARD_ENTERPRISE");
 
-  /**
-   * Locally Redundant Standard Enterprise storage class.
-   *
-   * @see <a
-   *     href="https://cloud.google.com/storage/docs/storage-classes">https://cloud.google.com/storage/docs/storage-classes</a>
-   */
+  /** Locally Redundant Standard Enterprise storage class. */
   public static final StorageClass LR_STANDARD_ENTERPRISE =
       type.createAndRegister("LR_STANDARD_ENTERPRISE");
 
-  /**
-   * Standard Flexbackup Enterprise storage class.
-   *
-   * @see <a
-   *     href="https://cloud.google.com/storage/docs/storage-classes">https://cloud.google.com/storage/docs/storage-classes</a>
-   */
+  /** Standard Flexbackup Enterprise storage class. */
   public static final StorageClass STANDARD_FLEXBACKUP_ENTERPRISE =
       type.createAndRegister("STANDARD_FLEXBACKUP_ENTERPRISE");
 
