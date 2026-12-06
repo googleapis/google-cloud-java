@@ -16,6 +16,7 @@
 
 package com.google.cloud.bigquery.jdbc.telemetry.v1;
 
+import com.google.api.core.InternalApi;
 import com.google.api.gax.rpc.ApiException;
 import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.JobStatistics.QueryStatistics;
@@ -60,9 +61,26 @@ public final class TelemetryManager implements AutoCloseable {
     if (globallyDisabled) {
       return null;
     }
-
     TelemetryConfiguration preliminaryConfig =
         TelemetryConfiguration.builder().resolveProperties(properties).build();
+    return initializeWithConfig(preliminaryConfig);
+  }
+
+  /**
+   * Initializes or returns the shared {@link TelemetryManager} instance using a typed connection
+   * opt-out flag, or permanently disables diagnostic telemetry for the JVM when disabled.
+   */
+  @InternalApi
+  public static TelemetryManager initializeForConnection(Boolean enabledOverride) {
+    if (globallyDisabled) {
+      return null;
+    }
+    TelemetryConfiguration preliminaryConfig =
+        TelemetryConfiguration.builder().resolveEnabled(enabledOverride).build();
+    return initializeWithConfig(preliminaryConfig);
+  }
+
+  private static TelemetryManager initializeWithConfig(TelemetryConfiguration preliminaryConfig) {
     if (!preliminaryConfig.isEnabled()) {
       disableGlobally("opt-out configuration");
       return null;
@@ -103,7 +121,18 @@ public final class TelemetryManager implements AutoCloseable {
     return active;
   }
 
-  static void disableGlobally(String reason) {
+  /** Returns {@code true} if diagnostic telemetry has been permanently disabled for this JVM. */
+  @InternalApi
+  public static boolean isGloballyDisabled() {
+    return globallyDisabled;
+  }
+
+  /**
+   * Permanently disables diagnostic telemetry for this JVM and closes any active instance without
+   * flushing buffered metrics.
+   */
+  @InternalApi
+  public static void disableGlobally(String reason) {
     TelemetryManager localRef;
     boolean newlyDisabled;
     synchronized (TelemetryManager.class) {
