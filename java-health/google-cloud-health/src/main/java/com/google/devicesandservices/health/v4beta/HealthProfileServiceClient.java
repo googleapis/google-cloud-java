@@ -125,7 +125,8 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> UpdateSettings</td>
- *      <td><p> Updates the user's settings details.</td>
+ *      <td><p> Updates the user's settings details.
+ * <p>  Setting enum fields to `&#42;_UNSPECIFIED` values is not supported and returns an `INVALID_ARGUMENT` error.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -641,6 +642,9 @@ public class HealthProfileServiceClient implements BackgroundResource {
   /**
    * Updates the user's settings details.
    *
+   * <p>Setting enum fields to `&#42;_UNSPECIFIED` values is not supported and returns an
+   * `INVALID_ARGUMENT` error.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -671,6 +675,9 @@ public class HealthProfileServiceClient implements BackgroundResource {
   /**
    * Updates the user's settings details.
    *
+   * <p>Setting enum fields to `&#42;_UNSPECIFIED` values is not supported and returns an
+   * `INVALID_ARGUMENT` error.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -700,6 +707,9 @@ public class HealthProfileServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Updates the user's settings details.
+   *
+   * <p>Setting enum fields to `&#42;_UNSPECIFIED` values is not supported and returns an
+   * `INVALID_ARGUMENT` error.
    *
    * <p>Sample code:
    *

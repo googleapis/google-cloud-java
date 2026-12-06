@@ -148,4 +148,36 @@ public interface BuiltImageOrBuilder
    * @return The bytes for artifactRegistryPackage.
    */
   com.google.protobuf.ByteString getArtifactRegistryPackageBytes();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The OCI media type of the artifact. Non-OCI images, such as
+   * Docker images, will have an unspecified value.
+   * </pre>
+   *
+   * <code>
+   * .google.devtools.cloudbuild.v1.BuiltImage.OCIMediaType oci_media_type = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The enum numeric value on the wire for ociMediaType.
+   */
+  int getOciMediaTypeValue();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The OCI media type of the artifact. Non-OCI images, such as
+   * Docker images, will have an unspecified value.
+   * </pre>
+   *
+   * <code>
+   * .google.devtools.cloudbuild.v1.BuiltImage.OCIMediaType oci_media_type = 6 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The ociMediaType.
+   */
+  com.google.cloudbuild.v1.BuiltImage.OCIMediaType getOciMediaType();
 }
