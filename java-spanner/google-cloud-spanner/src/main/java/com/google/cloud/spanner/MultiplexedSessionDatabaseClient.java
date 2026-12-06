@@ -44,10 +44,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
-import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -741,18 +740,46 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
         .executePartitionedUpdate(stmt, options);
   }
 
+  private static final long MAINTAINER_KEEP_ALIVE_TIME_SECONDS = 60L;
+
   /**
    * It is enough with one executor to maintain the multiplexed sessions in all the clients, as they
    * do not need to be updated often, and the maintenance task is light. The core pool size is set
    * to 1 to prevent continuous creating and tearing down threads, and to avoid high CPU usage when
    * running on Java 8 due to <a href="https://bugs.openjdk.org/browse/JDK-8129861">
-   * https://bugs.openjdk.org/browse/JDK-8129861</a>.
+   * https://bugs.openjdk.org/browse/JDK-8129861</a>. Remove-on-cancel and core-thread timeout are
+   * enabled so cancelled tasks are purged immediately and the idle worker exits after 60 seconds
+   * once all clients close, allowing the client's class loader to be garbage collected. While
+   * clients remain active, the worker polls once per minute without exiting or churning threads.
    */
-  private static final ScheduledExecutorService MAINTAINER_SERVICE =
-      Executors.newScheduledThreadPool(
-          /* corePoolSize= */ 1,
-          ThreadFactoryUtil.createVirtualOrPlatformDaemonThreadFactory(
-              "multiplexed-session-maintainer", /* tryVirtual= */ false));
+  private static final ScheduledThreadPoolExecutor MAINTAINER_SERVICE =
+      createMaintainerService(MAINTAINER_KEEP_ALIVE_TIME_SECONDS, TimeUnit.SECONDS);
+
+  /**
+   * Creates the single-threaded maintainer executor with immediate task removal on cancel and idle
+   * core-thread expiration.
+   */
+  @VisibleForTesting
+  static ScheduledThreadPoolExecutor createMaintainerService(
+      long keepAliveTime, TimeUnit timeUnit) {
+    Preconditions.checkArgument(keepAliveTime > 0, "keepAliveTime must be > 0");
+    ScheduledThreadPoolExecutor executor =
+        new ScheduledThreadPoolExecutor(
+            /* corePoolSize= */ 1,
+            ThreadFactoryUtil.createVirtualOrPlatformDaemonThreadFactory(
+                "multiplexed-session-maintainer", /* tryVirtual= */ false));
+    executor.setRemoveOnCancelPolicy(true);
+    // Keep-alive time must be set before enabling core-thread timeout on Java 8, where the default
+    // keep-alive is 0 and allowCoreThreadTimeOut(true) otherwise throws IllegalArgumentException.
+    executor.setKeepAliveTime(keepAliveTime, timeUnit);
+    executor.allowCoreThreadTimeOut(true);
+    return executor;
+  }
+
+  @VisibleForTesting
+  static ScheduledThreadPoolExecutor getMaintainerService() {
+    return MAINTAINER_SERVICE;
+  }
 
   final class MultiplexedSessionMaintainer {
     private final Clock clock;
@@ -782,6 +809,11 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
       if (this.scheduledFuture != null) {
         this.scheduledFuture.cancel(false);
       }
+    }
+
+    @VisibleForTesting
+    synchronized ScheduledFuture<?> getScheduledFuture() {
+      return this.scheduledFuture;
     }
 
     void maintain() {
