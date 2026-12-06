@@ -40,7 +40,6 @@ import java.util.Properties;
 import javax.sql.DataSource;
 import org.junit.Before;
 import org.junit.ClassRule;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.experimental.categories.Category;
 import org.junit.runner.RunWith;
@@ -227,7 +226,6 @@ public class ITJdbcConnectTest extends ITAbstractJdbcTest {
     }
   }
 
-  @Ignore("b/592879789")
   @Test
   public void testConnectWithOAuthToken() throws Exception {
     GoogleCredentials credentials;
