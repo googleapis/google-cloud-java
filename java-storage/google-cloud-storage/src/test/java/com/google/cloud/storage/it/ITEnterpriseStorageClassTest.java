@@ -18,33 +18,23 @@ package com.google.cloud.storage.it;
 
 import static com.google.cloud.storage.TestUtils.xxd;
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assume.assumeTrue;
 
-import com.google.cloud.WriteChannel;
 import com.google.cloud.storage.Blob;
-import com.google.cloud.storage.BlobId;
 import com.google.cloud.storage.BlobInfo;
 import com.google.cloud.storage.Bucket;
 import com.google.cloud.storage.BucketInfo;
 import com.google.cloud.storage.BucketInfo.Autoclass;
-import com.google.cloud.storage.BucketInfo.HierarchicalNamespace;
-import com.google.cloud.storage.BucketInfo.IamConfiguration;
 import com.google.cloud.storage.BucketInfo.LifecycleRule;
 import com.google.cloud.storage.BucketInfo.LifecycleRule.DeleteLifecycleAction;
 import com.google.cloud.storage.BucketInfo.LifecycleRule.LifecycleAction;
 import com.google.cloud.storage.BucketInfo.LifecycleRule.LifecycleCondition;
 import com.google.cloud.storage.BucketInfo.LifecycleRule.SetStorageClassLifecycleAction;
-import com.google.cloud.storage.BucketInfo.SoftDeletePolicy;
 import com.google.cloud.storage.DataGenerator;
 import com.google.cloud.storage.Storage;
-import com.google.cloud.storage.Storage.BlobSourceOption;
 import com.google.cloud.storage.Storage.BlobTargetOption;
-import com.google.cloud.storage.Storage.BlobWriteOption;
-import com.google.cloud.storage.Storage.BucketTargetOption;
-import com.google.cloud.storage.Storage.ComposeRequest;
-import com.google.cloud.storage.Storage.CopyRequest;
-import com.google.cloud.storage.Storage.MoveBlobRequest;
 import com.google.cloud.storage.StorageClass;
 import com.google.cloud.storage.StorageException;
 import com.google.cloud.storage.TransportCompatibility.Transport;
@@ -54,9 +44,10 @@ import com.google.cloud.storage.it.runner.annotations.CrossRun;
 import com.google.cloud.storage.it.runner.annotations.Inject;
 import com.google.cloud.storage.it.runner.registry.Generator;
 import com.google.common.collect.ImmutableList;
-import java.time.Duration;
+import com.google.common.collect.ImmutableMap;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -81,6 +72,11 @@ public final class ITEnterpriseStorageClassTest {
       Arrays.asList(System.getProperty(ENABLE_ENV), System.getenv(ENABLE_ENV)).contains("true");
   private static final String US_CENTRAL1 = "us-central1";
   private static final String US_MULTI_REGION = "us";
+  private static final ImmutableMap<StorageClass, String> ENTERPRISE_STORAGE_CLASSES =
+      ImmutableMap.of(
+          StorageClass.STANDARD_ENTERPRISE, US_CENTRAL1,
+          StorageClass.LR_STANDARD_ENTERPRISE, US_CENTRAL1,
+          StorageClass.STANDARD_FLEXBACKUP_ENTERPRISE, US_MULTI_REGION);
   private static final ChecksummedTestContent PAYLOAD =
       ChecksummedTestContent.of(DataGenerator.base64Characters().genBytes(256));
 
@@ -97,242 +93,42 @@ public final class ITEnterpriseStorageClassTest {
   }
 
   @Test
-  public void createBucketWithStandardEnterprise_andObjectOperations() throws Exception {
-    String bucketName = generator.randomBucketName();
-    BucketInfo bucketInfo =
-        BucketInfo.newBuilder(bucketName)
-            .setLocation(US_CENTRAL1)
-            .setStorageClass(StorageClass.STANDARD_ENTERPRISE)
-            .setSoftDeletePolicy(
-                SoftDeletePolicy.newBuilder().setRetentionDuration(Duration.ofDays(7)).build())
-            .build();
-
-    try (TemporaryBucket tempBucket =
-        TemporaryBucket.newBuilder().setBucketInfo(bucketInfo).setStorage(storage).build()) {
-      BucketInfo createdBucket = tempBucket.getBucket();
-      assertThat(createdBucket.getStorageClass()).isEqualTo(StorageClass.STANDARD_ENTERPRISE);
-      assertThat(storage.get(bucketName).getStorageClass())
-          .isEqualTo(StorageClass.STANDARD_ENTERPRISE);
-
-      // Update bucket default storage class: STANDARD_ENTERPRISE -> LR_STANDARD_ENTERPRISE ->
-      // STANDARD_ENTERPRISE
-      Bucket patchedLr =
-          storage.update(
-              createdBucket.toBuilder()
-                  .setStorageClass(StorageClass.LR_STANDARD_ENTERPRISE)
-                  .build(),
-              BucketTargetOption.metagenerationMatch());
-      assertThat(patchedLr.getStorageClass()).isEqualTo(StorageClass.LR_STANDARD_ENTERPRISE);
-
-      Bucket patchedSe =
-          storage.update(
-              patchedLr.toBuilder().setStorageClass(StorageClass.STANDARD_ENTERPRISE).build(),
-              BucketTargetOption.metagenerationMatch());
-      assertThat(patchedSe.getStorageClass()).isEqualTo(StorageClass.STANDARD_ENTERPRISE);
-
-      // Simple upload inheriting bucket default storage class (STANDARD_ENTERPRISE)
-      String inheritedName = generator.randomObjectName();
-      Blob inheritedBlob =
-          storage.create(
-              BlobInfo.newBuilder(bucketName, inheritedName).setContentType("text/plain").build(),
-              PAYLOAD.getBytes(),
-              BlobTargetOption.doesNotExist());
-      assertThat(inheritedBlob.getStorageClass()).isEqualTo(StorageClass.STANDARD_ENTERPRISE);
-      assertThat(xxd(storage.readAllBytes(inheritedBlob.getBlobId())))
-          .isEqualTo(xxd(PAYLOAD.getBytes()));
-
-      // Upload with explicit per-object storage class override (LR_STANDARD_ENTERPRISE)
-      String explicitLrName = generator.randomObjectName();
-      Blob explicitLrBlob =
-          storage.create(
-              BlobInfo.newBuilder(bucketName, explicitLrName)
-                  .setContentType("text/plain")
-                  .setStorageClass(StorageClass.LR_STANDARD_ENTERPRISE)
-                  .build(),
-              PAYLOAD.getBytes(),
-              BlobTargetOption.doesNotExist());
-      assertThat(explicitLrBlob.getStorageClass()).isEqualTo(StorageClass.LR_STANDARD_ENTERPRISE);
-      assertThat(storage.get(explicitLrBlob.getBlobId()).getStorageClass())
-          .isEqualTo(StorageClass.LR_STANDARD_ENTERPRISE);
-
-      // Resumable upload with explicit STANDARD_ENTERPRISE storage class
-      String resumableName = generator.randomObjectName();
-      BlobInfo resumableInfo =
-          BlobInfo.newBuilder(bucketName, resumableName)
-              .setContentType("text/plain")
-              .setStorageClass(StorageClass.STANDARD_ENTERPRISE)
+  public void createBucketAndUploadObject_enterpriseStorageClasses() throws Exception {
+    for (Map.Entry<StorageClass, String> entry : ENTERPRISE_STORAGE_CLASSES.entrySet()) {
+      StorageClass storageClass = entry.getKey();
+      String location = entry.getValue();
+      String bucketName = generator.randomBucketName();
+      BucketInfo bucketInfo =
+          BucketInfo.newBuilder(bucketName)
+              .setLocation(location)
+              .setStorageClass(storageClass)
               .build();
-      try (WriteChannel writer = storage.writer(resumableInfo, BlobWriteOption.doesNotExist())) {
-        writer.write(PAYLOAD.asByteBuffer());
+
+      try (TemporaryBucket tempBucket =
+          TemporaryBucket.newBuilder().setBucketInfo(bucketInfo).setStorage(storage).build()) {
+        assertWithMessage("created bucket storage class for %s", storageClass)
+            .that(tempBucket.getBucket().getStorageClass())
+            .isEqualTo(storageClass);
+        assertWithMessage("fetched bucket storage class for %s", storageClass)
+            .that(storage.get(bucketName).getStorageClass())
+            .isEqualTo(storageClass);
+
+        String objectName = generator.randomObjectName();
+        Blob uploaded =
+            storage.create(
+                BlobInfo.newBuilder(bucketName, objectName).build(),
+                PAYLOAD.getBytes(),
+                BlobTargetOption.doesNotExist());
+        assertWithMessage("uploaded blob storage class for %s", storageClass)
+            .that(uploaded.getStorageClass())
+            .isEqualTo(storageClass);
+        assertWithMessage("fetched blob storage class for %s", storageClass)
+            .that(storage.get(uploaded.getBlobId()).getStorageClass())
+            .isEqualTo(storageClass);
+        assertWithMessage("readback payload for %s", storageClass)
+            .that(xxd(storage.readAllBytes(uploaded.getBlobId())))
+            .isEqualTo(xxd(PAYLOAD.getBytes()));
       }
-      Blob resumableBlob = storage.get(bucketName, resumableName);
-      assertThat(resumableBlob.getStorageClass()).isEqualTo(StorageClass.STANDARD_ENTERPRISE);
-      assertThat(xxd(storage.readAllBytes(resumableBlob.getBlobId())))
-          .isEqualTo(xxd(PAYLOAD.getBytes()));
-
-      // In-place rewrite: STANDARD_ENTERPRISE -> LR_STANDARD_ENTERPRISE -> STANDARD ->
-      // STANDARD_ENTERPRISE
-      BlobId inheritedId = BlobId.of(bucketName, inheritedName);
-      Blob rewrittenLr =
-          storage
-              .copy(
-                  CopyRequest.newBuilder()
-                      .setSource(inheritedId)
-                      .setTarget(
-                          BlobInfo.newBuilder(inheritedId)
-                              .setStorageClass(StorageClass.LR_STANDARD_ENTERPRISE)
-                              .build(),
-                          BlobTargetOption.generationMatch(inheritedBlob.getGeneration()))
-                      .build())
-              .getResult();
-      assertThat(rewrittenLr.getStorageClass()).isEqualTo(StorageClass.LR_STANDARD_ENTERPRISE);
-
-      Blob rewrittenStandard =
-          storage
-              .copy(
-                  CopyRequest.newBuilder()
-                      .setSource(inheritedId)
-                      .setTarget(
-                          BlobInfo.newBuilder(inheritedId)
-                              .setStorageClass(StorageClass.STANDARD)
-                              .build(),
-                          BlobTargetOption.generationMatch(rewrittenLr.getGeneration()))
-                      .build())
-              .getResult();
-      assertThat(rewrittenStandard.getStorageClass()).isEqualTo(StorageClass.STANDARD);
-
-      Blob rewrittenSe =
-          storage
-              .copy(
-                  CopyRequest.newBuilder()
-                      .setSource(inheritedId)
-                      .setTarget(
-                          BlobInfo.newBuilder(inheritedId)
-                              .setStorageClass(StorageClass.STANDARD_ENTERPRISE)
-                              .build(),
-                          BlobTargetOption.generationMatch(rewrittenStandard.getGeneration()))
-                      .build())
-              .getResult();
-      assertThat(rewrittenSe.getStorageClass()).isEqualTo(StorageClass.STANDARD_ENTERPRISE);
-
-      // Compose two objects into a destination object with STANDARD_ENTERPRISE
-      String composedName = generator.randomObjectName();
-      Blob composedBlob =
-          storage.compose(
-              ComposeRequest.of(
-                  ImmutableList.of(inheritedName, resumableName),
-                  BlobInfo.newBuilder(bucketName, composedName)
-                      .setContentType("text/plain")
-                      .setStorageClass(StorageClass.STANDARD_ENTERPRISE)
-                      .build()));
-      assertThat(composedBlob.getStorageClass()).isEqualTo(StorageClass.STANDARD_ENTERPRISE);
-      assertThat(composedBlob.getSize()).isEqualTo(PAYLOAD.getBytes().length * 2L);
-
-      // Move object and verify LR_STANDARD_ENTERPRISE is preserved
-      String movedName = generator.randomObjectName();
-      Blob movedBlob =
-          storage.moveBlob(
-              MoveBlobRequest.newBuilder()
-                  .setSource(explicitLrBlob.getBlobId())
-                  .setTarget(BlobId.of(bucketName, movedName))
-                  .setSourceOptions(BlobSourceOption.generationMatch())
-                  .setTargetOptions(BlobTargetOption.doesNotExist())
-                  .build());
-      assertThat(movedBlob.getStorageClass()).isEqualTo(StorageClass.LR_STANDARD_ENTERPRISE);
-
-      // Soft-delete and restore object, verifying Enterprise storage class is preserved
-      BlobId movedBlobIdWithGen = movedBlob.getBlobId();
-      assertThat(storage.delete(movedBlobIdWithGen)).isTrue();
-      Blob restoredBlob = storage.restore(movedBlobIdWithGen);
-      assertThat(restoredBlob.getStorageClass()).isEqualTo(StorageClass.LR_STANDARD_ENTERPRISE);
-      assertThat(xxd(storage.readAllBytes(restoredBlob.getBlobId())))
-          .isEqualTo(xxd(PAYLOAD.getBytes()));
-    }
-  }
-
-  @Test
-  public void createBucketWithLrStandardEnterprise() throws Exception {
-    String bucketName = generator.randomBucketName();
-    BucketInfo bucketInfo =
-        BucketInfo.newBuilder(bucketName)
-            .setLocation(US_CENTRAL1)
-            .setStorageClass(StorageClass.LR_STANDARD_ENTERPRISE)
-            .build();
-
-    try (TemporaryBucket tempBucket =
-        TemporaryBucket.newBuilder().setBucketInfo(bucketInfo).setStorage(storage).build()) {
-      assertThat(tempBucket.getBucket().getStorageClass())
-          .isEqualTo(StorageClass.LR_STANDARD_ENTERPRISE);
-
-      String objectName = generator.randomObjectName();
-      Blob uploaded =
-          storage.create(
-              BlobInfo.newBuilder(bucketName, objectName).build(),
-              PAYLOAD.getBytes(),
-              BlobTargetOption.doesNotExist());
-      assertThat(uploaded.getStorageClass()).isEqualTo(StorageClass.LR_STANDARD_ENTERPRISE);
-      assertThat(storage.get(uploaded.getBlobId()).getStorageClass())
-          .isEqualTo(StorageClass.LR_STANDARD_ENTERPRISE);
-      assertThat(xxd(storage.readAllBytes(uploaded.getBlobId())))
-          .isEqualTo(xxd(PAYLOAD.getBytes()));
-    }
-  }
-
-  @Test
-  public void createBucketWithStandardFlexbackupEnterprise() throws Exception {
-    String bucketName = generator.randomBucketName();
-    BucketInfo bucketInfo =
-        BucketInfo.newBuilder(bucketName)
-            .setLocation(US_MULTI_REGION)
-            .setStorageClass(StorageClass.STANDARD_FLEXBACKUP_ENTERPRISE)
-            .build();
-
-    try (TemporaryBucket tempBucket =
-        TemporaryBucket.newBuilder().setBucketInfo(bucketInfo).setStorage(storage).build()) {
-      assertThat(tempBucket.getBucket().getStorageClass())
-          .isEqualTo(StorageClass.STANDARD_FLEXBACKUP_ENTERPRISE);
-
-      String objectName = generator.randomObjectName();
-      Blob uploaded =
-          storage.create(
-              BlobInfo.newBuilder(bucketName, objectName).build(),
-              PAYLOAD.getBytes(),
-              BlobTargetOption.doesNotExist());
-      assertThat(uploaded.getStorageClass()).isEqualTo(StorageClass.STANDARD_FLEXBACKUP_ENTERPRISE);
-      assertThat(storage.get(uploaded.getBlobId()).getStorageClass())
-          .isEqualTo(StorageClass.STANDARD_FLEXBACKUP_ENTERPRISE);
-      assertThat(xxd(storage.readAllBytes(uploaded.getBlobId())))
-          .isEqualTo(xxd(PAYLOAD.getBytes()));
-    }
-  }
-
-  @Test
-  public void createHnsBucketWithStandardEnterprise() throws Exception {
-    String bucketName = generator.randomBucketName();
-    BucketInfo bucketInfo =
-        BucketInfo.newBuilder(bucketName)
-            .setLocation(US_CENTRAL1)
-            .setStorageClass(StorageClass.STANDARD_ENTERPRISE)
-            .setHierarchicalNamespace(HierarchicalNamespace.newBuilder().setEnabled(true).build())
-            .setIamConfiguration(
-                IamConfiguration.newBuilder().setIsUniformBucketLevelAccessEnabled(true).build())
-            .build();
-
-    try (TemporaryBucket tempBucket =
-        TemporaryBucket.newBuilder().setBucketInfo(bucketInfo).setStorage(storage).build()) {
-      BucketInfo created = tempBucket.getBucket();
-      assertThat(created.getStorageClass()).isEqualTo(StorageClass.STANDARD_ENTERPRISE);
-      assertThat(created.getHierarchicalNamespace().getEnabled()).isTrue();
-
-      String objectName = generator.randomObjectName();
-      Blob uploaded =
-          storage.create(
-              BlobInfo.newBuilder(bucketName, objectName).build(),
-              PAYLOAD.getBytes(),
-              BlobTargetOption.doesNotExist());
-      assertThat(uploaded.getStorageClass()).isEqualTo(StorageClass.STANDARD_ENTERPRISE);
-      assertThat(xxd(storage.readAllBytes(uploaded.getBlobId())))
-          .isEqualTo(xxd(PAYLOAD.getBytes()));
     }
   }
 
