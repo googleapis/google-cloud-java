@@ -223,13 +223,26 @@ public class UserCredentials extends GoogleCredentials implements IdTokenProvide
   }
 
   /**
-   * Returns a Google ID Token from the refresh token response.
+   * Returns the OIDC ID token included in an OAuth 2.0 token refresh response.
    *
-   * @param targetAudience This can't be used for UserCredentials.
-   * @param options list of Credential specific options for the token. Currently unused for
-   *     UserCredentials.
-   * @throws IOException if the attempt to get an IdToken failed
-   * @return IdToken object which includes the raw id_token, expiration and audience
+   * <p>Both {@code targetAudience} and {@code options} are ignored because <a
+   * href="https://docs.cloud.google.com/docs/authentication/token-types#user-id-tokens">user ID
+   * tokens</a> are always scoped to the OAuth client ID rather than a custom audience. To obtain an
+   * audience-scoped ID token during local development, wrap these credentials in {@link
+   * ImpersonatedCredentials} (see <a
+   * href="https://docs.cloud.google.com/docs/authentication/get-id-token#impersonation">Generate an
+   * ID token by impersonating a service account</a>) or configure <a
+   * href="https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment#sa-impersonation">ADC
+   * with service account impersonation</a> ({@code gcloud auth application-default login
+   * --impersonate-service-account=SERVICE_ACCOUNT_EMAIL}).
+   *
+   * <p>Throws {@code IllegalStateException} if this credential has no refresh token.
+   *
+   * @param targetAudience ignored by {@code UserCredentials}
+   * @param options ignored by {@code UserCredentials}
+   * @return the {@link IdToken} returned by the refresh token response
+   * @throws IOException if the refresh request fails, the configured universe domain is not the
+   *     default Google universe, or the token response does not include an {@code id_token}
    */
   @Override
   public IdToken idTokenWithAudience(String targetAudience, List<Option> options)
