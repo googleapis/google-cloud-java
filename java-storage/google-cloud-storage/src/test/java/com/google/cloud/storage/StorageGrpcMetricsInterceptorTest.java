@@ -335,8 +335,8 @@ public final class StorageGrpcMetricsInterceptorTest {
         interceptor.interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, testChannel);
     call.start(new TestListener<>(), new Metadata());
 
-    clock.advanceNanos(
-        100_000_000L); // t = 0.10s: halfClose on SERVER_STREAMING must not re-anchor.
+    // t = 0.10s: halfClose on SERVER_STREAMING must not re-anchor.
+    clock.advanceNanos(100_000_000L);
     call.halfClose();
 
     clock.advanceNanos(150_000_000L); // t = 0.25s: first response -> TTFB = 0.25s from start().
@@ -386,27 +386,7 @@ public final class StorageGrpcMetricsInterceptorTest {
     Mockito.doThrow(new IllegalStateException("recorder failure"))
         .when(throwingHistogram)
         .record(Mockito.anyDouble(), Mockito.any(), Mockito.any(Context.class));
-    DoubleHistogramBuilder mockHistBuilder =
-        Mockito.mock(DoubleHistogramBuilder.class, Mockito.RETURNS_SELF);
-    Mockito.when(mockHistBuilder.build()).thenReturn(throwingHistogram);
-    Mockito.when(mockHistBuilder.ofLongs())
-        .thenReturn(Mockito.mock(LongHistogramBuilder.class, Mockito.RETURNS_DEEP_STUBS));
-    Meter mockMeter = Mockito.mock(Meter.class, Mockito.RETURNS_DEEP_STUBS);
-    Mockito.when(mockMeter.histogramBuilder(Mockito.anyString())).thenReturn(mockHistBuilder);
-    MeterBuilder mockMeterBuilder = Mockito.mock(MeterBuilder.class, Mockito.RETURNS_SELF);
-    Mockito.when(mockMeterBuilder.build()).thenReturn(mockMeter);
-    MeterProvider mockMeterProvider = Mockito.mock(MeterProvider.class);
-    Mockito.when(mockMeterProvider.meterBuilder(Mockito.anyString())).thenReturn(mockMeterBuilder);
-
-    StorageClientMetrics throwingMetrics =
-        StorageOptions.grpc()
-            .setProjectId("test-project")
-            .setCredentials(NoCredentials.getInstance())
-            .setEnableGrpcClientMetrics(false)
-            .setEnableOtelMetrics(true)
-            .setMeterProvider(mockMeterProvider)
-            .build()
-            .getStorageClientMetrics();
+    StorageClientMetrics throwingMetrics = metricsWithHistogram(throwingHistogram);
     StorageGrpcMetricsInterceptor throwingInterceptor =
         new StorageGrpcMetricsInterceptor(throwingMetrics, clock);
 
@@ -739,30 +719,7 @@ public final class StorageGrpcMetricsInterceptorTest {
         .when(mockHistogram)
         .record(Mockito.anyDouble(), Mockito.any(), Mockito.any(Context.class));
 
-    DoubleHistogramBuilder mockHistBuilder =
-        Mockito.mock(DoubleHistogramBuilder.class, Mockito.RETURNS_SELF);
-    Mockito.when(mockHistBuilder.build()).thenReturn(mockHistogram);
-    Mockito.when(mockHistBuilder.ofLongs())
-        .thenReturn(Mockito.mock(LongHistogramBuilder.class, Mockito.RETURNS_DEEP_STUBS));
-
-    Meter mockMeter = Mockito.mock(Meter.class, Mockito.RETURNS_DEEP_STUBS);
-    Mockito.when(mockMeter.histogramBuilder(Mockito.anyString())).thenReturn(mockHistBuilder);
-
-    MeterBuilder mockMeterBuilder = Mockito.mock(MeterBuilder.class, Mockito.RETURNS_SELF);
-    Mockito.when(mockMeterBuilder.build()).thenReturn(mockMeter);
-
-    MeterProvider mockMeterProvider = Mockito.mock(MeterProvider.class);
-    Mockito.when(mockMeterProvider.meterBuilder(Mockito.anyString())).thenReturn(mockMeterBuilder);
-
-    StorageClientMetrics mockClientMetrics =
-        StorageOptions.grpc()
-            .setProjectId("test-project")
-            .setCredentials(NoCredentials.getInstance())
-            .setEnableGrpcClientMetrics(false)
-            .setEnableOtelMetrics(true)
-            .setMeterProvider(mockMeterProvider)
-            .build()
-            .getStorageClientMetrics();
+    StorageClientMetrics mockClientMetrics = metricsWithHistogram(mockHistogram);
     StorageGrpcMetricsInterceptor mockInterceptor =
         new StorageGrpcMetricsInterceptor(mockClientMetrics, clock);
 
@@ -1089,6 +1046,28 @@ public final class StorageGrpcMetricsInterceptorTest {
         .filter(m -> m.getName().equals(name))
         .findFirst()
         .orElse(null);
+  }
+
+  private static StorageClientMetrics metricsWithHistogram(DoubleHistogram histogram) {
+    DoubleHistogramBuilder mockHistBuilder =
+        Mockito.mock(DoubleHistogramBuilder.class, Mockito.RETURNS_SELF);
+    Mockito.when(mockHistBuilder.build()).thenReturn(histogram);
+    Mockito.when(mockHistBuilder.ofLongs())
+        .thenReturn(Mockito.mock(LongHistogramBuilder.class, Mockito.RETURNS_DEEP_STUBS));
+    Meter mockMeter = Mockito.mock(Meter.class, Mockito.RETURNS_DEEP_STUBS);
+    Mockito.when(mockMeter.histogramBuilder(Mockito.anyString())).thenReturn(mockHistBuilder);
+    MeterBuilder mockMeterBuilder = Mockito.mock(MeterBuilder.class, Mockito.RETURNS_SELF);
+    Mockito.when(mockMeterBuilder.build()).thenReturn(mockMeter);
+    MeterProvider mockMeterProvider = Mockito.mock(MeterProvider.class);
+    Mockito.when(mockMeterProvider.meterBuilder(Mockito.anyString())).thenReturn(mockMeterBuilder);
+    return StorageOptions.grpc()
+        .setProjectId("test-project")
+        .setCredentials(NoCredentials.getInstance())
+        .setEnableGrpcClientMetrics(false)
+        .setEnableOtelMetrics(true)
+        .setMeterProvider(mockMeterProvider)
+        .build()
+        .getStorageClientMetrics();
   }
 
   private static <ReqT, RespT> ClientCall<ReqT, RespT> passthroughCall(

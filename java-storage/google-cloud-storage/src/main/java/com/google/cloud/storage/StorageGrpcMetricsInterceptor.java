@@ -150,7 +150,8 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
       @Override
       public void halfClose() {
-        // Client-streaming WriteObject calls can finalize via halfClose() without flush=true.
+        // Non-finalizing client-streaming WriteObject chunks (finish_write=false) trigger the
+        // server response via halfClose().
         if (method.getType() == MethodDescriptor.MethodType.CLIENT_STREAMING
             && !ttfbRecorded.get()
             && ttfbReanchored.compareAndSet(false, true)) {

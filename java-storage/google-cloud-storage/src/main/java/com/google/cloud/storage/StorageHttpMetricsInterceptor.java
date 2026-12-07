@@ -173,7 +173,8 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     // Evaluate at response time rather than in initialize(HttpRequest):
     // HttpRequestFactory.buildRequest invokes the initializer before setRequestMethod(), so the
     // HTTP method is not yet final during initialize(), and MethodOverride may rewrite long GETs
-    // to POST with X-HTTP-Method-Override afterward.
+    // to POST with X-HTTP-Method-Override and move query params (including alt=media) into the
+    // body, leaving the /download/storage/v1/ path as the media-download signal.
     if (isMediaDownloadRequest(request)) {
       metrics.recordTtfb(
           Context.current(),

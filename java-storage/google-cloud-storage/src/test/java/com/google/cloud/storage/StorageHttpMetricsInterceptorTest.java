@@ -363,6 +363,10 @@ public final class StorageHttpMetricsInterceptorTest {
             null)
         .execute();
 
+    List<HistogramPointData> points = durationPoints();
+    assertThat(points).hasSize(1);
+    assertThat(points.get(0).getAttributes().get(StorageClientMetrics.KEY_HTTP_REQUEST_METHOD))
+        .isEqualTo("POST");
     assertThat(ttfbPoints()).isEmpty();
   }
 
