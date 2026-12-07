@@ -444,18 +444,6 @@ final class StorageClientMetrics implements AutoCloseable {
     return credentialRefreshDuration;
   }
 
-  StorageMetricsContext createContext(String operationName) {
-    return StorageMetricsContext.create(this, operationName, baseAttributes);
-  }
-
-  StorageMetricsContext createMultiStepContext(String operationName) {
-    return StorageMetricsContext.createForMultiStep(this, operationName, baseAttributes);
-  }
-
-  static ApiClock monotonicClock(ApiClock clock) {
-    return clock instanceof CurrentMillisClock ? NanoClock.getDefaultClock() : clock;
-  }
-
   void recordRpcCallDuration(
       Context otelContext,
       double durationSeconds,
@@ -476,6 +464,14 @@ final class StorageClientMetrics implements AutoCloseable {
     rpcClientCallDuration.record(durationSeconds, attributes, otelContext);
   }
 
+  StorageMetricsContext createContext(String operationName) {
+    return StorageMetricsContext.create(this, operationName, baseAttributes);
+  }
+
+  StorageMetricsContext createMultiStepContext(String operationName) {
+    return StorageMetricsContext.createForMultiStep(this, operationName, baseAttributes);
+  }
+
   @Nullable
   static StorageMetricsContext createContext(
       @Nullable StorageClientMetrics metrics, String operationName) {
@@ -486,6 +482,11 @@ final class StorageClientMetrics implements AutoCloseable {
   static StorageMetricsContext createMultiStepContext(
       @Nullable StorageClientMetrics metrics, String operationName) {
     return metrics != null ? metrics.createMultiStepContext(operationName) : null;
+  }
+
+  /** Returns a monotonic clock, replacing the wall-clock {@link CurrentMillisClock} default. */
+  static ApiClock monotonicClock(ApiClock clock) {
+    return clock instanceof CurrentMillisClock ? NanoClock.getDefaultClock() : clock;
   }
 
   @Override

@@ -19,6 +19,7 @@ package com.google.cloud.storage;
 import static java.util.Objects.requireNonNull;
 
 import com.google.api.core.ApiClock;
+import com.google.common.annotations.VisibleForTesting;
 import io.grpc.Attributes;
 import io.grpc.CallOptions;
 import io.grpc.Channel;
@@ -35,11 +36,10 @@ import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;
 import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
 
 /**
- * {@link ClientInterceptor} that instruments outgoing gRPC calls to record OpenTelemetry client
- * metrics.
+ * {@link ClientInterceptor} that records {@code rpc.client.call.duration} for every gRPC call and
+ * publishes the peer-detected {@code network.path} to the call's {@link StorageMetricsContext}.
  */
 @NullMarked
 final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
@@ -50,6 +50,11 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
   StorageGrpcMetricsInterceptor(StorageClientMetrics metrics, ApiClock clock) {
     this.metrics = requireNonNull(metrics, "metrics cannot be null");
     this.clock = StorageClientMetrics.monotonicClock(requireNonNull(clock, "clock cannot be null"));
+  }
+
+  @VisibleForTesting
+  ApiClock getClock() {
+    return clock;
   }
 
   @Override
@@ -98,9 +103,8 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
     };
   }
 
-  static String detectNetworkPath(@Nullable Attributes callAttributes) {
-    SocketAddress remoteAddr =
-        callAttributes != null ? callAttributes.get(Grpc.TRANSPORT_ATTR_REMOTE_ADDR) : null;
+  static String detectNetworkPath(Attributes callAttributes) {
+    SocketAddress remoteAddr = callAttributes.get(Grpc.TRANSPORT_ATTR_REMOTE_ADDR);
     if (remoteAddr instanceof InetSocketAddress) {
       InetAddress inetAddr = ((InetSocketAddress) remoteAddr).getAddress();
       if (inetAddr != null) {
@@ -115,11 +119,11 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
   static boolean isDirectPathIp(InetAddress addr) {
     byte[] b = addr.getAddress();
     if (b.length == 4) {
-      // 34.126.0.0/18
+      // DirectPath IPv4 range: 34.126.0.0/18.
       return b[0] == 34 && b[1] == 126 && (b[2] & 0xC0) == 0;
     }
     if (b.length == 16) {
-      // 2001:4860:8040::/42
+      // DirectPath IPv6 range: 2001:4860:8040::/42.
       return b[0] == 0x20
           && b[1] == 0x01
           && b[2] == 0x48
