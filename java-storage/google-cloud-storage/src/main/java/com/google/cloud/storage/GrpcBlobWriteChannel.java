@@ -37,14 +37,6 @@ final class GrpcBlobWriteChannel extends BaseStorageWriteChannel<WriteObjectResp
       ClientStreamingCallable<WriteObjectRequest, WriteObjectResponse> write,
       RetrierWithAlg retrier,
       Supplier<ApiFuture<ResumableWrite>> start,
-      Hasher hasher) {
-    this(write, retrier, start, hasher, null, null);
-  }
-
-  GrpcBlobWriteChannel(
-      ClientStreamingCallable<WriteObjectRequest, WriteObjectResponse> write,
-      RetrierWithAlg retrier,
-      Supplier<ApiFuture<ResumableWrite>> start,
       Hasher hasher,
       @Nullable StorageMetricsContext metricsContext,
       @Nullable StorageClientMetrics storageClientMetrics) {

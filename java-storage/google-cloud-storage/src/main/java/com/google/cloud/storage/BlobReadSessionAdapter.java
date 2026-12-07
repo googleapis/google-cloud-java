@@ -23,10 +23,12 @@ import com.google.cloud.BaseServiceException;
 import com.google.cloud.storage.ZeroCopySupport.DisposableByteString;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.util.concurrent.MoreExecutors;
+import java.io.Closeable;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.channels.ScatteringByteChannel;
 import java.nio.channels.SeekableByteChannel;
+import java.util.concurrent.CancellationException;
 import org.jspecify.annotations.Nullable;
 
 final class BlobReadSessionAdapter implements BlobReadSession {
@@ -70,16 +72,14 @@ final class BlobReadSessionAdapter implements BlobReadSession {
             ApiFutures.transform(
                 apiFuture,
                 result -> {
+                  long len = 0L;
                   if (result instanceof byte[]) {
-                    int len = ((byte[]) result).length;
-                    if (len > 0) {
-                      ctx.addResponseBytes(len);
-                    }
+                    len = ((byte[]) result).length;
                   } else if (result instanceof DisposableByteString) {
-                    int len = ((DisposableByteString) result).byteString().size();
-                    if (len > 0) {
-                      ctx.addResponseBytes(len);
-                    }
+                    len = ((DisposableByteString) result).byteString().size();
+                  }
+                  if (len > 0) {
+                    ctx.addResponseBytes(len);
                   }
                   return result;
                 },
@@ -140,10 +140,21 @@ final class BlobReadSessionAdapter implements BlobReadSession {
               },
               MoreExecutors.directExecutor());
     }
-    return ApiFutures.transform(
-        coalesced,
-        s -> new BlobReadSessionAdapter(s, metricsContext, storageClientMetrics),
-        MoreExecutors.directExecutor());
+    ApiFuture<BlobReadSession> result =
+        ApiFutures.transform(
+            coalesced,
+            s -> new BlobReadSessionAdapter(s, metricsContext, storageClientMetrics),
+            MoreExecutors.directExecutor());
+    if (metricsContext != null && storageClientMetrics != null) {
+      result.addListener(
+          () -> {
+            if (result.isCancelled()) {
+              metricsContext.recordOperation(storageClientMetrics, new CancellationException());
+            }
+          },
+          MoreExecutors.directExecutor());
+    }
+    return result;
   }
 
   private SeekableByteChannel wrapSeekableByteChannel(
@@ -188,7 +199,7 @@ final class BlobReadSessionAdapter implements BlobReadSession {
 
       @Override
       public void close() throws IOException {
-        delegate.close();
+        trackClose(delegate);
       }
     };
   }
@@ -218,7 +229,7 @@ final class BlobReadSessionAdapter implements BlobReadSession {
 
       @Override
       public void close() throws IOException {
-        delegate.close();
+        trackClose(delegate);
       }
     };
   }
@@ -230,9 +241,18 @@ final class BlobReadSessionAdapter implements BlobReadSession {
         ctx.addResponseBytes(read);
       }
       return read;
-    } catch (IOException | RuntimeException | Error e) {
-      lastOperationError = unwrapIoException(e);
-      throw e;
+    } catch (Throwable t) {
+      lastOperationError = unwrapIoException(t);
+      throw t;
+    }
+  }
+
+  private void trackClose(Closeable delegate) throws IOException {
+    try {
+      delegate.close();
+    } catch (Throwable t) {
+      lastOperationError = unwrapIoException(t);
+      throw t;
     }
   }
 
