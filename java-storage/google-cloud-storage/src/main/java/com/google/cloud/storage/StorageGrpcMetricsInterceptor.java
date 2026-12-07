@@ -55,6 +55,7 @@ import org.jspecify.annotations.Nullable;
 @NullMarked
 final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
+  @VisibleForTesting
   static final Metadata.Key<byte[]> GRPC_SERVER_STATS_BIN_KEY =
       Metadata.Key.of("grpc-server-stats-bin", Metadata.BINARY_BYTE_MARSHALLER);
 
@@ -199,6 +200,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
     };
   }
 
+  @VisibleForTesting
   static double decodeServerDurationSeconds(Metadata trailers) {
     byte[] bytes = trailers.get(GRPC_SERVER_STATS_BIN_KEY);
     // Census ServerStats binary encoding: version (0x00), field ID (0x00), 8-byte LE uint64 nanos.
@@ -211,10 +213,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
   }
 
   @VisibleForTesting
-  static String defaultOperationName(@Nullable String bareMethod) {
-    if (bareMethod == null || bareMethod.isEmpty()) {
-      return "UNKNOWN";
-    }
+  static String defaultOperationName(String bareMethod) {
     switch (bareMethod) {
       case "BidiReadObject":
         return "ReadObject";
