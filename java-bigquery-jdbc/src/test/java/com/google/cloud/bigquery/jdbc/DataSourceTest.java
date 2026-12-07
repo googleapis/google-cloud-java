@@ -371,6 +371,8 @@ public class DataSourceTest {
           copiedFieldValue,
           "DataSource.applyConfiguredFieldsTo missed field: " + field.getName());
     }
+    // userAgent and customOpenTelemetry have no connection-property name, so they are not logged.
+    assertEquals(populatedFieldCount - 2, populatedDataSource.toMaskedLogMap().size());
   }
 
   @Test
