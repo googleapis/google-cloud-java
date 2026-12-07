@@ -345,7 +345,7 @@ final class StorageMetricsContext {
 
   private String resolveNetworkPath() {
     String detected = this.networkPath;
-    if (detected != null && !detected.isEmpty()) {
+    if (detected != null) {
       return detected;
     }
     String path = baseAttributes.get(StorageClientMetrics.KEY_NETWORK_PATH);

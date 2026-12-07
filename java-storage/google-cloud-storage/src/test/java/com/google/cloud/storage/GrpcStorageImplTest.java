@@ -42,9 +42,9 @@ import com.google.api.gax.rpc.ResponseObserver;
 import com.google.api.gax.rpc.ServerStreamingCallable;
 import com.google.api.gax.rpc.UnaryCallable;
 import com.google.cloud.NoCredentials;
+import com.google.cloud.ReadChannel;
 import com.google.cloud.WriteChannel;
 import com.google.cloud.storage.Acl.User;
-import com.google.cloud.storage.Retrying.Retrier;
 import com.google.cloud.storage.Storage.BucketListOption;
 import com.google.cloud.storage.Storage.CopyRequest;
 import com.google.cloud.storage.Storage.MoveBlobRequest;
@@ -52,24 +52,16 @@ import com.google.cloud.storage.UnifiedOpts.Opts;
 import com.google.common.collect.ImmutableList;
 import com.google.protobuf.ByteString;
 import com.google.protobuf.Empty;
-import com.google.storage.v2.Bucket;
 import com.google.storage.v2.ChecksummedData;
-import com.google.storage.v2.CreateBucketRequest;
-import com.google.storage.v2.DeleteBucketRequest;
-import com.google.storage.v2.DeleteObjectRequest;
-import com.google.storage.v2.GetBucketRequest;
-import com.google.storage.v2.GetObjectRequest;
 import com.google.storage.v2.ListBucketsRequest;
 import com.google.storage.v2.ListBucketsResponse;
 import com.google.storage.v2.ListObjectsRequest;
 import com.google.storage.v2.ListObjectsResponse;
-import com.google.storage.v2.MoveObjectRequest;
 import com.google.storage.v2.Object;
 import com.google.storage.v2.QueryWriteStatusRequest;
 import com.google.storage.v2.QueryWriteStatusResponse;
 import com.google.storage.v2.ReadObjectRequest;
 import com.google.storage.v2.ReadObjectResponse;
-import com.google.storage.v2.RestoreObjectRequest;
 import com.google.storage.v2.RewriteObjectRequest;
 import com.google.storage.v2.RewriteResponse;
 import com.google.storage.v2.StartResumableWriteRequest;
@@ -77,10 +69,10 @@ import com.google.storage.v2.StartResumableWriteResponse;
 import com.google.storage.v2.StorageClient;
 import com.google.storage.v2.StorageClient.ListBucketsPage;
 import com.google.storage.v2.StorageClient.ListBucketsPagedResponse;
-import com.google.storage.v2.UpdateObjectRequest;
 import com.google.storage.v2.WriteObjectRequest;
 import com.google.storage.v2.WriteObjectResponse;
 import io.grpc.Status;
+import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
 import io.opentelemetry.sdk.metrics.data.LongPointData;
 import io.opentelemetry.sdk.metrics.data.MetricData;
@@ -93,8 +85,9 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
-import java.util.Collection;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Predicate;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -105,94 +98,65 @@ public final class GrpcStorageImplTest {
 
   private static final String BUCKET_NAME = "test-bucket";
   private static final String BLOB_NAME = "test-blob";
+  private static final String BUCKET_RESOURCE = "projects/_/buckets/" + BUCKET_NAME;
 
   @Rule public final TemporaryFolder tmpDir = new TemporaryFolder();
 
   private InMemoryMetricReader reader;
-  private GrpcStorageOptions options;
+  private SdkMeterProvider provider;
   private TestStorageStub storageStub;
   private GrpcStorageImpl grpcStorage;
 
   @Before
   public void setUp() {
     reader = InMemoryMetricReader.create();
-    SdkMeterProvider provider = SdkMeterProvider.builder().registerMetricReader(reader).build();
-    options =
+    provider = SdkMeterProvider.builder().registerMetricReader(reader).build();
+    GrpcStorageOptions options =
         GrpcStorageOptions.newBuilder()
             .setMeterProvider(provider)
             .setEnableOtelMetrics(true)
+            .setEnableGrpcClientMetrics(false)
             .setProjectId("test-project")
             .setCredentials(NoCredentials.getInstance())
             .build();
 
     storageStub = new TestStorageStub();
-    StorageClient storageClient = StorageClient.create(storageStub);
-    Retrier retrier = options.createRetrier();
+    grpcStorage = newStorage(options, storageStub);
+  }
 
-    grpcStorage =
-        new GrpcStorageImpl(
-            options,
-            storageClient,
-            null,
-            ResponseContentLifecycleManager.noop(),
-            null,
-            retrier,
-            Opts.empty());
+  @After
+  public void tearDown() {
+    provider.close();
   }
 
   @Test
   public void createBucket_recordsCreateBucketOperationMetric() {
-    UnaryCallable<CreateBucketRequest, Bucket> createBucketCallable =
-        TestStorageStub.mockCallable();
-    storageStub.createBucketCallable = createBucketCallable;
-    when(createBucketCallable.call(any(CreateBucketRequest.class), any(GrpcCallContext.class)))
-        .thenReturn(Bucket.newBuilder().setName("projects/_/buckets/" + BUCKET_NAME).build());
+    storageStub.createBucketCallable = stubUnary(bucketProto(BUCKET_NAME));
 
-    com.google.cloud.storage.Bucket createdBucket = grpcStorage.create(BucketInfo.of(BUCKET_NAME));
-    assertThat(createdBucket).isNotNull();
+    assertThat(grpcStorage.create(BucketInfo.of(BUCKET_NAME))).isNotNull();
     assertOperationCount("CreateBucket", STATUS_OK, 1L);
   }
 
   @Test
   public void getBlob_recordsGetObjectOperationMetric() {
-    UnaryCallable<GetObjectRequest, Object> getObjectCallable = TestStorageStub.mockCallable();
-    storageStub.getObjectCallable = getObjectCallable;
-    when(getObjectCallable.call(any(GetObjectRequest.class), any(GrpcCallContext.class)))
-        .thenReturn(
-            Object.newBuilder()
-                .setBucket("projects/_/buckets/" + BUCKET_NAME)
-                .setName(BLOB_NAME)
-                .build());
+    storageStub.getObjectCallable = stubUnary(objectProto(BLOB_NAME));
 
-    Blob retrievedBlob = grpcStorage.get(BlobId.of(BUCKET_NAME, BLOB_NAME));
-    assertThat(retrievedBlob).isNotNull();
+    assertThat(grpcStorage.get(BlobId.of(BUCKET_NAME, BLOB_NAME))).isNotNull();
     assertOperationCount("GetObject", STATUS_OK, 1L);
   }
 
   @Test
   public void deleteBlob_recordsDeleteObjectOperationMetric() {
-    UnaryCallable<DeleteObjectRequest, Empty> deleteObjectCallable = TestStorageStub.mockCallable();
-    storageStub.deleteObjectCallable = deleteObjectCallable;
-    when(deleteObjectCallable.call(any(DeleteObjectRequest.class), any(GrpcCallContext.class)))
-        .thenReturn(Empty.getDefaultInstance());
+    storageStub.deleteObjectCallable = stubUnary(Empty.getDefaultInstance());
 
-    boolean deleted = grpcStorage.delete(BlobId.of(BUCKET_NAME, BLOB_NAME));
-    assertThat(deleted).isTrue();
+    assertThat(grpcStorage.delete(BlobId.of(BUCKET_NAME, BLOB_NAME))).isTrue();
     assertOperationCount("DeleteObject", STATUS_OK, 1L);
   }
 
   @Test
   public void updateBlob_recordsUpdateObjectOperationMetric() {
-    UnaryCallable<UpdateObjectRequest, Object> updateObjectCallable =
-        TestStorageStub.mockCallable();
-    storageStub.updateObjectCallable = updateObjectCallable;
-    when(updateObjectCallable.call(any(UpdateObjectRequest.class), any(GrpcCallContext.class)))
-        .thenReturn(
-            Object.newBuilder()
-                .setBucket("projects/_/buckets/" + BUCKET_NAME)
-                .setName(BLOB_NAME)
-                .setContentType("text/plain")
-                .build());
+    storageStub.updateObjectCallable =
+        stubUnary(objectProto(BLOB_NAME).toBuilder().setContentType("text/plain").build());
 
     Blob updatedBlob =
         grpcStorage.update(
@@ -203,32 +167,16 @@ public final class GrpcStorageImplTest {
 
   @Test
   public void restoreBlob_recordsRestoreObjectOperationMetric() {
-    UnaryCallable<RestoreObjectRequest, Object> restoreObjectCallable =
-        TestStorageStub.mockCallable();
-    storageStub.restoreObjectCallable = restoreObjectCallable;
-    when(restoreObjectCallable.call(any(RestoreObjectRequest.class), any(GrpcCallContext.class)))
-        .thenReturn(
-            Object.newBuilder()
-                .setBucket("projects/_/buckets/" + BUCKET_NAME)
-                .setName(BLOB_NAME)
-                .setGeneration(1L)
-                .build());
+    storageStub.restoreObjectCallable =
+        stubUnary(objectProto(BLOB_NAME).toBuilder().setGeneration(1L).build());
 
-    Blob restoredBlob = grpcStorage.restore(BlobId.of(BUCKET_NAME, BLOB_NAME, 1L));
-    assertThat(restoredBlob).isNotNull();
+    assertThat(grpcStorage.restore(BlobId.of(BUCKET_NAME, BLOB_NAME, 1L))).isNotNull();
     assertOperationCount("RestoreObject", STATUS_OK, 1L);
   }
 
   @Test
   public void moveBlob_recordsMoveObjectOperationMetric() {
-    UnaryCallable<MoveObjectRequest, Object> moveObjectCallable = TestStorageStub.mockCallable();
-    storageStub.moveObjectCallable = moveObjectCallable;
-    when(moveObjectCallable.call(any(MoveObjectRequest.class), any(GrpcCallContext.class)))
-        .thenReturn(
-            Object.newBuilder()
-                .setBucket("projects/_/buckets/" + BUCKET_NAME)
-                .setName("dst-blob")
-                .build());
+    storageStub.moveObjectCallable = stubUnary(objectProto("dst-blob"));
 
     Blob movedBlob =
         grpcStorage.moveBlob(
@@ -241,133 +189,97 @@ public final class GrpcStorageImplTest {
   }
 
   @Test
-  @SuppressWarnings("unchecked")
   public void deleteBlob_onNonExistentObject_returnsFalseWithErrorTypeNotFound() {
-    UnaryCallable<DeleteObjectRequest, Empty> deleteObjectCallable = TestStorageStub.mockCallable();
-    storageStub.deleteObjectCallable = deleteObjectCallable;
-    when(deleteObjectCallable.call(any(DeleteObjectRequest.class), any(GrpcCallContext.class)))
-        .thenThrow(
-            new NotFoundException(
-                "Not Found", null, GrpcStatusCode.of(Status.Code.NOT_FOUND), false));
+    storageStub.deleteObjectCallable = stubUnaryError(notFound());
 
-    boolean deleted = grpcStorage.delete(BlobId.of(BUCKET_NAME, "non-existent"));
-    assertThat(deleted).isFalse();
-
-    // Verify operations metric records STATUS_NOT_FOUND and not STATUS_OK
-    assertOperationCount("DeleteObject", STATUS_NOT_FOUND, 1L);
-    assertOperationCount("DeleteObject", STATUS_OK, 0L);
+    assertThat(grpcStorage.delete(BlobId.of(BUCKET_NAME, "non-existent"))).isFalse();
+    assertOperationNotFoundRecorded("DeleteObject");
   }
 
   @Test
   public void deleteBucket_onNonExistentBucket_returnsFalseWithErrorTypeNotFound() {
-    UnaryCallable<DeleteBucketRequest, Empty> deleteBucketCallable = TestStorageStub.mockCallable();
-    storageStub.deleteBucketCallable = deleteBucketCallable;
-    when(deleteBucketCallable.call(any(DeleteBucketRequest.class), any(GrpcCallContext.class)))
-        .thenThrow(
-            new NotFoundException(
-                "Not Found", null, GrpcStatusCode.of(Status.Code.NOT_FOUND), false));
+    storageStub.deleteBucketCallable = stubUnaryError(notFound());
 
-    boolean deleted = grpcStorage.delete(BUCKET_NAME);
-    assertThat(deleted).isFalse();
-
-    assertOperationCount("DeleteBucket", STATUS_NOT_FOUND, 1L);
-    assertOperationCount("DeleteBucket", STATUS_OK, 0L);
+    assertThat(grpcStorage.delete(BUCKET_NAME)).isFalse();
+    assertOperationNotFoundRecorded("DeleteBucket");
   }
 
   @Test
-  public void getBucketAndBlob_onNonExistent_returnsNullWithErrorTypeNotFound() {
-    UnaryCallable<GetBucketRequest, Bucket> getBucketCallable = TestStorageStub.mockCallable();
-    storageStub.getBucketCallable = getBucketCallable;
-    when(getBucketCallable.call(any(GetBucketRequest.class), any(GrpcCallContext.class)))
-        .thenThrow(
-            new NotFoundException(
-                "Not Found", null, GrpcStatusCode.of(Status.Code.NOT_FOUND), false));
+  public void getBucket_onNonExistent_returnsNullWithErrorTypeNotFound() {
+    storageStub.getBucketCallable = stubUnaryError(notFound());
 
     assertThat(grpcStorage.get(BUCKET_NAME)).isNull();
-    assertOperationCount("GetBucket", STATUS_NOT_FOUND, 1L);
-    assertOperationCount("GetBucket", STATUS_OK, 0L);
+    assertOperationNotFoundRecorded("GetBucket");
+  }
 
-    UnaryCallable<GetObjectRequest, Object> getObjectCallable = TestStorageStub.mockCallable();
-    storageStub.getObjectCallable = getObjectCallable;
-    when(getObjectCallable.call(any(GetObjectRequest.class), any(GrpcCallContext.class)))
-        .thenThrow(
-            new NotFoundException(
-                "Not Found", null, GrpcStatusCode.of(Status.Code.NOT_FOUND), false));
+  @Test
+  public void getBlob_onNonExistent_returnsNullWithErrorTypeNotFound() {
+    storageStub.getObjectCallable = stubUnaryError(notFound());
 
     assertThat(grpcStorage.get(BlobId.of(BUCKET_NAME, "non-existent"))).isNull();
-    assertOperationCount("GetObject", STATUS_NOT_FOUND, 1L);
+    assertOperationNotFoundRecorded("GetObject");
+  }
+
+  @Test
+  public void deleteBucketAcl_onNonExistent_returnsFalseWithErrorTypeNotFound() {
+    storageStub.getBucketCallable = stubUnaryError(notFound());
+
+    assertThat(grpcStorage.deleteAcl(BUCKET_NAME, User.ofAllAuthenticatedUsers())).isFalse();
+    assertOperationNotFoundRecorded("DeleteBucketACL");
+  }
+
+  @Test
+  public void deleteDefaultObjectAcl_onNonExistent_returnsFalseWithErrorTypeNotFound() {
+    storageStub.getBucketCallable = stubUnaryError(notFound());
+
+    assertThat(grpcStorage.deleteDefaultAcl(BUCKET_NAME, User.ofAllAuthenticatedUsers())).isFalse();
+    assertOperationNotFoundRecorded("DeleteDefaultObjectACL");
+  }
+
+  @Test
+  public void deleteObjectAcl_onNonExistent_returnsFalseWithErrorTypeNotFound() {
+    storageStub.getObjectCallable = stubUnaryError(notFound());
+
+    assertThat(
+            grpcStorage.deleteAcl(
+                BlobId.of(BUCKET_NAME, BLOB_NAME), User.ofAllAuthenticatedUsers()))
+        .isFalse();
+    assertOperationNotFoundRecorded("DeleteObjectACL");
+  }
+
+  @Test
+  public void internalObjectGet_doesNotEmitTopLevelOperation() {
+    storageStub.getObjectCallable = stubUnary(objectProto(BLOB_NAME));
+
+    assertThat(grpcStorage.internalObjectGet(BlobId.of(BUCKET_NAME, BLOB_NAME), Opts.empty()))
+        .isNotNull();
     assertOperationCount("GetObject", STATUS_OK, 0L);
   }
 
   @Test
-  public void deleteAclAndDefaultAcl_onNonExistent_returnsFalseWithErrorTypeNotFound() {
-    UnaryCallable<GetBucketRequest, Bucket> getBucketCallable = TestStorageStub.mockCallable();
-    storageStub.getBucketCallable = getBucketCallable;
-    when(getBucketCallable.call(any(GetBucketRequest.class), any(GrpcCallContext.class)))
-        .thenThrow(
-            new NotFoundException(
-                "Not Found", null, GrpcStatusCode.of(Status.Code.NOT_FOUND), false));
+  public void internalObjectDelete_doesNotEmitTopLevelOperation() {
+    storageStub.deleteObjectCallable = stubUnary(Empty.getDefaultInstance());
 
-    UnaryCallable<GetObjectRequest, Object> getObjectCallable = TestStorageStub.mockCallable();
-    storageStub.getObjectCallable = getObjectCallable;
-    when(getObjectCallable.call(any(GetObjectRequest.class), any(GrpcCallContext.class)))
-        .thenThrow(
-            new NotFoundException(
-                "Not Found", null, GrpcStatusCode.of(Status.Code.NOT_FOUND), false));
-
-    User entity = User.ofAllAuthenticatedUsers();
-    assertThat(grpcStorage.deleteAcl(BUCKET_NAME, entity)).isFalse();
-    assertOperationCount("DeleteBucketACL", STATUS_NOT_FOUND, 1L);
-    assertOperationCount("DeleteBucketACL", STATUS_OK, 0L);
-
-    assertThat(grpcStorage.deleteDefaultAcl(BUCKET_NAME, entity)).isFalse();
-    assertOperationCount("DeleteDefaultObjectACL", STATUS_NOT_FOUND, 1L);
-    assertOperationCount("DeleteDefaultObjectACL", STATUS_OK, 0L);
-
-    assertThat(grpcStorage.deleteAcl(BlobId.of(BUCKET_NAME, BLOB_NAME), entity)).isFalse();
-    assertOperationCount("DeleteObjectACL", STATUS_NOT_FOUND, 1L);
-    assertOperationCount("DeleteObjectACL", STATUS_OK, 0L);
-  }
-
-  @Test
-  public void pcuSubOperations_doNotEmitTopLevelOperations_andInternalObjectGetThrowsOn404() {
-    UnaryCallable<GetObjectRequest, Object> getObjectCallable = TestStorageStub.mockCallable();
-    storageStub.getObjectCallable = getObjectCallable;
-    when(getObjectCallable.call(any(GetObjectRequest.class), any(GrpcCallContext.class)))
-        .thenReturn(
-            Object.newBuilder()
-                .setBucket("projects/_/buckets/" + BUCKET_NAME)
-                .setName(BLOB_NAME)
-                .build())
-        .thenThrow(
-            new NotFoundException(
-                "Not Found", null, GrpcStatusCode.of(Status.Code.NOT_FOUND), false));
-
-    UnaryCallable<DeleteObjectRequest, Empty> deleteObjectCallable = TestStorageStub.mockCallable();
-    storageStub.deleteObjectCallable = deleteObjectCallable;
-    when(deleteObjectCallable.call(any(DeleteObjectRequest.class), any(GrpcCallContext.class)))
-        .thenReturn(Empty.getDefaultInstance());
-
-    BlobId blobId = BlobId.of(BUCKET_NAME, BLOB_NAME);
-    BlobInfo info = grpcStorage.internalObjectGet(blobId, Opts.empty());
-    assertThat(info).isNotNull();
-    grpcStorage.internalObjectDelete(blobId, Opts.empty());
-
-    assertOperationCount("GetObject", STATUS_OK, 0L);
+    grpcStorage.internalObjectDelete(BlobId.of(BUCKET_NAME, BLOB_NAME), Opts.empty());
     assertOperationCount("DeleteObject", STATUS_OK, 0L);
+  }
 
-    // Verify internalObjectGet throws on 404 rather than returning null
-    assertThrows(StorageException.class, () -> grpcStorage.internalObjectGet(blobId, Opts.empty()));
+  @Test
+  public void internalObjectGet_onNotFound_throwsWithoutTopLevelOperation() {
+    storageStub.getObjectCallable = stubUnaryError(notFound());
+
+    assertThrows(
+        StorageException.class,
+        () -> grpcStorage.internalObjectGet(BlobId.of(BUCKET_NAME, BLOB_NAME), Opts.empty()));
     assertOperationCount("GetObject", STATUS_NOT_FOUND, 0L);
   }
 
   @Test
   public void listBuckets_getNextPage_recordsSingleOperationAndMultipleAttempts() {
-    ListBucketsPage page1 = stubTwoPageListBuckets();
+    ListBucketsPage page1 = stubPagedListBuckets(storageStub, true);
 
-    Page<com.google.cloud.storage.Bucket> firstBucketPage = grpcStorage.list();
-    Page<com.google.cloud.storage.Bucket> secondBucketPage = firstBucketPage.getNextPage();
-    assertThat(secondBucketPage).isNotNull();
+    Page<Bucket> firstBucketPage = grpcStorage.list();
+    assertThat(firstBucketPage.getNextPage()).isNotNull();
     assertOperationCount("ListBuckets", STATUS_OK, 1L);
     assertAttemptCount("ListBuckets", 2L);
     verify(page1).getNextPage();
@@ -375,11 +287,9 @@ public final class GrpcStorageImplTest {
 
   @Test
   public void listBuckets_iterateAll_recordsSingleOperationAndMultipleAttempts() {
-    stubTwoPageListBuckets();
+    stubPagedListBuckets(storageStub, true);
 
-    Page<com.google.cloud.storage.Bucket> firstBucketPage = grpcStorage.list();
-    ImmutableList<com.google.cloud.storage.Bucket> allBuckets =
-        ImmutableList.copyOf(firstBucketPage.iterateAll());
+    ImmutableList<Bucket> allBuckets = ImmutableList.copyOf(grpcStorage.list().iterateAll());
     assertThat(allBuckets).hasSize(2);
     assertOperationCount("ListBuckets", STATUS_OK, 1L);
     assertAttemptCount("ListBuckets", 2L);
@@ -388,9 +298,9 @@ public final class GrpcStorageImplTest {
   @Test
   public void
       listBuckets_transformingPageDecorator_lastPageGetNextPageReturnsNull_metricsEnabled() {
-    ListBucketsPage lastPage = stubSinglePageListBuckets(storageStub);
+    ListBucketsPage lastPage = stubPagedListBuckets(storageStub, false);
 
-    Page<com.google.cloud.storage.Bucket> page = grpcStorage.list();
+    Page<Bucket> page = grpcStorage.list();
     assertThat(page.hasNextPage()).isFalse();
     assertThat(page.getNextPage()).isNull();
     verify(lastPage, never()).getNextPage();
@@ -404,23 +314,16 @@ public final class GrpcStorageImplTest {
     GrpcStorageOptions disabledOptions =
         GrpcStorageOptions.newBuilder()
             .setEnableOtelMetrics(false)
+            .setEnableGrpcClientMetrics(false)
             .setProjectId("test-project")
             .setCredentials(NoCredentials.getInstance())
             .build();
     TestStorageStub disabledStub = new TestStorageStub();
-    GrpcStorageImpl disabledStorage =
-        new GrpcStorageImpl(
-            disabledOptions,
-            StorageClient.create(disabledStub),
-            null,
-            ResponseContentLifecycleManager.noop(),
-            null,
-            disabledOptions.createRetrier(),
-            Opts.empty());
+    GrpcStorageImpl disabledStorage = newStorage(disabledOptions, disabledStub);
 
-    ListBucketsPage lastPage = stubSinglePageListBuckets(disabledStub);
+    ListBucketsPage lastPage = stubPagedListBuckets(disabledStub, false);
 
-    Page<com.google.cloud.storage.Bucket> page = disabledStorage.list();
+    Page<Bucket> page = disabledStorage.list();
     assertThat(page.hasNextPage()).isFalse();
     assertThat(page.getNextPage()).isNull();
     verify(lastPage, never()).getNextPage();
@@ -428,23 +331,19 @@ public final class GrpcStorageImplTest {
 
   @Test
   public void listBuckets_partialSuccessPagination_recordsSingleOperationAndMultipleAttempts() {
-    Bucket bucketProto1 = Bucket.newBuilder().setName("projects/_/buckets/b1").build();
-    Bucket bucketProto2 = Bucket.newBuilder().setName("projects/_/buckets/b2").build();
     UnaryCallable<ListBucketsRequest, ListBucketsResponse> listBucketsCallable =
         TestStorageStub.mockCallable();
     storageStub.listBucketsCallable = listBucketsCallable;
     when(listBucketsCallable.call(any(ListBucketsRequest.class), any(GrpcCallContext.class)))
         .thenReturn(
             ListBucketsResponse.newBuilder()
-                .addBuckets(bucketProto1)
+                .addBuckets(bucketProto("b1"))
                 .setNextPageToken("token-2")
                 .build(),
-            ListBucketsResponse.newBuilder().addBuckets(bucketProto2).build());
+            ListBucketsResponse.newBuilder().addBuckets(bucketProto("b2")).build());
 
-    Page<com.google.cloud.storage.Bucket> partialPage1 =
-        grpcStorage.list(BucketListOption.returnPartialSuccess(true));
-    Page<com.google.cloud.storage.Bucket> partialPage2 = partialPage1.getNextPage();
-    assertThat(partialPage2).isNotNull();
+    Page<Bucket> partialPage1 = grpcStorage.list(BucketListOption.returnPartialSuccess(true));
+    assertThat(partialPage1.getNextPage()).isNotNull();
     assertOperationCount("ListBuckets", STATUS_OK, 1L);
     assertAttemptCount("ListBuckets", 2L);
   }
@@ -454,102 +353,43 @@ public final class GrpcStorageImplTest {
     UnaryCallable<ListObjectsRequest, ListObjectsResponse> listObjectsCallable =
         TestStorageStub.mockCallable();
     storageStub.listObjectsCallable = listObjectsCallable;
-    Object obj1 =
-        Object.newBuilder().setBucket("projects/_/buckets/" + BUCKET_NAME).setName("o1").build();
-    Object obj2 =
-        Object.newBuilder().setBucket("projects/_/buckets/" + BUCKET_NAME).setName("o2").build();
     when(listObjectsCallable.call(any(ListObjectsRequest.class), any(GrpcCallContext.class)))
         .thenReturn(
             ListObjectsResponse.newBuilder()
-                .addObjects(obj1)
+                .addObjects(objectProto("o1"))
                 .setNextPageToken("obj-token-2")
                 .build(),
-            ListObjectsResponse.newBuilder().addObjects(obj2).build());
+            ListObjectsResponse.newBuilder().addObjects(objectProto("o2")).build());
 
     Page<Blob> firstObjectPage = grpcStorage.list(BUCKET_NAME);
-    Page<Blob> secondObjectPage = firstObjectPage.getNextPage();
-    assertThat(secondObjectPage).isNotNull();
+    assertThat(firstObjectPage.getNextPage()).isNotNull();
     assertOperationCount("ListObjects", STATUS_OK, 1L);
     assertAttemptCount("ListObjects", 2L);
   }
 
-  private ListBucketsPage stubTwoPageListBuckets() {
-    UnaryCallable<ListBucketsRequest, ListBucketsPagedResponse> listBucketsPagedCallable =
-        TestStorageStub.mockCallable();
-    storageStub.listBucketsPagedCallable = listBucketsPagedCallable;
-
-    ListBucketsPagedResponse pagedResp =
-        Mockito.mock(ListBucketsPagedResponse.class, Mockito.withSettings().withoutAnnotations());
-    ListBucketsPage page1 =
-        Mockito.mock(ListBucketsPage.class, Mockito.withSettings().withoutAnnotations());
-    ListBucketsPage page2 =
-        Mockito.mock(ListBucketsPage.class, Mockito.withSettings().withoutAnnotations());
-    Bucket bucketProto1 = Bucket.newBuilder().setName("projects/_/buckets/b1").build();
-    Bucket bucketProto2 = Bucket.newBuilder().setName("projects/_/buckets/b2").build();
-
-    when(pagedResp.getPage()).thenReturn(page1);
-    when(page1.hasNextPage()).thenReturn(true);
-    when(page1.getNextPage()).thenReturn(page2);
-    when(page1.getValues()).thenReturn(ImmutableList.of(bucketProto1));
-    when(page2.hasNextPage()).thenReturn(false);
-    when(page2.getValues()).thenReturn(ImmutableList.of(bucketProto2));
-    when(listBucketsPagedCallable.call(any(ListBucketsRequest.class), any(GrpcCallContext.class)))
-        .thenReturn(pagedResp);
-    return page1;
-  }
-
-  private ListBucketsPage stubSinglePageListBuckets(TestStorageStub stub) {
-    UnaryCallable<ListBucketsRequest, ListBucketsPagedResponse> listBucketsPagedCallable =
-        TestStorageStub.mockCallable();
-    stub.listBucketsPagedCallable = listBucketsPagedCallable;
-
-    ListBucketsPagedResponse pagedResp =
-        Mockito.mock(ListBucketsPagedResponse.class, Mockito.withSettings().withoutAnnotations());
-    ListBucketsPage lastPage =
-        Mockito.mock(ListBucketsPage.class, Mockito.withSettings().withoutAnnotations());
-    Bucket bucketProto1 = Bucket.newBuilder().setName("projects/_/buckets/b1").build();
-
-    when(pagedResp.getPage()).thenReturn(lastPage);
-    when(lastPage.hasNextPage()).thenReturn(false);
-    when(lastPage.getValues()).thenReturn(ImmutableList.of(bucketProto1));
-    when(listBucketsPagedCallable.call(any(ListBucketsRequest.class), any(GrpcCallContext.class)))
-        .thenReturn(pagedResp);
-    return lastPage;
-  }
-
   @Test
-  public void updateBucketAndBlob_withNoModifiedFields_recordsUpdateOperationMetrics() {
-    UnaryCallable<GetBucketRequest, Bucket> getBucketCallable = TestStorageStub.mockCallable();
-    storageStub.getBucketCallable = getBucketCallable;
-    when(getBucketCallable.call(any(GetBucketRequest.class), any(GrpcCallContext.class)))
-        .thenReturn(Bucket.newBuilder().setName("projects/_/buckets/" + BUCKET_NAME).build());
-
-    UnaryCallable<GetObjectRequest, Object> getObjectCallable = TestStorageStub.mockCallable();
-    storageStub.getObjectCallable = getObjectCallable;
-    when(getObjectCallable.call(any(GetObjectRequest.class), any(GrpcCallContext.class)))
-        .thenReturn(
-            Object.newBuilder()
-                .setBucket("projects/_/buckets/" + BUCKET_NAME)
-                .setName(BLOB_NAME)
-                .build());
+  public void updateBucket_withNoModifiedFields_recordsUpdateBucketOperationMetric() {
+    storageStub.getBucketCallable = stubUnary(bucketProto(BUCKET_NAME));
 
     BucketInfo unmodifiedBucket = BucketInfo.of(BUCKET_NAME);
     assertThat(unmodifiedBucket.getModifiedFields()).isEmpty();
-    com.google.cloud.storage.Bucket updatedBucket = grpcStorage.update(unmodifiedBucket);
-    assertThat(updatedBucket).isNotNull();
+    assertThat(grpcStorage.update(unmodifiedBucket)).isNotNull();
     assertOperationCount("UpdateBucket", STATUS_OK, 1L);
     assertOperationCount("GetBucket", STATUS_OK, 0L);
+  }
+
+  @Test
+  public void updateBlob_withNoModifiedFields_recordsUpdateObjectOperationMetric() {
+    storageStub.getObjectCallable = stubUnary(objectProto(BLOB_NAME));
 
     BlobInfo unmodifiedBlob = BlobInfo.newBuilder(BUCKET_NAME, BLOB_NAME).build();
     assertThat(unmodifiedBlob.getModifiedFields()).isEmpty();
-    Blob updatedBlob = grpcStorage.update(unmodifiedBlob);
-    assertThat(updatedBlob).isNotNull();
+    assertThat(grpcStorage.update(unmodifiedBlob)).isNotNull();
     assertOperationCount("UpdateObject", STATUS_OK, 1L);
     assertOperationCount("GetObject", STATUS_OK, 0L);
   }
 
   @Test
-  @SuppressWarnings("unchecked")
   public void copy_propagatesMultiContextToRetrierWithAlg() {
     UnaryCallable<RewriteObjectRequest, RewriteResponse> rewriteObjectCallable =
         TestStorageStub.mockCallable();
@@ -569,11 +409,7 @@ public final class GrpcStorageImplTest {
             .setDone(true)
             .setTotalBytesRewritten(100L)
             .setObjectSize(100L)
-            .setResource(
-                Object.newBuilder()
-                    .setBucket("projects/_/buckets/" + BUCKET_NAME)
-                    .setName("dst-blob")
-                    .build())
+            .setResource(objectProto("dst-blob"))
             .build();
 
     when(rewriteObjectCallable.call(any(RewriteObjectRequest.class), any(GrpcCallContext.class)))
@@ -586,56 +422,32 @@ public final class GrpcStorageImplTest {
                 .setTarget(BlobId.of(BUCKET_NAME, "dst-blob"))
                 .build());
 
-    // Initial step returned done=false, so top-level operation is not recorded yet
+    // Initial step returned done=false, so top-level operation is not recorded yet.
     assertThat(writer.isDone()).isFalse();
     assertOperationCount("RewriteObject", STATUS_OK, 0L);
 
-    // Copying chunk completes rewrite using bound multiContext
+    // Copying chunk completes rewrite using bound multiContext.
     writer.copyChunk();
     assertThat(writer.isDone()).isTrue();
-
-    // Multi-step operation is completed once
     assertOperationCount("RewriteObject", STATUS_OK, 1L);
 
-    // Calling getResult returns blob without double-recording
-    Blob result = writer.getResult();
-    assertThat(result).isNotNull();
+    // Calling getResult returns blob without double-recording.
+    assertThat(writer.getResult()).isNotNull();
     assertOperationCount("RewriteObject", STATUS_OK, 1L);
-
-    // Verify 2 attempts were recorded under RewriteObject
     assertAttemptCount("RewriteObject", 2L);
   }
 
   @Test
   public void readAllBytes_ioExceptionWrappedStorageException_recordsUnwrappedErrorType() {
-    stubMidStreamReadFailure(
-        new NotFoundException("Not Found", null, GrpcStatusCode.of(Status.Code.NOT_FOUND), false));
-
-    StorageException thrown =
-        assertThrows(
-            StorageException.class,
-            () -> grpcStorage.readAllBytes(BlobId.of(BUCKET_NAME, BLOB_NAME)));
-    assertThat(thrown.getCode()).isEqualTo(404);
-    assertOperationCount("ReadObject", STATUS_NOT_FOUND, 1L);
-    assertOperationCount("ReadObject", STATUS_CONNECTION_ERROR, 0L);
-    assertOperationCount("ReadObject", STATUS_OK, 0L);
+    assertReadNotFoundRecorded(() -> grpcStorage.readAllBytes(BlobId.of(BUCKET_NAME, BLOB_NAME)));
   }
 
   @Test
   public void
       downloadToOutputStream_ioExceptionWrappedStorageException_recordsUnwrappedErrorType() {
-    stubMidStreamReadFailure(
-        new NotFoundException("Not Found", null, GrpcStatusCode.of(Status.Code.NOT_FOUND), false));
-
     ByteArrayOutputStream out = new ByteArrayOutputStream();
-    StorageException thrown =
-        assertThrows(
-            StorageException.class,
-            () -> grpcStorage.downloadTo(BlobId.of(BUCKET_NAME, BLOB_NAME), out));
-    assertThat(thrown.getCode()).isEqualTo(404);
-    assertOperationCount("ReadObject", STATUS_NOT_FOUND, 1L);
-    assertOperationCount("ReadObject", STATUS_CONNECTION_ERROR, 0L);
-    assertOperationCount("ReadObject", STATUS_OK, 0L);
+    assertReadNotFoundRecorded(
+        () -> grpcStorage.downloadTo(BlobId.of(BUCKET_NAME, BLOB_NAME), out));
   }
 
   @Test
@@ -660,7 +472,19 @@ public final class GrpcStorageImplTest {
   }
 
   @Test
-  public void createFromInputStream_preservesMetricsContextAcrossCallContextMerge() {
+  public void reader_recordsReadObjectOperationMetric() throws IOException {
+    stubReadObjectSuccess("hello");
+
+    ByteBuffer dst = ByteBuffer.allocate(16);
+    try (ReadChannel channel = grpcStorage.reader(BlobId.of(BUCKET_NAME, BLOB_NAME))) {
+      assertThat(channel.read(dst)).isEqualTo(5);
+    }
+    assertOperationCount("ReadObject", STATUS_OK, 1L);
+    assertAttemptCount("ReadObject", 1L);
+  }
+
+  @Test
+  public void createInputStream_preservesMetricsContextAcrossCallContextMerge() {
     AtomicReference<GrpcCallContext> capturedCtx = captureWriteObjectContext();
 
     Blob blob =
@@ -669,18 +493,11 @@ public final class GrpcStorageImplTest {
             new ByteArrayInputStream("hello".getBytes(StandardCharsets.UTF_8)));
 
     assertThat(blob).isNotNull();
-    assertThat(capturedCtx.get()).isNotNull();
-    assertThat(
-            capturedCtx
-                .get()
-                .getCallOptions()
-                .getOption(StorageMetricsContext.GRPC_CALL_OPTIONS_KEY))
-        .isNotNull();
-    assertOperationCount("WriteObject", STATUS_OK, 1L);
+    assertWriteObjectMetricsRecorded(capturedCtx);
   }
 
   @Test
-  public void internalDirectUpload_preservesMetricsContextAcrossCallContextMerge() {
+  public void createBytes_preservesMetricsContextAcrossCallContextMerge() {
     AtomicReference<GrpcCallContext> capturedCtx = captureWriteObjectContext();
 
     Blob blob =
@@ -689,14 +506,7 @@ public final class GrpcStorageImplTest {
             "hello".getBytes(StandardCharsets.UTF_8));
 
     assertThat(blob).isNotNull();
-    assertThat(capturedCtx.get()).isNotNull();
-    assertThat(
-            capturedCtx
-                .get()
-                .getCallOptions()
-                .getOption(StorageMetricsContext.GRPC_CALL_OPTIONS_KEY))
-        .isNotNull();
-    assertOperationCount("WriteObject", STATUS_OK, 1L);
+    assertWriteObjectMetricsRecorded(capturedCtx);
   }
 
   @Test
@@ -709,14 +519,8 @@ public final class GrpcStorageImplTest {
       writer.write(ByteBuffer.wrap("hello".getBytes(StandardCharsets.UTF_8)));
     }
 
-    assertThat(capturedCtx.get()).isNotNull();
-    assertThat(
-            capturedCtx
-                .get()
-                .getCallOptions()
-                .getOption(StorageMetricsContext.GRPC_CALL_OPTIONS_KEY))
-        .isNotNull();
-    assertOperationCount("WriteObject", STATUS_OK, 1L);
+    assertWriteObjectMetricsRecorded(capturedCtx);
+    assertAttemptCount("WriteObject", 2L);
   }
 
   @Test
@@ -730,14 +534,7 @@ public final class GrpcStorageImplTest {
     Blob blob = grpcStorage.createFrom(BlobInfo.newBuilder(BUCKET_NAME, BLOB_NAME).build(), src);
 
     assertThat(blob).isNotNull();
-    assertThat(capturedCtx.get()).isNotNull();
-    assertThat(
-            capturedCtx
-                .get()
-                .getCallOptions()
-                .getOption(StorageMetricsContext.GRPC_CALL_OPTIONS_KEY))
-        .isNotNull();
-    assertOperationCount("WriteObject", STATUS_OK, 1L);
+    assertWriteObjectMetricsRecorded(capturedCtx);
   }
 
   @Test
@@ -752,14 +549,69 @@ public final class GrpcStorageImplTest {
             new ByteArrayInputStream("hello".getBytes(StandardCharsets.UTF_8)));
 
     assertThat(blob).isNotNull();
-    assertThat(capturedCtx.get()).isNotNull();
-    assertThat(
-            capturedCtx
-                .get()
-                .getCallOptions()
-                .getOption(StorageMetricsContext.GRPC_CALL_OPTIONS_KEY))
-        .isNotNull();
-    assertOperationCount("WriteObject", STATUS_OK, 1L);
+    assertWriteObjectMetricsRecorded(capturedCtx);
+  }
+
+  private static GrpcStorageImpl newStorage(GrpcStorageOptions options, TestStorageStub stub) {
+    return new GrpcStorageImpl(
+        options,
+        StorageClient.create(stub),
+        null,
+        ResponseContentLifecycleManager.noop(),
+        null,
+        options.createRetrier(),
+        Opts.empty());
+  }
+
+  private static NotFoundException notFound() {
+    return new NotFoundException(
+        "Not Found", null, GrpcStatusCode.of(Status.Code.NOT_FOUND), false);
+  }
+
+  private static com.google.storage.v2.Bucket bucketProto(String name) {
+    return com.google.storage.v2.Bucket.newBuilder().setName("projects/_/buckets/" + name).build();
+  }
+
+  private static Object objectProto(String name) {
+    return Object.newBuilder().setBucket(BUCKET_RESOURCE).setName(name).build();
+  }
+
+  private static <ReqT, RespT> UnaryCallable<ReqT, RespT> stubUnary(RespT response) {
+    UnaryCallable<ReqT, RespT> callable = TestStorageStub.mockCallable();
+    when(callable.call(any(), any(GrpcCallContext.class))).thenReturn(response);
+    return callable;
+  }
+
+  private static <ReqT, RespT> UnaryCallable<ReqT, RespT> stubUnaryError(Throwable error) {
+    UnaryCallable<ReqT, RespT> callable = TestStorageStub.mockCallable();
+    when(callable.call(any(), any(GrpcCallContext.class))).thenThrow(error);
+    return callable;
+  }
+
+  private ListBucketsPage stubPagedListBuckets(TestStorageStub stub, boolean twoPages) {
+    UnaryCallable<ListBucketsRequest, ListBucketsPagedResponse> listBucketsPagedCallable =
+        TestStorageStub.mockCallable();
+    stub.listBucketsPagedCallable = listBucketsPagedCallable;
+
+    ListBucketsPagedResponse pagedResp =
+        Mockito.mock(ListBucketsPagedResponse.class, Mockito.withSettings().withoutAnnotations());
+    ListBucketsPage page1 =
+        Mockito.mock(ListBucketsPage.class, Mockito.withSettings().withoutAnnotations());
+    when(pagedResp.getPage()).thenReturn(page1);
+    when(page1.hasNextPage()).thenReturn(twoPages);
+    when(page1.getValues()).thenReturn(ImmutableList.of(bucketProto("b1")));
+
+    if (twoPages) {
+      ListBucketsPage page2 =
+          Mockito.mock(ListBucketsPage.class, Mockito.withSettings().withoutAnnotations());
+      when(page1.getNextPage()).thenReturn(page2);
+      when(page2.hasNextPage()).thenReturn(false);
+      when(page2.getValues()).thenReturn(ImmutableList.of(bucketProto("b2")));
+    }
+
+    when(listBucketsPagedCallable.call(any(ListBucketsRequest.class), any(GrpcCallContext.class)))
+        .thenReturn(pagedResp);
+    return page1;
   }
 
   @Test
@@ -801,6 +653,28 @@ public final class GrpcStorageImplTest {
         };
   }
 
+  private void stubReadObjectSuccess(String content) {
+    storageStub.readObjectCallable =
+        new ServerStreamingCallable<ReadObjectRequest, ReadObjectResponse>() {
+          @Override
+          public void call(
+              ReadObjectRequest request,
+              ResponseObserver<ReadObjectResponse> responseObserver,
+              ApiCallContext context) {
+            responseObserver.onStart(TestUtils.nullStreamController());
+            responseObserver.onResponse(
+                ReadObjectResponse.newBuilder()
+                    .setChecksummedData(
+                        ChecksummedData.newBuilder()
+                            .setContent(ByteString.copyFromUtf8(content))
+                            .build())
+                    .setMetadata(objectProto(BLOB_NAME))
+                    .build());
+            responseObserver.onComplete();
+          }
+        };
+  }
+
   private AtomicReference<GrpcCallContext> captureWriteObjectContext() {
     AtomicReference<GrpcCallContext> capturedCtx = new AtomicReference<>();
     storageStub.writeObjectCallable =
@@ -830,12 +704,7 @@ public final class GrpcStorageImplTest {
               public void onCompleted() {
                 responseObserver.onNext(
                     WriteObjectResponse.newBuilder()
-                        .setResource(
-                            Object.newBuilder()
-                                .setBucket("projects/_/buckets/" + BUCKET_NAME)
-                                .setName(BLOB_NAME)
-                                .setSize(totalSize)
-                                .build())
+                        .setResource(objectProto(BLOB_NAME).toBuilder().setSize(totalSize).build())
                         .build());
                 responseObserver.onCompleted();
               }
@@ -845,17 +714,17 @@ public final class GrpcStorageImplTest {
     return capturedCtx;
   }
 
-  @SuppressWarnings("unchecked")
   private void stubStartResumableWrite() {
     UnaryCallable<StartResumableWriteRequest, StartResumableWriteResponse> startCallable =
         TestStorageStub.mockCallable();
     storageStub.startResumableWriteCallable = startCallable;
     when(startCallable.withDefaultCallContext(any(GrpcCallContext.class)))
         .thenReturn(startCallable);
-    when(startCallable.call(any(StartResumableWriteRequest.class)))
-        .thenReturn(StartResumableWriteResponse.newBuilder().setUploadId("upload-1").build());
+    StartResumableWriteResponse startResp =
+        StartResumableWriteResponse.newBuilder().setUploadId("upload-1").build();
+    when(startCallable.call(any(StartResumableWriteRequest.class))).thenReturn(startResp);
     when(startCallable.call(any(StartResumableWriteRequest.class), any(GrpcCallContext.class)))
-        .thenReturn(StartResumableWriteResponse.newBuilder().setUploadId("upload-1").build());
+        .thenReturn(startResp);
 
     UnaryCallable<QueryWriteStatusRequest, QueryWriteStatusResponse> queryCallable =
         TestStorageStub.mockCallable();
@@ -864,36 +733,59 @@ public final class GrpcStorageImplTest {
         .thenReturn(queryCallable);
   }
 
+  private void assertReadNotFoundRecorded(Runnable readCall) {
+    stubMidStreamReadFailure(notFound());
+    StorageException thrown = assertThrows(StorageException.class, readCall::run);
+    assertThat(thrown.getCode()).isEqualTo(404);
+    assertOperationNotFoundRecorded("ReadObject");
+    assertOperationCount("ReadObject", STATUS_CONNECTION_ERROR, 0L);
+  }
+
+  private void assertOperationNotFoundRecorded(String operation) {
+    assertOperationCount(operation, STATUS_NOT_FOUND, 1L);
+    assertOperationCount(operation, STATUS_OK, 0L);
+  }
+
+  private void assertWriteObjectMetricsRecorded(AtomicReference<GrpcCallContext> capturedCtx) {
+    assertThat(capturedCtx.get()).isNotNull();
+    assertThat(
+            capturedCtx
+                .get()
+                .getCallOptions()
+                .getOption(StorageMetricsContext.GRPC_CALL_OPTIONS_KEY))
+        .isNotNull();
+    assertOperationCount("WriteObject", STATUS_OK, 1L);
+  }
+
   private void assertOperationCount(String operation, String errorType, long expectedCount) {
-    Collection<MetricData> collected = reader.collectAllMetrics();
-    long count = 0;
-    for (MetricData md : collected) {
-      if (md.getName().equals(METRIC_GCP_STORAGE_CLIENT_OPERATIONS)) {
-        for (LongPointData point : md.getLongSumData().getPoints()) {
-          String op = point.getAttributes().get(KEY_GCP_STORAGE_OPERATION);
-          String err = point.getAttributes().get(KEY_ERROR_TYPE);
-          if (operation.equals(op) && errorType.equals(err)) {
-            count += point.getValue();
-          }
-        }
-      }
-    }
+    long count =
+        sumMetricPoints(
+            METRIC_GCP_STORAGE_CLIENT_OPERATIONS,
+            attrs ->
+                operation.equals(attrs.get(KEY_GCP_STORAGE_OPERATION))
+                    && errorType.equals(attrs.get(KEY_ERROR_TYPE)));
     assertThat(count).isEqualTo(expectedCount);
   }
 
   private void assertAttemptCount(String operation, long expectedCount) {
-    Collection<MetricData> collected = reader.collectAllMetrics();
+    long count =
+        sumMetricPoints(
+            METRIC_GCP_STORAGE_CLIENT_ATTEMPTS,
+            attrs -> operation.equals(attrs.get(KEY_GCP_STORAGE_OPERATION)));
+    assertThat(count).isEqualTo(expectedCount);
+  }
+
+  private long sumMetricPoints(String metricName, Predicate<Attributes> filter) {
     long count = 0;
-    for (MetricData md : collected) {
-      if (md.getName().equals(METRIC_GCP_STORAGE_CLIENT_ATTEMPTS)) {
+    for (MetricData md : reader.collectAllMetrics()) {
+      if (md.getName().equals(metricName)) {
         for (LongPointData point : md.getLongSumData().getPoints()) {
-          String op = point.getAttributes().get(KEY_GCP_STORAGE_OPERATION);
-          if (operation.equals(op)) {
+          if (filter.test(point.getAttributes())) {
             count += point.getValue();
           }
         }
       }
     }
-    assertThat(count).isEqualTo(expectedCount);
+    return count;
   }
 }

@@ -38,7 +38,6 @@ final class GapicCopyWriter extends CopyWriter {
   @Nullable private final StorageMetricsContext metricsContext;
 
   private RewriteResponse mostRecentResponse;
-  private boolean operationRecorded;
 
   GapicCopyWriter(
       GrpcStorageImpl storage,
@@ -54,14 +53,6 @@ final class GapicCopyWriter extends CopyWriter {
     this.mostRecentResponse = initialResponse;
     this.originalRequest = originalRequest;
     this.metricsContext = metricsContext;
-    this.operationRecorded = initialResponse.getDone();
-  }
-
-  private void recordOperation(@Nullable Throwable error) {
-    if (metricsContext != null && !operationRecorded) {
-      metricsContext.recordOperation(storage.getOptions().getStorageClientMetrics(), error);
-      operationRecorded = true;
-    }
   }
 
   @Override
@@ -121,5 +112,11 @@ final class GapicCopyWriter extends CopyWriter {
   @Override
   public RestorableState<CopyWriter> capture() {
     return CrossTransportUtils.throwHttpJsonOnly(CopyWriter.class, "capture");
+  }
+
+  private void recordOperation(@Nullable Throwable error) {
+    if (metricsContext != null) {
+      metricsContext.recordOperation(storage.getOptions().getStorageClientMetrics(), error);
+    }
   }
 }
