@@ -25,6 +25,7 @@ import io.grpc.CallOptions;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.common.AttributesBuilder;
+import io.opentelemetry.api.metrics.LongHistogram;
 import io.opentelemetry.context.Context;
 import io.opentelemetry.context.Scope;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -248,26 +249,6 @@ final class StorageMetricsContext {
     }
   }
 
-  private void recordRequestBodySize(StorageClientMetrics metrics, Attributes bodySizeAttributes) {
-    if (metrics.getRequestBodySize() == null) {
-      return;
-    }
-    long reqBytes = requestBytes.get();
-    if ("WriteObject".equals(operationName) && reqBytes >= 0) {
-      metrics.getRequestBodySize().record(reqBytes, bodySizeAttributes, otelContext);
-    }
-  }
-
-  private void recordResponseBodySize(StorageClientMetrics metrics, Attributes bodySizeAttributes) {
-    if (metrics.getResponseBodySize() == null) {
-      return;
-    }
-    long respBytes = responseBytes.get();
-    if ("ReadObject".equals(operationName) && respBytes >= 0) {
-      metrics.getResponseBodySize().record(respBytes, bodySizeAttributes, otelContext);
-    }
-  }
-
   void recordAttemptSuccess() {
     recordAttemptSuccess(this.metrics);
   }
@@ -375,6 +356,20 @@ final class StorageMetricsContext {
     this.networkPath = networkPath;
   }
 
+  private void recordRequestBodySize(StorageClientMetrics metrics, Attributes bodySizeAttributes) {
+    LongHistogram requestBodySize = metrics.getRequestBodySize();
+    if (requestBodySize != null && "WriteObject".equals(operationName)) {
+      requestBodySize.record(requestBytes.get(), bodySizeAttributes);
+    }
+  }
+
+  private void recordResponseBodySize(StorageClientMetrics metrics, Attributes bodySizeAttributes) {
+    LongHistogram responseBodySize = metrics.getResponseBodySize();
+    if (responseBodySize != null && "ReadObject".equals(operationName)) {
+      responseBodySize.record(responseBytes.get(), bodySizeAttributes);
+    }
+  }
+
   /**
    * Populates both {@code rpc.response.status_code} and {@code http.response.status_code} on
    * attempt metrics so every {@code gcp.storage.client.attempts} data point emits a consistent set
@@ -432,7 +427,7 @@ final class StorageMetricsContext {
 
   private String resolveNetworkPath() {
     String detected = this.networkPath;
-    if (detected != null && !detected.isEmpty()) {
+    if (detected != null) {
       return detected;
     }
     String path = baseAttributes.get(StorageClientMetrics.KEY_NETWORK_PATH);

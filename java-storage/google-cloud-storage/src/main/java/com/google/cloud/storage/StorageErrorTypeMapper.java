@@ -178,12 +178,17 @@ final class StorageErrorTypeMapper {
   /**
    * Extracts a positive HTTP response status code as a {@link Long} from the causal chain of {@code
    * t} (inspecting {@link StorageException} and {@link HttpResponseException}), bounded by {@link
-   * #MAX_CAUSE_DEPTH}, or returns {@code null} if no positive HTTP status code is found.
+   * #MAX_CAUSE_DEPTH}, or returns {@code null} if no positive HTTP status code is found or if an
+   * authentication exception is reached first (so token-endpoint HTTP errors are not treated as GCS
+   * responses).
    */
   static @Nullable Long extractHttpStatusCode(@Nullable Throwable t) {
     Throwable curr = t;
     int depth = 0;
     while (curr != null && depth < MAX_CAUSE_DEPTH) {
+      if (isAuthException(curr)) {
+        return null;
+      }
       if (curr instanceof StorageException) {
         int code = ((StorageException) curr).getCode();
         if (code > 0) {
@@ -439,6 +444,7 @@ final class StorageErrorTypeMapper {
       if (className.startsWith("com.google.auth.")
           || className.startsWith("com.google.api.client.auth.")
           || className.contains("GoogleAuthException")
+          || simpleName.equals("OAuthException")
           || simpleName.equals("OAuth2Exception")
           || simpleName.equals("AuthenticationException")) {
         return true;

@@ -739,6 +739,28 @@ public final class StorageErrorTypeMapperTest {
     assertThat(StorageErrorTypeMapper.extractHttpStatusCode(deep)).isNull();
   }
 
+  @Test
+  public void extractHttpStatusCode_stopsAtAuthExceptions() {
+    HttpResponseException tokenEndpointError =
+        new HttpResponseException.Builder(503, "Token Unavailable", new HttpHeaders()).build();
+    assertThat(
+            StorageErrorTypeMapper.extractHttpStatusCode(
+                new GoogleAuthException("Token refresh failed", tokenEndpointError)))
+        .isNull();
+    assertThat(
+            StorageErrorTypeMapper.extractHttpStatusCode(
+                new StorageException(
+                    0,
+                    "Auth failed",
+                    new SigningException("Token endpoint failed", tokenEndpointError))))
+        .isNull();
+    assertThat(
+            StorageErrorTypeMapper.extractHttpStatusCode(
+                new StorageException(
+                    0, "Auth failed", new OAuthException("invalid_grant", tokenEndpointError))))
+        .isNull();
+  }
+
   private static WatchdogTimeoutException createWatchdogTimeoutException() throws Exception {
     Constructor<WatchdogTimeoutException> ctor =
         WatchdogTimeoutException.class.getDeclaredConstructor(String.class, boolean.class);
@@ -759,6 +781,12 @@ public final class StorageErrorTypeMapperTest {
   private static final class CustomTokenException extends GoogleAuthException {
     CustomTokenException(String msg) {
       super(msg);
+    }
+  }
+
+  private static class OAuthException extends RuntimeException {
+    OAuthException(String msg, Throwable cause) {
+      super(msg, cause);
     }
   }
 
