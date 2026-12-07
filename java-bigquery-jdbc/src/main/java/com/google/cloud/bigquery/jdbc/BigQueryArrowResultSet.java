@@ -258,7 +258,8 @@ class BigQueryArrowResultSet extends BigQueryBaseResultSet {
     if (this.isNested) {
       if (this.currentNestedBatch == null || this.currentNestedBatch.getNestedRecords() == null) {
         throw new IllegalStateException(
-            "currentNestedBatch/JsonStringArrayList can not be null working with the nested record");
+            "currentNestedBatch/JsonStringArrayList can not be null working with the nested"
+                + " record");
       }
       if (this.nestedRowIndex < (this.toIndexExclusive - 1)) {
         /* Check if there's a next record in the array which can be read */
@@ -313,12 +314,14 @@ class BigQueryArrowResultSet extends BigQueryBaseResultSet {
         }
       } catch (SQLException ex) {
         throw new BigQueryJdbcException(
-            "Error occurred while advancing the cursor. This could happen when connection is closed while the next method is being called.",
+            "Error occurred while advancing the cursor. This could happen when connection is closed"
+                + " while the next method is being called.",
             ex);
       } catch (InterruptedException ex) {
         Thread.currentThread().interrupt();
         throw new BigQueryJdbcException(
-            "Interrupted while advancing the cursor. This could happen when connection is closed while the next method is being called.",
+            "Interrupted while advancing the cursor. This could happen when connection is closed"
+                + " while the next method is being called.",
             ex);
       }
     }

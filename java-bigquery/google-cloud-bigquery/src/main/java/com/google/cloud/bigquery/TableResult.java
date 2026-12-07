@@ -40,7 +40,7 @@ public abstract class TableResult implements Page<FieldValueList>, Serializable 
 
     /**
      * Sets the total number of rows in the complete result set, which can be more than the number
-     * of rows in the first page of results returned by {@link #getValues()}.
+     * of rows in the first page of results returned by {@link TableResult#getValues()}.
      */
     public abstract TableResult.Builder setTotalRows(Long totalRows);
 
@@ -152,8 +152,8 @@ public abstract class TableResult implements Page<FieldValueList>, Serializable 
   public abstract @Nullable Boolean getCacheHit();
 
   /**
-   * Extracts a {@link QueryStatistics} instance populated with the execution statistics available
-   * on this {@code TableResult}.
+   * Extracts a {@link JobStatistics.QueryStatistics} instance populated with the execution
+   * statistics available on this {@code TableResult}.
    *
    * @return query statistics populated from this result
    */

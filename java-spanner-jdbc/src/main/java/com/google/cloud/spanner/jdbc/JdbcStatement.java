@@ -375,7 +375,8 @@ class JdbcStatement extends AbstractJdbcStatement implements CloudSpannerJdbcSta
       return BatchType.DML;
     }
     throw JdbcSqlExceptionFactory.of(
-        "The statement is not suitable for batching. Only DML and DDL statements are allowed for batching.",
+        "The statement is not suitable for batching. Only DML and DDL statements are allowed for"
+            + " batching.",
         Code.INVALID_ARGUMENT);
   }
 
@@ -442,8 +443,19 @@ class JdbcStatement extends AbstractJdbcStatement implements CloudSpannerJdbcSta
         case DDL:
           try {
             getConnection().getSpannerConnection().startBatchDdl();
-            for (Statement statement : batchedStatements) {
-              execute(statement);
+            try {
+              for (Statement statement : batchedStatements) {
+                execute(statement);
+              }
+            } catch (Throwable bufferingError) {
+              // runBatch() clears batchMode in its own finally; only a failure while buffering
+              // leaves the DDL batch that this method started active on the connection.
+              try {
+                getConnection().getSpannerConnection().abortBatch();
+              } catch (Throwable abortError) {
+                bufferingError.addSuppressed(abortError);
+              }
+              throw bufferingError;
             }
             getConnection().getSpannerConnection().runBatch();
             long[] res = new long[batchedStatements.size()];
@@ -468,6 +480,10 @@ class JdbcStatement extends AbstractJdbcStatement implements CloudSpannerJdbcSta
           throw JdbcSqlExceptionFactory.unsupported(
               String.format("Unknown batch type: %s", this.currentBatchType.name()));
       }
+    } catch (IllegalArgumentException e) {
+      throw JdbcSqlExceptionFactory.of(e.getMessage(), Code.INVALID_ARGUMENT, e);
+    } catch (RuntimeException e) {
+      throw JdbcSqlExceptionFactory.of(e.getMessage(), Code.UNKNOWN, e);
     } finally {
       resetStatementTimeout(originalTimeout);
       batchedStatements.clear();

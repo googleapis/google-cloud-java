@@ -16,10 +16,16 @@ on:
 
 # This job intends to test the compatibility of Protobuf runtime version against modules in the monorepo.
 name: sdk-platform-java Downstream Protobuf Compatibility Check Nightly
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   setup:
     if: github.head_ref == 'release-please--branches--main' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-22.04
+    timeout-minutes: 90
     permissions:
       contents: read
     outputs:
@@ -54,6 +60,7 @@ jobs:
     # 3. Job is manually invoked via Github UI (workflow_dispatch event)
     if: github.head_ref == 'release-please--branches--main' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-22.04
+    timeout-minutes: 90
     permissions:
       contents: read
     strategy:

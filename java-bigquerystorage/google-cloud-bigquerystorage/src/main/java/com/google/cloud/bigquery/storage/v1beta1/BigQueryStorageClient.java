@@ -38,21 +38,38 @@ import java.util.concurrent.TimeUnit;
 /**
  * Service Description: BigQuery storage API.
  *
- * <p>The BigQuery storage API can be used to read data stored in BigQuery.
+ * <p>The BigQuery storage API can be used to read data stored in BigQuery. For new applications,
+ * prefer the stable {@link com.google.cloud.bigquery.storage.v1.BigQueryReadClient} in {@code v1}.
  *
- * <p>This class provides the ability to make remote calls to the backing service through method
- * calls that map to API methods. Sample code to get started:
+ * <p>Reading a table with the Storage Read API is a two-step workflow: first call {@link
+ * #createReadSession(CreateReadSessionRequest)} to divide the table into one or more read streams,
+ * then iterate through each stream's rows with {@link #readRowsCallable()}. Sample code to get
+ * started:
  *
- * <pre>
- * <code>
+ * <pre>{@code
  * try (BigQueryStorageClient bigQueryStorageClient = BigQueryStorageClient.create()) {
- *   TableReference tableReference = TableReference.newBuilder().build();
- *   String parent = "";
- *   int requestedStreams = 0;
- *   ReadSession response = bigQueryStorageClient.createReadSession(tableReference, parent, requestedStreams);
+ *   TableReference tableReference =
+ *       TableReference.newBuilder()
+ *           .setProjectId("my-project")
+ *           .setDatasetId("my-dataset")
+ *           .setTableId("my-table")
+ *           .build();
+ *   String parent = ProjectName.of("my-project").toString();
+ *   // requestedStreams = 0 lets BigQuery choose an appropriate number of parallel streams.
+ *   ReadSession session =
+ *       bigQueryStorageClient.createReadSession(tableReference, parent, 0);
+ *   if (session.getStreamsCount() > 0) {
+ *     StreamPosition readPosition =
+ *         StreamPosition.newBuilder().setStream(session.getStreams(0)).build();
+ *     ReadRowsRequest readRequest =
+ *         ReadRowsRequest.newBuilder().setReadPosition(readPosition).build();
+ *     for (ReadRowsResponse response :
+ *         bigQueryStorageClient.readRowsCallable().call(readRequest)) {
+ *       // Deserialize response.getAvroRows() using session.getAvroSchema().
+ *     }
+ *   }
  * }
- * </code>
- * </pre>
+ * }</pre>
  *
  * <p>Note: close() needs to be called on the bigQueryStorageClient object to clean up resources
  * such as threads. In the example above, try-with-resources is used, which automatically calls
@@ -74,36 +91,35 @@ import java.util.concurrent.TimeUnit;
  *
  * <p>See the individual methods for example code.
  *
- * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * <p>Many parameters require resource names to be formatted in a particular way. Use generated
+ * resource-name helper classes such as {@link ProjectName} to format and parse resource names.
  *
  * <p>This class can be customized by passing in a custom instance of BigQueryStorageSettings to
  * create(). For example:
  *
  * <p>To customize credentials:
  *
- * <pre>
- * <code>
+ * <pre>{@code
  * BigQueryStorageSettings bigQueryStorageSettings =
  *     BigQueryStorageSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
- * BigQueryStorageClient bigQueryStorageClient =
- *     BigQueryStorageClient.create(bigQueryStorageSettings);
- * </code>
- * </pre>
+ * try (BigQueryStorageClient bigQueryStorageClient =
+ *     BigQueryStorageClient.create(bigQueryStorageSettings)) {
+ *   // Use bigQueryStorageClient.
+ * }
+ * }</pre>
  *
- * To customize the endpoint:
+ * <p>To customize the endpoint:
  *
- * <pre>
- * <code>
+ * <pre>{@code
  * BigQueryStorageSettings bigQueryStorageSettings =
  *     BigQueryStorageSettings.newBuilder().setEndpoint(myEndpoint).build();
- * BigQueryStorageClient bigQueryStorageClient =
- *     BigQueryStorageClient.create(bigQueryStorageSettings);
- * </code>
- * </pre>
+ * try (BigQueryStorageClient bigQueryStorageClient =
+ *     BigQueryStorageClient.create(bigQueryStorageSettings)) {
+ *   // Use bigQueryStorageClient.
+ * }
+ * }</pre>
  */
 @BetaApi
 public class BigQueryStorageClient implements BackgroundResource {
@@ -127,7 +143,7 @@ public class BigQueryStorageClient implements BackgroundResource {
 
   /**
    * Constructs an instance of {@link BigQueryStorageClient}, using the given stub for making calls.
-   * This is for advanced usage - prefer to use BigQueryStorageSettings}.
+   * This is for advanced usage. Prefer {@link BigQueryStorageSettings} for standard configuration.
    */
   @BetaApi("A restructuring of stub classes is planned, so this may break in the future")
   public static final BigQueryStorageClient create(EnhancedBigQueryStorageStub stub) {
@@ -170,19 +186,29 @@ public class BigQueryStorageClient implements BackgroundResource {
    * <p>A particular row can be read by at most one stream. When the caller has reached the end of
    * each stream in the session, then all the data in the table has been read.
    *
-   * <p>Read sessions automatically expire 24 hours after they are created and do not require manual
-   * clean-up by the caller.
+   * <p>Read sessions automatically expire 6 hours after they are created and do not require manual
+   * clean-up by the caller. See the <a
+   * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1beta1#google.cloud.bigquery.storage.v1beta1.BigQueryStorage.CreateReadSession">CreateReadSession
+   * RPC reference</a> for the 6-hour session expiration behavior and RPC fields, and <a
+   * href="https://docs.cloud.google.com/bigquery/docs/reference/storage#create_a_session">Create a
+   * session</a> for how read sessions and their expiration window are initialized.
    *
    * <p>Sample code:
    *
-   * <pre><code>
+   * <pre>{@code
    * try (BigQueryStorageClient bigQueryStorageClient = BigQueryStorageClient.create()) {
-   *   TableReference tableReference = TableReference.newBuilder().build();
-   *   String parent = "";
+   *   TableReference tableReference =
+   *       TableReference.newBuilder()
+   *           .setProjectId("my-project")
+   *           .setDatasetId("my-dataset")
+   *           .setTableId("my-table")
+   *           .build();
+   *   String parent = ProjectName.of("my-project").toString();
    *   int requestedStreams = 0;
-   *   ReadSession response = bigQueryStorageClient.createReadSession(tableReference, parent, requestedStreams);
+   *   ReadSession response =
+   *       bigQueryStorageClient.createReadSession(tableReference, parent, requestedStreams);
    * }
-   * </code></pre>
+   * }</pre>
    *
    * @param tableReference Required. Reference to the table to read.
    * @param parent Required. String of the form "projects/your-project-id" indicating the project
@@ -216,22 +242,32 @@ public class BigQueryStorageClient implements BackgroundResource {
    * <p>A particular row can be read by at most one stream. When the caller has reached the end of
    * each stream in the session, then all the data in the table has been read.
    *
-   * <p>Read sessions automatically expire 24 hours after they are created and do not require manual
-   * clean-up by the caller.
+   * <p>Read sessions automatically expire 6 hours after they are created and do not require manual
+   * clean-up by the caller. See the <a
+   * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1beta1#google.cloud.bigquery.storage.v1beta1.BigQueryStorage.CreateReadSession">CreateReadSession
+   * RPC reference</a> for the 6-hour session expiration behavior and RPC fields, and <a
+   * href="https://docs.cloud.google.com/bigquery/docs/reference/storage#create_a_session">Create a
+   * session</a> for how read sessions and their expiration window are initialized.
    *
    * <p>Sample code:
    *
-   * <pre><code>
+   * <pre>{@code
    * try (BigQueryStorageClient bigQueryStorageClient = BigQueryStorageClient.create()) {
-   *   TableReference tableReference = TableReference.newBuilder().build();
-   *   String parent = "";
-   *   CreateReadSessionRequest request = CreateReadSessionRequest.newBuilder()
-   *     .setTableReference(tableReference)
-   *     .setParent(parent)
-   *     .build();
+   *   TableReference tableReference =
+   *       TableReference.newBuilder()
+   *           .setProjectId("my-project")
+   *           .setDatasetId("my-dataset")
+   *           .setTableId("my-table")
+   *           .build();
+   *   String parent = ProjectName.of("my-project").toString();
+   *   CreateReadSessionRequest request =
+   *       CreateReadSessionRequest.newBuilder()
+   *           .setTableReference(tableReference)
+   *           .setParent(parent)
+   *           .build();
    *   ReadSession response = bigQueryStorageClient.createReadSession(request);
    * }
-   * </code></pre>
+   * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
@@ -250,24 +286,35 @@ public class BigQueryStorageClient implements BackgroundResource {
    * <p>A particular row can be read by at most one stream. When the caller has reached the end of
    * each stream in the session, then all the data in the table has been read.
    *
-   * <p>Read sessions automatically expire 24 hours after they are created and do not require manual
-   * clean-up by the caller.
+   * <p>Read sessions automatically expire 6 hours after they are created and do not require manual
+   * clean-up by the caller. See the <a
+   * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1beta1#google.cloud.bigquery.storage.v1beta1.BigQueryStorage.CreateReadSession">CreateReadSession
+   * RPC reference</a> for the 6-hour session expiration behavior and RPC fields, and <a
+   * href="https://docs.cloud.google.com/bigquery/docs/reference/storage#create_a_session">Create a
+   * session</a> for how read sessions and their expiration window are initialized.
    *
    * <p>Sample code:
    *
-   * <pre><code>
+   * <pre>{@code
    * try (BigQueryStorageClient bigQueryStorageClient = BigQueryStorageClient.create()) {
-   *   TableReference tableReference = TableReference.newBuilder().build();
-   *   String parent = "";
-   *   CreateReadSessionRequest request = CreateReadSessionRequest.newBuilder()
-   *     .setTableReference(tableReference)
-   *     .setParent(parent)
-   *     .build();
-   *   ApiFuture&lt;ReadSession&gt; future = bigQueryStorageClient.createReadSessionCallable().futureCall(request);
+   *   TableReference tableReference =
+   *       TableReference.newBuilder()
+   *           .setProjectId("my-project")
+   *           .setDatasetId("my-dataset")
+   *           .setTableId("my-table")
+   *           .build();
+   *   String parent = ProjectName.of("my-project").toString();
+   *   CreateReadSessionRequest request =
+   *       CreateReadSessionRequest.newBuilder()
+   *           .setTableReference(tableReference)
+   *           .setParent(parent)
+   *           .build();
+   *   ApiFuture<ReadSession> future =
+   *       bigQueryStorageClient.createReadSessionCallable().futureCall(request);
    *   // Do something
    *   ReadSession response = future.get();
    * }
-   * </code></pre>
+   * }</pre>
    */
   public final UnaryCallable<CreateReadSessionRequest, ReadSession> createReadSessionCallable() {
     return stub.createReadSessionCallable();
@@ -286,19 +333,18 @@ public class BigQueryStorageClient implements BackgroundResource {
    *
    * <p>Sample code:
    *
-   * <pre><code>
+   * <pre>{@code
    * try (BigQueryStorageClient bigQueryStorageClient = BigQueryStorageClient.create()) {
-   *   StreamPosition readPosition = StreamPosition.newBuilder().build();
-   *   ReadRowsRequest request = ReadRowsRequest.newBuilder()
-   *     .setReadPosition(readPosition)
-   *     .build();
-   *
-   *   ServerStream&lt;ReadRowsResponse&gt; stream = bigQueryStorageClient.readRowsCallable().call(request);
-   *   for (ReadRowsResponse response : stream) {
-   *     // Do something when receive a response
+   *   StreamPosition readPosition = StreamPosition.newBuilder().setStream(stream).build();
+   *   ReadRowsRequest request =
+   *       ReadRowsRequest.newBuilder().setReadPosition(readPosition).build();
+   *   ServerStream<ReadRowsResponse> responses =
+   *       bigQueryStorageClient.readRowsCallable().call(request);
+   *   for (ReadRowsResponse response : responses) {
+   *     // Process each batch of rows in response.
    *   }
    * }
-   * </code></pre>
+   * }</pre>
    */
   public final ServerStreamingCallable<ReadRowsRequest, ReadRowsResponse> readRowsCallable() {
     return stub.readRowsCallable();
@@ -311,13 +357,14 @@ public class BigQueryStorageClient implements BackgroundResource {
    *
    * <p>Sample code:
    *
-   * <pre><code>
+   * <pre>{@code
    * try (BigQueryStorageClient bigQueryStorageClient = BigQueryStorageClient.create()) {
-   *   ReadSession session = ReadSession.newBuilder().build();
-   *   int requestedStreams = 0;
-   *   BatchCreateReadSessionStreamsResponse response = bigQueryStorageClient.batchCreateReadSessionStreams(session, requestedStreams);
+   *   ReadSession session = ReadSession.newBuilder().setName(sessionName).build();
+   *   int requestedStreams = 1;
+   *   BatchCreateReadSessionStreamsResponse response =
+   *       bigQueryStorageClient.batchCreateReadSessionStreams(session, requestedStreams);
    * }
-   * </code></pre>
+   * }</pre>
    *
    * @param session Required. Must be a non-expired session obtained from a call to
    *     CreateReadSession. Only the name field needs to be set.
@@ -343,17 +390,19 @@ public class BigQueryStorageClient implements BackgroundResource {
    *
    * <p>Sample code:
    *
-   * <pre><code>
+   * <pre>{@code
    * try (BigQueryStorageClient bigQueryStorageClient = BigQueryStorageClient.create()) {
-   *   ReadSession session = ReadSession.newBuilder().build();
-   *   int requestedStreams = 0;
-   *   BatchCreateReadSessionStreamsRequest request = BatchCreateReadSessionStreamsRequest.newBuilder()
-   *     .setSession(session)
-   *     .setRequestedStreams(requestedStreams)
-   *     .build();
-   *   BatchCreateReadSessionStreamsResponse response = bigQueryStorageClient.batchCreateReadSessionStreams(request);
+   *   ReadSession session = ReadSession.newBuilder().setName(sessionName).build();
+   *   int requestedStreams = 1;
+   *   BatchCreateReadSessionStreamsRequest request =
+   *       BatchCreateReadSessionStreamsRequest.newBuilder()
+   *           .setSession(session)
+   *           .setRequestedStreams(requestedStreams)
+   *           .build();
+   *   BatchCreateReadSessionStreamsResponse response =
+   *       bigQueryStorageClient.batchCreateReadSessionStreams(request);
    * }
-   * </code></pre>
+   * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
@@ -370,19 +419,21 @@ public class BigQueryStorageClient implements BackgroundResource {
    *
    * <p>Sample code:
    *
-   * <pre><code>
+   * <pre>{@code
    * try (BigQueryStorageClient bigQueryStorageClient = BigQueryStorageClient.create()) {
-   *   ReadSession session = ReadSession.newBuilder().build();
-   *   int requestedStreams = 0;
-   *   BatchCreateReadSessionStreamsRequest request = BatchCreateReadSessionStreamsRequest.newBuilder()
-   *     .setSession(session)
-   *     .setRequestedStreams(requestedStreams)
-   *     .build();
-   *   ApiFuture&lt;BatchCreateReadSessionStreamsResponse&gt; future = bigQueryStorageClient.batchCreateReadSessionStreamsCallable().futureCall(request);
+   *   ReadSession session = ReadSession.newBuilder().setName(sessionName).build();
+   *   int requestedStreams = 1;
+   *   BatchCreateReadSessionStreamsRequest request =
+   *       BatchCreateReadSessionStreamsRequest.newBuilder()
+   *           .setSession(session)
+   *           .setRequestedStreams(requestedStreams)
+   *           .build();
+   *   ApiFuture<BatchCreateReadSessionStreamsResponse> future =
+   *       bigQueryStorageClient.batchCreateReadSessionStreamsCallable().futureCall(request);
    *   // Do something
    *   BatchCreateReadSessionStreamsResponse response = future.get();
    * }
-   * </code></pre>
+   * }</pre>
    */
   public final UnaryCallable<
           BatchCreateReadSessionStreamsRequest, BatchCreateReadSessionStreamsResponse>
@@ -395,7 +446,7 @@ public class BigQueryStorageClient implements BackgroundResource {
    * Triggers the graceful termination of a single stream in a ReadSession. This API can be used to
    * dynamically adjust the parallelism of a batch processing task downwards without losing data.
    *
-   * <p>This API does not delete the stream -- it remains visible in the ReadSession, and any data
+   * <p>This API does not delete the stream. It remains visible in the ReadSession, and any data
    * processed by the stream is not released to other streams. However, no additional data will be
    * assigned to the stream once this call completes. Callers must continue reading data on the
    * stream until the end of the stream is reached so that data which has already been assigned to
@@ -406,12 +457,12 @@ public class BigQueryStorageClient implements BackgroundResource {
    *
    * <p>Sample code:
    *
-   * <pre><code>
+   * <pre>{@code
    * try (BigQueryStorageClient bigQueryStorageClient = BigQueryStorageClient.create()) {
-   *   Stream stream = Stream.newBuilder().build();
+   *   Stream stream = Stream.newBuilder().setName(streamName).build();
    *   bigQueryStorageClient.finalizeStream(stream);
    * }
-   * </code></pre>
+   * }</pre>
    *
    * @param stream Stream to finalize.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
@@ -426,7 +477,7 @@ public class BigQueryStorageClient implements BackgroundResource {
    * Triggers the graceful termination of a single stream in a ReadSession. This API can be used to
    * dynamically adjust the parallelism of a batch processing task downwards without losing data.
    *
-   * <p>This API does not delete the stream -- it remains visible in the ReadSession, and any data
+   * <p>This API does not delete the stream. It remains visible in the ReadSession, and any data
    * processed by the stream is not released to other streams. However, no additional data will be
    * assigned to the stream once this call completes. Callers must continue reading data on the
    * stream until the end of the stream is reached so that data which has already been assigned to
@@ -437,15 +488,13 @@ public class BigQueryStorageClient implements BackgroundResource {
    *
    * <p>Sample code:
    *
-   * <pre><code>
+   * <pre>{@code
    * try (BigQueryStorageClient bigQueryStorageClient = BigQueryStorageClient.create()) {
-   *   Stream stream = Stream.newBuilder().build();
-   *   FinalizeStreamRequest request = FinalizeStreamRequest.newBuilder()
-   *     .setStream(stream)
-   *     .build();
+   *   Stream stream = Stream.newBuilder().setName(streamName).build();
+   *   FinalizeStreamRequest request = FinalizeStreamRequest.newBuilder().setStream(stream).build();
    *   bigQueryStorageClient.finalizeStream(request);
    * }
-   * </code></pre>
+   * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
@@ -459,7 +508,7 @@ public class BigQueryStorageClient implements BackgroundResource {
    * Triggers the graceful termination of a single stream in a ReadSession. This API can be used to
    * dynamically adjust the parallelism of a batch processing task downwards without losing data.
    *
-   * <p>This API does not delete the stream -- it remains visible in the ReadSession, and any data
+   * <p>This API does not delete the stream. It remains visible in the ReadSession, and any data
    * processed by the stream is not released to other streams. However, no additional data will be
    * assigned to the stream once this call completes. Callers must continue reading data on the
    * stream until the end of the stream is reached so that data which has already been assigned to
@@ -470,17 +519,15 @@ public class BigQueryStorageClient implements BackgroundResource {
    *
    * <p>Sample code:
    *
-   * <pre><code>
+   * <pre>{@code
    * try (BigQueryStorageClient bigQueryStorageClient = BigQueryStorageClient.create()) {
-   *   Stream stream = Stream.newBuilder().build();
-   *   FinalizeStreamRequest request = FinalizeStreamRequest.newBuilder()
-   *     .setStream(stream)
-   *     .build();
-   *   ApiFuture&lt;Void&gt; future = bigQueryStorageClient.finalizeStreamCallable().futureCall(request);
+   *   Stream stream = Stream.newBuilder().setName(streamName).build();
+   *   FinalizeStreamRequest request = FinalizeStreamRequest.newBuilder().setStream(stream).build();
+   *   ApiFuture<Empty> future = bigQueryStorageClient.finalizeStreamCallable().futureCall(request);
    *   // Do something
    *   future.get();
    * }
-   * </code></pre>
+   * }</pre>
    */
   public final UnaryCallable<FinalizeStreamRequest, Empty> finalizeStreamCallable() {
     return stub.finalizeStreamCallable();
@@ -490,10 +537,10 @@ public class BigQueryStorageClient implements BackgroundResource {
   /**
    * Splits a given read stream into two Streams. These streams are referred to as the primary and
    * the residual of the split. The original stream can still be read from in the same manner as
-   * before. Both of the returned streams can also be read from, and the total rows return by both
+   * before. Both of the returned streams can also be read from, and the total rows returned by both
    * child streams will be the same as the rows read from the original stream.
    *
-   * <p>Moreover, the two child streams will be allocated back to back in the original Stream.
+   * <p>Additionally, the two child streams will be allocated back to back in the original Stream.
    * Concretely, it is guaranteed that for streams Original, Primary, and Residual, that
    * Original[0-j] = Primary[0-j] and Original[j-n] = Residual[0-m] once the streams have been read
    * to completion.
@@ -502,12 +549,12 @@ public class BigQueryStorageClient implements BackgroundResource {
    *
    * <p>Sample code:
    *
-   * <pre><code>
+   * <pre>{@code
    * try (BigQueryStorageClient bigQueryStorageClient = BigQueryStorageClient.create()) {
-   *   Stream originalStream = Stream.newBuilder().build();
+   *   Stream originalStream = Stream.newBuilder().setName(streamName).build();
    *   SplitReadStreamResponse response = bigQueryStorageClient.splitReadStream(originalStream);
    * }
-   * </code></pre>
+   * }</pre>
    *
    * @param originalStream Stream to split.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
@@ -522,10 +569,10 @@ public class BigQueryStorageClient implements BackgroundResource {
   /**
    * Splits a given read stream into two Streams. These streams are referred to as the primary and
    * the residual of the split. The original stream can still be read from in the same manner as
-   * before. Both of the returned streams can also be read from, and the total rows return by both
+   * before. Both of the returned streams can also be read from, and the total rows returned by both
    * child streams will be the same as the rows read from the original stream.
    *
-   * <p>Moreover, the two child streams will be allocated back to back in the original Stream.
+   * <p>Additionally, the two child streams will be allocated back to back in the original Stream.
    * Concretely, it is guaranteed that for streams Original, Primary, and Residual, that
    * Original[0-j] = Primary[0-j] and Original[j-n] = Residual[0-m] once the streams have been read
    * to completion.
@@ -534,15 +581,14 @@ public class BigQueryStorageClient implements BackgroundResource {
    *
    * <p>Sample code:
    *
-   * <pre><code>
+   * <pre>{@code
    * try (BigQueryStorageClient bigQueryStorageClient = BigQueryStorageClient.create()) {
-   *   Stream originalStream = Stream.newBuilder().build();
-   *   SplitReadStreamRequest request = SplitReadStreamRequest.newBuilder()
-   *     .setOriginalStream(originalStream)
-   *     .build();
+   *   Stream originalStream = Stream.newBuilder().setName(streamName).build();
+   *   SplitReadStreamRequest request =
+   *       SplitReadStreamRequest.newBuilder().setOriginalStream(originalStream).build();
    *   SplitReadStreamResponse response = bigQueryStorageClient.splitReadStream(request);
    * }
-   * </code></pre>
+   * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
@@ -555,10 +601,10 @@ public class BigQueryStorageClient implements BackgroundResource {
   /**
    * Splits a given read stream into two Streams. These streams are referred to as the primary and
    * the residual of the split. The original stream can still be read from in the same manner as
-   * before. Both of the returned streams can also be read from, and the total rows return by both
+   * before. Both of the returned streams can also be read from, and the total rows returned by both
    * child streams will be the same as the rows read from the original stream.
    *
-   * <p>Moreover, the two child streams will be allocated back to back in the original Stream.
+   * <p>Additionally, the two child streams will be allocated back to back in the original Stream.
    * Concretely, it is guaranteed that for streams Original, Primary, and Residual, that
    * Original[0-j] = Primary[0-j] and Original[j-n] = Residual[0-m] once the streams have been read
    * to completion.
@@ -567,17 +613,17 @@ public class BigQueryStorageClient implements BackgroundResource {
    *
    * <p>Sample code:
    *
-   * <pre><code>
+   * <pre>{@code
    * try (BigQueryStorageClient bigQueryStorageClient = BigQueryStorageClient.create()) {
-   *   Stream originalStream = Stream.newBuilder().build();
-   *   SplitReadStreamRequest request = SplitReadStreamRequest.newBuilder()
-   *     .setOriginalStream(originalStream)
-   *     .build();
-   *   ApiFuture&lt;SplitReadStreamResponse&gt; future = bigQueryStorageClient.splitReadStreamCallable().futureCall(request);
+   *   Stream originalStream = Stream.newBuilder().setName(streamName).build();
+   *   SplitReadStreamRequest request =
+   *       SplitReadStreamRequest.newBuilder().setOriginalStream(originalStream).build();
+   *   ApiFuture<SplitReadStreamResponse> future =
+   *       bigQueryStorageClient.splitReadStreamCallable().futureCall(request);
    *   // Do something
    *   SplitReadStreamResponse response = future.get();
    * }
-   * </code></pre>
+   * }</pre>
    */
   public final UnaryCallable<SplitReadStreamRequest, SplitReadStreamResponse>
       splitReadStreamCallable() {
