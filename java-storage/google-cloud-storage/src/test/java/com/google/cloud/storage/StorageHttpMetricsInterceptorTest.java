@@ -384,6 +384,22 @@ public final class StorageHttpMetricsInterceptorTest {
   }
 
   @Test
+  public void initialize_mediaDownloadClockSkew_clampsTtfbToZero() throws IOException {
+    HttpRequestInitializer interceptor = httpOptions.decorateWithMetrics(null);
+    HttpTransport transport = createAdvancingTransport(200, -250_000_000L);
+    transport
+        .createRequestFactory(interceptor)
+        .buildGetRequest(
+            new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b/o/my-obj?alt=media"))
+        .execute();
+
+    List<HistogramPointData> ttfb = ttfbPoints();
+    assertThat(ttfb).hasSize(1);
+    assertThat(ttfb.get(0).getCount()).isEqualTo(1L);
+    assertThat(ttfb.get(0).getSum()).isEqualTo(0.0);
+  }
+
+  @Test
   public void decorateWithMetrics_defaultClock_usesMonotonicNanoClock() {
     HttpStorageOptions defaultClockOptions =
         StorageOptions.http()

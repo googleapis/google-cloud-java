@@ -427,6 +427,57 @@ public final class StorageGrpcMetricsInterceptorTest {
   }
 
   @Test
+  public void interceptCall_ttfbClockSkew_clampsToZero() {
+    TestClientCall<Void, Void> testCall = new TestClientCall<>(Attributes.EMPTY);
+    TestChannel testChannel = new TestChannel(testCall);
+
+    ClientCall<Void, Void> call =
+        interceptor.interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, testChannel);
+    call.start(new TestListener<>(), new Metadata());
+
+    clock.advanceNanos(-150_000_000L);
+    testCall.deliverMessage(null);
+    testCall.close(Status.OK, new Metadata());
+
+    MetricData ttfbData = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_TTFB);
+    assertThat(ttfbData).isNotNull();
+    assertThat(ttfbData.getHistogramData().getPoints()).hasSize(1);
+    HistogramPointData ttfbPoint = ttfbData.getHistogramData().getPoints().iterator().next();
+    assertThat(ttfbPoint.getCount()).isEqualTo(1L);
+    assertThat(ttfbPoint.getSum()).isEqualTo(0.0);
+  }
+
+  @Test
+  public void interceptCall_negativeNanoClock_recordsPositiveTtfbAndDuration() {
+    clock.setNanos(-500_000_000L);
+    TestClientCall<Void, Void> testCall = new TestClientCall<>(Attributes.EMPTY);
+    TestChannel testChannel = new TestChannel(testCall);
+
+    ClientCall<Void, Void> call =
+        interceptor.interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, testChannel);
+    call.start(new TestListener<>(), new Metadata());
+
+    clock.advanceNanos(200_000_000L);
+    testCall.deliverMessage(null);
+    clock.advanceNanos(100_000_000L);
+    testCall.close(Status.OK, new Metadata());
+
+    MetricData ttfbData = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_TTFB);
+    assertThat(ttfbData).isNotNull();
+    assertThat(ttfbData.getHistogramData().getPoints()).hasSize(1);
+    assertThat(ttfbData.getHistogramData().getPoints().iterator().next().getSum())
+        .isWithin(1e-6)
+        .of(0.20);
+
+    MetricData rpcDurationData = findMetric(StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION);
+    assertThat(rpcDurationData).isNotNull();
+    assertThat(rpcDurationData.getHistogramData().getPoints()).hasSize(1);
+    assertThat(rpcDurationData.getHistogramData().getPoints().iterator().next().getSum())
+        .isWithin(1e-6)
+        .of(0.30);
+  }
+
+  @Test
   public void interceptCall_callFails_recordsErrorType() {
     TestClientCall<Void, Void> testCall = new TestClientCall<>(Attributes.EMPTY);
     TestChannel testChannel = new TestChannel(testCall);
@@ -1059,6 +1110,10 @@ public final class StorageGrpcMetricsInterceptorTest {
 
     void advanceNanos(long amount) {
       nanos.addAndGet(amount);
+    }
+
+    void setNanos(long value) {
+      nanos.set(value);
     }
   }
 }

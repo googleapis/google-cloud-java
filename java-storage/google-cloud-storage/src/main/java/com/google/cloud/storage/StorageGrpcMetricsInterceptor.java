@@ -43,8 +43,9 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
- * {@link ClientInterceptor} that records {@code rpc.client.call.duration} for every gRPC call and
- * publishes the peer-detected {@code network.path} to the call's {@link StorageMetricsContext}.
+ * {@link ClientInterceptor} that records {@code rpc.client.call.duration} and {@code
+ * gcp.storage.client.ttfb} for gRPC calls, and publishes the peer-detected {@code network.path} to
+ * the call's {@link StorageMetricsContext}.
  */
 @NullMarked
 final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
