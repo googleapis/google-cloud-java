@@ -32,25 +32,27 @@ import com.google.api.client.testing.http.MockHttpTransport;
 import com.google.api.client.testing.http.MockLowLevelHttpRequest;
 import com.google.api.client.testing.http.MockLowLevelHttpResponse;
 import com.google.api.core.ApiClock;
+import com.google.api.core.CurrentMillisClock;
+import com.google.api.core.NanoClock;
 import com.google.cloud.NoCredentials;
 import com.google.common.collect.ImmutableList;
-import com.google.common.collect.ImmutableMap;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
 import io.opentelemetry.sdk.metrics.data.HistogramPointData;
 import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
 import java.io.IOException;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
 public final class StorageHttpMetricsInterceptorTest {
 
   private InMemoryMetricReader reader;
+  private SdkMeterProvider meterProvider;
   private FakeClock clock;
   private HttpStorageOptions httpOptions;
   private StorageClientMetrics metrics;
@@ -58,8 +60,7 @@ public final class StorageHttpMetricsInterceptorTest {
   @Before
   public void setUp() {
     reader = InMemoryMetricReader.create();
-    SdkMeterProvider meterProvider =
-        SdkMeterProvider.builder().registerMetricReader(reader).build();
+    meterProvider = SdkMeterProvider.builder().registerMetricReader(reader).build();
     clock = new FakeClock();
     httpOptions =
         StorageOptions.http()
@@ -70,6 +71,13 @@ public final class StorageHttpMetricsInterceptorTest {
             .setMeterProvider(meterProvider)
             .build();
     metrics = httpOptions.getStorageClientMetrics();
+  }
+
+  @After
+  public void tearDown() {
+    if (meterProvider != null) {
+      meterProvider.close();
+    }
   }
 
   @Test
@@ -172,74 +180,123 @@ public final class StorageHttpMetricsInterceptorTest {
   }
 
   @Test
-  public void initialize_statusCodes_recordsDurationAndErrorType() throws IOException {
-    Map<Integer, String> cases =
-        ImmutableMap.of(
-            200, "OK",
-            308, "OK",
-            503, "UNAVAILABLE");
+  public void initialize_200Ok_recordsDurationAndFullAttributes() throws IOException {
+    assertStatusCodeDuration(200, StorageErrorTypeMapper.STATUS_OK);
+  }
 
-    for (int statusCode : cases.keySet()) {
-      AtomicBoolean delegateCalled = new AtomicBoolean(false);
-      AtomicBoolean execCalled = new AtomicBoolean(false);
-      AtomicBoolean respCalled = new AtomicBoolean(false);
-      HttpRequestInitializer delegate =
-          request -> {
-            delegateCalled.set(true);
-            request.setInterceptor(req -> execCalled.set(true));
-            request.setResponseInterceptor(
-                resp -> {
-                  clock.advanceNanos(50_000_000L);
-                  respCalled.set(true);
-                });
-          };
-      HttpRequestInitializer interceptor = httpOptions.decorateWithMetrics(delegate);
+  @Test
+  public void initialize_308ResumeIncomplete_recordsDurationWithErrorTypeOk() throws IOException {
+    assertStatusCodeDuration(308, StorageErrorTypeMapper.STATUS_OK);
+  }
 
-      HttpTransport transport = createAdvancingTransport(statusCode, 250_000_000L);
-      HttpRequest request =
-          transport
-              .createRequestFactory(interceptor)
-              .buildGetRequest(
-                  new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b/o/my-obj"));
-      if (statusCode != 200) {
-        request.setThrowExceptionOnExecuteError(false);
-      }
-      request.execute();
+  @Test
+  public void initialize_503ServiceUnavailable_recordsDurationWithErrorTypeUnavailable()
+      throws IOException {
+    assertStatusCodeDuration(503, "UNAVAILABLE");
+  }
 
-      assertWithMessage("status=%s", statusCode).that(delegateCalled.get()).isTrue();
-      assertWithMessage("status=%s", statusCode).that(execCalled.get()).isTrue();
-      assertWithMessage("status=%s", statusCode).that(respCalled.get()).isTrue();
+  private void assertStatusCodeDuration(int statusCode, String expectedErrorType)
+      throws IOException {
+    AtomicBoolean delegateCalled = new AtomicBoolean(false);
+    AtomicBoolean execCalled = new AtomicBoolean(false);
+    AtomicBoolean respCalled = new AtomicBoolean(false);
+    HttpRequestInitializer delegate =
+        request -> {
+          delegateCalled.set(true);
+          request.setInterceptor(req -> execCalled.set(true));
+          request.setResponseInterceptor(
+              resp -> {
+                clock.advanceNanos(50_000_000L);
+                respCalled.set(true);
+              });
+        };
+    HttpRequestInitializer interceptor = httpOptions.decorateWithMetrics(delegate);
+
+    HttpTransport transport = createAdvancingTransport(statusCode, 250_000_000L);
+    HttpRequest request =
+        transport
+            .createRequestFactory(interceptor)
+            .buildGetRequest(
+                new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b/o/my-obj"));
+    if (statusCode != 200) {
+      request.setThrowExceptionOnExecuteError(false);
     }
+    request.execute();
+
+    assertThat(delegateCalled.get()).isTrue();
+    assertThat(execCalled.get()).isTrue();
+    assertThat(respCalled.get()).isTrue();
 
     List<HistogramPointData> points = durationPoints();
-    assertThat(points).hasSize(cases.size());
-    for (Map.Entry<Integer, String> entry : cases.entrySet()) {
-      long statusCode = entry.getKey();
-      HistogramPointData point = findPointByStatus(points, statusCode);
-      assertWithMessage("status=%s", statusCode).that(point.getCount()).isEqualTo(1L);
-      assertWithMessage("status=%s", statusCode).that(point.getSum()).isWithin(1e-6).of(0.25);
+    assertThat(points).hasSize(1);
+    HistogramPointData point = points.get(0);
+    assertThat(point.getCount()).isEqualTo(1L);
+    assertThat(point.getSum()).isWithin(1e-6).of(0.25);
 
-      Attributes attrs = point.getAttributes();
-      assertThat(attrs.get(StorageClientMetrics.KEY_GCP_CLIENT_SERVICE))
-          .isEqualTo(StorageClientMetrics.SERVICE_STORAGE);
-      assertThat(attrs.get(StorageClientMetrics.KEY_GCP_CLIENT_VERSION))
-          .isEqualTo(StorageOptions.version());
-      assertThat(attrs.get(StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT))
-          .isEqualTo(StorageClientMetrics.ARTIFACT_STORAGE);
-      assertThat(attrs.get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME)).isEqualTo("http");
-      assertThat(attrs.get(StorageClientMetrics.KEY_HTTP_REQUEST_METHOD)).isEqualTo("GET");
-      assertThat(attrs.get(StorageClientMetrics.KEY_HTTP_RESPONSE_STATUS_CODE))
-          .isEqualTo(statusCode);
-      assertThat(attrs.get(StorageClientMetrics.KEY_NETWORK_PATH))
-          .isEqualTo(StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
-      assertThat(attrs.get(StorageClientMetrics.KEY_URL_TEMPLATE))
-          .isEqualTo("/storage/v1/b/{bucket}/o/{object}");
-      assertThat(attrs.get(StorageClientMetrics.KEY_SERVER_ADDRESS))
-          .isEqualTo("storage.googleapis.com");
-      assertWithMessage("status=%s", statusCode)
-          .that(attrs.get(StorageClientMetrics.KEY_ERROR_TYPE))
-          .isEqualTo(entry.getValue());
-    }
+    Attributes attrs = point.getAttributes();
+    assertThat(attrs.get(StorageClientMetrics.KEY_GCP_CLIENT_SERVICE))
+        .isEqualTo(StorageClientMetrics.SERVICE_STORAGE);
+    assertThat(attrs.get(StorageClientMetrics.KEY_GCP_CLIENT_VERSION))
+        .isEqualTo(StorageOptions.version());
+    assertThat(attrs.get(StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT))
+        .isEqualTo(StorageClientMetrics.ARTIFACT_STORAGE);
+    assertThat(attrs.get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME)).isEqualTo("http");
+    assertThat(attrs.get(StorageClientMetrics.KEY_HTTP_REQUEST_METHOD)).isEqualTo("GET");
+    assertThat(attrs.get(StorageClientMetrics.KEY_HTTP_RESPONSE_STATUS_CODE))
+        .isEqualTo((long) statusCode);
+    assertThat(attrs.get(StorageClientMetrics.KEY_NETWORK_PATH))
+        .isEqualTo(StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
+    assertThat(attrs.get(StorageClientMetrics.KEY_URL_TEMPLATE))
+        .isEqualTo("/storage/v1/b/{bucket}/o/{object}");
+    assertThat(attrs.get(StorageClientMetrics.KEY_SERVER_ADDRESS))
+        .isEqualTo("storage.googleapis.com");
+    assertThat(attrs.get(StorageClientMetrics.KEY_ERROR_TYPE)).isEqualTo(expectedErrorType);
+  }
+
+  @Test
+  public void initialize_clockSkew_clampsDurationToZero() throws IOException {
+    HttpRequestInitializer interceptor = httpOptions.decorateWithMetrics(null);
+    HttpTransport transport = createAdvancingTransport(200, -250_000_000L);
+    HttpRequest request =
+        transport
+            .createRequestFactory(interceptor)
+            .buildGetRequest(
+                new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b/o/my-obj"));
+    request.execute();
+
+    List<HistogramPointData> points = durationPoints();
+    assertThat(points).hasSize(1);
+    assertThat(points.get(0).getCount()).isEqualTo(1L);
+    assertThat(points.get(0).getSum()).isEqualTo(0.0);
+  }
+
+  @Test
+  public void constructor_currentMillisClock_fallsBackToMonotonicNanoClock() {
+    StorageHttpMetricsInterceptor millisClockInterceptor =
+        new StorageHttpMetricsInterceptor(null, metrics, CurrentMillisClock.getDefaultClock());
+    assertThat(millisClockInterceptor.getClock()).isSameInstanceAs(NanoClock.getDefaultClock());
+  }
+
+  @Test
+  public void constructor_customClock_preservesProvidedClock() {
+    StorageHttpMetricsInterceptor customClockInterceptor =
+        new StorageHttpMetricsInterceptor(null, metrics, clock);
+    assertThat(customClockInterceptor.getClock()).isSameInstanceAs(clock);
+  }
+
+  @Test
+  public void decorateWithMetrics_defaultClock_usesMonotonicNanoClock() {
+    HttpStorageOptions defaultClockOptions =
+        StorageOptions.http()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .setEnableOtelMetrics(true)
+            .setMeterProvider(meterProvider)
+            .build();
+    HttpRequestInitializer decorated = defaultClockOptions.decorateWithMetrics(null);
+    assertThat(decorated).isInstanceOf(StorageHttpMetricsInterceptor.class);
+    assertThat(((StorageHttpMetricsInterceptor) decorated).getClock())
+        .isSameInstanceAs(NanoClock.getDefaultClock());
   }
 
   @Test

@@ -26,6 +26,7 @@ import com.google.api.client.http.HttpRequestInitializer;
 import com.google.api.client.http.HttpResponseInterceptor;
 import com.google.api.client.http.HttpUnsuccessfulResponseHandler;
 import com.google.api.core.ApiClock;
+import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableSet;
 import java.io.IOException;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -57,7 +58,12 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
       @Nullable HttpRequestInitializer delegate, StorageClientMetrics metrics, ApiClock clock) {
     this.delegate = delegate;
     this.metrics = requireNonNull(metrics, "metrics cannot be null");
-    this.clock = requireNonNull(clock, "clock cannot be null");
+    this.clock = StorageClientMetrics.monotonicClock(requireNonNull(clock, "clock cannot be null"));
+  }
+
+  @VisibleForTesting
+  ApiClock getClock() {
+    return clock;
   }
 
   @Override
@@ -136,7 +142,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
 
   private void recordDuration(
       HttpRequest request, long startNanos, long endNanos, long statusCode, String errorType) {
-    double durationSeconds = (endNanos - startNanos) / 1_000_000_000.0;
+    double durationSeconds = Math.max(0L, endNanos - startNanos) / 1_000_000_000.0;
     metrics.recordHttpRequestDuration(
         durationSeconds,
         request.getRequestMethod(),
