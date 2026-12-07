@@ -223,18 +223,16 @@ public class UserCredentials extends GoogleCredentials implements IdTokenProvide
   }
 
   /**
-   * Returns the OIDC ID token included in an OAuth 2.0 token refresh response.
+   * Requests a new Google-signed OpenID Connect (OIDC) ID token for this user by exchanging the
+   * stored refresh token (without caching).
    *
-   * <p>Both {@code targetAudience} and {@code options} are ignored because <a
+   * <p>Ignores both {@code targetAudience} and {@code options} because <a
    * href="https://docs.cloud.google.com/docs/authentication/token-types#user-id-tokens">user ID
-   * tokens</a> are always scoped to the OAuth client ID rather than a custom audience. To obtain an
-   * audience-scoped ID token during local development, wrap these credentials in {@link
-   * ImpersonatedCredentials} (see <a
+   * tokens</a> always fix {@code aud} to the login app's OAuth client ID rather than your target
+   * service's URL. For a custom target audience, wrap this credential in {@link
+   * ImpersonatedCredentials} (see {@link IdTokenCredentials} and <a
    * href="https://docs.cloud.google.com/docs/authentication/get-id-token#impersonation">Generate an
-   * ID token by impersonating a service account</a>) or configure <a
-   * href="https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment#sa-impersonation">ADC
-   * with service account impersonation</a> ({@code gcloud auth application-default login
-   * --impersonate-service-account=SERVICE_ACCOUNT_EMAIL}).
+   * ID token by impersonating a service account</a>).
    *
    * <p>Throws {@code IllegalStateException} if this credential has no refresh token.
    *
@@ -242,7 +240,8 @@ public class UserCredentials extends GoogleCredentials implements IdTokenProvide
    * @param options ignored by {@code UserCredentials}
    * @return the {@link IdToken} returned by the refresh token response
    * @throws IOException if the refresh request fails, the configured universe domain is not the
-   *     default Google universe, or the token response does not include an {@code id_token}
+   *     default Google universe, or the token response does not include an {@code id_token} (for
+   *     example, if the credential was not granted the {@code openid} scope)
    */
   @Override
   public IdToken idTokenWithAudience(String targetAudience, List<Option> options)

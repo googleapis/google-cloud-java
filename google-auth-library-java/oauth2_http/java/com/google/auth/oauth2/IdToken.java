@@ -44,21 +44,27 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Represents a temporary Google-signed OpenID Connect (OIDC) ID token.
+ * Represents a temporary Google-signed OpenID Connect (OIDC) <a
+ * href="https://docs.cloud.google.com/docs/authentication/token-types#identity-tokens">ID
+ * token</a>, which is a signed JSON Web Token (JWT) proving who the caller is to a specific
+ * service, such as Cloud Run or Identity-Aware Proxy (IAP).
  *
- * <p>This class extends {@link AccessToken}. Calling {@link AccessToken#getTokenValue()
- * getTokenValue()} returns the raw encoded JWT string, and calling {@link
- * AccessToken#getExpirationTime() getExpirationTime()} returns the expiration time parsed from the
- * token's {@code exp} claim. Other JWT claims are not exposed directly on this class. Use {@link
- * TokenVerifier} to verify and read claims from an incoming token, or {@code
- * JsonWebSignature.parse} to inspect claims.
+ * <p>Unlike an <a
+ * href="https://docs.cloud.google.com/docs/authentication/token-types#access-tokens">OAuth 2.0
+ * access token</a>, which grants permissions to call Google Cloud APIs, an ID token carries signed
+ * identity fields (claims) for one target service and cannot be used to call Google Cloud APIs.
+ * This class extends {@link AccessToken} only for compatibility with {@link OAuth2Credentials}.
+ * {@link AccessToken#getTokenValue() getTokenValue()} returns the raw encoded JWT string, and
+ * {@link AccessToken#getExpirationTime() getExpirationTime()} returns the expiration time from its
+ * {@code exp} claim. Other JWT claims are not exposed directly on this class. Pass {@code
+ * getTokenValue()} to {@code JsonWebSignature.parse(JsonFactory, String)} to inspect claims on a
+ * token you requested.
  *
- * <p>The {@link #create(String) create} factory methods parse the JWT structure only. They do not
- * verify the cryptographic signature, audience, issuer, or expiration.
- *
- * <p>For more information on identity tokens, see <a
- * href="https://docs.cloud.google.com/docs/authentication/token-types#identity-tokens">Identity
- * tokens</a>.
+ * <p>To obtain an ID token from Google for outgoing requests, use {@link IdTokenCredentials} or an
+ * {@link IdTokenProvider}. The {@link #create(String) create} factory methods only parse an
+ * existing JWT string without verifying its signature, audience, issuer, or expiration. On incoming
+ * server requests, validate the token with {@link TokenVerifier} before trusting its claims (such
+ * as {@code email} or the caller ID in {@code sub}).
  *
  * @see IdTokenCredentials
  * @see TokenVerifier
@@ -80,13 +86,15 @@ public class IdToken extends AccessToken implements Serializable {
   }
 
   /**
-   * Parses an encoded JWT into an {@link IdToken} using the default JSON factory.
+   * Parses an encoded JSON Web Token (JWT) string into an {@link IdToken} using the default JSON
+   * factory.
    *
-   * <p>This method does not verify the token's signature or claims. Use {@link TokenVerifier} to
-   * validate incoming tokens. Throws {@code IllegalArgumentException} if {@code tokenValue} does
-   * not have three dot-separated JWT segments or lacks an {@code alg} header, and {@code
-   * NullPointerException} if {@code tokenValue} is {@code null} or the parsed JWT payload does not
-   * contain an {@code exp} claim.
+   * <p>Does not verify the token's signature or claims. Use {@link TokenVerifier} on incoming
+   * tokens. Throws {@code IllegalArgumentException} if {@code tokenValue} is structurally malformed
+   * (for example, does not have three dot-separated JWT segments, lacks a signing algorithm ({@code
+   * alg}) header, or has empty or non-object header or payload JSON), and {@code
+   * NullPointerException} if {@code tokenValue} is {@code null} or the payload lacks an expiration
+   * time ({@code exp}) claim.
    *
    * @param tokenValue the encoded JWT string
    * @return the parsed {@link IdToken}
@@ -97,13 +105,15 @@ public class IdToken extends AccessToken implements Serializable {
   }
 
   /**
-   * Parses an encoded JWT into an {@link IdToken} using the specified {@link JsonFactory}.
+   * Parses an encoded JSON Web Token (JWT) string into an {@link IdToken} using the specified
+   * {@link JsonFactory}.
    *
-   * <p>This method does not verify the token's signature or claims. Use {@link TokenVerifier} to
-   * validate incoming tokens. Throws {@code IllegalArgumentException} if {@code tokenValue} does
-   * not have three dot-separated JWT segments or lacks an {@code alg} header, and {@code
-   * NullPointerException} if either argument is {@code null} or the parsed JWT payload does not
-   * contain an {@code exp} claim.
+   * <p>Does not verify the token's signature or claims. Use {@link TokenVerifier} on incoming
+   * tokens. Throws {@code IllegalArgumentException} if {@code tokenValue} is structurally malformed
+   * (for example, does not have three dot-separated JWT segments, lacks a signing algorithm ({@code
+   * alg}) header, or has empty or non-object header or payload JSON), and {@code
+   * NullPointerException} if either argument is {@code null} or the payload lacks an expiration
+   * time ({@code exp}) claim.
    *
    * @param tokenValue the encoded JWT string
    * @param jsonFactory the {@link JsonFactory} used to parse the JWT

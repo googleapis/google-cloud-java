@@ -78,24 +78,26 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Verifies Google-signed JWTs, such as OpenID Connect (OIDC) ID tokens and Identity-Aware Proxy
- * (IAP) assertions.
+ * Verifies Google-signed JSON Web Tokens (JWTs) received by your server on incoming requests, such
+ * as OpenID Connect (OIDC) ID tokens (typically in {@code Authorization: Bearer}) and
+ * Identity-Aware Proxy (IAP) assertions (in {@code X-Goog-IAP-JWT-Assertion}).
  *
- * <p>Configure both the expected {@link TokenVerifier.Builder#setAudience(String) audience} and
- * {@link TokenVerifier.Builder#setIssuer(String) issuer} in production. Neither check is enabled by
- * default: if either is left unset, {@code TokenVerifier} skips validating that claim and accepts
- * any token with a valid signature regardless of audience or issuer.
+ * <p>Always configure both the expected {@link TokenVerifier.Builder#setAudience(String) audience}
+ * (your service's identifier in {@code aud}) and {@link TokenVerifier.Builder#setIssuer(String)
+ * issuer} (who signed the token in {@code iss}) in production. Both checks are skipped by default,
+ * which would accept any valid Google-signed token even if issued for another service.
  *
- * <p>Only {@code RS256} and {@code ES256} signing algorithms are supported. Unless a fixed key is
- * configured with {@link TokenVerifier.Builder#setPublicKey(PublicKey) setPublicKey}, public keys
- * are fetched from {@link TokenVerifier.Builder#setCertificatesLocation(String)
- * setCertificatesLocation} (defaulting to {@code https://www.googleapis.com/oauth2/v3/certs} for
- * {@code RS256} and {@code https://www.gstatic.com/iap/verify/public_key-jwk} for {@code ES256})
- * and cached in memory for 1 hour without refreshing on unknown key IDs. Both JWKS and X.509 PEM
- * certificate endpoints are supported.
+ * <p>For standard Google ID tokens ({@code RS256}) and IAP assertions ({@code ES256}), {@code
+ * TokenVerifier} downloads Google's published public keys automatically so you do not need to set
+ * {@link TokenVerifier.Builder#setCertificatesLocation(String) setCertificatesLocation} or {@link
+ * TokenVerifier.Builder#setPublicKey(PublicKey) setPublicKey}. Only {@code RS256} and {@code ES256}
+ * are supported. Fetched keys are cached in memory for 1 hour without refreshing early on an
+ * unknown key ID ({@code kid}). Custom certificate URLs must return either a JSON Web Key Set
+ * (JWKS, {@code {"keys": [...]}}) or a JSON map of key IDs to X.509 PEM certificate strings (not a
+ * raw PEM file).
  *
- * <p>Instances are thread-safe and cache fetched public keys internally. Reuse a single {@code
- * TokenVerifier} instance across requests rather than building a new one for each token.
+ * <p>Instances are thread-safe and cache fetched public keys internally. Reuse a single instance
+ * across requests rather than building a new one per token.
  *
  * <p>Usage:
  *
@@ -105,8 +107,14 @@ import org.jspecify.annotations.Nullable;
  *         .setAudience("https://my-service.a.run.app")
  *         .setIssuer("https://accounts.google.com")
  *         .build();
- * JsonWebSignature verified = verifier.verify(rawJwt);
- * String subject = verified.getPayload().getSubject();
+ * try {
+ *   // rawJwt is the token string extracted from the incoming request header
+ *   JsonWebSignature verified = verifier.verify(rawJwt);
+ *   // Unique ID of the authenticated user or service account (the "sub" claim)
+ *   String subject = verified.getPayload().getSubject();
+ * } catch (TokenVerifier.VerificationException | IllegalArgumentException e) {
+ *   // Reject the request (invalid signature, expired/mismatched claims, or malformed JWT)
+ * }
  * }</pre>
  *
  * <p>For more information, see <a
@@ -159,31 +167,32 @@ public class TokenVerifier {
   }
 
   /**
-   * Parses and verifies an encoded JWT.
+   * Parses and verifies an encoded JSON Web Token (JWT).
    *
    * <p>Checks performed:
    *
    * <ul>
-   *   <li>Audience exact match, if {@link TokenVerifier.Builder#setAudience(String) setAudience}
-   *       was configured.
-   *   <li>Issuer exact match, if {@link TokenVerifier.Builder#setIssuer(String) setIssuer} was
-   *       configured.
-   *   <li>Expiration ({@code exp} claim), rejecting tokens expired at or before the current second
-   *       according to the configured clock. If the token has no {@code exp} claim, this check is
-   *       skipped.
-   *   <li>Signing algorithm is {@code RS256} or {@code ES256}.
-   *   <li>Cryptographic signature against the configured {@link
-   *       TokenVerifier.Builder#setPublicKey(PublicKey) publicKey} or the public key matching the
-   *       JWT header's {@code kid} from the certificate URL.
+   *   <li>Audience ({@code aud}) exact match, if {@link TokenVerifier.Builder#setAudience(String)
+   *       setAudience} was configured.
+   *   <li>Issuer ({@code iss}) exact match, if {@link TokenVerifier.Builder#setIssuer(String)
+   *       setIssuer} was configured.
+   *   <li>Expiration ({@code exp}), rejecting tokens expired at or before the current second
+   *       according to the configured clock. Skipped if the token has no {@code exp} claim.
+   *   <li>Signing algorithm ({@code alg} header) is {@code RS256} or {@code ES256}.
+   *   <li>Cryptographic signature against the key from {@link
+   *       TokenVerifier.Builder#setPublicKey(PublicKey) setPublicKey}, or the public key matching
+   *       the header's key ID ({@code kid}) from the certificate URL.
    * </ul>
    *
-   * <p>This method does not validate {@code iat} or {@code nbf} claims and applies no clock skew
-   * tolerance to {@code exp}. Inspect additional claims on the returned {@link JsonWebSignature} as
-   * needed.
+   * <p>Does not check issued-at ({@code iat}) or not-before ({@code nbf}) timestamps and applies no
+   * clock-skew grace period to {@code exp}. Inspect additional claims on the returned {@link
+   * JsonWebSignature} as needed.
    *
-   * <p>Throws {@code IllegalArgumentException} if {@code token} does not have three dot-separated
-   * JWT segments or lacks an {@code alg} header, and {@code NullPointerException} if {@code token}
-   * is {@code null}, rather than {@link TokenVerifier.VerificationException VerificationException}.
+   * <p>Throws {@code IllegalArgumentException} if {@code token} is structurally malformed (for
+   * example, is not a three-part JWT ({@code header.payload.signature}), lacks a signing algorithm
+   * ({@code alg}) header, or has empty or non-object header or payload JSON), and {@code
+   * NullPointerException} if {@code token} is {@code null}, rather than {@link
+   * TokenVerifier.VerificationException VerificationException}.
    *
    * @param token the encoded JWT string to verify
    * @return the verified {@link JsonWebSignature} for reading additional claims
@@ -265,8 +274,10 @@ public class TokenVerifier {
    *
    * <p>Obtain an instance via {@link TokenVerifier#newBuilder() TokenVerifier.newBuilder()}, which
    * configures the default system clock and HTTP transport factory. Calling {@code new
-   * TokenVerifier.Builder()} directly leaves those unset and causes {@link
-   * TokenVerifier#verify(String) verify(String)} to throw {@code NullPointerException}.
+   * TokenVerifier.Builder()} directly leaves both unset, causing {@link
+   * TokenVerifier#verify(String) verify(String)} to fail (throwing {@code NullPointerException}
+   * during expiration checks or {@link TokenVerifier.VerificationException VerificationException}
+   * when fetching keys) unless you set them explicitly.
    */
   public static class Builder {
     private String audience;
@@ -277,10 +288,11 @@ public class TokenVerifier {
     private HttpTransportFactory httpTransportFactory;
 
     /**
-     * Sets the expected {@code aud} claim to verify using exact string equality (tokens whose
-     * {@code aud} claim is a JSON array will not match).
+     * Sets the expected audience ({@code aud}) claim identifying your service, verified using exact
+     * string equality (for example, a Cloud Run service URL or an IAP signed-header audience
+     * string). Tokens whose {@code aud} claim is a JSON array will not match.
      *
-     * <p>If not set, audience verification is skipped.
+     * <p>Defaults to {@code null} (audience verification is skipped).
      *
      * @param audience the expected audience claim
      * @return this builder
@@ -291,11 +303,13 @@ public class TokenVerifier {
     }
 
     /**
-     * Overrides the URL used to fetch published public keys (JWKS or X.509 PEM certificate map).
+     * Overrides the URL used to fetch published public keys, formatted as either a JSON Web Key Set
+     * (JWKS) or a JSON map of key IDs ({@code kid}) to X.509 PEM certificate strings.
      *
-     * <p>If not set, defaults to {@code https://www.googleapis.com/oauth2/v3/certs} for {@code
-     * RS256} tokens and {@code https://www.gstatic.com/iap/verify/public_key-jwk} for {@code ES256}
-     * tokens. Ignored if {@link #setPublicKey(PublicKey) setPublicKey} is also set.
+     * <p>Defaults to {@code null}, which uses Google's OIDC keys ({@code
+     * https://www.googleapis.com/oauth2/v3/certs}) for {@code RS256} tokens and IAP's keys ({@code
+     * https://www.gstatic.com/iap/verify/public_key-jwk}) for {@code ES256} tokens. Ignored if
+     * {@link #setPublicKey(PublicKey) setPublicKey} is also set.
      *
      * @param certificatesLocation URL serving published public keys
      * @return this builder
@@ -306,11 +320,11 @@ public class TokenVerifier {
     }
 
     /**
-     * Sets the expected {@code iss} claim to verify using exact string equality (for example,
-     * {@code "https://accounts.google.com"} for Google OIDC ID tokens or {@code
-     * "https://cloud.google.com/iap"} for IAP assertions).
+     * Sets the expected issuer ({@code iss}) claim identifying who signed the token, verified using
+     * exact string equality (for example, {@code "https://accounts.google.com"} for Google OIDC ID
+     * tokens or {@code "https://cloud.google.com/iap"} for IAP assertions).
      *
-     * <p>If not set, issuer verification is skipped.
+     * <p>Defaults to {@code null} (issuer verification is skipped).
      *
      * @param issuer the expected issuer claim
      * @return this builder
@@ -321,10 +335,13 @@ public class TokenVerifier {
     }
 
     /**
-     * Sets a fixed {@link PublicKey} for verifying the JWT signature.
+     * Sets a fixed {@link PublicKey} for verifying the JWT signature instead of fetching keys from
+     * a URL (for example, in unit tests).
      *
-     * <p>When set, this key is used directly and both {@link #setCertificatesLocation(String)
-     * setCertificatesLocation} and the JWT header's {@code kid} are ignored.
+     * <p>Defaults to {@code null}, in which case public keys are fetched by key ID ({@code kid})
+     * from the certificate URL. When set, this key is used directly and both {@link
+     * #setCertificatesLocation(String) setCertificatesLocation} and the JWT header's {@code kid}
+     * are ignored.
      *
      * @param publicKey the public key to validate the signature
      * @return this builder

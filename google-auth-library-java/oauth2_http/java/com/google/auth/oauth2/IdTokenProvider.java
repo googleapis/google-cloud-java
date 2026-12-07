@@ -37,15 +37,16 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Interface for credentials that can issue Google-signed OpenID Connect (OIDC) ID tokens.
+ * Interface for credentials that can issue Google-signed OpenID Connect (OIDC) {@link IdToken}
+ * instances.
  *
- * <p>Implementations include {@link ServiceAccountCredentials}, {@link ComputeEngineCredentials},
- * {@link ImpersonatedCredentials}, and {@link UserCredentials} (which ignores {@code
- * targetAudience}). Wrap a provider in {@link IdTokenCredentials} to cache, automatically refresh,
- * and attach ID tokens to outgoing requests.
- *
- * <p>For details on getting ID tokens in different environments, see <a
- * href="https://docs.cloud.google.com/docs/authentication/get-id-token">Get an ID token</a>.
+ * <p>Most callers should wrap a provider in {@link IdTokenCredentials} to cache, refresh, and
+ * attach tokens automatically rather than calling {@link #idTokenWithAudience(String, List)
+ * idTokenWithAudience} directly. Built-in implementations are {@link ServiceAccountCredentials},
+ * {@link ComputeEngineCredentials}, {@link ImpersonatedCredentials}, and {@link UserCredentials}
+ * (which ignores {@code targetAudience}). See {@link IdTokenCredentials} and <a
+ * href="https://docs.cloud.google.com/docs/authentication/get-id-token">Get an ID token</a> for
+ * credential-selection details.
  *
  * @see IdTokenCredentials
  * @see IdToken
@@ -68,28 +69,27 @@ public interface IdTokenProvider {
    */
   public enum Option {
     /**
-     * Requests full metadata claims ({@code format=full}) in the ID token, including project and
-     * instance details. Supported only by {@link ComputeEngineCredentials} because {@code format}
-     * is a query parameter of the Compute Engine metadata server's <a
-     * href="https://docs.cloud.google.com/compute/docs/instances/verifying-instance-identity#request_signature">instance
-     * identity endpoint</a>.
+     * Requests Compute Engine project and VM metadata claims ({@code format=full}) from the <a
+     * href="https://docs.cloud.google.com/compute/docs/instances/verifying-instance-identity#request_signature">metadata
+     * server instance identity endpoint</a>. Defaults to omitted ({@code format=standard}, unless
+     * certificate binding is active, which automatically requests {@code format=full}). Supported
+     * only by {@link ComputeEngineCredentials}.
      */
     FORMAT_FULL("formatFull"),
     /**
-     * Requests VM license codes ({@code licenses=TRUE}, which also enables {@code format=full}) in
-     * the ID token. Supported only by {@link ComputeEngineCredentials} because {@code licenses} is
-     * a query parameter of the Compute Engine metadata server's <a
-     * href="https://docs.cloud.google.com/compute/docs/instances/verifying-instance-identity#request_signature">instance
-     * identity endpoint</a>.
+     * Requests VM license codes ({@code licenses=TRUE}, which also enables {@code format=full})
+     * from the <a
+     * href="https://docs.cloud.google.com/compute/docs/instances/verifying-instance-identity#request_signature">metadata
+     * server instance identity endpoint</a>. Defaults to omitted ({@code licenses=FALSE}).
+     * Supported only by {@link ComputeEngineCredentials}.
      */
     LICENSES_TRUE("licensesTrue"),
     /**
-     * Requests that the impersonated service account's {@code email} and {@code email_verified}
-     * claims be included in the ID token ({@code includeEmail=true}). Supported only by {@link
-     * ImpersonatedCredentials} because {@code includeEmail} is a request field of the IAM
-     * Credentials API's <a
-     * href="https://docs.cloud.google.com/iam/docs/reference/credentials/rest/v1/projects.serviceAccounts/generateIdToken#body.request_body.FIELDS.include_email">projects.serviceAccounts.generateIdToken</a>
-     * method.
+     * Requests {@code email} and {@code email_verified} claims ({@code includeEmail=true}) via the
+     * IAM Credentials API's <a
+     * href="https://docs.cloud.google.com/iam/docs/reference/credentials/rest/v1/projects.serviceAccounts/generateIdToken#body.request_body.FIELDS.include_email">generateIdToken</a>
+     * method. Defaults to omitted ({@code includeEmail=false}). Supported only by {@link
+     * ImpersonatedCredentials}.
      */
     INCLUDE_EMAIL("includeEmail"),
     /**
@@ -100,9 +100,9 @@ public interface IdTokenProvider {
      *
      * <p>When an agent identity certificate is available, {@link ComputeEngineCredentials} requests
      * certificate-bound ID tokens by default. A bound ID token is only accepted by targets that
-     * authenticate the caller over mTLS with the same certificate. Pass this option for targets
-     * that are called over standard (non-mTLS) HTTPS, for example a Cloud Run service reached
-     * through its {@code *.run.app} URL or a custom domain.
+     * authenticate the caller over mutual TLS (mTLS) with the same certificate. Pass this option
+     * for targets that are called over standard (non-mTLS) HTTPS, for example a Cloud Run service
+     * reached through its {@code *.run.app} URL or a custom domain.
      *
      * <p>Unlike the {@code GOOGLE_API_ENABLE_RUNTIME_BOUND_TOKEN=false} environment variable, which
      * globally disables certificate-bound access tokens and ID tokens across the entire process,
@@ -135,18 +135,21 @@ public interface IdTokenProvider {
   }
 
   /**
-   * Returns a Google-signed OpenID Connect (OIDC) ID token for the given target audience.
+   * Requests a new Google-signed OpenID Connect (OIDC) ID token for the given target audience
+   * without caching.
    *
    * <p>All built-in providers except {@link UserCredentials} require a non-null {@code
-   * targetAudience} and set it as the token's {@code aud} claim. {@code UserCredentials} ignores
-   * {@code targetAudience} and returns an ID token whose {@code aud} claim is the credential's
-   * OAuth client ID.
+   * targetAudience} and set it as the token's {@code aud} (audience) claim identifying the target
+   * service. {@code UserCredentials} ignores {@code targetAudience} and sets {@code aud} to the
+   * login app's OAuth client ID instead.
    *
-   * @param targetAudience the single target audience string for the issued ID token (multiple
-   *     audiences are not supported). Ignored by {@link UserCredentials}.
+   * @param targetAudience the single target audience string for the issued ID token (for example, a
+   *     Cloud Run service URL). Multiple audiences are not supported. Ignored by {@link
+   *     UserCredentials}.
    * @param options optional provider-specific options, or {@code null} to use provider defaults.
    *     Unsupported options are ignored.
-   * @return the issued {@link IdToken}, including the encoded JWT and its expiration time
+   * @return the issued {@link IdToken}, including the encoded JSON Web Token (JWT) and its
+   *     expiration time
    * @throws IOException if requesting or parsing the ID token fails
    */
   IdToken idTokenWithAudience(@Nullable String targetAudience, @Nullable List<Option> options)
