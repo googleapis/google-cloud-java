@@ -151,8 +151,11 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
                   metrics.recordRpcCallDuration(
                       otelContext, durationSeconds, rpcMethod, statusCode, networkPath, errorType);
                 } finally {
-                  releaseActive();
-                  super.onClose(status, trailers);
+                  try {
+                    releaseActive();
+                  } finally {
+                    super.onClose(status, trailers);
+                  }
                 }
               }
             },

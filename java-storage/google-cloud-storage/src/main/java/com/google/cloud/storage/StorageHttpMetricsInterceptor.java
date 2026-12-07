@@ -244,7 +244,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
               existingResp.interceptResponse(response);
             }
           } finally {
-            if (response.getRequest() == request && recorded.compareAndSet(false, true)) {
+            if (recorded.compareAndSet(false, true)) {
               metrics.recordRequestActive(activeOtelContext.get(), activeOperationName.get(), -1L);
               recordResponse(
                   request,
@@ -420,9 +420,6 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     String path = url.getRawPath();
     if (path == null || path.isEmpty()) {
       return "/";
-    }
-    while (path.length() > 1 && path.startsWith("//")) {
-      path = path.substring(1);
     }
     String host = url.getHost();
     if (host != null

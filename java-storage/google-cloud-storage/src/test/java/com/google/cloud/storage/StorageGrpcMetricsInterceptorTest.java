@@ -574,18 +574,7 @@ public final class StorageGrpcMetricsInterceptorTest {
 
   @Test
   public void interceptCall_requestActive_tracksInFlightAndBalancesOnClose() {
-    StorageClientMetrics debugMetrics =
-        StorageOptions.grpc()
-            .setProjectId("test-project")
-            .setCredentials(NoCredentials.getInstance())
-            .setEnableGrpcClientMetrics(false)
-            .setEnableOtelMetrics(true)
-            .setEnableOtelDebugMetrics(true)
-            .setMeterProvider(meterProvider)
-            .build()
-            .getStorageClientMetrics();
-    StorageGrpcMetricsInterceptor debugInterceptor =
-        new StorageGrpcMetricsInterceptor(debugMetrics, clock);
+    StorageGrpcMetricsInterceptor debugInterceptor = createDebugInterceptor();
 
     TestClientCall<Void, Void> okCall = new TestClientCall<>(Attributes.EMPTY);
     ClientCall<Void, Void> wrappedOk =
@@ -625,18 +614,7 @@ public final class StorageGrpcMetricsInterceptorTest {
 
   @Test
   public void interceptCall_requestActive_balancesWhenStartThrows() {
-    StorageClientMetrics debugMetrics =
-        StorageOptions.grpc()
-            .setProjectId("test-project")
-            .setCredentials(NoCredentials.getInstance())
-            .setEnableGrpcClientMetrics(false)
-            .setEnableOtelMetrics(true)
-            .setEnableOtelDebugMetrics(true)
-            .setMeterProvider(meterProvider)
-            .build()
-            .getStorageClientMetrics();
-    StorageGrpcMetricsInterceptor debugInterceptor =
-        new StorageGrpcMetricsInterceptor(debugMetrics, clock);
+    StorageGrpcMetricsInterceptor debugInterceptor = createDebugInterceptor();
     IllegalStateException failure = new IllegalStateException("start failed");
     Channel throwingChannel = Mockito.mock(Channel.class);
     @SuppressWarnings("unchecked")
@@ -657,18 +635,7 @@ public final class StorageGrpcMetricsInterceptorTest {
 
   @Test
   public void interceptCall_requestActive_releasesOnceWhenClosedInlineBeforeStartThrows() {
-    StorageClientMetrics debugMetrics =
-        StorageOptions.grpc()
-            .setProjectId("test-project")
-            .setCredentials(NoCredentials.getInstance())
-            .setEnableGrpcClientMetrics(false)
-            .setEnableOtelMetrics(true)
-            .setEnableOtelDebugMetrics(true)
-            .setMeterProvider(meterProvider)
-            .build()
-            .getStorageClientMetrics();
-    StorageGrpcMetricsInterceptor debugInterceptor =
-        new StorageGrpcMetricsInterceptor(debugMetrics, clock);
+    StorageGrpcMetricsInterceptor debugInterceptor = createDebugInterceptor();
     IllegalStateException failure = new IllegalStateException("start failed after close");
     Channel throwingChannel = Mockito.mock(Channel.class);
     @SuppressWarnings("unchecked")
@@ -986,13 +953,6 @@ public final class StorageGrpcMetricsInterceptorTest {
     assertThat(extractInterceptorProvider(disabledDefaultChannelProvider)).isNull();
   }
 
-  private LongPointData requestActivePoint() {
-    MetricData metric = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_ACTIVE);
-    assertThat(metric).isNotNull();
-    assertThat(metric.getLongSumData().getPoints()).hasSize(1);
-    return metric.getLongSumData().getPoints().iterator().next();
-  }
-
   @Test
   public void fakeServer_get_recordsRpcCallDurationAndAttemptLabels() throws Exception {
     try (FakeServer fakeServer = FakeServer.of(fakeService());
@@ -1177,6 +1137,27 @@ public final class StorageGrpcMetricsInterceptorTest {
         .filter(m -> m.getName().equals(name))
         .findFirst()
         .orElse(null);
+  }
+
+  private StorageGrpcMetricsInterceptor createDebugInterceptor() {
+    StorageClientMetrics debugMetrics =
+        StorageOptions.grpc()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .setEnableGrpcClientMetrics(false)
+            .setEnableOtelMetrics(true)
+            .setEnableOtelDebugMetrics(true)
+            .setMeterProvider(meterProvider)
+            .build()
+            .getStorageClientMetrics();
+    return new StorageGrpcMetricsInterceptor(debugMetrics, clock);
+  }
+
+  private LongPointData requestActivePoint() {
+    MetricData metric = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_ACTIVE);
+    assertThat(metric).isNotNull();
+    assertThat(metric.getLongSumData().getPoints()).hasSize(1);
+    return metric.getLongSumData().getPoints().iterator().next();
   }
 
   private static StorageClientMetrics metricsWithHistogram(DoubleHistogram histogram) {

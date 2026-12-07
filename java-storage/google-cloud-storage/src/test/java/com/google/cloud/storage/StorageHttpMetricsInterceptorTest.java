@@ -1055,19 +1055,17 @@ public final class StorageHttpMetricsInterceptorTest {
   }
 
   @Test
-  public void initialize_requestActive_401RefreshRetryTracksInFlightAndBalances()
-      throws IOException {
-    StorageClientMetrics debugMetrics =
-        httpOptions.toBuilder().setEnableOtelDebugMetrics(true).build().getStorageClientMetrics();
+  public void initialize_requestActive_401RetryTracksInFlightAndBalances() throws IOException {
+    StorageHttpMetricsInterceptor debugInterceptor =
+        new StorageHttpMetricsInterceptor(
+            request ->
+                request.setUnsuccessfulResponseHandler(
+                    (req, response, supportsRetry) -> response.getStatusCode() == 401),
+            debugMetrics(),
+            clock);
 
     AtomicLong observedInFlight = new AtomicLong(-1L);
     AtomicBoolean firstAttempt = new AtomicBoolean(true);
-    HttpRequestInitializer retryDelegate =
-        request ->
-            request.setUnsuccessfulResponseHandler(
-                (req, response, supportsRetry) -> response.getStatusCode() == 401);
-    StorageHttpMetricsInterceptor debugInterceptor =
-        new StorageHttpMetricsInterceptor(retryDelegate, debugMetrics, clock);
 
     HttpTransport retryTransport =
         new MockHttpTransport() {
@@ -1097,12 +1095,11 @@ public final class StorageHttpMetricsInterceptorTest {
 
   @Test
   public void initialize_requestActive_ioExceptionRetryBalances() throws IOException {
-    StorageClientMetrics debugMetrics =
-        httpOptions.toBuilder().setEnableOtelDebugMetrics(true).build().getStorageClientMetrics();
-    HttpRequestInitializer retryDelegate =
-        request -> request.setIOExceptionHandler((req, supportsRetry) -> true);
     StorageHttpMetricsInterceptor debugInterceptor =
-        new StorageHttpMetricsInterceptor(retryDelegate, debugMetrics, clock);
+        new StorageHttpMetricsInterceptor(
+            request -> request.setIOExceptionHandler((req, supportsRetry) -> true),
+            debugMetrics(),
+            clock);
 
     AtomicBoolean failIoOnce = new AtomicBoolean(true);
     HttpTransport ioTransport =
@@ -1131,16 +1128,15 @@ public final class StorageHttpMetricsInterceptorTest {
   @Test
   public void initialize_requestActive_unsuccessfulResponseHandlerThrowsBalances()
       throws IOException {
-    StorageClientMetrics debugMetrics =
-        httpOptions.toBuilder().setEnableOtelDebugMetrics(true).build().getStorageClientMetrics();
-    HttpRequestInitializer throwingDelegate =
-        request ->
-            request.setUnsuccessfulResponseHandler(
-                (req, response, supportsRetry) -> {
-                  throw new IOException("refresh failed");
-                });
     StorageHttpMetricsInterceptor debugInterceptor =
-        new StorageHttpMetricsInterceptor(throwingDelegate, debugMetrics, clock);
+        new StorageHttpMetricsInterceptor(
+            request ->
+                request.setUnsuccessfulResponseHandler(
+                    (req, response, supportsRetry) -> {
+                      throw new IOException("refresh failed");
+                    }),
+            debugMetrics(),
+            clock);
 
     HttpTransport throwingHandlerTransport = createAdvancingTransport(500, 10_000_000L);
     HttpRequest failingReq =
@@ -1155,8 +1151,6 @@ public final class StorageHttpMetricsInterceptorTest {
 
   @Test
   public void initialize_requestActive_responseInterceptorThrowsBalances() throws IOException {
-    StorageClientMetrics debugMetrics =
-        httpOptions.toBuilder().setEnableOtelDebugMetrics(true).build().getStorageClientMetrics();
     StorageHttpMetricsInterceptor throwingResponseInterceptor =
         new StorageHttpMetricsInterceptor(
             request ->
@@ -1164,7 +1158,7 @@ public final class StorageHttpMetricsInterceptorTest {
                     response -> {
                       throw new IOException("response interceptor failed");
                     }),
-            debugMetrics,
+            debugMetrics(),
             clock);
     HttpRequest interceptedReq =
         createAdvancingTransport(200, 10_000_000L)
@@ -2167,6 +2161,13 @@ public final class StorageHttpMetricsInterceptorTest {
 
   private List<LongPointData> retriesPoints() {
     return longSumPoints(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RETRIES);
+  }
+
+  private StorageClientMetrics debugMetrics() {
+    return httpOptions.toBuilder()
+        .setEnableOtelDebugMetrics(true)
+        .build()
+        .getStorageClientMetrics();
   }
 
   private List<LongPointData> requestActivePoints() {
