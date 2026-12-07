@@ -20,6 +20,7 @@ import static com.google.cloud.spanner.AsyncResultSetImplTestUtil.executorProvid
 import static com.google.cloud.spanner.AsyncResultSetImplTestUtil.sneakyThrow;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
@@ -48,12 +49,14 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
+import java.util.concurrent.BlockingDeque;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.LinkedBlockingDeque;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -1267,62 +1270,75 @@ public class AsyncResultSetImplLifecycleAndConcurrencyTest {
     }
   }
 
-  @Test(timeout = 60_000)
+  @Test(timeout = 10_000)
   public void testCancelAfterCallbackDoneWhileProducerStillRunningPreservesDoneState()
       throws Exception {
     CountDownLatch producerInRow2Latch = new CountDownLatch(1);
     CountDownLatch releaseProducerLatch = new CountDownLatch(1);
-    CountDownLatch callbackInvokedLatch = new CountDownLatch(1);
-    ExecutorService callbackExecutor = Executors.newSingleThreadExecutor();
-    ResultSet slowRow2Delegate = mock(ResultSet.class);
-    AtomicInteger nextCalls = new AtomicInteger();
-    when(slowRow2Delegate.next())
-        .thenAnswer(
-            invocation -> {
-              if (nextCalls.incrementAndGet() == 1) {
-                return true;
-              }
-              producerInRow2Latch.countDown();
-              assertTrue(releaseProducerLatch.await(30, TimeUnit.SECONDS));
-              return false;
-            });
-    when(slowRow2Delegate.getCurrentRowAsStruct())
-        .thenReturn(Struct.newBuilder().set("id").to(1L).build());
+    AtomicBoolean producerReleased = new AtomicBoolean(false);
+    AtomicBoolean delegateClosed = new AtomicBoolean(false);
+    BlockingDeque<Runnable> callbackTasks = new LinkedBlockingDeque<>();
+
+    ResultSet singleRowResultSet =
+        ResultSets.forRows(
+            Type.struct(Type.StructField.of("id", Type.int64())),
+            Collections.singletonList(Struct.newBuilder().set("id").to(1L).build()));
+    ResultSet slowRow2Delegate =
+        new ForwardingResultSet(singleRowResultSet) {
+          private final AtomicInteger nextCalls = new AtomicInteger();
+
+          @Override
+          public boolean next() {
+            if (nextCalls.incrementAndGet() == 1) {
+              return super.next();
+            }
+            producerInRow2Latch.countDown();
+            try {
+              producerReleased.set(releaseProducerLatch.await(5, TimeUnit.SECONDS));
+            } catch (InterruptedException interruptedException) {
+              Thread.currentThread().interrupt();
+            }
+            return false;
+          }
+
+          @Override
+          public void close() {
+            delegateClosed.set(true);
+            super.close();
+          }
+        };
 
     try (AsyncResultSetImpl resultSet =
         new AsyncResultSetImpl(simpleProvider, slowRow2Delegate, 4)) {
       ApiFuture<Void> future =
           resultSet.setCallback(
-              callbackExecutor,
+              callbackTasks::addLast,
               cursor -> {
                 assertEquals(CursorState.OK, cursor.tryNext());
                 assertEquals(1L, cursor.getLong(0));
-                try {
-                  assertTrue(producerInRow2Latch.await(30, TimeUnit.SECONDS));
-                } catch (InterruptedException interruptedException) {
-                  Thread.currentThread().interrupt();
-                  throw new AssertionError(interruptedException);
-                }
-                callbackInvokedLatch.countDown();
                 return CallbackResponse.DONE;
               });
 
-      assertTrue(producerInRow2Latch.await(30, TimeUnit.SECONDS));
-      assertTrue(callbackInvokedLatch.await(30, TimeUnit.SECONDS));
-      callbackExecutor.submit(() -> null).get(30, TimeUnit.SECONDS);
+      assertTrue(producerInRow2Latch.await(5, TimeUnit.SECONDS));
+      Runnable callbackTask = callbackTasks.poll(5, TimeUnit.SECONDS);
+      assertNotNull(callbackTask);
+      callbackTask.run();
+      assertTrue(callbackTasks.isEmpty());
 
+      assertTrue(delegateClosed.get());
       assertEquals(AsyncResultSetImpl.State.DONE, resultSet.getState());
       assertFalse(future.isDone());
 
       resultSet.cancel();
       assertEquals(AsyncResultSetImpl.State.DONE, resultSet.getState());
+      assertFalse(future.isDone());
 
       releaseProducerLatch.countDown();
-      assertNull(future.get(30, TimeUnit.SECONDS));
+      assertNull(future.get(5, TimeUnit.SECONDS));
+      assertTrue(producerReleased.get());
       assertEquals(AsyncResultSetImpl.State.DONE, resultSet.getState());
     } finally {
       releaseProducerLatch.countDown();
-      callbackExecutor.shutdownNow();
     }
   }
 }
