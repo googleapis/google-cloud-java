@@ -230,7 +230,7 @@ public interface ApiCallContext extends RetryingContext {
    * }</pre>
    *
    * Setting a logical call timeout for the context can be done similarly with {@link
-   * RetrySettings.Builder#setLogicalTimeout(java.time.Duration timeout)}.
+   * RetrySettings.Builder#setLogicalTimeout(java.time.Duration)}.
    *
    * <p>Example usage:
    *
