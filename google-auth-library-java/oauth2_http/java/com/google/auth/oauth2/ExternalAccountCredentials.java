@@ -71,7 +71,8 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
 
   static final String EXECUTABLE_SOURCE_KEY = "executable";
 
-  static final String DEFAULT_TOKEN_URL = "https://sts.{UNIVERSE_DOMAIN}/v1/token";
+  static final String DEFAULT_STS_TOKEN_URL_FORMAT = "https://sts.%s/v1/token";
+  static final String DEFAULT_MTLS_STS_TOKEN_URL_FORMAT = "https://sts.mtls.%s/v1/token";
   static final String PROGRAMMATIC_METRICS_HEADER_VALUE = "programmatic";
 
   private final String transportFactoryClassName;
@@ -112,7 +113,7 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
    *     token exchange spec. Indicates the type of the security token in the credential file
    * @param tokenUrl the Security Token Service token exchange endpoint
    * @param tokenInfoUrl the endpoint used to retrieve account related information. Required for
-   *     gCloud session account identification.
+   *     gcloud session account identification.
    * @param credentialSource the external credential source
    * @param serviceAccountImpersonationUrl the URL for the service account impersonation request.
    *     This URL is required for some APIs. If this URL is not available, the access token from the
@@ -160,7 +161,7 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
    *     token exchange spec. Indicates the type of the security token in the credential file
    * @param tokenUrl the Security Token Service token exchange endpoint
    * @param tokenInfoUrl the endpoint used to retrieve account related information. Required for
-   *     gCloud session account identification.
+   *     gcloud session account identification.
    * @param credentialSource the external credential source
    * @param serviceAccountImpersonationUrl the URL for the service account impersonation request.
    *     This URL is required for some APIs. If this URL is not available, the access token from the
@@ -242,8 +243,10 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
     this.clientId = builder.clientId;
     this.clientSecret = builder.clientSecret;
 
+    // Precedence: an explicit or non-default custom tokenUrl always takes priority. Otherwise, when
+    // builder.tokenUrl is null, compute the default STS URL from the final universe domain.
     if (builder.tokenUrl == null) {
-      this.tokenUrl = DEFAULT_TOKEN_URL.replace("{UNIVERSE_DOMAIN}", this.getUniverseDomain());
+      this.tokenUrl = String.format(builder.defaultTokenUrlFormat, this.getUniverseDomain());
     } else {
       this.tokenUrl = builder.tokenUrl;
     }
@@ -359,14 +362,15 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
   /**
    * Returns credentials defined by a JSON file stream.
    *
-   * <p>Returns {@link IdentityPoolCredentials} or {@link AwsCredentials}.
+   * <p>Returns {@link IdentityPoolCredentials}, {@link AwsCredentials}, or {@link
+   * PluggableAuthCredentials}.
    *
    * <p>Important: If you accept a credential configuration (credential JSON/File/Stream) from an
    * external source for authentication to Google Cloud Platform, you must validate it before
    * providing it to any Google API or library. Providing an unvalidated credential configuration to
    * Google APIs can compromise the security of your systems and data. For more information, refer
    * to <a
-   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>.
+   * href="https://docs.cloud.google.com/docs/authentication/client-libraries#external-credentials">documentation</a>.
    *
    * @param credentialsStream the stream with the credential definition
    * @return the credential defined by the credentialsStream
@@ -380,14 +384,15 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
   /**
    * Returns credentials defined by a JSON file stream.
    *
-   * <p>Returns a {@link IdentityPoolCredentials} or {@link AwsCredentials}.
+   * <p>Returns {@link IdentityPoolCredentials}, {@link AwsCredentials}, or {@link
+   * PluggableAuthCredentials}.
    *
    * <p>Important: If you accept a credential configuration (credential JSON/File/Stream) from an
    * external source for authentication to Google Cloud Platform, you must validate it before
    * providing it to any Google API or library. Providing an unvalidated credential configuration to
    * Google APIs can compromise the security of your systems and data. For more information, refer
    * to <a
-   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>.
+   * href="https://docs.cloud.google.com/docs/authentication/client-libraries#external-credentials">documentation</a>.
    *
    * @param credentialsStream the stream with the credential definition
    * @param transportFactory the HTTP transport factory used to create the transport to get access
@@ -416,14 +421,14 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
   }
 
   /**
-   * Returns external account credentials defined by JSON using the format generated by gCloud.
+   * Returns external account credentials defined by JSON using the format generated by gcloud.
    *
    * <p>Important: If you accept a credential configuration (credential JSON/File/Stream) from an
    * external source for authentication to Google Cloud Platform, you must validate it before
    * providing it to any Google API or library. Providing an unvalidated credential configuration to
    * Google APIs can compromise the security of your systems and data. For more information, refer
-   * to {@link <a
-   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>}.
+   * to <a
+   * href="https://docs.cloud.google.com/docs/authentication/client-libraries#external-credentials">documentation</a>.
    *
    * @param json a map from the JSON representing the credentials
    * @param transportFactory HTTP transport factory, creates the transport used to get access tokens
@@ -790,12 +795,37 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
     }
   }
 
+  /**
+   * Checks whether {@code tokenUrl} matches the standard or mTLS default STS URL for {@code
+   * universeDomain} and returns its format string, or {@code null} if it is a custom override.
+   *
+   * <p>Built credentials only store the resolved {@code tokenUrl}, so {@code
+   * Builder(ExternalAccountCredentials)} uses this check to decide whether {@code
+   * toBuilder().setUniverseDomain(...)} should recompute the default (preserving standard vs. mTLS)
+   * or leave a custom URL pinned.
+   */
+  private static @Nullable String matchingDefaultTokenUrlFormat(
+      String tokenUrl, String universeDomain) {
+    if (String.format(DEFAULT_STS_TOKEN_URL_FORMAT, universeDomain).equals(tokenUrl)) {
+      return DEFAULT_STS_TOKEN_URL_FORMAT;
+    }
+    if (String.format(DEFAULT_MTLS_STS_TOKEN_URL_FORMAT, universeDomain).equals(tokenUrl)) {
+      return DEFAULT_MTLS_STS_TOKEN_URL_FORMAT;
+    }
+    return null;
+  }
+
   /** Base builder for external account credentials. */
   public abstract static class Builder extends GoogleCredentials.Builder {
 
     protected @Nullable String audience;
     protected @Nullable String subjectTokenType;
     protected @Nullable String tokenUrl;
+    // Format used when tokenUrl is null at build() time. Fresh builders default to the standard
+    // (non-mTLS) STS endpoint. Builder(ExternalAccountCredentials) overrides this to
+    // DEFAULT_MTLS_STS_TOKEN_URL_FORMAT when copying a credential with a default mTLS STS URL so
+    // toBuilder() preserves mTLS across universe changes.
+    private String defaultTokenUrlFormat = DEFAULT_STS_TOKEN_URL_FORMAT;
     protected @Nullable String tokenInfoUrl;
     protected @Nullable CredentialSource credentialSource;
     protected @Nullable EnvironmentProvider environmentProvider;
@@ -825,8 +855,23 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
       this.transportFactory = credentials.transportFactory;
       this.audience = credentials.audience;
       this.subjectTokenType = credentials.subjectTokenType;
-      this.tokenUrl = credentials.tokenUrl;
+      // Built credentials always have tokenUrl populated, either with a custom override or with the
+      // standard or mTLS default STS URL for credentials.getUniverseDomain() (from builder defaults
+      // or gcloud JSON). Clear tokenUrl to null and keep the matching format when it equals one of
+      // those universe defaults so toBuilder().setUniverseDomain(...) recomputes it. Any custom
+      // tokenUrl stays non-null and keeps priority over universeDomain, as do explicit
+      // setTokenUrl() calls.
+      String matchedFormat =
+          matchingDefaultTokenUrlFormat(credentials.tokenUrl, credentials.getUniverseDomain());
+      if (matchedFormat != null) {
+        this.tokenUrl = null;
+        this.defaultTokenUrlFormat = matchedFormat;
+      } else {
+        this.tokenUrl = credentials.tokenUrl;
+      }
       this.tokenInfoUrl = credentials.tokenInfoUrl;
+      // Intentionally preserved verbatim as an explicit full-URL override (consistent with
+      // ImpersonatedCredentials.iamEndpointOverride and sibling auth libraries).
       this.serviceAccountImpersonationUrl = credentials.serviceAccountImpersonationUrl;
       this.targetServiceAccountEmail = credentials.targetServiceAccountEmail;
       this.credentialSource = credentials.credentialSource;
@@ -892,7 +937,8 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
     }
 
     /**
-     * Sets the Security Token Service token exchange endpoint.
+     * Sets the Security Token Service token exchange endpoint. When set, this custom URL takes
+     * precedence over the default URL derived from {@code universeDomain}.
      *
      * @param tokenUrl the Security Token Service token exchange url to set
      * @return this {@code Builder} object
@@ -932,7 +978,7 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
     }
 
     /**
-     * Sets the optional endpoint used to retrieve account related information. Required for gCloud
+     * Sets the optional endpoint used to retrieve account related information. Required for gcloud
      * session account identification.
      *
      * @param tokenInfoUrl the token info url to set

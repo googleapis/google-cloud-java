@@ -3,14 +3,14 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.google.cloud</groupId>
   <artifactId>google-cloud-agentregistryendpoint</artifactId>
-  <version>0.1.0-SNAPSHOT</version><!-- {x-version-update:google-cloud-agentregistryendpoint:current} -->
+  <version>0.1.0</version><!-- {x-version-update:google-cloud-agentregistryendpoint:current} -->
   <packaging>jar</packaging>
   <name>Google Agent Registry Endpoint</name>
   <description>Agent Registry Endpoint Agent Registry Endpoint is the localized dataplane API for Agent Registry.</description>
   <parent>
     <groupId>com.google.cloud</groupId>
     <artifactId>google-cloud-agentregistryendpoint-parent</artifactId>
-    <version>0.1.0-SNAPSHOT</version><!-- {x-version-update:google-cloud-agentregistryendpoint:current} -->
+    <version>0.1.0</version><!-- {x-version-update:google-cloud-agentregistryendpoint:current} -->
   </parent>
   <properties>
     <site.installationModule>google-cloud-agentregistryendpoint</site.installationModule>

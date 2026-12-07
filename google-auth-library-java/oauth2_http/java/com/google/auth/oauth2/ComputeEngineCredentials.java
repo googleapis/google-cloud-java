@@ -496,13 +496,13 @@ public class ComputeEngineCredentials extends GoogleCredentials
    *
    * @param targetAudience the aud: field the IdToken should include
    * @param options list of Credential specific options for the token. For example, an IDToken for a
-   *     ComputeEngineCredential could have the full formatted claims returned if
-   *     IdTokenProvider.Option.FORMAT_FULL) is provided as a list option. Valid option values are:
+   *     {@link ComputeEngineCredentials} could have the full formatted claims returned if {@link
+   *     IdTokenProvider.Option#FORMAT_FULL} is provided as a list option. Valid option values are:
    *     <br>
-   *     IdTokenProvider.Option.FORMAT_FULL<br>
-   *     IdTokenProvider.Option.LICENSES_TRUE<br>
-   *     IdTokenProvider.Option.DISABLE_BOUND_ID_TOKEN (request an ID token that is not bound to the
-   *     agent identity certificate)<br>
+   *     {@link IdTokenProvider.Option#FORMAT_FULL}<br>
+   *     {@link IdTokenProvider.Option#LICENSES_TRUE}<br>
+   *     {@link IdTokenProvider.Option#DISABLE_BOUND_ID_TOKEN} (request an ID token that is not
+   *     bound to the agent identity certificate)<br>
    *     If no options are set, the defaults are "&amp;format=standard&amp;licenses=false"
    * @throws IOException if the attempt to get an IdToken failed
    * @return IdToken object which includes the raw id_token, JsonWebSignature
