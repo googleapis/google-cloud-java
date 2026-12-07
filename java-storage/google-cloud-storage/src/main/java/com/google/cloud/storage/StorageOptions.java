@@ -391,8 +391,11 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
     return storageClientMetrics;
   }
 
-  synchronized void closeStorageClientMetrics() {
-    storageClientMetricsClosed = true;
+  synchronized boolean hasInitializedStorageClientMetrics() {
+    return storageClientMetrics != null;
+  }
+
+  synchronized void resetStorageClientMetrics() {
     if (storageClientMetrics != null) {
       try {
         storageClientMetrics.close();
@@ -400,6 +403,11 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
         storageClientMetrics = null;
       }
     }
+  }
+
+  synchronized void closeStorageClientMetrics() {
+    storageClientMetricsClosed = true;
+    resetStorageClientMetrics();
   }
 
   /**

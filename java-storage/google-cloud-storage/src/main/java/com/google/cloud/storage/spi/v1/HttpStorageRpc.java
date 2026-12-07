@@ -147,7 +147,10 @@ public class HttpStorageRpc implements StorageRpc {
   public HttpStorageRpc(StorageOptions options, JsonFactory jsonFactory) {
     HttpTransportOptions transportOptions = (HttpTransportOptions) options.getTransportOptions();
     HttpTransport transport = transportOptions.getHttpTransportFactory().create();
-    HttpRequestInitializer initializer = transportOptions.getHttpRequestInitializer(options);
+    HttpRequestInitializer initializer =
+        options instanceof HttpStorageOptions
+            ? ((HttpStorageOptions) options).getHttpRequestInitializer(transportOptions)
+            : transportOptions.getHttpRequestInitializer(options);
     this.options = options;
 
     boolean isTm =

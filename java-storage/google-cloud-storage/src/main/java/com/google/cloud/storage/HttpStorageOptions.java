@@ -25,6 +25,7 @@ import com.google.api.core.BetaApi;
 import com.google.api.core.InternalApi;
 import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.gax.rpc.HeaderProvider;
+import com.google.api.gax.rpc.NoHeaderProvider;
 import com.google.api.gax.tracing.ApiTracerFactory;
 import com.google.auth.Credentials;
 import com.google.cloud.ServiceFactory;
@@ -88,14 +89,35 @@ public class HttpStorageOptions extends StorageOptions {
     return SCOPES;
   }
 
-  @Override
-  public Credentials getScopedCredentials() {
-    Credentials scopedCredentials = super.getScopedCredentials();
+  /**
+   * Returns the request initializer used by {@link HttpStorageRpc}. When debug metrics are enabled,
+   * the scoped credentials are wrapped to record {@code credential_refresh.duration}; public {@link
+   * #getScopedCredentials()} stays unwrapped.
+   */
+  @InternalApi
+  public HttpRequestInitializer getHttpRequestInitializer(HttpTransportOptions transportOptions) {
     if (!isEnableOtelDebugMetrics()) {
-      return scopedCredentials;
+      return transportOptions.getHttpRequestInitializer(this);
     }
-    return MetricsRecordingCredentials.wrap(
-        scopedCredentials, getStorageClientMetrics(), getClock());
+    Credentials scopedCredentials = getScopedCredentials();
+    Credentials wrappedCredentials =
+        MetricsRecordingCredentials.wrap(
+            scopedCredentials,
+            getStorageClientMetrics(),
+            StorageClientMetrics.monotonicClock(getClock()));
+    if (wrappedCredentials == scopedCredentials) {
+      return transportOptions.getHttpRequestInitializer(this);
+    }
+    // Copy headerProvider (omitted by ServiceOptions.Builder(ServiceOptions)) and restore
+    // quotaProjectId (overwritten by Builder.setCredentials when null) for the transport wrapper.
+    HttpStorageOptions.Builder copyBuilder =
+        toBuilder()
+            .setHeaderProvider(getMergedHeaderProvider(new NoHeaderProvider()))
+            .setCredentials(wrappedCredentials)
+            .setQuotaProjectId(getQuotaProjectId())
+            .setHost(getHost());
+    return transportOptions.getHttpRequestInitializer(
+        new HttpStorageOptions(copyBuilder, defaults()));
   }
 
   @InternalApi
@@ -177,6 +199,10 @@ public class HttpStorageOptions extends StorageOptions {
     return retryDepsAdapter;
   }
 
+  /**
+   * Wraps {@code initializer} to record {@code http.client.request.duration} metrics, or returns it
+   * unchanged when OpenTelemetry metrics are disabled.
+   */
   @InternalApi
   @Nullable
   public HttpRequestInitializer decorateWithMetrics(@Nullable HttpRequestInitializer initializer) {

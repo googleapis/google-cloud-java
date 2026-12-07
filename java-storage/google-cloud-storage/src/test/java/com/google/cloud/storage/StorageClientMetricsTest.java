@@ -431,6 +431,7 @@ public final class StorageClientMetricsTest {
         StorageOptions.grpc()
             .setProjectId("test-project")
             .setCredentials(NoCredentials.getInstance())
+            .setEnableGrpcClientMetrics(false)
             .setEnableOtelMetrics(true)
             .setMeterProvider(provider)
             .build()
@@ -443,6 +444,7 @@ public final class StorageClientMetricsTest {
         StorageOptions.grpc()
             .setProjectId("test-project")
             .setCredentials(NoCredentials.getInstance())
+            .setEnableGrpcClientMetrics(false)
             .setEnableOtelMetrics(true)
             .setEnableOtelDebugMetrics(true)
             .setMeterProvider(provider)
@@ -450,17 +452,52 @@ public final class StorageClientMetricsTest {
             .getStorageClientMetrics();
     debugMetrics.recordNetworkIo(
         Context.current(), StorageClientMetrics.NETWORK_PATH_DIRECTPATH, 0L, -5L);
+    debugMetrics.recordNetworkIo(
+        Context.current(), StorageClientMetrics.NETWORK_PATH_DIRECTPATH, -5L, 0L);
     assertThat(findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_NETWORK_IO)).isNull();
 
     debugMetrics.recordNetworkIo(
         Context.current(), StorageClientMetrics.NETWORK_PATH_CLOUDPATH, 128L, 0L);
-    MetricData metricData = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_NETWORK_IO);
-    assertThat(metricData).isNotNull();
-    assertThat(metricData.getLongSumData().getPoints()).hasSize(1);
-    LongPointData point = metricData.getLongSumData().getPoints().iterator().next();
-    assertThat(point.getValue()).isEqualTo(128L);
-    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_NETWORK_IO_DIRECTION))
+    MetricData afterTransmitOnly =
+        findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_NETWORK_IO);
+    assertThat(afterTransmitOnly).isNotNull();
+    assertThat(afterTransmitOnly.getLongSumData().getPoints()).hasSize(1);
+    LongPointData transmitPoint = afterTransmitOnly.getLongSumData().getPoints().iterator().next();
+    assertThat(transmitPoint.getValue()).isEqualTo(128L);
+    assertThat(transmitPoint.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
+        .isEqualTo(StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
+    assertThat(transmitPoint.getAttributes().get(StorageClientMetrics.KEY_NETWORK_IO_DIRECTION))
         .isEqualTo(StorageClientMetrics.NETWORK_IO_DIRECTION_TRANSMIT);
+
+    debugMetrics.recordNetworkIo(
+        Context.current(), StorageClientMetrics.NETWORK_PATH_DIRECTPATH, 0L, 256L);
+    MetricData afterReceiveOnly =
+        findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_NETWORK_IO);
+    assertThat(afterReceiveOnly).isNotNull();
+    assertThat(afterReceiveOnly.getLongSumData().getPoints()).hasSize(2);
+    LongPointData receivePoint =
+        afterReceiveOnly.getLongSumData().getPoints().stream()
+            .filter(
+                p ->
+                    StorageClientMetrics.NETWORK_IO_DIRECTION_RECEIVE.equals(
+                        p.getAttributes().get(StorageClientMetrics.KEY_NETWORK_IO_DIRECTION)))
+            .findFirst()
+            .orElseThrow(AssertionError::new);
+    assertThat(receivePoint.getValue()).isEqualTo(256L);
+    assertThat(receivePoint.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
+        .isEqualTo(StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
+  }
+
+  @Test
+  public void recordCredentialRefreshDuration_skipsWhenDisabled() {
+    SdkMeterProvider provider = SdkMeterProvider.builder().registerMetricReader(reader).build();
+    StorageClientMetrics standardMetrics = StorageClientMetrics.create(provider, true, false);
+    standardMetrics.recordCredentialRefreshDuration(
+        Context.current(), 0.25, StorageErrorTypeMapper.STATUS_OK);
+    assertThat(
+            findMetric(
+                StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_AUTH_CREDENTIAL_REFRESH_DURATION))
+        .isNull();
   }
 
   private @Nullable MetricData findMetric(String name) {

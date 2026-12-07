@@ -41,7 +41,6 @@ import com.google.api.client.http.LowLevelHttpResponse;
 import com.google.api.client.testing.http.MockHttpTransport;
 import com.google.api.client.testing.http.MockLowLevelHttpRequest;
 import com.google.api.client.testing.http.MockLowLevelHttpResponse;
-import com.google.api.core.ApiClock;
 import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.paging.Page;
 import com.google.api.gax.retrying.RetrySettings;
@@ -86,6 +85,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.Consumer;
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mockito;
@@ -707,21 +707,8 @@ public class StorageImplMetricsTest {
     assertStreamingMidStreamStallDuration(storage -> storage.readAllBytes(BLOB_ID));
   }
 
-  private static void assertStreamingMidStreamStallDuration(
-      java.util.function.Consumer<Storage> operation) {
+  private static void assertStreamingMidStreamStallDuration(Consumer<Storage> operation) {
     AtomicLong nanos = new AtomicLong(1_000_000_000L);
-    ApiClock fakeClock =
-        new ApiClock() {
-          @Override
-          public long nanoTime() {
-            return nanos.get();
-          }
-
-          @Override
-          public long millisTime() {
-            return nanos.get() / 1_000_000L;
-          }
-        };
     MockHttpTransport transport =
         new MockHttpTransport() {
           @Override
@@ -770,7 +757,7 @@ public class StorageImplMetricsTest {
         StorageOptions.http()
             .setProjectId("test-project")
             .setCredentials(NoCredentials.getInstance())
-            .setClock(fakeClock)
+            .setClock(StorageMetricsContextTest.fakeClock(nanos))
             .setRetrySettings(ServiceOptions.getNoRetrySettings())
             .setTransportOptions(
                 HttpTransportOptions.newBuilder().setHttpTransportFactory(() -> transport).build())
@@ -792,6 +779,7 @@ public class StorageImplMetricsTest {
             .findFirst()
             .orElse(null);
     assertThat(stallMetric).isNotNull();
+    assertThat(stallMetric.getHistogramData().getPoints()).hasSize(1);
     HistogramPointData point = stallMetric.getHistogramData().getPoints().iterator().next();
     assertThat(point.getCount()).isEqualTo(1L);
     assertThat(point.getSum()).isWithin(0.0001).of(0.6);

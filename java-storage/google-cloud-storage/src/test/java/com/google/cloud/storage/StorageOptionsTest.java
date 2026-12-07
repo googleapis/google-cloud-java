@@ -531,4 +531,33 @@ public final class StorageOptionsTest {
           assertThat(reader.shutdownCalled.get()).isFalse();
         });
   }
+
+  @Test
+  public void resetStorageClientMetrics_closesOwnedProviderAndAllowsReinitialization()
+      throws Exception {
+    Field metricsField = StorageOptions.class.getDeclaredField("storageClientMetrics");
+    metricsField.setAccessible(true);
+
+    forEachTransport(
+        builder -> {
+          StorageClientMetricsTest.TestMetricReader reader =
+              new StorageClientMetricsTest.TestMetricReader();
+          SdkMeterProvider mockOwnedProvider =
+              SdkMeterProvider.builder().registerMetricReader(reader).build();
+          StorageOptions options =
+              builder.setEnableOtelMetrics(true).setMeterProvider(mockOwnedProvider).build();
+          StorageClientMetrics metrics =
+              StorageClientMetrics.create(mockOwnedProvider, mockOwnedProvider, true, true);
+          metricsField.set(options, metrics);
+          assertThat(options.hasInitializedStorageClientMetrics()).isTrue();
+
+          options.resetStorageClientMetrics();
+
+          assertThat(reader.shutdownCalled.get()).isTrue();
+          assertThat(options.hasInitializedStorageClientMetrics()).isFalse();
+          // Unlike closeStorageClientMetrics(), reset allows subsequent re-initialization.
+          assertThat(options.getStorageClientMetrics()).isNotNull();
+          assertThat(options.hasInitializedStorageClientMetrics()).isTrue();
+        });
+  }
 }
