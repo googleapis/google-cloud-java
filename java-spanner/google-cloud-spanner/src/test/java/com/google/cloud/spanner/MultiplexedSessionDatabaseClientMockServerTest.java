@@ -25,6 +25,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assume.assumeFalse;
@@ -40,17 +41,25 @@ import com.google.cloud.spanner.AsyncTransactionManager.TransactionContextFuture
 import com.google.cloud.spanner.MockSpannerServiceImpl.SimulatedExecutionTime;
 import com.google.cloud.spanner.MockSpannerServiceImpl.StatementResult;
 import com.google.cloud.spanner.Options.RpcPriority;
+import com.google.cloud.spanner.SpannerException.ResourceNotFoundException;
 import com.google.cloud.spanner.TransactionRunnerImpl.TransactionContextImpl;
 import com.google.cloud.spanner.connection.RandomResultSetGenerator;
 import com.google.common.base.Stopwatch;
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Lists;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.protobuf.ByteString;
+import com.google.protobuf.Value;
+import com.google.rpc.ResourceInfo;
 import com.google.spanner.v1.*;
 import com.google.spanner.v1.RequestOptions.Priority;
 import com.google.spanner.v1.Session;
+import io.grpc.Metadata;
 import io.grpc.Status;
+import io.grpc.StatusRuntimeException;
+import io.grpc.protobuf.ProtoUtils;
+import java.lang.reflect.Field;
 import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.CountDownLatch;
@@ -469,6 +478,149 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
     assertEquals(0, requests.size());
 
     testSpanner.close();
+  }
+
+  private static StatusRuntimeException createResourceExhaustedWithDatabaseResourceInfo(
+      String databaseName) {
+    ResourceInfo resourceInfo =
+        ResourceInfo.newBuilder()
+            .setResourceType(SpannerExceptionFactory.DATABASE_RESOURCE_TYPE)
+            .setResourceName(databaseName)
+            .build();
+    Metadata trailers = new Metadata();
+    trailers.put(ProtoUtils.keyForProto(ResourceInfo.getDefaultInstance()), resourceInfo);
+    return Status.RESOURCE_EXHAUSTED.withDescription("Quota exceeded").asRuntimeException(trailers);
+  }
+
+  @Test
+  public void testResourceExhaustedWithResourceInfoOnQueryDoesNotInvalidateClient() {
+    DatabaseId dbId = DatabaseId.of("p", "i", "d");
+    DatabaseClientImpl client = (DatabaseClientImpl) spanner.getDatabaseClient(dbId);
+
+    // One-shot streaming failure with ResourceInfo and no RetryInfo so ResumableStreamIterator
+    // surfaces the error directly to MultiplexedSessionTransaction.onError.
+    mockSpanner.setExecuteStreamingSqlExecutionTime(
+        SimulatedExecutionTime.ofException(
+            createResourceExhaustedWithDatabaseResourceInfo("projects/p/instances/i/databases/d")));
+
+    SpannerException exception =
+        assertThrows(
+            SpannerException.class,
+            () -> {
+              try (ResultSet resultSet = client.singleUse().executeQuery(STATEMENT)) {
+                //noinspection StatementWithEmptyBody
+                while (resultSet.next()) {
+                  // ignore
+                }
+              }
+            });
+    assertEquals(ErrorCode.RESOURCE_EXHAUSTED, exception.getErrorCode());
+    assertFalse(exception instanceof ResourceNotFoundException);
+    assertTrue(client.isValid());
+    assertSame(client, spanner.getDatabaseClient(dbId));
+
+    // A subsequent query on the same client succeeds.
+    try (ResultSet resultSet = client.singleUse().executeQuery(STATEMENT)) {
+      //noinspection StatementWithEmptyBody
+      while (resultSet.next()) {
+        // ignore
+      }
+    }
+  }
+
+  @Test
+  public void testResourceExhaustedWithResourceInfoOnCreateSessionRetriesAndStaysValid() {
+    mockSpanner.setCreateSessionExecutionTime(
+        SimulatedExecutionTime.ofException(
+            createResourceExhaustedWithDatabaseResourceInfo("projects/p/instances/i/databases/d")));
+
+    SpannerOptions.Builder builder =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setChannelProvider(channelProvider)
+            .setCredentials(NoCredentials.getInstance())
+            .setSessionPoolOption(
+                SessionPoolOptions.newBuilder()
+                    .setUseMultiplexedSession(true)
+                    .setUseMultiplexedSessionForRW(true)
+                    .setUseMultiplexedSessionPartitionedOps(true)
+                    .setWaitForMinSessionsDuration(Duration.ofSeconds(5))
+                    .setFailOnSessionLeak()
+                    .build());
+    // Disable GAX retries on CreateSession so the error reaches MultiplexedSessionDatabaseClient.
+    builder
+        .getSpannerStubSettingsBuilder()
+        .createSessionSettings()
+        .setRetryableCodes(ImmutableSet.of());
+    Spanner testSpanner = builder.build().getService();
+    try {
+      DatabaseClientImpl client =
+          (DatabaseClientImpl) testSpanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+      assertTrue(client.isValid());
+
+      try (ResultSet resultSet = client.singleUse().executeQuery(STATEMENT)) {
+        //noinspection StatementWithEmptyBody
+        while (resultSet.next()) {
+          // ignore
+        }
+      }
+
+      assertEquals(2, mockSpanner.getRequestsOfType(CreateSessionRequest.class).size());
+      assertEquals(1, mockSpanner.getRequestsOfType(ExecuteSqlRequest.class).size());
+    } finally {
+      testSpanner.close();
+    }
+  }
+
+  @Test
+  public void testResourceExhaustedWithResourceInfoOnCreateSessionWithoutWaitRetriesAndStaysValid()
+      throws Exception {
+    mockSpanner.setCreateSessionExecutionTime(
+        SimulatedExecutionTime.ofException(
+            createResourceExhaustedWithDatabaseResourceInfo("projects/p/instances/i/databases/d")));
+    mockSpanner.freeze();
+
+    SpannerOptions.Builder builder =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setChannelProvider(channelProvider)
+            .setCredentials(NoCredentials.getInstance())
+            .setSessionPoolOption(SessionPoolOptions.newBuilder().setFailOnSessionLeak().build());
+    // Disable GAX retries on CreateSession so onSessionCreateFailure handles the error directly.
+    builder
+        .getSpannerStubSettingsBuilder()
+        .createSessionSettings()
+        .setRetryableCodes(ImmutableSet.of());
+    Spanner testSpanner = builder.build().getService();
+    try {
+      DatabaseClientImpl client =
+          (DatabaseClientImpl) testSpanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+
+      mockSpanner.waitForRequestsToContain(CreateSessionRequest.class, 5000);
+
+      try (ReadContext readContext = client.singleUse();
+          ResultSet resultSet = readContext.executeQuery(STATEMENT)) {
+        mockSpanner.unfreeze();
+        SpannerException exception = assertThrows(SpannerException.class, resultSet::next);
+        assertEquals(ErrorCode.RESOURCE_EXHAUSTED, exception.getErrorCode());
+        assertFalse(exception instanceof ResourceNotFoundException);
+      }
+
+      assertTrue(client.isValid());
+
+      try (ResultSet resultSet = client.singleUse().executeQuery(STATEMENT)) {
+        //noinspection StatementWithEmptyBody
+        while (resultSet.next()) {
+          // ignore
+        }
+      }
+
+      assertEquals(2, mockSpanner.getRequestsOfType(CreateSessionRequest.class).size());
+      assertEquals(1, mockSpanner.getRequestsOfType(ExecuteSqlRequest.class).size());
+    } finally {
+      mockSpanner.unfreeze();
+      testSpanner.close();
+    }
   }
 
   @Test
@@ -1871,6 +2023,15 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
             MutationGroup.of(
                 Mutation.newInsertBuilder("FOO3").set("ID").to(3L).set("NAME").to("Bar3").build(),
                 Mutation.newInsertBuilder("FOO4").set("ID").to(4L).set("NAME").to("Bar4").build()));
+    mockSpanner.setBatchWriteResult(
+        ImmutableList.of(
+            BatchWriteResponse.newBuilder()
+                .setStatus(
+                    com.google.rpc.Status.newBuilder()
+                        .setCode(com.google.rpc.Code.OK_VALUE)
+                        .build())
+                .addAllIndexes(ImmutableList.of(0, 1))
+                .build()));
 
     ServerStream<BatchWriteResponse> responseStream = client.batchWriteAtLeastOnce(MUTATION_GROUPS);
     int idx = 0;
@@ -1894,6 +2055,183 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
     assertNotNull(client.multiplexedSessionDatabaseClient);
     assertEquals(1L, client.multiplexedSessionDatabaseClient.getNumSessionsAcquired().get());
     assertEquals(1L, client.multiplexedSessionDatabaseClient.getNumSessionsReleased().get());
+  }
+
+  @Test
+  public void testBatchWriteAtLeastOnceDoesNotLeakSingleUseChannelUsage() {
+    DatabaseClientImpl client =
+        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+
+    ImmutableList<MutationGroup> groups =
+        ImmutableList.of(
+            MutationGroup.of(
+                Mutation.newInsertBuilder("FOO1").set("ID").to(1L).set("NAME").to("Bar1").build()));
+    mockSpanner.setBatchWriteResult(
+        ImmutableList.of(
+            BatchWriteResponse.newBuilder()
+                .setStatus(
+                    com.google.rpc.Status.newBuilder()
+                        .setCode(com.google.rpc.Code.OK_VALUE)
+                        .build())
+                .addIndexes(0)
+                .build()));
+
+    for (int i = 0; i < 3; i++) {
+      ServerStream<BatchWriteResponse> stream = client.batchWriteAtLeastOnce(groups);
+      assertThat(ImmutableList.copyOf(stream)).hasSize(1);
+    }
+
+    assertEquals(0, client.multiplexedSessionDatabaseClient.getChannelUsageCardinality());
+    assertEquals(0, client.multiplexedSessionDatabaseClient.getNumCurrentSingleUseTransactions());
+  }
+
+  @Test
+  public void testBatchWriteAtLeastOnceMergesClientContextAndDefaultExcludeTxnFromChangeStreams()
+      throws Exception {
+    RequestOptions.ClientContext defaultClientContext =
+        RequestOptions.ClientContext.newBuilder()
+            .putSecureContext(
+                "default_key", Value.newBuilder().setStringValue("default_val").build())
+            .putSecureContext(
+                "shared_key", Value.newBuilder().setStringValue("from_default").build())
+            .build();
+    RequestOptions.ClientContext rpcClientContext =
+        RequestOptions.ClientContext.newBuilder()
+            .putSecureContext("shared_key", Value.newBuilder().setStringValue("from_rpc").build())
+            .putSecureContext("rpc_key", Value.newBuilder().setStringValue("rpc_val").build())
+            .build();
+
+    SpannerOptions.Builder builder =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setChannelProvider(channelProvider)
+            .setCredentials(NoCredentials.getInstance())
+            .setDefaultClientContext(defaultClientContext);
+    Field defaultTxOptionsField =
+        SpannerOptions.Builder.class.getDeclaredField("defaultTransactionOptions");
+    defaultTxOptionsField.setAccessible(true);
+    defaultTxOptionsField.set(
+        builder, TransactionOptions.newBuilder().setExcludeTxnFromChangeStreams(true).build());
+
+    mockSpanner.setBatchWriteResult(
+        ImmutableList.of(
+            BatchWriteResponse.newBuilder()
+                .setStatus(
+                    com.google.rpc.Status.newBuilder()
+                        .setCode(com.google.rpc.Code.OK_VALUE)
+                        .build())
+                .addIndexes(0)
+                .build()));
+
+    ImmutableList<MutationGroup> groups =
+        ImmutableList.of(
+            MutationGroup.of(
+                Mutation.newInsertBuilder("FOO1").set("ID").to(1L).set("NAME").to("Bar1").build()));
+
+    try (Spanner ctxSpanner = builder.build().getService()) {
+      DatabaseClient ctxClient = ctxSpanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+      List<BatchWriteResponse> responses =
+          ImmutableList.copyOf(
+              ctxClient.batchWriteAtLeastOnce(groups, Options.clientContext(rpcClientContext)));
+      assertThat(responses).hasSize(1);
+    }
+
+    List<BatchWriteRequest> requests = mockSpanner.getRequestsOfType(BatchWriteRequest.class);
+    assertThat(requests).hasSize(1);
+    BatchWriteRequest request = requests.get(0);
+    assertTrue(request.getExcludeTxnFromChangeStreams());
+    RequestOptions.ClientContext actualContext = request.getRequestOptions().getClientContext();
+    assertEquals(
+        "default_val", actualContext.getSecureContextOrThrow("default_key").getStringValue());
+    assertEquals("from_rpc", actualContext.getSecureContextOrThrow("shared_key").getStringValue());
+    assertEquals("rpc_val", actualContext.getSecureContextOrThrow("rpc_key").getStringValue());
+  }
+
+  @Test
+  public void testWriteAtLeastOnceWithOptionsMergesClientContext() {
+    RequestOptions.ClientContext defaultClientContext =
+        RequestOptions.ClientContext.newBuilder()
+            .putSecureContext(
+                "default_key", Value.newBuilder().setStringValue("default_val").build())
+            .putSecureContext(
+                "shared_key", Value.newBuilder().setStringValue("from_default").build())
+            .build();
+    RequestOptions.ClientContext rpcClientContext =
+        RequestOptions.ClientContext.newBuilder()
+            .putSecureContext("shared_key", Value.newBuilder().setStringValue("from_rpc").build())
+            .putSecureContext("rpc_key", Value.newBuilder().setStringValue("rpc_val").build())
+            .build();
+
+    SpannerOptions.Builder builder =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setChannelProvider(channelProvider)
+            .setCredentials(NoCredentials.getInstance())
+            .setDefaultClientContext(defaultClientContext);
+
+    ImmutableList<Mutation> mutations =
+        ImmutableList.of(
+            Mutation.newInsertBuilder("FOO1").set("ID").to(1L).set("NAME").to("Bar1").build());
+
+    try (Spanner ctxSpanner = builder.build().getService()) {
+      DatabaseClient ctxClient = ctxSpanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+      ctxClient.writeAtLeastOnceWithOptions(mutations, Options.clientContext(rpcClientContext));
+    }
+
+    List<CommitRequest> requests = mockSpanner.getRequestsOfType(CommitRequest.class);
+    assertThat(requests).hasSize(1);
+    RequestOptions.ClientContext actualContext =
+        requests.get(0).getRequestOptions().getClientContext();
+    assertEquals(
+        "default_val", actualContext.getSecureContextOrThrow("default_key").getStringValue());
+    assertEquals("from_rpc", actualContext.getSecureContextOrThrow("shared_key").getStringValue());
+    assertEquals("rpc_val", actualContext.getSecureContextOrThrow("rpc_key").getStringValue());
+  }
+
+  @Test
+  public void testBatchWriteAtLeastOnceMaterializesAndRejectsNull() {
+    DatabaseClientImpl client =
+        (DatabaseClientImpl) spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
+
+    // Null mutationGroups must throw NullPointerException synchronously without sending an RPC.
+    assertThrows(NullPointerException.class, () -> client.batchWriteAtLeastOnce(null));
+    assertThat(mockSpanner.getRequestsOfType(BatchWriteRequest.class)).isEmpty();
+
+    ImmutableList<MutationGroup> groups =
+        ImmutableList.of(
+            MutationGroup.of(
+                Mutation.newInsertBuilder("FOO1").set("ID").to(1L).set("NAME").to("Bar1").build()));
+
+    // Verify defensive copying for mutable lists and zero-copy pass-through for ImmutableList.
+    assertSame(groups, SessionImpl.materializeMutationGroups(groups));
+    List<MutationGroup> mutableCopy = new ArrayList<>(groups);
+    List<MutationGroup> materialized = SessionImpl.materializeMutationGroups(mutableCopy);
+    mutableCopy.clear();
+    assertEquals(1, materialized.size());
+
+    // Single-use Iterable must be traversed only once.
+    mockSpanner.setBatchWriteResult(
+        ImmutableList.of(
+            BatchWriteResponse.newBuilder()
+                .setStatus(
+                    com.google.rpc.Status.newBuilder()
+                        .setCode(com.google.rpc.Code.OK_VALUE)
+                        .build())
+                .addIndexes(0)
+                .build()));
+    AtomicInteger iteratorCalls = new AtomicInteger();
+    Iterable<MutationGroup> singlePass =
+        () -> {
+          if (iteratorCalls.incrementAndGet() > 1) {
+            throw new IllegalStateException("Single-use Iterable traversed more than once");
+          }
+          return groups.iterator();
+        };
+
+    List<BatchWriteResponse> responses =
+        ImmutableList.copyOf(client.batchWriteAtLeastOnce(singlePass));
+    assertThat(responses).hasSize(1);
+    assertEquals(1, iteratorCalls.get());
   }
 
   @Test

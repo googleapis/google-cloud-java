@@ -23,10 +23,12 @@ import static org.junit.Assert.assertTrue;
 
 import com.google.api.client.http.HttpRequestInitializer;
 import com.google.api.client.testing.http.MockHttpTransport;
+import com.google.auth.ApiKeyCredentials;
 import com.google.auth.Credentials;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.datastore.DatastoreException;
 import com.google.cloud.datastore.DatastoreOptions;
+import com.google.cloud.datastore.DatastoreUtils;
 import com.google.cloud.http.HttpTransportOptions;
 import com.google.datastore.v1.LookupRequest;
 import com.google.rpc.Code;
@@ -39,7 +41,7 @@ import org.junit.Test;
 public class HttpDatastoreRpcTest {
 
   private static final String PROJECT_ID = "test-project";
-  private static final String CUSTOM_UNIVERSE_DOMAIN = "s3nsapis.fr";
+  private static final String CUSTOM_UNIVERSE_DOMAIN = "custom.example.com";
 
   /** Minimal Credentials implementation with a configurable universe domain for unit testing. */
   private static class FakeUniverseCredentials extends Credentials {
@@ -181,5 +183,53 @@ public class HttpDatastoreRpcTest {
             .build();
     HttpDatastoreRpc rpc = new HttpDatastoreRpc(options, null);
     rpc.validateUniverseDomain();
+  }
+
+  @Test
+  public void testValidateUniverseDomain_apiKeyCredentialsSkipsValidation() {
+    DatastoreOptions options =
+        httpOptionsBuilder()
+            .setUniverseDomain(CUSTOM_UNIVERSE_DOMAIN)
+            .setCredentials(ApiKeyCredentials.create("test-api-key"))
+            .build();
+    HttpDatastoreRpc rpc = new HttpDatastoreRpc(options, null);
+    rpc.validateUniverseDomain();
+  }
+
+  @Test
+  public void testToBuilder_grpcToHttpResolvesUniverseDomain() {
+    DatastoreOptions grpcDefault =
+        DatastoreOptions.newBuilder()
+            .setProjectId(PROJECT_ID)
+            .setCredentials(new FakeUniverseCredentials(CUSTOM_UNIVERSE_DOMAIN))
+            .build();
+
+    DatastoreOptions switchedToHttp =
+        grpcDefault.toBuilder()
+            .setTransportOptions(HttpTransportOptions.newBuilder().build())
+            .setUniverseDomain(CUSTOM_UNIVERSE_DOMAIN)
+            .build();
+
+    HttpRequestInitializer initializer = request -> {};
+    com.google.datastore.v1.client.DatastoreOptions clientOptions =
+        HttpDatastoreRpc.createClientOptionsBuilder(
+                switchedToHttp, initializer, new MockHttpTransport(), CUSTOM_UNIVERSE_DOMAIN)
+            .build();
+    assertEquals("datastore." + CUSTOM_UNIVERSE_DOMAIN, clientOptions.getHost());
+  }
+
+  @Test
+  public void testCreateClientOptionsBuilder_grpcDefaultEndpointResolvesUniverseDomain() {
+    DatastoreOptions options =
+        httpOptionsBuilder()
+            .setHost(DatastoreUtils.DEFAULT_GRPC_DATASTORE_ENDPOINT)
+            .setUniverseDomain(CUSTOM_UNIVERSE_DOMAIN)
+            .build();
+    HttpRequestInitializer initializer = request -> {};
+    com.google.datastore.v1.client.DatastoreOptions clientOptions =
+        HttpDatastoreRpc.createClientOptionsBuilder(
+                options, initializer, new MockHttpTransport(), CUSTOM_UNIVERSE_DOMAIN)
+            .build();
+    assertEquals("datastore." + CUSTOM_UNIVERSE_DOMAIN, clientOptions.getHost());
   }
 }

@@ -575,7 +575,8 @@ public class GcpMultiEndpointChannel extends ManagedChannel {
           .gaugeBuilder(prefix + METRIC_ENDPOINT_SWITCH)
           .ofLongs()
           .setDescription(
-              "Reports occurrences of changes of current endpoint for a multi-endpoint with the name, specifying change type.")
+              "Reports occurrences of changes of current endpoint for a multi-endpoint with the"
+                  + " name, specifying change type.")
           .setUnit(COUNT)
           .buildWithCallback(
               m -> {

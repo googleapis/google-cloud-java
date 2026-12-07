@@ -63,7 +63,7 @@ import org.jspecify.annotations.Nullable;
  *     .setIssuer("some-issuer@example.com")
  *     .setSubject("some-subject@example.com")
  *     .build();
- * Credentials = JwtCredentials.newBuilder()
+ * JwtCredentials credentials = JwtCredentials.newBuilder()
  *     .setPrivateKey(privateKey)
  *     .setPrivateKeyId("private-key-id")
  *     .setJwtClaims(claims)

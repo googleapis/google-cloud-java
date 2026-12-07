@@ -32,11 +32,19 @@ import static org.mockito.Mockito.mock;
 
 import com.google.api.core.ApiFunction;
 import com.google.api.gax.grpc.GrpcCallContext;
+import com.google.api.gax.grpc.GrpcTransportChannel;
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
+import com.google.api.gax.grpc.testing.LocalChannelProvider;
 import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.gax.rpc.ApiCallContext;
+import com.google.api.gax.rpc.FixedTransportChannelProvider;
 import com.google.api.gax.rpc.ServerStreamingCallSettings;
+import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.api.gax.rpc.UnaryCallSettings;
+import com.google.auth.ApiKeyCredentials;
+import com.google.auth.Credentials;
+import com.google.auth.oauth2.AccessToken;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.ServiceOptions;
 import com.google.cloud.TransportOptions;
@@ -44,6 +52,7 @@ import com.google.cloud.grpc.GcpChannelPrimer;
 import com.google.cloud.grpc.GcpManagedChannelOptions.GcpChannelPoolOptions;
 import com.google.cloud.spanner.SpannerOptions.Builder.DefaultReadWriteTransactionOptions;
 import com.google.cloud.spanner.SpannerOptions.CallContextConfigurator;
+import com.google.cloud.spanner.SpannerOptions.CallCredentialsProvider;
 import com.google.cloud.spanner.SpannerOptions.FixedCloseableExecutorProvider;
 import com.google.cloud.spanner.SpannerOptions.SpannerCallContextTimeoutConfigurator;
 import com.google.cloud.spanner.admin.database.v1.stub.DatabaseAdminStubSettings;
@@ -53,6 +62,7 @@ import com.google.cloud.spanner.v1.stub.SpannerStubSettings;
 import com.google.common.base.Strings;
 import com.google.common.util.concurrent.Futures;
 import com.google.spanner.v1.BatchCreateSessionsRequest;
+import com.google.spanner.v1.BatchWriteRequest;
 import com.google.spanner.v1.BeginTransactionRequest;
 import com.google.spanner.v1.CommitRequest;
 import com.google.spanner.v1.CreateSessionRequest;
@@ -71,30 +81,41 @@ import com.google.spanner.v1.ReadRequest;
 import com.google.spanner.v1.RollbackRequest;
 import com.google.spanner.v1.SpannerGrpc;
 import com.google.spanner.v1.TransactionOptions.IsolationLevel;
+import io.grpc.CallCredentials;
+import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
+import io.grpc.Metadata;
 import io.grpc.MethodDescriptor;
+import io.grpc.inprocess.InProcessChannelBuilder;
 import io.grpc.netty.shaded.io.netty.handler.ssl.util.SelfSignedCertificate;
 import io.opentelemetry.api.GlobalOpenTelemetry;
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.sdk.OpenTelemetrySdk;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
 import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
+import java.io.IOException;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Callable;
+import java.util.concurrent.Executor;
 import java.util.concurrent.ScheduledExecutorService;
+import java.util.logging.Handler;
 import java.util.logging.Level;
+import java.util.logging.LogRecord;
 import java.util.logging.Logger;
 import javax.annotation.Nonnull;
+import org.jspecify.annotations.Nullable;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
+import org.mockito.InOrder;
 import org.mockito.Mockito;
 
 /** Unit tests for {@link com.google.cloud.spanner.SpannerOptions}. */
@@ -937,6 +958,11 @@ public class SpannerOptionsTest {
             inputCallContext,
             PartitionReadRequest.getDefaultInstance(),
             SpannerGrpc.getPartitionReadMethod()));
+    assertNull(
+        configurator.configure(
+            inputCallContext,
+            BatchWriteRequest.getDefaultInstance(),
+            SpannerGrpc.getBatchWriteMethod()));
   }
 
   @Test
@@ -951,6 +977,8 @@ public class SpannerOptionsTest {
     configurator.withPartitionReadTimeoutDuration(Duration.ofSeconds(6L));
     configurator.withReadTimeoutDuration(Duration.ofSeconds(7L));
     configurator.withRollbackTimeoutDuration(Duration.ofSeconds(8L));
+    configurator.withBatchWriteTimeoutDuration(Duration.ofSeconds(9L));
+    assertEquals(Duration.ofSeconds(9L), configurator.getBatchWriteTimeoutDuration());
 
     ApiCallContext inputCallContext = GrpcCallContext.createDefault();
 
@@ -1056,6 +1084,14 @@ public class SpannerOptionsTest {
                     SpannerGrpc.getPartitionReadMethod())
                 .getTimeoutDuration())
         .isEqualTo(Duration.ofSeconds(6L));
+    ApiCallContext batchWriteCallContext =
+        configurator.configure(
+            inputCallContext,
+            BatchWriteRequest.getDefaultInstance(),
+            SpannerGrpc.getBatchWriteMethod());
+    assertThat(batchWriteCallContext.getTimeoutDuration()).isEqualTo(Duration.ofSeconds(9L));
+    assertThat(batchWriteCallContext.getStreamWaitTimeoutDuration())
+        .isEqualTo(Duration.ofSeconds(9L));
   }
 
   @Test
@@ -1558,6 +1594,7 @@ public class SpannerOptionsTest {
       SpannerOptions options =
           SpannerOptions.newBuilder()
               .setProjectId("some-project")
+              .setEmulatorHost(null)
               .setCredentials(NoCredentials.getInstance())
               .setClientMetricsProvider(provider)
               .build();
@@ -2241,6 +2278,2233 @@ public class SpannerOptionsTest {
       assertTrue(
           explicitHostException.getMessage(),
           explicitHostException.getMessage().contains("Invalid universe domain"));
+    }
+  }
+
+  @Test
+  public void testUniverseDomainFromEnvironmentVariable() {
+    useUniverseDomainEnvironment("partner.example");
+    try {
+      SpannerOptions options =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setCredentials(NoCredentials.getInstance())
+              .setEmulatorHost(null)
+              .build();
+      assertNull(options.getUniverseDomain());
+      assertEquals("https://spanner.partner.example", options.getHost());
+      assertEquals("spanner.partner.example:443", options.getEndpoint());
+      assertEquals("partner.example", options.getSpannerStubSettings().getUniverseDomain());
+      assertEquals("spanner.partner.example:443", options.getSpannerStubSettings().getEndpoint());
+      assertEquals("partner.example", options.getInstanceAdminStubSettings().getUniverseDomain());
+      assertEquals(
+          "spanner.partner.example:443", options.getInstanceAdminStubSettings().getEndpoint());
+      assertEquals("partner.example", options.getDatabaseAdminStubSettings().getUniverseDomain());
+      assertEquals(
+          "spanner.partner.example:443", options.getDatabaseAdminStubSettings().getEndpoint());
+      String hostDomain = options.getHost().substring("https://spanner.".length());
+      assertEquals(hostDomain, options.getSpannerStubSettings().getUniverseDomain());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testExplicitUniverseDomainOverridesEnvironmentVariable() {
+    useUniverseDomainEnvironment("env.example");
+    try {
+      // Control check: confirm the environment value is active when unset.
+      SpannerOptions envDefaultOptions =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setCredentials(NoCredentials.getInstance())
+              .setEmulatorHost(null)
+              .build();
+      assertEquals("https://spanner.env.example", envDefaultOptions.getHost());
+      assertEquals("env.example", envDefaultOptions.getSpannerStubSettings().getUniverseDomain());
+
+      SpannerOptions options =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setCredentials(NoCredentials.getInstance())
+              .setEmulatorHost(null)
+              .setUniverseDomain("explicit.example")
+              .build();
+      assertEquals("explicit.example", options.getUniverseDomain());
+      assertEquals("https://spanner.explicit.example", options.getHost());
+      assertEquals("spanner.explicit.example:443", options.getEndpoint());
+      assertEquals("explicit.example", options.getSpannerStubSettings().getUniverseDomain());
+      assertEquals("spanner.explicit.example:443", options.getSpannerStubSettings().getEndpoint());
+      assertEquals("explicit.example", options.getInstanceAdminStubSettings().getUniverseDomain());
+      assertEquals(
+          "spanner.explicit.example:443", options.getInstanceAdminStubSettings().getEndpoint());
+      assertEquals("explicit.example", options.getDatabaseAdminStubSettings().getUniverseDomain());
+      assertEquals(
+          "spanner.explicit.example:443", options.getDatabaseAdminStubSettings().getEndpoint());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testToBuilderClearUniverseDomainRespectsEnvironment() {
+    useUniverseDomainEnvironment("env.example");
+    try {
+      SpannerOptions initial =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setCredentials(NoCredentials.getInstance())
+              .setEmulatorHost(null)
+              .setUniverseDomain("explicit.example")
+              .build();
+      SpannerOptions cleared = initial.toBuilder().setUniverseDomain("").build();
+      assertEquals("", cleared.getUniverseDomain());
+      assertEquals("https://spanner.env.example", cleared.getHost());
+      assertEquals("spanner.env.example:443", cleared.getEndpoint());
+      assertEquals("env.example", cleared.getSpannerStubSettings().getUniverseDomain());
+      assertEquals("spanner.env.example:443", cleared.getSpannerStubSettings().getEndpoint());
+      assertEquals("env.example", cleared.getInstanceAdminStubSettings().getUniverseDomain());
+      assertEquals("spanner.env.example:443", cleared.getInstanceAdminStubSettings().getEndpoint());
+      assertEquals("env.example", cleared.getDatabaseAdminStubSettings().getUniverseDomain());
+      assertEquals("spanner.env.example:443", cleared.getDatabaseAdminStubSettings().getEndpoint());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testToBuilderClearUniverseDomainFallsBackToDefaultWhenEnvUnsetOrEmpty() {
+    for (String envUniverseDomain : new String[] {null, ""}) {
+      useUniverseDomainEnvironment(envUniverseDomain);
+      try {
+        SpannerOptions initial =
+            SpannerOptions.newBuilder()
+                .setProjectId("test-project")
+                .setCredentials(NoCredentials.getInstance())
+                .setEmulatorHost(null)
+                .setUniverseDomain("explicit.example")
+                .build();
+        SpannerOptions cleared = initial.toBuilder().setUniverseDomain("").build();
+        assertEquals("", cleared.getUniverseDomain());
+        assertEquals("googleapis.com", cleared.getResolvedUniverseDomain());
+        assertEquals("https://spanner.googleapis.com", cleared.getHost());
+        assertEquals("spanner.googleapis.com:443", cleared.getEndpoint());
+        assertEquals("googleapis.com", cleared.getSpannerStubSettings().getUniverseDomain());
+        assertEquals("spanner.googleapis.com:443", cleared.getSpannerStubSettings().getEndpoint());
+        assertEquals("googleapis.com", cleared.getInstanceAdminStubSettings().getUniverseDomain());
+        assertEquals(
+            "spanner.googleapis.com:443", cleared.getInstanceAdminStubSettings().getEndpoint());
+        assertEquals("googleapis.com", cleared.getDatabaseAdminStubSettings().getUniverseDomain());
+        assertEquals(
+            "spanner.googleapis.com:443", cleared.getDatabaseAdminStubSettings().getEndpoint());
+      } finally {
+        SpannerOptions.useDefaultEnvironment();
+      }
+    }
+  }
+
+  @Test
+  public void testHasValidUniverseDomainWithEnvironmentAndClearedBuilder() throws IOException {
+    Credentials partnerCredentials = credentialsForUniverseDomain("partner.example");
+    Credentials gduCredentials = credentialsForUniverseDomain("googleapis.com");
+
+    useUniverseDomainEnvironment("partner.example");
+    try {
+      SpannerOptions matchingOptions =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setCredentials(partnerCredentials)
+              .setEmulatorHost(null)
+              .build();
+      assertTrue(matchingOptions.hasValidUniverseDomain());
+
+      SpannerOptions mismatchedOptions =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setCredentials(gduCredentials)
+              .setEmulatorHost(null)
+              .build();
+      assertFalse(mismatchedOptions.hasValidUniverseDomain());
+
+      SpannerOptions clearedMatching =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setCredentials(partnerCredentials)
+              .setEmulatorHost(null)
+              .setUniverseDomain("explicit.example")
+              .build()
+              .toBuilder()
+              .setUniverseDomain("")
+              .build();
+      assertTrue(clearedMatching.hasValidUniverseDomain());
+
+      SpannerOptions clearedMismatched =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setCredentials(gduCredentials)
+              .setEmulatorHost(null)
+              .setUniverseDomain("explicit.example")
+              .build()
+              .toBuilder()
+              .setUniverseDomain("")
+              .build();
+      assertFalse(clearedMismatched.hasValidUniverseDomain());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+
+    for (String envUniverseDomain : new String[] {null, ""}) {
+      useUniverseDomainEnvironment(envUniverseDomain);
+      try {
+        SpannerOptions clearedGdu =
+            SpannerOptions.newBuilder()
+                .setProjectId("test-project")
+                .setCredentials(gduCredentials)
+                .setEmulatorHost(null)
+                .setUniverseDomain("explicit.example")
+                .build()
+                .toBuilder()
+                .setUniverseDomain("")
+                .build();
+        assertTrue(clearedGdu.hasValidUniverseDomain());
+
+        SpannerOptions clearedPartner =
+            SpannerOptions.newBuilder()
+                .setProjectId("test-project")
+                .setCredentials(partnerCredentials)
+                .setEmulatorHost(null)
+                .setUniverseDomain("explicit.example")
+                .build()
+                .toBuilder()
+                .setUniverseDomain("")
+                .build();
+        assertFalse(clearedPartner.hasValidUniverseDomain());
+      } finally {
+        SpannerOptions.useDefaultEnvironment();
+      }
+    }
+  }
+
+  @Test
+  public void testHasValidUniverseDomainWithApiKeyCredentialsAndEnvironment() throws IOException {
+    useUniverseDomainEnvironment("partner.example");
+    try {
+      SpannerOptions options =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setCredentials(ApiKeyCredentials.create("test-api-key"))
+              .setEmulatorHost(null)
+              .build();
+      assertTrue(options.hasValidUniverseDomain());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  private static Credentials credentialsForUniverseDomain(String universeDomain) {
+    return new GoogleCredentials(new AccessToken("test-token", null)) {
+      @Override
+      public String getUniverseDomain() {
+        return universeDomain;
+      }
+    };
+  }
+
+  @Test
+  public void testEmptyUniverseDomainEnvironmentVariableFallsBackToDefault() {
+    useUniverseDomainEnvironment("");
+    try {
+      SpannerOptions options =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setCredentials(NoCredentials.getInstance())
+              .setEmulatorHost(null)
+              .build();
+      assertNull(options.getUniverseDomain());
+      assertEquals("https://spanner.googleapis.com", options.getHost());
+      assertEquals("spanner.googleapis.com:443", options.getEndpoint());
+      assertEquals("googleapis.com", options.getSpannerStubSettings().getUniverseDomain());
+      assertEquals("spanner.googleapis.com:443", options.getSpannerStubSettings().getEndpoint());
+      assertEquals("googleapis.com", options.getInstanceAdminStubSettings().getUniverseDomain());
+      assertEquals(
+          "spanner.googleapis.com:443", options.getInstanceAdminStubSettings().getEndpoint());
+      assertEquals("googleapis.com", options.getDatabaseAdminStubSettings().getUniverseDomain());
+      assertEquals(
+          "spanner.googleapis.com:443", options.getDatabaseAdminStubSettings().getEndpoint());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testResolveUniverseDomainPrecedenceAndValidation() {
+    // Precedence: explicit > environment > googleapis.com.
+    assertEquals("googleapis.com", SpannerOptions.resolveUniverseDomain(null, null));
+    assertEquals("googleapis.com", SpannerOptions.resolveUniverseDomain("", null));
+    assertEquals("googleapis.com", SpannerOptions.resolveUniverseDomain(null, ""));
+    assertEquals("googleapis.com", SpannerOptions.resolveUniverseDomain("", ""));
+    assertEquals("partner.example", SpannerOptions.resolveUniverseDomain(null, "partner.example"));
+    assertEquals("partner.example", SpannerOptions.resolveUniverseDomain("", "partner.example"));
+    assertEquals(
+        "explicit.example",
+        SpannerOptions.resolveUniverseDomain("explicit.example", "env.example"));
+    assertEquals("explicit.example", SpannerOptions.resolveUniverseDomain("explicit.example", ""));
+
+    IllegalArgumentException invalidEnvException =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> SpannerOptions.resolveUniverseDomain(null, "evil.com/path"));
+    assertTrue(invalidEnvException.getMessage().contains("Invalid universe domain"));
+
+    IllegalArgumentException invalidConfiguredException =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> SpannerOptions.resolveUniverseDomain("evil.com/path", "partner.example"));
+    assertTrue(invalidConfiguredException.getMessage().contains("Invalid universe domain"));
+
+    // End-to-end fail-closed validation across default, emulator, and explicit-host builders.
+    useUniverseDomainEnvironment("evil.com/path");
+    try {
+      IllegalArgumentException defaultException =
+          assertThrows(
+              IllegalArgumentException.class,
+              () ->
+                  SpannerOptions.newBuilder()
+                      .setProjectId("test-project")
+                      .setCredentials(NoCredentials.getInstance())
+                      .setEmulatorHost(null)
+                      .build());
+      assertTrue(defaultException.getMessage().contains("Invalid universe domain"));
+
+      IllegalArgumentException emulatorException =
+          assertThrows(
+              IllegalArgumentException.class,
+              () ->
+                  SpannerOptions.newBuilder()
+                      .setProjectId("test-project")
+                      .setEmulatorHost("localhost:9010")
+                      .build());
+      assertTrue(emulatorException.getMessage().contains("Invalid universe domain"));
+
+      IllegalArgumentException explicitHostException =
+          assertThrows(
+              IllegalArgumentException.class,
+              () ->
+                  SpannerOptions.newBuilder()
+                      .setProjectId("test-project")
+                      .setCredentials(NoCredentials.getInstance())
+                      .setHost("https://custom.host")
+                      .build());
+      assertTrue(explicitHostException.getMessage().contains("Invalid universe domain"));
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testCloudMonitoringExporterHonorsResolvedUniverseDomain() throws Exception {
+    for (String[] envAndExpected :
+        new String[][] {{"partner.example", "partner.example"}, {"", "googleapis.com"}}) {
+      String envUniverseDomain = envAndExpected[0];
+      String expected = envAndExpected[1];
+      useUniverseDomainEnvironment(envUniverseDomain);
+      try {
+        SpannerOptions options =
+            SpannerOptions.newBuilder()
+                .setProjectId("test-project")
+                .setCredentials(NoCredentials.getInstance())
+                .setEmulatorHost(null)
+                .build();
+        assertEquals(expected, options.getResolvedUniverseDomain());
+        SpannerCloudMonitoringExporter exporter =
+            SpannerCloudMonitoringExporter.create(
+                () -> "test-project",
+                Collections.emptyMap(),
+                NoCredentials.getInstance(),
+                null,
+                options.getResolvedUniverseDomain());
+        try {
+          assertEquals(
+              expected, exporter.getMetricServiceClient().getSettings().getUniverseDomain());
+          assertEquals(
+              "monitoring." + expected + ":443",
+              exporter.getMetricServiceClient().getSettings().getEndpoint());
+        } finally {
+          exporter.shutdown();
+        }
+      } finally {
+        SpannerOptions.useDefaultEnvironment();
+      }
+    }
+  }
+
+  @Test
+  public void testBuiltInMetricsProviderReceivesResolvedUniverseDomain() {
+    for (String[] envAndExpected :
+        new String[][] {{"partner.example", "partner.example"}, {"", "googleapis.com"}}) {
+      String envUniverseDomain = envAndExpected[0];
+      String expected = envAndExpected[1];
+      SpannerOptions.useEnvironment(
+          new SpannerOptions.SpannerEnvironment() {
+            @Override
+            public @Nullable String getUniverseDomain() {
+              return envUniverseDomain;
+            }
+
+            @Override
+            public boolean isEnableGRPCBuiltInMetrics() {
+              return true;
+            }
+          });
+      try {
+        // The Cloud Monitoring tracer factory is only created for clients with real credentials.
+        SpannerOptions options =
+            SpannerOptions.newBuilder()
+                .setProjectId("test-project")
+                .setCredentials(GoogleCredentials.create(new AccessToken("test-token", null)))
+                .setEmulatorHost(null)
+                .build();
+        assertNull(options.getUniverseDomain());
+        RecordingBuiltInMetricsProvider provider = new RecordingBuiltInMetricsProvider();
+        options.builtInMetricsProvider = provider;
+
+        options.getBuiltInOpenTelemetry();
+        options.enablegRPCMetrics(
+            InstantiatingGrpcChannelProvider.newBuilder(), /* isEmulatorEnabled= */ false);
+        options.getApiTracerFactory(/* isAdminClient= */ false, /* isEmulatorEnabled= */ false);
+
+        assertEquals(Arrays.asList(expected, expected, expected), provider.universeDomains);
+      } finally {
+        SpannerOptions.useDefaultEnvironment();
+      }
+    }
+  }
+
+  @Test
+  public void testEnableGrpcMetricsSkipsCloudMonitoringWithNoCredentials() {
+    useGrpcBuiltInMetricsEnabledEnvironment();
+    try {
+      SpannerOptions options =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setCredentials(NoCredentials.getInstance())
+              .setEmulatorHost(null)
+              .setBuiltInMetricsEnabled(true)
+              .build();
+      RecordingBuiltInMetricsProvider provider = new RecordingBuiltInMetricsProvider();
+      options.builtInMetricsProvider = provider;
+      InstantiatingGrpcChannelProvider.Builder channelProviderBuilder =
+          InstantiatingGrpcChannelProvider.newBuilder();
+
+      options.enablegRPCMetrics(channelProviderBuilder, /* isEmulatorEnabled= */ false);
+
+      assertTrue(provider.credentials.isEmpty());
+      assertNull(channelProviderBuilder.getChannelConfigurator());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testEnableGrpcMetricsSkipsCloudMonitoringWithUsePlainText() {
+    useGrpcBuiltInMetricsEnabledEnvironment();
+    try {
+      SpannerOptions options =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setHost("http://localhost:1234")
+              .usePlainText()
+              .setEmulatorHost(null)
+              .setBuiltInMetricsEnabled(true)
+              .build();
+      RecordingBuiltInMetricsProvider provider = new RecordingBuiltInMetricsProvider();
+      options.builtInMetricsProvider = provider;
+      InstantiatingGrpcChannelProvider.Builder channelProviderBuilder =
+          InstantiatingGrpcChannelProvider.newBuilder();
+
+      options.enablegRPCMetrics(channelProviderBuilder, /* isEmulatorEnabled= */ false);
+
+      assertTrue(provider.credentials.isEmpty());
+      assertNull(channelProviderBuilder.getChannelConfigurator());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testEnableGrpcMetricsKeepsCustomSinkWithNoCredentials() {
+    useGrpcBuiltInMetricsEnabledEnvironment();
+    OpenTelemetrySdk customOpenTelemetry =
+        OpenTelemetrySdk.builder()
+            .setMeterProvider(
+                SdkMeterProvider.builder()
+                    .registerMetricReader(InMemoryMetricReader.create())
+                    .build())
+            .build();
+    try {
+      SpannerOptions options =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setCredentials(NoCredentials.getInstance())
+              .setEmulatorHost(null)
+              .setBuiltInMetricsEnabled(true)
+              .setClientMetricsProvider(
+                  CustomOpenTelemetryMetricsProvider.create(customOpenTelemetry))
+              .build();
+      RecordingBuiltInMetricsProvider provider = new RecordingBuiltInMetricsProvider();
+      options.builtInMetricsProvider = provider;
+      InstantiatingGrpcChannelProvider.Builder channelProviderBuilder =
+          InstantiatingGrpcChannelProvider.newBuilder();
+
+      options.enablegRPCMetrics(channelProviderBuilder, /* isEmulatorEnabled= */ false);
+
+      assertTrue(provider.credentials.isEmpty());
+      assertEquals(Collections.singletonList(customOpenTelemetry), provider.customOpenTelemetries);
+      assertNotNull(channelProviderBuilder.getChannelConfigurator());
+    } finally {
+      customOpenTelemetry.close();
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testNoCredentialsFirstDoesNotLockSingletonForLaterAuthenticatedClient() {
+    useGrpcBuiltInMetricsEnabledEnvironment();
+    try {
+      RecordingBuiltInMetricsProvider sharedProvider = new RecordingBuiltInMetricsProvider();
+      SpannerOptions noCredOptions =
+          SpannerOptions.newBuilder()
+              .setProjectId("unauth-project")
+              .setCredentials(NoCredentials.getInstance())
+              .setEmulatorHost(null)
+              .setBuiltInMetricsEnabled(true)
+              .build();
+      noCredOptions.builtInMetricsProvider = sharedProvider;
+
+      GoogleCredentials googleCredentials =
+          GoogleCredentials.create(new AccessToken("test-token", null));
+      SpannerOptions authOptions =
+          SpannerOptions.newBuilder()
+              .setProjectId("auth-project")
+              .setCredentials(googleCredentials)
+              .setEmulatorHost(null)
+              .setBuiltInMetricsEnabled(true)
+              .build();
+      authOptions.builtInMetricsProvider = sharedProvider;
+
+      noCredOptions.enablegRPCMetrics(
+          InstantiatingGrpcChannelProvider.newBuilder(), /* isEmulatorEnabled= */ false);
+      assertNull(noCredOptions.getBuiltInOpenTelemetry());
+
+      authOptions.enablegRPCMetrics(
+          InstantiatingGrpcChannelProvider.newBuilder(), /* isEmulatorEnabled= */ false);
+      assertNotNull(authOptions.getBuiltInOpenTelemetry());
+
+      assertEquals(Arrays.asList(googleCredentials, googleCredentials), sharedProvider.credentials);
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testEnableGrpcMetricsRespectsJmhOverrideWithNoCredentials() {
+    useGrpcBuiltInMetricsEnabledEnvironment();
+    String previousJmhEnabled = System.getProperty("jmh.enabled");
+    System.setProperty("jmh.enabled", "true");
+    try {
+      SpannerOptions options =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setCredentials(NoCredentials.getInstance())
+              .setEmulatorHost(null)
+              .setBuiltInMetricsEnabled(true)
+              .build();
+      RecordingBuiltInMetricsProvider provider = new RecordingBuiltInMetricsProvider();
+      options.builtInMetricsProvider = provider;
+
+      options.enablegRPCMetrics(
+          InstantiatingGrpcChannelProvider.newBuilder(), /* isEmulatorEnabled= */ false);
+      assertNotNull(options.getBuiltInOpenTelemetry());
+
+      assertEquals(
+          Arrays.asList(NoCredentials.getInstance(), NoCredentials.getInstance()),
+          provider.credentials);
+    } finally {
+      if (previousJmhEnabled == null) {
+        System.clearProperty("jmh.enabled");
+      } else {
+        System.setProperty("jmh.enabled", previousJmhEnabled);
+      }
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testGetBuiltInOpenTelemetryReturnsNullWithoutCredentialsOrWhenDisabled() {
+    useGrpcBuiltInMetricsEnabledEnvironment();
+    try {
+      RecordingBuiltInMetricsProvider provider = new RecordingBuiltInMetricsProvider();
+
+      SpannerOptions noCredOptions =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setCredentials(NoCredentials.getInstance())
+              .setEmulatorHost(null)
+              .setBuiltInMetricsEnabled(true)
+              .build();
+      noCredOptions.builtInMetricsProvider = provider;
+      assertNull(noCredOptions.getBuiltInOpenTelemetry());
+
+      SpannerOptions disabledOptions =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setCredentials(GoogleCredentials.create(new AccessToken("test-token", null)))
+              .setEmulatorHost(null)
+              .setBuiltInMetricsEnabled(false)
+              .build();
+      disabledOptions.builtInMetricsProvider = provider;
+      assertNull(disabledOptions.getBuiltInOpenTelemetry());
+
+      SpannerOptions nullCredOptions =
+          new TestSpannerOptions(
+              SpannerOptions.newBuilder()
+                  .setProjectId("test-project")
+                  .setCredentials(GoogleCredentials.create(new AccessToken("test-token", null)))
+                  .setEmulatorHost(null)
+                  .setBuiltInMetricsEnabled(true)) {
+            @Override
+            public Credentials getCredentials() {
+              return null;
+            }
+          };
+      nullCredOptions.builtInMetricsProvider = provider;
+      assertNull(nullCredOptions.getBuiltInOpenTelemetry());
+      nullCredOptions.enablegRPCMetrics(
+          InstantiatingGrpcChannelProvider.newBuilder(), /* isEmulatorEnabled= */ false);
+
+      assertTrue(provider.credentials.isEmpty());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  private static void useGrpcBuiltInMetricsEnabledEnvironment() {
+    SpannerOptions.useEnvironment(
+        new SpannerOptions.SpannerEnvironment() {
+          @Override
+          public boolean isEnableGRPCBuiltInMetrics() {
+            return true;
+          }
+        });
+  }
+
+  @Test
+  public void testBuiltInMetricsDisabledForCustomHostWithoutExplicitTarget() {
+    useGrpcBuiltInMetricsEnabledEnvironment();
+    try {
+      SpannerOptions options =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setHost("https://spanner.tpc.example")
+              .setCredentials(GoogleCredentials.create(new AccessToken("test-token", null)))
+              .build();
+      assertFalse(options.isEnableBuiltInMetrics());
+      assertFalse(options.isEnableChannelPoolBuiltInMetrics());
+
+      RecordingBuiltInMetricsProvider provider = new RecordingBuiltInMetricsProvider();
+      options.builtInMetricsProvider = provider;
+
+      assertNull(options.getBuiltInOpenTelemetry());
+      options.enablegRPCMetrics(
+          InstantiatingGrpcChannelProvider.newBuilder(), /* isEmulatorEnabled= */ false);
+      options.getApiTracerFactory(/* isAdminClient= */ false, /* isEmulatorEnabled= */ false);
+      options.initializeBuiltInMetrics(DatabaseId.of("tpc-project", "i", "d"));
+
+      assertTrue(provider.universeDomains.isEmpty());
+      assertTrue(provider.fallbackProjects.isEmpty());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testBuiltInMetricsEnabledForDefaultUniverseHosts() {
+    SpannerOptions.useEnvironment(new SpannerOptions.SpannerEnvironment() {});
+    try {
+      String[] defaultUniverseHosts = {
+        null, "", "https://spanner.googleapis.com", "https://SPANNER.GOOGLEAPIS.COM:443/",
+      };
+      for (String host : defaultUniverseHosts) {
+        SpannerOptions options =
+            SpannerOptions.newBuilder()
+                .setProjectId("test-project")
+                .setCredentials(NoCredentials.getInstance())
+                .setEmulatorHost(null)
+                .setHost(host)
+                .build();
+        assertTrue(
+            "Expected built-in metrics enabled for host: " + host,
+            options.isEnableBuiltInMetrics());
+      }
+      // Contrast check: hosts that do not match the default universe (googleapis.com) standard
+      // endpoint (including other-universe hosts like https://spanner.tpc.example, regional,
+      // private/restricted, non-443, and non-HTTPS hosts) disable built-in metrics without an
+      // explicit monitoringHost.
+      for (String nonStandardHost :
+          Arrays.asList(
+              "https://spanner.tpc.example",
+              "https://spanner.us-central1.rep.googleapis.com",
+              "https://private.googleapis.com",
+              "https://restricted.googleapis.com",
+              "https://spanner.googleapis.com:8443",
+              "http://spanner.googleapis.com",
+              "https://user@spanner.googleapis.com",
+              "https://spanner.googleapis.com/path",
+              "https://spanner.googleapis.com?x=1",
+              "https://spanner.googleapis.com#frag")) {
+        SpannerOptions nonStandardOptions =
+            SpannerOptions.newBuilder()
+                .setProjectId("test-project")
+                .setCredentials(NoCredentials.getInstance())
+                .setEmulatorHost(null)
+                .setHost(nonStandardHost)
+                .build();
+        assertFalse(
+            "Expected built-in metrics disabled for host: " + nonStandardHost,
+            nonStandardOptions.isEnableBuiltInMetrics());
+      }
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testBuiltInMetricsFailClosedForSpoofedAndMalformedHosts() {
+    SpannerOptions.useEnvironment(new SpannerOptions.SpannerEnvironment() {});
+    try {
+      String[] nonDefaultOrMalformedHosts = {
+        "https://spanner.googleapis.com.evil.com",
+        "https://googleapis.com",
+        "https://.googleapis.com",
+        "http://localhost:9010",
+        "spanner.googleapis.com:443",
+        "not-a-url",
+      };
+      for (String host : nonDefaultOrMalformedHosts) {
+        SpannerOptions options =
+            SpannerOptions.newBuilder()
+                .setProjectId("test-project")
+                .setCredentials(NoCredentials.getInstance())
+                .setEmulatorHost(null)
+                .setHost(host)
+                .build();
+        assertFalse(
+            "Expected built-in metrics disabled for host: " + host,
+            options.isEnableBuiltInMetrics());
+      }
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testBuiltInMetricsEnabledForCustomHostWithExplicitTarget() {
+    String[] standardTpcHosts = {
+      "https://spanner.tpc.example",
+      "https://spanner.tpc.example/",
+      "https://spanner.tpc.example:443",
+      "https://SPANNER.TPC.EXAMPLE:443/",
+    };
+    SpannerOptions.useEnvironment(new SpannerOptions.SpannerEnvironment() {});
+    try {
+      for (String host : standardTpcHosts) {
+        SpannerOptions withBuilderUniverse =
+            SpannerOptions.newBuilder()
+                .setProjectId("tpc-project")
+                .setEmulatorHost(null)
+                .setHost(host)
+                .setUniverseDomain("tpc.example")
+                .setCredentials(NoCredentials.getInstance())
+                .build();
+        assertTrue(
+            "Expected enabled for host: " + host, withBuilderUniverse.isEnableBuiltInMetrics());
+      }
+
+      // Default-universe host does not match tpc.example -> disabled without monitoringHost.
+      SpannerOptions defaultHostWithTpcUniverse =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setHost("https://spanner.googleapis.com")
+              .setUniverseDomain("tpc.example")
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertFalse(defaultHostWithTpcUniverse.isEnableBuiltInMetrics());
+
+      // Regional host and mismatched universeDomain stay disabled without monitoringHost.
+      SpannerOptions regionalWithUniverse =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setHost("https://spanner.us-central1.rep.tpc.example")
+              .setUniverseDomain("tpc.example")
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertFalse(regionalWithUniverse.isEnableBuiltInMetrics());
+
+      SpannerOptions mismatchedUniverse =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setHost("https://spanner.tpc.example")
+              .setUniverseDomain("other.example")
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertFalse(mismatchedUniverse.isEnableBuiltInMetrics());
+
+      @SuppressWarnings("deprecation")
+      SpannerOptions withBuilderMonitoringHost =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setHost("https://spanner.tpc.example")
+              .setMonitoringHost("monitoring.tpc.example:443")
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertTrue(withBuilderMonitoringHost.isEnableBuiltInMetrics());
+
+      @SuppressWarnings("deprecation")
+      SpannerOptions withBlankMonitoringHost =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setHost("https://spanner.tpc.example")
+              .setMonitoringHost("   ")
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertFalse(withBlankMonitoringHost.isEnableBuiltInMetrics());
+
+      SpannerOptions withEmptyUniverse =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setHost("https://spanner.tpc.example")
+              .setUniverseDomain("")
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertFalse(withEmptyUniverse.isEnableBuiltInMetrics());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+
+    useUniverseDomainEnvironment("tpc.example");
+    try {
+      for (String host : standardTpcHosts) {
+        SpannerOptions withEnvUniverse =
+            SpannerOptions.newBuilder()
+                .setProjectId("tpc-project")
+                .setEmulatorHost(null)
+                .setHost(host)
+                .setCredentials(NoCredentials.getInstance())
+                .build();
+        assertTrue("Expected enabled for host: " + host, withEnvUniverse.isEnableBuiltInMetrics());
+      }
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+
+    SpannerOptions.useEnvironment(
+        new SpannerOptions.SpannerEnvironment() {
+          @Override
+          public String getMonitoringHost() {
+            return "monitoring.tpc.example:443";
+          }
+        });
+    try {
+      SpannerOptions withEnvMonitoringHost =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setHost("https://spanner.tpc.example")
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertTrue(withEnvMonitoringHost.isEnableBuiltInMetrics());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testCustomHostToBuilderReEvaluatesBuiltInMetrics() {
+    SpannerOptions.useEnvironment(new SpannerOptions.SpannerEnvironment() {});
+    try {
+      SpannerOptions customOnly =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setHost("https://spanner.tpc.example")
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertFalse(customOnly.isEnableBuiltInMetrics());
+
+      assertTrue(
+          customOnly.toBuilder().setUniverseDomain("tpc.example").build().isEnableBuiltInMetrics());
+      @SuppressWarnings("deprecation")
+      SpannerOptions withMonitoringHost =
+          customOnly.toBuilder().setMonitoringHost("monitoring.tpc.example:443").build();
+      assertTrue(withMonitoringHost.isEnableBuiltInMetrics());
+      assertTrue(customOnly.toBuilder().setHost(null).build().isEnableBuiltInMetrics());
+
+      SpannerOptions explicitlyDisabled =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setHost("https://spanner.tpc.example")
+              .setBuiltInMetricsEnabled(false)
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertFalse(
+          explicitlyDisabled.toBuilder()
+              .setUniverseDomain("tpc.example")
+              .build()
+              .isEnableBuiltInMetrics());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testCustomHostPreservesCustomMetricsProvider() {
+    SpannerOptions.useEnvironment(new SpannerOptions.SpannerEnvironment() {});
+    try {
+      CustomOpenTelemetryMetricsProvider provider =
+          CustomOpenTelemetryMetricsProvider.create(OpenTelemetry.noop());
+      SpannerOptions options =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setHost("https://spanner.tpc.example")
+              .setCredentials(NoCredentials.getInstance())
+              .setClientMetricsProvider(provider)
+              .build();
+      assertFalse(options.isEnableBuiltInMetrics());
+      assertSame(provider, options.getClientMetricsProvider());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testCustomHostWarningSuppressedForEmulatorAndPlainText() {
+    SpannerOptions.useEnvironment(new SpannerOptions.SpannerEnvironment() {});
+    Logger spannerOptionsLogger = Logger.getLogger(SpannerOptions.class.getName());
+    Level previousLevel = spannerOptionsLogger.getLevel();
+    List<LogRecord> warnings = new ArrayList<>();
+    Handler handler =
+        new Handler() {
+          @Override
+          public void publish(LogRecord record) {
+            if (record.getLevel().intValue() >= Level.WARNING.intValue()) {
+              warnings.add(record);
+            }
+          }
+
+          @Override
+          public void flush() {}
+
+          @Override
+          public void close() {}
+        };
+    spannerOptionsLogger.addHandler(handler);
+    spannerOptionsLogger.setLevel(Level.WARNING);
+    try {
+      SpannerOptions customHttps =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setHost("https://spanner.tpc.example")
+              .setCredentials(GoogleCredentials.create(new AccessToken("test-token", null)))
+              .build();
+      assertFalse(customHttps.isEnableBuiltInMetrics());
+      assertEquals(1, warnings.size());
+      assertTrue(warnings.get(0).getMessage().contains("Disabling built-in Cloud Monitoring"));
+
+      warnings.clear();
+      SpannerOptions emulatorOptions =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setEmulatorHost("localhost:9010")
+              .build();
+      assertFalse(emulatorOptions.isEnableBuiltInMetrics());
+      assertTrue(warnings.isEmpty());
+
+      SpannerOptions plainTextCustom =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setHost("http://localhost:9010")
+              .usePlainText()
+              .build();
+      assertFalse(plainTextCustom.isEnableBuiltInMetrics());
+      assertTrue(warnings.isEmpty());
+    } finally {
+      spannerOptionsLogger.removeHandler(handler);
+      spannerOptionsLogger.setLevel(previousLevel);
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testCustomHostEdgeCasesAndToBuilderFromDefaultHost() {
+    SpannerOptions.useEnvironment(new SpannerOptions.SpannerEnvironment() {});
+    try {
+      // Additional fail-closed malformed / spoofed host shapes.
+      String[] additionalNonDefaultHosts = {
+        "   ", "https://spanner.googleapis.com@evil.com", "https://spanner.googleapis.com.",
+      };
+      for (String host : additionalNonDefaultHosts) {
+        SpannerOptions options =
+            SpannerOptions.newBuilder()
+                .setProjectId("test-project")
+                .setCredentials(NoCredentials.getInstance())
+                .setEmulatorHost(null)
+                .setHost(host)
+                .build();
+        assertFalse(
+            "Expected built-in metrics disabled for host: " + host,
+            options.isEnableBuiltInMetrics());
+      }
+
+      // Non-matching host stays disabled even with explicit googleapis.com universeDomain.
+      SpannerOptions explicitDefaultUniverse =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setCredentials(NoCredentials.getInstance())
+              .setEmulatorHost(null)
+              .setHost("https://spanner.tpc.example")
+              .setUniverseDomain("googleapis.com")
+              .build();
+      assertFalse(explicitDefaultUniverse.isEnableBuiltInMetrics());
+
+      // Reverse toBuilder() transition: default host (enabled) -> custom host (disabled).
+      SpannerOptions defaultOptions =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setCredentials(NoCredentials.getInstance())
+              .setEmulatorHost(null)
+              .build();
+      assertTrue(defaultOptions.isEnableBuiltInMetrics());
+      assertFalse(
+          defaultOptions.toBuilder()
+              .setHost("https://spanner.tpc.example")
+              .build()
+              .isEnableBuiltInMetrics());
+
+      // Clearing monitoringHost via toBuilder() re-disables built-in metrics on a custom host.
+      @SuppressWarnings("deprecation")
+      SpannerOptions withMonitoringHost =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setHost("https://spanner.tpc.example")
+              .setMonitoringHost("monitoring.tpc.example:443")
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertTrue(withMonitoringHost.isEnableBuiltInMetrics());
+      @SuppressWarnings("deprecation")
+      SpannerOptions clearedMonitoringHost =
+          withMonitoringHost.toBuilder().setMonitoringHost(null).build();
+      assertFalse(clearedMonitoringHost.isEnableBuiltInMetrics());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testBuiltInMetricsDisabledForCustomGrpcChannelProviderEndpoint() {
+    SpannerOptions.useEnvironment(new SpannerOptions.SpannerEnvironment() {});
+    try {
+      InstantiatingGrpcChannelProvider customProvider =
+          InstantiatingGrpcChannelProvider.newBuilder()
+              .setEndpoint("spanner.tpc.example:443")
+              .build();
+      SpannerOptions options =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setChannelProvider(customProvider)
+              .setCredentials(GoogleCredentials.create(new AccessToken("test-token", null)))
+              .build();
+
+      RecordingBuiltInMetricsProvider provider = new RecordingBuiltInMetricsProvider();
+      options.builtInMetricsProvider = provider;
+
+      assertFalse(options.isEnableBuiltInMetrics());
+      assertNull(options.getBuiltInOpenTelemetry());
+      options.getApiTracerFactory(/* isAdminClient= */ false, /* isEmulatorEnabled= */ false);
+      options.initializeBuiltInMetrics(DatabaseId.of("tpc-project", "i", "d"));
+
+      assertTrue(provider.universeDomains.isEmpty());
+      assertTrue(provider.fallbackProjects.isEmpty());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testBuiltInMetricsEnabledForDefaultUniverseGrpcChannelProvider() {
+    SpannerOptions.useEnvironment(new SpannerOptions.SpannerEnvironment() {});
+    try {
+      SpannerOptions unsetEndpointOptions =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setCredentials(NoCredentials.getInstance())
+              .setEmulatorHost(null)
+              .setChannelProvider(InstantiatingGrpcChannelProvider.newBuilder().build())
+              .build();
+      assertTrue(unsetEndpointOptions.isEnableBuiltInMetrics());
+
+      String[] defaultUniverseEndpoints = {
+        "spanner.googleapis.com:443", "SPANNER.GOOGLEAPIS.COM:443",
+      };
+      for (String endpoint : defaultUniverseEndpoints) {
+        InstantiatingGrpcChannelProvider provider =
+            InstantiatingGrpcChannelProvider.newBuilder().setEndpoint(endpoint).build();
+        SpannerOptions options =
+            SpannerOptions.newBuilder()
+                .setProjectId("test-project")
+                .setCredentials(NoCredentials.getInstance())
+                .setEmulatorHost(null)
+                .setChannelProvider(provider)
+                .build();
+        assertTrue(
+            "Expected built-in metrics enabled for endpoint: " + endpoint,
+            options.isEnableBuiltInMetrics());
+      }
+      // Contrast check: ensure the standard-endpoint allowlist is not vacuously true for
+      // non-standard endpoints (including regional endpoints).
+      for (String nonStandardEndpoint :
+          Arrays.asList(
+              "spanner.tpc.example:443",
+              "spanner.us-central1.rep.googleapis.com:443",
+              "private.googleapis.com:443",
+              "restricted.googleapis.com:443",
+              "spanner.googleapis.com:8443")) {
+        InstantiatingGrpcChannelProvider nonStandardProvider =
+            InstantiatingGrpcChannelProvider.newBuilder().setEndpoint(nonStandardEndpoint).build();
+        SpannerOptions nonStandardOptions =
+            SpannerOptions.newBuilder()
+                .setProjectId("test-project")
+                .setCredentials(NoCredentials.getInstance())
+                .setEmulatorHost(null)
+                .setChannelProvider(nonStandardProvider)
+                .build();
+        assertFalse(
+            "Expected built-in metrics disabled for endpoint: " + nonStandardEndpoint,
+            nonStandardOptions.isEnableBuiltInMetrics());
+      }
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testBuiltInMetricsFailClosedForSpoofedAndMalformedGrpcEndpoints() {
+    SpannerOptions.useEnvironment(new SpannerOptions.SpannerEnvironment() {});
+    try {
+      String[] nonDefaultOrMalformedEndpoints = {
+        "spanner.us-central1.rep.googleapis.com:443",
+        "private.googleapis.com:443",
+        "restricted.googleapis.com:443",
+        "spanner.googleapis.com:8443",
+        "googleapis.com:443",
+        ".googleapis.com:443",
+        "spanner.googleapis.com.:443",
+        "spanner.googleapis.com.evil.com:443",
+        "spanner.googleapis.com@evil.com:443",
+        "spanner.googleapis.com/evil:443",
+        "user@spanner.googleapis.com:443",
+        "https://spanner.googleapis.com:443",
+        "dns:///spanner.googleapis.com:443",
+        "spanner.googleapis.com?x=1:443",
+        "spanner.googleapis.com#frag:443",
+        "a..googleapis.com:443",
+        "localhost:9010",
+        "[::1]:443",
+      };
+      for (String endpoint : nonDefaultOrMalformedEndpoints) {
+        InstantiatingGrpcChannelProvider provider =
+            InstantiatingGrpcChannelProvider.newBuilder().setEndpoint(endpoint).build();
+        SpannerOptions options =
+            SpannerOptions.newBuilder()
+                .setProjectId("test-project")
+                .setCredentials(NoCredentials.getInstance())
+                .setEmulatorHost(null)
+                .setChannelProvider(provider)
+                .build();
+        assertFalse(
+            "Expected built-in metrics disabled for endpoint: " + endpoint,
+            options.isEnableBuiltInMetrics());
+      }
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testBuiltInMetricsPolicyForCustomGrpcChannelProviderTargets() {
+    InstantiatingGrpcChannelProvider standardTpcProvider =
+        InstantiatingGrpcChannelProvider.newBuilder()
+            .setEndpoint("spanner.tpc.example:443")
+            .build();
+    InstantiatingGrpcChannelProvider regionalTpcProvider =
+        InstantiatingGrpcChannelProvider.newBuilder()
+            .setEndpoint("spanner.us-central1.rep.tpc.example:443")
+            .build();
+
+    SpannerOptions.useEnvironment(new SpannerOptions.SpannerEnvironment() {});
+    try {
+      // Standard spanner.<universeDomain>:443 matches resolved universeDomain -> enabled.
+      SpannerOptions standardTpcWithUniverse =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setChannelProvider(standardTpcProvider)
+              .setUniverseDomain("tpc.example")
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertTrue(standardTpcWithUniverse.isEnableBuiltInMetrics());
+
+      // Mismatched universeDomain does NOT re-enable built-in metrics.
+      SpannerOptions mismatchedUniverse =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setChannelProvider(standardTpcProvider)
+              .setUniverseDomain("other.example")
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertFalse(mismatchedUniverse.isEnableBuiltInMetrics());
+
+      // Regional endpoint does NOT match spanner.<universeDomain>:443 -> disabled even with
+      // universeDomain set.
+      SpannerOptions regionalTpcWithUniverse =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setChannelProvider(regionalTpcProvider)
+              .setUniverseDomain("tpc.example")
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertFalse(regionalTpcWithUniverse.isEnableBuiltInMetrics());
+
+      @SuppressWarnings("deprecation")
+      SpannerOptions withBlankMonitoringHost =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setChannelProvider(regionalTpcProvider)
+              .setMonitoringHost("   ")
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertFalse(withBlankMonitoringHost.isEnableBuiltInMetrics());
+
+      @SuppressWarnings("deprecation")
+      SpannerOptions withBuilderMonitoringHost =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setChannelProvider(regionalTpcProvider)
+              .setMonitoringHost("monitoring.tpc.example:443")
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertTrue(withBuilderMonitoringHost.isEnableBuiltInMetrics());
+
+      @SuppressWarnings("deprecation")
+      SpannerOptions explicitlyDisabled =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setChannelProvider(regionalTpcProvider)
+              .setMonitoringHost("monitoring.tpc.example:443")
+              .setBuiltInMetricsEnabled(false)
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertFalse(explicitlyDisabled.isEnableBuiltInMetrics());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+
+    useUniverseDomainEnvironment("tpc.example");
+    try {
+      SpannerOptions standardTpcWithEnvUniverse =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setChannelProvider(standardTpcProvider)
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertTrue(standardTpcWithEnvUniverse.isEnableBuiltInMetrics());
+
+      SpannerOptions regionalTpcWithEnvUniverse =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setChannelProvider(regionalTpcProvider)
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertFalse(regionalTpcWithEnvUniverse.isEnableBuiltInMetrics());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+
+    SpannerOptions.useEnvironment(
+        new SpannerOptions.SpannerEnvironment() {
+          @Override
+          public String getMonitoringHost() {
+            return "monitoring.tpc.example:443";
+          }
+        });
+    try {
+      SpannerOptions withEnvMonitoringHost =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setChannelProvider(regionalTpcProvider)
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertTrue(withEnvMonitoringHost.isEnableBuiltInMetrics());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testBuiltInMetricsPolicyForArbitraryTransportChannelProvider() {
+    ManagedChannel inProcessChannel =
+        InProcessChannelBuilder.forName("spanner-options-arbitrary-provider-test").build();
+    TransportChannelProvider fixedProvider =
+        FixedTransportChannelProvider.create(GrpcTransportChannel.create(inProcessChannel));
+    TransportChannelProvider localProvider =
+        LocalChannelProvider.create("spanner-options-local-provider-test");
+
+    SpannerOptions.useEnvironment(new SpannerOptions.SpannerEnvironment() {});
+    try {
+      for (TransportChannelProvider provider : Arrays.asList(fixedProvider, localProvider)) {
+        SpannerOptions defaultOptions =
+            SpannerOptions.newBuilder()
+                .setProjectId("tpc-project")
+                .setEmulatorHost(null)
+                .setChannelProvider(provider)
+                .setCredentials(NoCredentials.getInstance())
+                .build();
+        assertFalse(defaultOptions.isEnableBuiltInMetrics());
+
+        SpannerOptions withUniverseDomain =
+            SpannerOptions.newBuilder()
+                .setProjectId("tpc-project")
+                .setEmulatorHost(null)
+                .setChannelProvider(provider)
+                .setUniverseDomain("googleapis.com")
+                .setCredentials(NoCredentials.getInstance())
+                .build();
+        assertFalse(withUniverseDomain.isEnableBuiltInMetrics());
+
+        @SuppressWarnings("deprecation")
+        SpannerOptions withBlankMonitoringHost =
+            SpannerOptions.newBuilder()
+                .setProjectId("tpc-project")
+                .setEmulatorHost(null)
+                .setChannelProvider(provider)
+                .setMonitoringHost("   ")
+                .setCredentials(NoCredentials.getInstance())
+                .build();
+        assertFalse(withBlankMonitoringHost.isEnableBuiltInMetrics());
+
+        @SuppressWarnings("deprecation")
+        SpannerOptions withMonitoringHost =
+            SpannerOptions.newBuilder()
+                .setProjectId("tpc-project")
+                .setEmulatorHost(null)
+                .setChannelProvider(provider)
+                .setMonitoringHost("monitoring.tpc.example:443")
+                .setCredentials(NoCredentials.getInstance())
+                .build();
+        assertTrue(withMonitoringHost.isEnableBuiltInMetrics());
+
+        @SuppressWarnings("deprecation")
+        SpannerOptions explicitlyDisabled =
+            SpannerOptions.newBuilder()
+                .setProjectId("tpc-project")
+                .setEmulatorHost(null)
+                .setChannelProvider(provider)
+                .setMonitoringHost("monitoring.tpc.example:443")
+                .setBuiltInMetricsEnabled(false)
+                .setCredentials(NoCredentials.getInstance())
+                .build();
+        assertFalse(explicitlyDisabled.isEnableBuiltInMetrics());
+      }
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+
+    useUniverseDomainEnvironment("tpc.example");
+    try {
+      SpannerOptions withEnvUniverse =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setChannelProvider(fixedProvider)
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertFalse(withEnvUniverse.isEnableBuiltInMetrics());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+
+    SpannerOptions.useEnvironment(
+        new SpannerOptions.SpannerEnvironment() {
+          @Override
+          public String getMonitoringHost() {
+            return "monitoring.tpc.example:443";
+          }
+        });
+    try {
+      SpannerOptions withEnvMonitoringHost =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setChannelProvider(fixedProvider)
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertTrue(withEnvMonitoringHost.isEnableBuiltInMetrics());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+      inProcessChannel.shutdownNow();
+    }
+  }
+
+  @Test
+  public void testCustomChannelProviderToBuilderAndCustomMetricsProvider() {
+    SpannerOptions.useEnvironment(new SpannerOptions.SpannerEnvironment() {});
+    try {
+      InstantiatingGrpcChannelProvider customProvider =
+          InstantiatingGrpcChannelProvider.newBuilder()
+              .setEndpoint("spanner.tpc.example:443")
+              .build();
+      InstantiatingGrpcChannelProvider defaultProvider =
+          InstantiatingGrpcChannelProvider.newBuilder()
+              .setEndpoint("spanner.googleapis.com:443")
+              .build();
+      CustomOpenTelemetryMetricsProvider customMetricsProvider =
+          CustomOpenTelemetryMetricsProvider.create(OpenTelemetry.noop());
+
+      SpannerOptions customOnly =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setChannelProvider(customProvider)
+              .setCredentials(NoCredentials.getInstance())
+              .setClientMetricsProvider(customMetricsProvider)
+              .build();
+      assertFalse(customOnly.isEnableBuiltInMetrics());
+      assertSame(customMetricsProvider, customOnly.getClientMetricsProvider());
+
+      @SuppressWarnings("deprecation")
+      SpannerOptions withMonitoringHost =
+          customOnly.toBuilder().setMonitoringHost("monitoring.tpc.example:443").build();
+      assertTrue(withMonitoringHost.isEnableBuiltInMetrics());
+      @SuppressWarnings("deprecation")
+      SpannerOptions clearedMonitoringHost =
+          withMonitoringHost.toBuilder().setMonitoringHost(null).build();
+      assertFalse(clearedMonitoringHost.isEnableBuiltInMetrics());
+
+      assertTrue(customOnly.toBuilder().setChannelProvider(null).build().isEnableBuiltInMetrics());
+      assertTrue(
+          customOnly.toBuilder()
+              .setChannelProvider(defaultProvider)
+              .build()
+              .isEnableBuiltInMetrics());
+
+      SpannerOptions defaultOptions =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertTrue(defaultOptions.isEnableBuiltInMetrics());
+      assertFalse(
+          defaultOptions.toBuilder()
+              .setChannelProvider(customProvider)
+              .build()
+              .isEnableBuiltInMetrics());
+
+      SpannerOptions explicitlyDisabled =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setChannelProvider(customProvider)
+              .setBuiltInMetricsEnabled(false)
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      @SuppressWarnings("deprecation")
+      SpannerOptions reenabledAttempt =
+          explicitlyDisabled.toBuilder().setMonitoringHost("monitoring.tpc.example:443").build();
+      assertFalse(reenabledAttempt.isEnableBuiltInMetrics());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testCustomChannelProviderWarningLoggedAndSuppressedForPlainTextAndNoCredentials() {
+    SpannerOptions.useEnvironment(new SpannerOptions.SpannerEnvironment() {});
+    Logger spannerOptionsLogger = Logger.getLogger(SpannerOptions.class.getName());
+    Level previousLevel = spannerOptionsLogger.getLevel();
+    List<LogRecord> warnings = new ArrayList<>();
+    Handler handler =
+        new Handler() {
+          @Override
+          public void publish(LogRecord record) {
+            if (record.getLevel().intValue() >= Level.WARNING.intValue()) {
+              warnings.add(record);
+            }
+          }
+
+          @Override
+          public void flush() {}
+
+          @Override
+          public void close() {}
+        };
+    spannerOptionsLogger.addHandler(handler);
+    spannerOptionsLogger.setLevel(Level.WARNING);
+    try {
+      InstantiatingGrpcChannelProvider customGrpcProvider =
+          InstantiatingGrpcChannelProvider.newBuilder()
+              .setEndpoint("spanner.tpc.example:443")
+              .build();
+      TransportChannelProvider localProvider =
+          LocalChannelProvider.create("spanner-options-warning-test");
+      Credentials realCredentials = GoogleCredentials.create(new AccessToken("test-token", null));
+
+      SpannerOptions customGrpcWithCreds =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setChannelProvider(customGrpcProvider)
+              .setCredentials(realCredentials)
+              .build();
+      assertFalse(customGrpcWithCreds.isEnableBuiltInMetrics());
+      assertEquals(1, warnings.size());
+      assertTrue(warnings.get(0).getMessage().contains("Disabling built-in Cloud Monitoring"));
+
+      warnings.clear();
+      SpannerOptions arbitraryWithCreds =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setChannelProvider(localProvider)
+              .setCredentials(realCredentials)
+              .build();
+      assertFalse(arbitraryWithCreds.isEnableBuiltInMetrics());
+      assertEquals(1, warnings.size());
+      assertTrue(warnings.get(0).getMessage().contains("Disabling built-in Cloud Monitoring"));
+
+      warnings.clear();
+      SpannerOptions arbitraryWithNoCreds =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setChannelProvider(localProvider)
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertFalse(arbitraryWithNoCreds.isEnableBuiltInMetrics());
+      assertTrue(warnings.isEmpty());
+
+      SpannerOptions customGrpcWithNoCreds =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setChannelProvider(customGrpcProvider)
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertFalse(customGrpcWithNoCreds.isEnableBuiltInMetrics());
+      assertTrue(warnings.isEmpty());
+
+      SpannerOptions customGrpcPlainText =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setChannelProvider(customGrpcProvider)
+              .usePlainText()
+              .build();
+      assertFalse(customGrpcPlainText.isEnableBuiltInMetrics());
+      assertTrue(warnings.isEmpty());
+    } finally {
+      spannerOptionsLogger.removeHandler(handler);
+      spannerOptionsLogger.setLevel(previousLevel);
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testChannelProviderAndHostPrecedenceMatrix() {
+    SpannerOptions.useEnvironment(new SpannerOptions.SpannerEnvironment() {});
+    try {
+      InstantiatingGrpcChannelProvider nullEndpointProvider =
+          InstantiatingGrpcChannelProvider.newBuilder().build();
+      InstantiatingGrpcChannelProvider defaultEndpointProvider =
+          InstantiatingGrpcChannelProvider.newBuilder()
+              .setEndpoint("spanner.googleapis.com:443")
+              .build();
+      InstantiatingGrpcChannelProvider customEndpointProvider =
+          InstantiatingGrpcChannelProvider.newBuilder()
+              .setEndpoint("spanner.tpc.example:443")
+              .build();
+
+      // IGCP null endpoint falls back to setHost: custom host without target -> disabled.
+      SpannerOptions nullEndpointCustomHost =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setHost("https://spanner.tpc.example")
+              .setChannelProvider(nullEndpointProvider)
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertFalse(nullEndpointCustomHost.isEnableBuiltInMetrics());
+
+      // IGCP null endpoint falls back to setHost: custom host + universeDomain -> enabled.
+      SpannerOptions nullEndpointCustomHostWithUniverse =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setHost("https://spanner.tpc.example")
+              .setUniverseDomain("tpc.example")
+              .setChannelProvider(nullEndpointProvider)
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertTrue(nullEndpointCustomHostWithUniverse.isEnableBuiltInMetrics());
+
+      // IGCP explicit default endpoint overrides custom setHost at runtime -> enabled.
+      SpannerOptions explicitDefaultEndpointCustomHost =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setHost("https://spanner.tpc.example")
+              .setChannelProvider(defaultEndpointProvider)
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertTrue(explicitDefaultEndpointCustomHost.isEnableBuiltInMetrics());
+
+      // IGCP custom endpoint overrides default setHost at runtime -> disabled.
+      SpannerOptions customEndpointDefaultHost =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setHost("https://spanner.googleapis.com")
+              .setChannelProvider(customEndpointProvider)
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertFalse(customEndpointDefaultHost.isEnableBuiltInMetrics());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testCustomChannelProviderNonStandardEndpointAndWarningParameters() {
+    SpannerOptions.useEnvironment(new SpannerOptions.SpannerEnvironment() {});
+    Logger spannerOptionsLogger = Logger.getLogger(SpannerOptions.class.getName());
+    Level previousLevel = spannerOptionsLogger.getLevel();
+    List<LogRecord> warnings = new ArrayList<>();
+    Handler handler =
+        new Handler() {
+          @Override
+          public void publish(LogRecord record) {
+            if (record.getLevel().intValue() >= Level.WARNING.intValue()) {
+              warnings.add(record);
+            }
+          }
+
+          @Override
+          public void flush() {}
+
+          @Override
+          public void close() {}
+        };
+    spannerOptionsLogger.addHandler(handler);
+    spannerOptionsLogger.setLevel(Level.WARNING);
+    try {
+      // Passes GAX validateEndpoint (trailing ":443") but does not equal
+      // spanner.<universeDomain>:443.
+      InstantiatingGrpcChannelProvider malformedPortProvider =
+          InstantiatingGrpcChannelProvider.newBuilder()
+              .setEndpoint("spanner.googleapis.com:abc:443")
+              .build();
+      SpannerOptions malformedOptions =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setCredentials(NoCredentials.getInstance())
+              .setEmulatorHost(null)
+              .setChannelProvider(malformedPortProvider)
+              .build();
+      assertFalse(malformedOptions.isEnableBuiltInMetrics());
+
+      Credentials realCredentials = GoogleCredentials.create(new AccessToken("test-token", null));
+      InstantiatingGrpcChannelProvider customGrpcProvider =
+          InstantiatingGrpcChannelProvider.newBuilder()
+              .setEndpoint("spanner.tpc.example:443")
+              .build();
+      SpannerOptions.newBuilder()
+          .setProjectId("tpc-project")
+          .setEmulatorHost(null)
+          .setChannelProvider(customGrpcProvider)
+          .setCredentials(realCredentials)
+          .build();
+      assertEquals(1, warnings.size());
+      assertArrayEquals(
+          new Object[] {"TransportChannelProvider", "spanner.tpc.example:443"},
+          warnings.get(0).getParameters());
+
+      warnings.clear();
+      TransportChannelProvider localProvider =
+          LocalChannelProvider.create("spanner-options-warning-params-test");
+      SpannerOptions.newBuilder()
+          .setProjectId("tpc-project")
+          .setEmulatorHost(null)
+          .setChannelProvider(localProvider)
+          .setCredentials(realCredentials)
+          .build();
+      assertEquals(1, warnings.size());
+      assertArrayEquals(
+          new Object[] {"TransportChannelProvider", LocalChannelProvider.class.getName()},
+          warnings.get(0).getParameters());
+
+      warnings.clear();
+      SpannerOptions.newBuilder()
+          .setProjectId("tpc-project")
+          .setEmulatorHost(null)
+          .setHost("https://spanner.tpc.example")
+          .setCredentials(realCredentials)
+          .build();
+      assertEquals(1, warnings.size());
+      assertArrayEquals(
+          new Object[] {"host", "https://spanner.tpc.example"}, warnings.get(0).getParameters());
+    } finally {
+      spannerOptionsLogger.removeHandler(handler);
+      spannerOptionsLogger.setLevel(previousLevel);
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testEndpointLessChannelProviderWithCustomStubEndpointDisablesBuiltInMetrics() {
+    SpannerOptions.useEnvironment(new SpannerOptions.SpannerEnvironment() {});
+    try {
+      SpannerOptions.Builder customStubBuilder =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setChannelProvider(InstantiatingGrpcChannelProvider.newBuilder().build())
+              .setCredentials(NoCredentials.getInstance());
+      customStubBuilder.getSpannerStubSettingsBuilder().setEndpoint("spanner.tpc.example:443");
+      assertFalse(customStubBuilder.build().isEnableBuiltInMetrics());
+
+      // Matching universeDomain keeps the standard stub endpoint enabled.
+      SpannerOptions.Builder matchingUniverseBuilder =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setUniverseDomain("tpc.example")
+              .setChannelProvider(InstantiatingGrpcChannelProvider.newBuilder().build())
+              .setCredentials(NoCredentials.getInstance());
+      matchingUniverseBuilder
+          .getSpannerStubSettingsBuilder()
+          .setEndpoint("spanner.tpc.example:443");
+      assertTrue(matchingUniverseBuilder.build().isEnableBuiltInMetrics());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void testCustomHostWithoutConfiguredHostDisablesBuiltInMetrics() {
+    SpannerOptions.useEnvironment(new SpannerOptions.SpannerEnvironment() {});
+    try {
+      SpannerOptions clearedConfiguredHost =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost(null)
+              .setHost("https://spanner.tpc.example")
+              .setCredentials(NoCredentials.getInstance())
+              .build(/* clearConfiguredHost= */ true);
+      assertFalse(clearedConfiguredHost.isEnableBuiltInMetrics());
+
+      // When emulatorHost is set alongside an endpoint-less channel provider, isEmulatorEnabled()
+      // is false and configuredHost is null while getHost() holds http://localhost:9010.
+      SpannerOptions emulatorHostWithChannelProvider =
+          SpannerOptions.newBuilder()
+              .setProjectId("tpc-project")
+              .setEmulatorHost("localhost:9010")
+              .setChannelProvider(InstantiatingGrpcChannelProvider.newBuilder().build())
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertFalse(emulatorHostWithChannelProvider.isEnableBuiltInMetrics());
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  /**
+   * Records the universe domain, credentials, custom OpenTelemetry instances, and fallback projects
+   * that {@link SpannerOptions} passes to the metrics provider.
+   */
+  private static final class RecordingBuiltInMetricsProvider extends BuiltInMetricsProvider {
+    private final List<String> universeDomains = new ArrayList<>();
+    private final List<Credentials> credentials = new ArrayList<>();
+    private final List<OpenTelemetry> customOpenTelemetries = new ArrayList<>();
+    private final List<String> fallbackProjects = new ArrayList<>();
+
+    @Override
+    synchronized OpenTelemetry getOrCreateOpenTelemetry(
+        String projectId, Credentials credentials, String monitoringHost, String universeDomain) {
+      universeDomains.add(universeDomain);
+      this.credentials.add(credentials);
+      return OpenTelemetry.noop();
+    }
+
+    @Override
+    void enableGrpcMetrics(
+        InstantiatingGrpcChannelProvider.Builder channelProviderBuilder,
+        String projectId,
+        Credentials credentials,
+        String monitoringHost,
+        String universeDomain) {
+      universeDomains.add(universeDomain);
+      this.credentials.add(credentials);
+    }
+
+    @Override
+    void enableGrpcMetrics(
+        InstantiatingGrpcChannelProvider.Builder channelProviderBuilder,
+        OpenTelemetry openTelemetry) {
+      customOpenTelemetries.add(openTelemetry);
+      super.enableGrpcMetrics(channelProviderBuilder, openTelemetry);
+    }
+
+    @Override
+    synchronized void setProjectIdIfAbsent(String projectId) {
+      fallbackProjects.add(projectId);
+    }
+  }
+
+  private static void useUniverseDomainEnvironment(@Nullable String universeDomain) {
+    SpannerOptions.useEnvironment(
+        new SpannerOptions.SpannerEnvironment() {
+          @Override
+          public @Nullable String getUniverseDomain() {
+            return universeDomain;
+          }
+        });
+  }
+
+  private static ManagedChannelBuilder<?> mockChannelBuilder() {
+    return mock(
+        ManagedChannelBuilder.class,
+        Mockito.withSettings().defaultAnswer(Mockito.RETURNS_SELF).withoutAnnotations());
+  }
+
+  private static CallCredentialsProvider createTestCallCredentialsProvider() {
+    CallCredentials callCredentials =
+        new CallCredentials() {
+          @Override
+          public void applyRequestMetadata(
+              RequestInfo requestInfo, Executor appExecutor, MetadataApplier applier) {
+            Metadata headers = new Metadata();
+            headers.put(
+                Metadata.Key.of("authorization", Metadata.ASCII_STRING_MARSHALLER),
+                "Bearer test-call-credentials-token");
+            applier.apply(headers);
+          }
+
+          @Override
+          public void thisUsesUnstableApi() {}
+        };
+    return () -> callCredentials;
+  }
+
+  @Test
+  public void testCallCredentialsProviderUnsetAndExplicitNull() {
+    CallCredentialsProvider provider = createTestCallCredentialsProvider();
+    SpannerOptions unset =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .setEmulatorHost(null)
+            .build();
+    assertNull(unset.getCallCredentialsProvider());
+
+    SpannerOptions explicitNull =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .setEmulatorHost(null)
+            .setCallCredentialsProvider(provider)
+            .setCallCredentialsProvider(null)
+            .build();
+    assertNull(explicitNull.getCallCredentialsProvider());
+  }
+
+  @Test
+  public void testUsePlainTextClearsCallCredentialsProviderInAnyOrder() {
+    CallCredentialsProvider provider = createTestCallCredentialsProvider();
+
+    SpannerOptions providerThenPlainText =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setHost("http://localhost:8080")
+            .setCallCredentialsProvider(provider)
+            .usePlainText()
+            .build();
+    assertNull(providerThenPlainText.getCallCredentialsProvider());
+    assertEquals(NoCredentials.getInstance(), providerThenPlainText.getCredentials());
+    assertTrue(providerThenPlainText.isUsePlainText());
+
+    SpannerOptions plainTextThenProvider =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setHost("http://localhost:8080")
+            .usePlainText()
+            .setCallCredentialsProvider(provider)
+            .build();
+    assertNull(plainTextThenProvider.getCallCredentialsProvider());
+    assertEquals(NoCredentials.getInstance(), plainTextThenProvider.getCredentials());
+    assertTrue(plainTextThenProvider.isUsePlainText());
+
+    SpannerOptions rebuiltPlainText =
+        plainTextThenProvider.toBuilder().setCallCredentialsProvider(provider).build();
+    assertNull(rebuiltPlainText.getCallCredentialsProvider());
+    assertTrue(rebuiltPlainText.isUsePlainText());
+  }
+
+  @Test
+  public void testEmulatorModeClearsCallCredentialsProviderInAnyOrder() {
+    CallCredentialsProvider provider = createTestCallCredentialsProvider();
+
+    SpannerOptions providerThenEmulator =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setCallCredentialsProvider(provider)
+            .setEmulatorHost("localhost:9010")
+            .build();
+    assertNull(providerThenEmulator.getCallCredentialsProvider());
+    assertEquals(NoCredentials.getInstance(), providerThenEmulator.getCredentials());
+    assertEquals("http://localhost:9010", providerThenEmulator.getHost());
+    ManagedChannelBuilder<?> mockBuilder = mockChannelBuilder();
+    providerThenEmulator.getChannelConfigurator().apply(mockBuilder);
+    Mockito.verify(mockBuilder).usePlaintext();
+
+    SpannerOptions emulatorThenProvider =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setEmulatorHost("http://localhost:9010")
+            .setCallCredentialsProvider(provider)
+            .build();
+    assertNull(emulatorThenProvider.getCallCredentialsProvider());
+    assertEquals(NoCredentials.getInstance(), emulatorThenProvider.getCredentials());
+    assertEquals("http://localhost:9010", emulatorThenProvider.getHost());
+
+    SpannerOptions customChannelProviderWithEmulator =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setChannelProvider(InstantiatingGrpcChannelProvider.newBuilder().build())
+            .setEmulatorHost("localhost:9010")
+            .setCallCredentialsProvider(provider)
+            .build();
+    assertNull(customChannelProviderWithEmulator.getCallCredentialsProvider());
+  }
+
+  @Test
+  public void testSubclassConstructorClearsCallCredentialsProviderWithoutDowngradingTls() {
+    CallCredentialsProvider provider = createTestCallCredentialsProvider();
+    Credentials realCreds = GoogleCredentials.create(new AccessToken("test-token", null));
+
+    SpannerOptions plainTextSubclass =
+        new TestSpannerOptions(
+            SpannerOptions.newBuilder()
+                .setProjectId("test-project")
+                .setHost("http://localhost:8080")
+                .usePlainText()
+                .setCallCredentialsProvider(provider));
+    assertNull(plainTextSubclass.getCallCredentialsProvider());
+
+    SpannerOptions emulatorSubclassWithoutScheme =
+        new TestSpannerOptions(
+            SpannerOptions.newBuilder()
+                .setProjectId("test-project")
+                .setCredentials(realCreds)
+                .setEmulatorHost("localhost:9010")
+                .setCallCredentialsProvider(provider));
+    assertSame(provider, emulatorSubclassWithoutScheme.getCallCredentialsProvider());
+    assertNull(emulatorSubclassWithoutScheme.getChannelConfigurator());
+    assertSame(realCreds, emulatorSubclassWithoutScheme.getCredentials());
+
+    @SuppressWarnings("rawtypes")
+    ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder> customConfigurator = b -> b;
+    SpannerOptions emulatorSubclassWithScheme =
+        new TestSpannerOptions(
+            SpannerOptions.newBuilder()
+                .setProjectId("test-project")
+                .setCredentials(realCreds)
+                .setChannelConfigurator(customConfigurator)
+                .setEmulatorHost("http://localhost:9010")
+                .setCallCredentialsProvider(provider));
+    assertSame(provider, emulatorSubclassWithScheme.getCallCredentialsProvider());
+    assertSame(customConfigurator, emulatorSubclassWithScheme.getChannelConfigurator());
+    assertSame(realCreds, emulatorSubclassWithScheme.getCredentials());
+  }
+
+  @Test
+  public void testEmulatorBuilderReuseAndToBuilderPreserveTlsAndCallCredentialsProvider() {
+    CallCredentialsProvider provider = createTestCallCredentialsProvider();
+    Credentials realCreds = GoogleCredentials.create(new AccessToken("test-token", null));
+
+    SpannerOptions.Builder builder =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setCredentials(realCreds)
+            .setCallCredentialsProvider(provider)
+            .setEmulatorHost("localhost:9010");
+    SpannerOptions emulatorOptions = builder.build();
+    assertNull(emulatorOptions.getCallCredentialsProvider());
+    assertEquals(NoCredentials.getInstance(), emulatorOptions.getCredentials());
+    assertEquals("http://localhost:9010", emulatorOptions.getHost());
+    ManagedChannelBuilder<?> emulatorMockBuilder = mockChannelBuilder();
+    emulatorOptions.getChannelConfigurator().apply(emulatorMockBuilder);
+    Mockito.verify(emulatorMockBuilder).usePlaintext();
+
+    // Reusing the builder with a subclass constructor after clearing emulatorHost does not inherit
+    // the stale emulator host from super.host.
+    builder.setEmulatorHost(null);
+    SpannerOptions subclassAfterEmulator = new TestSpannerOptions(builder);
+    assertEquals("https://spanner.googleapis.com", subclassAfterEmulator.getHost());
+    assertSame(provider, subclassAfterEmulator.getCallCredentialsProvider());
+    assertSame(realCreds, subclassAfterEmulator.getCredentials());
+    assertNull(subclassAfterEmulator.getChannelConfigurator());
+
+    // Reusing the builder after clearing emulatorHost restores TLS, original credentials, and
+    // CallCredentialsProvider.
+    SpannerOptions tlsReused = builder.build();
+    assertSame(provider, tlsReused.getCallCredentialsProvider());
+    assertSame(realCreds, tlsReused.getCredentials());
+    assertNull(tlsReused.getChannelConfigurator());
+    assertEquals("https://spanner.googleapis.com", tlsReused.getHost());
+
+    // toBuilder() without clearing emulatorHost stays on plaintext with null provider.
+    SpannerOptions emulatorRoundTrip = emulatorOptions.toBuilder().build();
+    assertNull(emulatorRoundTrip.getCallCredentialsProvider());
+    assertEquals("http://localhost:9010", emulatorRoundTrip.getHost());
+    ManagedChannelBuilder<?> roundTripMockBuilder = mockChannelBuilder();
+    emulatorRoundTrip.getChannelConfigurator().apply(roundTripMockBuilder);
+    Mockito.verify(roundTripMockBuilder).usePlaintext();
+
+    // toBuilder() clearing emulatorHost restores TLS and preserves CallCredentialsProvider.
+    SpannerOptions clearedRoundTrip =
+        emulatorOptions.toBuilder()
+            .setEmulatorHost(null)
+            .setCredentials(realCreds)
+            .setCallCredentialsProvider(provider)
+            .build();
+    assertSame(provider, clearedRoundTrip.getCallCredentialsProvider());
+    assertSame(realCreds, clearedRoundTrip.getCredentials());
+    assertNull(clearedRoundTrip.getChannelConfigurator());
+    assertEquals("https://spanner.googleapis.com", clearedRoundTrip.getHost());
+
+    // Explicit setHost() clears emulatorHost and preserves CallCredentialsProvider.
+    SpannerOptions hostOverridesEmulator =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setCredentials(realCreds)
+            .setEmulatorHost("localhost:9010")
+            .setHost("https://custom.example:443")
+            .setCallCredentialsProvider(provider)
+            .build();
+    assertSame(provider, hostOverridesEmulator.getCallCredentialsProvider());
+    assertNull(hostOverridesEmulator.getChannelConfigurator());
+
+    // Empty emulatorHost string is treated the same as unset.
+    SpannerOptions emptyEmulatorHost =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setCredentials(realCreds)
+            .setEmulatorHost("")
+            .setCallCredentialsProvider(provider)
+            .build();
+    assertFalse(emptyEmulatorHost.isEmulatorEnabled());
+    assertEquals("https://spanner.googleapis.com", emptyEmulatorHost.getHost());
+    assertSame(realCreds, emptyEmulatorHost.getCredentials());
+    assertSame(provider, emptyEmulatorHost.getCallCredentialsProvider());
+    assertNull(emptyEmulatorHost.getChannelConfigurator());
+  }
+
+  @Test
+  public void testOmniCallCredentialsProviderPreservedOnTlsAndClearedOnPlainText() {
+    CallCredentialsProvider provider = createTestCallCredentialsProvider();
+
+    SpannerOptions tlsOmni =
+        SpannerOptions.newBuilder()
+            .setType(SpannerOptions.InstanceType.OMNI)
+            .setHost("https://omni.example:15000")
+            .setCredentials(NoCredentials.getInstance())
+            .setEmulatorHost("localhost:9010")
+            .setCallCredentialsProvider(provider)
+            .build();
+    assertSame(provider, tlsOmni.getCallCredentialsProvider());
+
+    SpannerOptions plainTextOmniAfter =
+        SpannerOptions.newBuilder()
+            .setType(SpannerOptions.InstanceType.OMNI)
+            .setHost("localhost:8080")
+            .setCallCredentialsProvider(provider)
+            .usePlainText()
+            .build();
+    assertNull(plainTextOmniAfter.getCallCredentialsProvider());
+
+    SpannerOptions plainTextOmniBefore =
+        SpannerOptions.newBuilder()
+            .setType(SpannerOptions.InstanceType.OMNI)
+            .setHost("localhost:8080")
+            .usePlainText()
+            .setCallCredentialsProvider(provider)
+            .build();
+    assertNull(plainTextOmniBefore.getCallCredentialsProvider());
+  }
+
+  @Test
+  public void testUsePlainTextSurvivesEmulatorToBuilderRoundTrip() {
+    SpannerOptions emulatorPlainText =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .usePlainText()
+            .setEmulatorHost("localhost:9010")
+            .build();
+
+    SpannerOptions rebuilt = emulatorPlainText.toBuilder().setHost("http://localhost:9010").build();
+
+    assertTrue(rebuilt.isUsePlainText());
+    assertNull(rebuilt.getCallCredentialsProvider());
+    assertNotNull(rebuilt.getChannelConfigurator());
+    ManagedChannelBuilder<?> mockBuilder = mockChannelBuilder();
+    rebuilt.getChannelConfigurator().apply(mockBuilder);
+    Mockito.verify(mockBuilder).usePlaintext();
+  }
+
+  @Test
+  public void testEmulatorBuildFailureRestoresBuilderCredentials() {
+    Credentials realCreds = GoogleCredentials.create(new AccessToken("test-token", null));
+    CallCredentialsProvider provider = createTestCallCredentialsProvider();
+    SpannerOptions.Builder builder =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setCredentials(realCreds)
+            .setCallCredentialsProvider(provider)
+            .setEmulatorHost("localhost:9010")
+            .setNumChannels(SpannerOptions.MAX_CHANNELS + 1);
+    IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, builder::build);
+    assertTrue(ex.getMessage().contains("Number of channels must fall in the range"));
+
+    SpannerOptions reused = builder.setNumChannels(4).setEmulatorHost(null).build();
+    assertSame(realCreds, reused.getCredentials());
+    assertSame(provider, reused.getCallCredentialsProvider());
+    assertNull(reused.getChannelConfigurator());
+  }
+
+  @Test
+  public void testEmulatorModeWrapsExistingChannelConfiguratorWithUsePlaintext() {
+    @SuppressWarnings("rawtypes")
+    ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder> customConfigurator =
+        builder -> builder.maxInboundMessageSize(1024);
+
+    SpannerOptions emulatorOptions =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setChannelConfigurator(customConfigurator)
+            .setEmulatorHost("localhost:9010")
+            .build();
+
+    assertNotNull(emulatorOptions.getChannelConfigurator());
+    ManagedChannelBuilder<?> emulatorMockBuilder = mockChannelBuilder();
+    emulatorOptions.getChannelConfigurator().apply(emulatorMockBuilder);
+    InOrder inOrder = Mockito.inOrder(emulatorMockBuilder);
+    inOrder.verify(emulatorMockBuilder).maxInboundMessageSize(1024);
+    inOrder.verify(emulatorMockBuilder).usePlaintext();
+
+    // Even if a user configurator calls useTransportSecurity(), usePlaintext() must run last so
+    // emulator connections stay on plaintext.
+    @SuppressWarnings("rawtypes")
+    ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder> tlsConfigurator =
+        ManagedChannelBuilder::useTransportSecurity;
+    SpannerOptions emulatorOverTlsConfigurator =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setChannelConfigurator(tlsConfigurator)
+            .setEmulatorHost("localhost:9010")
+            .build();
+    ManagedChannelBuilder<?> tlsMockBuilder = mockChannelBuilder();
+    emulatorOverTlsConfigurator.getChannelConfigurator().apply(tlsMockBuilder);
+    InOrder tlsOrder = Mockito.inOrder(tlsMockBuilder);
+    tlsOrder.verify(tlsMockBuilder).useTransportSecurity();
+    tlsOrder.verify(tlsMockBuilder).usePlaintext();
+
+    // toBuilder().build() with emulatorHost still set re-wraps without double-wrapping.
+    SpannerOptions emulatorRoundTrip = emulatorOptions.toBuilder().build();
+    ManagedChannelBuilder<?> roundTripMockBuilder = mockChannelBuilder();
+    emulatorRoundTrip.getChannelConfigurator().apply(roundTripMockBuilder);
+    Mockito.verify(roundTripMockBuilder, Mockito.times(1)).maxInboundMessageSize(1024);
+    Mockito.verify(roundTripMockBuilder, Mockito.times(1)).usePlaintext();
+
+    // Clearing emulatorHost via toBuilder() unwraps the emulator wrapper and restores the user's
+    // original configurator without usePlaintext().
+    SpannerOptions tlsRoundTrip = emulatorOptions.toBuilder().setEmulatorHost(null).build();
+    assertSame(customConfigurator, tlsRoundTrip.getChannelConfigurator());
+  }
+
+  @Test
+  public void testUsePlainTextWrapsExistingChannelConfiguratorInAnyOrder() {
+    @SuppressWarnings("rawtypes")
+    ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder> customConfigurator =
+        builder -> builder.maxInboundMessageSize(2048);
+
+    SpannerOptions[] variants =
+        new SpannerOptions[] {
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setHost("http://localhost:8080")
+              .setChannelConfigurator(customConfigurator)
+              .usePlainText()
+              .build(),
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setHost("http://localhost:8080")
+              .usePlainText()
+              .setChannelConfigurator(customConfigurator)
+              .build()
+        };
+
+    for (SpannerOptions options : variants) {
+      ManagedChannelBuilder<?> mockBuilder = mockChannelBuilder();
+      options.getChannelConfigurator().apply(mockBuilder);
+      InOrder inOrder = Mockito.inOrder(mockBuilder);
+      inOrder.verify(mockBuilder).maxInboundMessageSize(2048);
+      inOrder.verify(mockBuilder).usePlaintext();
+
+      // toBuilder().build() preserves both custom settings and plaintext without double-wrapping.
+      SpannerOptions roundTrip = options.toBuilder().build();
+      ManagedChannelBuilder<?> roundTripMock = mockChannelBuilder();
+      roundTrip.getChannelConfigurator().apply(roundTripMock);
+      Mockito.verify(roundTripMock, Mockito.times(1)).maxInboundMessageSize(2048);
+      Mockito.verify(roundTripMock, Mockito.times(1)).usePlaintext();
     }
   }
 }

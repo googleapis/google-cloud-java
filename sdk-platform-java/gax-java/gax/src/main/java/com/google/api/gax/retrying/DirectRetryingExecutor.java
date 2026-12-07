@@ -93,8 +93,7 @@ public class DirectRetryingExecutor<ResponseT> implements RetryingExecutorWithCo
    * the specified by the {@link RetryingFuture#getAttemptSettings()} amount of time. As result,
    * this method completes execution only after the specified {@code retryingFuture} completes.
    *
-   * @param retryingFuture the future previously returned by {@link #createFuture(Callable,
-   *     RetryingContext)}
+   * @param retryingFuture the future returned by {@link #createFuture(Callable, RetryingContext)}
    * @return returns completed {@code retryingFuture}
    */
   @Override
