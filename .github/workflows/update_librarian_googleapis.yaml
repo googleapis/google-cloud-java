@@ -23,6 +23,11 @@ on:
   pull_request: # Run in dry-run mode to test changes to this workflow itself
     paths:
       - '.github/workflows/update_librarian_googleapis.yaml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   update-librarian-googleapis:
     runs-on: ubuntu-24.04

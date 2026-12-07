@@ -174,7 +174,8 @@ public class ITBigQueryJDBCTest extends ITBase {
   @Test
   public void testSmallSelectAndVerifyResults() throws SQLException {
     String query =
-        "SELECT CONCAT('X', cast(word as STRING)) FROM UNNEST(GENERATE_ARRAY(1, 10)) AS word LIMIT 10";
+        "SELECT CONCAT('X', cast(word as STRING)) FROM UNNEST(GENERATE_ARRAY(1, 10)) AS word LIMIT"
+            + " 10";
 
     ResultSet resultSet = bigQueryStatement.executeQuery(query);
     int rowCount = 0;
@@ -998,11 +999,14 @@ public class ITBigQueryJDBCTest extends ITBase {
     String TABLE_NAME = "JDBC_PREPARED_EXECUTE_TABLE_" + randomNumber;
     String createQuery =
         String.format(
-            "CREATE OR REPLACE TABLE %s.%s (`StringField` STRING, `IntegerField` INTEGER, `ShortField` INT64, `BytesField` BYTES, `DoubleField` FLOAT64, `BooleanField` BOOL, `NullField` STRING);",
+            "CREATE OR REPLACE TABLE %s.%s (`StringField` STRING, `IntegerField` INTEGER,"
+                + " `ShortField` INT64, `BytesField` BYTES, `DoubleField` FLOAT64, `BooleanField`"
+                + " BOOL, `NullField` STRING);",
             DATASET, TABLE_NAME);
     String insertQuery =
         String.format(
-            "INSERT INTO %s.%s (StringField, IntegerField, ShortField, BytesField, DoubleField, BooleanField, NullField) VALUES (?,?,?,?,?,?,?), (?,?,?,?,?,?,?);",
+            "INSERT INTO %s.%s (StringField, IntegerField, ShortField, BytesField, DoubleField,"
+                + " BooleanField, NullField) VALUES (?,?,?,?,?,?,?), (?,?,?,?,?,?,?);",
             DATASET, TABLE_NAME);
     String updateQuery =
         String.format("UPDATE %s.%s SET StringField=? WHERE IntegerField=?", DATASET, TABLE_NAME);
@@ -1060,11 +1064,14 @@ public class ITBigQueryJDBCTest extends ITBase {
     String TABLE_NAME = "JDBC_PREPARED_EXTRA_PARAM_TABLE_" + randomNumber;
     String createQuery =
         String.format(
-            "CREATE OR REPLACE TABLE %s.%s (`StringField` STRING, `IntegerField` INTEGER, `ShortField` INT64, `BytesField` BYTES, `DoubleField` FLOAT64, `BooleanField` BOOL, `NullField` STRING);",
+            "CREATE OR REPLACE TABLE %s.%s (`StringField` STRING, `IntegerField` INTEGER,"
+                + " `ShortField` INT64, `BytesField` BYTES, `DoubleField` FLOAT64, `BooleanField`"
+                + " BOOL, `NullField` STRING);",
             DATASET, TABLE_NAME);
     String insertQuery =
         String.format(
-            "INSERT INTO %s.%s (StringField, IntegerField, ShortField, BytesField, DoubleField, BooleanField, NullField) VALUES (?,?,?,?,?,?,?), (?,?,?,?,?,?,?);",
+            "INSERT INTO %s.%s (StringField, IntegerField, ShortField, BytesField, DoubleField,"
+                + " BooleanField, NullField) VALUES (?,?,?,?,?,?,?), (?,?,?,?,?,?,?);",
             DATASET, TABLE_NAME);
     String dropQuery = String.format("DROP TABLE %s.%s", DATASET, TABLE_NAME);
 
@@ -1115,15 +1122,20 @@ public class ITBigQueryJDBCTest extends ITBase {
     String TABLE_NAME = "JDBC_PREPARED_PARAMETER_INFER_TABLE_" + randomNumber;
     String createQuery =
         String.format(
-            "CREATE OR REPLACE TABLE %s.%s (`StringField` STRING, `IntegerField` INTEGER, `BytesField` BYTES, `DoubleField` FLOAT64, `BooleanField` BOOL, `NumericField` NUMERIC, "
-                + "`BigNumericField` BIGNUMERIC, `DateField` DATE, `TimeField` TIME, `DateTimeField` DATETIME, `TimestampField` TIMESTAMP, `ArrayField` ARRAY<STRING>, `StructField` STRUCT<subField STRING>, "
-                + "`JsonField` JSON, `GeographyField` GEOGRAPHY, `IntervalField` INTERVAL, `RangeField` RANGE<DATE>);",
+            "CREATE OR REPLACE TABLE %s.%s (`StringField` STRING, `IntegerField` INTEGER,"
+                + " `BytesField` BYTES, `DoubleField` FLOAT64, `BooleanField` BOOL, `NumericField`"
+                + " NUMERIC, `BigNumericField` BIGNUMERIC, `DateField` DATE, `TimeField` TIME,"
+                + " `DateTimeField` DATETIME, `TimestampField` TIMESTAMP, `ArrayField`"
+                + " ARRAY<STRING>, `StructField` STRUCT<subField STRING>, `JsonField` JSON,"
+                + " `GeographyField` GEOGRAPHY, `IntervalField` INTERVAL, `RangeField`"
+                + " RANGE<DATE>);",
             DATASET, TABLE_NAME);
     String insertQuery =
         String.format(
-            "INSERT INTO %s.%s (StringField, IntegerField, BytesField, DoubleField, BooleanField, NumericField, BigNumericField, "
-                + "DateField, TimeField, DateTimeField, TimestampField, ArrayField, StructField, JsonField, GeographyField, IntervalField, RangeField) "
-                + "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);",
+            "INSERT INTO %s.%s (StringField, IntegerField, BytesField, DoubleField, BooleanField,"
+                + " NumericField, BigNumericField, DateField, TimeField, DateTimeField,"
+                + " TimestampField, ArrayField, StructField, JsonField, GeographyField,"
+                + " IntervalField, RangeField) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);",
             DATASET, TABLE_NAME);
 
     String dropQuery = String.format("DROP TABLE %s.%s", DATASET, TABLE_NAME);

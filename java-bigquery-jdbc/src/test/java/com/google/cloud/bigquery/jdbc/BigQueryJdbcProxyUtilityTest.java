@@ -17,21 +17,23 @@
 package com.google.cloud.bigquery.jdbc;
 
 import static com.google.common.truth.Truth.assertThat;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.api.client.http.GenericUrl;
 import com.google.api.client.http.HttpResponse;
 import com.google.api.client.http.HttpTransport;
 import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
+import com.google.cloud.bigquery.jdbc.utils.TestUtilities;
 import com.google.cloud.http.HttpTransportOptions;
 import com.google.common.io.ByteStreams;
 import com.sun.net.httpserver.HttpsConfigurator;
 import com.sun.net.httpserver.HttpsServer;
 import java.io.BufferedReader;
-import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
@@ -43,14 +45,10 @@ import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.net.URISyntaxException;
-import java.net.URL;
 import java.nio.charset.StandardCharsets;
-import java.security.KeyStore;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
-import javax.net.ssl.KeyManagerFactory;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLHandshakeException;
 import javax.net.ssl.SSLSocket;
@@ -198,17 +196,90 @@ public class BigQueryJdbcProxyUtilityTest {
     assertNotNull(result.getHttpTransportFactory());
   }
 
-  private String getTestResourcePath(String resourceName) throws URISyntaxException {
-    URL resourceUrl = getClass().getClassLoader().getResource(resourceName);
-    if (resourceUrl == null) {
-      throw new RuntimeException("Test resource not found: " + resourceName);
-    }
-    return new File(resourceUrl.toURI()).getAbsolutePath();
+  @Test
+  public void testBlankOrWhitespaceHostThrowsAndTrimmedHostIsStored() {
+    assertThrows(
+        IllegalArgumentException.class,
+        () ->
+            BigQueryJdbcProxyUtility.parseProxyProperties(
+                "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;"
+                    + "ProjectId=MyBigQueryProject;OAuthType=3;"
+                    + "ProxyHost=   ;"
+                    + "ProxyPort=3128;",
+                null));
+    assertThrows(
+        IllegalArgumentException.class,
+        () ->
+            BigQueryJdbcProxyUtility.parseProxyProperties(
+                "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;"
+                    + "ProjectId=MyBigQueryProject;OAuthType=3;"
+                    + "ProxyHost=proxy corp;"
+                    + "ProxyPort=3128;",
+                null));
+
+    Map<String, String> trimmed =
+        BigQueryJdbcProxyUtility.parseProxyProperties(
+            "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;"
+                + "ProjectId=MyBigQueryProject;OAuthType=3;"
+                + "ProxyHost= 127.0.0.1 ;"
+                + "ProxyPort=3128;",
+            null);
+    assertThat(trimmed.get(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME)).isEqualTo("127.0.0.1");
+  }
+
+  @Test
+  public void testHasProxyAndHasProxyAuth() {
+    assertFalse(BigQueryJdbcProxyUtility.hasProxy(Collections.emptyMap()));
+    assertFalse(BigQueryJdbcProxyUtility.hasProxyAuth(Collections.emptyMap()));
+
+    Map<String, String> hostOnly = new HashMap<>();
+    hostOnly.put(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME, "127.0.0.1");
+    assertFalse(BigQueryJdbcProxyUtility.hasProxy(hostOnly));
+
+    Map<String, String> proxyOnly = new HashMap<>();
+    proxyOnly.put(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME, "127.0.0.1");
+    proxyOnly.put(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME, "3128");
+    assertTrue(BigQueryJdbcProxyUtility.hasProxy(proxyOnly));
+    assertFalse(BigQueryJdbcProxyUtility.hasProxyAuth(proxyOnly));
+
+    Map<String, String> partialAuth = new HashMap<>(proxyOnly);
+    partialAuth.put(BigQueryJdbcUrlUtility.PROXY_USER_ID_PROPERTY_NAME, "user");
+    assertFalse(BigQueryJdbcProxyUtility.hasProxyAuth(partialAuth));
+
+    Map<String, String> fullAuth = new HashMap<>(partialAuth);
+    fullAuth.put(BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME, "pass");
+    assertTrue(BigQueryJdbcProxyUtility.hasProxyAuth(fullAuth));
+  }
+
+  @Test
+  public void testCreateSslConfig_defaultJdkProviderAndNullPathAndActionableError()
+      throws Exception {
+    String trustStorePath = TestUtilities.getTestResourcePath("test_truststore_withpass.jks");
+    BigQueryJdbcProxyUtility.SslConfig customStore =
+        BigQueryJdbcProxyUtility.createSslConfig(trustStorePath, "testpassword", "JKS", null, null);
+    assertNotNull(customStore.sslContext);
+    assertNotNull(customStore.trustManager);
+    assertThat(customStore.sslContext.getProvider().getName()).isNotEqualTo("Conscrypt");
+
+    BigQueryJdbcProxyUtility.SslConfig defaultTrust =
+        BigQueryJdbcProxyUtility.createSslConfig(null, null, null, null, null);
+    assertNotNull(defaultTrust.sslContext);
+    assertNotNull(defaultTrust.trustManager);
+
+    BigQueryJdbcRuntimeException ex =
+        assertThrows(
+            BigQueryJdbcRuntimeException.class,
+            () ->
+                BigQueryJdbcProxyUtility.createSslConfig(
+                    trustStorePath, "super-secret-wrong-pwd", "JKS", null, null));
+    assertThat(ex.getMessage()).contains(trustStorePath);
+    assertThat(ex.getMessage()).contains("JKS");
+    assertThat(ex.getMessage()).doesNotContain("super-secret-wrong-pwd");
   }
 
   @Test
   public void testGetHttpTransportOptions_withSslTrustStore_noPassword() throws Exception {
-    String trustStorePath = getTestResourcePath("test_truststore_nopass.jks");
+    String trustStorePath = TestUtilities.getTestResourcePath("test_truststore_nopass.jks");
     HttpTransportOptions options =
         BigQueryJdbcProxyUtility.getHttpTransportOptions(
             Collections.<String, String>emptyMap(),
@@ -225,7 +296,7 @@ public class BigQueryJdbcProxyUtilityTest {
 
   @Test
   public void testGetHttpTransportOptions_withSslTrustStore_withCorrectPassword() throws Exception {
-    String trustStorePath = getTestResourcePath("test_truststore_withpass.jks");
+    String trustStorePath = TestUtilities.getTestResourcePath("test_truststore_withpass.jks");
     HttpTransportOptions options =
         BigQueryJdbcProxyUtility.getHttpTransportOptions(
             Collections.<String, String>emptyMap(),
@@ -243,7 +314,7 @@ public class BigQueryJdbcProxyUtilityTest {
   @Test
   public void testGetHttpTransportOptions_withSslTrustStore_withIncorrectPassword()
       throws Exception {
-    String trustStorePath = getTestResourcePath("test_truststore_withpass.jks");
+    String trustStorePath = TestUtilities.getTestResourcePath("test_truststore_withpass.jks");
     BigQueryJdbcRuntimeException exception =
         assertThrows(
             BigQueryJdbcRuntimeException.class,
@@ -282,7 +353,7 @@ public class BigQueryJdbcProxyUtilityTest {
 
   @Test
   public void testGetHttpTransportOptions_withSslAndProxy() throws Exception {
-    String trustStorePath = getTestResourcePath("test_truststore_nopass.jks");
+    String trustStorePath = TestUtilities.getTestResourcePath("test_truststore_nopass.jks");
     Map<String, String> proxyProperties = new HashMap<>();
     proxyProperties.put(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME, "proxy.example.com");
     proxyProperties.put(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME, "8080");
@@ -296,7 +367,7 @@ public class BigQueryJdbcProxyUtilityTest {
 
   @Test
   public void testGetTransportChannelProvider_withSslTrustStore_noPassword() throws Exception {
-    String trustStorePath = getTestResourcePath("test_truststore_nopass.jks");
+    String trustStorePath = TestUtilities.getTestResourcePath("test_truststore_nopass.jks");
     TransportChannelProvider provider =
         BigQueryJdbcProxyUtility.getTransportChannelProvider(
             Collections.<String, String>emptyMap(), trustStorePath, null, null, null, "TestClass");
@@ -306,7 +377,7 @@ public class BigQueryJdbcProxyUtilityTest {
   @Test
   public void testGetTransportChannelProvider_withSslTrustStore_withCorrectPassword()
       throws Exception {
-    String trustStorePath = getTestResourcePath("test_truststore_withpass.jks");
+    String trustStorePath = TestUtilities.getTestResourcePath("test_truststore_withpass.jks");
     TransportChannelProvider provider =
         BigQueryJdbcProxyUtility.getTransportChannelProvider(
             Collections.<String, String>emptyMap(),
@@ -320,7 +391,7 @@ public class BigQueryJdbcProxyUtilityTest {
 
   @Test
   public void testGetTransportChannelProvider_withSslAndProxy() throws Exception {
-    String trustStorePath = getTestResourcePath("test_truststore_nopass.jks");
+    String trustStorePath = TestUtilities.getTestResourcePath("test_truststore_nopass.jks");
     Map<String, String> proxyProperties = new HashMap<>();
     proxyProperties.put(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME, "proxy.example.com");
     proxyProperties.put(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME, "8080");
@@ -408,7 +479,7 @@ public class BigQueryJdbcProxyUtilityTest {
 
   @Test
   public void testGetHttpTransportOptions_withSslTrustStore_withCustomType() throws Exception {
-    String trustStorePath = getTestResourcePath("test_truststore_nopass.jks");
+    String trustStorePath = TestUtilities.getTestResourcePath("test_truststore_nopass.jks");
     HttpTransportOptions options =
         BigQueryJdbcProxyUtility.getHttpTransportOptions(
             Collections.<String, String>emptyMap(),
@@ -425,7 +496,7 @@ public class BigQueryJdbcProxyUtilityTest {
 
   @Test
   public void testGetHttpTransportOptions_withSslTrustStore_withInvalidProvider() throws Exception {
-    String trustStorePath = getTestResourcePath("test_truststore_nopass.jks");
+    String trustStorePath = TestUtilities.getTestResourcePath("test_truststore_nopass.jks");
     BigQueryJdbcRuntimeException exception =
         assertThrows(
             BigQueryJdbcRuntimeException.class,
@@ -445,14 +516,7 @@ public class BigQueryJdbcProxyUtilityTest {
   @Test
   public void testGetHttpTransportOptions_withProxyAndNoTrustStore_usesConscryptTrustManager()
       throws Exception {
-    KeyStore serverKeyStore = KeyStore.getInstance("JKS");
-    try (InputStream ksStream = getClass().getResourceAsStream("/localhost-keystore.jks")) {
-      serverKeyStore.load(ksStream, "changeit".toCharArray());
-    }
-    KeyManagerFactory kmf = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm());
-    kmf.init(serverKeyStore, "changeit".toCharArray());
-    SSLContext serverSslContext = SSLContext.getInstance("TLS");
-    serverSslContext.init(kmf.getKeyManagers(), null, null);
+    SSLContext serverSslContext = TestUtilities.createLocalhostServerSslContext();
 
     try (ServerSocket proxyServer = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
       Thread serverThread =
@@ -522,14 +586,7 @@ public class BigQueryJdbcProxyUtilityTest {
   @Test
   public void testGetHttpTransportOptions_withSslTrustStore_worksWithoutConscrypt()
       throws Exception {
-    KeyStore serverKeyStore = KeyStore.getInstance("JKS");
-    try (InputStream ksStream = getClass().getResourceAsStream("/localhost-keystore.jks")) {
-      serverKeyStore.load(ksStream, "changeit".toCharArray());
-    }
-    KeyManagerFactory kmf = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm());
-    kmf.init(serverKeyStore, "changeit".toCharArray());
-    SSLContext serverSslContext = SSLContext.getInstance("TLS");
-    serverSslContext.init(kmf.getKeyManagers(), null, null);
+    SSLContext serverSslContext = TestUtilities.createLocalhostServerSslContext();
 
     HttpsServer server = HttpsServer.create(new InetSocketAddress("localhost", 0), 0);
     server.setHttpsConfigurator(new HttpsConfigurator(serverSslContext));
@@ -567,7 +624,7 @@ public class BigQueryJdbcProxyUtilityTest {
               getHttpTransportOptions.invoke(
                   null,
                   Collections.<String, String>emptyMap(),
-                  getTestResourcePath("localhost-truststore.jks"),
+                  TestUtilities.getTestResourcePath("localhost-truststore.jks"),
                   "changeit",
                   "JKS",
                   null,

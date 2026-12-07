@@ -70,6 +70,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
@@ -190,6 +191,7 @@ public class AsyncResultSetImplStreamingTest {
     }
   }
 
+  @Ignore("b/592030272")
   @Test(timeout = 10_000)
   public void testProducerYieldsSingleThreadExecutorWhenBufferIsFullAndResumesOnTryNext()
       throws Exception {

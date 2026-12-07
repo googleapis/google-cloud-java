@@ -1659,7 +1659,8 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
               .name()
               .equals(authTypeStr)) {
         throw new BigQueryJdbcRuntimeException(
-            "Exporting traces to Google Cloud is only supported when using Application Default Credentials (ADC) or Service Account authentication.");
+            "Exporting traces to Google Cloud is only supported when using Application Default"
+                + " Credentials (ADC) or Service Account authentication.");
       }
     }
   }

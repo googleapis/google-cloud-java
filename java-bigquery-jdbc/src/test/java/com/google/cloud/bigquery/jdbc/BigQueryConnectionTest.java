@@ -599,8 +599,7 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
     try {
       String url =
           "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;"
-              + "OAuthType=2;ProjectId=MyTestProjectId;"
-              + "OAuthAccessToken=secretAccessToken;"
+              + "OAuthType=2;ProjectId=MyTestProjectId;OAuthAccessToken=secretAccessToken;"
               + "ProxyHost=proxy.example.com;ProxyPort=8080;ProxyUid=secretProxyUid;ProxyPwd=secretProxyPwd;"
               + "Location=US;";
       try (BigQueryConnection connection = new BigQueryConnection(url)) {
@@ -635,7 +634,8 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
 
   @ParameterizedTest(
       name =
-          "Case {index}: custom={0}, global={1}, trace={2}, log={3} -> expectTrace={4}, expectLog={5}")
+          "Case {index}: custom={0}, global={1}, trace={2}, log={3} -> expectTrace={4},"
+              + " expectLog={5}")
   @CsvSource({
     // hasCustom, useGlobal, enableTrace, enableLog, expectTrace,     expectLog
     "true,        true,      true,       true,      CUSTOM,         CUSTOM",

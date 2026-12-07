@@ -95,7 +95,8 @@ public class DataSourceTest {
     assertTrue(
         ex0.getMessage()
             .contains(
-                "Invalid value for MetaDataFetchThreadCount. It must be greater than or equal to 1"));
+                "Invalid value for MetaDataFetchThreadCount. It must be greater than or equal to"
+                    + " 1"));
 
     BigQueryJdbcRuntimeException exNeg =
         assertThrows(
@@ -104,7 +105,8 @@ public class DataSourceTest {
         exNeg
             .getMessage()
             .contains(
-                "Invalid value for MetaDataFetchThreadCount. It must be greater than or equal to 1"));
+                "Invalid value for MetaDataFetchThreadCount. It must be greater than or equal to"
+                    + " 1"));
   }
 
   @Test
