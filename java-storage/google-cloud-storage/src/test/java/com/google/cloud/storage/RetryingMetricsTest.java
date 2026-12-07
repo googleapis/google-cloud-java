@@ -545,6 +545,7 @@ public final class RetryingMetricsTest {
             .setCredentials(NoCredentials.getInstance())
             .setRetrySettings(RETRY_SETTINGS)
             .setEnableOtelMetrics(true)
+            .setEnableGrpcClientMetrics(false)
             .setMeterProvider(provider)
             .build();
     StorageMetricsContext ctx = options.getStorageClientMetrics().createContext("GetObject");
