@@ -85,6 +85,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
+import java.util.Collection;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Predicate;
 import org.junit.After;
@@ -630,6 +631,11 @@ public final class GrpcStorageImplTest {
                             .equals(
                                 StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE)))
         .isFalse();
+    assertThat(
+            sumMetricPoints(
+                METRIC_GCP_STORAGE_CLIENT_OPERATIONS,
+                attrs -> "WriteObject".equals(attrs.get(KEY_GCP_STORAGE_OPERATION))))
+        .isEqualTo(0L);
   }
 
   private void stubMidStreamReadFailure(Throwable streamError) {

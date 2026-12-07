@@ -224,16 +224,6 @@ final class StorageMetricsContext {
     }
   }
 
-  private void recordRequestBodySize(StorageClientMetrics metrics, Attributes bodySizeAttributes) {
-    if (metrics.getRequestBodySize() == null) {
-      return;
-    }
-    long reqBytes = requestBytes.get();
-    if ("WriteObject".equals(operationName) && reqBytes >= 0) {
-      metrics.getRequestBodySize().record(reqBytes, bodySizeAttributes, otelContext);
-    }
-  }
-
   void recordAttemptSuccess() {
     recordAttemptSuccess(this.metrics);
   }
@@ -286,6 +276,16 @@ final class StorageMetricsContext {
 
   void setNetworkPath(String networkPath) {
     this.networkPath = networkPath;
+  }
+
+  private void recordRequestBodySize(StorageClientMetrics metrics, Attributes bodySizeAttributes) {
+    if (metrics.getRequestBodySize() == null) {
+      return;
+    }
+    long reqBytes = requestBytes.get();
+    if ("WriteObject".equals(operationName) && reqBytes >= 0) {
+      metrics.getRequestBodySize().record(reqBytes, bodySizeAttributes, otelContext);
+    }
   }
 
   /**
