@@ -49,8 +49,8 @@ import org.jspecify.annotations.Nullable;
  * execute-interceptor work.
  *
  * <p>{@code gcp.storage.client.ttfb} is recorded here for media download requests across all HTTP
- * response status codes when response headers arrive (HTTP unary and upload TTFB are tracked for a
- * follow-up).
+ * response status codes when response headers arrive (HTTP unary and upload TTFB are tracked in
+ * follow-up #15066).
  */
 @NullMarked
 final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
@@ -170,9 +170,10 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
             ? StorageErrorTypeMapper.mapHttpResponseCode(statusCode)
             : StorageErrorTypeMapper.STATUS_OK;
     recordDuration(request, startNanos, endNanos, statusCode, errorType);
-    // Evaluate isMediaDownloadRequest(request) at response time rather than in
-    // initialize(HttpRequest), because callers such as MediaHttpDownloader may append
-    // query parameters (e.g. alt=media) to request.getUrl() after buildGetRequest().
+    // Evaluate at response time rather than in initialize(HttpRequest):
+    // HttpRequestFactory.buildRequest invokes the initializer before setRequestMethod(), so the
+    // HTTP method is not yet final during initialize(), and MethodOverride may rewrite long GETs
+    // to POST with X-HTTP-Method-Override afterward.
     if (isMediaDownloadRequest(request)) {
       metrics.recordTtfb(
           Context.current(),
@@ -193,8 +194,16 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
         errorType);
   }
 
+  @VisibleForTesting
   static boolean isMediaDownloadRequest(HttpRequest request) {
-    if (!"GET".equalsIgnoreCase(request.getRequestMethod())) {
+    String method = request.getRequestMethod();
+    if ("POST".equalsIgnoreCase(method)) {
+      String override = request.getHeaders().getFirstHeaderStringValue("X-HTTP-Method-Override");
+      if (override != null) {
+        method = override;
+      }
+    }
+    if (!"GET".equalsIgnoreCase(method)) {
       return false;
     }
     GenericUrl url = request.getUrl();

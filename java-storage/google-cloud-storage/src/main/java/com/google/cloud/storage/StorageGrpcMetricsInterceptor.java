@@ -46,6 +46,9 @@ import org.jspecify.annotations.Nullable;
  * {@link ClientInterceptor} that records {@code rpc.client.call.duration} and {@code
  * gcp.storage.client.ttfb} for gRPC calls, and publishes the peer-detected {@code network.path} to
  * the call's {@link StorageMetricsContext}.
+ *
+ * <p>gRPC {@code gcp.storage.client.ttfb} is recorded on the first response message; calls that
+ * close with a trailers-only status and no message (such as error responses) record no TTFB sample.
  */
 @NullMarked
 final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
@@ -72,7 +75,8 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
     String operationName =
         metricsCtx != null
             ? metricsCtx.getOperationName()
-            : defaultOperationName(method.getBareMethodName());
+            : defaultOperationName(
+                requireNonNull(method.getBareMethodName(), "bareMethod cannot be null"));
 
     return new SimpleForwardingClientCall<ReqT, RespT>(next.newCall(method, callOptions)) {
       private final AtomicBoolean ttfbRecorded = new AtomicBoolean(false);
@@ -96,16 +100,19 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
               @Override
               public void onMessage(@Nullable RespT message) {
-                // The first response message from the server (including metadata-only
-                // responses for 0-byte objects) marks Time To First Byte (TTFB).
-                if (ttfbRecorded.compareAndSet(false, true)) {
-                  long ttfbStart = ttfbStartNanos.get();
-                  long now = clock.nanoTime();
-                  double ttfbSeconds = Math.max(0L, now - ttfbStart) / 1_000_000_000.0;
-                  String networkPath = detectNetworkPath(getAttributes());
-                  metrics.recordTtfb(otelContext, operationName, ttfbSeconds, networkPath);
+                try {
+                  // The first response message from the server (including metadata-only
+                  // responses for 0-byte objects) marks Time To First Byte (TTFB).
+                  if (ttfbRecorded.compareAndSet(false, true)) {
+                    long ttfbStart = ttfbStartNanos.get();
+                    long now = clock.nanoTime();
+                    double ttfbSeconds = Math.max(0L, now - ttfbStart) / 1_000_000_000.0;
+                    String networkPath = detectNetworkPath(getAttributes());
+                    metrics.recordTtfb(otelContext, operationName, ttfbSeconds, networkPath);
+                  }
+                } finally {
+                  super.onMessage(message);
                 }
-                super.onMessage(message);
               }
 
               @Override
@@ -132,6 +139,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
       @Override
       public void sendMessage(ReqT message) {
+        // Re-anchor write TTFB once at the first flush/finish_write (or halfClose below).
         if (!ttfbRecorded.get()
             && isWriteFlush(message)
             && ttfbReanchored.compareAndSet(false, true)) {
@@ -142,6 +150,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
       @Override
       public void halfClose() {
+        // Client-streaming WriteObject calls can finalize via halfClose() without flush=true.
         if (method.getType() == MethodDescriptor.MethodType.CLIENT_STREAMING
             && !ttfbRecorded.get()
             && ttfbReanchored.compareAndSet(false, true)) {
@@ -152,10 +161,8 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
     };
   }
 
-  static String defaultOperationName(@Nullable String bareMethod) {
-    if (bareMethod == null || bareMethod.isEmpty()) {
-      return "UNKNOWN";
-    }
+  @VisibleForTesting
+  static String defaultOperationName(String bareMethod) {
     switch (bareMethod) {
       case "BidiReadObject":
         return "ReadObject";
@@ -168,7 +175,8 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
     }
   }
 
-  static boolean isWriteFlush(@Nullable Object message) {
+  @VisibleForTesting
+  static boolean isWriteFlush(Object message) {
     if (message instanceof BidiWriteObjectRequest) {
       BidiWriteObjectRequest req = (BidiWriteObjectRequest) message;
       return req.getFlush() || req.getFinishWrite();
