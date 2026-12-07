@@ -168,7 +168,10 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
                     super.onMessage(message);
                   }
                 } finally {
-                  lastActivityNanos = clock.nanoTime();
+                  if (metrics.getStallDuration() != null
+                      && method.getType() == MethodDescriptor.MethodType.SERVER_STREAMING) {
+                    lastActivityNanos = clock.nanoTime();
+                  }
                 }
               }
 
@@ -226,18 +229,8 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
                 try (Scope ignore = StorageMetricsContext.enterWatchdogScope(onWatchdogResult)) {
                   super.onClose(status, trailers);
                 } finally {
-                  if (!recordedOnClose[0]) {
-                    try {
-                      recordOnCloseMetrics(
-                          /* watchdogTimedOut= */ false,
-                          endTimeNanos,
-                          networkPath,
-                          status,
-                          trailers);
-                    } finally {
-                      releaseActive();
-                    }
-                  }
+                  // No-op if the observer already reported; otherwise records as non-watchdog.
+                  onWatchdogResult.accept(false);
                 }
                 if (deferredMetricFailure[0] != null) {
                   throw deferredMetricFailure[0];

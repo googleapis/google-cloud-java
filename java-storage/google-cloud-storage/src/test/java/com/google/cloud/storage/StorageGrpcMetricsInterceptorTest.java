@@ -1266,7 +1266,7 @@ public final class StorageGrpcMetricsInterceptorTest {
       interceptCall_watchdogCallbackMeterThrows_completesListenerAndRethrowsAfterSuperOnClose()
           throws Exception {
     DoubleHistogram throwingHist = Mockito.mock(DoubleHistogram.class);
-    Mockito.doThrow(new RuntimeException("meter boom"))
+    Mockito.doThrow(new IllegalStateException("meter boom"))
         .when(throwingHist)
         .record(Mockito.anyDouble(), Mockito.any(), Mockito.any());
     StorageGrpcMetricsInterceptor throwingInterceptor =
@@ -1286,11 +1286,12 @@ public final class StorageGrpcMetricsInterceptorTest {
             },
             new Metadata());
 
-    RuntimeException thrown =
+    IllegalStateException thrown =
         assertThrows(
-            RuntimeException.class, () -> stallCall.close(Status.CANCELLED, new Metadata()));
+            IllegalStateException.class, () -> stallCall.close(Status.CANCELLED, new Metadata()));
     assertThat(thrown).hasMessageThat().isEqualTo("meter boom");
     assertThat(listenerCompleted.get()).isTrue();
+    Mockito.verify(throwingHist).record(Mockito.anyDouble(), Mockito.any(), Mockito.any());
   }
 
   @Test
@@ -2080,7 +2081,9 @@ public final class StorageGrpcMetricsInterceptorTest {
     MetricData metric = findMetric(StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION);
     assertThat(metric).isNotNull();
     assertThat(metric.getHistogramData().getPoints()).hasSize(1);
-    return metric.getHistogramData().getPoints().iterator().next();
+    HistogramPointData point = metric.getHistogramData().getPoints().iterator().next();
+    assertThat(point.getCount()).isEqualTo(1L);
+    return point;
   }
 
   private static Attributes cloudPathAttrs() throws UnknownHostException {

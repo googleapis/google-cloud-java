@@ -185,6 +185,11 @@ final class StorageMetricsContext {
     return CURRENT.get();
   }
 
+  /**
+   * Installs {@code onWatchdogResult} for the current thread while a server-streaming {@code
+   * CANCELLED} close is delivered. Observers must invoke {@link #notifyWatchdogResult(boolean)}
+   * synchronously from {@code onError} on this thread; the previous callback is restored on close.
+   */
   static Scope enterWatchdogScope(Consumer<Boolean> onWatchdogResult) {
     Consumer<Boolean> prev = WATCHDOG_RESULT_CALLBACK.get();
     WATCHDOG_RESULT_CALLBACK.set(onWatchdogResult);
