@@ -188,7 +188,12 @@ final class BlobReadSessionAdapter implements BlobReadSession {
 
       @Override
       public void close() throws IOException {
-        delegate.close();
+        try {
+          delegate.close();
+        } catch (IOException | RuntimeException | Error e) {
+          lastOperationError = unwrapIoException(e);
+          throw e;
+        }
       }
     };
   }
@@ -218,7 +223,12 @@ final class BlobReadSessionAdapter implements BlobReadSession {
 
       @Override
       public void close() throws IOException {
-        delegate.close();
+        try {
+          delegate.close();
+        } catch (IOException | RuntimeException | Error e) {
+          lastOperationError = unwrapIoException(e);
+          throw e;
+        }
       }
     };
   }

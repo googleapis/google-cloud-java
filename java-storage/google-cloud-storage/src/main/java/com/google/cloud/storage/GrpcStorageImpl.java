@@ -904,48 +904,6 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     readToChannel(blob, () -> Channels.newChannel(outputStream), true, options);
   }
 
-  private void readToChannel(
-      BlobId blob,
-      WritableChannelSupplier targetSupplier,
-      boolean recordPartialBytesOnError,
-      BlobSourceOption... options) {
-    StorageMetricsContext metricsContext =
-        StorageClientMetrics.createMultiStepContext(
-            getOptions().getStorageClientMetrics(), "ReadObject");
-    Throwable error = null;
-    try {
-      UnbufferedReadableByteChannelSession<Object> session =
-          unbufferedReadSession(blob, options, metricsContext);
-      long copied;
-      try (UnbufferedReadableByteChannel r = session.open();
-          WritableByteChannel w =
-              recordPartialBytesOnError
-                  ? countBytes(targetSupplier.get(), metricsContext)
-                  : targetSupplier.get()) {
-        copied = ByteStreams.copy(r, w);
-      }
-      if (!recordPartialBytesOnError && metricsContext != null) {
-        metricsContext.setResponseBytes(copied);
-      }
-    } catch (ApiException | IOException e) {
-      BaseServiceException se = StorageException.coalesce(e);
-      error = se;
-      throw se;
-    } catch (Throwable t) {
-      error = t;
-      throw t;
-    } finally {
-      if (metricsContext != null) {
-        metricsContext.recordOperation(getOptions().getStorageClientMetrics(), error);
-      }
-    }
-  }
-
-  @FunctionalInterface
-  private interface WritableChannelSupplier {
-    WritableByteChannel get() throws IOException;
-  }
-
   @Override
   public GrpcBlobWriteChannel writer(BlobInfo blobInfo, BlobWriteOption... options) {
     Opts<ObjectTargetOpt> opts = Opts.unwrap(options).resolveFrom(blobInfo).prepend(defaultOpts);
@@ -2124,7 +2082,10 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
   }
 
   private void readToChannel(
-      BlobId blob, WritableChannelSupplier targetSupplier, BlobSourceOption... options) {
+      BlobId blob,
+      WritableChannelSupplier targetSupplier,
+      boolean recordPartialBytesOnError,
+      BlobSourceOption... options) {
     StorageMetricsContext metricsContext =
         StorageClientMetrics.createMultiStepContext(
             getOptions().getStorageClientMetrics(), "ReadObject");
@@ -2132,9 +2093,16 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     try {
       UnbufferedReadableByteChannelSession<Object> session =
           unbufferedReadSession(blob, options, metricsContext);
+      long copied;
       try (UnbufferedReadableByteChannel r = session.open();
-          WritableByteChannel w = targetSupplier.get()) {
-        ByteStreams.copy(r, w);
+          WritableByteChannel w =
+              recordPartialBytesOnError
+                  ? countBytes(targetSupplier.get(), metricsContext)
+                  : targetSupplier.get()) {
+        copied = ByteStreams.copy(r, w);
+      }
+      if (!recordPartialBytesOnError && metricsContext != null) {
+        metricsContext.setResponseBytes(copied);
       }
     } catch (ApiException | IOException e) {
       BaseServiceException se = StorageException.coalesce(e);
