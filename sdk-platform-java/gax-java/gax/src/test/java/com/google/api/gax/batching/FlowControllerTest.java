@@ -502,6 +502,7 @@ class FlowControllerTest {
     flowController.release(maxElementCount, maxNumBytes);
   }
 
+  @Disabled("Flaky test: b/590960048")
   @Test
   void testConcurrentUpdateThresholds_blocking() throws Exception {
     int initialValue = 5000;

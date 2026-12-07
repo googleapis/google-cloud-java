@@ -111,6 +111,7 @@ case ${JOB_TYPE} in
       install_modules "sdk-platform-java"
     fi
     echo "MAVEN_GOAL: ${MAVEN_GOAL}"
+    echo "SUREFIRE_JVM_OPT: ${SUREFIRE_JVM_OPT:-}"
     retry_with_backoff 3 10 \
       mvn ${MAVEN_GOAL} \
         -B -ntp \
@@ -119,6 +120,7 @@ case ${JOB_TYPE} in
         -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
         -Dmaven.wagon.http.retryHandler.count=5 \
         "${EXCLUDE_PROJECTS_OPTS[@]}" \
+        ${SUREFIRE_JVM_OPT:-} \
         -T 1C
 
     if [[ -n "${BUILD_SUBDIR}" ]]

@@ -192,6 +192,7 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
 
   @Override
   public String getURL() {
+    // Returns only the sanitized jdbc:bigquery: connection endpoint (no connection properties).
     return this.URL;
   }
 
