@@ -17,6 +17,7 @@
 package com.google.cloud.storage;
 
 import com.google.api.core.ApiClock;
+import com.google.api.core.CurrentMillisClock;
 import com.google.api.core.NanoClock;
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.common.AttributeKey;
@@ -143,7 +144,7 @@ final class StorageClientMetrics implements AutoCloseable {
     if (serverAddress != null && !serverAddress.isEmpty()) {
       baseBuilder.put(KEY_SERVER_ADDRESS, serverAddress);
     }
-    ApiClock clock = options.getClock() != null ? options.getClock() : NanoClock.getDefaultClock();
+    ApiClock clock = monotonicClock(options.getClock());
     return new StorageClientMetrics(
         meter,
         clientAttributes,
@@ -308,8 +309,7 @@ final class StorageClientMetrics implements AutoCloseable {
       this.serverUnreached =
           meter
               .counterBuilder(METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED)
-              .setDescription(
-                  "Number of GCS client requests that failed before reaching the server")
+              .setDescription("Number of GCS client requests that did not reach a GCS server")
               .setUnit("{request}")
               .build();
     } else {
@@ -347,7 +347,8 @@ final class StorageClientMetrics implements AutoCloseable {
           meter
               .histogramBuilder(METRIC_GCP_STORAGE_CLIENT_STALL_DURATION)
               .setDescription(
-                  "Duration of stalled streaming read or write attempts before watchdog timeout.")
+                  "Time since the last received response on a streaming read attempt that was"
+                      + " aborted by a client-side stall timeout.")
               .setUnit("s")
               .setExplicitBucketBoundariesAdvice(
                   OpenTelemetryBootstrappingUtils.latencyHistogramBoundaries())
@@ -356,9 +357,9 @@ final class StorageClientMetrics implements AutoCloseable {
           meter
               .counterBuilder(METRIC_GCP_STORAGE_CLIENT_NETWORK_IO)
               .setDescription(
-                  "gRPC framed/deframed message wire bytes exchanged with Cloud Storage via"
-                      + " ClientStreamTracer (excluding unconsumed HTTP/2 flow-control window"
-                      + " bytes and TLS overhead), by network.io.direction (receive, transmit)."
+                  "Compressed gRPC message payload bytes exchanged with Cloud Storage via"
+                      + " ClientStreamTracer (excluding gRPC/HTTP/2 framing, header and trailer"
+                      + " metadata, and TLS overhead), by network.io.direction (receive, transmit)."
                       + " gRPC only.")
               .setUnit("By")
               .build();
@@ -458,14 +459,6 @@ final class StorageClientMetrics implements AutoCloseable {
 
   @Nullable DoubleHistogram getCredentialRefreshDuration() {
     return credentialRefreshDuration;
-  }
-
-  StorageMetricsContext createContext(String operationName) {
-    return StorageMetricsContext.create(this, operationName, baseAttributes, clock);
-  }
-
-  StorageMetricsContext createMultiStepContext(String operationName) {
-    return StorageMetricsContext.createForMultiStep(this, operationName, baseAttributes, clock);
   }
 
   void recordRpcCallDuration(
@@ -576,21 +569,19 @@ final class StorageClientMetrics implements AutoCloseable {
     if (networkIo == null) {
       return;
     }
-    if (transmitBytes > 0) {
-      Attributes transmitAttributes =
+    addNetworkIo(otelContext, networkPath, NETWORK_IO_DIRECTION_TRANSMIT, transmitBytes);
+    addNetworkIo(otelContext, networkPath, NETWORK_IO_DIRECTION_RECEIVE, receiveBytes);
+  }
+
+  private void addNetworkIo(Context otelContext, String networkPath, String direction, long bytes) {
+    if (bytes > 0) {
+      networkIo.add(
+          bytes,
           baseAttributes.toBuilder()
               .put(KEY_NETWORK_PATH, networkPath)
-              .put(KEY_NETWORK_IO_DIRECTION, NETWORK_IO_DIRECTION_TRANSMIT)
-              .build();
-      networkIo.add(transmitBytes, transmitAttributes, otelContext);
-    }
-    if (receiveBytes > 0) {
-      Attributes receiveAttributes =
-          baseAttributes.toBuilder()
-              .put(KEY_NETWORK_PATH, networkPath)
-              .put(KEY_NETWORK_IO_DIRECTION, NETWORK_IO_DIRECTION_RECEIVE)
-              .build();
-      networkIo.add(receiveBytes, receiveAttributes, otelContext);
+              .put(KEY_NETWORK_IO_DIRECTION, direction)
+              .build(),
+          otelContext);
     }
   }
 
@@ -612,6 +603,14 @@ final class StorageClientMetrics implements AutoCloseable {
     stallDuration.record(durationSeconds, attributes, otelContext);
   }
 
+  StorageMetricsContext createContext(String operationName) {
+    return StorageMetricsContext.create(this, operationName, baseAttributes, clock);
+  }
+
+  StorageMetricsContext createMultiStepContext(String operationName) {
+    return StorageMetricsContext.createForMultiStep(this, operationName, baseAttributes, clock);
+  }
+
   @Nullable
   static StorageMetricsContext createContext(
       @Nullable StorageClientMetrics metrics, String operationName) {
@@ -622,6 +621,11 @@ final class StorageClientMetrics implements AutoCloseable {
   static StorageMetricsContext createMultiStepContext(
       @Nullable StorageClientMetrics metrics, String operationName) {
     return metrics != null ? metrics.createMultiStepContext(operationName) : null;
+  }
+
+  /** Returns a monotonic clock, replacing the wall-clock {@link CurrentMillisClock} default. */
+  static ApiClock monotonicClock(ApiClock clock) {
+    return clock instanceof CurrentMillisClock ? NanoClock.getDefaultClock() : clock;
   }
 
   @Override

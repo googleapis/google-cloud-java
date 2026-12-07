@@ -251,6 +251,10 @@ class ApiaryUnbufferedReadableByteChannel implements UnbufferedReadableByteChann
 
       HttpResponse media = get.executeMedia();
       InputStream content = media.getContent();
+      StorageMetricsContext metricsContext = retrier.getMetricsContext();
+      if (content != null && metricsContext != null) {
+        content = metricsContext.wrapActivityTracking(content);
+      }
 
       Map<String, String> hashes = ChecksumResponseParser.extractHashesFromHeader(media);
       this.expectedCrc32cBase64 = hashes.get("crc32c");
