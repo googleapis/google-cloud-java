@@ -268,7 +268,6 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
             metrics.recordRequestActive(activeOtelContext.get(), activeOperationName.get(), -1L);
             double durationSeconds =
                 Math.max(0L, clock.nanoTime() - startTimeNanos.get()) / 1_000_000_000.0;
-            String urlTemplate = extractUrlTemplate(req.getUrl());
             metrics.recordHttpRequestDuration(
                 durationSeconds,
                 req.getRequestMethod(),
