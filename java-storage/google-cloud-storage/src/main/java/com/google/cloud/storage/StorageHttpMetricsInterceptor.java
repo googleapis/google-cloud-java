@@ -272,15 +272,13 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
             ? StorageErrorTypeMapper.STATUS_CONNECTION_ERROR
             : StorageErrorTypeMapper.mapHttpResponseCode(priorStatusCode);
     StorageMetricsContext ctx = StorageMetricsContext.current();
-    Context otelContext = Context.current();
     if (ctx != null) {
       // Retrying only sees the final outcome of HttpRequest.execute(), so the failed attempt that
       // google-http-client retried internally is recorded here.
       ctx.recordAttemptFailure(errorType, priorStatusCode);
-      otelContext = ctx.getOtelContext();
     }
     metrics.recordRetry(
-        otelContext,
+        Context.current(),
         resolveOperationName(request, extractUrlTemplate(request.getUrl()), ctx),
         StorageClientMetrics.NETWORK_PATH_CLOUDPATH,
         errorType);

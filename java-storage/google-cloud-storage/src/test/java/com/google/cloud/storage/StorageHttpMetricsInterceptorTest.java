@@ -970,12 +970,9 @@ public final class StorageHttpMetricsInterceptorTest {
   }
 
   @Test
-  public void initialize_supportsRetryFalse_doesNotRecordRetry() throws IOException {
+  public void initialize_handled401RetriesExhausted_doesNotRecordRetry() throws IOException {
     HttpRequestInitializer delegate =
-        request -> {
-          request.setUnsuccessfulResponseHandler((req, response, supportsRetry) -> true);
-          request.setIOExceptionHandler((req, supportsRetry) -> true);
-        };
+        request -> request.setUnsuccessfulResponseHandler((req, response, supportsRetry) -> true);
     StorageHttpMetricsInterceptor interceptor =
         new StorageHttpMetricsInterceptor(delegate, metrics, clock);
 
@@ -988,8 +985,22 @@ public final class StorageHttpMetricsInterceptorTest {
     req401.setNumberOfRetries(0);
     req401.setThrowExceptionOnExecuteError(false);
     req401.execute();
+    // Re-executing the same request verifies supportsRetry == false did not queue a pending retry.
+    req401.execute();
 
-    // IOException where handler returns true but retries are exhausted.
+    assertThat(durationPoints()).hasSize(1);
+    assertThat(durationPoints().get(0).getCount()).isEqualTo(2L);
+    assertThat(retriesPoints()).isEmpty();
+  }
+
+  @Test
+  public void initialize_handledIoExceptionRetriesExhausted_doesNotRecordRetry()
+      throws IOException {
+    HttpRequestInitializer delegate =
+        request -> request.setIOExceptionHandler((req, supportsRetry) -> true);
+    StorageHttpMetricsInterceptor interceptor =
+        new StorageHttpMetricsInterceptor(delegate, metrics, clock);
+
     HttpTransport ioTransport =
         new MockHttpTransport() {
           @Override
@@ -1009,15 +1020,36 @@ public final class StorageHttpMetricsInterceptorTest {
             .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
     reqIo.setNumberOfRetries(0);
     assertThrows(IOException.class, reqIo::execute);
+    // Re-executing the same request verifies supportsRetry == false did not queue a pending retry.
+    assertThrows(IOException.class, reqIo::execute);
 
-    // IOException with retries left but no IOExceptionHandler, so google-http-client rethrows it.
+    assertThat(durationPoints()).hasSize(1);
+    assertThat(durationPoints().get(0).getCount()).isEqualTo(2L);
+    assertThat(retriesPoints()).isEmpty();
+  }
+
+  @Test
+  public void initialize_unhandledIoException_doesNotRecordRetry() throws IOException {
+    HttpTransport ioTransport =
+        new MockHttpTransport() {
+          @Override
+          public LowLevelHttpRequest buildRequest(String method, String url) {
+            return new MockLowLevelHttpRequest() {
+              @Override
+              public LowLevelHttpResponse execute() throws IOException {
+                clock.advanceNanos(50_000_000L);
+                throw new IOException("connection reset");
+              }
+            };
+          }
+        };
     HttpRequest reqUnhandled =
         ioTransport
             .createRequestFactory(new StorageHttpMetricsInterceptor(null, metrics, clock))
             .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
     assertThrows(IOException.class, reqUnhandled::execute);
 
-    assertThat(durationPoints()).hasSize(2);
+    assertThat(durationPoints()).hasSize(1);
     assertThat(retriesPoints()).isEmpty();
   }
 
@@ -1305,7 +1337,9 @@ public final class StorageHttpMetricsInterceptorTest {
         transport
             .createRequestFactory(interceptor)
             .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
-    req.execute();
+    try (Scope ignore = metrics.createContext("GetBucket").makeCurrent()) {
+      req.execute();
+    }
 
     List<HistogramPointData> points = durationPoints();
     assertThat(points).hasSize(2);
@@ -1321,6 +1355,13 @@ public final class StorageHttpMetricsInterceptorTest {
     assertThat(okPoint.getSum()).isWithin(1e-6).of(0.18);
     assertThat(okPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
         .isEqualTo(StorageErrorTypeMapper.STATUS_OK);
+
+    List<LongPointData> retries = retriesPoints();
+    assertThat(retries).hasSize(1);
+    assertThat(retries.get(0).getValue()).isEqualTo(2L);
+    assertThat(retries.get(0).getAttributes())
+        .isEqualTo(expectedRetryAttributes("GetBucket", "UNAUTHENTICATED"));
+    assertInternallyRetriedAttempt("UNAUTHENTICATED", 401L, 2L);
   }
 
   @Test
@@ -1965,10 +2006,15 @@ public final class StorageHttpMetricsInterceptorTest {
   }
 
   private void assertInternallyRetriedAttempt(String errorType, long httpStatusCode) {
+    assertInternallyRetriedAttempt(errorType, httpStatusCode, 1L);
+  }
+
+  private void assertInternallyRetriedAttempt(
+      String errorType, long httpStatusCode, long expectedCount) {
     List<LongPointData> attempts =
         longSumPoints(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS);
     assertThat(attempts).hasSize(1);
-    assertThat(attempts.get(0).getValue()).isEqualTo(1L);
+    assertThat(attempts.get(0).getValue()).isEqualTo(expectedCount);
     assertThat(attempts.get(0).getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
         .isEqualTo(errorType);
     assertThat(
@@ -1977,7 +2023,7 @@ public final class StorageHttpMetricsInterceptorTest {
     List<LongPointData> errors =
         longSumPoints(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS);
     assertThat(errors).hasSize(1);
-    assertThat(errors.get(0).getValue()).isEqualTo(1L);
+    assertThat(errors.get(0).getValue()).isEqualTo(expectedCount);
     assertThat(errors.get(0).getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
         .isEqualTo(errorType);
   }

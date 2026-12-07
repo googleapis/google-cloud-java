@@ -84,8 +84,7 @@ final class Retrying {
       return metricsContext == null ? this : new ContextBoundRetrier(this, metricsContext);
     }
 
-    @Nullable
-    default StorageMetricsContext getMetricsContext() {
+    default @Nullable StorageMetricsContext getMetricsContext() {
       return null;
     }
 
