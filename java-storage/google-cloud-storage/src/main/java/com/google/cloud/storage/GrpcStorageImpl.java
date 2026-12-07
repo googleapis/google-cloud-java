@@ -860,7 +860,8 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
   @Override
   public byte[] readAllBytes(BlobId blob, BlobSourceOption... options) {
     ByteArrayOutputStream baos = new ByteArrayOutputStream();
-    readToChannel(blob, () -> Channels.newChannel(baos), false, options);
+    readToChannel(
+        blob, () -> Channels.newChannel(baos), /* recordPartialBytesOnError= */ false, options);
     return baos.toByteArray();
   }
 
@@ -896,12 +897,20 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
 
   @Override
   public void downloadTo(BlobId blob, Path path, BlobSourceOption... options) {
-    readToChannel(blob, () -> Files.newByteChannel(path, WRITE_OPS), true, options);
+    readToChannel(
+        blob,
+        () -> Files.newByteChannel(path, WRITE_OPS),
+        /* recordPartialBytesOnError= */ true,
+        options);
   }
 
   @Override
   public void downloadTo(BlobId blob, OutputStream outputStream, BlobSourceOption... options) {
-    readToChannel(blob, () -> Channels.newChannel(outputStream), true, options);
+    readToChannel(
+        blob,
+        () -> Channels.newChannel(outputStream),
+        /* recordPartialBytesOnError= */ true,
+        options);
   }
 
   @Override
@@ -2086,19 +2095,22 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
       WritableChannelSupplier targetSupplier,
       boolean recordPartialBytesOnError,
       BlobSourceOption... options) {
+    WritableByteChannel rawTarget;
+    try {
+      rawTarget = targetSupplier.get();
+    } catch (IOException e) {
+      throw StorageException.coalesce(e);
+    }
     StorageMetricsContext metricsContext =
         StorageClientMetrics.createMultiStepContext(
             getOptions().getStorageClientMetrics(), "ReadObject");
     Throwable error = null;
-    try {
+    try (WritableByteChannel w =
+        recordPartialBytesOnError ? countBytes(rawTarget, metricsContext) : rawTarget) {
       UnbufferedReadableByteChannelSession<Object> session =
           unbufferedReadSession(blob, options, metricsContext);
       long copied;
-      try (UnbufferedReadableByteChannel r = session.open();
-          WritableByteChannel w =
-              recordPartialBytesOnError
-                  ? countBytes(targetSupplier.get(), metricsContext)
-                  : targetSupplier.get()) {
+      try (UnbufferedReadableByteChannel r = session.open()) {
         copied = ByteStreams.copy(r, w);
       }
       if (!recordPartialBytesOnError && metricsContext != null) {

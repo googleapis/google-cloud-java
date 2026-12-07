@@ -763,7 +763,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
         algorithm,
         () -> {
           byte[] bytes = storageRpc.load(storageObject, optionsMap);
-          if (metricsContext != null && bytes != null) {
+          if (metricsContext != null) {
             metricsContext.setResponseBytes(bytes.length);
           }
           return bytes;
