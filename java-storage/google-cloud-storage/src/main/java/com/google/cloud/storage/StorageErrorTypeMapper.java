@@ -66,6 +66,10 @@ final class StorageErrorTypeMapper {
   static final String STATUS_AUTHENTICATION_ERROR = "AUTHENTICATION_ERROR";
   static final String STATUS_CHECKSUM_MISMATCH = "CHECKSUM_MISMATCH";
 
+  /**
+   * Returns {@code true} if {@code errorType} represents a pre-server client/network failure (auth,
+   * TLS, DNS, or connection error).
+   */
   static boolean isPreServerErrorType(String errorType) {
     return STATUS_AUTHENTICATION_ERROR.equals(errorType)
         || STATUS_TLS_FAILURE.equals(errorType)
@@ -444,7 +448,6 @@ final class StorageErrorTypeMapper {
       if (className.startsWith("com.google.auth.")
           || className.startsWith("com.google.api.client.auth.")
           || className.contains("GoogleAuthException")
-          || simpleName.equals("OAuthException")
           || simpleName.equals("OAuth2Exception")
           || simpleName.equals("AuthenticationException")) {
         return true;

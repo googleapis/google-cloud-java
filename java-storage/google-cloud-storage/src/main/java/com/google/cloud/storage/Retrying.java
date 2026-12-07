@@ -269,6 +269,7 @@ final class Retrying {
             attemptAgain.set(false);
             if (metricsContext != null) {
               metricsContext.incrementAttempts();
+              // Reset per Retrying attempt in case a retry fails before HttpRequest initialization.
               metricsContext.resetHttpResponseReceived();
             }
             try {

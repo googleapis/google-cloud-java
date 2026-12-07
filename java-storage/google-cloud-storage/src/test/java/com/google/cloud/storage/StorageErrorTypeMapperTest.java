@@ -754,11 +754,6 @@ public final class StorageErrorTypeMapperTest {
                     "Auth failed",
                     new SigningException("Token endpoint failed", tokenEndpointError))))
         .isNull();
-    assertThat(
-            StorageErrorTypeMapper.extractHttpStatusCode(
-                new StorageException(
-                    0, "Auth failed", new OAuthException("invalid_grant", tokenEndpointError))))
-        .isNull();
   }
 
   private static WatchdogTimeoutException createWatchdogTimeoutException() throws Exception {
@@ -781,12 +776,6 @@ public final class StorageErrorTypeMapperTest {
   private static final class CustomTokenException extends GoogleAuthException {
     CustomTokenException(String msg) {
       super(msg);
-    }
-  }
-
-  private static class OAuthException extends RuntimeException {
-    OAuthException(String msg, Throwable cause) {
-      super(msg, cause);
     }
   }
 

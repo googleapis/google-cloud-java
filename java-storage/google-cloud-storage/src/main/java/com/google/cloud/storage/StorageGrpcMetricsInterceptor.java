@@ -62,6 +62,9 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
   static final Metadata.Key<String> UPLOADER_UPLOAD_ID_KEY =
       Metadata.Key.of("x-guploader-uploadid", Metadata.ASCII_STRING_MARSHALLER);
 
+  static final Metadata.Key<String> GFE_SERVICE_TIME_KEY =
+      Metadata.Key.of("x-goog-gfe-service-time", Metadata.ASCII_STRING_MARSHALLER);
+
   private final StorageClientMetrics metrics;
   private final ApiClock clock;
 
@@ -122,12 +125,16 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
             new SimpleForwardingClientCallListener<RespT>(responseListener) {
               private boolean receivedServerHeaders;
               private boolean headerHasUploadId;
+              private boolean headerHasGfeServiceTime;
 
               @Override
               public void onHeaders(Metadata headers) {
                 receivedServerHeaders = true;
                 if (hasNonEmptyMetadata(headers, UPLOADER_UPLOAD_ID_KEY)) {
                   headerHasUploadId = true;
+                }
+                if (hasNonEmptyMetadata(headers, GFE_SERVICE_TIME_KEY)) {
+                  headerHasGfeServiceTime = true;
                 }
                 if (metricsCtx != null) {
                   metricsCtx.setNetworkPath(detectNetworkPath(getAttributes()));
@@ -178,6 +185,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
                       serverDurationSeconds >= 0.0,
                       receivedServerHeaders,
                       headerHasUploadId,
+                      headerHasGfeServiceTime,
                       trailers)) {
                     metrics.recordServerUnreached(
                         otelContext, operationName, networkPath, errorType);
@@ -295,6 +303,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
       boolean hasServerDuration,
       boolean receivedServerHeaders,
       boolean headerHasUploadId,
+      boolean headerHasGfeServiceTime,
       Metadata trailers) {
     if (StorageClientMetrics.NETWORK_PATH_DIRECTPATH.equals(networkPath)) {
       boolean reached =
@@ -303,7 +312,9 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
     }
     boolean hasUploadId =
         headerHasUploadId || hasNonEmptyMetadata(trailers, UPLOADER_UPLOAD_ID_KEY);
-    boolean reached = hasServerDuration || hasUploadId;
+    boolean hasGfeServiceTime =
+        headerHasGfeServiceTime || hasNonEmptyMetadata(trailers, GFE_SERVICE_TIME_KEY);
+    boolean reached = hasServerDuration || hasGfeServiceTime || hasUploadId;
     return !reached && !isAmbiguousClientAbort(errorType);
   }
 

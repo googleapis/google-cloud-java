@@ -750,6 +750,8 @@ public final class StorageGrpcMetricsInterceptorTest {
     headerWithUploadId.put(StorageGrpcMetricsInterceptor.UPLOADER_UPLOAD_ID_KEY, "upload-1");
     Metadata headerWithEmptyUploadId = new Metadata();
     headerWithEmptyUploadId.put(StorageGrpcMetricsInterceptor.UPLOADER_UPLOAD_ID_KEY, "");
+    Metadata headerWithGfeTime = new Metadata();
+    headerWithGfeTime.put(StorageGrpcMetricsInterceptor.GFE_SERVICE_TIME_KEY, "12.5");
     Metadata trailerWithStats = new Metadata();
     trailerWithStats.put(
         StorageGrpcMetricsInterceptor.GRPC_SERVER_STATS_BIN_KEY,
@@ -872,6 +874,22 @@ public final class StorageGrpcMetricsInterceptorTest {
         cloudPathAttrs,
         null,
         trailerWithStats,
+        Status.UNAVAILABLE,
+        null,
+        null);
+    assertServerUnreached(
+        "cp reached via gfe service time header",
+        cloudPathAttrs,
+        headerWithGfeTime,
+        new Metadata(),
+        Status.UNAVAILABLE,
+        null,
+        null);
+    assertServerUnreached(
+        "cp reached via gfe service time trailer",
+        cloudPathAttrs,
+        null,
+        headerWithGfeTime,
         Status.UNAVAILABLE,
         null,
         null);

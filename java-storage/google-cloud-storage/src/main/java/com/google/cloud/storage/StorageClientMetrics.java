@@ -303,8 +303,7 @@ final class StorageClientMetrics implements AutoCloseable {
       this.serverUnreached =
           meter
               .counterBuilder(METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED)
-              .setDescription(
-                  "Number of GCS client requests that failed before reaching the server")
+              .setDescription("Number of GCS client requests that did not reach a GCS server")
               .setUnit("{request}")
               .build();
     } else {

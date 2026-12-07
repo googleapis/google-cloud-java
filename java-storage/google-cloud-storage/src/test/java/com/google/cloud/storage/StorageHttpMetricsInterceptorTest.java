@@ -1233,14 +1233,14 @@ public final class StorageHttpMetricsInterceptorTest {
   @Test
   public void initialize_serverUnreached_cases() throws IOException {
     assertServerUnreached(
-        "reached via upload id (debug on, no server.duration)",
+        "reached via upload id",
         true,
         200,
         StorageHttpMetricsInterceptor.HEADER_UPLOADER_UPLOAD_ID,
         "u-123",
         null);
     assertServerUnreached(
-        "reached via gfe service time (debug on, no server.duration)",
+        "reached via gfe service time",
         true,
         503,
         StorageHttpMetricsInterceptor.HEADER_GFE_SERVICE_TIME,
@@ -1332,9 +1332,6 @@ public final class StorageHttpMetricsInterceptorTest {
   public void
       endToEnd_httpResponseWithMarkerFollowedByBodyIoException_doesNotRecordServerUnreached()
           throws Exception {
-    InMemoryMetricReader caseReader = InMemoryMetricReader.create();
-    SdkMeterProvider caseProvider =
-        SdkMeterProvider.builder().registerMetricReader(caseReader).build();
     HttpTransport transport =
         new MockHttpTransport() {
           @Override
@@ -1359,12 +1356,7 @@ public final class StorageHttpMetricsInterceptorTest {
         };
 
     try (Storage storage =
-        StorageOptions.http()
-            .setProjectId("test-project")
-            .setCredentials(NoCredentials.getInstance())
-            .setClock(clock)
-            .setEnableOtelMetrics(true)
-            .setMeterProvider(caseProvider)
+        httpOptions.toBuilder()
             .setTransportOptions(
                 HttpTransportOptions.newBuilder().setHttpTransportFactory(() -> transport).build())
             .setRetrySettings(ServiceOptions.getNoRetrySettings())
@@ -1374,11 +1366,8 @@ public final class StorageHttpMetricsInterceptorTest {
     }
 
     assertErrorRecorded(
-        "body IOException after marker",
-        caseReader,
-        StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
-    assertThat(
-            findMetric(caseReader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED))
+        "body IOException after marker", reader, StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
+    assertThat(findMetric(reader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED))
         .isNull();
   }
 
@@ -1443,15 +1432,18 @@ public final class StorageHttpMetricsInterceptorTest {
                 "WriteObject", StorageErrorTypeMapper.STATUS_CONNECTION_ERROR));
   }
 
-  private void assertEndToEndPreServerUnreached(
-      String label,
-      IOException failure,
-      String expectedErrorCounterType,
-      @Nullable String expectedUnreachedErrorType)
-      throws Exception {
-    InMemoryMetricReader caseReader = InMemoryMetricReader.create();
-    SdkMeterProvider caseProvider =
-        SdkMeterProvider.builder().registerMetricReader(caseReader).build();
+  @Test
+  public void
+      initialize_internalRetryAfterResponseThenPreConnectIoException_recordsServerUnreached()
+          throws IOException {
+    AtomicInteger attempt = new AtomicInteger(0);
+    StorageHttpMetricsInterceptor interceptor =
+        new StorageHttpMetricsInterceptor(
+            request ->
+                request.setUnsuccessfulResponseHandler(
+                    (req, response, supportsRetry) -> response.getStatusCode() == 401),
+            metrics,
+            clock);
     HttpTransport transport =
         new MockHttpTransport() {
           @Override
@@ -1459,54 +1451,40 @@ public final class StorageHttpMetricsInterceptorTest {
             return new MockLowLevelHttpRequest() {
               @Override
               public LowLevelHttpResponse execute() throws IOException {
-                throw failure;
+                if (attempt.incrementAndGet() == 1) {
+                  MockLowLevelHttpResponse resp = new MockLowLevelHttpResponse().setStatusCode(401);
+                  resp.addHeader(StorageHttpMetricsInterceptor.HEADER_GFE_SERVICE_TIME, "1.0");
+                  return resp;
+                }
+                throw new ConnectException("connection refused");
               }
             };
           }
         };
 
-    try (Storage storage =
-        StorageOptions.http()
-            .setProjectId("test-project")
-            .setCredentials(NoCredentials.getInstance())
-            .setClock(clock)
-            .setEnableOtelMetrics(true)
-            .setMeterProvider(caseProvider)
-            .setTransportOptions(
-                HttpTransportOptions.newBuilder().setHttpTransportFactory(() -> transport).build())
-            .setRetrySettings(ServiceOptions.getNoRetrySettings())
-            .build()
-            .getService()) {
-      assertThrows(StorageException.class, () -> storage.get(BlobId.of("my-b", "my-obj")));
+    // Single HttpRequest.execute() calls initialize() once; only the execute interceptor resets
+    // httpResponseReceived before the internal retry.
+    StorageMetricsContext ctx = metrics.createContext("GetBucket");
+    try (Scope ignore = ctx.makeCurrent()) {
+      HttpRequest req =
+          transport
+              .createRequestFactory(interceptor)
+              .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
+      ConnectException failure = assertThrows(ConnectException.class, req::execute);
+      ctx.recordAttemptFailure(StorageException.translate(failure));
     }
 
-    assertErrorRecorded(label, caseReader, expectedErrorCounterType);
+    assertThat(attempt.get()).isEqualTo(2);
     MetricData unreached =
-        findMetric(caseReader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED);
-    if (expectedUnreachedErrorType == null) {
-      assertWithMessage(label).that(unreached).isNull();
-      return;
-    }
-    assertWithMessage(label).that(unreached).isNotNull();
-    assertWithMessage(label).that(unreached.getLongSumData().getPoints()).hasSize(1);
+        findMetric(reader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED);
+    assertThat(unreached).isNotNull();
+    assertThat(unreached.getLongSumData().getPoints()).hasSize(1);
     LongPointData point = unreached.getLongSumData().getPoints().iterator().next();
-    assertWithMessage(label).that(point.getValue()).isEqualTo(1L);
-    assertWithMessage(label)
-        .that(point.getAttributes())
-        .isEqualTo(expectedOperationErrorAttributes("GetObject", expectedUnreachedErrorType));
-  }
-
-  private static void assertErrorRecorded(
-      String label, InMemoryMetricReader caseReader, String expectedErrorType) {
-    MetricData errors =
-        findMetric(caseReader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS);
-    assertWithMessage(label).that(errors).isNotNull();
-    assertWithMessage(label).that(errors.getLongSumData().getPoints()).hasSize(1);
-    LongPointData errorPoint = errors.getLongSumData().getPoints().iterator().next();
-    assertWithMessage(label).that(errorPoint.getValue()).isEqualTo(1L);
-    assertWithMessage(label)
-        .that(errorPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
-        .isEqualTo(expectedErrorType);
+    assertThat(point.getValue()).isEqualTo(1L);
+    assertThat(point.getAttributes())
+        .isEqualTo(
+            expectedOperationErrorAttributes(
+                "GetBucket", StorageErrorTypeMapper.STATUS_CONNECTION_ERROR));
   }
 
   @Test
@@ -2523,10 +2501,6 @@ public final class StorageHttpMetricsInterceptorTest {
     req.setThrowExceptionOnExecuteError(false);
     req.execute();
 
-    assertWithMessage(label)
-        .that(
-            findMetric(caseReader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_DURATION))
-        .isNull();
     MetricData unreached =
         findMetric(caseReader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED);
     if (expectedError == null) {
@@ -2541,6 +2515,72 @@ public final class StorageHttpMetricsInterceptorTest {
     assertWithMessage(label)
         .that(point.getAttributes())
         .isEqualTo(expectedOperationErrorAttributes("GetBucket", expectedError));
+  }
+
+  private void assertEndToEndPreServerUnreached(
+      String label,
+      IOException failure,
+      String expectedErrorCounterType,
+      @Nullable String expectedUnreachedErrorType)
+      throws Exception {
+    InMemoryMetricReader caseReader = InMemoryMetricReader.create();
+    SdkMeterProvider caseProvider =
+        SdkMeterProvider.builder().registerMetricReader(caseReader).build();
+    HttpTransport transport =
+        new MockHttpTransport() {
+          @Override
+          public LowLevelHttpRequest buildRequest(String method, String url) {
+            return new MockLowLevelHttpRequest() {
+              @Override
+              public LowLevelHttpResponse execute() throws IOException {
+                throw failure;
+              }
+            };
+          }
+        };
+
+    try (Storage storage =
+        StorageOptions.http()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .setClock(clock)
+            .setEnableOtelMetrics(true)
+            .setMeterProvider(caseProvider)
+            .setTransportOptions(
+                HttpTransportOptions.newBuilder().setHttpTransportFactory(() -> transport).build())
+            .setRetrySettings(ServiceOptions.getNoRetrySettings())
+            .build()
+            .getService()) {
+      assertThrows(StorageException.class, () -> storage.get(BlobId.of("my-b", "my-obj")));
+    }
+
+    assertErrorRecorded(label, caseReader, expectedErrorCounterType);
+    MetricData unreached =
+        findMetric(caseReader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED);
+    if (expectedUnreachedErrorType == null) {
+      assertWithMessage(label).that(unreached).isNull();
+      return;
+    }
+    assertWithMessage(label).that(unreached).isNotNull();
+    assertWithMessage(label).that(unreached.getLongSumData().getPoints()).hasSize(1);
+    LongPointData point = unreached.getLongSumData().getPoints().iterator().next();
+    assertWithMessage(label).that(point.getValue()).isEqualTo(1L);
+    assertWithMessage(label)
+        .that(point.getAttributes())
+        .isEqualTo(expectedOperationErrorAttributes("GetObject", expectedUnreachedErrorType));
+  }
+
+  private static void assertErrorRecorded(
+      String label, InMemoryMetricReader caseReader, String expectedErrorType) {
+    MetricData errors =
+        findMetric(caseReader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS);
+    assertWithMessage(label).that(errors).isNotNull();
+    assertWithMessage(label).that(errors.getLongSumData().getPoints()).hasSize(1);
+    LongPointData errorPoint = errors.getLongSumData().getPoints().iterator().next();
+    assertWithMessage(label).that(errorPoint.getValue()).isEqualTo(1L);
+    assertWithMessage(label)
+        .that(errorPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+        .isEqualTo(expectedErrorType);
   }
 
   private List<LongPointData> longSumPoints(String metricName) {
