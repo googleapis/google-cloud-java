@@ -112,7 +112,7 @@ public class AggregationQuery extends Query<AggregationResults> {
     return nestedGqlQuery;
   }
 
-  /** Returns the {@link Mode} for this query. */
+  /** Returns the {@link AggregationQuery.Mode} for this query. */
   public Mode getMode() {
     return mode;
   }

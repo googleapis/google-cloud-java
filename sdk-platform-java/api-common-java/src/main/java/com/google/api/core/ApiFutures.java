@@ -328,8 +328,8 @@ public final class ApiFutures {
    *     output future
    * @return A future that holds result of the function (if the input succeeded) or the original
    *     input's failure (if not)
-   * @deprecated Use {@linkplain #transformAsync(ApiFuture, ApiAsyncFunction, Executor)}, the
-   *     overload that requires an executor. For identical behavior, pass {@link
+   * @deprecated Use {@linkplain #transformAsync(ApiFuture, ApiAsyncFunction, Executor) the overload
+   *     that requires an executor}. For identical behavior, pass {@link
    *     com.google.common.util.concurrent.MoreExecutors#directExecutor}, but consider whether
    *     another executor would be safer.
    */

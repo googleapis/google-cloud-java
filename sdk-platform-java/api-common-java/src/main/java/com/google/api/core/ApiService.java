@@ -41,20 +41,20 @@ import java.util.concurrent.TimeoutException;
  * <p>The normal lifecycle of a service is:
  *
  * <ul>
- *   <li>{@linkplain State#NEW NEW} -&gt;
- *   <li>{@linkplain State#STARTING STARTING} -&gt;
- *   <li>{@linkplain State#RUNNING RUNNING} -&gt;
- *   <li>{@linkplain State#STOPPING STOPPING} -&gt;
- *   <li>{@linkplain State#TERMINATED TERMINATED}
+ *   <li>{@linkplain ApiService.State#NEW NEW} -&gt;
+ *   <li>{@linkplain ApiService.State#STARTING STARTING} -&gt;
+ *   <li>{@linkplain ApiService.State#RUNNING RUNNING} -&gt;
+ *   <li>{@linkplain ApiService.State#STOPPING STOPPING} -&gt;
+ *   <li>{@linkplain ApiService.State#TERMINATED TERMINATED}
  * </ul>
  *
  * <p>There are deviations from this if there are failures or if {@link ApiService#stopAsync} is
- * called before the {@link ApiService} reaches the {@linkplain State#RUNNING RUNNING} state. The
- * set of legal transitions form a <a
+ * called before the {@link ApiService} reaches the {@linkplain ApiService.State#RUNNING RUNNING}
+ * state. The set of legal transitions form a <a
  * href="https://en.wikipedia.org/wiki/Directed_acyclic_graph">DAG</a>, therefore every method of
- * the listener will be called at most once. N.B. The {@link State#FAILED} and {@link
- * State#TERMINATED} states are terminal states, once a service enters either of these states it
- * cannot ever leave them.
+ * the listener will be called at most once. N.B. The {@link ApiService.State#FAILED} and {@link
+ * ApiService.State#TERMINATED} states are terminal states, once a service enters either of these
+ * states it cannot ever leave them.
  *
  * <p>Implementors of this interface are strongly encouraged to extend {@link AbstractApiService}
  * which implement this interface and make the threading and state management easier.
@@ -63,8 +63,8 @@ import java.util.concurrent.TimeoutException;
  */
 public interface ApiService {
   /**
-   * Registers a {@link Listener} to be {@linkplain Executor#execute executed} on the given
-   * executor. The listener will have the corresponding transition method called whenever the
+   * Registers a {@link ApiService.Listener} to be {@linkplain Executor#execute executed} on the
+   * given executor. The listener will have the corresponding transition method called whenever the
    * service changes state. The listener will not have previous state changes replayed, so it is
    * suggested that listeners are added before the service starts.
    *
@@ -85,7 +85,8 @@ public interface ApiService {
   void addListener(Listener listener, Executor executor);
 
   /**
-   * Waits for the {@link ApiService} to reach the {@linkplain State#RUNNING running state}.
+   * Waits for the {@link ApiService} to reach the {@linkplain ApiService.State#RUNNING running}
+   * state.
    *
    * @throws IllegalStateException if the service reaches a state from which it is not possible to
    *     enter the {@link State#RUNNING} state. e.g. if the {@code state} is {@code
@@ -94,8 +95,8 @@ public interface ApiService {
   void awaitRunning();
 
   /**
-   * Waits for the {@link ApiService} to reach the {@linkplain State#RUNNING running state} for no
-   * more than the given time.
+   * Waits for the {@link ApiService} to reach the {@linkplain ApiService.State#RUNNING running}
+   * state for no more than the given time.
    *
    * @param timeout the maximum time to wait
    * @param unit the time unit of the timeout argument
@@ -107,15 +108,17 @@ public interface ApiService {
   void awaitRunning(long timeout, TimeUnit unit) throws TimeoutException;
 
   /**
-   * Waits for the {@link ApiService} to reach the {@linkplain State#TERMINATED terminated state}.
+   * Waits for the {@link ApiService} to reach the {@linkplain ApiService.State#TERMINATED
+   * terminated} state.
    *
    * @throws IllegalStateException if the service {@linkplain State#FAILED fails}.
    */
   void awaitTerminated();
 
   /**
-   * Waits for the {@link ApiService} to reach a terminal state (either {@link State#TERMINATED
-   * terminated} or {@link State#FAILED failed}) for no more than the given time.
+   * Waits for the {@link ApiService} to reach a terminal state (either {@link
+   * ApiService.State#TERMINATED terminated} or {@link ApiService.State#FAILED failed}) for no more
+   * than the given time.
    *
    * @param timeout the maximum time to wait
    * @param unit the time unit of the timeout argument
@@ -131,12 +134,12 @@ public interface ApiService {
    */
   Throwable failureCause();
 
-  /** Returns {@code true} if this service is {@linkplain State#RUNNING running}. */
+  /** Returns {@code true} if this service is {@linkplain ApiService.State#RUNNING running}. */
   boolean isRunning();
 
   /**
-   * If the service state is {@link State#NEW}, this initiates service startup and returns
-   * immediately. A stopped service may not be restarted.
+   * If the service state is {@link ApiService.State#NEW}, this initiates service startup and
+   * returns immediately. A stopped service may not be restarted.
    *
    * @return this
    * @throws IllegalStateException if the service is not {@link State#NEW}
@@ -147,11 +150,11 @@ public interface ApiService {
   State state();
 
   /**
-   * If the service is {@linkplain State#STARTING starting} or {@linkplain State#RUNNING running},
-   * this initiates service shutdown and returns immediately. If the service is {@linkplain
-   * State#NEW new}, it is {@linkplain State#TERMINATED terminated} without having been started nor
-   * stopped. If the service has already been stopped, this method returns immediately without
-   * taking action.
+   * If the service is {@linkplain ApiService.State#STARTING starting} or {@linkplain
+   * ApiService.State#RUNNING running}, this initiates service shutdown and returns immediately. If
+   * the service is {@linkplain ApiService.State#NEW new}, it is {@linkplain
+   * ApiService.State#TERMINATED terminated} without having been started nor stopped. If the service
+   * has already been stopped, this method returns immediately without taking action.
    *
    * @return this
    */
@@ -199,48 +202,51 @@ public interface ApiService {
    */
   abstract class Listener {
     /**
-     * Called when the service transitions to the {@linkplain State#FAILED FAILED} state. The
-     * {@linkplain State#FAILED FAILED} state is a terminal state in the transition diagram.
-     * Therefore, if this method is called, no other methods will be called on the {@link Listener}.
+     * Called when the service transitions to the {@linkplain ApiService.State#FAILED FAILED} state.
+     * The {@linkplain ApiService.State#FAILED FAILED} state is a terminal state in the transition
+     * diagram. Therefore, if this method is called, no other methods will be called on the {@link
+     * ApiService.Listener}.
      *
      * @param from The previous state that is being transitioned from. Failure can occur in any
-     *     state with the exception of {@linkplain State#NEW NEW} or {@linkplain State#TERMINATED
-     *     TERMINATED}.
+     *     state with the exception of {@linkplain ApiService.State#NEW NEW} or {@linkplain
+     *     ApiService.State#TERMINATED TERMINATED}.
      * @param failure The exception that caused the failure.
      */
     public void failed(State from, Throwable failure) {}
 
     /**
-     * Called when the service transitions from {@linkplain State#STARTING STARTING} to {@linkplain
-     * State#RUNNING RUNNING}. This occurs when a service has successfully started.
+     * Called when the service transitions from {@linkplain ApiService.State#STARTING STARTING} to
+     * {@linkplain ApiService.State#RUNNING RUNNING}. This occurs when a service has successfully
+     * started.
      */
     public void running() {}
 
     /**
-     * Called when the service transitions from {@linkplain State#NEW NEW} to {@linkplain
-     * State#STARTING STARTING}. This occurs when {@link ApiService#startAsync} is called the first
-     * time.
+     * Called when the service transitions from {@linkplain ApiService.State#NEW NEW} to {@linkplain
+     * ApiService.State#STARTING STARTING}. This occurs when {@link ApiService#startAsync} is called
+     * the first time.
      */
     public void starting() {}
 
     /**
-     * Called when the service transitions to the {@linkplain State#STOPPING STOPPING} state. The
-     * only valid values for {@code from} are {@linkplain State#STARTING STARTING} or {@linkplain
-     * State#RUNNING RUNNING}. This occurs when {@link ApiService#stopAsync} is called.
+     * Called when the service transitions to the {@linkplain ApiService.State#STOPPING STOPPING}
+     * state. The only valid values for {@code from} are {@linkplain ApiService.State#STARTING
+     * STARTING} or {@linkplain ApiService.State#RUNNING RUNNING}. This occurs when {@link
+     * ApiService#stopAsync} is called.
      *
      * @param from The previous state that is being transitioned from.
      */
     public void stopping(State from) {}
 
     /**
-     * Called when the service transitions to the {@linkplain State#TERMINATED TERMINATED} state.
-     * The {@linkplain State#TERMINATED TERMINATED} state is a terminal state in the transition
-     * diagram. Therefore, if this method is called, no other methods will be called on the {@link
-     * Listener}.
+     * Called when the service transitions to the {@linkplain ApiService.State#TERMINATED
+     * TERMINATED} state. The {@linkplain ApiService.State#TERMINATED TERMINATED} state is a
+     * terminal state in the transition diagram. Therefore, if this method is called, no other
+     * methods will be called on the {@link ApiService.Listener}.
      *
      * @param from The previous state that is being transitioned from. The only valid values for
-     *     this are {@linkplain State#NEW NEW}, {@linkplain State#RUNNING RUNNING} or {@linkplain
-     *     State#STOPPING STOPPING}.
+     *     this are {@linkplain ApiService.State#NEW NEW}, {@linkplain ApiService.State#RUNNING
+     *     RUNNING} or {@linkplain ApiService.State#STOPPING STOPPING}.
      */
     public void terminated(State from) {}
   }

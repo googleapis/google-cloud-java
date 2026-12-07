@@ -24,17 +24,18 @@ concurrency:
 jobs:
   setup:
     if: github.head_ref == 'release-please--branches--main' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
     permissions:
       contents: read
     outputs:
       protobuf-versions: ${{ steps.resolve-versions.outputs.protobuf-versions }}
     steps:
       - name: Checkout monorepo
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4.8.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 11
           distribution: temurin
@@ -58,7 +59,8 @@ jobs:
     # 2. Job is invoked by the nightly job (scheduled event)
     # 3. Job is manually invoked via Github UI (workflow_dispatch event)
     if: github.head_ref == 'release-please--branches--main' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
     permissions:
       contents: read
     strategy:
@@ -84,10 +86,10 @@ jobs:
         protobuf-version: ${{ fromJSON(needs.setup.outputs.protobuf-versions) }}
     steps:
       - name: Checkout monorepo
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4.8.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 8
           distribution: temurin
@@ -95,7 +97,7 @@ jobs:
       - run: echo "JAVA8_HOME=${JAVA_HOME}" >> $GITHUB_ENV
       # Java Client Libraries are compiled with Java 11 and target Java 8. Java 11 is required because GraalVM
       # minimum support is for Java 11.
-      - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4.8.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 11
           distribution: temurin

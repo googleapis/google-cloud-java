@@ -82,6 +82,9 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
   @Deprecated public static final int MAX_CHANNEL_COUNT = 10;
 
   private transient TransportChannelProvider channelProvider = null;
+  // Tracks only caller-supplied channelProvider so toBuilder() does not carry over an
+  // auto-generated provider whose baked-in endpoint or telemetry configurator may become stale.
+  private transient TransportChannelProvider customChannelProvider = null;
 
   private final String namespace;
   private final String databaseId;
@@ -151,7 +154,7 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
       this.databaseId = options.databaseId;
       this.requestTags = options.requestTags;
       this.openTelemetryOptions = options.openTelemetryOptions;
-      this.channelProvider = options.channelProvider;
+      this.channelProvider = options.customChannelProvider;
       this.host = options.getHost();
       this.transportOptions = options.getTransportOptions();
     }
@@ -226,11 +229,11 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
      */
     @Override
     public DatastoreOptions build() {
-      if (this.host == null) {
-        // Use whatever host value the user passes in, otherwise use the transport specific default
-        // host values
+      // Normalize null or transport-default hosts to the active transport's default so switching
+      // transports via toBuilder() never carries over a stale default endpoint.
+      if (this.host == null || DatastoreUtils.isDefaultHost(this.host)) {
         if (this.transportOptions instanceof GrpcTransportOptions) {
-          this.setHost(DatastoreSettings.getDefaultEndpoint());
+          this.setHost(DatastoreUtils.DEFAULT_GRPC_DATASTORE_ENDPOINT);
         } else if (this.transportOptions instanceof HttpTransportOptions) {
           this.setHost(DEFAULT_HOST);
         }
@@ -317,7 +320,7 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
                 .setChannelPoolSettings(datastoreChannelPoolSettings);
         // Only pin the endpoint when a custom host is configured; otherwise leave it unset
         // so GAX resolves datastore.<universeDomain>:443 automatically.
-        if (getHost() != null && !DatastoreSettings.getDefaultEndpoint().equals(getHost())) {
+        if (getHost() != null && !DatastoreUtils.isDefaultHost(getHost())) {
           channelProviderBuilder.setEndpoint(getHost());
         }
         if (traceUtil.getChannelConfigurator() != null) {
@@ -333,6 +336,7 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
               "Only GRPC channels are allowed for " + API_SHORT_NAME + ".");
         }
         this.channelProvider = builder.channelProvider;
+        this.customChannelProvider = builder.channelProvider;
       }
     }
   }

@@ -64,7 +64,7 @@ public class TracedOperationCallable<RequestT, ResponseT, MetadataT>
 
   /**
    * Wrap the initial start polling logical operations in a single parent trace using a {@link
-   * OperationType#LongRunning} {@link ApiTracer}.
+   * ApiTracerFactory.OperationType#LongRunning} {@link ApiTracer}.
    */
   @Override
   public OperationFuture<ResponseT, MetadataT> futureCall(
@@ -88,7 +88,7 @@ public class TracedOperationCallable<RequestT, ResponseT, MetadataT>
 
   /**
    * Wrap the polling logical operations in a single parent trace using a {@link
-   * OperationType#LongRunning} {@link ApiTracer}.
+   * ApiTracerFactory.OperationType#LongRunning} {@link ApiTracer}.
    */
   @Override
   public OperationFuture<ResponseT, MetadataT> resumeFutureCall(
@@ -110,7 +110,7 @@ public class TracedOperationCallable<RequestT, ResponseT, MetadataT>
     }
   }
 
-  /** Wrap operation cancellation in a {@link OperationType#Unary} trace. */
+  /** Wrap operation cancellation in a {@link ApiTracerFactory.OperationType#Unary} trace. */
   @Override
   public ApiFuture<Void> cancel(String operationName, ApiCallContext context) {
     SpanName cancelSpanName =
