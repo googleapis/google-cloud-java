@@ -351,9 +351,9 @@ final class StorageClientMetrics implements AutoCloseable {
           meter
               .counterBuilder(METRIC_GCP_STORAGE_CLIENT_NETWORK_IO)
               .setDescription(
-                  "gRPC framed/deframed message wire bytes exchanged with Cloud Storage via"
-                      + " ClientStreamTracer (excluding unconsumed HTTP/2 flow-control window"
-                      + " bytes and TLS overhead), by network.io.direction (receive, transmit)."
+                  "Compressed gRPC message payload bytes exchanged with Cloud Storage via"
+                      + " ClientStreamTracer (excluding gRPC/HTTP/2 framing, header and trailer"
+                      + " metadata, and TLS overhead), by network.io.direction (receive, transmit)."
                       + " gRPC only.")
               .setUnit("By")
               .build();
@@ -563,21 +563,19 @@ final class StorageClientMetrics implements AutoCloseable {
     if (networkIo == null) {
       return;
     }
-    if (transmitBytes > 0) {
-      Attributes transmitAttributes =
+    addNetworkIo(otelContext, networkPath, NETWORK_IO_DIRECTION_TRANSMIT, transmitBytes);
+    addNetworkIo(otelContext, networkPath, NETWORK_IO_DIRECTION_RECEIVE, receiveBytes);
+  }
+
+  private void addNetworkIo(Context otelContext, String networkPath, String direction, long bytes) {
+    if (bytes > 0) {
+      networkIo.add(
+          bytes,
           baseAttributes.toBuilder()
               .put(KEY_NETWORK_PATH, networkPath)
-              .put(KEY_NETWORK_IO_DIRECTION, NETWORK_IO_DIRECTION_TRANSMIT)
-              .build();
-      networkIo.add(transmitBytes, transmitAttributes, otelContext);
-    }
-    if (receiveBytes > 0) {
-      Attributes receiveAttributes =
-          baseAttributes.toBuilder()
-              .put(KEY_NETWORK_PATH, networkPath)
-              .put(KEY_NETWORK_IO_DIRECTION, NETWORK_IO_DIRECTION_RECEIVE)
-              .build();
-      networkIo.add(receiveBytes, receiveAttributes, otelContext);
+              .put(KEY_NETWORK_IO_DIRECTION, direction)
+              .build(),
+          otelContext);
     }
   }
 

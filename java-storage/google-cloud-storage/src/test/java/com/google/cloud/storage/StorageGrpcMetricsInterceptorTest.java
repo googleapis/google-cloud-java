@@ -967,12 +967,6 @@ public final class StorageGrpcMetricsInterceptorTest {
     stream2.streamClosed(Status.OK);
     testCall.close(Status.OK, new Metadata());
 
-    MetricData metricData = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_NETWORK_IO);
-    assertThat(metricData).isNotNull();
-    assertThat(metricData.getUnit()).isEqualTo("By");
-    Map<io.opentelemetry.api.common.Attributes, Long> pointsByAttrs =
-        metricData.getLongSumData().getPoints().stream()
-            .collect(Collectors.toMap(LongPointData::getAttributes, LongPointData::getValue));
     io.opentelemetry.api.common.Attributes transmitAttrs =
         networkIoAttrs(
             StorageClientMetrics.NETWORK_PATH_DIRECTPATH,
@@ -981,6 +975,7 @@ public final class StorageGrpcMetricsInterceptorTest {
         networkIoAttrs(
             StorageClientMetrics.NETWORK_PATH_DIRECTPATH,
             StorageClientMetrics.NETWORK_IO_DIRECTION_RECEIVE);
+    Map<io.opentelemetry.api.common.Attributes, Long> pointsByAttrs = networkIoPointsByAttributes();
     assertThat(pointsByAttrs).containsExactly(transmitAttrs, 384L, receiveAttrs, 1536L);
 
     // Zero-byte stream should not alter existing counts or create new points.
@@ -998,8 +993,7 @@ public final class StorageGrpcMetricsInterceptorTest {
     zeroStream.streamCreated(Attributes.EMPTY, new Metadata());
     zeroStream.streamClosed(Status.UNAVAILABLE);
     zeroCall.close(Status.UNAVAILABLE, new Metadata());
-    MetricData afterZero = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_NETWORK_IO);
-    assertThat(afterZero.getLongSumData().getPoints()).hasSize(2);
+    assertThat(networkIoPointsByAttributes()).containsExactlyEntriesIn(pointsByAttrs);
   }
 
   @Test
@@ -1033,8 +1027,6 @@ public final class StorageGrpcMetricsInterceptorTest {
     cloudStream.outboundWireSize(100L);
     cloudStream.inboundWireSize(200L);
     cloudStream.streamClosed(Status.UNAVAILABLE);
-    // Duplicate streamClosed must be ignored by the once-per-stream flush guard.
-    cloudStream.streamClosed(Status.UNAVAILABLE);
 
     ClientStreamTracer directStream = factory.newClientStreamTracer(streamInfo, new Metadata());
     directStream.streamCreated(directPathAttrs, new Metadata());
@@ -1048,12 +1040,8 @@ public final class StorageGrpcMetricsInterceptorTest {
     lateStream.inboundWireSize(75L);
 
     // Bytes are flushed per stream on streamClosed before onClose runs.
-    MetricData beforeOnClose =
-        findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_NETWORK_IO);
-    assertThat(beforeOnClose).isNotNull();
     Map<io.opentelemetry.api.common.Attributes, Long> beforeClosePoints =
-        beforeOnClose.getLongSumData().getPoints().stream()
-            .collect(Collectors.toMap(LongPointData::getAttributes, LongPointData::getValue));
+        networkIoPointsByAttributes();
     assertThat(beforeClosePoints)
         .containsExactly(
             networkIoAttrs(
@@ -1075,21 +1063,10 @@ public final class StorageGrpcMetricsInterceptorTest {
 
     // Closing the call must not flush lateStream prematurely; it flushes on its own streamClosed.
     testCall.close(Status.OK, new Metadata());
-    MetricData afterOnClose = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_NETWORK_IO);
-    assertThat(afterOnClose).isNotNull();
-    Map<io.opentelemetry.api.common.Attributes, Long> afterOnClosePoints =
-        afterOnClose.getLongSumData().getPoints().stream()
-            .collect(Collectors.toMap(LongPointData::getAttributes, LongPointData::getValue));
-    assertThat(afterOnClosePoints).containsExactlyEntriesIn(beforeClosePoints);
+    assertThat(networkIoPointsByAttributes()).containsExactlyEntriesIn(beforeClosePoints);
 
     lateStream.streamClosed(Status.OK);
-    MetricData afterLateClose =
-        findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_NETWORK_IO);
-    assertThat(afterLateClose).isNotNull();
-    Map<io.opentelemetry.api.common.Attributes, Long> afterLatePoints =
-        afterLateClose.getLongSumData().getPoints().stream()
-            .collect(Collectors.toMap(LongPointData::getAttributes, LongPointData::getValue));
-    assertThat(afterLatePoints)
+    assertThat(networkIoPointsByAttributes())
         .containsExactly(
             networkIoAttrs(
                 StorageClientMetrics.NETWORK_PATH_CLOUDPATH,
@@ -1532,12 +1509,7 @@ public final class StorageGrpcMetricsInterceptorTest {
           .isEqualTo("hello".getBytes(StandardCharsets.UTF_8));
     }
 
-    MetricData networkIo = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_NETWORK_IO);
-    assertThat(networkIo).isNotNull();
-    assertThat(networkIo.getUnit()).isEqualTo("By");
-    Map<io.opentelemetry.api.common.Attributes, Long> pointsByAttrs =
-        networkIo.getLongSumData().getPoints().stream()
-            .collect(Collectors.toMap(LongPointData::getAttributes, LongPointData::getValue));
+    Map<io.opentelemetry.api.common.Attributes, Long> pointsByAttrs = networkIoPointsByAttributes();
     io.opentelemetry.api.common.Attributes expectedTransmit =
         networkIoAttrs(
             "127.0.0.1",
@@ -1551,6 +1523,14 @@ public final class StorageGrpcMetricsInterceptorTest {
     assertThat(pointsByAttrs.keySet()).containsExactly(expectedTransmit, expectedReceive);
     assertThat(pointsByAttrs.get(expectedTransmit)).isGreaterThan(0L);
     assertThat(pointsByAttrs.get(expectedReceive)).isGreaterThan(0L);
+  }
+
+  private Map<io.opentelemetry.api.common.Attributes, Long> networkIoPointsByAttributes() {
+    MetricData metricData = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_NETWORK_IO);
+    assertThat(metricData).isNotNull();
+    assertThat(metricData.getUnit()).isEqualTo("By");
+    return metricData.getLongSumData().getPoints().stream()
+        .collect(Collectors.toMap(LongPointData::getAttributes, LongPointData::getValue));
   }
 
   private static io.opentelemetry.api.common.Attributes networkIoAttrs(

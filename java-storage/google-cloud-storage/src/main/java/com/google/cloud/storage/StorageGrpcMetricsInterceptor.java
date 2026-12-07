@@ -336,13 +336,12 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
   }
 
   /**
-   * {@link ClientStreamTracer.Factory} that tracks gRPC framed/deframed message wire bytes per
-   * stream via {@link ClientStreamTracer#outboundWireSize} and {@link
-   * ClientStreamTracer#inboundWireSize} (excluding unconsumed HTTP/2 flow-control window bytes and
-   * TLS overhead). Uses the public gRPC {@link ClientStreamTracer} API rather than hooking {@code
-   * grpc-netty-shaded} socket internals, matching {@code grpc-java} OpenTelemetry conventions, and
-   * attributes bytes to each stream's transport {@code network.path} on {@link
-   * ClientStreamTracer#streamClosed}.
+   * {@link ClientStreamTracer.Factory} that tracks compressed gRPC message payload bytes per stream
+   * via {@link ClientStreamTracer#outboundWireSize} and {@link ClientStreamTracer#inboundWireSize}
+   * (excluding gRPC/HTTP/2 framing, header and trailer metadata, and TLS overhead). Uses the public
+   * gRPC {@link ClientStreamTracer} API rather than hooking {@code grpc-netty-shaded} socket
+   * internals, matching {@code grpc-java} OpenTelemetry conventions, and attributes bytes to each
+   * stream's transport {@code network.path} on {@link ClientStreamTracer#streamClosed}.
    */
   private static final class NetworkIoTracerFactory extends ClientStreamTracer.Factory {
     private final StorageClientMetrics metrics;
@@ -359,7 +358,6 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
       return new ClientStreamTracer() {
         private final AtomicLong outboundBytes = new AtomicLong();
         private final AtomicLong inboundBytes = new AtomicLong();
-        private final AtomicBoolean flushed = new AtomicBoolean(false);
         private volatile String streamNetworkPath = StorageClientMetrics.NETWORK_PATH_UNKNOWN;
 
         @Override
@@ -383,10 +381,8 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
         @Override
         public void streamClosed(Status status) {
-          if (flushed.compareAndSet(false, true)) {
-            metrics.recordNetworkIo(
-                otelContext, streamNetworkPath, outboundBytes.get(), inboundBytes.get());
-          }
+          metrics.recordNetworkIo(
+              otelContext, streamNetworkPath, outboundBytes.get(), inboundBytes.get());
         }
       };
     }
