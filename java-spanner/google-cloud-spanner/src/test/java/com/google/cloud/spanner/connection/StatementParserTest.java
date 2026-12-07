@@ -2246,6 +2246,155 @@ public class StatementParserTest {
     }
   }
 
+  @Test
+  public void testPostgreSqlStatementHintClassificationAndReturning() {
+    assumeTrue(dialect == Dialect.POSTGRESQL);
+
+    ParsedStatement tagWithCommentEnd =
+        parser.parse(Statement.of("/*@ STATEMENT_TAG='*/ SELECT 1 /*' */ DELETE FROM t"));
+    assertEquals(StatementType.UPDATE, tagWithCommentEnd.getType());
+    assertEquals(" DELETE FROM t", tagWithCommentEnd.getSql());
+    assertFalse(tagWithCommentEnd.hasReturningClause());
+
+    ParsedStatement tagWithCommentStart =
+        parser.parse(
+            Statement.of("/*@ STATEMENT_TAG='/*' */ DELETE FROM t WHERE col = '*/ SELECT 1'"));
+    assertEquals(StatementType.UPDATE, tagWithCommentStart.getType());
+    assertEquals(" DELETE FROM t WHERE col = '*/ SELECT 1'", tagWithCommentStart.getSql());
+    assertFalse(tagWithCommentStart.hasReturningClause());
+
+    String[] unstrippedUpdateHints =
+        new String[] {
+          "/*@ x.y='*/ SELECT 1 /*' */ DELETE FROM t",
+          "/*@ x.y=E'\\'*/ SELECT 1 /*' */ DELETE FROM t",
+          "/*@ x.y=$$*/ SELECT 1 /*$$ */ DELETE FROM t",
+          "/*@ x.y='*/ SET AUTOCOMMIT=true /*' */ DELETE FROM t",
+        };
+    for (String sql : unstrippedUpdateHints) {
+      ParsedStatement parsed = parser.parse(Statement.of(sql));
+      assertEquals(sql, StatementType.UPDATE, parsed.getType());
+      assertEquals(sql, parsed.getSql());
+      assertFalse(sql, parsed.hasReturningClause());
+    }
+
+    ParsedStatement lineCommentInHint =
+        parser.parse(Statement.of("/*@ -- */ SELECT 1 /*\nSTATEMENT_TAG='x' */ DELETE FROM t"));
+    assertEquals(StatementType.UPDATE, lineCommentInHint.getType());
+    assertEquals(" DELETE FROM t", lineCommentInHint.getSql());
+
+    String[] spoofedReturningSqls =
+        new String[] {
+          "/*@ x.y='*/ RETURNING /*' */ DELETE FROM t",
+          "DELETE FROM t /*@ force_index='*/ RETURNING /*' */",
+          "DELETE FROM t /*@ -- */ RETURNING /*\nforce_index=idx */",
+          "/*@ x.y = returning */ DELETE FROM t",
+          "DELETE FROM t /*@ x.y = returning */",
+          "/*@ x . returning = 1 */ DELETE FROM t",
+        };
+    for (String sql : spoofedReturningSqls) {
+      ParsedStatement parsed = parser.parse(Statement.of(sql));
+      assertEquals(sql, StatementType.UPDATE, parsed.getType());
+      assertFalse(sql, parsed.hasReturningClause());
+    }
+
+    ParsedStatement mixedClientAndServerHint =
+        parser.parse(
+            Statement.of("/*@ STATEMENT_TAG='a', force_index='*/ SELECT 1 /*' */ DELETE FROM t"));
+    assertEquals(StatementType.UPDATE, mixedClientAndServerHint.getType());
+    assertFalse(mixedClientAndServerHint.hasReturningClause());
+
+    String trimmedHintedQuery = parser.removeCommentsAndTrim("/*@ force_index=idx */ SELECT 1");
+    assertTrue(parser.isQuery(trimmedHintedQuery));
+    assertFalse(parser.isUpdateStatement(trimmedHintedQuery));
+
+    String trimmedHintedUpdate =
+        parser.removeCommentsAndTrim("/*@ x.y='*/ SELECT 1 /*' */ DELETE FROM t");
+    assertTrue(parser.isUpdateStatement(trimmedHintedUpdate));
+    assertFalse(parser.isQuery(trimmedHintedUpdate));
+
+    ParsedStatement realReturningAfterHint =
+        parser.parse(Statement.of("DELETE FROM t /*@ force_index='*/ SELECT 1 /*' */ RETURNING *"));
+    assertEquals(StatementType.UPDATE, realReturningAfterHint.getType());
+    assertTrue(realReturningAfterHint.hasReturningClause());
+
+    ParsedStatement adjacentReturningAfterHint =
+        parser.parse(Statement.of("DELETE FROM t /*@ force_index=idx*/RETURNING *"));
+    assertEquals(StatementType.UPDATE, adjacentReturningAfterHint.getType());
+    assertTrue(adjacentReturningAfterHint.hasReturningClause());
+
+    ParsedStatement tightlyAdjacentReturningAfterHint =
+        parser.parse(Statement.of("DELETE FROM t/*@ lock_scanned_ranges=exclusive*/RETURNING *"));
+    assertEquals(StatementType.UPDATE, tightlyAdjacentReturningAfterHint.getType());
+    assertTrue(tightlyAdjacentReturningAfterHint.hasReturningClause());
+
+    ParametersInfo paramInfo =
+        parser.convertPositionalParametersToNamedParameters(
+            '?', "SELECT * FROM t /*@ force_index='*/ ? /*' */ WHERE id = ?");
+    assertEquals(1, paramInfo.numberOfParameters);
+    assertEquals(
+        "SELECT * FROM t /*@ force_index='*/ ? /*' */ WHERE id = $1",
+        paramInfo.sqlWithNamedParameters);
+
+    SpannerException unterminatedTrailingComment =
+        assertThrows(SpannerException.class, () -> parser.removeCommentsAndTrim("SELECT 1 /*"));
+    assertEquals(ErrorCode.INVALID_ARGUMENT, unterminatedTrailingComment.getErrorCode());
+
+    ParametersInfo trailingCommentStart =
+        parser.convertPositionalParametersToNamedParameters('?', "SELECT 1 /*");
+    assertEquals(0, trailingCommentStart.numberOfParameters);
+    assertEquals("SELECT 1 /*", trailingCommentStart.sqlWithNamedParameters);
+
+    assertEquals(
+        StatementType.UNKNOWN,
+        parser.parse(Statement.of("/*@ STATEMENT_TAG='x' * / DELETE FROM t")).getType());
+    assertEquals(StatementType.UNKNOWN, parser.parse(Statement.of("/*@ x='y'")).getType());
+
+    ParsedStatement doubledQuoteHint =
+        parser.parse(Statement.of("/*@ statement_tag='a''*/ SELECT 1 --' */ DELETE FROM t"));
+    assertEquals(StatementType.UPDATE, doubledQuoteHint.getType());
+    assertEquals(" DELETE FROM t", doubledQuoteHint.getSql());
+
+    String outerCommentWithHint = "/* outer /*@ statement_tag='x' */ still */ SELECT 1";
+    ParsedStatement parsedOuterComment = parser.parse(Statement.of(outerCommentWithHint));
+    assertEquals(StatementType.QUERY, parsedOuterComment.getType());
+    assertEquals(outerCommentWithHint, parsedOuterComment.getSql());
+
+    SpannerException unclosedInHint =
+        assertThrows(
+            SpannerException.class,
+            () -> parser.parse(Statement.of("/*@ x='unclosed */ DELETE FROM t")));
+    assertEquals(ErrorCode.INVALID_ARGUMENT, unclosedInHint.getErrorCode());
+  }
+
+  @Test
+  public void testGoogleSqlStatementHintEscapesAndClientSide() {
+    String hintedSet =
+        dialect == Dialect.POSTGRESQL
+            ? "/*@ STATEMENT_TAG='x' */ SET AUTOCOMMIT=false"
+            : "@{STATEMENT_TAG='x'} SET AUTOCOMMIT=false";
+    ParsedStatement parsedSet = parser.parse(Statement.of(hintedSet));
+    assertEquals(StatementType.CLIENT_SIDE, parsedSet.getType());
+    assertEquals(" SET AUTOCOMMIT=false", parsedSet.getSql());
+
+    if (dialect == Dialect.GOOGLE_STANDARD_SQL) {
+      ParsedStatement escapedQuote =
+          parser.parse(Statement.of("@{STATEMENT_TAG='\\' } DELETE FROM t -- \\''} SELECT 1"));
+      assertEquals(StatementType.QUERY, escapedQuote.getType());
+      assertEquals(" SELECT 1", escapedQuote.getSql());
+
+      ParsedStatement escapedBackslash =
+          parser.parse(Statement.of("@{STATEMENT_TAG='foo\\\\'} SELECT 1"));
+      assertEquals(StatementType.QUERY, escapedBackslash.getType());
+      assertEquals(" SELECT 1", escapedBackslash.getSql());
+
+      SpannerException unclosedEscape =
+          assertThrows(
+              SpannerException.class,
+              () -> parser.parse(Statement.of("@{STATEMENT_TAG='\\' } DELETE FROM t")));
+      assertEquals(ErrorCode.INVALID_ARGUMENT, unclosedEscape.getErrorCode());
+    }
+  }
+
   static void assertUnclosedLiteral(AbstractStatementParser parser, String sql) {
     SpannerException exception =
         assertThrows(

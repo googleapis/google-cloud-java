@@ -162,6 +162,13 @@ public class PostgreSQLStatementParser extends AbstractStatementParser {
           index += 2;
           continue;
         } else if (length > index + 1 && c == SLASH && sql.charAt(index + 1) == ASTERISK) {
+          if (length > index + 2 && sql.charAt(index + 2) == '@') {
+            // Spanner PostgreSQL lexes '/*@' as a hint-start token outside block comments rather
+            // than entering comment state, so preserve it for skip() / skipQuoted().
+            res.append("/*@");
+            index += 3;
+            continue;
+          }
           multiLineCommentLevel++;
           if (index >= 1) {
             whitespaceBeforeOrAfterMultiLineComment = Character.isWhitespace(sql.charAt(index - 1));
@@ -187,10 +194,13 @@ public class PostgreSQLStatementParser extends AbstractStatementParser {
     return res.toString().trim();
   }
 
-  /** PostgreSQL does not support statement hints. */
+  /** Removes any PostgreSQL statement hint at the beginning of the statement. */
   @Override
   String removeStatementHint(String sql) {
-    return sql;
+    SimpleParser parser =
+        new SimpleParser(Dialect.POSTGRESQL, sql, 0, /* treatHintCommentsAsTokens= */ true);
+    parser.skipHint();
+    return removeCommentsAndTrim(sql.substring(parser.getPos()));
   }
 
   /**
@@ -249,7 +259,7 @@ public class PostgreSQLStatementParser extends AbstractStatementParser {
         || (ch == COMMA);
   }
 
-  private boolean isReturning(String sql, int index) {
+  private boolean isReturning(String sql, int index, boolean precededByHint) {
     // RETURNING is a reserved keyword in PG, but requires a
     // leading AS to be used as column label, to avoid ambiguity.
     // We thus check for cases which do not have a leading AS.
@@ -259,7 +269,7 @@ public class PostgreSQLStatementParser extends AbstractStatementParser {
           && RETURNING_PATTERN.matcher(sql.substring(index, index + 10)).matches()
           && !((index >= 4)
               && AS_RETURNING_PATTERN.matcher(sql.substring(index - 4, index + 10)).matches()))) {
-        if (checkCharPrecedingReturning(sql.charAt(index - 1))) {
+        if (precededByHint || checkCharPrecedingReturning(sql.charAt(index - 1))) {
           return true;
         }
         // Check for cases where returning clause is part of a substring which starts with an
@@ -288,10 +298,20 @@ public class PostgreSQLStatementParser extends AbstractStatementParser {
     // Preserve original casing so dollar-quoted tags remain case-sensitive (e.g. $Tag$ != $tag$).
     String sql = rawSql.replaceAll("\\s+", " ");
     int index = 0;
+    boolean precededByHint = false;
     while (index < sql.length()) {
-      if (isReturning(sql, index)) {
+      if (sql.startsWith("/*@", index)) {
+        // PostgreSQL hint blocks cannot contain a SQL RETURNING clause; skip the entire hint
+        // block in token mode so unquoted 'returning' identifiers inside hints are ignored.
+        SimpleParser hintParser =
+            new SimpleParser(Dialect.POSTGRESQL, sql, index, /* treatHintCommentsAsTokens= */ true);
+        hintParser.skipHint();
+        index = hintParser.getPos();
+        precededByHint = true;
+      } else if (isReturning(sql, index, precededByHint)) {
         return true;
       } else {
+        precededByHint = false;
         index = skip(sql, index, null);
       }
     }

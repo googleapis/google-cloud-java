@@ -571,8 +571,8 @@ public abstract class AbstractStatementParser {
   }
 
   ParsedStatement internalParse(Statement statement, QueryOptions defaultQueryOptions) {
-    String sql = statement.getSql();
-    StatementHintParser statementHintParser = new StatementHintParser(getDialect(), sql);
+    StatementHintParser statementHintParser =
+        new StatementHintParser(getDialect(), statement.getSql());
     ReadQueryUpdateTransactionOption[] optionsFromHints = EMPTY_OPTIONS;
     if (statementHintParser.hasStatementHints()
         && !statementHintParser.getClientSideStatementHints().isEmpty()) {
@@ -580,13 +580,20 @@ public abstract class AbstractStatementParser {
           statement.toBuilder().replace(statementHintParser.getSqlWithoutClientSideHints()).build();
       optionsFromHints = convertHintsToOptions(statementHintParser.getClientSideStatementHints());
     }
+    String sql = statement.getSql();
     // Create a supplier that will actually remove all comments and hints from the SQL string to be
     // backwards compatible with anything that really needs the SQL string without comments.
     Supplier<String> sqlWithoutCommentsSupplier =
         Suppliers.memoize(() -> removeCommentsAndTrim(sql));
 
-    // Get rid of any spaces/comments at the start of the string.
-    SimpleParser simpleParser = new SimpleParser(getDialect(), sql);
+    // Skip leading spaces/comments while preserving PostgreSQL '/*@' hint-start tokens so
+    // skipHint() lexes unstripped hints in token mode.
+    SimpleParser simpleParser =
+        new SimpleParser(
+            getDialect(),
+            sql,
+            /* pos= */ 0,
+            /* treatHintCommentsAsTokens= */ getDialect() == Dialect.POSTGRESQL);
     simpleParser.skipWhitespaces();
     // Create a wrapper around the SQL string from the point after the first whitespace.
     CharBuffer charBuffer = CharBuffer.wrap(sql, simpleParser.getPos(), sql.length());
@@ -679,7 +686,7 @@ public abstract class AbstractStatementParser {
     // Skip any query hints at the beginning of the query.
     // We only do this if we actually know that it starts with a hint to prevent unnecessary
     // re-assigning the exact same sql string.
-    if (sql.startsWith("@")) {
+    if (startsWithStatementHint(sql)) {
       sql = removeStatementHint(sql);
     }
     if (sql.startsWith("(")) {
@@ -703,10 +710,14 @@ public abstract class AbstractStatementParser {
   @Deprecated
   public boolean isUpdateStatement(String sql) {
     // Skip any query hints at the beginning of the query.
-    if (sql.startsWith("@")) {
+    if (startsWithStatementHint(sql)) {
       sql = removeStatementHint(sql);
     }
     return statementStartsWith(sql, dmlStatements);
+  }
+
+  private boolean startsWithStatementHint(String sql) {
+    return sql.startsWith("@") || (getDialect() == Dialect.POSTGRESQL && sql.startsWith("/*@"));
   }
 
   private boolean statementStartsWith(String sql, Iterable<String> checkStatements) {
@@ -1028,6 +1039,14 @@ public abstract class AbstractStatementParser {
     } else if (currentChar == SLASH
         && sql.length() > (currentIndex + 1)
         && sql.charAt(currentIndex + 1) == ASTERISK) {
+      if (getDialect() == Dialect.POSTGRESQL
+          && sql.length() > (currentIndex + 2)
+          && sql.charAt(currentIndex + 2) == '@') {
+        // Spanner PostgreSQL lexes '/*@' as a hint-start token rather than a block comment so
+        // quoted literals inside hints are scanned by skipQuoted().
+        appendIfNotNull(result, "/*@");
+        return currentIndex + 3;
+      }
       return skipMultiLineComment(sql, currentIndex, result);
     }
 

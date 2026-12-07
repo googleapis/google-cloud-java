@@ -17,6 +17,7 @@
 package com.google.cloud.spanner.connection;
 
 import static com.google.cloud.spanner.connection.AbstractStatementParser.ASTERISK;
+import static com.google.cloud.spanner.connection.AbstractStatementParser.BACKSLASH;
 import static com.google.cloud.spanner.connection.AbstractStatementParser.DASH;
 import static com.google.cloud.spanner.connection.AbstractStatementParser.HYPHEN;
 import static com.google.cloud.spanner.connection.AbstractStatementParser.SLASH;
@@ -134,10 +135,15 @@ class SimpleParser {
   }
 
   void skipHint() {
-    // We don't need to do anything special for PostgreSQL, as hints in PostgreSQL are inside
-    // comments and comments are automatically skipped by all methods.
     if (getDialect() == Dialect.GOOGLE_STANDARD_SQL && eatTokens('@', '{')) {
       while (pos < length && !eatToken('}')) {
+        pos = statementParser.skip(sql, pos, /* result= */ null);
+      }
+    } else if (getDialect() == Dialect.POSTGRESQL
+        && eatPrefix("/*@", /* stopAtHintComment= */ true)) {
+      // Spanner PostgreSQL lexes '/*@' as a hint-start token in INITIAL state, so skip hint
+      // contents using standard SQL token/literal scanning until contiguous '*/'.
+      while (pos < length && !eatPrefix("*/", /* stopAtHintComment= */ true)) {
         pos = statementParser.skip(sql, pos, /* result= */ null);
       }
     }
@@ -202,27 +208,78 @@ class SimpleParser {
   }
 
   /**
-   * Eats a single-quoted string. This implementation currently does not support escape sequences.
+   * Eats a single-quoted string and returns the raw substring between the enclosing single quotes.
+   *
+   * <p>Respects dialect-specific quote escaping ({@code \'} and {@code \\} when {@link
+   * AbstractStatementParser#supportsBackslashEscape()} is true; {@code ''} when {@link
+   * AbstractStatementParser#supportsEscapeQuoteWithQuote()} is true) so literal boundaries match
+   * {@link AbstractStatementParser#skipQuoted}. Raw escape characters are preserved in the returned
+   * value.
    */
   Result eatSingleQuotedString() {
     if (!eatToken('\'')) {
       return Result.NOT_FOUND;
     }
     int startPos = pos;
-    while (pos < this.length && sql.charAt(pos) != '\'') {
-      if (sql.charAt(pos) == '\n' || sql.charAt(pos) == '\r') {
+    while (pos < this.length) {
+      char c = sql.charAt(pos);
+      if (c == '\n' || c == '\r') {
         return Result.NOT_FOUND;
+      }
+      if (c == '\'') {
+        if (statementParser.supportsEscapeQuoteWithQuote()
+            && pos + 1 < this.length
+            && sql.charAt(pos + 1) == '\'') {
+          pos += 2;
+          continue;
+        }
+        return Result.found(sql.substring(startPos, pos++));
+      }
+      if (statementParser.supportsBackslashEscape()
+          && c == BACKSLASH
+          && pos + 1 < this.length
+          && (sql.charAt(pos + 1) == '\'' || sql.charAt(pos + 1) == BACKSLASH)) {
+        pos += 2;
+        continue;
       }
       pos++;
     }
-    if (pos == this.length) {
-      return Result.NOT_FOUND;
-    }
-    return Result.found(sql.substring(startPos, pos++));
+    return Result.NOT_FOUND;
   }
 
   boolean peekTokens(char... tokens) {
     return internalEatTokens(/* updatePos= */ false, tokens);
+  }
+
+  /**
+   * Returns true if the next contiguous characters after whitespace/comments match {@code prefix},
+   * without advancing the parser position.
+   */
+  boolean peekPrefix(String prefix) {
+    int currentPos = pos;
+    skipWhitespaces();
+    boolean matched = sql.startsWith(prefix, pos);
+    pos = currentPos;
+    return matched;
+  }
+
+  /**
+   * Returns true and advances past {@code prefix} if the next contiguous characters after
+   * whitespace/comments match {@code prefix}; otherwise leaves the parser position unchanged.
+   */
+  boolean eatPrefix(String prefix) {
+    return eatPrefix(prefix, this.treatHintCommentsAsTokens);
+  }
+
+  private boolean eatPrefix(String prefix, boolean stopAtHintComment) {
+    int currentPos = pos;
+    skipWhitespaces(stopAtHintComment);
+    if (sql.startsWith(prefix, pos)) {
+      pos += prefix.length();
+      return true;
+    }
+    pos = currentPos;
+    return false;
   }
 
   /**
@@ -348,6 +405,10 @@ class SimpleParser {
    */
   @VisibleForTesting
   void skipWhitespaces() {
+    skipWhitespaces(this.treatHintCommentsAsTokens);
+  }
+
+  private void skipWhitespaces(boolean stopAtHintComment) {
     while (pos < sql.length()) {
       if (sql.charAt(pos) == HYPHEN && sql.length() > (pos + 1) && sql.charAt(pos + 1) == HYPHEN) {
         skipSingleLineComment(/* prefixLength= */ 2);
@@ -356,7 +417,7 @@ class SimpleParser {
       } else if (sql.charAt(pos) == SLASH
           && sql.length() > (pos + 1)
           && sql.charAt(pos + 1) == ASTERISK) {
-        if (treatHintCommentsAsTokens && sql.length() > (pos + 2) && sql.charAt(pos + 2) == '@') {
+        if (stopAtHintComment && sql.startsWith("/*@", pos)) {
           break;
         }
         skipMultiLineComment();
