@@ -16,6 +16,9 @@
 
 package com.google.cloud.storage;
 
+import com.google.api.core.ApiClock;
+import com.google.api.core.CurrentMillisClock;
+import com.google.api.core.NanoClock;
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
@@ -440,14 +443,6 @@ final class StorageClientMetrics implements AutoCloseable {
     return credentialRefreshDuration;
   }
 
-  StorageMetricsContext createContext(String operationName) {
-    return StorageMetricsContext.create(this, operationName, baseAttributes);
-  }
-
-  StorageMetricsContext createMultiStepContext(String operationName) {
-    return StorageMetricsContext.createForMultiStep(this, operationName, baseAttributes);
-  }
-
   void recordRpcCallDuration(
       Context otelContext,
       double durationSeconds,
@@ -501,6 +496,14 @@ final class StorageClientMetrics implements AutoCloseable {
     ttfb.record(ttfbSeconds, attributes, otelContext);
   }
 
+  StorageMetricsContext createContext(String operationName) {
+    return StorageMetricsContext.create(this, operationName, baseAttributes);
+  }
+
+  StorageMetricsContext createMultiStepContext(String operationName) {
+    return StorageMetricsContext.createForMultiStep(this, operationName, baseAttributes);
+  }
+
   @Nullable
   static StorageMetricsContext createContext(
       @Nullable StorageClientMetrics metrics, String operationName) {
@@ -511,6 +514,11 @@ final class StorageClientMetrics implements AutoCloseable {
   static StorageMetricsContext createMultiStepContext(
       @Nullable StorageClientMetrics metrics, String operationName) {
     return metrics != null ? metrics.createMultiStepContext(operationName) : null;
+  }
+
+  /** Returns a monotonic clock, replacing the wall-clock {@link CurrentMillisClock} default. */
+  static ApiClock monotonicClock(ApiClock clock) {
+    return clock instanceof CurrentMillisClock ? NanoClock.getDefaultClock() : clock;
   }
 
   @Override
