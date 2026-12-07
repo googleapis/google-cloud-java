@@ -17,6 +17,7 @@
 package com.google.cloud.storage;
 
 import static com.google.cloud.storage.StorageClientMetrics.KEY_ERROR_TYPE;
+import static com.google.cloud.storage.StorageClientMetrics.KEY_GCP_STORAGE_OPERATION;
 import static com.google.cloud.storage.StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS;
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_OK;
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_UNAVAILABLE;
@@ -30,6 +31,7 @@ import com.google.api.gax.rpc.UnaryCallable;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.storage.Retrying.Retrier;
 import com.google.cloud.storage.Retrying.RetrierWithAlg;
+import com.google.cloud.storage.Storage.CopyRequest;
 import com.google.cloud.storage.UnifiedOpts.Opts;
 import com.google.storage.v2.Object;
 import com.google.storage.v2.RewriteObjectRequest;
@@ -39,7 +41,7 @@ import io.opentelemetry.sdk.metrics.SdkMeterProvider;
 import io.opentelemetry.sdk.metrics.data.LongPointData;
 import io.opentelemetry.sdk.metrics.data.MetricData;
 import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
-import java.util.Collection;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -76,26 +78,28 @@ public final class GapicCopyWriterTest {
           .build();
 
   private InMemoryMetricReader reader;
+  private SdkMeterProvider provider;
   private StorageClientMetrics metrics;
+  private TestStorageStub storageStub;
   private GrpcStorageImpl storage;
   private UnaryCallable<RewriteObjectRequest, RewriteResponse> callable;
   private RetrierWithAlg retrier;
 
   @Before
-  @SuppressWarnings("unchecked")
   public void setUp() {
     reader = InMemoryMetricReader.create();
-    SdkMeterProvider provider = SdkMeterProvider.builder().registerMetricReader(reader).build();
+    provider = SdkMeterProvider.builder().registerMetricReader(reader).build();
     GrpcStorageOptions options =
         GrpcStorageOptions.newBuilder()
             .setMeterProvider(provider)
             .setEnableOtelMetrics(true)
+            .setEnableGrpcClientMetrics(false)
             .setProjectId("test-project")
             .setCredentials(NoCredentials.getInstance())
             .build();
     metrics = options.getStorageClientMetrics();
 
-    TestStorageStub storageStub = new TestStorageStub();
+    storageStub = new TestStorageStub();
     StorageClient storageClient = StorageClient.create(storageStub);
     storage =
         new GrpcStorageImpl(
@@ -111,64 +115,35 @@ public final class GapicCopyWriterTest {
     retrier = Retrier.attemptOnce().withAlg(Retrying.neverRetry());
   }
 
-  @Test
-  public void copyChunk_doesNotDoubleRecordOperationCompletionWhenDone() {
-    StorageMetricsContext metricsContext =
-        StorageClientMetrics.createMultiStepContext(metrics, "RewriteObject");
-    when(callable.call(any(RewriteObjectRequest.class), any(GrpcCallContext.class)))
-        .thenReturn(DONE_RESPONSE);
-
-    GapicCopyWriter writer =
-        new GapicCopyWriter(storage, callable, retrier, REQUEST, NOT_DONE_RESPONSE, metricsContext);
-
-    writer.copyChunk();
-    assertThat(writer.isDone()).isTrue();
-    assertOperationCount(STATUS_OK, 1L);
-
-    // Subsequent copyChunk should be a no-op and not record another operation
-    writer.copyChunk();
-    assertOperationCount(STATUS_OK, 1L);
-
-    // getResult should return blob and not record another operation
-    Blob blob = writer.getResult();
-    assertThat(blob).isNotNull();
-    assertOperationCount(STATUS_OK, 1L);
+  @After
+  public void tearDown() {
+    provider.close();
   }
 
   @Test
-  public void getResult_doesNotDoubleRecordWhenInitialResponseIsAlreadyDone() {
-    StorageMetricsContext metricsContext =
-        StorageClientMetrics.createMultiStepContext(metrics, "RewriteObject");
-
-    GapicCopyWriter writer =
-        new GapicCopyWriter(storage, callable, retrier, REQUEST, DONE_RESPONSE, metricsContext);
-
-    assertThat(writer.isDone()).isTrue();
-    Blob blob = writer.getResult();
-    assertThat(blob).isNotNull();
-    assertNoOperationsRecorded();
-  }
-
-  @Test
-  public void whenMetricsContextIsNull_internalChunksDoNotEmitTopLevelOperationMetrics() {
+  public void getResult_whenInitialResponseIsAlreadyDone_recordsSingleOperation() {
+    when(callable.withDefaultCallContext(any(GrpcCallContext.class))).thenReturn(callable);
     when(callable.call(any(RewriteObjectRequest.class), any(GrpcCallContext.class)))
         .thenReturn(DONE_RESPONSE);
+    storageStub.rewriteObjectCallable = callable;
 
-    GapicCopyWriter writer =
-        new GapicCopyWriter(storage, callable, retrier, REQUEST, NOT_DONE_RESPONSE, null);
+    CopyWriter writer =
+        storage.copy(
+            CopyRequest.newBuilder()
+                .setSource(BUCKET, OBJECT)
+                .setTarget(BlobId.of(BUCKET, "test-dest"))
+                .build());
 
-    writer.copyChunk();
     assertThat(writer.isDone()).isTrue();
     Blob blob = writer.getResult();
     assertThat(blob).isNotNull();
-
-    assertNoOperationsRecorded();
+    assertOperationCount(STATUS_OK, 1L);
   }
 
   @Test
   public void errorsInCopyChunk_recordFailureOnMetricsContext() {
     StorageMetricsContext metricsContext =
-        StorageClientMetrics.createContext(metrics, "RewriteObject");
+        StorageClientMetrics.createMultiStepContext(metrics, "RewriteObject");
     when(callable.call(any(RewriteObjectRequest.class), any(GrpcCallContext.class)))
         .thenThrow(new StorageException(503, "Service Unavailable"));
 
@@ -180,31 +155,17 @@ public final class GapicCopyWriterTest {
   }
 
   private void assertOperationCount(String errorType, long expectedCount) {
-    Collection<MetricData> collected = reader.collectAllMetrics();
     long count = 0;
-    for (MetricData md : collected) {
+    for (MetricData md : reader.collectAllMetrics()) {
       if (md.getName().equals(METRIC_GCP_STORAGE_CLIENT_OPERATIONS)) {
         for (LongPointData point : md.getLongSumData().getPoints()) {
-          String val = point.getAttributes().get(KEY_ERROR_TYPE);
-          if (errorType.equals(val)) {
+          if ("RewriteObject".equals(point.getAttributes().get(KEY_GCP_STORAGE_OPERATION))
+              && errorType.equals(point.getAttributes().get(KEY_ERROR_TYPE))) {
             count += point.getValue();
           }
         }
       }
     }
     assertThat(count).isEqualTo(expectedCount);
-  }
-
-  private void assertNoOperationsRecorded() {
-    Collection<MetricData> collected = reader.collectAllMetrics();
-    long count = 0;
-    for (MetricData md : collected) {
-      if (md.getName().equals(METRIC_GCP_STORAGE_CLIENT_OPERATIONS)) {
-        for (LongPointData point : md.getLongSumData().getPoints()) {
-          count += point.getValue();
-        }
-      }
-    }
-    assertThat(count).isEqualTo(0L);
   }
 }

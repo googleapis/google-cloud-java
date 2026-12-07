@@ -19,6 +19,7 @@ package com.google.cloud.storage;
 import static java.util.Objects.requireNonNull;
 
 import com.google.api.core.ApiClock;
+import com.google.common.annotations.VisibleForTesting;
 import com.google.storage.v2.BidiWriteObjectRequest;
 import com.google.storage.v2.WriteObjectRequest;
 import io.grpc.Attributes;
@@ -42,8 +43,12 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
- * {@link ClientInterceptor} that instruments outgoing gRPC calls to record OpenTelemetry client
- * metrics.
+ * {@link ClientInterceptor} that records {@code rpc.client.call.duration} and {@code
+ * gcp.storage.client.ttfb} for gRPC calls, and publishes the peer-detected {@code network.path} to
+ * the call's {@link StorageMetricsContext}.
+ *
+ * <p>gRPC {@code gcp.storage.client.ttfb} is recorded on the first response message; calls that
+ * close with a trailers-only status and no message (such as error responses) record no TTFB sample.
  */
 @NullMarked
 final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
@@ -53,7 +58,12 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
   StorageGrpcMetricsInterceptor(StorageClientMetrics metrics, ApiClock clock) {
     this.metrics = requireNonNull(metrics, "metrics cannot be null");
-    this.clock = requireNonNull(clock, "clock cannot be null");
+    this.clock = StorageClientMetrics.monotonicClock(requireNonNull(clock, "clock cannot be null"));
+  }
+
+  @VisibleForTesting
+  ApiClock getClock() {
+    return clock;
   }
 
   @Override
@@ -65,7 +75,8 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
     String operationName =
         metricsCtx != null
             ? metricsCtx.getOperationName()
-            : defaultOperationName(method.getBareMethodName());
+            : defaultOperationName(
+                requireNonNull(method.getBareMethodName(), "bareMethod cannot be null"));
 
     return new SimpleForwardingClientCall<ReqT, RespT>(next.newCall(method, callOptions)) {
       private final AtomicBoolean ttfbRecorded = new AtomicBoolean(false);
@@ -110,22 +121,26 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
               @Override
               public void onMessage(@Nullable RespT message) {
-                // The first response message from the server (including metadata-only
-                // responses for 0-byte objects) marks Time To First Byte (TTFB).
-                if (ttfbRecorded.compareAndSet(false, true)) {
-                  long ttfbStart = ttfbStartNanos.get();
-                  long now = clock.nanoTime();
-                  double ttfbSeconds = Math.max(0L, now - ttfbStart) / 1_000_000_000.0;
-                  String networkPath = detectNetworkPath(getAttributes());
-                  metrics.recordTtfb(otelContext, operationName, ttfbSeconds, networkPath);
+                try {
+                  // The first response message from the server (including metadata-only
+                  // responses for 0-byte objects) marks Time To First Byte (TTFB).
+                  if (ttfbRecorded.compareAndSet(false, true)) {
+                    long ttfbStart = ttfbStartNanos.get();
+                    long now = clock.nanoTime();
+                    double ttfbSeconds = Math.max(0L, now - ttfbStart) / 1_000_000_000.0;
+                    String networkPath = detectNetworkPath(getAttributes());
+                    metrics.recordTtfb(otelContext, operationName, ttfbSeconds, networkPath);
+                  }
+                } finally {
+                  super.onMessage(message);
                 }
-                super.onMessage(message);
               }
 
               @Override
               public void onClose(Status status, Metadata trailers) {
                 try {
-                  double durationSeconds = (clock.nanoTime() - startTimeNanos) / 1_000_000_000.0;
+                  double durationSeconds =
+                      Math.max(0L, clock.nanoTime() - startTimeNanos) / 1_000_000_000.0;
                   String networkPath = detectNetworkPath(getAttributes());
                   if (metricsCtx != null) {
                     metricsCtx.setNetworkPath(networkPath);
@@ -146,6 +161,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
       @Override
       public void sendMessage(ReqT message) {
+        // Re-anchor write TTFB once at the first flush/finish_write (or halfClose below).
         if (!ttfbRecorded.get()
             && isWriteFlush(message)
             && ttfbReanchored.compareAndSet(false, true)) {
@@ -156,6 +172,8 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
       @Override
       public void halfClose() {
+        // Non-finalizing client-streaming WriteObject chunks (finish_write=false) trigger the
+        // server response via halfClose().
         if (method.getType() == MethodDescriptor.MethodType.CLIENT_STREAMING
             && !ttfbRecorded.get()
             && ttfbReanchored.compareAndSet(false, true)) {
@@ -166,10 +184,8 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
     };
   }
 
-  static String defaultOperationName(@Nullable String bareMethod) {
-    if (bareMethod == null || bareMethod.isEmpty()) {
-      return "UNKNOWN";
-    }
+  @VisibleForTesting
+  static String defaultOperationName(String bareMethod) {
     switch (bareMethod) {
       case "BidiReadObject":
         return "ReadObject";
@@ -182,7 +198,8 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
     }
   }
 
-  static boolean isWriteFlush(@Nullable Object message) {
+  @VisibleForTesting
+  static boolean isWriteFlush(Object message) {
     if (message instanceof BidiWriteObjectRequest) {
       BidiWriteObjectRequest req = (BidiWriteObjectRequest) message;
       return req.getFlush() || req.getFinishWrite();
@@ -193,9 +210,8 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
     return false;
   }
 
-  static String detectNetworkPath(@Nullable Attributes callAttributes) {
-    SocketAddress remoteAddr =
-        callAttributes != null ? callAttributes.get(Grpc.TRANSPORT_ATTR_REMOTE_ADDR) : null;
+  static String detectNetworkPath(Attributes callAttributes) {
+    SocketAddress remoteAddr = callAttributes.get(Grpc.TRANSPORT_ATTR_REMOTE_ADDR);
     if (remoteAddr instanceof InetSocketAddress) {
       InetAddress inetAddr = ((InetSocketAddress) remoteAddr).getAddress();
       if (inetAddr != null) {
@@ -210,11 +226,11 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
   static boolean isDirectPathIp(InetAddress addr) {
     byte[] b = addr.getAddress();
     if (b.length == 4) {
-      // 34.126.0.0/18
+      // DirectPath IPv4 range: 34.126.0.0/18.
       return b[0] == 34 && b[1] == 126 && (b[2] & 0xC0) == 0;
     }
     if (b.length == 16) {
-      // 2001:4860:8040::/42
+      // DirectPath IPv6 range: 2001:4860:8040::/42.
       return b[0] == 0x20
           && b[1] == 0x01
           && b[2] == 0x48
