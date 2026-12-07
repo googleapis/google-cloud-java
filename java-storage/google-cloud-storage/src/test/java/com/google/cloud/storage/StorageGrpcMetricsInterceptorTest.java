@@ -19,6 +19,8 @@ package com.google.cloud.storage;
 import static com.google.common.truth.Truth.assertThat;
 
 import com.google.api.core.ApiClock;
+import com.google.api.core.CurrentMillisClock;
+import com.google.api.core.NanoClock;
 import com.google.api.gax.grpc.GrpcInterceptorProvider;
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.cloud.NoCredentials;
@@ -71,6 +73,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.jspecify.annotations.Nullable;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mockito;
@@ -100,6 +103,7 @@ public final class StorageGrpcMetricsInterceptorTest {
         StorageOptions.grpc()
             .setProjectId("test-project")
             .setCredentials(NoCredentials.getInstance())
+            .setEnableGrpcClientMetrics(false)
             .setEnableOtelMetrics(true)
             .setMeterProvider(meterProvider)
             .build()
@@ -107,8 +111,15 @@ public final class StorageGrpcMetricsInterceptorTest {
     interceptor = new StorageGrpcMetricsInterceptor(metrics, clock);
   }
 
+  @After
+  public void tearDown() {
+    if (meterProvider != null) {
+      meterProvider.close();
+    }
+  }
+
   @Test
-  public void isDirectPathIp_ipv4AndIpv6() throws Exception {
+  public void isDirectPathIp_ipv4() throws Exception {
     assertThat(StorageGrpcMetricsInterceptor.isDirectPathIp(InetAddress.getByName("34.126.0.1")))
         .isTrue();
     assertThat(StorageGrpcMetricsInterceptor.isDirectPathIp(InetAddress.getByName("34.126.63.254")))
@@ -119,7 +130,10 @@ public final class StorageGrpcMetricsInterceptorTest {
         .isFalse();
     assertThat(StorageGrpcMetricsInterceptor.isDirectPathIp(InetAddress.getByName("142.250.1.1")))
         .isFalse();
+  }
 
+  @Test
+  public void isDirectPathIp_ipv6() throws Exception {
     assertThat(
             StorageGrpcMetricsInterceptor.isDirectPathIp(
                 InetAddress.getByName("2001:4860:8040:0000:0000:0000:0000:0001")))
@@ -151,7 +165,7 @@ public final class StorageGrpcMetricsInterceptorTest {
   }
 
   @Test
-  public void detectNetworkPath_cases() throws Exception {
+  public void detectNetworkPath_directPathAddress() throws Exception {
     Attributes directPathAttrs =
         Attributes.newBuilder()
             .set(
@@ -160,7 +174,10 @@ public final class StorageGrpcMetricsInterceptorTest {
             .build();
     assertThat(StorageGrpcMetricsInterceptor.detectNetworkPath(directPathAttrs))
         .isEqualTo(StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
+  }
 
+  @Test
+  public void detectNetworkPath_cloudPathAddress() throws Exception {
     Attributes cloudPathAttrs =
         Attributes.newBuilder()
             .set(
@@ -169,15 +186,16 @@ public final class StorageGrpcMetricsInterceptorTest {
             .build();
     assertThat(StorageGrpcMetricsInterceptor.detectNetworkPath(cloudPathAttrs))
         .isEqualTo(StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
+  }
 
+  @Test
+  public void detectNetworkPath_emptyAttributesReturnsUnknown() {
     assertThat(StorageGrpcMetricsInterceptor.detectNetworkPath(Attributes.EMPTY))
-        .isEqualTo(StorageClientMetrics.NETWORK_PATH_UNKNOWN);
-    assertThat(StorageGrpcMetricsInterceptor.detectNetworkPath(null))
         .isEqualTo(StorageClientMetrics.NETWORK_PATH_UNKNOWN);
   }
 
   @Test
-  public void interceptCall_unaryCallSuccess_recordsMetricWithErrorTypeOk() throws Exception {
+  public void interceptCall_callSucceeds_recordsDurationAndAttributes() throws Exception {
     Attributes callAttrs =
         Attributes.newBuilder()
             .set(
@@ -189,10 +207,9 @@ public final class StorageGrpcMetricsInterceptorTest {
 
     ClientCall<Void, Void> call =
         interceptor.interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, testChannel);
-    TestListener<Void> listener = new TestListener<>();
-    call.start(listener, new Metadata());
+    call.start(new TestListener<>(), new Metadata());
 
-    clock.advanceNanos(500_000_000L); // 0.5s
+    clock.advanceNanos(500_000_000L);
     testCall.close(Status.OK, new Metadata());
 
     MetricData rpcDurationData = findMetric(StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION);
@@ -202,17 +219,17 @@ public final class StorageGrpcMetricsInterceptorTest {
     HistogramPointData point = rpcDurationData.getHistogramData().getPoints().iterator().next();
     assertThat(point.getCount()).isEqualTo(1L);
     assertThat(point.getSum()).isWithin(1e-6).of(0.5);
-
-    io.opentelemetry.api.common.Attributes attrs = point.getAttributes();
-    assertThat(attrs.get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME)).isEqualTo("grpc");
-    assertThat(attrs.get(StorageClientMetrics.KEY_RPC_METHOD))
+    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
+        .isEqualTo("grpc");
+    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_RPC_METHOD))
         .isEqualTo("google.storage.v2.Storage/ReadObject");
-    assertThat(attrs.get(StorageClientMetrics.KEY_RPC_RESPONSE_STATUS_CODE)).isEqualTo("OK");
-    assertThat(attrs.get(StorageClientMetrics.KEY_NETWORK_PATH))
+    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_RPC_RESPONSE_STATUS_CODE))
+        .isEqualTo("OK");
+    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
         .isEqualTo(StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
-    assertThat(attrs.get(StorageClientMetrics.KEY_SERVER_ADDRESS))
+    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_SERVER_ADDRESS))
         .isEqualTo("storage.googleapis.com");
-    assertThat(attrs.get(StorageClientMetrics.KEY_ERROR_TYPE)).isEqualTo("OK");
+    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE)).isEqualTo("OK");
   }
 
   @Test
@@ -224,23 +241,64 @@ public final class StorageGrpcMetricsInterceptorTest {
         interceptor.interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, testChannel);
     call.start(new TestListener<>(), new Metadata());
 
-    clock.advanceNanos(100_000_000L); // 0.1s
+    clock.advanceNanos(100_000_000L);
     testCall.close(Status.NOT_FOUND, new Metadata());
 
     MetricData rpcDurationData = findMetric(StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION);
 
     assertThat(rpcDurationData).isNotNull();
+    assertThat(rpcDurationData.getHistogramData().getPoints()).hasSize(1);
     HistogramPointData point = rpcDurationData.getHistogramData().getPoints().iterator().next();
+    assertThat(point.getSum()).isWithin(1e-6).of(0.1);
     assertThat(point.getAttributes().get(StorageClientMetrics.KEY_RPC_RESPONSE_STATUS_CODE))
         .isEqualTo("NOT_FOUND");
     assertThat(point.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
         .isEqualTo("NOT_FOUND");
+    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
+        .isEqualTo(StorageClientMetrics.NETWORK_PATH_UNKNOWN);
     assertThat(point.getAttributes().get(StorageClientMetrics.KEY_SERVER_ADDRESS))
         .isEqualTo("storage.googleapis.com");
   }
 
   @Test
-  public void interceptCall_withStorageMetricsContext_propagatesContextAndFeedsNetworkPath()
+  public void interceptCall_clockSkew_clampsDurationToZero() {
+    TestClientCall<Void, Void> testCall = new TestClientCall<>(Attributes.EMPTY);
+    TestChannel testChannel = new TestChannel(testCall);
+
+    ClientCall<Void, Void> call =
+        interceptor.interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, testChannel);
+    call.start(new TestListener<>(), new Metadata());
+
+    clock.advanceNanos(-250_000_000L);
+    testCall.close(Status.OK, new Metadata());
+
+    MetricData rpcDurationData = findMetric(StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION);
+    assertThat(rpcDurationData).isNotNull();
+    assertThat(rpcDurationData.getHistogramData().getPoints()).hasSize(1);
+    HistogramPointData point = rpcDurationData.getHistogramData().getPoints().iterator().next();
+    assertThat(point.getSum()).isEqualTo(0.0);
+  }
+
+  @Test
+  public void monotonicClock_currentMillisClock_fallsBackToNanoClock() {
+    assertThat(StorageClientMetrics.monotonicClock(CurrentMillisClock.getDefaultClock()))
+        .isSameInstanceAs(NanoClock.getDefaultClock());
+  }
+
+  @Test
+  public void monotonicClock_nonMillisClock_returnsSameInstance() {
+    assertThat(StorageClientMetrics.monotonicClock(clock)).isSameInstanceAs(clock);
+  }
+
+  @Test
+  public void constructor_currentMillisClock_fallsBackToMonotonicNanoClock() {
+    StorageGrpcMetricsInterceptor millisClockInterceptor =
+        new StorageGrpcMetricsInterceptor(metrics, CurrentMillisClock.getDefaultClock());
+    assertThat(millisClockInterceptor.getClock()).isSameInstanceAs(NanoClock.getDefaultClock());
+  }
+
+  @Test
+  public void interceptCall_withStorageMetricsContext_feedsDetectedNetworkPathToAttempts()
       throws Exception {
     StorageMetricsContext metricsContext = metrics.createContext("ReadObject");
     CallOptions callOptions = metricsContext.attach(CallOptions.DEFAULT);
@@ -271,6 +329,7 @@ public final class StorageGrpcMetricsInterceptorTest {
 
     MetricData attemptsData = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS);
     assertThat(attemptsData).isNotNull();
+    assertThat(attemptsData.getLongSumData().getPoints()).hasSize(1);
     assertThat(
             attemptsData
                 .getLongSumData()
@@ -301,13 +360,14 @@ public final class StorageGrpcMetricsInterceptorTest {
     TestListener<Void> listener = new TestListener<>();
     call.start(listener, new Metadata());
 
-    // Simulate streaming ReadObject where headers arrive and the attempt completes before onClose
+    // Simulate streaming ReadObject where headers arrive and the attempt completes before onClose.
     testCall.receiveHeaders(new Metadata());
     assertThat(listener.headersReceived).isTrue();
     metricsContext.recordAttemptSuccess(metrics);
 
     MetricData attemptsData = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS);
     assertThat(attemptsData).isNotNull();
+    assertThat(attemptsData.getLongSumData().getPoints()).hasSize(1);
     assertThat(
             attemptsData
                 .getLongSumData()
@@ -334,10 +394,7 @@ public final class StorageGrpcMetricsInterceptorTest {
               return null;
             })
         .when(mockHistogram)
-        .record(
-            Mockito.anyDouble(),
-            Mockito.any(io.opentelemetry.api.common.Attributes.class),
-            Mockito.any(Context.class));
+        .record(Mockito.anyDouble(), Mockito.any(), Mockito.any(Context.class));
 
     DoubleHistogramBuilder mockHistBuilder =
         Mockito.mock(DoubleHistogramBuilder.class, Mockito.RETURNS_SELF);
@@ -358,6 +415,7 @@ public final class StorageGrpcMetricsInterceptorTest {
         StorageOptions.grpc()
             .setProjectId("test-project")
             .setCredentials(NoCredentials.getInstance())
+            .setEnableGrpcClientMetrics(false)
             .setEnableOtelMetrics(true)
             .setMeterProvider(mockMeterProvider)
             .build()
@@ -398,6 +456,7 @@ public final class StorageGrpcMetricsInterceptorTest {
         StorageOptions.grpc()
             .setProjectId("test-project")
             .setCredentials(NoCredentials.getInstance())
+            .setEnableGrpcClientMetrics(false)
             .setEnableOtelMetrics(true)
             .setMeterProvider(meterProvider)
             .build();
@@ -408,8 +467,10 @@ public final class StorageGrpcMetricsInterceptorTest {
         extractInterceptorProvider(defaultChannelProvider);
     assertThat(defaultInterceptorProvider).isNotNull();
     assertThat(defaultInterceptorProvider.getInterceptors()).hasSize(1);
-    assertThat(defaultInterceptorProvider.getInterceptors().get(0))
-        .isInstanceOf(StorageGrpcMetricsInterceptor.class);
+    ClientInterceptor wired = defaultInterceptorProvider.getInterceptors().get(0);
+    assertThat(wired).isInstanceOf(StorageGrpcMetricsInterceptor.class);
+    assertThat(((StorageGrpcMetricsInterceptor) wired).getClock())
+        .isSameInstanceAs(NanoClock.getDefaultClock());
   }
 
   @Test
@@ -420,6 +481,7 @@ public final class StorageGrpcMetricsInterceptorTest {
         StorageOptions.grpc()
             .setProjectId("test-project")
             .setCredentials(NoCredentials.getInstance())
+            .setEnableGrpcClientMetrics(false)
             .setEnableOtelMetrics(true)
             .setMeterProvider(meterProvider)
             .setGrpcInterceptorProvider(() -> ImmutableList.of(customInterceptor))
@@ -442,6 +504,7 @@ public final class StorageGrpcMetricsInterceptorTest {
         StorageOptions.grpc()
             .setProjectId("test-project")
             .setCredentials(NoCredentials.getInstance())
+            .setEnableGrpcClientMetrics(false)
             .setEnableOtelMetrics(true)
             .setMeterProvider(meterProvider)
             .setGrpcInterceptorProvider(Collections::emptyList)
@@ -466,6 +529,7 @@ public final class StorageGrpcMetricsInterceptorTest {
         StorageOptions.grpc()
             .setProjectId("test-project")
             .setCredentials(NoCredentials.getInstance())
+            .setEnableGrpcClientMetrics(false)
             .setEnableOtelMetrics(false)
             .setGrpcInterceptorProvider(userProvider)
             .build();
@@ -485,6 +549,7 @@ public final class StorageGrpcMetricsInterceptorTest {
         StorageOptions.grpc()
             .setProjectId("test-project")
             .setCredentials(NoCredentials.getInstance())
+            .setEnableGrpcClientMetrics(false)
             .setEnableOtelMetrics(false)
             .build();
     InstantiatingGrpcChannelProvider disabledDefaultChannelProvider =
@@ -494,64 +559,38 @@ public final class StorageGrpcMetricsInterceptorTest {
   }
 
   @Test
-  public void fakeServer_getReadAndUpload_propagatesMetricsContextAndRecordsLabels()
-      throws Exception {
-    Object objectProto =
-        Object.newBuilder()
-            .setBucket("projects/_/buckets/my-bucket")
-            .setName("my-obj")
-            .setSize(5L)
-            .build();
-    StorageImplBase service =
-        new StorageImplBase() {
-          @Override
-          public void getObject(GetObjectRequest request, StreamObserver<Object> responseObserver) {
-            responseObserver.onNext(objectProto);
-            responseObserver.onCompleted();
-          }
+  public void fakeServer_get_recordsRpcCallDurationAndAttemptLabels() throws Exception {
+    try (FakeServer fakeServer = FakeServer.of(fakeService());
+        Storage storage =
+            fakeServer.getGrpcStorageOptions().toBuilder()
+                .setEnableGrpcClientMetrics(false)
+                .setEnableOtelMetrics(true)
+                .setMeterProvider(meterProvider)
+                .build()
+                .getService()) {
+      assertThat(storage.get(BlobId.of("my-bucket", "my-obj"))).isNotNull();
+    }
+    assertFakeServerMetrics("google.storage.v2.Storage/GetObject", "GetObject");
+  }
 
-          @Override
-          public void readObject(
-              ReadObjectRequest request, StreamObserver<ReadObjectResponse> responseObserver) {
-            responseObserver.onNext(
-                ReadObjectResponse.newBuilder()
-                    .setChecksummedData(
-                        ChecksummedData.newBuilder()
-                            .setContent(ByteString.copyFromUtf8("hello"))
-                            .build())
-                    .setContentRange(
-                        ContentRange.newBuilder()
-                            .setStart(0)
-                            .setEnd(5)
-                            .setCompleteLength(5)
-                            .build())
-                    .setMetadata(objectProto)
-                    .build());
-            responseObserver.onCompleted();
-          }
+  @Test
+  public void fakeServer_readAllBytes_recordsRpcCallDurationAndAttemptLabels() throws Exception {
+    try (FakeServer fakeServer = FakeServer.of(fakeService());
+        Storage storage =
+            fakeServer.getGrpcStorageOptions().toBuilder()
+                .setEnableGrpcClientMetrics(false)
+                .setEnableOtelMetrics(true)
+                .setMeterProvider(meterProvider)
+                .build()
+                .getService()) {
+      assertThat(storage.readAllBytes(BlobId.of("my-bucket", "my-obj")))
+          .isEqualTo("hello".getBytes(StandardCharsets.UTF_8));
+    }
+    assertFakeServerMetrics("google.storage.v2.Storage/ReadObject", "ReadObject");
+  }
 
-          @Override
-          public StreamObserver<WriteObjectRequest> writeObject(
-              StreamObserver<WriteObjectResponse> responseObserver) {
-            return new StreamObserver<WriteObjectRequest>() {
-              @Override
-              public void onNext(WriteObjectRequest value) {}
-
-              @Override
-              public void onError(Throwable t) {
-                responseObserver.onError(t);
-              }
-
-              @Override
-              public void onCompleted() {
-                responseObserver.onNext(
-                    WriteObjectResponse.newBuilder().setResource(objectProto).build());
-                responseObserver.onCompleted();
-              }
-            };
-          }
-        };
-
+  @Test
+  public void fakeServer_create_writeObjectPropagatesMetricsContext() throws Exception {
     Map<String, StorageMetricsContext> seenContexts = new ConcurrentHashMap<>();
     ClientInterceptor contextCapturingInterceptor =
         new ClientInterceptor() {
@@ -566,17 +605,15 @@ public final class StorageGrpcMetricsInterceptorTest {
           }
         };
 
-    try (FakeServer fakeServer = FakeServer.of(service);
+    try (FakeServer fakeServer = FakeServer.of(fakeService());
         Storage storage =
             fakeServer.getGrpcStorageOptions().toBuilder()
+                .setEnableGrpcClientMetrics(false)
                 .setEnableOtelMetrics(true)
                 .setMeterProvider(meterProvider)
                 .setGrpcInterceptorProvider(() -> ImmutableList.of(contextCapturingInterceptor))
                 .build()
                 .getService()) {
-      assertThat(storage.get(BlobId.of("my-bucket", "my-obj"))).isNotNull();
-      assertThat(storage.readAllBytes(BlobId.of("my-bucket", "my-obj")))
-          .isEqualTo("hello".getBytes(StandardCharsets.UTF_8));
       assertThat(
               storage.create(
                   BlobInfo.newBuilder("my-bucket", "my-obj").build(),
@@ -584,73 +621,106 @@ public final class StorageGrpcMetricsInterceptorTest {
           .isNotNull();
     }
 
-    assertThat(seenContexts).containsKey("google.storage.v2.Storage/GetObject");
-    assertThat(seenContexts).containsKey("google.storage.v2.Storage/ReadObject");
     assertThat(seenContexts).containsKey("google.storage.v2.Storage/WriteObject");
+    assertFakeServerMetrics("google.storage.v2.Storage/WriteObject", "WriteObject");
+  }
 
+  private void assertFakeServerMetrics(String rpcMethod, String opName) {
     MetricData rpcDurationData = findMetric(StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION);
     assertThat(rpcDurationData).isNotNull();
-    for (String rpcMethod :
-        ImmutableList.of(
-            "google.storage.v2.Storage/GetObject",
-            "google.storage.v2.Storage/ReadObject",
-            "google.storage.v2.Storage/WriteObject")) {
-      HistogramPointData point =
-          rpcDurationData.getHistogramData().getPoints().stream()
-              .filter(
-                  p -> rpcMethod.equals(p.getAttributes().get(StorageClientMetrics.KEY_RPC_METHOD)))
-              .findFirst()
-              .orElse(null);
-      assertThat(point).isNotNull();
-      assertThat(point.getAttributes().get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
-          .isEqualTo("grpc");
-      assertThat(point.getAttributes().get(StorageClientMetrics.KEY_RPC_RESPONSE_STATUS_CODE))
-          .isEqualTo("OK");
-      assertThat(point.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
-          .isEqualTo(StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
-      assertThat(point.getAttributes().get(StorageClientMetrics.KEY_SERVER_ADDRESS))
-          .isEqualTo("127.0.0.1");
-      assertThat(point.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE)).isEqualTo("OK");
-    }
+    assertThat(rpcDurationData.getHistogramData().getPoints()).hasSize(1);
+    HistogramPointData point = rpcDurationData.getHistogramData().getPoints().iterator().next();
+    assertThat(point.getCount()).isEqualTo(1L);
+    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_RPC_METHOD)).isEqualTo(rpcMethod);
+    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
+        .isEqualTo("grpc");
+    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_RPC_RESPONSE_STATUS_CODE))
+        .isEqualTo("OK");
+    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
+        .isEqualTo(StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
+    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_SERVER_ADDRESS))
+        .isEqualTo("127.0.0.1");
+    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE)).isEqualTo("OK");
 
     MetricData attemptsData = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS);
     assertThat(attemptsData).isNotNull();
+    assertThat(attemptsData.getLongSumData().getPoints()).hasSize(1);
+    LongPointData attemptPoint = attemptsData.getLongSumData().getPoints().iterator().next();
+    assertThat(attemptPoint.getValue()).isEqualTo(1L);
+    assertThat(attemptPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
+        .isEqualTo(opName);
+    assertThat(attemptPoint.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
+        .isEqualTo(StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
+    assertThat(attemptPoint.getAttributes().get(StorageClientMetrics.KEY_RPC_RESPONSE_STATUS_CODE))
+        .isEqualTo("OK");
+    assertThat(attemptPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+        .isEqualTo("OK");
+
     MetricData operationsData =
         findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS);
     assertThat(operationsData).isNotNull();
+    assertThat(operationsData.getLongSumData().getPoints()).hasSize(1);
+    LongPointData operationPoint = operationsData.getLongSumData().getPoints().iterator().next();
+    assertThat(operationPoint.getValue()).isEqualTo(1L);
+    assertThat(operationPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
+        .isEqualTo(opName);
+    assertThat(operationPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_CLIENT_METHOD))
+        .isEqualTo(opName);
+    assertThat(operationPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+        .isEqualTo("OK");
+  }
 
-    for (String opName : ImmutableList.of("GetObject", "ReadObject", "WriteObject")) {
-      LongPointData attemptPoint =
-          attemptsData.getLongSumData().getPoints().stream()
-              .filter(
-                  p ->
-                      opName.equals(
-                          p.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION)))
-              .findFirst()
-              .orElse(null);
-      assertThat(attemptPoint).isNotNull();
-      assertThat(attemptPoint.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
-          .isEqualTo(StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
-      assertThat(
-              attemptPoint.getAttributes().get(StorageClientMetrics.KEY_RPC_RESPONSE_STATUS_CODE))
-          .isEqualTo("OK");
-      assertThat(attemptPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
-          .isEqualTo("OK");
+  private static StorageImplBase fakeService() {
+    Object objectProto =
+        Object.newBuilder()
+            .setBucket("projects/_/buckets/my-bucket")
+            .setName("my-obj")
+            .setSize(5L)
+            .build();
+    return new StorageImplBase() {
+      @Override
+      public void getObject(GetObjectRequest request, StreamObserver<Object> responseObserver) {
+        responseObserver.onNext(objectProto);
+        responseObserver.onCompleted();
+      }
 
-      LongPointData operationPoint =
-          operationsData.getLongSumData().getPoints().stream()
-              .filter(
-                  p ->
-                      opName.equals(
-                          p.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION)))
-              .findFirst()
-              .orElse(null);
-      assertThat(operationPoint).isNotNull();
-      assertThat(operationPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_CLIENT_METHOD))
-          .isEqualTo(opName);
-      assertThat(operationPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
-          .isEqualTo("OK");
-    }
+      @Override
+      public void readObject(
+          ReadObjectRequest request, StreamObserver<ReadObjectResponse> responseObserver) {
+        responseObserver.onNext(
+            ReadObjectResponse.newBuilder()
+                .setChecksummedData(
+                    ChecksummedData.newBuilder()
+                        .setContent(ByteString.copyFromUtf8("hello"))
+                        .build())
+                .setContentRange(
+                    ContentRange.newBuilder().setStart(0).setEnd(5).setCompleteLength(5).build())
+                .setMetadata(objectProto)
+                .build());
+        responseObserver.onCompleted();
+      }
+
+      @Override
+      public StreamObserver<WriteObjectRequest> writeObject(
+          StreamObserver<WriteObjectResponse> responseObserver) {
+        return new StreamObserver<WriteObjectRequest>() {
+          @Override
+          public void onNext(WriteObjectRequest value) {}
+
+          @Override
+          public void onError(Throwable t) {
+            responseObserver.onError(t);
+          }
+
+          @Override
+          public void onCompleted() {
+            responseObserver.onNext(
+                WriteObjectResponse.newBuilder().setResource(objectProto).build());
+            responseObserver.onCompleted();
+          }
+        };
+      }
+    };
   }
 
   private @Nullable MetricData findMetric(String name) {

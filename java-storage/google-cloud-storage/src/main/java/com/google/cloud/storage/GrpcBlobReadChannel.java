@@ -41,15 +41,6 @@ final class GrpcBlobReadChannel extends BaseStorageReadChannel<Object> {
       Retrier retrier,
       ResultRetryAlgorithm<?> resultRetryAlgorithm,
       ReadObjectRequest request,
-      boolean autoGzipDecompression) {
-    this(read, retrier, resultRetryAlgorithm, request, autoGzipDecompression, null, null);
-  }
-
-  GrpcBlobReadChannel(
-      ZeroCopyServerStreamingCallable<ReadObjectRequest, ReadObjectResponse> read,
-      Retrier retrier,
-      ResultRetryAlgorithm<?> resultRetryAlgorithm,
-      ReadObjectRequest request,
       boolean autoGzipDecompression,
       @Nullable StorageMetricsContext metricsContext,
       @Nullable StorageClientMetrics storageClientMetrics) {
