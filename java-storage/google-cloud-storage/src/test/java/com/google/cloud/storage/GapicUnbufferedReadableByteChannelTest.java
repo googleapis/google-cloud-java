@@ -587,6 +587,7 @@ public final class GapicUnbufferedReadableByteChannelTest {
             .setProjectId("test-project")
             .setCredentials(NoCredentials.getInstance())
             .setEnableOtelMetrics(true)
+            .setEnableGrpcClientMetrics(false)
             .setMeterProvider(provider)
             .build();
     StorageMetricsContext ctx =
@@ -653,6 +654,7 @@ public final class GapicUnbufferedReadableByteChannelTest {
             .setProjectId("test-project")
             .setCredentials(NoCredentials.getInstance())
             .setEnableOtelMetrics(true)
+            .setEnableGrpcClientMetrics(false)
             .setMeterProvider(provider)
             .build();
     StorageMetricsContext ctx =

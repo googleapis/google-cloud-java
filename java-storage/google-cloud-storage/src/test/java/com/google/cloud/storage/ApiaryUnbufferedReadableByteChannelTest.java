@@ -449,6 +449,56 @@ public final class ApiaryUnbufferedReadableByteChannelTest {
         .doesNotContain(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RETRIES);
   }
 
+  @Test
+  public void eofChecksumMismatch_recordsErrorWithoutRetry() throws IOException {
+    InMemoryMetricReader reader = InMemoryMetricReader.create();
+    SdkMeterProvider provider = SdkMeterProvider.builder().registerMetricReader(reader).build();
+    HttpStorageOptions options =
+        StorageOptions.http()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .setEnableOtelMetrics(true)
+            .setMeterProvider(provider)
+            .build();
+    StorageMetricsContext ctx =
+        options.getStorageClientMetrics().createMultiStepContext("ReadObject");
+    Storage storageClient = createMockStorageClient("crc32c=" + WRONG_CRC32C_BASE64);
+    ApiaryReadRequest req =
+        new ApiaryReadRequest(
+            new StorageObject().setBucket("bucket").setName("blob"),
+            ImmutableMap.of(),
+            ByteRangeSpec.nullRange());
+
+    try (ApiaryUnbufferedReadableByteChannel channel =
+        new ApiaryUnbufferedReadableByteChannel(
+            req,
+            storageClient,
+            SettableApiFuture.create(),
+            options.createRetrier().withMetricsContext(ctx),
+            Retrying.neverRetry(),
+            Hasher.defaultHasher())) {
+      ByteBuffer buf = ByteBuffer.allocate(4096);
+      assertThrows(
+          Hasher.ChecksumMismatchException.class,
+          () -> {
+            while (channel.read(new ByteBuffer[] {buf}, 0, 1) != -1) {
+              buf.clear();
+            }
+          });
+    }
+
+    Collection<MetricData> collected = reader.collectAllMetrics();
+    LongPointData errorPoint =
+        findSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS);
+    assertThat(errorPoint.getValue()).isEqualTo(1L);
+    assertThat(errorPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+        .isEqualTo(StorageErrorTypeMapper.STATUS_CHECKSUM_MISMATCH);
+    assertThat(errorPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
+        .isEqualTo("ReadObject");
+    assertThat(collected.stream().map(MetricData::getName))
+        .doesNotContain(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RETRIES);
+  }
+
   private static Collection<MetricData> readWithMidStreamIoException(
       BasicResultRetryAlgorithm<Object> alg, boolean expectSuccess) throws IOException {
     InMemoryMetricReader reader = InMemoryMetricReader.create();

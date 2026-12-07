@@ -166,6 +166,10 @@ public class HttpStorageOptions extends StorageOptions {
     return retryDepsAdapter;
   }
 
+  /**
+   * Wraps {@code initializer} to record {@code http.client.request.duration} metrics, or returns it
+   * unchanged when OpenTelemetry metrics are disabled.
+   */
   @InternalApi
   @Nullable
   public HttpRequestInitializer decorateWithMetrics(@Nullable HttpRequestInitializer initializer) {

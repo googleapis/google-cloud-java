@@ -454,13 +454,29 @@ public final class StorageClientMetricsTest {
 
     debugMetrics.recordNetworkIo(
         Context.current(), StorageClientMetrics.NETWORK_PATH_CLOUDPATH, 128L, 0L);
+    debugMetrics.recordNetworkIo(
+        Context.current(), StorageClientMetrics.NETWORK_PATH_CLOUDPATH, 0L, 256L);
     MetricData metricData = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_NETWORK_IO);
     assertThat(metricData).isNotNull();
-    assertThat(metricData.getLongSumData().getPoints()).hasSize(1);
-    LongPointData point = metricData.getLongSumData().getPoints().iterator().next();
-    assertThat(point.getValue()).isEqualTo(128L);
-    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_NETWORK_IO_DIRECTION))
-        .isEqualTo(StorageClientMetrics.NETWORK_IO_DIRECTION_TRANSMIT);
+    assertThat(metricData.getLongSumData().getPoints()).hasSize(2);
+    LongPointData transmitPoint =
+        metricData.getLongSumData().getPoints().stream()
+            .filter(
+                p ->
+                    StorageClientMetrics.NETWORK_IO_DIRECTION_TRANSMIT.equals(
+                        p.getAttributes().get(StorageClientMetrics.KEY_NETWORK_IO_DIRECTION)))
+            .findFirst()
+            .orElseThrow(AssertionError::new);
+    assertThat(transmitPoint.getValue()).isEqualTo(128L);
+    LongPointData receivePoint =
+        metricData.getLongSumData().getPoints().stream()
+            .filter(
+                p ->
+                    StorageClientMetrics.NETWORK_IO_DIRECTION_RECEIVE.equals(
+                        p.getAttributes().get(StorageClientMetrics.KEY_NETWORK_IO_DIRECTION)))
+            .findFirst()
+            .orElseThrow(AssertionError::new);
+    assertThat(receivePoint.getValue()).isEqualTo(256L);
   }
 
   private @Nullable MetricData findMetric(String name) {
