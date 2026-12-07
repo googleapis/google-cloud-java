@@ -337,7 +337,8 @@ public final class GrpcStorageOptions extends StorageOptions
     StorageClientMetrics clientMetrics = getStorageClientMetrics();
     if (clientMetrics != null) {
       StorageGrpcMetricsInterceptor metricsInterceptor =
-          new StorageGrpcMetricsInterceptor(clientMetrics, getClock());
+          new StorageGrpcMetricsInterceptor(
+              clientMetrics, StorageClientMetrics.monotonicClock(getClock()));
       GrpcInterceptorProvider userProvider = grpcInterceptorProvider;
       channelProviderBuilder.setInterceptorProvider(
           () ->

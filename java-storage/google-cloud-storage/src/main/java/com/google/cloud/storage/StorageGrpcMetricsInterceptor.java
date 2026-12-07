@@ -49,7 +49,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
   StorageGrpcMetricsInterceptor(StorageClientMetrics metrics, ApiClock clock) {
     this.metrics = requireNonNull(metrics, "metrics cannot be null");
-    this.clock = requireNonNull(clock, "clock cannot be null");
+    this.clock = StorageClientMetrics.monotonicClock(requireNonNull(clock, "clock cannot be null"));
   }
 
   @Override
@@ -77,7 +77,8 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
               @Override
               public void onClose(Status status, Metadata trailers) {
                 try {
-                  double durationSeconds = (clock.nanoTime() - startTimeNanos) / 1_000_000_000.0;
+                  double durationSeconds =
+                      Math.max(0L, clock.nanoTime() - startTimeNanos) / 1_000_000_000.0;
                   String networkPath = detectNetworkPath(getAttributes());
                   if (metricsCtx != null) {
                     metricsCtx.setNetworkPath(networkPath);
