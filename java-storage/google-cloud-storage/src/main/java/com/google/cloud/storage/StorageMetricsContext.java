@@ -25,13 +25,17 @@ import io.grpc.CallOptions;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.common.AttributesBuilder;
+import io.opentelemetry.api.metrics.LongHistogram;
 import io.opentelemetry.context.Context;
 import io.opentelemetry.context.Scope;
+import java.io.FilterInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.Consumer;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
@@ -46,7 +50,8 @@ final class StorageMetricsContext {
       CallOptions.Key.create("storage-metrics-context");
 
   private static final ThreadLocal<StorageMetricsContext> CURRENT = new ThreadLocal<>();
-  private static final ThreadLocal<Runnable> WATCHDOG_TIMEOUT_CALLBACK = new ThreadLocal<>();
+  private static final ThreadLocal<Consumer<Boolean>> WATCHDOG_RESULT_CALLBACK =
+      new ThreadLocal<>();
   private static final long HTTP_STATUS_OK = 200L;
   private static final long HTTP_STATUS_UNSET = 0L;
   private static final String READ_OBJECT_OPERATION = "ReadObject";
@@ -61,6 +66,7 @@ final class StorageMetricsContext {
   private final boolean recordOperationOnRetrierExit;
   private final AtomicBoolean operationRecorded = new AtomicBoolean(false);
   private final AtomicBoolean httpResponseReceived = new AtomicBoolean(false);
+  private final AtomicBoolean httpRequestInitFailed = new AtomicBoolean(false);
   private final AtomicInteger attemptCount = new AtomicInteger(0);
   private final AtomicLong requestBytes = new AtomicLong(0L);
   private final AtomicLong responseBytes = new AtomicLong(0L);
@@ -188,22 +194,27 @@ final class StorageMetricsContext {
     return CURRENT.get();
   }
 
-  static Scope enterWatchdogScope(Runnable onWatchdogTimeout) {
-    Runnable prev = WATCHDOG_TIMEOUT_CALLBACK.get();
-    WATCHDOG_TIMEOUT_CALLBACK.set(onWatchdogTimeout);
+  /**
+   * Installs {@code onWatchdogResult} for the current thread while a server-streaming {@code
+   * CANCELLED} close is delivered. Observers must invoke {@link #notifyWatchdogResult(boolean)}
+   * synchronously from {@code onError} on this thread; the previous callback is restored on close.
+   */
+  static Scope enterWatchdogScope(Consumer<Boolean> onWatchdogResult) {
+    Consumer<Boolean> prev = WATCHDOG_RESULT_CALLBACK.get();
+    WATCHDOG_RESULT_CALLBACK.set(onWatchdogResult);
     return () -> {
       if (prev == null) {
-        WATCHDOG_TIMEOUT_CALLBACK.remove();
+        WATCHDOG_RESULT_CALLBACK.remove();
       } else {
-        WATCHDOG_TIMEOUT_CALLBACK.set(prev);
+        WATCHDOG_RESULT_CALLBACK.set(prev);
       }
     };
   }
 
-  static void notifyWatchdogTimeout() {
-    Runnable callback = WATCHDOG_TIMEOUT_CALLBACK.get();
+  static void notifyWatchdogResult(boolean isWatchdogTimeout) {
+    Consumer<Boolean> callback = WATCHDOG_RESULT_CALLBACK.get();
     if (callback != null) {
-      callback.run();
+      callback.accept(isWatchdogTimeout);
     }
   }
 
@@ -271,26 +282,6 @@ final class StorageMetricsContext {
 
       recordRequestBodySize(metrics, bodySizeAttributes);
       recordResponseBodySize(metrics, bodySizeAttributes);
-    }
-  }
-
-  private void recordRequestBodySize(StorageClientMetrics metrics, Attributes bodySizeAttributes) {
-    if (metrics.getRequestBodySize() == null) {
-      return;
-    }
-    long reqBytes = requestBytes.get();
-    if ("WriteObject".equals(operationName) && reqBytes >= 0) {
-      metrics.getRequestBodySize().record(reqBytes, bodySizeAttributes, otelContext);
-    }
-  }
-
-  private void recordResponseBodySize(StorageClientMetrics metrics, Attributes bodySizeAttributes) {
-    if (metrics.getResponseBodySize() == null) {
-      return;
-    }
-    long respBytes = responseBytes.get();
-    if (READ_OBJECT_OPERATION.equals(operationName) && respBytes >= 0) {
-      metrics.getResponseBodySize().record(respBytes, bodySizeAttributes, otelContext);
     }
   }
 
@@ -394,6 +385,7 @@ final class StorageMetricsContext {
       @Nullable StorageClientMetrics metrics, @Nullable Throwable e) {
     if (metrics == null
         || metrics.getStallDuration() == null
+        || httpRequestInitFailed.get()
         || !READ_OBJECT_OPERATION.equals(operationName)
         || !"http".equals(baseAttributes.get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
         || !StorageErrorTypeMapper.hasSocketTimeoutCause(e)) {
@@ -422,6 +414,51 @@ final class StorageMetricsContext {
     return new ActivityTrackingOutputStream(out, this);
   }
 
+  InputStream wrapActivityTracking(InputStream in) {
+    if (metrics == null
+        || metrics.getStallDuration() == null
+        || in instanceof ActivityTrackingInputStream) {
+      return in;
+    }
+    return new ActivityTrackingInputStream(in, this);
+  }
+
+  private static final class ActivityTrackingInputStream extends FilterInputStream {
+    private final StorageMetricsContext metricsContext;
+
+    ActivityTrackingInputStream(InputStream delegate, StorageMetricsContext metricsContext) {
+      super(delegate);
+      this.metricsContext = metricsContext;
+    }
+
+    @Override
+    public int read() throws IOException {
+      int b = in.read();
+      if (b != -1) {
+        metricsContext.markActivity();
+      }
+      return b;
+    }
+
+    @Override
+    public int read(byte[] b) throws IOException {
+      int read = in.read(b);
+      if (read > 0) {
+        metricsContext.markActivity();
+      }
+      return read;
+    }
+
+    @Override
+    public int read(byte[] b, int off, int len) throws IOException {
+      int read = in.read(b, off, len);
+      if (read > 0) {
+        metricsContext.markActivity();
+      }
+      return read;
+    }
+  }
+
   private static final class ActivityTrackingOutputStream extends OutputStream {
     private final OutputStream delegate;
     private final StorageMetricsContext metricsContext;
@@ -440,13 +477,17 @@ final class StorageMetricsContext {
     @Override
     public void write(byte[] b) throws IOException {
       delegate.write(b);
-      metricsContext.markActivity();
+      if (b.length > 0) {
+        metricsContext.markActivity();
+      }
     }
 
     @Override
     public void write(byte[] b, int off, int len) throws IOException {
       delegate.write(b, off, len);
-      metricsContext.markActivity();
+      if (len > 0) {
+        metricsContext.markActivity();
+      }
     }
 
     @Override
@@ -474,6 +515,20 @@ final class StorageMetricsContext {
 
   void setNetworkPath(String networkPath) {
     this.networkPath = networkPath;
+  }
+
+  private void recordRequestBodySize(StorageClientMetrics metrics, Attributes bodySizeAttributes) {
+    LongHistogram requestBodySize = metrics.getRequestBodySize();
+    if (requestBodySize != null && "WriteObject".equals(operationName)) {
+      requestBodySize.record(requestBytes.get(), bodySizeAttributes);
+    }
+  }
+
+  private void recordResponseBodySize(StorageClientMetrics metrics, Attributes bodySizeAttributes) {
+    LongHistogram responseBodySize = metrics.getResponseBodySize();
+    if (responseBodySize != null && "ReadObject".equals(operationName)) {
+      responseBodySize.record(responseBytes.get(), bodySizeAttributes);
+    }
   }
 
   /**
@@ -533,7 +588,7 @@ final class StorageMetricsContext {
 
   private String resolveNetworkPath() {
     String detected = this.networkPath;
-    if (detected != null && !detected.isEmpty()) {
+    if (detected != null) {
       return detected;
     }
     String path = baseAttributes.get(StorageClientMetrics.KEY_NETWORK_PATH);
@@ -573,10 +628,16 @@ final class StorageMetricsContext {
 
   void resetHttpResponseReceived() {
     httpResponseReceived.set(false);
+    httpRequestInitFailed.set(false);
+  }
+
+  void markHttpRequestInitFailed() {
+    httpRequestInitFailed.set(true);
   }
 
   void markHttpResponseReceived() {
     httpResponseReceived.set(true);
+    markActivity();
   }
 
   int incrementAttempts() {

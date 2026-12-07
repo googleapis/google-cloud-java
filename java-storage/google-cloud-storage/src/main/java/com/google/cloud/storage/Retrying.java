@@ -84,8 +84,7 @@ final class Retrying {
       return metricsContext == null ? this : new ContextBoundRetrier(this, metricsContext);
     }
 
-    @Nullable
-    default StorageMetricsContext getMetricsContext() {
+    default @Nullable StorageMetricsContext getMetricsContext() {
       return null;
     }
 
@@ -270,6 +269,7 @@ final class Retrying {
             attemptAgain.set(false);
             if (metricsContext != null) {
               metricsContext.incrementAttempts();
+              // Reset per Retrying attempt in case a retry fails before HttpRequest initialization.
               metricsContext.resetHttpResponseReceived();
             }
             try {

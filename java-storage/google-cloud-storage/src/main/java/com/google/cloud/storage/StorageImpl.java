@@ -763,7 +763,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
         algorithm,
         () -> {
           byte[] bytes = storageRpc.load(storageObject, optionsMap);
-          if (metricsContext != null && bytes != null) {
+          if (metricsContext != null) {
             metricsContext.setResponseBytes(bytes.length);
           }
           return bytes;
@@ -812,16 +812,13 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
     ResultRetryAlgorithm<?> algorithm = retryAlgorithmManager.getForObjectsGet(pb, optionsMap);
     StorageMetricsContext metricsContext =
         StorageClientMetrics.createContext(getOptions().getStorageClientMetrics(), "ReadObject");
-    OutputStream streamingOutput =
-        metricsContext != null
-            ? metricsContext.wrapActivityTracking(countingOutputStream)
-            : countingOutputStream;
     retrier.run(
         algorithm,
         callable(
             () -> {
               try {
-                storageRpc.read(pb, optionsMap, countingOutputStream.getCount(), streamingOutput);
+                storageRpc.read(
+                    pb, optionsMap, countingOutputStream.getCount(), countingOutputStream);
               } finally {
                 if (metricsContext != null) {
                   metricsContext.setResponseBytes(countingOutputStream.getCount());
@@ -2037,9 +2034,8 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
       Opts<ObjectTargetOpt> opts,
       ByteBuffer buf,
       @Nullable StorageMetricsContext metricsContext) {
-    int totalBytes = buf.remaining();
     if (metricsContext != null) {
-      metricsContext.setRequestBytes(totalBytes);
+      metricsContext.setRequestBytes(buf.remaining());
     }
     BlobInfo.Builder builder =
         opts.blobInfoMapper().apply(info.toBuilder().clearMd5().clearCrc32c());

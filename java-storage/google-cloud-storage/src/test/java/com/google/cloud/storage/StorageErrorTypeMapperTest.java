@@ -797,6 +797,37 @@ public final class StorageErrorTypeMapperTest {
         .isEqualTo(StorageErrorTypeMapper.STATUS_AUTHENTICATION_ERROR);
   }
 
+  @Test
+  public void hasSocketTimeoutCause_stopsAtAuthExceptions() {
+    SocketTimeoutException tokenTimeout = new SocketTimeoutException("token refresh timed out");
+    assertThat(
+            StorageErrorTypeMapper.hasSocketTimeoutCause(
+                new GoogleAuthException("Token refresh failed", tokenTimeout)))
+        .isFalse();
+    assertThat(
+            StorageErrorTypeMapper.hasSocketTimeoutCause(
+                new StorageException(
+                    0, "Auth failed", new SigningException("Token endpoint failed", tokenTimeout))))
+        .isFalse();
+  }
+
+  @Test
+  public void extractHttpStatusCode_stopsAtAuthExceptions() {
+    HttpResponseException tokenEndpointError =
+        new HttpResponseException.Builder(503, "Token Unavailable", new HttpHeaders()).build();
+    assertThat(
+            StorageErrorTypeMapper.extractHttpStatusCode(
+                new GoogleAuthException("Token refresh failed", tokenEndpointError)))
+        .isNull();
+    assertThat(
+            StorageErrorTypeMapper.extractHttpStatusCode(
+                new StorageException(
+                    0,
+                    "Auth failed",
+                    new SigningException("Token endpoint failed", tokenEndpointError))))
+        .isNull();
+  }
+
   private static WatchdogTimeoutException createWatchdogTimeoutException() throws Exception {
     Constructor<WatchdogTimeoutException> ctor =
         WatchdogTimeoutException.class.getDeclaredConstructor(String.class, boolean.class);
