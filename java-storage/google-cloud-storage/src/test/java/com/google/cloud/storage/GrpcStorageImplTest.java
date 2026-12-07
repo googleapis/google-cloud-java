@@ -618,7 +618,7 @@ public final class GrpcStorageImplTest {
         StorageException.class,
         () ->
             grpcStorage.createFrom(
-                BlobInfo.newBuilder(BUCKET_NAME, BLOB_NAME).build(), failingStream));
+                BlobInfo.newBuilder(BUCKET_NAME, BLOB_NAME).build(), failingStream, 256 * 1024));
 
     assertSingleRequestBodySize(bytesBeforeFailure);
     assertOperationCount("WriteObject", STATUS_OK, 0L);
@@ -678,7 +678,7 @@ public final class GrpcStorageImplTest {
   }
 
   @Test
-  public void createInputStream_whenMetricsDisabled_doesNotEmitMetrics() {
+  public void createInputStream_whenMetricsDisabled_doesNotEmitMetrics() throws Exception {
     AtomicReference<GrpcCallContext> capturedCtx = captureWriteObjectContext();
     try (GrpcStorageImpl disabledStorage = newStorage(disabledMetricsOptions(), storageStub)) {
       disabledStorage.create(
@@ -687,8 +687,6 @@ public final class GrpcStorageImplTest {
 
       assertThat(capturedCtx.get()).isNotNull();
       assertThat(reader.collectAllMetrics()).isEmpty();
-    } catch (Exception e) {
-      throw new AssertionError(e);
     }
   }
 
@@ -851,12 +849,22 @@ public final class GrpcStorageImplTest {
               capturedCtx.set((GrpcCallContext) context);
             }
             return new ApiStreamObserver<WriteObjectRequest>() {
-              private long totalSize = 0L;
+              private long firstOffset = 0L;
+              private boolean offsetCaptured = false;
+              private long streamBytes = 0L;
+              private boolean finishWrite = false;
 
               @Override
               public void onNext(WriteObjectRequest value) {
+                if (!offsetCaptured) {
+                  firstOffset = value.getWriteOffset();
+                  offsetCaptured = true;
+                }
                 if (value.hasChecksummedData()) {
-                  totalSize += value.getChecksummedData().getContent().size();
+                  streamBytes += value.getChecksummedData().getContent().size();
+                }
+                if (value.getFinishWrite()) {
+                  finishWrite = true;
                 }
               }
 
@@ -867,10 +875,14 @@ public final class GrpcStorageImplTest {
 
               @Override
               public void onCompleted() {
-                responseObserver.onNext(
-                    WriteObjectResponse.newBuilder()
-                        .setResource(objectProto(BLOB_NAME).toBuilder().setSize(totalSize).build())
-                        .build());
+                long endOffset = firstOffset + streamBytes;
+                WriteObjectResponse.Builder resp = WriteObjectResponse.newBuilder();
+                if (finishWrite) {
+                  resp.setResource(objectProto(BLOB_NAME).toBuilder().setSize(endOffset).build());
+                } else {
+                  resp.setPersistedSize(endOffset);
+                }
+                responseObserver.onNext(resp.build());
                 responseObserver.onCompleted();
               }
             };

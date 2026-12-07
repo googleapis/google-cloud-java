@@ -1018,7 +1018,7 @@ public final class StorageMetricsContextTest {
 
     storage.create(blobInfo, new byte[100]);
 
-    assertHttpRequestBodySize(100.0);
+    assertHttpRequestBodySize(100L);
   }
 
   @Test
@@ -1029,7 +1029,7 @@ public final class StorageMetricsContextTest {
 
     storage.create(blobInfo, new ByteArrayInputStream(new byte[200]));
 
-    assertHttpRequestBodySize(200.0);
+    assertHttpRequestBodySize(200L);
   }
 
   @Test
@@ -1083,7 +1083,7 @@ public final class StorageMetricsContextTest {
 
     storage.createFrom(blobInfo, new ByteArrayInputStream(new byte[250]));
 
-    assertHttpRequestBodySize(250.0);
+    assertHttpRequestBodySize(250L);
   }
 
   @Test
@@ -1095,7 +1095,7 @@ public final class StorageMetricsContextTest {
 
     storage.createFrom(blobInfo, file1);
 
-    assertHttpRequestBodySize(300.0);
+    assertHttpRequestBodySize(300L);
   }
 
   @Test
@@ -1105,7 +1105,7 @@ public final class StorageMetricsContextTest {
 
     storage.create(blobInfo);
 
-    assertHttpRequestBodySize(0.0);
+    assertHttpRequestBodySize(0L);
   }
 
   @Test
@@ -1117,7 +1117,7 @@ public final class StorageMetricsContextTest {
       writer.write(ByteBuffer.wrap(new byte[350]));
     }
 
-    assertHttpRequestBodySize(350.0);
+    assertHttpRequestBodySize(350L);
   }
 
   @Test
@@ -1127,14 +1127,16 @@ public final class StorageMetricsContextTest {
     BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
     int chunkSize = 256 * 1024;
     WriteChannel initial = storage.writer(blobInfo);
+    initial.setChunkSize(chunkSize);
     initial.write(ByteBuffer.wrap(new byte[chunkSize + 500]));
+    assertThat(((BaseStorageWriteChannel<?>) initial).getCommittedPosition()).isEqualTo(chunkSize);
     RestorableState<WriteChannel> capturedState = initial.capture();
 
     try (WriteChannel restored = capturedState.restore()) {
       restored.write(ByteBuffer.wrap(new byte[200]));
     }
 
-    assertHttpRequestBodySize(chunkSize + 500 + 200);
+    assertHttpRequestBodySize(chunkSize + 500L + 200L);
   }
 
   @Test
@@ -1184,12 +1186,13 @@ public final class StorageMetricsContextTest {
                       .setStatusCode(308)
                       .addHeader("Range", "bytes=" + rangeParts[0]);
                 }
-                long uploadedLen = getContentLength();
+                long totalSize = getContentLength();
+                if (contentRange != null && contentRange.contains("/")) {
+                  totalSize = Long.parseLong(contentRange.substring(contentRange.indexOf('/') + 1));
+                }
                 String json =
                     String.format(
-                        Locale.US,
-                        "{\"bucket\":\"b\",\"name\":\"n\",\"size\":\"%d\"}",
-                        uploadedLen);
+                        Locale.US, "{\"bucket\":\"b\",\"name\":\"n\",\"size\":\"%d\"}", totalSize);
                 return new MockLowLevelHttpResponse()
                     .setStatusCode(200)
                     .setContentType("application/json; charset=UTF-8")
@@ -1216,13 +1219,13 @@ public final class StorageMetricsContextTest {
     return (StorageImpl) options.getService();
   }
 
-  private void assertHttpRequestBodySize(double expectedBytes) {
+  private void assertHttpRequestBodySize(long expectedBytes) {
     HistogramPointData point =
         getSingleHistogramPoint(
             reader.collectAllMetrics(),
             StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE);
     assertThat(point.getCount()).isEqualTo(1L);
-    assertThat(point.getSum()).isEqualTo(expectedBytes);
+    assertThat(point.getSum()).isEqualTo((double) expectedBytes);
     assertHttpRequestBodySizeAttributes(point.getAttributes());
   }
 

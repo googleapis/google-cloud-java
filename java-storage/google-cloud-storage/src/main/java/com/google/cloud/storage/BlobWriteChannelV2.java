@@ -152,12 +152,11 @@ final class BlobWriteChannelV2 extends BaseStorageWriteChannel<StorageObject> {
         channel.setCommittedPosition(position);
       }
       if (restoredMetricsContext != null) {
-        long restoredBytes =
+        // Seed bytes accepted before capture() (committed + buffered) so request.body.size reflects
+        // the whole upload.
+        restoredMetricsContext.setRequestBytes(
             (position != null ? position : 0L)
-                + (bufferSnapshot != null ? bufferSnapshot.length : 0L);
-        if (restoredBytes > 0L) {
-          restoredMetricsContext.setRequestBytes(restoredBytes);
-        }
+                + (bufferSnapshot != null ? bufferSnapshot.length : 0L));
       }
       if (isOpen != null) {
         channel.setOpen(isOpen);
