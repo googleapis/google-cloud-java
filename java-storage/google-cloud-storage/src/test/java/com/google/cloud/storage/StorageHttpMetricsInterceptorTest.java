@@ -1055,7 +1055,7 @@ public final class StorageHttpMetricsInterceptorTest {
   }
 
   @Test
-  public void initialize_requestActive_tracksInFlightAndBalancesAcrossOutcomes()
+  public void initialize_requestActive_401RefreshRetryTracksInFlightAndBalances()
       throws IOException {
     StorageClientMetrics debugMetrics =
         httpOptions.toBuilder().setEnableOtelDebugMetrics(true).build().getStorageClientMetrics();
@@ -1063,23 +1063,12 @@ public final class StorageHttpMetricsInterceptorTest {
     AtomicLong observedInFlight = new AtomicLong(-1L);
     AtomicBoolean firstAttempt = new AtomicBoolean(true);
     HttpRequestInitializer retryDelegate =
-        request -> {
-          request.setUnsuccessfulResponseHandler(
-              (req, response, supportsRetry) -> {
-                if (response.getStatusCode() == 401) {
-                  return true;
-                }
-                if (response.getStatusCode() == 500) {
-                  throw new IOException("refresh failed");
-                }
-                return false;
-              });
-          request.setIOExceptionHandler((req, supportsRetry) -> true);
-        };
+        request ->
+            request.setUnsuccessfulResponseHandler(
+                (req, response, supportsRetry) -> response.getStatusCode() == 401);
     StorageHttpMetricsInterceptor debugInterceptor =
         new StorageHttpMetricsInterceptor(retryDelegate, debugMetrics, clock);
 
-    // 1. 401 refresh retry -> 200 success: observes in-flight == 1 and returns to 0.
     HttpTransport retryTransport =
         new MockHttpTransport() {
           @Override
@@ -1101,10 +1090,20 @@ public final class StorageHttpMetricsInterceptorTest {
         .createRequestFactory(debugInterceptor)
         .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"))
         .execute();
+
     assertThat(observedInFlight.get()).isEqualTo(1L);
     assertSingleRequestActive(0L, "GetBucket");
+  }
 
-    // 2. IOException retry -> 200 success: returns to 0.
+  @Test
+  public void initialize_requestActive_ioExceptionRetryBalances() throws IOException {
+    StorageClientMetrics debugMetrics =
+        httpOptions.toBuilder().setEnableOtelDebugMetrics(true).build().getStorageClientMetrics();
+    HttpRequestInitializer retryDelegate =
+        request -> request.setIOExceptionHandler((req, supportsRetry) -> true);
+    StorageHttpMetricsInterceptor debugInterceptor =
+        new StorageHttpMetricsInterceptor(retryDelegate, debugMetrics, clock);
+
     AtomicBoolean failIoOnce = new AtomicBoolean(true);
     HttpTransport ioTransport =
         new MockHttpTransport() {
@@ -1125,22 +1124,39 @@ public final class StorageHttpMetricsInterceptorTest {
         .createRequestFactory(debugInterceptor)
         .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"))
         .execute();
-    assertSingleRequestActive(0L, "GetBucket");
 
-    // 3. UnsuccessfulResponseHandler throws IOException: active gauge must still return to 0.
+    assertSingleRequestActive(0L, "GetBucket");
+  }
+
+  @Test
+  public void initialize_requestActive_unsuccessfulResponseHandlerThrowsBalances()
+      throws IOException {
+    StorageClientMetrics debugMetrics =
+        httpOptions.toBuilder().setEnableOtelDebugMetrics(true).build().getStorageClientMetrics();
+    HttpRequestInitializer throwingDelegate =
+        request ->
+            request.setUnsuccessfulResponseHandler(
+                (req, response, supportsRetry) -> {
+                  throw new IOException("refresh failed");
+                });
+    StorageHttpMetricsInterceptor debugInterceptor =
+        new StorageHttpMetricsInterceptor(throwingDelegate, debugMetrics, clock);
+
     HttpTransport throwingHandlerTransport = createAdvancingTransport(500, 10_000_000L);
     HttpRequest failingReq =
         throwingHandlerTransport
             .createRequestFactory(debugInterceptor)
             .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
-    long retriesBefore = retriesPoints().stream().mapToLong(LongPointData::getValue).sum();
     IOException handlerFailure = assertThrows(IOException.class, failingReq::execute);
     assertThat(handlerFailure).hasMessageThat().contains("refresh failed");
-    assertThat(retriesPoints().stream().mapToLong(LongPointData::getValue).sum())
-        .isEqualTo(retriesBefore);
+    assertThat(retriesPoints()).isEmpty();
     assertSingleRequestActive(0L, "GetBucket");
+  }
 
-    // 4. A delegate HttpResponseInterceptor throws: active gauge must still return to 0.
+  @Test
+  public void initialize_requestActive_responseInterceptorThrowsBalances() throws IOException {
+    StorageClientMetrics debugMetrics =
+        httpOptions.toBuilder().setEnableOtelDebugMetrics(true).build().getStorageClientMetrics();
     StorageHttpMetricsInterceptor throwingResponseInterceptor =
         new StorageHttpMetricsInterceptor(
             request ->

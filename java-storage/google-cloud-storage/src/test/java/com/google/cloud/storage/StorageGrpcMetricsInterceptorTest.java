@@ -578,6 +578,7 @@ public final class StorageGrpcMetricsInterceptorTest {
         StorageOptions.grpc()
             .setProjectId("test-project")
             .setCredentials(NoCredentials.getInstance())
+            .setEnableGrpcClientMetrics(false)
             .setEnableOtelMetrics(true)
             .setEnableOtelDebugMetrics(true)
             .setMeterProvider(meterProvider)
@@ -628,6 +629,7 @@ public final class StorageGrpcMetricsInterceptorTest {
         StorageOptions.grpc()
             .setProjectId("test-project")
             .setCredentials(NoCredentials.getInstance())
+            .setEnableGrpcClientMetrics(false)
             .setEnableOtelMetrics(true)
             .setEnableOtelDebugMetrics(true)
             .setMeterProvider(meterProvider)
@@ -659,6 +661,7 @@ public final class StorageGrpcMetricsInterceptorTest {
         StorageOptions.grpc()
             .setProjectId("test-project")
             .setCredentials(NoCredentials.getInstance())
+            .setEnableGrpcClientMetrics(false)
             .setEnableOtelMetrics(true)
             .setEnableOtelDebugMetrics(true)
             .setMeterProvider(meterProvider)
@@ -670,6 +673,7 @@ public final class StorageGrpcMetricsInterceptorTest {
     Channel throwingChannel = Mockito.mock(Channel.class);
     @SuppressWarnings("unchecked")
     ClientCall<Void, Void> throwingCall = Mockito.mock(ClientCall.class);
+    Mockito.when(throwingCall.getAttributes()).thenReturn(Attributes.EMPTY);
     Mockito.doAnswer(
             invocation -> {
               ClientCall.Listener<Void> listener = invocation.getArgument(0);
