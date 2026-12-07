@@ -300,7 +300,7 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
             ByteStreams.copy(
                 Channels.newChannel(countingStream != null ? countingStream : inputStreamParam), c);
           } finally {
-            if (metricsContext != null && countingStream != null) {
+            if (countingStream != null) {
               metricsContext.setRequestBytes(countingStream.getCount());
             }
           }
@@ -436,7 +436,7 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
       } catch (Exception e) {
         throw StorageException.coalesce(e);
       } finally {
-        if (multiContext != null && countingStream != null) {
+        if (countingStream != null) {
           multiContext.setRequestBytes(countingStream.getCount());
         }
       }
@@ -958,9 +958,8 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
         optsWithDefaults.grpcMetadataMapper().apply(GrpcCallContext.createDefault());
     WriteObjectRequest req = getWriteObjectRequest(blobInfo, optsWithDefaults);
     Hasher hasher = opts.getHasher();
-    int totalBytes = buf.remaining();
     if (metricsContext != null) {
-      metricsContext.setRequestBytes(totalBytes);
+      metricsContext.setRequestBytes(buf.remaining());
     }
     GrpcCallContext merge = Utils.merge(grpcCallContext, Retrying.newCallContext(metricsContext));
     RewindableContent content = RewindableContent.of(buf);

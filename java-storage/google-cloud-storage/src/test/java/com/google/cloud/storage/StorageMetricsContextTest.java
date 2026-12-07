@@ -19,8 +19,8 @@ package com.google.cloud.storage;
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.same;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.same;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -50,18 +50,10 @@ import com.google.cloud.storage.UnifiedOpts.Opts;
 import com.google.cloud.storage.spi.StorageRpcFactory;
 import com.google.cloud.storage.spi.v1.StorageRpc;
 import com.google.common.io.ByteStreams;
-import com.google.storage.v2.StartResumableWriteRequest;
-import com.google.storage.v2.StartResumableWriteResponse;
-import com.google.storage.v2.StorageGrpc;
-import com.google.storage.v2.WriteObjectRequest;
-import com.google.storage.v2.WriteObjectResponse;
 import io.grpc.CallOptions;
-import io.grpc.Server;
 import io.grpc.Status;
 import io.grpc.StatusException;
 import io.grpc.StatusRuntimeException;
-import io.grpc.netty.shaded.io.grpc.netty.NettyServerBuilder;
-import io.grpc.stub.StreamObserver;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.context.Context;
@@ -73,15 +65,13 @@ import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.SequenceInputStream;
 import java.lang.reflect.Field;
-import java.net.InetSocketAddress;
 import java.nio.ByteBuffer;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Collection;
 import java.util.Locale;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import org.jspecify.annotations.Nullable;
 import org.junit.After;
@@ -965,7 +955,7 @@ public final class StorageMetricsContextTest {
       throws IOException {
     StorageMetricsContext context = metrics.createMultiStepContext("WriteObject");
 
-    BaseStorageWriteChannel<BlobInfo> channel = createTestWriteChannel(context, metrics, false);
+    BaseStorageWriteChannel<BlobInfo> channel = createTestWriteChannel(context, metrics, false, -1);
     channel.close();
 
     Collection<MetricData> collected = reader.collectAllMetrics();
@@ -984,7 +974,7 @@ public final class StorageMetricsContextTest {
       throws IOException {
     StorageMetricsContext context = metrics.createMultiStepContext("WriteObject");
 
-    BaseStorageWriteChannel<BlobInfo> channel = createTestWriteChannel(context, metrics, true);
+    BaseStorageWriteChannel<BlobInfo> channel = createTestWriteChannel(context, metrics, true, -1);
     channel.write(ByteBuffer.wrap(new byte[128]));
     channel.write(ByteBuffer.wrap(new byte[384]));
     assertThrows(StorageException.class, channel::close);
@@ -1000,19 +990,35 @@ public final class StorageMetricsContextTest {
   }
 
   @Test
+  public void baseStorageWriteChannel_recordsPartiallyConsumedBytes_whenWriteThrows()
+      throws IOException {
+    StorageMetricsContext context = metrics.createMultiStepContext("WriteObject");
+    BaseStorageWriteChannel<BlobInfo> channel =
+        createTestWriteChannel(context, metrics, false, 256);
+
+    assertThrows(IOException.class, () -> channel.write(ByteBuffer.wrap(new byte[600])));
+    channel.close();
+
+    Collection<MetricData> collected = reader.collectAllMetrics();
+    HistogramPointData point =
+        getSingleHistogramPoint(
+            collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE);
+    assertThat(point.getCount()).isEqualTo(1L);
+    assertThat(point.getSum()).isEqualTo(256.0);
+    LongPointData opPoint =
+        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS);
+    assertThat(opPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+        .isEqualTo(StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
+  }
+
+  @Test
   public void storageImpl_createBytes_recordsRequestBodySize() {
     StorageImpl storage = createMockHttpStorage(null, true);
     BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
 
     storage.create(blobInfo, new byte[100]);
 
-    HistogramPointData point =
-        getSingleHistogramPoint(
-            reader.collectAllMetrics(),
-            StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE);
-    assertThat(point.getCount()).isEqualTo(1L);
-    assertThat(point.getSum()).isEqualTo(100.0);
-    assertHttpRequestBodySizeAttributes(point.getAttributes());
+    assertHttpRequestBodySize(100.0);
   }
 
   @Test
@@ -1023,13 +1029,37 @@ public final class StorageMetricsContextTest {
 
     storage.create(blobInfo, new ByteArrayInputStream(new byte[200]));
 
-    HistogramPointData point =
-        getSingleHistogramPoint(
-            reader.collectAllMetrics(),
-            StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE);
-    assertThat(point.getCount()).isEqualTo(1L);
-    assertThat(point.getSum()).isEqualTo(200.0);
-    assertHttpRequestBodySizeAttributes(point.getAttributes());
+    assertHttpRequestBodySize(200.0);
+  }
+
+  @Test
+  @SuppressWarnings("deprecation")
+  public void
+      storageImpl_createInputStream_whenStreamThrowsMidCopy_recordsPartialRequestBodySize() {
+    StorageImpl storage = createMockHttpStorage(null, true);
+    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
+    // Cross ByteStreams.copy's 8 KiB buffer before failing.
+    int bytesBeforeFailure = 3 * 8192 + 17;
+    InputStream failingStream =
+        new SequenceInputStream(
+            new ByteArrayInputStream(new byte[bytesBeforeFailure]),
+            new InputStream() {
+              @Override
+              public int read() throws IOException {
+                throw new IOException("simulated stream failure");
+              }
+            });
+
+    assertThrows(StorageException.class, () -> storage.create(blobInfo, failingStream));
+
+    assertHttpRequestBodySize(bytesBeforeFailure);
+    LongPointData opPoint =
+        getSinglePoint(
+            reader.collectAllMetrics(), StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS);
+    assertThat(opPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
+        .isEqualTo("WriteObject");
+    assertThat(opPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+        .isNotEqualTo(StorageErrorTypeMapper.STATUS_OK);
   }
 
   @Test
@@ -1043,11 +1073,17 @@ public final class StorageMetricsContextTest {
     storage.create(blobInfo, rawStream);
 
     verify(storageRpcMock).create(any(StorageObject.class), same(rawStream), any());
-    assertThat(
-            findMetric(
-                reader.collectAllMetrics(),
-                StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE))
-        .isNull();
+    assertThat(reader.collectAllMetrics()).isEmpty();
+  }
+
+  @Test
+  public void storageImpl_createFromInputStream_recordsRequestBodySize() throws IOException {
+    StorageImpl storage = createMockHttpStorage(null, true);
+    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
+
+    storage.createFrom(blobInfo, new ByteArrayInputStream(new byte[250]));
+
+    assertHttpRequestBodySize(250.0);
   }
 
   @Test
@@ -1059,13 +1095,7 @@ public final class StorageMetricsContextTest {
 
     storage.createFrom(blobInfo, file1);
 
-    HistogramPointData point =
-        getSingleHistogramPoint(
-            reader.collectAllMetrics(),
-            StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE);
-    assertThat(point.getCount()).isEqualTo(1L);
-    assertThat(point.getSum()).isEqualTo(300.0);
-    assertHttpRequestBodySizeAttributes(point.getAttributes());
+    assertHttpRequestBodySize(300.0);
   }
 
   @Test
@@ -1075,13 +1105,36 @@ public final class StorageMetricsContextTest {
 
     storage.create(blobInfo);
 
-    HistogramPointData point =
-        getSingleHistogramPoint(
-            reader.collectAllMetrics(),
-            StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE);
-    assertThat(point.getCount()).isEqualTo(1L);
-    assertThat(point.getSum()).isEqualTo(0.0);
-    assertHttpRequestBodySizeAttributes(point.getAttributes());
+    assertHttpRequestBodySize(0.0);
+  }
+
+  @Test
+  public void storageImpl_writer_recordsRequestBodySize() throws IOException {
+    StorageImpl storage = createMockHttpStorage(null, true);
+    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
+
+    try (WriteChannel writer = storage.writer(blobInfo)) {
+      writer.write(ByteBuffer.wrap(new byte[350]));
+    }
+
+    assertHttpRequestBodySize(350.0);
+  }
+
+  @Test
+  public void blobWriteChannelV2_restore_recordsRestoredAndSubsequentRequestBodySize()
+      throws IOException {
+    StorageImpl storage = createMockHttpStorage(null, true);
+    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
+    int chunkSize = 256 * 1024;
+    WriteChannel initial = storage.writer(blobInfo);
+    initial.write(ByteBuffer.wrap(new byte[chunkSize + 500]));
+    RestorableState<WriteChannel> capturedState = initial.capture();
+
+    try (WriteChannel restored = capturedState.restore()) {
+      restored.write(ByteBuffer.wrap(new byte[200]));
+    }
+
+    assertHttpRequestBodySize(chunkSize + 500 + 200);
   }
 
   @Test
@@ -1100,141 +1153,6 @@ public final class StorageMetricsContextTest {
         .isNull();
     assertThat(findMetric(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS))
         .isNull();
-  }
-
-  @Test
-  public void grpcStorageImpl_createBytes_recordsRequestBodySize() throws Exception {
-    withMockGrpcStorage(
-        true,
-        null,
-        storage -> {
-          storage.create(BlobInfo.newBuilder("b", "n").build(), new byte[120]);
-
-          HistogramPointData point =
-              getSingleHistogramPoint(
-                  reader.collectAllMetrics(),
-                  StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE);
-          assertThat(point.getCount()).isEqualTo(1L);
-          assertThat(point.getSum()).isEqualTo(120.0);
-          assertGrpcRequestBodySizeAttributes(point.getAttributes());
-        });
-  }
-
-  @Test
-  public void grpcStorageImpl_createInputStream_recordsRequestBodySize() throws Exception {
-    withMockGrpcStorage(
-        true,
-        null,
-        storage -> {
-          storage.create(
-              BlobInfo.newBuilder("b", "n").build(), new ByteArrayInputStream(new byte[230]));
-
-          HistogramPointData point =
-              getSingleHistogramPoint(
-                  reader.collectAllMetrics(),
-                  StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE);
-          assertThat(point.getCount()).isEqualTo(1L);
-          assertThat(point.getSum()).isEqualTo(230.0);
-          assertGrpcRequestBodySizeAttributes(point.getAttributes());
-        });
-  }
-
-  @Test
-  public void grpcStorageImpl_createFromInputStream_recordsRequestBodySize() throws Exception {
-    withMockGrpcStorage(
-        true,
-        null,
-        storage -> {
-          storage.createFrom(
-              BlobInfo.newBuilder("b", "n").build(), new ByteArrayInputStream(new byte[340]));
-
-          HistogramPointData point =
-              getSingleHistogramPoint(
-                  reader.collectAllMetrics(),
-                  StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE);
-          assertThat(point.getCount()).isEqualTo(1L);
-          assertThat(point.getSum()).isEqualTo(340.0);
-          assertGrpcRequestBodySizeAttributes(point.getAttributes());
-        });
-  }
-
-  @Test
-  public void grpcStorageImpl_createFromPath_recordsRequestBodySize() throws Exception {
-    Path file = tempFolder.newFile("grpc.bin").toPath();
-    Files.write(file, new byte[410]);
-    withMockGrpcStorage(
-        true,
-        null,
-        storage -> {
-          storage.createFrom(BlobInfo.newBuilder("b", "n").build(), file);
-
-          HistogramPointData point =
-              getSingleHistogramPoint(
-                  reader.collectAllMetrics(),
-                  StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE);
-          assertThat(point.getCount()).isEqualTo(1L);
-          assertThat(point.getSum()).isEqualTo(410.0);
-          assertGrpcRequestBodySizeAttributes(point.getAttributes());
-        });
-  }
-
-  @Test
-  public void grpcStorageImpl_writer_recordsRequestBodySize() throws Exception {
-    withMockGrpcStorage(
-        true,
-        null,
-        storage -> {
-          try (WriteChannel writer = storage.writer(BlobInfo.newBuilder("b", "n").build())) {
-            writer.write(ByteBuffer.wrap(new byte[500]));
-          }
-
-          HistogramPointData point =
-              getSingleHistogramPoint(
-                  reader.collectAllMetrics(),
-                  StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE);
-          assertThat(point.getCount()).isEqualTo(1L);
-          assertThat(point.getSum()).isEqualTo(500.0);
-          assertGrpcRequestBodySizeAttributes(point.getAttributes());
-        });
-  }
-
-  @Test
-  public void grpcStorageImpl_internalDirectUpload_doesNotRecordRequestBodySize() throws Exception {
-    AtomicInteger writeCalls = new AtomicInteger(0);
-    withMockGrpcStorage(
-        true,
-        writeCalls,
-        storage -> {
-          // 3-arg internalDirectUpload is the PCU hook and must not emit operation metrics.
-          storage.internalDirectUpload(
-              BlobInfo.newBuilder("b", "n").build(), Opts.empty(), ByteBuffer.wrap(new byte[777]));
-
-          assertThat(writeCalls.get()).isEqualTo(1);
-          Collection<MetricData> collected = reader.collectAllMetrics();
-          assertThat(
-                  findMetric(
-                      collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE))
-              .isNull();
-          assertThat(
-                  findMetric(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS))
-              .isNull();
-        });
-  }
-
-  @Test
-  public void grpcStorageImpl_createInputStream_whenMetricsDisabled_doesNotRecordMetrics()
-      throws Exception {
-    AtomicInteger writeCalls = new AtomicInteger(0);
-    withMockGrpcStorage(
-        false,
-        writeCalls,
-        storage -> {
-          storage.create(
-              BlobInfo.newBuilder("b", "n").build(), new ByteArrayInputStream(new byte[64]));
-
-          assertThat(writeCalls.get()).isEqualTo(1);
-          assertThat(reader.collectAllMetrics()).isEmpty();
-        });
   }
 
   private StorageImpl createMockHttpStorage(
@@ -1259,6 +1177,13 @@ public final class StorageMetricsContextTest {
             return new MockLowLevelHttpRequest(url) {
               @Override
               public LowLevelHttpResponse execute() {
+                String contentRange = getFirstHeaderValue("content-range");
+                if (contentRange != null && contentRange.endsWith("/*")) {
+                  String[] rangeParts = contentRange.substring("bytes ".length()).split("/");
+                  return new MockLowLevelHttpResponse()
+                      .setStatusCode(308)
+                      .addHeader("Range", "bytes=" + rangeParts[0]);
+                }
                 long uploadedLen = getContentLength();
                 String json =
                     String.format(
@@ -1291,97 +1216,17 @@ public final class StorageMetricsContextTest {
     return (StorageImpl) options.getService();
   }
 
-  @FunctionalInterface
-  private interface GrpcStorageConsumer {
-    void accept(GrpcStorageImpl storage) throws Exception;
-  }
-
-  private void withMockGrpcStorage(
-      boolean enableOtelMetrics,
-      @Nullable AtomicInteger writeCallsCounter,
-      GrpcStorageConsumer consumer)
-      throws Exception {
-    StorageGrpc.StorageImplBase service =
-        new StorageGrpc.StorageImplBase() {
-          @Override
-          public void startResumableWrite(
-              StartResumableWriteRequest request,
-              StreamObserver<StartResumableWriteResponse> responseObserver) {
-            responseObserver.onNext(
-                StartResumableWriteResponse.newBuilder().setUploadId("upload-1").build());
-            responseObserver.onCompleted();
-          }
-
-          @Override
-          public StreamObserver<WriteObjectRequest> writeObject(
-              StreamObserver<WriteObjectResponse> responseObserver) {
-            if (writeCallsCounter != null) {
-              writeCallsCounter.incrementAndGet();
-            }
-            return new StreamObserver<WriteObjectRequest>() {
-              long totalSize = 0;
-
-              @Override
-              public void onNext(WriteObjectRequest value) {
-                totalSize += value.getChecksummedData().getContent().size();
-              }
-
-              @Override
-              public void onError(Throwable t) {}
-
-              @Override
-              public void onCompleted() {
-                responseObserver.onNext(
-                    WriteObjectResponse.newBuilder()
-                        .setResource(
-                            com.google.storage.v2.Object.newBuilder()
-                                .setBucket("projects/_/buckets/b")
-                                .setName("n")
-                                .setSize(totalSize)
-                                .build())
-                        .build());
-                responseObserver.onCompleted();
-              }
-            };
-          }
-        };
-
-    Server server =
-        NettyServerBuilder.forAddress(new InetSocketAddress("127.0.0.1", 0))
-            .addService(service)
-            .build()
-            .start();
-    try {
-      String endpoint = String.format(Locale.US, "http://127.0.0.1:%d", server.getPort());
-      GrpcStorageOptions options =
-          StorageOptions.grpc()
-              .setHost(endpoint)
-              .setProjectId("test-proj")
-              .setCredentials(NoCredentials.getInstance())
-              .setEnableGrpcClientMetrics(false)
-              .setAttemptDirectPath(false)
-              .setRetrySettings(ServiceOptions.getNoRetrySettings())
-              .setEnableOtelMetrics(enableOtelMetrics)
-              .setMeterProvider(provider)
-              .build();
-      try (GrpcStorageImpl storage = (GrpcStorageImpl) options.getService()) {
-        consumer.accept(storage);
-      }
-    } finally {
-      server.shutdownNow().awaitTermination(5, TimeUnit.SECONDS);
-    }
+  private void assertHttpRequestBodySize(double expectedBytes) {
+    HistogramPointData point =
+        getSingleHistogramPoint(
+            reader.collectAllMetrics(),
+            StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE);
+    assertThat(point.getCount()).isEqualTo(1L);
+    assertThat(point.getSum()).isEqualTo(expectedBytes);
+    assertHttpRequestBodySizeAttributes(point.getAttributes());
   }
 
   private static void assertHttpRequestBodySizeAttributes(Attributes attrs) {
-    assertRequestBodySizeAttributes(attrs, "http", "storage.googleapis.com");
-  }
-
-  private static void assertGrpcRequestBodySizeAttributes(Attributes attrs) {
-    assertRequestBodySizeAttributes(attrs, "grpc", "127.0.0.1");
-  }
-
-  private static void assertRequestBodySizeAttributes(
-      Attributes attrs, String expectedRpcSystem, String expectedServerAddress) {
     assertThat(attrs.asMap().keySet())
         .containsExactly(
             StorageClientMetrics.KEY_GCP_CLIENT_SERVICE,
@@ -1391,8 +1236,9 @@ public final class StorageMetricsContextTest {
             StorageClientMetrics.KEY_SERVER_ADDRESS,
             StorageClientMetrics.KEY_GCP_STORAGE_OPERATION,
             StorageClientMetrics.KEY_GCP_CLIENT_METHOD);
-    assertThat(attrs.get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME)).isEqualTo(expectedRpcSystem);
-    assertThat(attrs.get(StorageClientMetrics.KEY_SERVER_ADDRESS)).isEqualTo(expectedServerAddress);
+    assertThat(attrs.get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME)).isEqualTo("http");
+    assertThat(attrs.get(StorageClientMetrics.KEY_SERVER_ADDRESS))
+        .isEqualTo("storage.googleapis.com");
     assertThat(attrs.get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION)).isEqualTo("WriteObject");
     assertThat(attrs.get(StorageClientMetrics.KEY_GCP_CLIENT_METHOD)).isEqualTo("WriteObject");
   }
@@ -1418,7 +1264,10 @@ public final class StorageMetricsContextTest {
   }
 
   private static BaseStorageWriteChannel<BlobInfo> createTestWriteChannel(
-      StorageMetricsContext context, StorageClientMetrics clientMetrics, boolean failOnClose) {
+      StorageMetricsContext context,
+      StorageClientMetrics clientMetrics,
+      boolean failOnClose,
+      int failAfterConsumeBytes) {
     BlobInfo resultBlob = BlobInfo.newBuilder("b", "n").build();
     BufferedWritableByteChannel bufferedChannel =
         new BufferedWritableByteChannel() {
@@ -1428,7 +1277,12 @@ public final class StorageMetricsContextTest {
           public void flush() {}
 
           @Override
-          public int write(ByteBuffer src) {
+          public int write(ByteBuffer src) throws IOException {
+            if (failAfterConsumeBytes >= 0) {
+              int advance = Math.min(failAfterConsumeBytes, src.remaining());
+              src.position(src.position() + advance);
+              throw new IOException("simulated mid-write failure");
+            }
             int remaining = src.remaining();
             src.position(src.limit());
             return remaining;

@@ -134,12 +134,12 @@ final class BlobWriteChannelV2 extends BaseStorageWriteChannel<StorageObject> {
       if (position != null) {
         resumableWrite = resumableWrite.withBeginOffset(position);
       }
+      StorageMetricsContext restoredMetricsContext =
+          StorageClientMetrics.createMultiStepContext(
+              options.getStorageClientMetrics(), "WriteObject");
       BlobWriteChannelV2 channel =
           new BlobWriteChannelV2(
-              BlobReadChannelContext.from(options),
-              resumableWrite,
-              StorageClientMetrics.createMultiStepContext(
-                  options.getStorageClientMetrics(), "WriteObject"));
+              BlobReadChannelContext.from(options), resumableWrite, restoredMetricsContext);
       if (chunkSize != null) {
         channel.setChunkSize(chunkSize);
       }
@@ -150,6 +150,14 @@ final class BlobWriteChannelV2 extends BaseStorageWriteChannel<StorageObject> {
       }
       if (position != null) {
         channel.setCommittedPosition(position);
+      }
+      if (restoredMetricsContext != null) {
+        long restoredBytes =
+            (position != null ? position : 0L)
+                + (bufferSnapshot != null ? bufferSnapshot.length : 0L);
+        if (restoredBytes > 0L) {
+          restoredMetricsContext.setRequestBytes(restoredBytes);
+        }
       }
       if (isOpen != null) {
         channel.setOpen(isOpen);

@@ -2018,9 +2018,8 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
       Opts<ObjectTargetOpt> opts,
       ByteBuffer buf,
       @Nullable StorageMetricsContext metricsContext) {
-    int totalBytes = buf.remaining();
     if (metricsContext != null) {
-      metricsContext.setRequestBytes(totalBytes);
+      metricsContext.setRequestBytes(buf.remaining());
     }
     BlobInfo.Builder builder =
         opts.blobInfoMapper().apply(info.toBuilder().clearMd5().clearCrc32c());

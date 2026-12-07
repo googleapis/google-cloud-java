@@ -25,6 +25,7 @@ import io.grpc.CallOptions;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.common.AttributesBuilder;
+import io.opentelemetry.api.metrics.LongHistogram;
 import io.opentelemetry.context.Context;
 import io.opentelemetry.context.Scope;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -279,12 +280,9 @@ final class StorageMetricsContext {
   }
 
   private void recordRequestBodySize(StorageClientMetrics metrics, Attributes bodySizeAttributes) {
-    if (metrics.getRequestBodySize() == null) {
-      return;
-    }
-    long reqBytes = requestBytes.get();
-    if ("WriteObject".equals(operationName) && reqBytes >= 0) {
-      metrics.getRequestBodySize().record(reqBytes, bodySizeAttributes, otelContext);
+    LongHistogram requestBodySize = metrics.getRequestBodySize();
+    if (requestBodySize != null && "WriteObject".equals(operationName)) {
+      requestBodySize.record(requestBytes.get(), bodySizeAttributes);
     }
   }
 
