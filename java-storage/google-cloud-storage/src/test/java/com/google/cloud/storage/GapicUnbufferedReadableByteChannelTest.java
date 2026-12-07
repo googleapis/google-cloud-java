@@ -47,7 +47,9 @@ import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
@@ -597,6 +599,7 @@ public final class GapicUnbufferedReadableByteChannelTest {
             .setProjectId("test-project")
             .setCredentials(NoCredentials.getInstance())
             .setEnableOtelMetrics(true)
+            .setEnableGrpcClientMetrics(false)
             .setMeterProvider(provider)
             .build();
     StorageMetricsContext ctx =
@@ -663,6 +666,7 @@ public final class GapicUnbufferedReadableByteChannelTest {
             .setProjectId("test-project")
             .setCredentials(NoCredentials.getInstance())
             .setEnableOtelMetrics(true)
+            .setEnableGrpcClientMetrics(false)
             .setMeterProvider(provider)
             .build();
     StorageMetricsContext ctx =
@@ -775,7 +779,7 @@ public final class GapicUnbufferedReadableByteChannelTest {
           }
         };
     ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
-    AtomicBoolean watchdogNotified = new AtomicBoolean(false);
+    List<Boolean> watchdogResults = new ArrayList<>();
     try (Watchdog watchdog = Watchdog.createDuration(fakeClock, Duration.ofHours(1), scheduler);
         GapicUnbufferedReadableByteChannel c =
             new GapicUnbufferedReadableByteChannel(
@@ -796,7 +800,7 @@ public final class GapicUnbufferedReadableByteChannelTest {
                               public void cancel() {
                                 try (Scope ignore =
                                     StorageMetricsContext.enterWatchdogScope(
-                                        () -> watchdogNotified.set(true))) {
+                                        watchdogResults::add)) {
                                   watched.onError(
                                       new CancellationException("cancelled by watchdog"));
                                 }
@@ -820,15 +824,15 @@ public final class GapicUnbufferedReadableByteChannelTest {
       StorageException se =
           assertThrows(StorageException.class, () -> c.read(ByteBuffer.allocate(16)));
       assertThat(se.getCause()).isInstanceOf(WatchdogTimeoutException.class);
-      assertThat(watchdogNotified.get()).isTrue();
+      assertThat(watchdogResults).containsExactly(true);
     } finally {
       scheduler.shutdownNow();
     }
   }
 
   @Test
-  public void read_nonWatchdogCancellation_doesNotNotifyWatchdogScope() throws IOException {
-    AtomicBoolean watchdogNotified = new AtomicBoolean(false);
+  public void read_nonWatchdogCancellation_notifiesWatchdogScopeWithFalse() throws IOException {
+    List<Boolean> watchdogResults = new ArrayList<>();
     try (GapicUnbufferedReadableByteChannel c =
         new GapicUnbufferedReadableByteChannel(
             SettableApiFuture.create(),
@@ -841,8 +845,7 @@ public final class GapicUnbufferedReadableByteChannelTest {
                       ApiCallContext context) {
                     respond.onStart(TestUtils.nullStreamController());
                     try (Scope ignore =
-                        StorageMetricsContext.enterWatchdogScope(
-                            () -> watchdogNotified.set(true))) {
+                        StorageMetricsContext.enterWatchdogScope(watchdogResults::add)) {
                       respond.onError(new CancellationException("user cancelled"));
                     }
                   }
@@ -855,7 +858,7 @@ public final class GapicUnbufferedReadableByteChannelTest {
       StorageException se =
           assertThrows(StorageException.class, () -> c.read(ByteBuffer.allocate(16)));
       assertThat(se.getCause()).isInstanceOf(CancellationException.class);
-      assertThat(watchdogNotified.get()).isFalse();
+      assertThat(watchdogResults).containsExactly(false);
     }
   }
 

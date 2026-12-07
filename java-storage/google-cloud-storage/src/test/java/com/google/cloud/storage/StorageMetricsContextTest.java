@@ -21,8 +21,10 @@ import static org.junit.Assert.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyMap;
+import static org.mockito.ArgumentMatchers.same;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.google.api.client.http.HttpHeaders;
@@ -36,7 +38,7 @@ import com.google.api.client.testing.http.MockLowLevelHttpResponse;
 import com.google.api.core.ApiClock;
 import com.google.api.core.ApiFuture;
 import com.google.api.core.ApiFutures;
-import com.google.api.core.NanoClock;
+import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.grpc.GrpcCallContext;
 import com.google.api.gax.grpc.GrpcStatusCode;
 import com.google.api.gax.retrying.RetrySettings;
@@ -65,18 +67,11 @@ import com.google.storage.v2.ObjectRangeData;
 import com.google.storage.v2.ReadObjectRequest;
 import com.google.storage.v2.ReadObjectResponse;
 import com.google.storage.v2.ReadRange;
-import com.google.storage.v2.StartResumableWriteRequest;
-import com.google.storage.v2.StartResumableWriteResponse;
-import com.google.storage.v2.StorageGrpc;
 import com.google.storage.v2.StorageGrpc.StorageImplBase;
-import com.google.storage.v2.WriteObjectRequest;
-import com.google.storage.v2.WriteObjectResponse;
 import io.grpc.CallOptions;
-import io.grpc.Server;
 import io.grpc.Status;
 import io.grpc.StatusException;
 import io.grpc.StatusRuntimeException;
-import io.grpc.netty.shaded.io.grpc.netty.NettyServerBuilder;
 import io.grpc.stub.StreamObserver;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
@@ -93,9 +88,9 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.io.SequenceInputStream;
 import java.io.UncheckedIOException;
 import java.lang.reflect.Field;
-import java.net.InetSocketAddress;
 import java.nio.ByteBuffer;
 import java.nio.channels.Channels;
 import java.nio.channels.FileChannel;
@@ -108,13 +103,17 @@ import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -133,7 +132,17 @@ public final class StorageMetricsContextTest {
     resetMetrics();
   }
 
+  @After
+  public void tearDown() {
+    if (provider != null) {
+      provider.close();
+    }
+  }
+
   private void resetMetrics() {
+    if (provider != null) {
+      provider.close();
+    }
     reader = InMemoryMetricReader.create();
     provider = SdkMeterProvider.builder().registerMetricReader(reader).build();
     metrics = StorageClientMetrics.create(provider, true, false);
@@ -306,11 +315,9 @@ public final class StorageMetricsContextTest {
     Context outerOtel = Context.root().with(key, "outer");
     Context innerOtel = Context.root().with(key, "inner");
     StorageMetricsContext outer =
-        StorageMetricsContext.create(
-            metrics, "GetBucket", Attributes.empty(), outerOtel, NanoClock.getDefaultClock());
+        StorageMetricsContext.create("GetBucket", Attributes.empty(), outerOtel);
     StorageMetricsContext inner =
-        StorageMetricsContext.create(
-            metrics, "UpdateBucket", Attributes.empty(), innerOtel, NanoClock.getDefaultClock());
+        StorageMetricsContext.create("UpdateBucket", Attributes.empty(), innerOtel);
 
     try (Scope outerScope = outer.makeCurrent()) {
       assertThat(StorageMetricsContext.current()).isSameInstanceAs(outer);
@@ -331,28 +338,27 @@ public final class StorageMetricsContextTest {
 
   @Test
   public void enterWatchdogScope_setsRestoresAndNoOpsOutsideScope() {
-    AtomicInteger outerCalls = new AtomicInteger();
-    AtomicInteger innerCalls = new AtomicInteger();
+    List<Boolean> outerResults = new ArrayList<>();
+    List<Boolean> innerResults = new ArrayList<>();
 
     // Outside any scope: safe no-op.
-    StorageMetricsContext.notifyWatchdogTimeout();
+    StorageMetricsContext.notifyWatchdogResult(true);
 
-    try (Scope outerScope = StorageMetricsContext.enterWatchdogScope(outerCalls::incrementAndGet)) {
-      try (Scope innerScope =
-          StorageMetricsContext.enterWatchdogScope(innerCalls::incrementAndGet)) {
-        StorageMetricsContext.notifyWatchdogTimeout();
+    try (Scope outerScope = StorageMetricsContext.enterWatchdogScope(outerResults::add)) {
+      try (Scope innerScope = StorageMetricsContext.enterWatchdogScope(innerResults::add)) {
+        StorageMetricsContext.notifyWatchdogResult(true);
       }
-      assertThat(innerCalls.get()).isEqualTo(1);
-      assertThat(outerCalls.get()).isEqualTo(0);
+      assertThat(innerResults).containsExactly(true);
+      assertThat(outerResults).isEmpty();
 
-      StorageMetricsContext.notifyWatchdogTimeout();
+      StorageMetricsContext.notifyWatchdogResult(false);
     }
-    assertThat(outerCalls.get()).isEqualTo(1);
+    assertThat(outerResults).containsExactly(false);
 
     // After outer scope closes, ThreadLocal is cleared and notifications no-op.
-    StorageMetricsContext.notifyWatchdogTimeout();
-    assertThat(outerCalls.get()).isEqualTo(1);
-    assertThat(innerCalls.get()).isEqualTo(1);
+    StorageMetricsContext.notifyWatchdogResult(true);
+    assertThat(outerResults).containsExactly(false);
+    assertThat(innerResults).containsExactly(true);
   }
 
   @Test
@@ -1031,6 +1037,11 @@ public final class StorageMetricsContextTest {
     assertThat(
             findMetric(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE))
         .isNull();
+    LongPointData opPoint =
+        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS);
+    assertThat(opPoint.getValue()).isEqualTo(1L);
+    assertThat(opPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
+        .isEqualTo("ReadObject");
   }
 
   @Test
@@ -1038,7 +1049,7 @@ public final class StorageMetricsContextTest {
       throws IOException {
     StorageMetricsContext context = metrics.createMultiStepContext("WriteObject");
 
-    BaseStorageWriteChannel<BlobInfo> channel = createTestWriteChannel(context, metrics, false);
+    BaseStorageWriteChannel<BlobInfo> channel = createTestWriteChannel(context, metrics, false, -1);
     channel.close();
 
     Collection<MetricData> collected = reader.collectAllMetrics();
@@ -1057,7 +1068,7 @@ public final class StorageMetricsContextTest {
       throws IOException {
     StorageMetricsContext context = metrics.createMultiStepContext("WriteObject");
 
-    BaseStorageWriteChannel<BlobInfo> channel = createTestWriteChannel(context, metrics, true);
+    BaseStorageWriteChannel<BlobInfo> channel = createTestWriteChannel(context, metrics, true, -1);
     channel.write(ByteBuffer.wrap(new byte[128]));
     channel.write(ByteBuffer.wrap(new byte[384]));
     assertThrows(StorageException.class, channel::close);
@@ -1073,11 +1084,177 @@ public final class StorageMetricsContextTest {
   }
 
   @Test
+  public void baseStorageWriteChannel_recordsPartiallyConsumedBytes_whenWriteThrows()
+      throws IOException {
+    StorageMetricsContext context = metrics.createMultiStepContext("WriteObject");
+    BaseStorageWriteChannel<BlobInfo> channel =
+        createTestWriteChannel(context, metrics, false, 256);
+
+    assertThrows(IOException.class, () -> channel.write(ByteBuffer.wrap(new byte[600])));
+    channel.close();
+
+    Collection<MetricData> collected = reader.collectAllMetrics();
+    HistogramPointData point =
+        getSingleHistogramPoint(
+            collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE);
+    assertThat(point.getCount()).isEqualTo(1L);
+    assertThat(point.getSum()).isEqualTo(256.0);
+    LongPointData opPoint =
+        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS);
+    assertThat(opPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+        .isEqualTo(StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
+  }
+
+  @Test
+  public void storageImpl_createBytes_recordsRequestBodySize() {
+    StorageImpl storage = createMockHttpStorage(null, true);
+    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
+
+    storage.create(blobInfo, new byte[100]);
+
+    assertHttpRequestBodySize(100L);
+  }
+
+  @Test
   @SuppressWarnings("deprecation")
-  public void storageImpl_writeMethods_recordRequestBodySize_andPcuHookSuppresses()
-      throws Exception {
-    StorageRpcFactory rpcFactoryMock = mock(StorageRpcFactory.class);
+  public void storageImpl_createInputStream_recordsRequestBodySize() {
+    StorageImpl storage = createMockHttpStorage(null, true);
+    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
+
+    storage.create(blobInfo, new ByteArrayInputStream(new byte[200]));
+
+    assertHttpRequestBodySize(200L);
+  }
+
+  @Test
+  @SuppressWarnings("deprecation")
+  public void
+      storageImpl_createInputStream_whenStreamThrowsMidCopy_recordsPartialRequestBodySize() {
+    StorageImpl storage = createMockHttpStorage(null, true);
+    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
+    // Cross ByteStreams.copy's 8 KiB buffer before failing.
+    int bytesBeforeFailure = 3 * 8192 + 17;
+    InputStream failingStream =
+        new SequenceInputStream(
+            new ByteArrayInputStream(new byte[bytesBeforeFailure]),
+            new InputStream() {
+              @Override
+              public int read() throws IOException {
+                throw new IOException("simulated stream failure");
+              }
+            });
+
+    assertThrows(StorageException.class, () -> storage.create(blobInfo, failingStream));
+
+    assertHttpRequestBodySize(bytesBeforeFailure);
+    LongPointData opPoint =
+        getSinglePoint(
+            reader.collectAllMetrics(), StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS);
+    assertThat(opPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
+        .isEqualTo("WriteObject");
+    assertThat(opPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+        .isNotEqualTo(StorageErrorTypeMapper.STATUS_OK);
+  }
+
+  @Test
+  @SuppressWarnings("deprecation")
+  public void storageImpl_createInputStream_whenMetricsDisabled_doesNotWrapStream() {
     StorageRpc storageRpcMock = mock(StorageRpc.class);
+    StorageImpl storage = createMockHttpStorage(storageRpcMock, false);
+    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
+    ByteArrayInputStream rawStream = new ByteArrayInputStream(new byte[64]);
+
+    storage.create(blobInfo, rawStream);
+
+    verify(storageRpcMock).create(any(StorageObject.class), same(rawStream), any());
+    assertThat(reader.collectAllMetrics()).isEmpty();
+  }
+
+  @Test
+  public void storageImpl_createFromInputStream_recordsRequestBodySize() throws IOException {
+    StorageImpl storage = createMockHttpStorage(null, true);
+    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
+
+    storage.createFrom(blobInfo, new ByteArrayInputStream(new byte[250]));
+
+    assertHttpRequestBodySize(250L);
+  }
+
+  @Test
+  public void storageImpl_createFromPath_recordsRequestBodySize() throws IOException {
+    StorageImpl storage = createMockHttpStorage(null, true);
+    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
+    Path file1 = tempFolder.newFile("f1.bin").toPath();
+    Files.write(file1, new byte[300]);
+
+    storage.createFrom(blobInfo, file1);
+
+    assertHttpRequestBodySize(300L);
+  }
+
+  @Test
+  public void storageImpl_createEmptyBlob_recordsZeroRequestBodySize() {
+    StorageImpl storage = createMockHttpStorage(null, true);
+    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
+
+    storage.create(blobInfo);
+
+    assertHttpRequestBodySize(0L);
+  }
+
+  @Test
+  public void storageImpl_writer_recordsRequestBodySize() throws IOException {
+    StorageImpl storage = createMockHttpStorage(null, true);
+    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
+
+    try (WriteChannel writer = storage.writer(blobInfo)) {
+      writer.write(ByteBuffer.wrap(new byte[350]));
+    }
+
+    assertHttpRequestBodySize(350L);
+  }
+
+  @Test
+  public void blobWriteChannelV2_restore_recordsRestoredAndSubsequentRequestBodySize()
+      throws IOException {
+    StorageImpl storage = createMockHttpStorage(null, true);
+    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
+    int chunkSize = 256 * 1024;
+    WriteChannel initial = storage.writer(blobInfo);
+    initial.setChunkSize(chunkSize);
+    initial.write(ByteBuffer.wrap(new byte[chunkSize + 500]));
+    assertThat(((BaseStorageWriteChannel<?>) initial).getCommittedPosition()).isEqualTo(chunkSize);
+    RestorableState<WriteChannel> capturedState = initial.capture();
+
+    try (WriteChannel restored = capturedState.restore()) {
+      restored.write(ByteBuffer.wrap(new byte[200]));
+    }
+
+    assertHttpRequestBodySize(chunkSize + 500L + 200L);
+  }
+
+  @Test
+  public void storageImpl_internalDirectUpload_doesNotRecordRequestBodySize() {
+    StorageRpc storageRpcMock = mock(StorageRpc.class);
+    StorageImpl storage = createMockHttpStorage(storageRpcMock, true);
+    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
+
+    // 3-arg internalDirectUpload is the PCU part upload hook and must not emit operation metrics.
+    storage.internalDirectUpload(blobInfo, Opts.empty(), ByteBuffer.wrap(new byte[999]));
+
+    verify(storageRpcMock).create(any(StorageObject.class), any(InputStream.class), any());
+    Collection<MetricData> collected = reader.collectAllMetrics();
+    assertThat(
+            findMetric(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE))
+        .isNull();
+    assertThat(findMetric(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS))
+        .isNull();
+  }
+
+  private StorageImpl createMockHttpStorage(
+      @Nullable StorageRpc customRpcMock, boolean enableOtelMetrics) {
+    StorageRpcFactory rpcFactoryMock = mock(StorageRpcFactory.class);
+    StorageRpc storageRpcMock = customRpcMock != null ? customRpcMock : mock(StorageRpc.class);
     when(rpcFactoryMock.create(any(StorageOptions.class))).thenReturn(storageRpcMock);
     when(storageRpcMock.create(any(StorageObject.class), any(InputStream.class), any()))
         .thenAnswer(
@@ -1096,12 +1273,20 @@ public final class StorageMetricsContextTest {
             return new MockLowLevelHttpRequest(url) {
               @Override
               public LowLevelHttpResponse execute() {
-                long uploadedLen = getContentLength();
+                String contentRange = getFirstHeaderValue("content-range");
+                if (contentRange != null && contentRange.endsWith("/*")) {
+                  String[] rangeParts = contentRange.substring("bytes ".length()).split("/");
+                  return new MockLowLevelHttpResponse()
+                      .setStatusCode(308)
+                      .addHeader("Range", "bytes=" + rangeParts[0]);
+                }
+                long totalSize = getContentLength();
+                if (contentRange != null && contentRange.contains("/")) {
+                  totalSize = Long.parseLong(contentRange.substring(contentRange.indexOf('/') + 1));
+                }
                 String json =
                     String.format(
-                        Locale.US,
-                        "{\"bucket\":\"b\",\"name\":\"n\",\"size\":\"%d\"}",
-                        uploadedLen);
+                        Locale.US, "{\"bucket\":\"b\",\"name\":\"n\",\"size\":\"%d\"}", totalSize);
                 return new MockLowLevelHttpResponse()
                     .setStatusCode(200)
                     .setContentType("application/json; charset=UTF-8")
@@ -1122,32 +1307,23 @@ public final class StorageMetricsContextTest {
             .setCredentials(NoCredentials.getInstance())
             .setServiceRpcFactory(rpcFactoryMock)
             .setRetrySettings(ServiceOptions.getNoRetrySettings())
-            .setEnableOtelMetrics(true)
+            .setEnableOtelMetrics(enableOtelMetrics)
             .setMeterProvider(provider)
             .build();
-    StorageImpl storage = (StorageImpl) options.getService();
-    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
+    return (StorageImpl) options.getService();
+  }
 
-    // 1. create(BlobInfo, byte[]) -> 100 bytes
-    storage.create(blobInfo, new byte[100]);
-    // 2. create(BlobInfo, InputStream) -> 200 bytes
-    storage.create(blobInfo, new ByteArrayInputStream(new byte[200]));
-    // 3. createFrom(BlobInfo, Path) -> 300 bytes
-    Path file1 = tempFolder.newFile("f1.bin").toPath();
-    Files.write(file1, new byte[300]);
-    storage.createFrom(blobInfo, file1);
-    // 4. create(BlobInfo) -> 0 bytes
-    storage.create(blobInfo);
-    // 5. 3-arg internalDirectUpload (PCU part upload hook) -> must NOT record request.body.size
-    storage.internalDirectUpload(blobInfo, Opts.empty(), ByteBuffer.wrap(new byte[999]));
-
-    Collection<MetricData> collected = reader.collectAllMetrics();
+  private void assertHttpRequestBodySize(long expectedBytes) {
     HistogramPointData point =
         getSingleHistogramPoint(
-            collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE);
-    assertThat(point.getCount()).isEqualTo(4L);
-    assertThat(point.getSum()).isEqualTo(600.0);
-    Attributes attrs = point.getAttributes();
+            reader.collectAllMetrics(),
+            StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE);
+    assertThat(point.getCount()).isEqualTo(1L);
+    assertThat(point.getSum()).isEqualTo((double) expectedBytes);
+    assertHttpRequestBodySizeAttributes(point.getAttributes());
+  }
+
+  private static void assertHttpRequestBodySizeAttributes(Attributes attrs) {
     assertThat(attrs.asMap().keySet())
         .containsExactly(
             StorageClientMetrics.KEY_GCP_CLIENT_SERVICE,
@@ -1162,133 +1338,6 @@ public final class StorageMetricsContextTest {
         .isEqualTo("storage.googleapis.com");
     assertThat(attrs.get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION)).isEqualTo("WriteObject");
     assertThat(attrs.get(StorageClientMetrics.KEY_GCP_CLIENT_METHOD)).isEqualTo("WriteObject");
-  }
-
-  @Test
-  public void grpcStorageImpl_writeMethods_recordRequestBodySize_andPcuHookSuppresses()
-      throws Exception {
-    StorageGrpc.StorageImplBase service =
-        new StorageGrpc.StorageImplBase() {
-          @Override
-          public void startResumableWrite(
-              StartResumableWriteRequest request,
-              StreamObserver<StartResumableWriteResponse> responseObserver) {
-            responseObserver.onNext(
-                StartResumableWriteResponse.newBuilder().setUploadId("upload-1").build());
-            responseObserver.onCompleted();
-          }
-
-          @Override
-          public StreamObserver<WriteObjectRequest> writeObject(
-              StreamObserver<WriteObjectResponse> responseObserver) {
-            return new StreamObserver<WriteObjectRequest>() {
-              long totalSize = 0;
-
-              @Override
-              public void onNext(WriteObjectRequest value) {
-                totalSize += value.getChecksummedData().getContent().size();
-              }
-
-              @Override
-              public void onError(Throwable t) {}
-
-              @Override
-              public void onCompleted() {
-                responseObserver.onNext(
-                    WriteObjectResponse.newBuilder()
-                        .setResource(
-                            com.google.storage.v2.Object.newBuilder()
-                                .setBucket("projects/_/buckets/b")
-                                .setName("n")
-                                .setSize(totalSize)
-                                .build())
-                        .build());
-                responseObserver.onCompleted();
-              }
-            };
-          }
-        };
-
-    Server server =
-        NettyServerBuilder.forAddress(new InetSocketAddress("127.0.0.1", 0))
-            .addService(service)
-            .build()
-            .start();
-    try {
-      String endpoint = String.format(Locale.US, "http://127.0.0.1:%d", server.getPort());
-      GrpcStorageOptions options =
-          StorageOptions.grpc()
-              .setHost(endpoint)
-              .setProjectId("test-proj")
-              .setCredentials(NoCredentials.getInstance())
-              .setEnableGrpcClientMetrics(false)
-              .setAttemptDirectPath(false)
-              .setRetrySettings(ServiceOptions.getNoRetrySettings())
-              .setEnableOtelMetrics(true)
-              .setMeterProvider(provider)
-              .build();
-      try (GrpcStorageImpl storage = (GrpcStorageImpl) options.getService()) {
-        BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
-
-        // 1. create(BlobInfo, byte[]) -> 120 bytes
-        storage.create(blobInfo, new byte[120]);
-        // 2. create(BlobInfo, InputStream) -> 230 bytes
-        storage.create(blobInfo, new ByteArrayInputStream(new byte[230]));
-        // 3. createFrom(BlobInfo, InputStream) -> 340 bytes
-        storage.createFrom(blobInfo, new ByteArrayInputStream(new byte[340]));
-        // 4. createFrom(BlobInfo, Path) / internalCreateFrom -> 410 bytes
-        Path file = tempFolder.newFile("grpc.bin").toPath();
-        Files.write(file, new byte[410]);
-        storage.createFrom(blobInfo, file);
-        // 5. writer(BlobInfo) -> 500 bytes
-        try (WriteChannel writer = storage.writer(blobInfo)) {
-          writer.write(ByteBuffer.wrap(new byte[500]));
-        }
-        // 6. 3-arg internalDirectUpload (PCU hook) -> must NOT record request.body.size
-        storage.internalDirectUpload(blobInfo, Opts.empty(), ByteBuffer.wrap(new byte[777]));
-
-        // 7. internalCreateFrom with nonexistent Path -> throws NoSuchFileException before creating
-        // multiContext, so it must NOT record a 0 B request.body.size sample or a WriteObject op
-        Path missingPath = tempFolder.getRoot().toPath().resolve("does-not-exist.bin");
-        assertThrows(
-            NoSuchFileException.class,
-            () -> storage.internalCreateFrom(missingPath, blobInfo, Opts.empty()));
-
-        Collection<MetricData> collected = reader.collectAllMetrics();
-        HistogramPointData bodyPoint =
-            getSingleHistogramPoint(
-                collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE);
-        // 5 successful WriteObject ops (1600 B total); missingPath threw before creating context
-        assertThat(bodyPoint.getCount()).isEqualTo(5L);
-        assertThat(bodyPoint.getSum()).isEqualTo(1600.0);
-        Attributes attrs = bodyPoint.getAttributes();
-        assertThat(attrs.asMap().keySet())
-            .containsExactly(
-                StorageClientMetrics.KEY_GCP_CLIENT_SERVICE,
-                StorageClientMetrics.KEY_GCP_CLIENT_VERSION,
-                StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT,
-                StorageClientMetrics.KEY_RPC_SYSTEM_NAME,
-                StorageClientMetrics.KEY_SERVER_ADDRESS,
-                StorageClientMetrics.KEY_GCP_STORAGE_OPERATION,
-                StorageClientMetrics.KEY_GCP_CLIENT_METHOD);
-        assertThat(attrs.get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME)).isEqualTo("grpc");
-        assertThat(attrs.get(StorageClientMetrics.KEY_SERVER_ADDRESS)).isEqualTo("127.0.0.1");
-        assertThat(attrs.get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
-            .isEqualTo("WriteObject");
-        assertThat(attrs.get(StorageClientMetrics.KEY_GCP_CLIENT_METHOD)).isEqualTo("WriteObject");
-
-        MetricData opsMetric =
-            findMetric(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS);
-        assertThat(opsMetric).isNotNull();
-        long totalOps =
-            opsMetric.getLongSumData().getPoints().stream()
-                .mapToLong(LongPointData::getValue)
-                .sum();
-        assertThat(totalOps).isEqualTo(5L);
-      }
-    } finally {
-      server.shutdownNow().awaitTermination(5, TimeUnit.SECONDS);
-    }
   }
 
   @Test
@@ -1326,6 +1375,11 @@ public final class StorageMetricsContextTest {
             findMetric(
                 collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RESPONSE_BODY_SIZE))
         .isNull();
+    LongPointData opPoint =
+        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS);
+    assertThat(opPoint.getValue()).isEqualTo(1L);
+    assertThat(opPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
+        .isEqualTo("WriteObject");
   }
 
   @Test
@@ -1382,7 +1436,7 @@ public final class StorageMetricsContextTest {
 
     byte[] payload = new byte[100];
     try (StorageReadChannel ignored = new FakeStorageReadChannel(payload, null, context, metrics)) {
-      // Close immediately without reading any bytes
+      // Close immediately without reading any bytes.
     }
 
     Collection<MetricData> collected = reader.collectAllMetrics();
@@ -1396,89 +1450,74 @@ public final class StorageMetricsContextTest {
   }
 
   @Test
-  public void baseStorageReadChannel_recordsPartialBytesAndError_whenMidStreamErrorOccurs() {
+  public void baseStorageReadChannel_recordsPartialBytesAndError_whenMidStreamErrorOccurs()
+      throws IOException {
     StorageMetricsContext context = metrics.createMultiStepContext("ReadObject");
 
     byte[] payload = new byte[64];
     StorageException midStreamError = new StorageException(503, "Service Unavailable");
-    IOException thrown =
-        assertThrows(
-            IOException.class,
-            () -> {
-              try (StorageReadChannel channel =
-                  new FakeStorageReadChannel(payload, midStreamError, context, metrics)) {
-                ByteBuffer buf = ByteBuffer.allocate(16);
-                assertThat(channel.read(buf)).isEqualTo(16);
-                buf.clear();
-                channel.read(buf);
-              }
-            });
-    assertThat(thrown).hasCauseThat().isSameInstanceAs(midStreamError);
+    try (StorageReadChannel channel =
+        new FakeStorageReadChannel(payload, midStreamError, context, metrics)) {
+      ByteBuffer buf = ByteBuffer.allocate(16);
+      assertThat(channel.read(buf)).isEqualTo(16);
+      buf.clear();
+      IOException thrown = assertThrows(IOException.class, () -> channel.read(buf));
+      assertThat(thrown).hasCauseThat().isSameInstanceAs(midStreamError);
+    }
 
-    Collection<MetricData> collected = reader.collectAllMetrics();
-    HistogramPointData point =
-        getSingleHistogramPoint(
-            collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RESPONSE_BODY_SIZE);
-    assertThat(point.getCount()).isEqualTo(1L);
-    assertThat(point.getSum()).isEqualTo(16.0);
-
-    LongPointData opPoint =
-        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS);
-    assertThat(opPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
-        .isEqualTo(StorageErrorTypeMapper.STATUS_UNAVAILABLE);
+    assertResponseBodySize(16L, StorageErrorTypeMapper.STATUS_UNAVAILABLE);
   }
 
   @Test
   public void storageImpl_readAllBytes_recordsResponseBodySize() {
-    StorageRpc storageRpc = mock(StorageRpc.class);
-    StorageRpcFactory rpcFactory = options -> storageRpc;
-
     byte[] payload = "response-body-bytes".getBytes(StandardCharsets.UTF_8);
-    when(storageRpc.load(any(StorageObject.class), anyMap()))
-        .thenAnswer(
-            inv -> {
-              StorageObject obj = inv.getArgument(0);
-              if ("fail".equals(obj.getName())) {
-                throw new StorageException(403, "Forbidden");
-              }
-              return payload;
-            });
-
-    HttpStorageOptions options =
-        HttpStorageOptions.newBuilder()
-            .setProjectId("test-proj")
-            .setCredentials(NoCredentials.getInstance())
-            .setServiceRpcFactory(rpcFactory)
-            .setRetrySettings(ServiceOptions.getNoRetrySettings())
-            .setMeterProvider(provider)
-            .setEnableOtelMetrics(true)
-            .build();
-    Storage storage = options.getService();
+    StorageRpc storageRpc = mock(StorageRpc.class);
+    when(storageRpc.load(any(StorageObject.class), anyMap())).thenReturn(payload);
+    Storage storage = createMockHttpReadStorage(storageRpc, true);
 
     byte[] actual = storage.readAllBytes(BlobId.of("b", "ok"));
     assertThat(actual).isEqualTo(payload);
 
-    HistogramPointData point =
-        getSingleHistogramPoint(
-            reader.collectAllMetrics(),
-            StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RESPONSE_BODY_SIZE);
-    assertThat(point.getCount()).isEqualTo(1L);
-    assertThat(point.getSum()).isEqualTo((double) payload.length);
+    assertResponseBodySize(payload.length, StorageErrorTypeMapper.STATUS_OK);
+  }
+
+  @Test
+  public void storageImpl_readAllBytes_whenEmptyBlob_recordsZeroResponseBodySize() {
+    StorageRpc storageRpc = mock(StorageRpc.class);
+    when(storageRpc.load(any(StorageObject.class), anyMap())).thenReturn(new byte[0]);
+    Storage storage = createMockHttpReadStorage(storageRpc, true);
+
+    assertThat(storage.readAllBytes(BlobId.of("b", "empty"))).isEmpty();
+
+    assertResponseBodySize(0L, StorageErrorTypeMapper.STATUS_OK);
+  }
+
+  @Test
+  public void storageImpl_readAllBytes_whenFailed_recordsZeroResponseBodySizeAndError() {
+    StorageRpc storageRpc = mock(StorageRpc.class);
+    when(storageRpc.load(any(StorageObject.class), anyMap()))
+        .thenThrow(new StorageException(403, "Forbidden"));
+    Storage storage = createMockHttpReadStorage(storageRpc, true);
 
     assertThrows(StorageException.class, () -> storage.readAllBytes(BlobId.of("b", "fail")));
-    HistogramPointData afterFailPoint =
-        getSingleHistogramPoint(
-            reader.collectAllMetrics(),
-            StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RESPONSE_BODY_SIZE);
-    assertThat(afterFailPoint.getCount()).isEqualTo(2L);
-    assertThat(afterFailPoint.getSum()).isEqualTo((double) payload.length);
+
+    assertResponseBodySize(0L, "PERMISSION_DENIED");
+  }
+
+  @Test
+  public void storageImpl_readAllBytes_whenMetricsDisabled_doesNotEmitMetrics() {
+    byte[] payload = "response-body-bytes".getBytes(StandardCharsets.UTF_8);
+    StorageRpc storageRpc = mock(StorageRpc.class);
+    when(storageRpc.load(any(StorageObject.class), anyMap())).thenReturn(payload);
+    Storage storage = createMockHttpReadStorage(storageRpc, false);
+
+    assertThat(storage.readAllBytes(BlobId.of("b", "ok"))).isEqualTo(payload);
+    assertThat(reader.collectAllMetrics()).isEmpty();
   }
 
   @Test
   public void storageImpl_downloadTo_recordsResponseBodySize_acrossRetriesWithoutDoubleCounting() {
     StorageRpc storageRpc = mock(StorageRpc.class);
-    StorageRpcFactory rpcFactory = options -> storageRpc;
-
     byte[] payload =
         "0123456789abcdefghij0123456789abcdefghij0123456789".getBytes(StandardCharsets.UTF_8);
     AtomicInteger callCount = new AtomicInteger(0);
@@ -1501,7 +1540,7 @@ public final class StorageMetricsContextTest {
         HttpStorageOptions.newBuilder()
             .setProjectId("test-proj")
             .setCredentials(NoCredentials.getInstance())
-            .setServiceRpcFactory(rpcFactory)
+            .setServiceRpcFactory(ignored -> storageRpc)
             .setRetrySettings(
                 RetrySettings.newBuilder()
                     .setMaxAttempts(3)
@@ -1519,105 +1558,176 @@ public final class StorageMetricsContextTest {
     assertThat(out.toByteArray()).isEqualTo(payload);
     assertThat(callCount.get()).isEqualTo(2);
 
-    Collection<MetricData> collected = reader.collectAllMetrics();
-    HistogramPointData point =
-        getSingleHistogramPoint(
-            collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RESPONSE_BODY_SIZE);
-    assertThat(point.getCount()).isEqualTo(1L);
-    assertThat(point.getSum()).isEqualTo((double) payload.length);
+    assertResponseBodySize(payload.length, StorageErrorTypeMapper.STATUS_OK);
   }
 
   @Test
-  public void blobReadSessionAdapter_recordsResponseBodySizeOnClose_acrossProjections()
-      throws Exception {
-    StorageMetricsContext context = metrics.createMultiStepContext("ReadObject");
+  public void storageImpl_downloadTo_recordsPartialResponseBodySize_whenTerminalFailureOccurs() {
+    StorageRpc storageRpc = mock(StorageRpc.class);
+    byte[] partial = new byte[24];
+    doAnswer(
+            invocation -> {
+              OutputStream out = invocation.getArgument(3);
+              out.write(partial);
+              throw new StorageException(403, "Forbidden after partial download");
+            })
+        .when(storageRpc)
+        .read(any(StorageObject.class), anyMap(), anyLong(), any(OutputStream.class));
+    Storage storage = createMockHttpReadStorage(storageRpc, true);
 
-    byte[] futureBytesPayload = new byte[25];
-    ByteString byteStringPayload = ByteString.copyFrom(new byte[15]);
-    byte[] channelPayload = new byte[40];
-    byte[] seekablePayload = new byte[30];
-    Path seekableFile = tempFolder.newFile("seekable.bin").toPath();
-    Files.write(seekableFile, seekablePayload);
+    ByteArrayOutputStream out = new ByteArrayOutputStream();
+    assertThrows(StorageException.class, () -> storage.downloadTo(BlobId.of("b", "fail"), out));
+    assertThat(out.size()).isEqualTo(partial.length);
 
-    ObjectReadSession fakeSession =
-        new ObjectReadSession() {
+    assertResponseBodySize(partial.length, "PERMISSION_DENIED");
+  }
+
+  @Test
+  public void storageImpl_reader_recordsResponseBodySize() throws IOException {
+    byte[] payload = "http-reader-payload".getBytes(StandardCharsets.UTF_8);
+    StorageRpc storageRpc = mock(StorageRpc.class);
+    MockHttpTransport readTransport =
+        new MockHttpTransport() {
           @Override
-          public com.google.storage.v2.Object getResource() {
-            return com.google.storage.v2.Object.getDefaultInstance();
-          }
-
-          @SuppressWarnings("unchecked")
-          @Override
-          public <Projection> Projection readAs(ReadProjectionConfig<Projection> config) {
-            if (config instanceof ReadAsFutureBytes) {
-              return (Projection) ApiFutures.immediateFuture(futureBytesPayload);
-            }
-            if (config instanceof ReadAsFutureByteString) {
-              DisposableByteString dbs =
-                  new DisposableByteString() {
-                    @Override
-                    public ByteString byteString() {
-                      return byteStringPayload;
-                    }
-
-                    @Override
-                    public void close() {}
-                  };
-              return (Projection) ApiFutures.immediateFuture(dbs);
-            }
-            if (config instanceof ReadAsChannel) {
-              return (Projection)
-                  StorageByteChannels.readable()
-                      .asScatteringByteChannel(
-                          Channels.newChannel(new ByteArrayInputStream(channelPayload)));
-            }
-            if (config instanceof ReadAsSeekableChannel) {
-              try {
-                return (Projection) FileChannel.open(seekableFile, StandardOpenOption.READ);
-              } catch (IOException e) {
-                throw new UncheckedIOException(e);
+          public LowLevelHttpRequest buildRequest(String method, String url) {
+            return new MockLowLevelHttpRequest(url) {
+              @Override
+              public LowLevelHttpResponse execute() {
+                return new MockLowLevelHttpResponse()
+                    .setStatusCode(200)
+                    .addHeader("Content-Length", Integer.toString(payload.length))
+                    .setContent(payload);
               }
-            }
-            throw new UnsupportedOperationException("Unexpected config: " + config);
+            };
+          }
+        };
+    com.google.api.services.storage.Storage apiary =
+        new com.google.api.services.storage.Storage(
+            readTransport, GsonFactory.getDefaultInstance(), null);
+    when(storageRpc.getStorage()).thenReturn(apiary);
+    Storage storage = createMockHttpReadStorage(storageRpc, true);
+
+    try (ReadChannel channel = storage.reader(BlobId.of("b", "o"))) {
+      ByteArrayOutputStream actual = new ByteArrayOutputStream();
+      ByteStreams.copy(channel, Channels.newChannel(actual));
+      assertThat(actual.toByteArray()).isEqualTo(payload);
+    }
+
+    assertResponseBodySize(payload.length, StorageErrorTypeMapper.STATUS_OK);
+  }
+
+  @Test
+  public void blobReadSessionAdapter_recordsResponseBodySize_asFutureBytes() throws Exception {
+    StorageMetricsContext context = metrics.createMultiStepContext("ReadObject");
+    ObjectReadSession fake = fakeSession(config -> ApiFutures.immediateFuture(new byte[25]));
+
+    try (BlobReadSession session =
+        BlobReadSessionAdapter.wrap(ApiFutures.immediateFuture(fake), context, metrics).get()) {
+      assertThat(session.readAs(ReadProjectionConfigs.asFutureBytes()).get()).hasLength(25);
+    }
+
+    assertResponseBodySize(25L, StorageErrorTypeMapper.STATUS_OK);
+  }
+
+  @Test
+  public void blobReadSessionAdapter_recordsResponseBodySize_asFutureByteString() throws Exception {
+    StorageMetricsContext context = metrics.createMultiStepContext("ReadObject");
+    DisposableByteString dbs =
+        new DisposableByteString() {
+          @Override
+          public ByteString byteString() {
+            return ByteString.copyFrom(new byte[15]);
           }
 
           @Override
           public void close() {}
         };
+    ObjectReadSession fake = fakeSession(config -> ApiFutures.immediateFuture(dbs));
 
-    ApiFuture<BlobReadSession> wrapped =
-        BlobReadSessionAdapter.wrap(ApiFutures.immediateFuture(fakeSession), context, metrics);
-    try (BlobReadSession session = wrapped.get()) {
-      byte[] b1 = session.readAs(ReadProjectionConfigs.asFutureBytes()).get();
-      assertThat(b1).hasLength(25);
-
-      try (DisposableByteString dbs =
+    try (BlobReadSession session =
+        BlobReadSessionAdapter.wrap(ApiFutures.immediateFuture(fake), context, metrics).get()) {
+      try (DisposableByteString result =
           session.readAs(ReadProjectionConfigs.asFutureByteString()).get()) {
-        assertThat(dbs.byteString().size()).isEqualTo(15);
+        assertThat(result.byteString().size()).isEqualTo(15);
       }
+    }
 
-      // Partial read from ScatteringByteChannel across all 3 read overloads (4 + 3 + 3 = 10 of 40
-      // bytes)
+    assertResponseBodySize(15L, StorageErrorTypeMapper.STATUS_OK);
+  }
+
+  @Test
+  public void blobReadSessionAdapter_recordsResponseBodySize_asChannel() throws Exception {
+    StorageMetricsContext context = metrics.createMultiStepContext("ReadObject");
+    ObjectReadSession fake =
+        fakeSession(
+            config ->
+                StorageByteChannels.readable()
+                    .asScatteringByteChannel(
+                        Channels.newChannel(new ByteArrayInputStream(new byte[40]))));
+
+    try (BlobReadSession session =
+        BlobReadSessionAdapter.wrap(ApiFutures.immediateFuture(fake), context, metrics).get()) {
+      // Partial read across all 3 ScatteringByteChannel.read overloads (4 + 3 + 3 = 10 of 40 B).
       try (ScatteringByteChannel ch = session.readAs(ReadProjectionConfigs.asChannel())) {
         assertThat(ch.read(ByteBuffer.allocate(4))).isEqualTo(4);
         assertThat(ch.read(new ByteBuffer[] {ByteBuffer.allocate(3)})).isEqualTo(3L);
         assertThat(ch.read(new ByteBuffer[] {ByteBuffer.allocate(3)}, 0, 1)).isEqualTo(3L);
       }
+    }
 
-      // Read 12 bytes from SeekableByteChannel
+    assertResponseBodySize(10L, StorageErrorTypeMapper.STATUS_OK);
+  }
+
+  @Test
+  public void blobReadSessionAdapter_recordsResponseBodySize_asSeekableChannel() throws Exception {
+    StorageMetricsContext context = metrics.createMultiStepContext("ReadObject");
+    Path seekableFile = tempFolder.newFile("seekable.bin").toPath();
+    Files.write(seekableFile, new byte[30]);
+    ObjectReadSession fake =
+        fakeSession(
+            config -> {
+              try {
+                return FileChannel.open(seekableFile, StandardOpenOption.READ);
+              } catch (IOException e) {
+                throw new UncheckedIOException(e);
+              }
+            });
+
+    try (BlobReadSession session =
+        BlobReadSessionAdapter.wrap(ApiFutures.immediateFuture(fake), context, metrics).get()) {
       try (SeekableByteChannel seekable =
           session.readAs(ReadProjectionConfigs.asSeekableChannel())) {
-        ByteBuffer dst = ByteBuffer.allocate(12);
-        assertThat(seekable.read(dst)).isEqualTo(12);
+        assertThat(seekable.read(ByteBuffer.allocate(12))).isEqualTo(12);
       }
     }
 
-    Collection<MetricData> collected = reader.collectAllMetrics();
-    HistogramPointData point =
-        getSingleHistogramPoint(
-            collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RESPONSE_BODY_SIZE);
-    assertThat(point.getCount()).isEqualTo(1L);
-    assertThat(point.getSum()).isEqualTo(25.0 + 15.0 + 10.0 + 12.0);
+    assertResponseBodySize(12L, StorageErrorTypeMapper.STATUS_OK);
+  }
+
+  @Test
+  public void blobReadSessionAdapter_sumsResponseBodySizeAcrossProjectionsInOneSession()
+      throws Exception {
+    StorageMetricsContext context = metrics.createMultiStepContext("ReadObject");
+    ObjectReadSession fake =
+        fakeSession(
+            config -> {
+              if (config instanceof ReadAsFutureBytes) {
+                return ApiFutures.immediateFuture(new byte[25]);
+              }
+              return StorageByteChannels.readable()
+                  .asScatteringByteChannel(
+                      Channels.newChannel(new ByteArrayInputStream(new byte[20])));
+            });
+
+    try (BlobReadSession session =
+        BlobReadSessionAdapter.wrap(ApiFutures.immediateFuture(fake), context, metrics).get()) {
+      assertThat(session.readAs(ReadProjectionConfigs.asFutureBytes()).get()).hasLength(25);
+      try (ScatteringByteChannel ch = session.readAs(ReadProjectionConfigs.asChannel())) {
+        assertThat(ch.read(ByteBuffer.allocate(11))).isEqualTo(11);
+      }
+    }
+
+    assertResponseBodySize(36L, StorageErrorTypeMapper.STATUS_OK);
   }
 
   @Test
@@ -1630,48 +1740,34 @@ public final class StorageMetricsContextTest {
 
     assertThrows(ExecutionException.class, wrapped::get);
 
-    Collection<MetricData> collected = reader.collectAllMetrics();
-    HistogramPointData point =
-        getSingleHistogramPoint(
-            collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RESPONSE_BODY_SIZE);
-    assertThat(point.getCount()).isEqualTo(1L);
-    assertThat(point.getSum()).isEqualTo(0.0);
-    LongPointData opPoint =
-        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS);
-    assertThat(opPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
-        .isEqualTo(StorageErrorTypeMapper.STATUS_NOT_FOUND);
+    assertResponseBodySize(0L, StorageErrorTypeMapper.STATUS_NOT_FOUND);
   }
 
   @Test
-  public void
-      blobReadSessionAdapter_recordsPartialBytesAndErrorType_whenProjectionFailsBeforeClose()
-          throws Exception {
-    // 1. Async projection (asFutureBytes) fails after an earlier successful read
+  public void blobReadSessionAdapter_recordsZeroResponseBodySizeAndCancelled_whenOpenCancelled() {
+    StorageMetricsContext context = metrics.createMultiStepContext("ReadObject");
+    SettableApiFuture<ObjectReadSession> pendingOpen = SettableApiFuture.create();
+    ApiFuture<BlobReadSession> wrapped = BlobReadSessionAdapter.wrap(pendingOpen, context, metrics);
+
+    assertThat(wrapped.cancel(true)).isTrue();
+
+    assertResponseBodySize(0L, StorageErrorTypeMapper.STATUS_CANCELLED);
+  }
+
+  @Test
+  public void blobReadSessionAdapter_recordsPartialBytesAndErrorType_whenFutureProjectionFails()
+      throws Exception {
     StorageMetricsContext asyncContext = metrics.createMultiStepContext("ReadObject");
     AtomicInteger futureCalls = new AtomicInteger(0);
     ObjectReadSession failingFutureSession =
-        new ObjectReadSession() {
-          @Override
-          public com.google.storage.v2.Object getResource() {
-            return com.google.storage.v2.Object.getDefaultInstance();
-          }
-
-          @SuppressWarnings("unchecked")
-          @Override
-          public <Projection> Projection readAs(ReadProjectionConfig<Projection> config) {
-            if (config instanceof ReadAsFutureBytes) {
+        fakeSession(
+            config -> {
               if (futureCalls.incrementAndGet() == 1) {
-                return (Projection) ApiFutures.immediateFuture(new byte[25]);
+                return ApiFutures.immediateFuture(new byte[25]);
               }
-              return (Projection)
-                  ApiFutures.immediateFailedFuture(Status.PERMISSION_DENIED.asRuntimeException());
-            }
-            throw new UnsupportedOperationException("Unexpected config: " + config);
-          }
-
-          @Override
-          public void close() {}
-        };
+              return ApiFutures.immediateFailedFuture(
+                  Status.PERMISSION_DENIED.asRuntimeException());
+            });
 
     try (BlobReadSession session =
         BlobReadSessionAdapter.wrap(
@@ -1682,71 +1778,91 @@ public final class StorageMetricsContextTest {
       assertThrows(ExecutionException.class, failedRead::get);
     }
 
-    Collection<MetricData> collected = reader.collectAllMetrics();
-    HistogramPointData asyncBodyPoint =
-        getSingleHistogramPoint(
-            collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RESPONSE_BODY_SIZE);
-    assertThat(asyncBodyPoint.getCount()).isEqualTo(1L);
-    assertThat(asyncBodyPoint.getSum()).isEqualTo(25.0);
-    LongPointData asyncOpPoint =
-        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS);
-    assertThat(asyncOpPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
-        .isEqualTo("PERMISSION_DENIED");
+    assertResponseBodySize(25L, "PERMISSION_DENIED");
     HistogramPointData asyncDurationPoint =
-        getSingleHistogramPoint(collected, StorageClientMetrics.METRIC_GCP_CLIENT_REQUEST_DURATION);
+        getSingleHistogramPoint(
+            reader.collectAllMetrics(), StorageClientMetrics.METRIC_GCP_CLIENT_REQUEST_DURATION);
     assertThat(asyncDurationPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
         .isEqualTo("PERMISSION_DENIED");
+  }
 
-    // 2. Channel projection throws IOException wrapping coalesced StorageException mid-stream
-    resetMetrics();
+  @Test
+  public void
+      blobReadSessionAdapter_doesNotOverwriteSuccess_whenFutureFailsWithAsyncSessionClosedException()
+          throws Exception {
+    StorageMetricsContext context = metrics.createMultiStepContext("ReadObject");
+    ObjectReadSession closingSession =
+        fakeSession(
+            config ->
+                ApiFutures.immediateFailedFuture(
+                    new StorageException(
+                        0,
+                        "Parent stream shutdown",
+                        new AsyncSessionClosedException("Session already closed"))));
+
+    try (BlobReadSession session =
+        BlobReadSessionAdapter.wrap(ApiFutures.immediateFuture(closingSession), context, metrics)
+            .get()) {
+      ApiFuture<byte[]> readFuture = session.readAs(ReadProjectionConfigs.asFutureBytes());
+      assertThrows(ExecutionException.class, readFuture::get);
+    }
+
+    assertResponseBodySize(0L, StorageErrorTypeMapper.STATUS_OK);
+  }
+
+  @Test
+  public void blobReadSessionAdapter_recordsError_whenReadAsThrowsSynchronously() throws Exception {
+    StorageMetricsContext context = metrics.createMultiStepContext("ReadObject");
+    ObjectReadSession throwingSession =
+        fakeSession(
+            config -> {
+              throw new StorageException(403, "Forbidden");
+            });
+
+    try (BlobReadSession session =
+        BlobReadSessionAdapter.wrap(ApiFutures.immediateFuture(throwingSession), context, metrics)
+            .get()) {
+      assertThrows(
+          StorageException.class, () -> session.readAs(ReadProjectionConfigs.asFutureBytes()));
+    }
+
+    assertResponseBodySize(0L, "PERMISSION_DENIED");
+  }
+
+  @Test
+  public void blobReadSessionAdapter_recordsPartialBytesAndErrorType_whenChannelProjectionFails()
+      throws Exception {
     StorageMetricsContext channelContext = metrics.createMultiStepContext("ReadObject");
-    ObjectReadSession failingChannelSession =
-        new ObjectReadSession() {
+    ReadableByteChannel failingChannel =
+        new ReadableByteChannel() {
+          private boolean firstRead = true;
+          private boolean open = true;
+
           @Override
-          public com.google.storage.v2.Object getResource() {
-            return com.google.storage.v2.Object.getDefaultInstance();
-          }
-
-          @SuppressWarnings("unchecked")
-          @Override
-          public <Projection> Projection readAs(ReadProjectionConfig<Projection> config) {
-            if (config instanceof ReadAsChannel) {
-              ReadableByteChannel failingChannel =
-                  new ReadableByteChannel() {
-                    private boolean firstRead = true;
-                    private boolean open = true;
-
-                    @Override
-                    public int read(ByteBuffer dst) throws IOException {
-                      if (firstRead) {
-                        firstRead = false;
-                        int toCopy = Math.min(dst.remaining(), 18);
-                        dst.put(new byte[toCopy]);
-                        return toCopy;
-                      }
-                      throw new IOException(
-                          StorageException.coalesce(Status.UNAVAILABLE.asRuntimeException()));
-                    }
-
-                    @Override
-                    public boolean isOpen() {
-                      return open;
-                    }
-
-                    @Override
-                    public void close() {
-                      open = false;
-                    }
-                  };
-              return (Projection)
-                  StorageByteChannels.readable().asScatteringByteChannel(failingChannel);
+          public int read(ByteBuffer dst) throws IOException {
+            if (firstRead) {
+              firstRead = false;
+              int toCopy = Math.min(dst.remaining(), 18);
+              dst.put(new byte[toCopy]);
+              return toCopy;
             }
-            throw new UnsupportedOperationException("Unexpected config: " + config);
+            throw new IOException(
+                StorageException.coalesce(Status.UNAVAILABLE.asRuntimeException()));
           }
 
           @Override
-          public void close() {}
+          public boolean isOpen() {
+            return open;
+          }
+
+          @Override
+          public void close() {
+            open = false;
+          }
         };
+    ObjectReadSession failingChannelSession =
+        fakeSession(
+            config -> StorageByteChannels.readable().asScatteringByteChannel(failingChannel));
 
     try (BlobReadSession session =
         BlobReadSessionAdapter.wrap(
@@ -1758,23 +1874,68 @@ public final class StorageMetricsContextTest {
       }
     }
 
-    Collection<MetricData> channelCollected = reader.collectAllMetrics();
-    HistogramPointData channelBodyPoint =
-        getSingleHistogramPoint(
-            channelCollected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RESPONSE_BODY_SIZE);
-    assertThat(channelBodyPoint.getCount()).isEqualTo(1L);
-    assertThat(channelBodyPoint.getSum()).isEqualTo(18.0);
-    LongPointData channelOpPoint =
-        getSinglePoint(channelCollected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS);
-    assertThat(channelOpPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
-        .isEqualTo(StorageErrorTypeMapper.STATUS_UNAVAILABLE);
+    assertResponseBodySize(18L, StorageErrorTypeMapper.STATUS_UNAVAILABLE);
   }
 
   @Test
-  public void grpcStorageImpl_readAllBytes_recordsResponseBodySizeAndZeroOnMidStreamError()
+  public void blobReadSessionAdapter_recordsPartialBytesAndErrorType_whenChannelCloseFails()
       throws Exception {
-    // chunk1 (16 KiB) exceeds ByteStreams.copy's 8 KiB buffer so partial bytes are flushed into
-    // baos before chunk2 fails mid-stream.
+    StorageMetricsContext channelContext = metrics.createMultiStepContext("ReadObject");
+    ReadableByteChannel closeFailingChannel =
+        new ReadableByteChannel() {
+          private boolean open = true;
+
+          @Override
+          public int read(ByteBuffer dst) {
+            int toCopy = Math.min(dst.remaining(), 18);
+            dst.put(new byte[toCopy]);
+            return toCopy;
+          }
+
+          @Override
+          public boolean isOpen() {
+            return open;
+          }
+
+          @Override
+          public void close() throws IOException {
+            open = false;
+            throw new IOException(
+                StorageException.coalesce(Status.UNAVAILABLE.asRuntimeException()));
+          }
+        };
+    ObjectReadSession sessionWithCloseFailure =
+        fakeSession(
+            config -> StorageByteChannels.readable().asScatteringByteChannel(closeFailingChannel));
+
+    try (BlobReadSession session =
+        BlobReadSessionAdapter.wrap(
+                ApiFutures.immediateFuture(sessionWithCloseFailure), channelContext, metrics)
+            .get()) {
+      ScatteringByteChannel ch = session.readAs(ReadProjectionConfigs.asChannel());
+      assertThat(ch.read(ByteBuffer.allocate(32))).isEqualTo(18);
+      assertThrows(IOException.class, ch::close);
+    }
+
+    assertResponseBodySize(18L, StorageErrorTypeMapper.STATUS_UNAVAILABLE);
+  }
+
+  @Test
+  public void blobReadSessionAdapter_whenMetricsDisabled_doesNotWrapChannels() throws Exception {
+    ScatteringByteChannel rawChannel =
+        StorageByteChannels.readable()
+            .asScatteringByteChannel(Channels.newChannel(new ByteArrayInputStream(new byte[8])));
+    ObjectReadSession rawSession = fakeSession(config -> rawChannel);
+
+    try (BlobReadSession session =
+        BlobReadSessionAdapter.wrap(ApiFutures.immediateFuture(rawSession), null, null).get()) {
+      assertThat(session.readAs(ReadProjectionConfigs.asChannel())).isSameInstanceAs(rawChannel);
+    }
+  }
+
+  @Test
+  public void grpcStorageImpl_readAllBytes_recordsResponseBodySize() throws Exception {
+    // Payload (20 KiB) exceeds ByteStreams.copy's 8 KiB buffer across multiple chunks.
     int chunk1Len = 16 * 1024;
     int chunk2Len = 4 * 1024;
     byte[] payload = new byte[chunk1Len + chunk2Len];
@@ -1783,6 +1944,208 @@ public final class StorageMetricsContextTest {
     }
     ChecksummedTestContent chunk1 = ChecksummedTestContent.of(payload, 0, chunk1Len);
     ChecksummedTestContent chunk2 = ChecksummedTestContent.of(payload, chunk1Len, chunk2Len);
+
+    withFakeGrpcReadStorage(
+        payload,
+        chunk1,
+        chunk2,
+        true,
+        storage -> {
+          byte[] actual = storage.readAllBytes(BlobId.of("b", "ok"));
+          assertThat(actual).isEqualTo(payload);
+
+          assertResponseBodySize(payload.length, StorageErrorTypeMapper.STATUS_OK);
+        });
+  }
+
+  @Test
+  public void grpcStorageImpl_readAllBytes_recordsZeroResponseBodySize_whenMidStreamErrorOccurs()
+      throws Exception {
+    // chunk1 (16 KiB) exceeds ByteStreams.copy's 8 KiB buffer so partial bytes are flushed before
+    // the stream fails; readAllBytes still records 0 B because nothing was returned to caller.
+    int chunk1Len = 16 * 1024;
+    byte[] partialBytes = new byte[chunk1Len];
+    ChecksummedTestContent chunk1 = ChecksummedTestContent.of(partialBytes);
+
+    withFakeGrpcReadStorage(
+        partialBytes,
+        chunk1,
+        null,
+        true,
+        storage -> {
+          assertThrows(StorageException.class, () -> storage.readAllBytes(BlobId.of("b", "fail")));
+
+          assertResponseBodySize(0L, "PERMISSION_DENIED");
+        });
+  }
+
+  @Test
+  public void grpcStorageImpl_reader_recordsResponseBodySize() throws Exception {
+    byte[] payload = "grpc-reader-payload-bytes".getBytes(StandardCharsets.UTF_8);
+    ChecksummedTestContent content = ChecksummedTestContent.of(payload);
+
+    withFakeGrpcReadStorage(
+        payload,
+        content,
+        null,
+        true,
+        storage -> {
+          try (ReadChannel channel = storage.reader(BlobId.of("b", "ok"))) {
+            ByteArrayOutputStream actual = new ByteArrayOutputStream();
+            ByteStreams.copy(channel, Channels.newChannel(actual));
+            assertThat(actual.toByteArray()).isEqualTo(payload);
+          }
+
+          assertResponseBodySize(payload.length, StorageErrorTypeMapper.STATUS_OK);
+        });
+  }
+
+  @Test
+  public void grpcStorageImpl_downloadTo_recordsResponseBodySize() throws Exception {
+    byte[] payload = "0123456789abcdefghij0123456789".getBytes(StandardCharsets.UTF_8);
+    ChecksummedTestContent content = ChecksummedTestContent.of(payload);
+
+    withFakeGrpcReadStorage(
+        payload,
+        content,
+        null,
+        true,
+        storage -> {
+          ByteArrayOutputStream baos = new ByteArrayOutputStream();
+          storage.downloadTo(BlobId.of("b", "ok"), baos);
+          assertThat(baos.toByteArray()).isEqualTo(payload);
+
+          assertResponseBodySize(payload.length, StorageErrorTypeMapper.STATUS_OK);
+        });
+  }
+
+  @Test
+  public void grpcStorageImpl_downloadTo_recordsPartialResponseBodySize_whenMidStreamErrorOccurs()
+      throws Exception {
+    byte[] partialChunkBytes = new byte[16 * 1024];
+    ChecksummedTestContent partialChunk = ChecksummedTestContent.of(partialChunkBytes);
+
+    withFakeGrpcReadStorage(
+        partialChunkBytes,
+        partialChunk,
+        null,
+        true,
+        storage -> {
+          ByteArrayOutputStream partialOut = new ByteArrayOutputStream();
+          assertThrows(
+              StorageException.class, () -> storage.downloadTo(BlobId.of("b", "fail"), partialOut));
+          assertThat(partialOut.size()).isEqualTo(partialChunkBytes.length);
+
+          assertResponseBodySize(partialChunkBytes.length, "PERMISSION_DENIED");
+        });
+  }
+
+  @Test
+  public void grpcStorageImpl_downloadToPath_whenLocalOpenFails_throwsWithoutEmittingMetrics()
+      throws Exception {
+    byte[] payload = "unused".getBytes(StandardCharsets.UTF_8);
+    ChecksummedTestContent content = ChecksummedTestContent.of(payload);
+    Path missingParentDest = tempFolder.getRoot().toPath().resolve("missing-dir/out.bin");
+
+    withFakeGrpcReadStorage(
+        payload,
+        content,
+        null,
+        true,
+        storage -> {
+          StorageException thrown =
+              assertThrows(
+                  StorageException.class,
+                  () -> storage.downloadTo(BlobId.of("b", "ok"), missingParentDest));
+          assertThat(thrown).hasCauseThat().isInstanceOf(NoSuchFileException.class);
+          assertThat(reader.collectAllMetrics()).isEmpty();
+        });
+  }
+
+  @Test
+  public void grpcStorageImpl_downloadTo_whenMetricsDisabled_doesNotEmitMetrics() throws Exception {
+    byte[] payload = "0123456789abcdefghij0123456789".getBytes(StandardCharsets.UTF_8);
+    ChecksummedTestContent content = ChecksummedTestContent.of(payload);
+
+    withFakeGrpcReadStorage(
+        payload,
+        content,
+        null,
+        false,
+        storage -> {
+          ByteArrayOutputStream baos = new ByteArrayOutputStream();
+          storage.downloadTo(BlobId.of("b", "ok"), baos);
+          assertThat(baos.toByteArray()).isEqualTo(payload);
+
+          assertThat(reader.collectAllMetrics()).isEmpty();
+        });
+  }
+
+  @Test
+  public void grpcStorageImpl_blobReadSession_recordsResponseBodySize() throws Exception {
+    byte[] payload = "0123456789abcdefghij0123456789".getBytes(StandardCharsets.UTF_8);
+    ChecksummedTestContent content = ChecksummedTestContent.of(payload);
+
+    withFakeGrpcReadStorage(
+        payload,
+        content,
+        null,
+        true,
+        storage -> {
+          try (BlobReadSession session =
+              storage.blobReadSession(BlobId.of("b", "ok")).get(5, TimeUnit.SECONDS)) {
+            byte[] sessionBytes =
+                session.readAs(ReadProjectionConfigs.asFutureBytes()).get(5, TimeUnit.SECONDS);
+            assertThat(sessionBytes).isEqualTo(payload);
+          }
+
+          assertResponseBodySize(payload.length, StorageErrorTypeMapper.STATUS_OK);
+        });
+  }
+
+  private static ObjectReadSession fakeSession(Function<ReadProjectionConfig<?>, Object> readAs) {
+    return new ObjectReadSession() {
+      @Override
+      public com.google.storage.v2.Object getResource() {
+        return com.google.storage.v2.Object.getDefaultInstance();
+      }
+
+      @SuppressWarnings("unchecked")
+      @Override
+      public <Projection> Projection readAs(ReadProjectionConfig<Projection> config) {
+        return (Projection) readAs.apply(config);
+      }
+
+      @Override
+      public void close() {}
+    };
+  }
+
+  private Storage createMockHttpReadStorage(StorageRpc storageRpc, boolean enableOtelMetrics) {
+    HttpStorageOptions options =
+        HttpStorageOptions.newBuilder()
+            .setProjectId("test-proj")
+            .setCredentials(NoCredentials.getInstance())
+            .setServiceRpcFactory(ignored -> storageRpc)
+            .setRetrySettings(ServiceOptions.getNoRetrySettings())
+            .setMeterProvider(provider)
+            .setEnableOtelMetrics(enableOtelMetrics)
+            .build();
+    return options.getService();
+  }
+
+  @FunctionalInterface
+  private interface GrpcStorageReadConsumer {
+    void accept(Storage storage) throws Exception;
+  }
+
+  private void withFakeGrpcReadStorage(
+      byte[] payload,
+      ChecksummedTestContent chunk1,
+      @Nullable ChecksummedTestContent chunk2,
+      boolean enableOtelMetrics,
+      GrpcStorageReadConsumer consumer)
+      throws Exception {
     com.google.storage.v2.Object meta =
         com.google.storage.v2.Object.newBuilder()
             .setBucket(BucketName.format("_", "b"))
@@ -1796,95 +2159,12 @@ public final class StorageMetricsContextTest {
           @Override
           public void readObject(
               ReadObjectRequest request, StreamObserver<ReadObjectResponse> responseObserver) {
-            if ("ok".equals(request.getObject())) {
-              responseObserver.onNext(
-                  ReadObjectResponse.newBuilder()
-                      .setMetadata(meta)
-                      .setChecksummedData(chunk1.asChecksummedData())
-                      .build());
-              responseObserver.onNext(
-                  ReadObjectResponse.newBuilder()
-                      .setChecksummedData(chunk2.asChecksummedData())
-                      .build());
-              responseObserver.onCompleted();
-            } else {
-              responseObserver.onNext(
-                  ReadObjectResponse.newBuilder()
-                      .setMetadata(meta.toBuilder().setName("fail").build())
-                      .setChecksummedData(chunk1.asChecksummedData())
-                      .build());
-              responseObserver.onError(Status.PERMISSION_DENIED.asRuntimeException());
-            }
-          }
-        };
-
-    try (FakeServer fakeServer = FakeServer.of(fakeService);
-        Storage storage =
-            fakeServer.getGrpcStorageOptions().toBuilder()
-                .setRetrySettings(RetrySettings.newBuilder().setMaxAttempts(1).build())
-                .setMeterProvider(provider)
-                .setEnableOtelMetrics(true)
-                .build()
-                .getService()) {
-      byte[] actual = storage.readAllBytes(BlobId.of("b", "ok"));
-      assertThat(actual).isEqualTo(payload);
-
-      HistogramPointData okPoint =
-          getSingleHistogramPoint(
-              reader.collectAllMetrics(),
-              StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RESPONSE_BODY_SIZE);
-      assertThat(okPoint.getCount()).isEqualTo(1L);
-      assertThat(okPoint.getSum()).isEqualTo((double) payload.length);
-
-      assertThrows(StorageException.class, () -> storage.readAllBytes(BlobId.of("b", "fail")));
-
-      Collection<MetricData> collected = reader.collectAllMetrics();
-      HistogramPointData cumulativePoint =
-          getSingleHistogramPoint(
-              collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RESPONSE_BODY_SIZE);
-      assertThat(cumulativePoint.getCount()).isEqualTo(2L);
-      assertThat(cumulativePoint.getSum()).isEqualTo((double) payload.length);
-
-      MetricData opsMetric =
-          findMetric(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS);
-      assertThat(opsMetric).isNotNull();
-      assertThat(
-              opsMetric.getLongSumData().getPoints().stream()
-                  .filter(
-                      p ->
-                          "PERMISSION_DENIED"
-                              .equals(p.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE)))
-                  .mapToLong(LongPointData::getValue)
-                  .sum())
-          .isEqualTo(1L);
-    }
-  }
-
-  @Test
-  public void grpcStorageImpl_downloadToAndBlobReadSession_recordResponseBodySize()
-      throws Exception {
-    byte[] payload = "0123456789abcdefghij0123456789".getBytes(StandardCharsets.UTF_8);
-    ChecksummedTestContent content = ChecksummedTestContent.of(payload);
-    byte[] partialChunkBytes = new byte[16 * 1024];
-    ChecksummedTestContent partialChunk = ChecksummedTestContent.of(partialChunkBytes);
-    com.google.storage.v2.Object meta =
-        com.google.storage.v2.Object.newBuilder()
-            .setBucket(BucketName.format("_", "b"))
-            .setName("o")
-            .setGeneration(1L)
-            .setSize(payload.length)
-            .build();
-
-    StorageImplBase fakeService =
-        new StorageImplBase() {
-          @Override
-          public void readObject(
-              ReadObjectRequest request, StreamObserver<ReadObjectResponse> responseObserver) {
             if ("fail".equals(request.getObject())) {
               responseObserver.onNext(
                   ReadObjectResponse.newBuilder()
-                      .setMetadata(meta.toBuilder().setName("fail").setSize(20 * 1024).build())
-                      .setChecksummedData(partialChunk.asChecksummedData())
+                      .setMetadata(
+                          meta.toBuilder().setName("fail").setSize(payload.length + 4096L).build())
+                      .setChecksummedData(chunk1.asChecksummedData())
                       .build());
               responseObserver.onError(Status.PERMISSION_DENIED.asRuntimeException());
               return;
@@ -1892,8 +2172,14 @@ public final class StorageMetricsContextTest {
             responseObserver.onNext(
                 ReadObjectResponse.newBuilder()
                     .setMetadata(meta)
-                    .setChecksummedData(content.asChecksummedData())
+                    .setChecksummedData(chunk1.asChecksummedData())
                     .build());
+            if (chunk2 != null) {
+              responseObserver.onNext(
+                  ReadObjectResponse.newBuilder()
+                      .setChecksummedData(chunk2.asChecksummedData())
+                      .build());
+            }
             responseObserver.onCompleted();
           }
 
@@ -1919,7 +2205,7 @@ public final class StorageMetricsContextTest {
                                           .setReadLength(payload.length)
                                           .build())
                                   .setRangeEnd(true)
-                                  .setChecksummedData(content.asChecksummedData())
+                                  .setChecksummedData(chunk1.asChecksummedData())
                                   .build())
                           .build());
                 }
@@ -1943,60 +2229,33 @@ public final class StorageMetricsContextTest {
             fakeServer.getGrpcStorageOptions().toBuilder()
                 .setRetrySettings(RetrySettings.newBuilder().setMaxAttempts(1).build())
                 .setMeterProvider(provider)
-                .setEnableOtelMetrics(true)
+                .setEnableOtelMetrics(enableOtelMetrics)
                 .build()
                 .getService()) {
-      ByteArrayOutputStream baos = new ByteArrayOutputStream();
-      storage.downloadTo(BlobId.of("b", "o"), baos);
-      assertThat(baos.toByteArray()).isEqualTo(payload);
-
-      HistogramPointData downloadPoint =
-          getSingleHistogramPoint(
-              reader.collectAllMetrics(),
-              StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RESPONSE_BODY_SIZE);
-      assertThat(downloadPoint.getCount()).isEqualTo(1L);
-      assertThat(downloadPoint.getSum()).isEqualTo((double) payload.length);
-
-      try (BlobReadSession session =
-          storage.blobReadSession(BlobId.of("b", "o")).get(5, TimeUnit.SECONDS)) {
-        byte[] sessionBytes =
-            session.readAs(ReadProjectionConfigs.asFutureBytes()).get(5, TimeUnit.SECONDS);
-        assertThat(sessionBytes).isEqualTo(payload);
-      }
-
-      HistogramPointData sessionPoint =
-          getSingleHistogramPoint(
-              reader.collectAllMetrics(),
-              StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RESPONSE_BODY_SIZE);
-      assertThat(sessionPoint.getCount()).isEqualTo(2L);
-      assertThat(sessionPoint.getSum()).isEqualTo(2.0 * payload.length);
-
-      ByteArrayOutputStream partialOut = new ByteArrayOutputStream();
-      assertThrows(
-          StorageException.class, () -> storage.downloadTo(BlobId.of("b", "fail"), partialOut));
-      assertThat(partialOut.size()).isEqualTo(partialChunkBytes.length);
-
-      Collection<MetricData> collected = reader.collectAllMetrics();
-      HistogramPointData afterFailPoint =
-          getSingleHistogramPoint(
-              collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RESPONSE_BODY_SIZE);
-      assertThat(afterFailPoint.getCount()).isEqualTo(3L);
-      assertThat(afterFailPoint.getSum())
-          .isEqualTo(2.0 * payload.length + partialChunkBytes.length);
-
-      MetricData opsMetric =
-          findMetric(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS);
-      assertThat(opsMetric).isNotNull();
-      assertThat(
-              opsMetric.getLongSumData().getPoints().stream()
-                  .filter(
-                      p ->
-                          "PERMISSION_DENIED"
-                              .equals(p.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE)))
-                  .mapToLong(LongPointData::getValue)
-                  .sum())
-          .isEqualTo(1L);
+      consumer.accept(storage);
     }
+  }
+
+  private void assertResponseBodySize(long expectedBytes, String expectedErrorType) {
+    Collection<MetricData> collected = reader.collectAllMetrics();
+    HistogramPointData point =
+        getSingleHistogramPoint(
+            collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RESPONSE_BODY_SIZE);
+    assertThat(point.getCount()).isEqualTo(1L);
+    assertThat(point.getSum()).isEqualTo((double) expectedBytes);
+    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
+        .isEqualTo("ReadObject");
+    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_GCP_CLIENT_METHOD))
+        .isEqualTo("ReadObject");
+    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE)).isNull();
+
+    LongPointData opPoint =
+        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS);
+    assertThat(opPoint.getValue()).isEqualTo(1L);
+    assertThat(opPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
+        .isEqualTo("ReadObject");
+    assertThat(opPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+        .isEqualTo(expectedErrorType);
   }
 
   private static @Nullable MetricData findMetric(
@@ -2020,7 +2279,10 @@ public final class StorageMetricsContextTest {
   }
 
   private static BaseStorageWriteChannel<BlobInfo> createTestWriteChannel(
-      StorageMetricsContext context, StorageClientMetrics clientMetrics, boolean failOnClose) {
+      StorageMetricsContext context,
+      StorageClientMetrics clientMetrics,
+      boolean failOnClose,
+      int failAfterConsumeBytes) {
     BlobInfo resultBlob = BlobInfo.newBuilder("b", "n").build();
     BufferedWritableByteChannel bufferedChannel =
         new BufferedWritableByteChannel() {
@@ -2030,7 +2292,12 @@ public final class StorageMetricsContextTest {
           public void flush() {}
 
           @Override
-          public int write(ByteBuffer src) {
+          public int write(ByteBuffer src) throws IOException {
+            if (failAfterConsumeBytes >= 0) {
+              int advance = Math.min(failAfterConsumeBytes, src.remaining());
+              src.position(src.position() + advance);
+              throw new IOException("simulated mid-write failure");
+            }
             int remaining = src.remaining();
             src.position(src.limit());
             return remaining;

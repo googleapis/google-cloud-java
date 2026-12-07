@@ -25,11 +25,13 @@ import io.grpc.CallOptions;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.common.AttributesBuilder;
+import io.opentelemetry.api.metrics.LongHistogram;
 import io.opentelemetry.context.Context;
 import io.opentelemetry.context.Scope;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.Consumer;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
@@ -44,7 +46,8 @@ final class StorageMetricsContext {
       CallOptions.Key.create("storage-metrics-context");
 
   private static final ThreadLocal<StorageMetricsContext> CURRENT = new ThreadLocal<>();
-  private static final ThreadLocal<Runnable> WATCHDOG_TIMEOUT_CALLBACK = new ThreadLocal<>();
+  private static final ThreadLocal<Consumer<Boolean>> WATCHDOG_RESULT_CALLBACK =
+      new ThreadLocal<>();
   private static final long HTTP_STATUS_OK = 200L;
   private static final long HTTP_STATUS_UNSET = 0L;
 
@@ -182,22 +185,22 @@ final class StorageMetricsContext {
     return CURRENT.get();
   }
 
-  static Scope enterWatchdogScope(Runnable onWatchdogTimeout) {
-    Runnable prev = WATCHDOG_TIMEOUT_CALLBACK.get();
-    WATCHDOG_TIMEOUT_CALLBACK.set(onWatchdogTimeout);
+  static Scope enterWatchdogScope(Consumer<Boolean> onWatchdogResult) {
+    Consumer<Boolean> prev = WATCHDOG_RESULT_CALLBACK.get();
+    WATCHDOG_RESULT_CALLBACK.set(onWatchdogResult);
     return () -> {
       if (prev == null) {
-        WATCHDOG_TIMEOUT_CALLBACK.remove();
+        WATCHDOG_RESULT_CALLBACK.remove();
       } else {
-        WATCHDOG_TIMEOUT_CALLBACK.set(prev);
+        WATCHDOG_RESULT_CALLBACK.set(prev);
       }
     };
   }
 
-  static void notifyWatchdogTimeout() {
-    Runnable callback = WATCHDOG_TIMEOUT_CALLBACK.get();
+  static void notifyWatchdogResult(boolean isWatchdogTimeout) {
+    Consumer<Boolean> callback = WATCHDOG_RESULT_CALLBACK.get();
     if (callback != null) {
-      callback.run();
+      callback.accept(isWatchdogTimeout);
     }
   }
 
@@ -265,26 +268,6 @@ final class StorageMetricsContext {
 
       recordRequestBodySize(metrics, bodySizeAttributes);
       recordResponseBodySize(metrics, bodySizeAttributes);
-    }
-  }
-
-  private void recordRequestBodySize(StorageClientMetrics metrics, Attributes bodySizeAttributes) {
-    if (metrics.getRequestBodySize() == null) {
-      return;
-    }
-    long reqBytes = requestBytes.get();
-    if ("WriteObject".equals(operationName) && reqBytes >= 0) {
-      metrics.getRequestBodySize().record(reqBytes, bodySizeAttributes, otelContext);
-    }
-  }
-
-  private void recordResponseBodySize(StorageClientMetrics metrics, Attributes bodySizeAttributes) {
-    if (metrics.getResponseBodySize() == null) {
-      return;
-    }
-    long respBytes = responseBytes.get();
-    if ("ReadObject".equals(operationName) && respBytes >= 0) {
-      metrics.getResponseBodySize().record(respBytes, bodySizeAttributes, otelContext);
     }
   }
 
@@ -395,6 +378,20 @@ final class StorageMetricsContext {
     this.networkPath = networkPath;
   }
 
+  private void recordRequestBodySize(StorageClientMetrics metrics, Attributes bodySizeAttributes) {
+    LongHistogram requestBodySize = metrics.getRequestBodySize();
+    if (requestBodySize != null && "WriteObject".equals(operationName)) {
+      requestBodySize.record(requestBytes.get(), bodySizeAttributes);
+    }
+  }
+
+  private void recordResponseBodySize(StorageClientMetrics metrics, Attributes bodySizeAttributes) {
+    LongHistogram responseBodySize = metrics.getResponseBodySize();
+    if (responseBodySize != null && "ReadObject".equals(operationName)) {
+      responseBodySize.record(responseBytes.get(), bodySizeAttributes);
+    }
+  }
+
   /**
    * Populates both {@code rpc.response.status_code} and {@code http.response.status_code} on
    * attempt metrics so every {@code gcp.storage.client.attempts} data point emits a consistent set
@@ -452,7 +449,7 @@ final class StorageMetricsContext {
 
   private String resolveNetworkPath() {
     String detected = this.networkPath;
-    if (detected != null && !detected.isEmpty()) {
+    if (detected != null) {
       return detected;
     }
     String path = baseAttributes.get(StorageClientMetrics.KEY_NETWORK_PATH);
