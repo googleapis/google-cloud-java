@@ -17,14 +17,26 @@
 package com.google.cloud.storage;
 
 import static com.google.common.truth.Truth.assertThat;
-import static com.google.common.truth.Truth.assertWithMessage;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assume.assumeFalse;
 import static org.mockito.Mockito.mock;
 
+import com.google.api.client.http.LowLevelHttpRequest;
+import com.google.api.client.http.javanet.NetHttpTransport;
+import com.google.api.client.testing.http.MockHttpTransport;
+import com.google.api.client.testing.http.MockLowLevelHttpRequest;
+import com.google.api.client.testing.http.MockLowLevelHttpResponse;
+import com.google.auth.ApiKeyCredentials;
+import com.google.auth.Credentials;
+import com.google.auth.oauth2.AccessToken;
+import com.google.auth.oauth2.ComputeEngineCredentials;
+import com.google.auth.oauth2.GdchCredentials;
+import com.google.auth.oauth2.GoogleCredentials;
+import com.google.auth.oauth2.OAuth2Credentials;
+import com.google.cloud.NoCredentials;
+import com.google.cloud.monitoring.v3.MetricServiceSettings;
 import com.google.cloud.storage.OpenTelemetryBootstrappingUtils.ChannelConfigurator;
 import com.google.cloud.storage.OpenTelemetryBootstrappingUtils.GrpcMetricsBootstrapResult;
-import com.google.common.collect.ImmutableList;
 import io.grpc.ManagedChannelBuilder;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
@@ -32,7 +44,11 @@ import io.opentelemetry.sdk.metrics.SdkMeterProviderBuilder;
 import io.opentelemetry.sdk.metrics.data.HistogramPointData;
 import io.opentelemetry.sdk.metrics.data.MetricData;
 import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
+import java.io.IOException;
+import java.net.URI;
+import java.security.PrivateKey;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -44,6 +60,12 @@ import org.junit.Test;
 
 public final class OpenTelemetryBootstrappingUtilsTest {
 
+  private static final Credentials CREDENTIALS = credentials("googleapis.com");
+  private static final Credentials MY_UNIVERSE_CREDENTIALS = credentials("my-universe.com");
+  private static final MetricServiceSettings METRIC_SERVICE_SETTINGS =
+      OpenTelemetryBootstrappingUtils.createMetricServiceSettings(
+          "storage.googleapis.com:443", "googleapis.com", null, CREDENTIALS);
+
   @Test
   public void noErrorIfNotRunningOnGcp() {
     assumeFalse("Skipping because running on GCP", TestUtils.isOnComputeEngine());
@@ -52,10 +74,10 @@ public final class OpenTelemetryBootstrappingUtilsTest {
 
     String endpoint = "storage.googleapis.com:443";
     String projectId = null;
-    String universeDomain = null;
+    String universeDomain = "googleapis.com";
     ChannelConfigurator actual =
         OpenTelemetryBootstrappingUtils.enableGrpcMetrics(
-            cc, endpoint, projectId, universeDomain, true);
+            cc, endpoint, projectId, universeDomain, CREDENTIALS, true);
 
     assertThat(actual).isSameInstanceAs(cc);
   }
@@ -140,7 +162,7 @@ public final class OpenTelemetryBootstrappingUtilsTest {
 
     try (SdkMeterProvider grpcProvider =
         OpenTelemetryBootstrappingUtils.createClientMeterProvider(
-            "monitoring.googleapis.com:443",
+            METRIC_SERVICE_SETTINGS,
             "test-project",
             detectedAttributes,
             Duration.ofSeconds(60),
@@ -153,7 +175,7 @@ public final class OpenTelemetryBootstrappingUtilsTest {
 
     try (SdkMeterProvider jsonProvider =
         OpenTelemetryBootstrappingUtils.createClientMeterProvider(
-            "monitoring.googleapis.com:443",
+            METRIC_SERVICE_SETTINGS,
             "test-project",
             detectedAttributes,
             Duration.ofSeconds(60),
@@ -168,7 +190,7 @@ public final class OpenTelemetryBootstrappingUtilsTest {
         NullPointerException.class,
         () ->
             OpenTelemetryBootstrappingUtils.createClientMeterProvider(
-                "monitoring.googleapis.com:443",
+                METRIC_SERVICE_SETTINGS,
                 "test-project",
                 detectedAttributes,
                 Duration.ofSeconds(60),
@@ -177,7 +199,7 @@ public final class OpenTelemetryBootstrappingUtilsTest {
 
     try (SdkMeterProvider legacyProvider =
         OpenTelemetryBootstrappingUtils.createMeterProvider(
-            "monitoring.googleapis.com:443", "test-project", detectedAttributes, true)) {
+            METRIC_SERVICE_SETTINGS, "test-project", detectedAttributes, true)) {
       assertThat(legacyProvider.toString()).contains("api=\"grpc\"");
       assertThat(legacyProvider.toString())
           .contains("gcp.resource_type=\"storage.googleapis.com/Client\"");
@@ -191,7 +213,7 @@ public final class OpenTelemetryBootstrappingUtilsTest {
 
     try (SdkMeterProvider provider =
         OpenTelemetryBootstrappingUtils.createClientMeterProvider(
-            "monitoring.googleapis.com:443",
+            METRIC_SERVICE_SETTINGS,
             "test-project",
             customInstanceId,
             detectedAttributes,
@@ -213,7 +235,7 @@ public final class OpenTelemetryBootstrappingUtilsTest {
 
     try (SdkMeterProvider provider =
         OpenTelemetryBootstrappingUtils.createClientMeterProvider(
-            "monitoring.googleapis.com:443",
+            METRIC_SERVICE_SETTINGS,
             "test-project",
             "test-instance",
             detectedAttributes,
@@ -239,11 +261,23 @@ public final class OpenTelemetryBootstrappingUtilsTest {
         .isEqualTo("storage.googleapis.com");
     assertThat(
             OpenTelemetryBootstrappingUtils.extractServerAddress(
+                "google-c2p-experimental:///storage-direct.googleapis.com:443?force-xds#frag"))
+        .isEqualTo("storage-direct.googleapis.com");
+    assertThat(
+            OpenTelemetryBootstrappingUtils.extractServerAddress(
                 "https://storage.googleapis.com/path"))
         .isEqualTo("storage.googleapis.com");
     assertThat(OpenTelemetryBootstrappingUtils.extractServerAddress("http://[::1]:8080"))
         .isEqualTo("::1");
     assertThat(OpenTelemetryBootstrappingUtils.extractServerAddress("[::1]")).isEqualTo("::1");
+    assertThat(
+            OpenTelemetryBootstrappingUtils.extractServerAddress(
+                "https://storage.googleapis.com?query"))
+        .isEqualTo("storage.googleapis.com");
+    assertThat(
+            OpenTelemetryBootstrappingUtils.extractServerAddress(
+                "https://storage.googleapis.com#fragment"))
+        .isEqualTo("storage.googleapis.com");
     assertThat(OpenTelemetryBootstrappingUtils.extractServerAddress("http://host:invalid"))
         .isNull();
     assertThat(OpenTelemetryBootstrappingUtils.extractServerAddress(null)).isNull();
@@ -251,126 +285,228 @@ public final class OpenTelemetryBootstrappingUtilsTest {
   }
 
   @Test
-  public void formatStorageEndpoint_formatsVariousHostFormats() {
-    assertThat(OpenTelemetryBootstrappingUtils.formatStorageEndpoint(null))
-        .isEqualTo("storage.googleapis.com:443");
-    assertThat(OpenTelemetryBootstrappingUtils.formatStorageEndpoint("   "))
-        .isEqualTo("storage.googleapis.com:443");
-    assertThat(
-            OpenTelemetryBootstrappingUtils.formatStorageEndpoint("https://storage.googleapis.com"))
-        .isEqualTo("storage.googleapis.com:443");
-    assertThat(OpenTelemetryBootstrappingUtils.formatStorageEndpoint("http://localhost:8080/"))
-        .isEqualTo("localhost:8080");
-    assertThat(
-            OpenTelemetryBootstrappingUtils.formatStorageEndpoint(
-                "google-c2p:///storage.googleapis.com"))
-        .isEqualTo("storage.googleapis.com:443");
-    assertThat(OpenTelemetryBootstrappingUtils.formatStorageEndpoint("http://[::1]:8080"))
-        .isEqualTo("[::1]:8080");
-    assertThat(OpenTelemetryBootstrappingUtils.formatStorageEndpoint("[::1]"))
-        .isEqualTo("[::1]:443");
-    assertThat(OpenTelemetryBootstrappingUtils.formatStorageEndpoint("http://host:invalid"))
-        .isEqualTo("storage.googleapis.com:443");
-  }
-
-  @Test
-  public void getCloudMonitoringEndpoint_extractsPortFromIpv4AndIpv6Endpoints() {
-    assertThat(
-            OpenTelemetryBootstrappingUtils.getCloudMonitoringEndpoint(
-                "storage.googleapis.com:443", "googleapis.com"))
+  public void metricServiceEndpoint_keepsPortOfStorageEndpoint() {
+    assertThat(metricServiceEndpoint("storage.googleapis.com:443", "googleapis.com", null))
         .isEqualTo("monitoring.googleapis.com:443");
-    assertThat(
-            OpenTelemetryBootstrappingUtils.getCloudMonitoringEndpoint(
-                "[::1]:8080", "googleapis.com"))
+    assertThat(metricServiceEndpoint("[::1]:8080", "googleapis.com", null))
         .isEqualTo("monitoring.googleapis.com:8080");
-    assertThat(
-            OpenTelemetryBootstrappingUtils.getCloudMonitoringEndpoint(
-                "[::1]:8443", "googleapis.com"))
-        .isEqualTo("monitoring.googleapis.com:8443");
-    assertThat(OpenTelemetryBootstrappingUtils.getCloudMonitoringEndpoint("::1", "googleapis.com"))
-        .isEqualTo("monitoring.googleapis.com:443");
-    assertThat(
-            OpenTelemetryBootstrappingUtils.getCloudMonitoringEndpoint(
-                "[::1]:invalid", "googleapis.com"))
-        .isEqualTo("monitoring.googleapis.com:443");
-    assertThat(
-            OpenTelemetryBootstrappingUtils.getCloudMonitoringEndpoint(
-                "storage.my-universe.com:8443", "my-universe.com"))
+    assertThat(metricServiceEndpoint("storage.my-universe.com:8443", "my-universe.com", null))
         .isEqualTo("monitoring.my-universe.com:8443");
     assertThat(
-            OpenTelemetryBootstrappingUtils.getCloudMonitoringEndpoint(
-                "storage.googleapis.com:443", null))
-        .isEqualTo("monitoring.googleapis.com:443");
+            metricServiceEndpoint(
+                "google-c2p-experimental:///storage-direct.my-universe.com:8443#frag",
+                "my-universe.com",
+                null))
+        .isEqualTo("monitoring.my-universe.com:8443");
   }
 
   @Test
-  public void getCloudMonitoringEndpoint_directPathInterconnectAndC2pEndpoints() {
-    ImmutableList<String[]> cases =
-        ImmutableList.of(
-            new String[] {
-              "storage-direct.googleapis.com:443", null, "monitoring.googleapis.com:443"
-            },
-            new String[] {
-              "storage-preprod-direct.sandbox.googleapis.com:443",
-              null,
-              "monitoring.googleapis.com:443"
-            },
-            new String[] {
-              "storage-direct.apis-tpclp.goog:443",
-              "apis-tpclp.goog",
-              "monitoring.apis-tpclp.goog:443"
-            },
-            new String[] {
-              "google-c2p:///storage-direct.googleapis.com?force-xds",
-              null,
-              "monitoring.googleapis.com:443"
-            },
-            new String[] {
-              "google-c2p-experimental:///storage-preprod-direct.sandbox.googleapis.com:443?force-xds",
-              null,
-              "monitoring.googleapis.com:443"
-            },
-            new String[] {
-              "google-c2p:///storage-direct.googleapis.com:8443?force-xds",
-              null,
-              "monitoring.googleapis.com:8443"
-            },
-            new String[] {
-              "google-c2p-experimental:///storage-preprod-direct.sandbox.googleapis.com:8443?force-xds#frag",
-              null,
-              "monitoring.googleapis.com:8443"
-            },
-            new String[] {
-              "google-c2p-experimental:///storage-direct.apis-tpclp.goog:8443#frag",
-              "apis-tpclp.goog",
-              "monitoring.apis-tpclp.goog:8443"
-            },
-            new String[] {"storage.googleapis.com.:443", null, "monitoring.googleapis.com:443"},
-            new String[] {
-              "private.googleapis.com.example.com:443", null, "monitoring.googleapis.com:443"
-            },
-            new String[] {"private.googleapis.com:443", null, "private.googleapis.com:443"},
-            new String[] {"restricted.googleapis.com:443", null, "restricted.googleapis.com:443"},
-            new String[] {
-              "private.my-universe.com:443", "my-universe.com", "private.my-universe.com:443"
-            },
-            new String[] {
-              "restricted.my-universe.com:443", "my-universe.com", "restricted.my-universe.com:443"
-            },
-            new String[] {
-              "storage.my-universe.com:99999", "my-universe.com", "monitoring.my-universe.com:443"
-            },
-            new String[] {
-              "storage-direct.my-universe.com:99999",
-              "my-universe.com",
-              "monitoring.my-universe.com:443"
-            },
-            new String[] {null, null, "monitoring.googleapis.com:443"},
-            new String[] {"", null, "monitoring.googleapis.com:443"});
-    for (String[] c : cases) {
-      assertWithMessage("endpoint=%s, universe=%s", c[0], c[1])
-          .that(OpenTelemetryBootstrappingUtils.getCloudMonitoringEndpoint(c[0], c[1]))
-          .isEqualTo(c[2]);
+  public void metricServiceEndpoint_configuredUniverseDomain_anyStorageHost() {
+    for (String storageEndpoint :
+        new String[] {
+          "https://storage.my-universe.com",
+          "storage.us-east1.rep.my-universe.com:443",
+          "storage.internal.example.com:443",
+          "storage.googleapis.com:443",
+          "private.googleapis.com:443"
+        }) {
+      assertThat(metricServiceEndpoint(storageEndpoint, "my-universe.com", null))
+          .isEqualTo("monitoring.my-universe.com:443");
+      assertThat(metricServiceEndpoint(storageEndpoint, null, "my-universe.com"))
+          .isEqualTo("monitoring.my-universe.com:443");
+    }
+  }
+
+  @Test
+  public void metricServiceEndpoint_privateGoogleAccess() {
+    assertThat(metricServiceEndpoint("private.googleapis.com:443", null, null))
+        .isEqualTo("private.googleapis.com:443");
+    assertThat(metricServiceEndpoint("restricted.googleapis.com:443", null, null))
+        .isEqualTo("restricted.googleapis.com:443");
+    assertThat(metricServiceEndpoint("private.my-universe.com:443", "my-universe.com", null))
+        .isEqualTo("private.my-universe.com:443");
+    assertThat(metricServiceEndpoint("restricted.my-universe.com:443", null, "my-universe.com"))
+        .isEqualTo("restricted.my-universe.com:443");
+  }
+
+  @Test
+  public void metricServiceEndpoint_noUniverseDomain_googleapisStorageHost() {
+    for (String storageEndpoint :
+        new String[] {
+          "storage.googleapis.com:443",
+          "google-c2p:///storage.googleapis.com",
+          "google-c2p-experimental:///storage-direct.googleapis.com?force-xds#frag",
+          "google-c2p-experimental:///storage-preprod-direct.sandbox.googleapis.com:443?force-xds",
+          "Storage.US-East1.rep.GoogleAPIs.com:443"
+        }) {
+      assertThat(metricServiceEndpoint(storageEndpoint, null, null))
+          .isEqualTo("monitoring.googleapis.com:443");
+      assertThat(metricServiceEndpoint(storageEndpoint, "", ""))
+          .isEqualTo("monitoring.googleapis.com:443");
+    }
+  }
+
+  @Test
+  public void noMetrics_noUniverseDomain_otherStorageHost() {
+    for (String storageEndpoint :
+        new String[] {
+          "storage.my-universe.com:443",
+          "storage.googleapis.com.example.com:443",
+          "storagegoogleapis.com:443",
+          "localhost:9000",
+          "[::1]:8080",
+          "http://host:invalid",
+          "   ",
+          null
+        }) {
+      assertThat(metricServiceEndpoint(storageEndpoint, null, null)).isNull();
+    }
+  }
+
+  @Test
+  public void createMetricServiceSettings_universeDomainOnClientWinsOverEnvironment() {
+    MetricServiceSettings settings =
+        OpenTelemetryBootstrappingUtils.createMetricServiceSettings(
+            "storage.googleapis.com:443",
+            "client-universe.com",
+            "env-universe.com",
+            credentials("client-universe.com"));
+
+    assertThat(settings.getUniverseDomain()).isEqualTo("client-universe.com");
+    assertThat(settings.getEndpoint()).isEqualTo("monitoring.client-universe.com:443");
+  }
+
+  @Test
+  public void createMetricServiceSettings_usesClientCredentialsAndUniverseDomain()
+      throws IOException {
+    MetricServiceSettings settings =
+        OpenTelemetryBootstrappingUtils.createMetricServiceSettings(
+            "storage.us-east1.rep.my-universe.com:443",
+            null,
+            "my-universe.com",
+            MY_UNIVERSE_CREDENTIALS);
+
+    assertThat(settings.getEndpoint()).isEqualTo("monitoring.my-universe.com:443");
+    assertThat(settings.getUniverseDomain()).isEqualTo("my-universe.com");
+    assertThat(settings.getCredentialsProvider().getCredentials())
+        .isSameInstanceAs(MY_UNIVERSE_CREDENTIALS);
+  }
+
+  @Test
+  public void noMetrics_credentialsOfAnotherUniverseDomain() {
+    assertThat(
+            OpenTelemetryBootstrappingUtils.createMetricServiceSettings(
+                "storage.googleapis.com:443", null, null, MY_UNIVERSE_CREDENTIALS))
+        .isNull();
+    assertThat(
+            OpenTelemetryBootstrappingUtils.createMetricServiceSettings(
+                "storage.my-universe.com:443", "my-universe.com", null, CREDENTIALS))
+        .isNull();
+  }
+
+  @Test
+  public void noMetrics_universeDomainOfCredentialsUnavailable() {
+    AtomicBoolean universeDomainRequested = new AtomicBoolean(false);
+    Credentials credentials =
+        new GoogleCredentials() {
+          @Override
+          public String getUniverseDomain() throws IOException {
+            universeDomainRequested.set(true);
+            throw new IOException("metadata server unavailable");
+          }
+        };
+
+    assertThat(
+            OpenTelemetryBootstrappingUtils.createMetricServiceSettings(
+                "storage.googleapis.com:443", null, null, credentials))
+        .isNull();
+    assertThat(universeDomainRequested.get()).isTrue();
+  }
+
+  @Test
+  public void noMetrics_computeEngineCredentialsOfAnotherUniverseDomain() {
+    List<String> requestedUrls = new ArrayList<>();
+    Credentials credentials = computeEngineCredentials(200, "my-universe.com", requestedUrls);
+
+    assertThat(
+            OpenTelemetryBootstrappingUtils.createMetricServiceSettings(
+                "storage.googleapis.com:443", null, null, credentials))
+        .isNull();
+    assertThat(requestedUrls).containsExactly(ComputeEngineCredentials.getUniverseDomainUrl());
+  }
+
+  @Test
+  public void createMetricServiceSettings_computeEngineCredentials_metadataServerNotFound()
+      throws IOException {
+    List<String> requestedUrls = new ArrayList<>();
+    Credentials credentials = computeEngineCredentials(404, "", requestedUrls);
+
+    MetricServiceSettings settings =
+        OpenTelemetryBootstrappingUtils.createMetricServiceSettings(
+            "storage.googleapis.com:443", null, null, credentials);
+
+    assertThat(settings).isNotNull();
+    assertThat(settings.getUniverseDomain()).isEqualTo("googleapis.com");
+    assertThat(settings.getEndpoint()).isEqualTo("monitoring.googleapis.com:443");
+    assertThat(settings.getCredentialsProvider().getCredentials()).isSameInstanceAs(credentials);
+    assertThat(requestedUrls).containsExactly(ComputeEngineCredentials.getUniverseDomainUrl());
+  }
+
+  @Test
+  public void noMetrics_computeEngineCredentials_metadataServerError() {
+    for (int statusCode : new int[] {500, 503}) {
+      List<String> requestedUrls = new ArrayList<>();
+      Credentials credentials = computeEngineCredentials(statusCode, "error", requestedUrls);
+
+      assertThat(
+              OpenTelemetryBootstrappingUtils.createMetricServiceSettings(
+                  "storage.googleapis.com:443", null, null, credentials))
+          .isNull();
+      assertThat(requestedUrls).containsExactly(ComputeEngineCredentials.getUniverseDomainUrl());
+    }
+  }
+
+  @Test
+  public void createMetricServiceSettings_credentialsSubclassWithoutAccessToken() {
+    Credentials credentials = new GoogleCredentials() {};
+
+    assertThat(
+            OpenTelemetryBootstrappingUtils.createMetricServiceSettings(
+                "storage.googleapis.com:443", null, null, credentials))
+        .isNotNull();
+  }
+
+  @Test
+  public void noMetrics_credentialsNotUsableWithCloudMonitoring() {
+    for (Credentials credentials :
+        new Credentials[] {
+          null,
+          NoCredentials.getInstance(),
+          ApiKeyCredentials.create("key"),
+          gdchCredentials(),
+          OAuth2Credentials.create(null),
+          GoogleCredentials.create(null)
+        }) {
+      assertThat(
+              OpenTelemetryBootstrappingUtils.createMetricServiceSettings(
+                  "storage.googleapis.com:443", "googleapis.com", null, credentials))
+          .isNull();
+
+      ChannelConfigurator cc = b -> b;
+      assertThat(
+              OpenTelemetryBootstrappingUtils.enableGrpcMetrics(
+                  cc, "storage.googleapis.com:443", "project", "googleapis.com", credentials, true))
+          .isSameInstanceAs(cc);
+
+      assertThat(
+              OpenTelemetryBootstrappingUtils.createDefaultClientMeterProvider(
+                  "https://storage.googleapis.com",
+                  "project",
+                  "googleapis.com",
+                  credentials,
+                  Duration.ofSeconds(60),
+                  "json"))
+          .isNull();
     }
   }
 
@@ -436,13 +572,40 @@ public final class OpenTelemetryBootstrappingUtilsTest {
     ChannelConfigurator custom = b -> b;
     GrpcMetricsBootstrapResult withCustom =
         OpenTelemetryBootstrappingUtils.bootstrapGrpcMetrics(
-            custom, "storage.googleapis.com:443", null, null, true, Attributes.empty());
+            custom, METRIC_SERVICE_SETTINGS, null, true, Attributes.empty());
     assertThat(withCustom.getChannelConfigurator()).isSameInstanceAs(custom);
     assertThat(withCustom.getMeterProvider()).isNull();
 
     GrpcMetricsBootstrapResult withNullConfigurator =
         OpenTelemetryBootstrappingUtils.bootstrapGrpcMetrics(
-            null, "storage.googleapis.com:443", null, null, true, Attributes.empty());
+            null, METRIC_SERVICE_SETTINGS, null, true, Attributes.empty());
+    assertThat(withNullConfigurator.getChannelConfigurator())
+        .isSameInstanceAs(ChannelConfigurator.identity());
+    assertThat(withNullConfigurator.getMeterProvider()).isNull();
+  }
+
+  @Test
+  public void bootstrapGrpcMetrics_withUnusableCredentials_returnsFallbackAndNullMeterProvider() {
+    ChannelConfigurator custom = b -> b;
+    GrpcMetricsBootstrapResult withCustom =
+        OpenTelemetryBootstrappingUtils.bootstrapGrpcMetrics(
+            custom,
+            "storage.googleapis.com:443",
+            "test-project",
+            "googleapis.com",
+            NoCredentials.getInstance(),
+            true);
+    assertThat(withCustom.getChannelConfigurator()).isSameInstanceAs(custom);
+    assertThat(withCustom.getMeterProvider()).isNull();
+
+    GrpcMetricsBootstrapResult withNullConfigurator =
+        OpenTelemetryBootstrappingUtils.bootstrapGrpcMetrics(
+            null,
+            "storage.googleapis.com:443",
+            "test-project",
+            "googleapis.com",
+            NoCredentials.getInstance(),
+            true);
     assertThat(withNullConfigurator.getChannelConfigurator())
         .isSameInstanceAs(ChannelConfigurator.identity());
     assertThat(withNullConfigurator.getMeterProvider()).isNull();
@@ -459,12 +622,7 @@ public final class OpenTelemetryBootstrappingUtilsTest {
         };
     GrpcMetricsBootstrapResult result =
         OpenTelemetryBootstrappingUtils.bootstrapGrpcMetrics(
-            callerConfigurator,
-            "storage-direct.googleapis.com:443",
-            "test-project",
-            "googleapis.com",
-            true,
-            Attributes.empty());
+            callerConfigurator, METRIC_SERVICE_SETTINGS, "test-project", true, Attributes.empty());
     assertThat(result.getMeterProvider()).isInstanceOf(SdkMeterProvider.class);
     try (SdkMeterProvider provider = (SdkMeterProvider) result.getMeterProvider()) {
       assertThat(provider.toString()).contains("project_id=\"test-project\"");
@@ -483,9 +641,8 @@ public final class OpenTelemetryBootstrappingUtilsTest {
 
     try (SdkMeterProvider provider =
         OpenTelemetryBootstrappingUtils.createDefaultClientMeterProvider(
-            "https://storage.googleapis.com",
+            METRIC_SERVICE_SETTINGS,
             "configured-project",
-            "googleapis.com",
             Duration.ofSeconds(60),
             "json",
             detectedWithProject)) {
@@ -500,9 +657,8 @@ public final class OpenTelemetryBootstrappingUtilsTest {
   public void createDefaultClientMeterProvider_fallsBackToConfiguredProjectId() {
     try (SdkMeterProvider fallbackProvider =
         OpenTelemetryBootstrappingUtils.createDefaultClientMeterProvider(
-            "https://storage.googleapis.com",
+            METRIC_SERVICE_SETTINGS,
             "configured-project",
-            "googleapis.com",
             Duration.ofSeconds(60),
             "grpc",
             Attributes.empty())) {
@@ -516,12 +672,7 @@ public final class OpenTelemetryBootstrappingUtilsTest {
   public void createDefaultClientMeterProvider_returnsNullWhenProjectIdCannotBeDetermined() {
     SdkMeterProvider nullProvider =
         OpenTelemetryBootstrappingUtils.createDefaultClientMeterProvider(
-            "https://storage.googleapis.com",
-            null,
-            "googleapis.com",
-            Duration.ofSeconds(60),
-            "json",
-            Attributes.empty());
+            METRIC_SERVICE_SETTINGS, null, Duration.ofSeconds(60), "json", Attributes.empty());
     assertThat(nullProvider).isNull();
   }
 
@@ -562,5 +713,55 @@ public final class OpenTelemetryBootstrappingUtilsTest {
       }
     }
     return boundaries.size();
+  }
+
+  private static String metricServiceEndpoint(
+      String storageEndpoint, String universeDomain, String envUniverseDomain) {
+    boolean myUniverse =
+        "my-universe.com".equals(universeDomain) || "my-universe.com".equals(envUniverseDomain);
+    MetricServiceSettings settings =
+        OpenTelemetryBootstrappingUtils.createMetricServiceSettings(
+            storageEndpoint,
+            universeDomain,
+            envUniverseDomain,
+            myUniverse ? MY_UNIVERSE_CREDENTIALS : CREDENTIALS);
+    return settings != null ? settings.getEndpoint() : null;
+  }
+
+  private static Credentials credentials(String universeDomain) {
+    return GoogleCredentials.newBuilder()
+        .setAccessToken(new AccessToken("token", null))
+        .setUniverseDomain(universeDomain)
+        .build();
+  }
+
+  /**
+   * Returns Compute Engine credentials that use a metadata server which answers each request with
+   * the status code and content, and records the URL of the request.
+   */
+  private static ComputeEngineCredentials computeEngineCredentials(
+      int statusCode, String content, List<String> requestedUrls) {
+    MockHttpTransport transport =
+        new MockHttpTransport() {
+          @Override
+          public LowLevelHttpRequest buildRequest(String method, String url) {
+            requestedUrls.add(url);
+            return new MockLowLevelHttpRequest(url)
+                .setResponse(
+                    new MockLowLevelHttpResponse().setStatusCode(statusCode).setContent(content));
+          }
+        };
+    return ComputeEngineCredentials.newBuilder().setHttpTransportFactory(() -> transport).build();
+  }
+
+  private static GdchCredentials gdchCredentials() {
+    return GdchCredentials.newBuilder()
+        .setProjectId("project")
+        .setPrivateKeyId("key-id")
+        .setPrivateKey(mock(PrivateKey.class))
+        .setServiceIdentityName("service-identity")
+        .setTokenServerUri(URI.create("https://localhost/token"))
+        .setHttpTransportFactory(NetHttpTransport::new)
+        .build();
   }
 }

@@ -17,12 +17,23 @@
 package com.google.cloud.storage;
 
 import com.google.api.core.ApiFunction;
+import com.google.api.gax.core.FixedCredentialsProvider;
 import com.google.api.gax.rpc.PermissionDeniedException;
 import com.google.api.gax.rpc.UnavailableException;
+import com.google.auth.ApiKeyCredentials;
+import com.google.auth.Credentials;
+import com.google.auth.oauth2.GdchCredentials;
+import com.google.auth.oauth2.GoogleCredentials;
+import com.google.auth.oauth2.OAuth2Credentials;
+import com.google.cloud.NoCredentials;
+import com.google.cloud.monitoring.v3.MetricServiceSettings;
 import com.google.cloud.opentelemetry.metric.GoogleCloudMetricExporter;
 import com.google.cloud.opentelemetry.metric.MetricConfiguration;
 import com.google.cloud.opentelemetry.metric.MonitoredResourceDescription;
 import com.google.common.annotations.VisibleForTesting;
+import com.google.common.base.Ascii;
+import com.google.common.base.CharMatcher;
+import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Iterables;
@@ -53,6 +64,7 @@ import io.opentelemetry.sdk.metrics.export.DefaultAggregationSelector;
 import io.opentelemetry.sdk.metrics.export.MetricExporter;
 import io.opentelemetry.sdk.metrics.export.PeriodicMetricReader;
 import io.opentelemetry.sdk.resources.Resource;
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.net.NoRouteToHostException;
@@ -109,15 +121,23 @@ final class OpenTelemetryBootstrappingUtils {
 
   static final Logger log = Logger.getLogger(OpenTelemetryBootstrappingUtils.class.getName());
 
+  private static final String UNIVERSE_DOMAIN_ENV_VAR = "GOOGLE_CLOUD_UNIVERSE_DOMAIN";
+
   @NonNull
   static ChannelConfigurator enableGrpcMetrics(
       @Nullable ChannelConfigurator channelConfigurator,
-      @Nullable String endpoint,
+      String endpoint,
       @Nullable String projectId,
       @Nullable String universeDomain,
+      @Nullable Credentials credentials,
       boolean shouldSuppressExceptions) {
     return bootstrapGrpcMetrics(
-            channelConfigurator, endpoint, projectId, universeDomain, shouldSuppressExceptions)
+            channelConfigurator,
+            endpoint,
+            projectId,
+            universeDomain,
+            credentials,
+            shouldSuppressExceptions)
         .getChannelConfigurator();
   }
 
@@ -126,14 +146,19 @@ final class OpenTelemetryBootstrappingUtils {
       @Nullable String endpoint,
       @Nullable String projectId,
       @Nullable String universeDomain,
+      @Nullable Credentials credentials,
       boolean shouldSuppressExceptions) {
+    MetricServiceSettings metricServiceSettings =
+        createMetricServiceSettings(endpoint, universeDomain, credentials);
+    if (metricServiceSettings == null) {
+      return GrpcMetricsBootstrapResult.disabled(channelConfigurator);
+    }
     GCPResourceProvider resourceProvider = new GCPResourceProvider();
     Attributes detectedAttributes = resourceProvider.getAttributes();
     return bootstrapGrpcMetrics(
         channelConfigurator,
-        endpoint,
+        metricServiceSettings,
         projectId,
-        universeDomain,
         shouldSuppressExceptions,
         detectedAttributes);
   }
@@ -141,23 +166,19 @@ final class OpenTelemetryBootstrappingUtils {
   @VisibleForTesting
   static GrpcMetricsBootstrapResult bootstrapGrpcMetrics(
       @Nullable ChannelConfigurator channelConfigurator,
-      @Nullable String endpoint,
+      MetricServiceSettings metricServiceSettings,
       @Nullable String projectId,
-      @Nullable String universeDomain,
       boolean shouldSuppressExceptions,
       Attributes detectedAttributes) {
     String projectIdToUse =
         resolveProjectIdForMetrics(detectedAttributes, projectId, "gRPC client metrics");
     if (projectIdToUse == null) {
-      ChannelConfigurator fallback =
-          channelConfigurator != null ? channelConfigurator : ChannelConfigurator.identity();
-      return new GrpcMetricsBootstrapResult(fallback, null);
+      return GrpcMetricsBootstrapResult.disabled(channelConfigurator);
     }
 
-    String metricServiceEndpoint = getCloudMonitoringEndpoint(endpoint, universeDomain);
     SdkMeterProvider provider =
         createMeterProvider(
-            metricServiceEndpoint, projectIdToUse, detectedAttributes, shouldSuppressExceptions);
+            metricServiceSettings, projectIdToUse, detectedAttributes, shouldSuppressExceptions);
 
     OpenTelemetrySdk openTelemetrySdk =
         OpenTelemetrySdk.builder().setMeterProvider(provider).build();
@@ -183,6 +204,11 @@ final class OpenTelemetryBootstrappingUtils {
         ChannelConfigurator channelConfigurator, @Nullable MeterProvider meterProvider) {
       this.channelConfigurator = channelConfigurator;
       this.meterProvider = meterProvider;
+    }
+
+    static GrpcMetricsBootstrapResult disabled(@Nullable ChannelConfigurator channelConfigurator) {
+      return new GrpcMetricsBootstrapResult(
+          channelConfigurator != null ? channelConfigurator : ChannelConfigurator.identity(), null);
     }
 
     ChannelConfigurator getChannelConfigurator() {
@@ -230,64 +256,134 @@ final class OpenTelemetryBootstrappingUtils {
     }
   }
 
+  /**
+   * Creates the settings of the Cloud Monitoring client that exports metrics, so that it uses the
+   * same credentials and universe domain as the storage client.
+   *
+   * @return null if metrics are not exported, because the credentials of the storage client can't
+   *     be used with Cloud Monitoring or are for another universe domain, or because its universe
+   *     domain can't be determined
+   */
+  @Nullable
+  static MetricServiceSettings createMetricServiceSettings(
+      @Nullable String storageEndpoint,
+      @Nullable String universeDomain,
+      @Nullable Credentials credentials) {
+    return createMetricServiceSettings(
+        storageEndpoint, universeDomain, System.getenv(UNIVERSE_DOMAIN_ENV_VAR), credentials);
+  }
+
   @VisibleForTesting
-  static String getCloudMonitoringEndpoint(
-      @Nullable String endpoint, @Nullable String universeDomain) {
-    if (endpoint == null || endpoint.isEmpty()) {
-      return "monitoring.googleapis.com:443";
+  @Nullable
+  static MetricServiceSettings createMetricServiceSettings(
+      @Nullable String storageEndpoint,
+      @Nullable String universeDomain,
+      @Nullable String envUniverseDomain,
+      @Nullable Credentials credentials) {
+    if (!canAuthenticate(credentials)) {
+      log.fine(
+          "The credentials of the storage client can't be used to report metrics. No metrics"
+              + " will be reported.");
+      return null;
     }
-    String metricServiceEndpoint = "monitoring.googleapis.com";
-    HostAndPort parsed = parseHostAndPort(endpoint);
-    String host = parsed != null ? parsed.getHost() : extractHostFallback(endpoint);
-    int port = parsed != null ? parsed.getPortOrDefault(443) : 443;
-
-    String domain = universeDomain != null ? universeDomain : "googleapis.com";
-    if (universeDomain != null
-        && (host.equals("storage." + universeDomain)
-            || host.equals("storage-direct." + universeDomain))) {
-      metricServiceEndpoint = "monitoring." + universeDomain;
-    } else if (host.equals("private." + domain) || host.equals("restricted." + domain)) {
-      metricServiceEndpoint = host;
+    HostAndPort storage = parseHostAndPort(storageEndpoint);
+    String resolvedUniverseDomain =
+        storage != null ? resolveUniverseDomain(storage, universeDomain, envUniverseDomain) : null;
+    if (resolvedUniverseDomain == null) {
+      log.warning(
+          "Unable to determine the universe domain of "
+              + storageEndpoint
+              + ". No metrics will be reported. Set the universe domain of the storage client to"
+              + " report metrics.");
+      return null;
     }
-    return metricServiceEndpoint + ":" + port;
+    if (!hasUniverseDomain(credentials, resolvedUniverseDomain)) {
+      return null;
+    }
+    try {
+      MetricServiceSettings.Builder builder =
+          MetricServiceSettings.newBuilder()
+              .setCredentialsProvider(FixedCredentialsProvider.create(credentials))
+              .setUniverseDomain(resolvedUniverseDomain)
+              .setEndpoint(getCloudMonitoringEndpoint(storage, resolvedUniverseDomain));
+      // same deadline the exporter applies when it creates the settings itself
+      builder
+          .createMetricDescriptorSettings()
+          .setSimpleTimeoutNoRetriesDuration(MetricConfiguration.DEFAULT_DEADLINE);
+      return builder.build();
+    } catch (IOException e) {
+      log.warning("Unable to configure metrics reporting: " + e.getMessage());
+      return null;
+    }
   }
 
-  private static String extractHostFallback(String endpoint) {
-    String hostPort = stripSchemeAndSuffix(endpoint);
-    int colon = hostPort.lastIndexOf(':');
-    return colon >= 0 ? hostPort.substring(0, colon) : hostPort;
+  /**
+   * Returns the universe domain of the storage client, resolved in the same order gax resolves it:
+   * the value set on the client, then the environment, then the default universe.
+   *
+   * @return null if nothing is configured and the storage host isn't in the default universe, as
+   *     such a host could be in any universe
+   */
+  @Nullable
+  private static String resolveUniverseDomain(
+      HostAndPort storage, @Nullable String universeDomain, @Nullable String envUniverseDomain) {
+    if (!Strings.isNullOrEmpty(universeDomain)) {
+      return universeDomain;
+    }
+    if (!Strings.isNullOrEmpty(envUniverseDomain)) {
+      return envUniverseDomain;
+    }
+    String host = Ascii.toLowerCase(storage.getHost());
+    return host.endsWith("." + Credentials.GOOGLE_DEFAULT_UNIVERSE)
+        ? Credentials.GOOGLE_DEFAULT_UNIVERSE
+        : null;
   }
 
-  private static String stripSchemeAndSuffix(String endpoint) {
-    String s = stripEndpointScheme(endpoint.trim());
-    int endIdx = indexOfPathQueryOrFragment(s);
-    return endIdx >= 0 ? s.substring(0, endIdx) : s;
+  /** Returns whether the credentials can authenticate requests to Cloud Monitoring. */
+  private static boolean canAuthenticate(@Nullable Credentials credentials) {
+    if (credentials == null
+        || credentials instanceof NoCredentials
+        || credentials instanceof ApiKeyCredentials
+        || credentials instanceof GdchCredentials) {
+      return false;
+    }
+    // these two classes can't refresh, so they need to be created with an access token
+    boolean notRefreshable =
+        credentials.getClass() == OAuth2Credentials.class
+            || credentials.getClass() == GoogleCredentials.class;
+    return !notRefreshable || ((OAuth2Credentials) credentials).getAccessToken() != null;
   }
 
-  private static String stripEndpointScheme(String s) {
-    if (s.startsWith(C2P_PREFIX)) {
-      return s.substring(C2P_PREFIX.length());
-    }
-    if (s.startsWith(C2P_EXPERIMENTAL_PREFIX)) {
-      return s.substring(C2P_EXPERIMENTAL_PREFIX.length());
-    }
-    if (s.startsWith("https://")) {
-      return s.substring("https://".length());
-    }
-    if (s.startsWith("http://")) {
-      return s.substring("http://".length());
-    }
-    return s;
-  }
-
-  private static int indexOfPathQueryOrFragment(String s) {
-    for (int i = 0; i < s.length(); i++) {
-      char c = s.charAt(i);
-      if (c == '/' || c == '?' || c == '#') {
-        return i;
+  /**
+   * Returns whether the credentials are for the universe domain, and logs the reason if they are
+   * not. For Compute Engine credentials this takes a request to the metadata server.
+   */
+  private static boolean hasUniverseDomain(Credentials credentials, String universeDomain) {
+    try {
+      if (Ascii.equalsIgnoreCase(universeDomain, credentials.getUniverseDomain())) {
+        return true;
       }
+      log.warning(
+          "The credentials of the storage client are not for the universe domain "
+              + universeDomain
+              + ". No metrics will be reported.");
+    } catch (IOException | RuntimeException e) {
+      log.warning(
+          "Unable to determine the universe domain of the credentials of the storage client: "
+              + e.getMessage()
+              + ". No metrics will be reported.");
     }
-    return -1;
+    return false;
+  }
+
+  private static String getCloudMonitoringEndpoint(HostAndPort storage, String universeDomain) {
+    String host = Ascii.toLowerCase(storage.getHost());
+    String universeSuffix = "." + Ascii.toLowerCase(universeDomain);
+    // Private Google Access hosts serve every API of their universe
+    boolean privateAccess =
+        host.equals("private" + universeSuffix) || host.equals("restricted" + universeSuffix);
+    String metricServiceHost = privateAccess ? host : "monitoring" + universeSuffix;
+    return metricServiceHost + ":" + storage.getPortOrDefault(443);
   }
 
   @Nullable
@@ -295,7 +391,20 @@ final class OpenTelemetryBootstrappingUtils {
     if (host == null || host.trim().isEmpty()) {
       return null;
     }
-    String s = stripSchemeAndSuffix(host);
+    String s = host.trim();
+    if (s.startsWith(C2P_PREFIX)) {
+      s = s.substring(C2P_PREFIX.length());
+    } else if (s.startsWith(C2P_EXPERIMENTAL_PREFIX)) {
+      s = s.substring(C2P_EXPERIMENTAL_PREFIX.length());
+    } else if (s.startsWith("https://")) {
+      s = s.substring("https://".length());
+    } else if (s.startsWith("http://")) {
+      s = s.substring("http://".length());
+    }
+    int hostEnd = CharMatcher.anyOf("/?#").indexIn(s);
+    if (hostEnd >= 0) {
+      s = s.substring(0, hostEnd);
+    }
     if (s.isEmpty()) {
       return null;
     }
@@ -304,14 +413,6 @@ final class OpenTelemetryBootstrappingUtils {
     } catch (IllegalArgumentException e) {
       return null;
     }
-  }
-
-  static String formatStorageEndpoint(@Nullable String host) {
-    HostAndPort parsed = parseHostAndPort(host);
-    if (parsed == null) {
-      return "storage.googleapis.com:443";
-    }
-    return parsed.withDefaultPort(443).toString();
   }
 
   @Nullable
@@ -364,13 +465,19 @@ final class OpenTelemetryBootstrappingUtils {
       @Nullable String host,
       @Nullable String configuredProjectId,
       @Nullable String universeDomain,
+      @Nullable Credentials credentials,
       @Nullable Duration metricInterval,
       String api) {
     try {
+      MetricServiceSettings metricServiceSettings =
+          createMetricServiceSettings(host, universeDomain, credentials);
+      if (metricServiceSettings == null) {
+        return null;
+      }
       GCPResourceProvider resourceProvider = new GCPResourceProvider();
       Attributes detectedAttributes = resourceProvider.getAttributes();
       return createDefaultClientMeterProvider(
-          host, configuredProjectId, universeDomain, metricInterval, api, detectedAttributes);
+          metricServiceSettings, configuredProjectId, metricInterval, api, detectedAttributes);
     } catch (Exception e) {
       log.warning("Failed to create default client MeterProvider: " + e.getMessage());
       return null;
@@ -380,9 +487,8 @@ final class OpenTelemetryBootstrappingUtils {
   @VisibleForTesting
   @Nullable
   static SdkMeterProvider createDefaultClientMeterProvider(
-      @Nullable String host,
+      MetricServiceSettings metricServiceSettings,
       @Nullable String configuredProjectId,
-      @Nullable String universeDomain,
       @Nullable Duration metricInterval,
       String api,
       Attributes detectedAttributes) {
@@ -398,10 +504,8 @@ final class OpenTelemetryBootstrappingUtils {
               .putAll(detectedAttributes)
               .put(AttributeKey.stringKey("cloud.account.id"), projectIdToUse)
               .build();
-      String formattedEndpoint = formatStorageEndpoint(host);
-      String metricServiceEndpoint = getCloudMonitoringEndpoint(formattedEndpoint, universeDomain);
       return createClientMeterProvider(
-          metricServiceEndpoint,
+          metricServiceSettings,
           projectIdToUse,
           attributesToUse,
           metricInterval,
@@ -439,7 +543,7 @@ final class OpenTelemetryBootstrappingUtils {
 
   @VisibleForTesting
   static SdkMeterProvider createMeterProvider(
-      String metricServiceEndpoint,
+      MetricServiceSettings metricServiceSettings,
       String projectIdToUse,
       Attributes detectedAttributes,
       boolean shouldSuppressExceptions) {
@@ -455,7 +559,7 @@ final class OpenTelemetryBootstrappingUtils {
             MetricConfiguration.builder()
                 .setMonitoredResourceDescription(monitoredResourceDescription)
                 .setInstrumentationLibraryLabelsEnabled(false)
-                .setMetricServiceEndpoint(metricServiceEndpoint)
+                .setMetricServiceSettings(metricServiceSettings)
                 .setPrefix("storage.googleapis.com/client")
                 .setUseServiceTimeSeries(true)
                 .setProjectId(projectIdToUse)
@@ -514,13 +618,13 @@ final class OpenTelemetryBootstrappingUtils {
 
   @VisibleForTesting
   static SdkMeterProvider createClientMeterProvider(
-      String metricServiceEndpoint,
+      MetricServiceSettings metricServiceSettings,
       String projectIdToUse,
       Attributes detectedAttributes,
       boolean shouldSuppressExceptions,
       String api) {
     return createClientMeterProvider(
-        metricServiceEndpoint,
+        metricServiceSettings,
         projectIdToUse,
         null,
         detectedAttributes,
@@ -531,14 +635,14 @@ final class OpenTelemetryBootstrappingUtils {
 
   @VisibleForTesting
   static SdkMeterProvider createClientMeterProvider(
-      String metricServiceEndpoint,
+      MetricServiceSettings metricServiceSettings,
       String projectIdToUse,
       Attributes detectedAttributes,
       Duration metricInterval,
       boolean shouldSuppressExceptions,
       String api) {
     return createClientMeterProvider(
-        metricServiceEndpoint,
+        metricServiceSettings,
         projectIdToUse,
         null,
         detectedAttributes,
@@ -552,7 +656,7 @@ final class OpenTelemetryBootstrappingUtils {
    * custom.googleapis.com} prefix and default monitored resource with client metric views and Cloud
    * Monitoring exporter.
    *
-   * @param metricServiceEndpoint the Cloud Monitoring service endpoint to export metrics to
+   * @param metricServiceSettings the settings of the Cloud Monitoring client to export metrics with
    * @param projectIdToUse the GCP project ID to associate with the monitored resource
    * @param instanceId the client instance ID to associate with the monitored resource, or null to
    *     generate a random UUID
@@ -565,7 +669,7 @@ final class OpenTelemetryBootstrappingUtils {
    */
   @VisibleForTesting
   static SdkMeterProvider createClientMeterProvider(
-      String metricServiceEndpoint,
+      MetricServiceSettings metricServiceSettings,
       String projectIdToUse,
       @Nullable String instanceId,
       Attributes detectedAttributes,
@@ -578,7 +682,7 @@ final class OpenTelemetryBootstrappingUtils {
         GoogleCloudMetricExporter.createWithConfiguration(
             MetricConfiguration.builder()
                 .setInstrumentationLibraryLabelsEnabled(false)
-                .setMetricServiceEndpoint(metricServiceEndpoint)
+                .setMetricServiceSettings(metricServiceSettings)
                 .setPrefix("custom.googleapis.com")
                 .setUseServiceTimeSeries(false)
                 .setProjectId(projectIdToUse)

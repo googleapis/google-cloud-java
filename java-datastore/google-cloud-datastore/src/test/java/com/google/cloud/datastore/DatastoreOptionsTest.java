@@ -32,6 +32,7 @@ import com.google.api.gax.rpc.FixedTransportChannelProvider;
 import com.google.api.gax.rpc.TransportChannel;
 import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.cloud.NoCredentials;
+import com.google.cloud.TransportOptions;
 import com.google.cloud.datastore.spi.DatastoreRpcFactory;
 import com.google.cloud.datastore.spi.v1.DatastoreRpc;
 import com.google.cloud.datastore.v1.DatastoreSettings;
@@ -412,5 +413,89 @@ public class DatastoreOptionsTest {
                 .getOpenTelemetryOptions()
                 .isExportBuiltinMetricsToGoogleCloudMonitoring())
         .isFalse();
+  }
+
+  @Test
+  public void testGrpcDefaultChannelProviderDefersEndpointToGax() {
+    DatastoreOptions defaultOptions =
+        DatastoreOptions.newBuilder()
+            .setProjectId(PROJECT_ID)
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    InstantiatingGrpcChannelProvider channelProvider =
+        (InstantiatingGrpcChannelProvider) defaultOptions.getTransportChannelProvider();
+    assertTrue(channelProvider.needsEndpoint());
+    assertThat(channelProvider.getEndpoint()).isNull();
+
+    String customHost = "custom-datastore.example.com:443";
+    DatastoreOptions customHostOptions =
+        DatastoreOptions.newBuilder()
+            .setProjectId(PROJECT_ID)
+            .setCredentials(NoCredentials.getInstance())
+            .setHost(customHost)
+            .build();
+    InstantiatingGrpcChannelProvider customChannelProvider =
+        (InstantiatingGrpcChannelProvider) customHostOptions.getTransportChannelProvider();
+    assertFalse(customChannelProvider.needsEndpoint());
+    assertEquals(customHost, customChannelProvider.getEndpoint());
+  }
+
+  @Test
+  public void testToBuilder_grpcToHttpResetsDefaultHost() {
+    DatastoreOptions grpcDefault =
+        DatastoreOptions.newBuilder()
+            .setProjectId(PROJECT_ID)
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    assertThat(grpcDefault.getHost()).isEqualTo(DatastoreUtils.DEFAULT_GRPC_DATASTORE_ENDPOINT);
+
+    DatastoreOptions switchedToHttp =
+        grpcDefault.toBuilder()
+            .setTransportOptions(HttpTransportOptions.newBuilder().build())
+            .setUniverseDomain("custom.example.com")
+            .build();
+    assertThat(switchedToHttp.getTransportOptions()).isInstanceOf(HttpTransportOptions.class);
+    assertThat(switchedToHttp.getHost()).isEqualTo(DatastoreFactory.DEFAULT_HOST);
+    assertThat(switchedToHttp.getUniverseDomain()).isEqualTo("custom.example.com");
+  }
+
+  @Test
+  public void testToBuilder_httpToGrpcResetsDefaultHost() {
+    DatastoreOptions httpDefault =
+        DatastoreOptions.newBuilder()
+            .setProjectId(PROJECT_ID)
+            .setCredentials(NoCredentials.getInstance())
+            .setTransportOptions(HttpTransportOptions.newBuilder().build())
+            .build();
+    assertThat(httpDefault.getHost()).isEqualTo(DatastoreFactory.DEFAULT_HOST);
+
+    DatastoreOptions switchedToGrpc =
+        httpDefault.toBuilder()
+            .setTransportOptions((TransportOptions) GrpcTransportOptions.newBuilder().build())
+            .setUniverseDomain("custom.example.com")
+            .build();
+    assertThat(switchedToGrpc.getTransportOptions()).isInstanceOf(GrpcTransportOptions.class);
+    assertThat(switchedToGrpc.getHost()).isEqualTo(DatastoreUtils.DEFAULT_GRPC_DATASTORE_ENDPOINT);
+    InstantiatingGrpcChannelProvider channelProvider =
+        (InstantiatingGrpcChannelProvider) switchedToGrpc.getTransportChannelProvider();
+    assertTrue(channelProvider.needsEndpoint());
+    assertThat(channelProvider.getEndpoint()).isNull();
+  }
+
+  @Test
+  public void testToBuilder_customHostPreservedAcrossTransportSwitch() {
+    String customHost = "custom-datastore.example.com:443";
+    DatastoreOptions grpcCustom =
+        DatastoreOptions.newBuilder()
+            .setProjectId(PROJECT_ID)
+            .setCredentials(NoCredentials.getInstance())
+            .setHost(customHost)
+            .build();
+
+    DatastoreOptions switchedToHttp =
+        grpcCustom.toBuilder()
+            .setTransportOptions(HttpTransportOptions.newBuilder().build())
+            .build();
+    assertThat(switchedToHttp.getHost()).isEqualTo(customHost);
   }
 }
