@@ -324,6 +324,11 @@ public final class GrpcChannelTelemetryTest {
         "endpoint=storage.googleapis.com:443");
   }
 
+  @Test
+  public void grpcForceXdsIsSupported_returnsTrue() {
+    assertThat(GrpcChannelTelemetry.grpcForceXdsIsSupported()).isTrue();
+  }
+
   private void assertDirectPathOverInterconnectTarget(
       @Nullable String host, String expectedEndpoint) throws Exception {
     assumeDirectPathNotDisabledByEnv();
@@ -344,7 +349,8 @@ public final class GrpcChannelTelemetryTest {
     assertThat(GrpcChannelTelemetry.resolveEffectiveTarget(provider, true))
         .isEqualTo(expectedEndpoint);
     assertSingleRecord(
-        GrpcChannelTelemetry.grpcForceXdsIsSupported() ? Level.INFO : Level.WARNING,
+        Level.INFO,
+        "Configured gRPC transport.",
         "requested_transport_type=DirectPathInterconnect",
         "endpoint=" + expectedEndpoint);
   }
