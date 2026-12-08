@@ -789,7 +789,7 @@ public class MultiplexedSessionDatabaseClientTest {
     assertTrue(nullUnitException.getMessage().contains("timeUnit must not be null"));
 
     ScheduledThreadPoolExecutor executor =
-        MultiplexedSessionDatabaseClient.createMaintainerService(50L, TimeUnit.MILLISECONDS);
+        MultiplexedSessionDatabaseClient.createMaintainerService(1L, TimeUnit.NANOSECONDS);
     try {
       ScheduledFuture<?> future =
           executor.scheduleAtFixedRate(() -> {}, 10L, 10L, TimeUnit.MINUTES);
@@ -1061,7 +1061,7 @@ public class MultiplexedSessionDatabaseClientTest {
   private static void awaitPoolSizeZero(ScheduledThreadPoolExecutor executor) {
     long deadlineNanos = System.nanoTime() + TimeUnit.SECONDS.toNanos(5L);
     while (executor.getPoolSize() > 0 && System.nanoTime() < deadlineNanos) {
-      LockSupport.parkNanos(TimeUnit.MILLISECONDS.toNanos(10L));
+      LockSupport.parkNanos(TimeUnit.MILLISECONDS.toNanos(1L));
     }
     assertEquals(0, executor.getPoolSize());
   }

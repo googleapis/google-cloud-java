@@ -924,7 +924,7 @@ public class ReadWriteTransactionTest {
     assertTrue(nullUnitException.getMessage().contains("timeUnit must not be null"));
 
     ScheduledThreadPoolExecutor executor =
-        ReadWriteTransaction.createKeepAliveService(50L, TimeUnit.MILLISECONDS);
+        ReadWriteTransaction.createKeepAliveService(1L, TimeUnit.NANOSECONDS);
     try {
       ScheduledFuture<?> future = executor.schedule(() -> {}, 10L, TimeUnit.MINUTES);
       assertEquals(1, executor.getPoolSize());
@@ -935,7 +935,7 @@ public class ReadWriteTransactionTest {
 
       long deadlineNanos = System.nanoTime() + TimeUnit.SECONDS.toNanos(5L);
       while (executor.getPoolSize() > 0 && System.nanoTime() < deadlineNanos) {
-        LockSupport.parkNanos(TimeUnit.MILLISECONDS.toNanos(10L));
+        LockSupport.parkNanos(TimeUnit.MILLISECONDS.toNanos(1L));
       }
       assertEquals(0, executor.getPoolSize());
 
