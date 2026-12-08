@@ -17,10 +17,12 @@
 package com.google.cloud.storage;
 
 import static com.google.common.truth.Truth.assertThat;
+import static org.junit.Assert.assertThrows;
 
 import com.google.api.core.ApiFuture;
 import com.google.api.core.ApiFutures;
 import com.google.api.gax.paging.AbstractPage;
+import com.google.api.gax.paging.Page;
 import com.google.api.gax.retrying.ResultRetryAlgorithm;
 import com.google.api.gax.retrying.TimedAttemptSettings;
 import com.google.api.gax.rpc.ApiCallContext;
@@ -111,6 +113,142 @@ public class GrpcTransformPageDecoratorTest {
     assertThat(alg.shouldRetryCallCount.get()).isAtLeast(1);
     // we expect to attempt the RPC twice, first attempt fails, latter calls succeed
     assertThat(callable.callableCallCount.get()).isEqualTo(3);
+  }
+
+  @Test
+  public void nextPageFetcherHook_usedForGetNextPage() {
+    UnaryCallable<Req, Resp> callable = new DataDrivenCallable(data);
+    ReqRespDescriptor descriptor = new ReqRespDescriptor();
+    PageContext<Req, Resp, String> context =
+        PageContext.create(callable, descriptor, req1, apiCallContext);
+    ReqRespPage page = new ReqRespPage(context, resp1);
+    AtomicInteger fetchCount = new AtomicInteger(0);
+    TransformingPageDecorator<Req, Resp, String, ReqRespPage, String> decorator =
+        new TransformingPageDecorator<>(
+            page,
+            String::toUpperCase,
+            TestUtils.defaultRetrier(),
+            StorageRetryStrategy.getUniformStorageRetryStrategy().getIdempotentHandler(),
+            prev -> {
+              fetchCount.incrementAndGet();
+              return prev.getNextPage();
+            });
+
+    Page<String> second = decorator.getNextPage();
+    assertThat(fetchCount.get()).isEqualTo(1);
+    assertThat(ImmutableList.copyOf(second.getValues()))
+        .containsExactlyElementsIn(
+            page2.stream().map(String::toUpperCase).collect(Collectors.toList()));
+  }
+
+  @Test
+  public void nextPageFetcherHook_usedForIterateAll() {
+    UnaryCallable<Req, Resp> callable = new DataDrivenCallable(data);
+    ReqRespDescriptor descriptor = new ReqRespDescriptor();
+    PageContext<Req, Resp, String> context =
+        PageContext.create(callable, descriptor, req1, apiCallContext);
+    ReqRespPage page = new ReqRespPage(context, resp1);
+    AtomicInteger fetchCount = new AtomicInteger(0);
+    TransformingPageDecorator<Req, Resp, String, ReqRespPage, String> decorator =
+        new TransformingPageDecorator<>(
+            page,
+            String::toUpperCase,
+            TestUtils.defaultRetrier(),
+            StorageRetryStrategy.getUniformStorageRetryStrategy().getIdempotentHandler(),
+            prev -> {
+              fetchCount.incrementAndGet();
+              return prev.getNextPage();
+            });
+
+    assertThat(ImmutableList.copyOf(decorator.iterateAll()))
+        .containsExactlyElementsIn(expectedValues);
+    assertThat(fetchCount.get()).isEqualTo(2);
+  }
+
+  @Test
+  public void lastPageGetNextPage_doesNotInvokeNextPageFetcherAndMatchesMain() {
+    UnaryCallable<Req, Resp> callable = new DataDrivenCallable(data);
+    ReqRespDescriptor descriptor = new ReqRespDescriptor();
+    PageContext<Req, Resp, String> context =
+        PageContext.create(callable, descriptor, req3, apiCallContext);
+    ReqRespPage lastPage = new ReqRespPage(context, resp3);
+    AtomicInteger fetchCount = new AtomicInteger(0);
+    TransformingPageDecorator<Req, Resp, String, ReqRespPage, String> defaultDecorator =
+        new TransformingPageDecorator<>(
+            lastPage,
+            String::toUpperCase,
+            TestUtils.defaultRetrier(),
+            StorageRetryStrategy.getUniformStorageRetryStrategy().getIdempotentHandler());
+    TransformingPageDecorator<Req, Resp, String, ReqRespPage, String> hookedDecorator =
+        new TransformingPageDecorator<>(
+            lastPage,
+            String::toUpperCase,
+            TestUtils.defaultRetrier(),
+            StorageRetryStrategy.getUniformStorageRetryStrategy().getIdempotentHandler(),
+            prev -> {
+              fetchCount.incrementAndGet();
+              return prev.getNextPage();
+            });
+
+    assertThat(defaultDecorator.hasNextPage()).isFalse();
+    assertThat(hookedDecorator.hasNextPage()).isFalse();
+    // main returns a decorator wrapping a null page here; behavior intentionally unchanged.
+    Page<String> defaultAfterLast = defaultDecorator.getNextPage();
+    Page<String> hookedAfterLast = hookedDecorator.getNextPage();
+    assertThat(fetchCount.get()).isEqualTo(0);
+    assertThat(defaultAfterLast).isNotNull();
+    assertThat(hookedAfterLast).isNotNull();
+  }
+
+  @Test
+  public void nextPageFetcherHook_getNextPage_propagatesExceptionWithoutRetrying() {
+    UnaryCallable<Req, Resp> callable = new DataDrivenCallable(data);
+    ReqRespDescriptor descriptor = new ReqRespDescriptor();
+    PageContext<Req, Resp, String> context =
+        PageContext.create(callable, descriptor, req1, apiCallContext);
+    ReqRespPage page = new ReqRespPage(context, resp1);
+    AtomicInteger fetchCount = new AtomicInteger(0);
+    TransformingPageDecorator<Req, Resp, String, ReqRespPage, String> decorator =
+        new TransformingPageDecorator<>(
+            page,
+            String::toUpperCase,
+            TestUtils.defaultRetrier(),
+            new ShouldRetryExceptionAlgorithm(),
+            prev -> {
+              fetchCount.incrementAndGet();
+              throw new ShouldRetryException();
+            });
+
+    assertThrows(ShouldRetryException.class, decorator::getNextPage);
+    assertThat(fetchCount.get()).isEqualTo(1);
+  }
+
+  @Test
+  public void nextPageFetcherHook_iterateAll_retriesTransientFailure() {
+    UnaryCallable<Req, Resp> callable = new DataDrivenCallable(data);
+    ReqRespDescriptor descriptor = new ReqRespDescriptor();
+    PageContext<Req, Resp, String> context =
+        PageContext.create(callable, descriptor, req1, apiCallContext);
+    ReqRespPage page = new ReqRespPage(context, resp1);
+    AtomicInteger fetchCount = new AtomicInteger(0);
+    ShouldRetryExceptionAlgorithm alg = new ShouldRetryExceptionAlgorithm();
+    TransformingPageDecorator<Req, Resp, String, ReqRespPage, String> decorator =
+        new TransformingPageDecorator<>(
+            page,
+            String::toUpperCase,
+            TestUtils.defaultRetrier(),
+            alg,
+            prev -> {
+              if (fetchCount.getAndIncrement() == 0) {
+                throw new ShouldRetryException();
+              }
+              return prev.getNextPage();
+            });
+
+    assertThat(ImmutableList.copyOf(decorator.iterateAll()))
+        .containsExactlyElementsIn(expectedValues);
+    assertThat(alg.shouldRetryCallCount.get()).isAtLeast(1);
+    assertThat(fetchCount.get()).isEqualTo(3);
   }
 
   private static class ReqRespPage extends AbstractPage<Req, Resp, String, ReqRespPage> {
