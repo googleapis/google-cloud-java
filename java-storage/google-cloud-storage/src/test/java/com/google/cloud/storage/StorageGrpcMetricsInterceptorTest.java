@@ -569,6 +569,97 @@ public final class StorageGrpcMetricsInterceptorTest {
         .isEqualTo("storage.googleapis.com");
 
     assertThat(findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_TTFB)).isNull();
+    assertThat(findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_ACTIVE)).isNull();
+  }
+
+  @Test
+  public void interceptCall_requestActive_tracksInFlightAndBalancesOnClose() {
+    StorageGrpcMetricsInterceptor debugInterceptor = createDebugInterceptor();
+
+    TestClientCall<Void, Void> okCall = new TestClientCall<>(Attributes.EMPTY);
+    ClientCall<Void, Void> wrappedOk =
+        debugInterceptor.interceptCall(
+            READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(okCall));
+    wrappedOk.start(new TestListener<>(), new Metadata());
+
+    LongPointData inFlightPoint = requestActivePoint();
+    assertThat(inFlightPoint.getValue()).isEqualTo(1L);
+    assertThat(inFlightPoint.getAttributes())
+        .isEqualTo(
+            io.opentelemetry.api.common.Attributes.builder()
+                .put(
+                    StorageClientMetrics.KEY_GCP_CLIENT_SERVICE,
+                    StorageClientMetrics.SERVICE_STORAGE)
+                .put(StorageClientMetrics.KEY_GCP_CLIENT_VERSION, StorageOptions.version())
+                .put(
+                    StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT,
+                    StorageClientMetrics.ARTIFACT_STORAGE)
+                .put(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "grpc")
+                .put(StorageClientMetrics.KEY_SERVER_ADDRESS, "storage.googleapis.com")
+                .put(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION, "ReadObject")
+                .build());
+
+    // Start a second concurrent call and close both (OK + error) to verify gauge returns to 0.
+    TestClientCall<Void, Void> errCall = new TestClientCall<>(Attributes.EMPTY);
+    ClientCall<Void, Void> wrappedErr =
+        debugInterceptor.interceptCall(
+            READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(errCall));
+    wrappedErr.start(new TestListener<>(), new Metadata());
+    assertThat(requestActivePoint().getValue()).isEqualTo(2L);
+
+    okCall.close(Status.OK, new Metadata());
+    errCall.close(Status.UNAVAILABLE, new Metadata());
+    assertThat(requestActivePoint().getValue()).isEqualTo(0L);
+  }
+
+  @Test
+  public void interceptCall_requestActive_balancesWhenStartThrows() {
+    StorageGrpcMetricsInterceptor debugInterceptor = createDebugInterceptor();
+    IllegalStateException failure = new IllegalStateException("start failed");
+    Channel throwingChannel = Mockito.mock(Channel.class);
+    @SuppressWarnings("unchecked")
+    ClientCall<Void, Void> throwingCall = Mockito.mock(ClientCall.class);
+    Mockito.doThrow(failure).when(throwingCall).start(Mockito.any(), Mockito.any());
+    Mockito.when(throwingChannel.newCall(Mockito.eq(READ_OBJECT_METHOD), Mockito.any()))
+        .thenReturn(throwingCall);
+    ClientCall<Void, Void> wrapped =
+        debugInterceptor.interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, throwingChannel);
+
+    IllegalStateException thrown =
+        assertThrows(
+            IllegalStateException.class, () -> wrapped.start(new TestListener<>(), new Metadata()));
+
+    assertThat(thrown).isSameInstanceAs(failure);
+    assertThat(requestActivePoint().getValue()).isEqualTo(0L);
+  }
+
+  @Test
+  public void interceptCall_requestActive_releasesOnceWhenClosedInlineBeforeStartThrows() {
+    StorageGrpcMetricsInterceptor debugInterceptor = createDebugInterceptor();
+    IllegalStateException failure = new IllegalStateException("start failed after close");
+    Channel throwingChannel = Mockito.mock(Channel.class);
+    @SuppressWarnings("unchecked")
+    ClientCall<Void, Void> throwingCall = Mockito.mock(ClientCall.class);
+    Mockito.when(throwingCall.getAttributes()).thenReturn(Attributes.EMPTY);
+    Mockito.doAnswer(
+            invocation -> {
+              ClientCall.Listener<Void> listener = invocation.getArgument(0);
+              listener.onClose(Status.UNAVAILABLE, new Metadata());
+              throw failure;
+            })
+        .when(throwingCall)
+        .start(Mockito.any(), Mockito.any());
+    Mockito.when(throwingChannel.newCall(Mockito.eq(READ_OBJECT_METHOD), Mockito.any()))
+        .thenReturn(throwingCall);
+    ClientCall<Void, Void> wrapped =
+        debugInterceptor.interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, throwingChannel);
+
+    IllegalStateException thrown =
+        assertThrows(
+            IllegalStateException.class, () -> wrapped.start(new TestListener<>(), new Metadata()));
+
+    assertThat(thrown).isSameInstanceAs(failure);
+    assertThat(requestActivePoint().getValue()).isEqualTo(0L);
   }
 
   @Test
@@ -1046,6 +1137,27 @@ public final class StorageGrpcMetricsInterceptorTest {
         .filter(m -> m.getName().equals(name))
         .findFirst()
         .orElse(null);
+  }
+
+  private StorageGrpcMetricsInterceptor createDebugInterceptor() {
+    StorageClientMetrics debugMetrics =
+        StorageOptions.grpc()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .setEnableGrpcClientMetrics(false)
+            .setEnableOtelMetrics(true)
+            .setEnableOtelDebugMetrics(true)
+            .setMeterProvider(meterProvider)
+            .build()
+            .getStorageClientMetrics();
+    return new StorageGrpcMetricsInterceptor(debugMetrics, clock);
+  }
+
+  private LongPointData requestActivePoint() {
+    MetricData metric = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_ACTIVE);
+    assertThat(metric).isNotNull();
+    assertThat(metric.getLongSumData().getPoints()).hasSize(1);
+    return metric.getLongSumData().getPoints().iterator().next();
   }
 
   private static StorageClientMetrics metricsWithHistogram(DoubleHistogram histogram) {
