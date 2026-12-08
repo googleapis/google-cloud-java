@@ -1139,16 +1139,11 @@ public class StorageImplMetricsTest {
   @Test
   public void grpc_downloadToPath_errorThrown_recordsNonOkOperation() throws Exception {
     ClientInterceptor failingInterceptor =
-        new ClientInterceptor() {
-          @Override
-          public <ReqT, RespT> ClientCall<ReqT, RespT> interceptCall(
-              MethodDescriptor<ReqT, RespT> method, CallOptions callOptions, Channel next) {
-            if (method.getFullMethodName().endsWith("/ReadObject")) {
+        failingInterceptor(
+            "/ReadObject",
+            () -> {
               throw new AssertionError("simulated fatal error");
-            }
-            return next.newCall(method, callOptions);
-          }
-        };
+            });
     Path target = tmpDir.newFile("download.bin").toPath();
 
     try (FakeServer server = FakeServer.of(new StorageImplBase() {});
@@ -1206,6 +1201,7 @@ public class StorageImplMetricsTest {
 
       assertThat(blob).isNotNull();
       assertGrpcWriteObjectMetricsRecorded(interceptor);
+      assertGrpcAttemptCount("WriteObject", 1L);
     }
   }
 
@@ -1280,6 +1276,80 @@ public class StorageImplMetricsTest {
     }
   }
 
+  @Test
+  public void grpc_createInputStream_metricsDisabled_doesNotCoalesceRuntimeException()
+      throws Exception {
+    ClientInterceptor failingInterceptor =
+        failingInterceptor(
+            "/WriteObject",
+            () -> {
+              throw new IllegalArgumentException("simulated illegal arg");
+            });
+
+    try (FakeServer server = FakeServer.of(uploadService());
+        GrpcStorageImpl storage = newGrpcStorage(server, false, failingInterceptor)) {
+      assertThrows(
+          IllegalArgumentException.class,
+          () ->
+              storage.create(
+                  BlobInfo.newBuilder(GRPC_BUCKET_NAME, GRPC_BLOB_NAME).build(),
+                  new ByteArrayInputStream("hello".getBytes(StandardCharsets.UTF_8))));
+      assertThat(grpcMetricReader.collectAllMetrics()).isEmpty();
+    }
+  }
+
+  @Test
+  public void grpc_createInputStream_metricsEnabled_recordsNonCoalescedRuntimeException()
+      throws Exception {
+    ClientInterceptor failingInterceptor =
+        failingInterceptor(
+            "/WriteObject",
+            () -> {
+              throw new IllegalArgumentException("simulated illegal arg");
+            });
+
+    try (FakeServer server = FakeServer.of(uploadService());
+        GrpcStorageImpl storage = newGrpcStorage(server, true, failingInterceptor)) {
+      assertThrows(
+          IllegalArgumentException.class,
+          () ->
+              storage.create(
+                  BlobInfo.newBuilder(GRPC_BUCKET_NAME, GRPC_BLOB_NAME).build(),
+                  new ByteArrayInputStream("hello".getBytes(StandardCharsets.UTF_8))));
+      assertGrpcOperationCount("WriteObject", STATUS_UNKNOWN, 1L);
+      assertGrpcAttemptCount("WriteObject", 1L);
+    }
+  }
+
+  @Test
+  public void grpc_deleteBucket_metricsDisabled_onNotFound_returnsFalse() throws Exception {
+    StorageImplBase service =
+        new StorageImplBase() {
+          @Override
+          public void deleteBucket(
+              DeleteBucketRequest request, StreamObserver<Empty> responseObserver) {
+            respondNotFound(responseObserver);
+          }
+        };
+
+    try (FakeServer server = FakeServer.of(service);
+        GrpcStorageImpl storage = newGrpcStorage(server, false, null)) {
+      assertThat(storage.delete(GRPC_BUCKET_NAME)).isFalse();
+      assertThat(grpcMetricReader.collectAllMetrics()).isEmpty();
+    }
+  }
+
+  @Test
+  public void grpc_getBucket_metricsDisabled_onNotFound_returnsNull() throws Exception {
+    StorageImplBase service = getBucketService(StorageImplMetricsTest::respondNotFound);
+
+    try (FakeServer server = FakeServer.of(service);
+        GrpcStorageImpl storage = newGrpcStorage(server, false, null)) {
+      assertThat(storage.get(GRPC_BUCKET_NAME)).isNull();
+      assertThat(grpcMetricReader.collectAllMetrics()).isEmpty();
+    }
+  }
+
   private static void assertMetricErrorType(
       Collection<MetricData> metrics,
       String metricName,
@@ -1344,6 +1414,19 @@ public class StorageImplMetricsTest {
 
   private static void respondNotFound(StreamObserver<?> responseObserver) {
     responseObserver.onError(Status.NOT_FOUND.withDescription("Not Found").asRuntimeException());
+  }
+
+  private static ClientInterceptor failingInterceptor(String methodSuffix, Runnable failure) {
+    return new ClientInterceptor() {
+      @Override
+      public <ReqT, RespT> ClientCall<ReqT, RespT> interceptCall(
+          MethodDescriptor<ReqT, RespT> method, CallOptions callOptions, Channel next) {
+        if (method.getFullMethodName().endsWith(methodSuffix)) {
+          failure.run();
+        }
+        return next.newCall(method, callOptions);
+      }
+    };
   }
 
   private static com.google.storage.v2.Bucket grpcBucketProto(String name) {

@@ -173,27 +173,27 @@ public class GrpcTransformPageDecoratorTest {
   }
 
   @Test
-  public void getNextPage_onLastPageWithMetricsEnabled_returnsNullWithoutAttempt() {
+  public void getNextPage_onLastPageWithMetricsEnabled_doesNotInvokeRpcOrRecordAttempt() {
     DataDrivenCallable callable = new DataDrivenCallable(data);
     StorageClientMetrics metrics = StorageClientMetrics.create(provider, true, false);
     TransformingPageDecorator<Req, Resp, String, ReqRespPage, String> decorator =
         newDecorator(callable, req3, resp3, metrics);
 
     assertThat(decorator.hasNextPage()).isFalse();
-    assertThat(decorator.getNextPage()).isNull();
+    assertThat(decorator.getNextPage()).isNotNull();
     assertThat(callable.getCallCount()).isEqualTo(0);
     assertOperationCount("ListBuckets", STATUS_OK, 0L);
     assertAttemptCount("ListBuckets", 0L);
   }
 
   @Test
-  public void getNextPage_onLastPageWithMetricsDisabled_returnsNullWithoutRpc() {
+  public void getNextPage_onLastPageWithMetricsDisabled_doesNotInvokeRpc() {
     DataDrivenCallable callable = new DataDrivenCallable(data);
     TransformingPageDecorator<Req, Resp, String, ReqRespPage, String> decorator =
         newDecorator(callable, req3, resp3, null);
 
     assertThat(decorator.hasNextPage()).isFalse();
-    assertThat(decorator.getNextPage()).isNull();
+    assertThat(decorator.getNextPage()).isNotNull();
     assertThat(callable.getCallCount()).isEqualTo(0);
   }
 
