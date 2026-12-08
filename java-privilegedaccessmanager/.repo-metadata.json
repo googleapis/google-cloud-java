@@ -12,5 +12,6 @@
   "distribution_name": "com.google.cloud:google-cloud-privilegedaccessmanager",
   "api_id": "privilegedaccessmanager.googleapis.com",
   "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1587284\u0026template=2001118",
   "rpc_documentation": "https://cloud.google.com/iam/docs/reference/pam/rpc"
 }

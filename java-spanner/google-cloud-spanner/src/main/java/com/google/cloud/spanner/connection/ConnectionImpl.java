@@ -857,6 +857,9 @@ class ConnectionImpl implements Connection {
 
   @Override
   public void setDefaultSequenceKind(String defaultSequenceKind) {
+    if (!DEFAULT_SEQUENCE_KIND.isValidValue(defaultSequenceKind)) {
+      throw ConnectionState.invalidParamValueError(DEFAULT_SEQUENCE_KIND, defaultSequenceKind);
+    }
     setConnectionPropertyValue(DEFAULT_SEQUENCE_KIND, defaultSequenceKind);
   }
 

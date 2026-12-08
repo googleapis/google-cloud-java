@@ -6,7 +6,7 @@
   <groupId>com.google.cloud</groupId>
   <artifactId>third-party-dependencies</artifactId>
   <packaging>pom</packaging>
-  <version>3.73.0</version><!-- {x-version-update:google-cloud-shared-dependencies:current} -->
+  <version>3.74.0</version><!-- {x-version-update:google-cloud-shared-dependencies:current} -->
   <name>Google Cloud Third-party Shared Dependencies</name>
   <description>
     Shared third-party dependencies for Google Cloud Java libraries.
@@ -15,7 +15,7 @@
   <parent>
     <groupId>com.google.api</groupId>
     <artifactId>gapic-generator-java-pom-parent</artifactId>
-    <version>2.83.0</version><!-- {x-version-update:gapic-generator-java:current} -->
+    <version>2.84.0</version><!-- {x-version-update:gapic-generator-java:current} -->
     <relativePath>../../gapic-generator-java-pom-parent</relativePath>
   </parent>
 
@@ -36,15 +36,15 @@
     <!-- ensure checker-qual version matches what Guava uses -->
     <checker-qual.version>3.49.0</checker-qual.version>
     <perfmark-api.version>0.27.0</perfmark-api.version>
-    <google.cloud.opentelemetry.version>0.33.0</google.cloud.opentelemetry.version>
-    <opentelemetry-grpc-instrumentation.version>2.1.0-alpha</opentelemetry-grpc-instrumentation.version>
-    <opentelemetry-semconv.version>1.29.0-alpha</opentelemetry-semconv.version>
+    <google.cloud.opentelemetry.version>0.37.0</google.cloud.opentelemetry.version>
+    <opentelemetry-grpc-instrumentation.version>2.34.0-alpha</opentelemetry-grpc-instrumentation.version>
+    <opentelemetry-semconv.version>1.45.0</opentelemetry-semconv.version>
     <flogger.version>0.8</flogger.version>
     <arrow.version>17.0.0</arrow.version>
     <dev.cel.version>0.6.0</dev.cel.version>
     <bouncycastle.version>1.85</bouncycastle.version>
     <com.google.crypto.tink.version>1.16.0</com.google.crypto.tink.version>
-    <io.opentelemetry.contrib.opentelemetry-gcp-resources.version>1.45.0-alpha</io.opentelemetry.contrib.opentelemetry-gcp-resources.version>
+    <io.opentelemetry.contrib.opentelemetry-gcp-resources.version>1.52.0-alpha</io.opentelemetry.contrib.opentelemetry-gcp-resources.version>
     <json.version>20260719</json.version>
   </properties>
 

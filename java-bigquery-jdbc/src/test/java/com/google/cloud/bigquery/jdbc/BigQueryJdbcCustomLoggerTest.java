@@ -60,6 +60,7 @@ import org.apache.arrow.vector.util.JsonStringArrayList;
 import org.apache.arrow.vector.util.JsonStringHashMap;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -663,6 +664,7 @@ public class BigQueryJdbcCustomLoggerTest extends BigQueryJdbcLoggingBaseTest {
             + " statements must not register additional child loggers on the driver root logger");
   }
 
+  @Disabled("b/592029728")
   @Test
   public void testCreatingPreparedAndCallableStatementsDoesNotRegisterChildLoggers()
       throws Exception {

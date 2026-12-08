@@ -1431,7 +1431,7 @@ public class BigQueryStatementTest {
 
     @SuppressWarnings("unchecked")
     ServerStreamingCallable<ReadRowsRequest, ReadRowsResponse> callable =
-        mock(ServerStreamingCallable.class);
+        mock(ServerStreamingCallable.class, withSettings().withoutAnnotations());
     doReturn(serverStream).when(callable).call(any(ReadRowsRequest.class));
 
     BigQueryReadClient readClient = mock(BigQueryReadClient.class);
@@ -1566,7 +1566,7 @@ public class BigQueryStatementTest {
 
     @SuppressWarnings("unchecked")
     ServerStreamingCallable<ReadRowsRequest, ReadRowsResponse> callable =
-        mock(ServerStreamingCallable.class);
+        mock(ServerStreamingCallable.class, withSettings().withoutAnnotations());
     doReturn(serverStream).when(callable).call(any(ReadRowsRequest.class));
 
     BigQueryReadClient readClient = mock(BigQueryReadClient.class);
@@ -1580,7 +1580,8 @@ public class BigQueryStatementTest {
     assertNotNull(marker);
     assertNotNull(
         marker.getException(),
-        "Stopping early due to worker shutdown must enqueue an error marker rather than normal end-of-stream");
+        "Stopping early due to worker shutdown must enqueue an error marker rather than normal"
+            + " end-of-stream");
   }
 
   private static FieldValueList createTestRow(boolean first, long second) {
@@ -1705,7 +1706,7 @@ public class BigQueryStatementTest {
 
     @SuppressWarnings("unchecked")
     ServerStreamingCallable<ReadRowsRequest, ReadRowsResponse> callable =
-        mock(ServerStreamingCallable.class);
+        mock(ServerStreamingCallable.class, withSettings().withoutAnnotations());
     doReturn(serverStream).when(callable).call(any(ReadRowsRequest.class));
 
     BigQueryReadClient readClient = mock(BigQueryReadClient.class);
@@ -1754,7 +1755,7 @@ public class BigQueryStatementTest {
         createScriptChildJobMock("child-select-3", StatementType.SELECT, 7000L, 1000L, true, null);
 
     @SuppressWarnings("unchecked")
-    Page<Job> childJobsPage = mock(Page.class);
+    Page<Job> childJobsPage = mock(Page.class, withSettings().withoutAnnotations());
     // BigQuery jobs.list returns child jobs in reverse chronological order; handleQueryResult
     // reverses them into execution order.
     doReturn(Arrays.asList(childJob3, childJob2, childJob1)).when(childJobsPage).iterateAll();
@@ -1810,7 +1811,7 @@ public class BigQueryStatementTest {
             "child-large-select", StatementType.SELECT, 5000L, 1000L, true, null);
 
     @SuppressWarnings("unchecked")
-    Page<Job> childJobsPage = mock(Page.class);
+    Page<Job> childJobsPage = mock(Page.class, withSettings().withoutAnnotations());
     doReturn(Arrays.asList(largeChildJob, smallChildJob)).when(childJobsPage).iterateAll();
     doReturn(childJobsPage)
         .when(bigquery)

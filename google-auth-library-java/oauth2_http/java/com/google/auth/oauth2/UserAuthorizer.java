@@ -60,9 +60,10 @@ import org.jspecify.annotations.Nullable;
  * Handles an interactive 3-Legged-OAuth2 (3LO) user consent authorization.
  *
  * <p>The authorization, token, and revocation endpoints default to Google's. To use a different
- * authorization server, set {@link Builder#setUserAuthUri}, {@link Builder#setTokenServerUri}, and
- * {@link Builder#setTokenRevokeUri} together. {@link #revokeAuthorization} throws if a custom token
- * server URI is set without a revoke URI.
+ * authorization server, set {@link UserAuthorizer.Builder#setUserAuthUri}, {@link
+ * UserAuthorizer.Builder#setTokenServerUri}, and {@link UserAuthorizer.Builder#setTokenRevokeUri}
+ * together. {@link #revokeAuthorization} throws if a custom token server URI is set without a
+ * revoke URI.
  */
 @NullMarked
 public class UserAuthorizer {
@@ -73,7 +74,8 @@ public class UserAuthorizer {
   /**
    * Represents the client authentication types as specified in RFC 7591.
    *
-   * <p>For more details, see <a href="https://tools.ietf.org/html/rfc7591">RFC 7591</a>.
+   * <p>For more details, see <a href="https://datatracker.ietf.org/doc/html/rfc7591#section-2">RFC
+   * 7591, Section 2</a>.
    */
   public enum ClientAuthenticationType {
     CLIENT_SECRET_POST,
@@ -122,7 +124,7 @@ public class UserAuthorizer {
   }
 
   /**
-   * Returns the Client ID user to identify the OAuth2 consent prompt.
+   * Returns the Client ID used to identify the OAuth2 consent prompt.
    *
    * @return The Client ID.
    */
@@ -181,7 +183,7 @@ public class UserAuthorizer {
   /**
    * Returns the client authentication type as defined in RFC 7591.
    *
-   * @return The {@link ClientAuthenticationType}
+   * @return The {@link UserAuthorizer.ClientAuthenticationType}
    */
   public ClientAuthenticationType getClientAuthenticationType() {
     return clientAuthenticationType;
@@ -327,15 +329,15 @@ public class UserAuthorizer {
   }
 
   /**
-   * Handles OAuth2 authorization code exchange and returns a {@link TokenResponseWithConfig} object
-   * containing the tokens and configuration details.
+   * Handles OAuth2 authorization code exchange and returns a {@link
+   * UserAuthorizer.TokenResponseWithConfig} object containing the tokens and configuration details.
    *
    * @param code The authorization code received from the OAuth2 authorization server.
    * @param callbackUri The URI to which the authorization server redirected the user after granting
    *     authorization.
    * @param additionalParameters Additional parameters to include in the token exchange request.
-   * @return A {@link TokenResponseWithConfig} object containing the access token, refresh token (if
-   *     granted), and configuration details used in the OAuth flow.
+   * @return A {@link UserAuthorizer.TokenResponseWithConfig} object containing the access token,
+   *     refresh token (if granted), and configuration details used in the OAuth flow.
    * @throws IOException If an error occurs during the token exchange process.
    */
   public TokenResponseWithConfig getTokenResponseFromAuthCodeExchange(
@@ -611,7 +613,8 @@ public class UserAuthorizer {
     }
 
     /**
-     * Sets the {@link TokenStore} to use for long term token storage.
+     * Sets the {@link com.google.auth.oauth2.TokenStore TokenStore} to use for long term token
+     * storage.
      *
      * @param tokenStore the token store
      * @return this {@code Builder} object
@@ -696,9 +699,9 @@ public class UserAuthorizer {
     }
 
     /**
-     * Sets the optional {@link PKCEProvider} to enable Proof Key for Code Exchange to be used. This
-     * enhances security by using a code challenge and verifier to prevent authorization code
-     * interception attacks.
+     * Sets the optional {@link com.google.auth.oauth2.PKCEProvider PKCEProvider} to enable Proof
+     * Key for Code Exchange to be used. This enhances security by using a code challenge and
+     * verifier to prevent authorization code interception attacks.
      *
      * @param pkce the {@code PKCEProvider} to set
      * @return this {@code Builder} object
@@ -719,9 +722,9 @@ public class UserAuthorizer {
     }
 
     /**
-     * Sets the optional {@link ClientAuthenticationType}, one of the client authentication methods
-     * defined in RFC 7591. This specifies how your application authenticates itself to the
-     * authorization server.
+     * Sets the optional {@link UserAuthorizer.ClientAuthenticationType}, one of the client
+     * authentication methods defined in RFC 7591. This specifies how your application authenticates
+     * itself to the authorization server.
      *
      * @param clientAuthentication the {@code ClientAuthenticationType} to set
      * @return this {@code Builder} object

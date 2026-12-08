@@ -79,7 +79,7 @@ public class EnabledTraceUtil implements TraceUtil {
     @Override
     public ManagedChannelBuilder apply(ManagedChannelBuilder managedChannelBuilder) {
       GrpcTelemetry grpcTelemetry = GrpcTelemetry.create(getOpenTelemetry());
-      return managedChannelBuilder.intercept(grpcTelemetry.newClientInterceptor());
+      return managedChannelBuilder.intercept(grpcTelemetry.createClientInterceptor());
     }
   }
 

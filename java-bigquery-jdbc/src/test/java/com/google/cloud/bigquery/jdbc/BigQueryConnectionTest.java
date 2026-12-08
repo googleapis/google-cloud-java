@@ -599,8 +599,7 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
     try {
       String url =
           "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;"
-              + "OAuthType=2;ProjectId=MyTestProjectId;"
-              + "OAuthAccessToken=secretAccessToken;"
+              + "OAuthType=2;ProjectId=MyTestProjectId;OAuthAccessToken=secretAccessToken;"
               + "ProxyHost=proxy.example.com;ProxyPort=8080;ProxyUid=secretProxyUid;ProxyPwd=secretProxyPwd;"
               + "Location=US;";
       try (BigQueryConnection connection = new BigQueryConnection(url)) {
@@ -635,7 +634,8 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
 
   @ParameterizedTest(
       name =
-          "Case {index}: custom={0}, global={1}, trace={2}, log={3} -> expectTrace={4}, expectLog={5}")
+          "Case {index}: custom={0}, global={1}, trace={2}, log={3} -> expectTrace={4},"
+              + " expectLog={5}")
   @CsvSource({
     // hasCustom, useGlobal, enableTrace, enableLog, expectTrace,     expectLog
     "true,        true,      true,       true,      CUSTOM,         CUSTOM",
@@ -2086,5 +2086,87 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
         workers.shutdownNow();
       }
     }
+  }
+
+  @Test
+  public void testDatabaseMetaDataGetUrl_omitsSecretsAcrossAllEntryPoints() throws SQLException {
+    // 1. Driver.connect with clean URL + out-of-band Properties secrets
+    String cleanConnectionUrl =
+        "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;ProjectId=proj-meta";
+    Properties credentialProperties = new Properties();
+    credentialProperties.setProperty("OAuthType", "2");
+    credentialProperties.setProperty("OAuthAccessToken", "live_oob_access_token");
+    credentialProperties.setProperty("ProxyHost", "proxy.internal");
+    credentialProperties.setProperty("ProxyPort", "8080");
+    credentialProperties.setProperty("ProxyUid", "live_proxy_user");
+    credentialProperties.setProperty("ProxyPwd", "live_proxy_pwd");
+    try (Connection connection =
+        BigQueryDriver.getRegisteredDriver().connect(cleanConnectionUrl, credentialProperties)) {
+      String metadataUrl = connection.getMetaData().getURL();
+      assertEquals("jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443", metadataUrl);
+      assertFalse(metadataUrl.contains("OAuthAccessToken"));
+      assertFalse(metadataUrl.contains("live_oob_access_token"));
+      assertFalse(metadataUrl.contains("ProxyPwd"));
+      assertFalse(metadataUrl.contains("live_proxy_pwd"));
+    }
+
+    // 2. DataSource.getConnection with inline URL secret + setter secret
+    DataSource dataSource = new DataSource();
+    dataSource.setURL(
+        "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;"
+            + "ProjectId=proj-ds;OAuthType=2;OAuthAccessToken=inline_ds_secret");
+    dataSource.setSSLTrustStorePassword("setter_ts_secret");
+    try (Connection connection = dataSource.getConnection()) {
+      String metadataUrl = connection.getMetaData().getURL();
+      assertEquals("jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443", metadataUrl);
+      assertFalse(metadataUrl.contains("inline_ds_secret"));
+      assertFalse(metadataUrl.contains("setter_ts_secret"));
+      assertFalse(metadataUrl.contains("OAuthAccessToken"));
+      assertFalse(metadataUrl.contains("SSLTrustStorePwd"));
+    }
+
+    // 3. Direct package-private BigQueryConnection(url) constructor also omits inline secrets
+    String directConnectionUrl =
+        "bigquery://https://www.googleapis.com/bigquery/v2:443;"
+            + "ProjectId=proj-direct;OAuthType=2;OAuthAccessToken=direct_inline_secret";
+    try (BigQueryConnection connection = new BigQueryConnection(directConnectionUrl)) {
+      String metadataUrl = connection.getMetaData().getURL();
+      assertEquals("jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443", metadataUrl);
+      assertFalse(metadataUrl.contains("direct_inline_secret"));
+      assertFalse(metadataUrl.contains("OAuthAccessToken"));
+    }
+  }
+
+  @Test
+  public void testDataSourceToMaskedLogMap_includesSafeSecurityFieldsAndMasksSecrets() {
+    DataSource dataSource = new DataSource();
+    dataSource.setOAuthSAImpersonationEmail("impersonated@proj.iam.gserviceaccount.com");
+    dataSource.setPrivateServiceConnect("BIGQUERY=https://psc.internal");
+    dataSource.setGcpTelemetryProjectId("telemetry-proj");
+    dataSource.setGcpTelemetryCredentials("raw-telemetry-secret");
+    dataSource.setOAuthP12Password("raw-p12-secret");
+    dataSource.setOAuth2TokenUri("https://oauth2.internal/token");
+    dataSource.setByoidCredentialSource("{\"headers\":{\"Authorization\":\"Bearer secret\"}}");
+
+    Map<String, String> maskedProperties = dataSource.toMaskedLogMap();
+    assertEquals(
+        "impersonated@proj.iam.gserviceaccount.com",
+        maskedProperties.get(BigQueryJdbcUrlUtility.OAUTH_SA_IMPERSONATION_EMAIL_PROPERTY_NAME));
+    assertEquals(
+        "BIGQUERY=https://psc.internal",
+        maskedProperties.get(BigQueryJdbcUrlUtility.PRIVATE_SERVICE_CONNECT_PROPERTY_NAME));
+    assertEquals(
+        "telemetry-proj",
+        maskedProperties.get(BigQueryJdbcUrlUtility.GCP_TELEMETRY_PROJECT_ID_PROPERTY_NAME));
+    assertEquals(
+        "*****",
+        maskedProperties.get(BigQueryJdbcUrlUtility.GCP_TELEMETRY_CREDENTIALS_PROPERTY_NAME));
+    assertEquals(
+        "*****", maskedProperties.get(BigQueryJdbcUrlUtility.OAUTH_P12_PASSWORD_PROPERTY_NAME));
+    assertEquals(
+        "*****", maskedProperties.get(BigQueryJdbcUrlUtility.OAUTH2_TOKEN_URI_PROPERTY_NAME));
+    assertEquals(
+        "*****",
+        maskedProperties.get(BigQueryJdbcUrlUtility.BYOID_CREDENTIAL_SOURCE_PROPERTY_NAME));
   }
 }

@@ -813,14 +813,7 @@ public class GapicSpannerRpc implements SpannerRpc {
       Credentials credentials = credentialsProvider.getCredentials();
       if (credentials != null) {
         cloudPathBuilder.intercept(
-            new ClientInterceptor() {
-              @Override
-              public <ReqT, RespT> ClientCall<ReqT, RespT> interceptCall(
-                  MethodDescriptor<ReqT, RespT> method, CallOptions callOptions, Channel next) {
-                return next.newCall(
-                    method, callOptions.withCallCredentials(MoreCallCredentials.from(credentials)));
-              }
-            });
+            createFallbackDefaultCredentialsInterceptor(MoreCallCredentials.from(credentials)));
       }
     } catch (Exception e) {
       throw asSpannerException(e);
@@ -861,6 +854,33 @@ public class GapicSpannerRpc implements SpannerRpc {
                   channelPrimer,
                   builtInChannelPoolMetrics);
         });
+  }
+
+  /**
+   * Creates a {@link ClientInterceptor} for the CloudPath fallback channel that attaches {@code
+   * defaultCallCredentials} only when the outgoing RPC does not already carry {@link
+   * CallCredentials}.
+   *
+   * <p>On Compute Engine DirectPath channels, GAX strips client default credentials from {@code
+   * defaultCallContext} because DirectPath embeds them in {@code GoogleDefaultChannelCredentials}.
+   * Since the CloudPath fallback channel has no channel-level credentials, this interceptor
+   * supplies the client default when {@link CallOptions#getCredentials()} is {@code null}, while
+   * preserving any per-call credentials configured via {@link CallCredentialsProvider} or {@link
+   * CallContextConfigurator}.
+   */
+  @VisibleForTesting
+  static ClientInterceptor createFallbackDefaultCredentialsInterceptor(
+      CallCredentials defaultCallCredentials) {
+    return new ClientInterceptor() {
+      @Override
+      public <ReqT, RespT> ClientCall<ReqT, RespT> interceptCall(
+          MethodDescriptor<ReqT, RespT> method, CallOptions callOptions, Channel next) {
+        if (callOptions.getCredentials() != null) {
+          return next.newCall(method, callOptions);
+        }
+        return next.newCall(method, callOptions.withCallCredentials(defaultCallCredentials));
+      }
+    };
   }
 
   /**

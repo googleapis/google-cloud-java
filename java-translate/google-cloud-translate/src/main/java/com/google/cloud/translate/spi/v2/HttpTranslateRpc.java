@@ -48,7 +48,7 @@ public class HttpTranslateRpc implements TranslateRpc {
     this.options = options;
     translate =
         new Translate.Builder(transport, new JacksonFactory(), initializer)
-            .setRootUrl(options.getHost())
+            .setRootUrl(options.getResolvedHost("translation"))
             .setApplicationName(options.getApplicationName())
             .build();
   }

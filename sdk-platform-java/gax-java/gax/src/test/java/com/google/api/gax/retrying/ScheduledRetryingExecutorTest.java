@@ -36,6 +36,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.api.core.ApiClock;
@@ -46,11 +47,13 @@ import com.google.api.gax.retrying.FailingCallable.CustomException;
 import com.google.api.gax.rpc.testing.FakeCallContext;
 import java.time.Duration;
 import java.util.concurrent.CancellationException;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.AfterEach;
@@ -106,15 +109,28 @@ class ScheduledRetryingExecutorTest extends AbstractRetryingExecutorTest {
   void testSuccessWithFailuresPeekAttempt() throws Exception {
     RetrySettings retrySettings =
         FAST_RETRY_SETTINGS.toBuilder()
-            .setTotalTimeoutDuration(java.time.Duration.ofMillis(1000L))
+            .setTotalTimeoutDuration(Duration.ofMillis(1000L))
             .setMaxAttempts(100)
             .build();
     for (int executionsCount = 0; executionsCount < EXECUTIONS_COUNT; executionsCount++) {
+      CountDownLatch secondAttemptStarted = new CountDownLatch(1);
+      CountDownLatch allowSecondAttempt = new CountDownLatch(1);
+      AtomicInteger calls = new AtomicInteger(0);
 
-      FailingCallable callable = new FailingCallable(15, "request", "SUCCESS", tracer);
+      FailingCallable callable =
+          new FailingCallable(15, "request", "SUCCESS", tracer) {
+            @Override
+            public String call() throws Exception {
+              if (calls.getAndIncrement() == 1) {
+                secondAttemptStarted.countDown();
+                assertTrue(allowSecondAttempt.await(5, TimeUnit.SECONDS));
+              }
+              return super.call();
+            }
+          };
 
       RetryingExecutorWithContext<String> executor =
-          getRetryingExecutor(getAlgorithm(retrySettings, 0, null), scheduledExecutorService);
+          getRetryingExecutor(getAlgorithm(retrySettings, 0, null), recordingScheduler);
       RetryingFuture<String> future =
           executor.createFuture(
               callable,
@@ -130,6 +146,24 @@ class ScheduledRetryingExecutorTest extends AbstractRetryingExecutorTest {
 
       final AtomicInteger failedAttempts = new AtomicInteger(0);
       final AtomicReference<ApiFuture<String>> lastSeenAttempt = new AtomicReference<>();
+      try {
+        assertTrue(secondAttemptStarted.await(5, TimeUnit.SECONDS));
+
+        // Attempt 0 has already failed and populated peekAttemptResult() before attempt 1 starts,
+        // so pausing attempt 1 guarantees the test deterministically observes a failed attempt.
+        ApiFuture<String> firstFailedAttempt = future.peekAttemptResult();
+        assertNotNull(firstFailedAttempt);
+        lastSeenAttempt.set(firstFailedAttempt);
+        assertTrue(firstFailedAttempt.isDone());
+        assertFalse(firstFailedAttempt.isCancelled());
+        ExecutionException executionException =
+            assertThrows(ExecutionException.class, firstFailedAttempt::get);
+        assertTrue(executionException.getCause() instanceof CustomException);
+        failedAttempts.incrementAndGet();
+      } finally {
+        allowSecondAttempt.countDown();
+      }
+
       await()
           .pollInterval(Duration.ofMillis(2))
           .atMost(Duration.ofSeconds(5))

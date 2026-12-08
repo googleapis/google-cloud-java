@@ -284,7 +284,8 @@ class ServiceClientHeaderSampleComposerTest {
         LineFormatter.lines(
             "try (EchoClient echoClient = EchoClient.create()) {\n",
             "  ExpandRequest request =\n",
-            "      ExpandRequest.newBuilder().setContent(\"content951530617\").setInfo(\"info3237038\").build();\n",
+            "     "
+                + " ExpandRequest.newBuilder().setContent(\"content951530617\").setInfo(\"info3237038\").build();\n",
             "  ServerStream<EchoResponse> stream = echoClient.expandCallable().call(request);\n",
             "  for (EchoResponse response : stream) {\n",
             "    // Do something when a response is received.\n",
@@ -355,10 +356,12 @@ class ServiceClientHeaderSampleComposerTest {
                 + "      EchoRequest.newBuilder()\n"
                 + "          .setName(FoobarName.of(\"[PROJECT]\", \"[FOOBAR]\").toString())\n"
                 + "          .setParent(\n"
-                + "              FoobarbazName.ofProjectFoobarbazName(\"[PROJECT]\", \"[FOOBARBAZ]\").toString())\n"
+                + "              FoobarbazName.ofProjectFoobarbazName(\"[PROJECT]\","
+                + " \"[FOOBARBAZ]\").toString())\n"
                 + "          .setFoobar(Foobar.newBuilder().build())\n"
                 + "          .build();\n"
-                + "  EchoResponse response = echoServiceSelectiveApiClient.chatShouldGenerateAsUsual(request);\n"
+                + "  EchoResponse response ="
+                + " echoServiceSelectiveApiClient.chatShouldGenerateAsUsual(request);\n"
                 + "}");
     Assert.assertEquals(results, expected);
   }
