@@ -25,7 +25,7 @@ milliseconds instead of scanning or building the entire monorepo.
 - **Minimizing Maven build work**: Pass the exact transitive dependency list
   (`dependencies --comma`) to `mvn --projects` so local builds and CI jobs
   compile and install only the modules a target actually needs.
-- **Targeted PR test triggering**: Query downstream reverse dependencies
+- **Targeted PR test triggering**: Query reverse dependencies
   (`dependents --top-level`) to determine which libraries are affected by a
   change.
 - **Drift detection in CI and sparse workspaces**: Run `verify` on full
@@ -53,13 +53,13 @@ java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json verify java-big
 # List top-level directories to include in a sparse git checkout
 java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json dependencies --include-self --top-level java-bigtable
 
-# List exact upstream prerequisites to pre-install with `mvn --projects`
+# List exact dependencies to pre-install with `mvn --projects`
 java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json dependencies --comma java-bigtable
 
 # List the full build set including the target and its submodules
 java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json dependencies --include-self --comma java-bigtable
 
-# List downstream libraries that depend on a changed module
+# List libraries that depend on a changed module
 java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json dependents --top-level java-bigquerystorage
 ```
 
