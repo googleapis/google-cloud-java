@@ -34,11 +34,10 @@ milliseconds instead of scanning or building the entire monorepo.
 
 ## Usage
 
-Invoke via `run.sh`, which compiles once into a content-hashed per-user cache
-under `${TMPDIR:-/tmp}/module-dag-<uid>/` and launches `java` directly on
-subsequent runs. Global options `--repo-root DIR` (default `.`) and
-`--dag-file FILE` (default `<repo-root>/module-dag.json`) precede the command;
-targets may be space- or comma-separated:
+Invoke via `run.sh` (which runs `mvn -q -B -ntp compile exec:java`). Global
+options `--repo-root DIR` (default `.`) and `--dag-file FILE` (default
+`<repo-root>/module-dag.json`) precede the command; targets may be space- or
+comma-separated:
 
 ```bash
 # Regenerate module-dag.json from all POMs reachable from root pom.xml (~5s)
