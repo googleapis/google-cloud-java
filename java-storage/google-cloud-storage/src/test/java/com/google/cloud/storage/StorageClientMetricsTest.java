@@ -488,6 +488,18 @@ public final class StorageClientMetricsTest {
         .isEqualTo(StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
   }
 
+  @Test
+  public void recordCredentialRefreshDuration_skipsWhenDisabled() {
+    SdkMeterProvider provider = SdkMeterProvider.builder().registerMetricReader(reader).build();
+    StorageClientMetrics standardMetrics = StorageClientMetrics.create(provider, true, false);
+    standardMetrics.recordCredentialRefreshDuration(
+        Context.current(), 0.25, StorageErrorTypeMapper.STATUS_OK);
+    assertThat(
+            findMetric(
+                StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_AUTH_CREDENTIAL_REFRESH_DURATION))
+        .isNull();
+  }
+
   private @Nullable MetricData findMetric(String name) {
     return reader.collectAllMetrics().stream()
         .filter(m -> m.getName().equals(name))

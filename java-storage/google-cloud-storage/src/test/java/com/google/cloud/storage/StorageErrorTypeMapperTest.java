@@ -33,6 +33,7 @@ import io.grpc.StatusException;
 import io.grpc.StatusRuntimeException;
 import java.io.EOFException;
 import java.io.IOException;
+import java.io.InterruptedIOException;
 import java.lang.reflect.Constructor;
 import java.net.ConnectException;
 import java.net.SocketException;
@@ -761,6 +762,39 @@ public final class StorageErrorTypeMapperTest {
     RuntimeException cycleB = new RuntimeException("cycleB", cycleA);
     cycleA.initCause(cycleB);
     assertThat(StorageErrorTypeMapper.hasSocketTimeoutCause(cycleA)).isFalse();
+  }
+
+  @Test
+  public void mapAuthErrorType_mapsTimeoutsCancellationsAndGuardsCauseChain() {
+    assertThat(StorageErrorTypeMapper.mapAuthErrorType(new SocketTimeoutException("t")))
+        .isEqualTo(StorageErrorTypeMapper.STATUS_TIMEOUT);
+    assertThat(StorageErrorTypeMapper.mapAuthErrorType(new TimeoutException("t")))
+        .isEqualTo(StorageErrorTypeMapper.STATUS_TIMEOUT);
+    assertThat(StorageErrorTypeMapper.mapAuthErrorType(new InterruptedIOException("c")))
+        .isEqualTo(StorageErrorTypeMapper.STATUS_CANCELLED);
+    assertThat(StorageErrorTypeMapper.mapAuthErrorType(new CancellationException("c")))
+        .isEqualTo(StorageErrorTypeMapper.STATUS_CANCELLED);
+    assertThat(
+            StorageErrorTypeMapper.mapAuthErrorType(
+                new IOException("interrupted", new InterruptedException())))
+        .isEqualTo(StorageErrorTypeMapper.STATUS_CANCELLED);
+    assertThat(StorageErrorTypeMapper.mapAuthErrorType(new IOException("invalid_grant")))
+        .isEqualTo(StorageErrorTypeMapper.STATUS_AUTHENTICATION_ERROR);
+    assertThat(StorageErrorTypeMapper.mapAuthErrorType(null))
+        .isEqualTo(StorageErrorTypeMapper.STATUS_AUTHENTICATION_ERROR);
+
+    Throwable deep = new SocketTimeoutException("deep");
+    for (int i = 0; i < 25; i++) {
+      deep = new IOException("wrap " + i, deep);
+    }
+    assertThat(StorageErrorTypeMapper.mapAuthErrorType(deep))
+        .isEqualTo(StorageErrorTypeMapper.STATUS_AUTHENTICATION_ERROR);
+
+    RuntimeException cycleA = new RuntimeException("a");
+    RuntimeException cycleB = new RuntimeException("b", cycleA);
+    cycleA.initCause(cycleB);
+    assertThat(StorageErrorTypeMapper.mapAuthErrorType(cycleA))
+        .isEqualTo(StorageErrorTypeMapper.STATUS_AUTHENTICATION_ERROR);
   }
 
   @Test
