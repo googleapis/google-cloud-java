@@ -570,6 +570,7 @@ public abstract class ServiceOptions<
     HttpRequest request =
         requestFactory
             .buildGetRequest(url)
+            .setFollowRedirects(false)
             .setConnectTimeout(500)
             .setReadTimeout(500)
             .setHeaders(new HttpHeaders().set("Metadata-Flavor", "Google"));
