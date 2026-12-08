@@ -29,24 +29,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.StringJoiner;
 
-/**
- * CLI entrypoint for managing and querying {@code module-dag.json}.
- *
- * <pre>
- * Usage:
- *   module-dag [--repo-root DIR] [--dag-file FILE] &lt;command&gt; [options] [targets...]
- *
- * Commands:
- *   update                                                          Regenerate module-dag.json
- *   verify [targets...]                                             Verify full repo or closure
- *   dependencies [--include-self] [--top-level] [--comma] &lt;t...&gt;   Print transitive dependencies
- *   dependents   [--include-self] [--top-level] [--comma] &lt;t...&gt;   Print transitive dependents
- *   write-sparse-pom &lt;out-file&gt; &lt;targets...&gt;                       Write filtered root pom.xml
- * </pre>
- *
- * <p>Note: Query stdout omits the repository root entry ({@code ""}) so outputs can be passed
- * directly to {@code mvn --projects} and {@code git sparse-checkout}.
- */
+/** CLI entrypoint for managing and querying {@code module-dag.json}. */
 public final class ModuleDagCli {
   private final PrintStream stdout;
   private final PrintStream stderr;
@@ -85,31 +68,15 @@ public final class ModuleDagCli {
     int argIndex = 0;
     while (argIndex < args.length && args[argIndex].startsWith("-")) {
       String flag = args[argIndex++];
-      if ("--".equals(flag)) {
-        break;
-      } else if ("--repo-root".equals(flag)) {
-        if (argIndex >= args.length || args[argIndex].isEmpty() || args[argIndex].startsWith("-")) {
-          stderr.println("Option --repo-root requires a directory value");
-          return 2;
-        }
-        repoRoot = Paths.get(args[argIndex++]).toAbsolutePath().normalize();
-      } else if (flag.startsWith("--repo-root=")) {
-        String value = flag.substring("--repo-root=".length());
-        if (value.isEmpty()) {
-          stderr.println("Option --repo-root requires a directory value");
+      if ("--repo-root".equals(flag)) {
+        String value = nextFlagValue(args, argIndex++, flag);
+        if (value == null) {
           return 2;
         }
         repoRoot = Paths.get(value).toAbsolutePath().normalize();
       } else if ("--dag-file".equals(flag)) {
-        if (argIndex >= args.length || args[argIndex].isEmpty() || args[argIndex].startsWith("-")) {
-          stderr.println("Option --dag-file requires a file path value");
-          return 2;
-        }
-        dagFile = Paths.get(args[argIndex++]).toAbsolutePath().normalize();
-      } else if (flag.startsWith("--dag-file=")) {
-        String value = flag.substring("--dag-file=".length());
-        if (value.isEmpty()) {
-          stderr.println("Option --dag-file requires a file path value");
+        String value = nextFlagValue(args, argIndex++, flag);
+        if (value == null) {
           return 2;
         }
         dagFile = Paths.get(value).toAbsolutePath().normalize();
@@ -133,7 +100,6 @@ public final class ModuleDagCli {
 
     String command = args[argIndex++];
     List<String> commandArgs = Arrays.asList(args).subList(argIndex, args.length);
-
     switch (command) {
       case "update":
         return runUpdate(repoRoot, dagFile, commandArgs);
@@ -152,76 +118,76 @@ public final class ModuleDagCli {
     }
   }
 
+  private String nextFlagValue(String[] args, int valueIndex, String flag) {
+    if (valueIndex >= args.length
+        || args[valueIndex].isEmpty()
+        || args[valueIndex].startsWith("-")) {
+      stderr.println("Option " + flag + " requires a value");
+      return null;
+    }
+    return args[valueIndex];
+  }
+
   private int runUpdate(Path repoRoot, Path dagFile, List<String> args) throws IOException {
     for (String arg : args) {
       if (isHelpFlag(arg)) {
         printUsage(stdout);
         return 0;
-      } else if (arg.startsWith("-")) {
-        stderr.println("Unknown option for `update`: " + arg);
-        return 2;
       }
-    }
-    if (!args.isEmpty()) {
-      stderr.println("`update` takes no positional arguments");
+      stderr.println("`update` takes no arguments: " + arg);
       return 2;
     }
-    long startTimeMillis = System.currentTimeMillis();
+    long startMs = System.currentTimeMillis();
     ModuleDag dag = new PomGraphBuilder().buildFull(repoRoot);
     DagJsonCodec.write(dag, dagFile);
     stderr.printf(
         "Updated %s (%d modules) in %dms%n",
-        dagFile, dag.modules().size(), System.currentTimeMillis() - startTimeMillis);
+        dagFile, dag.modules().size(), System.currentTimeMillis() - startMs);
     return 0;
   }
 
   private int runVerify(Path repoRoot, Path dagFile, List<String> args) throws IOException {
     List<String> rawTargets = new ArrayList<>();
-    boolean endOfOptions = false;
     for (String arg : args) {
-      if (!endOfOptions && "--".equals(arg)) {
-        endOfOptions = true;
-      } else if (!endOfOptions && isHelpFlag(arg)) {
+      if (isHelpFlag(arg)) {
         printUsage(stdout);
         return 0;
-      } else if (!endOfOptions && arg.startsWith("-")) {
+      } else if (arg.startsWith("-")) {
         stderr.println("Unknown option for `verify`: " + arg);
         return 2;
-      } else {
-        rawTargets.add(arg);
       }
+      rawTargets.add(arg);
     }
 
-    List<Path> targetModuleDirs = parseTargetModuleDirs(rawTargets);
-    if (!rawTargets.isEmpty() && targetModuleDirs.isEmpty()) {
+    List<Path> targetDirs = parseTargetModuleDirs(rawTargets);
+    if (!rawTargets.isEmpty() && targetDirs.isEmpty()) {
       stderr.println("Empty target argument provided to `verify`");
       return 2;
     }
 
-    long startTimeMillis = System.currentTimeMillis();
-    List<String> errors = new PomGraphBuilder().verify(repoRoot, dagFile, targetModuleDirs);
-    long elapsedMillis = System.currentTimeMillis() - startTimeMillis;
+    long startMs = System.currentTimeMillis();
+    List<String> errors = new PomGraphBuilder().verify(repoRoot, dagFile, targetDirs);
+    long elapsedMs = System.currentTimeMillis() - startMs;
     if (!errors.isEmpty()) {
-      stderr.printf("DAG verification failed (%d error(s), %dms):%n", errors.size(), elapsedMillis);
+      stderr.printf("DAG verification failed (%d error(s), %dms):%n", errors.size(), elapsedMs);
       for (String error : errors) {
         stderr.println("  - " + error);
       }
-      if (suggestUpdateForErrors(errors)) {
+      if (shouldSuggestUpdate(errors)) {
         stderr.println("Run `update` to regenerate " + dagFile);
       }
       return 1;
     }
-    if (targetModuleDirs.isEmpty()) {
-      stderr.printf("OK: verified full DAG (%s) in %dms%n", dagFile, elapsedMillis);
+    if (targetDirs.isEmpty()) {
+      stderr.printf("OK: verified full DAG (%s) in %dms%n", dagFile, elapsedMs);
     } else {
       stderr.printf(
-          "OK: verified DAG closure for [%s] in %dms%n",
-          formatDisplayPaths(targetModuleDirs), elapsedMillis);
+          "OK: verified DAG closure for [%s] in %dms%n", formatDisplayPaths(targetDirs), elapsedMs);
     }
     return 0;
   }
 
-  private static boolean suggestUpdateForErrors(List<String> errors) {
+  private static boolean shouldSuggestUpdate(List<String> errors) {
     for (String error : errors) {
       if (!error.startsWith("Unknown target module")
           && !error.startsWith("Incomplete sparse checkout:")) {
@@ -236,22 +202,19 @@ public final class ModuleDagCli {
     boolean includeSelf = false;
     boolean topLevelOnly = false;
     boolean commaSeparated = false;
-    boolean endOfOptions = false;
     List<String> rawTargets = new ArrayList<>();
 
     for (String arg : args) {
-      if (!endOfOptions && "--".equals(arg)) {
-        endOfOptions = true;
-      } else if (!endOfOptions && isHelpFlag(arg)) {
+      if (isHelpFlag(arg)) {
         printUsage(stdout);
         return 0;
-      } else if (!endOfOptions && "--include-self".equals(arg)) {
+      } else if ("--include-self".equals(arg)) {
         includeSelf = true;
-      } else if (!endOfOptions && "--top-level".equals(arg)) {
+      } else if ("--top-level".equals(arg)) {
         topLevelOnly = true;
-      } else if (!endOfOptions && "--comma".equals(arg)) {
+      } else if ("--comma".equals(arg)) {
         commaSeparated = true;
-      } else if (!endOfOptions && arg.startsWith("-")) {
+      } else if (arg.startsWith("-")) {
         stderr.println("Unknown option: " + arg);
         return 2;
       } else {
@@ -259,28 +222,33 @@ public final class ModuleDagCli {
       }
     }
 
-    List<Path> targetModuleDirs = parseTargetModuleDirs(rawTargets);
-    if (targetModuleDirs.isEmpty()) {
+    List<Path> targetDirs = parseTargetModuleDirs(rawTargets);
+    if (targetDirs.isEmpty()) {
       stderr.println("At least one target module is required");
       return 2;
     }
 
     ModuleDag dag = readDagFile(dagFile);
-    Set<Path> resultModuleDirs =
+    Set<Path> resultDirs =
         queryDependencies
-            ? dag.dependencies(targetModuleDirs, includeSelf)
-            : dag.dependents(targetModuleDirs, includeSelf);
+            ? dag.dependencies(targetDirs, includeSelf)
+            : dag.dependents(targetDirs, includeSelf);
 
-    Collection<Path> outputDirs =
-        topLevelOnly ? ModuleDag.toTopLevelDirs(resultModuleDirs) : resultModuleDirs;
+    Collection<Path> outputDirs = topLevelOnly ? ModuleDag.toTopLevelDirs(resultDirs) : resultDirs;
     if (commaSeparated) {
-      String joined = joinUnixPaths(outputDirs, ",");
-      if (!joined.isEmpty()) {
-        stdout.println(joined);
+      StringJoiner joiner = new StringJoiner(",");
+      for (Path dir : outputDirs) {
+        String formatted = ModuleDag.toUnixPathString(dir);
+        if (!formatted.isEmpty()) {
+          joiner.add(formatted);
+        }
+      }
+      if (joiner.length() > 0) {
+        stdout.println(joiner);
       }
     } else {
-      for (Path moduleDir : outputDirs) {
-        String formatted = ModuleDag.toUnixPathString(moduleDir);
+      for (Path dir : outputDirs) {
+        String formatted = ModuleDag.toUnixPathString(dir);
         if (!formatted.isEmpty()) {
           stdout.println(formatted);
         }
@@ -290,39 +258,27 @@ public final class ModuleDagCli {
   }
 
   private int runWriteSparsePom(Path repoRoot, Path dagFile, List<String> args) throws IOException {
-    List<String> positional = new ArrayList<>();
-    boolean endOfOptions = false;
     for (String arg : args) {
-      if (!endOfOptions && "--".equals(arg)) {
-        endOfOptions = true;
-      } else if (!endOfOptions && isHelpFlag(arg)) {
+      if (isHelpFlag(arg)) {
         printUsage(stdout);
         return 0;
-      } else if (!endOfOptions && arg.startsWith("-")) {
+      } else if (arg.startsWith("-")) {
         stderr.println("Unknown option for `write-sparse-pom`: " + arg);
         return 2;
-      } else {
-        positional.add(arg);
       }
     }
-    if (positional.size() < 2) {
+    if (args.size() < 2 || args.get(0).trim().isEmpty()) {
       stderr.println("Usage: write-sparse-pom <output-pom> <targets...>");
       return 2;
     }
-    String rawOutputPom = positional.get(0).trim();
-    if (rawOutputPom.isEmpty()) {
-      stderr.println("Output POM path must not be empty");
-      return 2;
-    }
-    Path outputPom = Paths.get(rawOutputPom);
-    List<Path> targetModuleDirs = parseTargetModuleDirs(positional.subList(1, positional.size()));
-    if (targetModuleDirs.isEmpty()) {
+    Path outputPom = Paths.get(args.get(0).trim());
+    List<Path> targetDirs = parseTargetModuleDirs(args.subList(1, args.size()));
+    if (targetDirs.isEmpty()) {
       stderr.println("At least one target module is required");
       return 2;
     }
     ModuleDag dag = readDagFile(dagFile);
-    Set<Path> dependencyClosure = dag.dependencies(targetModuleDirs, true);
-    Set<Path> topLevelDirs = ModuleDag.toTopLevelDirs(dependencyClosure);
+    Set<Path> topLevelDirs = ModuleDag.toTopLevelDirs(dag.dependencies(targetDirs, true));
     PomGraphBuilder.writeSparsePom(repoRoot, outputPom, topLevelDirs);
     return 0;
   }
@@ -331,7 +287,6 @@ public final class ModuleDagCli {
     try {
       return DagJsonCodec.read(dagFile);
     } catch (IllegalArgumentException e) {
-      // Malformed DAG data on disk is a runtime/data failure (exit 1), not a CLI usage error.
       throw new IllegalStateException("Invalid DAG file " + dagFile + ": " + e.getMessage(), e);
     }
   }
@@ -341,27 +296,16 @@ public final class ModuleDagCli {
   }
 
   private static List<Path> parseTargetModuleDirs(List<String> rawArgs) {
-    List<Path> targetModuleDirs = new ArrayList<>();
+    List<Path> targetDirs = new ArrayList<>();
     for (String arg : rawArgs) {
       for (String part : arg.split(",")) {
         String trimmed = part.trim();
         if (!trimmed.isEmpty()) {
-          targetModuleDirs.add(ModuleDag.normalizeModuleDir(trimmed));
+          targetDirs.add(ModuleDag.normalizeModuleDir(trimmed));
         }
       }
     }
-    return targetModuleDirs;
-  }
-
-  private static String joinUnixPaths(Collection<Path> paths, String delimiter) {
-    StringJoiner joiner = new StringJoiner(delimiter);
-    for (Path path : paths) {
-      String formatted = ModuleDag.toUnixPathString(path);
-      if (!formatted.isEmpty()) {
-        joiner.add(formatted);
-      }
-    }
-    return joiner.toString();
+    return targetDirs;
   }
 
   private static String formatDisplayPaths(Collection<Path> paths) {

@@ -23,56 +23,66 @@ import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import org.apache.maven.model.Dependency;
 import org.apache.maven.model.Parent;
 import org.apache.maven.model.Repository;
+import org.apache.maven.model.building.DefaultModelBuilderFactory;
 import org.apache.maven.model.building.FileModelSource;
+import org.apache.maven.model.building.ModelBuilder;
 import org.apache.maven.model.building.ModelCache;
+import org.apache.maven.model.building.ModelProblemCollector;
 import org.apache.maven.model.building.ModelSource2;
+import org.apache.maven.model.profile.ProfileSelector;
 import org.apache.maven.model.resolution.ModelResolver;
+import org.apache.maven.model.validation.DefaultModelValidator;
+import org.apache.maven.model.validation.ModelValidator;
 
 /**
- * Offline {@link ModelResolver} that resolves monorepo POMs from disk and serves lightweight empty
- * POM stubs for external artifacts so no network or {@code ~/.m2} access is required.
+ * Offline Maven model-building plumbing: serves monorepo POMs from disk, stubs external parents and
+ * BOMs, disables host-dependent profile activation, and skips external dependency-version
+ * validation so imported monorepo BOMs are never discarded when external BOMs are stubbed.
  */
 final class OfflineModelResolver implements ModelResolver {
-  private final Map<VersionedCoordinate, Path> pomFileByVersionedCoordinate;
+  private final Map<List<String>, Path> pomFileByVersionedCoordinate;
 
-  OfflineModelResolver(Map<VersionedCoordinate, Path> pomFileByVersionedCoordinate) {
+  OfflineModelResolver(Map<List<String>, Path> pomFileByVersionedCoordinate) {
     this.pomFileByVersionedCoordinate = Objects.requireNonNull(pomFileByVersionedCoordinate);
   }
 
-  /** Registers an additional resolved versioned coordinate mapping for on-disk monorepo POMs. */
-  void register(VersionedCoordinate coordinate, Path pomFile) {
-    pomFileByVersionedCoordinate.put(
-        Objects.requireNonNull(coordinate, "coordinate"),
-        Objects.requireNonNull(pomFile, "pomFile"));
+  static List<String> versionedKey(MavenCoordinate coordinate, String version) {
+    return Arrays.asList(coordinate.groupId(), coordinate.artifactId(), version);
   }
 
-  /** Returns the on-disk monorepo POM matching the exact versioned coordinate, or {@code null}. */
-  Path findMonorepoPom(String groupId, String artifactId, String version) {
-    if (isInvalidCoordinatePart(groupId) || isInvalidCoordinatePart(artifactId)) {
-      return null;
-    }
-    Path pomFile =
-        pomFileByVersionedCoordinate.get(new VersionedCoordinate(groupId, artifactId, version));
-    return (pomFile != null && Files.isRegularFile(pomFile)) ? pomFile : null;
-  }
+  static ModelBuilder createOfflineModelBuilder() {
+    return new DefaultModelBuilderFactory() {
+      @Override
+      protected ModelValidator newModelValidator() {
+        return new DefaultModelValidator(newModelVersionPropertiesProcessor()) {
+          @Override
+          protected void validateDependencyVersion(
+              ModelProblemCollector problems, Dependency dependency, String prefix) {
+            // External BOMs are stubbed offline, so unversioned external dependencies are expected.
+          }
+        };
+      }
 
-  private static boolean isInvalidCoordinatePart(String value) {
-    return value == null
-        || value.trim().isEmpty()
-        || !value.equals(value.trim())
-        || value.indexOf(':') >= 0;
+      @Override
+      protected ProfileSelector newProfileSelector() {
+        return (profiles, context, problems) -> Collections.emptyList();
+      }
+    }.newInstance();
   }
 
   @Override
   public ModelSource2 resolveModel(String groupId, String artifactId, String version) {
-    Path pomFile = findMonorepoPom(groupId, artifactId, version);
-    if (pomFile != null) {
+    Path pomFile = pomFileByVersionedCoordinate.get(Arrays.asList(groupId, artifactId, version));
+    if (pomFile != null && Files.isRegularFile(pomFile)) {
       return new FileModelSource(pomFile.toFile());
     }
     return new StubModelSource(
@@ -101,89 +111,18 @@ final class OfflineModelResolver implements ModelResolver {
     return this;
   }
 
-  /** Immutable Maven coordinate with a resolved version ({@code groupId:artifactId:version}). */
-  static final class VersionedCoordinate {
-    final MavenCoordinate coordinate;
-    final String version;
-
-    VersionedCoordinate(MavenCoordinate coordinate, String version) {
-      this.coordinate = Objects.requireNonNull(coordinate, "coordinate");
-      this.version = version;
-    }
-
-    VersionedCoordinate(String groupId, String artifactId, String version) {
-      this(new MavenCoordinate(groupId, artifactId), version);
-    }
-
-    @Override
-    public boolean equals(Object otherObject) {
-      if (this == otherObject) {
-        return true;
-      }
-      if (!(otherObject instanceof VersionedCoordinate)) {
-        return false;
-      }
-      VersionedCoordinate other = (VersionedCoordinate) otherObject;
-      return coordinate.equals(other.coordinate) && Objects.equals(version, other.version);
-    }
-
-    @Override
-    public int hashCode() {
-      return Objects.hash(coordinate, version);
-    }
-
-    @Override
-    public String toString() {
-      return coordinate + ":" + version;
-    }
-  }
-
   /** In-memory {@link ModelCache} avoiding repeated parsing of shared parent/BOM POMs. */
   static final class InMemoryModelCache implements ModelCache {
-    private final Map<CacheKey, Object> entries = new HashMap<>();
+    private final Map<List<String>, Object> entries = new HashMap<>();
 
     @Override
     public void put(String groupId, String artifactId, String version, String tag, Object data) {
-      entries.put(new CacheKey(groupId, artifactId, version, tag), data);
+      entries.put(Arrays.asList(groupId, artifactId, version, tag), data);
     }
 
     @Override
     public Object get(String groupId, String artifactId, String version, String tag) {
-      return entries.get(new CacheKey(groupId, artifactId, version, tag));
-    }
-
-    private static final class CacheKey {
-      final String groupId;
-      final String artifactId;
-      final String version;
-      final String tag;
-
-      CacheKey(String groupId, String artifactId, String version, String tag) {
-        this.groupId = groupId;
-        this.artifactId = artifactId;
-        this.version = version;
-        this.tag = tag;
-      }
-
-      @Override
-      public boolean equals(Object otherObject) {
-        if (this == otherObject) {
-          return true;
-        }
-        if (!(otherObject instanceof CacheKey)) {
-          return false;
-        }
-        CacheKey other = (CacheKey) otherObject;
-        return Objects.equals(groupId, other.groupId)
-            && Objects.equals(artifactId, other.artifactId)
-            && Objects.equals(version, other.version)
-            && Objects.equals(tag, other.tag);
-      }
-
-      @Override
-      public int hashCode() {
-        return Objects.hash(groupId, artifactId, version, tag);
-      }
+      return entries.get(Arrays.asList(groupId, artifactId, version, tag));
     }
   }
 

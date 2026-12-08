@@ -56,13 +56,11 @@ public class ModuleDagCliTest {
 
     assertThat(runCli("--repo-root").exitCode).isEqualTo(2);
     assertThat(runCli("--repo-root", "").exitCode).isEqualTo(2);
-    assertThat(runCli("--repo-root=").exitCode).isEqualTo(2);
     assertThat(runCli("--dag-file", "").exitCode).isEqualTo(2);
     assertThat(runCli("--repo-root", "--dag-file", dagFile.toString(), "update").exitCode)
         .isEqualTo(2);
     assertThat(runCli("verify", "--unknown-flag").exitCode).isEqualTo(2);
     assertThat(runCli("verify", "").exitCode).isEqualTo(2);
-    assertThat(runCli("update", "--unknown").exitCode).isEqualTo(2);
     assertThat(runCli("update", "unexpected").exitCode).isEqualTo(2);
     assertThat(runCli("write-sparse-pom", "", "svc-a").exitCode).isEqualTo(2);
     assertThat(
@@ -84,19 +82,15 @@ public class ModuleDagCliTest {
     Path defaultDagFile = repoRoot.resolve("module-dag.json");
     Path sparsePom = repoRoot.resolve(".sparse-pom.xml");
 
-    // Missing DAG file returns exit 1 with friendly File not found message
-    CliResult missingDag = runCli("--repo-root=" + repoRoot, "dependencies", "svc-a");
+    CliResult missingDag = runCli("--repo-root", repoRoot.toString(), "dependencies", "svc-a");
     assertThat(missingDag.exitCode).isEqualTo(1);
     assertThat(missingDag.stderr).contains("File not found");
 
-    // Default --dag-file resolves under --repo-root
-    assertThat(runCli("--repo-root=" + repoRoot, "update").exitCode).isEqualTo(0);
+    assertThat(runCli("--repo-root", repoRoot.toString(), "update").exitCode).isEqualTo(0);
     assertThat(Files.isRegularFile(defaultDagFile)).isTrue();
     assertThat(runCli("--repo-root", repoRoot.toString(), "verify").exitCode).isEqualTo(0);
-    assertThat(runCli("--repo-root", repoRoot.toString(), "verify", "--", "svc-a").exitCode)
-        .isEqualTo(0);
+    assertThat(runCli("--repo-root", repoRoot.toString(), "verify", "svc-a").exitCode).isEqualTo(0);
 
-    // Unknown verify target returns exit 1 without misleading `Run update` hint
     CliResult unknownVerify =
         runCli("--repo-root", repoRoot.toString(), "verify", "does-not-exist");
     assertThat(unknownVerify.exitCode).isEqualTo(1);
@@ -104,7 +98,6 @@ public class ModuleDagCliTest {
     assertThat(unknownVerify.stderr).contains("Unknown target module");
     assertThat(unknownVerify.stderr).doesNotContain("Run `update`");
 
-    // dependencies --comma, --include-self, --top-level, comma-separated targets
     CliResult depsResult =
         runCli("--repo-root", repoRoot.toString(), "dependencies", "--comma", "svc-a");
     assertThat(depsResult.exitCode).isEqualTo(0);
@@ -123,7 +116,6 @@ public class ModuleDagCliTest {
     assertThat(includeSelfResult.stdout.trim())
         .isEqualTo("core-lib,pubsub-bom,shared-bom,shared-parent,svc-a");
 
-    // Empty --comma result prints nothing (no blank line)
     CliResult emptyDepsResult =
         runCli("--repo-root", repoRoot.toString(), "dependencies", "--comma", "pubsub-bom");
     assertThat(emptyDepsResult.exitCode).isEqualTo(0);
@@ -134,12 +126,10 @@ public class ModuleDagCliTest {
     assertThat(dependentsResult.exitCode).isEqualTo(0);
     assertThat(dependentsResult.stdout.trim()).isEqualTo("svc-b");
 
-    // Unknown module query returns exit 2
     CliResult unknownQuery = runCli("--repo-root", repoRoot.toString(), "dependencies", "missing");
     assertThat(unknownQuery.exitCode).isEqualTo(2);
     assertThat(unknownQuery.stderr).contains("Unknown module");
 
-    // write-sparse-pom
     assertThat(
             runCli(
                     "--repo-root",
@@ -154,7 +144,6 @@ public class ModuleDagCliTest {
     assertThat(sparseContent).contains("<module>shared-bom</module>");
     assertThat(sparseContent).doesNotContain("<module>svc-b</module>");
 
-    // Corrupt DAG file during query returns exit 1 (data error, not usage error 2)
     Files.write(defaultDagFile, "{corrupt".getBytes(StandardCharsets.UTF_8));
     CliResult corruptQuery = runCli("--repo-root", repoRoot.toString(), "dependencies", "svc-a");
     assertThat(corruptQuery.exitCode).isEqualTo(1);

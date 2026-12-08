@@ -18,8 +18,7 @@ package com.google.cloud.tools.moduledag;
 
 import com.google.cloud.tools.moduledag.OfflineModelResolver.InMemoryModelCache;
 import com.google.cloud.tools.moduledag.PomGraphBuilder.LoadedPom;
-import com.google.cloud.tools.moduledag.PomGraphBuilder.ResolvedModels;
-import com.google.cloud.tools.moduledag.PomReferenceExtractor.MonorepoReference;
+import com.google.cloud.tools.moduledag.PomGraphBuilder.MonorepoReference;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -32,13 +31,13 @@ import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import org.apache.maven.model.Model;
 import org.apache.maven.model.building.ModelBuilder;
+import org.apache.maven.model.building.ModelCache;
 import org.apache.maven.model.io.xpp3.MavenXpp3Reader;
 
 /**
@@ -132,13 +131,9 @@ final class DagVerifier {
       return errors;
     }
 
-    // BFS starting from targets + root pom.xml:
-    // - For explicit target modules (and their submodules): recurse into declared <modules>.
-    // - Always include root pom.xml (without expanding all its children) so root metadata,
-    //   dependencies, and top-level <modules> additions/removals are verified.
-    // - For all visited nodes: follow expected dependencies transitively and require each POM.
     MavenXpp3Reader pomReader = new MavenXpp3Reader();
     Map<Path, LoadedPom> loadedPomsByDir = new TreeMap<>(ModuleDag.UNIX_PATH_COMPARATOR);
+    Map<List<String>, Path> pomFileByVersionedCoordinate = new HashMap<>();
     Set<Path> missingOnDisk = new HashSet<>();
     Set<Path> invalidChildrenModules = new HashSet<>();
 
@@ -165,6 +160,8 @@ final class DagVerifier {
         pendingTargetDirs.addLast(normalizedTarget);
       }
     }
+    // Always include root pom.xml (without expanding all children) so root <modules> drift is
+    // caught even on a sparse checkout.
     if (!queuedTargetDirs.contains(ModuleDag.ROOT_MODULE_DIR)) {
       pendingDependencyDirs.addLast(ModuleDag.ROOT_MODULE_DIR);
     }
@@ -198,6 +195,7 @@ final class DagVerifier {
         continue;
       }
       loadedPomsByDir.put(moduleDir, loadedPom);
+      pomFileByVersionedCoordinate.put(loadedPom.versionedKey(), pomFile);
 
       ModuleNode expectedNode = expectedDag.modules().get(moduleDir);
       if (expectedNode == null) {
@@ -231,20 +229,30 @@ final class DagVerifier {
       }
     }
 
-    // If any required closure POM is absent on disk, stop before building effective models so
-    // missing parents/BOMs do not emit misleading cascading diff errors.
     if (!missingOnDisk.isEmpty()) {
       return errors;
     }
 
-    ResolvedModels resolved =
-        PomGraphBuilder.resolveEffectiveModels(loadedPomsByDir, modelBuilder, errors);
-    Map<MavenCoordinate, Path> knownModuleDirsByCoordinate = expectedDag.moduleDirByCoordinate();
-    Map<Path, String> onDiskVersionByDir = new HashMap<>(resolved.effectiveVersionByDir);
+    ModelCache modelCache = new InMemoryModelCache();
+    OfflineModelResolver modelResolver = new OfflineModelResolver(pomFileByVersionedCoordinate);
+    Map<Path, Model> effectiveModelsByDir = new TreeMap<>(ModuleDag.UNIX_PATH_COMPARATOR);
+    Map<Path, String> onDiskVersionByDir = new HashMap<>();
+    for (LoadedPom loadedPom : loadedPomsByDir.values()) {
+      try {
+        Model effectiveModel =
+            PomGraphBuilder.buildEffectiveModel(
+                modelBuilder, loadedPom.pomFile, modelResolver, modelCache);
+        effectiveModelsByDir.put(loadedPom.moduleDir, effectiveModel);
+        onDiskVersionByDir.put(loadedPom.moduleDir, effectiveModel.getVersion());
+      } catch (IllegalStateException e) {
+        errors.add(e.getMessage());
+      }
+    }
 
+    Map<MavenCoordinate, Path> knownModuleDirsByCoordinate = expectedDag.moduleDirByCoordinate();
     for (LoadedPom loadedPom : loadedPomsByDir.values()) {
       ModuleNode expectedNode = expectedDag.modules().get(loadedPom.moduleDir);
-      Model effectiveModel = resolved.effectiveModelsByDir.get(loadedPom.moduleDir);
+      Model effectiveModel = effectiveModelsByDir.get(loadedPom.moduleDir);
       if (expectedNode == null
           || effectiveModel == null
           || invalidChildrenModules.contains(loadedPom.moduleDir)) {
@@ -264,41 +272,17 @@ final class DagVerifier {
         continue;
       }
 
-      Model parentEffectiveModel =
-          PomGraphBuilder.findParentEffectiveModel(
-              loadedPom.rawModel, knownModuleDirsByCoordinate, resolved.effectiveModelsByDir);
-
       Set<Path> observedDependencies = new TreeSet<>(ModuleDag.UNIX_PATH_COMPARATOR);
       Set<Path> observedPinned = new TreeSet<>(ModuleDag.UNIX_PATH_COMPARATOR);
-      List<MonorepoReference> references;
-      try {
-        references =
-            PomReferenceExtractor.collectDirectReferences(
-                loadedPom.moduleDir,
-                loadedPom.rawModel,
-                effectiveModel,
-                parentEffectiveModel,
-                knownModuleDirsByCoordinate,
-                resolved.effectiveModelsByDir,
-                modelBuilder,
-                resolved.modelResolver,
-                resolved.modelCache);
-      } catch (IllegalStateException | IllegalArgumentException e) {
-        errors.add(e.getMessage());
-        continue;
-      }
-
-      for (MonorepoReference reference : references) {
+      for (MonorepoReference reference :
+          PomGraphBuilder.collectDirectReferences(
+              loadedPom.moduleDir,
+              loadedPom.rawModel,
+              effectiveModel,
+              knownModuleDirsByCoordinate)) {
         Path targetModuleDir = reference.targetModuleDir;
-        String onDiskVersion;
-        try {
-          onDiskVersion =
-              resolveOnDiskVersionIfPresent(
-                  repoRoot, pomReader, targetModuleDir, onDiskVersionByDir, resolved);
-        } catch (IllegalStateException | IllegalArgumentException e) {
-          errors.add(e.getMessage());
-          continue;
-        }
+        String onDiskVersion =
+            resolveOnDiskVersionIfPresent(repoRoot, pomReader, targetModuleDir, onDiskVersionByDir);
         if (onDiskVersion != null) {
           if (reference.resolvedVersion != null
               && reference.resolvedVersion.equals(onDiskVersion)) {
@@ -307,15 +291,13 @@ final class DagVerifier {
             observedPinned.add(targetModuleDir);
           }
         } else if (expectedNode.pinnedExternal().contains(targetModuleDir)) {
-          // On a sparse checkout, pinnedExternal target POMs are intentionally absent on disk;
-          // full `verify` catches pinnedExternal -> dependency transitions for un-checked-out dirs.
           observedPinned.add(targetModuleDir);
         } else {
           errors.add(
               "Undeclared monorepo dependency in "
                   + ModuleDag.displayPath(loadedPom.moduleDir)
                   + " -("
-                  + reference.kind.name().toLowerCase(Locale.ROOT)
+                  + reference.kind
                   + ")-> "
                   + ModuleDag.displayPath(targetModuleDir)
                   + " (version="
@@ -339,12 +321,11 @@ final class DagVerifier {
     return errors;
   }
 
-  private String resolveOnDiskVersionIfPresent(
+  private static String resolveOnDiskVersionIfPresent(
       Path repoRoot,
       MavenXpp3Reader pomReader,
       Path targetModuleDir,
-      Map<Path, String> onDiskVersionByDir,
-      ResolvedModels resolved)
+      Map<Path, String> onDiskVersionByDir)
       throws IOException {
     if (onDiskVersionByDir.containsKey(targetModuleDir)) {
       return onDiskVersionByDir.get(targetModuleDir);
@@ -353,14 +334,7 @@ final class DagVerifier {
     if (!Files.isRegularFile(targetPomFile)) {
       return null;
     }
-    LoadedPom targetPom = PomGraphBuilder.loadPom(pomReader, targetModuleDir, targetPomFile);
-    String version = targetPom.version;
-    if (PomGraphBuilder.hasPlaceholder(version)) {
-      Model effectiveTarget =
-          PomReferenceExtractor.buildEffectiveModel(
-              modelBuilder, targetPomFile, resolved.modelResolver, new InMemoryModelCache());
-      version = effectiveTarget.getVersion();
-    }
+    String version = PomGraphBuilder.loadPom(pomReader, targetModuleDir, targetPomFile).version;
     onDiskVersionByDir.put(targetModuleDir, version);
     return version;
   }
@@ -382,17 +356,17 @@ final class DagVerifier {
     ModuleNode moduleNode = dag.modules().get(moduleDir);
     if (moduleNode != null) {
       for (Path dependencyDir : moduleNode.dependencies()) {
-        VisitState dependencyState = visitStates.get(dependencyDir);
-        if (dependencyState == VisitState.VISITING) {
-          int cycleStartIndex = currentPath.indexOf(dependencyDir);
+        VisitState state = visitStates.get(dependencyDir);
+        if (state == VisitState.VISITING) {
+          int start = currentPath.indexOf(dependencyDir);
           List<String> cycle = new ArrayList<>();
-          for (int i = cycleStartIndex; i < currentPath.size(); i++) {
+          for (int i = start; i < currentPath.size(); i++) {
             cycle.add(ModuleDag.displayPath(currentPath.get(i)));
           }
           cycle.add(ModuleDag.displayPath(dependencyDir));
           throw new IllegalStateException("Cycle detected in module DAG: " + cycle);
         }
-        if (dependencyState == null) {
+        if (state == null) {
           dfsCycleCheck(dag, dependencyDir, visitStates, currentPath);
         }
       }

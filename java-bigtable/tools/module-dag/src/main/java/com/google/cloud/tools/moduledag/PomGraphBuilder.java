@@ -17,8 +17,6 @@
 package com.google.cloud.tools.moduledag;
 
 import com.google.cloud.tools.moduledag.OfflineModelResolver.InMemoryModelCache;
-import com.google.cloud.tools.moduledag.OfflineModelResolver.VersionedCoordinate;
-import com.google.cloud.tools.moduledag.PomReferenceExtractor.MonorepoReference;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -30,17 +28,29 @@ import java.util.Collection;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Properties;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
+import org.apache.maven.model.Build;
+import org.apache.maven.model.BuildBase;
+import org.apache.maven.model.Dependency;
+import org.apache.maven.model.DependencyManagement;
+import org.apache.maven.model.Extension;
 import org.apache.maven.model.Model;
 import org.apache.maven.model.Parent;
+import org.apache.maven.model.Plugin;
+import org.apache.maven.model.Profile;
+import org.apache.maven.model.building.DefaultModelBuildingRequest;
 import org.apache.maven.model.building.ModelBuilder;
+import org.apache.maven.model.building.ModelBuildingException;
+import org.apache.maven.model.building.ModelBuildingRequest;
 import org.apache.maven.model.building.ModelCache;
+import org.apache.maven.model.building.ModelProblem;
 import org.apache.maven.model.io.xpp3.MavenXpp3Reader;
+import org.codehaus.plexus.interpolation.InterpolationException;
 import org.codehaus.plexus.interpolation.PrefixedObjectValueSource;
 import org.codehaus.plexus.interpolation.PropertiesBasedValueSource;
 import org.codehaus.plexus.interpolation.StringSearchInterpolator;
@@ -50,11 +60,13 @@ import org.codehaus.plexus.util.xml.pull.XmlPullParserException;
  * Offline Maven POM graph builder and verifier backed by {@code maven-model-builder}.
  *
  * <p>Resolves parent inheritance, property interpolation, and monorepo BOM imports without network
- * or {@code ~/.m2} access by serving monorepo POMs from disk and lightweight stubs for external
- * BOMs/parents. Reactor child discovery reads top-level {@code <project>/<modules>} declarations.
+ * or {@code ~/.m2} access. Reactor discovery follows top-level {@code <project>/<modules>}
+ * declarations.
  */
 public final class PomGraphBuilder {
-  private final ModelBuilder modelBuilder = PomReferenceExtractor.createOfflineModelBuilder();
+  private static final String DEFAULT_PLUGIN_GROUP_ID = "org.apache.maven.plugins";
+
+  private final ModelBuilder modelBuilder = OfflineModelResolver.createOfflineModelBuilder();
 
   /** Builds the complete monorepo {@link ModuleDag} starting from {@code <repoRoot>/pom.xml}. */
   public ModuleDag buildFull(Path repoRoot) throws IOException {
@@ -62,6 +74,9 @@ public final class PomGraphBuilder {
     MavenXpp3Reader pomReader = new MavenXpp3Reader();
 
     Map<Path, LoadedPom> loadedPomsByDir = new TreeMap<>(ModuleDag.UNIX_PATH_COMPARATOR);
+    Map<MavenCoordinate, Path> moduleDirByCoordinate = new HashMap<>();
+    Map<List<String>, Path> pomFileByVersionedCoordinate = new HashMap<>();
+
     Deque<Path> pendingModuleDirs = new ArrayDeque<>();
     Set<Path> discoveredModuleDirs = new HashSet<>();
     pendingModuleDirs.addLast(ModuleDag.ROOT_MODULE_DIR);
@@ -76,46 +91,54 @@ public final class PomGraphBuilder {
       LoadedPom loadedPom = loadPom(pomReader, moduleDir, pomFile);
       loadedPomsByDir.put(moduleDir, loadedPom);
 
-      for (Path childModuleDir : declaredChildren(normalizedRoot, moduleDir, loadedPom.rawModel)) {
-        if (discoveredModuleDirs.add(childModuleDir)) {
-          pendingModuleDirs.addLast(childModuleDir);
+      Path existingDir = moduleDirByCoordinate.put(loadedPom.coordinate, moduleDir);
+      if (existingDir != null) {
+        throw new IllegalStateException(
+            "Duplicate Maven coordinate "
+                + loadedPom.coordinate
+                + " at "
+                + ModuleDag.displayPath(existingDir)
+                + " and "
+                + ModuleDag.displayPath(moduleDir));
+      }
+      pomFileByVersionedCoordinate.put(loadedPom.versionedKey(), pomFile);
+
+      for (Path childDir : declaredChildren(normalizedRoot, moduleDir, loadedPom.rawModel)) {
+        if (discoveredModuleDirs.add(childDir)) {
+          pendingModuleDirs.addLast(childDir);
         }
       }
     }
 
-    ResolvedModels resolved = resolveEffectiveModels(loadedPomsByDir, modelBuilder, null);
+    ModelCache modelCache = new InMemoryModelCache();
+    OfflineModelResolver modelResolver = new OfflineModelResolver(pomFileByVersionedCoordinate);
+    Map<Path, Model> effectiveModelsByDir = new TreeMap<>(ModuleDag.UNIX_PATH_COMPARATOR);
+    Map<Path, String> effectiveVersionByDir = new HashMap<>();
+    for (LoadedPom loadedPom : loadedPomsByDir.values()) {
+      Model effectiveModel =
+          buildEffectiveModel(modelBuilder, loadedPom.pomFile, modelResolver, modelCache);
+      effectiveModelsByDir.put(loadedPom.moduleDir, effectiveModel);
+      effectiveVersionByDir.put(loadedPom.moduleDir, effectiveModel.getVersion());
+    }
 
     Map<Path, ModuleNode> nodesByDir = new TreeMap<>(ModuleDag.UNIX_PATH_COMPARATOR);
     for (LoadedPom loadedPom : loadedPomsByDir.values()) {
-      Model effectiveModel = resolved.effectiveModelsByDir.get(loadedPom.moduleDir);
-      Model parentEffectiveModel =
-          findParentEffectiveModel(
-              loadedPom.rawModel, resolved.moduleDirByCoordinate, resolved.effectiveModelsByDir);
+      Model effectiveModel = effectiveModelsByDir.get(loadedPom.moduleDir);
       List<Path> children =
           declaredChildren(normalizedRoot, loadedPom.moduleDir, loadedPom.rawModel);
 
       Set<Path> dependencies = new TreeSet<>(ModuleDag.UNIX_PATH_COMPARATOR);
       Set<Path> pinnedExternal = new TreeSet<>(ModuleDag.UNIX_PATH_COMPARATOR);
-      for (MonorepoReference reference :
-          PomReferenceExtractor.collectDirectReferences(
-              loadedPom.moduleDir,
-              loadedPom.rawModel,
-              effectiveModel,
-              parentEffectiveModel,
-              resolved.moduleDirByCoordinate,
-              resolved.effectiveModelsByDir,
-              modelBuilder,
-              resolved.modelResolver,
-              resolved.modelCache)) {
-        String monorepoVersion = resolved.effectiveVersionByDir.get(reference.targetModuleDir);
-        if (reference.resolvedVersion != null
-            && reference.resolvedVersion.equals(monorepoVersion)) {
-          dependencies.add(reference.targetModuleDir);
+      for (MonorepoReference ref :
+          collectDirectReferences(
+              loadedPom.moduleDir, loadedPom.rawModel, effectiveModel, moduleDirByCoordinate)) {
+        if (ref.resolvedVersion != null
+            && ref.resolvedVersion.equals(effectiveVersionByDir.get(ref.targetModuleDir))) {
+          dependencies.add(ref.targetModuleDir);
         } else {
-          pinnedExternal.add(reference.targetModuleDir);
+          pinnedExternal.add(ref.targetModuleDir);
         }
       }
-
       nodesByDir.put(
           loadedPom.moduleDir,
           createModuleNode(
@@ -128,150 +151,60 @@ public final class PomGraphBuilder {
   }
 
   /**
-   * Verifies {@code dagFile} against POMs on disk.
-   *
-   * <p>When {@code targetModuleDirs} is empty, performs full-repo verification starting from root
-   * {@link ModuleDag#ROOT_MODULE_DIR} (requiring every declared module on disk and exact JSON
-   * equality). When {@code targetModuleDirs} is non-empty, starts BFS from those target modules and
-   * verifies their transitive closure on disk (works on sparse checkouts).
-   *
-   * @return list of human-readable verification errors (empty if valid).
+   * Verifies {@code dagFile} against POMs on disk (full repo if {@code targetModuleDirs} is empty,
+   * or target closure on sparse checkouts when non-empty).
    */
   public List<String> verify(Path repoRoot, Path dagFile, Collection<Path> targetModuleDirs)
       throws IOException {
     return new DagVerifier(this, modelBuilder).verify(repoRoot, dagFile, targetModuleDirs);
   }
 
-  /**
-   * Writes a sparse root aggregator POM copied from {@code <repoRoot>/pom.xml}, retaining only
-   * {@code <project>/<modules>} declarations whose top-level directory is in {@code
-   * keepTopLevelDirs}.
-   */
+  /** Writes a sparse root aggregator POM retaining only {@code keepTopLevelDirs}. */
   public static void writeSparsePom(Path repoRoot, Path outputPom, Set<Path> keepTopLevelDirs)
       throws IOException {
     SparsePomWriter.write(repoRoot, outputPom, keepTopLevelDirs);
   }
 
-  /**
-   * Builds effective models for all loaded POMs, first pre-resolving any POMs whose raw coordinate
-   * or version still contains {@code ${...}} (e.g. parent-defined version properties) so dependent
-   * POMs and BOM imports find them by exact resolved coordinate.
-   *
-   * @param errorSink if non-null, per-POM errors are appended instead of aborting immediately.
-   */
-  static ResolvedModels resolveEffectiveModels(
-      Map<Path, LoadedPom> loadedPomsByDir, ModelBuilder modelBuilder, List<String> errorSink) {
-    Map<VersionedCoordinate, Path> pomFileByVersionedCoordinate = new HashMap<>();
-    List<LoadedPom> deferredPoms = new ArrayList<>();
-    for (LoadedPom loadedPom : loadedPomsByDir.values()) {
-      if (hasPlaceholder(loadedPom.coordinate) || hasPlaceholder(loadedPom.version)) {
-        deferredPoms.add(loadedPom);
-      } else {
-        pomFileByVersionedCoordinate.put(loadedPom.versionedCoordinate(), loadedPom.pomFile);
-      }
-    }
-
-    OfflineModelResolver modelResolver = new OfflineModelResolver(pomFileByVersionedCoordinate);
-
-    // Pre-resolve POMs with parent-inherited property placeholders in coordinate/version before
-    // resolving consumers that import them as BOMs or inherit from them without <relativePath>.
-    // Use a fresh throwaway ModelCache per iteration and do NOT keep these preliminary effective
-    // models, so early stubbed lookups cannot poison later iterations or the main pass.
-    while (!deferredPoms.isEmpty()) {
-      boolean madeProgress = false;
-      ModelCache iterationCache = new InMemoryModelCache();
-      Iterator<LoadedPom> iterator = deferredPoms.iterator();
-      while (iterator.hasNext()) {
-        LoadedPom candidate = iterator.next();
-        try {
-          Model effectiveModel =
-              PomReferenceExtractor.buildEffectiveModel(
-                  modelBuilder, candidate.pomFile, modelResolver, iterationCache);
-          if (!hasPlaceholder(effectiveModel.getGroupId())
-              && !hasPlaceholder(effectiveModel.getArtifactId())
-              && !hasPlaceholder(effectiveModel.getVersion())) {
-            MavenCoordinate resolvedCoord =
-                new MavenCoordinate(effectiveModel.getGroupId(), effectiveModel.getArtifactId());
-            modelResolver.register(
-                new VersionedCoordinate(resolvedCoord, effectiveModel.getVersion()),
-                candidate.pomFile);
-            iterator.remove();
-            madeProgress = true;
+  static Model buildEffectiveModel(
+      ModelBuilder modelBuilder,
+      Path pomFile,
+      OfflineModelResolver modelResolver,
+      ModelCache modelCache) {
+    DefaultModelBuildingRequest request = new DefaultModelBuildingRequest();
+    request.setPomFile(pomFile.toFile());
+    request.setValidationLevel(ModelBuildingRequest.VALIDATION_LEVEL_MINIMAL);
+    request.setProcessPlugins(false);
+    request.setTwoPhaseBuilding(false);
+    request.setSystemProperties(new Properties());
+    request.setModelResolver(modelResolver);
+    request.setModelCache(modelCache);
+    try {
+      return modelBuilder.build(request).getEffectiveModel();
+    } catch (ModelBuildingException e) {
+      StringBuilder details = new StringBuilder();
+      for (ModelProblem problem : e.getProblems()) {
+        if (problem.getSeverity() != ModelProblem.Severity.WARNING) {
+          if (details.length() > 0) {
+            details.append("; ");
           }
-        } catch (IllegalStateException ignored) {
-          // Will be retried after other deferred POMs resolve, or reported in the main loop below.
+          details.append(problem.getSeverity()).append(": ").append(problem.getMessage());
         }
       }
-      if (!madeProgress) {
-        break;
-      }
+      throw new IllegalStateException(
+          "Failed to build effective Maven model for "
+              + pomFile
+              + (details.length() > 0 ? " (" + details + ")" : ""),
+          e);
     }
-
-    ModelCache modelCache = new InMemoryModelCache();
-    Map<Path, Model> effectiveModelsByDir = new TreeMap<>(ModuleDag.UNIX_PATH_COMPARATOR);
-    Map<MavenCoordinate, Path> moduleDirByCoordinate = new HashMap<>();
-    Map<Path, String> effectiveVersionByDir = new HashMap<>();
-    for (LoadedPom loadedPom : loadedPomsByDir.values()) {
-      Model effectiveModel;
-      try {
-        effectiveModel =
-            PomReferenceExtractor.buildEffectiveModel(
-                modelBuilder, loadedPom.pomFile, modelResolver, modelCache);
-        effectiveModelsByDir.put(loadedPom.moduleDir, effectiveModel);
-      } catch (IllegalStateException e) {
-        if (errorSink != null) {
-          errorSink.add(e.getMessage());
-          continue;
-        }
-        throw e;
-      }
-
-      MavenCoordinate effectiveCoordinate =
-          new MavenCoordinate(effectiveModel.getGroupId(), effectiveModel.getArtifactId());
-      Path existingDir = moduleDirByCoordinate.put(effectiveCoordinate, loadedPom.moduleDir);
-      if (existingDir != null) {
-        String duplicateMessage =
-            "Duplicate Maven coordinate "
-                + effectiveCoordinate
-                + " at "
-                + ModuleDag.displayPath(existingDir)
-                + " and "
-                + ModuleDag.displayPath(loadedPom.moduleDir);
-        if (errorSink != null) {
-          errorSink.add(duplicateMessage);
-        } else {
-          throw new IllegalStateException(duplicateMessage);
-        }
-      }
-      effectiveVersionByDir.put(loadedPom.moduleDir, effectiveModel.getVersion());
-      modelResolver.register(
-          new VersionedCoordinate(effectiveCoordinate, effectiveModel.getVersion()),
-          loadedPom.pomFile);
-    }
-
-    return new ResolvedModels(
-        modelCache,
-        modelResolver,
-        effectiveModelsByDir,
-        moduleDirByCoordinate,
-        effectiveVersionByDir);
   }
 
-  static Model findParentEffectiveModel(
+  static List<MonorepoReference> collectDirectReferences(
+      Path selfModuleDir,
       Model rawModel,
-      Map<MavenCoordinate, Path> moduleDirByCoordinate,
-      Map<Path, Model> effectiveModelsByDir) {
-    Parent parent = rawModel.getParent();
-    if (parent == null
-        || parent.getGroupId() == null
-        || parent.getGroupId().trim().isEmpty()
-        || parent.getArtifactId() == null
-        || parent.getArtifactId().trim().isEmpty()) {
-      return null;
-    }
-    Path parentDir =
-        moduleDirByCoordinate.get(new MavenCoordinate(parent.getGroupId(), parent.getArtifactId()));
-    return parentDir == null ? null : effectiveModelsByDir.get(parentDir);
+      Model effectiveModel,
+      Map<MavenCoordinate, Path> moduleDirByCoordinate) {
+    return new ReferenceCollector(selfModuleDir, effectiveModel, moduleDirByCoordinate)
+        .collect(rawModel);
   }
 
   static ModuleNode createModuleNode(
@@ -293,97 +226,256 @@ public final class PomGraphBuilder {
 
   static LoadedPom loadPom(MavenXpp3Reader reader, Path moduleDir, Path pomFile)
       throws IOException {
-    Model rawModel = readRawPom(reader, pomFile);
-    StringSearchInterpolator rawInterpolator = createRawInterpolator(rawModel);
-    MavenCoordinate coordinate = coordinateOf(rawModel, rawInterpolator, pomFile);
-    String version = versionOf(rawModel, rawInterpolator);
-    return new LoadedPom(moduleDir, pomFile, rawModel, coordinate, version);
-  }
-
-  private static Model readRawPom(MavenXpp3Reader reader, Path pomFile) throws IOException {
+    Model rawModel;
     try (InputStream input = Files.newInputStream(pomFile)) {
-      return reader.read(input);
+      rawModel = reader.read(input);
     } catch (XmlPullParserException e) {
       throw new IOException("Failed to parse XML in " + pomFile, e);
     }
+    StringSearchInterpolator interpolator = createInterpolator(rawModel, null);
+    String groupId = interpolate(interpolator, rawModel.getGroupId());
+    if (isBlank(groupId) && rawModel.getParent() != null) {
+      groupId = interpolate(interpolator, rawModel.getParent().getGroupId());
+    }
+    String artifactId = interpolate(interpolator, rawModel.getArtifactId());
+    if (isBlank(groupId) || isBlank(artifactId)) {
+      throw new IllegalStateException("Missing groupId or artifactId in " + pomFile);
+    }
+    String version = interpolate(interpolator, rawModel.getVersion());
+    if (isBlank(version) && rawModel.getParent() != null) {
+      version = interpolate(interpolator, rawModel.getParent().getVersion());
+    }
+    return new LoadedPom(
+        moduleDir, pomFile, rawModel, new MavenCoordinate(groupId, artifactId), version);
   }
 
   static List<Path> declaredChildren(Path repoRoot, Path moduleDir, Model rawModel) {
     Set<Path> uniqueChildren = new TreeSet<>(ModuleDag.UNIX_PATH_COMPARATOR);
     Path baseDir = repoRoot.resolve(moduleDir);
     for (String child : rawModel.getModules()) {
-      String normalizedChild = child.trim().replace('\\', '/');
-      Path childDir = baseDir.resolve(normalizedChild).normalize();
-      Path relativeChildDir = ModuleDag.normalizeModuleDir(repoRoot.relativize(childDir));
-      uniqueChildren.add(relativeChildDir);
+      Path childDir = baseDir.resolve(child.trim().replace('\\', '/')).normalize();
+      uniqueChildren.add(ModuleDag.normalizeModuleDir(repoRoot.relativize(childDir)));
     }
     return new ArrayList<>(uniqueChildren);
   }
 
-  private static StringSearchInterpolator createRawInterpolator(Model rawModel) {
+  private static StringSearchInterpolator createInterpolator(
+      Model model, Properties overrideProperties) {
     StringSearchInterpolator interpolator = new StringSearchInterpolator();
-    if (rawModel.getProperties() != null) {
-      interpolator.addValueSource(new PropertiesBasedValueSource(rawModel.getProperties()));
+    if (overrideProperties != null && !overrideProperties.isEmpty()) {
+      interpolator.addValueSource(new PropertiesBasedValueSource(overrideProperties));
+    }
+    if (model.getProperties() != null) {
+      interpolator.addValueSource(new PropertiesBasedValueSource(model.getProperties()));
     }
     interpolator.addValueSource(
-        new PrefixedObjectValueSource(Arrays.asList("project.", "pom."), rawModel, false));
-    if (rawModel.getParent() != null) {
+        new PrefixedObjectValueSource(Arrays.asList("project.", "pom."), model, false));
+    if (model.getParent() != null) {
       interpolator.addValueSource(
-          new PrefixedObjectValueSource(Arrays.asList("parent."), rawModel.getParent(), false));
+          new PrefixedObjectValueSource(Arrays.asList("parent."), model.getParent(), false));
     }
+    interpolator.setCacheAnswers(true);
     return interpolator;
   }
 
-  private static MavenCoordinate coordinateOf(
-      Model rawModel, StringSearchInterpolator rawInterpolator, Path pomFile) {
-    String groupId = PomReferenceExtractor.interpolate(rawInterpolator, rawModel.getGroupId());
-    if ((groupId == null || groupId.isEmpty()) && rawModel.getParent() != null) {
-      groupId =
-          PomReferenceExtractor.interpolate(rawInterpolator, rawModel.getParent().getGroupId());
+  private static String interpolate(StringSearchInterpolator interpolator, String value) {
+    if (value == null || !value.contains("${")) {
+      return value;
     }
-    String artifactId =
-        PomReferenceExtractor.interpolate(rawInterpolator, rawModel.getArtifactId());
-    if (groupId == null || groupId.isEmpty() || artifactId == null || artifactId.isEmpty()) {
-      throw new IllegalStateException("Missing groupId or artifactId in " + pomFile);
+    try {
+      return interpolator.interpolate(value);
+    } catch (InterpolationException e) {
+      throw new IllegalStateException(
+          "Failed to interpolate Maven expression '" + value + "': " + e.getMessage(), e);
     }
-    return new MavenCoordinate(groupId, artifactId);
   }
 
-  private static String versionOf(Model rawModel, StringSearchInterpolator rawInterpolator) {
-    String version = PomReferenceExtractor.interpolate(rawInterpolator, rawModel.getVersion());
-    if ((version == null || version.isEmpty()) && rawModel.getParent() != null) {
-      version =
-          PomReferenceExtractor.interpolate(rawInterpolator, rawModel.getParent().getVersion());
-    }
-    return version;
+  private static boolean isBlank(String value) {
+    return value == null || value.trim().isEmpty();
   }
 
-  static boolean hasPlaceholder(MavenCoordinate coordinate) {
-    return hasPlaceholder(coordinate.groupId()) || hasPlaceholder(coordinate.artifactId());
-  }
+  /**
+   * Collects direct intra-monorepo references from a raw POM using its resolved effective model.
+   */
+  private static final class ReferenceCollector {
+    private final Path selfModuleDir;
+    private final Model effectiveModel;
+    private final Map<MavenCoordinate, Path> moduleDirByCoordinate;
+    private final Map<List<String>, String> managedVersions = new HashMap<>();
+    private final Map<MavenCoordinate, String> managedPluginVersions = new HashMap<>();
+    private final List<MonorepoReference> references = new ArrayList<>();
 
-  static boolean hasPlaceholder(String value) {
-    return value == null || value.contains("${");
-  }
-
-  static final class ResolvedModels {
-    final ModelCache modelCache;
-    final OfflineModelResolver modelResolver;
-    final Map<Path, Model> effectiveModelsByDir;
-    final Map<MavenCoordinate, Path> moduleDirByCoordinate;
-    final Map<Path, String> effectiveVersionByDir;
-
-    ResolvedModels(
-        ModelCache modelCache,
-        OfflineModelResolver modelResolver,
-        Map<Path, Model> effectiveModelsByDir,
-        Map<MavenCoordinate, Path> moduleDirByCoordinate,
-        Map<Path, String> effectiveVersionByDir) {
-      this.modelCache = modelCache;
-      this.modelResolver = modelResolver;
-      this.effectiveModelsByDir = effectiveModelsByDir;
+    ReferenceCollector(
+        Path selfModuleDir,
+        Model effectiveModel,
+        Map<MavenCoordinate, Path> moduleDirByCoordinate) {
+      this.selfModuleDir = selfModuleDir;
+      this.effectiveModel = effectiveModel;
       this.moduleDirByCoordinate = moduleDirByCoordinate;
-      this.effectiveVersionByDir = effectiveVersionByDir;
+
+      DependencyManagement dependencyManagement = effectiveModel.getDependencyManagement();
+      if (dependencyManagement != null && dependencyManagement.getDependencies() != null) {
+        for (Dependency dependency : dependencyManagement.getDependencies()) {
+          if (!isBlank(dependency.getGroupId())
+              && !isBlank(dependency.getArtifactId())
+              && !isBlank(dependency.getVersion())) {
+            managedVersions.putIfAbsent(
+                managementKey(
+                    dependency.getGroupId(),
+                    dependency.getArtifactId(),
+                    dependency.getType(),
+                    dependency.getClassifier()),
+                dependency.getVersion());
+          }
+        }
+      }
+      Build build = effectiveModel.getBuild();
+      if (build != null
+          && build.getPluginManagement() != null
+          && build.getPluginManagement().getPlugins() != null) {
+        StringSearchInterpolator baseInterpolator = createInterpolator(effectiveModel, null);
+        for (Plugin plugin : build.getPluginManagement().getPlugins()) {
+          String groupId =
+              isBlank(plugin.getGroupId())
+                  ? DEFAULT_PLUGIN_GROUP_ID
+                  : interpolate(baseInterpolator, plugin.getGroupId());
+          String artifactId = interpolate(baseInterpolator, plugin.getArtifactId());
+          String version = interpolate(baseInterpolator, plugin.getVersion());
+          if (!isBlank(groupId) && !isBlank(artifactId) && !isBlank(version)) {
+            managedPluginVersions.putIfAbsent(new MavenCoordinate(groupId, artifactId), version);
+          }
+        }
+      }
+    }
+
+    List<MonorepoReference> collect(Model rawModel) {
+      StringSearchInterpolator baseInterpolator = createInterpolator(effectiveModel, null);
+      if (rawModel.getParent() != null) {
+        Parent parent = rawModel.getParent();
+        addIfMonorepo(
+            interpolate(baseInterpolator, parent.getGroupId()),
+            interpolate(baseInterpolator, parent.getArtifactId()),
+            interpolate(baseInterpolator, parent.getVersion()),
+            "parent");
+      }
+      collectBoms(rawModel.getDependencyManagement(), baseInterpolator);
+      collectDependencies(rawModel.getDependencies(), baseInterpolator);
+      collectBuild(rawModel.getBuild(), baseInterpolator);
+
+      if (rawModel.getProfiles() != null) {
+        for (Profile profile : rawModel.getProfiles()) {
+          StringSearchInterpolator profileInterpolator =
+              createInterpolator(effectiveModel, profile.getProperties());
+          collectBoms(profile.getDependencyManagement(), profileInterpolator);
+          collectDependencies(profile.getDependencies(), profileInterpolator);
+          collectPlugins(profile.getBuild(), profileInterpolator);
+        }
+      }
+      return references;
+    }
+
+    private void collectBoms(
+        DependencyManagement dependencyManagement, StringSearchInterpolator interpolator) {
+      if (dependencyManagement == null || dependencyManagement.getDependencies() == null) {
+        return;
+      }
+      for (Dependency dependency : dependencyManagement.getDependencies()) {
+        if ("pom".equals(dependency.getType()) && "import".equals(dependency.getScope())) {
+          addIfMonorepo(
+              interpolate(interpolator, dependency.getGroupId()),
+              interpolate(interpolator, dependency.getArtifactId()),
+              interpolate(interpolator, dependency.getVersion()),
+              "bom");
+        }
+      }
+    }
+
+    private void collectDependencies(
+        List<Dependency> dependencies, StringSearchInterpolator interpolator) {
+      if (dependencies == null) {
+        return;
+      }
+      for (Dependency dependency : dependencies) {
+        String groupId = interpolate(interpolator, dependency.getGroupId());
+        String artifactId = interpolate(interpolator, dependency.getArtifactId());
+        if (isBlank(groupId) || isBlank(artifactId)) {
+          continue;
+        }
+        String explicitVersion = interpolate(interpolator, dependency.getVersion());
+        String version =
+            !isBlank(explicitVersion)
+                ? explicitVersion
+                : managedVersions.get(
+                    managementKey(
+                        groupId,
+                        artifactId,
+                        interpolate(interpolator, dependency.getType()),
+                        interpolate(interpolator, dependency.getClassifier())));
+        addIfMonorepo(groupId, artifactId, version, "dependency");
+      }
+    }
+
+    private void collectBuild(Build build, StringSearchInterpolator interpolator) {
+      if (build == null) {
+        return;
+      }
+      collectPlugins(build, interpolator);
+      if (build.getExtensions() != null) {
+        for (Extension extension : build.getExtensions()) {
+          addIfMonorepo(
+              interpolate(interpolator, extension.getGroupId()),
+              interpolate(interpolator, extension.getArtifactId()),
+              interpolate(interpolator, extension.getVersion()),
+              "extension");
+        }
+      }
+    }
+
+    private void collectPlugins(BuildBase build, StringSearchInterpolator interpolator) {
+      if (build == null || build.getPlugins() == null) {
+        return;
+      }
+      for (Plugin plugin : build.getPlugins()) {
+        String groupId =
+            isBlank(plugin.getGroupId())
+                ? DEFAULT_PLUGIN_GROUP_ID
+                : interpolate(interpolator, plugin.getGroupId());
+        String artifactId = interpolate(interpolator, plugin.getArtifactId());
+        if (isBlank(groupId) || isBlank(artifactId)) {
+          continue;
+        }
+        String explicitVersion = interpolate(interpolator, plugin.getVersion());
+        String version =
+            !isBlank(explicitVersion)
+                ? explicitVersion
+                : managedPluginVersions.get(new MavenCoordinate(groupId, artifactId));
+        addIfMonorepo(groupId, artifactId, version, "plugin");
+        if (plugin.getDependencies() != null) {
+          for (Dependency dependency : plugin.getDependencies()) {
+            addIfMonorepo(
+                interpolate(interpolator, dependency.getGroupId()),
+                interpolate(interpolator, dependency.getArtifactId()),
+                interpolate(interpolator, dependency.getVersion()),
+                "dependency");
+          }
+        }
+      }
+    }
+
+    private void addIfMonorepo(String groupId, String artifactId, String version, String kind) {
+      if (isBlank(groupId) || isBlank(artifactId)) {
+        return;
+      }
+      Path targetDir = moduleDirByCoordinate.get(new MavenCoordinate(groupId, artifactId));
+      if (targetDir != null && !targetDir.equals(selfModuleDir)) {
+        references.add(new MonorepoReference(targetDir, version, kind));
+      }
+    }
+
+    private static List<String> managementKey(
+        String groupId, String artifactId, String type, String classifier) {
+      return Arrays.asList(
+          groupId, artifactId, isBlank(type) ? "jar" : type, classifier == null ? "" : classifier);
     }
   }
 
@@ -403,8 +495,20 @@ public final class PomGraphBuilder {
       this.version = version;
     }
 
-    VersionedCoordinate versionedCoordinate() {
-      return new VersionedCoordinate(coordinate, version);
+    List<String> versionedKey() {
+      return OfflineModelResolver.versionedKey(coordinate, version);
+    }
+  }
+
+  static final class MonorepoReference {
+    final Path targetModuleDir;
+    final String resolvedVersion;
+    final String kind;
+
+    MonorepoReference(Path targetModuleDir, String resolvedVersion, String kind) {
+      this.targetModuleDir = targetModuleDir;
+      this.resolvedVersion = resolvedVersion;
+      this.kind = kind;
     }
   }
 }
