@@ -17,6 +17,7 @@
 package com.google.cloud.storage;
 
 import static com.google.common.truth.Truth.assertThat;
+import static org.junit.Assert.assertThrows;
 
 import com.google.api.core.ApiClock;
 import com.google.api.core.CurrentMillisClock;
@@ -26,12 +27,15 @@ import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.cloud.NoCredentials;
 import com.google.common.collect.ImmutableList;
 import com.google.protobuf.ByteString;
+import com.google.storage.v2.BidiWriteObjectRequest;
+import com.google.storage.v2.BidiWriteObjectResponse;
 import com.google.storage.v2.ChecksummedData;
 import com.google.storage.v2.ContentRange;
 import com.google.storage.v2.GetObjectRequest;
 import com.google.storage.v2.Object;
 import com.google.storage.v2.ReadObjectRequest;
 import com.google.storage.v2.ReadObjectResponse;
+import com.google.storage.v2.StorageGrpc;
 import com.google.storage.v2.StorageGrpc.StorageImplBase;
 import com.google.storage.v2.WriteObjectRequest;
 import com.google.storage.v2.WriteObjectResponse;
@@ -65,13 +69,14 @@ import java.lang.reflect.Field;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
-import java.util.concurrent.atomic.AtomicReference;
 import org.jspecify.annotations.Nullable;
 import org.junit.After;
 import org.junit.Before;
@@ -195,6 +200,49 @@ public final class StorageGrpcMetricsInterceptorTest {
   }
 
   @Test
+  public void defaultOperationName_cases() {
+    assertThat(StorageGrpcMetricsInterceptor.defaultOperationName("BidiReadObject"))
+        .isEqualTo("ReadObject");
+    assertThat(StorageGrpcMetricsInterceptor.defaultOperationName("BidiWriteObject"))
+        .isEqualTo("WriteObject");
+    assertThat(StorageGrpcMetricsInterceptor.defaultOperationName("StartResumableWrite"))
+        .isEqualTo("WriteObject");
+    assertThat(StorageGrpcMetricsInterceptor.defaultOperationName("QueryWriteStatus"))
+        .isEqualTo("WriteObject");
+    assertThat(StorageGrpcMetricsInterceptor.defaultOperationName("ReadObject"))
+        .isEqualTo("ReadObject");
+    assertThat(StorageGrpcMetricsInterceptor.defaultOperationName("GetBucket"))
+        .isEqualTo("GetBucket");
+  }
+
+  @Test
+  public void isWriteFlush_cases() {
+    assertThat(
+            StorageGrpcMetricsInterceptor.isWriteFlush(
+                BidiWriteObjectRequest.newBuilder().setFlush(true).build()))
+        .isTrue();
+    assertThat(
+            StorageGrpcMetricsInterceptor.isWriteFlush(
+                BidiWriteObjectRequest.newBuilder().setFinishWrite(true).build()))
+        .isTrue();
+    assertThat(
+            StorageGrpcMetricsInterceptor.isWriteFlush(
+                BidiWriteObjectRequest.newBuilder().setStateLookup(true).build()))
+        .isFalse();
+    assertThat(
+            StorageGrpcMetricsInterceptor.isWriteFlush(BidiWriteObjectRequest.getDefaultInstance()))
+        .isFalse();
+    assertThat(
+            StorageGrpcMetricsInterceptor.isWriteFlush(
+                WriteObjectRequest.newBuilder().setFinishWrite(true).build()))
+        .isTrue();
+    assertThat(StorageGrpcMetricsInterceptor.isWriteFlush(WriteObjectRequest.getDefaultInstance()))
+        .isFalse();
+    assertThat(StorageGrpcMetricsInterceptor.isWriteFlush(ReadObjectRequest.getDefaultInstance()))
+        .isFalse();
+  }
+
+  @Test
   public void interceptCall_callSucceeds_recordsDurationAndAttributes() throws Exception {
     Attributes callAttrs =
         Attributes.newBuilder()
@@ -233,6 +281,267 @@ public final class StorageGrpcMetricsInterceptorTest {
   }
 
   @Test
+  public void interceptCall_readObject_recordsTtfbOnFirstMessageOnly() throws Exception {
+    Attributes callAttrs =
+        Attributes.newBuilder()
+            .set(
+                Grpc.TRANSPORT_ATTR_REMOTE_ADDR,
+                new InetSocketAddress(InetAddress.getByName("142.250.1.1"), 443))
+            .build();
+    TestClientCall<Void, Void> testCall = new TestClientCall<>(callAttrs);
+    TestChannel testChannel = new TestChannel(testCall);
+
+    ClientCall<Void, Void> call =
+        interceptor.interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, testChannel);
+    call.start(new TestListener<>(), new Metadata());
+
+    clock.advanceNanos(200_000_000L); // 0.2s: first response message triggers TTFB.
+    testCall.deliverMessage(null);
+    clock.advanceNanos(150_000_000L); // 0.35s: second message must not record TTFB again.
+    testCall.deliverMessage(null);
+    clock.advanceNanos(150_000_000L); // 0.5s total duration.
+    testCall.close(Status.OK, new Metadata());
+
+    MetricData ttfbData = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_TTFB);
+    assertThat(ttfbData).isNotNull();
+    assertThat(ttfbData.getHistogramData().getPoints()).hasSize(1);
+    HistogramPointData ttfbPoint = ttfbData.getHistogramData().getPoints().iterator().next();
+    assertThat(ttfbPoint.getCount()).isEqualTo(1L);
+    assertThat(ttfbPoint.getSum()).isWithin(1e-6).of(0.2);
+    assertThat(ttfbPoint.getAttributes().asMap())
+        .containsExactly(
+            StorageClientMetrics.KEY_GCP_CLIENT_SERVICE,
+            StorageClientMetrics.SERVICE_STORAGE,
+            StorageClientMetrics.KEY_GCP_CLIENT_VERSION,
+            StorageOptions.version(),
+            StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT,
+            StorageClientMetrics.ARTIFACT_STORAGE,
+            StorageClientMetrics.KEY_RPC_SYSTEM_NAME,
+            "grpc",
+            StorageClientMetrics.KEY_GCP_STORAGE_OPERATION,
+            "ReadObject",
+            StorageClientMetrics.KEY_NETWORK_PATH,
+            StorageClientMetrics.NETWORK_PATH_CLOUDPATH,
+            StorageClientMetrics.KEY_SERVER_ADDRESS,
+            "storage.googleapis.com");
+  }
+
+  @Test
+  public void interceptCall_readObjectHalfClose_doesNotReanchorTtfb() {
+    TestClientCall<Void, Void> testCall = new TestClientCall<>(Attributes.EMPTY);
+    TestChannel testChannel = new TestChannel(testCall);
+
+    ClientCall<Void, Void> call =
+        interceptor.interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, testChannel);
+    call.start(new TestListener<>(), new Metadata());
+
+    // t = 0.10s: halfClose on SERVER_STREAMING must not re-anchor.
+    clock.advanceNanos(100_000_000L);
+    call.halfClose();
+
+    clock.advanceNanos(150_000_000L); // t = 0.25s: first response -> TTFB = 0.25s from start().
+    testCall.deliverMessage(null);
+    testCall.close(Status.OK, new Metadata());
+
+    MetricData ttfbData = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_TTFB);
+    assertThat(ttfbData).isNotNull();
+    assertThat(ttfbData.getHistogramData().getPoints()).hasSize(1);
+    HistogramPointData ttfbPoint = ttfbData.getHistogramData().getPoints().iterator().next();
+    assertThat(ttfbPoint.getCount()).isEqualTo(1L);
+    assertThat(ttfbPoint.getSum()).isWithin(1e-6).of(0.25);
+  }
+
+  @Test
+  public void interceptCall_bidiWriteObjectSecondFlush_doesNotReanchorTtfb() {
+    TestClientCall<BidiWriteObjectRequest, BidiWriteObjectResponse> writeCall =
+        new TestClientCall<>(Attributes.EMPTY);
+    TestChannel writeChannel = new TestChannel(writeCall);
+
+    ClientCall<BidiWriteObjectRequest, BidiWriteObjectResponse> call =
+        interceptor.interceptCall(
+            StorageGrpc.getBidiWriteObjectMethod(), CallOptions.DEFAULT, writeChannel);
+    call.start(new TestListener<>(), new Metadata());
+
+    clock.advanceNanos(100_000_000L); // t = 0.10s: first flush re-anchors ttfbStartNanos.
+    call.sendMessage(BidiWriteObjectRequest.newBuilder().setFlush(true).build());
+
+    clock.advanceNanos(100_000_000L); // t = 0.20s: second flush before ack must not re-anchor.
+    call.sendMessage(BidiWriteObjectRequest.newBuilder().setFlush(true).build());
+
+    clock.advanceNanos(150_000_000L); // t = 0.35s: first ack -> TTFB = 0.35 - 0.10 = 0.25s.
+    writeCall.deliverMessage(BidiWriteObjectResponse.getDefaultInstance());
+    writeCall.close(Status.OK, new Metadata());
+
+    MetricData ttfbData = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_TTFB);
+    assertThat(ttfbData).isNotNull();
+    assertThat(ttfbData.getHistogramData().getPoints()).hasSize(1);
+    HistogramPointData ttfbPoint = ttfbData.getHistogramData().getPoints().iterator().next();
+    assertThat(ttfbPoint.getCount()).isEqualTo(1L);
+    assertThat(ttfbPoint.getSum()).isWithin(1e-6).of(0.25);
+  }
+
+  @Test
+  public void interceptCall_ttfbRecorderThrows_stillDeliversOnMessage() {
+    DoubleHistogram throwingHistogram = Mockito.mock(DoubleHistogram.class);
+    Mockito.doThrow(new IllegalStateException("recorder failure"))
+        .when(throwingHistogram)
+        .record(Mockito.anyDouble(), Mockito.any(), Mockito.any(Context.class));
+    StorageClientMetrics throwingMetrics = metricsWithHistogram(throwingHistogram);
+    StorageGrpcMetricsInterceptor throwingInterceptor =
+        new StorageGrpcMetricsInterceptor(throwingMetrics, clock);
+
+    TestClientCall<Void, Void> testCall = new TestClientCall<>(Attributes.EMPTY);
+    TestChannel testChannel = new TestChannel(testCall);
+    ClientCall<Void, Void> call =
+        throwingInterceptor.interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, testChannel);
+    TestListener<Void> listener = new TestListener<>();
+    call.start(listener, new Metadata());
+
+    assertThrows(IllegalStateException.class, () -> testCall.deliverMessage(null));
+    assertThat(listener.messageReceived).isTrue();
+  }
+
+  @Test
+  public void interceptCall_bidiWriteObject_recordsTtfbFromFlush() {
+    TestClientCall<BidiWriteObjectRequest, BidiWriteObjectResponse> writeCall =
+        new TestClientCall<>(Attributes.EMPTY);
+    TestChannel writeChannel = new TestChannel(writeCall);
+
+    ClientCall<BidiWriteObjectRequest, BidiWriteObjectResponse> call =
+        interceptor.interceptCall(
+            StorageGrpc.getBidiWriteObjectMethod(), CallOptions.DEFAULT, writeChannel);
+    call.start(new TestListener<>(), new Metadata());
+
+    clock.advanceNanos(100_000_000L); // t = 0.10s: flush re-anchors ttfbStartNanos.
+    call.sendMessage(BidiWriteObjectRequest.newBuilder().setFlush(true).build());
+
+    clock.advanceNanos(100_000_000L); // t = 0.20s: trailing non-flush chunk must not re-anchor.
+    call.sendMessage(BidiWriteObjectRequest.getDefaultInstance());
+
+    clock.advanceNanos(150_000_000L); // t = 0.35s: first server ack -> TTFB = 0.35 - 0.10 = 0.25s.
+    writeCall.deliverMessage(BidiWriteObjectResponse.getDefaultInstance());
+    writeCall.close(Status.OK, new Metadata());
+
+    MetricData ttfbData = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_TTFB);
+    assertThat(ttfbData).isNotNull();
+    assertThat(ttfbData.getHistogramData().getPoints()).hasSize(1);
+    HistogramPointData ttfbPoint = ttfbData.getHistogramData().getPoints().iterator().next();
+    assertThat(ttfbPoint.getCount()).isEqualTo(1L);
+    assertThat(ttfbPoint.getSum()).isWithin(1e-6).of(0.25);
+    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
+        .isEqualTo("WriteObject");
+    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
+        .isEqualTo("grpc");
+    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_SERVER_ADDRESS))
+        .isEqualTo("storage.googleapis.com");
+  }
+
+  @Test
+  public void interceptCall_writeObjectNonFinalizingHalfClose_recordsTtfbFromHalfClose() {
+    TestClientCall<WriteObjectRequest, WriteObjectResponse> writeCall =
+        new TestClientCall<>(Attributes.EMPTY);
+    TestChannel writeChannel = new TestChannel(writeCall);
+
+    ClientCall<WriteObjectRequest, WriteObjectResponse> call =
+        interceptor.interceptCall(
+            StorageGrpc.getWriteObjectMethod(), CallOptions.DEFAULT, writeChannel);
+    call.start(new TestListener<>(), new Metadata());
+
+    clock.advanceNanos(100_000_000L); // t = 0.10s: non-finalizing chunk does not re-anchor.
+    call.sendMessage(WriteObjectRequest.getDefaultInstance());
+
+    clock.advanceNanos(100_000_000L); // t = 0.20s: halfClose re-anchors ttfbStartNanos.
+    call.halfClose();
+
+    clock.advanceNanos(150_000_000L); // t = 0.35s: server response -> TTFB = 0.35 - 0.20 = 0.15s.
+    writeCall.deliverMessage(WriteObjectResponse.getDefaultInstance());
+    writeCall.close(Status.OK, new Metadata());
+
+    MetricData ttfbData = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_TTFB);
+    assertThat(ttfbData).isNotNull();
+    assertThat(ttfbData.getHistogramData().getPoints()).hasSize(1);
+    HistogramPointData ttfbPoint = ttfbData.getHistogramData().getPoints().iterator().next();
+    assertThat(ttfbPoint.getCount()).isEqualTo(1L);
+    assertThat(ttfbPoint.getSum()).isWithin(1e-6).of(0.15);
+    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
+        .isEqualTo("WriteObject");
+    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
+        .isEqualTo("grpc");
+  }
+
+  @Test
+  public void interceptCall_writeObjectFinalizingSendMessage_halfCloseDoesNotReanchor() {
+    TestClientCall<WriteObjectRequest, WriteObjectResponse> writeCall =
+        new TestClientCall<>(Attributes.EMPTY);
+    TestChannel writeChannel = new TestChannel(writeCall);
+
+    ClientCall<WriteObjectRequest, WriteObjectResponse> call =
+        interceptor.interceptCall(
+            StorageGrpc.getWriteObjectMethod(), CallOptions.DEFAULT, writeChannel);
+    call.start(new TestListener<>(), new Metadata());
+
+    clock.advanceNanos(100_000_000L); // t = 0.10s: finish_write=true re-anchors ttfbStartNanos.
+    call.sendMessage(WriteObjectRequest.newBuilder().setFinishWrite(true).build());
+
+    clock.advanceNanos(100_000_000L); // t = 0.20s: subsequent halfClose must not re-anchor again.
+    call.halfClose();
+
+    clock.advanceNanos(150_000_000L); // t = 0.35s: server response -> TTFB = 0.35 - 0.10 = 0.25s.
+    writeCall.deliverMessage(WriteObjectResponse.getDefaultInstance());
+    writeCall.close(Status.OK, new Metadata());
+
+    MetricData ttfbData = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_TTFB);
+    assertThat(ttfbData).isNotNull();
+    assertThat(ttfbData.getHistogramData().getPoints()).hasSize(1);
+    HistogramPointData ttfbPoint = ttfbData.getHistogramData().getPoints().iterator().next();
+    assertThat(ttfbPoint.getCount()).isEqualTo(1L);
+    assertThat(ttfbPoint.getSum()).isWithin(1e-6).of(0.25);
+  }
+
+  @Test
+  public void interceptCall_ttfbClockSkew_clampsToZero() {
+    TestClientCall<Void, Void> testCall = new TestClientCall<>(Attributes.EMPTY);
+    TestChannel testChannel = new TestChannel(testCall);
+
+    ClientCall<Void, Void> call =
+        interceptor.interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, testChannel);
+    call.start(new TestListener<>(), new Metadata());
+
+    clock.advanceNanos(-150_000_000L);
+    testCall.deliverMessage(null);
+    testCall.close(Status.OK, new Metadata());
+
+    MetricData ttfbData = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_TTFB);
+    assertThat(ttfbData).isNotNull();
+    assertThat(ttfbData.getHistogramData().getPoints()).hasSize(1);
+    HistogramPointData ttfbPoint = ttfbData.getHistogramData().getPoints().iterator().next();
+    assertThat(ttfbPoint.getCount()).isEqualTo(1L);
+    assertThat(ttfbPoint.getSum()).isEqualTo(0.0);
+  }
+
+  @Test
+  public void interceptCall_negativeNanoClockOrigin_recordsPositiveTtfb() {
+    clock.setNanos(-500_000_000L);
+    TestClientCall<Void, Void> testCall = new TestClientCall<>(Attributes.EMPTY);
+    TestChannel testChannel = new TestChannel(testCall);
+
+    ClientCall<Void, Void> call =
+        interceptor.interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, testChannel);
+    call.start(new TestListener<>(), new Metadata());
+
+    clock.advanceNanos(200_000_000L);
+    testCall.deliverMessage(null);
+    testCall.close(Status.OK, new Metadata());
+
+    MetricData ttfbData = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_TTFB);
+    assertThat(ttfbData).isNotNull();
+    assertThat(ttfbData.getHistogramData().getPoints()).hasSize(1);
+    assertThat(ttfbData.getHistogramData().getPoints().iterator().next().getSum())
+        .isWithin(1e-6)
+        .of(0.20);
+  }
+
+  @Test
   public void interceptCall_callFails_recordsErrorType() {
     TestClientCall<Void, Void> testCall = new TestClientCall<>(Attributes.EMPTY);
     TestChannel testChannel = new TestChannel(testCall);
@@ -258,6 +567,8 @@ public final class StorageGrpcMetricsInterceptorTest {
         .isEqualTo(StorageClientMetrics.NETWORK_PATH_UNKNOWN);
     assertThat(point.getAttributes().get(StorageClientMetrics.KEY_SERVER_ADDRESS))
         .isEqualTo("storage.googleapis.com");
+
+    assertThat(findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_TTFB)).isNull();
   }
 
   @Test
@@ -300,7 +611,7 @@ public final class StorageGrpcMetricsInterceptorTest {
   @Test
   public void interceptCall_withStorageMetricsContext_feedsDetectedNetworkPathToAttempts()
       throws Exception {
-    StorageMetricsContext metricsContext = metrics.createContext("ReadObject");
+    StorageMetricsContext metricsContext = metrics.createContext("CustomOperation");
     CallOptions callOptions = metricsContext.attach(CallOptions.DEFAULT);
 
     Attributes directPathAttrs =
@@ -315,6 +626,8 @@ public final class StorageGrpcMetricsInterceptorTest {
     ClientCall<Void, Void> call =
         interceptor.interceptCall(READ_OBJECT_METHOD, callOptions, testChannel);
     call.start(new TestListener<>(), new Metadata());
+    clock.advanceNanos(150_000_000L);
+    testCall.deliverMessage(null);
     testCall.close(Status.OK, new Metadata());
 
     metricsContext.recordAttemptSuccess(metrics);
@@ -325,6 +638,16 @@ public final class StorageGrpcMetricsInterceptorTest {
     HistogramPointData durationPoint =
         rpcDurationData.getHistogramData().getPoints().iterator().next();
     assertThat(durationPoint.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
+        .isEqualTo(StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
+
+    MetricData ttfbData = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_TTFB);
+    assertThat(ttfbData).isNotNull();
+    assertThat(ttfbData.getHistogramData().getPoints()).hasSize(1);
+    HistogramPointData ttfbPoint = ttfbData.getHistogramData().getPoints().iterator().next();
+    assertThat(ttfbPoint.getSum()).isWithin(1e-6).of(0.15);
+    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
+        .isEqualTo("CustomOperation");
+    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
         .isEqualTo(StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
 
     MetricData attemptsData = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS);
@@ -380,46 +703,23 @@ public final class StorageGrpcMetricsInterceptorTest {
   }
 
   @Test
-  public void interceptCall_withoutStorageMetricsContext_asyncOnCloseUsesCallerContext()
+  public void interceptCall_withoutStorageMetricsContext_asyncCallbacksUseCallerContext()
       throws Exception {
     ContextKey<String> testKey = ContextKey.named("caller-trace-key");
     Context callerContext = Context.root().with(testKey, "caller-trace-value");
     Context callbackThreadContext = Context.root().with(testKey, "callback-thread-value");
 
-    AtomicReference<Context> recordedContext = new AtomicReference<>();
+    List<Context> recordedContexts = Collections.synchronizedList(new ArrayList<>());
     DoubleHistogram mockHistogram = Mockito.mock(DoubleHistogram.class);
     Mockito.doAnswer(
             invocation -> {
-              recordedContext.set(invocation.getArgument(2));
+              recordedContexts.add(invocation.getArgument(2));
               return null;
             })
         .when(mockHistogram)
         .record(Mockito.anyDouble(), Mockito.any(), Mockito.any(Context.class));
 
-    DoubleHistogramBuilder mockHistBuilder =
-        Mockito.mock(DoubleHistogramBuilder.class, Mockito.RETURNS_SELF);
-    Mockito.when(mockHistBuilder.build()).thenReturn(mockHistogram);
-    Mockito.when(mockHistBuilder.ofLongs())
-        .thenReturn(Mockito.mock(LongHistogramBuilder.class, Mockito.RETURNS_DEEP_STUBS));
-
-    Meter mockMeter = Mockito.mock(Meter.class, Mockito.RETURNS_DEEP_STUBS);
-    Mockito.when(mockMeter.histogramBuilder(Mockito.anyString())).thenReturn(mockHistBuilder);
-
-    MeterBuilder mockMeterBuilder = Mockito.mock(MeterBuilder.class, Mockito.RETURNS_SELF);
-    Mockito.when(mockMeterBuilder.build()).thenReturn(mockMeter);
-
-    MeterProvider mockMeterProvider = Mockito.mock(MeterProvider.class);
-    Mockito.when(mockMeterProvider.meterBuilder(Mockito.anyString())).thenReturn(mockMeterBuilder);
-
-    StorageClientMetrics mockClientMetrics =
-        StorageOptions.grpc()
-            .setProjectId("test-project")
-            .setCredentials(NoCredentials.getInstance())
-            .setEnableGrpcClientMetrics(false)
-            .setEnableOtelMetrics(true)
-            .setMeterProvider(mockMeterProvider)
-            .build()
-            .getStorageClientMetrics();
+    StorageClientMetrics mockClientMetrics = metricsWithHistogram(mockHistogram);
     StorageGrpcMetricsInterceptor mockInterceptor =
         new StorageGrpcMetricsInterceptor(mockClientMetrics, clock);
 
@@ -437,6 +737,7 @@ public final class StorageGrpcMetricsInterceptorTest {
         new Thread(
             () -> {
               try (Scope ignored = callbackThreadContext.makeCurrent()) {
+                testCall.deliverMessage(null);
                 testCall.close(Status.OK, new Metadata());
               } finally {
                 latch.countDown();
@@ -445,8 +746,11 @@ public final class StorageGrpcMetricsInterceptorTest {
     asyncCallbackThread.start();
     assertThat(latch.await(5, TimeUnit.SECONDS)).isTrue();
 
-    assertThat(recordedContext.get()).isSameInstanceAs(callerContext);
-    assertThat(recordedContext.get().get(testKey)).isEqualTo("caller-trace-value");
+    assertThat(recordedContexts).hasSize(2);
+    for (Context ctx : recordedContexts) {
+      assertThat(ctx).isSameInstanceAs(callerContext);
+      assertThat(ctx.get(testKey)).isEqualTo("caller-trace-value");
+    }
   }
 
   @Test
@@ -668,6 +972,20 @@ public final class StorageGrpcMetricsInterceptorTest {
         .isEqualTo(opName);
     assertThat(operationPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
         .isEqualTo("OK");
+
+    MetricData ttfbData = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_TTFB);
+    assertThat(ttfbData).isNotNull();
+    assertThat(ttfbData.getHistogramData().getPoints()).hasSize(1);
+    HistogramPointData ttfbPoint = ttfbData.getHistogramData().getPoints().iterator().next();
+    assertThat(ttfbPoint.getCount()).isEqualTo(1L);
+    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
+        .isEqualTo(opName);
+    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
+        .isEqualTo("grpc");
+    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
+        .isEqualTo(StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
+    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_SERVER_ADDRESS))
+        .isEqualTo("127.0.0.1");
   }
 
   private static StorageImplBase fakeService() {
@@ -730,6 +1048,28 @@ public final class StorageGrpcMetricsInterceptorTest {
         .orElse(null);
   }
 
+  private static StorageClientMetrics metricsWithHistogram(DoubleHistogram histogram) {
+    DoubleHistogramBuilder mockHistBuilder =
+        Mockito.mock(DoubleHistogramBuilder.class, Mockito.RETURNS_SELF);
+    Mockito.when(mockHistBuilder.build()).thenReturn(histogram);
+    Mockito.when(mockHistBuilder.ofLongs())
+        .thenReturn(Mockito.mock(LongHistogramBuilder.class, Mockito.RETURNS_DEEP_STUBS));
+    Meter mockMeter = Mockito.mock(Meter.class, Mockito.RETURNS_DEEP_STUBS);
+    Mockito.when(mockMeter.histogramBuilder(Mockito.anyString())).thenReturn(mockHistBuilder);
+    MeterBuilder mockMeterBuilder = Mockito.mock(MeterBuilder.class, Mockito.RETURNS_SELF);
+    Mockito.when(mockMeterBuilder.build()).thenReturn(mockMeter);
+    MeterProvider mockMeterProvider = Mockito.mock(MeterProvider.class);
+    Mockito.when(mockMeterProvider.meterBuilder(Mockito.anyString())).thenReturn(mockMeterBuilder);
+    return StorageOptions.grpc()
+        .setProjectId("test-project")
+        .setCredentials(NoCredentials.getInstance())
+        .setEnableGrpcClientMetrics(false)
+        .setEnableOtelMetrics(true)
+        .setMeterProvider(mockMeterProvider)
+        .build()
+        .getStorageClientMetrics();
+  }
+
   private static <ReqT, RespT> ClientCall<ReqT, RespT> passthroughCall(
       MethodDescriptor<ReqT, RespT> method, CallOptions callOptions, Channel next) {
     return next.newCall(method, callOptions);
@@ -778,6 +1118,12 @@ public final class StorageGrpcMetricsInterceptorTest {
       }
     }
 
+    void deliverMessage(@Nullable RespT message) {
+      if (listener != null) {
+        listener.onMessage(message);
+      }
+    }
+
     void close(Status status, Metadata trailers) {
       if (listener != null) {
         listener.onClose(status, trailers);
@@ -807,10 +1153,16 @@ public final class StorageGrpcMetricsInterceptorTest {
 
   private static final class TestListener<RespT> extends ClientCall.Listener<RespT> {
     boolean headersReceived = false;
+    boolean messageReceived = false;
 
     @Override
     public void onHeaders(Metadata headers) {
       headersReceived = true;
+    }
+
+    @Override
+    public void onMessage(RespT message) {
+      messageReceived = true;
     }
   }
 
@@ -841,6 +1193,10 @@ public final class StorageGrpcMetricsInterceptorTest {
 
     void advanceNanos(long amount) {
       nanos.addAndGet(amount);
+    }
+
+    void setNanos(long value) {
+      nanos.set(value);
     }
   }
 }

@@ -29,6 +29,7 @@ import com.google.api.client.http.HttpUnsuccessfulResponseHandler;
 import com.google.api.core.ApiClock;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableSet;
+import io.opentelemetry.context.Context;
 import java.io.IOException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
@@ -46,6 +47,10 @@ import org.jspecify.annotations.Nullable;
  * {@code gcp.client.request.duration}. For {@code BatchRequest}s, {@code BatchInterceptor} executes
  * part interceptors after the batch execute interceptor, so batch POST duration includes per-part
  * execute-interceptor work.
+ *
+ * <p>{@code gcp.storage.client.ttfb} is recorded here for media download requests across all HTTP
+ * response status codes when response headers arrive (HTTP unary and upload TTFB are tracked in
+ * follow-up #15066).
  */
 @NullMarked
 final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
@@ -165,6 +170,18 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
             ? StorageErrorTypeMapper.mapHttpResponseCode(statusCode)
             : StorageErrorTypeMapper.STATUS_OK;
     recordDuration(request, startNanos, endNanos, statusCode, errorType);
+    // Evaluate at response time rather than in initialize(HttpRequest):
+    // HttpRequestFactory.buildRequest invokes the initializer before setRequestMethod(), so the
+    // HTTP method is not yet final during initialize(), and MethodOverride may rewrite long GETs
+    // to POST with X-HTTP-Method-Override and move query params (including alt=media) into the
+    // body, leaving the /download/storage/v1/ path as the media-download signal.
+    if (isMediaDownloadRequest(request)) {
+      metrics.recordTtfb(
+          Context.current(),
+          "ReadObject",
+          Math.max(0L, endNanos - startNanos) / 1_000_000_000.0,
+          StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
+    }
   }
 
   private void recordDuration(
@@ -176,6 +193,24 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
         statusCode,
         extractUrlTemplate(request.getUrl()),
         errorType);
+  }
+
+  @VisibleForTesting
+  static boolean isMediaDownloadRequest(HttpRequest request) {
+    String method = request.getRequestMethod();
+    if ("POST".equalsIgnoreCase(method)) {
+      String override = request.getHeaders().getFirstHeaderStringValue("X-HTTP-Method-Override");
+      if (override != null) {
+        method = override;
+      }
+    }
+    if (!"GET".equalsIgnoreCase(method)) {
+      return false;
+    }
+    GenericUrl url = request.getUrl();
+    String path = url.getRawPath();
+    return (path != null && path.startsWith("/download/storage/v1/"))
+        || "media".equals(url.getFirst("alt"));
   }
 
   @VisibleForTesting
