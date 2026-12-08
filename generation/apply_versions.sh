@@ -32,6 +32,8 @@ fi
 
 
 SED_SCRIPT_FILE=$(mktemp) || exit 1
+# Register cleanup right away so this file is removed even if the next mktemp fails.
+trap 'rm -f "$SED_SCRIPT_FILE"' EXIT
 JAVA_SED_SCRIPT_FILE=$(mktemp) || exit 1
 trap 'rm -f "$SED_SCRIPT_FILE" "$JAVA_SED_SCRIPT_FILE"' EXIT
 
@@ -47,6 +49,10 @@ done
 echo "Running sed command. It may take few minutes."
 find . -maxdepth 3 -name pom.xml |sort --dictionary-order |xargs sed -i.bak -f "$SED_SCRIPT_FILE"
 find . -maxdepth 3 -name pom.xml.bak |xargs rm
-grep -rl --include='*.java' 'x-version-update-start' . |sort --dictionary-order |xargs -r sed -i.bak -f "$JAVA_SED_SCRIPT_FILE"
-find . -name '*.java.bak' |xargs -r rm
+# Skip when no Java files match instead of using `xargs -r`, which macOS/BSD xargs does not support.
+java_files=$(grep -rl --include='*.java' 'x-version-update-start' . | sort --dictionary-order)
+if [ -n "$java_files" ]; then
+  echo "$java_files" | xargs sed -i.bak -f "$JAVA_SED_SCRIPT_FILE"
+  find . -name '*.java.bak' -exec rm -f {} +
+fi
 
