@@ -198,7 +198,7 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 | `MaxResults` | `10000` | Maximum number of rows returned per page during standard REST result set iteration. |
 | `AllowLargeResults` | `true` | Allows large query results (required when using legacy SQL destination tables). |
 | `LargeResultTable` | `null` | Destination table name for query result sets. If omitted when `LargeResultDataset` is set, the driver automatically generates a temporary table name (`_jdbc_tmp_<timestamp>`). |
-| `LargeResultDataset` | `null` | Destination dataset name for query result sets. If the specified dataset does not exist, the driver automatically creates it. Under Legacy SQL mode, defaults to creating/using `_jdbc_tmp`. |
+| `LargeResultDataset` | `null` | Destination dataset name for query result sets. If the specified dataset does not exist, the driver automatically creates it. Under Legacy SQL mode when `LargeResultTable` is set without `LargeResultDataset`, defaults to creating/using `_google_jdbc`. |
 | `LargeResultsDatasetExpirationTime` | `3600000` (1 hour) | Expiration time (in milliseconds) for temporary destination tables in user-specified datasets. |
 | `KMSKeyName` | `null` | Cloud KMS key resource name used for encrypting query results and destination tables. |
 
