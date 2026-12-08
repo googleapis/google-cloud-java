@@ -190,7 +190,7 @@ public final class ModuleDagCli {
   private static boolean shouldSuggestUpdate(List<String> errors) {
     for (String error : errors) {
       if (!error.startsWith("Unknown target module")
-          && !error.startsWith("Incomplete sparse checkout:")) {
+          && !error.startsWith("Required module POM missing on disk:")) {
         return true;
       }
     }

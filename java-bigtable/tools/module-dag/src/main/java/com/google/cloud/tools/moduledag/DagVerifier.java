@@ -45,7 +45,6 @@ import org.apache.maven.model.io.xpp3.MavenXpp3Reader;
  * sparse target closure) and enforces acyclicity.
  */
 final class DagVerifier {
-  private final PomGraphBuilder graphBuilder;
   private final ModelBuilder modelBuilder;
 
   private enum VisitState {
@@ -53,8 +52,7 @@ final class DagVerifier {
     VISITED
   }
 
-  DagVerifier(PomGraphBuilder graphBuilder, ModelBuilder modelBuilder) {
-    this.graphBuilder = graphBuilder;
+  DagVerifier(ModelBuilder modelBuilder) {
     this.modelBuilder = modelBuilder;
   }
 
@@ -75,74 +73,102 @@ final class DagVerifier {
     if (targetModuleDirs == null || targetModuleDirs.isEmpty()) {
       return verifyFull(normalizedRoot, expectedDag, rawJson);
     }
-    return verifyScoped(normalizedRoot, expectedDag, targetModuleDirs);
+    return verifyScoped(normalizedRoot, expectedDag, targetModuleDirs, rawJson);
   }
 
   private List<String> verifyFull(Path repoRoot, ModuleDag expectedDag, String rawJson)
       throws IOException {
-    ModuleDag actualDag;
-    try {
-      actualDag = graphBuilder.buildFull(repoRoot);
-    } catch (IllegalStateException | IllegalArgumentException e) {
-      return Collections.singletonList(e.getMessage());
+    List<String> errors = new ArrayList<>();
+    checkExpectedDagPreconditions(expectedDag, errors);
+    if (!expectedDag.modules().containsKey(ModuleDag.ROOT_MODULE_DIR)) {
+      return errors;
     }
 
-    List<String> errors = new ArrayList<>();
-    Set<Path> allModuleDirs = new TreeSet<>(ModuleDag.UNIX_PATH_COMPARATOR);
-    allModuleDirs.addAll(expectedDag.modules().keySet());
-    allModuleDirs.addAll(actualDag.modules().keySet());
+    LoadedClosure closure =
+        loadClosureBfs(
+            repoRoot,
+            expectedDag,
+            Collections.singletonList(ModuleDag.ROOT_MODULE_DIR),
+            /* followExpectedDependencies= */ false,
+            errors);
+    if (closure.missingOnDisk.isEmpty()) {
+      verifyLoadedClosure(repoRoot, expectedDag, closure, closure.diskCoordinates, errors);
+    }
 
-    for (Path moduleDir : allModuleDirs) {
-      String label = ModuleDag.displayPath(moduleDir);
-      ModuleNode expectedNode = expectedDag.modules().get(moduleDir);
-      ModuleNode actualNode = actualDag.modules().get(moduleDir);
-      if (expectedNode == null) {
-        errors.add(
-            "Added module missing from DAG: " + label + " (" + actualNode.coordinate() + ")");
-      } else if (actualNode == null) {
+    // Full verify visits every live module from root, so any unvisited DAG entry was removed.
+    for (Map.Entry<Path, ModuleNode> entry : expectedDag.modules().entrySet()) {
+      if (!closure.visitedModuleDirs.contains(entry.getKey())) {
         errors.add(
             "Removed module still present in DAG: "
-                + label
+                + ModuleDag.displayPath(entry.getKey())
                 + " ("
-                + expectedNode.coordinate()
+                + entry.getValue().coordinate()
                 + ")");
-      } else if (!expectedNode.equals(actualNode)) {
-        diffNode(label, expectedNode, actualNode, errors);
       }
     }
-
-    if (errors.isEmpty() && !DagJsonCodec.toJson(actualDag).equals(rawJson)) {
-      errors.add("DAG JSON formatting differs from canonical output; run `update`");
-    }
+    checkCanonicalFormatting(expectedDag, rawJson, errors);
     return errors;
   }
 
   private List<String> verifyScoped(
-      Path repoRoot, ModuleDag expectedDag, Collection<Path> targetModuleDirs) throws IOException {
+      Path repoRoot, ModuleDag expectedDag, Collection<Path> targetModuleDirs, String rawJson)
+      throws IOException {
     List<String> errors = new ArrayList<>();
+    checkExpectedDagPreconditions(expectedDag, errors);
+    if (!expectedDag.modules().containsKey(ModuleDag.ROOT_MODULE_DIR)) {
+      return errors;
+    }
+
+    LoadedClosure closure =
+        loadClosureBfs(
+            repoRoot,
+            expectedDag,
+            targetModuleDirs,
+            /* followExpectedDependencies= */ true,
+            errors);
+    if (closure.missingOnDisk.isEmpty()) {
+      Map<MavenCoordinate, Path> knownCoordinates =
+          new HashMap<>(expectedDag.moduleDirByCoordinate());
+      knownCoordinates.putAll(closure.diskCoordinates);
+      verifyLoadedClosure(repoRoot, expectedDag, closure, knownCoordinates, errors);
+    }
+    checkCanonicalFormatting(expectedDag, rawJson, errors);
+    return errors;
+  }
+
+  private static void checkExpectedDagPreconditions(ModuleDag expectedDag, List<String> errors) {
     try {
       assertAcyclic(expectedDag);
     } catch (IllegalStateException e) {
       errors.add(e.getMessage());
     }
-
     if (!expectedDag.modules().containsKey(ModuleDag.ROOT_MODULE_DIR)) {
       errors.add("DAG file missing root '' entry");
-      return errors;
     }
+  }
 
+  private static void checkCanonicalFormatting(
+      ModuleDag expectedDag, String rawJson, List<String> errors) {
+    if (errors.isEmpty() && !DagJsonCodec.toJson(expectedDag).equals(rawJson)) {
+      errors.add("DAG JSON formatting differs from canonical output; run `update`");
+    }
+  }
+
+  private LoadedClosure loadClosureBfs(
+      Path repoRoot,
+      ModuleDag expectedDag,
+      Collection<Path> seedTargets,
+      boolean followExpectedDependencies,
+      List<String> errors)
+      throws IOException {
     MavenXpp3Reader pomReader = new MavenXpp3Reader();
-    Map<Path, LoadedPom> loadedPomsByDir = new TreeMap<>(ModuleDag.UNIX_PATH_COMPARATOR);
-    Map<List<String>, Path> pomFileByVersionedCoordinate = new HashMap<>();
-    Set<Path> missingOnDisk = new HashSet<>();
-    Set<Path> invalidChildrenModules = new HashSet<>();
+    LoadedClosure closure = new LoadedClosure();
 
     Deque<Path> pendingTargetDirs = new ArrayDeque<>();
     Deque<Path> pendingDependencyDirs = new ArrayDeque<>();
     Set<Path> queuedTargetDirs = new HashSet<>();
-    Set<Path> visitedModuleDirs = new HashSet<>();
 
-    for (Path rawTarget : targetModuleDirs) {
+    for (Path rawTarget : seedTargets) {
       Path normalizedTarget;
       try {
         normalizedTarget = ModuleDag.normalizeModuleDir(rawTarget);
@@ -170,20 +196,18 @@ final class DagVerifier {
       boolean expandChildren = !pendingTargetDirs.isEmpty();
       Path moduleDir =
           expandChildren ? pendingTargetDirs.removeFirst() : pendingDependencyDirs.removeFirst();
-      if (!visitedModuleDirs.add(moduleDir)) {
+      if (!closure.visitedModuleDirs.add(moduleDir)) {
         continue;
       }
 
       Path pomFile = PomGraphBuilder.pomFileFor(repoRoot, moduleDir);
       if (!Files.isRegularFile(pomFile)) {
-        missingOnDisk.add(moduleDir);
+        closure.missingOnDisk.add(moduleDir);
         String missingRelativePom =
             moduleDir.equals(ModuleDag.ROOT_MODULE_DIR)
                 ? "pom.xml"
                 : ModuleDag.toUnixPathString(moduleDir) + "/pom.xml";
-        errors.add(
-            "Incomplete sparse checkout: required module POM missing on disk: "
-                + missingRelativePom);
+        errors.add("Required module POM missing on disk: " + missingRelativePom);
         continue;
       }
 
@@ -194,20 +218,30 @@ final class DagVerifier {
         errors.add(e.getMessage());
         continue;
       }
-      loadedPomsByDir.put(moduleDir, loadedPom);
-      pomFileByVersionedCoordinate.put(loadedPom.versionedKey(), pomFile);
+      closure.loadedPomsByDir.put(moduleDir, loadedPom);
+      closure.pomFileByVersionedCoordinate.put(loadedPom.versionedKey(), pomFile);
+      Path duplicateDir = closure.diskCoordinates.put(loadedPom.coordinate, moduleDir);
+      if (duplicateDir != null) {
+        errors.add(
+            "Duplicate Maven coordinate "
+                + loadedPom.coordinate
+                + " at "
+                + ModuleDag.displayPath(duplicateDir)
+                + " and "
+                + ModuleDag.displayPath(moduleDir));
+      }
 
       ModuleNode expectedNode = expectedDag.modules().get(moduleDir);
       if (expectedNode == null) {
         errors.add(
-            "Undeclared module on disk (missing from DAG): "
+            "Added module missing from DAG: "
                 + ModuleDag.displayPath(moduleDir)
                 + " ("
                 + loadedPom.coordinate
                 + ")");
-      } else {
+      } else if (followExpectedDependencies) {
         for (Path dependencyDir : expectedNode.dependencies()) {
-          if (!visitedModuleDirs.contains(dependencyDir)) {
+          if (!closure.visitedModuleDirs.contains(dependencyDir)) {
             pendingDependencyDirs.addLast(dependencyDir);
           }
         }
@@ -222,22 +256,30 @@ final class DagVerifier {
             }
           }
         } catch (IllegalArgumentException e) {
-          invalidChildrenModules.add(moduleDir);
+          closure.invalidChildrenModules.add(moduleDir);
           errors.add(
               "Invalid <module> in " + ModuleDag.displayPath(moduleDir) + ": " + e.getMessage());
         }
       }
     }
+    return closure;
+  }
 
-    if (!missingOnDisk.isEmpty()) {
-      return errors;
-    }
-
+  private void verifyLoadedClosure(
+      Path repoRoot,
+      ModuleDag expectedDag,
+      LoadedClosure closure,
+      Map<MavenCoordinate, Path> coordinateLookup,
+      List<String> errors)
+      throws IOException {
+    MavenXpp3Reader pomReader = new MavenXpp3Reader();
     ModelCache modelCache = new InMemoryModelCache();
-    OfflineModelResolver modelResolver = new OfflineModelResolver(pomFileByVersionedCoordinate);
+    OfflineModelResolver modelResolver =
+        new OfflineModelResolver(closure.pomFileByVersionedCoordinate);
     Map<Path, Model> effectiveModelsByDir = new TreeMap<>(ModuleDag.UNIX_PATH_COMPARATOR);
     Map<Path, String> onDiskVersionByDir = new HashMap<>();
-    for (LoadedPom loadedPom : loadedPomsByDir.values()) {
+
+    for (LoadedPom loadedPom : closure.loadedPomsByDir.values()) {
       try {
         Model effectiveModel =
             PomGraphBuilder.buildEffectiveModel(
@@ -249,13 +291,12 @@ final class DagVerifier {
       }
     }
 
-    Map<MavenCoordinate, Path> knownModuleDirsByCoordinate = expectedDag.moduleDirByCoordinate();
-    for (LoadedPom loadedPom : loadedPomsByDir.values()) {
+    for (LoadedPom loadedPom : closure.loadedPomsByDir.values()) {
       ModuleNode expectedNode = expectedDag.modules().get(loadedPom.moduleDir);
       Model effectiveModel = effectiveModelsByDir.get(loadedPom.moduleDir);
       if (expectedNode == null
           || effectiveModel == null
-          || invalidChildrenModules.contains(loadedPom.moduleDir)) {
+          || closure.invalidChildrenModules.contains(loadedPom.moduleDir)) {
         continue;
       }
 
@@ -276,10 +317,7 @@ final class DagVerifier {
       Set<Path> observedPinned = new TreeSet<>(ModuleDag.UNIX_PATH_COMPARATOR);
       for (MonorepoReference reference :
           PomGraphBuilder.collectDirectReferences(
-              loadedPom.moduleDir,
-              loadedPom.rawModel,
-              effectiveModel,
-              knownModuleDirsByCoordinate)) {
+              loadedPom.moduleDir, loadedPom.rawModel, effectiveModel, coordinateLookup)) {
         Path targetModuleDir = reference.targetModuleDir;
         String onDiskVersion =
             resolveOnDiskVersionIfPresent(repoRoot, pomReader, targetModuleDir, onDiskVersionByDir);
@@ -317,8 +355,6 @@ final class DagVerifier {
         diffNode(ModuleDag.displayPath(loadedPom.moduleDir), expectedNode, observedNode, errors);
       }
     }
-
-    return errors;
   }
 
   private static String resolveOnDiskVersionIfPresent(
@@ -427,5 +463,14 @@ final class DagVerifier {
       strings.add(ModuleDag.toUnixPathString(path));
     }
     return strings;
+  }
+
+  private static final class LoadedClosure {
+    final Set<Path> visitedModuleDirs = new HashSet<>();
+    final Map<Path, LoadedPom> loadedPomsByDir = new TreeMap<>(ModuleDag.UNIX_PATH_COMPARATOR);
+    final Map<List<String>, Path> pomFileByVersionedCoordinate = new HashMap<>();
+    final Map<MavenCoordinate, Path> diskCoordinates = new HashMap<>();
+    final Set<Path> missingOnDisk = new HashSet<>();
+    final Set<Path> invalidChildrenModules = new HashSet<>();
   }
 }

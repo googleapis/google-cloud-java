@@ -156,7 +156,7 @@ public final class PomGraphBuilder {
    */
   public List<String> verify(Path repoRoot, Path dagFile, Collection<Path> targetModuleDirs)
       throws IOException {
-    return new DagVerifier(this, modelBuilder).verify(repoRoot, dagFile, targetModuleDirs);
+    return new DagVerifier(modelBuilder).verify(repoRoot, dagFile, targetModuleDirs);
   }
 
   /** Writes a sparse root aggregator POM retaining only {@code keepTopLevelDirs}. */

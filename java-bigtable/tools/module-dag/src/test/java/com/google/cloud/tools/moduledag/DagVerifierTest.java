@@ -96,7 +96,7 @@ public class DagVerifierTest {
     List<String> missingErrors =
         builder.verify(repoRoot, dagFile, Collections.singletonList(Paths.get("svc-a")));
     assertThat(missingErrors).hasSize(1);
-    assertThat(missingErrors.get(0)).contains("Incomplete sparse checkout");
+    assertThat(missingErrors.get(0)).contains("Required module POM missing on disk");
     assertThat(missingErrors.get(0)).contains("shared-bom/pom.xml");
   }
 
@@ -175,7 +175,7 @@ public class DagVerifierTest {
   }
 
   @Test
-  public void verifyFull_catchesFormattingMismatchMissingFileAndInvalidJson() throws IOException {
+  public void verifyFull_catchesRemovedAddedFormattingMissingAndInvalidJson() throws IOException {
     Path repoRoot = TestFixtures.createMiniMonorepo(tempFolder.newFolder("repo").toPath());
     Path dagFile = repoRoot.resolve("module-dag.json");
     PomGraphBuilder builder = new PomGraphBuilder();
@@ -185,8 +185,27 @@ public class DagVerifierTest {
 
     DagJsonCodec.write(builder.buildFull(repoRoot), dagFile);
     String canonicalJson = new String(Files.readAllBytes(dagFile), StandardCharsets.UTF_8);
+
+    // Removing pubsub-bom from root pom.xml reports it as removed from DAG
+    Path rootPom = repoRoot.resolve("pom.xml");
+    String originalRootPom = new String(Files.readAllBytes(rootPom), StandardCharsets.UTF_8);
+    Files.write(
+        rootPom,
+        originalRootPom
+            .replace("    <module>pubsub-bom</module>\n", "")
+            .getBytes(StandardCharsets.UTF_8));
+    assertThat(builder.verify(repoRoot, dagFile, Collections.emptyList()).toString())
+        .contains("Removed module still present in DAG: pubsub-bom");
+    Files.write(rootPom, originalRootPom.getBytes(StandardCharsets.UTF_8));
+
+    // Non-canonical whitespace is caught in both full and scoped verify
     Files.write(dagFile, (canonicalJson + "\n").getBytes(StandardCharsets.UTF_8));
     assertThat(builder.verify(repoRoot, dagFile, Collections.emptyList()).toString())
+        .contains("formatting differs");
+    assertThat(
+            builder
+                .verify(repoRoot, dagFile, Collections.singletonList(Paths.get("svc-a")))
+                .toString())
         .contains("formatting differs");
 
     Files.write(dagFile, "{not valid json".getBytes(StandardCharsets.UTF_8));
