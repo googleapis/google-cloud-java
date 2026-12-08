@@ -66,10 +66,12 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.locks.LockSupport;
 import java.util.stream.Collectors;
 import org.junit.Before;
 import org.junit.BeforeClass;
@@ -2505,6 +2507,117 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
     assertNotNull(client.multiplexedSessionDatabaseClient);
     assertEquals(2L, client.multiplexedSessionDatabaseClient.getNumSessionsAcquired().get());
     assertEquals(2L, client.multiplexedSessionDatabaseClient.getNumSessionsReleased().get());
+  }
+
+  @Test
+  public void testMaintainerPurgesTasksAcrossPublicClientLifecycle() {
+    Spanner firstSpanner =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setChannelProvider(channelProvider)
+            .setCredentials(NoCredentials.getInstance())
+            .build()
+            .getService();
+    Spanner secondSpanner =
+        SpannerOptions.newBuilder()
+            .setProjectId("test-project")
+            .setChannelProvider(channelProvider)
+            .setCredentials(NoCredentials.getInstance())
+            .build()
+            .getService();
+    Spanner thirdSpanner = null;
+    try {
+      DatabaseClientImpl firstClient =
+          (DatabaseClientImpl) firstSpanner.getDatabaseClient(DatabaseId.of("p", "i", "d1"));
+      DatabaseClientImpl secondClient =
+          (DatabaseClientImpl) secondSpanner.getDatabaseClient(DatabaseId.of("p", "i", "d2"));
+
+      executeSingleQuery(firstClient);
+      executeSingleQuery(secondClient);
+
+      ScheduledFuture<?> firstFuture =
+          firstClient.multiplexedSessionDatabaseClient.getMaintainer().getScheduledFuture();
+      ScheduledFuture<?> secondFuture =
+          secondClient.multiplexedSessionDatabaseClient.getMaintainer().getScheduledFuture();
+      assertNotNull(firstFuture);
+      assertNotNull(secondFuture);
+      assertTrue(
+          MultiplexedSessionDatabaseClient.getMaintainerService().getQueue().contains(firstFuture));
+      assertTrue(
+          MultiplexedSessionDatabaseClient.getMaintainerService()
+              .getQueue()
+              .contains(secondFuture));
+
+      firstSpanner.close();
+      assertTrue(firstFuture.isCancelled());
+      assertFalse(
+          MultiplexedSessionDatabaseClient.getMaintainerService().getQueue().contains(firstFuture));
+      assertFalse(secondFuture.isCancelled());
+      assertTrue(
+          MultiplexedSessionDatabaseClient.getMaintainerService()
+              .getQueue()
+              .contains(secondFuture));
+      executeSingleQuery(secondClient);
+
+      secondSpanner.close();
+      assertTrue(secondFuture.isCancelled());
+      assertFalse(
+          MultiplexedSessionDatabaseClient.getMaintainerService()
+              .getQueue()
+              .contains(secondFuture));
+
+      thirdSpanner =
+          SpannerOptions.newBuilder()
+              .setProjectId("test-project")
+              .setChannelProvider(channelProvider)
+              .setCredentials(NoCredentials.getInstance())
+              .setSessionPoolOption(
+                  SessionPoolOptions.newBuilder()
+                      .setMultiplexedSessionMaintenanceLoopFrequency(Duration.ofMillis(1L))
+                      .setMultiplexedSessionMaintenanceDuration(Duration.ofMillis(1L))
+                      .build())
+              .build()
+              .getService();
+      DatabaseClientImpl thirdClient =
+          (DatabaseClientImpl) thirdSpanner.getDatabaseClient(DatabaseId.of("p", "i", "d3"));
+      executeSingleQuery(thirdClient);
+      waitForSessionToBeReplaced(thirdClient);
+
+      ScheduledFuture<?> thirdFuture =
+          thirdClient.multiplexedSessionDatabaseClient.getMaintainer().getScheduledFuture();
+      assertNotNull(thirdFuture);
+      thirdSpanner.close();
+      assertTrue(thirdFuture.isCancelled());
+      // A 1 ms periodic task may be re-queued by reExecutePeriodic() if cancel() lands between
+      // runAndReset() and the re-add; the worker discards it on its next (1 ms) fire.
+      Stopwatch watch = Stopwatch.createStarted();
+      while (MultiplexedSessionDatabaseClient.getMaintainerService()
+          .getQueue()
+          .contains(thirdFuture)) {
+        if (watch.elapsed(TimeUnit.MILLISECONDS) > 5000) {
+          break;
+        }
+        LockSupport.parkNanos(TimeUnit.MILLISECONDS.toNanos(1L));
+      }
+      assertFalse(
+          MultiplexedSessionDatabaseClient.getMaintainerService().getQueue().contains(thirdFuture));
+    } finally {
+      if (!firstSpanner.isClosed()) {
+        firstSpanner.close();
+      }
+      if (!secondSpanner.isClosed()) {
+        secondSpanner.close();
+      }
+      if (thirdSpanner != null && !thirdSpanner.isClosed()) {
+        thirdSpanner.close();
+      }
+    }
+  }
+
+  private void executeSingleQuery(DatabaseClient client) {
+    try (ResultSet resultSet = client.singleUse().executeQuery(STATEMENT)) {
+      assertTrue(resultSet.next());
+    }
   }
 
   private void waitForSessionToBeReplaced(DatabaseClientImpl client) {
