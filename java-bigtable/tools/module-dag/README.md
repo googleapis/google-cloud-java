@@ -1,52 +1,70 @@
 # Module DAG Tool
 
-Generates, verifies, and queries the intra-monorepo Maven module dependency DAG
-for `google-cloud-java` using Maven's own `maven-model-builder` (offline, no
-network or `~/.m2` access).
+Precomputes, verifies, and queries the intra-monorepo Maven module dependency
+graph (`module-dag.json`) for `google-cloud-java` offline, with no network or
+`~/.m2` access required.
 
 ## Why this exists
 
-Maven 3's reactor `ProjectSorter` ignores `<dependencyManagement>` BOM imports
-(`<type>pom</type><scope>import</scope>`), so `mvn -pl <module> --also-make`
-omits intra-monorepo BOMs (such as `google-cloud-shared-dependencies`, `gax-bom`,
-and `google-cloud-monitoring-bom`). This tool builds the complete direct-edge
-DAG — including `<parent>`, BOM `<scope>import</scope>`, `<dependencies>`,
-plugins/extensions, and `<profiles>` — into a version-free JSON file so both
-local sparse checkouts and CI jobs can query exact build/checkout sets in
-milliseconds.
+`google-cloud-java` contains ~1,600 Maven modules across ~160 top-level
+directories. At that scale, full checkouts and whole-repo Maven invocations are
+slow, and Maven's built-in `-pl <module> --also-make` misses intra-monorepo BOM
+imports (`<scope>import</scope>`), forcing CI scripts and developer guides to
+hardcode dependency lists by hand.
+
+This tool parses the repository's POMs (including parents, BOM imports,
+dependencies, plugins/extensions, and profiles) into a single version-free
+`module-dag.json` file so scripts and developers can answer graph queries in
+milliseconds instead of scanning or building the entire monorepo.
+
+## Intended use cases
+
+- **Sparse git checkouts**: Compute the minimal set of top-level directories
+  required to build and test a single library (`dependencies --include-self
+  --top-level`), and generate a matching filtered root POM (`write-sparse-pom`)
+  so Maven runs cleanly without the rest of the monorepo on disk.
+- **Minimizing Maven build work**: Pass the exact transitive dependency list
+  (`dependencies --comma`) to `mvn --projects` so local builds and CI jobs
+  compile and install only the modules a target actually needs.
+- **Targeted PR test triggering**: Query downstream reverse dependencies
+  (`dependents --top-level`) to determine which libraries are affected by a
+  change.
+- **Drift detection in CI and sparse workspaces**: Run `verify` on full
+  checkouts (or `verify <target>` on sparse checkouts in <1s) to ensure
+  `module-dag.json` stays in sync with `pom.xml` changes.
 
 ## Usage
 
-Run directly via `run.sh` (builds once into a content-hashed per-user cache
-under `${TMPDIR:-/tmp}/module-dag-<uid>/` via Maven, then launches `java`
-directly on subsequent invocations). Global options `--repo-root DIR` (defaults
-to `.`) and `--dag-file FILE` (defaults to `<repo-root>/module-dag.json`) may
-precede the command; target arguments may be space- or comma-separated:
+Invoke via `run.sh`, which compiles once into a content-hashed per-user cache
+under `${TMPDIR:-/tmp}/module-dag-<uid>/` and launches `java` directly on
+subsequent runs. Global options `--repo-root DIR` (default `.`) and
+`--dag-file FILE` (default `<repo-root>/module-dag.json`) precede the command;
+targets may be space- or comma-separated:
 
 ```bash
-# Regenerate module-dag.json from all POMs reachable from root pom.xml (~6s)
+# Regenerate module-dag.json from all POMs reachable from root pom.xml (~5s)
 java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json update
 
-# Verify full repo against module-dag.json (~6s)
+# Verify the entire repository against module-dag.json (~5s)
 java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json verify
 
 # Verify only a target module's transitive closure (works on sparse checkouts, <1s)
 java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json verify java-bigtable
 
-# Query upstream prerequisites only (without java-bigtable itself, e.g. for pre-installing deps)
-java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json dependencies --comma java-bigtable
-
-# Query full build set including target and its submodules (e.g. for mvn --projects)
-java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json dependencies --include-self --comma java-bigtable
-
-# Query top-level checkout directories (for git sparse-checkout add)
+# List top-level directories to include in a sparse git checkout
 java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json dependencies --include-self --top-level java-bigtable
 
-# Query downstream dependents (reverse dependencies, for PR test triggering)
-java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json dependents --top-level java-bigquerystorage
-
-# Generate a filtered root aggregator POM for a sparse checkout
+# Write a filtered root aggregator POM matching that sparse checkout
 java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json write-sparse-pom .sparse-pom.xml java-bigtable
+
+# List exact upstream prerequisites to pre-install with `mvn --projects`
+java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json dependencies --comma java-bigtable
+
+# List the full build set including the target and its submodules
+java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json dependencies --include-self --comma java-bigtable
+
+# List downstream libraries that depend on a changed module
+java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json dependents --top-level java-bigquerystorage
 ```
 
 ## Running unit tests
