@@ -29,10 +29,12 @@ import com.google.api.core.ApiFutureCallback;
 import com.google.api.core.ApiFutures;
 import com.google.api.gax.batching.FlowController;
 import com.google.api.gax.core.CredentialsProvider;
+import com.google.api.gax.core.ExecutorProvider;
 import com.google.api.gax.core.FixedCredentialsProvider;
 import com.google.api.gax.core.GoogleCredentialsProvider;
 import com.google.api.gax.core.InstantiatingExecutorProvider;
 import com.google.api.gax.core.NoCredentialsProvider;
+import com.google.api.gax.grpc.ChannelPoolSettings;
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.api.gax.grpc.testing.MockGrpcService;
 import com.google.api.gax.grpc.testing.MockServiceHelper;
@@ -40,7 +42,10 @@ import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.gax.rpc.AbortedException;
 import com.google.api.gax.rpc.ApiException;
 import com.google.api.gax.rpc.InvalidArgumentException;
+import com.google.api.gax.rpc.NotFoundException;
 import com.google.api.gax.rpc.StatusCode.Code;
+import com.google.api.gax.rpc.TransportChannel;
+import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.api.gax.rpc.UnknownException;
 import com.google.auth.oauth2.UserCredentials;
 import com.google.cloud.bigquery.storage.test.Test.FooType;
@@ -63,6 +68,8 @@ import io.grpc.StatusRuntimeException;
 import io.opentelemetry.api.common.Attributes;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Proxy;
 import java.nio.channels.Channels;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -71,8 +78,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.function.Supplier;
@@ -2688,6 +2698,231 @@ class StreamWriterTest {
 
       BigQueryWriteSettings settings = StreamWriter.getBigQueryWriteSettings(builder);
       assertEquals("custom.example.com", settings.getUniverseDomain());
+    }
+  }
+
+  @Test
+  void testLocationLookupFailure_shutsDownOwnedClient() throws Exception {
+    try (LocationLookupFixture fixture = new LocationLookupFixture()) {
+      fixture.mockService.addException(
+          Status.NOT_FOUND.withDescription("no such table").asRuntimeException());
+      String streamName = "projects/p/datasets/d_lookup_not_found/tables/t/_default";
+      assertThrows(NotFoundException.class, () -> fixture.newPooledBuilder(streamName).build());
+
+      assertEquals(1, fixture.channels.size());
+      assertTrue(fixture.channels.get(0).isShutdown());
+      assertTrue(fixture.channels.get(0).isTerminated());
+      assertEquals(1, fixture.executors.size());
+      assertTrue(fixture.executors.get(0).isShutdown());
+      assertTrue(fixture.executors.get(0).isTerminated());
+    }
+  }
+
+  @Test
+  void testLocationLookupEmptyLocation_shutsDownOwnedClientAndDoesNotCache() throws Exception {
+    try (LocationLookupFixture fixture = new LocationLookupFixture()) {
+      String streamName = "projects/p/datasets/d_lookup_empty/tables/t/_default";
+      fixture.mockService.addResponse(
+          WriteStream.newBuilder().setName(streamName).setLocation("").build());
+      fixture.mockService.addResponse(
+          WriteStream.newBuilder().setName(streamName).setLocation("US").build());
+
+      IllegalStateException ex =
+          assertThrows(
+              IllegalStateException.class, () -> fixture.newPooledBuilder(streamName).build());
+      assertTrue(ex.getMessage().contains("The location is empty"));
+      assertEquals(1, fixture.channels.size());
+      assertTrue(fixture.channels.get(0).isShutdown());
+      assertTrue(fixture.channels.get(0).isTerminated());
+      assertEquals(1, fixture.executors.size());
+      assertTrue(fixture.executors.get(0).isShutdown());
+      assertTrue(fixture.executors.get(0).isTerminated());
+
+      try (StreamWriter writer = fixture.newPooledBuilder(streamName).build()) {
+        assertEquals("US", writer.getLocation());
+      }
+      assertEquals(2, fixture.mockService.getRequests().size());
+      assertEquals(2, fixture.channels.size());
+      assertTrue(fixture.channels.get(1).isShutdown());
+      assertTrue(fixture.channels.get(1).isTerminated());
+    }
+  }
+
+  @Test
+  void testLocationLookupFailure_externalClientNotShutDown() throws Exception {
+    try (LocationLookupFixture fixture = new LocationLookupFixture();
+        BigQueryWriteClient externalClient =
+            BigQueryWriteClient.create(
+                BigQueryWriteSettings.newBuilder()
+                    .setCredentialsProvider(NoCredentialsProvider.create())
+                    .setTransportChannelProvider(fixture.localHelper.createChannelProvider())
+                    .build())) {
+      fixture.mockService.addException(
+          Status.NOT_FOUND.withDescription("no such table").asRuntimeException());
+      String streamName = "projects/p/datasets/d_lookup_external_client/tables/t/_default";
+      assertThrows(
+          NotFoundException.class,
+          () ->
+              StreamWriter.newBuilder(streamName, externalClient)
+                  .setWriterSchema(createProtoSchema())
+                  .setEnableConnectionPool(true)
+                  .build());
+      assertFalse(externalClient.isShutdown());
+    }
+  }
+
+  @Test
+  void testLocationProvidedOrCached_skipsLookupClientCreation() throws Exception {
+    try (LocationLookupFixture fixture = new LocationLookupFixture()) {
+      String streamName = "projects/p/datasets/d_skip_lookup/tables/t/_default";
+      try (StreamWriter explicitLocationWriter =
+          fixture.newPooledBuilder(streamName).setLocation("US").build()) {
+        assertEquals(0, fixture.channels.size());
+        assertEquals(0, fixture.executors.size());
+      }
+
+      fixture.mockService.addResponse(
+          WriteStream.newBuilder().setName(streamName).setLocation("US").build());
+      try (StreamWriter firstWriter =
+              fixture
+                  .newPooledBuilder(streamName)
+                  .setLimitExceededBehavior(FlowController.LimitExceededBehavior.Block)
+                  .build();
+          StreamWriter cachedWriter = fixture.newPooledBuilder(streamName).build()) {
+        assertEquals("US", firstWriter.getLocation());
+        assertEquals("US", cachedWriter.getLocation());
+        assertEquals(1, fixture.channels.size());
+        assertTrue(fixture.channels.get(0).isShutdown());
+        assertTrue(fixture.channels.get(0).isTerminated());
+        assertEquals(1, fixture.executors.size());
+        assertTrue(fixture.executors.get(0).isShutdown());
+        assertTrue(fixture.executors.get(0).isTerminated());
+
+        assertThrows(
+            IllegalArgumentException.class,
+            () ->
+                fixture
+                    .newPooledBuilder(streamName)
+                    .setLimitExceededBehavior(FlowController.LimitExceededBehavior.ThrowException)
+                    .build());
+        assertEquals(1, fixture.channels.size());
+        assertEquals(1, fixture.executors.size());
+      }
+    }
+  }
+
+  @Test
+  void testLocationLookupClientCreationIOException_propagatesDirectly() {
+    try (LocationLookupFixture fixture = new LocationLookupFixture()) {
+      fixture.getChannelException = new IOException("channel init failed");
+      String streamName = "projects/p/datasets/d_lookup_io_ex/tables/t/_default";
+      IOException ex =
+          assertThrows(IOException.class, () -> fixture.newPooledBuilder(streamName).build());
+      assertEquals("channel init failed", ex.getMessage());
+    }
+  }
+
+  @Test
+  void testChannelPoolSettings_streamingAndLookup() throws Exception {
+    StreamWriter.Builder defaultBuilder =
+        StreamWriter.newBuilder(TEST_STREAM_1)
+            .setCredentialsProvider(NoCredentialsProvider.create());
+    BigQueryWriteSettings streamingSettings = StreamWriter.getBigQueryWriteSettings(defaultBuilder);
+    InstantiatingGrpcChannelProvider streamingProvider =
+        (InstantiatingGrpcChannelProvider) streamingSettings.getTransportChannelProvider();
+    int expectedStreamingChannels = Math.min(100, Runtime.getRuntime().availableProcessors() * 2);
+    assertEquals(
+        ChannelPoolSettings.staticallySized(expectedStreamingChannels),
+        streamingProvider.getChannelPoolSettings());
+
+    BigQueryWriteSettings lookupSettings =
+        StreamWriter.getLocationLookupSettings(streamingSettings, defaultBuilder);
+    InstantiatingGrpcChannelProvider lookupProvider =
+        (InstantiatingGrpcChannelProvider) lookupSettings.getTransportChannelProvider();
+    assertEquals(ChannelPoolSettings.staticallySized(1), lookupProvider.getChannelPoolSettings());
+
+    StreamWriter.Builder customProviderBuilder =
+        StreamWriter.newBuilder(TEST_STREAM_1)
+            .setCredentialsProvider(NoCredentialsProvider.create())
+            .setChannelProvider(serviceHelper.createChannelProvider());
+    BigQueryWriteSettings customSettings =
+        StreamWriter.getBigQueryWriteSettings(customProviderBuilder);
+    assertEquals(
+        customSettings,
+        StreamWriter.getLocationLookupSettings(customSettings, customProviderBuilder));
+  }
+
+  private final class LocationLookupFixture implements AutoCloseable {
+    final MockBigQueryWrite mockService = new MockBigQueryWrite();
+    final MockServiceHelper localHelper =
+        new MockServiceHelper(UUID.randomUUID().toString(), Arrays.asList(mockService));
+    final List<TransportChannel> channels = new CopyOnWriteArrayList<>();
+    final List<ScheduledExecutorService> executors = new CopyOnWriteArrayList<>();
+    final TransportChannelProvider channelProvider;
+    IOException getChannelException;
+    final ExecutorProvider executorProvider =
+        new ExecutorProvider() {
+          @Override
+          public boolean shouldAutoClose() {
+            return true;
+          }
+
+          @Override
+          public ScheduledExecutorService getExecutor() {
+            ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor();
+            executors.add(executor);
+            return executor;
+          }
+        };
+
+    LocationLookupFixture() {
+      localHelper.start();
+      channelProvider = wrapChannelProvider(localHelper.createChannelProvider());
+    }
+
+    private TransportChannelProvider wrapChannelProvider(TransportChannelProvider delegate) {
+      return (TransportChannelProvider)
+          Proxy.newProxyInstance(
+              TransportChannelProvider.class.getClassLoader(),
+              new Class<?>[] {TransportChannelProvider.class},
+              (proxy, method, args) -> {
+                if ("getTransportChannel".equals(method.getName())) {
+                  if (getChannelException != null) {
+                    throw getChannelException;
+                  }
+                  TransportChannel channel = delegate.getTransportChannel();
+                  channels.add(channel);
+                  return channel;
+                }
+                try {
+                  Object result = method.invoke(delegate, args);
+                  return result instanceof TransportChannelProvider
+                      ? wrapChannelProvider((TransportChannelProvider) result)
+                      : result;
+                } catch (InvocationTargetException e) {
+                  throw e.getCause();
+                }
+              });
+    }
+
+    StreamWriter.Builder newPooledBuilder(String streamName) {
+      return StreamWriter.newBuilder(streamName)
+          .setWriterSchema(createProtoSchema())
+          .setEnableConnectionPool(true)
+          .setCredentialsProvider(NoCredentialsProvider.create())
+          .setChannelProvider(channelProvider)
+          .setExecutorProvider(executorProvider);
+    }
+
+    @Override
+    public void close() {
+      for (TransportChannel channel : channels) {
+        channel.shutdownNow();
+      }
+      for (ScheduledExecutorService executor : executors) {
+        executor.shutdownNow();
+      }
+      localHelper.stop();
     }
   }
 }
