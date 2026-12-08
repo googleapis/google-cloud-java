@@ -57,6 +57,7 @@ import com.google.storage.v2.ListBucketsRequest;
 import com.google.storage.v2.ListBucketsResponse;
 import com.google.storage.v2.ListObjectsRequest;
 import com.google.storage.v2.ListObjectsResponse;
+import com.google.storage.v2.MoveObjectRequest;
 import com.google.storage.v2.Object;
 import com.google.storage.v2.QueryWriteStatusRequest;
 import com.google.storage.v2.QueryWriteStatusResponse;
@@ -188,6 +189,25 @@ public final class GrpcStorageImplTest {
   }
 
   @Test
+  public void moveBlob_metricsDisabled_callsMoveObjectWithoutCallContext() {
+    TestStorageStub disabledStub = new TestStorageStub();
+    UnaryCallable<MoveObjectRequest, Object> moveCallable = TestStorageStub.mockCallable();
+    when(moveCallable.call(any(MoveObjectRequest.class))).thenReturn(objectProto("dst-blob"));
+    disabledStub.moveObjectCallable = moveCallable;
+    GrpcStorageImpl disabledStorage = newDisabledStorage(disabledStub);
+
+    Blob movedBlob =
+        disabledStorage.moveBlob(
+            MoveBlobRequest.newBuilder()
+                .setSource(BlobId.of(BUCKET_NAME, BLOB_NAME))
+                .setTarget(BlobId.of(BUCKET_NAME, "dst-blob"))
+                .build());
+    assertThat(movedBlob).isNotNull();
+    verify(moveCallable).call(any(MoveObjectRequest.class));
+    verify(moveCallable, never()).call(any(MoveObjectRequest.class), any(GrpcCallContext.class));
+  }
+
+  @Test
   public void deleteBlob_onNonExistentObject_returnsFalseWithErrorTypeNotFound() {
     storageStub.deleteObjectCallable = stubUnaryError(notFound());
 
@@ -310,15 +330,8 @@ public final class GrpcStorageImplTest {
   @Test
   public void
       listBuckets_transformingPageDecorator_lastPageGetNextPageReturnsNull_metricsDisabled() {
-    GrpcStorageOptions disabledOptions =
-        GrpcStorageOptions.newBuilder()
-            .setEnableOtelMetrics(false)
-            .setEnableGrpcClientMetrics(false)
-            .setProjectId("test-project")
-            .setCredentials(NoCredentials.getInstance())
-            .build();
     TestStorageStub disabledStub = new TestStorageStub();
-    GrpcStorageImpl disabledStorage = newStorage(disabledOptions, disabledStub);
+    GrpcStorageImpl disabledStorage = newDisabledStorage(disabledStub);
 
     ListBucketsPage lastPage = stubPagedListBuckets(disabledStub, false);
 
@@ -549,6 +562,17 @@ public final class GrpcStorageImplTest {
 
     assertThat(blob).isNotNull();
     assertWriteObjectMetricsRecorded(capturedCtx);
+  }
+
+  private static GrpcStorageImpl newDisabledStorage(TestStorageStub stub) {
+    GrpcStorageOptions disabledOptions =
+        GrpcStorageOptions.newBuilder()
+            .setEnableOtelMetrics(false)
+            .setEnableGrpcClientMetrics(false)
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    return newStorage(disabledOptions, stub);
   }
 
   private static GrpcStorageImpl newStorage(GrpcStorageOptions options, TestStorageStub stub) {

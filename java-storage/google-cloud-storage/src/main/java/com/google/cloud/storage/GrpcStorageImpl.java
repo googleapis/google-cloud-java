@@ -147,7 +147,7 @@ import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 import org.checkerframework.checker.nullness.qual.NonNull;
-import org.jspecify.annotations.Nullable;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
 final class GrpcStorageImpl extends BaseService<StorageOptions>
     implements Storage, StorageInternal {
@@ -1562,17 +1562,16 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     dstOpts.moveObjectsRequest().apply(b);
 
     MoveObjectRequest req = b.build();
-    GrpcCallContext grpcCallContext =
-        srcOpts
-            .grpcMetadataMapper()
-            .andThen(dstOpts.grpcMetadataMapper())
-            .apply(GrpcCallContext.createDefault());
     StorageMetricsContext metricsContext =
         StorageClientMetrics.createContext(getOptions().getStorageClientMetrics(), "MoveObject");
-    GrpcCallContext merge = Utils.merge(grpcCallContext, Retrying.newCallContext(metricsContext));
     return retrier.run(
         retryAlgorithmManager.getFor(req),
-        () -> storageClient.moveObjectCallable().call(req, merge),
+        () ->
+            metricsContext != null
+                ? storageClient
+                    .moveObjectCallable()
+                    .call(req, metricsContext.attach(GrpcCallContext.createDefault()))
+                : storageClient.moveObjectCallable().call(req),
         syntaxDecoders.blob,
         metricsContext);
   }
