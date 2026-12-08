@@ -1,7 +1,8 @@
 #!/bin/bash
 
 # This script sets the "current-version" written in versions.txt applied to all
-# pom.xml files in this monorepo.
+# pom.xml files in this monorepo, and to the other files Release Please updates
+# (Java files with version blocks and the extra-files in release-please-config.json).
 # This script plays supplemental role just in case Release Please pull request
 # fails to update all files.
 
@@ -36,6 +37,8 @@ SED_SCRIPT_FILE=$(mktemp) || exit 1
 trap 'rm -f "$SED_SCRIPT_FILE"' EXIT
 JAVA_SED_SCRIPT_FILE=$(mktemp) || exit 1
 trap 'rm -f "$SED_SCRIPT_FILE" "$JAVA_SED_SCRIPT_FILE"' EXIT
+EXTRA_SED_SCRIPT_FILE=$(mktemp) || exit 1
+trap 'rm -f "$SED_SCRIPT_FILE" "$JAVA_SED_SCRIPT_FILE" "$EXTRA_SED_SCRIPT_FILE"' EXIT
 
 # The second column is 
 for KV in $(cut -f1,"${column_index}" -d: $versions_file |grep -v "#"); do
@@ -44,6 +47,8 @@ for KV in $(cut -f1,"${column_index}" -d: $versions_file |grep -v "#"); do
   echo "/x-version-update:$K:current/{s|<version>.*<\/version>|<version>$V<\/version>|;}" >> "$SED_SCRIPT_FILE"
   # Generated Version.java files mark the version line with a start/end block.
   echo "/x-version-update-start:$K:current/,/x-version-update-end/{s|\"[^\"]*\"|\"$V\"|;}" >> "$JAVA_SED_SCRIPT_FILE"
+  # Other files have an inline marker. Replace the first version on that line, like Release Please does.
+  echo "/x-version-update:$K:current/{s/[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9_]+(\.[0-9]+)?)?(-SNAPSHOT)?/$V/;}" >> "$EXTRA_SED_SCRIPT_FILE"
 done
 
 echo "Running sed command. It may take few minutes."
@@ -55,4 +60,14 @@ if [ -n "$java_files" ]; then
   echo "$java_files" | xargs sed -i.bak -f "$JAVA_SED_SCRIPT_FILE"
   find . -name '*.java.bak' -exec rm -f {} +
 fi
+
+# Update the same extra-files Release Please updates. pom.xml and Java files are handled above.
+extra_files=$(sed -n '/"extra-files"/,/]/p' release-please-config.json | grep -o '"[^"]*"' | tr -d '"' \
+  | grep -v -e '^extra-files$' -e '\.java$' -e 'pom\.xml$' || true)
+for extra_file in $extra_files; do
+  if [ -f "$extra_file" ]; then
+    sed -E -i.bak -f "$EXTRA_SED_SCRIPT_FILE" "$extra_file"
+    rm -f "$extra_file.bak"
+  fi
+done
 
