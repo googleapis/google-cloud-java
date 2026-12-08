@@ -290,7 +290,21 @@ public class TelemetryManagerTest {
     assertNull(TelemetryManager.getInstance(optOut));
 
     assertFalse(TelemetryManager.isInitialized());
+    assertTrue(TelemetryManager.isGloballyDisabled());
     assertEquals(0, requestCount.get());
     assertNull(TelemetryManager.getInstance());
+  }
+
+  @Test
+  public void testInitializeForConnection_respectsTypedBooleanAndDisableGlobally() {
+    TelemetryManager active = TelemetryManager.initializeForConnection(Boolean.TRUE);
+    assertNotNull(active);
+    assertSame(active, TelemetryManager.initializeForConnection(null));
+    assertFalse(TelemetryManager.isGloballyDisabled());
+
+    assertNull(TelemetryManager.initializeForConnection(Boolean.FALSE));
+    assertFalse(TelemetryManager.isInitialized());
+    assertTrue(TelemetryManager.isGloballyDisabled());
+    assertNull(TelemetryManager.initializeForConnection(Boolean.TRUE));
   }
 }

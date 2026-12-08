@@ -324,10 +324,13 @@ public class BigQueryDriver implements Driver {
       LOG.log(Level.SEVERE, "Failed to parse connection URL properties", e);
       BigQueryJdbcException jdbcException =
           new BigQueryJdbcException("Failed to parse connection URL properties", e);
-      TelemetryManager.recordConnectionAttempt(
-          Status.STATUS_ERROR,
-          TelemetryManager.extractErrorCode(jdbcException),
-          AuthenticationType.AUTHENTICATION_TYPE_UNSPECIFIED);
+      BigQueryJdbcDiagnosticTelemetry.recordFailedConnection(
+          BigQueryJdbcUrlUtility.parseConnectionUrl(url),
+          null,
+          null,
+          null,
+          AuthenticationType.AUTHENTICATION_TYPE_UNSPECIFIED,
+          jdbcException);
       throw jdbcException;
     }
     return connectInternal(url, propertiesOverrides, null);
@@ -350,9 +353,10 @@ public class BigQueryDriver implements Driver {
       String url, ValidatedConnectionProperties propertiesOverrides, DataSource dataSourceOverrides)
       throws SQLException {
     AuthenticationType authType = AuthenticationType.AUTHENTICATION_TYPE_UNSPECIFIED;
+    BigQueryJdbcUrlUtility.ParsedConnectionUrl parsedUrl = null;
+    DataSource resolvedDataSource = null;
     try {
-      BigQueryJdbcUrlUtility.ParsedConnectionUrl parsedUrl =
-          BigQueryJdbcUrlUtility.parseConnectionUrl(url);
+      parsedUrl = BigQueryJdbcUrlUtility.parseConnectionUrl(url);
 
       String dataSourceTelemetryFlag =
           dataSourceOverrides != null
@@ -371,21 +375,6 @@ public class BigQueryDriver implements Driver {
           isTelemetryOptOut(dataSourceTelemetryFlag)
               || isTelemetryOptOut(propertiesTelemetryFlag)
               || isTelemetryOptOut(urlTelemetryFlag);
-      String diagnosticTelemetrySetting =
-          telemetryOptOut
-              ? "false"
-              : resolvePreConnectProperty(
-                  BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME,
-                  dataSourceTelemetryFlag,
-                  propertiesOverrides,
-                  parsedUrl);
-      Properties telemetryProperties = new Properties();
-      if (diagnosticTelemetrySetting != null) {
-        telemetryProperties.setProperty(
-            BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME,
-            diagnosticTelemetrySetting);
-      }
-      TelemetryManager.getInstance(telemetryProperties);
 
       Level logLevel;
       String logPath;
@@ -450,7 +439,6 @@ public class BigQueryDriver implements Driver {
               BigQueryJdbcUrlUtility.ALLOW_URL_LOG_PATH_SYSTEM_PROPERTY);
         }
         String sanitizedDisplayUrl = parsedUrl.toSanitizedDisplayUrl();
-        DataSource resolvedDataSource;
         try {
           Map<String, String> validatedUrlProperties = parsedUrl.validateAndGetProperties();
           if (propertiesOverrides != null) {
@@ -461,10 +449,11 @@ public class BigQueryDriver implements Driver {
               LOG.warning(BigQueryJdbcUrlUtility.IGNORED_PROPERTY_KEY_WARNING);
             }
           }
+          DataSource candidateDataSource;
           if (dataSourceOverrides != null) {
-            resolvedDataSource =
+            candidateDataSource =
                 DataSource.fromCanonicalProperties(sanitizedDisplayUrl, validatedUrlProperties);
-            dataSourceOverrides.applyConfiguredFieldsTo(resolvedDataSource);
+            dataSourceOverrides.applyConfiguredFieldsTo(candidateDataSource);
           } else {
             Map<String, String> mergedConnectionProperties =
                 new LinkedHashMap<>(validatedUrlProperties);
@@ -473,15 +462,16 @@ public class BigQueryDriver implements Driver {
                   mergedConnectionProperties, propertiesOverrides.canonicalProperties);
               mergedConnectionProperties.putAll(propertiesOverrides.canonicalProperties);
             }
-            resolvedDataSource =
+            candidateDataSource =
                 DataSource.fromCanonicalProperties(sanitizedDisplayUrl, mergedConnectionProperties);
             if (propertiesOverrides != null && propertiesOverrides.customOpenTelemetry != null) {
-              resolvedDataSource.setCustomOpenTelemetry(propertiesOverrides.customOpenTelemetry);
+              candidateDataSource.setCustomOpenTelemetry(propertiesOverrides.customOpenTelemetry);
             }
           }
           if (telemetryOptOut) {
-            resolvedDataSource.setEnableDiagnosticTelemetry(false);
+            candidateDataSource.setEnableDiagnosticTelemetry(false);
           }
+          resolvedDataSource = candidateDataSource;
         } catch (BigQueryJdbcRuntimeException | IllegalArgumentException e) {
           LOG.log(Level.SEVERE, "Failed to parse connection URL", e);
           throw new BigQueryJdbcException("Failed to parse connection URL", e);
@@ -514,12 +504,12 @@ public class BigQueryDriver implements Driver {
       TelemetryManager.recordConnectionAttempt(Status.STATUS_SUCCESS, 0, authType);
       return proxiedConnection;
     } catch (IOException e) {
-      TelemetryManager.recordConnectionAttempt(
-          Status.STATUS_ERROR, TelemetryManager.extractErrorCode(e), authType);
+      BigQueryJdbcDiagnosticTelemetry.recordFailedConnection(
+          parsedUrl, propertiesOverrides, dataSourceOverrides, resolvedDataSource, authType, e);
       throw new BigQueryJdbcException("Failed to establish connection", e);
     } catch (Throwable t) {
-      TelemetryManager.recordConnectionAttempt(
-          Status.STATUS_ERROR, TelemetryManager.extractErrorCode(t), authType);
+      BigQueryJdbcDiagnosticTelemetry.recordFailedConnection(
+          parsedUrl, propertiesOverrides, dataSourceOverrides, resolvedDataSource, authType, t);
       throw t;
     }
   }
