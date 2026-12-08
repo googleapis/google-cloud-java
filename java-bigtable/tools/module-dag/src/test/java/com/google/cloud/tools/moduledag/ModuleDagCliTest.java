@@ -38,16 +38,10 @@ public class ModuleDagCliTest {
   public void cli_helpAndInvalidFlagHandling() throws IOException {
     Path repoRoot = TestFixtures.createMiniMonorepo(tempFolder.newFolder("repo").toPath());
     Path dagFile = repoRoot.resolve("module-dag.json");
-    Path sparsePom = repoRoot.resolve(".sparse-pom.xml");
 
     for (String[] helpArgs :
         new String[][] {
-          {"-h"},
-          {"--help"},
-          {"update", "--help"},
-          {"verify", "-h"},
-          {"dependencies", "--help"},
-          {"write-sparse-pom", "-h"}
+          {"-h"}, {"--help"}, {"update", "--help"}, {"verify", "-h"}, {"dependencies", "--help"}
         }) {
       CliResult result = runCli(helpArgs);
       assertThat(result.exitCode).isEqualTo(0);
@@ -62,25 +56,12 @@ public class ModuleDagCliTest {
     assertThat(runCli("verify", "--unknown-flag").exitCode).isEqualTo(2);
     assertThat(runCli("verify", "").exitCode).isEqualTo(2);
     assertThat(runCli("update", "unexpected").exitCode).isEqualTo(2);
-    assertThat(runCli("write-sparse-pom", "", "svc-a").exitCode).isEqualTo(2);
-    assertThat(
-            runCli(
-                    "--repo-root",
-                    repoRoot.toString(),
-                    "--dag-file",
-                    dagFile.toString(),
-                    "write-sparse-pom",
-                    sparsePom.toString(),
-                    ",")
-                .exitCode)
-        .isEqualTo(2);
   }
 
   @Test
-  public void cli_updateVerifyQueryWriteSparsePomAndRuntimeErrors() throws IOException {
+  public void cli_updateVerifyQueryAndRuntimeErrors() throws IOException {
     Path repoRoot = TestFixtures.createMiniMonorepo(tempFolder.newFolder("repo").toPath());
     Path defaultDagFile = repoRoot.resolve("module-dag.json");
-    Path sparsePom = repoRoot.resolve(".sparse-pom.xml");
 
     CliResult missingDag = runCli("--repo-root", repoRoot.toString(), "dependencies", "svc-a");
     assertThat(missingDag.exitCode).isEqualTo(1);
@@ -129,20 +110,6 @@ public class ModuleDagCliTest {
     CliResult unknownQuery = runCli("--repo-root", repoRoot.toString(), "dependencies", "missing");
     assertThat(unknownQuery.exitCode).isEqualTo(2);
     assertThat(unknownQuery.stderr).contains("Unknown module");
-
-    assertThat(
-            runCli(
-                    "--repo-root",
-                    repoRoot.toString(),
-                    "write-sparse-pom",
-                    sparsePom.toString(),
-                    "svc-a")
-                .exitCode)
-        .isEqualTo(0);
-    String sparseContent = new String(Files.readAllBytes(sparsePom), StandardCharsets.UTF_8);
-    assertThat(sparseContent).contains("<module>svc-a</module>");
-    assertThat(sparseContent).contains("<module>shared-bom</module>");
-    assertThat(sparseContent).doesNotContain("<module>svc-b</module>");
 
     Files.write(defaultDagFile, "{corrupt".getBytes(StandardCharsets.UTF_8));
     CliResult corruptQuery = runCli("--repo-root", repoRoot.toString(), "dependencies", "svc-a");

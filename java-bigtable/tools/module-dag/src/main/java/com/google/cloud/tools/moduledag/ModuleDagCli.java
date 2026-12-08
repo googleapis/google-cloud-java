@@ -110,8 +110,6 @@ public final class ModuleDagCli {
         return runQuery(dagFile, commandArgs, true);
       case "dependents":
         return runQuery(dagFile, commandArgs, false);
-      case "write-sparse-pom":
-        return runWriteSparsePom(repoRoot, dagFile, commandArgs);
       default:
         stderr.println("Unknown command: " + command);
         printUsage(stderr);
@@ -258,32 +256,6 @@ public final class ModuleDagCli {
     return 0;
   }
 
-  private int runWriteSparsePom(Path repoRoot, Path dagFile, List<String> args) throws IOException {
-    for (String arg : args) {
-      if (isHelpFlag(arg)) {
-        printUsage(stdout);
-        return 0;
-      } else if (arg.startsWith("-")) {
-        stderr.println("Unknown option for `write-sparse-pom`: " + arg);
-        return 2;
-      }
-    }
-    if (args.size() < 2 || args.get(0).trim().isEmpty()) {
-      stderr.println("Usage: write-sparse-pom <output-pom> <targets...>");
-      return 2;
-    }
-    Path outputPom = Paths.get(args.get(0).trim());
-    List<Path> targetDirs = parseTargetModuleDirs(args.subList(1, args.size()));
-    if (targetDirs.isEmpty()) {
-      stderr.println("At least one target module is required");
-      return 2;
-    }
-    ModuleDag dag = readDagFile(dagFile);
-    Set<Path> topLevelDirs = ModuleDag.toTopLevelDirs(dag.dependencies(targetDirs, true));
-    PomGraphBuilder.writeSparsePom(repoRoot, outputPom, topLevelDirs);
-    return 0;
-  }
-
   private static ModuleDag readDagFile(Path dagFile) throws IOException {
     try {
       return DagJsonCodec.read(dagFile);
@@ -328,6 +300,5 @@ public final class ModuleDagCli {
             + " closure");
     stream.println("  dependencies [--include-self] [--top-level] [--comma] <targets...>");
     stream.println("  dependents   [--include-self] [--top-level] [--comma] <targets...>");
-    stream.println("  write-sparse-pom <out-file> <targets...>");
   }
 }

@@ -21,8 +21,7 @@ milliseconds instead of scanning or building the entire monorepo.
 
 - **Sparse git checkouts**: Compute the minimal set of top-level directories
   required to build and test a single library (`dependencies --include-self
-  --top-level`), and generate a matching filtered root POM (`write-sparse-pom`)
-  so Maven runs cleanly without the rest of the monorepo on disk.
+  --top-level`).
 - **Minimizing Maven build work**: Pass the exact transitive dependency list
   (`dependencies --comma`) to `mvn --projects` so local builds and CI jobs
   compile and install only the modules a target actually needs.
@@ -53,9 +52,6 @@ java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json verify java-big
 
 # List top-level directories to include in a sparse git checkout
 java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json dependencies --include-self --top-level java-bigtable
-
-# Write a filtered root aggregator POM matching that sparse checkout
-java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json write-sparse-pom .sparse-pom.xml java-bigtable
 
 # List exact upstream prerequisites to pre-install with `mvn --projects`
 java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json dependencies --comma java-bigtable

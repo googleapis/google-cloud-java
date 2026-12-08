@@ -162,12 +162,6 @@ public final class PomGraphBuilder {
     return new DagVerifier(modelBuilder).verify(repoRoot, dagFile, targetModuleDirs);
   }
 
-  /** Writes a sparse root aggregator POM retaining only {@code keepTopLevelDirs}. */
-  public static void writeSparsePom(Path repoRoot, Path outputPom, Set<Path> keepTopLevelDirs)
-      throws IOException {
-    SparsePomWriter.write(repoRoot, outputPom, keepTopLevelDirs);
-  }
-
   static Model buildEffectiveModel(
       ModelBuilder modelBuilder,
       Path pomFile,
