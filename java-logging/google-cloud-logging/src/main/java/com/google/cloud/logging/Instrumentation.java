@@ -39,8 +39,10 @@ public final class Instrumentation {
   // Using release-please annotations to update DEFAULT_INSTRUMENTATION_VERSION with latest version.
   // See
   // https://github.com/googleapis/release-please/blob/main/docs/customizing.md#updating-arbitrary-files
+  // Keep this file listed in extra-files in release-please-config.json, or release-please
+  // will not update the version below.
   // {x-version-update-start:google-cloud-logging:current}
-  public static final String DEFAULT_INSTRUMENTATION_VERSION = "3.24.1-SNAPSHOT";
+  public static final String DEFAULT_INSTRUMENTATION_VERSION = "3.45.0";
   // {x-version-update-end}
   public static final String INSTRUMENTATION_LOG_NAME = "diagnostic-log";
   public static final int MAX_DIAGNOSTIC_VALUE_LENGTH = 14;
