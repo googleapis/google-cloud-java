@@ -65,9 +65,18 @@ if [ -n "$java_files" ]; then
 fi
 
 # Update the same extra-files Release Please updates. pom.xml and Java files are handled above.
-extra_files=$(sed -n '/"extra-files"/,/]/p' release-please-config.json | grep -o '"[^"]*"' | tr -d '"' \
-  | grep -v -e '^extra-files$' -e '\.java$' -e 'pom\.xml$' || true)
+# extra-files paths are relative to the repo root. Only files under the current directory are
+# updated, so running this from a library folder stays scoped to that library.
+repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
+current_dir=$(pwd -P)
+extra_files=$(sed -n '/"extra-files"/,/]/p' "$repo_root/release-please-config.json" | grep -o '"[^"]*"' \
+  | tr -d '"' | grep -v -e '^extra-files$' -e '\.java$' -e 'pom\.xml$' || true)
 for extra_file in $extra_files; do
+  extra_file="$repo_root/$extra_file"
+  case "$extra_file" in
+    "$current_dir"/*) ;;
+    *) continue ;;
+  esac
   if [ -f "$extra_file" ]; then
     sed -E -i.bak -f "$SED_SCRIPT_FILE" "$extra_file"
     rm -f "$extra_file.bak"
