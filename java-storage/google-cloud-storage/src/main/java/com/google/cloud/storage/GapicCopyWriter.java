@@ -23,10 +23,8 @@ import com.google.cloud.storage.Conversions.Decoder;
 import com.google.cloud.storage.Retrying.RetrierWithAlg;
 import com.google.storage.v2.RewriteObjectRequest;
 import com.google.storage.v2.RewriteResponse;
-import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
-@NullMarked
 final class GapicCopyWriter extends CopyWriter {
 
   // needed for #getResult
