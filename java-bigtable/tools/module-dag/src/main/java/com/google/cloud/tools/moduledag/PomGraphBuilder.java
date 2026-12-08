@@ -17,6 +17,9 @@
 package com.google.cloud.tools.moduledag;
 
 import com.google.cloud.tools.moduledag.OfflineModelResolver.InMemoryModelCache;
+import com.google.cloud.tools.moduledag.model.MavenCoordinate;
+import com.google.cloud.tools.moduledag.model.ModuleDag;
+import com.google.cloud.tools.moduledag.model.ModuleNode;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;

@@ -19,6 +19,8 @@ package com.google.cloud.tools.moduledag;
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertThrows;
 
+import com.google.cloud.tools.moduledag.model.MavenCoordinate;
+import com.google.cloud.tools.moduledag.model.ModuleDag;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;

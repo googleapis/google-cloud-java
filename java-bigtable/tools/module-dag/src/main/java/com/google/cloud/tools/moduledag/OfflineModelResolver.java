@@ -16,6 +16,7 @@
 
 package com.google.cloud.tools.moduledag;
 
+import com.google.cloud.tools.moduledag.model.MavenCoordinate;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.net.URI;

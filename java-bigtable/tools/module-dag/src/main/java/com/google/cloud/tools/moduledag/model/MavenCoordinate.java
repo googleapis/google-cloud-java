@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.google.cloud.tools.moduledag;
+package com.google.cloud.tools.moduledag.model;
 
 import java.util.Objects;
 

@@ -16,6 +16,9 @@
 
 package com.google.cloud.tools.moduledag;
 
+import com.google.cloud.tools.moduledag.model.MavenCoordinate;
+import com.google.cloud.tools.moduledag.model.ModuleDag;
+import com.google.cloud.tools.moduledag.model.ModuleNode;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;

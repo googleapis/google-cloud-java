@@ -18,6 +18,7 @@ package com.google.cloud.tools.moduledag;
 
 import static com.google.common.truth.Truth.assertThat;
 
+import com.google.cloud.tools.moduledag.model.ModuleDag;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;

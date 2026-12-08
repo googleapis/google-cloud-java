@@ -16,6 +16,7 @@
 
 package com.google.cloud.tools.moduledag;
 
+import com.google.cloud.tools.moduledag.model.ModuleDag;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;

@@ -16,6 +16,7 @@
 
 package com.google.cloud.tools.moduledag;
 
+import com.google.cloud.tools.moduledag.model.ModuleDag;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.file.NoSuchFileException;
