@@ -380,7 +380,9 @@ final class StorageMetricsContext {
     if (path != null && !path.isEmpty()) {
       return path;
     }
-    return StorageClientMetrics.NETWORK_PATH_CLOUDPATH;
+    return "grpc".equals(baseAttributes.get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
+        ? StorageClientMetrics.NETWORK_PATH_UNKNOWN
+        : StorageClientMetrics.NETWORK_PATH_CLOUDPATH;
   }
 
   private @Nullable String extractRpcStatusCode(@Nullable Throwable e) {
