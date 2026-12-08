@@ -222,6 +222,7 @@ final class StorageMetricsContext {
       }
 
       recordRequestBodySize(metrics, bodySizeAttributes);
+      recordResponseBodySize(metrics, bodySizeAttributes);
     }
   }
 
@@ -283,6 +284,13 @@ final class StorageMetricsContext {
     LongHistogram requestBodySize = metrics.getRequestBodySize();
     if (requestBodySize != null && "WriteObject".equals(operationName)) {
       requestBodySize.record(requestBytes.get(), bodySizeAttributes);
+    }
+  }
+
+  private void recordResponseBodySize(StorageClientMetrics metrics, Attributes bodySizeAttributes) {
+    LongHistogram responseBodySize = metrics.getResponseBodySize();
+    if (responseBodySize != null && "ReadObject".equals(operationName)) {
+      responseBodySize.record(responseBytes.get(), bodySizeAttributes);
     }
   }
 
@@ -405,6 +413,10 @@ final class StorageMetricsContext {
 
   long addResponseBytes(long bytes) {
     return responseBytes.addAndGet(bytes);
+  }
+
+  void setResponseBytes(long bytes) {
+    responseBytes.set(bytes);
   }
 
   long getResponseBytes() {
