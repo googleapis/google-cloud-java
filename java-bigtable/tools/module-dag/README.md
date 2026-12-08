@@ -17,8 +17,8 @@ milliseconds.
 
 ## Usage
 
-Run directly via `run.sh` (compiles once into a content-hashed `/tmp` cache
-against `$MAVEN_HOME/lib/*` with no Maven bootstrap):
+Run directly via `run.sh` (builds once into a content-hashed `/tmp` cache via
+Maven, then launches `java` directly on subsequent invocations):
 
 ```bash
 # Regenerate module-dag.json from all POMs reachable from root pom.xml (~6s)
