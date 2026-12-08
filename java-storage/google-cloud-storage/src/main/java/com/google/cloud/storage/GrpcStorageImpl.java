@@ -544,13 +544,12 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
             .apply(ListBucketsRequest.newBuilder())
             .build();
 
-    if (!request.getReturnPartialSuccess()) {
+    // GAX PageContext reuses page 1's GrpcCallContext for later pages, so when metrics are enabled
+    // use unary listBuckets with ListBucketsWithPartialSuccessPage for a fresh context per page.
+    StorageClientMetrics clientMetrics = getOptions().getStorageClientMetrics();
+    if (!request.getReturnPartialSuccess() && clientMetrics == null) {
       try {
-        StorageMetricsContext metricsContext =
-            StorageClientMetrics.createContext(
-                getOptions().getStorageClientMetrics(), "ListBuckets");
-        GrpcCallContext merge =
-            Utils.merge(grpcCallContext, Retrying.newCallContext(metricsContext));
+        GrpcCallContext merge = Utils.merge(grpcCallContext, Retrying.newCallContext());
         return retrier.run(
             retryAlgorithmManager.getFor(request),
             () -> storageClient.listBucketsPagedCallable().call(request, merge),
@@ -559,9 +558,7 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
                     resp.getPage(),
                     syntaxDecoders.bucket.andThen(opts.clearBucketFields()),
                     retrier,
-                    retryAlgorithmManager.getFor(request),
-                    getOptions().getStorageClientMetrics()),
-            metricsContext);
+                    retryAlgorithmManager.getFor(request)));
       } catch (Exception e) {
         throw StorageException.coalesce(e);
       }
@@ -571,8 +568,7 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
             listBuckets(
                 grpcCallContext,
                 request,
-                StorageClientMetrics.createContext(
-                    getOptions().getStorageClientMetrics(), "ListBuckets"));
+                StorageClientMetrics.createContext(clientMetrics, "ListBuckets"));
         return new ListBucketsWithPartialSuccessPage(grpcCallContext, request, response, opts);
       } catch (Exception e) {
         throw StorageException.coalesce(e);
@@ -1869,27 +1865,16 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     private final Decoder<ResourceT, ModelT> translator;
     private final Retrier retrier;
     private final ResultRetryAlgorithm<?> resultRetryAlgorithm;
-    @Nullable private final StorageClientMetrics metrics;
 
     TransformingPageDecorator(
         PageT page,
         Decoder<ResourceT, ModelT> translator,
         Retrier retrier,
         ResultRetryAlgorithm<?> resultRetryAlgorithm) {
-      this(page, translator, retrier, resultRetryAlgorithm, null);
-    }
-
-    TransformingPageDecorator(
-        PageT page,
-        Decoder<ResourceT, ModelT> translator,
-        Retrier retrier,
-        ResultRetryAlgorithm<?> resultRetryAlgorithm,
-        @Nullable StorageClientMetrics metrics) {
       this.page = page;
       this.translator = translator;
       this.retrier = retrier;
       this.resultRetryAlgorithm = resultRetryAlgorithm;
-      this.metrics = metrics;
     }
 
     @Override
@@ -1902,24 +1887,10 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
       return page.getNextPageToken();
     }
 
-    @SuppressWarnings({"Convert2MethodRef"})
     @Override
     public Page<ModelT> getNextPage() {
-      if (metrics == null || !hasNextPage()) {
-        // Matches main; on the last page GAX returns a null page without issuing an RPC, so no
-        // ListBuckets attempt is recorded.
-        return new TransformingPageDecorator<>(
-            page.getNextPage(), translator, retrier, resultRetryAlgorithm, metrics);
-      }
-      Callable<PageT> c = () -> page.getNextPage();
-      PageT nextPage =
-          retrier.run(
-              resultRetryAlgorithm,
-              c,
-              Decoder.identity(),
-              StorageClientMetrics.createMultiStepContext(metrics, "ListBuckets"));
       return new TransformingPageDecorator<>(
-          nextPage, translator, retrier, resultRetryAlgorithm, metrics);
+          page.getNextPage(), translator, retrier, resultRetryAlgorithm);
     }
 
     @SuppressWarnings({"Convert2MethodRef"})
@@ -1939,11 +1910,7 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
                     // prevent a javac 1.8 exception
                     // https://bugs.java.com/bugdatabase/view_bug.do?bug_id=8056984
                     Callable<PageT> c = () -> prev.getNextPage();
-                    return retrier.run(
-                        resultRetryAlgorithm,
-                        c,
-                        Decoder.identity(),
-                        StorageClientMetrics.createMultiStepContext(metrics, "ListBuckets"));
+                    return retrier.run(resultRetryAlgorithm, c, Decoder.identity());
                   })
               .filter(Objects::nonNull)
               .flatMap(p -> StreamSupport.stream(p.getValues().spliterator(), false))
