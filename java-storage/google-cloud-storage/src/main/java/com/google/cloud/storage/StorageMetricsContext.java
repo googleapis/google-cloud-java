@@ -25,6 +25,7 @@ import io.grpc.CallOptions;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.common.AttributesBuilder;
+import io.opentelemetry.api.metrics.LongHistogram;
 import io.opentelemetry.context.Context;
 import io.opentelemetry.context.Scope;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -195,9 +196,12 @@ final class StorageMetricsContext {
         clientMethod = operationName;
       }
 
-      Attributes operationAttributes =
+      Attributes bodySizeAttributes =
           buildAttemptBaseAttributes(metrics).toBuilder()
               .put(StorageClientMetrics.KEY_GCP_CLIENT_METHOD, clientMethod)
+              .build();
+      Attributes operationAttributes =
+          bodySizeAttributes.toBuilder()
               .put(StorageClientMetrics.KEY_ERROR_TYPE, terminalErrorType)
               .build();
 
@@ -216,6 +220,8 @@ final class StorageMetricsContext {
                 .build();
         metrics.getGcpClientRequestDuration().record(getElapsedSeconds(), durationAttributes);
       }
+
+      recordRequestBodySize(metrics, bodySizeAttributes);
     }
   }
 
@@ -271,6 +277,13 @@ final class StorageMetricsContext {
 
   void setNetworkPath(String networkPath) {
     this.networkPath = networkPath;
+  }
+
+  private void recordRequestBodySize(StorageClientMetrics metrics, Attributes bodySizeAttributes) {
+    LongHistogram requestBodySize = metrics.getRequestBodySize();
+    if (requestBodySize != null && "WriteObject".equals(operationName)) {
+      requestBodySize.record(requestBytes.get(), bodySizeAttributes);
+    }
   }
 
   /**
@@ -380,6 +393,10 @@ final class StorageMetricsContext {
 
   long addRequestBytes(long bytes) {
     return requestBytes.addAndGet(bytes);
+  }
+
+  void setRequestBytes(long bytes) {
+    requestBytes.set(bytes);
   }
 
   long getRequestBytes() {
