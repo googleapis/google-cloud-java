@@ -14,7 +14,10 @@
         "sdk-platform-java/.cloudbuild/graalvm/cloudbuild-test-a.yaml",
         "sdk-platform-java/.cloudbuild/graalvm/cloudbuild-test-b.yaml",
         "sdk-platform-java/.cloudbuild/graalvm/cloudbuild-test-c.yaml",
-        "java-bigquery/google-cloud-bigquery/src/main/java/com/google/cloud/bigquery/telemetry/Version.java"
+        "java-bigquery/google-cloud-bigquery/src/main/java/com/google/cloud/bigquery/telemetry/Version.java",
+        "java-firestore/google-cloud-firestore-admin/src/main/java/com/google/cloud/firestore/v1/stub/FirestoreAdminVersion.java",
+        "java-logging/google-cloud-logging/src/main/java/com/google/cloud/logging/Instrumentation.java",
+        "java-logging-logback/src/main/java/com/google/cloud/logging/logback/LoggingAppender.java"
       ]
     }
   }
