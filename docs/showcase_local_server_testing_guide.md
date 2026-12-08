@@ -122,21 +122,41 @@ public class ShowcaseRestClientExample {
 
 ## 3. Key Testing Capabilities & Examples
 
-The Java Showcase package ([`com.google.showcase.v1beta1`](../java-showcase/gapic-showcase/src/main/java/com/google/showcase/v1beta1/)) exposes several specialized services for exercising SDK features:
+The Java Showcase package ([`com.google.showcase.v1beta1`](../java-showcase/gapic-showcase/src/main/java/com/google/showcase/v1beta1/)) exposes several specialized services for exercising SDK features.
 
-### 3.1 Core RPC Service Matrix
+> [!NOTE]
+> The upstream [`googleapis/gapic-showcase`](https://github.com/googleapis/gapic-showcase) repository is actively evolving and welcomes bug fixes, new RPCs, and feature contributions. If you need server-side behavior that isn't supported yet, consider contributing upstream (see [`CONTRIBUTING.md`](https://github.com/googleapis/gapic-showcase/blob/main/CONTRIBUTING.md)).
 
-| Service Client | Target Test Domain | Notable Local Integration Tests |
-| :--- | :--- | :--- |
-| `EchoClient` | Unary RPCs, Server/Client/Bidi Streaming, Error injection, Deadlines, LROs | [`ITUnaryCallable.java`](../java-showcase/gapic-showcase/src/test/java/com/google/showcase/v1beta1/it/ITUnaryCallable.java), [`ITLongRunningOperation.java`](../java-showcase/gapic-showcase/src/test/java/com/google/showcase/v1beta1/it/ITLongRunningOperation.java) |
-| `IdentityClient` | Resource names (`users/{user}`, `tenants/{tenant}`), IAM policy methods | [`ITCrud.java`](../java-showcase/gapic-showcase/src/test/java/com/google/showcase/v1beta1/it/ITCrud.java), [`ITIam.java`](../java-showcase/gapic-showcase/src/test/java/com/google/showcase/v1beta1/it/ITIam.java) |
-| `MessagingClient` | Pagination, dynamic routing headers, field masks | [`ITPagination.java`](../java-showcase/gapic-showcase/src/test/java/com/google/showcase/v1beta1/it/ITPagination.java), [`ITDynamicRoutingHeaders.java`](../java-showcase/gapic-showcase/src/test/java/com/google/showcase/v1beta1/it/ITDynamicRoutingHeaders.java) |
-| `ComplianceClient` | Complex HTTP/REST binding rules (query params, body fields, verb mapping) | [`ComplianceClientTest.java`](../java-showcase/gapic-showcase/src/test/java/com/google/showcase/v1beta1/ComplianceClientTest.java) |
-| `SequenceServiceClient` | Custom retry curves, backoff validation, golden metric verification | [`SequenceServiceClientTest.java`](../java-showcase/gapic-showcase/src/test/java/com/google/showcase/v1beta1/SequenceServiceClientTest.java) |
+### 3.1 Finding the Right Showcase Proto & Core RPC Service Matrix
+
+Each Showcase `.proto` file under [`java-showcase/proto-gapic-showcase-v1beta1/src/main/proto/schema/google/showcase/v1beta1/`](../java-showcase/proto-gapic-showcase-v1beta1/src/main/proto/schema/google/showcase/v1beta1/) (synced from upstream [`schema/google/showcase/v1beta1`](https://github.com/googleapis/gapic-showcase/tree/main/schema/google/showcase/v1beta1)) is organized around a specific API capability.
+
+When designing a new test case, browse the proto definitions to find the RPCs that model the behavior you want to exercise. You can build a test around a single RPC, combine several RPCs from the same proto (for example, `echo.proto` covers unary, streaming, pagination, delays, error injection, and LROs), or combine multiple Showcase clients in one test file (for example, `ITDynamicRoutingHeaders` uses both `EchoClient` and `ComplianceClient`).
+
+| Proto File | Service Client | Target Test Domain | Notable Local Tests |
+| :--- | :--- | :--- | :--- |
+| [`echo.proto`](../java-showcase/proto-gapic-showcase-v1beta1/src/main/proto/schema/google/showcase/v1beta1/echo.proto) | `EchoClient` | Unary RPCs, Server/Client/Bidi Streaming, Pagination, Dynamic routing headers, Error injection, Deadlines, LROs | [`ITUnaryCallable.java`](../java-showcase/gapic-showcase/src/test/java/com/google/showcase/v1beta1/it/ITUnaryCallable.java), [`ITPagination.java`](../java-showcase/gapic-showcase/src/test/java/com/google/showcase/v1beta1/it/ITPagination.java), [`ITDynamicRoutingHeaders.java`](../java-showcase/gapic-showcase/src/test/java/com/google/showcase/v1beta1/it/ITDynamicRoutingHeaders.java), [`ITLongRunningOperation.java`](../java-showcase/gapic-showcase/src/test/java/com/google/showcase/v1beta1/it/ITLongRunningOperation.java) |
+| [`identity.proto`](../java-showcase/proto-gapic-showcase-v1beta1/src/main/proto/schema/google/showcase/v1beta1/identity.proto) | `IdentityClient` | CRUD lifecycle, resource names (`users/{user}`), field masks, IAM policy mixins | [`ITCrud.java`](../java-showcase/gapic-showcase/src/test/java/com/google/showcase/v1beta1/it/ITCrud.java), [`ITIam.java`](../java-showcase/gapic-showcase/src/test/java/com/google/showcase/v1beta1/it/ITIam.java) |
+| [`compliance.proto`](../java-showcase/proto-gapic-showcase-v1beta1/src/main/proto/schema/google/showcase/v1beta1/compliance.proto) | `ComplianceClient` | Complex HTTP/REST transcoding rules (query params, path bindings, body fields, HTTP verbs), numeric enums, implicit routing headers | [`ITHttpAnnotation.java`](../java-showcase/gapic-showcase/src/test/java/com/google/showcase/v1beta1/it/ITHttpAnnotation.java), [`ITDynamicRoutingHeaders.java`](../java-showcase/gapic-showcase/src/test/java/com/google/showcase/v1beta1/it/ITDynamicRoutingHeaders.java) |
+| [`sequence.proto`](../java-showcase/proto-gapic-showcase-v1beta1/src/main/proto/schema/google/showcase/v1beta1/sequence.proto) | `SequenceServiceClient` | Deterministic response/error sequences for custom retry curves, backoff, and timeout validation | [`ITRetries.java`](../java-showcase/gapic-showcase/src/test/java/com/google/showcase/v1beta1/it/ITRetries.java) |
+| [`resumable_upload.proto`](../java-showcase/proto-gapic-showcase-v1beta1/src/main/proto/schema/google/showcase/v1beta1/resumable_upload.proto) | `ResumableUploadServiceClient` | Universal resumable upload protocol, chunked transfers, cancellation, and error recovery | [`ITResumableUpload.java`](../java-showcase/gapic-showcase/src/test/java/com/google/showcase/v1beta1/it/ITResumableUpload.java) |
+| [`messaging.proto`](../java-showcase/proto-gapic-showcase-v1beta1/src/main/proto/schema/google/showcase/v1beta1/messaging.proto) | `MessagingClient` | Nested resources (chat rooms and blurbs), LRO search, server/client/bidi streaming | [`MessagingClientTest.java`](../java-showcase/gapic-showcase/src/test/java/com/google/showcase/v1beta1/MessagingClientTest.java) |
 
 ---
 
-### 3.2 Infrastructure & Transport Verification Examples
+### 3.2 Testing Best Practices
+
+When adding new Showcase integration tests under `java-showcase/gapic-showcase/src/test/java/com/google/showcase/v1beta1/it/`:
+
+1. **Use clear, intent-driven test file names (`IT*`)**: Name test classes after the functionality being verified (e.g., `ITUnaryCallable` for unary callable behavior, `ITDynamicRoutingHeaders` for routing headers) rather than the Showcase service name. A single Showcase proto/client frequently backs multiple test classes (e.g., `echo.proto` is used by `ITUnaryCallable`, `ITDynamicRoutingHeaders`, and `ITPagination`).
+2. **Cover both gRPC and HTTP/JSON (`HttpJson`) transports**: Exercise new functionality over both transports unless there is a clear reason not to (such as a gRPC-only streaming feature or an HTTP-only transcoding rule).
+3. **Keep tests short, simple, and deterministic**: Avoid long-running tests or lengthy sleeps. Use small configured delays and bounded timeouts/polling so the test suite remains fast and flake-free in CI.
+4. **Reuse `TestClientInitializer` and clean up clients**: Add shared client setup helpers to [`TestClientInitializer.java`](../java-showcase/gapic-showcase/src/test/java/com/google/showcase/v1beta1/it/util/TestClientInitializer.java) instead of duplicating builder boilerplate, and always call `close()` / `shutdown()` followed by `awaitTermination(...)` in teardown hooks (`@AfterAll` / `@AfterEach`) to avoid leaking channels or threads.
+5. **Keep test cases isolated**: Reset shared interceptor or fixture state in `@BeforeEach` and avoid relying on test execution order or leftover server-side state.
+
+---
+
+### 3.3 Infrastructure & Transport Verification Examples
 
 In addition to core functional API tests, developers use local Showcase and mTLS servers to verify SDK transport lifecycle and infrastructure stability under simulated production conditions.
 
@@ -164,7 +184,7 @@ To ensure applications do not drop connections when certificates rotate:
 * **Transparent Retry Loop (`AttemptCallable`)**: If a dynamic certificate rotation occurs during a handoff causing a transient `401` / `UNAUTHENTICATED` error, GAX's [`ApiResultRetryAlgorithm`](../sdk-platform-java/gax-java/gax/src/main/java/com/google/api/gax/rpc/ApiResultRetryAlgorithm.java) transparently retries the RPC over the refreshed pool.
 
 **Local Verification Pattern**:
-To verify whether channel pools cleanly update SSL/TLS contexts during rotation using a local server (see reference test pattern in [`MtlsCertRotationIntegrationTest.java`](../google-auth-library-java/oauth2_http/javatests/com/google/auth/oauth2/MtlsCertRotationIntegrationTest.java)):
+To verify whether channel pools cleanly update SSL/TLS contexts during rotation using a local server (see reference test patterns in [`MtlsPipelineLocalTest.java`](../google-auth-library-java/oauth2_http/javatests/com/google/auth/oauth2/MtlsPipelineLocalTest.java), [`ChannelPoolTest.java`](../sdk-platform-java/gax-java/gax-grpc/src/test/java/com/google/api/gax/grpc/ChannelPoolTest.java), and [`RefreshingHttpJsonChannelTest.java`](../sdk-platform-java/gax-java/gax-httpjson/src/test/java/com/google/api/gax/httpjson/RefreshingHttpJsonChannelTest.java)):
 
 1. Configure a multi-channel `ChannelPool` pointed at a local mTLS-enabled test endpoint:
    ```java
