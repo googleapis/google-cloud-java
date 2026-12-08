@@ -457,6 +457,7 @@ final class GapicUnbufferedReadableByteChannel
 
     @Override
     protected void onErrorImpl(Throwable t) {
+      StorageMetricsContext.notifyWatchdogResult(t instanceof WatchdogTimeoutException);
       if (t instanceof CancellationException) {
         cancellation.set(t);
       }

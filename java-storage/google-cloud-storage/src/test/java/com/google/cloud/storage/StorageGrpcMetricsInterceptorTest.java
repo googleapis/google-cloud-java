@@ -25,6 +25,10 @@ import com.google.api.core.CurrentMillisClock;
 import com.google.api.core.NanoClock;
 import com.google.api.gax.grpc.GrpcInterceptorProvider;
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
+import com.google.api.gax.rpc.ResponseObserver;
+import com.google.api.gax.rpc.StreamController;
+import com.google.api.gax.rpc.Watchdog;
+import com.google.api.gax.rpc.WatchdogTimeoutException;
 import com.google.cloud.NoCredentials;
 import com.google.common.collect.ImmutableList;
 import com.google.common.primitives.Bytes;
@@ -76,14 +80,19 @@ import java.net.UnknownHostException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CancellationException;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.Collectors;
 import javax.net.ssl.SSLException;
@@ -100,6 +109,14 @@ public final class StorageGrpcMetricsInterceptorTest {
       MethodDescriptor.<Void, Void>newBuilder()
           .setType(MethodDescriptor.MethodType.SERVER_STREAMING)
           .setFullMethodName("google.storage.v2.Storage/ReadObject")
+          .setRequestMarshaller(new NoopMarshaller())
+          .setResponseMarshaller(new NoopMarshaller())
+          .build();
+
+  private static final MethodDescriptor<Void, Void> GET_OBJECT_METHOD =
+      MethodDescriptor.<Void, Void>newBuilder()
+          .setType(MethodDescriptor.MethodType.UNARY)
+          .setFullMethodName("google.storage.v2.Storage/GetObject")
           .setRequestMarshaller(new NoopMarshaller())
           .setResponseMarshaller(new NoopMarshaller())
           .build();
@@ -997,15 +1014,321 @@ public final class StorageGrpcMetricsInterceptorTest {
   }
 
   @Test
+  public void interceptCall_watchdogTimeout_standardTier_tagsTimeoutAndOmitsStall()
+      throws Exception {
+    Attributes cloudPathAttrs = cloudPathAttrs();
+    TestClientCall<Void, Void> stdCall = new TestClientCall<>(cloudPathAttrs);
+    interceptor
+        .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(stdCall))
+        .start(
+            new ClientCall.Listener<Void>() {
+              @Override
+              public void onClose(Status status, Metadata trailers) {
+                StorageMetricsContext.notifyWatchdogResult(true);
+              }
+            },
+            new Metadata());
+    stdCall.close(Status.CANCELLED, new Metadata());
+    assertThat(findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_STALL_DURATION)).isNull();
+    assertThat(findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED))
+        .isNull();
+    HistogramPointData stdRpcPoint = rpcCallDurationPoint();
+    assertThat(stdRpcPoint.getCount()).isEqualTo(1L);
+    assertThat(stdRpcPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+        .isEqualTo(StorageErrorTypeMapper.STATUS_TIMEOUT);
+  }
+
+  @Test
+  public void interceptCall_watchdogTimeout_debugMidStream_recordsStallSinceLastMessage()
+      throws Exception {
+    ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
+    try (Watchdog watchdog = Watchdog.createDuration(clock, Duration.ofHours(1), scheduler)) {
+      Attributes cloudPathAttrs = cloudPathAttrs();
+      StorageGrpcMetricsInterceptor debugInterceptor = createDebugInterceptor();
+      TestClientCall<Void, Void> stallCall = new TestClientCall<>(cloudPathAttrs);
+      AtomicBoolean observedBeforeReturn = new AtomicBoolean(false);
+      ResponseObserver<Void> watched =
+          watchdog.watchDuration(
+              new ResponseObserver<Void>() {
+                @Override
+                public void onStart(StreamController controller) {}
+
+                @Override
+                public void onResponse(Void response) {}
+
+                @Override
+                public void onError(Throwable t) {
+                  assertThat(t).isInstanceOf(WatchdogTimeoutException.class);
+                  StorageMetricsContext.notifyWatchdogResult(true);
+                  // Verify metrics are already recorded before observer unblocks caller thread.
+                  assertThat(
+                          findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_STALL_DURATION))
+                      .isNotNull();
+                  observedBeforeReturn.set(true);
+                }
+
+                @Override
+                public void onComplete() {}
+              },
+              Duration.ofSeconds(1),
+              Duration.ofSeconds(2));
+
+      ClientCall<Void, Void> intercepted =
+          debugInterceptor.interceptCall(
+              READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(stallCall));
+      intercepted.start(
+          new ClientCall.Listener<Void>() {
+            @Override
+            public void onMessage(Void message) {
+              // Simulate client queue blocking inside ReadObjectObserver; lastActivityNanos
+              // must update after super.onMessage returns so this 1s is excluded from stall.
+              clock.advanceNanos(1_000_000_000L);
+              watched.onResponse(message);
+            }
+
+            @Override
+            public void onClose(Status status, Metadata trailers) {
+              watched.onError(new CancellationException(status.getCode().name()));
+            }
+          },
+          new Metadata());
+      watched.onStart(
+          new StreamController() {
+            @Override
+            public void cancel() {
+              stallCall.close(Status.CANCELLED, new Metadata());
+            }
+
+            @Override
+            public void disableAutoInboundFlowControl() {}
+
+            @Override
+            public void request(int count) {}
+          });
+
+      clock.advanceNanos(1_000_000_000L);
+      stallCall.deliverMessage(null);
+      clock.advanceNanos(2_500_000_000L);
+      watchdog.run();
+
+      assertThat(observedBeforeReturn.get()).isTrue();
+      MetricData stallMetric =
+          findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_STALL_DURATION);
+      assertThat(stallMetric).isNotNull();
+      assertThat(stallMetric.getUnit()).isEqualTo("s");
+      assertThat(stallMetric.getHistogramData().getPoints()).hasSize(1);
+      HistogramPointData stallPoint = stallMetric.getHistogramData().getPoints().iterator().next();
+      assertThat(stallPoint.getSum()).isWithin(0.0001).of(2.5);
+      assertThat(stallPoint.getAttributes())
+          .isEqualTo(
+              io.opentelemetry.api.common.Attributes.builder()
+                  .put(
+                      StorageClientMetrics.KEY_GCP_CLIENT_SERVICE,
+                      StorageClientMetrics.SERVICE_STORAGE)
+                  .put(StorageClientMetrics.KEY_GCP_CLIENT_VERSION, StorageOptions.version())
+                  .put(
+                      StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT,
+                      StorageClientMetrics.ARTIFACT_STORAGE)
+                  .put(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "grpc")
+                  .put(StorageClientMetrics.KEY_SERVER_ADDRESS, "storage.googleapis.com")
+                  .put(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION, "ReadObject")
+                  .put(StorageClientMetrics.KEY_RPC_METHOD, "google.storage.v2.Storage/ReadObject")
+                  .put(
+                      StorageClientMetrics.KEY_NETWORK_PATH,
+                      StorageClientMetrics.NETWORK_PATH_CLOUDPATH)
+                  .build());
+
+      HistogramPointData rpcPoint = rpcCallDurationPoint();
+      assertThat(rpcPoint.getCount()).isEqualTo(1L);
+      assertThat(rpcPoint.getSum()).isWithin(0.0001).of(4.5);
+      assertThat(rpcPoint.getAttributes().get(StorageClientMetrics.KEY_RPC_RESPONSE_STATUS_CODE))
+          .isEqualTo("CANCELLED");
+      assertThat(rpcPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+          .isEqualTo(StorageErrorTypeMapper.STATUS_TIMEOUT);
+      assertThat(findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED))
+          .isNull();
+      assertThat(requestActivePoint().getValue()).isEqualTo(0L);
+    } finally {
+      scheduler.shutdownNow();
+    }
+  }
+
+  @Test
+  public void interceptCall_nonWatchdogCancelled_tagsCancelledAndOmitsStall() throws Exception {
+    StorageGrpcMetricsInterceptor debugInterceptor = createDebugInterceptor();
+    TestClientCall<Void, Void> cancelCall = new TestClientCall<>(cloudPathAttrs());
+    debugInterceptor
+        .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(cancelCall))
+        .start(new TestListener<>(), new Metadata());
+    cancelCall.close(Status.CANCELLED, new Metadata());
+
+    assertThat(findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_STALL_DURATION)).isNull();
+    HistogramPointData rpcPoint = rpcCallDurationPoint();
+    assertThat(rpcPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+        .isEqualTo(StorageErrorTypeMapper.STATUS_CANCELLED);
+    assertThat(requestActivePoint().getValue()).isEqualTo(0L);
+  }
+
+  @Test
+  public void interceptCall_serverStreamingNonWatchdogCancelled_recordsBeforeObserverUnblocks()
+      throws Exception {
+    StorageGrpcMetricsInterceptor debugInterceptor = createDebugInterceptor();
+    TestClientCall<Void, Void> cancelCall = new TestClientCall<>(cloudPathAttrs());
+    AtomicBoolean recordedBeforeObserverUnblocks = new AtomicBoolean(false);
+    debugInterceptor
+        .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(cancelCall))
+        .start(
+            new ClientCall.Listener<Void>() {
+              @Override
+              public void onClose(Status status, Metadata trailers) {
+                StorageMetricsContext.notifyWatchdogResult(false);
+                HistogramPointData rpcPoint = rpcCallDurationPoint();
+                assertThat(rpcPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+                    .isEqualTo(StorageErrorTypeMapper.STATUS_CANCELLED);
+                assertThat(requestActivePoint().getValue()).isEqualTo(0L);
+                recordedBeforeObserverUnblocks.set(true);
+              }
+            },
+            new Metadata());
+    cancelCall.close(Status.CANCELLED, new Metadata());
+
+    assertThat(recordedBeforeObserverUnblocks.get()).isTrue();
+    assertThat(findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_STALL_DURATION)).isNull();
+    assertThat(rpcCallDurationPoint().getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+        .isEqualTo(StorageErrorTypeMapper.STATUS_CANCELLED);
+    assertThat(requestActivePoint().getValue()).isEqualTo(0L);
+  }
+
+  @Test
+  public void
+      interceptCall_nonStreamingCancelled_recordsBeforeSuperOnCloseAndIgnoresWatchdogSignal()
+          throws Exception {
+    StorageGrpcMetricsInterceptor debugInterceptor = createDebugInterceptor();
+    TestClientCall<Void, Void> unaryCall = new TestClientCall<>(cloudPathAttrs());
+    AtomicBoolean recordedBeforeSuperOnClose = new AtomicBoolean(false);
+    debugInterceptor
+        .interceptCall(GET_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(unaryCall))
+        .start(
+            new ClientCall.Listener<Void>() {
+              @Override
+              public void onClose(Status status, Metadata trailers) {
+                HistogramPointData rpcPoint = rpcCallDurationPoint();
+                assertThat(rpcPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+                    .isEqualTo(StorageErrorTypeMapper.STATUS_CANCELLED);
+                assertThat(requestActivePoint().getValue()).isEqualTo(0L);
+                recordedBeforeSuperOnClose.set(true);
+                // Non-streaming calls do not enter a watchdog scope, so signals are ignored.
+                StorageMetricsContext.notifyWatchdogResult(true);
+              }
+            },
+            new Metadata());
+    unaryCall.close(Status.CANCELLED, new Metadata());
+
+    assertThat(recordedBeforeSuperOnClose.get()).isTrue();
+    assertThat(findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_STALL_DURATION)).isNull();
+    assertThat(rpcCallDurationPoint().getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+        .isEqualTo(StorageErrorTypeMapper.STATUS_CANCELLED);
+    assertThat(requestActivePoint().getValue()).isEqualTo(0L);
+  }
+
+  @Test
+  public void interceptCall_nonCancelledClose_recordsBeforeSuperOnCloseAndIgnoresWatchdogSignal()
+      throws Exception {
+    StorageGrpcMetricsInterceptor debugInterceptor = createDebugInterceptor();
+    TestClientCall<Void, Void> failedCall = new TestClientCall<>(cloudPathAttrs());
+    AtomicBoolean recordedBeforeSuperOnClose = new AtomicBoolean(false);
+    debugInterceptor
+        .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(failedCall))
+        .start(
+            new ClientCall.Listener<Void>() {
+              @Override
+              public void onClose(Status status, Metadata trailers) {
+                HistogramPointData rpcPoint = rpcCallDurationPoint();
+                assertThat(rpcPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+                    .isEqualTo(StorageErrorTypeMapper.STATUS_UNAVAILABLE);
+                assertThat(requestActivePoint().getValue()).isEqualTo(0L);
+                recordedBeforeSuperOnClose.set(true);
+                StorageMetricsContext.notifyWatchdogResult(true);
+              }
+            },
+            new Metadata());
+    failedCall.close(Status.UNAVAILABLE, new Metadata());
+
+    assertThat(recordedBeforeSuperOnClose.get()).isTrue();
+    assertThat(findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_STALL_DURATION)).isNull();
+    assertThat(rpcCallDurationPoint().getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+        .isEqualTo(StorageErrorTypeMapper.STATUS_UNAVAILABLE);
+    assertThat(requestActivePoint().getValue()).isEqualTo(0L);
+  }
+
+  @Test
+  public void
+      interceptCall_watchdogCallbackMeterThrows_completesListenerAndRethrowsAfterSuperOnClose()
+          throws Exception {
+    DoubleHistogram throwingHist = Mockito.mock(DoubleHistogram.class);
+    Mockito.doThrow(new IllegalStateException("meter boom"))
+        .when(throwingHist)
+        .record(Mockito.anyDouble(), Mockito.any(), Mockito.any());
+    StorageGrpcMetricsInterceptor throwingInterceptor =
+        new StorageGrpcMetricsInterceptor(metricsWithHistogram(throwingHist), clock);
+    TestClientCall<Void, Void> stallCall = new TestClientCall<>(cloudPathAttrs());
+    AtomicBoolean listenerCompleted = new AtomicBoolean(false);
+    throwingInterceptor
+        .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(stallCall))
+        .start(
+            new ClientCall.Listener<Void>() {
+              @Override
+              public void onClose(Status status, Metadata trailers) {
+                StorageMetricsContext.notifyWatchdogResult(true);
+                // Must still reach post-notification work (open.setException / queue.offer).
+                listenerCompleted.set(true);
+              }
+            },
+            new Metadata());
+
+    IllegalStateException thrown =
+        assertThrows(
+            IllegalStateException.class, () -> stallCall.close(Status.CANCELLED, new Metadata()));
+    assertThat(thrown).hasMessageThat().isEqualTo("meter boom");
+    assertThat(listenerCompleted.get()).isTrue();
+    Mockito.verify(throwingHist).record(Mockito.anyDouble(), Mockito.any(), Mockito.any());
+  }
+
+  @Test
+  public void interceptCall_watchdogTimeout_debugBeforeFirstMessage_recordsStallFromStartTime()
+      throws Exception {
+    StorageGrpcMetricsInterceptor debugInterceptor = createDebugInterceptor();
+    TestClientCall<Void, Void> stallCall = new TestClientCall<>(cloudPathAttrs());
+    debugInterceptor
+        .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(stallCall))
+        .start(
+            new ClientCall.Listener<Void>() {
+              @Override
+              public void onClose(Status status, Metadata trailers) {
+                StorageMetricsContext.notifyWatchdogResult(true);
+              }
+            },
+            new Metadata());
+    clock.advanceNanos(2_250_000_000L);
+    stallCall.close(Status.CANCELLED, new Metadata());
+
+    MetricData stallMetric =
+        findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_STALL_DURATION);
+    assertThat(stallMetric).isNotNull();
+    assertThat(stallMetric.getHistogramData().getPoints()).hasSize(1);
+    HistogramPointData stallPoint = stallMetric.getHistogramData().getPoints().iterator().next();
+    assertThat(stallPoint.getCount()).isEqualTo(1L);
+    assertThat(stallPoint.getSum()).isWithin(0.0001).of(2.25);
+    assertThat(rpcCallDurationPoint().getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+        .isEqualTo(StorageErrorTypeMapper.STATUS_TIMEOUT);
+    assertThat(requestActivePoint().getValue()).isEqualTo(0L);
+  }
+
+  @Test
   public void interceptCall_networkIo_attributesBytesPerStreamAcrossDirectPathAndCloudPath()
       throws Exception {
     StorageGrpcMetricsInterceptor debugInterceptor = createDebugInterceptor();
-    Attributes cloudPathAttrs =
-        Attributes.newBuilder()
-            .set(
-                Grpc.TRANSPORT_ATTR_REMOTE_ADDR,
-                new InetSocketAddress(InetAddress.getByName("142.250.1.1"), 443))
-            .build();
+    Attributes cloudPathAttrs = cloudPathAttrs();
     Attributes directPathAttrs =
         Attributes.newBuilder()
             .set(
@@ -1752,6 +2075,23 @@ public final class StorageGrpcMetricsInterceptorTest {
     assertThat(metric).isNotNull();
     assertThat(metric.getLongSumData().getPoints()).hasSize(1);
     return metric.getLongSumData().getPoints().iterator().next();
+  }
+
+  private HistogramPointData rpcCallDurationPoint() {
+    MetricData metric = findMetric(StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION);
+    assertThat(metric).isNotNull();
+    assertThat(metric.getHistogramData().getPoints()).hasSize(1);
+    HistogramPointData point = metric.getHistogramData().getPoints().iterator().next();
+    assertThat(point.getCount()).isEqualTo(1L);
+    return point;
+  }
+
+  private static Attributes cloudPathAttrs() throws UnknownHostException {
+    return Attributes.newBuilder()
+        .set(
+            Grpc.TRANSPORT_ATTR_REMOTE_ADDR,
+            new InetSocketAddress(InetAddress.getByName("142.250.1.1"), 443))
+        .build();
   }
 
   private static byte[] encodeServerStats(int version, int fieldId, long nanos) {

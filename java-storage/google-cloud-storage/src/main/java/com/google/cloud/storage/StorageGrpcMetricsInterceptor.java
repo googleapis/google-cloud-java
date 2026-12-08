@@ -35,6 +35,7 @@ import io.grpc.Metadata;
 import io.grpc.MethodDescriptor;
 import io.grpc.Status;
 import io.opentelemetry.context.Context;
+import io.opentelemetry.context.Scope;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;
@@ -42,6 +43,7 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.Consumer;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
@@ -132,6 +134,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
               private boolean receivedServerHeaders;
               private boolean headerHasUploadId;
               private boolean headerHasGfeServiceTime;
+              private long lastActivityNanos = startTimeNanos;
 
               @Override
               public void onHeaders(Metadata headers) {
@@ -151,57 +154,126 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
               @Override
               public void onMessage(@Nullable RespT message) {
                 try {
-                  // The first response message from the server (including metadata-only
-                  // responses for 0-byte objects) marks Time To First Byte (TTFB).
-                  if (ttfbRecorded.compareAndSet(false, true)) {
-                    long ttfbStart = ttfbStartNanos.get();
-                    long now = clock.nanoTime();
-                    double ttfbSeconds = Math.max(0L, now - ttfbStart) / 1_000_000_000.0;
-                    String networkPath = detectNetworkPath(getAttributes());
-                    metrics.recordTtfb(otelContext, operationName, ttfbSeconds, networkPath);
+                  try {
+                    // The first response message from the server (including metadata-only
+                    // responses for 0-byte objects) marks Time To First Byte (TTFB).
+                    if (ttfbRecorded.compareAndSet(false, true)) {
+                      long ttfbStart = ttfbStartNanos.get();
+                      long now = clock.nanoTime();
+                      double ttfbSeconds = Math.max(0L, now - ttfbStart) / 1_000_000_000.0;
+                      String networkPath = detectNetworkPath(getAttributes());
+                      metrics.recordTtfb(otelContext, operationName, ttfbSeconds, networkPath);
+                    }
+                  } finally {
+                    super.onMessage(message);
                   }
                 } finally {
-                  super.onMessage(message);
+                  if (metrics.getStallDuration() != null
+                      && method.getType() == MethodDescriptor.MethodType.SERVER_STREAMING) {
+                    lastActivityNanos = clock.nanoTime();
+                  }
                 }
               }
 
               @Override
               public void onClose(Status status, Metadata trailers) {
-                try {
-                  double durationSeconds =
-                      Math.max(0L, clock.nanoTime() - startTimeNanos) / 1_000_000_000.0;
-                  String networkPath = detectNetworkPath(getAttributes());
-                  if (metricsCtx != null) {
-                    metricsCtx.setNetworkPath(networkPath);
-                  }
-                  String statusCode = status.getCode().name();
-                  String errorType = StorageErrorTypeMapper.mapGrpcStatus(status);
-
-                  metrics.recordRpcCallDuration(
-                      otelContext, durationSeconds, rpcMethod, statusCode, networkPath, errorType);
-                  double serverDurationSeconds = decodeServerDurationSeconds(trailers);
-                  if (serverDurationSeconds >= 0.0) {
-                    metrics.recordServerDuration(
-                        otelContext, serverDurationSeconds, operationName, networkPath);
-                  }
-                  if (isServerUnreached(
-                      networkPath,
-                      status,
-                      errorType,
-                      serverDurationSeconds >= 0.0,
-                      receivedServerHeaders,
-                      headerHasUploadId,
-                      headerHasGfeServiceTime,
-                      trailers)) {
-                    metrics.recordServerUnreached(
-                        otelContext, operationName, networkPath, errorType);
-                  }
-                } finally {
+                long endTimeNanos = clock.nanoTime();
+                String networkPath = detectNetworkPath(getAttributes());
+                if (metricsCtx != null) {
+                  metricsCtx.setNetworkPath(networkPath);
+                }
+                boolean trackWatchdogScope =
+                    method.getType() == MethodDescriptor.MethodType.SERVER_STREAMING
+                        && status.getCode() == Status.Code.CANCELLED;
+                // Only server-streaming CANCELLED closes wrap super.onClose in enterWatchdogScope,
+                // so ReadObjectObserver.onErrorImpl can synchronously report whether GAX Watchdog
+                // caused the cancellation before unblocking/blocking on open/queue; other statuses
+                // and RPC types record metrics and release active count beforehand.
+                if (!trackWatchdogScope) {
                   try {
-                    releaseActive();
+                    recordOnCloseMetrics(
+                        /* watchdogTimedOut= */ false, endTimeNanos, networkPath, status, trailers);
                   } finally {
-                    super.onClose(status, trailers);
+                    try {
+                      releaseActive();
+                    } finally {
+                      super.onClose(status, trailers);
+                    }
                   }
+                  return;
+                }
+                boolean[] recordedOnClose = {false};
+                RuntimeException[] deferredMetricFailure = {null};
+                Consumer<Boolean> onWatchdogResult =
+                    watchdogTimedOut -> {
+                      if (!recordedOnClose[0]) {
+                        recordedOnClose[0] = true;
+                        try {
+                          recordOnCloseMetrics(
+                              watchdogTimedOut, endTimeNanos, networkPath, status, trailers);
+                        } catch (RuntimeException e) {
+                          deferredMetricFailure[0] = e;
+                        } finally {
+                          try {
+                            releaseActive();
+                          } catch (RuntimeException e) {
+                            if (deferredMetricFailure[0] == null) {
+                              deferredMetricFailure[0] = e;
+                            } else {
+                              deferredMetricFailure[0].addSuppressed(e);
+                            }
+                          }
+                        }
+                      }
+                    };
+                try (Scope ignore = StorageMetricsContext.enterWatchdogScope(onWatchdogResult)) {
+                  super.onClose(status, trailers);
+                } finally {
+                  // No-op if the observer already reported; otherwise records as non-watchdog.
+                  onWatchdogResult.accept(false);
+                }
+                if (deferredMetricFailure[0] != null) {
+                  throw deferredMetricFailure[0];
+                }
+              }
+
+              private void recordOnCloseMetrics(
+                  boolean watchdogTimedOut,
+                  long endTimeNanos,
+                  String networkPath,
+                  Status status,
+                  Metadata trailers) {
+                double durationSeconds =
+                    Math.max(0L, endTimeNanos - startTimeNanos) / 1_000_000_000.0;
+                String statusCode = status.getCode().name();
+                String errorType =
+                    watchdogTimedOut
+                        ? StorageErrorTypeMapper.STATUS_TIMEOUT
+                        : StorageErrorTypeMapper.mapGrpcStatus(status);
+
+                metrics.recordRpcCallDuration(
+                    otelContext, durationSeconds, rpcMethod, statusCode, networkPath, errorType);
+                double serverDurationSeconds = decodeServerDurationSeconds(trailers);
+                if (serverDurationSeconds >= 0.0) {
+                  metrics.recordServerDuration(
+                      otelContext, serverDurationSeconds, operationName, networkPath);
+                }
+                if (isServerUnreached(
+                    networkPath,
+                    status,
+                    errorType,
+                    serverDurationSeconds >= 0.0,
+                    receivedServerHeaders,
+                    headerHasUploadId,
+                    headerHasGfeServiceTime,
+                    trailers)) {
+                  metrics.recordServerUnreached(otelContext, operationName, networkPath, errorType);
+                }
+                if (watchdogTimedOut) {
+                  double stallSeconds =
+                      Math.max(0L, endTimeNanos - lastActivityNanos) / 1_000_000_000.0;
+                  metrics.recordStallDuration(
+                      otelContext, stallSeconds, operationName, rpcMethod, networkPath);
                 }
               }
             },

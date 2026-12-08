@@ -31,6 +31,7 @@ import io.opentelemetry.context.Scope;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.Consumer;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
@@ -45,6 +46,8 @@ final class StorageMetricsContext {
       CallOptions.Key.create("storage-metrics-context");
 
   private static final ThreadLocal<StorageMetricsContext> CURRENT = new ThreadLocal<>();
+  private static final ThreadLocal<Consumer<Boolean>> WATCHDOG_RESULT_CALLBACK =
+      new ThreadLocal<>();
   private static final long HTTP_STATUS_OK = 200L;
   private static final long HTTP_STATUS_UNSET = 0L;
 
@@ -180,6 +183,30 @@ final class StorageMetricsContext {
 
   static @Nullable StorageMetricsContext current() {
     return CURRENT.get();
+  }
+
+  /**
+   * Installs {@code onWatchdogResult} for the current thread while a server-streaming {@code
+   * CANCELLED} close is delivered. Observers must invoke {@link #notifyWatchdogResult(boolean)}
+   * synchronously from {@code onError} on this thread; the previous callback is restored on close.
+   */
+  static Scope enterWatchdogScope(Consumer<Boolean> onWatchdogResult) {
+    Consumer<Boolean> prev = WATCHDOG_RESULT_CALLBACK.get();
+    WATCHDOG_RESULT_CALLBACK.set(onWatchdogResult);
+    return () -> {
+      if (prev == null) {
+        WATCHDOG_RESULT_CALLBACK.remove();
+      } else {
+        WATCHDOG_RESULT_CALLBACK.set(prev);
+      }
+    };
+  }
+
+  static void notifyWatchdogResult(boolean isWatchdogTimeout) {
+    Consumer<Boolean> callback = WATCHDOG_RESULT_CALLBACK.get();
+    if (callback != null) {
+      callback.accept(isWatchdogTimeout);
+    }
   }
 
   Scope makeCurrent() {

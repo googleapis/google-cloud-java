@@ -341,8 +341,8 @@ final class StorageClientMetrics implements AutoCloseable {
           meter
               .histogramBuilder(METRIC_GCP_STORAGE_CLIENT_STALL_DURATION)
               .setDescription(
-                  "Stall timeout after which a read attempt was aborted while waiting for the"
-                      + " initial response.")
+                  "Time since the last received response on a streaming read attempt that was"
+                      + " aborted by a client-side stall timeout.")
               .setUnit("s")
               .setExplicitBucketBoundariesAdvice(
                   OpenTelemetryBootstrappingUtils.latencyHistogramBoundaries())
@@ -577,6 +577,24 @@ final class StorageClientMetrics implements AutoCloseable {
               .build(),
           otelContext);
     }
+  }
+
+  void recordStallDuration(
+      Context otelContext,
+      double durationSeconds,
+      String operationName,
+      String rpcMethod,
+      String networkPath) {
+    if (stallDuration == null) {
+      return;
+    }
+    Attributes attributes =
+        baseAttributes.toBuilder()
+            .put(KEY_GCP_STORAGE_OPERATION, operationName)
+            .put(KEY_RPC_METHOD, rpcMethod)
+            .put(KEY_NETWORK_PATH, networkPath)
+            .build();
+    stallDuration.record(durationSeconds, attributes, otelContext);
   }
 
   StorageMetricsContext createContext(String operationName) {

@@ -102,7 +102,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
@@ -331,6 +333,31 @@ public final class StorageMetricsContextTest {
 
     assertThat(StorageMetricsContext.current()).isNull();
     assertThat(Context.current()).isSameInstanceAs(initialOtelContext);
+  }
+
+  @Test
+  public void enterWatchdogScope_setsRestoresAndNoOpsOutsideScope() {
+    List<Boolean> outerResults = new ArrayList<>();
+    List<Boolean> innerResults = new ArrayList<>();
+
+    // Outside any scope: safe no-op.
+    StorageMetricsContext.notifyWatchdogResult(true);
+
+    try (Scope outerScope = StorageMetricsContext.enterWatchdogScope(outerResults::add)) {
+      try (Scope innerScope = StorageMetricsContext.enterWatchdogScope(innerResults::add)) {
+        StorageMetricsContext.notifyWatchdogResult(true);
+      }
+      assertThat(innerResults).containsExactly(true);
+      assertThat(outerResults).isEmpty();
+
+      StorageMetricsContext.notifyWatchdogResult(false);
+    }
+    assertThat(outerResults).containsExactly(false);
+
+    // After outer scope closes, ThreadLocal is cleared and notifications no-op.
+    StorageMetricsContext.notifyWatchdogResult(true);
+    assertThat(outerResults).containsExactly(false);
+    assertThat(innerResults).containsExactly(true);
   }
 
   @Test
