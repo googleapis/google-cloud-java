@@ -24,17 +24,33 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.never;
 
+import com.google.api.client.http.HttpTransport;
+import com.google.api.client.http.apache.v5.Apache5HttpTransport;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.AuthenticationType;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.DriverFeature;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.LogRequest;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.Status;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryPayload;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryTestUtils;
 import com.google.cloud.bigquery.jdbc.utils.BigQueryJdbcVersionUtility;
+import com.google.cloud.bigquery.jdbc.utils.TestUtilities;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpsConfigurator;
+import com.sun.net.httpserver.HttpsServer;
 import io.opentelemetry.api.OpenTelemetry;
+import java.io.BufferedReader;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.ServerSocket;
+import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -43,12 +59,20 @@ import java.sql.Connection;
 import java.sql.DriverPropertyInfo;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.Properties;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Stream;
+import javax.net.ssl.SSLContext;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -842,6 +866,218 @@ public class BigQueryDriverTest extends BigQueryJdbcLoggingBaseTest {
     assertThat(TelemetryManager.isInitialized()).isFalse();
   }
 
+  @Test
+  public void testConnect_authenticatedProxyAndTrustStore_routesClearcutAndReusesTransport()
+      throws Exception {
+    try (LoopbackHttpsServer httpsServer = new LoopbackHttpsServer();
+        LoopbackConnectProxy proxy = new LoopbackConnectProxy("proxyUser", "proxyPass")) {
+      String url =
+          getUriOAuthToken()
+              .append("ProjectId", "MyBigQueryProject")
+              .append("ProxyHost", "127.0.0.1")
+              .append("ProxyPort", proxy.getPort())
+              .append("ProxyUid", "proxyUser")
+              .append("ProxyPwd", "proxyPass")
+              .append(
+                  "SSLTrustStore", TestUtilities.getTestResourcePath("localhost-truststore.jks"))
+              .append("SSLTrustStorePwd", "changeit")
+              .append("EnableDiagnosticTelemetry", 1)
+              .toString();
+
+      try (Connection conn = bigQueryDriver.connect(url, new Properties())) {
+        assertThat(conn.isClosed()).isFalse();
+      }
+      HttpTransport firstTransport = TelemetryTestUtils.getActiveHttpTransport();
+      assertThat(firstTransport).isInstanceOf(Apache5HttpTransport.class);
+
+      assertThat(
+              TelemetryTestUtils.sendWithActiveTransport(
+                  httpsServer.getUrl(), TelemetryPayload.getDefaultInstance()))
+          .isTrue();
+      assertThat(proxy.getAuthorizedConnects()).isEqualTo(1);
+      assertThat(httpsServer.getHitCount()).isEqualTo(1);
+      assertThat(httpsServer.getLastLogRequest().getLogEventsCount()).isEqualTo(1);
+
+      // Matching profile reuses the exact same active HttpTransport instance
+      try (Connection second = bigQueryDriver.connect(url, new Properties())) {
+        assertThat(second.isClosed()).isFalse();
+      }
+      assertThat(TelemetryTestUtils.getActiveHttpTransport()).isSameInstanceAs(firstTransport);
+    }
+  }
+
+  @Test
+  public void testConnect_conflictingProxyUserOrDirectProfile_disablesActiveTelemetry()
+      throws Exception {
+    String trustStorePath = TestUtilities.getTestResourcePath("localhost-truststore.jks");
+    String userAUrl =
+        getUriOAuthToken()
+            .append("ProjectId", "MyBigQueryProject")
+            .append("ProxyHost", "127.0.0.1")
+            .append("ProxyPort", 8080)
+            .append("ProxyUid", "userA")
+            .append("ProxyPwd", "passA")
+            .append("SSLTrustStore", trustStorePath)
+            .append("SSLTrustStorePwd", "changeit")
+            .append("EnableDiagnosticTelemetry", 1)
+            .toString();
+    String userBUrl =
+        getUriOAuthToken()
+            .append("ProjectId", "MyBigQueryProject")
+            .append("ProxyHost", "127.0.0.1")
+            .append("ProxyPort", 8080)
+            .append("ProxyUid", "userB")
+            .append("ProxyPwd", "passB")
+            .append("SSLTrustStore", trustStorePath)
+            .append("SSLTrustStorePwd", "changeit")
+            .append("EnableDiagnosticTelemetry", 1)
+            .toString();
+
+    // Conflicting proxy user disables active proxied telemetry globally
+    try (Connection connA = bigQueryDriver.connect(userAUrl, new Properties())) {
+      assertThat(TelemetryManager.isInitialized()).isTrue();
+    }
+    try (Connection connB = bigQueryDriver.connect(userBUrl, new Properties())) {
+      assertThat(connB.isClosed()).isFalse();
+    }
+    assertTelemetryDisabled();
+
+    // Direct connect after proxied connect also disables globally
+    TelemetryTestUtils.reset();
+    try (Connection proxied = bigQueryDriver.connect(userAUrl, new Properties())) {
+      assertThat(TelemetryManager.isInitialized()).isTrue();
+    }
+    try (Connection direct = bigQueryDriver.connect(VALID_TOKEN_URL, new Properties())) {
+      assertThat(direct.isClosed()).isFalse();
+    }
+    assertTelemetryDisabled();
+  }
+
+  @Test
+  public void testConnect_wrongProxyCredentials_failsClearcutUploadSilently() throws Exception {
+    try (LoopbackHttpsServer httpsServer = new LoopbackHttpsServer();
+        LoopbackConnectProxy proxy = new LoopbackConnectProxy("proxyUser", "proxyPass")) {
+      String url =
+          getUriOAuthToken()
+              .append("ProjectId", "MyBigQueryProject")
+              .append("ProxyHost", "127.0.0.1")
+              .append("ProxyPort", proxy.getPort())
+              .append("ProxyUid", "proxyUser")
+              .append("ProxyPwd", "wrongPass")
+              .append(
+                  "SSLTrustStore", TestUtilities.getTestResourcePath("localhost-truststore.jks"))
+              .append("SSLTrustStorePwd", "changeit")
+              .append("EnableDiagnosticTelemetry", 1)
+              .toString();
+
+      try (Connection conn = bigQueryDriver.connect(url, new Properties())) {
+        assertThat(conn.isClosed()).isFalse();
+      }
+      assertThat(
+              TelemetryTestUtils.sendWithActiveTransport(
+                  httpsServer.getUrl(), TelemetryPayload.getDefaultInstance()))
+          .isFalse();
+      assertThat(proxy.getRejectedConnects()).isAtLeast(1);
+      assertThat(httpsServer.getHitCount()).isEqualTo(0);
+    }
+  }
+
+  @Test
+  public void testConnect_missingTrustStoreThroughProxy_failsTlsSilently() throws Exception {
+    try (LoopbackHttpsServer httpsServer = new LoopbackHttpsServer();
+        LoopbackConnectProxy proxy = new LoopbackConnectProxy("proxyUser", "proxyPass")) {
+      String url =
+          getUriOAuthToken()
+              .append("ProjectId", "MyBigQueryProject")
+              .append("ProxyHost", "127.0.0.1")
+              .append("ProxyPort", proxy.getPort())
+              .append("ProxyUid", "proxyUser")
+              .append("ProxyPwd", "proxyPass")
+              .append("EnableDiagnosticTelemetry", 1)
+              .toString();
+
+      try (Connection conn = bigQueryDriver.connect(url, new Properties())) {
+        assertThat(conn.isClosed()).isFalse();
+      }
+      assertThat(
+              TelemetryTestUtils.sendWithActiveTransport(
+                  httpsServer.getUrl(), TelemetryPayload.getDefaultInstance()))
+          .isFalse();
+      assertThat(proxy.getAuthorizedConnects()).isEqualTo(1);
+      assertThat(httpsServer.getHitCount()).isEqualTo(0);
+    }
+  }
+
+  @Test
+  public void testConnect_failedProxyOrTypoTrustStore_neverFallsBackOrDisablesActiveManager()
+      throws Exception {
+    String missingProxyPortUrl =
+        getUriOAuthToken()
+            .append("ProjectId", "MyBigQueryProject")
+            .append("ProxyHost", "127.0.0.1")
+            .append("EnableDiagnosticTelemetry", 1)
+            .toString();
+    String typoTrustStoreUrl =
+        getUriOAuthToken()
+            .append("ProjectId", "MyBigQueryProject")
+            .append("SSLTrustStore", "/nonexistent/typo-truststore.jks")
+            .append("EnableDiagnosticTelemetry", 1)
+            .toString();
+
+    // Fresh JVM: malformed proxy and nonexistent TrustStore do not fall back or disable globally
+    Assertions.assertThrows(
+        Exception.class, () -> bigQueryDriver.connect(missingProxyPortUrl, new Properties()));
+    assertThat(TelemetryManager.isInitialized()).isFalse();
+    assertThat(TelemetryManager.isGloballyDisabled()).isFalse();
+
+    Assertions.assertThrows(
+        Exception.class, () -> bigQueryDriver.connect(typoTrustStoreUrl, new Properties()));
+    assertThat(TelemetryManager.isInitialized()).isFalse();
+    assertThat(TelemetryManager.isGloballyDisabled()).isFalse();
+
+    // Healthy direct connection followed by failed typo TrustStore keeps telemetry active
+    try (Connection direct = bigQueryDriver.connect(VALID_TOKEN_URL, new Properties())) {
+      assertThat(TelemetryManager.isInitialized()).isTrue();
+    }
+    HttpTransport directTransport = TelemetryTestUtils.getActiveHttpTransport();
+    Assertions.assertThrows(
+        Exception.class, () -> bigQueryDriver.connect(typoTrustStoreUrl, new Properties()));
+    assertThat(TelemetryManager.isInitialized()).isTrue();
+    assertThat(TelemetryManager.isGloballyDisabled()).isFalse();
+    assertThat(TelemetryTestUtils.getActiveHttpTransport()).isSameInstanceAs(directTransport);
+
+    // Healthy proxied connection followed by failed missing ProxyPort keeps proxied transport
+    TelemetryTestUtils.reset();
+    String validProxiedUrl =
+        getUriOAuthToken()
+            .append("ProjectId", "MyBigQueryProject")
+            .append("ProxyHost", "127.0.0.1")
+            .append("ProxyPort", 8080)
+            .append("EnableDiagnosticTelemetry", 1)
+            .toString();
+    try (Connection proxied = bigQueryDriver.connect(validProxiedUrl, new Properties())) {
+      assertThat(TelemetryManager.isInitialized()).isTrue();
+    }
+    HttpTransport proxiedTransport = TelemetryTestUtils.getActiveHttpTransport();
+    Assertions.assertThrows(
+        Exception.class, () -> bigQueryDriver.connect(missingProxyPortUrl, new Properties()));
+    assertThat(TelemetryManager.isInitialized()).isTrue();
+    assertThat(TelemetryManager.isGloballyDisabled()).isFalse();
+    assertThat(TelemetryTestUtils.getActiveHttpTransport()).isSameInstanceAs(proxiedTransport);
+
+    // Suppressed universe on a malformed-proxy failure still disables active commercial telemetry
+    String customUniverseBadProxyUrl =
+        getUriOAuthToken()
+            .append("ProjectId", "MyBigQueryProject")
+            .append("universeDomain", CUSTOM_UNIVERSE_DOMAIN)
+            .append("ProxyHost", "127.0.0.1")
+            .append("EnableDiagnosticTelemetry", 1)
+            .toString();
+    Assertions.assertThrows(
+        Exception.class, () -> bigQueryDriver.connect(customUniverseBadProxyUrl, new Properties()));
+    assertTelemetryDisabled();
+  }
+
   private static void assertTelemetryDisabled() {
     assertThat(TelemetryManager.isInitialized()).isFalse();
     assertThat(TelemetryManager.isGloballyDisabled()).isTrue();
@@ -852,5 +1088,193 @@ public class BigQueryDriverTest extends BigQueryJdbcLoggingBaseTest {
     Files.write(
         file, serviceAccountJson(universeDomain).toString().getBytes(StandardCharsets.UTF_8));
     return file;
+  }
+
+  private static final class LoopbackHttpsServer implements AutoCloseable {
+    private final HttpsServer server;
+    private final AtomicInteger hitCount = new AtomicInteger(0);
+    private volatile LogRequest lastLogRequest;
+
+    LoopbackHttpsServer() throws Exception {
+      SSLContext sslContext = TestUtilities.createLocalhostServerSslContext();
+      server = HttpsServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
+      server.setHttpsConfigurator(new HttpsConfigurator(sslContext));
+      server.createContext("/log", this::handleLogRequest);
+      server.start();
+    }
+
+    private void handleLogRequest(HttpExchange exchange) throws IOException {
+      byte[] body = readAllBytes(exchange.getRequestBody());
+      lastLogRequest = LogRequest.parseFrom(body);
+      hitCount.incrementAndGet();
+      exchange.sendResponseHeaders(200, -1);
+      exchange.close();
+    }
+
+    private static byte[] readAllBytes(InputStream input) throws IOException {
+      ByteArrayOutputStream output = new ByteArrayOutputStream();
+      byte[] buffer = new byte[4096];
+      int read;
+      while ((read = input.read(buffer)) != -1) {
+        output.write(buffer, 0, read);
+      }
+      return output.toByteArray();
+    }
+
+    String getUrl() {
+      return "https://localhost:" + server.getAddress().getPort() + "/log";
+    }
+
+    int getHitCount() {
+      return hitCount.get();
+    }
+
+    LogRequest getLastLogRequest() {
+      return lastLogRequest;
+    }
+
+    @Override
+    public void close() {
+      server.stop(0);
+    }
+  }
+
+  private static final class LoopbackConnectProxy implements AutoCloseable {
+    private final ServerSocket serverSocket;
+    private final ExecutorService executor = Executors.newCachedThreadPool();
+    private final Set<Socket> activeSockets = ConcurrentHashMap.newKeySet();
+    private final String expectedAuthHeader;
+    private final AtomicInteger authorizedConnects = new AtomicInteger(0);
+    private final AtomicInteger rejectedConnects = new AtomicInteger(0);
+
+    LoopbackConnectProxy(String username, String password) throws IOException {
+      String token =
+          Base64.getEncoder()
+              .encodeToString((username + ":" + password).getBytes(StandardCharsets.UTF_8));
+      this.expectedAuthHeader = "Basic " + token;
+      this.serverSocket = new ServerSocket(0, 16, InetAddress.getLoopbackAddress());
+      executor.submit(this::acceptLoop);
+    }
+
+    int getPort() {
+      return serverSocket.getLocalPort();
+    }
+
+    int getAuthorizedConnects() {
+      return authorizedConnects.get();
+    }
+
+    int getRejectedConnects() {
+      return rejectedConnects.get();
+    }
+
+    private void acceptLoop() {
+      while (!serverSocket.isClosed()) {
+        try {
+          Socket client = serverSocket.accept();
+          activeSockets.add(client);
+          executor.submit(() -> handleClient(client));
+        } catch (IOException ignored) {
+          return;
+        }
+      }
+    }
+
+    private void handleClient(Socket client) {
+      try {
+        BufferedReader reader =
+            new BufferedReader(
+                new InputStreamReader(client.getInputStream(), StandardCharsets.US_ASCII));
+        String requestLine = reader.readLine();
+        if (requestLine == null || !requestLine.startsWith("CONNECT ")) {
+          return;
+        }
+        String[] parts = requestLine.split(" ");
+        if (parts.length < 2) {
+          return;
+        }
+        String[] hostPort = parts[1].split(":");
+        String targetHost = hostPort[0];
+        int targetPort = Integer.parseInt(hostPort[1]);
+
+        String proxyAuth = null;
+        String line;
+        while ((line = reader.readLine()) != null && !line.isEmpty()) {
+          if (line.toLowerCase(Locale.ROOT).startsWith("proxy-authorization:")) {
+            proxyAuth = line.substring("proxy-authorization:".length()).trim();
+          }
+        }
+
+        OutputStream clientOut = client.getOutputStream();
+        if (!expectedAuthHeader.equals(proxyAuth)) {
+          if (proxyAuth != null) {
+            rejectedConnects.incrementAndGet();
+          }
+          clientOut.write(
+              ("HTTP/1.1 407 Proxy Authentication Required\r\n"
+                      + "Proxy-Authenticate: Basic realm=\"test\"\r\n"
+                      + "Content-Length: 0\r\n"
+                      + "Connection: close\r\n\r\n")
+                  .getBytes(StandardCharsets.US_ASCII));
+          clientOut.flush();
+          return;
+        }
+
+        authorizedConnects.incrementAndGet();
+        try (Socket upstream = new Socket(targetHost, targetPort)) {
+          activeSockets.add(upstream);
+          try {
+            clientOut.write(
+                "HTTP/1.1 200 Connection Established\r\n\r\n".getBytes(StandardCharsets.US_ASCII));
+            clientOut.flush();
+            Thread forward = new Thread(() -> copyQuietly(client, upstream));
+            forward.setDaemon(true);
+            forward.start();
+            copyQuietly(upstream, client);
+            forward.join(2000);
+          } finally {
+            activeSockets.remove(upstream);
+          }
+        }
+      } catch (Exception ignored) {
+        // Expected on client disconnect or TLS handshake rejection
+      } finally {
+        activeSockets.remove(client);
+        closeSocketQuietly(client);
+      }
+    }
+
+    private static void copyQuietly(Socket from, Socket to) {
+      try {
+        InputStream in = from.getInputStream();
+        OutputStream out = to.getOutputStream();
+        byte[] buffer = new byte[4096];
+        int read;
+        while ((read = in.read(buffer)) != -1) {
+          out.write(buffer, 0, read);
+          out.flush();
+        }
+      } catch (IOException ignored) {
+        // Tunnel closed
+      }
+    }
+
+    private static void closeSocketQuietly(Socket socket) {
+      try {
+        socket.close();
+      } catch (IOException ignored) {
+        // Best-effort cleanup
+      }
+    }
+
+    @Override
+    public void close() throws IOException {
+      serverSocket.close();
+      for (Socket socket : activeSockets) {
+        closeSocketQuietly(socket);
+      }
+      activeSockets.clear();
+      executor.shutdownNow();
+    }
   }
 }
