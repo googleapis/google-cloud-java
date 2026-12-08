@@ -3671,13 +3671,20 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
   /**
    * Returns whether end to end tracing is enabled. If this option is enabled then trace spans will
    * be created at the Spanner layer. End to end tracing is also enabled when built-in tracing is
-   * enabled and OpenTelemetry tracing is used.
+   * enabled and OpenTelemetry tracing is used, unless built-in tracing could not be created.
    */
   public boolean isEndToEndTracingEnabled() {
-    return enableEndToEndTracing
-        || (enableBuiltInTracing
-            && builtInTracingNotUsedReason == null
-            && activeTracingFramework == TracingFramework.OPEN_TELEMETRY);
+    if (enableEndToEndTracing) {
+      return true;
+    }
+    if (!enableBuiltInTracing
+        || builtInTracingNotUsedReason != null
+        || activeTracingFramework != TracingFramework.OPEN_TELEMETRY) {
+      return false;
+    }
+    synchronized (builtInTracingLock) {
+      return builtInTracingState != BuiltInTracingState.FAILED;
+    }
   }
 
   /** Returns whether built-in tracing is enabled. */

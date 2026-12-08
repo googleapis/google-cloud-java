@@ -53,8 +53,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.function.BiFunction;
 import java.util.function.BooleanSupplier;
+import java.util.function.Function;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.jspecify.annotations.Nullable;
@@ -83,7 +83,7 @@ final class BuiltInTracingProvider {
   private final Set<OpenTelemetrySdk> inUse = Collections.newSetFromMap(new IdentityHashMap<>());
   private final Map<OpenTelemetrySdk, CompletableResultCode> closing = new IdentityHashMap<>();
   private final Set<String> notUsedReasonsLogged = new HashSet<>();
-  private BiFunction<String, Credentials, SpanExporter> spanExporterFactory =
+  private Function<Credentials, SpanExporter> spanExporterFactory =
       BuiltInTracingProvider::createTelemetryApiExporter;
   private BooleanSupplier contextCheck = BuiltInTracingProvider::contextCanHoldSpans;
   @Nullable private String hostAllowedForTesting;
@@ -110,10 +110,7 @@ final class BuiltInTracingProvider {
     try {
       openTelemetry =
           createOpenTelemetry(
-              projectId,
-              spanExporterFactory.apply(projectId, credentials),
-              samplingRate,
-              serviceName);
+              projectId, spanExporterFactory.apply(credentials), samplingRate, serviceName);
     } catch (Throwable throwable) {
       if (!creationFailureLogged) {
         creationFailureLogged = true;
@@ -269,7 +266,7 @@ final class BuiltInTracingProvider {
 
   @VisibleForTesting
   synchronized void setSpanExporterFactory(
-      BiFunction<String, Credentials, SpanExporter> spanExporterFactory) {
+      Function<Credentials, SpanExporter> spanExporterFactory) {
     this.spanExporterFactory = spanExporterFactory;
   }
 
@@ -357,8 +354,7 @@ final class BuiltInTracingProvider {
     return Resource.getDefault().merge(Resource.create(attributes.build()));
   }
 
-  private static SpanExporter createTelemetryApiExporter(
-      String projectId, Credentials credentials) {
+  private static SpanExporter createTelemetryApiExporter(Credentials credentials) {
     return createOtlpExporter(TELEMETRY_API_ENDPOINT, credentials, RetryPolicy.getDefault());
   }
 

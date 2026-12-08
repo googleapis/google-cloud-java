@@ -24,8 +24,7 @@ public class SpannerOptionsTestHelper {
   }
 
   public static void setBuiltInTracingSpanExporter(SpanExporter spanExporter) {
-    BuiltInTracingProvider.INSTANCE.setSpanExporterFactory(
-        (projectId, credentials) -> spanExporter);
+    BuiltInTracingProvider.INSTANCE.setSpanExporterFactory(credentials -> spanExporter);
   }
 
   public static void allowBuiltInTracingHost(String host) {

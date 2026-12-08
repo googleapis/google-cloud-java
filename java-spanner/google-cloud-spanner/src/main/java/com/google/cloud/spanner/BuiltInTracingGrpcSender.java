@@ -27,8 +27,6 @@ import io.grpc.ManagedChannelBuilder;
 import io.grpc.Metadata;
 import io.grpc.MethodDescriptor;
 import io.grpc.Status;
-import io.grpc.StatusException;
-import io.grpc.StatusRuntimeException;
 import io.grpc.stub.ClientCalls;
 import io.grpc.stub.MetadataUtils;
 import io.opentelemetry.common.ComponentLoader;
@@ -203,33 +201,15 @@ final class BuiltInTracingGrpcSender implements GrpcSender {
 
           @Override
           public void onFailure(Throwable throwable) {
-            Status status = findStatus(throwable);
-            if (status == null) {
-              onError.accept(throwable);
-            } else {
-              onResponse.accept(
-                  new Response(
-                      GrpcStatusCode.fromValue(status.getCode().value()),
-                      status.getDescription(),
-                      new byte[0]));
-            }
+            Status status = Status.fromThrowable(throwable);
+            onResponse.accept(
+                new Response(
+                    GrpcStatusCode.fromValue(status.getCode().value()),
+                    status.getDescription(),
+                    new byte[0]));
           }
         },
         executor);
-  }
-
-  @Nullable
-  private static Status findStatus(@Nullable Throwable throwable) {
-    while (throwable != null) {
-      if (throwable instanceof StatusException) {
-        return ((StatusException) throwable).getStatus();
-      }
-      if (throwable instanceof StatusRuntimeException) {
-        return ((StatusRuntimeException) throwable).getStatus();
-      }
-      throwable = throwable.getCause();
-    }
-    return null;
   }
 
   @Override

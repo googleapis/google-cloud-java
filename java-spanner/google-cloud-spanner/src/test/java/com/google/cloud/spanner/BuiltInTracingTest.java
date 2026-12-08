@@ -26,6 +26,7 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.auth.Credentials;
@@ -177,7 +178,7 @@ public class BuiltInTracingTest {
     SpannerOptionsHelper.resetActiveTracingFramework();
     GlobalOpenTelemetry.resetForTest();
     BuiltInTracingProvider.INSTANCE.setSpanExporterFactory(
-        (projectId, credentials) -> new CollectingSpanExporter(exportedSpans, null));
+        credentials -> new CollectingSpanExporter(exportedSpans, null));
     lastExecuteSqlHeaders.set(null);
     BuiltInTracingProvider.INSTANCE.allowHostForTesting("http://localhost:" + server.getPort());
   }
@@ -536,7 +537,7 @@ public class BuiltInTracingTest {
   public void builtInOpenTelemetryIsShutDownWhenTheClientIsClosed() throws Exception {
     List<SpanData> exported = new CopyOnWriteArrayList<>();
     BuiltInTracingProvider.INSTANCE.setSpanExporterFactory(
-        (projectId, credentials) -> new CollectingSpanExporter(exported, null));
+        credentials -> new CollectingSpanExporter(exported, null));
     SpannerOptions options =
         createOptionsBuilder()
             .setEnableBuiltInTracing(true)
@@ -565,6 +566,46 @@ public class BuiltInTracingTest {
       assertTrue(options.getTracingOpenTelemetry() instanceof OpenTelemetrySdk);
       assertNotSame(firstOpenTelemetry, options.getTracingOpenTelemetry());
     }
+  }
+
+  @Test
+  public void newClientOfTheSameOptionsCreatesBuiltInTracingAgainAfterItFailed() {
+    AtomicInteger attempts = new AtomicInteger();
+    BuiltInTracingProvider.INSTANCE.setSpanExporterFactory(
+        credentials -> {
+          if (attempts.incrementAndGet() == 1) {
+            throw new IllegalStateException("test");
+          }
+          return new CollectingSpanExporter(exportedSpans, null);
+        });
+    SpannerOptions options = createOptionsBuilder().setEnableBuiltInTracing(true).build();
+
+    try (Spanner first = options.getService()) {
+      assertFalse(options.getTracingOpenTelemetry() instanceof OpenTelemetrySdk);
+    }
+    try (Spanner second = options.getService()) {
+      assertTrue(options.getTracingOpenTelemetry() instanceof OpenTelemetrySdk);
+    }
+    assertEquals(2, attempts.get());
+  }
+
+  @Test
+  public void endToEndTracingIsNotEnabledWhenBuiltInTracingFails() {
+    BuiltInTracingProvider.INSTANCE.setSpanExporterFactory(
+        credentials -> {
+          throw new IllegalStateException("test");
+        });
+    SpannerOptions options = createOptionsBuilder().setEnableBuiltInTracing(true).build();
+
+    try (Spanner spanner = options.getService()) {
+      assertFalse(options.isEndToEndTracingEnabled());
+      executeSelect1(spanner);
+    }
+
+    Metadata headers = lastExecuteSqlHeaders.get();
+    assertNotNull(headers);
+    assertNull(headers.get(END_TO_END_TRACING_KEY));
+    assertNull(headers.get(TRACE_PARENT_KEY));
   }
 
   @Test
@@ -603,7 +644,7 @@ public class BuiltInTracingTest {
     CountDownLatch exportStarted = new CountDownLatch(1);
     CountDownLatch releaseExport = new CountDownLatch(1);
     BuiltInTracingProvider.INSTANCE.setSpanExporterFactory(
-        (projectId, credentials) ->
+        credentials ->
             new CollectingSpanExporter(
                 new CopyOnWriteArrayList<>(),
                 () -> {
@@ -631,7 +672,7 @@ public class BuiltInTracingTest {
   public void exporterIsOnlyCreatedOnceWhenItFails() {
     AtomicInteger attempts = new AtomicInteger();
     BuiltInTracingProvider.INSTANCE.setSpanExporterFactory(
-        (projectId, credentials) -> {
+        credentials -> {
           attempts.incrementAndGet();
           throw new IllegalStateException("test");
         });
@@ -729,7 +770,7 @@ public class BuiltInTracingTest {
 
       exportRequest.set(null);
       BuiltInTracingProvider.INSTANCE.setSpanExporterFactory(
-          (projectId, credentials) ->
+          credentials ->
               BuiltInTracingProvider.createOtlpExporter(endpoint, credentials, FAST_RETRY));
       SpannerOptions options =
           createOptionsBuilder()
@@ -972,6 +1013,32 @@ public class BuiltInTracingTest {
     }
   }
 
+  @Test
+  public void senderUsesTlsForAnHttpsEndpoint() throws Exception {
+    AtomicInteger calls = new AtomicInteger();
+    Server traceServer =
+        startTraceServer(
+            call -> {
+              calls.set(call);
+              return null;
+            },
+            new AtomicReference<>(),
+            new AtomicReference<>());
+    try {
+      GrpcResponse response = send("https://localhost:" + traceServer.getPort(), null);
+
+      assertEquals(GrpcStatusCode.UNAVAILABLE, response.getStatusCode());
+      assertEquals(0, calls.get());
+    } finally {
+      traceServer.shutdownNow();
+    }
+  }
+
+  @Test
+  public void senderAcceptsAnHttpsEndpointWithoutAPort() throws Exception {
+    assertEquals(GrpcStatusCode.UNAVAILABLE, send("https://localhost", null).getStatusCode());
+  }
+
   private static List<SpanData> createFinishedSpans() {
     InMemorySpanExporter finishedSpans = InMemorySpanExporter.create();
     try (SdkTracerProvider tracerProvider =
@@ -985,11 +1052,16 @@ public class BuiltInTracingTest {
 
   private static GrpcResponse send(Server traceServer, @Nullable RetryPolicy retryPolicy)
       throws Exception {
+    return send("http://localhost:" + traceServer.getPort(), retryPolicy);
+  }
+
+  private static GrpcResponse send(String endpoint, @Nullable RetryPolicy retryPolicy)
+      throws Exception {
     GrpcSenderConfig config =
         new GrpcSenderConfig() {
           @Override
           public URI getEndpoint() {
-            return URI.create("http://localhost:" + traceServer.getPort());
+            return URI.create(endpoint);
           }
 
           @Override
@@ -1068,11 +1140,12 @@ public class BuiltInTracingTest {
     CountDownLatch slowExportStarted = new CountDownLatch(1);
     CountDownLatch releaseSlowExport = new CountDownLatch(1);
     CountDownLatch otherExported = new CountDownLatch(1);
+    AtomicInteger exporters = new AtomicInteger();
     BuiltInTracingProvider.INSTANCE.setSpanExporterFactory(
-        (projectId, credentials) ->
+        credentials ->
             new CollectingSpanExporter(
                 new CopyOnWriteArrayList<>(),
-                projectId.equals("slow-project")
+                exporters.getAndIncrement() == 0
                     ? () -> {
                       slowExportStarted.countDown();
                       awaitUninterruptibly(releaseSlowExport);
@@ -1118,7 +1191,7 @@ public class BuiltInTracingTest {
     CountDownLatch exportStarted = new CountDownLatch(1);
     CountDownLatch releaseExport = new CountDownLatch(1);
     BuiltInTracingProvider.INSTANCE.setSpanExporterFactory(
-        (projectId, credentials) ->
+        credentials ->
             new CollectingSpanExporter(
                 new CopyOnWriteArrayList<>(),
                 () -> {
@@ -1148,7 +1221,13 @@ public class BuiltInTracingTest {
   }
 
   private static void awaitWaitingOrTerminated(Thread thread) throws InterruptedException {
+    long deadlineNanos = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
     while (thread.isAlive() && thread.getState() != Thread.State.TIMED_WAITING) {
+      if (System.nanoTime() > deadlineNanos) {
+        fail(
+            "Timed out waiting for thread to enter TIMED_WAITING state; current="
+                + thread.getState());
+      }
       Thread.sleep(1);
     }
   }
