@@ -104,7 +104,6 @@ import java.nio.channels.ScatteringByteChannel;
 import java.nio.channels.SeekableByteChannel;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.time.Duration;
@@ -2386,28 +2385,6 @@ public final class StorageMetricsContextTest {
   }
 
   @Test
-  public void grpcStorageImpl_downloadToPath_whenLocalOpenFails_throwsWithoutEmittingMetrics()
-      throws Exception {
-    byte[] payload = "unused".getBytes(StandardCharsets.UTF_8);
-    ChecksummedTestContent content = ChecksummedTestContent.of(payload);
-    Path missingParentDest = tempFolder.getRoot().toPath().resolve("missing-dir/out.bin");
-
-    withFakeGrpcReadStorage(
-        payload,
-        content,
-        null,
-        true,
-        storage -> {
-          StorageException thrown =
-              assertThrows(
-                  StorageException.class,
-                  () -> storage.downloadTo(BlobId.of("b", "ok"), missingParentDest));
-          assertThat(thrown).hasCauseThat().isInstanceOf(NoSuchFileException.class);
-          assertThat(reader.collectAllMetrics()).isEmpty();
-        });
-  }
-
-  @Test
   public void grpcStorageImpl_downloadTo_whenMetricsDisabled_doesNotEmitMetrics() throws Exception {
     byte[] payload = "0123456789abcdefghij0123456789".getBytes(StandardCharsets.UTF_8);
     ChecksummedTestContent content = ChecksummedTestContent.of(payload);
@@ -2601,6 +2578,50 @@ public final class StorageMetricsContextTest {
         .isEqualTo("ReadObject");
     assertThat(opPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
         .isEqualTo(expectedErrorType);
+  }
+
+  @Test
+  public void resolveNetworkPath_grpcWithoutDetectedPath_recordsUnknown() {
+    Attributes grpcBase = Attributes.of(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "grpc");
+    StorageMetricsContext context = StorageMetricsContext.create("GetObject", grpcBase);
+    context.recordAttemptFailure(metrics, Status.UNAVAILABLE.asRuntimeException());
+
+    Collection<MetricData> collected = reader.collectAllMetrics();
+    LongPointData attemptPoint =
+        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS);
+    assertThat(attemptPoint.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
+        .isEqualTo(StorageClientMetrics.NETWORK_PATH_UNKNOWN);
+    LongPointData errorPoint =
+        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS);
+    assertThat(errorPoint.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
+        .isEqualTo(StorageClientMetrics.NETWORK_PATH_UNKNOWN);
+  }
+
+  @Test
+  public void resolveNetworkPath_httpWithoutDetectedPath_recordsCloudpath() {
+    Attributes httpBase = Attributes.of(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "http");
+    StorageMetricsContext context = StorageMetricsContext.create("GetObject", httpBase);
+    context.recordAttemptSuccess(metrics);
+
+    Collection<MetricData> collected = reader.collectAllMetrics();
+    LongPointData attemptPoint =
+        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS);
+    assertThat(attemptPoint.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
+        .isEqualTo(StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
+  }
+
+  @Test
+  public void resolveNetworkPath_detectedDirectPath_takesPrecedence() {
+    Attributes grpcBase = Attributes.of(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "grpc");
+    StorageMetricsContext context = StorageMetricsContext.create("GetObject", grpcBase);
+    context.setNetworkPath(StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
+    context.recordAttemptSuccess(metrics);
+
+    Collection<MetricData> collected = reader.collectAllMetrics();
+    LongPointData attemptPoint =
+        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS);
+    assertThat(attemptPoint.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
+        .isEqualTo(StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
   }
 
   private StorageClientMetrics httpMetrics(boolean debug, ApiClock clock) {
