@@ -100,6 +100,182 @@ public final class BatchesProto extends com.google.protobuf.GeneratedFile {
       internal_static_google_cloud_dataproc_v1_PySparkNotebookBatch_ParamsEntry_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_dataproc_v1_PySparkNotebookBatch_ParamsEntry_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationsRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationsRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationsResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationsResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationJobsRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationJobsRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationJobsResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationJobsResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationJobRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationJobRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationJobResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationJobResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStagesRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStagesRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStagesResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStagesResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStageAttemptsRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStageAttemptsRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStageAttemptsResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStageAttemptsResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationStageAttemptRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationStageAttemptRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationStageAttemptResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationStageAttemptResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStageAttemptTasksRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStageAttemptTasksRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStageAttemptTasksResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStageAttemptTasksResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationExecutorsRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationExecutorsRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationExecutorsResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationExecutorsResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationExecutorStageSummaryRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationExecutorStageSummaryRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationExecutorStageSummaryResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationExecutorStageSummaryResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationSqlQueriesRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationSqlQueriesRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationSqlQueriesResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationSqlQueriesResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationSqlQueryRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationSqlQueryRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationSqlQueryResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationSqlQueryResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationSqlSparkPlanGraphRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationSqlSparkPlanGraphRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationSqlSparkPlanGraphResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationSqlSparkPlanGraphResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationStageRddOperationGraphRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationStageRddOperationGraphRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationStageRddOperationGraphResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationStageRddOperationGraphResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationEnvironmentInfoRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationEnvironmentInfoRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationEnvironmentInfoResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationEnvironmentInfoResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationJobsRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationJobsRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationJobsResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationJobsResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationStagesRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationStagesRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationStagesResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationStagesResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationStageAttemptTasksRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationStageAttemptTasksRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationStageAttemptTasksResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationStageAttemptTasksResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationExecutorsRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationExecutorsRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationExecutorsResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationExecutorsResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationNativeSqlQueriesRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationNativeSqlQueriesRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationNativeSqlQueriesResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_SearchSparkApplicationNativeSqlQueriesResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationNativeSqlQueryRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationNativeSqlQueryRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationNativeSqlQueryResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationNativeSqlQueryResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationNativeBuildInfoRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationNativeBuildInfoRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationNativeBuildInfoResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataproc_v1_AccessSparkApplicationNativeBuildInfoResponse_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor getDescriptor() {
     return descriptor;
@@ -114,12 +290,13 @@ public final class BatchesProto extends com.google.protobuf.GeneratedFile {
           + "\022\030google.cloud.dataproc.v1\032\034google/api/a"
           + "nnotations.proto\032\027google/api/client.prot"
           + "o\032\037google/api/field_behavior.proto\032\031goog"
-          + "le/api/resource.proto\032%google/cloud/dataproc/v1/shared.proto\032#google/longrunning"
-          + "/operations.proto\032\033google/protobuf/empty"
-          + ".proto\032\037google/protobuf/timestamp.proto\"\264\001\n"
+          + "le/api/resource.proto\032%google/cloud/dataproc/v1/shared.proto\032+google/cloud/datap"
+          + "roc/v1/spark_common.proto\032#google/longru"
+          + "nning/operations.proto\032\033google/protobuf/empty.proto\032"
+          + " google/protobuf/field_mask.proto\032\037google/protobuf/timestamp.proto\"\264\001\n"
           + "\022CreateBatchRequest\0226\n"
-          + "\006parent\030\001 \001(\tB&"
-          + "\342A\001\002\372A\037\022\035dataproc.googleapis.com/Batch\0224\n"
+          + "\006parent\030\001 \001("
+          + "\tB&\342A\001\002\372A\037\022\035dataproc.googleapis.com/Batch\0224\n"
           + "\005batch\030\002"
           + " \001(\0132\037.google.cloud.dataproc.v1.BatchB\004\342A\001\002\022\026\n"
           + "\010batch_id\030\003 \001(\tB\004\342A\001\001\022\030\n\n"
@@ -149,8 +326,8 @@ public final class BatchesProto extends com.google.protobuf.GeneratedFile {
           + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022E\n\r"
           + "pyspark_batch\030\004"
           + " \001(\0132&.google.cloud.dataproc.v1.PySparkBatchB\004\342A\001\001H\000\022A\n"
-          + "\013spark_batch\030\005 \001(\0132$.g"
-          + "oogle.cloud.dataproc.v1.SparkBatchB\004\342A\001\001H\000\022D\n\r"
+          + "\013spark_batch\030\005 \001(\0132$.go"
+          + "ogle.cloud.dataproc.v1.SparkBatchB\004\342A\001\001H\000\022D\n\r"
           + "spark_r_batch\030\006"
           + " \001(\0132%.google.cloud.dataproc.v1.SparkRBatchB\004\342A\001\001H\000\022H\n"
           + "\017spark_sql_batch\030\007"
@@ -159,8 +336,8 @@ public final class BatchesProto extends com.google.protobuf.GeneratedFile {
           + " \001(\0132..google.cloud.dataproc.v1.PySparkNotebookBatchB\004\342A\001\001H\000\022A\n"
           + "\014runtime_info\030\010"
           + " \001(\0132%.google.cloud.dataproc.v1.RuntimeInfoB\004\342A\001\003\022:\n"
-          + "\005state\030\t \001(\0162%.g"
-          + "oogle.cloud.dataproc.v1.Batch.StateB\004\342A\001\003\022\033\n\r"
+          + "\005state\030\t \001(\0162%.go"
+          + "ogle.cloud.dataproc.v1.Batch.StateB\004\342A\001\003\022\033\n\r"
           + "state_message\030\n"
           + " \001(\tB\004\342A\001\003\0224\n\n"
           + "state_time\030\013"
@@ -168,10 +345,10 @@ public final class BatchesProto extends com.google.protobuf.GeneratedFile {
           + "\007creator\030\014 \001(\tB\004\342A\001\003\022A\n"
           + "\006labels\030\r"
           + " \003(\0132+.google.cloud.dataproc.v1.Batch.LabelsEntryB\004\342A\001\001\022E\n"
-          + "\016runtime_config\030\016 \001(\0132\'"
-          + ".google.cloud.dataproc.v1.RuntimeConfigB\004\342A\001\001\022M\n"
-          + "\022environment_config\030\017 \001(\0132+.goog"
-          + "le.cloud.dataproc.v1.EnvironmentConfigB\004\342A\001\001\022\027\n"
+          + "\016runtime_config\030\016 \001(\0132\'."
+          + "google.cloud.dataproc.v1.RuntimeConfigB\004\342A\001\001\022M\n"
+          + "\022environment_config\030\017 \001(\0132+.googl"
+          + "e.cloud.dataproc.v1.EnvironmentConfigB\004\342A\001\001\022\027\n"
           + "\toperation\030\020 \001(\tB\004\342A\001\003\022I\n\r"
           + "state_history\030\021"
           + " \003(\0132,.google.cloud.dataproc.v1.Batch.StateHistoryB\004\342A\001\003\032\243\001\n"
@@ -192,8 +369,8 @@ public final class BatchesProto extends com.google.protobuf.GeneratedFile {
           + "\tCANCELLED\020\004\022\r\n"
           + "\tSUCCEEDED\020\005\022\n\n"
           + "\006FAILED\020\006:[\352AX\n"
-          + "\035dataproc.googleapis.com/Batch\0227projects/"
-          + "{project}/locations/{location}/batches/{batch}B\016\n"
+          + "\035dataproc.googleapis.com/Batch\0227projects/{"
+          + "project}/locations/{location}/batches/{batch}B\016\n"
           + "\014batch_config\"\270\001\n"
           + "\014PySparkBatch\022\"\n"
           + "\024main_python_file_uri\030\001 \001(\tB\004\342A\001\002\022\022\n"
@@ -217,43 +394,413 @@ public final class BatchesProto extends com.google.protobuf.GeneratedFile {
           + "\014archive_uris\030\004 \003(\tB\004\342A\001\001\"\335\001\n\r"
           + "SparkSqlBatch\022\034\n"
           + "\016query_file_uri\030\001 \001(\tB\004\342A\001\002\022Z\n"
-          + "\017query_variables\030\002 \003(\0132;.google"
-          + ".cloud.dataproc.v1.SparkSqlBatch.QueryVariablesEntryB\004\342A\001\001\022\033\n\r"
+          + "\017query_variables\030\002 \003(\0132;.google."
+          + "cloud.dataproc.v1.SparkSqlBatch.QueryVariablesEntryB\004\342A\001\001\022\033\n\r"
           + "jar_file_uris\030\003 \003(\tB\004\342A\001\001\0325\n"
           + "\023QueryVariablesEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
           + "\005value\030\002 \001(\t:\0028\001\"\252\002\n"
           + "\024PySparkNotebookBatch\022\037\n"
           + "\021notebook_file_uri\030\001 \001(\tB\004\342A\001\002\022P\n"
-          + "\006params\030\002 \003(\0132:.google.cloud.dataproc"
-          + ".v1.PySparkNotebookBatch.ParamsEntryB\004\342A\001\001\022\036\n"
+          + "\006params\030\002 \003(\0132:.google.cloud.dataproc."
+          + "v1.PySparkNotebookBatch.ParamsEntryB\004\342A\001\001\022\036\n"
           + "\020python_file_uris\030\003 \003(\tB\004\342A\001\001\022\033\n\r"
           + "jar_file_uris\030\004 \003(\tB\004\342A\001\001\022\027\n"
           + "\tfile_uris\030\005 \003(\tB\004\342A\001\001\022\032\n"
           + "\014archive_uris\030\006 \003(\tB\004\342A\001\001\032-\n"
           + "\013ParamsEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
-          + "\005value\030\002 \001(\t:\0028\0012\373\006\n"
+          + "\005value\030\002 \001(\t:\0028\001\"\213\001\n"
+          + "\036SearchSparkApplicationsRequest\0226\n"
+          + "\006parent\030\001 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035dataproc.googleapis.com/Batch\022\027\n"
+          + "\tpage_size\030\007 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\010 \001(\tB\004\342A\001\001\"\210\001\n"
+          + "\037SearchSparkApplicationsResponse\022L\n"
+          + "\022spark_applications\030\001"
+          + " \003(\0132*.google.cloud.dataproc.v1.SparkApplicationB\004\342A\001\003\022\027\n"
+          + "\017next_page_token\030\002 \001(\t\"\230\001\n"
+          + "\035AccessSparkApplicationRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(dataproc.googleapis.com/SparkApplication\0226\n"
+          + "\006parent\030\002 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035dataproc.googleapis.com/Batch\"f\n"
+          + "\036AccessSparkApplicationResponse\022D\n"
+          + "\013application\030\001"
+          + " \001(\0132).google.cloud.dataproc.v1.ApplicationInfoB\004\342A\001\003\"\253\002\n"
+          + "!SearchSparkApplicationJobsRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(dataproc.googleapis.com/SparkApplication\0226\n"
+          + "\006parent\030\002 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035dataproc.googleapis.com/Batch\022K\n\n"
+          + "job_status\030\003 \001("
+          + "\0162,.google.cloud.dataproc.v1.JobExecutionStatusB\004\342A\001\001H\000\210\001\001\022\027\n"
+          + "\tpage_size\030\004 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\005 \001(\tB\004\342A\001\001B\r\n"
+          + "\013_job_status\"\206\001\n"
+          + "\"SearchSparkApplicationJobsResponse\022G\n"
+          + "\026spark_application_jobs\030\001"
+          + " \003(\0132!.google.cloud.dataproc.v1.JobDataB\004\342A\001\003\022\027\n"
+          + "\017next_page_token\030\002 \001(\t\"\261\001\n"
+          + " AccessSparkApplicationJobRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(dataproc.googleapis.com/SparkApplication\0226\n"
+          + "\006parent\030\002 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035dataproc.googleapis.com/Batch\022\024\n"
+          + "\006job_id\030\003 \001(\003B\004\342A\001\002\"^\n"
+          + "!AccessSparkApplicationJobResponse\0229\n"
+          + "\010job_data\030\001"
+          + " \001(\0132!.google.cloud.dataproc.v1.JobDataB\004\342A\001\003\"\324\002\n"
+          + "#SearchSparkApplicationStagesRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(dataproc.googleapis.com/SparkApplication\0226\n"
+          + "\006parent\030\002 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035dataproc.googleapis.com/Batch\022A\n"
+          + "\014stage_status\030\003 \001(\016"
+          + "2%.google.cloud.dataproc.v1.StageStatusB\004\342A\001\001\022\027\n"
+          + "\tpage_size\030\004 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\005 \001(\tB\004\342A\001\001\022>\n"
+          + "\024summary_metrics_mask\030\006"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\001\"\214\001\n"
+          + "$SearchSparkApplicationStagesResponse\022K\n"
+          + "\030spark_application_stages\030\001 \003(\0132#.go"
+          + "ogle.cloud.dataproc.v1.StageDataB\004\342A\001\003\022\027\n"
+          + "\017next_page_token\030\002 \001(\t\"\260\002\n"
+          + "*SearchSparkApplicationStageAttemptsRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(dataproc.googleapis.com/SparkApplication\0226\n"
+          + "\006parent\030\002 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035dataproc.googleapis.com/Batch\022\026\n"
+          + "\010stage_id\030\003 \001(\003B\004\342A\001\002\022\027\n"
+          + "\tpage_size\030\004 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\005 \001(\tB\004\342A\001\001\022>\n"
+          + "\024summary_metrics_mask\030\006"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\001\"\233\001\n"
+          + "+SearchSparkApplicationStageAttemptsResponse\022S\n"
+          + " spark_application_stage_attempts\030\001"
+          + " \003(\0132#.google.cloud.dataproc.v1.StageDataB\004\342A\001\003\022\027\n"
+          + "\017next_page_token\030\002 \001(\t\"\234\002\n"
+          + ")AccessSparkApplicationStageAttemptRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(dataproc.googleapis.com/SparkApplication\0226\n"
+          + "\006parent\030\002 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035dataproc.googleapis.com/Batch\022\026\n"
+          + "\010stage_id\030\003 \001(\003B\004\342A\001\002\022\036\n"
+          + "\020stage_attempt_id\030\004 \001(\005B\004\342A\001\002\022>\n"
+          + "\024summary_metrics_mask\030\006"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\001\"k\n"
+          + "*AccessSparkApplicationStageAttemptResponse\022=\n\n"
+          + "stage_data\030\001 \001("
+          + "\0132#.google.cloud.dataproc.v1.StageDataB\004\342A\001\003\"\224\002\n"
+          + ".SearchSparkApplicationStageAttemptTasksRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(dataproc.googleapis.com/SparkApplication\0226\n"
+          + "\006parent\030\002 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035dataproc.googleapis.com/Batch\022\026\n"
+          + "\010stage_id\030\003 \001(\003B\004\342A\001\002\022\036\n"
+          + "\020stage_attempt_id\030\004 \001(\005B\004\342A\001\002\022\027\n"
+          + "\tpage_size\030\007 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\010 \001(\tB\004\342A\001\001\"\243\001\n"
+          + "/SearchSparkApplicationStageAttemptTasksResponse\022W\n"
+          + "%spark_application_stage_attempt_tasks\030\001"
+          + " \003(\0132\".google.cloud.dataproc.v1.TaskDataB\004\342A\001\003\022\027\n"
+          + "\017next_page_token\030\002 \001(\t\"\235\002\n"
+          + "&SearchSparkApplicationExecutorsRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(dataproc.googleapis.com/SparkApplication\0226\n"
+          + "\006parent\030\002 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035dataproc.googleapis.com/Batch\022G\n"
+          + "\017executor_status\030\003 \001(\0162("
+          + ".google.cloud.dataproc.v1.ExecutorStatusB\004\342A\001\001\022\027\n"
+          + "\tpage_size\030\004 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\005 \001(\tB\004\342A\001\001\"\222\001\n"
+          + "\'SearchSparkApplicationExecutorsResponse\022N\n"
+          + "\033spark_application_executors\030\001"
+          + " \003(\0132).google.cloud.dataproc.v1.ExecutorSummary\022\027\n"
+          + "\017next_page_token\030\002 \001(\t\"\227\002\n"
+          + "1SearchSparkApplicationExecutorStageSummaryRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(dataproc.googleapis.com/SparkApplication\0226\n"
+          + "\006parent\030\002 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035dataproc.googleapis.com/Batch\022\026\n"
+          + "\010stage_id\030\003 \001(\003B\004\342A\001\002\022\036\n"
+          + "\020stage_attempt_id\030\004 \001(\005B\004\342A\001\002\022\027\n"
+          + "\tpage_size\030\005 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\006 \001(\tB\004\342A\001\001\"\250\001\n"
+          + "2SearchSparkApplicationExecutorStageSummaryResponse\022Y\n"
+          + "!spark_application_stage_executors\030\001"
+          + " \003(\0132..google.cloud.dataproc.v1.ExecutorStageSummary\022\027\n"
+          + "\017next_page_token\030\002 \001(\t\"\214\002\n"
+          + "\'SearchSparkApplicationSqlQueriesRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(dataproc.googleapis.com/SparkApplication\0226\n"
+          + "\006parent\030\002 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035dataproc.googleapis.com/Batch\022\025\n"
+          + "\007details\030\003 \001(\010B\004\342A\001\001\022\036\n"
+          + "\020plan_description\030\004 \001(\010B\004\342A\001\001\022\027\n"
+          + "\tpage_size\030\005 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\006 \001(\tB\004\342A\001\001\"\236\001\n"
+          + "(SearchSparkApplicationSqlQueriesResponse\022Y\n"
+          + "\035spark_application_sql_queries\030\001"
+          + " \003(\0132,.google.cloud.dataproc.v1.SqlExecutionUiDataB\004\342A\001\003\022\027\n"
+          + "\017next_page_token\030\002 \001(\t\"\363\001\n"
+          + "%AccessSparkApplicationSqlQueryRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(dataproc.googleapis.com/SparkApplication\0226\n"
+          + "\006parent\030\002 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035dataproc.googleapis.com/Batch\022\032\n"
+          + "\014execution_id\030\003 \001(\003B\004\342A\001\002\022\025\n"
+          + "\007details\030\004 \001(\010B\004\342A\001\001\022\036\n"
+          + "\020plan_description\030\005 \001(\010B\004\342A\001\001\"n\n"
+          + "&AccessSparkApplicationSqlQueryResponse\022D\n"
+          + "\016execution_data\030\001 "
+          + "\001(\0132,.google.cloud.dataproc.v1.SqlExecutionUiData\"\305\001\n"
+          + ".AccessSparkApplicationSqlSparkPlanGraphRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(dataproc.googleapis.com/SparkApplication\0226\n"
+          + "\006parent\030\002 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035dataproc.googleapis.com/Batch\022\032\n"
+          + "\014execution_id\030\003 \001(\003B\004\342A\001\002\"u\n"
+          + "/AccessSparkApplicationSqlSparkPlanGraphResponse\022B\n"
+          + "\020spark_plan_graph\030\001"
+          + " \001(\0132(.google.cloud.dataproc.v1.SparkPlanGraph\"\306\001\n"
+          + "3AccessSparkApplicationStageRddOperationGraphRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(dataproc.googleapis.com/SparkApplication\0226\n"
+          + "\006parent\030\002 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035dataproc.googleapis.com/Batch\022\026\n"
+          + "\010stage_id\030\003 \001(\003B\004\342A\001\002\"\200\001\n"
+          + "4AccessSparkApplicationStageRddOperationGraphResponse\022H\n"
+          + "\023rdd_operation_graph\030\001"
+          + " \001(\0132+.google.cloud.dataproc.v1.RddOperationGraph\"\247\001\n"
+          + ",AccessSparkApplicationEnvironmentInfoRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(dataproc.googleapis.com/SparkApplication\0226\n"
+          + "\006parent\030\002 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035dataproc.googleapis.com/Batch\"\213\001\n"
+          + "-AccessSparkApplicationEnvironmentInfoResponse\022Z\n"
+          + "\034application_environment_info\030\001 \001(\01324"
+          + ".google.cloud.dataproc.v1.ApplicationEnvironmentInfo\"\237\001\n"
+          + "$SummarizeSparkApplicationJobsRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(dataproc.googleapis.com/SparkApplication\0226\n"
+          + "\006parent\030\002 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035dataproc.googleapis.com/Batch\"d\n"
+          + "%SummarizeSparkApplicationJobsResponse\022;\n"
+          + "\014jobs_summary\030\001 \001(\0132%.google.cloud.dataproc.v1.JobsSummary\"\241\001\n"
+          + "&SummarizeSparkApplicationStagesRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(dataproc.googleapis.com/SparkApplication\0226\n"
+          + "\006parent\030\002 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035dataproc.googleapis.com/Batch\"j\n"
+          + "\'SummarizeSparkApplicationStagesResponse\022?\n"
+          + "\016stages_summary\030\001"
+          + " \001(\0132\'.google.cloud.dataproc.v1.StagesSummary\"\344\001\n"
+          + "1SummarizeSparkApplicationStageAttemptTasksRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(dataproc.googleapis.com/SparkApplication\0226\n"
+          + "\006parent\030\002 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035dataproc.googleapis.com/Batch\022\026\n"
+          + "\010stage_id\030\003 \001(\003B\004\342A\001\002\022\036\n"
+          + "\020stage_attempt_id\030\004 \001(\005B\004\342A\001\002\"\215\001\n"
+          + "2SummarizeSparkApplicationStageAttemptTasksResponse\022W\n"
+          + "\033stage_attempt_tasks_summary\030\001 \001(\01322.google"
+          + ".cloud.dataproc.v1.StageAttemptTasksSummary\"\244\001\n"
+          + ")SummarizeSparkApplicationExecutorsRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(dataproc.googleapis.com/SparkApplication\0226\n"
+          + "\006parent\030\002 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035dataproc.googleapis.com/Batch\"\311\002\n"
+          + "*SummarizeSparkApplicationExecutorsResponse\022\026\n"
+          + "\016application_id\030\001 \001(\t\022V\n"
+          + "\027active_executor_summary\030\002 \001(\01325.goo"
+          + "gle.cloud.dataproc.v1.ConsolidatedExecutorSummary\022T\n"
+          + "\025dead_executor_summary\030\003 \001(\013"
+          + "25.google.cloud.dataproc.v1.ConsolidatedExecutorSummary\022U\n"
+          + "\026total_executor_summary\030\004"
+          + " \001(\01325.google.cloud.dataproc.v1.ConsolidatedExecutorSummary\"\333\001\n"
+          + "-SearchSparkApplicationNativeSqlQueriesRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(dataproc.googleapis.com/SparkApplication\0226\n"
+          + "\006parent\030\002 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035dataproc.googleapis.com/Batch\022\027\n"
+          + "\tpage_size\030\003 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\004 \001(\tB\004\342A\001\001\"\261\001\n"
+          + ".SearchSparkApplicationNativeSqlQueriesResponse\022f\n"
+          + "$spark_application_native_sql_queries\030\001 \003(\01322.google.cloud.dat"
+          + "aproc.v1.NativeSqlExecutionUiDataB\004\342A\001\003\022\027\n"
+          + "\017next_page_token\030\002 \001(\t\"\302\001\n"
+          + "+AccessSparkApplicationNativeSqlQueryRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(dataproc.googleapis.com/SparkApplication\0226\n"
+          + "\006parent\030\002 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035dataproc.googleapis.com/Batch\022\032\n"
+          + "\014execution_id\030\003 \001(\003B\004\342A\001\002\"z\n"
+          + ",AccessSparkApplicationNativeSqlQueryResponse\022J\n"
+          + "\016execution_data\030\001"
+          + " \001(\01322.google.cloud.dataproc.v1.NativeSqlExecutionUiData\"\247\001\n"
+          + ",AccessSparkApplicationNativeBuildInfoRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(dataproc.googleapis.com/SparkApplication\0226\n"
+          + "\006parent\030\002 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035dataproc.googleapis.com/Batch\"t\n"
+          + "-AccessSparkApplicationNativeBuildInfoResponse\022C\n\n"
+          + "build_info\030\001 \001(\0132/.google.cloud.dataproc.v1.NativeBuildInfoUiData2\2768\n"
           + "\017BatchController\022\352\001\n"
-          + "\013CreateBatch\022,.google.cloud.dataproc.v1.CreateBatchRe"
-          + "quest\032\035.google.longrunning.Operation\"\215\001\312A8\n"
-          + "\005Batch\022/google.cloud.dataproc.v1.Batc"
-          + "hOperationMetadata\332A\025parent,batch,batch_"
-          + "id\202\323\344\223\0024\"+/v1/{parent=projects/*/locations/*}/batches:\005batch\022\222\001\n"
-          + "\010GetBatch\022).google.cloud.dataproc.v1.GetBatchRequest\032\037.g"
-          + "oogle.cloud.dataproc.v1.Batch\":\332A\004name\202\323"
-          + "\344\223\002-\022+/v1/{name=projects/*/locations/*/batches/*}\022\250\001\n"
-          + "\013ListBatches\022,.google.cloud.dataproc.v1.ListBatchesRequest\032-.google"
-          + ".cloud.dataproc.v1.ListBatchesResponse\"<"
-          + "\332A\006parent\202\323\344\223\002-\022+/v1/{parent=projects/*/locations/*}/batches\022\217\001\n"
-          + "\013DeleteBatch\022,.google.cloud.dataproc.v1.DeleteBatchReque"
-          + "st\032\026.google.protobuf.Empty\":\332A\004name\202\323\344\223\002"
-          + "-*+/v1/{name=projects/*/locations/*/batc"
-          + "hes/*}\032\250\001\312A\027dataproc.googleapis.com\322A\212\001h"
-          + "ttps://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/da"
-          + "taproc,https://www.googleapis.com/auth/dataproc.read-onlyBk\n"
-          + "\034com.google.cloud.dataproc.v1B\014BatchesProtoP\001Z;cloud.google."
-          + "com/go/dataproc/v2/apiv1/dataprocpb;dataprocpbb\006proto3"
+          + "\013CreateBatch\022,.google.c"
+          + "loud.dataproc.v1.CreateBatchRequest\032\035.google.longrunning.Operation\"\215\001\312A8\n"
+          + "\005Batch\022/google.cloud.dataproc.v1.BatchOperation"
+          + "Metadata\332A\025parent,batch,batch_id\202\323\344\223\0024\"+"
+          + "/v1/{parent=projects/*/locations/*}/batches:\005batch\022\222\001\n"
+          + "\010GetBatch\022).google.cloud.dataproc.v1.GetBatchRequest\032\037.google.clou"
+          + "d.dataproc.v1.Batch\":\332A\004name\202\323\344\223\002-\022+/v1/"
+          + "{name=projects/*/locations/*/batches/*}\022\250\001\n"
+          + "\013ListBatches\022,.google.cloud.dataproc.v1.ListBatchesRequest\032-.google.cloud.dat"
+          + "aproc.v1.ListBatchesResponse\"<\332A\006parent\202"
+          + "\323\344\223\002-\022+/v1/{parent=projects/*/locations/*}/batches\022\217\001\n"
+          + "\013DeleteBatch\022,.google.cloud.dataproc.v1.DeleteBatchRequest\032\026.googl"
+          + "e.protobuf.Empty\":\332A\004name\202\323\344\223\002-*+/v1/{name=projects/*/locations/*/batches/*}\022\347\001\n"
+          + "\027SearchSparkApplications\0228.google.cloud.dataproc.v1.SearchSparkApplicationsReque"
+          + "st\0329.google.cloud.dataproc.v1.SearchSpar"
+          + "kApplicationsResponse\"W\332A\006parent\202\323\344\223\002H\022F"
+          + "/v1/{parent=projects/*/locations/*/batches/*}/sparkApplications:search\022\351\001\n"
+          + "\026AccessSparkApplication\0227.google.cloud.datapro"
+          + "c.v1.AccessSparkApplicationRequest\0328.google.cloud.dataproc.v1.AccessSparkApplica"
+          + "tionResponse\"\\\332A\013name,parent\202\323\344\223\002H\022F/v1/"
+          + "{name=projects/*/locations/*/batches/*/sparkApplications/*}:access\022\371\001\n"
+          + "\032SearchSparkApplicationJobs\022;.google.cloud.datapro"
+          + "c.v1.SearchSparkApplicationJobsRequest\032<.google.cloud.dataproc.v1.SearchSparkApp"
+          + "licationJobsResponse\"`\332A\013name,parent\202\323\344\223"
+          + "\002L\022J/v1/{name=projects/*/locations/*/bat"
+          + "ches/*/sparkApplications/*}:searchJobs\022\374\001\n"
+          + "\031AccessSparkApplicationJob\022:.google.cloud.dataproc.v1.AccessSparkApplicationJo"
+          + "bRequest\032;.google.cloud.dataproc.v1.Acce"
+          + "ssSparkApplicationJobResponse\"f\332A\022name,p"
+          + "arent,job_id\202\323\344\223\002K\022I/v1/{name=projects/*"
+          + "/locations/*/batches/*/sparkApplications/*}:accessJob\022\201\002\n"
+          + "\034SearchSparkApplicationStages\022=.google.cloud.dataproc.v1.Search"
+          + "SparkApplicationStagesRequest\032>.google.cloud.dataproc.v1.SearchSparkApplicationS"
+          + "tagesResponse\"b\332A\013name,parent\202\323\344\223\002N\022L/v1"
+          + "/{name=projects/*/locations/*/batches/*/sparkApplications/*}:searchStages\022\246\002\n"
+          + "#SearchSparkApplicationStageAttempts\022D.google.cloud.dataproc.v1.SearchSparkApplicat"
+          + "ionStageAttemptsRequest\032E.google.cloud.dataproc.v1.SearchSparkApplicationStageAt"
+          + "temptsResponse\"r\332A\024name,parent,stage_id\202"
+          + "\323\344\223\002U\022S/v1/{name=projects/*/locations/*/"
+          + "batches/*/sparkApplications/*}:searchStageAttempts\022\264\002\n"
+          + "\"AccessSparkApplicationStageAttempt\022C.google.cloud.dataproc.v1.Acc"
+          + "essSparkApplicationStageAttemptRequest\032D.google.cloud.dataproc.v1.AccessSparkApp"
+          + "licationStageAttemptResponse\"\202\001\332A%name,p"
+          + "arent,stage_id,stage_attempt_id\202\323\344\223\002T\022R/"
+          + "v1/{name=projects/*/locations/*/batches/"
+          + "*/sparkApplications/*}:accessStageAttempt\022\310\002\n"
+          + "\'SearchSparkApplicationStageAttemptTasks\022H.google.cloud.dataproc.v1.SearchS"
+          + "parkApplicationStageAttemptTasksRequest\032I.google.cloud.dataproc.v1.SearchSparkAp"
+          + "plicationStageAttemptTasksResponse\"\207\001\332A%"
+          + "name,parent,stage_id,stage_attempt_id\202\323\344"
+          + "\223\002Y\022W/v1/{name=projects/*/locations/*/ba"
+          + "tches/*/sparkApplications/*}:searchStageAttemptTasks\022\215\002\n"
+          + "\037SearchSparkApplicationExecutors\022@.google.cloud.dataproc.v1.Sear"
+          + "chSparkApplicationExecutorsRequest\032A.google.cloud.dataproc.v1.SearchSparkApplica"
+          + "tionExecutorsResponse\"e\332A\013name,parent\202\323\344"
+          + "\223\002Q\022O/v1/{name=projects/*/locations/*/ba"
+          + "tches/*/sparkApplications/*}:searchExecutors\022\324\002\n"
+          + "*SearchSparkApplicationExecutorStageSummary\022K.google.cloud.dataproc.v1.S"
+          + "earchSparkApplicationExecutorStageSummaryRequest\032L.google.cloud.dataproc.v1.Sear"
+          + "chSparkApplicationExecutorStageSummaryRe"
+          + "sponse\"\212\001\332A%name,parent,stage_id,stage_a"
+          + "ttempt_id\202\323\344\223\002\\\022Z/v1/{name=projects/*/lo"
+          + "cations/*/batches/*/sparkApplications/*}:searchExecutorStageSummary\022\221\002\n"
+          + " SearchSparkApplicationSqlQueries\022A.google.cloud."
+          + "dataproc.v1.SearchSparkApplicationSqlQueriesRequest\032B.google.cloud.dataproc.v1.S"
+          + "earchSparkApplicationSqlQueriesResponse\""
+          + "f\332A\013name,parent\202\323\344\223\002R\022P/v1/{name=project"
+          + "s/*/locations/*/batches/*/sparkApplications/*}:searchSqlQueries\022\226\002\n"
+          + "\036AccessSparkApplicationSqlQuery\022?.google.cloud.datapr"
+          + "oc.v1.AccessSparkApplicationSqlQueryRequest\032@.google.cloud.dataproc.v1.AccessSpa"
+          + "rkApplicationSqlQueryResponse\"q\332A\030name,p"
+          + "arent,execution_id\202\323\344\223\002P\022N/v1/{name=proj"
+          + "ects/*/locations/*/batches/*/sparkApplications/*}:accessSqlQuery\022\260\002\n"
+          + "\'AccessSparkApplicationSqlSparkPlanGraph\022H.google.cl"
+          + "oud.dataproc.v1.AccessSparkApplicationSqlSparkPlanGraphRequest\032I.google.cloud.da"
+          + "taproc.v1.AccessSparkApplicationSqlSpark"
+          + "PlanGraphResponse\"p\332A\030name,parent,execut"
+          + "ion_id\202\323\344\223\002O\022M/v1/{name=projects/*/locat"
+          + "ions/*/batches/*/sparkApplications/*}:ac",
+      "cessSqlPlan\022\301\002\n,AccessSparkApplicationSt"
+          + "ageRddOperationGraph\022M.google.cloud.data"
+          + "proc.v1.AccessSparkApplicationStageRddOp"
+          + "erationGraphRequest\032N.google.cloud.datap"
+          + "roc.v1.AccessSparkApplicationStageRddOpe"
+          + "rationGraphResponse\"r\332A\024name,parent,stag"
+          + "e_id\202\323\344\223\002U\022S/v1/{name=projects/*/locatio"
+          + "ns/*/batches/*/sparkApplications/*}:acce"
+          + "ssStageRddGraph\022\245\002\n%AccessSparkApplicati"
+          + "onEnvironmentInfo\022F.google.cloud.datapro"
+          + "c.v1.AccessSparkApplicationEnvironmentIn"
+          + "foRequest\032G.google.cloud.dataproc.v1.Acc"
+          + "essSparkApplicationEnvironmentInfoRespon"
+          + "se\"k\332A\013name,parent\202\323\344\223\002W\022U/v1/{name=proj"
+          + "ects/*/locations/*/batches/*/sparkApplic"
+          + "ations/*}:accessEnvironmentInfo\022\205\002\n\035Summ"
+          + "arizeSparkApplicationJobs\022>.google.cloud"
+          + ".dataproc.v1.SummarizeSparkApplicationJo"
+          + "bsRequest\032?.google.cloud.dataproc.v1.Sum"
+          + "marizeSparkApplicationJobsResponse\"c\332A\013n"
+          + "ame,parent\202\323\344\223\002O\022M/v1/{name=projects/*/l"
+          + "ocations/*/batches/*/sparkApplications/*"
+          + "}:summarizeJobs\022\215\002\n\037SummarizeSparkApplic"
+          + "ationStages\022@.google.cloud.dataproc.v1.S"
+          + "ummarizeSparkApplicationStagesRequest\032A."
+          + "google.cloud.dataproc.v1.SummarizeSparkA"
+          + "pplicationStagesResponse\"e\332A\013name,parent"
+          + "\202\323\344\223\002Q\022O/v1/{name=projects/*/locations/*"
+          + "/batches/*/sparkApplications/*}:summariz"
+          + "eStages\022\324\002\n*SummarizeSparkApplicationSta"
+          + "geAttemptTasks\022K.google.cloud.dataproc.v"
+          + "1.SummarizeSparkApplicationStageAttemptT"
+          + "asksRequest\032L.google.cloud.dataproc.v1.S"
+          + "ummarizeSparkApplicationStageAttemptTask"
+          + "sResponse\"\212\001\332A%name,parent,stage_id,stag"
+          + "e_attempt_id\202\323\344\223\002\\\022Z/v1/{name=projects/*"
+          + "/locations/*/batches/*/sparkApplications"
+          + "/*}:summarizeStageAttemptTasks\022\231\002\n\"Summa"
+          + "rizeSparkApplicationExecutors\022C.google.c"
+          + "loud.dataproc.v1.SummarizeSparkApplicati"
+          + "onExecutorsRequest\032D.google.cloud.datapr"
+          + "oc.v1.SummarizeSparkApplicationExecutors"
+          + "Response\"h\332A\013name,parent\202\323\344\223\002T\022R/v1/{nam"
+          + "e=projects/*/locations/*/batches/*/spark"
+          + "Applications/*}:summarizeExecutors\022\251\002\n&S"
+          + "earchSparkApplicationNativeSqlQueries\022G."
+          + "google.cloud.dataproc.v1.SearchSparkAppl"
+          + "icationNativeSqlQueriesRequest\032H.google."
+          + "cloud.dataproc.v1.SearchSparkApplication"
+          + "NativeSqlQueriesResponse\"l\332A\013name,parent"
+          + "\202\323\344\223\002X\022V/v1/{name=projects/*/locations/*"
+          + "/batches/*/sparkApplications/*}:searchNa"
+          + "tiveSqlQueries\022\256\002\n$AccessSparkApplicatio"
+          + "nNativeSqlQuery\022E.google.cloud.dataproc."
+          + "v1.AccessSparkApplicationNativeSqlQueryR"
+          + "equest\032F.google.cloud.dataproc.v1.Access"
+          + "SparkApplicationNativeSqlQueryResponse\"w"
+          + "\332A\030name,parent,execution_id\202\323\344\223\002V\022T/v1/{"
+          + "name=projects/*/locations/*/batches/*/sp"
+          + "arkApplications/*}:accessNativeSqlQuery\022"
+          + "\245\002\n%AccessSparkApplicationNativeBuildInf"
+          + "o\022F.google.cloud.dataproc.v1.AccessSpark"
+          + "ApplicationNativeBuildInfoRequest\032G.goog"
+          + "le.cloud.dataproc.v1.AccessSparkApplicat"
+          + "ionNativeBuildInfoResponse\"k\332A\013name,pare"
+          + "nt\202\323\344\223\002W\022U/v1/{name=projects/*/locations"
+          + "/*/batches/*/sparkApplications/*}:access"
+          + "NativeBuildInfo\032\250\001\312A\027dataproc.googleapis"
+          + ".com\322A\212\001https://www.googleapis.com/auth/"
+          + "cloud-platform,https://www.googleapis.co"
+          + "m/auth/dataproc,https://www.googleapis.c"
+          + "om/auth/dataproc.read-onlyBk\n\034com.google"
+          + ".cloud.dataproc.v1B\014BatchesProtoP\001Z;clou"
+          + "d.google.com/go/dataproc/v2/apiv1/datapr"
+          + "ocpb;dataprocpbb\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -264,8 +811,10 @@ public final class BatchesProto extends com.google.protobuf.GeneratedFile {
               com.google.api.FieldBehaviorProto.getDescriptor(),
               com.google.api.ResourceProto.getDescriptor(),
               com.google.cloud.dataproc.v1.SharedProto.getDescriptor(),
+              com.google.cloud.dataproc.v1.SparkCommonProto.getDescriptor(),
               com.google.longrunning.OperationsProto.getDescriptor(),
               com.google.protobuf.EmptyProto.getDescriptor(),
+              com.google.protobuf.FieldMaskProto.getDescriptor(),
               com.google.protobuf.TimestampProto.getDescriptor(),
             });
     internal_static_google_cloud_dataproc_v1_CreateBatchRequest_descriptor =
@@ -421,14 +970,371 @@ public final class BatchesProto extends com.google.protobuf.GeneratedFile {
             new java.lang.String[] {
               "Key", "Value",
             });
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationsRequest_descriptor =
+        getDescriptor().getMessageType(11);
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationsRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SearchSparkApplicationsRequest_descriptor,
+            new java.lang.String[] {
+              "Parent", "PageSize", "PageToken",
+            });
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationsResponse_descriptor =
+        getDescriptor().getMessageType(12);
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationsResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SearchSparkApplicationsResponse_descriptor,
+            new java.lang.String[] {
+              "SparkApplications", "NextPageToken",
+            });
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationRequest_descriptor =
+        getDescriptor().getMessageType(13);
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_AccessSparkApplicationRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "Parent",
+            });
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationResponse_descriptor =
+        getDescriptor().getMessageType(14);
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_AccessSparkApplicationResponse_descriptor,
+            new java.lang.String[] {
+              "Application",
+            });
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationJobsRequest_descriptor =
+        getDescriptor().getMessageType(15);
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationJobsRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SearchSparkApplicationJobsRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "Parent", "JobStatus", "PageSize", "PageToken",
+            });
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationJobsResponse_descriptor =
+        getDescriptor().getMessageType(16);
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationJobsResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SearchSparkApplicationJobsResponse_descriptor,
+            new java.lang.String[] {
+              "SparkApplicationJobs", "NextPageToken",
+            });
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationJobRequest_descriptor =
+        getDescriptor().getMessageType(17);
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationJobRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_AccessSparkApplicationJobRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "Parent", "JobId",
+            });
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationJobResponse_descriptor =
+        getDescriptor().getMessageType(18);
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationJobResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_AccessSparkApplicationJobResponse_descriptor,
+            new java.lang.String[] {
+              "JobData",
+            });
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStagesRequest_descriptor =
+        getDescriptor().getMessageType(19);
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStagesRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStagesRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "Parent", "StageStatus", "PageSize", "PageToken", "SummaryMetricsMask",
+            });
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStagesResponse_descriptor =
+        getDescriptor().getMessageType(20);
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStagesResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStagesResponse_descriptor,
+            new java.lang.String[] {
+              "SparkApplicationStages", "NextPageToken",
+            });
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStageAttemptsRequest_descriptor =
+        getDescriptor().getMessageType(21);
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStageAttemptsRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStageAttemptsRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "Parent", "StageId", "PageSize", "PageToken", "SummaryMetricsMask",
+            });
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStageAttemptsResponse_descriptor =
+        getDescriptor().getMessageType(22);
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStageAttemptsResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStageAttemptsResponse_descriptor,
+            new java.lang.String[] {
+              "SparkApplicationStageAttempts", "NextPageToken",
+            });
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationStageAttemptRequest_descriptor =
+        getDescriptor().getMessageType(23);
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationStageAttemptRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_AccessSparkApplicationStageAttemptRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "Parent", "StageId", "StageAttemptId", "SummaryMetricsMask",
+            });
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationStageAttemptResponse_descriptor =
+        getDescriptor().getMessageType(24);
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationStageAttemptResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_AccessSparkApplicationStageAttemptResponse_descriptor,
+            new java.lang.String[] {
+              "StageData",
+            });
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStageAttemptTasksRequest_descriptor =
+        getDescriptor().getMessageType(25);
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStageAttemptTasksRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStageAttemptTasksRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "Parent", "StageId", "StageAttemptId", "PageSize", "PageToken",
+            });
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStageAttemptTasksResponse_descriptor =
+        getDescriptor().getMessageType(26);
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStageAttemptTasksResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SearchSparkApplicationStageAttemptTasksResponse_descriptor,
+            new java.lang.String[] {
+              "SparkApplicationStageAttemptTasks", "NextPageToken",
+            });
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationExecutorsRequest_descriptor =
+        getDescriptor().getMessageType(27);
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationExecutorsRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SearchSparkApplicationExecutorsRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "Parent", "ExecutorStatus", "PageSize", "PageToken",
+            });
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationExecutorsResponse_descriptor =
+        getDescriptor().getMessageType(28);
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationExecutorsResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SearchSparkApplicationExecutorsResponse_descriptor,
+            new java.lang.String[] {
+              "SparkApplicationExecutors", "NextPageToken",
+            });
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationExecutorStageSummaryRequest_descriptor =
+        getDescriptor().getMessageType(29);
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationExecutorStageSummaryRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SearchSparkApplicationExecutorStageSummaryRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "Parent", "StageId", "StageAttemptId", "PageSize", "PageToken",
+            });
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationExecutorStageSummaryResponse_descriptor =
+        getDescriptor().getMessageType(30);
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationExecutorStageSummaryResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SearchSparkApplicationExecutorStageSummaryResponse_descriptor,
+            new java.lang.String[] {
+              "SparkApplicationStageExecutors", "NextPageToken",
+            });
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationSqlQueriesRequest_descriptor =
+        getDescriptor().getMessageType(31);
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationSqlQueriesRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SearchSparkApplicationSqlQueriesRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "Parent", "Details", "PlanDescription", "PageSize", "PageToken",
+            });
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationSqlQueriesResponse_descriptor =
+        getDescriptor().getMessageType(32);
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationSqlQueriesResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SearchSparkApplicationSqlQueriesResponse_descriptor,
+            new java.lang.String[] {
+              "SparkApplicationSqlQueries", "NextPageToken",
+            });
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationSqlQueryRequest_descriptor =
+        getDescriptor().getMessageType(33);
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationSqlQueryRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_AccessSparkApplicationSqlQueryRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "Parent", "ExecutionId", "Details", "PlanDescription",
+            });
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationSqlQueryResponse_descriptor =
+        getDescriptor().getMessageType(34);
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationSqlQueryResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_AccessSparkApplicationSqlQueryResponse_descriptor,
+            new java.lang.String[] {
+              "ExecutionData",
+            });
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationSqlSparkPlanGraphRequest_descriptor =
+        getDescriptor().getMessageType(35);
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationSqlSparkPlanGraphRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_AccessSparkApplicationSqlSparkPlanGraphRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "Parent", "ExecutionId",
+            });
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationSqlSparkPlanGraphResponse_descriptor =
+        getDescriptor().getMessageType(36);
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationSqlSparkPlanGraphResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_AccessSparkApplicationSqlSparkPlanGraphResponse_descriptor,
+            new java.lang.String[] {
+              "SparkPlanGraph",
+            });
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationStageRddOperationGraphRequest_descriptor =
+        getDescriptor().getMessageType(37);
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationStageRddOperationGraphRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_AccessSparkApplicationStageRddOperationGraphRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "Parent", "StageId",
+            });
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationStageRddOperationGraphResponse_descriptor =
+        getDescriptor().getMessageType(38);
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationStageRddOperationGraphResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_AccessSparkApplicationStageRddOperationGraphResponse_descriptor,
+            new java.lang.String[] {
+              "RddOperationGraph",
+            });
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationEnvironmentInfoRequest_descriptor =
+        getDescriptor().getMessageType(39);
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationEnvironmentInfoRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_AccessSparkApplicationEnvironmentInfoRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "Parent",
+            });
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationEnvironmentInfoResponse_descriptor =
+        getDescriptor().getMessageType(40);
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationEnvironmentInfoResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_AccessSparkApplicationEnvironmentInfoResponse_descriptor,
+            new java.lang.String[] {
+              "ApplicationEnvironmentInfo",
+            });
+    internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationJobsRequest_descriptor =
+        getDescriptor().getMessageType(41);
+    internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationJobsRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationJobsRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "Parent",
+            });
+    internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationJobsResponse_descriptor =
+        getDescriptor().getMessageType(42);
+    internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationJobsResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationJobsResponse_descriptor,
+            new java.lang.String[] {
+              "JobsSummary",
+            });
+    internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationStagesRequest_descriptor =
+        getDescriptor().getMessageType(43);
+    internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationStagesRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationStagesRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "Parent",
+            });
+    internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationStagesResponse_descriptor =
+        getDescriptor().getMessageType(44);
+    internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationStagesResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationStagesResponse_descriptor,
+            new java.lang.String[] {
+              "StagesSummary",
+            });
+    internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationStageAttemptTasksRequest_descriptor =
+        getDescriptor().getMessageType(45);
+    internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationStageAttemptTasksRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationStageAttemptTasksRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "Parent", "StageId", "StageAttemptId",
+            });
+    internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationStageAttemptTasksResponse_descriptor =
+        getDescriptor().getMessageType(46);
+    internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationStageAttemptTasksResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationStageAttemptTasksResponse_descriptor,
+            new java.lang.String[] {
+              "StageAttemptTasksSummary",
+            });
+    internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationExecutorsRequest_descriptor =
+        getDescriptor().getMessageType(47);
+    internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationExecutorsRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationExecutorsRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "Parent",
+            });
+    internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationExecutorsResponse_descriptor =
+        getDescriptor().getMessageType(48);
+    internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationExecutorsResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SummarizeSparkApplicationExecutorsResponse_descriptor,
+            new java.lang.String[] {
+              "ApplicationId",
+              "ActiveExecutorSummary",
+              "DeadExecutorSummary",
+              "TotalExecutorSummary",
+            });
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationNativeSqlQueriesRequest_descriptor =
+        getDescriptor().getMessageType(49);
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationNativeSqlQueriesRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SearchSparkApplicationNativeSqlQueriesRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "Parent", "PageSize", "PageToken",
+            });
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationNativeSqlQueriesResponse_descriptor =
+        getDescriptor().getMessageType(50);
+    internal_static_google_cloud_dataproc_v1_SearchSparkApplicationNativeSqlQueriesResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_SearchSparkApplicationNativeSqlQueriesResponse_descriptor,
+            new java.lang.String[] {
+              "SparkApplicationNativeSqlQueries", "NextPageToken",
+            });
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationNativeSqlQueryRequest_descriptor =
+        getDescriptor().getMessageType(51);
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationNativeSqlQueryRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_AccessSparkApplicationNativeSqlQueryRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "Parent", "ExecutionId",
+            });
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationNativeSqlQueryResponse_descriptor =
+        getDescriptor().getMessageType(52);
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationNativeSqlQueryResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_AccessSparkApplicationNativeSqlQueryResponse_descriptor,
+            new java.lang.String[] {
+              "ExecutionData",
+            });
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationNativeBuildInfoRequest_descriptor =
+        getDescriptor().getMessageType(53);
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationNativeBuildInfoRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_AccessSparkApplicationNativeBuildInfoRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "Parent",
+            });
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationNativeBuildInfoResponse_descriptor =
+        getDescriptor().getMessageType(54);
+    internal_static_google_cloud_dataproc_v1_AccessSparkApplicationNativeBuildInfoResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataproc_v1_AccessSparkApplicationNativeBuildInfoResponse_descriptor,
+            new java.lang.String[] {
+              "BuildInfo",
+            });
     descriptor.resolveAllFeaturesImmutable();
     com.google.api.AnnotationsProto.getDescriptor();
     com.google.api.ClientProto.getDescriptor();
     com.google.api.FieldBehaviorProto.getDescriptor();
     com.google.api.ResourceProto.getDescriptor();
     com.google.cloud.dataproc.v1.SharedProto.getDescriptor();
+    com.google.cloud.dataproc.v1.SparkCommonProto.getDescriptor();
     com.google.longrunning.OperationsProto.getDescriptor();
     com.google.protobuf.EmptyProto.getDescriptor();
+    com.google.protobuf.FieldMaskProto.getDescriptor();
     com.google.protobuf.TimestampProto.getDescriptor();
     com.google.protobuf.ExtensionRegistry registry =
         com.google.protobuf.ExtensionRegistry.newInstance();
