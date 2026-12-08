@@ -66,6 +66,17 @@ final class StorageErrorTypeMapper {
   static final String STATUS_AUTHENTICATION_ERROR = "AUTHENTICATION_ERROR";
   static final String STATUS_CHECKSUM_MISMATCH = "CHECKSUM_MISMATCH";
 
+  /**
+   * Returns {@code true} if {@code errorType} represents a pre-server client/network failure (auth,
+   * TLS, DNS, or connection error).
+   */
+  static boolean isPreServerErrorType(String errorType) {
+    return STATUS_AUTHENTICATION_ERROR.equals(errorType)
+        || STATUS_TLS_FAILURE.equals(errorType)
+        || STATUS_DNS_FAILURE.equals(errorType)
+        || STATUS_CONNECTION_ERROR.equals(errorType);
+  }
+
   static String mapGrpcStatus(@Nullable Status status) {
     return mapGrpcStatus(status, 0);
   }
@@ -171,12 +182,17 @@ final class StorageErrorTypeMapper {
   /**
    * Extracts a positive HTTP response status code as a {@link Long} from the causal chain of {@code
    * t} (inspecting {@link StorageException} and {@link HttpResponseException}), bounded by {@link
-   * #MAX_CAUSE_DEPTH}, or returns {@code null} if no positive HTTP status code is found.
+   * #MAX_CAUSE_DEPTH}, or returns {@code null} if no positive HTTP status code is found or if an
+   * authentication exception is reached first (so token-endpoint HTTP errors are not treated as GCS
+   * responses).
    */
   static @Nullable Long extractHttpStatusCode(@Nullable Throwable t) {
     Throwable curr = t;
     int depth = 0;
     while (curr != null && depth < MAX_CAUSE_DEPTH) {
+      if (isAuthException(curr)) {
+        return null;
+      }
       if (curr instanceof StorageException) {
         int code = ((StorageException) curr).getCode();
         if (code > 0) {

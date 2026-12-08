@@ -56,6 +56,7 @@ final class StorageMetricsContext {
   private final Attributes baseAttributes;
   private final boolean recordOperationOnRetrierExit;
   private final AtomicBoolean operationRecorded = new AtomicBoolean(false);
+  private final AtomicBoolean httpResponseReceived = new AtomicBoolean(false);
   private final AtomicInteger attemptCount = new AtomicInteger(0);
   private final AtomicLong requestBytes = new AtomicLong(0L);
   private final AtomicLong responseBytes = new AtomicLong(0L);
@@ -303,6 +304,13 @@ final class StorageMetricsContext {
         putAttemptStatusCodes(builder, e, StorageErrorTypeMapper.STATUS_UNKNOWN, defaultHttpStatus);
         metrics.getAttempts().add(1, builder.build());
       }
+      if (e != null
+          && "http".equals(baseAttributes.get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
+          && !httpResponseReceived.get()
+          && StorageErrorTypeMapper.extractHttpStatusCode(e) == null
+          && StorageErrorTypeMapper.isPreServerErrorType(errorType)) {
+        metrics.recordServerUnreached(otelContext, operationName, networkPath, errorType);
+      }
     }
   }
 
@@ -457,6 +465,14 @@ final class StorageMetricsContext {
   GrpcCallContext attach(@Nullable GrpcCallContext context) {
     GrpcCallContext callContext = context != null ? context : GrpcCallContext.createDefault();
     return callContext.withCallOptions(attach(callContext.getCallOptions()));
+  }
+
+  void resetHttpResponseReceived() {
+    httpResponseReceived.set(false);
+  }
+
+  void markHttpResponseReceived() {
+    httpResponseReceived.set(true);
   }
 
   int incrementAttempts() {
