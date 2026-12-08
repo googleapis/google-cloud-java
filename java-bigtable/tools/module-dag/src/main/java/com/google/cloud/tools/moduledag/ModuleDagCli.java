@@ -27,10 +27,9 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
-import java.util.Set;
 import java.util.StringJoiner;
 
-/** CLI entrypoint for managing and querying {@code module-dag.json}. */
+/** CLI entrypoint for generating and verifying {@code module-dag.json}. */
 public final class ModuleDagCli {
   private final PrintStream stdout;
   private final PrintStream stderr;
@@ -106,10 +105,6 @@ public final class ModuleDagCli {
         return runUpdate(repoRoot, dagFile, commandArgs);
       case "verify":
         return runVerify(repoRoot, dagFile, commandArgs);
-      case "dependencies":
-        return runQuery(dagFile, commandArgs, true);
-      case "dependents":
-        return runQuery(dagFile, commandArgs, false);
       default:
         stderr.println("Unknown command: " + command);
         printUsage(stderr);
@@ -196,74 +191,6 @@ public final class ModuleDagCli {
     return false;
   }
 
-  private int runQuery(Path dagFile, List<String> args, boolean queryDependencies)
-      throws IOException {
-    boolean includeSelf = false;
-    boolean topLevelOnly = false;
-    boolean commaSeparated = false;
-    List<String> rawTargets = new ArrayList<>();
-
-    for (String arg : args) {
-      if (isHelpFlag(arg)) {
-        printUsage(stdout);
-        return 0;
-      } else if ("--include-self".equals(arg)) {
-        includeSelf = true;
-      } else if ("--top-level".equals(arg)) {
-        topLevelOnly = true;
-      } else if ("--comma".equals(arg)) {
-        commaSeparated = true;
-      } else if (arg.startsWith("-")) {
-        stderr.println("Unknown option: " + arg);
-        return 2;
-      } else {
-        rawTargets.add(arg);
-      }
-    }
-
-    List<Path> targetDirs = parseTargetModuleDirs(rawTargets);
-    if (targetDirs.isEmpty()) {
-      stderr.println("At least one target module is required");
-      return 2;
-    }
-
-    ModuleDag dag = readDagFile(dagFile);
-    Set<Path> resultDirs =
-        queryDependencies
-            ? dag.dependencies(targetDirs, includeSelf)
-            : dag.dependents(targetDirs, includeSelf);
-
-    Collection<Path> outputDirs = topLevelOnly ? ModuleDag.toTopLevelDirs(resultDirs) : resultDirs;
-    if (commaSeparated) {
-      StringJoiner joiner = new StringJoiner(",");
-      for (Path dir : outputDirs) {
-        String formatted = ModuleDag.toUnixPathString(dir);
-        if (!formatted.isEmpty()) {
-          joiner.add(formatted);
-        }
-      }
-      if (joiner.length() > 0) {
-        stdout.println(joiner);
-      }
-    } else {
-      for (Path dir : outputDirs) {
-        String formatted = ModuleDag.toUnixPathString(dir);
-        if (!formatted.isEmpty()) {
-          stdout.println(formatted);
-        }
-      }
-    }
-    return 0;
-  }
-
-  private static ModuleDag readDagFile(Path dagFile) throws IOException {
-    try {
-      return DagJsonCodec.read(dagFile);
-    } catch (IllegalArgumentException e) {
-      throw new IllegalStateException("Invalid DAG file " + dagFile + ": " + e.getMessage(), e);
-    }
-  }
-
   private static boolean isHelpFlag(String arg) {
     return "--help".equals(arg) || "-h".equals(arg);
   }
@@ -290,15 +217,9 @@ public final class ModuleDagCli {
   }
 
   private static void printUsage(PrintStream stream) {
-    stream.println(
-        "Usage: module-dag [--repo-root DIR] [--dag-file FILE] <command> [options] [targets...]");
+    stream.println("Usage: module-dag [--repo-root DIR] [--dag-file FILE] <command> [targets...]");
     stream.println("Commands:");
-    stream.println(
-        "  update                                               Regenerate module-dag.json");
-    stream.println(
-        "  verify [targets...]                                  Verify full repo or target"
-            + " closure");
-    stream.println("  dependencies [--include-self] [--top-level] [--comma] <targets...>");
-    stream.println("  dependents   [--include-self] [--top-level] [--comma] <targets...>");
+    stream.println("  update                Regenerate module-dag.json");
+    stream.println("  verify [targets...]   Verify full repo or target closure");
   }
 }

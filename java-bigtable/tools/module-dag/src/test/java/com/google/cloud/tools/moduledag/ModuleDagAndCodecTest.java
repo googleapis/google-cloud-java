@@ -22,52 +22,15 @@ import static org.junit.Assert.assertThrows;
 import com.google.cloud.tools.moduledag.model.MavenCoordinate;
 import com.google.cloud.tools.moduledag.model.ModuleDag;
 import com.google.cloud.tools.moduledag.model.ModuleNode;
-import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
-import org.junit.Rule;
 import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
 
 /** Unit tests for {@link MavenCoordinate}, {@link ModuleDag}, and {@link DagJsonCodec}. */
 public class ModuleDagAndCodecTest {
-
-  @Rule public TemporaryFolder tempFolder = new TemporaryFolder();
-
-  @Test
-  public void dependenciesAndDependents_queriesMatchGraph() throws IOException {
-    Path repoRoot = TestFixtures.createMiniMonorepo(tempFolder.newFolder("repo").toPath());
-    ModuleDag dag = new PomGraphBuilder().buildFull(repoRoot);
-
-    assertThat(dag.dependencies(Collections.singletonList(Paths.get("svc-a")), false))
-        .containsExactly(
-            Paths.get("core-lib"), Paths.get("shared-bom"), Paths.get("shared-parent"));
-    assertThat(dag.dependencies(Collections.singletonList(Paths.get("svc-a")), true))
-        .containsExactly(
-            Paths.get("core-lib"),
-            Paths.get("shared-bom"),
-            Paths.get("shared-parent"),
-            Paths.get("svc-a"),
-            Paths.get("svc-a/client"));
-    assertThat(
-            ModuleDag.toTopLevelDirs(
-                dag.dependencies(Collections.singletonList(Paths.get("svc-a")), true)))
-        .containsExactly(
-            Paths.get("core-lib"),
-            Paths.get("shared-bom"),
-            Paths.get("shared-parent"),
-            Paths.get("svc-a"));
-
-    assertThat(dag.dependents(Collections.singletonList(Paths.get("svc-a")), false))
-        .containsExactly(Paths.get("svc-b/client"));
-    assertThat(
-            ModuleDag.toTopLevelDirs(
-                dag.dependents(Collections.singletonList(Paths.get("svc-a")), false)))
-        .containsExactly(Paths.get("svc-b"));
-  }
 
   @Test
   public void mavenCoordinateAndNormalizeModuleDir_validateInputs() {

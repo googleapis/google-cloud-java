@@ -40,9 +40,7 @@ public class ModuleDagCliTest {
     Path dagFile = repoRoot.resolve("module-dag.json");
 
     for (String[] helpArgs :
-        new String[][] {
-          {"-h"}, {"--help"}, {"update", "--help"}, {"verify", "-h"}, {"dependencies", "--help"}
-        }) {
+        new String[][] {{"-h"}, {"--help"}, {"update", "--help"}, {"verify", "-h"}}) {
       CliResult result = runCli(helpArgs);
       assertThat(result.exitCode).isEqualTo(0);
       assertThat(result.stdout).contains("Usage:");
@@ -59,13 +57,13 @@ public class ModuleDagCliTest {
   }
 
   @Test
-  public void cli_updateVerifyQueryAndRuntimeErrors() throws IOException {
+  public void cli_updateVerifyAndRuntimeErrors() throws IOException {
     Path repoRoot = TestFixtures.createMiniMonorepo(tempFolder.newFolder("repo").toPath());
     Path defaultDagFile = repoRoot.resolve("module-dag.json");
 
-    CliResult missingDag = runCli("--repo-root", repoRoot.toString(), "dependencies", "svc-a");
+    CliResult missingDag = runCli("--repo-root", repoRoot.toString(), "verify");
     assertThat(missingDag.exitCode).isEqualTo(1);
-    assertThat(missingDag.stderr).contains("File not found");
+    assertThat(missingDag.stderr).contains("DAG file does not exist");
 
     assertThat(runCli("--repo-root", repoRoot.toString(), "update").exitCode).isEqualTo(0);
     assertThat(Files.isRegularFile(defaultDagFile)).isTrue();
@@ -79,42 +77,10 @@ public class ModuleDagCliTest {
     assertThat(unknownVerify.stderr).contains("Unknown target module");
     assertThat(unknownVerify.stderr).doesNotContain("Run `update`");
 
-    CliResult depsResult =
-        runCli("--repo-root", repoRoot.toString(), "dependencies", "--comma", "svc-a");
-    assertThat(depsResult.exitCode).isEqualTo(0);
-    assertThat(depsResult.stdout.trim()).isEqualTo("core-lib,shared-bom,shared-parent");
-
-    CliResult includeSelfResult =
-        runCli(
-            "--repo-root",
-            repoRoot.toString(),
-            "dependencies",
-            "--include-self",
-            "--top-level",
-            "--comma",
-            "svc-a,pubsub-bom");
-    assertThat(includeSelfResult.exitCode).isEqualTo(0);
-    assertThat(includeSelfResult.stdout.trim())
-        .isEqualTo("core-lib,pubsub-bom,shared-bom,shared-parent,svc-a");
-
-    CliResult emptyDepsResult =
-        runCli("--repo-root", repoRoot.toString(), "dependencies", "--comma", "pubsub-bom");
-    assertThat(emptyDepsResult.exitCode).isEqualTo(0);
-    assertThat(emptyDepsResult.stdout).isEmpty();
-
-    CliResult dependentsResult =
-        runCli("--repo-root", repoRoot.toString(), "dependents", "--top-level", "svc-a");
-    assertThat(dependentsResult.exitCode).isEqualTo(0);
-    assertThat(dependentsResult.stdout.trim()).isEqualTo("svc-b");
-
-    CliResult unknownQuery = runCli("--repo-root", repoRoot.toString(), "dependencies", "missing");
-    assertThat(unknownQuery.exitCode).isEqualTo(2);
-    assertThat(unknownQuery.stderr).contains("Unknown module");
-
     Files.write(defaultDagFile, "{corrupt".getBytes(StandardCharsets.UTF_8));
-    CliResult corruptQuery = runCli("--repo-root", repoRoot.toString(), "dependencies", "svc-a");
-    assertThat(corruptQuery.exitCode).isEqualTo(1);
-    assertThat(corruptQuery.stderr).contains("Invalid DAG file");
+    CliResult corruptVerify = runCli("--repo-root", repoRoot.toString(), "verify");
+    assertThat(corruptVerify.exitCode).isEqualTo(1);
+    assertThat(corruptVerify.stderr).contains("Invalid DAG file");
   }
 
   private CliResult runCli(String... args) {

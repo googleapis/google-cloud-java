@@ -19,23 +19,15 @@ package com.google.cloud.tools.moduledag.model;
 import java.io.File;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
-import java.util.Deque;
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Set;
 import java.util.TreeMap;
-import java.util.TreeSet;
-import java.util.function.Function;
 
-/** Immutable monorepo module dependency DAG with forward and reverse graph queries. */
+/** Immutable monorepo module dependency DAG. */
 public final class ModuleDag {
   /** Relative module directory representing the repository root aggregator POM. */
   public static final Path ROOT_MODULE_DIR = Paths.get("");
@@ -46,7 +38,6 @@ public final class ModuleDag {
 
   private final Map<Path, ModuleNode> modulesByDir;
   private final Map<MavenCoordinate, Path> moduleDirByCoordinate;
-  private volatile Map<Path, Set<Path>> cachedDependentsByModuleDir;
 
   public ModuleDag(Map<Path, ModuleNode> modulesByDir) {
     Objects.requireNonNull(modulesByDir, "modulesByDir");
@@ -158,118 +149,5 @@ public final class ModuleDag {
   public static String displayPath(Path moduleDir) {
     Path normalized = normalizeModuleDir(moduleDir);
     return normalized.equals(ROOT_MODULE_DIR) ? "<root>" : toUnixPathString(normalized);
-  }
-
-  /** Returns the top-level directory segment of a module path, or {@link #ROOT_MODULE_DIR}. */
-  public static Path topLevelDir(Path moduleDir) {
-    Path normalized = normalizeModuleDir(moduleDir);
-    if (normalized.equals(ROOT_MODULE_DIR)) {
-      return ROOT_MODULE_DIR;
-    }
-    return normalized.getName(0);
-  }
-
-  /** Expands each target module recursively through its declared {@code children}. */
-  public Set<Path> expandTargets(Collection<Path> targetModuleDirs) {
-    Objects.requireNonNull(targetModuleDirs, "targetModuleDirs");
-    List<Path> initialTargets = new ArrayList<>(targetModuleDirs.size());
-    for (Path rawTarget : targetModuleDirs) {
-      Path targetDir = normalizeModuleDir(rawTarget);
-      if (!modulesByDir.containsKey(targetDir)) {
-        throw new IllegalArgumentException(
-            "Unknown module in DAG: '" + displayPath(targetDir) + "'");
-      }
-      initialTargets.add(targetDir);
-    }
-    return traverseBfs(
-        initialTargets,
-        dir -> {
-          ModuleNode node = modulesByDir.get(dir);
-          return node == null ? Collections.emptyList() : node.children();
-        });
-  }
-
-  /**
-   * Returns all modules transitively required to build {@code targetModuleDirs}.
-   *
-   * @param includeSelf whether to include {@code targetModuleDirs} and their own submodules.
-   */
-  public Set<Path> dependencies(Collection<Path> targetModuleDirs, boolean includeSelf) {
-    Set<Path> seedModuleDirs = expandTargets(targetModuleDirs);
-    Set<Path> visitedModuleDirs =
-        traverseBfs(
-            seedModuleDirs,
-            dir -> {
-              ModuleNode node = modulesByDir.get(dir);
-              return node == null ? Collections.emptySet() : node.dependencies();
-            });
-    if (!includeSelf) {
-      visitedModuleDirs.removeAll(seedModuleDirs);
-    }
-    return visitedModuleDirs;
-  }
-
-  /**
-   * Returns all modules that transitively depend on any module under {@code targetModuleDirs}.
-   *
-   * @param includeSelf whether to include {@code targetModuleDirs} and their own submodules.
-   */
-  public Set<Path> dependents(Collection<Path> targetModuleDirs, boolean includeSelf) {
-    Map<Path, Set<Path>> dependentsByModuleDir = getDependentsByModuleDir();
-    Set<Path> seedModuleDirs = expandTargets(targetModuleDirs);
-    Set<Path> visitedModuleDirs =
-        traverseBfs(
-            seedModuleDirs, dir -> dependentsByModuleDir.getOrDefault(dir, Collections.emptySet()));
-    if (!includeSelf) {
-      visitedModuleDirs.removeAll(seedModuleDirs);
-    }
-    return visitedModuleDirs;
-  }
-
-  private Map<Path, Set<Path>> getDependentsByModuleDir() {
-    Map<Path, Set<Path>> reverseMap = cachedDependentsByModuleDir;
-    if (reverseMap == null) {
-      reverseMap = new HashMap<>();
-      for (ModuleNode node : modulesByDir.values()) {
-        for (Path dependencyDir : node.dependencies()) {
-          reverseMap
-              .computeIfAbsent(dependencyDir, ignored -> new HashSet<>())
-              .add(node.moduleDir());
-        }
-      }
-      cachedDependentsByModuleDir = reverseMap;
-    }
-    return reverseMap;
-  }
-
-  private static Set<Path> traverseBfs(
-      Collection<Path> seedModuleDirs, Function<Path, Collection<Path>> neighborLookup) {
-    Set<Path> visitedModuleDirs = new TreeSet<>(UNIX_PATH_COMPARATOR);
-    Deque<Path> pendingModuleDirs = new ArrayDeque<>(seedModuleDirs);
-    while (!pendingModuleDirs.isEmpty()) {
-      Path currentDir = pendingModuleDirs.removeFirst();
-      if (!visitedModuleDirs.add(currentDir)) {
-        continue;
-      }
-      for (Path neighborDir : neighborLookup.apply(currentDir)) {
-        if (!visitedModuleDirs.contains(neighborDir)) {
-          pendingModuleDirs.addLast(neighborDir);
-        }
-      }
-    }
-    return visitedModuleDirs;
-  }
-
-  /** Collapses module paths to their unique non-empty top-level directories, sorted. */
-  public static Set<Path> toTopLevelDirs(Collection<Path> moduleDirs) {
-    Objects.requireNonNull(moduleDirs, "moduleDirs");
-    Set<Path> topLevelDirs = new TreeSet<>(UNIX_PATH_COMPARATOR);
-    for (Path moduleDir : moduleDirs) {
-      Path topLevel = topLevelDir(moduleDir);
-      if (!topLevel.equals(ROOT_MODULE_DIR)) {
-        topLevelDirs.add(topLevel);
-      }
-    }
-    return topLevelDirs;
   }
 }
