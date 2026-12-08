@@ -86,8 +86,9 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
     }
 
     /**
-     * Returns an option to specify a default log name (see {@link LogEntry#getLogName()}) for those
-     * log entries that do not specify their own log name. Example: {@code syslog}.
+     * Returns an option to specify a default log name (see {@link
+     * com.google.cloud.logging.LogEntry#getLogName() LogEntry#getLogName()}) for those log entries
+     * that do not specify their own log name. Example: {@code syslog}.
      */
     public static WriteOption logName(String logName) {
       return new WriteOption(WriteOption.OptionType.LOG_NAME, logName);
@@ -95,7 +96,8 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
 
     /**
      * Returns an option to specify a default monitored resource (see {@link
-     * LogEntry#getResource()}) for those log entries that do not specify their own resource.
+     * com.google.cloud.logging.LogEntry#getResource() LogEntry#getResource()}) for those log
+     * entries that do not specify their own resource.
      */
     public static WriteOption resource(MonitoredResource resource) {
       return new WriteOption(WriteOption.OptionType.RESOURCE, resource);
@@ -103,8 +105,8 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
 
     /**
      * Sets an option to specify (key, value) pairs that are added to the {@link
-     * LogEntry#getLabels()} of each log entry written, except when a log entry already has a value
-     * associated to the same key.
+     * com.google.cloud.logging.LogEntry#getLabels() LogEntry#getLabels()} of each log entry
+     * written, except when a log entry already has a value associated to the same key.
      */
     public static WriteOption labels(Map<String, String> labels) {
       return new WriteOption(WriteOption.OptionType.LABELS, ImmutableMap.copyOf(labels));
@@ -195,7 +197,8 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
 
     /**
      * Returns an option to sort log entries. If not specified, log entries are sorted in ascending
-     * (most-recent last) order with respect to the {@link LogEntry#getTimestamp()} value.
+     * (most-recent last) order with respect to the {@link
+     * com.google.cloud.logging.LogEntry#getTimestamp() LogEntry#getTimestamp()} value.
      */
     public static EntryListOption sortOrder(SortingField field, SortingOrder order) {
       return new EntryListOption(
@@ -323,15 +326,12 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    * <p>Example of creating a sink to export logs to a BigQuery dataset (in the {@link
    * LoggingOptions#getProjectId()} project).
    *
-   * <pre>
-   * {
-   *   &#64;code
-   *   String sinkName = "my_sink_name";
-   *   String datasetName = "my_dataset";
-   *   SinkInfo sinkInfo = SinkInfo.of(sinkName, DatasetDestination.of(datasetName));
-   *   Sink sink = logging.create(sinkInfo);
-   * }
-   * </pre>
+   * <pre>{@code
+   * String sinkName = "my_sink_name";
+   * String datasetName = "my_dataset";
+   * SinkInfo sinkInfo = SinkInfo.of(sinkName, DatasetDestination.of(datasetName));
+   * Sink sink = logging.create(sinkInfo);
+   * }</pre>
    *
    * @return the created sink
    * @throws LoggingException upon failure
@@ -343,14 +343,11 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    *
    * <p>Example of creating a metric for logs with severity higher or equal to ERROR.
    *
-   * <pre>
-   * {
-   *   &#64;code
-   *   String metricName = "my_metric_name";
-   *   MetricInfo metricInfo = MetricInfo.of(metricName, "severity>=ERROR");
-   *   Metric metric = logging.create(metricInfo);
-   * }
-   * </pre>
+   * <pre>{@code
+   * String metricName = "my_metric_name";
+   * MetricInfo metricInfo = MetricInfo.of(metricName, "severity>=ERROR");
+   * Metric metric = logging.create(metricInfo);
+   * }</pre>
    *
    * @return the created metric
    * @throws LoggingException upon failure
@@ -363,15 +360,12 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    *
    * <p>Example of creating the exclusion:
    *
-   * <pre>
-   * {
-   *   &#64;code
-   *   String exclusionName = "my_exclusion_name";
-   *   Exclusion exclusion = Exclusion.of(exclusionName,
-   *       "resource.type=gcs_bucket severity&lt;ERROR sample(insertId, 0.99)");
-   *   Exclusion exclusion = logging.create(exclusion);
-   * }
-   * </pre>
+   * <pre><code>
+   * String exclusionName = "my_exclusion_name";
+   * Exclusion exclusion = Exclusion.of(exclusionName,
+   *     "resource.type=gcs_bucket severity&lt;ERROR sample(insertId, 0.99)");
+   * Exclusion exclusion = logging.create(exclusion);
+   * </code></pre>
    *
    * @return the created exclusion
    * @throws LoggingException upon failure
@@ -379,8 +373,9 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
   Exclusion create(Exclusion exclusion);
 
   /**
-   * Sends a request for creating a sink. This method returns a {@code ApiFuture} object to consume
-   * the result. {@link ApiFuture#get()} returns the created sink.
+   * Sends a request for creating a sink. This method returns an {@code ApiFuture} object to consume
+   * the result. {@link ApiFuture#get()} returns the created sink, or throws {@link
+   * java.util.concurrent.ExecutionException} wrapping a {@link LoggingException} upon failure.
    *
    * <p>Example of asynchronously creating a sink to export logs to a BigQuery dataset (in the
    * {@link LoggingOptions#getProjectId()} project).
@@ -397,8 +392,9 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
   ApiFuture<Sink> createAsync(SinkInfo sink);
 
   /**
-   * Sends a request for creating a metric. This method returns a {@code ApiFuture} object to
-   * consume the result. {@link ApiFuture#get()} returns the created metric.
+   * Sends a request for creating a metric. This method returns an {@code ApiFuture} object to
+   * consume the result. {@link ApiFuture#get()} returns the created metric, or throws {@link
+   * java.util.concurrent.ExecutionException} wrapping a {@link LoggingException} upon failure.
    *
    * <p>Example of asynchronously creating a metric for logs with severity higher or equal to ERROR.
    *
@@ -414,23 +410,27 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
 
   /**
    * Sends a request to create the exclusion. This method returns an {@code ApiFuture} object to
-   * consume the result. {@link ApiFuture#get()} returns the created exclusion.
+   * consume the result. {@link ApiFuture#get()} returns the created exclusion, or throws {@link
+   * java.util.concurrent.ExecutionException} wrapping a {@link LoggingException} upon failure.
    *
    * <p>Example of asynchronously creating the exclusion:
    *
-   * <pre>{@code
+   * <pre><code>
    * String exclusionName = "my_exclusion_name";
    * Exclusion exclusion = Exclusion.of(exclusionName,
-   *     "resource.type=gcs_bucket severity<ERROR sample(insertId, 0.99)");
-   * ApiFuture<Exclusion> future = logging.createAsync(exclusion);
+   *     "resource.type=gcs_bucket severity&lt;ERROR sample(insertId, 0.99)");
+   * ApiFuture&lt;Exclusion&gt; future = logging.createAsync(exclusion);
    * // ...
    * Exclusion exclusion = future.get();
-   * }</pre>
+   * </code></pre>
    */
   ApiFuture<Exclusion> createAsync(Exclusion exclusion);
 
   /**
-   * Updates a sink or creates one if it does not exist.
+   * Updates an existing sink (see <a
+   * href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/projects.sinks/update">sinks.update</a>).
+   * Unlike {@link #update(MetricInfo)}, this method does not create a sink if it does not exist and
+   * throws {@link LoggingException} instead.
    *
    * <p>Example of updating a sink.
    *
@@ -442,13 +442,14 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    * Sink sink = logging.update(sinkInfo);
    * }</pre>
    *
-   * @return the created sink
-   * @throws LoggingException upon failure
+   * @return the updated sink
+   * @throws LoggingException upon failure (including if the sink does not exist)
    */
   Sink update(SinkInfo sink);
 
   /**
-   * Updates a metric or creates one if it does not exist.
+   * Updates a metric or creates one if it does not exist (see <a
+   * href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/projects.metrics/update">metrics.update</a>).
    *
    * <p>Example of updating a metric.
    *
@@ -459,23 +460,24 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    * Metric metric = logging.update(metricInfo);
    * }</pre>
    *
-   * @return the created metric
+   * @return the updated or created metric
    * @throws LoggingException upon failure
    */
   Metric update(MetricInfo metric);
 
   /**
-   * Updates one or more properties of an existing exclusion.
+   * Updates one or more properties of an existing exclusion (see <a
+   * href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/projects.exclusions/patch">exclusions.patch</a>).
    *
    * <p>Example of updating the exclusion:
    *
-   * <pre>{@code
+   * <pre><code>
    * String exclusionName = "my_exclusion_name";
    * Exclusion exclusion = Exclusion
-   *     .newBuilder(exclusionName, "resource.type=gcs_bucket severity<ERROR sample(insertId, 0.99)")
+   *     .newBuilder(exclusionName, "resource.type=gcs_bucket severity&lt;ERROR sample(insertId, 0.99)")
    *     .setDescription("new description").setIsDisabled(false).build();
    * Exclusion exclusion = logging.update(exclusion);
-   * }</pre>
+   * </code></pre>
    *
    * @return the updated exclusion
    * @throws LoggingException upon failure
@@ -483,9 +485,13 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
   Exclusion update(Exclusion exclusion);
 
   /**
-   * Sends a request for updating a sink (or creating it, if it does not exist). This method returns
-   * a {@code ApiFuture} object to consume the result. {@link ApiFuture#get()} returns the
-   * updated/created sink or {@code null} if not found.
+   * Sends a request for updating an existing sink (see <a
+   * href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/projects.sinks/update">sinks.update</a>).
+   * Unlike {@link #updateAsync(MetricInfo)}, this method does not create a sink if it does not
+   * exist. This method returns an {@code ApiFuture} object to consume the result. {@link
+   * ApiFuture#get()} returns the updated sink, or throws {@link
+   * java.util.concurrent.ExecutionException} wrapping a {@link LoggingException} upon failure
+   * (including if the sink does not exist).
    *
    * <p>Example of asynchronously updating a sink.
    *
@@ -502,9 +508,11 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
   ApiFuture<Sink> updateAsync(SinkInfo sink);
 
   /**
-   * Sends a request for updating a metric (or creating it, if it does not exist). This method
-   * returns a {@code ApiFuture} object to consume the result. {@link ApiFuture#get()} returns the
-   * updated/created metric or {@code null} if not found.
+   * Sends a request for updating a metric (or creating it, if it does not exist; see <a
+   * href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/projects.metrics/update">metrics.update</a>).
+   * This method returns an {@code ApiFuture} object to consume the result. {@link ApiFuture#get()}
+   * returns the updated or created metric, or throws {@link
+   * java.util.concurrent.ExecutionException} wrapping a {@link LoggingException} upon failure.
    *
    * <p>Example of asynchronously updating a metric.
    *
@@ -520,21 +528,23 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
   ApiFuture<Metric> updateAsync(MetricInfo metric);
 
   /**
-   * Sends a request to change one or more properties of an existing exclusion. This method returns
-   * an {@code ApiFuture} object to consume the result. {@link ApiFuture#get()} returns the updated
-   * exclusion or {@code null} if not found.
+   * Sends a request to change one or more properties of an existing exclusion (see <a
+   * href="https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/projects.exclusions/patch">exclusions.patch</a>).
+   * This method returns an {@code ApiFuture} object to consume the result. {@link ApiFuture#get()}
+   * returns the updated exclusion, or throws {@link java.util.concurrent.ExecutionException}
+   * wrapping a {@link LoggingException} upon failure.
    *
    * <p>Example of asynchronous exclusion update:
    *
-   * <pre>{@code
+   * <pre><code>
    * String exclusionName = "my_exclusion_name";
    * Exclusion exclusion = Exclusion
-   *     .newBuilder(exclusionName, "resource.type=gcs_bucket severity<ERROR sample(insertId, 0.99)")
+   *     .newBuilder(exclusionName, "resource.type=gcs_bucket severity&lt;ERROR sample(insertId, 0.99)")
    *     .setDescription("new description").setIsDisabled(false).build();
-   * ApiFuture<Exclusion> future = logging.updateAsync(exclusion);
+   * ApiFuture&lt;Exclusion&gt; future = logging.updateAsync(exclusion);
    * // ...
    * Exclusion exclusion = future.get();
-   * }</pre>
+   * </code></pre>
    */
   ApiFuture<Exclusion> updateAsync(Exclusion exclusion);
 
@@ -556,8 +566,10 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
   Sink getSink(String sink);
 
   /**
-   * Sends a request for getting a sink. This method returns a {@code ApiFuture} object to consume
-   * the result. {@link ApiFuture#get()} returns the requested sink or {@code null} if not found.
+   * Sends a request for getting a sink. This method returns an {@code ApiFuture} object to consume
+   * the result. {@link ApiFuture#get()} returns the requested sink or {@code null} if not found, or
+   * throws {@link java.util.concurrent.ExecutionException} wrapping a {@link LoggingException} upon
+   * failure.
    *
    * <p>Example of asynchronously getting a sink.
    *
@@ -570,8 +582,6 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    *   // sink was not found
    * }
    * }</pre>
-   *
-   * @throws LoggingException upon failure
    */
   ApiFuture<Sink> getSinkAsync(String sink);
 
@@ -596,10 +606,12 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
   Page<Sink> listSinks(ListOption... options);
 
   /**
-   * Sends a request for listing sinks. This method returns a {@code ApiFuture} object to consume
+   * Sends a request for listing sinks. This method returns an {@code ApiFuture} object to consume
    * the result. {@link ApiFuture#get()} returns an {@link AsyncPage} object that can be used to
-   * asynchronously handle paginated results. Use {@link ListOption} to specify the page size or the
-   * page token from which to start listing sinks.
+   * asynchronously handle paginated results, or throws {@link
+   * java.util.concurrent.ExecutionException} wrapping a {@link LoggingException} upon failure. Use
+   * {@link ListOption} to specify the page size or the page token from which to start listing
+   * sinks.
    *
    * <p>Example of asynchronously listing sinks, specifying the page size.
    *
@@ -632,13 +644,15 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    * }</pre>
    *
    * @return {@code true} if the sink was deleted, {@code false} if it was not found
+   * @throws LoggingException upon failure
    */
   boolean deleteSink(String sink);
 
   /**
-   * Sends a request for deleting a sink. This method returns a {@code ApiFuture} object to consume
+   * Sends a request for deleting a sink. This method returns an {@code ApiFuture} object to consume
    * the result. {@link ApiFuture#get()} returns {@code true} if the sink was deleted, {@code false}
-   * if it was not found.
+   * if it was not found, or throws {@link java.util.concurrent.ExecutionException} wrapping a
+   * {@link LoggingException} upon failure.
    *
    * <p>Example of asynchronously deleting a sink.
    *
@@ -680,10 +694,12 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
   }
 
   /**
-   * Sends a request for listing log names. This method returns a {@code ApiFuture} object to
+   * Sends a request for listing log names. This method returns an {@code ApiFuture} object to
    * consume the result. {@link ApiFuture#get()} returns an {@link AsyncPage} object that can be
-   * used to asynchronously handle paginated results. Use {@link ListOption} to specify the page
-   * size or the page token from which to start listing log names.
+   * used to asynchronously handle paginated results, or throws {@link
+   * java.util.concurrent.ExecutionException} wrapping a {@link LoggingException} upon failure. Use
+   * {@link ListOption} to specify the page size or the page token from which to start listing log
+   * names.
    *
    * <p>Example of asynchronously listing log names, specifying the page size.
    *
@@ -719,6 +735,7 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    * }</pre>
    *
    * @return {@code true} if the log was deleted, {@code false} if it was not found
+   * @throws LoggingException upon failure
    */
   boolean deleteLog(String log);
 
@@ -741,6 +758,7 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    * }</pre>
    *
    * @return {@code true} if the log was deleted, {@code false} if it was not found
+   * @throws LoggingException upon failure
    */
   default boolean deleteLog(String log, LogDestinationName destination) {
     throw new UnsupportedOperationException(
@@ -750,8 +768,10 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
   /**
    * Sends a request for deleting a log and all its log entries for given log destination (see
    * 'logName' parameter in https://cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry).
-   * This method returns a {@code ApiFuture} object to consume the result. {@link ApiFuture#get()}
-   * returns {@code true} if the log was deleted, {@code false} if it was not found.
+   * This method returns an {@code ApiFuture} object to consume the result. {@link ApiFuture#get()}
+   * returns {@code true} if the log was deleted, {@code false} if it was not found, or throws
+   * {@link java.util.concurrent.ExecutionException} wrapping a {@link LoggingException} upon
+   * failure.
    *
    * <p>Example of asynchronously deleting a log by folder destination.
    *
@@ -774,9 +794,10 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
   }
 
   /**
-   * Sends a request for deleting a log and all its log entries. This method returns a {@code
+   * Sends a request for deleting a log and all its log entries. This method returns an {@code
    * ApiFuture} object to consume the result. {@link ApiFuture#get()} returns {@code true} if the
-   * log was deleted, {@code false} if it was not found.
+   * log was deleted, {@code false} if it was not found, or throws {@link
+   * java.util.concurrent.ExecutionException} wrapping a {@link LoggingException} upon failure.
    *
    * <p>Example of asynchronously deleting a log.
    *
@@ -817,10 +838,11 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
 
   /**
    * Sends a request for listing monitored resource descriptors used by Cloud Logging. This method
-   * returns a {@code ApiFuture} object to consume the result. {@link ApiFuture#get()} returns an
-   * {@link AsyncPage} object that can be used to asynchronously handle paginated results. Use
-   * {@link ListOption} to specify the page size or the page token from which to start listing
-   * resource descriptors.
+   * returns an {@code ApiFuture} object to consume the result. {@link ApiFuture#get()} returns an
+   * {@link AsyncPage} object that can be used to asynchronously handle paginated results, or throws
+   * {@link java.util.concurrent.ExecutionException} wrapping a {@link LoggingException} upon
+   * failure. Use {@link ListOption} to specify the page size or the page token from which to start
+   * listing resource descriptors.
    *
    * <p>Example of asynchronously listing monitored resource descriptors, specifying the page size.
    *
@@ -857,8 +879,10 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
   Metric getMetric(String metric);
 
   /**
-   * Sends a request for getting a metric. This method returns a {@code ApiFuture} object to consume
-   * the result. {@link ApiFuture#get()} returns the requested metric or {@code null} if not found.
+   * Sends a request for getting a metric. This method returns an {@code ApiFuture} object to
+   * consume the result. {@link ApiFuture#get()} returns the requested metric or {@code null} if not
+   * found, or throws {@link java.util.concurrent.ExecutionException} wrapping a {@link
+   * LoggingException} upon failure.
    *
    * <p>Example of asynchronously getting a metric.
    *
@@ -871,8 +895,6 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    *   // metric was not found
    * }
    * }</pre>
-   *
-   * @throws LoggingException upon failure
    */
   ApiFuture<Metric> getMetricAsync(String metric);
 
@@ -897,10 +919,12 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
   Page<Metric> listMetrics(ListOption... options);
 
   /**
-   * Sends a request for listing metrics. This method returns a {@code ApiFuture} object to consume
+   * Sends a request for listing metrics. This method returns an {@code ApiFuture} object to consume
    * the result. {@link ApiFuture#get()} returns an {@link AsyncPage} object that can be used to
-   * asynchronously handle paginated results. Use {@link ListOption} to specify the page size or the
-   * page token from which to start listing metrics.
+   * asynchronously handle paginated results, or throws {@link
+   * java.util.concurrent.ExecutionException} wrapping a {@link LoggingException} upon failure. Use
+   * {@link ListOption} to specify the page size or the page token from which to start listing
+   * metrics.
    *
    * <p>Example of asynchronously listing metrics, specifying the page size.
    *
@@ -933,13 +957,15 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    * }</pre>
    *
    * @return {@code true} if the metric was deleted, {@code false} if it was not found
+   * @throws LoggingException upon failure
    */
   boolean deleteMetric(String metric);
 
   /**
-   * Sends a request for deleting a metric. This method returns a {@code ApiFuture} object to
+   * Sends a request for deleting a metric. This method returns an {@code ApiFuture} object to
    * consume the result. {@link ApiFuture#get()} returns {@code true} if the metric was deleted,
-   * {@code false} if it was not found.
+   * {@code false} if it was not found, or throws {@link java.util.concurrent.ExecutionException}
+   * wrapping a {@link LoggingException} upon failure.
    *
    * <p>Example of asynchronously deleting a metric.
    *
@@ -975,9 +1001,10 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
   Exclusion getExclusion(String exclusion);
 
   /**
-   * Sends a request to get the description of an exclusion . This method returns an {@code
+   * Sends a request to get the description of an exclusion. This method returns an {@code
    * ApiFuture} object to consume the result. {@link ApiFuture#get()} returns the requested
-   * exclusion or {@code null} if not found.
+   * exclusion or {@code null} if not found, or throws {@link
+   * java.util.concurrent.ExecutionException} wrapping a {@link LoggingException} upon failure.
    *
    * <p>Example of asynchronously getting the exclusion:
    *
@@ -990,8 +1017,6 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    *   // exclusion was not found
    * }
    * }</pre>
-   *
-   * @throws LoggingException upon failure
    */
   ApiFuture<Exclusion> getExclusionAsync(String exclusion);
 
@@ -1011,13 +1036,15 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    * }</pre>
    *
    * @return {@code true} if the exclusion was deleted, {@code false} if it was not found
+   * @throws LoggingException upon failure
    */
   boolean deleteExclusion(String exclusion);
 
   /**
    * Sends a request to delete an exclusion. This method returns an {@code ApiFuture} object to
    * consume the result. {@link ApiFuture#get()} returns {@code true} if the exclusion was deleted,
-   * {@code false} if it was not found.
+   * {@code false} if it was not found, or throws {@link java.util.concurrent.ExecutionException}
+   * wrapping a {@link LoggingException} upon failure.
    *
    * <p>Example of asynchronously deleting the exclusion:
    *
@@ -1058,8 +1085,10 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
   /**
    * Sends a request for listing exclusions. This method returns an {@code ApiFuture} object to
    * consume the result. {@link ApiFuture#get()} returns an {@link AsyncPage} object that can be
-   * used to asynchronously handle paginated results. Use {@link ListOption} to specify the page
-   * size or the page token from which to start listing exclusions.
+   * used to asynchronously handle paginated results, or throws {@link
+   * java.util.concurrent.ExecutionException} wrapping a {@link LoggingException} upon failure. Use
+   * {@link ListOption} to specify the page size or the page token from which to start listing
+   * exclusions.
    *
    * <p>Example of asynchronously listing exclusions, specifying the page size:
    *
@@ -1133,14 +1162,16 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
   Page<LogEntry> listLogEntries(EntryListOption... options);
 
   /**
-   * Sends a request for listing log entries. This method returns a {@code ApiFuture} object to
+   * Sends a request for listing log entries. This method returns an {@code ApiFuture} object to
    * consume the result. {@link ApiFuture#get()} returns an {@link AsyncPage} object that can be
-   * used to asynchronously handle paginated results. Use {@link EntryListOption#pageSize(int)} to
-   * specify the page size. Use {@link EntryListOption#pageToken(String)} to specify the page token
-   * from which to start listing entries. Use {@link EntryListOption#sortOrder(SortingField,
-   * SortingOrder)} to sort log entries according to your preferred order (default is most-recent
-   * last). Use {@link EntryListOption#filter(String)} to filter listed log entries. By default a 24
-   * hour filter is applied.
+   * used to asynchronously handle paginated results, or throws {@link
+   * java.util.concurrent.ExecutionException} wrapping a {@link LoggingException} upon failure. Use
+   * {@link EntryListOption#pageSize(int)} to specify the page size. Use {@link
+   * EntryListOption#pageToken(String)} to specify the page token from which to start listing
+   * entries. Use {@link EntryListOption#sortOrder(SortingField, SortingOrder)} to sort log entries
+   * according to your preferred order (default is most-recent last). Use {@link
+   * EntryListOption#filter(String)} to filter listed log entries. By default a 24 hour filter is
+   * applied.
    *
    * <p>Example of asynchronously listing log entries for a specific log.
    *
@@ -1155,8 +1186,6 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    *   // do something with the entry
    * }
    * }</pre>
-   *
-   * @throws LoggingException upon failure
    */
   ApiFuture<AsyncPage<LogEntry>> listLogEntriesAsync(EntryListOption... options);
 

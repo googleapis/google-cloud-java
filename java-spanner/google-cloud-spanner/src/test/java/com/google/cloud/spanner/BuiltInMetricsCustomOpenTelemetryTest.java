@@ -46,11 +46,8 @@ public class BuiltInMetricsCustomOpenTelemetryTest extends AbstractMockServerTes
   private static final Statement SELECT1 = Statement.of("SELECT 1");
 
   @After
-  public void resetGcmSingleton() {
-    // A cloud custom+enabled client now also activates the Cloud Monitoring sink (additive
-    // semantics), which initializes the process-wide singleton via the gRPC layer. Reset it so the
-    // state does not leak into other tests sharing the JVM fork.
-    BuiltInMetricsProvider.INSTANCE.reset();
+  public void resetEnvironment() {
+    SpannerOptions.useDefaultEnvironment();
   }
 
   private Spanner createSpanner(MetricsProvider metricsProvider) {
@@ -153,16 +150,120 @@ public class BuiltInMetricsCustomOpenTelemetryTest extends AbstractMockServerTes
   @Test
   public void gcmSingletonIsNotInitializedByCustomOnlyClient() {
     // With the Cloud Monitoring sink disabled, a custom-sink client must not create or modify the
-    // process-wide Cloud Monitoring OpenTelemetry singleton (custom sink only, no GCM).
-    BuiltInMetricsProvider.INSTANCE.reset();
+    // Cloud Monitoring OpenTelemetry provider (custom sink only, no GCM).
     InMemoryMetricReader metricReader = InMemoryMetricReader.create();
-    try (Spanner spanner =
+    SpannerOptions options =
         spannerBuilder(CustomOpenTelemetryMetricsProvider.create(createOpenTelemetry(metricReader)))
             .setBuiltInMetricsEnabled(false)
-            .build()
-            .getService()) {
+            .build();
+    try (Spanner spanner = options.getService()) {
       executeSelect1(spanner);
+      assertNull(options.builtInMetricsProvider.getOpenTelemetry());
     }
-    assertNull(BuiltInMetricsProvider.INSTANCE.getOpenTelemetry());
+  }
+
+  @Test
+  public void noCredentialsClientDoesNotInitializeGcmSingletonWithGrpcMetricsEnabled() {
+    SpannerOptions.useEnvironment(
+        new SpannerOptions.SpannerEnvironment() {
+          @Override
+          public boolean isEnableGRPCBuiltInMetrics() {
+            return true;
+          }
+        });
+
+    try {
+      // Default provider with NoCredentials and built-in metrics enabled must not initialize GCM.
+      SpannerOptions defaultOptions =
+          spannerBuilder(DefaultMetricsProvider.INSTANCE)
+              .setEmulatorHost(null)
+              .setBuiltInMetricsEnabled(true)
+              .build();
+      try (Spanner defaultSpanner = defaultOptions.getService()) {
+        executeSelect1(defaultSpanner);
+        assertNull(defaultOptions.builtInMetricsProvider.getOpenTelemetry());
+      }
+
+      // Custom provider with NoCredentials and built-in metrics enabled still records custom
+      // metrics while leaving the GCM provider uninitialized.
+      InMemoryMetricReader metricReader = InMemoryMetricReader.create();
+      OpenTelemetrySdk customOpenTelemetry = createOpenTelemetry(metricReader);
+      try {
+        SpannerOptions customOptions =
+            spannerBuilder(CustomOpenTelemetryMetricsProvider.create(customOpenTelemetry))
+                .setEmulatorHost(null)
+                .setBuiltInMetricsEnabled(true)
+                .build();
+        try (Spanner customSpanner = customOptions.getService()) {
+          executeSelect1(customSpanner);
+          assertNull(customOptions.builtInMetricsProvider.getOpenTelemetry());
+        }
+        assertNotNull(
+            getMetric(
+                metricReader,
+                BuiltInMetricsConstant.CUSTOM_EXPORT_METER_NAME
+                    + "/"
+                    + BuiltInMetricsConstant.OPERATION_COUNT_NAME));
+      } finally {
+        customOpenTelemetry.close();
+      }
+    } finally {
+      SpannerOptions.useDefaultEnvironment();
+    }
+  }
+
+  @Test
+  public void customHostDisablesGcmEndToEndWhileKeepingCustomSink() {
+    String previousJmhEnabled = System.getProperty("jmh.enabled");
+    // Lift the NoCredentials guard (same pattern as BuiltInMetricsBothSinksTest) because gRPC
+    // rejects OAuth2 CallCredentials on a plaintext mock-server channel.
+    System.setProperty("jmh.enabled", "true");
+    SpannerOptions.useEnvironment(
+        new SpannerOptions.SpannerEnvironment() {
+          @Override
+          public boolean isEnableGRPCBuiltInMetrics() {
+            return true;
+          }
+        });
+    InMemoryMetricReader metricReader = InMemoryMetricReader.create();
+    OpenTelemetrySdk customOpenTelemetry = createOpenTelemetry(metricReader);
+    try {
+      SpannerOptions options =
+          SpannerOptions.newBuilder()
+              .setProjectId("my-project")
+              .setEmulatorHost(null)
+              .setHost(String.format("http://localhost:%d", getPort()))
+              .setChannelConfigurator(ManagedChannelBuilder::usePlaintext)
+              .setCredentials(NoCredentials.getInstance())
+              .setSessionPoolOption(SessionPoolOptions.newBuilder().setFailOnSessionLeak().build())
+              .setClientMetricsProvider(
+                  CustomOpenTelemetryMetricsProvider.create(customOpenTelemetry))
+              .build();
+      assertFalse(options.isEnableBuiltInMetrics());
+
+      try (Spanner spanner = options.getService()) {
+        executeSelect1(spanner);
+        // Even with the NoCredentials guard lifted and gRPC built-in metrics enabled, the custom
+        // host must NOT initialize the GCM provider.
+        assertNull(options.builtInMetricsProvider.getOpenTelemetry());
+        assertNull(options.builtInMetricsProvider.getProjectId());
+      }
+
+      // Caller-owned CustomOpenTelemetryMetricsProvider still records metrics end-to-end.
+      assertNotNull(
+          getMetric(
+              metricReader,
+              BuiltInMetricsConstant.CUSTOM_EXPORT_METER_NAME
+                  + "/"
+                  + BuiltInMetricsConstant.OPERATION_COUNT_NAME));
+    } finally {
+      customOpenTelemetry.close();
+      SpannerOptions.useDefaultEnvironment();
+      if (previousJmhEnabled == null) {
+        System.clearProperty("jmh.enabled");
+      } else {
+        System.setProperty("jmh.enabled", previousJmhEnabled);
+      }
+    }
   }
 }

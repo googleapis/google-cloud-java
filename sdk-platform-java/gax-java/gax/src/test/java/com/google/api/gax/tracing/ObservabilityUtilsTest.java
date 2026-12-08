@@ -32,6 +32,7 @@ package com.google.api.gax.tracing;
 import static com.google.common.truth.Truth.assertThat;
 
 import com.google.api.gax.rpc.ApiException;
+import com.google.api.gax.rpc.DeadlineExceededException;
 import com.google.api.gax.rpc.StatusCode;
 import com.google.api.gax.rpc.testing.FakeStatusCode;
 import com.google.common.collect.ImmutableMap;
@@ -212,6 +213,50 @@ class ObservabilityUtilsTest {
         .containsEntry(
             ObservabilityAttributes.HTTP_RESPONSE_STATUS_ATTRIBUTE,
             (long) StatusCode.Code.CANCELLED.getHttpStatusCode());
+  }
+
+  /**
+   * Verifies that HTTP client timeouts omit {@code http.response.status_code} and classify {@code
+   * error.type} as {@code CLIENT_TIMEOUT}.
+   */
+  @Test
+  void testGetResponseAttributes_http_clientTimeout_omitsHttpStatusCode() {
+    Throwable error =
+        new DeadlineExceededException(
+            "Deadline exceeded",
+            null,
+            new FakeStatusCode(StatusCode.Code.DEADLINE_EXCEEDED),
+            false);
+    Map<String, Object> attributes =
+        ObservabilityUtils.getResponseAttributes(error, ApiTracerContext.Transport.HTTP);
+    assertThat(attributes)
+        .containsEntry(ObservabilityAttributes.RPC_RESPONSE_STATUS_ATTRIBUTE, "DEADLINE_EXCEEDED");
+    assertThat(attributes)
+        .containsEntry(ObservabilityAttributes.ERROR_TYPE_ATTRIBUTE, "CLIENT_TIMEOUT");
+    assertThat(attributes)
+        .doesNotContainKey(ObservabilityAttributes.HTTP_RESPONSE_STATUS_ATTRIBUTE);
+  }
+
+  /**
+   * Verifies that gRPC client timeouts report {@code rpc.response.status_code} as {@code
+   * DEADLINE_EXCEEDED} and {@code error.type} as {@code CLIENT_TIMEOUT}.
+   */
+  @Test
+  void testGetResponseAttributes_grpc_clientTimeout_reportsClientTimeout() {
+    Throwable error =
+        new DeadlineExceededException(
+            "Deadline exceeded",
+            null,
+            new FakeStatusCode(StatusCode.Code.DEADLINE_EXCEEDED),
+            false);
+    Map<String, Object> attributes =
+        ObservabilityUtils.getResponseAttributes(error, ApiTracerContext.Transport.GRPC);
+    assertThat(attributes)
+        .containsEntry(ObservabilityAttributes.RPC_RESPONSE_STATUS_ATTRIBUTE, "DEADLINE_EXCEEDED");
+    assertThat(attributes)
+        .containsEntry(ObservabilityAttributes.ERROR_TYPE_ATTRIBUTE, "CLIENT_TIMEOUT");
+    assertThat(attributes)
+        .doesNotContainKey(ObservabilityAttributes.HTTP_RESPONSE_STATUS_ATTRIBUTE);
   }
 
   @Test

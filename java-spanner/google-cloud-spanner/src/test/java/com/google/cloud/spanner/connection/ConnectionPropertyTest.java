@@ -19,14 +19,24 @@ package com.google.cloud.spanner.connection;
 import static com.google.cloud.spanner.connection.ConnectionProperty.create;
 import static com.google.cloud.spanner.connection.ConnectionProperty.createKey;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
 
+import com.google.cloud.spanner.Dialect;
+import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.SpannerException;
+import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.DefaultSequenceKindConverter;
+import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.DialectConverter;
 import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.NonNegativeIntegerConverter;
 import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.StringValueConverter;
 import com.google.cloud.spanner.connection.ConnectionProperty.Context;
+import com.google.spanner.v1.TransactionOptions.IsolationLevel;
+import com.google.spanner.v1.TransactionOptions.ReadWrite.ReadLockMode;
+import java.time.Duration;
 import java.util.Objects;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -56,6 +66,7 @@ public class ConnectionPropertyTest {
             "my_property",
             "Description of my_property",
             "default_value",
+            /* nullAllowed= */ false,
             StringValueConverter.INSTANCE,
             Context.USER);
     assertEquals("my_property", property.getName());
@@ -64,12 +75,14 @@ public class ConnectionPropertyTest {
     assertEquals("my_value", Objects.requireNonNull(property.convert("my_value")).getValue());
     assertEquals(property.getContext(), Context.USER);
     assertEquals("my_property", property.getKey());
+    assertFalse(property.isNullAllowed());
 
     ConnectionProperty<Integer> startupProperty =
         create(
             "STARTUP_PROPERTY",
             "Description of STARTUP_PROPERTY",
             1,
+            /* nullAllowed= */ true,
             NonNegativeIntegerConverter.INSTANCE,
             Context.STARTUP);
     // The name is folded to lower-case.
@@ -80,6 +93,18 @@ public class ConnectionPropertyTest {
         Integer.valueOf(2), Objects.requireNonNull(startupProperty.convert("2")).getValue());
     assertEquals(startupProperty.getContext(), Context.STARTUP);
     assertEquals("startup_property", startupProperty.getKey());
+    assertTrue(startupProperty.isNullAllowed());
+
+    assertThrows(
+        SpannerException.class,
+        () ->
+            create(
+                "invalid_property",
+                "Description",
+                null,
+                /* nullAllowed= */ false,
+                StringValueConverter.INSTANCE,
+                Context.USER));
   }
 
   @Test
@@ -91,6 +116,7 @@ public class ConnectionPropertyTest {
             "Description of property1",
             "default_value_1",
             null,
+            false,
             StringValueConverter.INSTANCE,
             Context.STARTUP);
     ConnectionProperty<String> property2 =
@@ -100,6 +126,7 @@ public class ConnectionPropertyTest {
             "Description of property2",
             "default_value_2",
             null,
+            false,
             StringValueConverter.INSTANCE,
             Context.USER);
     ConnectionProperty<String> property3 =
@@ -109,6 +136,7 @@ public class ConnectionPropertyTest {
             "Description of property3",
             "default_value_3",
             null,
+            false,
             StringValueConverter.INSTANCE,
             Context.STARTUP);
     ConnectionProperty<String> property4 =
@@ -118,6 +146,7 @@ public class ConnectionPropertyTest {
             "Description of property4",
             "default_value_4",
             null,
+            false,
             StringValueConverter.INSTANCE,
             Context.USER);
     ConnectionProperty<String> property5 =
@@ -127,6 +156,7 @@ public class ConnectionPropertyTest {
             "Description of property5",
             "default_value_5",
             null,
+            false,
             StringValueConverter.INSTANCE,
             Context.STARTUP);
     ConnectionProperty<String> property6 =
@@ -136,6 +166,7 @@ public class ConnectionPropertyTest {
             "Description of property6",
             "default_value_6",
             null,
+            false,
             StringValueConverter.INSTANCE,
             Context.STARTUP);
     ConnectionProperty<String> property7 =
@@ -145,6 +176,7 @@ public class ConnectionPropertyTest {
             "Description of property7",
             "default_value_7",
             null,
+            false,
             StringValueConverter.INSTANCE,
             Context.STARTUP);
     ConnectionProperty<String> property8 =
@@ -154,6 +186,7 @@ public class ConnectionPropertyTest {
             "Description of property8",
             "default_value_8",
             null,
+            false,
             StringValueConverter.INSTANCE,
             Context.STARTUP);
     ConnectionProperty<String> property9 =
@@ -163,6 +196,7 @@ public class ConnectionPropertyTest {
             "Description of property9",
             "default_value_9",
             null,
+            false,
             StringValueConverter.INSTANCE,
             Context.STARTUP);
 
@@ -268,6 +302,7 @@ public class ConnectionPropertyTest {
             "my_property",
             "Description of my_property",
             1,
+            /* nullAllowed= */ false,
             NonNegativeIntegerConverter.INSTANCE,
             Context.STARTUP);
     assertEquals(Integer.valueOf(100), Objects.requireNonNull(property.convert("100")).getValue());
@@ -282,6 +317,7 @@ public class ConnectionPropertyTest {
             "my_property",
             "Description of my_property",
             "default_value",
+            /* nullAllowed= */ false,
             StringValueConverter.INSTANCE,
             Context.USER);
 
@@ -297,5 +333,278 @@ public class ConnectionPropertyTest {
     assertEquals("other_value", initialValueWithStartupValue.getValue());
     assertEquals("other_value", initialValueWithStartupValue.getResetValue());
     assertSame(initialValueWithStartupValue.getProperty(), property);
+  }
+
+  @Test
+  public void testCreateConnectionPropertyValue() {
+    ConnectionPropertyValue<String> stringValue =
+        ConnectionPropertyValue.of(ConnectionProperties.ENDPOINT, "localhost:9010");
+    assertSame(ConnectionProperties.ENDPOINT, stringValue.getProperty());
+    assertEquals("localhost:9010", stringValue.getValue());
+    assertEquals("localhost:9010", stringValue.getResetValue());
+
+    ConnectionPropertyValue<Boolean> boolValue =
+        ConnectionPropertyValue.of(ConnectionProperties.AUTOCOMMIT, false);
+    assertSame(ConnectionProperties.AUTOCOMMIT, boolValue.getProperty());
+    assertEquals(Boolean.FALSE, boolValue.getValue());
+
+    ConnectionPropertyValue<Dialect> dialectValue =
+        ConnectionPropertyValue.of(ConnectionProperties.DIALECT, Dialect.POSTGRESQL);
+    assertSame(ConnectionProperties.DIALECT, dialectValue.getProperty());
+    assertEquals(Dialect.POSTGRESQL, dialectValue.getValue());
+
+    // Nullable / optional properties accept null, including those with bounded validValues.
+    for (ConnectionProperty<?> nullableProperty :
+        new ConnectionProperty<?>[] {
+          ConnectionProperties.CONNECTION_STATE_TYPE,
+          ConnectionProperties.ENABLE_DIRECT_ACCESS,
+          ConnectionProperties.ENABLE_EXTENDED_TRACING,
+          ConnectionProperties.ENABLE_API_TRACING,
+          ConnectionProperties.ENABLE_DYNAMIC_CHANNEL_POOL,
+          ConnectionProperties.ENABLE_GRPC_GCP,
+          ConnectionProperties.MIN_SESSIONS,
+          ConnectionProperties.ENDPOINT,
+          ConnectionProperties.STATEMENT_TIMEOUT,
+          ConnectionProperties.AUTOCOMMIT_DML_MODE,
+          ConnectionProperties.RPC_PRIORITY,
+          ConnectionProperties.UNIVERSE_DOMAIN,
+        }) {
+      assertTrue(nullableProperty.isNullAllowed());
+      assertNull(ConnectionPropertyValue.of(nullableProperty, null).getValue());
+    }
+    assertEquals(
+        Boolean.TRUE,
+        ConnectionPropertyValue.of(ConnectionProperties.ENABLE_API_TRACING, true).getValue());
+
+    assertThrows(
+        NullPointerException.class, () -> ConnectionPropertyValue.of(null, "localhost:9010"));
+
+    for (ConnectionProperty<?> nonNullProperty :
+        new ConnectionProperty<?>[] {
+          ConnectionProperties.AUTOCOMMIT,
+          ConnectionProperties.MAX_PARTITIONS,
+          ConnectionProperties.BATCH_DML_UPDATE_COUNT,
+          ConnectionProperties.DIALECT,
+          ConnectionProperties.TYPE,
+          ConnectionProperties.DEFAULT_ISOLATION_LEVEL,
+          ConnectionProperties.READ_LOCK_MODE,
+          ConnectionProperties.SAVEPOINT_SUPPORT,
+          ConnectionProperties.DDL_IN_TRANSACTION_MODE,
+          ConnectionProperties.TRACING_PREFIX,
+          ConnectionProperties.OPTIMIZER_VERSION,
+          ConnectionProperties.READ_ONLY_STALENESS,
+        }) {
+      assertFalse(nonNullProperty.isNullAllowed());
+      SpannerException exception =
+          assertThrows(
+              "Expected null rejection for " + nonNullProperty.getKey(),
+              SpannerException.class,
+              () -> ConnectionPropertyValue.of(nonNullProperty, null));
+      assertEquals(ErrorCode.INVALID_ARGUMENT, exception.getErrorCode());
+    }
+
+    SpannerException unrecognizedLockMode =
+        assertThrows(
+            SpannerException.class,
+            () ->
+                ConnectionPropertyValue.of(
+                    ConnectionProperties.READ_LOCK_MODE, ReadLockMode.UNRECOGNIZED));
+    assertEquals(ErrorCode.INVALID_ARGUMENT, unrecognizedLockMode.getErrorCode());
+
+    SpannerException unrecognizedIsolationLevel =
+        assertThrows(
+            SpannerException.class,
+            () ->
+                ConnectionPropertyValue.of(
+                    ConnectionProperties.DEFAULT_ISOLATION_LEVEL, IsolationLevel.UNRECOGNIZED));
+    assertEquals(ErrorCode.INVALID_ARGUMENT, unrecognizedIsolationLevel.getErrorCode());
+
+    // Negative integers, longs, and durations are rejected consistently with string conversion.
+    SpannerException negativeChannels =
+        assertThrows(
+            SpannerException.class,
+            () -> ConnectionPropertyValue.of(ConnectionProperties.NUM_CHANNELS, -1));
+    assertEquals(ErrorCode.INVALID_ARGUMENT, negativeChannels.getErrorCode());
+
+    SpannerException negativeMaxPartitions =
+        assertThrows(
+            SpannerException.class,
+            () -> ConnectionPropertyValue.of(ConnectionProperties.MAX_PARTITIONS, -1));
+    assertEquals(ErrorCode.INVALID_ARGUMENT, negativeMaxPartitions.getErrorCode());
+
+    SpannerException negativeUpdateCount =
+        assertThrows(
+            SpannerException.class,
+            () -> ConnectionPropertyValue.of(ConnectionProperties.BATCH_DML_UPDATE_COUNT, -1L));
+    assertEquals(ErrorCode.INVALID_ARGUMENT, negativeUpdateCount.getErrorCode());
+
+    SpannerException negativeTimeout =
+        assertThrows(
+            SpannerException.class,
+            () ->
+                ConnectionPropertyValue.of(
+                    ConnectionProperties.STATEMENT_TIMEOUT, Duration.ofSeconds(-1)));
+    assertEquals(ErrorCode.INVALID_ARGUMENT, negativeTimeout.getErrorCode());
+
+    assertEquals(
+        Integer.valueOf(0),
+        ConnectionPropertyValue.of(ConnectionProperties.MAX_PARTITIONS, 0).getValue());
+    assertEquals(
+        Long.valueOf(0L),
+        ConnectionPropertyValue.of(ConnectionProperties.BATCH_DML_UPDATE_COUNT, 0L).getValue());
+    assertEquals(
+        Long.valueOf(1L),
+        ConnectionPropertyValue.of(ConnectionProperties.BATCH_DML_UPDATE_COUNT, 1L).getValue());
+    assertEquals(
+        Duration.ZERO,
+        ConnectionPropertyValue.of(ConnectionProperties.STATEMENT_TIMEOUT, Duration.ZERO)
+            .getValue());
+    assertEquals(
+        Duration.ofSeconds(5),
+        ConnectionPropertyValue.of(ConnectionProperties.STATEMENT_TIMEOUT, Duration.ofSeconds(5))
+            .getValue());
+
+    ConnectionProperty<Dialect> restrictedDialect =
+        create(
+            "restricted_dialect",
+            "Restricted dialect test property",
+            Dialect.GOOGLE_STANDARD_SQL,
+            new Dialect[] {Dialect.GOOGLE_STANDARD_SQL},
+            /* nullAllowed= */ false,
+            DialectConverter.INSTANCE,
+            Context.USER);
+    assertEquals(
+        Dialect.GOOGLE_STANDARD_SQL,
+        ConnectionPropertyValue.of(restrictedDialect, Dialect.GOOGLE_STANDARD_SQL).getValue());
+    SpannerException disallowedDialect =
+        assertThrows(
+            SpannerException.class,
+            () -> ConnectionPropertyValue.of(restrictedDialect, Dialect.POSTGRESQL));
+    assertEquals(ErrorCode.INVALID_ARGUMENT, disallowedDialect.getErrorCode());
+  }
+
+  @Test
+  public void testDefaultSequenceKindConverter() {
+    assertEquals(String.class, DefaultSequenceKindConverter.INSTANCE.getParameterClass());
+
+    for (String valid :
+        new String[] {
+          "",
+          "bit_reversed_positive",
+          "BIT_REVERSED_POSITIVE",
+          "Custom_Kind",
+          "bit_reversed_positive_v2",
+          "_CUSTOM_KIND_2"
+        }) {
+      assertEquals(valid, DefaultSequenceKindConverter.INSTANCE.convert(valid));
+      assertTrue(DefaultSequenceKindConverter.INSTANCE.isValid(valid));
+      assertTrue(DefaultSequenceKindConverter.isValidValue(valid));
+    }
+
+    assertNull(DefaultSequenceKindConverter.INSTANCE.convert(null));
+    assertFalse(DefaultSequenceKindConverter.INSTANCE.isValid(null));
+    assertFalse(DefaultSequenceKindConverter.isValidValue(null));
+
+    for (String invalid :
+        new String[] {
+          " ",
+          " bit_reversed_positive ",
+          "1_invalid",
+          "bit-reversed",
+          "bit_reversed_positivé",
+          "bit_reversed_positive\n",
+          "bit_reversed_positive\r",
+          "bit_reversed_positive\0",
+          "bit_reversed_positive\\",
+          "bit_reversed_positive\\'",
+          "bit_reversed_positive', enable_drop_protection=false, version_retention_period='1h",
+          "bit_reversed_positive'; drop table t"
+        }) {
+      assertNull(
+          "Expected invalid value to fail convert: " + invalid,
+          DefaultSequenceKindConverter.INSTANCE.convert(invalid));
+      assertFalse(
+          "Expected invalid value to fail isValid: " + invalid,
+          DefaultSequenceKindConverter.INSTANCE.isValid(invalid));
+      assertFalse(
+          "Expected invalid value to fail isValidValue: " + invalid,
+          DefaultSequenceKindConverter.isValidValue(invalid));
+    }
+  }
+
+  @Test
+  public void testDefaultSequenceKindConverterSingleCharacterBoundary() {
+    for (String valid : new String[] {"a", "Z", "_", "_1", "a1"}) {
+      assertEquals(valid, DefaultSequenceKindConverter.INSTANCE.convert(valid));
+      assertTrue(DefaultSequenceKindConverter.isValidValue(valid));
+    }
+    for (String invalid : new String[] {"1", "9a"}) {
+      assertNull(DefaultSequenceKindConverter.INSTANCE.convert(invalid));
+      assertFalse(DefaultSequenceKindConverter.isValidValue(invalid));
+    }
+  }
+
+  @Test
+  public void testDefaultSequenceKindProperty() {
+    assertTrue(ConnectionProperties.DEFAULT_SEQUENCE_KIND.isNullAllowed());
+    assertNull(ConnectionProperties.DEFAULT_SEQUENCE_KIND.getValidValues());
+    assertEquals(
+        "",
+        Objects.requireNonNull(ConnectionProperties.DEFAULT_SEQUENCE_KIND.convert("")).getValue());
+    assertEquals(
+        "bit_reversed_positive",
+        Objects.requireNonNull(
+                ConnectionProperties.DEFAULT_SEQUENCE_KIND.convert("bit_reversed_positive"))
+            .getValue());
+    assertEquals(
+        "BIT_REVERSED_POSITIVE",
+        Objects.requireNonNull(
+                ConnectionProperties.DEFAULT_SEQUENCE_KIND.convert("BIT_REVERSED_POSITIVE"))
+            .getValue());
+
+    assertNull(
+        ConnectionPropertyValue.of(ConnectionProperties.DEFAULT_SEQUENCE_KIND, null).getValue());
+    assertEquals(
+        "", ConnectionPropertyValue.of(ConnectionProperties.DEFAULT_SEQUENCE_KIND, "").getValue());
+    assertEquals(
+        "bit_reversed_positive",
+        ConnectionPropertyValue.of(
+                ConnectionProperties.DEFAULT_SEQUENCE_KIND, "bit_reversed_positive")
+            .getValue());
+    assertEquals(
+        "BIT_REVERSED_POSITIVE",
+        ConnectionPropertyValue.of(
+                ConnectionProperties.DEFAULT_SEQUENCE_KIND, "BIT_REVERSED_POSITIVE")
+            .getValue());
+
+    assertEquals(
+        "bit_reversed_positive_v2",
+        ConnectionPropertyValue.of(
+                ConnectionProperties.DEFAULT_SEQUENCE_KIND, "bit_reversed_positive_v2")
+            .getValue());
+
+    for (String invalid :
+        new String[] {
+          " ",
+          "1_invalid",
+          "bit_reversed_positivé",
+          "bit_reversed_positive\\'",
+          "bit_reversed_positive\r",
+          "bit_reversed_positive\0",
+          "bit_reversed_positive', enable_drop_protection=false"
+        }) {
+      SpannerException ofException =
+          assertThrows(
+              SpannerException.class,
+              () ->
+                  ConnectionPropertyValue.of(ConnectionProperties.DEFAULT_SEQUENCE_KIND, invalid));
+      assertEquals(ErrorCode.INVALID_ARGUMENT, ofException.getErrorCode());
+
+      SpannerException convertException =
+          assertThrows(
+              SpannerException.class,
+              () -> ConnectionProperties.DEFAULT_SEQUENCE_KIND.convert(invalid));
+      assertEquals(ErrorCode.INVALID_ARGUMENT, convertException.getErrorCode());
+    }
   }
 }

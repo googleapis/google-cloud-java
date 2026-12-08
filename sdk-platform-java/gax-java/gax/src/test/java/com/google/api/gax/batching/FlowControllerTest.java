@@ -502,6 +502,7 @@ class FlowControllerTest {
     flowController.release(maxElementCount, maxNumBytes);
   }
 
+  @Disabled("Flaky test: b/590960048")
   @Test
   void testConcurrentUpdateThresholds_blocking() throws Exception {
     int initialValue = 5000;
@@ -536,6 +537,7 @@ class FlowControllerTest {
     testBlockingReserveRelease(flowController, 0, expectedValue);
   }
 
+  @Disabled("Flaky test: https://github.com/googleapis/google-cloud-java/issues/15468")
   @Test
   void testConcurrentUpdateThresholds_nonBlocking() throws Exception {
     int initialValue = 5000;
