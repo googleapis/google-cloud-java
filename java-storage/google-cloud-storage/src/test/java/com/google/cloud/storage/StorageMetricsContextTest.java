@@ -856,6 +856,50 @@ public final class StorageMetricsContextTest {
         .isEqualTo(StorageErrorTypeMapper.STATUS_UNKNOWN);
   }
 
+  @Test
+  public void resolveNetworkPath_grpcWithoutDetectedPath_recordsUnknown() {
+    Attributes grpcBase = Attributes.of(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "grpc");
+    StorageMetricsContext context = StorageMetricsContext.create("GetObject", grpcBase);
+    context.recordAttemptFailure(metrics, Status.UNAVAILABLE.asRuntimeException());
+
+    Collection<MetricData> collected = reader.collectAllMetrics();
+    LongPointData attemptPoint =
+        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS);
+    assertThat(attemptPoint.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
+        .isEqualTo(StorageClientMetrics.NETWORK_PATH_UNKNOWN);
+    LongPointData errorPoint =
+        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS);
+    assertThat(errorPoint.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
+        .isEqualTo(StorageClientMetrics.NETWORK_PATH_UNKNOWN);
+  }
+
+  @Test
+  public void resolveNetworkPath_httpWithoutDetectedPath_recordsCloudpath() {
+    Attributes httpBase = Attributes.of(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "http");
+    StorageMetricsContext context = StorageMetricsContext.create("GetObject", httpBase);
+    context.recordAttemptSuccess(metrics);
+
+    Collection<MetricData> collected = reader.collectAllMetrics();
+    LongPointData attemptPoint =
+        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS);
+    assertThat(attemptPoint.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
+        .isEqualTo(StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
+  }
+
+  @Test
+  public void resolveNetworkPath_detectedDirectPath_takesPrecedence() {
+    Attributes grpcBase = Attributes.of(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "grpc");
+    StorageMetricsContext context = StorageMetricsContext.create("GetObject", grpcBase);
+    context.setNetworkPath(StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
+    context.recordAttemptSuccess(metrics);
+
+    Collection<MetricData> collected = reader.collectAllMetrics();
+    LongPointData attemptPoint =
+        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS);
+    assertThat(attemptPoint.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
+        .isEqualTo(StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
+  }
+
   private static @Nullable MetricData findMetric(
       Collection<MetricData> metrics, String metricName) {
     return metrics.stream().filter(m -> m.getName().equals(metricName)).findFirst().orElse(null);
