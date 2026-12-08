@@ -17,8 +17,11 @@ milliseconds.
 
 ## Usage
 
-Run directly via `run.sh` (builds once into a content-hashed `/tmp` cache via
-Maven, then launches `java` directly on subsequent invocations):
+Run directly via `run.sh` (builds once into a content-hashed per-user cache
+under `${TMPDIR:-/tmp}/module-dag-<uid>/` via Maven, then launches `java`
+directly on subsequent invocations). Global options `--repo-root DIR` (defaults
+to `.`) and `--dag-file FILE` (defaults to `<repo-root>/module-dag.json`) may
+precede the command; target arguments may be space- or comma-separated:
 
 ```bash
 # Regenerate module-dag.json from all POMs reachable from root pom.xml (~6s)
@@ -30,8 +33,11 @@ java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json verify
 # Verify only a target module's transitive closure (works on sparse checkouts, <1s)
 java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json verify java-bigtable
 
-# Query exact transitive dependencies (for mvn --projects)
+# Query upstream prerequisites only (without java-bigtable itself, e.g. for pre-installing deps)
 java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json dependencies --comma java-bigtable
+
+# Query full build set including target and its submodules (e.g. for mvn --projects)
+java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json dependencies --include-self --comma java-bigtable
 
 # Query top-level checkout directories (for git sparse-checkout add)
 java-bigtable/tools/module-dag/run.sh --dag-file module-dag.json dependencies --include-self --top-level java-bigtable
