@@ -92,11 +92,8 @@ final class GapicCopyWriter extends CopyWriter {
                 .setRewriteToken(mostRecentResponse.getRewriteToken())
                 .build();
         GrpcCallContext retryContext = Retrying.newCallContext(metricsContext);
-        RewriteResponse resp =
+        mostRecentResponse =
             retrier.run(() -> callable.call(req, retryContext), Decoder.identity(), metricsContext);
-        if (resp != null) {
-          mostRecentResponse = resp;
-        }
         if (isDone()) {
           recordOperation(null);
         }

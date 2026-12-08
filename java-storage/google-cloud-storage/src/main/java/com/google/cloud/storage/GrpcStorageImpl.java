@@ -115,6 +115,7 @@ import com.google.storage.v2.UpdateObjectRequest;
 import com.google.storage.v2.WriteObjectRequest;
 import com.google.storage.v2.WriteObjectResponse;
 import com.google.storage.v2.WriteObjectSpec;
+import io.opentelemetry.context.Scope;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -268,39 +269,64 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
 
   @Override
   public Blob create(BlobInfo blobInfo, InputStream content, BlobWriteOption... options) {
-    requireNonNull(blobInfo, "blobInfo must be non null");
-    InputStream inputStreamParam = firstNonNull(content, new ByteArrayInputStream(ZERO_BYTES));
-
-    Opts<ObjectTargetOpt> optsWithDefaults = Opts.unwrap(options).prepend(defaultOpts);
-    GrpcCallContext grpcCallContext =
-        optsWithDefaults.grpcMetadataMapper().apply(GrpcCallContext.createDefault());
-    WriteObjectRequest req = getWriteObjectRequest(blobInfo, optsWithDefaults);
-    Hasher hasher = optsWithDefaults.getHasher();
+    StorageClientMetrics clientMetrics = getOptions().getStorageClientMetrics();
     StorageMetricsContext metricsContext =
-        StorageClientMetrics.createContext(getOptions().getStorageClientMetrics(), "WriteObject");
-    GrpcCallContext merge = Utils.merge(grpcCallContext, Retrying.newCallContext(metricsContext));
-    return retrier.run(
-        Retrying.neverRetry(),
-        () -> {
-          UnbufferedWritableByteChannelSession<WriteObjectResponse> session =
-              ResumableMedia.gapic()
-                  .write()
-                  .byteChannel(writeObjectCallable(merge, metricsContext))
-                  .setByteStringStrategy(ByteStringStrategy.noCopy())
-                  .setHasher(hasher)
-                  .direct()
-                  .unbuffered()
-                  .setRequest(req)
-                  .build();
+        StorageClientMetrics.createContext(clientMetrics, "WriteObject");
+    Throwable error = null;
+    // Record metrics inline rather than via retrier.run(neverRetry()) so only IOException and
+    // ApiException are coalesced into StorageException (matching main).
+    try (Scope ignore =
+        metricsContext != null ? metricsContext.getOtelContext().makeCurrent() : null) {
+      if (metricsContext != null) {
+        metricsContext.incrementAttempts();
+      }
+      requireNonNull(blobInfo, "blobInfo must be non null");
+      InputStream inputStreamParam = firstNonNull(content, new ByteArrayInputStream(ZERO_BYTES));
 
-          try (UnbufferedWritableByteChannel c = session.open()) {
-            ByteStreams.copy(Channels.newChannel(inputStreamParam), c);
-          }
-          ApiFuture<WriteObjectResponse> responseApiFuture = session.getResult();
-          return this.getBlob(responseApiFuture);
-        },
-        Decoder.identity(),
-        metricsContext);
+      Opts<ObjectTargetOpt> optsWithDefaults = Opts.unwrap(options).prepend(defaultOpts);
+      GrpcCallContext grpcCallContext =
+          optsWithDefaults.grpcMetadataMapper().apply(GrpcCallContext.createDefault());
+      WriteObjectRequest req = getWriteObjectRequest(blobInfo, optsWithDefaults);
+      Hasher hasher = optsWithDefaults.getHasher();
+      GrpcCallContext merge = Utils.merge(grpcCallContext, Retrying.newCallContext(metricsContext));
+      UnbufferedWritableByteChannelSession<WriteObjectResponse> session =
+          ResumableMedia.gapic()
+              .write()
+              .byteChannel(writeObjectCallable(merge, metricsContext))
+              .setByteStringStrategy(ByteStringStrategy.noCopy())
+              .setHasher(hasher)
+              .direct()
+              .unbuffered()
+              .setRequest(req)
+              .build();
+
+      try (UnbufferedWritableByteChannel c = session.open()) {
+        ByteStreams.copy(Channels.newChannel(inputStreamParam), c);
+      }
+      ApiFuture<WriteObjectResponse> responseApiFuture = session.getResult();
+      Blob blob = this.getBlob(responseApiFuture);
+      if (metricsContext != null) {
+        metricsContext.recordAttemptSuccess(clientMetrics);
+      }
+      return blob;
+    } catch (IOException | ApiException e) {
+      BaseServiceException se = StorageException.coalesce(e);
+      error = se;
+      if (metricsContext != null) {
+        metricsContext.recordAttemptFailure(clientMetrics, e);
+      }
+      throw se;
+    } catch (Throwable t) {
+      error = t;
+      if (metricsContext != null) {
+        metricsContext.recordAttemptFailure(clientMetrics, t);
+      }
+      throw t;
+    } finally {
+      if (metricsContext != null) {
+        metricsContext.recordOperation(clientMetrics, error);
+      }
+    }
   }
 
   @Override
@@ -331,8 +357,6 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     try {
       GrpcCallContext grpcCallContext =
           opts.grpcMetadataMapper().apply(GrpcCallContext.createDefault());
-      GrpcCallContext callContextWithMetrics =
-          multiContext != null ? multiContext.attach(grpcCallContext) : grpcCallContext;
       WriteObjectRequest req = getWriteObjectRequest(info, opts);
 
       ClientStreamingCallable<WriteObjectRequest, WriteObjectResponse> write =
@@ -347,9 +371,11 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
                   ResumableSession.grpc(
                       retrier.withAlg(retryAlgorithmManager.idempotent(), multiContext),
                       write,
-                      storageClient
-                          .queryWriteStatusCallable()
-                          .withDefaultCallContext(callContextWithMetrics),
+                      multiContext != null
+                          ? storageClient
+                              .queryWriteStatusCallable()
+                              .withDefaultCallContext(multiContext.attach(grpcCallContext))
+                          : storageClient.queryWriteStatusCallable(),
                       rw,
                       opts.getHasher()),
               MoreExecutors.directExecutor());
@@ -657,13 +683,20 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
           retrier.run(
               retryAlgorithmManager.getFor(req),
               () -> {
-                storageClient.deleteBucketCallable().call(req, merge);
-                return true;
+                try {
+                  storageClient.deleteBucketCallable().call(req, merge);
+                  return true;
+                } catch (NotFoundException e) {
+                  if (metricsContext != null) {
+                    throw e;
+                  }
+                  return false;
+                }
               },
               Decoder.identity(),
               metricsContext));
     } catch (StorageException e) {
-      if (e.getCode() == 404) {
+      if (metricsContext != null && e.getCause() instanceof NotFoundException) {
         return false;
       }
       throw e;
@@ -1872,8 +1905,11 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     @SuppressWarnings({"Convert2MethodRef"})
     @Override
     public Page<ModelT> getNextPage() {
-      if (!hasNextPage()) {
-        return null;
+      if (metrics == null || !hasNextPage()) {
+        // Matches main; on the last page GAX returns a null page without issuing an RPC, so no
+        // ListBuckets attempt is recorded.
+        return new TransformingPageDecorator<>(
+            page.getNextPage(), translator, retrier, resultRetryAlgorithm, metrics);
       }
       Callable<PageT> c = () -> page.getNextPage();
       PageT nextPage =
@@ -2461,7 +2497,7 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
                   getOptions().getStorageClientMetrics(), operationName))
           .asBlob(this);
     } catch (StorageException e) {
-      if (e.getCode() == 404 || e.getCause() instanceof NotFoundException) {
+      if (e.getCause() instanceof NotFoundException) {
         return null;
       } else {
         throw e;
@@ -2491,11 +2527,20 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     try {
       return retrier.run(
           retryAlgorithmManager.getFor(req),
-          () -> storageClient.getBucketCallable().call(req, merge),
+          () -> {
+            try {
+              return storageClient.getBucketCallable().call(req, merge);
+            } catch (NotFoundException e) {
+              if (metricsContext != null) {
+                throw e;
+              }
+              return null;
+            }
+          },
           syntaxDecoders.bucket.andThen(opts.clearBucketFields()),
           metricsContext);
     } catch (StorageException e) {
-      if (e.getCode() == 404) {
+      if (metricsContext != null && e.getCause() instanceof NotFoundException) {
         return null;
       }
       throw e;
