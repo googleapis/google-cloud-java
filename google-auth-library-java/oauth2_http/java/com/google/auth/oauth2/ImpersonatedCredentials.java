@@ -46,9 +46,11 @@ import com.google.api.client.json.JsonObjectParser;
 import com.google.api.client.util.GenericData;
 import com.google.api.core.ObsoleteApi;
 import com.google.auth.CredentialTypeForMetrics;
+import com.google.auth.Credentials;
 import com.google.auth.ServiceAccountSigner;
 import com.google.auth.http.HttpCredentialsAdapter;
 import com.google.auth.http.HttpTransportFactory;
+import com.google.auth.mtls.MtlsHttpTransportFactory;
 import com.google.auth.oauth2.MetricsUtils.RequestType;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.MoreObjects;
@@ -59,6 +61,7 @@ import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.ObjectInputStream;
+import java.security.KeyStore;
 import java.time.DateTimeException;
 import java.time.Instant;
 import java.time.format.DateTimeFormatter;
@@ -79,6 +82,11 @@ import org.jspecify.annotations.Nullable;
  * Also, the target service account must grant the originating principal the "Service Account Token
  * Creator" IAM role.
  *
+ * <p>Note: For mTLS Workload Identity Federation with service account impersonation, applications
+ * should configure {@link IdentityPoolCredentials.Builder#setServiceAccountImpersonationUrl}
+ * directly on {@link IdentityPoolCredentials}, which manages per-cycle mTLS certificate pinning and
+ * 401 recovery across both STS and IAM token exchanges.
+ *
  * <p>Usage:
  *
  * <pre>
@@ -86,7 +94,7 @@ import org.jspecify.annotations.Nullable;
  * ServiceAccountCredentials sourceCredentials = ServiceAccountCredentials
  *     .fromStream(new FileInputStream(credPath));
  * sourceCredentials = (ServiceAccountCredentials) sourceCredentials
- *     .createScoped(Arrays.asList("https://www.googleapis.com/auth/iam"));
+ *     .createScoped(Arrays.asList("https://www.googleapis.com/auth/cloud-platform"));
  *
  * ImpersonatedCredentials targetCredentials = ImpersonatedCredentials.create(sourceCredentials,
  *     "impersonated-account@project.iam.gserviceaccount.com", null,
@@ -106,7 +114,12 @@ public class ImpersonatedCredentials extends GoogleCredentials
   private static final long serialVersionUID = -2133257318957488431L;
   private static final int TWELVE_HOURS_IN_SECONDS = 43200;
   private static final int DEFAULT_LIFETIME_IN_SECONDS = 3600;
-  private GoogleCredentials sourceCredentials;
+  private static final String GENERATE_ACCESS_TOKEN_ACTION = ":generateAccessToken";
+  private static final String SIGN_BLOB_ACTION = ":signBlob";
+  private static final String GENERATE_ID_TOKEN_ACTION = ":generateIdToken";
+  private volatile GoogleCredentials sourceCredentials;
+  private transient volatile @Nullable AccessToken cachedStsAccessToken;
+  private transient volatile @Nullable KeyStore cachedStsKeyStore;
   private final String targetPrincipal;
   private List<String> delegates;
   private final List<String> scopes;
@@ -116,7 +129,7 @@ public class ImpersonatedCredentials extends GoogleCredentials
   private static final LoggerProvider LOGGER_PROVIDER =
       LoggerProvider.forClazz(ImpersonatedCredentials.class);
 
-  private transient HttpTransportFactory transportFactory;
+  private transient volatile HttpTransportFactory transportFactory;
 
   private transient @Nullable Calendar calendar;
 
@@ -134,7 +147,7 @@ public class ImpersonatedCredentials extends GoogleCredentials
    * @param scopes scopes to request during the authorization grant
    * @param lifetime number of seconds the delegated credential should be valid. By default this
    *     value should be at most 3600. However, you can follow <a
-   *     href='https://cloud.google.com/iam/docs/creating-short-lived-service-account-credentials#sa-credentials-oauth'>these
+   *     href="https://docs.cloud.google.com/organization-policy/restrict-service-accounts#extend_oauth_ttl">these
    *     instructions</a> to set up the service account and extend the maximum lifetime to 43200 (12
    *     hours). If the given lifetime is 0, default value 3600 will be used instead when creating
    *     the credentials.
@@ -173,15 +186,18 @@ public class ImpersonatedCredentials extends GoogleCredentials
    * @param scopes scopes to request during the authorization grant
    * @param lifetime number of seconds the delegated credential should be valid. By default this
    *     value should be at most 3600. However, you can follow <a
-   *     href='https://cloud.google.com/iam/docs/creating-short-lived-service-account-credentials#sa-credentials-oauth'>these
+   *     href="https://docs.cloud.google.com/organization-policy/restrict-service-accounts#extend_oauth_ttl">these
    *     instructions</a> to set up the service account and extend the maximum lifetime to 43200 (12
    *     hours). If the given lifetime is 0, default value 3600 will be used instead when creating
    *     the credentials.
    * @param transportFactory HTTP transport factory that creates the transport used to get access
    *     tokens.
-   * @param quotaProjectId the project used for quota and billing purposes. Should be null unless
-   *     the caller wants to use a project different from the one that owns the impersonated
-   *     credential for billing/quota purposes.
+   * @param quotaProjectId the project used for quota and billing purposes on downstream requests
+   *     made with the impersonated credentials. Should be null unless the caller wants to use a
+   *     project different from the one that owns the impersonated credential for billing/quota
+   *     purposes. Note that this does not apply to the IAM Credentials API requests used to mint
+   *     tokens ({@code generateAccessToken} or {@code generateIdToken}); to specify a quota project
+   *     for those calls, set the quota project ID on {@code sourceCredentials}.
    * @return new credentials
    */
   public static ImpersonatedCredentials create(
@@ -217,15 +233,18 @@ public class ImpersonatedCredentials extends GoogleCredentials
    * @param scopes scopes to request during the authorization grant
    * @param lifetime number of seconds the delegated credential should be valid. By default this
    *     value should be at most 3600. However, you can follow <a
-   *     href='https://cloud.google.com/iam/docs/creating-short-lived-service-account-credentials#sa-credentials-oauth'>these
+   *     href="https://docs.cloud.google.com/organization-policy/restrict-service-accounts#extend_oauth_ttl">these
    *     instructions</a> to set up the service account and extend the maximum lifetime to 43200 (12
    *     hours). If the given lifetime is 0, default value 3600 will be used instead when creating
    *     the credentials.
    * @param transportFactory HTTP transport factory that creates the transport used to get access
    *     tokens.
-   * @param quotaProjectId the project used for quota and billing purposes. Should be null unless
-   *     the caller wants to use a project different from the one that owns the impersonated
-   *     credential for billing/quota purposes.
+   * @param quotaProjectId the project used for quota and billing purposes on downstream requests
+   *     made with the impersonated credentials. Should be null unless the caller wants to use a
+   *     project different from the one that owns the impersonated credential for billing/quota
+   *     purposes. Note that this does not apply to the IAM Credentials API requests used to mint
+   *     tokens ({@code generateAccessToken} or {@code generateIdToken}); to specify a quota project
+   *     for those calls, set the quota project ID on {@code sourceCredentials}.
    * @param iamEndpointOverride The full IAM endpoint override with the target_principal embedded.
    *     This is useful when supporting impersonation with regional endpoints.
    * @return new credentials
@@ -265,12 +284,10 @@ public class ImpersonatedCredentials extends GoogleCredentials
    * @param scopes scopes to request during the authorization grant
    * @param lifetime number of seconds the delegated credential should be valid. By default this
    *     value should be at most 3600. However, you can follow <a
-   *     href='https://cloud.google.com/iam/docs/creating-short-lived-service-account-credentials#sa-credentials-oauth'>these
+   *     href="https://docs.cloud.google.com/organization-policy/restrict-service-accounts#extend_oauth_ttl">these
    *     instructions</a> to set up the service account and extend the maximum lifetime to 43200 (12
-   *     hours).
-   *     https://cloud.google.com/iam/docs/creating-short-lived-service-account-credentials#sa-credentials-oauth
-   *     If the given lifetime is 0, default value 3600 will be used instead when creating the
-   *     credentials.
+   *     hours). If the given lifetime is 0, default value 3600 will be used instead when creating
+   *     the credentials.
    * @return new credentials
    */
   public static ImpersonatedCredentials create(
@@ -312,7 +329,7 @@ public class ImpersonatedCredentials extends GoogleCredentials
   }
 
   @VisibleForTesting
-  String getIamEndpointOverride() {
+  @Nullable String getIamEndpointOverride() {
     return this.iamEndpointOverride;
   }
 
@@ -345,24 +362,64 @@ public class ImpersonatedCredentials extends GoogleCredentials
    * @return signed bytes
    * @throws SigningException if the attempt to sign the provided bytes failed
    * @see <a
-   *     href="https://cloud.google.com/iam/credentials/reference/rest/v1/projects.serviceAccounts/signBlob">Blob
+   *     href="https://docs.cloud.google.com/iam/docs/reference/credentials/rest/v1/projects.serviceAccounts/signBlob">Blob
    *     Signing</a>
    */
   @Override
   public byte[] sign(byte[] toSign) {
-    try {
-      return IamUtils.sign(
-          getAccount(),
-          sourceCredentials,
-          getUniverseDomain(),
-          transportFactory.create(),
-          toSign,
-          ImmutableMap.of("delegates", this.delegates));
-    } catch (IOException ex) {
-      // Throwing an IOException would be a breaking change, so wrap it here.
-      // This should not happen for this credential type.
-      throw new SigningException("Failed to sign: Error obtaining universe domain", ex);
+    String signBlobUrl;
+    Credentials authCredentials = sourceCredentials;
+    HttpTransportFactory effectiveTransportFactory = transportFactory;
+    if (this.iamEndpointOverride != null) {
+      try {
+        signBlobUrl = getIamEndpoint(IamUtils.IAM_SIGN_BLOB_ENDPOINT_FORMAT, SIGN_BLOB_ACTION);
+      } catch (IOException ex) {
+        // Throwing an IOException would be a breaking change, so wrap it here.
+        throw new SigningException("Failed to sign: Error obtaining IAM endpoint", ex);
+      }
+    } else {
+      String universeDomain;
+      try {
+        universeDomain = getUniverseDomain();
+      } catch (IOException ex) {
+        // Throwing an IOException would be a breaking change, so wrap it here.
+        throw new SigningException("Failed to sign: Error obtaining IAM endpoint", ex);
+      }
+      IamUtils.IamCallTarget target;
+      try {
+        target = IamUtils.resolveCallTarget(sourceCredentials, transportFactory, universeDomain);
+      } catch (IOException ex) {
+        throw new SigningException("Failed to sign: Error refreshing source credentials", ex);
+      }
+      signBlobUrl =
+          String.format(
+              IamUtils.IAM_SIGN_BLOB_ENDPOINT_FORMAT, target.endpointDomain, getAccount());
+      authCredentials = target.credentials;
+      effectiveTransportFactory = target.transportFactory;
     }
+    return IamUtils.sign(
+        signBlobUrl,
+        authCredentials,
+        effectiveTransportFactory.create(),
+        toSign,
+        ImmutableMap.of("delegates", this.delegates));
+  }
+
+  private String getIamEndpoint(String endpointFormat, String action) throws IOException {
+    String endpointOverride = this.iamEndpointOverride;
+    if (endpointOverride == null) {
+      return String.format(endpointFormat, getUniverseDomain(), getAccount());
+    }
+    // Falling back to the universe-domain endpoint could send source credentials to the wrong host.
+    if (!endpointOverride.endsWith(GENERATE_ACCESS_TOKEN_ACTION)) {
+      throw new IOException(
+          String.format(
+              "Invalid IAM endpoint override: %s. Expected a URL ending in %s.",
+              endpointOverride, GENERATE_ACCESS_TOKEN_ACTION));
+    }
+    return endpointOverride.substring(
+            0, endpointOverride.length() - GENERATE_ACCESS_TOKEN_ACTION.length())
+        + action;
   }
 
   /**
@@ -373,8 +430,8 @@ public class ImpersonatedCredentials extends GoogleCredentials
    * external source for authentication to Google Cloud Platform, you must validate it before
    * providing it to any Google API or library. Providing an unvalidated credential configuration to
    * Google APIs can compromise the security of your systems and data. For more information, refer
-   * to {@see <a
-   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>}.
+   * to <a
+   * href="https://docs.cloud.google.com/docs/authentication/client-libraries#external-credentials">documentation</a>.
    *
    * @param credentialsStream the stream with the credential definition.
    * @return the credential defined by the credentialsStream.
@@ -393,8 +450,8 @@ public class ImpersonatedCredentials extends GoogleCredentials
    * external source for authentication to Google Cloud Platform, you must validate it before
    * providing it to any Google API or library. Providing an unvalidated credential configuration to
    * Google APIs can compromise the security of your systems and data. For more information, refer
-   * to {@see <a
-   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>}.
+   * to <a
+   * href="https://docs.cloud.google.com/docs/authentication/client-libraries#external-credentials">documentation</a>.
    *
    * @param credentialsStream the stream with the credential definition.
    * @param transportFactory HTTP transport factory, creates the transport used to get access
@@ -427,8 +484,8 @@ public class ImpersonatedCredentials extends GoogleCredentials
    * external source for authentication to Google Cloud Platform, you must validate it before
    * providing it to any Google API or library. Providing an unvalidated credential configuration to
    * Google APIs can compromise the security of your systems and data. For more information, refer
-   * to {@link <a
-   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>}.
+   * to <a
+   * href="https://docs.cloud.google.com/docs/authentication/client-libraries#external-credentials">documentation</a>.
    *
    * @param json a map from the JSON representing the credentials
    * @param transportFactory HTTP transport factory, creates the transport used to get access tokens
@@ -447,6 +504,7 @@ public class ImpersonatedCredentials extends GoogleCredentials
     String quotaProjectId;
     String targetPrincipal;
     String serviceAccountImpersonationUrl;
+    String universeDomain;
     // This applies to the scopes applied for the impersonated token and not the
     // underlying source credential. Default to empty list to keep the existing
     // behavior (when json file did not populate a scopes field).
@@ -459,6 +517,7 @@ public class ImpersonatedCredentials extends GoogleCredentials
       sourceCredentialsJson = (Map<String, Object>) json.get("source_credentials");
       sourceCredentialsType = (String) sourceCredentialsJson.get("type");
       quotaProjectId = (String) json.get("quota_project_id");
+      universeDomain = (String) json.get("universe_domain");
       targetPrincipal = extractTargetPrincipal(serviceAccountImpersonationUrl);
       if (json.containsKey("scopes")) {
         scopes = ImmutableList.copyOf((List<String>) json.get("scopes"));
@@ -481,7 +540,19 @@ public class ImpersonatedCredentials extends GoogleCredentials
               "A credential of type %s is not supported as source credential for impersonation.",
               sourceCredentialsType));
     }
-    return ImpersonatedCredentials.newBuilder()
+    ImpersonatedCredentials.Builder builder = ImpersonatedCredentials.newBuilder();
+    if (universeDomain != null && !universeDomain.trim().isEmpty()) {
+      String sourceUniverseDomain = sourceCredentials.getUniverseDomain();
+      if (!universeDomain.equals(sourceUniverseDomain)) {
+        throw new IOException(
+            String.format(
+                "Universe domain %s in source credentials does not match %s universe domain"
+                    + " set for impersonated credentials.",
+                sourceUniverseDomain, universeDomain));
+      }
+      builder.setUniverseDomain(universeDomain);
+    }
+    return builder
         .setSourceCredentials(sourceCredentials)
         .setTargetPrincipal(targetPrincipal)
         .setDelegates(delegates)
@@ -538,9 +609,16 @@ public class ImpersonatedCredentials extends GoogleCredentials
     this.delegates = builder.getDelegates();
     this.scopes = ImmutableList.copyOf(builder.getScopes());
     this.lifetime = builder.getLifetime();
+    HttpTransportFactory builderTransportFactory = builder.getHttpTransportFactory();
+    if (builderTransportFactory == null
+        && this.sourceCredentials instanceof IdentityPoolCredentials
+        && ((IdentityPoolCredentials) this.sourceCredentials).isMtlsConfigured()) {
+      builderTransportFactory =
+          ((IdentityPoolCredentials) this.sourceCredentials).getTransportFactory();
+    }
     this.transportFactory =
         firstNonNull(
-            builder.getHttpTransportFactory(),
+            builderTransportFactory,
             getFromServiceLoader(HttpTransportFactory.class, OAuth2Utils.HTTP_TRANSPORT_FACTORY));
     this.iamEndpointOverride = builder.iamEndpointOverride;
     this.transportFactoryClassName = this.transportFactory.getClass().getName();
@@ -578,75 +656,314 @@ public class ImpersonatedCredentials extends GoogleCredentials
     return this.sourceCredentials.getUniverseDomain();
   }
 
+  private ExternalAccountCredentials ensureExternalSourceScoped() {
+    synchronized (this) {
+      Collection<String> currentScopes =
+          ((ExternalAccountCredentials) this.sourceCredentials).getScopes();
+      if (currentScopes == null || !currentScopes.contains(OAuth2Utils.CLOUD_PLATFORM_SCOPE)) {
+        List<String> updatedScopes =
+            currentScopes != null ? new ArrayList<>(currentScopes) : new ArrayList<>();
+        updatedScopes.add(OAuth2Utils.CLOUD_PLATFORM_SCOPE);
+        // createScoped() copies any existing access token, which was minted without
+        // CLOUD_PLATFORM_SCOPE. Clear it so refreshIfExpired() mints a correctly scoped token.
+        this.sourceCredentials =
+            this.sourceCredentials.createScoped(updatedScopes).toBuilder()
+                .setAccessToken(null)
+                .build();
+      }
+      return (ExternalAccountCredentials) this.sourceCredentials;
+    }
+  }
+
+  /**
+   * Thrown when IAM rejects a cached STS token with a 401, signaling to {@link
+   * IdentityPoolCredentials} that a retry should mint a fresh STS token even if the certificate has
+   * not changed.
+   */
+  static final class CachedStsTokenRejectedException extends IOException {
+    private static final long serialVersionUID = 1L;
+
+    CachedStsTokenRejectedException(String message, Throwable cause) {
+      super(message, cause);
+    }
+  }
+
   @Override
   public AccessToken refreshAccessToken() throws IOException {
-    if (this.sourceCredentials.getAccessToken() == null) {
-      // Apply the `CLOUD_PLATFORM_SCOPE` to access the iamcredentials endpoint
-      this.sourceCredentials =
-          this.sourceCredentials.createScoped(
-              Collections.singletonList(OAuth2Utils.CLOUD_PLATFORM_SCOPE));
+    if (this.sourceCredentials instanceof ExternalAccountCredentials) {
+      ensureExternalSourceScoped();
     }
+    if (this.sourceCredentials instanceof IdentityPoolCredentials) {
+      IdentityPoolCredentials identityPoolSource = (IdentityPoolCredentials) this.sourceCredentials;
+      if (identityPoolSource.hasMtlsProviderForImpersonation()
+          && OAuth2Utils.isDefaultOrMtlsTransportFactory(this.transportFactory)) {
+        return identityPoolSource.refreshImpersonatedAccessTokenWithRetry(this);
+      }
+    }
+    return refreshAccessToken(null);
+  }
 
-    // skip for SA with SSJ flow because it uses self-signed JWT
-    // and will get refreshed at initialize request step
-    // run for other source credential types or SA with GDU assert flow
-    if (!(this.sourceCredentials instanceof ServiceAccountCredentials)
-        || (isDefaultUniverseDomain()
-            && ((ServiceAccountCredentials) this.sourceCredentials)
-                .shouldUseAssertionFlowForGdu())) {
-      try {
-        this.sourceCredentials.refreshIfExpired();
-      } catch (IOException e) {
-        throw new IOException("Unable to refresh sourceCredentials", e);
+  private boolean isCachedStsTokenReusable(
+      ExternalAccountCredentials externalSource, @Nullable KeyStore currentKeyStore) {
+    AccessToken token = this.cachedStsAccessToken;
+    if (token == null) {
+      return false;
+    }
+    Date expirationTime = token.getExpirationTime();
+    if (expirationTime != null) {
+      long remainingMillis = expirationTime.getTime() - externalSource.clock.currentTimeMillis();
+      if (remainingMillis <= externalSource.getExpirationMargin().toMillis()) {
+        return false;
+      }
+    }
+    if (currentKeyStore == null) {
+      return this.cachedStsKeyStore == null;
+    }
+    return this.cachedStsKeyStore != null
+        && !OAuth2Utils.hasCertificateChanged(this.cachedStsKeyStore, currentKeyStore);
+  }
+
+  /**
+   * Refreshes the access token using the specified transport factory for per-cycle transport
+   * pinning.
+   *
+   * @param cycleTransportFactory the HTTP transport factory to use, or {@code null} to use this
+   *     instance's configured transport factory without overriding source credential transport
+   * @return the refreshed access token
+   * @throws IOException if token refresh fails
+   */
+  AccessToken refreshAccessToken(@Nullable HttpTransportFactory cycleTransportFactory)
+      throws IOException {
+    KeyStore pinnedKeyStore =
+        cycleTransportFactory instanceof MtlsHttpTransportFactory
+            ? ((MtlsHttpTransportFactory) cycleTransportFactory).getKeyStore()
+            : null;
+    return refreshAccessToken(cycleTransportFactory, pinnedKeyStore);
+  }
+
+  /**
+   * Refreshes the access token using the specified transport factory and pinned {@link KeyStore}
+   * for per-cycle transport pinning.
+   *
+   * @param cycleTransportFactory the HTTP transport factory to use, or {@code null} to use this
+   *     instance's configured transport factory without overriding source credential transport
+   * @param pinnedKeyStore the {@link KeyStore} snapshot associated with {@code
+   *     cycleTransportFactory}, or {@code null} if not using per-cycle mTLS pinning
+   * @return the refreshed access token
+   * @throws IOException if token refresh fails
+   */
+  AccessToken refreshAccessToken(
+      @Nullable HttpTransportFactory cycleTransportFactory, @Nullable KeyStore pinnedKeyStore)
+      throws IOException {
+    if (cycleTransportFactory != null) {
+      // readObject() defers the certificate load, leaving a keyless MtlsHttpTransportFactory.
+      // Upgrade it to the pinned factory so sign() and idTokenWithAudience() can use mTLS.
+      if (OAuth2Utils.isKeylessMtlsTransportFactory(this.transportFactory)) {
+        this.transportFactory = cycleTransportFactory;
+      }
+    }
+    HttpTransportFactory baseTransportFactory =
+        firstNonNull(cycleTransportFactory, this.transportFactory);
+    HttpTransportFactory effectiveTransportFactory = baseTransportFactory;
+    HttpCredentialsAdapter adapter;
+    // Set only when the IAM endpoint domain differs from getUniverseDomain() (mTLS) or after a
+    // bound-token retry re-resolves the target.
+    String iamEndpointDomain = null;
+    IamUtils.IamCallTarget boundTokenTarget = null;
+    String boundTokenUniverseDomain = null;
+    AccessToken intermediateAccessTokenForCache = null;
+    boolean usedCachedStsToken = false;
+    if (this.sourceCredentials instanceof ExternalAccountCredentials) {
+      ExternalAccountCredentials externalSource = ensureExternalSourceScoped();
+      if (cycleTransportFactory == null || !(externalSource instanceof IdentityPoolCredentials)) {
+        try {
+          externalSource.refreshIfExpired();
+        } catch (IOException e) {
+          throw new IOException("Unable to refresh sourceCredentials", e);
+        }
+        adapter = new HttpCredentialsAdapter(externalSource);
+      } else {
+        IdentityPoolCredentials identityPoolSource = (IdentityPoolCredentials) externalSource;
+        AccessToken intermediateAccessToken = null;
+        synchronized (this) {
+          if (isCachedStsTokenReusable(identityPoolSource, pinnedKeyStore)) {
+            intermediateAccessToken = this.cachedStsAccessToken;
+            usedCachedStsToken = true;
+          }
+        }
+        if (intermediateAccessToken == null) {
+          try {
+            intermediateAccessToken =
+                identityPoolSource.refreshAccessToken(effectiveTransportFactory, pinnedKeyStore);
+          } catch (IOException e) {
+            throw new IOException("Unable to refresh sourceCredentials", e);
+          }
+        }
+        intermediateAccessTokenForCache = intermediateAccessToken;
+        final AccessToken tokenToUse = intermediateAccessToken;
+        GoogleCredentials authCredentials =
+            new GoogleCredentials(
+                GoogleCredentials.newBuilder()
+                    .setQuotaProjectId(identityPoolSource.getQuotaProjectId())
+                    .setUniverseDomain(identityPoolSource.getUniverseDomain())) {
+              @Override
+              public AccessToken refreshAccessToken() {
+                return tokenToUse;
+              }
+            };
+        adapter = new HttpCredentialsAdapter(authCredentials);
+      }
+    } else {
+      if (this.sourceCredentials.getAccessToken() == null) {
+        // Apply the `CLOUD_PLATFORM_SCOPE` to access the iamcredentials endpoint
+        this.sourceCredentials =
+            this.sourceCredentials.createScoped(
+                Collections.singletonList(OAuth2Utils.CLOUD_PLATFORM_SCOPE));
+      }
+
+      // skip for SA with SSJ flow because it uses self-signed JWT
+      // and will get refreshed at initialize request step
+      // run for other source credential types or SA with GDU assert flow
+      if (!(this.sourceCredentials instanceof ServiceAccountCredentials)
+          || (isDefaultUniverseDomain()
+              && ((ServiceAccountCredentials) this.sourceCredentials)
+                  .shouldUseAssertionFlowForGdu())) {
+        try {
+          this.sourceCredentials.refreshIfExpired();
+        } catch (IOException e) {
+          throw new IOException("Unable to refresh sourceCredentials", e);
+        }
+      }
+      adapter = new HttpCredentialsAdapter(sourceCredentials);
+      if (this.iamEndpointOverride == null) {
+        // A certificate-bound agent identity token must be sent over mTLS to the mTLS endpoint.
+        boundTokenUniverseDomain = getUniverseDomain();
+        try {
+          boundTokenTarget =
+              IamUtils.resolveCallTarget(
+                  this.sourceCredentials, baseTransportFactory, boundTokenUniverseDomain);
+        } catch (IOException e) {
+          throw new IOException("Unable to refresh sourceCredentials", e);
+        }
+        if (boundTokenTarget.usesMtls()) {
+          adapter = new HttpCredentialsAdapter(boundTokenTarget.credentials);
+          effectiveTransportFactory = boundTokenTarget.transportFactory;
+          iamEndpointDomain = boundTokenTarget.endpointDomain;
+        }
       }
     }
 
-    HttpTransport httpTransport = this.transportFactory.create();
     JsonObjectParser parser = new JsonObjectParser(OAuth2Utils.JSON_FACTORY);
-
-    HttpCredentialsAdapter adapter = new HttpCredentialsAdapter(sourceCredentials);
-    HttpRequestFactory requestFactory = httpTransport.createRequestFactory();
-
-    String endpointUrl =
-        this.iamEndpointOverride != null
-            ? this.iamEndpointOverride
-            : String.format(
-                IamUtils.IAM_ACCESS_TOKEN_ENDPOINT_FORMAT,
-                getUniverseDomain(),
-                this.targetPrincipal);
-
-    GenericUrl url = new GenericUrl(endpointUrl);
-
     Map<String, Object> body =
         ImmutableMap.of(
             "delegates", this.delegates, "scope", this.scopes, "lifetime", this.lifetime + "s");
 
-    HttpContent requestContent = new JsonHttpContent(parser.getJsonFactory(), body);
-    HttpRequest request = requestFactory.buildPostRequest(url, requestContent);
-    // Disable automatic logging by google-http-java-client to prevent leakage of sensitive tokens.
-    // Client Library Debug Logging via LoggingUtils is used instead.
-    request.setLoggingEnabled(false);
-    adapter.initialize(request);
-    request.setParser(parser);
-    MetricsUtils.setMetricsHeader(
-        request,
-        MetricsUtils.getGoogleCredentialsMetricsHeader(
-            RequestType.ACCESS_TOKEN_REQUEST, getMetricsCredentialType()));
-
     HttpResponse response = null;
-    try {
-      LoggingUtils.logRequest(request, LOGGER_PROVIDER, "Sending request to refresh access token");
-      response = request.execute();
-      LoggingUtils.logResponse(
-          response, LOGGER_PROVIDER, "Received response for refresh access token");
-    } catch (IOException e) {
-      throw new IOException("Error requesting access token", e);
+    IOException firstAttemptException = null;
+    boolean disableAdapterRetry =
+        (cycleTransportFactory != null
+                && this.sourceCredentials instanceof ExternalAccountCredentials)
+            || iamEndpointDomain != null;
+    for (int attempt = 0; ; attempt++) {
+      HttpTransport httpTransport = effectiveTransportFactory.create();
+      HttpRequestFactory requestFactory = httpTransport.createRequestFactory();
+
+      String endpointUrl =
+          this.iamEndpointOverride != null
+              ? this.iamEndpointOverride
+              : String.format(
+                  IamUtils.IAM_ACCESS_TOKEN_ENDPOINT_FORMAT,
+                  iamEndpointDomain != null ? iamEndpointDomain : getUniverseDomain(),
+                  this.targetPrincipal);
+
+      GenericUrl url = new GenericUrl(endpointUrl);
+
+      HttpContent requestContent = new JsonHttpContent(parser.getJsonFactory(), body);
+      HttpRequest request = requestFactory.buildPostRequest(url, requestContent);
+      // Disable automatic logging by google-http-java-client to prevent leakage of sensitive
+      // tokens. Client Library Debug Logging via LoggingUtils is used instead.
+      request.setLoggingEnabled(false);
+      adapter.initialize(request);
+      if (disableAdapterRetry) {
+        // Disable HttpCredentialsAdapter's default 401 retry when the request uses a pinned
+        // single-token credential (whose refresh() is a no-op): for ExternalAccountCredentials so
+        // 401 responses propagate to IdentityPoolCredentials to re-snapshot the certificate and
+        // retry the full cycle, and for bound agent-identity tokens so an outer single refresh
+        // re-pairs the new token with its certificate instead of resending the rejected token
+        // 10 times.
+        request.setUnsuccessfulResponseHandler(null);
+      }
+      request.setParser(parser);
+      MetricsUtils.setMetricsHeader(
+          request,
+          MetricsUtils.getGoogleCredentialsMetricsHeader(
+              RequestType.ACCESS_TOKEN_REQUEST, getMetricsCredentialType()));
+
+      try {
+        LoggingUtils.logRequest(
+            request, LOGGER_PROVIDER, "Sending request to refresh access token");
+        response = request.execute();
+        break;
+      } catch (IOException e) {
+        if (attempt == 0
+            && boundTokenTarget != null
+            && boundTokenTarget.usesMtls()
+            && boundTokenUniverseDomain != null
+            && OAuth2Utils.isUnauthorizedException(e)) {
+          IamUtils.IamCallTarget retryTarget =
+              IamUtils.refreshAndResolveRetryTarget(
+                  this.sourceCredentials,
+                  baseTransportFactory,
+                  boundTokenUniverseDomain,
+                  boundTokenTarget);
+          if (retryTarget != null) {
+            firstAttemptException = e;
+            adapter = new HttpCredentialsAdapter(retryTarget.credentials);
+            effectiveTransportFactory = retryTarget.transportFactory;
+            iamEndpointDomain = retryTarget.endpointDomain;
+            disableAdapterRetry = true;
+            continue;
+          }
+        }
+        if (cycleTransportFactory != null) {
+          synchronized (this) {
+            if (usedCachedStsToken
+                && this.cachedStsAccessToken == intermediateAccessTokenForCache) {
+              this.cachedStsAccessToken = null;
+              this.cachedStsKeyStore = null;
+            }
+          }
+          if (usedCachedStsToken && OAuth2Utils.isUnauthorizedException(e)) {
+            throw new CachedStsTokenRejectedException("Error requesting access token", e);
+          }
+        }
+        IOException error = new IOException("Error requesting access token", e);
+        if (firstAttemptException != null) {
+          error.addSuppressed(firstAttemptException);
+        }
+        throw error;
+      }
     }
 
-    GenericData responseData = response.parseAs(GenericData.class);
-    LoggingUtils.logResponsePayload(
-        responseData, LOGGER_PROVIDER, "Response payload for access token");
-    response.disconnect();
+    if (cycleTransportFactory != null
+        && !usedCachedStsToken
+        && intermediateAccessTokenForCache != null) {
+      synchronized (this) {
+        this.cachedStsAccessToken = intermediateAccessTokenForCache;
+        this.cachedStsKeyStore = pinnedKeyStore;
+      }
+    }
+
+    GenericData responseData;
+    try {
+      LoggingUtils.logResponse(
+          response, LOGGER_PROVIDER, "Received response for refresh access token");
+      responseData = response.parseAs(GenericData.class);
+      LoggingUtils.logResponsePayload(
+          responseData, LOGGER_PROVIDER, "Response payload for access token");
+    } finally {
+      response.disconnect();
+    }
 
     String accessToken =
         OAuth2Utils.validateString(responseData, "accessToken", "Expected to find an accessToken");
@@ -675,12 +992,18 @@ public class ImpersonatedCredentials extends GoogleCredentials
   /**
    * Returns an IdToken for the current Credential.
    *
+   * <p>The {@code generateIdToken} request to the IAM Credentials API is authenticated using {@link
+   * #getSourceCredentials() sourceCredentials}. To specify a quota project ({@code
+   * x-goog-user-project} header) for the {@code generateIdToken} call itself, configure the quota
+   * project ID on {@code sourceCredentials} rather than on this {@code ImpersonatedCredentials}
+   * instance.
+   *
    * @param targetAudience the audience field for the issued ID token
-   * @param options credential specific options for for the token. For example, an ID token for an
-   *     ImpersonatedCredentials can return the email address within the token claims if
-   *     "ImpersonatedCredentials.INCLUDE_EMAIL" is provided as a list option.<br>
-   *     Only one option value is supported: "ImpersonatedCredentials.INCLUDE_EMAIL" If no options
-   *     are set, the default excludes the "includeEmail" attribute in the API request.
+   * @param options credential specific options for the token. For example, an ID token for an
+   *     ImpersonatedCredentials can return the email address within the token claims if {@link
+   *     IdTokenProvider.Option#INCLUDE_EMAIL} is provided as a list option.<br>
+   *     Only one option value is supported: {@link IdTokenProvider.Option#INCLUDE_EMAIL}. If no
+   *     options are set, the default excludes the "includeEmail" attribute in the API request.
    * @return IdToken object which includes the raw id_token, expiration, and audience
    * @throws IOException if the attempt to get an ID token failed
    */
@@ -689,10 +1012,20 @@ public class ImpersonatedCredentials extends GoogleCredentials
       String targetAudience, @Nullable List<IdTokenProvider.Option> options) throws IOException {
     boolean includeEmail =
         options != null && options.contains(IdTokenProvider.Option.INCLUDE_EMAIL);
+    if (this.iamEndpointOverride != null) {
+      return IamUtils.getIdToken(
+          getIamEndpoint(IamUtils.IAM_ID_TOKEN_ENDPOINT_FORMAT, GENERATE_ID_TOKEN_ACTION),
+          sourceCredentials,
+          transportFactory.create(),
+          targetAudience,
+          includeEmail,
+          ImmutableMap.of("delegates", this.delegates),
+          getMetricsCredentialType());
+    }
     return IamUtils.getIdToken(
         getAccount(),
         sourceCredentials,
-        transportFactory.create(),
+        transportFactory,
         targetAudience,
         includeEmail,
         ImmutableMap.of("delegates", this.delegates),
@@ -777,8 +1110,9 @@ public class ImpersonatedCredentials extends GoogleCredentials
     /**
      * @param sourceCredentials The source credentials to use for impersonation.
      * @param targetPrincipal The service account to impersonate.
-     * @deprecated Use {@link #Builder(ImpersonatedCredentials)} instead. This constructor will be
-     *     removed in a future release.
+     * @deprecated Use {@link ImpersonatedCredentials#newBuilder()} or {@link
+     *     ImpersonatedCredentials#toBuilder()} instead. This constructor will be removed in a
+     *     future release.
      */
     @Deprecated
     protected Builder(GoogleCredentials sourceCredentials, String targetPrincipal) {
@@ -867,6 +1201,19 @@ public class ImpersonatedCredentials extends GoogleCredentials
       return transportFactory;
     }
 
+    /**
+     * Sets the quota project ID applied to downstream API requests made with the impersonated
+     * credentials (sent via the {@code x-goog-user-project} header).
+     *
+     * <p>Note: This quota project ID is not sent on the IAM Credentials API calls ({@code
+     * generateAccessToken} or {@code generateIdToken}) used to mint tokens, because those requests
+     * are authenticated using {@code sourceCredentials}. To specify a quota project for the IAM
+     * Credentials API requests, set the quota project ID on {@code sourceCredentials} instead.
+     *
+     * @param quotaProjectId the project ID used for quota and billing purposes on downstream
+     *     requests
+     * @return the builder
+     */
     @Override
     @CanIgnoreReturnValue
     public Builder setQuotaProjectId(@Nullable String quotaProjectId) {
@@ -928,5 +1275,13 @@ public class ImpersonatedCredentials extends GoogleCredentials
   private void readObject(ObjectInputStream input) throws IOException, ClassNotFoundException {
     input.defaultReadObject();
     transportFactory = newInstance(transportFactoryClassName);
+    if (this.sourceCredentials instanceof IdentityPoolCredentials
+        && OAuth2Utils.isKeylessMtlsTransportFactory(this.transportFactory)) {
+      HttpTransportFactory sourceTransportFactory =
+          ((IdentityPoolCredentials) this.sourceCredentials).getTransportFactory();
+      if (OAuth2Utils.hasMtlsKeyStore(sourceTransportFactory)) {
+        this.transportFactory = sourceTransportFactory;
+      }
+    }
   }
 }

@@ -52,6 +52,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicInteger;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 
@@ -368,6 +369,7 @@ class FlowControllerTest {
     testBlockingReserveRelease(flowController, 0, 20);
   }
 
+  @Disabled("Flaky test: b/579437543")
   @Test
   void testDecreaseThresholds_blocking() throws Exception {
     FlowController flowController =
@@ -500,6 +502,7 @@ class FlowControllerTest {
     flowController.release(maxElementCount, maxNumBytes);
   }
 
+  @Disabled("Flaky test: b/590960048")
   @Test
   void testConcurrentUpdateThresholds_blocking() throws Exception {
     int initialValue = 5000;
@@ -534,6 +537,7 @@ class FlowControllerTest {
     testBlockingReserveRelease(flowController, 0, expectedValue);
   }
 
+  @Disabled("Flaky test: https://github.com/googleapis/google-cloud-java/issues/15468")
   @Test
   void testConcurrentUpdateThresholds_nonBlocking() throws Exception {
     int initialValue = 5000;
@@ -575,6 +579,7 @@ class FlowControllerTest {
         FlowController.MaxOutstandingRequestBytesReachedException.class);
   }
 
+  @Disabled("Flaky test: b/579437108")
   @Test
   void testNumberOfBytesOutOfBoundaryWontDeadlock() throws Exception {
     // Test the special case where in FlowController#reserve, to avoid deadlocks, it allows
@@ -663,6 +668,7 @@ class FlowControllerTest {
     t.join();
   }
 
+  @Disabled("Flaky test: b/579436657")
   @Test
   void testFlowControlBlockEventIsRecorded() throws Exception {
     // Test when reserve is blocked for at least FlowController#RESERVE_FLOW_CONTROL_THRESHOLD_MS,

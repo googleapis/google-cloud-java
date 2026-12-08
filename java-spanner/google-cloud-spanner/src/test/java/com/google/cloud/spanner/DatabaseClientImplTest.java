@@ -29,6 +29,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
@@ -47,6 +48,7 @@ import com.google.cloud.spanner.MockSpannerServiceImpl.StatementResult;
 import com.google.cloud.spanner.Options.RpcLockHint;
 import com.google.cloud.spanner.Options.RpcOrderBy;
 import com.google.cloud.spanner.Options.RpcPriority;
+import com.google.cloud.spanner.PartitionCodec.DecodedPartition;
 import com.google.cloud.spanner.ReadContext.QueryAnalyzeMode;
 import com.google.cloud.spanner.SingerProto.Genre;
 import com.google.cloud.spanner.SingerProto.SingerInfo;
@@ -80,6 +82,7 @@ import com.google.spanner.v1.ExecuteSqlRequest.QueryOptions;
 import com.google.spanner.v1.ReadRequest;
 import com.google.spanner.v1.ReadRequest.LockHint;
 import com.google.spanner.v1.ReadRequest.OrderBy;
+import com.google.spanner.v1.RequestOptions.ClientContext;
 import com.google.spanner.v1.RequestOptions.Priority;
 import com.google.spanner.v1.ResultSetMetadata;
 import com.google.spanner.v1.ResultSetStats;
@@ -115,9 +118,10 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
 import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.util.logging.LogRecord;
 import java.util.stream.Collectors;
 import org.junit.After;
 import org.junit.AfterClass;
@@ -2376,7 +2380,8 @@ public class DatabaseClientImplTest {
                           .setOptimizerStatisticsPackage("custom-package")
                           .build())
                   .build(),
-              Options.directedRead(DIRECTED_READ_OPTIONS1));
+              Options.directedRead(DIRECTED_READ_OPTIONS1),
+              Options.dataBoostEnabled(true));
       try (ResultSet rs = transaction.execute(partitions.get(0))) {
         // Just iterate over the results to execute the query.
         consumeResults(rs);
@@ -2395,6 +2400,8 @@ public class DatabaseClientImplTest {
       assertThat(executeSqlRequest.getQueryOptions().getOptimizerStatisticsPackage())
           .isEqualTo("custom-package");
       assertThat(executeSqlRequest.getDirectedReadOptions()).isEqualTo(DIRECTED_READ_OPTIONS1);
+      assertTrue(executeSqlRequest.getDataBoostEnabled());
+      assertEquals(partitions.get(0).getPartitionToken(), executeSqlRequest.getPartitionToken());
     }
   }
 
@@ -2445,6 +2452,151 @@ public class DatabaseClientImplTest {
       assertThat(executeSqlRequest.getQueryOptions().getOptimizerStatisticsPackage())
           .isEqualTo("custom-package");
       assertThat(executeSqlRequest.getDirectedReadOptions()).isEqualTo(DIRECTED_READ_OPTIONS2);
+      assertFalse(executeSqlRequest.getDataBoostEnabled());
+      assertEquals(partitions.get(0).getPartitionToken(), executeSqlRequest.getPartitionToken());
+    }
+  }
+
+  @Test
+  public void testBackendPartitionQueryEncodedWithPartitionCodecPreservesOptionsAndPrecedence() {
+    DatabaseId databaseId = DatabaseId.of(TEST_PROJECT, TEST_INSTANCE, TEST_DATABASE);
+    ClientContext defaultClientContext =
+        ClientContext.newBuilder()
+            .putSecureContext(
+                "key1", com.google.protobuf.Value.newBuilder().setStringValue("default1").build())
+            .putSecureContext(
+                "key2", com.google.protobuf.Value.newBuilder().setStringValue("default2").build())
+            .build();
+    ClientContext partitionClientContext =
+        ClientContext.newBuilder()
+            .putSecureContext(
+                "key2", com.google.protobuf.Value.newBuilder().setStringValue("partition2").build())
+            .putSecureContext(
+                "key3", com.google.protobuf.Value.newBuilder().setStringValue("partition3").build())
+            .build();
+
+    try (Spanner workerSpanner =
+        SpannerOptions.newBuilder()
+            .setProjectId(TEST_PROJECT)
+            .setChannelConfigurator(ManagedChannelBuilder::usePlaintext)
+            .setHost("http://localhost:" + server.getPort())
+            .setCredentials(NoCredentials.getInstance())
+            .setSessionPoolOption(SessionPoolOptions.newBuilder().setMinSessions(0).build())
+            .setDefaultQueryOptions(
+                databaseId,
+                QueryOptions.newBuilder()
+                    .setOptimizerVersion("default-version")
+                    .setOptimizerStatisticsPackage("default-package")
+                    .build())
+            .setDirectedReadOptions(DIRECTED_READ_OPTIONS2)
+            .setDefaultClientContext(defaultClientContext)
+            .enableAutoTagging()
+            .setAutoTaggingPackages(DatabaseClientImplTest.class.getName())
+            .build()
+            .getService()) {
+      BatchClient coordinatorClient = spanner.getBatchClient(databaseId);
+      BatchReadOnlyTransaction coordinatorTransaction =
+          coordinatorClient.batchReadOnlyTransaction(TimestampBound.strong());
+      try {
+        List<Partition> partitionsWithOptions =
+            coordinatorTransaction.partitionQuery(
+                PartitionOptions.newBuilder().setMaxPartitions(10L).build(),
+                Statement.newBuilder(SELECT1.getSql())
+                    .withQueryOptions(QueryOptions.newBuilder().setOptimizerVersion("2.0").build())
+                    .build(),
+                Options.directedRead(DIRECTED_READ_OPTIONS1),
+                Options.dataBoostEnabled(true),
+                Options.priority(RpcPriority.LOW),
+                Options.tag("partition-tag"),
+                Options.clientContext(partitionClientContext));
+        String encodedWithOptions =
+            PartitionCodec.encodeToString(
+                coordinatorTransaction.getBatchTransactionId(), partitionsWithOptions.get(0));
+
+        List<Partition> partitionsWithoutOptions =
+            coordinatorTransaction.partitionQuery(
+                PartitionOptions.newBuilder().setMaxPartitions(10L).build(), SELECT1);
+        String encodedWithoutOptions =
+            PartitionCodec.encodeToString(
+                coordinatorTransaction.getBatchTransactionId(), partitionsWithoutOptions.get(0));
+
+        DecodedPartition decodedWithOptions = PartitionCodec.decodeFromString(encodedWithOptions);
+        DecodedPartition decodedWithoutOptions =
+            PartitionCodec.decodeFromString(encodedWithoutOptions);
+
+        BatchClient workerClient = workerSpanner.getBatchClient(databaseId);
+        mockSpanner.clearRequests();
+
+        BatchReadOnlyTransaction workerTransactionWithOptions =
+            workerClient.batchReadOnlyTransaction(decodedWithOptions.getTransactionId());
+        try (ResultSet resultSet =
+            workerTransactionWithOptions.execute(decodedWithOptions.getPartition())) {
+          consumeResults(resultSet);
+        }
+
+        List<ExecuteSqlRequest> requestsWithOptions =
+            mockSpanner.getRequestsOfType(ExecuteSqlRequest.class);
+        assertEquals(1, requestsWithOptions.size());
+        ExecuteSqlRequest sentWithOptions = requestsWithOptions.get(0);
+        assertEquals(QueryMode.NORMAL, sentWithOptions.getQueryMode());
+        assertEquals("2.0", sentWithOptions.getQueryOptions().getOptimizerVersion());
+        assertEquals(
+            "default-package", sentWithOptions.getQueryOptions().getOptimizerStatisticsPackage());
+        assertEquals(DIRECTED_READ_OPTIONS1, sentWithOptions.getDirectedReadOptions());
+        assertTrue(sentWithOptions.getDataBoostEnabled());
+        assertEquals(Priority.PRIORITY_LOW, sentWithOptions.getRequestOptions().getPriority());
+        assertEquals("partition-tag", sentWithOptions.getRequestOptions().getRequestTag());
+        assertEquals(
+            "default1",
+            sentWithOptions
+                .getRequestOptions()
+                .getClientContext()
+                .getSecureContextOrThrow("key1")
+                .getStringValue());
+        assertEquals(
+            "partition2",
+            sentWithOptions
+                .getRequestOptions()
+                .getClientContext()
+                .getSecureContextOrThrow("key2")
+                .getStringValue());
+        assertEquals(
+            "partition3",
+            sentWithOptions
+                .getRequestOptions()
+                .getClientContext()
+                .getSecureContextOrThrow("key3")
+                .getStringValue());
+        assertEquals(
+            partitionsWithOptions.get(0).getPartitionToken(), sentWithOptions.getPartitionToken());
+
+        mockSpanner.clearRequests();
+        BatchReadOnlyTransaction workerTransactionWithoutOptions =
+            workerClient.batchReadOnlyTransaction(decodedWithoutOptions.getTransactionId());
+        try (ResultSet resultSet =
+            workerTransactionWithoutOptions.execute(decodedWithoutOptions.getPartition())) {
+          consumeResults(resultSet);
+        }
+
+        List<ExecuteSqlRequest> requestsWithoutOptions =
+            mockSpanner.getRequestsOfType(ExecuteSqlRequest.class);
+        assertEquals(1, requestsWithoutOptions.size());
+        ExecuteSqlRequest sentWithoutOptions = requestsWithoutOptions.get(0);
+        assertEquals(DIRECTED_READ_OPTIONS2, sentWithoutOptions.getDirectedReadOptions());
+        assertEquals(
+            defaultClientContext, sentWithoutOptions.getRequestOptions().getClientContext());
+        assertFalse(sentWithoutOptions.getRequestOptions().getRequestTag().isEmpty());
+        assertTrue(
+            sentWithoutOptions
+                .getRequestOptions()
+                .getRequestTag()
+                .endsWith("CodecPreservesOptionsAndPrecedence"));
+        assertEquals(
+            partitionsWithoutOptions.get(0).getPartitionToken(),
+            sentWithoutOptions.getPartitionToken());
+      } finally {
+        coordinatorTransaction.cleanup();
+      }
     }
   }
 
@@ -2472,7 +2624,8 @@ public class DatabaseClientImplTest {
               "FOO",
               KeySet.all(),
               Lists.newArrayList("1"),
-              Options.directedRead(DIRECTED_READ_OPTIONS1));
+              Options.directedRead(DIRECTED_READ_OPTIONS1),
+              Options.dataBoostEnabled(true));
       try (ResultSet rs = transaction.execute(partitions.get(0))) {
         // Just iterate over the results to execute the query.
         consumeResults(rs);
@@ -2487,6 +2640,8 @@ public class DatabaseClientImplTest {
       assertThat(requests.get(requests.size() - 1)).isInstanceOf(ReadRequest.class);
       ReadRequest readRequest = (ReadRequest) requests.get(requests.size() - 1);
       assertThat(readRequest.getDirectedReadOptions()).isEqualTo(DIRECTED_READ_OPTIONS1);
+      assertTrue(readRequest.getDataBoostEnabled());
+      assertEquals(partitions.get(0).getPartitionToken(), readRequest.getPartitionToken());
     }
   }
 
@@ -2530,6 +2685,8 @@ public class DatabaseClientImplTest {
       assertThat(requests.get(requests.size() - 1)).isInstanceOf(ReadRequest.class);
       ReadRequest readRequest = (ReadRequest) requests.get(requests.size() - 1);
       assertThat(readRequest.getDirectedReadOptions()).isEqualTo(DIRECTED_READ_OPTIONS2);
+      assertFalse(readRequest.getDataBoostEnabled());
+      assertEquals(partitions.get(0).getPartitionToken(), readRequest.getPartitionToken());
     }
   }
 
@@ -2681,20 +2838,30 @@ public class DatabaseClientImplTest {
     mockSpanner.setExecuteStreamingSqlExecutionTime(
         SimulatedExecutionTime.ofException(
             Status.INVALID_ARGUMENT.withDescription("Invalid query").asRuntimeException()));
-    Logger logger = Logger.getLogger(GrpcStreamIterator.class.getName());
-    Level currentLevel = logger.getLevel();
-    try (ResultSet rs =
-        client
-            .singleUse()
-            .executeQuery(
-                Statement.newBuilder("SELECT * FROM FOO WHERE ID=@id").bind("id").to(1L).build())) {
-      logger.setLevel(Level.FINEST);
+    try (CapturingLogHandler finestLogs =
+            CapturingLogHandler.install(GrpcStreamIterator.class, Level.FINEST);
+        ResultSet rs =
+            client
+                .singleUse()
+                .executeQuery(
+                    Statement.newBuilder("SELECT * FROM FOO WHERE ID=@id")
+                        .bind("id")
+                        .to(1L)
+                        .build())) {
       SpannerException e = assertThrows(SpannerException.class, rs::next);
-      // With log level set to FINEST the error should also include the parameter values.
+      // Even with log level set to FINEST, the thrown exception must only include SQL and never
+      // bound parameter values; parameter values are emitted solely in the FINEST log record.
       assertThat(e.getErrorCode()).isEqualTo(ErrorCode.INVALID_ARGUMENT);
-      assertThat(e.getMessage()).contains("Statement: 'SELECT * FROM FOO WHERE ID=@id {id: 1}'");
-    } finally {
-      logger.setLevel(currentLevel);
+      assertThat(e.getMessage()).contains("Statement: 'SELECT * FROM FOO WHERE ID=@id'");
+      assertThat(e.getMessage()).doesNotContain("id: 1");
+
+      assertThat(finestLogs.getRecords()).hasSize(1);
+      LogRecord record = finestLogs.getRecords().get(0);
+      assertThat(record.getLevel()).isEqualTo(Level.FINEST);
+      assertThat(record.getMessage())
+          .isEqualTo("Error executing statement: 'SELECT * FROM FOO WHERE ID=@id {id: 1}'");
+      assertSame(e, record.getThrown());
+      assertThat(record.getThrown().getMessage()).doesNotContain("id: 1");
     }
   }
 
@@ -3143,6 +3310,188 @@ public class DatabaseClientImplTest {
               .contains(
                   "NOT_FOUND: Database not found: Database with id invalid-database not found"));
     }
+  }
+
+  @Test
+  public void testGetDialect_RecoversAfterTransientCreateSessionFailure() throws Exception {
+    mockSpanner.putStatementResult(StatementResult.detectDialectResult(Dialect.POSTGRESQL));
+    mockSpanner.setCreateSessionExecutionTime(
+        SimulatedExecutionTime.ofException(
+            Status.DEADLINE_EXCEEDED
+                .withDescription("Simulated transient outage on createSession call #1")
+                .asRuntimeException()));
+    mockSpanner.freeze();
+    try {
+      DatabaseClient client =
+          spanner.getDatabaseClient(DatabaseId.of(TEST_PROJECT, TEST_INSTANCE, TEST_DATABASE));
+      AtomicReference<Throwable> firstCallError = new AtomicReference<>();
+      Thread firstCaller =
+          new Thread(
+              () -> {
+                try {
+                  client.getDialect();
+                } catch (Throwable t) {
+                  firstCallError.set(t);
+                }
+              });
+      firstCaller.start();
+      // Wait (up to 10s) until firstCaller is blocked waiting on the initial multiplexed session.
+      Stopwatch watch = Stopwatch.createStarted();
+      while (firstCaller.getState() != Thread.State.WAITING
+          && firstCaller.getState() != Thread.State.TIMED_WAITING
+          && firstCaller.getState() != Thread.State.TERMINATED
+          && watch.elapsed(TimeUnit.SECONDS) < 10) {
+        Thread.yield();
+      }
+      mockSpanner.unfreeze();
+      firstCaller.join(10_000L);
+      assertFalse(firstCaller.isAlive());
+
+      assertThat(firstCallError.get()).isInstanceOf(SpannerException.class);
+      SpannerException firstException = (SpannerException) firstCallError.get();
+      assertEquals(ErrorCode.DEADLINE_EXCEEDED, firstException.getErrorCode());
+
+      // Wait for the retry CreateSession request to reach the server so multiplexedSessionReference
+      // has been updated to the new session future.
+      mockSpanner.waitForRequestsToContain(
+          message -> message instanceof CreateSessionRequest, 10_000L);
+      try (ResultSet rs = client.singleUse().executeQuery(SELECT1)) {
+        assertTrue(rs.next());
+      }
+
+      assertEquals(Dialect.POSTGRESQL, client.getDialect());
+      assertEquals(Dialect.POSTGRESQL, client.getDialect());
+      assertEquals(
+          Statement.newBuilder("select id from test where b=$1").bind("p1").to(true).build(),
+          client
+              .getStatementFactory()
+              .withUnnamedParameters("select id from test where b=?", true));
+    } finally {
+      mockSpanner.unfreeze();
+      mockSpanner.putStatementResult(
+          StatementResult.detectDialectResult(Dialect.GOOGLE_STANDARD_SQL));
+    }
+  }
+
+  @Test
+  public void testGetDialectAndStatementFactory_RecoverAfterTransientQueryFailure() {
+    mockSpanner.putStatementResult(
+        StatementResult.exception(
+            DatabaseMetadata.STATEMENT,
+            Status.DEADLINE_EXCEEDED
+                .withDescription("Transient dialect query timeout")
+                .asRuntimeException()));
+    try {
+      DatabaseClient client =
+          spanner.getDatabaseClient(DatabaseId.of(TEST_PROJECT, TEST_INSTANCE, TEST_DATABASE));
+
+      SpannerException dialectException = assertThrows(SpannerException.class, client::getDialect);
+      assertEquals(ErrorCode.DEADLINE_EXCEEDED, dialectException.getErrorCode());
+
+      SpannerException factoryException =
+          assertThrows(SpannerException.class, client::getStatementFactory);
+      assertEquals(ErrorCode.DEADLINE_EXCEEDED, factoryException.getErrorCode());
+
+      mockSpanner.putStatementResult(StatementResult.detectDialectResult(Dialect.POSTGRESQL));
+
+      assertEquals(Dialect.POSTGRESQL, client.getDialect());
+      assertEquals(
+          Statement.newBuilder("select id from test where b=$1").bind("p1").to(true).build(),
+          client
+              .getStatementFactory()
+              .withUnnamedParameters("select id from test where b=?", true));
+    } finally {
+      mockSpanner.putStatementResult(
+          StatementResult.detectDialectResult(Dialect.GOOGLE_STANDARD_SQL));
+    }
+  }
+
+  @Test
+  public void testGetDialect_CachesNonRetryableQueryFailure() {
+    mockSpanner.putStatementResult(
+        StatementResult.exception(
+            DatabaseMetadata.STATEMENT,
+            Status.PERMISSION_DENIED
+                .withDescription("Permission denied on information_schema")
+                .asRuntimeException()));
+    try {
+      DatabaseClient client =
+          spanner.getDatabaseClient(DatabaseId.of(TEST_PROJECT, TEST_INSTANCE, "non-retryable-db"));
+
+      SpannerException e1 = assertThrows(SpannerException.class, client::getDialect);
+      assertEquals(ErrorCode.PERMISSION_DENIED, e1.getErrorCode());
+      SpannerException e2 = assertThrows(SpannerException.class, client::getDialect);
+      assertSame(e1, e2);
+    } finally {
+      mockSpanner.putStatementResult(
+          StatementResult.detectDialectResult(Dialect.GOOGLE_STANDARD_SQL));
+    }
+  }
+
+  @Test
+  public void testGetDatabaseDefaultIsolationLevelDefault() {
+    DatabaseClient client =
+        spanner.getDatabaseClient(DatabaseId.of(TEST_PROJECT, TEST_INSTANCE, TEST_DATABASE));
+    assertEquals(
+        IsolationLevel.ISOLATION_LEVEL_UNSPECIFIED, client.getDatabaseDefaultIsolationLevel());
+    assertNull(client.getDatabaseDefaultIsolationLevelValue());
+  }
+
+  @Test
+  public void testGetDatabaseDefaultIsolationLevelRepeatableRead() {
+    mockSpanner.putStatementResult(
+        StatementResult.detectDialectResult(Dialect.POSTGRESQL, IsolationLevel.REPEATABLE_READ));
+    try {
+      DatabaseClient client =
+          spanner.getDatabaseClient(DatabaseId.of(TEST_PROJECT, TEST_INSTANCE, TEST_DATABASE));
+      assertEquals(Dialect.POSTGRESQL, client.getDialect());
+      assertEquals(IsolationLevel.REPEATABLE_READ, client.getDatabaseDefaultIsolationLevel());
+    } finally {
+      mockSpanner.putStatementResult(
+          StatementResult.detectDialectResult(Dialect.GOOGLE_STANDARD_SQL));
+    }
+  }
+
+  @Test
+  public void testGetDatabaseDefaultIsolationLevelUnrecognized() {
+    mockSpanner.putStatementResult(
+        StatementResult.detectDialectResult(Dialect.POSTGRESQL, "read committed"));
+    try {
+      DatabaseClient client =
+          spanner.getDatabaseClient(DatabaseId.of(TEST_PROJECT, TEST_INSTANCE, TEST_DATABASE));
+      assertEquals(IsolationLevel.UNRECOGNIZED, client.getDatabaseDefaultIsolationLevel());
+      assertEquals("read committed", client.getDatabaseDefaultIsolationLevelValue());
+    } finally {
+      mockSpanner.putStatementResult(
+          StatementResult.detectDialectResult(Dialect.GOOGLE_STANDARD_SQL));
+    }
+  }
+
+  @Test
+  public void testGetDialectAndDefaultIsolationLevelCachedWithSingleQuery() {
+    mockSpanner.putStatementResult(
+        StatementResult.detectDialectResult(Dialect.POSTGRESQL, IsolationLevel.REPEATABLE_READ));
+    mockSpanner.setIncludeDetermineDialectStatementInRequests(true);
+    try {
+      DatabaseClient client =
+          spanner.getDatabaseClient(DatabaseId.of(TEST_PROJECT, TEST_INSTANCE, TEST_DATABASE));
+      assertEquals(IsolationLevel.REPEATABLE_READ, client.getDatabaseDefaultIsolationLevel());
+      assertEquals(Dialect.POSTGRESQL, client.getDialect());
+      assertEquals(IsolationLevel.REPEATABLE_READ, client.getDatabaseDefaultIsolationLevel());
+      assertEquals(Dialect.POSTGRESQL, client.getDialect());
+
+      assertEquals(1L, countDatabaseMetadataQueries());
+    } finally {
+      mockSpanner.setIncludeDetermineDialectStatementInRequests(false);
+      mockSpanner.putStatementResult(
+          StatementResult.detectDialectResult(Dialect.GOOGLE_STANDARD_SQL));
+    }
+  }
+
+  private long countDatabaseMetadataQueries() {
+    return mockSpanner.getRequestsOfType(ExecuteSqlRequest.class).stream()
+        .filter(request -> request.getSql().equals(DatabaseMetadata.STATEMENT.getSql()))
+        .count();
   }
 
   @Test

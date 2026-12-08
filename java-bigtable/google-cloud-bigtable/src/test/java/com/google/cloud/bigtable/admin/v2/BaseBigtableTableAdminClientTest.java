@@ -167,6 +167,7 @@ public class BaseBigtableTableAdminClientTest {
             .setRestoreInfo(RestoreInfo.newBuilder().build())
             .setChangeStreamConfig(ChangeStreamConfig.newBuilder().build())
             .setDeletionProtection(true)
+            .setEffectiveAutomatedBackupPolicy(Table.AutomatedBackupPolicy.newBuilder().build())
             .setTieredStorageConfig(TieredStorageConfig.newBuilder().build())
             .setRowKeySchema(Type.Struct.newBuilder().build())
             .build();
@@ -218,6 +219,7 @@ public class BaseBigtableTableAdminClientTest {
             .setRestoreInfo(RestoreInfo.newBuilder().build())
             .setChangeStreamConfig(ChangeStreamConfig.newBuilder().build())
             .setDeletionProtection(true)
+            .setEffectiveAutomatedBackupPolicy(Table.AutomatedBackupPolicy.newBuilder().build())
             .setTieredStorageConfig(TieredStorageConfig.newBuilder().build())
             .setRowKeySchema(Type.Struct.newBuilder().build())
             .build();
@@ -269,6 +271,7 @@ public class BaseBigtableTableAdminClientTest {
             .setRestoreInfo(RestoreInfo.newBuilder().build())
             .setChangeStreamConfig(ChangeStreamConfig.newBuilder().build())
             .setDeletionProtection(true)
+            .setEffectiveAutomatedBackupPolicy(Table.AutomatedBackupPolicy.newBuilder().build())
             .setTieredStorageConfig(TieredStorageConfig.newBuilder().build())
             .setRowKeySchema(Type.Struct.newBuilder().build())
             .build();
@@ -332,6 +335,7 @@ public class BaseBigtableTableAdminClientTest {
             .setRestoreInfo(RestoreInfo.newBuilder().build())
             .setChangeStreamConfig(ChangeStreamConfig.newBuilder().build())
             .setDeletionProtection(true)
+            .setEffectiveAutomatedBackupPolicy(Table.AutomatedBackupPolicy.newBuilder().build())
             .setTieredStorageConfig(TieredStorageConfig.newBuilder().build())
             .setRowKeySchema(Type.Struct.newBuilder().build())
             .build();
@@ -393,6 +397,7 @@ public class BaseBigtableTableAdminClientTest {
             .setRestoreInfo(RestoreInfo.newBuilder().build())
             .setChangeStreamConfig(ChangeStreamConfig.newBuilder().build())
             .setDeletionProtection(true)
+            .setEffectiveAutomatedBackupPolicy(Table.AutomatedBackupPolicy.newBuilder().build())
             .setTieredStorageConfig(TieredStorageConfig.newBuilder().build())
             .setRowKeySchema(Type.Struct.newBuilder().build())
             .build();
@@ -456,6 +461,7 @@ public class BaseBigtableTableAdminClientTest {
             .setRestoreInfo(RestoreInfo.newBuilder().build())
             .setChangeStreamConfig(ChangeStreamConfig.newBuilder().build())
             .setDeletionProtection(true)
+            .setEffectiveAutomatedBackupPolicy(Table.AutomatedBackupPolicy.newBuilder().build())
             .setTieredStorageConfig(TieredStorageConfig.newBuilder().build())
             .setRowKeySchema(Type.Struct.newBuilder().build())
             .build();
@@ -605,6 +611,7 @@ public class BaseBigtableTableAdminClientTest {
             .setRestoreInfo(RestoreInfo.newBuilder().build())
             .setChangeStreamConfig(ChangeStreamConfig.newBuilder().build())
             .setDeletionProtection(true)
+            .setEffectiveAutomatedBackupPolicy(Table.AutomatedBackupPolicy.newBuilder().build())
             .setTieredStorageConfig(TieredStorageConfig.newBuilder().build())
             .setRowKeySchema(Type.Struct.newBuilder().build())
             .build();
@@ -650,6 +657,7 @@ public class BaseBigtableTableAdminClientTest {
             .setRestoreInfo(RestoreInfo.newBuilder().build())
             .setChangeStreamConfig(ChangeStreamConfig.newBuilder().build())
             .setDeletionProtection(true)
+            .setEffectiveAutomatedBackupPolicy(Table.AutomatedBackupPolicy.newBuilder().build())
             .setTieredStorageConfig(TieredStorageConfig.newBuilder().build())
             .setRowKeySchema(Type.Struct.newBuilder().build())
             .build();
@@ -695,6 +703,7 @@ public class BaseBigtableTableAdminClientTest {
             .setRestoreInfo(RestoreInfo.newBuilder().build())
             .setChangeStreamConfig(ChangeStreamConfig.newBuilder().build())
             .setDeletionProtection(true)
+            .setEffectiveAutomatedBackupPolicy(Table.AutomatedBackupPolicy.newBuilder().build())
             .setTieredStorageConfig(TieredStorageConfig.newBuilder().build())
             .setRowKeySchema(Type.Struct.newBuilder().build())
             .build();
@@ -819,6 +828,7 @@ public class BaseBigtableTableAdminClientTest {
             .setRestoreInfo(RestoreInfo.newBuilder().build())
             .setChangeStreamConfig(ChangeStreamConfig.newBuilder().build())
             .setDeletionProtection(true)
+            .setEffectiveAutomatedBackupPolicy(Table.AutomatedBackupPolicy.newBuilder().build())
             .setTieredStorageConfig(TieredStorageConfig.newBuilder().build())
             .setRowKeySchema(Type.Struct.newBuilder().build())
             .build();
@@ -872,6 +882,7 @@ public class BaseBigtableTableAdminClientTest {
             .setRestoreInfo(RestoreInfo.newBuilder().build())
             .setChangeStreamConfig(ChangeStreamConfig.newBuilder().build())
             .setDeletionProtection(true)
+            .setEffectiveAutomatedBackupPolicy(Table.AutomatedBackupPolicy.newBuilder().build())
             .setTieredStorageConfig(TieredStorageConfig.newBuilder().build())
             .setRowKeySchema(Type.Struct.newBuilder().build())
             .build();
@@ -1342,6 +1353,7 @@ public class BaseBigtableTableAdminClientTest {
             .setRestoreInfo(RestoreInfo.newBuilder().build())
             .setChangeStreamConfig(ChangeStreamConfig.newBuilder().build())
             .setDeletionProtection(true)
+            .setEffectiveAutomatedBackupPolicy(Table.AutomatedBackupPolicy.newBuilder().build())
             .setTieredStorageConfig(TieredStorageConfig.newBuilder().build())
             .setRowKeySchema(Type.Struct.newBuilder().build())
             .build();
@@ -1391,6 +1403,7 @@ public class BaseBigtableTableAdminClientTest {
             .setRestoreInfo(RestoreInfo.newBuilder().build())
             .setChangeStreamConfig(ChangeStreamConfig.newBuilder().build())
             .setDeletionProtection(true)
+            .setEffectiveAutomatedBackupPolicy(Table.AutomatedBackupPolicy.newBuilder().build())
             .setTieredStorageConfig(TieredStorageConfig.newBuilder().build())
             .setRowKeySchema(Type.Struct.newBuilder().build())
             .build();
@@ -2548,6 +2561,7 @@ public class BaseBigtableTableAdminClientTest {
             .setRestoreInfo(RestoreInfo.newBuilder().build())
             .setChangeStreamConfig(ChangeStreamConfig.newBuilder().build())
             .setDeletionProtection(true)
+            .setEffectiveAutomatedBackupPolicy(Table.AutomatedBackupPolicy.newBuilder().build())
             .setTieredStorageConfig(TieredStorageConfig.newBuilder().build())
             .setRowKeySchema(Type.Struct.newBuilder().build())
             .build();
@@ -2563,6 +2577,8 @@ public class BaseBigtableTableAdminClientTest {
         RestoreTableRequest.newBuilder()
             .setParent(InstanceName.of("[PROJECT]", "[INSTANCE]").toString())
             .setTableId("tableId-1552905847")
+            .setTable(Table.newBuilder().build())
+            .setUpdateMask(FieldMask.newBuilder().build())
             .build();
 
     Table actualResponse = client.restoreTableAsync(request).get();
@@ -2575,6 +2591,8 @@ public class BaseBigtableTableAdminClientTest {
     Assert.assertEquals(request.getParent(), actualRequest.getParent());
     Assert.assertEquals(request.getTableId(), actualRequest.getTableId());
     Assert.assertEquals(request.getBackup(), actualRequest.getBackup());
+    Assert.assertEquals(request.getTable(), actualRequest.getTable());
+    Assert.assertEquals(request.getUpdateMask(), actualRequest.getUpdateMask());
     Assert.assertTrue(
         channelProvider.isHeaderSent(
             ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
@@ -2591,6 +2609,8 @@ public class BaseBigtableTableAdminClientTest {
           RestoreTableRequest.newBuilder()
               .setParent(InstanceName.of("[PROJECT]", "[INSTANCE]").toString())
               .setTableId("tableId-1552905847")
+              .setTable(Table.newBuilder().build())
+              .setUpdateMask(FieldMask.newBuilder().build())
               .build();
       client.restoreTableAsync(request).get();
       Assert.fail("No exception raised");

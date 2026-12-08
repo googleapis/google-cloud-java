@@ -445,4 +445,177 @@ public interface AuditScheduleOrBuilder
    * @return The bytes for errorMessage.
    */
   com.google.protobuf.ByteString getErrorMessageBytes();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Maps dynamic parameter overrides by Cloud Control resource name
+   * at execution time. For example,
+   * `{"organizations/123/locations/global/cloudControls/control-1":
+   * {parameters: [...]}}`
+   * </pre>
+   *
+   * <code>
+   * map&lt;string, .google.cloud.auditmanager.v1.ParameterOverrides&gt; parameter_overrides = 14 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  int getParameterOverridesCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Maps dynamic parameter overrides by Cloud Control resource name
+   * at execution time. For example,
+   * `{"organizations/123/locations/global/cloudControls/control-1":
+   * {parameters: [...]}}`
+   * </pre>
+   *
+   * <code>
+   * map&lt;string, .google.cloud.auditmanager.v1.ParameterOverrides&gt; parameter_overrides = 14 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  boolean containsParameterOverrides(java.lang.String key);
+
+  /** Use {@link #getParameterOverridesMap()} instead. */
+  @java.lang.Deprecated
+  java.util.Map<java.lang.String, com.google.cloud.auditmanager.v1.ParameterOverrides>
+      getParameterOverrides();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Maps dynamic parameter overrides by Cloud Control resource name
+   * at execution time. For example,
+   * `{"organizations/123/locations/global/cloudControls/control-1":
+   * {parameters: [...]}}`
+   * </pre>
+   *
+   * <code>
+   * map&lt;string, .google.cloud.auditmanager.v1.ParameterOverrides&gt; parameter_overrides = 14 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  java.util.Map<java.lang.String, com.google.cloud.auditmanager.v1.ParameterOverrides>
+      getParameterOverridesMap();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Maps dynamic parameter overrides by Cloud Control resource name
+   * at execution time. For example,
+   * `{"organizations/123/locations/global/cloudControls/control-1":
+   * {parameters: [...]}}`
+   * </pre>
+   *
+   * <code>
+   * map&lt;string, .google.cloud.auditmanager.v1.ParameterOverrides&gt; parameter_overrides = 14 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  /* nullable */
+  com.google.cloud.auditmanager.v1.ParameterOverrides getParameterOverridesOrDefault(
+      java.lang.String key,
+      /* nullable */
+      com.google.cloud.auditmanager.v1.ParameterOverrides defaultValue);
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Maps dynamic parameter overrides by Cloud Control resource name
+   * at execution time. For example,
+   * `{"organizations/123/locations/global/cloudControls/control-1":
+   * {parameters: [...]}}`
+   * </pre>
+   *
+   * <code>
+   * map&lt;string, .google.cloud.auditmanager.v1.ParameterOverrides&gt; parameter_overrides = 14 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.cloud.auditmanager.v1.ParameterOverrides getParameterOverridesOrThrow(
+      java.lang.String key);
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Formats in which to export each scheduled audit report, in
+   * addition to the ODF report. Each format can be listed only once.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 15 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return A list containing the reportExportFormats.
+   */
+  java.util.List<com.google.cloud.auditmanager.v1.ReportExportFormat> getReportExportFormatsList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Formats in which to export each scheduled audit report, in
+   * addition to the ODF report. Each format can be listed only once.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 15 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The count of reportExportFormats.
+   */
+  int getReportExportFormatsCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Formats in which to export each scheduled audit report, in
+   * addition to the ODF report. Each format can be listed only once.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 15 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @param index The index of the element to return.
+   * @return The reportExportFormats at the given index.
+   */
+  com.google.cloud.auditmanager.v1.ReportExportFormat getReportExportFormats(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Formats in which to export each scheduled audit report, in
+   * addition to the ODF report. Each format can be listed only once.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 15 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return A list containing the enum numeric values on the wire for reportExportFormats.
+   */
+  java.util.List<java.lang.Integer> getReportExportFormatsValueList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Formats in which to export each scheduled audit report, in
+   * addition to the ODF report. Each format can be listed only once.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 15 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @param index The index of the value to return.
+   * @return The enum numeric value on the wire of reportExportFormats at the given index.
+   */
+  int getReportExportFormatsValue(int index);
 }

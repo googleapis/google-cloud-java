@@ -576,6 +576,10 @@ public class DisksClientTest {
             .setSourceImageId("sourceImageId2006496059")
             .setSourceInstantSnapshot("sourceInstantSnapshot-1002724054")
             .setSourceInstantSnapshotId("sourceInstantSnapshotId-1545139227")
+            .setSourceMachineImage("sourceMachineImage1261073679")
+            .setSourceMachineImageDiskDeviceName("sourceMachineImageDiskDeviceName763295341")
+            .setSourceMachineImageEncryptionKey(CustomerEncryptionKey.newBuilder().build())
+            .setSourceMachineImageId("sourceMachineImageId711030410")
             .setSourceSnapshot("sourceSnapshot-1078634753")
             .setSourceSnapshotEncryptionKey(CustomerEncryptionKey.newBuilder().build())
             .setSourceSnapshotId("sourceSnapshotId-1480876934")
@@ -635,7 +639,6 @@ public class DisksClientTest {
             .addAllAuditConfigs(new ArrayList<AuditConfig>())
             .addAllBindings(new ArrayList<Binding>())
             .setEtag("etag3123477")
-            .setIamOwned(true)
             .setVersion(351608024)
             .build();
     mockService.addResponse(expectedResponse);
@@ -981,7 +984,6 @@ public class DisksClientTest {
             .addAllAuditConfigs(new ArrayList<AuditConfig>())
             .addAllBindings(new ArrayList<Binding>())
             .setEtag("etag3123477")
-            .setIamOwned(true)
             .setVersion(351608024)
             .build();
     mockService.addResponse(expectedResponse);

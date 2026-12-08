@@ -12,5 +12,5 @@
   "distribution_name": "com.google.cloud:google-cloud-saasservicemgmt",
   "api_id": "saasservicemgmt.googleapis.com",
   "library_type": "GAPIC_AUTO",
-  "rpc_documentation": "https://cloud.google.com/saas-runtime/docs/apis"
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1863319"
 }

@@ -123,10 +123,20 @@ public class IntegrationTestEnv extends ExternalResource {
     config = configClass.newInstance();
   }
 
-  boolean isCloudDevel() {
+  public boolean isCloudDevel() {
     return Objects.equals(
         System.getProperty("spanner.gce.config.server_url"),
         "https://staging-wrenchworks.sandbox.googleapis.com");
+  }
+
+  public boolean isCloudStaging() {
+    return Objects.equals(
+        System.getProperty("spanner.gce.config.server_url"),
+        "https://preprod-spanner.sandbox.googleapis.com");
+  }
+
+  public boolean isCloudDevelOrStaging() {
+    return isCloudDevel() || isCloudStaging();
   }
 
   @Override
@@ -193,6 +203,7 @@ public class IntegrationTestEnv extends ExternalResource {
             .setTracerProvider(sdkTracerProvider)
             .setPropagators(ContextPropagators.create(W3CTraceContextPropagator.getInstance()))
             .build();
+    SpannerOptions.resetActiveTracingFramework();
     SpannerOptions.enableOpenTelemetryTraces();
     return options.toBuilder()
         .setOpenTelemetry(openTelemetry)
@@ -207,8 +218,15 @@ public class IntegrationTestEnv extends ExternalResource {
 
   @Override
   protected void after() {
-    cleanUpInstance();
-    this.config.tearDown();
+    try {
+      cleanUpInstance();
+    } finally {
+      try {
+        this.config.tearDown();
+      } finally {
+        SpannerOptions.resetActiveTracingFramework();
+      }
+    }
   }
 
   private void initializeInstance(InstanceId instanceId) throws Exception {

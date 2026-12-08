@@ -56,6 +56,7 @@ public final class ProvisionProjectRequest extends com.google.protobuf.Generated
   private ProvisionProjectRequest() {
     name_ = "";
     dataUseTermsVersion_ = "";
+    provisionIntent_ = 0;
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
@@ -73,6 +74,825 @@ public final class ProvisionProjectRequest extends com.google.protobuf.Generated
             com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.Builder.class);
   }
 
+  /**
+   *
+   *
+   * <pre>
+   * Which experience the caller is provisioning.
+   * </pre>
+   *
+   * Protobuf enum {@code google.cloud.discoveryengine.v1.ProvisionProjectRequest.ProvisionIntent}
+   */
+  public enum ProvisionIntent implements com.google.protobuf.ProtocolMessageEnum {
+    /**
+     *
+     *
+     * <pre>
+     * Unspecified.
+     * </pre>
+     *
+     * <code>PROVISION_INTENT_UNSPECIFIED = 0;</code>
+     */
+    PROVISION_INTENT_UNSPECIFIED(0),
+    /**
+     *
+     *
+     * <pre>
+     * The caller is provisioning for the new Gemini Enterprise experience.
+     * </pre>
+     *
+     * <code>PROVISION_INTENT_SOBI = 1;</code>
+     */
+    PROVISION_INTENT_SOBI(1),
+    /**
+     *
+     *
+     * <pre>
+     * The caller is provisioning for the classic Gemini Enterprise
+     * experience.
+     * </pre>
+     *
+     * <code>PROVISION_INTENT_LEGACY = 2;</code>
+     */
+    PROVISION_INTENT_LEGACY(2),
+    UNRECOGNIZED(-1),
+    ;
+
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+          com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+          /* major= */ 4,
+          /* minor= */ 33,
+          /* patch= */ 6,
+          /* suffix= */ "",
+          "ProvisionIntent");
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Unspecified.
+     * </pre>
+     *
+     * <code>PROVISION_INTENT_UNSPECIFIED = 0;</code>
+     */
+    public static final int PROVISION_INTENT_UNSPECIFIED_VALUE = 0;
+
+    /**
+     *
+     *
+     * <pre>
+     * The caller is provisioning for the new Gemini Enterprise experience.
+     * </pre>
+     *
+     * <code>PROVISION_INTENT_SOBI = 1;</code>
+     */
+    public static final int PROVISION_INTENT_SOBI_VALUE = 1;
+
+    /**
+     *
+     *
+     * <pre>
+     * The caller is provisioning for the classic Gemini Enterprise
+     * experience.
+     * </pre>
+     *
+     * <code>PROVISION_INTENT_LEGACY = 2;</code>
+     */
+    public static final int PROVISION_INTENT_LEGACY_VALUE = 2;
+
+    public final int getNumber() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalArgumentException(
+            "Can't get the number of an unknown enum value.");
+      }
+      return value;
+    }
+
+    /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
+     * @deprecated Use {@link #forNumber(int)} instead.
+     */
+    @java.lang.Deprecated
+    public static ProvisionIntent valueOf(int value) {
+      return forNumber(value);
+    }
+
+    /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
+     */
+    public static ProvisionIntent forNumber(int value) {
+      switch (value) {
+        case 0:
+          return PROVISION_INTENT_UNSPECIFIED;
+        case 1:
+          return PROVISION_INTENT_SOBI;
+        case 2:
+          return PROVISION_INTENT_LEGACY;
+        default:
+          return null;
+      }
+    }
+
+    public static com.google.protobuf.Internal.EnumLiteMap<ProvisionIntent> internalGetValueMap() {
+      return internalValueMap;
+    }
+
+    private static final com.google.protobuf.Internal.EnumLiteMap<ProvisionIntent>
+        internalValueMap =
+            new com.google.protobuf.Internal.EnumLiteMap<ProvisionIntent>() {
+              public ProvisionIntent findValueByNumber(int number) {
+                return ProvisionIntent.forNumber(number);
+              }
+            };
+
+    public final com.google.protobuf.Descriptors.EnumValueDescriptor getValueDescriptor() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalStateException(
+            "Can't get the descriptor of an unrecognized enum value.");
+      }
+      return getDescriptor().getValues().get(ordinal());
+    }
+
+    public final com.google.protobuf.Descriptors.EnumDescriptor getDescriptorForType() {
+      return getDescriptor();
+    }
+
+    public static com.google.protobuf.Descriptors.EnumDescriptor getDescriptor() {
+      return com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.getDescriptor()
+          .getEnumTypes()
+          .get(0);
+    }
+
+    private static final ProvisionIntent[] VALUES = values();
+
+    public static ProvisionIntent valueOf(
+        com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
+      if (desc.getType() != getDescriptor()) {
+        throw new java.lang.IllegalArgumentException("EnumValueDescriptor is not for this type.");
+      }
+      if (desc.getIndex() == -1) {
+        return UNRECOGNIZED;
+      }
+      return VALUES[desc.getIndex()];
+    }
+
+    private final int value;
+
+    private ProvisionIntent(int value) {
+      this.value = value;
+    }
+
+    // @@protoc_insertion_point(enum_scope:google.cloud.discoveryengine.v1.ProvisionProjectRequest.ProvisionIntent)
+  }
+
+  public interface SaasParamsOrBuilder
+      extends
+      // @@protoc_insertion_point(interface_extends:google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Set to `true` to specify that caller has read and would like to
+     * give consent to the [Terms for Agent Space quality of service].
+     * </pre>
+     *
+     * <code>bool accept_biz_qos = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The acceptBizQos.
+     */
+    boolean getAcceptBizQos();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Indicates if the current request is for Biz edition (= true) or
+     * not
+     * (= false).
+     * </pre>
+     *
+     * <code>bool is_biz = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The isBiz.
+     */
+    boolean getIsBiz();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Parameters for Agentspace.
+   * </pre>
+   *
+   * Protobuf type {@code google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams}
+   */
+  public static final class SaasParams extends com.google.protobuf.GeneratedMessage
+      implements
+      // @@protoc_insertion_point(message_implements:google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams)
+      SaasParamsOrBuilder {
+    private static final long serialVersionUID = 0L;
+
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+          com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+          /* major= */ 4,
+          /* minor= */ 33,
+          /* patch= */ 6,
+          /* suffix= */ "",
+          "SaasParams");
+    }
+
+    // Use SaasParams.newBuilder() to construct.
+    private SaasParams(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+
+    private SaasParams() {}
+
+    public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+      return com.google.cloud.discoveryengine.v1.ProjectServiceProto
+          .internal_static_google_cloud_discoveryengine_v1_ProvisionProjectRequest_SaasParams_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.google.cloud.discoveryengine.v1.ProjectServiceProto
+          .internal_static_google_cloud_discoveryengine_v1_ProvisionProjectRequest_SaasParams_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams.class,
+              com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams.Builder.class);
+    }
+
+    public static final int ACCEPT_BIZ_QOS_FIELD_NUMBER = 1;
+    private boolean acceptBizQos_ = false;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Set to `true` to specify that caller has read and would like to
+     * give consent to the [Terms for Agent Space quality of service].
+     * </pre>
+     *
+     * <code>bool accept_biz_qos = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The acceptBizQos.
+     */
+    @java.lang.Override
+    public boolean getAcceptBizQos() {
+      return acceptBizQos_;
+    }
+
+    public static final int IS_BIZ_FIELD_NUMBER = 2;
+    private boolean isBiz_ = false;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Indicates if the current request is for Biz edition (= true) or
+     * not
+     * (= false).
+     * </pre>
+     *
+     * <code>bool is_biz = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The isBiz.
+     */
+    @java.lang.Override
+    public boolean getIsBiz() {
+      return isBiz_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
+      if (acceptBizQos_ != false) {
+        output.writeBool(1, acceptBizQos_);
+      }
+      if (isBiz_ != false) {
+        output.writeBool(2, isBiz_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (acceptBizQos_ != false) {
+        size += com.google.protobuf.CodedOutputStream.computeBoolSize(1, acceptBizQos_);
+      }
+      if (isBiz_ != false) {
+        size += com.google.protobuf.CodedOutputStream.computeBoolSize(2, isBiz_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+        return true;
+      }
+      if (!(obj
+          instanceof com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams)) {
+        return super.equals(obj);
+      }
+      com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams other =
+          (com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams) obj;
+
+      if (getAcceptBizQos() != other.getAcceptBizQos()) return false;
+      if (getIsBiz() != other.getIsBiz()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + ACCEPT_BIZ_QOS_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getAcceptBizQos());
+      hash = (37 * hash) + IS_BIZ_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getIsBiz());
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams parseFrom(
+        java.nio.ByteBuffer data) throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams parseFrom(
+        java.nio.ByteBuffer data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams parseFrom(
+        byte[] data) throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams parseFrom(
+        byte[] data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams parseFrom(
+        java.io.InputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams parseFrom(
+        java.io.InputStream input, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    public static com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams
+        parseDelimitedFrom(java.io.InputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams
+        parseDelimitedFrom(
+            java.io.InputStream input, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    public static com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams parseFrom(
+        com.google.protobuf.CodedInputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() {
+      return newBuilder();
+    }
+
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+
+    public static Builder newBuilder(
+        com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Parameters for Agentspace.
+     * </pre>
+     *
+     * Protobuf type {@code google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams}
+     */
+    public static final class Builder extends com.google.protobuf.GeneratedMessage.Builder<Builder>
+        implements
+        // @@protoc_insertion_point(builder_implements:google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams)
+        com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParamsOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+        return com.google.cloud.discoveryengine.v1.ProjectServiceProto
+            .internal_static_google_cloud_discoveryengine_v1_ProvisionProjectRequest_SaasParams_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.google.cloud.discoveryengine.v1.ProjectServiceProto
+            .internal_static_google_cloud_discoveryengine_v1_ProvisionProjectRequest_SaasParams_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams.class,
+                com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams.Builder
+                    .class);
+      }
+
+      // Construct using
+      // com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams.newBuilder()
+      private Builder() {}
+
+      private Builder(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+      }
+
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        acceptBizQos_ = false;
+        isBiz_ = false;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+        return com.google.cloud.discoveryengine.v1.ProjectServiceProto
+            .internal_static_google_cloud_discoveryengine_v1_ProvisionProjectRequest_SaasParams_descriptor;
+      }
+
+      @java.lang.Override
+      public com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams
+          getDefaultInstanceForType() {
+        return com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams
+            .getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams build() {
+        com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams result =
+            buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams buildPartial() {
+        com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams result =
+            new com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams(this);
+        if (bitField0_ != 0) {
+          buildPartial0(result);
+        }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(
+          com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.acceptBizQos_ = acceptBizQos_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.isBiz_ = isBiz_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other
+            instanceof com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams) {
+          return mergeFrom(
+              (com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams) other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(
+          com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams other) {
+        if (other
+            == com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams
+                .getDefaultInstance()) return this;
+        if (other.getAcceptBizQos() != false) {
+          setAcceptBizQos(other.getAcceptBizQos());
+        }
+        if (other.getIsBiz() != false) {
+          setIsBiz(other.getIsBiz());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 8:
+                {
+                  acceptBizQos_ = input.readBool();
+                  bitField0_ |= 0x00000001;
+                  break;
+                } // case 8
+              case 16:
+                {
+                  isBiz_ = input.readBool();
+                  bitField0_ |= 0x00000002;
+                  break;
+                } // case 16
+              default:
+                {
+                  if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                    done = true; // was an endgroup tag
+                  }
+                  break;
+                } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+
+      private int bitField0_;
+
+      private boolean acceptBizQos_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Set to `true` to specify that caller has read and would like to
+       * give consent to the [Terms for Agent Space quality of service].
+       * </pre>
+       *
+       * <code>bool accept_biz_qos = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return The acceptBizQos.
+       */
+      @java.lang.Override
+      public boolean getAcceptBizQos() {
+        return acceptBizQos_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Set to `true` to specify that caller has read and would like to
+       * give consent to the [Terms for Agent Space quality of service].
+       * </pre>
+       *
+       * <code>bool accept_biz_qos = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @param value The acceptBizQos to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAcceptBizQos(boolean value) {
+
+        acceptBizQos_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Set to `true` to specify that caller has read and would like to
+       * give consent to the [Terms for Agent Space quality of service].
+       * </pre>
+       *
+       * <code>bool accept_biz_qos = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearAcceptBizQos() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        acceptBizQos_ = false;
+        onChanged();
+        return this;
+      }
+
+      private boolean isBiz_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Indicates if the current request is for Biz edition (= true) or
+       * not
+       * (= false).
+       * </pre>
+       *
+       * <code>bool is_biz = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return The isBiz.
+       */
+      @java.lang.Override
+      public boolean getIsBiz() {
+        return isBiz_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Indicates if the current request is for Biz edition (= true) or
+       * not
+       * (= false).
+       * </pre>
+       *
+       * <code>bool is_biz = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @param value The isBiz to set.
+       * @return This builder for chaining.
+       */
+      public Builder setIsBiz(boolean value) {
+
+        isBiz_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Indicates if the current request is for Biz edition (= true) or
+       * not
+       * (= false).
+       * </pre>
+       *
+       * <code>bool is_biz = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearIsBiz() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        isBiz_ = false;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams)
+    }
+
+    // @@protoc_insertion_point(class_scope:google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams)
+    private static final com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams
+        DEFAULT_INSTANCE;
+
+    static {
+      DEFAULT_INSTANCE =
+          new com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams();
+    }
+
+    public static com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams
+        getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<SaasParams> PARSER =
+        new com.google.protobuf.AbstractParser<SaasParams>() {
+          @java.lang.Override
+          public SaasParams parsePartialFrom(
+              com.google.protobuf.CodedInputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+            Builder builder = newBuilder();
+            try {
+              builder.mergeFrom(input, extensionRegistry);
+            } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+              throw e.setUnfinishedMessage(builder.buildPartial());
+            } catch (com.google.protobuf.UninitializedMessageException e) {
+              throw e.asInvalidProtocolBufferException()
+                  .setUnfinishedMessage(builder.buildPartial());
+            } catch (java.io.IOException e) {
+              throw new com.google.protobuf.InvalidProtocolBufferException(e)
+                  .setUnfinishedMessage(builder.buildPartial());
+            }
+            return builder.buildPartial();
+          }
+        };
+
+    public static com.google.protobuf.Parser<SaasParams> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<SaasParams> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams
+        getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+  }
+
+  private int bitField0_;
   public static final int NAME_FIELD_NUMBER = 1;
 
   @SuppressWarnings("serial")
@@ -216,6 +1036,210 @@ public final class ProvisionProjectRequest extends com.google.protobuf.Generated
     }
   }
 
+  public static final int SAAS_PARAMS_FIELD_NUMBER = 4;
+  private com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams saasParams_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Parameters for Agentspace.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams saas_params = 4 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the saasParams field is set.
+   */
+  @java.lang.Override
+  public boolean hasSaasParams() {
+    return ((bitField0_ & 0x00000001) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Parameters for Agentspace.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams saas_params = 4 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The saasParams.
+   */
+  @java.lang.Override
+  public com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams getSaasParams() {
+    return saasParams_ == null
+        ? com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams
+            .getDefaultInstance()
+        : saasParams_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Parameters for Agentspace.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams saas_params = 4 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParamsOrBuilder
+      getSaasParamsOrBuilder() {
+    return saasParams_ == null
+        ? com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams
+            .getDefaultInstance()
+        : saasParams_;
+  }
+
+  public static final int PROVISION_INTENT_FIELD_NUMBER = 5;
+  private int provisionIntent_ = 0;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The caller states whether the provisioning is for the new or the
+   * classic Gemini Enterprise experience.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.discoveryengine.v1.ProvisionProjectRequest.ProvisionIntent provision_intent = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The enum numeric value on the wire for provisionIntent.
+   */
+  @java.lang.Override
+  public int getProvisionIntentValue() {
+    return provisionIntent_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The caller states whether the provisioning is for the new or the
+   * classic Gemini Enterprise experience.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.discoveryengine.v1.ProvisionProjectRequest.ProvisionIntent provision_intent = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The provisionIntent.
+   */
+  @java.lang.Override
+  public com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.ProvisionIntent
+      getProvisionIntent() {
+    com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.ProvisionIntent result =
+        com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.ProvisionIntent.forNumber(
+            provisionIntent_);
+    return result == null
+        ? com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.ProvisionIntent.UNRECOGNIZED
+        : result;
+  }
+
+  public static final int IDP_CONFIG_FIELD_NUMBER = 6;
+  private com.google.cloud.discoveryengine.v1.IdpConfig idpConfig_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The identity provider for this location. When provided, the
+   * location's [AclConfig][google.cloud.discoveryengine.v1.AclConfig] is
+   * set from it as part of provisioning.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.discoveryengine.v1.IdpConfig idp_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the idpConfig field is set.
+   */
+  @java.lang.Override
+  public boolean hasIdpConfig() {
+    return ((bitField0_ & 0x00000002) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The identity provider for this location. When provided, the
+   * location's [AclConfig][google.cloud.discoveryengine.v1.AclConfig] is
+   * set from it as part of provisioning.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.discoveryengine.v1.IdpConfig idp_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The idpConfig.
+   */
+  @java.lang.Override
+  public com.google.cloud.discoveryengine.v1.IdpConfig getIdpConfig() {
+    return idpConfig_ == null
+        ? com.google.cloud.discoveryengine.v1.IdpConfig.getDefaultInstance()
+        : idpConfig_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The identity provider for this location. When provided, the
+   * location's [AclConfig][google.cloud.discoveryengine.v1.AclConfig] is
+   * set from it as part of provisioning.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.discoveryengine.v1.IdpConfig idp_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloud.discoveryengine.v1.IdpConfigOrBuilder getIdpConfigOrBuilder() {
+    return idpConfig_ == null
+        ? com.google.cloud.discoveryengine.v1.IdpConfig.getDefaultInstance()
+        : idpConfig_;
+  }
+
+  public static final int PRE_PROVISION_MODE_FIELD_NUMBER = 8;
+  private boolean preProvisionMode_ = false;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Runs only the common project-level pre-provisioning steps
+   * (service agents, agent identity pools, project-scoped extension bindings,
+   * App Hub registry, Sobi agent default identity, and Sobi default Model Armor
+   * template) without reading or writing the Customer, Collection, or UserStore
+   * tables, CapabilityConfig, tenant project, default engine, or trial licenses
+   * when `true`.
+   *
+   * Assumes no customer exists yet. Customer-level or non-SOBI fields
+   * (`accept_data_use_terms`, `data_use_terms_version`, `saas_params`,
+   * `idp_config`, and `PROVISION_INTENT_LEGACY`) are rejected with
+   * `INVALID_ARGUMENT`, and the returned completed `Operation` has an empty
+   * response.
+   * </pre>
+   *
+   * <code>bool pre_provision_mode = 8 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The preProvisionMode.
+   */
+  @java.lang.Override
+  public boolean getPreProvisionMode() {
+    return preProvisionMode_;
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -239,6 +1263,21 @@ public final class ProvisionProjectRequest extends com.google.protobuf.Generated
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(dataUseTermsVersion_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 3, dataUseTermsVersion_);
     }
+    if (((bitField0_ & 0x00000001) != 0)) {
+      output.writeMessage(4, getSaasParams());
+    }
+    if (provisionIntent_
+        != com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.ProvisionIntent
+            .PROVISION_INTENT_UNSPECIFIED
+            .getNumber()) {
+      output.writeEnum(5, provisionIntent_);
+    }
+    if (((bitField0_ & 0x00000002) != 0)) {
+      output.writeMessage(6, getIdpConfig());
+    }
+    if (preProvisionMode_ != false) {
+      output.writeBool(8, preProvisionMode_);
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -256,6 +1295,21 @@ public final class ProvisionProjectRequest extends com.google.protobuf.Generated
     }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(dataUseTermsVersion_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(3, dataUseTermsVersion_);
+    }
+    if (((bitField0_ & 0x00000001) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(4, getSaasParams());
+    }
+    if (provisionIntent_
+        != com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.ProvisionIntent
+            .PROVISION_INTENT_UNSPECIFIED
+            .getNumber()) {
+      size += com.google.protobuf.CodedOutputStream.computeEnumSize(5, provisionIntent_);
+    }
+    if (((bitField0_ & 0x00000002) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(6, getIdpConfig());
+    }
+    if (preProvisionMode_ != false) {
+      size += com.google.protobuf.CodedOutputStream.computeBoolSize(8, preProvisionMode_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -276,6 +1330,16 @@ public final class ProvisionProjectRequest extends com.google.protobuf.Generated
     if (!getName().equals(other.getName())) return false;
     if (getAcceptDataUseTerms() != other.getAcceptDataUseTerms()) return false;
     if (!getDataUseTermsVersion().equals(other.getDataUseTermsVersion())) return false;
+    if (hasSaasParams() != other.hasSaasParams()) return false;
+    if (hasSaasParams()) {
+      if (!getSaasParams().equals(other.getSaasParams())) return false;
+    }
+    if (provisionIntent_ != other.provisionIntent_) return false;
+    if (hasIdpConfig() != other.hasIdpConfig()) return false;
+    if (hasIdpConfig()) {
+      if (!getIdpConfig().equals(other.getIdpConfig())) return false;
+    }
+    if (getPreProvisionMode() != other.getPreProvisionMode()) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -293,6 +1357,18 @@ public final class ProvisionProjectRequest extends com.google.protobuf.Generated
     hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getAcceptDataUseTerms());
     hash = (37 * hash) + DATA_USE_TERMS_VERSION_FIELD_NUMBER;
     hash = (53 * hash) + getDataUseTermsVersion().hashCode();
+    if (hasSaasParams()) {
+      hash = (37 * hash) + SAAS_PARAMS_FIELD_NUMBER;
+      hash = (53 * hash) + getSaasParams().hashCode();
+    }
+    hash = (37 * hash) + PROVISION_INTENT_FIELD_NUMBER;
+    hash = (53 * hash) + provisionIntent_;
+    if (hasIdpConfig()) {
+      hash = (37 * hash) + IDP_CONFIG_FIELD_NUMBER;
+      hash = (53 * hash) + getIdpConfig().hashCode();
+    }
+    hash = (37 * hash) + PRE_PROVISION_MODE_FIELD_NUMBER;
+    hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getPreProvisionMode());
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -426,10 +1502,20 @@ public final class ProvisionProjectRequest extends com.google.protobuf.Generated
     }
 
     // Construct using com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.newBuilder()
-    private Builder() {}
+    private Builder() {
+      maybeForceBuilderInitialization();
+    }
 
     private Builder(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
       super(parent);
+      maybeForceBuilderInitialization();
+    }
+
+    private void maybeForceBuilderInitialization() {
+      if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        internalGetSaasParamsFieldBuilder();
+        internalGetIdpConfigFieldBuilder();
+      }
     }
 
     @java.lang.Override
@@ -439,6 +1525,18 @@ public final class ProvisionProjectRequest extends com.google.protobuf.Generated
       name_ = "";
       acceptDataUseTerms_ = false;
       dataUseTermsVersion_ = "";
+      saasParams_ = null;
+      if (saasParamsBuilder_ != null) {
+        saasParamsBuilder_.dispose();
+        saasParamsBuilder_ = null;
+      }
+      provisionIntent_ = 0;
+      idpConfig_ = null;
+      if (idpConfigBuilder_ != null) {
+        idpConfigBuilder_.dispose();
+        idpConfigBuilder_ = null;
+      }
+      preProvisionMode_ = false;
       return this;
     }
 
@@ -484,6 +1582,22 @@ public final class ProvisionProjectRequest extends com.google.protobuf.Generated
       if (((from_bitField0_ & 0x00000004) != 0)) {
         result.dataUseTermsVersion_ = dataUseTermsVersion_;
       }
+      int to_bitField0_ = 0;
+      if (((from_bitField0_ & 0x00000008) != 0)) {
+        result.saasParams_ = saasParamsBuilder_ == null ? saasParams_ : saasParamsBuilder_.build();
+        to_bitField0_ |= 0x00000001;
+      }
+      if (((from_bitField0_ & 0x00000010) != 0)) {
+        result.provisionIntent_ = provisionIntent_;
+      }
+      if (((from_bitField0_ & 0x00000020) != 0)) {
+        result.idpConfig_ = idpConfigBuilder_ == null ? idpConfig_ : idpConfigBuilder_.build();
+        to_bitField0_ |= 0x00000002;
+      }
+      if (((from_bitField0_ & 0x00000040) != 0)) {
+        result.preProvisionMode_ = preProvisionMode_;
+      }
+      result.bitField0_ |= to_bitField0_;
     }
 
     @java.lang.Override
@@ -511,6 +1625,18 @@ public final class ProvisionProjectRequest extends com.google.protobuf.Generated
         dataUseTermsVersion_ = other.dataUseTermsVersion_;
         bitField0_ |= 0x00000004;
         onChanged();
+      }
+      if (other.hasSaasParams()) {
+        mergeSaasParams(other.getSaasParams());
+      }
+      if (other.provisionIntent_ != 0) {
+        setProvisionIntentValue(other.getProvisionIntentValue());
+      }
+      if (other.hasIdpConfig()) {
+        mergeIdpConfig(other.getIdpConfig());
+      }
+      if (other.getPreProvisionMode() != false) {
+        setPreProvisionMode(other.getPreProvisionMode());
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -556,6 +1682,32 @@ public final class ProvisionProjectRequest extends com.google.protobuf.Generated
                 bitField0_ |= 0x00000004;
                 break;
               } // case 26
+            case 34:
+              {
+                input.readMessage(
+                    internalGetSaasParamsFieldBuilder().getBuilder(), extensionRegistry);
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 34
+            case 40:
+              {
+                provisionIntent_ = input.readEnum();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 40
+            case 50:
+              {
+                input.readMessage(
+                    internalGetIdpConfigFieldBuilder().getBuilder(), extensionRegistry);
+                bitField0_ |= 0x00000020;
+                break;
+              } // case 50
+            case 64:
+              {
+                preProvisionMode_ = input.readBool();
+                bitField0_ |= 0x00000040;
+                break;
+              } // case 64
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -895,6 +2047,663 @@ public final class ProvisionProjectRequest extends com.google.protobuf.Generated
       checkByteStringIsUtf8(value);
       dataUseTermsVersion_ = value;
       bitField0_ |= 0x00000004;
+      onChanged();
+      return this;
+    }
+
+    private com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams saasParams_;
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams,
+            com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams.Builder,
+            com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParamsOrBuilder>
+        saasParamsBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Parameters for Agentspace.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams saas_params = 4 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the saasParams field is set.
+     */
+    public boolean hasSaasParams() {
+      return ((bitField0_ & 0x00000008) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Parameters for Agentspace.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams saas_params = 4 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The saasParams.
+     */
+    public com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams getSaasParams() {
+      if (saasParamsBuilder_ == null) {
+        return saasParams_ == null
+            ? com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams
+                .getDefaultInstance()
+            : saasParams_;
+      } else {
+        return saasParamsBuilder_.getMessage();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Parameters for Agentspace.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams saas_params = 4 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setSaasParams(
+        com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams value) {
+      if (saasParamsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        saasParams_ = value;
+      } else {
+        saasParamsBuilder_.setMessage(value);
+      }
+      bitField0_ |= 0x00000008;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Parameters for Agentspace.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams saas_params = 4 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setSaasParams(
+        com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams.Builder
+            builderForValue) {
+      if (saasParamsBuilder_ == null) {
+        saasParams_ = builderForValue.build();
+      } else {
+        saasParamsBuilder_.setMessage(builderForValue.build());
+      }
+      bitField0_ |= 0x00000008;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Parameters for Agentspace.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams saas_params = 4 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder mergeSaasParams(
+        com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams value) {
+      if (saasParamsBuilder_ == null) {
+        if (((bitField0_ & 0x00000008) != 0)
+            && saasParams_ != null
+            && saasParams_
+                != com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams
+                    .getDefaultInstance()) {
+          getSaasParamsBuilder().mergeFrom(value);
+        } else {
+          saasParams_ = value;
+        }
+      } else {
+        saasParamsBuilder_.mergeFrom(value);
+      }
+      if (saasParams_ != null) {
+        bitField0_ |= 0x00000008;
+        onChanged();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Parameters for Agentspace.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams saas_params = 4 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder clearSaasParams() {
+      bitField0_ = (bitField0_ & ~0x00000008);
+      saasParams_ = null;
+      if (saasParamsBuilder_ != null) {
+        saasParamsBuilder_.dispose();
+        saasParamsBuilder_ = null;
+      }
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Parameters for Agentspace.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams saas_params = 4 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams.Builder
+        getSaasParamsBuilder() {
+      bitField0_ |= 0x00000008;
+      onChanged();
+      return internalGetSaasParamsFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Parameters for Agentspace.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams saas_params = 4 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParamsOrBuilder
+        getSaasParamsOrBuilder() {
+      if (saasParamsBuilder_ != null) {
+        return saasParamsBuilder_.getMessageOrBuilder();
+      } else {
+        return saasParams_ == null
+            ? com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams
+                .getDefaultInstance()
+            : saasParams_;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Parameters for Agentspace.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams saas_params = 4 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams,
+            com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams.Builder,
+            com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParamsOrBuilder>
+        internalGetSaasParamsFieldBuilder() {
+      if (saasParamsBuilder_ == null) {
+        saasParamsBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams,
+                com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParams.Builder,
+                com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.SaasParamsOrBuilder>(
+                getSaasParams(), getParentForChildren(), isClean());
+        saasParams_ = null;
+      }
+      return saasParamsBuilder_;
+    }
+
+    private int provisionIntent_ = 0;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The caller states whether the provisioning is for the new or the
+     * classic Gemini Enterprise experience.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.discoveryengine.v1.ProvisionProjectRequest.ProvisionIntent provision_intent = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The enum numeric value on the wire for provisionIntent.
+     */
+    @java.lang.Override
+    public int getProvisionIntentValue() {
+      return provisionIntent_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The caller states whether the provisioning is for the new or the
+     * classic Gemini Enterprise experience.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.discoveryengine.v1.ProvisionProjectRequest.ProvisionIntent provision_intent = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param value The enum numeric value on the wire for provisionIntent to set.
+     * @return This builder for chaining.
+     */
+    public Builder setProvisionIntentValue(int value) {
+      provisionIntent_ = value;
+      bitField0_ |= 0x00000010;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The caller states whether the provisioning is for the new or the
+     * classic Gemini Enterprise experience.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.discoveryengine.v1.ProvisionProjectRequest.ProvisionIntent provision_intent = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The provisionIntent.
+     */
+    @java.lang.Override
+    public com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.ProvisionIntent
+        getProvisionIntent() {
+      com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.ProvisionIntent result =
+          com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.ProvisionIntent.forNumber(
+              provisionIntent_);
+      return result == null
+          ? com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.ProvisionIntent.UNRECOGNIZED
+          : result;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The caller states whether the provisioning is for the new or the
+     * classic Gemini Enterprise experience.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.discoveryengine.v1.ProvisionProjectRequest.ProvisionIntent provision_intent = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param value The provisionIntent to set.
+     * @return This builder for chaining.
+     */
+    public Builder setProvisionIntent(
+        com.google.cloud.discoveryengine.v1.ProvisionProjectRequest.ProvisionIntent value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      bitField0_ |= 0x00000010;
+      provisionIntent_ = value.getNumber();
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The caller states whether the provisioning is for the new or the
+     * classic Gemini Enterprise experience.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.discoveryengine.v1.ProvisionProjectRequest.ProvisionIntent provision_intent = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearProvisionIntent() {
+      bitField0_ = (bitField0_ & ~0x00000010);
+      provisionIntent_ = 0;
+      onChanged();
+      return this;
+    }
+
+    private com.google.cloud.discoveryengine.v1.IdpConfig idpConfig_;
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloud.discoveryengine.v1.IdpConfig,
+            com.google.cloud.discoveryengine.v1.IdpConfig.Builder,
+            com.google.cloud.discoveryengine.v1.IdpConfigOrBuilder>
+        idpConfigBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The identity provider for this location. When provided, the
+     * location's [AclConfig][google.cloud.discoveryengine.v1.AclConfig] is
+     * set from it as part of provisioning.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.discoveryengine.v1.IdpConfig idp_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the idpConfig field is set.
+     */
+    public boolean hasIdpConfig() {
+      return ((bitField0_ & 0x00000020) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The identity provider for this location. When provided, the
+     * location's [AclConfig][google.cloud.discoveryengine.v1.AclConfig] is
+     * set from it as part of provisioning.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.discoveryengine.v1.IdpConfig idp_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The idpConfig.
+     */
+    public com.google.cloud.discoveryengine.v1.IdpConfig getIdpConfig() {
+      if (idpConfigBuilder_ == null) {
+        return idpConfig_ == null
+            ? com.google.cloud.discoveryengine.v1.IdpConfig.getDefaultInstance()
+            : idpConfig_;
+      } else {
+        return idpConfigBuilder_.getMessage();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The identity provider for this location. When provided, the
+     * location's [AclConfig][google.cloud.discoveryengine.v1.AclConfig] is
+     * set from it as part of provisioning.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.discoveryengine.v1.IdpConfig idp_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setIdpConfig(com.google.cloud.discoveryengine.v1.IdpConfig value) {
+      if (idpConfigBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        idpConfig_ = value;
+      } else {
+        idpConfigBuilder_.setMessage(value);
+      }
+      bitField0_ |= 0x00000020;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The identity provider for this location. When provided, the
+     * location's [AclConfig][google.cloud.discoveryengine.v1.AclConfig] is
+     * set from it as part of provisioning.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.discoveryengine.v1.IdpConfig idp_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setIdpConfig(
+        com.google.cloud.discoveryengine.v1.IdpConfig.Builder builderForValue) {
+      if (idpConfigBuilder_ == null) {
+        idpConfig_ = builderForValue.build();
+      } else {
+        idpConfigBuilder_.setMessage(builderForValue.build());
+      }
+      bitField0_ |= 0x00000020;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The identity provider for this location. When provided, the
+     * location's [AclConfig][google.cloud.discoveryengine.v1.AclConfig] is
+     * set from it as part of provisioning.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.discoveryengine.v1.IdpConfig idp_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder mergeIdpConfig(com.google.cloud.discoveryengine.v1.IdpConfig value) {
+      if (idpConfigBuilder_ == null) {
+        if (((bitField0_ & 0x00000020) != 0)
+            && idpConfig_ != null
+            && idpConfig_ != com.google.cloud.discoveryengine.v1.IdpConfig.getDefaultInstance()) {
+          getIdpConfigBuilder().mergeFrom(value);
+        } else {
+          idpConfig_ = value;
+        }
+      } else {
+        idpConfigBuilder_.mergeFrom(value);
+      }
+      if (idpConfig_ != null) {
+        bitField0_ |= 0x00000020;
+        onChanged();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The identity provider for this location. When provided, the
+     * location's [AclConfig][google.cloud.discoveryengine.v1.AclConfig] is
+     * set from it as part of provisioning.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.discoveryengine.v1.IdpConfig idp_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder clearIdpConfig() {
+      bitField0_ = (bitField0_ & ~0x00000020);
+      idpConfig_ = null;
+      if (idpConfigBuilder_ != null) {
+        idpConfigBuilder_.dispose();
+        idpConfigBuilder_ = null;
+      }
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The identity provider for this location. When provided, the
+     * location's [AclConfig][google.cloud.discoveryengine.v1.AclConfig] is
+     * set from it as part of provisioning.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.discoveryengine.v1.IdpConfig idp_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.discoveryengine.v1.IdpConfig.Builder getIdpConfigBuilder() {
+      bitField0_ |= 0x00000020;
+      onChanged();
+      return internalGetIdpConfigFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The identity provider for this location. When provided, the
+     * location's [AclConfig][google.cloud.discoveryengine.v1.AclConfig] is
+     * set from it as part of provisioning.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.discoveryengine.v1.IdpConfig idp_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.discoveryengine.v1.IdpConfigOrBuilder getIdpConfigOrBuilder() {
+      if (idpConfigBuilder_ != null) {
+        return idpConfigBuilder_.getMessageOrBuilder();
+      } else {
+        return idpConfig_ == null
+            ? com.google.cloud.discoveryengine.v1.IdpConfig.getDefaultInstance()
+            : idpConfig_;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The identity provider for this location. When provided, the
+     * location's [AclConfig][google.cloud.discoveryengine.v1.AclConfig] is
+     * set from it as part of provisioning.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.discoveryengine.v1.IdpConfig idp_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloud.discoveryengine.v1.IdpConfig,
+            com.google.cloud.discoveryengine.v1.IdpConfig.Builder,
+            com.google.cloud.discoveryengine.v1.IdpConfigOrBuilder>
+        internalGetIdpConfigFieldBuilder() {
+      if (idpConfigBuilder_ == null) {
+        idpConfigBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.cloud.discoveryengine.v1.IdpConfig,
+                com.google.cloud.discoveryengine.v1.IdpConfig.Builder,
+                com.google.cloud.discoveryengine.v1.IdpConfigOrBuilder>(
+                getIdpConfig(), getParentForChildren(), isClean());
+        idpConfig_ = null;
+      }
+      return idpConfigBuilder_;
+    }
+
+    private boolean preProvisionMode_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Runs only the common project-level pre-provisioning steps
+     * (service agents, agent identity pools, project-scoped extension bindings,
+     * App Hub registry, Sobi agent default identity, and Sobi default Model Armor
+     * template) without reading or writing the Customer, Collection, or UserStore
+     * tables, CapabilityConfig, tenant project, default engine, or trial licenses
+     * when `true`.
+     *
+     * Assumes no customer exists yet. Customer-level or non-SOBI fields
+     * (`accept_data_use_terms`, `data_use_terms_version`, `saas_params`,
+     * `idp_config`, and `PROVISION_INTENT_LEGACY`) are rejected with
+     * `INVALID_ARGUMENT`, and the returned completed `Operation` has an empty
+     * response.
+     * </pre>
+     *
+     * <code>bool pre_provision_mode = 8 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The preProvisionMode.
+     */
+    @java.lang.Override
+    public boolean getPreProvisionMode() {
+      return preProvisionMode_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Runs only the common project-level pre-provisioning steps
+     * (service agents, agent identity pools, project-scoped extension bindings,
+     * App Hub registry, Sobi agent default identity, and Sobi default Model Armor
+     * template) without reading or writing the Customer, Collection, or UserStore
+     * tables, CapabilityConfig, tenant project, default engine, or trial licenses
+     * when `true`.
+     *
+     * Assumes no customer exists yet. Customer-level or non-SOBI fields
+     * (`accept_data_use_terms`, `data_use_terms_version`, `saas_params`,
+     * `idp_config`, and `PROVISION_INTENT_LEGACY`) are rejected with
+     * `INVALID_ARGUMENT`, and the returned completed `Operation` has an empty
+     * response.
+     * </pre>
+     *
+     * <code>bool pre_provision_mode = 8 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @param value The preProvisionMode to set.
+     * @return This builder for chaining.
+     */
+    public Builder setPreProvisionMode(boolean value) {
+
+      preProvisionMode_ = value;
+      bitField0_ |= 0x00000040;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Runs only the common project-level pre-provisioning steps
+     * (service agents, agent identity pools, project-scoped extension bindings,
+     * App Hub registry, Sobi agent default identity, and Sobi default Model Armor
+     * template) without reading or writing the Customer, Collection, or UserStore
+     * tables, CapabilityConfig, tenant project, default engine, or trial licenses
+     * when `true`.
+     *
+     * Assumes no customer exists yet. Customer-level or non-SOBI fields
+     * (`accept_data_use_terms`, `data_use_terms_version`, `saas_params`,
+     * `idp_config`, and `PROVISION_INTENT_LEGACY`) are rejected with
+     * `INVALID_ARGUMENT`, and the returned completed `Operation` has an empty
+     * response.
+     * </pre>
+     *
+     * <code>bool pre_provision_mode = 8 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearPreProvisionMode() {
+      bitField0_ = (bitField0_ & ~0x00000040);
+      preProvisionMode_ = false;
       onChanged();
       return this;
     }

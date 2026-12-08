@@ -48,6 +48,10 @@ RULES_JVM_EXTERNAL_SHA = "b17d7388feb9bfa7f2fa09031b32707df529f26c91ab9e5d909eb1
 
 http_archive(
     name = "rules_jvm_external",
+    # JDK 27 removed -noverify (fixed upstream in rules_jvm_external 7.2, which dropped WORKSPACE support).
+    patch_cmds = [
+        "sed 's/\"-noverify\", //g' coursier.bzl > coursier.bzl.tmp && mv coursier.bzl.tmp coursier.bzl",
+    ],
     sha256 = RULES_JVM_EXTERNAL_SHA,
     strip_prefix = "rules_jvm_external-%s" % RULES_JVM_EXTERNAL_TAG,
     url = "https://github.com/bazelbuild/rules_jvm_external/archive/%s.zip" % RULES_JVM_EXTERNAL_TAG,
@@ -67,7 +71,7 @@ load("@rules_jvm_external//:defs.bzl", "maven_install")
 load("@io_grpc_grpc_java//:repositories.bzl", "IO_GRPC_GRPC_JAVA_ARTIFACTS")
 load("@io_grpc_grpc_java//:repositories.bzl", "IO_GRPC_GRPC_JAVA_OVERRIDE_TARGETS")
 
-_gapic_generator_java_version = "2.78.0-SNAPSHOT"  # {x-version-update:gapic-generator-java:current}
+_gapic_generator_java_version = "2.84.0"  # {x-version-update:gapic-generator-java:current}
 
 maven_install(
     artifacts = [

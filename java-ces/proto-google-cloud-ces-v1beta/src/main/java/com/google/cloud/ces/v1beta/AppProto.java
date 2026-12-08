@@ -53,6 +53,10 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_ces_v1beta_App_MetadataEntry_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_ces_v1beta_DashboardSettings_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_ces_v1beta_DashboardSettings_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_ces_v1beta_TimeZoneSettings_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_ces_v1beta_TimeZoneSettings_fieldAccessorTable;
@@ -60,6 +64,14 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
       internal_static_google_cloud_ces_v1beta_LanguageSettings_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_ces_v1beta_LanguageSettings_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_ces_v1beta_CustomVoiceSample_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_ces_v1beta_CustomVoiceSample_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_ces_v1beta_CustomVoiceSample_Warning_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_ces_v1beta_CustomVoiceSample_Warning_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_ces_v1beta_AudioProcessingConfig_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -185,201 +197,233 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
           + "proto\0327google/cloud/ces/v1beta/evaluation_metrics_config.proto\032#google/cloud/ces"
           + "/v1beta/fakes.proto\032(google/cloud/ces/v1beta/golden_run.proto\032$google/cloud/ces/"
           + "v1beta/schema.proto\032\036google/protobuf/dur"
-          + "ation.proto\032\037google/protobuf/timestamp.proto\"\202\021\n"
-          + "\003App\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\010\022\031\n"
-          + "\014display_name\030\002 \001(\tB\003\340A\002\022\030\n"
-          + "\013description\030\003 \001(\tB\003\340A\001\022\023\n"
-          + "\006pinned\030\037 \001(\010B\003\340A\001\0224\n\n"
-          + "root_agent\030\004 \001(\tB \340A\001\372A\032\n"
-          + "\030ces.googleapis.com/Agent\022I\n"
-          + "\021language_settings\030\022"
-          + " \001(\0132).google.cloud.ces.v1beta.LanguageSettingsB\003\340A\001\022J\n"
+          + "ation.proto\032\037google/protobuf/timestamp.proto\"\361\021\n"
+          + "\003App\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022\032\n"
+          + "\014display_name\030\002 \001(\tB\004\342A\001\002\022\031\n"
+          + "\013description\030\003 \001(\tB\004\342A\001\001\022\024\n"
+          + "\006pinned\030\037 \001(\010B\004\342A\001\001\0225\n\n"
+          + "root_agent\030\004 \001(\tB!\342A\001\001\372A\032\n"
+          + "\030ces.googleapis.com/Agent\022J\n"
+          + "\021language_settings\030\022 \001(\0132).google"
+          + ".cloud.ces.v1beta.LanguageSettingsB\004\342A\001\001\022K\n"
           + "\022time_zone_settings\030\033"
-          + " \001(\0132).google.cloud.ces.v1beta.TimeZoneSettingsB\003\340A\001\022T\n"
-          + "\027audio_processing_config\030\007"
-          + " \001(\0132..google.cloud.ces.v1beta.AudioProcessingConfigB\003\340A\001\022G\n"
-          + "\020logging_settings\030\010"
-          + " \001(\0132(.google.cloud.ces.v1beta.LoggingSettingsB\003\340A\001\022T\n"
-          + "\027error_handling_settings\030\""
-          + " \001(\0132..google.cloud.ces.v1beta.ErrorHandlingSettingsB\003\340A\001\022C\n"
+          + " \001(\0132).google.cloud.ces.v1beta.TimeZoneSettingsB\004\342A\001\001\022U\n"
+          + "\027audio_processing_config\030\007 \001(\0132..google."
+          + "cloud.ces.v1beta.AudioProcessingConfigB\004\342A\001\001\022H\n"
+          + "\020logging_settings\030\010 \001(\0132(.google."
+          + "cloud.ces.v1beta.LoggingSettingsB\004\342A\001\001\022U\n"
+          + "\027error_handling_settings\030\" \001(\0132..google"
+          + ".cloud.ces.v1beta.ErrorHandlingSettingsB\004\342A\001\001\022D\n"
           + "\016model_settings\030\r"
-          + " \001(\0132&.google.cloud.ces.v1beta.ModelSettingsB\003\340A\001\022P\n"
-          + "\023tool_execution_mode\030 "
-          + " \001(\0162..google.cloud.ces.v1beta.App.ToolExecutionModeB\003\340A\001\022`\n"
-          + "\035evaluation_metrics_thresholds\030\030 \001(\01324.google.cloud"
-          + ".ces.v1beta.EvaluationMetricsThresholdsB\003\340A\001\022T\n"
-          + "\025variable_declarations\030\016 \003(\01320.go"
-          + "ogle.cloud.ces.v1beta.App.VariableDeclarationB\003\340A\001\022_\n"
-          + " predefined_variable_declarations\030\034"
-          + " \003(\01320.google.cloud.ces.v1beta.App.VariableDeclarationB\003\340A\003\022\037\n"
-          + "\022global_instruction\030\021 \001(\tB\003\340A\001\0228\n\n"
+          + " \001(\0132&.google.cloud.ces.v1beta.ModelSettingsB\004\342A\001\001\022Q\n"
+          + "\023tool_execution_mode\030  \001(\0162..google.cloud."
+          + "ces.v1beta.App.ToolExecutionModeB\004\342A\001\001\022a\n"
+          + "\035evaluation_metrics_thresholds\030\030 \001(\01324."
+          + "google.cloud.ces.v1beta.EvaluationMetricsThresholdsB\004\342A\001\001\022U\n"
+          + "\025variable_declarations\030\016"
+          + " \003(\01320.google.cloud.ces.v1beta.App.VariableDeclarationB\004\342A\001\001\022`\n"
+          + " predefined_variable_declarations\030\034 \003(\01320.google.clou"
+          + "d.ces.v1beta.App.VariableDeclarationB\004\342A\001\003\022 \n"
+          + "\022global_instruction\030\021 \001(\tB\004\342A\001\001\0229\n\n"
           + "guardrails\030\n"
-          + " \003(\tB$\340A\001\372A\036\n"
-          + "\034ces.googleapis.com/Guardrail\022L\n"
+          + " \003(\tB%\342A\001\001\372A\036\n"
+          + "\034ces.googleapis.com/Guardrail\022M\n"
           + "\023data_store_settings\030\017"
-          + " \001(\0132*.google.cloud.ces.v1beta.DataStoreSettingsB\003\340A\001\022M\n"
+          + " \001(\0132*.google.cloud.ces.v1beta.DataStoreSettingsB\004\342A\001\001\022N\n"
           + "\027default_channel_profile\030\026"
-          + " \001(\0132\'.google.cloud.ces.v1beta.ChannelProfileB\003\340A\001\022A\n"
-          + "\010metadata\030\013"
-          + " \003(\0132*.google.cloud.ces.v1beta.App.MetadataEntryB\003\340A\001\0224\n"
-          + "\013create_time\030\005 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0224\n"
+          + " \001(\0132\'.google.cloud.ces.v1beta.ChannelProfileB\004\342A\001\001\022B\n"
+          + "\010metadata\030\013 \003(\0132*.googl"
+          + "e.cloud.ces.v1beta.App.MetadataEntryB\004\342A\001\001\0225\n"
+          + "\013create_time\030\005"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
           + "\013update_time\030\006"
-          + " \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022\021\n"
-          + "\004etag\030\014 \001(\tB\003\340A\003\022\035\n"
-          + "\020deployment_count\030\027 \001(\005B\003\340A\003\022\\\n"
-          + "\033client_certificate_settings\030\031"
-          + " \001(\01322.google.cloud.ces.v1beta.ClientCertificateSettingsB\003\340A\001\022D\n"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022\022\n"
+          + "\004etag\030\014 \001(\tB\004\342A\001\003\022\036\n"
+          + "\020deployment_count\030\027 \001(\005B\004\342A\001\003\022]\n"
+          + "\033client_certificate_settings\030\031 \001("
+          + "\01322.google.cloud.ces.v1beta.ClientCertificateSettingsB\004\342A\001\001\022E\n"
           + "\017vpc_sc_settings\030\032"
-          + " \001(\0132&.google.cloud.ces.v1beta.VpcScSettingsB\003\340A\001\022\023\n"
-          + "\006locked\030\035 \001(\010B\003\340A\001\022L\n"
-          + "\023evaluation_personas\030\036 \003(\0132*.goo"
-          + "gle.cloud.ces.v1beta.EvaluationPersonaB\003\340A\001\022M\n"
-          + "\023evaluation_settings\030! \001(\0132+.googl"
-          + "e.cloud.ces.v1beta.EvaluationSettingsB\003\340A\001\022\036\n"
-          + "\021validation_errors\030\' \003(\tB\003\340A\003\032x\n"
-          + "\023VariableDeclaration\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\002\022\030\n"
-          + "\013description\030\002 \001(\tB\003\340A\002\0224\n"
+          + " \001(\0132&.google.cloud.ces.v1beta.VpcScSettingsB\004\342A\001\001\022\024\n"
+          + "\006locked\030\035 \001(\010B\004\342A\001\001\022M\n"
+          + "\023evaluation_personas\030\036"
+          + " \003(\0132*.google.cloud.ces.v1beta.EvaluationPersonaB\004\342A\001\001\022N\n"
+          + "\023evaluation_settings\030!"
+          + " \001(\0132+.google.cloud.ces.v1beta.EvaluationSettingsB\004\342A\001\001\022\037\n"
+          + "\021validation_errors\030\' \003(\tB\004\342A\001\003\022L\n"
+          + "\022dashboard_settings\030+"
+          + " \001(\0132*.google.cloud.ces.v1beta.DashboardSettingsB\004\342A\001\001\032{\n"
+          + "\023VariableDeclaration\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\002\022\031\n"
+          + "\013description\030\002 \001(\tB\004\342A\001\002\0225\n"
           + "\006schema\030\003"
-          + " \001(\0132\037.google.cloud.ces.v1beta.SchemaB\003\340A\002\032/\n\r"
+          + " \001(\0132\037.google.cloud.ces.v1beta.SchemaB\004\342A\001\002\032/\n\r"
           + "MetadataEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
           + "\005value\030\002 \001(\t:\0028\001\"V\n"
           + "\021ToolExecutionMode\022#\n"
           + "\037TOOL_EXECUTION_MODE_UNSPECIFIED\020\000\022\014\n"
-          + "\010PARALLEL\020\001\022\016\n"
-          + "\n"
+          + "\010PARALLEL\020\001\022\016\n\n"
           + "SEQUENTIAL\020\002:Z\352AW\n"
-          + "\026ces.googleapis.com/A"
-          + "pp\0222projects/{project}/locations/{location}/apps/{app}*\004apps2\003app\"*\n"
-          + "\020TimeZoneSettings\022\026\n"
-          + "\ttime_zone\030\001 \001(\tB\003\340A\001\"\247\001\n"
-          + "\020LanguageSettings\022\"\n"
-          + "\025default_language_code\030\001 \001(\tB\003\340A\001\022%\n"
-          + "\030supported_language_codes\030\002 \003(\tB\003\340A\001\022(\n"
-          + "\033enable_multilingual_support\030\003 \001(\010B\003\340A\001\022\036\n"
-          + "\017fallback_action\030\004 \001(\tB\005\030\001\340A\001\"\317\003\n"
-          + "\025AudioProcessingConfig\022s\n"
-          + "\031synthesize_speech_configs\030\001 \003(\0132K.google.cloud.ces."
-          + "v1beta.AudioProcessingConfig.SynthesizeSpeechConfigsEntryB\003\340A\001\022D\n"
+          + "\026ces.googleapis.com/App\0222proje"
+          + "cts/{project}/locations/{location}/apps/{app}*\004apps2\003app\"g\n"
+          + "\021DashboardSettings\022R\n"
+          + "\021default_dashboard\030\001 \001(\tB7\342A\001\001\372A0\n"
+          + ".contactcenterinsights.googleapis.com/Dashboard\"+\n"
+          + "\020TimeZoneSettings\022\027\n"
+          + "\ttime_zone\030\001 \001(\tB\004\342A\001\001\"\253\001\n"
+          + "\020LanguageSettings\022#\n"
+          + "\025default_language_code\030\001 \001(\tB\004\342A\001\001\022&\n"
+          + "\030supported_language_codes\030\002 \003(\tB\004\342A\001\001\022)\n"
+          + "\033enable_multilingual_support\030\003 \001(\010B\004\342A\001\001\022\037\n"
+          + "\017fallback_action\030\004 \001(\tB\006\030\001\342A\001\001\"\305\005\n"
+          + "\021CustomVoiceSample\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\001\022\"\n"
+          + "\024voice_sample_gcs_uri\030\002 \001(\tB\004\342A\001\001\022#\n"
+          + "\025consent_audio_gcs_uri\030\003 \001(\tB\004\342A\001\001\022\037\n"
+          + "\021voice_instruction\030\004 \001(\tB\004\342A\001\001\022#\n"
+          + "\025preview_audio_content\030\005 \001(\014B\004\342A\001\003\022\032\n"
+          + "\014preview_text\030\006 \001(\tB\004\342A\001\001\022J\n"
+          + "\010warnings\030\007"
+          + " \003(\01322.google.cloud.ces.v1beta.CustomVoiceSample.WarningB\004\342A\001\003\022e\n"
+          + "\026voice_instruction_mode\030\010 \001(\0162?.google.cloud.ces"
+          + ".v1beta.CustomVoiceSample.VoiceInstructionModeB\004\342A\001\001\032\266\001\n"
+          + "\007Warning\022\025\n"
+          + "\007message\030\001 \001(\tB\004\342A\001\003\022R\n"
+          + "\004type\030\002 \001(\0162>.google.cloud.ces"
+          + ".v1beta.CustomVoiceSample.Warning.WarningTypeB\004\342A\001\003\"@\n"
+          + "\013WarningType\022\034\n"
+          + "\030WARNING_TYPE_UNSPECIFIED\020\000\022\023\n"
+          + "\017LOW_AUDIO_LEVEL\020\001\"\204\001\n"
+          + "\024VoiceInstructionMode\022&\n"
+          + "\"VOICE_INSTRUCTION_MODE_UNSPECIFIED\020\000\022\022\n"
+          + "\016NO_INSTRUCTION\020\001\022\030\n"
+          + "\024GENERATE_INSTRUCTION\020\002\022\026\n"
+          + "\022CUSTOM_INSTRUCTION\020\003\"\243\004\n"
+          + "\025AudioProcessingConfig\022t\n"
+          + "\031synthesize_speech_configs\030\001 \003(\0132K.goog"
+          + "le.cloud.ces.v1beta.AudioProcessingConfig.SynthesizeSpeechConfigsEntryB\004\342A\001\001\022E\n"
           + "\017barge_in_config\030\003"
-          + " \001(\0132&.google.cloud.ces.v1beta.BargeInConfigB\003\340A\001\022:\n"
+          + " \001(\0132&.google.cloud.ces.v1beta.BargeInConfigB\004\342A\001\001\022;\n"
           + "\022inactivity_timeout\030\004"
-          + " \001(\0132\031.google.protobuf.DurationB\003\340A\001\022N\n"
-          + "\024ambient_sound_config\030\005"
-          + " \001(\0132+.google.cloud.ces.v1beta.AmbientSoundConfigB\003\340A\001\032o\n"
+          + " \001(\0132\031.google.protobuf.DurationB\004\342A\001\001\022O\n"
+          + "\024ambient_sound_config\030\005 \001(\0132+"
+          + ".google.cloud.ces.v1beta.AmbientSoundConfigB\004\342A\001\001\022N\n"
+          + "\024custom_voice_samples\030\n"
+          + " \003(\0132*.google.cloud.ces.v1beta.CustomVoiceSampleB\004\342A\001\001\032o\n"
           + "\034SynthesizeSpeechConfigsEntry\022\013\n"
           + "\003key\030\001 \001(\t\022>\n"
-          + "\005value\030\002"
-          + " \001(\0132/.google.cloud.ces.v1beta.SynthesizeSpeechConfig:\0028\001\"\331\002\n"
-          + "\022AmbientSoundConfig\022i\n"
-          + "\026prebuilt_ambient_noise\030\001 \001(\016"
-          + "2@.google.cloud.ces.v1beta.AmbientSoundConfig.PrebuiltAmbientNoiseB\005\030\001\340A\001H\000\022\026\n"
-          + "\007gcs_uri\030\002 \001(\tB\003\340A\001H\000\022%\n"
-          + "\026prebuilt_ambient_sound\030\004 \001(\tB\003\340A\001H\000\022\033\n"
-          + "\016volume_gain_db\030\003 \001(\001B\003\340A\001\"r\n"
+          + "\005value\030\002 \001(\0132/.google.c"
+          + "loud.ces.v1beta.SynthesizeSpeechConfig:\0028\001\"\335\002\n"
+          + "\022AmbientSoundConfig\022j\n"
+          + "\026prebuilt_ambient_noise\030\001 \001(\0162@.google.cloud.ces.v1b"
+          + "eta.AmbientSoundConfig.PrebuiltAmbientNoiseB\006\030\001\342A\001\001H\000\022\027\n"
+          + "\007gcs_uri\030\002 \001(\tB\004\342A\001\001H\000\022&\n"
+          + "\026prebuilt_ambient_sound\030\004 \001(\tB\004\342A\001\001H\000\022\034\n"
+          + "\016volume_gain_db\030\003 \001(\001B\004\342A\001\001\"r\n"
           + "\024PrebuiltAmbientNoise\022&\n"
           + "\"PREBUILT_AMBIENT_NOISE_UNSPECIFIED\020\000\022\020\n"
           + "\014RETAIL_STORE\020\001\022\023\n"
           + "\017CONVENTION_HALL\020\002\022\013\n"
           + "\007OUTDOOR\020\003B\010\n"
-          + "\006source\"Q\n\r"
-          + "BargeInConfig\022\037\n"
-          + "\020disable_barge_in\030\001 \001(\010B\005\030\001\340A\001\022\037\n"
-          + "\022barge_in_awareness\030\002 \001(\010B\003\340A\001\"\231\001\n"
-          + "\026SynthesizeSpeechConfig\022\022\n"
-          + "\005voice\030\001 \001(\tB\003\340A\001\022!\n"
-          + "\024voice_sample_gcs_uri\030\003 \001(\tB\003\340A\001\022\032\n\r"
-          + "speaking_rate\030\002 \001(\001B\003\340A\001\022\022\n"
-          + "\005model\030\004 \001(\tB\003\340A\001\022\030\n"
-          + "\013instruction\030\005 \001(\tB\003\340A\001\"<\n"
-          + "\026MetricAnalysisSettings\022\"\n"
-          + "\025llm_metrics_opted_out\030\001 \001(\010B\003\340A\001\"\265\006\n"
-          + "\017LoggingSettings\022G\n"
-          + "\020redaction_config\030\001 \001(\013"
-          + "2(.google.cloud.ces.v1beta.RedactionConfigB\003\340A\001\022R\n"
-          + "\026audio_recording_config\030\002 \001(\0132"
-          + "-.google.cloud.ces.v1beta.AudioRecordingConfigB\003\340A\001\022]\n"
+          + "\006source\"S\n\r"
+          + "BargeInConfig\022 \n"
+          + "\020disable_barge_in\030\001 \001(\010B\006\030\001\342A\001\001\022 \n"
+          + "\022barge_in_awareness\030\002 \001(\010B\004\342A\001\001\"\236\001\n"
+          + "\026SynthesizeSpeechConfig\022\023\n"
+          + "\005voice\030\001 \001(\tB\004\342A\001\001\022\"\n"
+          + "\024voice_sample_gcs_uri\030\003 \001(\tB\004\342A\001\001\022\033\n\r"
+          + "speaking_rate\030\002 \001(\001B\004\342A\001\001\022\023\n"
+          + "\005model\030\004 \001(\tB\004\342A\001\001\022\031\n"
+          + "\013instruction\030\005 \001(\tB\004\342A\001\001\"=\n"
+          + "\026MetricAnalysisSettings\022#\n"
+          + "\025llm_metrics_opted_out\030\001 \001(\010B\004\342A\001\001\"\350\006\n"
+          + "\017LoggingSettings\022H\n"
+          + "\020redaction_config\030\001"
+          + " \001(\0132(.google.cloud.ces.v1beta.RedactionConfigB\004\342A\001\001\022S\n"
+          + "\026audio_recording_config\030\002 \001(\0132-.google.c"
+          + "loud.ces.v1beta.AudioRecordingConfigB\004\342A\001\001\022^\n"
           + "!unredacted_audio_recording_config\030\010"
-          + " \001(\0132-.google.cloud.ces.v1beta.AudioRecordingConfigB\003\340A\001\022V\n"
+          + " \001(\0132-.google.cloud.ces.v1beta.AudioRecordingConfigB\004\342A\001\001\022W\n"
           + "\030bigquery_export_settings\030\003"
-          + " \001(\0132/.google.cloud.ces.v1beta.BigQueryExportSettingsB\003\340A\001\022a\n"
-          + "#unredacted_bigquery_export_settings\030\t \001(\0132"
-          + "/.google.cloud.ces.v1beta.BigQueryExportSettingsB\003\340A\001\022R\n"
-          + "\026cloud_logging_settings\030\004"
-          + " \001(\0132-.google.cloud.ces.v1beta.CloudLoggingSettingsB\003\340A\001\022`\n"
+          + " \001(\0132/.google.cloud.ces.v1beta.BigQueryExportSettingsB\004\342A\001\001\022b\n"
+          + "#unredacted_bigquery_export_settings\030\t \001(\0132/.googl"
+          + "e.cloud.ces.v1beta.BigQueryExportSettingsB\004\342A\001\001\022S\n"
+          + "\026cloud_logging_settings\030\004 \001(\0132"
+          + "-.google.cloud.ces.v1beta.CloudLoggingSettingsB\004\342A\001\001\022a\n"
           + "\035conversation_logging_settings\030\005"
-          + " \001(\01324.google.cloud.ces.v1beta.ConversationLoggingSettingsB\003\340A\001\022]\n"
-          + "!evaluation_audio_recording_config\030\006 \001(\0132-"
-          + ".google.cloud.ces.v1beta.AudioRecordingConfigB\003\340A\001\022V\n"
-          + "\030metric_analysis_settings\030\007"
-          + " \001(\0132/.google.cloud.ces.v1beta.MetricAnalysisSettingsB\003\340A\001\"\235\006\n"
-          + "\025ErrorHandlingSettings\022j\n"
+          + " \001(\01324.google.cloud.ces.v1beta.ConversationLoggingSettingsB\004\342A\001\001\022^\n"
+          + "!evaluation_audio_recording_config\030\006 \001(\0132-.goo"
+          + "gle.cloud.ces.v1beta.AudioRecordingConfigB\004\342A\001\001\022W\n"
+          + "\030metric_analysis_settings\030\007 \001("
+          + "\0132/.google.cloud.ces.v1beta.MetricAnalysisSettingsB\004\342A\001\001\022(\n"
+          + "\032required_recording_consent\030\n"
+          + " \001(\010B\004\342A\001\001\"\243\006\n"
+          + "\025ErrorHandlingSettings\022k\n"
           + "\027error_handling_strategy\030\001 \001(\0162D."
-          + "google.cloud.ces.v1beta.ErrorHandlingSettings.ErrorHandlingStrategyB\003\340A\001\022l\n"
-          + "\030fallback_response_config\030\002 \001(\0132E.google.clou"
-          + "d.ces.v1beta.ErrorHandlingSettings.FallbackResponseConfigB\003\340A\001\022`\n"
-          + "\022end_session_config\030\003 \001(\0132?.google.cloud.ces.v1beta.Err"
-          + "orHandlingSettings.EndSessionConfigB\003\340A\001\032\206\002\n"
-          + "\026FallbackResponseConfig\022\210\001\n"
-          + "\030custom_fallback_messages\030\001 \003(\0132a.google.cloud.ce"
-          + "s.v1beta.ErrorHandlingSettings.FallbackR"
-          + "esponseConfig.CustomFallbackMessagesEntryB\003\340A\001\022\"\n"
-          + "\025max_fallback_attempts\030\002 \001(\005B\003\340A\001\032=\n"
+          + "google.cloud.ces.v1beta.ErrorHandlingSettings.ErrorHandlingStrategyB\004\342A\001\001\022m\n"
+          + "\030fallback_response_config\030\002 \001(\0132E.google.clo"
+          + "ud.ces.v1beta.ErrorHandlingSettings.FallbackResponseConfigB\004\342A\001\001\022a\n"
+          + "\022end_session_config\030\003 \001(\0132?.google.cloud.ces.v1beta.E"
+          + "rrorHandlingSettings.EndSessionConfigB\004\342A\001\001\032\210\002\n"
+          + "\026FallbackResponseConfig\022\211\001\n"
+          + "\030custom_fallback_messages\030\001 \003(\0132a.google.cloud"
+          + ".ces.v1beta.ErrorHandlingSettings.Fallba"
+          + "ckResponseConfig.CustomFallbackMessagesEntryB\004\342A\001\001\022#\n"
+          + "\025max_fallback_attempts\030\002 \001(\005B\004\342A\001\001\032=\n"
           + "\033CustomFallbackMessagesEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
-          + "\005value\030\002 \001(\t:\0028\001\032K\n"
-          + "\020EndSessionConfig\022\"\n"
-          + "\020escalate_session\030\001 \001(\010B\003\340A\001H\000\210\001\001B\023\n"
+          + "\005value\030\002 \001(\t:\0028\001\032L\n"
+          + "\020EndSessionConfig\022#\n"
+          + "\020escalate_session\030\001 \001(\010B\004\342A\001\001H\000\210\001\001B\023\n"
           + "\021_escalate_session\"r\n"
           + "\025ErrorHandlingStrategy\022\'\n"
           + "#ERROR_HANDLING_STRATEGY_UNSPECIFIED\020\000\022\010\n"
           + "\004NONE\020\001\022\025\n"
           + "\021FALLBACK_RESPONSE\020\002\022\017\n"
-          + "\013END_SESSION\020\003\"\250\020\n"
-          + "\033EvaluationMetricsThresholds\022\211\001\n"
-          + "$golden_evaluation_metrics_thresholds\030\001 \001(\0132V.google.cloud.ces.v1b"
-          + "eta.EvaluationMetricsThresholds.GoldenEvaluationMetricsThresholdsB\003\340A\001\022~\n"
-          + "\035hallucination_metric_behavior\030\003 \001(\0162P.google.c"
-          + "loud.ces.v1beta.EvaluationMetricsThresho"
-          + "lds.HallucinationMetricBehaviorB\005\030\001\340A\001\022\203\001\n"
-          + "$golden_hallucination_metric_behavior\030\005"
-          + " \001(\0162P.google.cloud.ces.v1beta.Evaluati"
-          + "onMetricsThresholds.HallucinationMetricBehaviorB\003\340A\001\022\205\001\n"
-          + "&scenario_hallucination_metric_behavior\030\004 \001(\0162P.google.cloud.ces"
-          + ".v1beta.EvaluationMetricsThresholds.HallucinationMetricBehaviorB\003\340A\001\032\213"
-          + "\t\n"
-          + "!GoldenEvaluationMetricsThresholds\022\235\001\n"
-          + "\035turn_level_metrics_thresholds\030\001 \001(\0132q.google.clou"
-          + "d.ces.v1beta.EvaluationMetricsThresholds"
-          + ".GoldenEvaluationMetricsThresholds.TurnLevelMetricsThresholdsB\003\340A\001\022\253\001\n"
-          + "$expectation_level_metrics_thresholds\030\002 \001(\0132x.goog"
-          + "le.cloud.ces.v1beta.EvaluationMetricsThresholds.GoldenEvaluationMetricsThreshold"
-          + "s.ExpectationLevelMetricsThresholdsB\003\340A\001\022n\n"
-          + "\026tool_matching_settings\030\003 \001(\0132I.googl"
-          + "e.cloud.ces.v1beta.EvaluationMetricsThresholds.ToolMatchingSettingsB\003\340A\001\032\212\004\n"
-          + "\032TurnLevelMetricsThresholds\0227\n"
+          + "\013END_SESSION\020\003\"\264\020\n"
+          + "\033EvaluationMetricsThresholds\022\212\001\n"
+          + "$golden_evaluation_metrics_thresholds\030\001 \001(\0132V.google.cloud.c"
+          + "es.v1beta.EvaluationMetricsThresholds.GoldenEvaluationMetricsThresholdsB\004\342A\001\001\022\177\n"
+          + "\035hallucination_metric_behavior\030\003 \001(\0162P.g"
+          + "oogle.cloud.ces.v1beta.EvaluationMetrics"
+          + "Thresholds.HallucinationMetricBehaviorB\006\030\001\342A\001\001\022\204\001\n"
+          + "$golden_hallucination_metric_behavior\030\005 \001(\0162P.google.cloud.ces.v1beta."
+          + "EvaluationMetricsThresholds.HallucinationMetricBehaviorB\004\342A\001\001\022\206\001\n"
+          + "&scenario_hallucination_metric_behavior\030\004 \001(\0162P.google."
+          + "cloud.ces.v1beta.EvaluationMetricsThresh"
+          + "olds.HallucinationMetricBehaviorB\004\342A\001\001\032\222\t\n"
+          + "!GoldenEvaluationMetricsThresholds\022\236\001\n"
+          + "\035turn_level_metrics_thresholds\030\001 \001(\0132q.g"
+          + "oogle.cloud.ces.v1beta.EvaluationMetricsThresholds.GoldenEvaluationMetricsThresh"
+          + "olds.TurnLevelMetricsThresholdsB\004\342A\001\001\022\254\001\n"
+          + "$expectation_level_metrics_thresholds\030\002"
+          + " \001(\0132x.google.cloud.ces.v1beta.EvaluationMetricsThresholds.GoldenEvaluationMetri"
+          + "csThresholds.ExpectationLevelMetricsThresholdsB\004\342A\001\001\022o\n"
+          + "\026tool_matching_settings\030\003 \001(\0132I.google.cloud.ces.v1beta.Evaluatio"
+          + "nMetricsThresholds.ToolMatchingSettingsB\004\342A\001\001\032\215\004\n"
+          + "\032TurnLevelMetricsThresholds\0228\n"
           + "%semantic_similarity_success_threshold\030\001"
-          + " \001(\005B\003\340A\001H\000\210\001\001\022?\n"
+          + " \001(\005B\004\342A\001\001H\000\210\001\001\022@\n"
           + "-overall_tool_invocation_correctness_threshold\030\002"
-          + " \001(\002B\003\340A\001H\001\210\001\001\022\266\001\n"
-          + "\033semantic_similarity_channel\030\003 \001(\0162\213\001.google.cloud."
-          + "ces.v1beta.EvaluationMetricsThresholds.GoldenEvaluationMetricsThresholds.TurnLev"
-          + "elMetricsThresholds.SemanticSimilarityChannelB\003\340A\001\"]\n"
+          + " \001(\002B\004\342A\001\001H\001\210\001\001\022\267\001\n"
+          + "\033semantic_similarity_channel\030\003 \001(\0162\213"
+          + "\001.google.cloud.ces.v1beta.EvaluationMetricsThresholds.GoldenEvaluationMetricsThr"
+          + "esholds.TurnLevelMetricsThresholds.SemanticSimilarityChannelB\004\342A\001\001\"]\n"
           + "\031SemanticSimilarityChannel\022+\n"
           + "\'SEMANTIC_SIMILARITY_CHANNEL_UNSPECIFIED\020\000\022\010\n"
           + "\004TEXT\020\001\022\t\n"
           + "\005AUDIO\020\002B(\n"
           + "&_semantic_similarity_success_thresholdB0\n"
-          + "._overall_tool_invocation_correctness_threshold\032\232\001\n"
-          + "!ExpectationLevelMetricsThresholds\022A\n"
+          + "._overall_tool_invocation_correctness_threshold\032\233\001\n"
+          + "!ExpectationLevelMetricsThresholds\022B\n"
           + "/tool_invocation_parameter_correctness_threshold\030\001"
-          + " \001(\002B\003\340A\001H\000\210\001\001B2\n"
-          + "0_tool_invocation_parameter_correctness_threshold\032\367\001\n"
-          + "\024ToolMatchingSettings\022\206\001\n"
-          + "\030extra_tool_call_behavior\030\001 \001(\0162_.google.cloud.ces.v1beta"
-          + ".EvaluationMetricsThresholds.ToolMatchingSettings.ExtraToolCallBehaviorB\003\340A\001\"V\n"
+          + " \001(\002B\004\342A\001\001H\000\210\001\001B2\n"
+          + "0_tool_invocation_parameter_correctness_threshold\032\370\001\n"
+          + "\024ToolMatchingSettings\022\207\001\n"
+          + "\030extra_tool_call_behavior\030\001 \001(\0162_.google"
+          + ".cloud.ces.v1beta.EvaluationMetricsThres"
+          + "holds.ToolMatchingSettings.ExtraToolCallBehaviorB\004\342A\001\001\"V\n"
           + "\025ExtraToolCallBehavior\022(\n"
           + "$EXTRA_TOOL_CALL_BEHAVIOR_UNSPECIFIED\020\000\022\010\n"
           + "\004FAIL\020\001\022\t\n"
@@ -387,22 +431,22 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
           + "\033HallucinationMetricBehavior\022-\n"
           + ")HALLUCINATION_METRIC_BEHAVIOR_UNSPECIFIED\020\000\022\014\n"
           + "\010DISABLED\020\001\022\013\n"
-          + "\007ENABLED\020\002\"\237\007\n"
-          + "\022EvaluationSettings\022w\n"
-          + "\037scenario_conversation_initiator\030\001 \001(\0162I.google.cloud.ces.v1beta."
-          + "EvaluationSettings.ScenarioConversationInitiatorB\003\340A\001\022H\n"
-          + "\021golden_run_method\030\004 \001(\016"
-          + "2(.google.cloud.ces.v1beta.GoldenRunMethodB\003\340A\001\022h\n"
-          + "%golden_evaluation_tool_call_behaviour\030\002"
-          + " \001(\01624.google.cloud.ces.v1beta.EvaluationToolCallBehaviourB\003\340A\001\022j\n"
-          + "\'scenario_evaluation_tool_call_behaviour\030\003 \001"
-          + "(\01624.google.cloud.ces.v1beta.EvaluationToolCallBehaviourB\003\340A\001\022M\n"
-          + "\016metrics_config\030\005"
-          + " \001(\01320.google.cloud.ces.v1beta.EvaluationMetricsConfigB\003\340A\001\022g\n"
-          + "\027scenario_execution_mode\030\006 \001(\0162A.google.cloud.ces.v1beta."
-          + "EvaluationSettings.ScenarioExecutionModeB\003\340A\001\022c\n"
-          + "\037evaluation_run_caching_settings\030\007"
-          + " \001(\01325.google.cloud.ces.v1beta.EvaluationRunCachingSettingsB\003\340A\001\"e\n"
+          + "\007ENABLED\020\002\"\246\007\n"
+          + "\022EvaluationSettings\022x\n"
+          + "\037scenario_conversation_initiator\030\001 \001(\0162I.google"
+          + ".cloud.ces.v1beta.EvaluationSettings.ScenarioConversationInitiatorB\004\342A\001\001\022I\n"
+          + "\021golden_run_method\030\004"
+          + " \001(\0162(.google.cloud.ces.v1beta.GoldenRunMethodB\004\342A\001\001\022i\n"
+          + "%golden_evaluation_tool_call_behaviour\030\002 \001(\01624.goo"
+          + "gle.cloud.ces.v1beta.EvaluationToolCallBehaviourB\004\342A\001\001\022k\n"
+          + "\'scenario_evaluation_tool_call_behaviour\030\003 \001(\01624.google.cloud.c"
+          + "es.v1beta.EvaluationToolCallBehaviourB\004\342A\001\001\022N\n"
+          + "\016metrics_config\030\005 \001(\01320.google.clo"
+          + "ud.ces.v1beta.EvaluationMetricsConfigB\004\342A\001\001\022h\n"
+          + "\027scenario_execution_mode\030\006 \001(\0162A.g"
+          + "oogle.cloud.ces.v1beta.EvaluationSettings.ScenarioExecutionModeB\004\342A\001\001\022d\n"
+          + "\037evaluation_run_caching_settings\030\007 \001(\01325.google."
+          + "cloud.ces.v1beta.EvaluationRunCachingSettingsB\004\342A\001\001\"e\n"
           + "\035ScenarioConversationInitiator\022/\n"
           + "+SCENARIO_CONVERSATION_INITIATOR_UNSPECIFIED\020\000\022\010\n"
           + "\004USER\020\001\022\t\n"
@@ -410,71 +454,71 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
           + "\025ScenarioExecutionMode\022\'\n"
           + "#SCENARIO_EXECUTION_MODE_UNSPECIFIED\020\000\022\025\n"
           + "\021QUALITY_OPTIMIZED\020\001\022\023\n"
-          + "\017SPEED_OPTIMIZED\020\002\"\233\001\n"
-          + "\031ClientCertificateSettings\022\034\n"
-          + "\017tls_certificate\030\001 \001(\tB\003\340A\002\022G\n"
-          + "\013private_key\030\002 \001(\tB2\340A\002\372A,\n"
-          + "*secretmanager.googleapis.com/SecretVersion\022\027\n\n"
-          + "passphrase\030\003 \001(\tB\003\340A\001\"-\n"
-          + "\r"
-          + "VpcScSettings\022\034\n"
-          + "\017allowed_origins\030\001 \003(\tB\003\340A\001\"\202\001\n"
-          + "\033ConversationLoggingSettings\022)\n"
-          + "\034disable_conversation_logging\030\001 \001(\010B\003\340A\001\0228\n"
+          + "\017SPEED_OPTIMIZED\020\002\"\236\001\n"
+          + "\031ClientCertificateSettings\022\035\n"
+          + "\017tls_certificate\030\001 \001(\tB\004\342A\001\002\022H\n"
+          + "\013private_key\030\002 \001(\tB3\342A\001\002\372A,\n"
+          + "*secretmanager.googleapis.com/SecretVersion\022\030\n\n"
+          + "passphrase\030\003 \001(\tB\004\342A\001\001\".\n\r"
+          + "VpcScSettings\022\035\n"
+          + "\017allowed_origins\030\001 \003(\tB\004\342A\001\001\"\204\001\n"
+          + "\033ConversationLoggingSettings\022*\n"
+          + "\034disable_conversation_logging\030\001 \001(\010B\004\342A\001\001\0229\n"
           + "\020retention_window\030\002"
-          + " \001(\0132\031.google.protobuf.DurationB\003\340A\001\"9\n"
-          + "\024CloudLoggingSettings\022!\n"
-          + "\024enable_cloud_logging\030\001 \001(\010B\003\340A\001\"M\n"
-          + "\024AudioRecordingConfig\022\027\n\n"
-          + "gcs_bucket\030\001 \001(\tB\003\340A\001\022\034\n"
-          + "\017gcs_path_prefix\030\002 \001(\tB\003\340A\001\"\302\001\n"
-          + "\017RedactionConfig\022\035\n"
-          + "\020enable_redaction\030\001 \001(\010B\003\340A\001\022D\n"
-          + "\020inspect_template\030\002 \001(\tB*\340A\001\372A$\n"
-          + "\"dlp.googleapis.com/InspectTemplate\022J\n"
-          + "\023deidentify_template\030\003 \001(\tB-\340A\001\372A\'\n"
-          + "%dlp.googleapis.com/DeidentifyTemplate\"\273\002\n"
-          + "\021DataStoreSettings\022G\n"
-          + "\007engines\030\003 \003(\01321.google"
-          + ".cloud.ces.v1beta.DataStoreSettings.EngineB\003\340A\003\032\334\001\n"
-          + "\006Engine\022;\n"
-          + "\004name\030\001 \001(\tB-\340A\003\372A\'\n"
-          + "%discoveryengine.googleapis.com/Engine\022I\n"
+          + " \001(\0132\031.google.protobuf.DurationB\004\342A\001\001\":\n"
+          + "\024CloudLoggingSettings\022\"\n"
+          + "\024enable_cloud_logging\030\001 \001(\010B\004\342A\001\001\"O\n"
+          + "\024AudioRecordingConfig\022\030\n\n"
+          + "gcs_bucket\030\001 \001(\tB\004\342A\001\001\022\035\n"
+          + "\017gcs_path_prefix\030\002 \001(\tB\004\342A\001\001\"\305\001\n"
+          + "\017RedactionConfig\022\036\n"
+          + "\020enable_redaction\030\001 \001(\010B\004\342A\001\001\022E\n"
+          + "\020inspect_template\030\002 \001(\tB+\342A\001\001\372A$\n"
+          + "\"dlp.googleapis.com/InspectTemplate\022K\n"
+          + "\023deidentify_template\030\003 \001(\tB.\342A\001\001\372A\'\n"
+          + "%dlp.googleapis.com/DeidentifyTemplate\"\276\002\n"
+          + "\021DataStoreSettings\022H\n"
+          + "\007engines\030\003 \003(\01321.google.cl"
+          + "oud.ces.v1beta.DataStoreSettings.EngineB\004\342A\001\003\032\336\001\n"
+          + "\006Engine\022<\n"
+          + "\004name\030\001 \001(\tB.\342A\001\003\372A\'\n"
+          + "%discoveryengine.googleapis.com/Engine\022J\n"
           + "\004type\030\002"
-          + " \001(\01626.google.cloud.ces.v1beta.DataStoreSettings.Engine.TypeB\003\340A\003\"J\n"
+          + " \001(\01626.google.cloud.ces.v1beta.DataStoreSettings.Engine.TypeB\004\342A\001\003\"J\n"
           + "\004Type\022\024\n"
           + "\020TYPE_UNSPECIFIED\020\000\022\026\n"
           + "\022ENGINE_TYPE_SEARCH\020\001\022\024\n"
-          + "\020ENGINE_TYPE_CHAT\020\002\"\360\003\n"
-          + "\021EvaluationPersona\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\002\022\030\n"
-          + "\013description\030\002 \001(\tB\003\340A\001\022\031\n"
-          + "\014display_name\030\003 \001(\tB\003\340A\002\022\030\n"
-          + "\013personality\030\004 \001(\tB\003\340A\002\022S\n\r"
-          + "speech_config\030\005"
-          + " \001(\01327.google.cloud.ces.v1beta.EvaluationPersona.SpeechConfigB\003\340A\001\032\243\002\n"
-          + "\014SpeechConfig\022\032\n\r"
-          + "speaking_rate\030\001 \001(\001B\003\340A\001\022g\n"
-          + "\013environment\030\002 \001(\0162M.google.cloud.ces"
-          + ".v1beta.EvaluationPersona.SpeechConfig.BackgroundEnvironmentB\003\340A\001\022\025\n"
-          + "\010voice_id\030\003 \001(\tB\003\340A\001\"w\n"
+          + "\020ENGINE_TYPE_CHAT\020\002\"\370\003\n"
+          + "\021EvaluationPersona\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\002\022\031\n"
+          + "\013description\030\002 \001(\tB\004\342A\001\001\022\032\n"
+          + "\014display_name\030\003 \001(\tB\004\342A\001\002\022\031\n"
+          + "\013personality\030\004 \001(\tB\004\342A\001\002\022T\n\r"
+          + "speech_config\030\005 \001(\01327.google.cloud.ces.v1b"
+          + "eta.EvaluationPersona.SpeechConfigB\004\342A\001\001\032\246\002\n"
+          + "\014SpeechConfig\022\033\n\r"
+          + "speaking_rate\030\001 \001(\001B\004\342A\001\001\022h\n"
+          + "\013environment\030\002 \001(\0162M.google.clo"
+          + "ud.ces.v1beta.EvaluationPersona.SpeechConfig.BackgroundEnvironmentB\004\342A\001\001\022\026\n"
+          + "\010voice_id\030\003 \001(\tB\004\342A\001\001\"w\n"
           + "\025BackgroundEnvironment\022&\n"
           + "\"BACKGROUND_ENVIRONMENT_UNSPECIFIED\020\000\022\017\n"
           + "\013CALL_CENTER\020\003\022\013\n"
           + "\007TRAFFIC\020\004\022\016\n\n"
           + "KIDS_NOISE\020\005\022\010\n"
-          + "\004CAFE\020\006B\374\004\n"
-          + "\033com.google.cloud.ces.v1bet"
-          + "aB\010AppProtoP\001Z-cloud.google.com/go/ces/apiv1beta/cespb;cespb\352A\310\001\n"
-          + "\"dlp.googleapis.com/InspectTemplate\022Uorganizations/{org"
-          + "anization}/locations/{location}/inspectTemplates/{inspect_template}\022Kprojects/{p"
-          + "roject}/locations/{location}/inspectTemplates/{inspect_template}\352A\327\001\n"
-          + "%dlp.googleapis.com/DeidentifyTemplate\022[organizatio"
-          + "ns/{organization}/locations/{location}/deidentifyTemplates/{deidentify_template}"
-          + "\022Qprojects/{project}/locations/{location"
-          + "}/deidentifyTemplates/{deidentify_template}\352Az\n"
-          + "%discoveryengine.googleapis.com/Engine\022Qprojects/{project}/locations/{loc"
-          + "ation}/collections/{collection}/engines/{engine}b\006proto3"
+          + "\004CAFE\020\006B\357\005\n"
+          + "\033com.google.cloud.c"
+          + "es.v1betaB\010AppProtoP\001Z-cloud.google.com/go/ces/apiv1beta/cespb;cespb\352A\310\001\n"
+          + "\"dlp.googleapis.com/InspectTemplate\022Uorganizati"
+          + "ons/{organization}/locations/{location}/inspectTemplates/{inspect_template}\022Kpro"
+          + "jects/{project}/locations/{location}/inspectTemplates/{inspect_template}\352A\327\001\n"
+          + "%dlp.googleapis.com/DeidentifyTemplate\022[organizations/{organization}/locations/{loc"
+          + "ation}/deidentifyTemplates/{deidentify_template}\022Qprojects/{project}/locations/{"
+          + "location}/deidentifyTemplates/{deidentify_template}\352Az\n"
+          + "%discoveryengine.googleapis.com/Engine\022Qprojects/{project}/locati"
+          + "ons/{location}/collections/{collection}/engines/{engine}\352Ap\n"
+          + ".contactcenterinsights.googleapis.com/Dashboard\022>projects/{p"
+          + "roject}/locations/{location}/dashboards/{dashboard}b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -526,6 +570,7 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
               "EvaluationPersonas",
               "EvaluationSettings",
               "ValidationErrors",
+              "DashboardSettings",
             });
     internal_static_google_cloud_ces_v1beta_App_VariableDeclaration_descriptor =
         internal_static_google_cloud_ces_v1beta_App_descriptor.getNestedType(0);
@@ -543,8 +588,16 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
             new java.lang.String[] {
               "Key", "Value",
             });
-    internal_static_google_cloud_ces_v1beta_TimeZoneSettings_descriptor =
+    internal_static_google_cloud_ces_v1beta_DashboardSettings_descriptor =
         getDescriptor().getMessageType(1);
+    internal_static_google_cloud_ces_v1beta_DashboardSettings_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_ces_v1beta_DashboardSettings_descriptor,
+            new java.lang.String[] {
+              "DefaultDashboard",
+            });
+    internal_static_google_cloud_ces_v1beta_TimeZoneSettings_descriptor =
+        getDescriptor().getMessageType(2);
     internal_static_google_cloud_ces_v1beta_TimeZoneSettings_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_ces_v1beta_TimeZoneSettings_descriptor,
@@ -552,7 +605,7 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
               "TimeZone",
             });
     internal_static_google_cloud_ces_v1beta_LanguageSettings_descriptor =
-        getDescriptor().getMessageType(2);
+        getDescriptor().getMessageType(3);
     internal_static_google_cloud_ces_v1beta_LanguageSettings_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_ces_v1beta_LanguageSettings_descriptor,
@@ -562,13 +615,40 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
               "EnableMultilingualSupport",
               "FallbackAction",
             });
+    internal_static_google_cloud_ces_v1beta_CustomVoiceSample_descriptor =
+        getDescriptor().getMessageType(4);
+    internal_static_google_cloud_ces_v1beta_CustomVoiceSample_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_ces_v1beta_CustomVoiceSample_descriptor,
+            new java.lang.String[] {
+              "Name",
+              "VoiceSampleGcsUri",
+              "ConsentAudioGcsUri",
+              "VoiceInstruction",
+              "PreviewAudioContent",
+              "PreviewText",
+              "Warnings",
+              "VoiceInstructionMode",
+            });
+    internal_static_google_cloud_ces_v1beta_CustomVoiceSample_Warning_descriptor =
+        internal_static_google_cloud_ces_v1beta_CustomVoiceSample_descriptor.getNestedType(0);
+    internal_static_google_cloud_ces_v1beta_CustomVoiceSample_Warning_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_ces_v1beta_CustomVoiceSample_Warning_descriptor,
+            new java.lang.String[] {
+              "Message", "Type",
+            });
     internal_static_google_cloud_ces_v1beta_AudioProcessingConfig_descriptor =
-        getDescriptor().getMessageType(3);
+        getDescriptor().getMessageType(5);
     internal_static_google_cloud_ces_v1beta_AudioProcessingConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_ces_v1beta_AudioProcessingConfig_descriptor,
             new java.lang.String[] {
-              "SynthesizeSpeechConfigs", "BargeInConfig", "InactivityTimeout", "AmbientSoundConfig",
+              "SynthesizeSpeechConfigs",
+              "BargeInConfig",
+              "InactivityTimeout",
+              "AmbientSoundConfig",
+              "CustomVoiceSamples",
             });
     internal_static_google_cloud_ces_v1beta_AudioProcessingConfig_SynthesizeSpeechConfigsEntry_descriptor =
         internal_static_google_cloud_ces_v1beta_AudioProcessingConfig_descriptor.getNestedType(0);
@@ -579,7 +659,7 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
               "Key", "Value",
             });
     internal_static_google_cloud_ces_v1beta_AmbientSoundConfig_descriptor =
-        getDescriptor().getMessageType(4);
+        getDescriptor().getMessageType(6);
     internal_static_google_cloud_ces_v1beta_AmbientSoundConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_ces_v1beta_AmbientSoundConfig_descriptor,
@@ -587,7 +667,7 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
               "PrebuiltAmbientNoise", "GcsUri", "PrebuiltAmbientSound", "VolumeGainDb", "Source",
             });
     internal_static_google_cloud_ces_v1beta_BargeInConfig_descriptor =
-        getDescriptor().getMessageType(5);
+        getDescriptor().getMessageType(7);
     internal_static_google_cloud_ces_v1beta_BargeInConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_ces_v1beta_BargeInConfig_descriptor,
@@ -595,7 +675,7 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
               "DisableBargeIn", "BargeInAwareness",
             });
     internal_static_google_cloud_ces_v1beta_SynthesizeSpeechConfig_descriptor =
-        getDescriptor().getMessageType(6);
+        getDescriptor().getMessageType(8);
     internal_static_google_cloud_ces_v1beta_SynthesizeSpeechConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_ces_v1beta_SynthesizeSpeechConfig_descriptor,
@@ -603,7 +683,7 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
               "Voice", "VoiceSampleGcsUri", "SpeakingRate", "Model", "Instruction",
             });
     internal_static_google_cloud_ces_v1beta_MetricAnalysisSettings_descriptor =
-        getDescriptor().getMessageType(7);
+        getDescriptor().getMessageType(9);
     internal_static_google_cloud_ces_v1beta_MetricAnalysisSettings_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_ces_v1beta_MetricAnalysisSettings_descriptor,
@@ -611,7 +691,7 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
               "LlmMetricsOptedOut",
             });
     internal_static_google_cloud_ces_v1beta_LoggingSettings_descriptor =
-        getDescriptor().getMessageType(8);
+        getDescriptor().getMessageType(10);
     internal_static_google_cloud_ces_v1beta_LoggingSettings_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_ces_v1beta_LoggingSettings_descriptor,
@@ -625,9 +705,10 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
               "ConversationLoggingSettings",
               "EvaluationAudioRecordingConfig",
               "MetricAnalysisSettings",
+              "RequiredRecordingConsent",
             });
     internal_static_google_cloud_ces_v1beta_ErrorHandlingSettings_descriptor =
-        getDescriptor().getMessageType(9);
+        getDescriptor().getMessageType(11);
     internal_static_google_cloud_ces_v1beta_ErrorHandlingSettings_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_ces_v1beta_ErrorHandlingSettings_descriptor,
@@ -660,7 +741,7 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
               "EscalateSession",
             });
     internal_static_google_cloud_ces_v1beta_EvaluationMetricsThresholds_descriptor =
-        getDescriptor().getMessageType(10);
+        getDescriptor().getMessageType(12);
     internal_static_google_cloud_ces_v1beta_EvaluationMetricsThresholds_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_ces_v1beta_EvaluationMetricsThresholds_descriptor,
@@ -711,7 +792,7 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
               "ExtraToolCallBehavior",
             });
     internal_static_google_cloud_ces_v1beta_EvaluationSettings_descriptor =
-        getDescriptor().getMessageType(11);
+        getDescriptor().getMessageType(13);
     internal_static_google_cloud_ces_v1beta_EvaluationSettings_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_ces_v1beta_EvaluationSettings_descriptor,
@@ -725,7 +806,7 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
               "EvaluationRunCachingSettings",
             });
     internal_static_google_cloud_ces_v1beta_ClientCertificateSettings_descriptor =
-        getDescriptor().getMessageType(12);
+        getDescriptor().getMessageType(14);
     internal_static_google_cloud_ces_v1beta_ClientCertificateSettings_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_ces_v1beta_ClientCertificateSettings_descriptor,
@@ -733,7 +814,7 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
               "TlsCertificate", "PrivateKey", "Passphrase",
             });
     internal_static_google_cloud_ces_v1beta_VpcScSettings_descriptor =
-        getDescriptor().getMessageType(13);
+        getDescriptor().getMessageType(15);
     internal_static_google_cloud_ces_v1beta_VpcScSettings_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_ces_v1beta_VpcScSettings_descriptor,
@@ -741,7 +822,7 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
               "AllowedOrigins",
             });
     internal_static_google_cloud_ces_v1beta_ConversationLoggingSettings_descriptor =
-        getDescriptor().getMessageType(14);
+        getDescriptor().getMessageType(16);
     internal_static_google_cloud_ces_v1beta_ConversationLoggingSettings_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_ces_v1beta_ConversationLoggingSettings_descriptor,
@@ -749,7 +830,7 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
               "DisableConversationLogging", "RetentionWindow",
             });
     internal_static_google_cloud_ces_v1beta_CloudLoggingSettings_descriptor =
-        getDescriptor().getMessageType(15);
+        getDescriptor().getMessageType(17);
     internal_static_google_cloud_ces_v1beta_CloudLoggingSettings_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_ces_v1beta_CloudLoggingSettings_descriptor,
@@ -757,7 +838,7 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
               "EnableCloudLogging",
             });
     internal_static_google_cloud_ces_v1beta_AudioRecordingConfig_descriptor =
-        getDescriptor().getMessageType(16);
+        getDescriptor().getMessageType(18);
     internal_static_google_cloud_ces_v1beta_AudioRecordingConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_ces_v1beta_AudioRecordingConfig_descriptor,
@@ -765,7 +846,7 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
               "GcsBucket", "GcsPathPrefix",
             });
     internal_static_google_cloud_ces_v1beta_RedactionConfig_descriptor =
-        getDescriptor().getMessageType(17);
+        getDescriptor().getMessageType(19);
     internal_static_google_cloud_ces_v1beta_RedactionConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_ces_v1beta_RedactionConfig_descriptor,
@@ -773,7 +854,7 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
               "EnableRedaction", "InspectTemplate", "DeidentifyTemplate",
             });
     internal_static_google_cloud_ces_v1beta_DataStoreSettings_descriptor =
-        getDescriptor().getMessageType(18);
+        getDescriptor().getMessageType(20);
     internal_static_google_cloud_ces_v1beta_DataStoreSettings_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_ces_v1beta_DataStoreSettings_descriptor,
@@ -789,7 +870,7 @@ public final class AppProto extends com.google.protobuf.GeneratedFile {
               "Name", "Type",
             });
     internal_static_google_cloud_ces_v1beta_EvaluationPersona_descriptor =
-        getDescriptor().getMessageType(19);
+        getDescriptor().getMessageType(21);
     internal_static_google_cloud_ces_v1beta_EvaluationPersona_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_ces_v1beta_EvaluationPersona_descriptor,

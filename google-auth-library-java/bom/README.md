@@ -12,7 +12,7 @@ To use it in Maven, add the following to your `pom.xml`:
     <dependency>
       <groupId>com.google.auth</groupId>
       <artifactId>google-auth-library-bom</artifactId>
-      <version>1.52.0</version>
+      <version>1.59.0</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -23,6 +23,4 @@ To use it in Maven, add the following to your `pom.xml`:
 
 ## License
 
-Apache 2.0 - See [LICENSE] for more information.
-
-[LICENSE]: https://github.com/googleapis/google-auth-library-java/blob/main/LICENSE
+BSD 3-Clause - See [BSD 3-Clause License](https://opensource.org/license/BSD-3-Clause) for more information.

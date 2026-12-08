@@ -42,6 +42,10 @@ import com.google.api.client.http.json.JsonHttpContent;
 import com.google.api.client.json.JsonFactory;
 import com.google.api.client.json.jackson2.JacksonFactory;
 import com.google.api.client.util.Data;
+import com.google.api.core.InternalApi;
+import com.google.api.gax.core.GaxProperties;
+import com.google.api.gax.rpc.ApiClientHeaderProvider;
+import com.google.api.gax.rpc.HeaderProvider;
 import com.google.api.services.storage.Storage;
 import com.google.api.services.storage.Storage.BucketAccessControls;
 import com.google.api.services.storage.Storage.Buckets;
@@ -77,6 +81,7 @@ import com.google.api.services.storage.model.Policy;
 import com.google.api.services.storage.model.ServiceAccount;
 import com.google.api.services.storage.model.StorageObject;
 import com.google.api.services.storage.model.TestIamPermissionsResponse;
+import com.google.cloud.ServiceOptions;
 import com.google.cloud.Tuple;
 import com.google.cloud.http.CensusHttpModule;
 import com.google.cloud.http.HttpTransportOptions;
@@ -103,6 +108,8 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.math.BigInteger;
 import java.net.FileNameMap;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URLConnection;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -130,6 +137,16 @@ public class HttpStorageRpc implements StorageRpc {
 
   private final StorageOptions options;
   private final Storage storage;
+
+  /**
+   * Eagerly constructed request factory for requests sent to a signed URL. Requests built from this
+   * factory carry no client credentials or quota project and intentionally do not run {@link
+   * HttpTransportOptions#getHttpRequestInitializer(ServiceOptions)}; customizations made by
+   * subclasses of {@code HttpTransportOptions} therefore do not apply. The timeout and header
+   * handling in the constructor mirrors that initializer and must be kept in sync with it.
+   */
+  private final HttpRequestFactory signedUrlRequestFactory;
+
   private final Tracer tracer = Tracing.getTracer();
   private final HttpRequestInitializer batchRequestInitializer;
 
@@ -158,15 +175,85 @@ public class HttpStorageRpc implements StorageRpc {
     initializer = censusHttpModule.getHttpRequestInitializer(initializer);
     initializer = new InvocationIdInitializer(initializer, applicationName, tm);
     batchRequestInitializer = censusHttpModule.getHttpRequestInitializer(null);
-    storage =
+    String host = options.getHost();
+    Storage.Builder storageBuilder =
         new Storage.Builder(transport, jsonFactory, initializer)
-            .setRootUrl(options.getHost())
-            .setApplicationName(applicationName)
+            .setApplicationName(applicationName);
+    try {
+      URI uri = new URI(host);
+      String path = uri.getRawPath();
+      String normalizedPath =
+          path != null && path.endsWith("/") ? path.substring(0, path.length() - 1) : path;
+      String preprodServicePath = "/storage/v1_preprod";
+      if (normalizedPath != null && normalizedPath.endsWith(preprodServicePath)) {
+        int servicePathIdx = normalizedPath.length() - preprodServicePath.length();
+        String rootPath = normalizedPath.substring(0, servicePathIdx + 1);
+        String rootUrl =
+            new URI(uri.getScheme(), uri.getAuthority(), rootPath, null, null).toString();
+        String servicePath = path.substring(servicePathIdx + 1);
+        storageBuilder.setRootUrl(rootUrl).setServicePath(servicePath);
+      } else {
+        storageBuilder.setRootUrl(host);
+      }
+    } catch (URISyntaxException e) {
+      storageBuilder.setRootUrl(host);
+    }
+    storage = storageBuilder.build();
+    Map<String, String> signedUrlHeaders = signedUrlHeaders(options);
+    HttpRequestInitializer signedUrlInitializer =
+        request -> {
+          if (transportOptions.getConnectTimeout() >= 0) {
+            request.setConnectTimeout(transportOptions.getConnectTimeout());
+          }
+          if (transportOptions.getReadTimeout() >= 0) {
+            request.setReadTimeout(transportOptions.getReadTimeout());
+          }
+          HttpHeaders headers = request.getHeaders();
+          for (Entry<String, String> e : signedUrlHeaders.entrySet()) {
+            // Mirrors com.google.api.gax.httpjson.HttpHeadersUtils#setHeader (without Long
+            // conversion for Age/Content-Length): fields declared on HttpHeaders are list valued.
+            boolean listValued = headers.getClassInfo().getFieldInfo(e.getKey()) != null;
+            headers.set(e.getKey(), listValued ? ImmutableList.of(e.getValue()) : e.getValue());
+          }
+        };
+    signedUrlRequestFactory =
+        transport.createRequestFactory(
+            new InvocationIdInitializer(
+                censusHttpModule.getHttpRequestInitializer(signedUrlInitializer),
+                applicationName,
+                tm));
+  }
+
+  /**
+   * Headers for requests sent to a signed URL. These are the same headers sent on other requests,
+   * except {@code Authorization} and {@code x-goog-user-project}, which are stripped even if
+   * configured through a user {@link HeaderProvider}.
+   */
+  private static Map<String, String> signedUrlHeaders(StorageOptions options) {
+    HeaderProvider internalHeaderProvider =
+        ApiClientHeaderProvider.newBuilder()
+            .setClientLibToken(
+                ServiceOptions.getGoogApiClientLibName(),
+                GaxProperties.getLibraryVersion(options.getClass()))
             .build();
+    ImmutableMap.Builder<String, String> headers = ImmutableMap.builder();
+    for (Entry<String, String> e :
+        options.getMergedHeaderProvider(internalHeaderProvider).getHeaders().entrySet()) {
+      String key = e.getKey();
+      if (!"authorization".equalsIgnoreCase(key) && !"x-goog-user-project".equalsIgnoreCase(key)) {
+        headers.put(e);
+      }
+    }
+    return headers.build();
   }
 
   public Storage getStorage() {
     return storage;
+  }
+
+  @InternalApi
+  public HttpRequestFactory getSignedUrlRequestFactory() {
+    return signedUrlRequestFactory;
   }
 
   private static final class InvocationIdInitializer implements HttpRequestInitializer {
@@ -1203,9 +1290,8 @@ public class HttpStorageRpc implements StorageRpc {
       url.set("uploadType", "resumable");
       String bytesArrayParameters = "";
       byte[] bytesArray = new byte[bytesArrayParameters.length()];
-      HttpRequestFactory requestFactory = storage.getRequestFactory();
       HttpRequest httpRequest =
-          requestFactory.buildPostRequest(
+          signedUrlRequestFactory.buildPostRequest(
               url, new ByteArrayContent("", bytesArray, 0, bytesArray.length));
       HttpHeaders requestHeaders = httpRequest.getHeaders();
       requestHeaders.set("X-Upload-Content-Type", "");

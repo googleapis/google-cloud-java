@@ -120,6 +120,16 @@ public class AwsCredentials extends ExternalAccountCredentials {
 
   @Override
   public AccessToken refreshAccessToken() throws IOException {
+    // Delegate to ImpersonatedCredentials before calling retrieveSubjectToken().
+    // ImpersonatedCredentials refreshes its own non-impersonated sourceCredentials copy (and
+    // caches the intermediate STS token via refreshIfExpired()), so calling retrieveSubjectToken()
+    // here would redundantly execute the subject token retrieval only for
+    // exchangeExternalCredentialForAccessToken() to discard the built StsTokenExchangeRequest.
+    ImpersonatedCredentials impersonated = getImpersonatedCredentials();
+    if (impersonated != null) {
+      return impersonated.refreshAccessToken();
+    }
+
     StsTokenExchangeRequest.Builder stsTokenExchangeRequest =
         StsTokenExchangeRequest.newBuilder(retrieveSubjectToken(), getSubjectTokenType())
             .setAudience(getAudience());
@@ -269,8 +279,8 @@ public class AwsCredentials extends ExternalAccountCredentials {
     /**
      * Sets the AWS regional credential verification URL. If set, will override any credential
      * verification URL provided in the credential source. If not set, the credential verification
-     * URL will default to
-     * `https://sts.{region}.amazonaws.com?Action=GetCallerIdentity&amp;Version=2011-06-15`
+     * URL will default to {@code
+     * https://sts.{region}.amazonaws.com?Action=GetCallerIdentity&Version=2011-06-15}
      *
      * @param regionalCredentialVerificationUrlOverride the AWS credential verification url to set.
      * @return this {@code Builder} object

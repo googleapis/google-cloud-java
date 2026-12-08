@@ -125,6 +125,18 @@ public final class JobProto extends com.google.protobuf.GeneratedFile {
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_batch_v1_AllocationPolicy_PlacementPolicy_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_batch_v1_AllocationPolicy_InstanceFlexibilityPolicy_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_batch_v1_AllocationPolicy_InstanceFlexibilityPolicy_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_batch_v1_AllocationPolicy_InstanceFlexibilityPolicy_InstanceSelectionsEntry_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_batch_v1_AllocationPolicy_InstanceFlexibilityPolicy_InstanceSelectionsEntry_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_batch_v1_AllocationPolicy_InstanceSelection_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_batch_v1_AllocationPolicy_InstanceSelection_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_batch_v1_AllocationPolicy_LabelsEntry_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_batch_v1_AllocationPolicy_LabelsEntry_fieldAccessorTable;
@@ -149,35 +161,37 @@ public final class JobProto extends com.google.protobuf.GeneratedFile {
           + "\037google/cloud/batch/v1/job.proto\022\025googl"
           + "e.cloud.batch.v1\032\037google/api/field_behavior.proto\032\031google/api/resource.proto\032"
           + " google/cloud/batch/v1/task.proto\032\036google/p"
-          + "rotobuf/duration.proto\032\037google/protobuf/timestamp.proto\"\220\005\n"
-          + "\003Job\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\003\022\020\n"
-          + "\003uid\030\002 \001(\tB\003\340A\003\022\020\n"
-          + "\010priority\030\003 \001(\003\022:\n"
+          + "rotobuf/duration.proto\032\037google/protobuf/timestamp.proto\"\226\005\n"
+          + "\003Job\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\003\022\021\n"
+          + "\003uid\030\002 \001(\tB\004\342A\001\003\022\020\n"
+          + "\010priority\030\003 \001(\003\022;\n"
           + "\013task_groups\030\004 \003(\0132"
-          + " .google.cloud.batch.v1.TaskGroupB\003\340A\002\022B\n"
+          + " .google.cloud.batch.v1.TaskGroupB\004\342A\001\002\022B\n"
           + "\021allocation_policy\030\007"
           + " \001(\0132\'.google.cloud.batch.v1.AllocationPolicy\0226\n"
-          + "\006labels\030\010 \003(\0132&.google.cloud.batch.v1.Job.LabelsEntry\0225\n"
-          + "\006status\030\t \001(\0132 .google.cloud.batch.v1.JobStatusB\003\340A\003\0224\n"
-          + "\013create_time\030\013 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0224\n"
-          + "\013update_time\030\014 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0226\n"
+          + "\006labels\030\010 \003(\0132&.google.cloud.batch.v1.Job.LabelsEntry\0226\n"
+          + "\006status\030\t \001(\0132 .google.cloud.batch.v1.JobStatusB\004\342A\001\003\0225\n"
+          + "\013create_time\030\013"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
+          + "\013update_time\030\014"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0226\n"
           + "\013logs_policy\030\r"
           + " \001(\0132!.google.cloud.batch.v1.LogsPolicy\022=\n\r"
           + "notifications\030\016 \003(\0132&.google.cloud.batch.v1.JobNotification\032-\n"
           + "\013LabelsEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
           + "\005value\030\002 \001(\t:\0028\001:Q\352AN\n"
-          + "\030ba"
-          + "tch.googleapis.com/Job\0222projects/{project}/locations/{location}/jobs/{job}\"\315\002\n\n"
+          + "\030batch.googleapis.com/Job\0222projects/{"
+          + "project}/locations/{location}/jobs/{job}\"\317\002\n\n"
           + "LogsPolicy\022B\n"
-          + "\013destination\030\001"
-          + " \001(\0162-.google.cloud.batch.v1.LogsPolicy.Destination\022\021\n"
-          + "\tlogs_path\030\002 \001(\t\022W\n"
+          + "\013destination\030\001 \001(\0162-.g"
+          + "oogle.cloud.batch.v1.LogsPolicy.Destination\022\021\n"
+          + "\tlogs_path\030\002 \001(\t\022X\n"
           + "\024cloud_logging_option\030\003"
-          + " \001(\01324.google.cloud.batch.v1.LogsPolicy.CloudLoggingOptionB\003\340A\001\032F\n"
-          + "\022CloudLoggingOption\0220\n"
-          + "#use_generic_task_monitored_resource\030\001 \001(\010B\003\340A\001\"G\n"
+          + " \001(\01324.google.cloud.batch.v1.LogsPolicy.CloudLoggingOptionB\004\342A\001\001\032G\n"
+          + "\022CloudLoggingOption\0221\n"
+          + "#use_generic_task_monitored_resource\030\001 \001(\010B\004\342A\001\001\"G\n"
           + "\013Destination\022\033\n"
           + "\027DESTINATION_UNSPECIFIED\020\000\022\021\n\r"
           + "CLOUD_LOGGING\020\001\022\010\n"
@@ -185,19 +199,19 @@ public final class JobProto extends com.google.protobuf.GeneratedFile {
           + "\tJobStatus\0225\n"
           + "\005state\030\001 \001(\0162&.google.cloud.batch.v1.JobStatus.State\0229\n\r"
           + "status_events\030\002 \003(\0132\".google.cloud.batch.v1.StatusEvent\022E\n"
-          + "\013task_groups\030\004 \003(\0132"
-          + "0.google.cloud.batch.v1.JobStatus.TaskGroupsEntry\022/\n"
+          + "\013task_groups\030\004"
+          + " \003(\01320.google.cloud.batch.v1.JobStatus.TaskGroupsEntry\022/\n"
           + "\014run_duration\030\005 \001(\0132\031.google.protobuf.Duration\032\321\001\n"
           + "\016InstanceStatus\022\024\n"
           + "\014machine_type\030\001 \001(\t\022U\n"
           + "\022provisioning_model\030\002"
           + " \001(\01629.google.cloud.batch.v1.AllocationPolicy.ProvisioningModel\022\021\n"
           + "\ttask_pack\030\003 \001(\003\022?\n"
-          + "\tboot_disk\030\004"
-          + " \001(\0132,.google.cloud.batch.v1.AllocationPolicy.Disk\032\322\001\n"
+          + "\tboot_disk\030\004 \001(\0132,.googl"
+          + "e.cloud.batch.v1.AllocationPolicy.Disk\032\322\001\n"
           + "\017TaskGroupStatus\022L\n"
-          + "\006counts\030\001 \003(\0132<.google.clou"
-          + "d.batch.v1.JobStatus.TaskGroupStatus.CountsEntry\022B\n"
+          + "\006counts\030\001 \003(\0132<.goo"
+          + "gle.cloud.batch.v1.JobStatus.TaskGroupStatus.CountsEntry\022B\n"
           + "\tinstances\030\002 \003(\0132/.google.cloud.batch.v1.JobStatus.InstanceStatus\032-\n"
           + "\013CountsEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
@@ -227,20 +241,22 @@ public final class JobProto extends com.google.protobuf.GeneratedFile {
           + "\004Type\022\024\n"
           + "\020TYPE_UNSPECIFIED\020\000\022\025\n"
           + "\021JOB_STATE_CHANGED\020\001\022\026\n"
-          + "\022TASK_STATE_CHANGED\020\002\"\337\020\n"
+          + "\022TASK_STATE_CHANGED\020\002\"\271\024\n"
           + "\020AllocationPolicy\022H\n"
-          + "\010location\030\001"
-          + " \001(\01326.google.cloud.batch.v1.AllocationPolicy.LocationPolicy\022S\n"
-          + "\tinstances\030\010 \003(\0132@.google.cloud.batch.v1.All"
-          + "ocationPolicy.InstancePolicyOrTemplate\022>\n"
+          + "\010location\030\001 \001(\01326.google.cloud"
+          + ".batch.v1.AllocationPolicy.LocationPolicy\022S\n"
+          + "\tinstances\030\010 \003(\0132@.google.cloud.batc"
+          + "h.v1.AllocationPolicy.InstancePolicyOrTemplate\022>\n"
           + "\017service_account\030\t \001(\0132%.google.cloud.batch.v1.ServiceAccount\022C\n"
-          + "\006labels\030\006 \003(\01323"
-          + ".google.cloud.batch.v1.AllocationPolicy.LabelsEntry\022F\n"
-          + "\007network\030\007 \001(\01325.google.cl"
-          + "oud.batch.v1.AllocationPolicy.NetworkPolicy\022J\n"
+          + "\006labels\030\006"
+          + " \003(\01323.google.cloud.batch.v1.AllocationPolicy.LabelsEntry\022F\n"
+          + "\007network\030\007 \001(\01325.g"
+          + "oogle.cloud.batch.v1.AllocationPolicy.NetworkPolicy\022J\n"
           + "\tplacement\030\n"
-          + " \001(\01327.google.cloud.batch.v1.AllocationPolicy.PlacementPolicy\022\021\n"
-          + "\004tags\030\013 \003(\tB\003\340A\001\032+\n"
+          + " \001(\01327.google.cloud.batch.v1.AllocationPolicy.PlacementPolicy\022\022\n"
+          + "\004tags\030\013 \003(\tB\004\342A\001\001\022l\n"
+          + "\033instance_flexibility_policy\030\014 \001(\0132A.google.cloud."
+          + "batch.v1.AllocationPolicy.InstanceFlexibilityPolicyB\004\342A\001\001\032+\n"
           + "\016LocationPolicy\022\031\n"
           + "\021allowed_locations\030\001 \003(\t\032q\n"
           + "\004Disk\022\017\n"
@@ -255,12 +271,12 @@ public final class JobProto extends com.google.protobuf.GeneratedFile {
           + " \001(\0132,.google.cloud.batch.v1.AllocationPolicy.DiskH\000\022\027\n\r"
           + "existing_disk\030\002 \001(\tH\000\022\023\n"
           + "\013device_name\030\003 \001(\tB\n\n"
-          + "\010attached\032h\n"
+          + "\010attached\032i\n"
           + "\013Accelerator\022\014\n"
           + "\004type\030\001 \001(\t\022\r\n"
           + "\005count\030\002 \001(\003\022\037\n"
-          + "\023install_gpu_drivers\030\003 \001(\010B\002\030\001\022\033\n"
-          + "\016driver_version\030\004 \001(\tB\003\340A\001\032\202\003\n"
+          + "\023install_gpu_drivers\030\003 \001(\010B\002\030\001\022\034\n"
+          + "\016driver_version\030\004 \001(\tB\004\342A\001\001\032\203\003\n"
           + "\016InstancePolicy\022\024\n"
           + "\014machine_type\030\002 \001(\t\022\030\n"
           + "\020min_cpu_platform\030\003 \001(\t\022U\n"
@@ -270,22 +286,22 @@ public final class JobProto extends com.google.protobuf.GeneratedFile {
           + "\01323.google.cloud.batch.v1.AllocationPolicy.Accelerator\022?\n"
           + "\tboot_disk\030\010 \001(\0132,.google.cloud.batch.v1.AllocationPolicy.Disk\022C\n"
           + "\005disks\030\006"
-          + " \003(\01324.google.cloud.batch.v1.AllocationPolicy.AttachedDisk\022\030\n"
-          + "\013reservation\030\007 \001(\tB\003\340A\001\032\366\001\n"
+          + " \003(\01324.google.cloud.batch.v1.AllocationPolicy.AttachedDisk\022\031\n"
+          + "\013reservation\030\007 \001(\tB\004\342A\001\001\032\370\001\n"
           + "\030InstancePolicyOrTemplate\022H\n"
-          + "\006policy\030\001"
-          + " \001(\01326.google.cloud.batch.v1.AllocationPolicy.InstancePolicyH\000\022\033\n"
+          + "\006policy\030\001 \001(\01326.google.cloud.batc"
+          + "h.v1.AllocationPolicy.InstancePolicyH\000\022\033\n"
           + "\021instance_template\030\002 \001(\tH\000\022\033\n"
-          + "\023install_gpu_drivers\030\003 \001(\010\022\036\n"
-          + "\021install_ops_agent\030\004 \001(\010B\003\340A\001\022#\n"
-          + "\026block_project_ssh_keys\030\005 \001(\010B\003\340A\001B\021\n"
-          + "\017policy_template\032\210\002\n"
+          + "\023install_gpu_drivers\030\003 \001(\010\022\037\n"
+          + "\021install_ops_agent\030\004 \001(\010B\004\342A\001\001\022$\n"
+          + "\026block_project_ssh_keys\030\005 \001(\010B\004\342A\001\001B\021\n"
+          + "\017policy_template\032\211\002\n"
           + "\020NetworkInterface\022\017\n"
           + "\007network\030\001 \001(\t\022\022\n\n"
           + "subnetwork\030\002 \001(\t\022\036\n"
-          + "\026no_external_ip_address\030\003 \001(\010\022\\\n"
-          + "\010nic_type\030\007 \001(\0162@.google.cloud.batch.v1.Allo"
-          + "cationPolicy.NetworkInterface.NicTypeB\003\340A\001H\000\210\001\001\"D\n"
+          + "\026no_external_ip_address\030\003 \001(\010\022]\n"
+          + "\010nic_type\030\007 \001(\0162@.google.cloud.batch.v1.A"
+          + "llocationPolicy.NetworkInterface.NicTypeB\004\342A\001\001H\000\210\001\001\"D\n"
           + "\007NicType\022\030\n"
           + "\024NIC_TYPE_UNSPECIFIED\020\000\022\t\n"
           + "\005GVNIC\020\001\022\t\n"
@@ -297,7 +313,18 @@ public final class JobProto extends com.google.protobuf.GeneratedFile {
           + " \003(\01328.google.cloud.batch.v1.AllocationPolicy.NetworkInterface\032<\n"
           + "\017PlacementPolicy\022\023\n"
           + "\013collocation\030\001 \001(\t\022\024\n"
-          + "\014max_distance\030\002 \001(\003\032-\n"
+          + "\014max_distance\030\002 \001(\003\032\217\002\n"
+          + "\031InstanceFlexibilityPolicy\022|\n"
+          + "\023instance_selections\030\001 \003(\0132Y.google.cloud.batch.v1.AllocationPolicy."
+          + "InstanceFlexibilityPolicy.InstanceSelectionsEntryB\004\342A\001\002\032t\n"
+          + "\027InstanceSelectionsEntry\022\013\n"
+          + "\003key\030\001 \001(\t\022H\n"
+          + "\005value\030\002 \001(\01329.google."
+          + "cloud.batch.v1.AllocationPolicy.InstanceSelection:\0028\001\032R\n"
+          + "\021InstanceSelection\022\033\n\r"
+          + "machine_types\030\001 \003(\tB\004\342A\001\002\022\027\n"
+          + "\004rank\030\002 \001(\005B\004\342A\001\001H\000\210\001\001B\007\n"
+          + "\005_rank\032-\n"
           + "\013LabelsEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
           + "\005value\030\002 \001(\t:\0028\001\"\213\001\n"
@@ -307,34 +334,34 @@ public final class JobProto extends com.google.protobuf.GeneratedFile {
           + "\004SPOT\020\002\022\023\n"
           + "\013PREEMPTIBLE\020\003\032\002\010\001\022\025\n"
           + "\021RESERVATION_BOUND\020\004\022\016\n\n"
-          + "FLEX_START\020\005\"\313\004\n"
-          + "\tTaskGroup\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\003\0227\n"
+          + "FLEX_START\020\005\"\316\004\n"
+          + "\tTaskGroup\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\003\0228\n"
           + "\ttask_spec\030\003"
-          + " \001(\0132\037.google.cloud.batch.v1.TaskSpecB\003\340A\002\022\022\n\n"
+          + " \001(\0132\037.google.cloud.batch.v1.TaskSpecB\004\342A\001\002\022\022\n\n"
           + "task_count\030\004 \001(\003\022\023\n"
           + "\013parallelism\030\005 \001(\003\022L\n"
-          + "\021scheduling_policy\030\006 \001"
-          + "(\01621.google.cloud.batch.v1.TaskGroup.SchedulingPolicy\022=\n"
+          + "\021scheduling_policy\030\006"
+          + " \001(\01621.google.cloud.batch.v1.TaskGroup.SchedulingPolicy\022=\n"
           + "\021task_environments\030\t \003(\0132\".google.cloud.batch.v1.Environment\022\033\n"
           + "\023task_count_per_node\030\n"
           + " \001(\003\022\032\n"
           + "\022require_hosts_file\030\013 \001(\010\022\026\n"
-          + "\016permissive_ssh\030\014 \001(\010\022\034\n"
-          + "\017run_as_non_root\030\016 \001(\010B\003\340A\001\"\\\n"
+          + "\016permissive_ssh\030\014 \001(\010\022\035\n"
+          + "\017run_as_non_root\030\016 \001(\010B\004\342A\001\001\"\\\n"
           + "\020SchedulingPolicy\022!\n"
           + "\035SCHEDULING_POLICY_UNSPECIFIED\020\000\022\027\n"
           + "\023AS_SOON_AS_POSSIBLE\020\001\022\014\n"
           + "\010IN_ORDER\020\002:o\352Al\n"
-          + "\036batch.googleapis.com/TaskGroup\022J"
-          + "projects/{project}/locations/{location}/jobs/{job}/taskGroups/{task_group}\"/\n"
+          + "\036batch.googleapis.com/TaskGroup\022Jprojects/{project}/locations/{locat"
+          + "ion}/jobs/{job}/taskGroups/{task_group}\"/\n"
           + "\016ServiceAccount\022\r\n"
           + "\005email\030\001 \001(\t\022\016\n"
           + "\006scopes\030\002 \003(\tB\251\001\n"
-          + "\031com.google.cloud.batch.v1B\010JobProtoP\001Z/cloud.google.com/go/batch/apiv1/b"
-          + "atchpb;batchpb\242\002\003GCB\252\002\025Google.Cloud.Batc"
-          + "h.V1\312\002\025Google\\Cloud\\Batch\\V1\352\002\030Google::C"
-          + "loud::Batch::V1b\006proto3"
+          + "\031com.google.cloud.batch.v1B\010JobProtoP\001Z/cloud.google.com/go/batch/ap"
+          + "iv1/batchpb;batchpb\242\002\003GCB\252\002\025Google.Cloud"
+          + ".Batch.V1\312\002\025Google\\Cloud\\Batch\\V1\352\002\030Goog"
+          + "le::Cloud::Batch::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -447,7 +474,14 @@ public final class JobProto extends com.google.protobuf.GeneratedFile {
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_batch_v1_AllocationPolicy_descriptor,
             new java.lang.String[] {
-              "Location", "Instances", "ServiceAccount", "Labels", "Network", "Placement", "Tags",
+              "Location",
+              "Instances",
+              "ServiceAccount",
+              "Labels",
+              "Network",
+              "Placement",
+              "Tags",
+              "InstanceFlexibilityPolicy",
             });
     internal_static_google_cloud_batch_v1_AllocationPolicy_LocationPolicy_descriptor =
         internal_static_google_cloud_batch_v1_AllocationPolicy_descriptor.getNestedType(0);
@@ -532,8 +566,33 @@ public final class JobProto extends com.google.protobuf.GeneratedFile {
             new java.lang.String[] {
               "Collocation", "MaxDistance",
             });
-    internal_static_google_cloud_batch_v1_AllocationPolicy_LabelsEntry_descriptor =
+    internal_static_google_cloud_batch_v1_AllocationPolicy_InstanceFlexibilityPolicy_descriptor =
         internal_static_google_cloud_batch_v1_AllocationPolicy_descriptor.getNestedType(9);
+    internal_static_google_cloud_batch_v1_AllocationPolicy_InstanceFlexibilityPolicy_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_batch_v1_AllocationPolicy_InstanceFlexibilityPolicy_descriptor,
+            new java.lang.String[] {
+              "InstanceSelections",
+            });
+    internal_static_google_cloud_batch_v1_AllocationPolicy_InstanceFlexibilityPolicy_InstanceSelectionsEntry_descriptor =
+        internal_static_google_cloud_batch_v1_AllocationPolicy_InstanceFlexibilityPolicy_descriptor
+            .getNestedType(0);
+    internal_static_google_cloud_batch_v1_AllocationPolicy_InstanceFlexibilityPolicy_InstanceSelectionsEntry_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_batch_v1_AllocationPolicy_InstanceFlexibilityPolicy_InstanceSelectionsEntry_descriptor,
+            new java.lang.String[] {
+              "Key", "Value",
+            });
+    internal_static_google_cloud_batch_v1_AllocationPolicy_InstanceSelection_descriptor =
+        internal_static_google_cloud_batch_v1_AllocationPolicy_descriptor.getNestedType(10);
+    internal_static_google_cloud_batch_v1_AllocationPolicy_InstanceSelection_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_batch_v1_AllocationPolicy_InstanceSelection_descriptor,
+            new java.lang.String[] {
+              "MachineTypes", "Rank",
+            });
+    internal_static_google_cloud_batch_v1_AllocationPolicy_LabelsEntry_descriptor =
+        internal_static_google_cloud_batch_v1_AllocationPolicy_descriptor.getNestedType(11);
     internal_static_google_cloud_batch_v1_AllocationPolicy_LabelsEntry_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_batch_v1_AllocationPolicy_LabelsEntry_descriptor,

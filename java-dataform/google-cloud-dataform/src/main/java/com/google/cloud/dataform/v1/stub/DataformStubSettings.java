@@ -77,6 +77,7 @@ import com.google.cloud.dataform.v1.CompilationResultAction;
 import com.google.cloud.dataform.v1.ComputeRepositoryAccessTokenStatusRequest;
 import com.google.cloud.dataform.v1.ComputeRepositoryAccessTokenStatusResponse;
 import com.google.cloud.dataform.v1.Config;
+import com.google.cloud.dataform.v1.CreateCompilationResultMetadata;
 import com.google.cloud.dataform.v1.CreateCompilationResultRequest;
 import com.google.cloud.dataform.v1.CreateFolderRequest;
 import com.google.cloud.dataform.v1.CreateReleaseConfigRequest;
@@ -84,6 +85,7 @@ import com.google.cloud.dataform.v1.CreateRepositoryRequest;
 import com.google.cloud.dataform.v1.CreateTeamFolderRequest;
 import com.google.cloud.dataform.v1.CreateWorkflowConfigRequest;
 import com.google.cloud.dataform.v1.CreateWorkflowInvocationRequest;
+import com.google.cloud.dataform.v1.CreateWorkspaceMetadata;
 import com.google.cloud.dataform.v1.CreateWorkspaceRequest;
 import com.google.cloud.dataform.v1.DeleteFolderRequest;
 import com.google.cloud.dataform.v1.DeleteFolderTreeMetadata;
@@ -363,6 +365,10 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
       listWorkspacesSettings;
   private final UnaryCallSettings<GetWorkspaceRequest, Workspace> getWorkspaceSettings;
   private final UnaryCallSettings<CreateWorkspaceRequest, Workspace> createWorkspaceSettings;
+  private final UnaryCallSettings<CreateWorkspaceRequest, Operation>
+      createWorkspaceLongRunningSettings;
+  private final OperationCallSettings<CreateWorkspaceRequest, Workspace, CreateWorkspaceMetadata>
+      createWorkspaceLongRunningOperationSettings;
   private final UnaryCallSettings<DeleteWorkspaceRequest, Empty> deleteWorkspaceSettings;
   private final UnaryCallSettings<InstallNpmPackagesRequest, InstallNpmPackagesResponse>
       installNpmPackagesSettings;
@@ -415,6 +421,11 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
       getCompilationResultSettings;
   private final UnaryCallSettings<CreateCompilationResultRequest, CompilationResult>
       createCompilationResultSettings;
+  private final UnaryCallSettings<CreateCompilationResultRequest, Operation>
+      createCompilationResultLongRunningSettings;
+  private final OperationCallSettings<
+          CreateCompilationResultRequest, CompilationResult, CreateCompilationResultMetadata>
+      createCompilationResultLongRunningOperationSettings;
   private final PagedCallSettings<
           QueryCompilationResultActionsRequest,
           QueryCompilationResultActionsResponse,
@@ -1774,6 +1785,17 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
     return createWorkspaceSettings;
   }
 
+  /** Returns the object with the settings used for calls to createWorkspaceLongRunning. */
+  public UnaryCallSettings<CreateWorkspaceRequest, Operation> createWorkspaceLongRunningSettings() {
+    return createWorkspaceLongRunningSettings;
+  }
+
+  /** Returns the object with the settings used for calls to createWorkspaceLongRunning. */
+  public OperationCallSettings<CreateWorkspaceRequest, Workspace, CreateWorkspaceMetadata>
+      createWorkspaceLongRunningOperationSettings() {
+    return createWorkspaceLongRunningOperationSettings;
+  }
+
   /** Returns the object with the settings used for calls to deleteWorkspace. */
   public UnaryCallSettings<DeleteWorkspaceRequest, Empty> deleteWorkspaceSettings() {
     return deleteWorkspaceSettings;
@@ -1923,6 +1945,19 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
   public UnaryCallSettings<CreateCompilationResultRequest, CompilationResult>
       createCompilationResultSettings() {
     return createCompilationResultSettings;
+  }
+
+  /** Returns the object with the settings used for calls to createCompilationResultLongRunning. */
+  public UnaryCallSettings<CreateCompilationResultRequest, Operation>
+      createCompilationResultLongRunningSettings() {
+    return createCompilationResultLongRunningSettings;
+  }
+
+  /** Returns the object with the settings used for calls to createCompilationResultLongRunning. */
+  public OperationCallSettings<
+          CreateCompilationResultRequest, CompilationResult, CreateCompilationResultMetadata>
+      createCompilationResultLongRunningOperationSettings() {
+    return createCompilationResultLongRunningOperationSettings;
   }
 
   /** Returns the object with the settings used for calls to queryCompilationResultActions. */
@@ -2188,6 +2223,10 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
     listWorkspacesSettings = settingsBuilder.listWorkspacesSettings().build();
     getWorkspaceSettings = settingsBuilder.getWorkspaceSettings().build();
     createWorkspaceSettings = settingsBuilder.createWorkspaceSettings().build();
+    createWorkspaceLongRunningSettings =
+        settingsBuilder.createWorkspaceLongRunningSettings().build();
+    createWorkspaceLongRunningOperationSettings =
+        settingsBuilder.createWorkspaceLongRunningOperationSettings().build();
     deleteWorkspaceSettings = settingsBuilder.deleteWorkspaceSettings().build();
     installNpmPackagesSettings = settingsBuilder.installNpmPackagesSettings().build();
     pullGitCommitsSettings = settingsBuilder.pullGitCommitsSettings().build();
@@ -2214,6 +2253,10 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
     listCompilationResultsSettings = settingsBuilder.listCompilationResultsSettings().build();
     getCompilationResultSettings = settingsBuilder.getCompilationResultSettings().build();
     createCompilationResultSettings = settingsBuilder.createCompilationResultSettings().build();
+    createCompilationResultLongRunningSettings =
+        settingsBuilder.createCompilationResultLongRunningSettings().build();
+    createCompilationResultLongRunningOperationSettings =
+        settingsBuilder.createCompilationResultLongRunningOperationSettings().build();
     queryCompilationResultActionsSettings =
         settingsBuilder.queryCompilationResultActionsSettings().build();
     listWorkflowConfigsSettings = settingsBuilder.listWorkflowConfigsSettings().build();
@@ -2332,6 +2375,11 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
     private final UnaryCallSettings.Builder<GetWorkspaceRequest, Workspace> getWorkspaceSettings;
     private final UnaryCallSettings.Builder<CreateWorkspaceRequest, Workspace>
         createWorkspaceSettings;
+    private final UnaryCallSettings.Builder<CreateWorkspaceRequest, Operation>
+        createWorkspaceLongRunningSettings;
+    private final OperationCallSettings.Builder<
+            CreateWorkspaceRequest, Workspace, CreateWorkspaceMetadata>
+        createWorkspaceLongRunningOperationSettings;
     private final UnaryCallSettings.Builder<DeleteWorkspaceRequest, Empty> deleteWorkspaceSettings;
     private final UnaryCallSettings.Builder<InstallNpmPackagesRequest, InstallNpmPackagesResponse>
         installNpmPackagesSettings;
@@ -2391,6 +2439,11 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
         getCompilationResultSettings;
     private final UnaryCallSettings.Builder<CreateCompilationResultRequest, CompilationResult>
         createCompilationResultSettings;
+    private final UnaryCallSettings.Builder<CreateCompilationResultRequest, Operation>
+        createCompilationResultLongRunningSettings;
+    private final OperationCallSettings.Builder<
+            CreateCompilationResultRequest, CompilationResult, CreateCompilationResultMetadata>
+        createCompilationResultLongRunningOperationSettings;
     private final PagedCallSettings.Builder<
             QueryCompilationResultActionsRequest,
             QueryCompilationResultActionsResponse,
@@ -2504,6 +2557,8 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
       listWorkspacesSettings = PagedCallSettings.newBuilder(LIST_WORKSPACES_PAGE_STR_FACT);
       getWorkspaceSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       createWorkspaceSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      createWorkspaceLongRunningSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      createWorkspaceLongRunningOperationSettings = OperationCallSettings.newBuilder();
       deleteWorkspaceSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       installNpmPackagesSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       pullGitCommitsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -2532,6 +2587,8 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
           PagedCallSettings.newBuilder(LIST_COMPILATION_RESULTS_PAGE_STR_FACT);
       getCompilationResultSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       createCompilationResultSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      createCompilationResultLongRunningSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      createCompilationResultLongRunningOperationSettings = OperationCallSettings.newBuilder();
       queryCompilationResultActionsSettings =
           PagedCallSettings.newBuilder(QUERY_COMPILATION_RESULT_ACTIONS_PAGE_STR_FACT);
       listWorkflowConfigsSettings =
@@ -2588,6 +2645,7 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
               listWorkspacesSettings,
               getWorkspaceSettings,
               createWorkspaceSettings,
+              createWorkspaceLongRunningSettings,
               deleteWorkspaceSettings,
               installNpmPackagesSettings,
               pullGitCommitsSettings,
@@ -2614,6 +2672,7 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
               listCompilationResultsSettings,
               getCompilationResultSettings,
               createCompilationResultSettings,
+              createCompilationResultLongRunningSettings,
               queryCompilationResultActionsSettings,
               listWorkflowConfigsSettings,
               getWorkflowConfigSettings,
@@ -2676,6 +2735,9 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
       listWorkspacesSettings = settings.listWorkspacesSettings.toBuilder();
       getWorkspaceSettings = settings.getWorkspaceSettings.toBuilder();
       createWorkspaceSettings = settings.createWorkspaceSettings.toBuilder();
+      createWorkspaceLongRunningSettings = settings.createWorkspaceLongRunningSettings.toBuilder();
+      createWorkspaceLongRunningOperationSettings =
+          settings.createWorkspaceLongRunningOperationSettings.toBuilder();
       deleteWorkspaceSettings = settings.deleteWorkspaceSettings.toBuilder();
       installNpmPackagesSettings = settings.installNpmPackagesSettings.toBuilder();
       pullGitCommitsSettings = settings.pullGitCommitsSettings.toBuilder();
@@ -2702,6 +2764,10 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
       listCompilationResultsSettings = settings.listCompilationResultsSettings.toBuilder();
       getCompilationResultSettings = settings.getCompilationResultSettings.toBuilder();
       createCompilationResultSettings = settings.createCompilationResultSettings.toBuilder();
+      createCompilationResultLongRunningSettings =
+          settings.createCompilationResultLongRunningSettings.toBuilder();
+      createCompilationResultLongRunningOperationSettings =
+          settings.createCompilationResultLongRunningOperationSettings.toBuilder();
       queryCompilationResultActionsSettings =
           settings.queryCompilationResultActionsSettings.toBuilder();
       listWorkflowConfigsSettings = settings.listWorkflowConfigsSettings.toBuilder();
@@ -2756,6 +2822,7 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
               listWorkspacesSettings,
               getWorkspaceSettings,
               createWorkspaceSettings,
+              createWorkspaceLongRunningSettings,
               deleteWorkspaceSettings,
               installNpmPackagesSettings,
               pullGitCommitsSettings,
@@ -2782,6 +2849,7 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
               listCompilationResultsSettings,
               getCompilationResultSettings,
               createCompilationResultSettings,
+              createCompilationResultLongRunningSettings,
               queryCompilationResultActionsSettings,
               listWorkflowConfigsSettings,
               getWorkflowConfigSettings,
@@ -2979,6 +3047,11 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
       builder
+          .createWorkspaceLongRunningSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
           .deleteWorkspaceSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
@@ -3105,6 +3178,11 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
 
       builder
           .createCompilationResultSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .createCompilationResultLongRunningSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
@@ -3286,6 +3364,55 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
               ProtoOperationTransformers.ResponseTransformer.create(Empty.class))
           .setMetadataTransformer(
               ProtoOperationTransformers.MetadataTransformer.create(MoveRepositoryMetadata.class))
+          .setPollingAlgorithm(
+              OperationTimedPollAlgorithm.create(
+                  RetrySettings.newBuilder()
+                      .setInitialRetryDelayDuration(Duration.ofMillis(5000L))
+                      .setRetryDelayMultiplier(1.5)
+                      .setMaxRetryDelayDuration(Duration.ofMillis(45000L))
+                      .setInitialRpcTimeoutDuration(Duration.ZERO)
+                      .setRpcTimeoutMultiplier(1.0)
+                      .setMaxRpcTimeoutDuration(Duration.ZERO)
+                      .setTotalTimeoutDuration(Duration.ofMillis(300000L))
+                      .build()));
+
+      builder
+          .createWorkspaceLongRunningOperationSettings()
+          .setInitialCallSettings(
+              UnaryCallSettings
+                  .<CreateWorkspaceRequest, OperationSnapshot>newUnaryCallSettingsBuilder()
+                  .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+                  .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"))
+                  .build())
+          .setResponseTransformer(
+              ProtoOperationTransformers.ResponseTransformer.create(Workspace.class))
+          .setMetadataTransformer(
+              ProtoOperationTransformers.MetadataTransformer.create(CreateWorkspaceMetadata.class))
+          .setPollingAlgorithm(
+              OperationTimedPollAlgorithm.create(
+                  RetrySettings.newBuilder()
+                      .setInitialRetryDelayDuration(Duration.ofMillis(5000L))
+                      .setRetryDelayMultiplier(1.5)
+                      .setMaxRetryDelayDuration(Duration.ofMillis(45000L))
+                      .setInitialRpcTimeoutDuration(Duration.ZERO)
+                      .setRpcTimeoutMultiplier(1.0)
+                      .setMaxRpcTimeoutDuration(Duration.ZERO)
+                      .setTotalTimeoutDuration(Duration.ofMillis(300000L))
+                      .build()));
+
+      builder
+          .createCompilationResultLongRunningOperationSettings()
+          .setInitialCallSettings(
+              UnaryCallSettings
+                  .<CreateCompilationResultRequest, OperationSnapshot>newUnaryCallSettingsBuilder()
+                  .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+                  .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"))
+                  .build())
+          .setResponseTransformer(
+              ProtoOperationTransformers.ResponseTransformer.create(CompilationResult.class))
+          .setMetadataTransformer(
+              ProtoOperationTransformers.MetadataTransformer.create(
+                  CreateCompilationResultMetadata.class))
           .setPollingAlgorithm(
               OperationTimedPollAlgorithm.create(
                   RetrySettings.newBuilder()
@@ -3531,6 +3658,18 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
       return createWorkspaceSettings;
     }
 
+    /** Returns the builder for the settings used for calls to createWorkspaceLongRunning. */
+    public UnaryCallSettings.Builder<CreateWorkspaceRequest, Operation>
+        createWorkspaceLongRunningSettings() {
+      return createWorkspaceLongRunningSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to createWorkspaceLongRunning. */
+    public OperationCallSettings.Builder<CreateWorkspaceRequest, Workspace, CreateWorkspaceMetadata>
+        createWorkspaceLongRunningOperationSettings() {
+      return createWorkspaceLongRunningOperationSettings;
+    }
+
     /** Returns the builder for the settings used for calls to deleteWorkspace. */
     public UnaryCallSettings.Builder<DeleteWorkspaceRequest, Empty> deleteWorkspaceSettings() {
       return deleteWorkspaceSettings;
@@ -3688,6 +3827,23 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
     public UnaryCallSettings.Builder<CreateCompilationResultRequest, CompilationResult>
         createCompilationResultSettings() {
       return createCompilationResultSettings;
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to createCompilationResultLongRunning.
+     */
+    public UnaryCallSettings.Builder<CreateCompilationResultRequest, Operation>
+        createCompilationResultLongRunningSettings() {
+      return createCompilationResultLongRunningSettings;
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to createCompilationResultLongRunning.
+     */
+    public OperationCallSettings.Builder<
+            CreateCompilationResultRequest, CompilationResult, CreateCompilationResultMetadata>
+        createCompilationResultLongRunningOperationSettings() {
+      return createCompilationResultLongRunningOperationSettings;
     }
 
     /** Returns the builder for the settings used for calls to queryCompilationResultActions. */

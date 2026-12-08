@@ -4860,6 +4860,8 @@ public class BaseBigtableTableAdminClient implements BackgroundResource {
    *       RestoreTableRequest.newBuilder()
    *           .setParent(InstanceName.of("[PROJECT]", "[INSTANCE]").toString())
    *           .setTableId("tableId-1552905847")
+   *           .setTable(Table.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
    *           .build();
    *   Table response = baseBigtableTableAdminClient.restoreTableAsync(request).get();
    * }
@@ -4896,6 +4898,8 @@ public class BaseBigtableTableAdminClient implements BackgroundResource {
    *       RestoreTableRequest.newBuilder()
    *           .setParent(InstanceName.of("[PROJECT]", "[INSTANCE]").toString())
    *           .setTableId("tableId-1552905847")
+   *           .setTable(Table.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
    *           .build();
    *   OperationFuture<Table, RestoreTableMetadata> future =
    *       baseBigtableTableAdminClient.restoreTableOperationCallable().futureCall(request);
@@ -4932,6 +4936,8 @@ public class BaseBigtableTableAdminClient implements BackgroundResource {
    *       RestoreTableRequest.newBuilder()
    *           .setParent(InstanceName.of("[PROJECT]", "[INSTANCE]").toString())
    *           .setTableId("tableId-1552905847")
+   *           .setTable(Table.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
    *           .build();
    *   ApiFuture<Operation> future =
    *       baseBigtableTableAdminClient.restoreTableCallable().futureCall(request);

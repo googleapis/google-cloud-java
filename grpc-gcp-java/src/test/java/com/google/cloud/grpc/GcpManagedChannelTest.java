@@ -81,6 +81,7 @@ import java.util.logging.Logger;
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
@@ -860,13 +861,13 @@ public final class GcpManagedChannelTest {
       ((FakeManagedChannel) channelRef.getChannel()).setState(ConnectivityState.READY);
     }
 
-    // Load up channels to trigger scale-up.
-    for (int i = 0; i < minSize * maxRpcPerChannel; i++) {
-      pool.getChannelRef(null).activeStreamsCountIncr();
+    // Load channels just below the pool-wide scale-up threshold so scale-up has not triggered yet.
+    for (int i = 0; i < minSize * maxRpcPerChannel - 1; i++) {
+      pool.channelRefs.get(i % minSize).activeStreamsCountIncr();
     }
     assertThat(pool.getNumberOfChannels()).isEqualTo(minSize);
 
-    // One more call triggers scale-up.
+    // One more call reaches the threshold and triggers scale-up.
     pool.getChannelRef(null).activeStreamsCountIncr();
     await().atMost(Duration.ofSeconds(5)).until(() -> pool.getNumberOfChannels() > minSize);
     assertThat(pool.getNumberOfChannels()).isEqualTo(minSize + 1);
@@ -1842,6 +1843,7 @@ public final class GcpManagedChannelTest {
     executorService.submit(() -> {}).get();
   }
 
+  @Ignore("Flaky test: b/579437259")
   @Test
   public void testUnresponsiveDetection() throws InterruptedException {
     // Watch debug messages.

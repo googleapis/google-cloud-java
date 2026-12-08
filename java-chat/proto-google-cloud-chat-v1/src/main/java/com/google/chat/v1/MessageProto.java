@@ -121,6 +121,14 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_chat_v1_CardWithId_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_chat_v1_ReplaceMessageCardsRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_chat_v1_ReplaceMessageCardsRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_chat_v1_ReplaceMessageCardsResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_chat_v1_ReplaceMessageCardsResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_chat_v1_SearchMessagesRequest_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_chat_v1_SearchMessagesRequest_fieldAccessorTable;
@@ -149,103 +157,109 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
           + "n_status.proto\032\037google/chat/v1/annotatio"
           + "n.proto\032\037google/chat/v1/attachment.proto"
           + "\032%google/chat/v1/contextual_addon.proto\032"
-          + "&google/chat/v1/deletion_metadata.proto\032\"google/chat/v1/markup_syntax.proto\032"
-          + " google/chat/v1/matched_url.proto\032\035google/ch"
-          + "at/v1/reaction.proto\032\"google/chat/v1/sla"
-          + "sh_command.proto\032\032google/chat/v1/space.p"
-          + "roto\032/google/chat/v1/space_notification_"
-          + "setting.proto\032\031google/chat/v1/user.proto\032"
-          + " google/protobuf/field_mask.proto\032\037google/protobuf/timestamp.proto\"\243\013\n"
-          + "\007Message\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\010\022)\n"
-          + "\006sender\030\002 \001(\0132\024.google.chat.v1.UserB\003\340A\003\0227\n"
-          + "\013create_time\030\003 \001"
-          + "(\0132\032.google.protobuf.TimestampB\006\340A\005\340A\001\0229\n"
+          + "&google/chat/v1/deletion_metadata.proto\032"
+          + "\035google/chat/v1/elements.proto\032\"google/chat/v1/markup_syntax.proto\032"
+          + " google/chat/v1/matched_url.proto\032\035google/chat/v1/rea"
+          + "ction.proto\032\"google/chat/v1/slash_comman"
+          + "d.proto\032\032google/chat/v1/space.proto\032/goo"
+          + "gle/chat/v1/space_notification_setting.proto\032\031google/chat/v1/user.proto\032"
+          + " google/protobuf/field_mask.proto\032\037google/protobuf/timestamp.proto\"\353\013\n"
+          + "\007Message\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022*\n"
+          + "\006sender\030\002 \001(\0132\024.google.chat.v1.UserB\004\342A\001\003\0226\n"
+          + "\013create_time\030\003"
+          + " \001(\0132\032.google.protobuf.TimestampB\005\342A\002\005\001\022:\n"
           + "\020last_update_time\030\027"
-          + " \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0224\n"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
           + "\013delete_time\030\032"
-          + " \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022\021\n"
-          + "\004text\030\004 \001(\tB\003\340A\001\022\033\n"
-          + "\016formatted_text\030+ \001(\tB\003\340A\003\022=\n"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022\022\n"
+          + "\004text\030\004 \001(\tB\004\342A\001\001\022\034\n"
+          + "\016formatted_text\030+ \001(\tB\004\342A\001\003\022=\n"
           + "\005cards\030\005"
-          + " \003(\0132*.google.chat.v1.ContextualAddOnMarkup.CardB\002\030\001\0221\n"
-          + "\010cards_v2\030\026 \003(\0132\032.google.chat.v1.CardWithIdB\003\340A\001\0224\n"
+          + " \003(\0132*.google.chat.v1.ContextualAddOnMarkup.CardB\002\030\001\0222\n"
+          + "\010cards_v2\030\026 \003(\0132\032.google.chat.v1.CardWithIdB\004\342A\001\001\0225\n"
           + "\013annotations\030\n"
-          + " \003(\0132\032.google.chat.v1.AnnotationB\003\340A\003\022&\n"
-          + "\006thread\030\013 \001(\0132\026.google.chat.v1.Thread\022)\n"
-          + "\005space\030\014 \001(\0132\025.google.chat.v1.SpaceB\003\340A\003\022\032\n\r"
+          + " \003(\0132\032.google.chat.v1.AnnotationB\004\342A\001\003\022&\n"
+          + "\006thread\030\013 \001(\0132\026.google.chat.v1.Thread\022*\n"
+          + "\005space\030\014 \001(\0132\025.google.chat.v1.SpaceB\004\342A\001\003\022\033\n\r"
           + "fallback_text\030\r"
-          + " \001(\tB\003\340A\001\022<\n"
+          + " \001(\tB\004\342A\001\001\022=\n"
           + "\017action_response\030\016"
-          + " \001(\0132\036.google.chat.v1.ActionResponseB\003\340A\004\022\032\n\r"
-          + "argument_text\030\017 \001(\tB\003\340A\003\0228\n\r"
+          + " \001(\0132\036.google.chat.v1.ActionResponseB\004\342A\001\004\022\033\n\r"
+          + "argument_text\030\017 \001(\tB\004\342A\001\003\0229\n\r"
           + "slash_command\030\021"
-          + " \001(\0132\034.google.chat.v1.SlashCommandB\003\340A\003\0223\n\n"
-          + "attachment\030\022 \003(\0132\032.google.chat.v1.AttachmentB\003\340A\001\0224\n"
+          + " \001(\0132\034.google.chat.v1.SlashCommandB\004\342A\001\003\0224\n\n"
+          + "attachment\030\022 \003(\0132\032.google.chat.v1.AttachmentB\004\342A\001\001\0225\n"
           + "\013matched_url\030\024"
-          + " \001(\0132\032.google.chat.v1.MatchedUrlB\003\340A\003\022\031\n"
-          + "\014thread_reply\030\031 \001(\010B\003\340A\003\022\023\n"
-          + "\006silent\030. \001(\010B\003\340A\003\022\'\n"
-          + "\032client_assigned_message_id\030  \001(\tB\003\340A\001\022K\n"
+          + " \001(\0132\032.google.chat.v1.MatchedUrlB\004\342A\001\003\022\032\n"
+          + "\014thread_reply\030\031 \001(\010B\004\342A\001\003\022\024\n"
+          + "\006silent\030. \001(\010B\004\342A\001\003\022(\n"
+          + "\032client_assigned_message_id\030  \001(\tB\004\342A\001\001\022L\n"
           + "\030emoji_reaction_summaries\030!"
-          + " \003(\0132$.google.chat.v1.EmojiReactionSummaryB\003\340A\003\022<\n"
+          + " \003(\0132$.google.chat.v1.EmojiReactionSummaryB\004\342A\001\003\022;\n"
           + "\026private_message_viewer\030$"
-          + " \001(\0132\024.google.chat.v1.UserB\006\340A\005\340A\001\022@\n"
+          + " \001(\0132\024.google.chat.v1.UserB\005\342A\002\005\001\022A\n"
           + "\021deletion_metadata\030& \001(\0132"
-          + " .google.chat.v1.DeletionMetadataB\003\340A\003\022K\n"
+          + " .google.chat.v1.DeletionMetadataB\004\342A\001\003\022L\n"
           + "\027quoted_message_metadata\030\'"
-          + " \001(\0132%.google.chat.v1.QuotedMessageMetadataB\003\340A\001\0227\n\r"
-          + "attached_gifs\030* \003(\0132\033.google.chat.v1.AttachedGifB\003\340A\003\022?\n"
-          + "\021accessory_widgets\030,"
-          + " \003(\0132\037.google.chat.v1.AccessoryWidgetB\003\340A\001\0228\n\r"
-          + "markup_syntax\030/ \001(\0162\034.google.chat.v1.MarkupSyntaxB\003\340A\001:C\352A@\n"
-          + "\033chat.googleapis.com/Message\022!spaces/{space}/messages/{message}\"\037\n"
-          + "\013AttachedGif\022\020\n"
-          + "\003uri\030\001 \001(\tB\003\340A\003\"\245\004\n"
-          + "\025QuotedMessageMetadata\0221\n"
-          + "\004name\030\001 \001(\tB#\340A\002\372A\035\n"
-          + "\033chat.googleapis.com/Message\0229\n"
+          + " \001(\0132%.google.chat.v1.QuotedMessageMetadataB\004\342A\001\001\0228\n\r"
+          + "attached_gifs\030* \003(\0132\033.google.chat.v1.AttachedGifB\004\342A\001\003\022@\n"
+          + "\021accessory_widgets\030, \003(\0132"
+          + "\037.google.chat.v1.AccessoryWidgetB\004\342A\001\001\0220\n"
+          + "\010elements\030- \001(\0132\030.google.chat.v1.ElementsB\004\342A\001\001\0229\n\r"
+          + "markup_syntax\030/"
+          + " \001(\0162\034.google.chat.v1.MarkupSyntaxB\004\342A\001\001:C\352A@\n"
+          + "\033chat.googleapis.com/Message\022!spaces/{space}/messages/{message}\" \n"
+          + "\013AttachedGif\022\021\n"
+          + "\003uri\030\001 \001(\tB\004\342A\001\003\"\252\004\n"
+          + "\025QuotedMessageMetadata\0222\n"
+          + "\004name\030\001 \001(\tB$\342A\001\002\372A\035\n"
+          + "\033chat.googleapis.com/Message\022:\n"
           + "\020last_update_time\030\002"
-          + " \001(\0132\032.google.protobuf.TimestampB\003\340A\002\022H\n\n"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\002\022I\n\n"
           + "quote_type\030\004"
-          + " \001(\0162/.google.chat.v1.QuotedMessageMetadata.QuoteTypeB\003\340A\001\022K\n"
+          + " \001(\0162/.google.chat.v1.QuotedMessageMetadata.QuoteTypeB\004\342A\001\001\022L\n"
           + "\027quoted_message_snapshot\030\005"
-          + " \001(\0132%.google.chat.v1.QuotedMessageSnapshotB\003\340A\003\022B\n"
+          + " \001(\0132%.google.chat.v1.QuotedMessageSnapshotB\004\342A\001\003\022C\n"
           + "\022forwarded_metadata\030\006"
-          + " \001(\0132!.google.chat.v1.ForwardedMetadataB\003\340A\003\"?\n"
+          + " \001(\0132!.google.chat.v1.ForwardedMetadataB\004\342A\001\003\"?\n"
           + "\tQuoteType\022\032\n"
           + "\026QUOTE_TYPE_UNSPECIFIED\020\000\022\t\n"
           + "\005REPLY\020\001\022\013\n"
           + "\007FORWARD\020\002:\201\001\352A~\n"
-          + ")chat.googleapis.com/QuotedMessageMetadata\022Qspaces/{space}/messages"
-          + "/{message}/quotedMessageMetadata/{quoted_message_metadata}\"\310\001\n"
-          + "\025QuotedMessageSnapshot\022\023\n"
-          + "\006sender\030\001 \001(\tB\003\340A\003\022\021\n"
-          + "\004text\030\002 \001(\tB\003\340A\003\022\033\n"
-          + "\016formatted_text\030\003 \001(\tB\003\340A\003\0224\n"
-          + "\013annotations\030\004 \003(\0132\032.google.chat.v1.AnnotationB\003\340A\003\0224\n"
-          + "\013attachments\030\005 \003(\0132\032.google.chat.v1.AttachmentB\003\340A\003\"f\n"
-          + "\021ForwardedMetadata\0220\n"
-          + "\005space\030\001 \001(\tB!\340A\003\372A\033\n"
-          + "\031chat.googleapis.com/Space\022\037\n"
-          + "\022space_display_name\030\002 \001(\tB\003\340A\003\"v\n"
-          + "\006Thread\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\010\022\027\n\n"
-          + "thread_key\030\003 \001(\tB\003\340A\001:@\352A=\n"
-          + "\032chat.googleapis.com/Thread\022\037spaces/{space}/threads/{thread}\"\322\004\n"
-          + "\016ActionResponse\022>\n"
-          + "\004type\030\001 \001(\0162+"
-          + ".google.chat.v1.ActionResponse.ResponseTypeB\003\340A\004\022\020\n"
-          + "\003url\030\002 \001(\tB\003\340A\004\0228\n\r"
-          + "dialog_action\030\003 \001(\0132\034.google.chat.v1.DialogActionB\003\340A\004\022I\n"
-          + "\016updated_widget\030\004 \001(\0132,.google.ch"
-          + "at.v1.ActionResponse.UpdatedWidgetB\003\340A\004\032R\n"
+          + ")chat.googleapis.com/QuotedMessageMetadata\022Qspaces/{space}/messages/{message}/"
+          + "quotedMessageMetadata/{quoted_message_metadata}\"\315\001\n"
+          + "\025QuotedMessageSnapshot\022\024\n"
+          + "\006sender\030\001 \001(\tB\004\342A\001\003\022\022\n"
+          + "\004text\030\002 \001(\tB\004\342A\001\003\022\034\n"
+          + "\016formatted_text\030\003 \001(\tB\004\342A\001\003\0225\n"
+          + "\013annotations\030\004"
+          + " \003(\0132\032.google.chat.v1.AnnotationB\004\342A\001\003\0225\n"
+          + "\013attachments\030\005"
+          + " \003(\0132\032.google.chat.v1.AttachmentB\004\342A\001\003\"h\n"
+          + "\021ForwardedMetadata\0221\n"
+          + "\005space\030\001 \001(\tB\"\342A\001\003\372A\033\n"
+          + "\031chat.googleapis.com/Space\022 \n"
+          + "\022space_display_name\030\002 \001(\tB\004\342A\001\003\"\211\001\n"
+          + "\006Thread\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022\030\n\n"
+          + "thread_key\030\003 \001(\tB\004\342A\001\001:Q\352AN\n"
+          + "\032chat.googleapis"
+          + ".com/Thread\022\037spaces/{space}/threads/{thread}*\007threads2\006thread\"\326\004\n"
+          + "\016ActionResponse\022?\n"
+          + "\004type\030\001"
+          + " \001(\0162+.google.chat.v1.ActionResponse.ResponseTypeB\004\342A\001\004\022\021\n"
+          + "\003url\030\002 \001(\tB\004\342A\001\004\0229\n\r"
+          + "dialog_action\030\003"
+          + " \001(\0132\034.google.chat.v1.DialogActionB\004\342A\001\004\022J\n"
+          + "\016updated_widget\030\004"
+          + " \001(\0132,.google.chat.v1.ActionResponse.UpdatedWidgetB\004\342A\001\004\032R\n"
           + "\016SelectionItems\022@\n"
-          + "\005items\030\001 \003(\01321.googl"
-          + "e.apps.card.v1.SelectionInput.SelectionItem\032w\n\r"
+          + "\005items\030\001"
+          + " \003(\01321.google.apps.card.v1.SelectionInput.SelectionItem\032w\n\r"
           + "UpdatedWidget\022D\n"
-          + "\013suggestions\030\001 \001("
-          + "\0132-.google.chat.v1.ActionResponse.SelectionItemsH\000\022\016\n"
+          + "\013suggestions\030\001"
+          + " \001(\0132-.google.chat.v1.ActionResponse.SelectionItemsH\000\022\016\n"
           + "\006widget\030\002 \001(\tB\020\n"
           + "\016updated_widget\"\233\001\n"
           + "\014ResponseType\022\024\n"
@@ -258,73 +272,85 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
           + "UPDATE_WIDGET\020\007\"S\n"
           + "\017AccessoryWidget\0226\n"
           + "\013button_list\030\001 \001(\0132\037.google.apps.card.v1.ButtonListH\000B\010\n"
-          + "\006action\"\200\001\n"
-          + "\021GetMessageRequest\0221\n"
-          + "\004name\030\001 \001(\tB#\340A\002\372A\035\n"
-          + "\033chat.googleapis.com/Message\0228\n\r"
-          + "markup_syntax\030\003 \001(\0162\034.google.chat.v1.MarkupSyntaxB\003\340A\001\"]\n"
-          + "\024DeleteMessageRequest\0221\n"
-          + "\004name\030\001 \001(\tB#\340A\002\372A\035\n"
-          + "\033chat.googleapis.com/Message\022\022\n"
-          + "\005force\030\002 \001(\010B\003\340A\001\"\227\001\n"
-          + "\024UpdateMessageRequest\022-\n"
-          + "\007message\030\001 \001(\0132\027.google.chat.v1.MessageB\003\340A\002\0224\n"
+          + "\006action\"\202\001\n"
+          + "\021GetMessageRequest\0222\n"
+          + "\004name\030\001 \001(\tB$\342A\001\002\372A\035\n"
+          + "\033chat.googleapis.com/Message\0229\n\r"
+          + "markup_syntax\030\003"
+          + " \001(\0162\034.google.chat.v1.MarkupSyntaxB\004\342A\001\001\"_\n"
+          + "\024DeleteMessageRequest\0222\n"
+          + "\004name\030\001 \001(\tB$\342A\001\002\372A\035\n"
+          + "\033chat.googleapis.com/Message\022\023\n"
+          + "\005force\030\002 \001(\010B\004\342A\001\001\"\232\001\n"
+          + "\024UpdateMessageRequest\022.\n"
+          + "\007message\030\001 \001(\0132\027.google.chat.v1.MessageB\004\342A\001\002\0225\n"
           + "\013update_mask\030\002"
-          + " \001(\0132\032.google.protobuf.FieldMaskB\003\340A\002\022\032\n\r"
-          + "allow_missing\030\004 \001(\010B\003\340A\001\"\210\004\n"
-          + "\024CreateMessageRequest\0223\n"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\002\022\033\n\r"
+          + "allow_missing\030\004 \001(\010B\004\342A\001\001\"\217\004\n"
+          + "\024CreateMessageRequest\0224\n"
           + "\006parent\030\001 \001("
-          + "\tB#\340A\002\372A\035\022\033chat.googleapis.com/Message\022-\n"
-          + "\007message\030\004 \001(\0132\027.google.chat.v1.MessageB\003\340A\002\022\031\n\n"
-          + "thread_key\030\006 \001(\tB\005\030\001\340A\001\022\027\n\n"
-          + "request_id\030\007 \001(\tB\003\340A\001\022Z\n"
-          + "\024message_reply_option\030\010 \001(\01627.goo"
-          + "gle.chat.v1.CreateMessageRequest.MessageReplyOptionB\003\340A\001\022\027\n\n"
-          + "message_id\030\t \001(\tB\003\340A\001\022b\n"
+          + "\tB$\342A\001\002\372A\035\022\033chat.googleapis.com/Message\022.\n"
+          + "\007message\030\004"
+          + " \001(\0132\027.google.chat.v1.MessageB\004\342A\001\002\022\032\n\n"
+          + "thread_key\030\006 \001(\tB\006\030\001\342A\001\001\022\030\n\n"
+          + "request_id\030\007 \001(\tB\004\342A\001\001\022[\n"
+          + "\024message_reply_option\030\010 \001(\01627.google.chat."
+          + "v1.CreateMessageRequest.MessageReplyOptionB\004\342A\001\001\022\030\n\n"
+          + "message_id\030\t \001(\tB\004\342A\001\001\022c\n"
           + "#create_message_notification_options\030\n"
-          + " \001(\01320.google.chat.v1.CreateMessageNotificationOptionsB\003\340A\001\"\177\n"
+          + " \001(\01320.google.chat.v1.CreateMessageNotificationOptionsB\004\342A\001\001\"\177\n"
           + "\022MessageReplyOption\022$\n"
           + " MESSAGE_REPLY_OPTION_UNSPECIFIED\020\000\022(\n"
           + "$REPLY_MESSAGE_FALLBACK_TO_NEW_THREAD\020\001\022\031\n"
           + "\025REPLY_MESSAGE_OR_FAIL\020\002\"\362\001\n"
           + " CreateMessageNotificationOptions\022\\\n"
-          + "\021notification_type\030\001 \001(\0162A.google.chat.v1.CreateMe"
-          + "ssageNotificationOptions.NotificationType\"p\n"
+          + "\021notification_type\030\001"
+          + " \001(\0162A.google.chat.v1.CreateMessageNotificationOptions.NotificationType\"p\n"
           + "\020NotificationType\022\032\n"
           + "\026NOTIFICATION_TYPE_NONE\020\000\022\"\n"
           + "\036NOTIFICATION_TYPE_FORCE_NOTIFY\020\002\022\034\n"
-          + "\030NOTIFICATION_TYPE_SILENT\020\003\"\374\001\n"
-          + "\023ListMessagesRequest\0223\n"
+          + "\030NOTIFICATION_TYPE_SILENT\020\003\"\203\002\n"
+          + "\023ListMessagesRequest\0224\n"
           + "\006parent\030\001 \001("
-          + "\tB#\340A\002\372A\035\022\033chat.googleapis.com/Message\022\026\n"
-          + "\tpage_size\030\002 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\003 \001(\tB\003\340A\001\022\023\n"
-          + "\006filter\030\004 \001(\tB\003\340A\001\022\025\n"
-          + "\010order_by\030\005 \001(\tB\003\340A\001\022\031\n"
-          + "\014show_deleted\030\006 \001(\010B\003\340A\001\0228\n\r"
-          + "markup_syntax\030\t \001(\0162\034.google.chat.v1.MarkupSyntaxB\003\340A\001\"Z\n"
+          + "\tB$\342A\001\002\372A\035\022\033chat.googleapis.com/Message\022\027\n"
+          + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\003 \001(\tB\004\342A\001\001\022\024\n"
+          + "\006filter\030\004 \001(\tB\004\342A\001\001\022\026\n"
+          + "\010order_by\030\005 \001(\tB\004\342A\001\001\022\032\n"
+          + "\014show_deleted\030\006 \001(\010B\004\342A\001\001\0229\n\r"
+          + "markup_syntax\030\t \001(\0162\034.google.chat.v1.MarkupSyntaxB\004\342A\001\001\"Z\n"
           + "\024ListMessagesResponse\022)\n"
           + "\010messages\030\001 \003(\0132\027.google.chat.v1.Message\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\"\201\001\n"
-          + "\014DialogAction\022-\n"
-          + "\006dialog\030\001 \001(\0132\026.google.chat.v1.DialogB\003\340A\004H\000\0228\n\r"
-          + "action_status\030\002 \001(\0132\034.google.chat.v1.ActionStatusB\003\340A\004B\010\n"
-          + "\006action\"6\n"
-          + "\006Dialog\022,\n"
-          + "\004body\030\001 \001(\0132\031.google.apps.card.v1.CardB\003\340A\004\"F\n\n"
+          + "\017next_page_token\030\002 \001(\t\"\203\001\n"
+          + "\014DialogAction\022.\n"
+          + "\006dialog\030\001"
+          + " \001(\0132\026.google.chat.v1.DialogB\004\342A\001\004H\000\0229\n\r"
+          + "action_status\030\002"
+          + " \001(\0132\034.google.chat.v1.ActionStatusB\004\342A\001\004B\010\n"
+          + "\006action\"7\n"
+          + "\006Dialog\022-\n"
+          + "\004body\030\001 \001(\0132\031.google.apps.card.v1.CardB\004\342A\001\004\"v\n\n"
           + "CardWithId\022\017\n"
           + "\007card_id\030\001 \001(\t\022\'\n"
-          + "\004card\030\002 \001(\0132\031.google.apps.card.v1.Card\"\251\003\n"
-          + "\025SearchMessagesRequest\0221\n"
-          + "\006parent\030\001 \001(\tB!\340A\002\372A\033\n"
-          + "\031chat.googleapis.com/Space\022\023\n"
-          + "\006filter\030\002 \001(\tB\003\340A\002\022\026\n"
-          + "\tpage_size\030\003 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\004 \001(\tB\003\340A\001\022\025\n"
-          + "\010order_by\030\005 \001(\tB\003\340A\001\0228\n\r"
-          + "markup_syntax\030\006 \001(\0162\034.google.chat.v1.MarkupSyntaxB\003\340A\001\022K\n"
-          + "\004view\030\007"
-          + " \001(\01628.google.chat.v1.SearchMessagesRequest.SearchMessagesViewB\003\340A\001\"y\n"
+          + "\004card\030\002 \001(\0132\031.google.apps.card.v1.Card\022.\n\n"
+          + "owner_user\030\003 \001(\0132\024.google.chat.v1.UserB\004\342A\001\003\"\204\001\n"
+          + "\032ReplaceMessageCardsRequest\0222\n"
+          + "\004name\030\001 \001(\tB$\342A\001\002\372A\035\n"
+          + "\033chat.googleapis.com/Message\0222\n"
+          + "\010cards_v2\030\002"
+          + " \003(\0132\032.google.chat.v1.CardWithIdB\004\342A\001\001\"\035\n"
+          + "\033ReplaceMessageCardsResponse\"\260\003\n"
+          + "\025SearchMessagesRequest\0222\n"
+          + "\006parent\030\001 \001(\tB\"\342A\001\002\372A\033\n"
+          + "\031chat.googleapis.com/Space\022\024\n"
+          + "\006filter\030\002 \001(\tB\004\342A\001\002\022\027\n"
+          + "\tpage_size\030\003 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\004 \001(\tB\004\342A\001\001\022\026\n"
+          + "\010order_by\030\005 \001(\tB\004\342A\001\001\0229\n\r"
+          + "markup_syntax\030\006"
+          + " \001(\0162\034.google.chat.v1.MarkupSyntaxB\004\342A\001\001\022L\n"
+          + "\004view\030\007 \001(\01628.google.ch"
+          + "at.v1.SearchMessagesRequest.SearchMessagesViewB\004\342A\001\001\"y\n"
           + "\022SearchMessagesView\022$\n"
           + " SEARCH_MESSAGES_VIEW_UNSPECIFIED\020\000\022\036\n"
           + "\032SEARCH_MESSAGES_VIEW_BASIC\020\001\022\035\n"
@@ -335,13 +361,13 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
           + "\023SearchMessageResult\022(\n"
           + "\007message\030\001 \001(\0132\027.google.chat.v1.Message\022\021\n"
           + "\004read\030\003 \001(\010H\000\210\001\001\022P\n"
-          + "\022space_mute_setting\030\004"
-          + " \001(\01624.google.chat.v1.SpaceNotificationSetting.MuteSettingB\007\n"
+          + "\022space_mute_setting\030\004 \001(\01624.goog"
+          + "le.chat.v1.SpaceNotificationSetting.MuteSettingB\007\n"
           + "\005_readB\245\001\n"
-          + "\022com.google.chat.v1B\014MessageProtoP\001Z,cloud.go"
-          + "ogle.com/go/chat/apiv1/chatpb;chatpb\242\002\013D"
-          + "YNAPIProto\252\002\023Google.Apps.Chat.V1\312\002\023Googl"
-          + "e\\Apps\\Chat\\V1\352\002\026Google::Apps::Chat::V1b\006proto3"
+          + "\022com.google.chat.v1B\014MessageProtoP\001Z,cloud.google.com/go/cha"
+          + "t/apiv1/chatpb;chatpb\242\002\013DYNAPIProto\252\002\023Go"
+          + "ogle.Apps.Chat.V1\312\002\023Google\\Apps\\Chat\\V1\352"
+          + "\002\026Google::Apps::Chat::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -355,6 +381,7 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
               com.google.chat.v1.AttachmentProto.getDescriptor(),
               com.google.chat.v1.ContextualAddOnProto.getDescriptor(),
               com.google.chat.v1.DeletionMetadataProto.getDescriptor(),
+              com.google.chat.v1.ElementsProto.getDescriptor(),
               com.google.chat.v1.MarkupSyntaxProto.getDescriptor(),
               com.google.chat.v1.MatchedUrlProto.getDescriptor(),
               com.google.chat.v1.ReactionProto.getDescriptor(),
@@ -397,6 +424,7 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
               "QuotedMessageMetadata",
               "AttachedGifs",
               "AccessoryWidgets",
+              "Elements",
               "MarkupSyntax",
             });
     internal_static_google_chat_v1_AttachedGif_descriptor = getDescriptor().getMessageType(1);
@@ -546,10 +574,24 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_chat_v1_CardWithId_descriptor,
             new java.lang.String[] {
-              "CardId", "Card",
+              "CardId", "Card", "OwnerUser",
             });
-    internal_static_google_chat_v1_SearchMessagesRequest_descriptor =
+    internal_static_google_chat_v1_ReplaceMessageCardsRequest_descriptor =
         getDescriptor().getMessageType(18);
+    internal_static_google_chat_v1_ReplaceMessageCardsRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_chat_v1_ReplaceMessageCardsRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "CardsV2",
+            });
+    internal_static_google_chat_v1_ReplaceMessageCardsResponse_descriptor =
+        getDescriptor().getMessageType(19);
+    internal_static_google_chat_v1_ReplaceMessageCardsResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_chat_v1_ReplaceMessageCardsResponse_descriptor,
+            new java.lang.String[] {});
+    internal_static_google_chat_v1_SearchMessagesRequest_descriptor =
+        getDescriptor().getMessageType(20);
     internal_static_google_chat_v1_SearchMessagesRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_chat_v1_SearchMessagesRequest_descriptor,
@@ -557,7 +599,7 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
               "Parent", "Filter", "PageSize", "PageToken", "OrderBy", "MarkupSyntax", "View",
             });
     internal_static_google_chat_v1_SearchMessagesResponse_descriptor =
-        getDescriptor().getMessageType(19);
+        getDescriptor().getMessageType(21);
     internal_static_google_chat_v1_SearchMessagesResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_chat_v1_SearchMessagesResponse_descriptor,
@@ -565,7 +607,7 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
               "Results", "NextPageToken",
             });
     internal_static_google_chat_v1_SearchMessageResult_descriptor =
-        getDescriptor().getMessageType(20);
+        getDescriptor().getMessageType(22);
     internal_static_google_chat_v1_SearchMessageResult_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_chat_v1_SearchMessageResult_descriptor,
@@ -581,6 +623,7 @@ public final class MessageProto extends com.google.protobuf.GeneratedFile {
     com.google.chat.v1.AttachmentProto.getDescriptor();
     com.google.chat.v1.ContextualAddOnProto.getDescriptor();
     com.google.chat.v1.DeletionMetadataProto.getDescriptor();
+    com.google.chat.v1.ElementsProto.getDescriptor();
     com.google.chat.v1.MarkupSyntaxProto.getDescriptor();
     com.google.chat.v1.MatchedUrlProto.getDescriptor();
     com.google.chat.v1.ReactionProto.getDescriptor();

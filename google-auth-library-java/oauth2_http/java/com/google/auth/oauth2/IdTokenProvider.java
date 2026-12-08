@@ -36,31 +36,87 @@ import java.util.List;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-/** Interface for an Google OIDC token provider. This type represents a google issued OIDC token. */
+/**
+ * Interface for credentials that can issue Google-signed OpenID Connect (OIDC) {@link IdToken}
+ * instances.
+ *
+ * <p>Most callers should wrap a provider in {@link IdTokenCredentials} to cache, refresh, and
+ * attach tokens automatically rather than calling {@link #idTokenWithAudience(String, List)
+ * idTokenWithAudience} directly. Built-in implementations are {@link ServiceAccountCredentials},
+ * {@link ComputeEngineCredentials}, {@link ImpersonatedCredentials}, and {@link UserCredentials}
+ * (which ignores {@code targetAudience}). See {@link IdTokenCredentials} and <a
+ * href="https://docs.cloud.google.com/docs/authentication/get-id-token">Get an ID token</a> for
+ * credential-selection details.
+ *
+ * @see IdTokenCredentials
+ * @see IdToken
+ */
 @NullMarked
 public interface IdTokenProvider {
 
   /**
-   * Enum of various credential-specific options to apply to the token.
+   * Credential-specific options that customize the requested ID token.
    *
-   * <p><b>ComputeEngineCredentials</b>
-   *
-   * <ul>
-   *   <li>FORMAT_FULL
-   *   <li>LICENSES_TRUE
-   * </ul>
-   *
-   * <br>
-   * <b>ImpersonatedCredential</b>
+   * <p>Each {@link IdTokenProvider} honors only the options it supports and ignores all others:
    *
    * <ul>
-   *   <li>INCLUDE_EMAIL
+   *   <li>{@link ComputeEngineCredentials}: {@link #FORMAT_FULL FORMAT_FULL}, {@link #LICENSES_TRUE
+   *       LICENSES_TRUE}, and {@link #DISABLE_BOUND_ID_TOKEN DISABLE_BOUND_ID_TOKEN}
+   *   <li>{@link ImpersonatedCredentials}: {@link #INCLUDE_EMAIL INCLUDE_EMAIL}
+   *   <li>{@link ServiceAccountCredentials} (which includes {@code email} by default) and {@link
+   *       UserCredentials}: ignore all options
    * </ul>
    */
   public enum Option {
+    /**
+     * Requests Compute Engine project and VM metadata claims ({@code format=full}) from the <a
+     * href="https://docs.cloud.google.com/compute/docs/instances/verifying-instance-identity#request_signature">metadata
+     * server instance identity endpoint</a>. Defaults to omitted ({@code format=standard}, unless
+     * certificate binding is active, which automatically requests {@code format=full}). Supported
+     * only by {@link ComputeEngineCredentials}.
+     */
     FORMAT_FULL("formatFull"),
+    /**
+     * Requests VM license codes ({@code licenses=TRUE}, which also enables {@code format=full})
+     * from the <a
+     * href="https://docs.cloud.google.com/compute/docs/instances/verifying-instance-identity#request_signature">metadata
+     * server instance identity endpoint</a>. Defaults to omitted ({@code licenses=FALSE}).
+     * Supported only by {@link ComputeEngineCredentials}.
+     */
     LICENSES_TRUE("licensesTrue"),
-    INCLUDE_EMAIL("includeEmail");
+    /**
+     * Requests {@code email} and {@code email_verified} claims ({@code includeEmail=true}) via the
+     * IAM Credentials API's <a
+     * href="https://docs.cloud.google.com/iam/docs/reference/credentials/rest/v1/projects.serviceAccounts/generateIdToken#body.request_body.FIELDS.include_email">generateIdToken</a>
+     * method. Defaults to omitted ({@code includeEmail=false}). Supported only by {@link
+     * ImpersonatedCredentials}.
+     */
+    INCLUDE_EMAIL("includeEmail"),
+    /**
+     * Requests an ID token that is not bound to the workload's agent identity certificate.
+     *
+     * <p>This option is only supported by {@link ComputeEngineCredentials}; other {@link
+     * IdTokenProvider} implementations do not request bound ID tokens and ignore this option.
+     *
+     * <p>When an agent identity certificate is available, {@link ComputeEngineCredentials} requests
+     * certificate-bound ID tokens by default. A bound ID token is only accepted by targets that
+     * authenticate the caller over mutual TLS (mTLS) with the same certificate. Pass this option
+     * for targets that are called over standard (non-mTLS) HTTPS, for example a Cloud Run service
+     * reached through its {@code *.run.app} URL or a custom domain.
+     *
+     * <p>Unlike the {@code GOOGLE_API_ENABLE_RUNTIME_BOUND_TOKEN=false} environment variable, which
+     * globally disables certificate-bound access tokens and ID tokens across the entire process,
+     * this option applies per call (or per {@link IdTokenCredentials} instance) and leaves access
+     * tokens and other ID token requests bound. If this option is not set, the library decides
+     * whether to bind the ID token. Currently, it is bound whenever an agent identity certificate
+     * is available and token binding is not globally disabled by {@code
+     * GOOGLE_API_ENABLE_RUNTIME_BOUND_TOKEN=false}.
+     *
+     * <p>For more information, see <a
+     * href="https://docs.cloud.google.com/java/getting-started/getting-started-with-google-auth-library#request-unbound-id-tokens-for-specific-targets">Request
+     * unbound ID tokens for specific targets</a>.
+     */
+    DISABLE_BOUND_ID_TOKEN("disableBoundIdToken");
 
     private final String option;
 
@@ -68,21 +124,33 @@ public interface IdTokenProvider {
       this.option = option;
     }
 
+    /**
+     * Returns the string identifier for this option.
+     *
+     * @return the option identifier
+     */
     public String getOption() {
       return option;
     }
   }
 
   /**
-   * Returns a Google OpenID Token with the provided audience field.
+   * Requests a new Google-signed OpenID Connect (OIDC) ID token for the given target audience
+   * without caching.
    *
-   * @param targetAudience List of audiences the issued ID Token should be valid for. targetAudience
-   *     accepts a single string value (multiple audiences are not supported)
-   * @param options List of Credential specific options for for the token. For example, an IDToken
-   *     for a ComputeEngineCredential can return platform specific claims if
-   *     "ComputeEngineCredentials.ID_TOKEN_FORMAT_FULL" is provided as a list option.
-   * @throws IOException if token creation fails
-   * @return IdToken object which includes the raw id_token, expiration and audience.
+   * <p>All built-in providers except {@link UserCredentials} require a non-null {@code
+   * targetAudience} and set it as the token's {@code aud} (audience) claim identifying the target
+   * service. {@code UserCredentials} ignores {@code targetAudience} and sets {@code aud} to the
+   * login app's OAuth client ID instead.
+   *
+   * @param targetAudience the single target audience string for the issued ID token (for example, a
+   *     Cloud Run service URL). Multiple audiences are not supported. Ignored by {@link
+   *     UserCredentials}.
+   * @param options optional provider-specific options, or {@code null} to use provider defaults.
+   *     Unsupported options are ignored.
+   * @return the issued {@link IdToken}, including the encoded JSON Web Token (JWT) and its
+   *     expiration time
+   * @throws IOException if requesting or parsing the ID token fails
    */
   IdToken idTokenWithAudience(@Nullable String targetAudience, @Nullable List<Option> options)
       throws IOException;

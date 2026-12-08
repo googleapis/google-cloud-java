@@ -188,6 +188,18 @@
         }
       }
     },
+    "FeaturedContentRuleService": {
+      "clients": {
+        "grpc": {
+          "libraryClient": "FeaturedContentRuleServiceClient",
+          "rpcs": {
+            "ListFeaturedContentRules": {
+              "methods": ["listFeaturedContentRules", "listFeaturedContentRules", "listFeaturedContentRules", "listFeaturedContentRulesPagedCallable", "listFeaturedContentRulesCallable"]
+            }
+          }
+        }
+      }
+    },
     "FeedsService": {
       "clients": {
         "grpc": {
@@ -411,6 +423,21 @@
           "rpcs": {
             "ListRuleExecutionErrors": {
               "methods": ["listRuleExecutionErrors", "listRuleExecutionErrors", "listRuleExecutionErrors", "listRuleExecutionErrorsPagedCallable", "listRuleExecutionErrorsCallable"]
+            }
+          }
+        }
+      }
+    },
+    "SearchService": {
+      "clients": {
+        "grpc": {
+          "libraryClient": "SearchServiceClient",
+          "rpcs": {
+            "ListSearchedResults": {
+              "methods": ["listSearchedResults", "listSearchedResults", "listSearchedResults", "listSearchedResultsPagedCallable", "listSearchedResultsCallable"]
+            },
+            "Search": {
+              "methods": ["searchAsync", "searchAsync", "searchAsync", "searchOperationCallable", "searchCallable"]
             }
           }
         }

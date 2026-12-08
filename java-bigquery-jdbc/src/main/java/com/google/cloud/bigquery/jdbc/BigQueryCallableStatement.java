@@ -16,6 +16,7 @@
 
 package com.google.cloud.bigquery.jdbc;
 
+import com.google.cloud.Tuple;
 import com.google.cloud.bigquery.StandardSQLTypeName;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.exception.BigQueryJdbcSqlFeatureNotSupportedException;
@@ -43,7 +44,8 @@ import java.util.Calendar;
 import java.util.Map;
 
 class BigQueryCallableStatement extends BigQueryPreparedStatement implements CallableStatement {
-  private final BigQueryJdbcCustomLogger LOG = new BigQueryJdbcCustomLogger(this.toString());
+  private static final BigQueryJdbcCustomLogger LOG =
+      new BigQueryJdbcCustomLogger(BigQueryCallableStatement.class.getName());
   private boolean lastReadWasNull = false;
 
   private Object getParameterAndTrackNull(int parameterIndex) throws SQLException {
@@ -62,7 +64,7 @@ class BigQueryCallableStatement extends BigQueryPreparedStatement implements Cal
 
   BigQueryCallableStatement(BigQueryConnection connection, String callableStmtSql)
       throws SQLException {
-    super(connection, callableStmtSql);
+    super(connection, callableStmtSql, false);
     LOG.finer("++enter++");
   }
 
@@ -480,14 +482,12 @@ class BigQueryCallableStatement extends BigQueryPreparedStatement implements Cal
 
   @Override
   public Timestamp getTimestamp(int parameterIndex, Calendar calendar) throws SQLException {
-    Timestamp ts = getTimestamp(parameterIndex);
-    return BigQueryTemporalUtility.convertTimestampWithCalendar(ts, calendar);
+    return getTimestamp(parameterIndex);
   }
 
   @Override
   public Timestamp getTimestamp(String parameterName, Calendar calendar) throws SQLException {
-    Timestamp ts = getTimestamp(parameterName);
-    return BigQueryTemporalUtility.convertTimestampWithCalendar(ts, calendar);
+    return getTimestamp(parameterName);
   }
 
   @Override
@@ -795,6 +795,12 @@ class BigQueryCallableStatement extends BigQueryPreparedStatement implements Cal
       setNull(parameterName, Types.OTHER);
       return;
     }
+    Tuple<Object, Class<?>> binding = BigQueryParameterHandler.bindingForJavaTime(value);
+    if (binding != null) {
+      this.parameterHandler.setParameter(
+          parameterName, binding.x(), binding.y(), BigQueryStatementParameterType.IN, 0);
+      return;
+    }
     this.parameterHandler.setParameter(
         parameterName, value, value.getClass(), BigQueryStatementParameterType.IN, 0);
   }
@@ -860,7 +866,7 @@ class BigQueryCallableStatement extends BigQueryPreparedStatement implements Cal
     checkClosed();
     this.parameterHandler.setParameter(
         parameterName,
-        value == null ? null : BigQueryTemporalUtility.convertTimeWithCalendar(value, calendar),
+        value == null ? null : BigQueryTemporalUtility.convertTimeToCalendar(value, calendar),
         Time.class,
         BigQueryStatementParameterType.IN,
         0);
@@ -877,12 +883,7 @@ class BigQueryCallableStatement extends BigQueryPreparedStatement implements Cal
   public void setTimestamp(String parameterName, Timestamp value, Calendar calendar)
       throws SQLException {
     checkClosed();
-    this.parameterHandler.setParameter(
-        parameterName,
-        BigQueryTemporalUtility.convertTimestampWithCalendar(value, calendar),
-        Timestamp.class,
-        BigQueryStatementParameterType.IN,
-        0);
+    setTimestamp(parameterName, value);
   }
 
   @Override

@@ -89,6 +89,14 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_apihub_v1_PluginInstance_AdditionalConfigEntry_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_apihub_v1_PluginInstance_SourceEnvironmentsConfigEntry_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_apihub_v1_PluginInstance_SourceEnvironmentsConfigEntry_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_apihub_v1_SourceEnvironment_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_apihub_v1_SourceEnvironment_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_apihub_v1_CurationConfig_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_apihub_v1_CurationConfig_fieldAccessorTable;
@@ -172,6 +180,14 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
       internal_static_google_cloud_apihub_v1_DeletePluginInstanceRequest_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_apihub_v1_DeletePluginInstanceRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_apihub_v1_ManagePluginInstanceSourceDataRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_apihub_v1_ManagePluginInstanceSourceDataRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_apihub_v1_ManagePluginInstanceSourceDataResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_apihub_v1_ManagePluginInstanceSourceDataResponse_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor getDescriptor() {
     return descriptor;
@@ -188,43 +204,45 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
           + "roto\032\037google/api/field_behavior.proto\032\031g"
           + "oogle/api/resource.proto\032*google/cloud/apihub/v1/common_fields.proto\032#google/lon"
           + "grunning/operations.proto\032\033google/protobuf/empty.proto\032"
-          + " google/protobuf/field_mask.proto\032\037google/protobuf/timestamp.proto\"\320\013\n"
-          + "\006Plugin\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\010\022\031\n"
-          + "\014display_name\030\002 \001(\tB\003\340A\002\022:\n"
-          + "\004type\030\003 \001(\0132\'.googl"
-          + "e.cloud.apihub.v1.AttributeValuesB\003\340A\001\022\030\n"
-          + "\013description\030\004 \001(\tB\003\340A\001\0228\n"
-          + "\005state\030\005 \001(\0162$.google.cloud.apihub.v1.Plugin.StateB\003\340A\003\022I\n"
-          + "\016ownership_type\030\006"
-          + " \001(\0162,.google.cloud.apihub.v1.Plugin.OwnershipTypeB\003\340A\003\022K\n"
-          + "\017hosting_service\030\007"
-          + " \001(\0132-.google.cloud.apihub.v1.Plugin.HostingServiceB\003\340A\001\022G\n"
+          + " google/protobuf/field_mask.proto\032\037google/protobuf/timestamp.proto\"\343\013\n"
+          + "\006Plugin\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022\032\n"
+          + "\014display_name\030\002 \001(\tB\004\342A\001\002\022;\n"
+          + "\004type\030\003 \001(\0132\'.goo"
+          + "gle.cloud.apihub.v1.AttributeValuesB\004\342A\001\001\022\031\n"
+          + "\013description\030\004 \001(\tB\004\342A\001\001\0229\n"
+          + "\005state\030\005 "
+          + "\001(\0162$.google.cloud.apihub.v1.Plugin.StateB\004\342A\001\003\022J\n"
+          + "\016ownership_type\030\006 \001(\0162,.google"
+          + ".cloud.apihub.v1.Plugin.OwnershipTypeB\004\342A\001\003\022L\n"
+          + "\017hosting_service\030\007 \001(\0132-.google.cl"
+          + "oud.apihub.v1.Plugin.HostingServiceB\004\342A\001\001\022H\n"
           + "\016actions_config\030\010"
-          + " \003(\0132*.google.cloud.apihub.v1.PluginActionConfigB\003\340A\001\022A\n\r"
+          + " \003(\0132*.google.cloud.apihub.v1.PluginActionConfigB\004\342A\001\001\022B\n\r"
           + "documentation\030\t"
-          + " \001(\0132%.google.cloud.apihub.v1.DocumentationB\003\340A\001\022D\n"
-          + "\017plugin_category\030\013 \001(\0162"
-          + "&.google.cloud.apihub.v1.PluginCategoryB\003\340A\001\022K\n"
-          + "\017config_template\030\014 \001(\0132-.google.c"
-          + "loud.apihub.v1.Plugin.ConfigTemplateB\003\340A\001\0224\n"
+          + " \001(\0132%.google.cloud.apihub.v1.DocumentationB\004\342A\001\001\022E\n"
+          + "\017plugin_category\030\013"
+          + " \001(\0162&.google.cloud.apihub.v1.PluginCategoryB\004\342A\001\001\022L\n"
+          + "\017config_template\030\014 \001(\0132"
+          + "-.google.cloud.apihub.v1.Plugin.ConfigTemplateB\004\342A\001\001\0225\n"
           + "\013create_time\030\r"
-          + " \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0224\n"
-          + "\013update_time\030\016 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022>\n"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
+          + "\013update_time\030\016"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022?\n"
           + "\014gateway_type\030\017"
-          + " \001(\0162#.google.cloud.apihub.v1.GatewayTypeB\003\340A\001\032*\n"
-          + "\016HostingService\022\030\n"
-          + "\013service_uri\030\001 \001(\tB\003\340A\001\032\374\002\n"
-          + "\016ConfigTemplate\022c\n"
-          + "\024auth_config_template\030\001 \001(\0132@.google.clou"
-          + "d.apihub.v1.Plugin.ConfigTemplate.AuthConfigTemplateB\003\340A\001\022W\n"
-          + "\032additional_config_template\030\002"
-          + " \003(\0132..google.cloud.apihub.v1.ConfigVariableTemplateB\003\340A\001\032\253\001\n"
-          + "\022AuthConfigTemplate\022C\n"
+          + " \001(\0162#.google.cloud.apihub.v1.GatewayTypeB\004\342A\001\001\032+\n"
+          + "\016HostingService\022\031\n"
+          + "\013service_uri\030\001 \001(\tB\004\342A\001\001\032\200\003\n"
+          + "\016ConfigTemplate\022d\n"
+          + "\024auth_config_template\030\001 \001("
+          + "\0132@.google.cloud.apihub.v1.Plugin.ConfigTemplate.AuthConfigTemplateB\004\342A\001\001\022X\n"
+          + "\032additional_config_template\030\002 \003(\0132..google.c"
+          + "loud.apihub.v1.ConfigVariableTemplateB\004\342A\001\001\032\255\001\n"
+          + "\022AuthConfigTemplate\022D\n"
           + "\024supported_auth_types\030\001 \003(\0162"
-          + " .google.cloud.apihub.v1.AuthTypeB\003\340A\002\022P\n"
-          + "\017service_account\030\002 \001(\01322.google.cloud.a"
-          + "pihub.v1.GoogleServiceAccountConfigB\003\340A\001\"9\n"
+          + " .google.cloud.apihub.v1.AuthTypeB\004\342A\001\002\022Q\n"
+          + "\017service_account\030\002 \001("
+          + "\01322.google.cloud.apihub.v1.GoogleServiceAccountConfigB\004\342A\001\001\"9\n"
           + "\005State\022\025\n"
           + "\021STATE_UNSPECIFIED\020\000\022\013\n"
           + "\007ENABLED\020\001\022\014\n"
@@ -233,45 +251,45 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
           + "\032OWNERSHIP_TYPE_UNSPECIFIED\020\000\022\020\n"
           + "\014SYSTEM_OWNED\020\001\022\016\n\n"
           + "USER_OWNED\020\002:l\352Ai\n"
-          + "\034apihub.googleapis.com/Plugin\0228projects/{project}/lo"
-          + "cations/{location}/plugins/{plugin}*\007plugins2\006plugin\"\261\002\n"
-          + "\022PluginActionConfig\022\017\n"
-          + "\002id\030\001 \001(\tB\003\340A\002\022\031\n"
-          + "\014display_name\030\002 \001(\tB\003\340A\002\022\030\n"
-          + "\013description\030\003 \001(\tB\003\340A\002\022Q\n"
-          + "\014trigger_mode\030\004"
-          + " \001(\01626.google.cloud.apihub.v1.PluginActionConfig.TriggerModeB\003\340A\002\"\201\001\n"
+          + "\034apihub.googleapis.com/Plugin\0228pr"
+          + "ojects/{project}/locations/{location}/plugins/{plugin}*\007plugins2\006plugin\"\265\002\n"
+          + "\022PluginActionConfig\022\020\n"
+          + "\002id\030\001 \001(\tB\004\342A\001\002\022\032\n"
+          + "\014display_name\030\002 \001(\tB\004\342A\001\002\022\031\n"
+          + "\013description\030\003 \001(\tB\004\342A\001\002\022R\n"
+          + "\014trigger_mode\030\004 \001(\01626.google.c"
+          + "loud.apihub.v1.PluginActionConfig.TriggerModeB\004\342A\001\002\"\201\001\n"
           + "\013TriggerMode\022\034\n"
           + "\030TRIGGER_MODE_UNSPECIFIED\020\000\022\035\n"
           + "\031API_HUB_ON_DEMAND_TRIGGER\020\001\022\034\n"
           + "\030API_HUB_SCHEDULE_TRIGGER\020\002\022\027\n"
-          + "\023NON_API_HUB_MANAGED\020\003\"F\n"
-          + "\020GetPluginRequest\0222\n"
-          + "\004name\030\001 \001(\tB$\340A\002\372A\036\n"
-          + "\034apihub.googleapis.com/Plugin\"I\n"
-          + "\023EnablePluginRequest\0222\n"
-          + "\004name\030\001 \001(\tB$\340A\002\372A\036\n"
+          + "\023NON_API_HUB_MANAGED\020\003\"G\n"
+          + "\020GetPluginRequest\0223\n"
+          + "\004name\030\001 \001(\tB%\342A\001\002\372A\036\n"
           + "\034apihub.googleapis.com/Plugin\"J\n"
-          + "\024DisablePluginRequest\0222\n"
-          + "\004name\030\001 \001(\tB$\340A\002\372A\036\n"
-          + "\034apihub.googleapis.com/Plugin\"\251\005\n"
-          + "\024PluginInstanceAction\022K\n"
-          + "\023hub_instance_action\030\006 \001(\0132\'."
-          + "google.cloud.apihub.v1.ExecutionStatusB\003\340A\001H\000\022\026\n"
-          + "\taction_id\030\001 \001(\tB\003\340A\002\022F\n"
-          + "\005state\030\002"
-          + " \001(\01622.google.cloud.apihub.v1.PluginInstanceAction.StateB\003\340A\003\022%\n"
-          + "\030schedule_cron_expression\030\004 \001(\tB\003\340A\001\022D\n"
-          + "\017curation_config\030\005"
-          + " \001(\0132&.google.cloud.apihub.v1.CurationConfigB\003\340A\001\022\037\n"
-          + "\022schedule_time_zone\030\007 \001(\tB\003\340A\001\022\034\n"
-          + "\017service_account\030\010 \001(\tB\003\340A\001\022Y\n"
-          + "\017resource_config\030\t \001(\0132;.google.cloud.apihub"
-          + ".v1.PluginInstanceAction.ResourceConfigB\003\340A\003\032i\n"
-          + "\016ResourceConfig\022<\n"
-          + "\013action_type\030\001 "
-          + "\001(\0162\".google.cloud.apihub.v1.ActionTypeB\003\340A\003\022\031\n"
-          + "\014pubsub_topic\030\002 \001(\tB\003\340A\003\"a\n"
+          + "\023EnablePluginRequest\0223\n"
+          + "\004name\030\001 \001(\tB%\342A\001\002\372A\036\n"
+          + "\034apihub.googleapis.com/Plugin\"K\n"
+          + "\024DisablePluginRequest\0223\n"
+          + "\004name\030\001 \001(\tB%\342A\001\002\372A\036\n"
+          + "\034apihub.googleapis.com/Plugin\"\263\005\n"
+          + "\024PluginInstanceAction\022L\n"
+          + "\023hub_instance_action\030\006"
+          + " \001(\0132\'.google.cloud.apihub.v1.ExecutionStatusB\004\342A\001\001H\000\022\027\n"
+          + "\taction_id\030\001 \001(\tB\004\342A\001\002\022G\n"
+          + "\005state\030\002 \001(\01622.googl"
+          + "e.cloud.apihub.v1.PluginInstanceAction.StateB\004\342A\001\003\022&\n"
+          + "\030schedule_cron_expression\030\004 \001(\tB\004\342A\001\001\022E\n"
+          + "\017curation_config\030\005 \001(\0132&.go"
+          + "ogle.cloud.apihub.v1.CurationConfigB\004\342A\001\001\022 \n"
+          + "\022schedule_time_zone\030\007 \001(\tB\004\342A\001\001\022\035\n"
+          + "\017service_account\030\010 \001(\tB\004\342A\001\001\022Z\n"
+          + "\017resource_config\030\t \001(\0132;.google.cloud.apihub.v1.Plu"
+          + "ginInstanceAction.ResourceConfigB\004\342A\001\003\032k\n"
+          + "\016ResourceConfig\022=\n"
+          + "\013action_type\030\001 \001(\0162\"."
+          + "google.cloud.apihub.v1.ActionTypeB\004\342A\001\003\022\032\n"
+          + "\014pubsub_topic\030\002 \001(\tB\004\342A\001\003\"a\n"
           + "\005State\022\025\n"
           + "\021STATE_UNSPECIFIED\020\000\022\013\n"
           + "\007ENABLED\020\001\022\014\n"
@@ -279,26 +297,32 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
           + "\010ENABLING\020\003\022\r\n"
           + "\tDISABLING\020\004\022\t\n"
           + "\005ERROR\020\005B\017\n\r"
-          + "action_status\"\372\006\n"
-          + "\016PluginInstance\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\010\022\031\n"
-          + "\014display_name\030\002 \001(\tB\003\340A\002\022<\n"
+          + "action_status\"\340\010\n"
+          + "\016PluginInstance\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022\032\n"
+          + "\014display_name\030\002 \001(\tB\004\342A\001\002\022=\n"
           + "\013auth_config\030\003"
-          + " \001(\0132\".google.cloud.apihub.v1.AuthConfigB\003\340A\001\022\\\n"
-          + "\021additional_config\030\004 \003(\0132<.google.cloud.api"
-          + "hub.v1.PluginInstance.AdditionalConfigEntryB\003\340A\001\022@\n"
+          + " \001(\0132\".google.cloud.apihub.v1.AuthConfigB\004\342A\001\001\022]\n"
+          + "\021additional_config\030\004 \003(\0132<.google.cloud.apih"
+          + "ub.v1.PluginInstance.AdditionalConfigEntryB\004\342A\001\001\022A\n"
           + "\005state\030\005"
-          + " \001(\0162,.google.cloud.apihub.v1.PluginInstance.StateB\003\340A\003\022\032\n\r"
-          + "error_message\030\006 \001(\tB\003\340A\003\022B\n"
-          + "\007actions\030\007 \003(\0132"
-          + ",.google.cloud.apihub.v1.PluginInstanceActionB\003\340A\002\0224\n"
-          + "\013create_time\030\t \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0224\n"
+          + " \001(\0162,.google.cloud.apihub.v1.PluginInstance.StateB\004\342A\001\003\022\033\n\r"
+          + "error_message\030\006 \001(\tB\004\342A\001\003\022C\n"
+          + "\007actions\030\007 \003("
+          + "\0132,.google.cloud.apihub.v1.PluginInstanceActionB\004\342A\001\002\0225\n"
+          + "\013create_time\030\t"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
           + "\013update_time\030\n"
-          + " \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022\036\n"
-          + "\021source_project_id\030\013 \001(\tB\003\340A\001\032_\n"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022\037\n"
+          + "\021source_project_id\030\013 \001(\tB\004\342A\001\001\022n\n"
+          + "\032source_environments_config\030\014 \003(\0132D.googl"
+          + "e.cloud.apihub.v1.PluginInstance.SourceEnvironmentsConfigEntryB\004\342A\001\001\032_\n"
           + "\025AdditionalConfigEntry\022\013\n"
           + "\003key\030\001 \001(\t\0225\n"
-          + "\005value\030\002 \001(\0132&.google.cloud.apihub.v1.ConfigVariable:\0028\001\"r\n"
+          + "\005value\030\002 \001(\0132&.google.cloud.apihub.v1.ConfigVariable:\0028\001\032j\n"
+          + "\035SourceEnvironmentsConfigEntry\022\013\n"
+          + "\003key\030\001 \001(\t\0228\n"
+          + "\005value\030\002 \001(\0132).google.cloud.apihub.v1.SourceEnvironment:\0028\001\"r\n"
           + "\005State\022\025\n"
           + "\021STATE_UNSPECIFIED\020\000\022\014\n"
           + "\010CREATING\020\001\022\n\n"
@@ -307,28 +331,37 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
           + "\005ERROR\020\004\022\n\n"
           + "\006FAILED\020\005\022\014\n"
           + "\010DELETING\020\006:\232\001\352A\226\001\n"
-          + "$apihub.googleapis.com/PluginInstance\022Mprojects/{project}/locations/{"
-          + "location}/plugins/{plugin}/instances/{in"
-          + "stance}*\017pluginInstances2\016pluginInstance\"\345\001\n"
-          + "\016CurationConfig\022U\n"
-          + "\017custom_curation\030\002"
-          + " \001(\01325.google.cloud.apihub.v1.CurationConfig.CustomCurationB\003\340A\001H\000\022@\n\r"
-          + "curation_type\030\001"
-          + " \001(\0162$.google.cloud.apihub.v1.CurationTypeB\003\340A\002\032\'\n"
-          + "\016CustomCuration\022\025\n"
-          + "\010curation\030\001 \001(\tB\003\340A\002B\021\n"
-          + "\017curation_config\"\320\004\n"
-          + "\017ExecutionStatus\022c\n"
-          + "\027current_execution_state\030\001"
-          + " \001(\0162=.google.cloud.apihub.v1.ExecutionStatus.CurrentExecutionStateB\003\340A\003\022R\n"
-          + "\016last_execution\030\002 \001(\01325.google.cloud.apihub."
-          + "v1.ExecutionStatus.LastExecutionB\003\340A\003\032\243\002\n\r"
-          + "LastExecution\022Q\n"
-          + "\006result\030\001 \001(\0162<.google"
-          + ".cloud.apihub.v1.ExecutionStatus.LastExecution.ResultB\003\340A\003\022\032\n\r"
-          + "error_message\030\002 \001(\tB\003\340A\003\0223\n\n"
-          + "start_time\030\003 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0221\n"
-          + "\010end_time\030\004 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\";\n"
+          + "$apihub.googleapis.com/PluginInstance\022Mprojects/{project}/locations/{location}/plug"
+          + "ins/{plugin}/instances/{instance}*\017pluginInstances2\016pluginInstance\"\303\001\n"
+          + "\021SourceEnvironment\022 \n"
+          + "\022source_environment\030\001 \001(\tB\004\342A\001\002\022\036\n"
+          + "\026source_environment_uri\030\003 \001(\t\0225\n"
+          + "\013create_time\030\004"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\001\0225\n"
+          + "\013update_time\030\005"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\001\"\350\001\n"
+          + "\016CurationConfig\022V\n"
+          + "\017custom_curation\030\002 \001(\01325.google.cl"
+          + "oud.apihub.v1.CurationConfig.CustomCurationB\004\342A\001\001H\000\022A\n\r"
+          + "curation_type\030\001 \001(\0162$.goo"
+          + "gle.cloud.apihub.v1.CurationTypeB\004\342A\001\002\032(\n"
+          + "\016CustomCuration\022\026\n"
+          + "\010curation\030\001 \001(\tB\004\342A\001\002B\021\n"
+          + "\017curation_config\"\365\004\n"
+          + "\017ExecutionStatus\022d\n"
+          + "\027current_execution_state\030\001 \001(\0162=.googl"
+          + "e.cloud.apihub.v1.ExecutionStatus.CurrentExecutionStateB\004\342A\001\003\022S\n"
+          + "\016last_execution\030\002"
+          + " \001(\01325.google.cloud.apihub.v1.ExecutionStatus.LastExecutionB\004\342A\001\003\032\306\002\n\r"
+          + "LastExecution\022R\n"
+          + "\006result\030\001 \001(\0162<.google.cloud.apih"
+          + "ub.v1.ExecutionStatus.LastExecution.ResultB\004\342A\001\003\022\033\n\r"
+          + "error_message\030\002 \001(\tB\004\342A\001\003\0224\n"
+          + "\n"
+          + "start_time\030\003 \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0222\n"
+          + "\010end_time\030\004"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022\035\n"
+          + "\017result_metadata\030\005 \001(\tB\004\342A\001\003\";\n"
           + "\006Result\022\026\n"
           + "\022RESULT_UNSPECIFIED\020\000\022\r\n"
           + "\tSUCCEEDED\020\001\022\n\n"
@@ -336,72 +369,94 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
           + "\025CurrentExecutionState\022\'\n"
           + "#CURRENT_EXECUTION_STATE_UNSPECIFIED\020\000\022\013\n"
           + "\007RUNNING\020\001\022\017\n"
-          + "\013NOT_RUNNING\020\002\"\230\001\n"
-          + "\023CreatePluginRequest\0224\n"
+          + "\013NOT_RUNNING\020\002\"\233\001\n"
+          + "\023CreatePluginRequest\0225\n"
           + "\006parent\030\001 \001("
-          + "\tB$\340A\002\372A\036\022\034apihub.googleapis.com/Plugin\022\026\n"
-          + "\tplugin_id\030\002 \001(\tB\003\340A\001\0223\n"
-          + "\006plugin\030\003 \001(\0132\036.google.cloud.apihub.v1.PluginB\003\340A\002\"I\n"
-          + "\023DeletePluginRequest\0222\n"
-          + "\004name\030\001 \001(\tB$\340A\002\372A\036\n"
-          + "\034apihub.googleapis.com/Plugin\"\220\001\n"
-          + "\022ListPluginsRequest\0224\n"
+          + "\tB%\342A\001\002\372A\036\022\034apihub.googleapis.com/Plugin\022\027\n"
+          + "\tplugin_id\030\002 \001(\tB\004\342A\001\001\0224\n"
+          + "\006plugin\030\003 \001(\0132\036.google.cloud.apihub.v1.PluginB\004\342A\001\002\"J\n"
+          + "\023DeletePluginRequest\0223\n"
+          + "\004name\030\001 \001(\tB%\342A\001\002\372A\036\n"
+          + "\034apihub.googleapis.com/Plugin\"\224\001\n"
+          + "\022ListPluginsRequest\0225\n"
           + "\006parent\030\001 \001("
-          + "\tB$\340A\002\372A\036\022\034apihub.googleapis.com/Plugin\022\023\n"
-          + "\006filter\030\002 \001(\tB\003\340A\001\022\026\n"
-          + "\tpage_size\030\003 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\004 \001(\tB\003\340A\001\"_\n"
+          + "\tB%\342A\001\002\372A\036\022\034apihub.googleapis.com/Plugin\022\024\n"
+          + "\006filter\030\002 \001(\tB\004\342A\001\001\022\027\n"
+          + "\tpage_size\030\003 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\004 \001(\tB\004\342A\001\001\"_\n"
           + "\023ListPluginsResponse\022/\n"
           + "\007plugins\030\001 \003(\0132\036.google.cloud.apihub.v1.Plugin\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\"\272\001\n"
-          + "\033CreatePluginInstanceRequest\0224\n"
-          + "\006parent\030\001 \001(\tB$\340A\002\372A\036\n"
-          + "\034apihub.googleapis.com/Plugin\022\037\n"
-          + "\022plugin_instance_id\030\002 \001(\tB\003\340A\001\022D\n"
-          + "\017plugin_instance\030\003"
-          + " \001(\0132&.google.cloud.apihub.v1.PluginInstanceB\003\340A\002\"\265\001\n"
-          + "\"ExecutePluginInstanceActionRequest\022:\n"
-          + "\004name\030\001 \001(\tB,\340A\002\372A&\n"
-          + "$apihub.googleapis.com/PluginInstance\022S\n"
+          + "\017next_page_token\030\002 \001(\t\"\275\001\n"
+          + "\033CreatePluginInstanceRequest\0225\n"
+          + "\006parent\030\001 \001(\tB%\342A\001\002\372A\036\n"
+          + "\034apihub.googleapis.com/Plugin\022 \n"
+          + "\022plugin_instance_id\030\002 \001(\tB\004\342A\001\001\022E\n"
+          + "\017plugin_instance\030\003 \001(\0132"
+          + "&.google.cloud.apihub.v1.PluginInstanceB\004\342A\001\002\"\267\001\n"
+          + "\"ExecutePluginInstanceActionRequest\022;\n"
+          + "\004name\030\001 \001(\tB-\342A\001\002\372A&\n"
+          + "$apihub.googleapis.com/PluginInstance\022T\n"
           + "\027action_execution_detail\030\002"
-          + " \001(\0132-.google.cloud.apihub.v1.ActionExecutionDetailB\003\340A\002\"/\n"
-          + "\025ActionExecutionDetail\022\026\n"
-          + "\taction_id\030\001 \001(\tB\003\340A\002\"%\n"
-          + "#ExecutePluginInstanceActionResponse\"V\n"
-          + "\030GetPluginInstanceRequest\022:\n"
-          + "\004name\030\001 \001(\tB,\340A\002\372A&\n"
-          + "$apihub.googleapis.com/PluginInstance\"\240\001\n"
-          + "\032ListPluginInstancesRequest\022<\n"
+          + " \001(\0132-.google.cloud.apihub.v1.ActionExecutionDetailB\004\342A\001\002\"0\n"
+          + "\025ActionExecutionDetail\022\027\n"
+          + "\taction_id\030\001 \001(\tB\004\342A\001\002\"%\n"
+          + "#ExecutePluginInstanceActionResponse\"W\n"
+          + "\030GetPluginInstanceRequest\022;\n"
+          + "\004name\030\001 \001(\tB-\342A\001\002\372A&\n"
+          + "$apihub.googleapis.com/PluginInstance\"\244\001\n"
+          + "\032ListPluginInstancesRequest\022=\n"
           + "\006parent\030\001 \001("
-          + "\tB,\340A\002\372A&\022$apihub.googleapis.com/PluginInstance\022\023\n"
-          + "\006filter\030\002 \001(\tB\003\340A\001\022\026\n"
-          + "\tpage_size\030\003 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\004 \001(\tB\003\340A\001\"x\n"
+          + "\tB-\342A\001\002\372A&\022$apihub.googleapis.com/PluginInstance\022\024\n"
+          + "\006filter\030\002 \001(\tB\004\342A\001\001\022\027\n"
+          + "\tpage_size\030\003 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\004 \001(\tB\004\342A\001\001\"x\n"
           + "\033ListPluginInstancesResponse\022@\n"
           + "\020plugin_instances\030\001"
           + " \003(\0132&.google.cloud.apihub.v1.PluginInstance\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\"w\n"
-          + "!EnablePluginInstanceActionRequest\022:\n"
-          + "\004name\030\001 \001(\tB,\340A\002\372A&\n"
-          + "$apihub.googleapis.com/PluginInstance\022\026\n"
-          + "\taction_id\030\002 \001(\tB\003\340A\002\"$\n"
-          + "\"EnablePluginInstanceActionResponse\"x\n"
-          + "\"DisablePluginInstanceActionRequest\022:\n"
-          + "\004name\030\001 \001(\tB,\340A\002\372A&\n"
-          + "$apihub.googleapis.com/PluginInstance\022\026\n"
-          + "\taction_id\030\002 \001(\tB\003\340A\002\"%\n"
-          + "#DisablePluginInstanceActionResponse\"\231\001\n"
-          + "\033UpdatePluginInstanceRequest\022D\n"
-          + "\017plugin_instance\030\001"
-          + " \001(\0132&.google.cloud.apihub.v1.PluginInstanceB\003\340A\002\0224\n"
-          + "\013update_mask\030\002 \001(\0132\032.google.protobuf.FieldMaskB\003\340A\001\"Y\n"
-          + "\033DeletePluginInstanceRequest\022:\n"
-          + "\004name\030\001 \001(\tB,\340A\002\372A&\n"
-          + "$apihub.googleapis.com/PluginInstance*S\n\n"
+          + "\017next_page_token\030\002 \001(\t\"y\n"
+          + "!EnablePluginInstanceActionRequest\022;\n"
+          + "\004name\030\001 \001(\tB-\342A\001\002\372A&\n"
+          + "$apihub.googleapis.com/PluginInstance\022\027\n"
+          + "\taction_id\030\002 \001(\tB\004\342A\001\002\"$\n"
+          + "\"EnablePluginInstanceActionResponse\"z\n"
+          + "\"DisablePluginInstanceActionRequest\022;\n"
+          + "\004name\030\001 \001(\tB-\342A\001\002\372A&\n"
+          + "$apihub.googleapis.com/PluginInstance\022\027\n"
+          + "\taction_id\030\002 \001(\tB\004\342A\001\002\"%\n"
+          + "#DisablePluginInstanceActionResponse\"\233\001\n"
+          + "\033UpdatePluginInstanceRequest\022E\n"
+          + "\017plugin_instance\030\001 \001(\0132"
+          + "&.google.cloud.apihub.v1.PluginInstanceB\004\342A\001\002\0225\n"
+          + "\013update_mask\030\002"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\001\"Z\n"
+          + "\033DeletePluginInstanceRequest\022;\n"
+          + "\004name\030\001 \001(\tB-\342A\001\002\372A&\n"
+          + "$apihub.googleapis.com/PluginInstance\"\227\004\n"
+          + "%ManagePluginInstanceSourceDataRequest\022;\n"
+          + "\004name\030\001 \001(\tB-\342A\001\002\372A&\n"
+          + "$apihub.googleapis.com/PluginInstance\022_\n"
+          + "\tdata_type\030\002 \001(\0162F.goo"
+          + "gle.cloud.apihub.v1.ManagePluginInstanceSourceDataRequest.DataTypeB\004\342A\001\002\022Z\n"
+          + "\006action\030\003 \001(\0162D.google.cloud.apihub.v1.Manage"
+          + "PluginInstanceSourceDataRequest.ActionB\004\342A\001\002\022\033\n\r"
+          + "relative_path\030\004 \001(\tB\004\342A\001\002\022\022\n"
+          + "\004data\030\005 \001(\014B\004\342A\001\002\"\210\001\n"
+          + "\010DataType\022\031\n"
+          + "\025DATA_TYPE_UNSPECIFIED\020\000\022\035\n"
+          + "\031PROXY_DEPLOYMENT_MANIFEST\020\001\022\030\n"
+          + "\024ENVIRONMENT_MANIFEST\020\002\022\020\n"
+          + "\014PROXY_BUNDLE\020\003\022\026\n"
+          + "\022SHARED_FLOW_BUNDLE\020\004\"8\n"
+          + "\006Action\022\026\n"
+          + "\022ACTION_UNSPECIFIED\020\000\022\n\n"
+          + "\006UPLOAD\020\001\022\n"
+          + "\n"
+          + "\006DELETE\020\002\"(\n"
+          + "&ManagePluginInstanceSourceDataResponse*S\n\n"
           + "ActionType\022\033\n"
           + "\027ACTION_TYPE_UNSPECIFIED\020\000\022\021\n\r"
           + "SYNC_METADATA\020\001\022\025\n"
-          + "\021SYNC_RUNTIME_DATA\020\002*\314\001\n"
+          + "\021SYNC_RUNTIME_DATA\020\002*\373\001\n"
           + "\013GatewayType\022\034\n"
           + "\030GATEWAY_TYPE_UNSPECIFIED\020\000\022\027\n"
           + "\023APIGEE_X_AND_HYBRID\020\001\022\034\n"
@@ -410,80 +465,89 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
           + "\021CLOUD_API_GATEWAY\020\004\022\023\n"
           + "\017CLOUD_ENDPOINTS\020\005\022\021\n\r"
           + "API_DISCOVERY\020\006\022\n\n"
-          + "\006OTHERS\020\007*z\n"
+          + "\006OTHERS\020\007\022\023\n"
+          + "\017AWS_API_GATEWAY\020\010\022\030\n"
+          + "\024AZURE_API_MANAGEMENT\020\t*z\n"
           + "\014CurationType\022\035\n"
           + "\031CURATION_TYPE_UNSPECIFIED\020\000\022%\n"
           + "!DEFAULT_CURATION_FOR_API_METADATA\020\001\022$\n"
-          + " CUSTOM_CURATION_FOR_API_METADATA\020\0022\237\030\n"
+          + " CUSTOM_CURATION_FOR_API_METADATA\020\0022\244\033\n"
           + "\014ApiHubPlugin\022\221\001\n"
-          + "\tGetPlugin\022(.google.cloud.apihub.v1.GetPluginRequest\032\036.google"
-          + ".cloud.apihub.v1.Plugin\":\332A\004name\202\323\344\223\002-\022+"
-          + "/v1/{name=projects/*/locations/*/plugins/*}\022\241\001\n"
-          + "\014EnablePlugin\022+.google.cloud.apihub.v1.EnablePluginRequest\032\036.google.cloud"
-          + ".apihub.v1.Plugin\"D\332A\004name\202\323\344\223\0027\"2/v1/{n"
-          + "ame=projects/*/locations/*/plugins/*}:enable:\001*\022\244\001\n\r"
-          + "DisablePlugin\022,.google.cloud.apihub.v1.DisablePluginRequest\032\036.google"
-          + ".cloud.apihub.v1.Plugin\"E\332A\004name\202\323\344\223\0028\"3"
-          + "/v1/{name=projects/*/locations/*/plugins/*}:disable:\001*\022\262\001\n"
-          + "\014CreatePlugin\022+.google.cloud.apihub.v1.CreatePluginRequest\032\036.g"
-          + "oogle.cloud.apihub.v1.Plugin\"U\332A\027parent,"
-          + "plugin,plugin_id\202\323\344\223\0025\"+/v1/{parent=projects/*/locations/*}/plugins:\006plugin\022\244\001\n"
-          + "\013ListPlugins\022*.google.cloud.apihub.v1.Lis"
-          + "tPluginsRequest\032+.google.cloud.apihub.v1"
-          + ".ListPluginsResponse\"<\332A\006parent\202\323\344\223\002-\022+/"
-          + "v1/{parent=projects/*/locations/*}/plugins\022\303\001\n"
-          + "\014DeletePlugin\022+.google.cloud.apihu"
-          + "b.v1.DeletePluginRequest\032\035.google.longrunning.Operation\"g\312A*\n"
-          + "\025google.protobuf.Em"
-          + "pty\022\021OperationMetadata\332A\004name\202\323\344\223\002-*+/v1"
-          + "/{name=projects/*/locations/*/plugins/*}\022\217\002\n"
-          + "\024CreatePluginInstance\0223.google.cloud"
-          + ".apihub.v1.CreatePluginInstanceRequest\032\035.google.longrunning.Operation\"\242\001\312A#\n"
-          + "\016PluginInstance\022\021OperationMetadata\332A)parent,"
-          + "plugin_instance,plugin_instance_id\202\323\344\223\002J"
-          + "\"7/v1/{parent=projects/*/locations/*/plugins/*}/instances:\017plugin_instance\022\245\002\n"
-          + "\033ExecutePluginInstanceAction\022:.google.clou"
-          + "d.apihub.v1.ExecutePluginInstanceActionR"
-          + "equest\032\035.google.longrunning.Operation\"\252\001\312A8\n"
-          + "#ExecutePluginInstanceActionResponse"
-          + "\022\021OperationMetadata\332A\034name,action_execut"
-          + "ion_detail\202\323\344\223\002J\"E/v1/{name=projects/*/l"
-          + "ocations/*/plugins/*/instances/*}:executeAction:\001*\022\265\001\n"
-          + "\021GetPluginInstance\0220.google.cloud.apihub.v1.GetPluginInstanceReque"
-          + "st\032&.google.cloud.apihub.v1.PluginInstan"
-          + "ce\"F\332A\004name\202\323\344\223\0029\0227/v1/{name=projects/*/locations/*/plugins/*/instances/*}\022\310\001\n"
-          + "\023ListPluginInstances\0222.google.cloud.apihub"
-          + ".v1.ListPluginInstancesRequest\0323.google.cloud.apihub.v1.ListPluginInstancesRespo"
-          + "nse\"H\332A\006parent\202\323\344\223\0029\0227/v1/{parent=projec"
-          + "ts/*/locations/*/plugins/*}/instances\022\223\002\n"
-          + "\032EnablePluginInstanceAction\0229.google.cloud.apihub.v1.EnablePluginInstanceAction"
-          + "Request\032\035.google.longrunning.Operation\"\232\001\312A7\n"
-          + "\"EnablePluginInstanceActionResponse"
-          + "\022\021OperationMetadata\332A\016name,action_id\202\323\344\223"
-          + "\002I\"D/v1/{name=projects/*/locations/*/plugins/*/instances/*}:enableAction:\001*\022\227\002\n"
-          + "\033DisablePluginInstanceAction\022:.google.clo"
-          + "ud.apihub.v1.DisablePluginInstanceAction"
-          + "Request\032\035.google.longrunning.Operation\"\234\001\312A8\n"
-          + "#DisablePluginInstanceActionRespons"
-          + "e\022\021OperationMetadata\332A\016name,action_id\202\323\344"
-          + "\223\002J\"E/v1/{name=projects/*/locations/*/pl"
-          + "ugins/*/instances/*}:disableAction:\001*\022\363\001\n"
-          + "\024UpdatePluginInstance\0223.google.cloud.ap"
-          + "ihub.v1.UpdatePluginInstanceRequest\032&.go"
-          + "ogle.cloud.apihub.v1.PluginInstance\"~\332A\033"
-          + "plugin_instance,update_mask\202\323\344\223\002Z2G/v1/{"
-          + "plugin_instance.name=projects/*/location"
-          + "s/*/plugins/*/instances/*}:\017plugin_instance\022\337\001\n"
-          + "\024DeletePluginInstance\0223.google.cl"
-          + "oud.apihub.v1.DeletePluginInstanceRequest\032\035.google.longrunning.Operation\"s\312A*\n"
-          + "\025google.protobuf.Empty\022\021OperationMetadata\332"
-          + "A\004name\202\323\344\223\0029*7/v1/{name=projects/*/locat"
-          + "ions/*/plugins/*/instances/*}\032I\312A\025apihub"
-          + ".googleapis.com\322A.https://www.googleapis.com/auth/cloud-platformB\264\001\n"
-          + "\032com.google.cloud.apihub.v1B\022PluginServiceProtoP\001Z2c"
-          + "loud.google.com/go/apihub/apiv1/apihubpb"
-          + ";apihubpb\252\002\026Google.Cloud.ApiHub.V1\312\002\026Goo"
-          + "gle\\Cloud\\ApiHub\\V1\352\002\031Google::Cloud::ApiHub::V1b\006proto3"
+          + "\tGetPlugin\022(.google.cloud.apihub.v1.GetPluginRequest\032\036.google.cl"
+          + "oud.apihub.v1.Plugin\":\332A\004name\202\323\344\223\002-\022+/v1"
+          + "/{name=projects/*/locations/*/plugins/*}\022\241\001\n"
+          + "\014EnablePlugin\022+.google.cloud.apihub."
+          + "v1.EnablePluginRequest\032\036.google.cloud.ap"
+          + "ihub.v1.Plugin\"D\332A\004name\202\323\344\223\0027\"2/v1/{name"
+          + "=projects/*/locations/*/plugins/*}:enable:\001*\022\244\001\n\r"
+          + "DisablePlugin\022,.google.cloud.apihub.v1.DisablePluginRequest\032\036.google.cl"
+          + "oud.apihub.v1.Plugin\"E\332A\004name\202\323\344\223\0028\"3/v1"
+          + "/{name=projects/*/locations/*/plugins/*}:disable:\001*\022\262\001\n"
+          + "\014CreatePlugin\022+.google.cloud.apihub.v1.CreatePluginRequest\032\036.goog"
+          + "le.cloud.apihub.v1.Plugin\"U\332A\027parent,plu"
+          + "gin,plugin_id\202\323\344\223\0025\"+/v1/{parent=projects/*/locations/*}/plugins:\006plugin\022\244\001\n"
+          + "\013ListPlugins\022*.google.cloud.apihub.v1.ListPl"
+          + "uginsRequest\032+.google.cloud.apihub.v1.Li"
+          + "stPluginsResponse\"<\332A\006parent\202\323\344\223\002-\022+/v1/"
+          + "{parent=projects/*/locations/*}/plugins\022\303\001\n"
+          + "\014DeletePlugin\022+.google.cloud.apihub.v"
+          + "1.DeletePluginRequest\032\035.google.longrunning.Operation\"g\312A*\n"
+          + "\025google.protobuf.Empty"
+          + "\022\021OperationMetadata\332A\004name\202\323\344\223\002-*+/v1/{n"
+          + "ame=projects/*/locations/*/plugins/*}\022\217\002\n"
+          + "\024CreatePluginInstance\0223.google.cloud.ap"
+          + "ihub.v1.CreatePluginInstanceRequest\032\035.google.longrunning.Operation\"\242\001\312A#\n"
+          + "\016PluginInstance\022\021OperationMetadata\332A)parent,plu"
+          + "gin_instance,plugin_instance_id\202\323\344\223\002J\"7/"
+          + "v1/{parent=projects/*/locations/*/plugins/*}/instances:\017plugin_instance\022\245\002\n"
+          + "\033ExecutePluginInstanceAction\022:.google.cloud.a"
+          + "pihub.v1.ExecutePluginInstanceActionRequ"
+          + "est\032\035.google.longrunning.Operation\"\252\001\312A8\n"
+          + "#ExecutePluginInstanceActionResponse\022\021O"
+          + "perationMetadata\332A\034name,action_execution"
+          + "_detail\202\323\344\223\002J\"E/v1/{name=projects/*/loca"
+          + "tions/*/plugins/*/instances/*}:executeAction:\001*\022\265\001\n"
+          + "\021GetPluginInstance\0220.google.cloud.apihub.v1.GetPluginInstanceRequest\032"
+          + "&.google.cloud.apihub.v1.PluginInstance\""
+          + "F\332A\004name\202\323\344\223\0029\0227/v1/{name=projects/*/locations/*/plugins/*/instances/*}\022\310\001\n"
+          + "\023ListPluginInstances\0222.google.cloud.apihub.v1"
+          + ".ListPluginInstancesRequest\0323.google.cloud.apihub.v1.ListPluginInstancesResponse"
+          + "\"H\332A\006parent\202\323\344\223\0029\0227/v1/{parent=projects/*/locations/*/plugins/*}/instances\022\223\002\n"
+          + "\032EnablePluginInstanceAction\0229.google.cloud"
+          + ".apihub.v1.EnablePluginInstanceActionReq"
+          + "uest\032\035.google.longrunning.Operation\"\232\001\312A7\n"
+          + "\"EnablePluginInstanceActionResponse\022\021O"
+          + "perationMetadata\332A\016name,action_id\202\323\344\223\002I\""
+          + "D/v1/{name=projects/*/locations/*/plugins/*/instances/*}:enableAction:\001*\022\227\002\n"
+          + "\033DisablePluginInstanceAction\022:.google.cloud."
+          + "apihub.v1.DisablePluginInstanceActionReq"
+          + "uest\032\035.google.longrunning.Operation\"\234\001\312A8\n"
+          + "#DisablePluginInstanceActionResponse\022\021"
+          + "OperationMetadata\332A\016name,action_id\202\323\344\223\002J"
+          + "\"E/v1/{name=projects/*/locations/*/plugins/*/instances/*}:disableAction:\001*\022\363\001\n"
+          + "\024UpdatePluginInstance\0223.google.cloud.apihu"
+          + "b.v1.UpdatePluginInstanceRequest\032&.googl"
+          + "e.cloud.apihub.v1.PluginInstance\"~\332A\033plu"
+          + "gin_instance,update_mask\202\323\344\223\002Z2G/v1/{plu"
+          + "gin_instance.name=projects/*/locations/*"
+          + "/plugins/*/instances/*}:\017plugin_instance\022\337\001\n"
+          + "\024DeletePluginInstance\0223.google.cloud"
+          + ".apihub.v1.DeletePluginInstanceRequest\032\035.google.longrunning.Operation\"s\312A*\n"
+          + "\025google.protobuf.Empty\022\021OperationMetadata\332A\004n"
+          + "ame\202\323\344\223\0029*7/v1/{name=projects/*/locations/*/plugins/*/instances/*}\022\237\002\n"
+          + "\036ManagePluginInstanceSourceData\022=.google.cloud.api"
+          + "hub.v1.ManagePluginInstanceSourceDataRequest\032>.google.cloud.apihub.v1.ManagePlug"
+          + "inInstanceSourceDataResponse\"~\332A(name,da"
+          + "ta_type,action,relative_path,data\202\323\344\223\002M\""
+          + "H/v1/{name=projects/*/locations/*/plugin"
+          + "s/*/instances/*}:manageSourceData:\001*\032\253\001\312"
+          + "A\025apihub.googleapis.com\322A\217\001https://www.g"
+          + "oogleapis.com/auth/apihub.readonly,https://www.googleapis.com/auth/apihub.readwr"
+          + "ite,https://www.googleapis.com/auth/cloud-platformB\264\001\n"
+          + "\032com.google.cloud.apihub.v1B\022PluginServiceProtoP\001Z2cloud.google.co"
+          + "m/go/apihub/apiv1/apihubpb;apihubpb\252\002\026Go"
+          + "ogle.Cloud.ApiHub.V1\312\002\026Google\\Cloud\\ApiH"
+          + "ub\\V1\352\002\031Google::Cloud::ApiHub::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -615,6 +679,7 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
               "CreateTime",
               "UpdateTime",
               "SourceProjectId",
+              "SourceEnvironmentsConfig",
             });
     internal_static_google_cloud_apihub_v1_PluginInstance_AdditionalConfigEntry_descriptor =
         internal_static_google_cloud_apihub_v1_PluginInstance_descriptor.getNestedType(0);
@@ -624,8 +689,24 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
             new java.lang.String[] {
               "Key", "Value",
             });
-    internal_static_google_cloud_apihub_v1_CurationConfig_descriptor =
+    internal_static_google_cloud_apihub_v1_PluginInstance_SourceEnvironmentsConfigEntry_descriptor =
+        internal_static_google_cloud_apihub_v1_PluginInstance_descriptor.getNestedType(1);
+    internal_static_google_cloud_apihub_v1_PluginInstance_SourceEnvironmentsConfigEntry_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_apihub_v1_PluginInstance_SourceEnvironmentsConfigEntry_descriptor,
+            new java.lang.String[] {
+              "Key", "Value",
+            });
+    internal_static_google_cloud_apihub_v1_SourceEnvironment_descriptor =
         getDescriptor().getMessageType(7);
+    internal_static_google_cloud_apihub_v1_SourceEnvironment_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_apihub_v1_SourceEnvironment_descriptor,
+            new java.lang.String[] {
+              "SourceEnvironment", "SourceEnvironmentUri", "CreateTime", "UpdateTime",
+            });
+    internal_static_google_cloud_apihub_v1_CurationConfig_descriptor =
+        getDescriptor().getMessageType(8);
     internal_static_google_cloud_apihub_v1_CurationConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_CurationConfig_descriptor,
@@ -641,7 +722,7 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
               "Curation",
             });
     internal_static_google_cloud_apihub_v1_ExecutionStatus_descriptor =
-        getDescriptor().getMessageType(8);
+        getDescriptor().getMessageType(9);
     internal_static_google_cloud_apihub_v1_ExecutionStatus_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_ExecutionStatus_descriptor,
@@ -654,10 +735,10 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_ExecutionStatus_LastExecution_descriptor,
             new java.lang.String[] {
-              "Result", "ErrorMessage", "StartTime", "EndTime",
+              "Result", "ErrorMessage", "StartTime", "EndTime", "ResultMetadata",
             });
     internal_static_google_cloud_apihub_v1_CreatePluginRequest_descriptor =
-        getDescriptor().getMessageType(9);
+        getDescriptor().getMessageType(10);
     internal_static_google_cloud_apihub_v1_CreatePluginRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_CreatePluginRequest_descriptor,
@@ -665,7 +746,7 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
               "Parent", "PluginId", "Plugin",
             });
     internal_static_google_cloud_apihub_v1_DeletePluginRequest_descriptor =
-        getDescriptor().getMessageType(10);
+        getDescriptor().getMessageType(11);
     internal_static_google_cloud_apihub_v1_DeletePluginRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_DeletePluginRequest_descriptor,
@@ -673,7 +754,7 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
               "Name",
             });
     internal_static_google_cloud_apihub_v1_ListPluginsRequest_descriptor =
-        getDescriptor().getMessageType(11);
+        getDescriptor().getMessageType(12);
     internal_static_google_cloud_apihub_v1_ListPluginsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_ListPluginsRequest_descriptor,
@@ -681,7 +762,7 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
               "Parent", "Filter", "PageSize", "PageToken",
             });
     internal_static_google_cloud_apihub_v1_ListPluginsResponse_descriptor =
-        getDescriptor().getMessageType(12);
+        getDescriptor().getMessageType(13);
     internal_static_google_cloud_apihub_v1_ListPluginsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_ListPluginsResponse_descriptor,
@@ -689,7 +770,7 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
               "Plugins", "NextPageToken",
             });
     internal_static_google_cloud_apihub_v1_CreatePluginInstanceRequest_descriptor =
-        getDescriptor().getMessageType(13);
+        getDescriptor().getMessageType(14);
     internal_static_google_cloud_apihub_v1_CreatePluginInstanceRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_CreatePluginInstanceRequest_descriptor,
@@ -697,7 +778,7 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
               "Parent", "PluginInstanceId", "PluginInstance",
             });
     internal_static_google_cloud_apihub_v1_ExecutePluginInstanceActionRequest_descriptor =
-        getDescriptor().getMessageType(14);
+        getDescriptor().getMessageType(15);
     internal_static_google_cloud_apihub_v1_ExecutePluginInstanceActionRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_ExecutePluginInstanceActionRequest_descriptor,
@@ -705,7 +786,7 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
               "Name", "ActionExecutionDetail",
             });
     internal_static_google_cloud_apihub_v1_ActionExecutionDetail_descriptor =
-        getDescriptor().getMessageType(15);
+        getDescriptor().getMessageType(16);
     internal_static_google_cloud_apihub_v1_ActionExecutionDetail_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_ActionExecutionDetail_descriptor,
@@ -713,13 +794,13 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
               "ActionId",
             });
     internal_static_google_cloud_apihub_v1_ExecutePluginInstanceActionResponse_descriptor =
-        getDescriptor().getMessageType(16);
+        getDescriptor().getMessageType(17);
     internal_static_google_cloud_apihub_v1_ExecutePluginInstanceActionResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_ExecutePluginInstanceActionResponse_descriptor,
             new java.lang.String[] {});
     internal_static_google_cloud_apihub_v1_GetPluginInstanceRequest_descriptor =
-        getDescriptor().getMessageType(17);
+        getDescriptor().getMessageType(18);
     internal_static_google_cloud_apihub_v1_GetPluginInstanceRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_GetPluginInstanceRequest_descriptor,
@@ -727,7 +808,7 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
               "Name",
             });
     internal_static_google_cloud_apihub_v1_ListPluginInstancesRequest_descriptor =
-        getDescriptor().getMessageType(18);
+        getDescriptor().getMessageType(19);
     internal_static_google_cloud_apihub_v1_ListPluginInstancesRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_ListPluginInstancesRequest_descriptor,
@@ -735,7 +816,7 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
               "Parent", "Filter", "PageSize", "PageToken",
             });
     internal_static_google_cloud_apihub_v1_ListPluginInstancesResponse_descriptor =
-        getDescriptor().getMessageType(19);
+        getDescriptor().getMessageType(20);
     internal_static_google_cloud_apihub_v1_ListPluginInstancesResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_ListPluginInstancesResponse_descriptor,
@@ -743,7 +824,7 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
               "PluginInstances", "NextPageToken",
             });
     internal_static_google_cloud_apihub_v1_EnablePluginInstanceActionRequest_descriptor =
-        getDescriptor().getMessageType(20);
+        getDescriptor().getMessageType(21);
     internal_static_google_cloud_apihub_v1_EnablePluginInstanceActionRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_EnablePluginInstanceActionRequest_descriptor,
@@ -751,13 +832,13 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
               "Name", "ActionId",
             });
     internal_static_google_cloud_apihub_v1_EnablePluginInstanceActionResponse_descriptor =
-        getDescriptor().getMessageType(21);
+        getDescriptor().getMessageType(22);
     internal_static_google_cloud_apihub_v1_EnablePluginInstanceActionResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_EnablePluginInstanceActionResponse_descriptor,
             new java.lang.String[] {});
     internal_static_google_cloud_apihub_v1_DisablePluginInstanceActionRequest_descriptor =
-        getDescriptor().getMessageType(22);
+        getDescriptor().getMessageType(23);
     internal_static_google_cloud_apihub_v1_DisablePluginInstanceActionRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_DisablePluginInstanceActionRequest_descriptor,
@@ -765,13 +846,13 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
               "Name", "ActionId",
             });
     internal_static_google_cloud_apihub_v1_DisablePluginInstanceActionResponse_descriptor =
-        getDescriptor().getMessageType(23);
+        getDescriptor().getMessageType(24);
     internal_static_google_cloud_apihub_v1_DisablePluginInstanceActionResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_DisablePluginInstanceActionResponse_descriptor,
             new java.lang.String[] {});
     internal_static_google_cloud_apihub_v1_UpdatePluginInstanceRequest_descriptor =
-        getDescriptor().getMessageType(24);
+        getDescriptor().getMessageType(25);
     internal_static_google_cloud_apihub_v1_UpdatePluginInstanceRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_UpdatePluginInstanceRequest_descriptor,
@@ -779,13 +860,27 @@ public final class PluginServiceProto extends com.google.protobuf.GeneratedFile 
               "PluginInstance", "UpdateMask",
             });
     internal_static_google_cloud_apihub_v1_DeletePluginInstanceRequest_descriptor =
-        getDescriptor().getMessageType(25);
+        getDescriptor().getMessageType(26);
     internal_static_google_cloud_apihub_v1_DeletePluginInstanceRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_DeletePluginInstanceRequest_descriptor,
             new java.lang.String[] {
               "Name",
             });
+    internal_static_google_cloud_apihub_v1_ManagePluginInstanceSourceDataRequest_descriptor =
+        getDescriptor().getMessageType(27);
+    internal_static_google_cloud_apihub_v1_ManagePluginInstanceSourceDataRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_apihub_v1_ManagePluginInstanceSourceDataRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "DataType", "Action", "RelativePath", "Data",
+            });
+    internal_static_google_cloud_apihub_v1_ManagePluginInstanceSourceDataResponse_descriptor =
+        getDescriptor().getMessageType(28);
+    internal_static_google_cloud_apihub_v1_ManagePluginInstanceSourceDataResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_apihub_v1_ManagePluginInstanceSourceDataResponse_descriptor,
+            new java.lang.String[] {});
     descriptor.resolveAllFeaturesImmutable();
     com.google.api.AnnotationsProto.getDescriptor();
     com.google.api.ClientProto.getDescriptor();

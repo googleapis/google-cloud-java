@@ -19,6 +19,7 @@ package com.google.chat.v1.stub;
 import static com.google.chat.v1.ChatServiceClient.FindGroupChatsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListCustomEmojisPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListMembershipsPagedResponse;
+import static com.google.chat.v1.ChatServiceClient.ListMessagePinsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListMessagesPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListReactionsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListSectionItemsPagedResponse;
@@ -41,6 +42,7 @@ import com.google.chat.v1.CompleteImportSpaceRequest;
 import com.google.chat.v1.CompleteImportSpaceResponse;
 import com.google.chat.v1.CreateCustomEmojiRequest;
 import com.google.chat.v1.CreateMembershipRequest;
+import com.google.chat.v1.CreateMessagePinRequest;
 import com.google.chat.v1.CreateMessageRequest;
 import com.google.chat.v1.CreateReactionRequest;
 import com.google.chat.v1.CreateSectionRequest;
@@ -48,6 +50,7 @@ import com.google.chat.v1.CreateSpaceRequest;
 import com.google.chat.v1.CustomEmoji;
 import com.google.chat.v1.DeleteCustomEmojiRequest;
 import com.google.chat.v1.DeleteMembershipRequest;
+import com.google.chat.v1.DeleteMessagePinRequest;
 import com.google.chat.v1.DeleteMessageRequest;
 import com.google.chat.v1.DeleteReactionRequest;
 import com.google.chat.v1.DeleteSectionRequest;
@@ -69,6 +72,8 @@ import com.google.chat.v1.ListCustomEmojisRequest;
 import com.google.chat.v1.ListCustomEmojisResponse;
 import com.google.chat.v1.ListMembershipsRequest;
 import com.google.chat.v1.ListMembershipsResponse;
+import com.google.chat.v1.ListMessagePinsRequest;
+import com.google.chat.v1.ListMessagePinsResponse;
 import com.google.chat.v1.ListMessagesRequest;
 import com.google.chat.v1.ListMessagesResponse;
 import com.google.chat.v1.ListReactionsRequest;
@@ -86,11 +91,14 @@ import com.google.chat.v1.MarkAsAwayRequest;
 import com.google.chat.v1.MarkAsDoNotDisturbRequest;
 import com.google.chat.v1.Membership;
 import com.google.chat.v1.Message;
+import com.google.chat.v1.MessagePin;
 import com.google.chat.v1.MoveSectionItemRequest;
 import com.google.chat.v1.MoveSectionItemResponse;
 import com.google.chat.v1.PositionSectionRequest;
 import com.google.chat.v1.PositionSectionResponse;
 import com.google.chat.v1.Reaction;
+import com.google.chat.v1.ReplaceMessageCardsRequest;
+import com.google.chat.v1.ReplaceMessageCardsResponse;
 import com.google.chat.v1.SearchMessagesRequest;
 import com.google.chat.v1.SearchMessagesResponse;
 import com.google.chat.v1.SearchSpacesRequest;
@@ -109,6 +117,7 @@ import com.google.chat.v1.UpdateSectionRequest;
 import com.google.chat.v1.UpdateSpaceNotificationSettingRequest;
 import com.google.chat.v1.UpdateSpaceReadStateRequest;
 import com.google.chat.v1.UpdateSpaceRequest;
+import com.google.chat.v1.UpdateThreadReadStateRequest;
 import com.google.chat.v1.UploadAttachmentRequest;
 import com.google.chat.v1.UploadAttachmentResponse;
 import com.google.longrunning.stub.GrpcOperationsStub;
@@ -406,6 +415,40 @@ public class GrpcChatServiceStub extends ChatServiceStub {
               .setSampledToLocalTracing(true)
               .build();
 
+  private static final MethodDescriptor<ListMessagePinsRequest, ListMessagePinsResponse>
+      listMessagePinsMethodDescriptor =
+          MethodDescriptor.<ListMessagePinsRequest, ListMessagePinsResponse>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName("google.chat.v1.ChatService/ListMessagePins")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(ListMessagePinsRequest.getDefaultInstance()))
+              .setResponseMarshaller(
+                  ProtoUtils.marshaller(ListMessagePinsResponse.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
+  private static final MethodDescriptor<CreateMessagePinRequest, MessagePin>
+      createMessagePinMethodDescriptor =
+          MethodDescriptor.<CreateMessagePinRequest, MessagePin>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName("google.chat.v1.ChatService/CreateMessagePin")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(CreateMessagePinRequest.getDefaultInstance()))
+              .setResponseMarshaller(ProtoUtils.marshaller(MessagePin.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
+  private static final MethodDescriptor<DeleteMessagePinRequest, Empty>
+      deleteMessagePinMethodDescriptor =
+          MethodDescriptor.<DeleteMessagePinRequest, Empty>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName("google.chat.v1.ChatService/DeleteMessagePin")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(DeleteMessagePinRequest.getDefaultInstance()))
+              .setResponseMarshaller(ProtoUtils.marshaller(Empty.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
   private static final MethodDescriptor<CreateCustomEmojiRequest, CustomEmoji>
       createCustomEmojiMethodDescriptor =
           MethodDescriptor.<CreateCustomEmojiRequest, CustomEmoji>newBuilder()
@@ -470,6 +513,17 @@ public class GrpcChatServiceStub extends ChatServiceStub {
               .setRequestMarshaller(
                   ProtoUtils.marshaller(UpdateSpaceReadStateRequest.getDefaultInstance()))
               .setResponseMarshaller(ProtoUtils.marshaller(SpaceReadState.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
+  private static final MethodDescriptor<UpdateThreadReadStateRequest, ThreadReadState>
+      updateThreadReadStateMethodDescriptor =
+          MethodDescriptor.<UpdateThreadReadStateRequest, ThreadReadState>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName("google.chat.v1.ChatService/UpdateThreadReadState")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(UpdateThreadReadStateRequest.getDefaultInstance()))
+              .setResponseMarshaller(ProtoUtils.marshaller(ThreadReadState.getDefaultInstance()))
               .setSampledToLocalTracing(true)
               .build();
 
@@ -666,6 +720,18 @@ public class GrpcChatServiceStub extends ChatServiceStub {
               .setSampledToLocalTracing(true)
               .build();
 
+  private static final MethodDescriptor<ReplaceMessageCardsRequest, ReplaceMessageCardsResponse>
+      replaceMessageCardsMethodDescriptor =
+          MethodDescriptor.<ReplaceMessageCardsRequest, ReplaceMessageCardsResponse>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName("google.chat.v1.ChatService/ReplaceMessageCards")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(ReplaceMessageCardsRequest.getDefaultInstance()))
+              .setResponseMarshaller(
+                  ProtoUtils.marshaller(ReplaceMessageCardsResponse.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
   private final UnaryCallable<CreateMessageRequest, Message> createMessageCallable;
   private final UnaryCallable<ListMessagesRequest, ListMessagesResponse> listMessagesCallable;
   private final UnaryCallable<ListMessagesRequest, ListMessagesPagedResponse>
@@ -708,6 +774,12 @@ public class GrpcChatServiceStub extends ChatServiceStub {
   private final UnaryCallable<ListReactionsRequest, ListReactionsPagedResponse>
       listReactionsPagedCallable;
   private final UnaryCallable<DeleteReactionRequest, Empty> deleteReactionCallable;
+  private final UnaryCallable<ListMessagePinsRequest, ListMessagePinsResponse>
+      listMessagePinsCallable;
+  private final UnaryCallable<ListMessagePinsRequest, ListMessagePinsPagedResponse>
+      listMessagePinsPagedCallable;
+  private final UnaryCallable<CreateMessagePinRequest, MessagePin> createMessagePinCallable;
+  private final UnaryCallable<DeleteMessagePinRequest, Empty> deleteMessagePinCallable;
   private final UnaryCallable<CreateCustomEmojiRequest, CustomEmoji> createCustomEmojiCallable;
   private final UnaryCallable<GetCustomEmojiRequest, CustomEmoji> getCustomEmojiCallable;
   private final UnaryCallable<ListCustomEmojisRequest, ListCustomEmojisResponse>
@@ -718,6 +790,8 @@ public class GrpcChatServiceStub extends ChatServiceStub {
   private final UnaryCallable<GetSpaceReadStateRequest, SpaceReadState> getSpaceReadStateCallable;
   private final UnaryCallable<UpdateSpaceReadStateRequest, SpaceReadState>
       updateSpaceReadStateCallable;
+  private final UnaryCallable<UpdateThreadReadStateRequest, ThreadReadState>
+      updateThreadReadStateCallable;
   private final UnaryCallable<GetThreadReadStateRequest, ThreadReadState>
       getThreadReadStateCallable;
   private final UnaryCallable<GetAvailabilityRequest, Availability> getAvailabilityCallable;
@@ -748,6 +822,8 @@ public class GrpcChatServiceStub extends ChatServiceStub {
       listSectionItemsPagedCallable;
   private final UnaryCallable<MoveSectionItemRequest, MoveSectionItemResponse>
       moveSectionItemCallable;
+  private final UnaryCallable<ReplaceMessageCardsRequest, ReplaceMessageCardsResponse>
+      replaceMessageCardsCallable;
 
   private final BackgroundResource backgroundResources;
   private final GrpcOperationsStub operationsStub;
@@ -1037,6 +1113,40 @@ public class GrpcChatServiceStub extends ChatServiceStub {
                 })
             .setResourceNameExtractor(request -> request.getName())
             .build();
+    GrpcCallSettings<ListMessagePinsRequest, ListMessagePinsResponse>
+        listMessagePinsTransportSettings =
+            GrpcCallSettings.<ListMessagePinsRequest, ListMessagePinsResponse>newBuilder()
+                .setMethodDescriptor(listMessagePinsMethodDescriptor)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("parent", String.valueOf(request.getParent()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getParent())
+                .build();
+    GrpcCallSettings<CreateMessagePinRequest, MessagePin> createMessagePinTransportSettings =
+        GrpcCallSettings.<CreateMessagePinRequest, MessagePin>newBuilder()
+            .setMethodDescriptor(createMessagePinMethodDescriptor)
+            .setParamsExtractor(
+                request -> {
+                  RequestParamsBuilder builder = RequestParamsBuilder.create();
+                  builder.add("parent", String.valueOf(request.getParent()));
+                  return builder.build();
+                })
+            .setResourceNameExtractor(request -> request.getParent())
+            .build();
+    GrpcCallSettings<DeleteMessagePinRequest, Empty> deleteMessagePinTransportSettings =
+        GrpcCallSettings.<DeleteMessagePinRequest, Empty>newBuilder()
+            .setMethodDescriptor(deleteMessagePinMethodDescriptor)
+            .setParamsExtractor(
+                request -> {
+                  RequestParamsBuilder builder = RequestParamsBuilder.create();
+                  builder.add("name", String.valueOf(request.getName()));
+                  return builder.build();
+                })
+            .setResourceNameExtractor(request -> request.getName())
+            .build();
     GrpcCallSettings<CreateCustomEmojiRequest, CustomEmoji> createCustomEmojiTransportSettings =
         GrpcCallSettings.<CreateCustomEmojiRequest, CustomEmoji>newBuilder()
             .setMethodDescriptor(createCustomEmojiMethodDescriptor)
@@ -1089,6 +1199,19 @@ public class GrpcChatServiceStub extends ChatServiceStub {
                       builder.add(
                           "space_read_state.name",
                           String.valueOf(request.getSpaceReadState().getName()));
+                      return builder.build();
+                    })
+                .build();
+    GrpcCallSettings<UpdateThreadReadStateRequest, ThreadReadState>
+        updateThreadReadStateTransportSettings =
+            GrpcCallSettings.<UpdateThreadReadStateRequest, ThreadReadState>newBuilder()
+                .setMethodDescriptor(updateThreadReadStateMethodDescriptor)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add(
+                          "thread_read_state.name",
+                          String.valueOf(request.getThreadReadState().getName()));
                       return builder.build();
                     })
                 .build();
@@ -1288,6 +1411,18 @@ public class GrpcChatServiceStub extends ChatServiceStub {
                     })
                 .setResourceNameExtractor(request -> request.getName())
                 .build();
+    GrpcCallSettings<ReplaceMessageCardsRequest, ReplaceMessageCardsResponse>
+        replaceMessageCardsTransportSettings =
+            GrpcCallSettings.<ReplaceMessageCardsRequest, ReplaceMessageCardsResponse>newBuilder()
+                .setMethodDescriptor(replaceMessageCardsMethodDescriptor)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
 
     this.createMessageCallable =
         callableFactory.createUnaryCallable(
@@ -1392,6 +1527,18 @@ public class GrpcChatServiceStub extends ChatServiceStub {
     this.deleteReactionCallable =
         callableFactory.createUnaryCallable(
             deleteReactionTransportSettings, settings.deleteReactionSettings(), clientContext);
+    this.listMessagePinsCallable =
+        callableFactory.createUnaryCallable(
+            listMessagePinsTransportSettings, settings.listMessagePinsSettings(), clientContext);
+    this.listMessagePinsPagedCallable =
+        callableFactory.createPagedCallable(
+            listMessagePinsTransportSettings, settings.listMessagePinsSettings(), clientContext);
+    this.createMessagePinCallable =
+        callableFactory.createUnaryCallable(
+            createMessagePinTransportSettings, settings.createMessagePinSettings(), clientContext);
+    this.deleteMessagePinCallable =
+        callableFactory.createUnaryCallable(
+            deleteMessagePinTransportSettings, settings.deleteMessagePinSettings(), clientContext);
     this.createCustomEmojiCallable =
         callableFactory.createUnaryCallable(
             createCustomEmojiTransportSettings,
@@ -1420,6 +1567,11 @@ public class GrpcChatServiceStub extends ChatServiceStub {
         callableFactory.createUnaryCallable(
             updateSpaceReadStateTransportSettings,
             settings.updateSpaceReadStateSettings(),
+            clientContext);
+    this.updateThreadReadStateCallable =
+        callableFactory.createUnaryCallable(
+            updateThreadReadStateTransportSettings,
+            settings.updateThreadReadStateSettings(),
             clientContext);
     this.getThreadReadStateCallable =
         callableFactory.createUnaryCallable(
@@ -1491,6 +1643,11 @@ public class GrpcChatServiceStub extends ChatServiceStub {
     this.moveSectionItemCallable =
         callableFactory.createUnaryCallable(
             moveSectionItemTransportSettings, settings.moveSectionItemSettings(), clientContext);
+    this.replaceMessageCardsCallable =
+        callableFactory.createUnaryCallable(
+            replaceMessageCardsTransportSettings,
+            settings.replaceMessageCardsSettings(),
+            clientContext);
 
     this.backgroundResources =
         new BackgroundResourceAggregation(clientContext.getBackgroundResources());
@@ -1672,6 +1829,27 @@ public class GrpcChatServiceStub extends ChatServiceStub {
   }
 
   @Override
+  public UnaryCallable<ListMessagePinsRequest, ListMessagePinsResponse> listMessagePinsCallable() {
+    return listMessagePinsCallable;
+  }
+
+  @Override
+  public UnaryCallable<ListMessagePinsRequest, ListMessagePinsPagedResponse>
+      listMessagePinsPagedCallable() {
+    return listMessagePinsPagedCallable;
+  }
+
+  @Override
+  public UnaryCallable<CreateMessagePinRequest, MessagePin> createMessagePinCallable() {
+    return createMessagePinCallable;
+  }
+
+  @Override
+  public UnaryCallable<DeleteMessagePinRequest, Empty> deleteMessagePinCallable() {
+    return deleteMessagePinCallable;
+  }
+
+  @Override
   public UnaryCallable<CreateCustomEmojiRequest, CustomEmoji> createCustomEmojiCallable() {
     return createCustomEmojiCallable;
   }
@@ -1706,6 +1884,12 @@ public class GrpcChatServiceStub extends ChatServiceStub {
   @Override
   public UnaryCallable<UpdateSpaceReadStateRequest, SpaceReadState> updateSpaceReadStateCallable() {
     return updateSpaceReadStateCallable;
+  }
+
+  @Override
+  public UnaryCallable<UpdateThreadReadStateRequest, ThreadReadState>
+      updateThreadReadStateCallable() {
+    return updateThreadReadStateCallable;
   }
 
   @Override
@@ -1811,6 +1995,12 @@ public class GrpcChatServiceStub extends ChatServiceStub {
   @Override
   public UnaryCallable<MoveSectionItemRequest, MoveSectionItemResponse> moveSectionItemCallable() {
     return moveSectionItemCallable;
+  }
+
+  @Override
+  public UnaryCallable<ReplaceMessageCardsRequest, ReplaceMessageCardsResponse>
+      replaceMessageCardsCallable() {
+    return replaceMessageCardsCallable;
   }
 
   @Override

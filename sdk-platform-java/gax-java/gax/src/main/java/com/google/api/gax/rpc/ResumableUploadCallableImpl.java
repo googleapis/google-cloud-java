@@ -29,15 +29,25 @@
  */
 package com.google.api.gax.rpc;
 
+import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
 import com.google.api.core.ApiFuture;
 import com.google.api.core.ApiFutures;
 import com.google.api.core.BetaApi;
 import com.google.api.core.InternalApi;
+import com.google.api.gax.resumable.ChunkUploadRequest;
+import com.google.api.gax.resumable.ChunkUploadResponse;
+import com.google.api.gax.resumable.QueryStatusRequest;
+import com.google.api.gax.resumable.QueryStatusResponse;
 import com.google.api.gax.resumable.ResumableUploadClient;
 import com.google.api.gax.resumable.ResumableUploadSession;
-import java.io.InputStream;
+import com.google.api.gax.retrying.ExponentialRetryAlgorithm;
+import com.google.api.gax.retrying.RetryAlgorithm;
+import com.google.api.gax.retrying.RetrySettings;
+import com.google.api.gax.retrying.ScheduledRetryingExecutor;
+import com.google.common.base.Strings;
+import java.time.Duration;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
@@ -54,29 +64,50 @@ import org.jspecify.annotations.Nullable;
 public class ResumableUploadCallableImpl<RequestT, ResponseT>
     extends ResumableUploadCallable<RequestT, ResponseT> {
 
+  static final RetrySettings RETRY_SETTINGS =
+      RetrySettings.newBuilder()
+          .setInitialRetryDelayDuration(Duration.ofSeconds(1))
+          .setRetryDelayMultiplier(2.0)
+          .setMaxRetryDelayDuration(Duration.ofSeconds(60))
+          .setMaxAttempts(5)
+          .setInitialRpcTimeoutDuration(Duration.ofMinutes(1))
+          .setRpcTimeoutMultiplier(1.0)
+          .setMaxRpcTimeoutDuration(Duration.ofMinutes(1))
+          .setTotalTimeoutDuration(Duration.ofMinutes(2))
+          .build();
+
   private final ResumableUploadClient<RequestT, ResponseT> client;
-  private final ResumableUploadCallSettings defaultCallSettings;
+  private final ResumableUploadOptions defaultOptions;
   private final ClientContext clientContext;
+  private final UnaryCallable<ChunkUploadRequest, ChunkUploadResponse<ResponseT>>
+      retryingUploadChunkCallable;
+  private final UnaryCallable<QueryStatusRequest, QueryStatusResponse<ResponseT>>
+      retryingQueryCallable;
 
   public ResumableUploadCallableImpl(
       ResumableUploadClient<RequestT, ResponseT> client,
-      ResumableUploadCallSettings defaultCallSettings,
+      ResumableUploadOptions defaultOptions,
       ClientContext clientContext) {
     this.client = checkNotNull(client, "client must not be null");
-    this.defaultCallSettings =
-        checkNotNull(defaultCallSettings, "defaultCallSettings must not be null");
+    this.defaultOptions = checkNotNull(defaultOptions, "defaultOptions must not be null");
     this.clientContext = checkNotNull(clientContext, "clientContext must not be null");
+    this.retryingUploadChunkCallable =
+        createRetryingCallable(
+            client.uploadChunkCallable(), ResumableUploadCommand.UPLOAD, clientContext);
+    this.retryingQueryCallable =
+        createRetryingCallable(
+            client.queryStatusCallable(), ResumableUploadCommand.QUERY, clientContext);
   }
 
   @Override
   public ResumableUploadFuture<ResponseT> futureCall(
       RequestT request,
-      InputStream payload,
+      InputStreamSupplier payloadSupplier,
       @Nullable ApiCallContext context,
-      @Nullable ResumableUploadCallSettings settings) {
+      @Nullable ResumableUploadOptions options) {
     checkNotNull(request, "request must not be null");
-    checkNotNull(payload, "payload must not be null");
-    ResumableUploadCallSettings effectiveSettings = defaultCallSettings.merge(settings);
+    checkNotNull(payloadSupplier, "payloadSupplier must not be null");
+    ResumableUploadOptions effectiveOptions = defaultOptions.merge(options);
     ApiCallContext effectiveCallContext = clientContext.getDefaultCallContext().merge(context);
 
     ApiFuture<ResumableUploadSession> startFuture;
@@ -88,15 +119,40 @@ public class ResumableUploadCallableImpl<RequestT, ResponseT>
 
     return ResumableUploadFutureImpl.create(
         startFuture,
-        client.uploadChunkCallable(),
-        payload,
-        effectiveSettings,
-        clientContext.getDefaultCallContext());
+        retryingUploadChunkCallable,
+        retryingQueryCallable,
+        payloadSupplier,
+        effectiveOptions,
+        clientContext);
   }
 
   @Override
   public ResumableUploadFuture<ResponseT> resumeCall(
-      String sessionUrl, InputStream payload, @Nullable ResumableUploadCallSettings settings) {
-    throw new UnsupportedOperationException("Session resumption is not yet implemented.");
+      String sessionUrl,
+      InputStreamSupplier payloadSupplier,
+      @Nullable ResumableUploadOptions options) {
+    checkArgument(!Strings.isNullOrEmpty(sessionUrl), "sessionUrl must not be null or empty");
+    checkNotNull(payloadSupplier, "payloadSupplier must not be null");
+    return ResumableUploadFutureImpl.createForResume(
+        sessionUrl,
+        retryingUploadChunkCallable,
+        retryingQueryCallable,
+        payloadSupplier,
+        defaultOptions.merge(options),
+        clientContext);
+  }
+
+  private static <RequestT, ResponseT> UnaryCallable<RequestT, ResponseT> createRetryingCallable(
+      UnaryCallable<RequestT, ResponseT> callable,
+      ResumableUploadCommand command,
+      ClientContext clientContext) {
+    RetryAlgorithm<ResponseT> retryAlgorithm =
+        new RetryAlgorithm<>(
+            new ResumableUploadResultRetryAlgorithm<>(command),
+            new ExponentialRetryAlgorithm(RETRY_SETTINGS, clientContext.getClock()));
+    return new RetryingCallable<>(
+        clientContext.getDefaultCallContext(),
+        checkNotNull(callable, "callable must not be null"),
+        new ScheduledRetryingExecutor<>(retryAlgorithm, clientContext.getExecutor()));
   }
 }

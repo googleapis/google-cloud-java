@@ -19841,6 +19841,15197 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
     }
   }
 
+  public interface BigQueryUnitTestOrBuilder
+      extends
+      // @@protoc_insertion_point(interface_extends:google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     *
+     *
+     * <pre>
+     * A list of actions that this action depends on.
+     * </pre>
+     *
+     * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+     */
+    java.util.List<com.google.cloud.dataform.v1beta1.Target> getDependencyTargetsList();
+
+    /**
+     *
+     *
+     * <pre>
+     * A list of actions that this action depends on.
+     * </pre>
+     *
+     * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+     */
+    com.google.cloud.dataform.v1beta1.Target getDependencyTargets(int index);
+
+    /**
+     *
+     *
+     * <pre>
+     * A list of actions that this action depends on.
+     * </pre>
+     *
+     * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+     */
+    int getDependencyTargetsCount();
+
+    /**
+     *
+     *
+     * <pre>
+     * A list of actions that this action depends on.
+     * </pre>
+     *
+     * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+     */
+    java.util.List<? extends com.google.cloud.dataform.v1beta1.TargetOrBuilder>
+        getDependencyTargetsOrBuilderList();
+
+    /**
+     *
+     *
+     * <pre>
+     * A list of actions that this action depends on.
+     * </pre>
+     *
+     * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+     */
+    com.google.cloud.dataform.v1beta1.TargetOrBuilder getDependencyTargetsOrBuilder(int index);
+
+    /**
+     *
+     *
+     * <pre>
+     * Whether this action is disabled (i.e. should not be run).
+     * </pre>
+     *
+     * <code>bool disabled = 2;</code>
+     *
+     * @return The disabled.
+     */
+    boolean getDisabled();
+
+    /**
+     *
+     *
+     * <pre>
+     * Arbitrary, user-defined tags on this action.
+     * </pre>
+     *
+     * <code>repeated string tags = 3;</code>
+     *
+     * @return A list containing the tags.
+     */
+    java.util.List<java.lang.String> getTagsList();
+
+    /**
+     *
+     *
+     * <pre>
+     * Arbitrary, user-defined tags on this action.
+     * </pre>
+     *
+     * <code>repeated string tags = 3;</code>
+     *
+     * @return The count of tags.
+     */
+    int getTagsCount();
+
+    /**
+     *
+     *
+     * <pre>
+     * Arbitrary, user-defined tags on this action.
+     * </pre>
+     *
+     * <code>repeated string tags = 3;</code>
+     *
+     * @param index The index of the element to return.
+     * @return The tags at the given index.
+     */
+    java.lang.String getTags(int index);
+
+    /**
+     *
+     *
+     * <pre>
+     * Arbitrary, user-defined tags on this action.
+     * </pre>
+     *
+     * <code>repeated string tags = 3;</code>
+     *
+     * @param index The index of the value to return.
+     * @return The bytes of the tags at the given index.
+     */
+    com.google.protobuf.ByteString getTagsBytes(int index);
+
+    /**
+     *
+     *
+     * <pre>
+     * The name of the unit test.
+     * </pre>
+     *
+     * <code>string display_name = 4;</code>
+     *
+     * @return The displayName.
+     */
+    java.lang.String getDisplayName();
+
+    /**
+     *
+     *
+     * <pre>
+     * The name of the unit test.
+     * </pre>
+     *
+     * <code>string display_name = 4;</code>
+     *
+     * @return The bytes for displayName.
+     */
+    com.google.protobuf.ByteString getDisplayNameBytes();
+
+    /**
+     *
+     *
+     * <pre>
+     * Test query to execute.
+     * </pre>
+     *
+     * <code>string test_query = 5;</code>
+     *
+     * @return The testQuery.
+     */
+    java.lang.String getTestQuery();
+
+    /**
+     *
+     *
+     * <pre>
+     * Test query to execute.
+     * </pre>
+     *
+     * <code>string test_query = 5;</code>
+     *
+     * @return The bytes for testQuery.
+     */
+    com.google.protobuf.ByteString getTestQueryBytes();
+
+    /**
+     *
+     *
+     * <pre>
+     * Expected output query to compare against the test query.
+     * </pre>
+     *
+     * <code>string expected_output_query = 6;</code>
+     *
+     * @return The expectedOutputQuery.
+     */
+    java.lang.String getExpectedOutputQuery();
+
+    /**
+     *
+     *
+     * <pre>
+     * Expected output query to compare against the test query.
+     * </pre>
+     *
+     * <code>string expected_output_query = 6;</code>
+     *
+     * @return The bytes for expectedOutputQuery.
+     */
+    com.google.protobuf.ByteString getExpectedOutputQueryBytes();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Represents a BigQuery unit test.
+   * </pre>
+   *
+   * Protobuf type {@code google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest}
+   */
+  public static final class BigQueryUnitTest extends com.google.protobuf.GeneratedMessage
+      implements
+      // @@protoc_insertion_point(message_implements:google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest)
+      BigQueryUnitTestOrBuilder {
+    private static final long serialVersionUID = 0L;
+
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+          com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+          /* major= */ 4,
+          /* minor= */ 33,
+          /* patch= */ 6,
+          /* suffix= */ "",
+          "BigQueryUnitTest");
+    }
+
+    // Use BigQueryUnitTest.newBuilder() to construct.
+    private BigQueryUnitTest(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+
+    private BigQueryUnitTest() {
+      dependencyTargets_ = java.util.Collections.emptyList();
+      tags_ = com.google.protobuf.LazyStringArrayList.emptyList();
+      displayName_ = "";
+      testQuery_ = "";
+      expectedOutputQuery_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+      return com.google.cloud.dataform.v1beta1.DataformProto
+          .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_BigQueryUnitTest_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.google.cloud.dataform.v1beta1.DataformProto
+          .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_BigQueryUnitTest_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest.class,
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest.Builder
+                  .class);
+    }
+
+    public static final int DEPENDENCY_TARGETS_FIELD_NUMBER = 1;
+
+    @SuppressWarnings("serial")
+    private java.util.List<com.google.cloud.dataform.v1beta1.Target> dependencyTargets_;
+
+    /**
+     *
+     *
+     * <pre>
+     * A list of actions that this action depends on.
+     * </pre>
+     *
+     * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+     */
+    @java.lang.Override
+    public java.util.List<com.google.cloud.dataform.v1beta1.Target> getDependencyTargetsList() {
+      return dependencyTargets_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * A list of actions that this action depends on.
+     * </pre>
+     *
+     * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends com.google.cloud.dataform.v1beta1.TargetOrBuilder>
+        getDependencyTargetsOrBuilderList() {
+      return dependencyTargets_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * A list of actions that this action depends on.
+     * </pre>
+     *
+     * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+     */
+    @java.lang.Override
+    public int getDependencyTargetsCount() {
+      return dependencyTargets_.size();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * A list of actions that this action depends on.
+     * </pre>
+     *
+     * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+     */
+    @java.lang.Override
+    public com.google.cloud.dataform.v1beta1.Target getDependencyTargets(int index) {
+      return dependencyTargets_.get(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * A list of actions that this action depends on.
+     * </pre>
+     *
+     * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+     */
+    @java.lang.Override
+    public com.google.cloud.dataform.v1beta1.TargetOrBuilder getDependencyTargetsOrBuilder(
+        int index) {
+      return dependencyTargets_.get(index);
+    }
+
+    public static final int DISABLED_FIELD_NUMBER = 2;
+    private boolean disabled_ = false;
+
+    /**
+     *
+     *
+     * <pre>
+     * Whether this action is disabled (i.e. should not be run).
+     * </pre>
+     *
+     * <code>bool disabled = 2;</code>
+     *
+     * @return The disabled.
+     */
+    @java.lang.Override
+    public boolean getDisabled() {
+      return disabled_;
+    }
+
+    public static final int TAGS_FIELD_NUMBER = 3;
+
+    @SuppressWarnings("serial")
+    private com.google.protobuf.LazyStringArrayList tags_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+
+    /**
+     *
+     *
+     * <pre>
+     * Arbitrary, user-defined tags on this action.
+     * </pre>
+     *
+     * <code>repeated string tags = 3;</code>
+     *
+     * @return A list containing the tags.
+     */
+    public com.google.protobuf.ProtocolStringList getTagsList() {
+      return tags_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Arbitrary, user-defined tags on this action.
+     * </pre>
+     *
+     * <code>repeated string tags = 3;</code>
+     *
+     * @return The count of tags.
+     */
+    public int getTagsCount() {
+      return tags_.size();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Arbitrary, user-defined tags on this action.
+     * </pre>
+     *
+     * <code>repeated string tags = 3;</code>
+     *
+     * @param index The index of the element to return.
+     * @return The tags at the given index.
+     */
+    public java.lang.String getTags(int index) {
+      return tags_.get(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Arbitrary, user-defined tags on this action.
+     * </pre>
+     *
+     * <code>repeated string tags = 3;</code>
+     *
+     * @param index The index of the value to return.
+     * @return The bytes of the tags at the given index.
+     */
+    public com.google.protobuf.ByteString getTagsBytes(int index) {
+      return tags_.getByteString(index);
+    }
+
+    public static final int DISPLAY_NAME_FIELD_NUMBER = 4;
+
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object displayName_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * The name of the unit test.
+     * </pre>
+     *
+     * <code>string display_name = 4;</code>
+     *
+     * @return The displayName.
+     */
+    @java.lang.Override
+    public java.lang.String getDisplayName() {
+      java.lang.Object ref = displayName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        displayName_ = s;
+        return s;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The name of the unit test.
+     * </pre>
+     *
+     * <code>string display_name = 4;</code>
+     *
+     * @return The bytes for displayName.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getDisplayNameBytes() {
+      java.lang.Object ref = displayName_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        displayName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int TEST_QUERY_FIELD_NUMBER = 5;
+
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object testQuery_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Test query to execute.
+     * </pre>
+     *
+     * <code>string test_query = 5;</code>
+     *
+     * @return The testQuery.
+     */
+    @java.lang.Override
+    public java.lang.String getTestQuery() {
+      java.lang.Object ref = testQuery_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        testQuery_ = s;
+        return s;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Test query to execute.
+     * </pre>
+     *
+     * <code>string test_query = 5;</code>
+     *
+     * @return The bytes for testQuery.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getTestQueryBytes() {
+      java.lang.Object ref = testQuery_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        testQuery_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int EXPECTED_OUTPUT_QUERY_FIELD_NUMBER = 6;
+
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object expectedOutputQuery_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Expected output query to compare against the test query.
+     * </pre>
+     *
+     * <code>string expected_output_query = 6;</code>
+     *
+     * @return The expectedOutputQuery.
+     */
+    @java.lang.Override
+    public java.lang.String getExpectedOutputQuery() {
+      java.lang.Object ref = expectedOutputQuery_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        expectedOutputQuery_ = s;
+        return s;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Expected output query to compare against the test query.
+     * </pre>
+     *
+     * <code>string expected_output_query = 6;</code>
+     *
+     * @return The bytes for expectedOutputQuery.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getExpectedOutputQueryBytes() {
+      java.lang.Object ref = expectedOutputQuery_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        expectedOutputQuery_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
+      for (int i = 0; i < dependencyTargets_.size(); i++) {
+        output.writeMessage(1, dependencyTargets_.get(i));
+      }
+      if (disabled_ != false) {
+        output.writeBool(2, disabled_);
+      }
+      for (int i = 0; i < tags_.size(); i++) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 3, tags_.getRaw(i));
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(displayName_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 4, displayName_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(testQuery_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 5, testQuery_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(expectedOutputQuery_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 6, expectedOutputQuery_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      for (int i = 0; i < dependencyTargets_.size(); i++) {
+        size +=
+            com.google.protobuf.CodedOutputStream.computeMessageSize(1, dependencyTargets_.get(i));
+      }
+      if (disabled_ != false) {
+        size += com.google.protobuf.CodedOutputStream.computeBoolSize(2, disabled_);
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < tags_.size(); i++) {
+          dataSize += computeStringSizeNoTag(tags_.getRaw(i));
+        }
+        size += dataSize;
+        size += 1 * getTagsList().size();
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(displayName_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(4, displayName_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(testQuery_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(5, testQuery_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(expectedOutputQuery_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(6, expectedOutputQuery_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+        return true;
+      }
+      if (!(obj
+          instanceof com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest)) {
+        return super.equals(obj);
+      }
+      com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest other =
+          (com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest) obj;
+
+      if (!getDependencyTargetsList().equals(other.getDependencyTargetsList())) return false;
+      if (getDisabled() != other.getDisabled()) return false;
+      if (!getTagsList().equals(other.getTagsList())) return false;
+      if (!getDisplayName().equals(other.getDisplayName())) return false;
+      if (!getTestQuery().equals(other.getTestQuery())) return false;
+      if (!getExpectedOutputQuery().equals(other.getExpectedOutputQuery())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (getDependencyTargetsCount() > 0) {
+        hash = (37 * hash) + DEPENDENCY_TARGETS_FIELD_NUMBER;
+        hash = (53 * hash) + getDependencyTargetsList().hashCode();
+      }
+      hash = (37 * hash) + DISABLED_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getDisabled());
+      if (getTagsCount() > 0) {
+        hash = (37 * hash) + TAGS_FIELD_NUMBER;
+        hash = (53 * hash) + getTagsList().hashCode();
+      }
+      hash = (37 * hash) + DISPLAY_NAME_FIELD_NUMBER;
+      hash = (53 * hash) + getDisplayName().hashCode();
+      hash = (37 * hash) + TEST_QUERY_FIELD_NUMBER;
+      hash = (53 * hash) + getTestQuery().hashCode();
+      hash = (37 * hash) + EXPECTED_OUTPUT_QUERY_FIELD_NUMBER;
+      hash = (53 * hash) + getExpectedOutputQuery().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+        parseFrom(java.nio.ByteBuffer data)
+            throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+        parseFrom(
+            java.nio.ByteBuffer data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+        parseFrom(com.google.protobuf.ByteString data)
+            throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+        parseFrom(
+            com.google.protobuf.ByteString data,
+            com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+        parseFrom(byte[] data) throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+        parseFrom(byte[] data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+        parseFrom(java.io.InputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+        parseFrom(
+            java.io.InputStream input, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+        parseDelimitedFrom(java.io.InputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+        parseDelimitedFrom(
+            java.io.InputStream input, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+        parseFrom(com.google.protobuf.CodedInputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+        parseFrom(
+            com.google.protobuf.CodedInputStream input,
+            com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() {
+      return newBuilder();
+    }
+
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+
+    public static Builder newBuilder(
+        com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Represents a BigQuery unit test.
+     * </pre>
+     *
+     * Protobuf type {@code google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest}
+     */
+    public static final class Builder extends com.google.protobuf.GeneratedMessage.Builder<Builder>
+        implements
+        // @@protoc_insertion_point(builder_implements:google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest)
+        com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTestOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+        return com.google.cloud.dataform.v1beta1.DataformProto
+            .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_BigQueryUnitTest_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.google.cloud.dataform.v1beta1.DataformProto
+            .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_BigQueryUnitTest_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest.class,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest.Builder
+                    .class);
+      }
+
+      // Construct using
+      // com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest.newBuilder()
+      private Builder() {}
+
+      private Builder(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+      }
+
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        if (dependencyTargetsBuilder_ == null) {
+          dependencyTargets_ = java.util.Collections.emptyList();
+        } else {
+          dependencyTargets_ = null;
+          dependencyTargetsBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000001);
+        disabled_ = false;
+        tags_ = com.google.protobuf.LazyStringArrayList.emptyList();
+        displayName_ = "";
+        testQuery_ = "";
+        expectedOutputQuery_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+        return com.google.cloud.dataform.v1beta1.DataformProto
+            .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_BigQueryUnitTest_descriptor;
+      }
+
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+          getDefaultInstanceForType() {
+        return com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+            .getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest build() {
+        com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest result =
+            buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+          buildPartial() {
+        com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest result =
+            new com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest(this);
+        buildPartialRepeatedFields(result);
+        if (bitField0_ != 0) {
+          buildPartial0(result);
+        }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartialRepeatedFields(
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest result) {
+        if (dependencyTargetsBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) != 0)) {
+            dependencyTargets_ = java.util.Collections.unmodifiableList(dependencyTargets_);
+            bitField0_ = (bitField0_ & ~0x00000001);
+          }
+          result.dependencyTargets_ = dependencyTargets_;
+        } else {
+          result.dependencyTargets_ = dependencyTargetsBuilder_.build();
+        }
+      }
+
+      private void buildPartial0(
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.disabled_ = disabled_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          tags_.makeImmutable();
+          result.tags_ = tags_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.displayName_ = displayName_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.testQuery_ = testQuery_;
+        }
+        if (((from_bitField0_ & 0x00000020) != 0)) {
+          result.expectedOutputQuery_ = expectedOutputQuery_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other
+            instanceof com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest) {
+          return mergeFrom(
+              (com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest) other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest other) {
+        if (other
+            == com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+                .getDefaultInstance()) return this;
+        if (dependencyTargetsBuilder_ == null) {
+          if (!other.dependencyTargets_.isEmpty()) {
+            if (dependencyTargets_.isEmpty()) {
+              dependencyTargets_ = other.dependencyTargets_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+            } else {
+              ensureDependencyTargetsIsMutable();
+              dependencyTargets_.addAll(other.dependencyTargets_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.dependencyTargets_.isEmpty()) {
+            if (dependencyTargetsBuilder_.isEmpty()) {
+              dependencyTargetsBuilder_.dispose();
+              dependencyTargetsBuilder_ = null;
+              dependencyTargets_ = other.dependencyTargets_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+              dependencyTargetsBuilder_ =
+                  com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
+                      ? internalGetDependencyTargetsFieldBuilder()
+                      : null;
+            } else {
+              dependencyTargetsBuilder_.addAllMessages(other.dependencyTargets_);
+            }
+          }
+        }
+        if (other.getDisabled() != false) {
+          setDisabled(other.getDisabled());
+        }
+        if (!other.tags_.isEmpty()) {
+          if (tags_.isEmpty()) {
+            tags_ = other.tags_;
+            bitField0_ |= 0x00000004;
+          } else {
+            ensureTagsIsMutable();
+            tags_.addAll(other.tags_);
+          }
+          onChanged();
+        }
+        if (!other.getDisplayName().isEmpty()) {
+          displayName_ = other.displayName_;
+          bitField0_ |= 0x00000008;
+          onChanged();
+        }
+        if (!other.getTestQuery().isEmpty()) {
+          testQuery_ = other.testQuery_;
+          bitField0_ |= 0x00000010;
+          onChanged();
+        }
+        if (!other.getExpectedOutputQuery().isEmpty()) {
+          expectedOutputQuery_ = other.expectedOutputQuery_;
+          bitField0_ |= 0x00000020;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10:
+                {
+                  com.google.cloud.dataform.v1beta1.Target m =
+                      input.readMessage(
+                          com.google.cloud.dataform.v1beta1.Target.parser(), extensionRegistry);
+                  if (dependencyTargetsBuilder_ == null) {
+                    ensureDependencyTargetsIsMutable();
+                    dependencyTargets_.add(m);
+                  } else {
+                    dependencyTargetsBuilder_.addMessage(m);
+                  }
+                  break;
+                } // case 10
+              case 16:
+                {
+                  disabled_ = input.readBool();
+                  bitField0_ |= 0x00000002;
+                  break;
+                } // case 16
+              case 26:
+                {
+                  java.lang.String s = input.readStringRequireUtf8();
+                  ensureTagsIsMutable();
+                  tags_.add(s);
+                  break;
+                } // case 26
+              case 34:
+                {
+                  displayName_ = input.readStringRequireUtf8();
+                  bitField0_ |= 0x00000008;
+                  break;
+                } // case 34
+              case 42:
+                {
+                  testQuery_ = input.readStringRequireUtf8();
+                  bitField0_ |= 0x00000010;
+                  break;
+                } // case 42
+              case 50:
+                {
+                  expectedOutputQuery_ = input.readStringRequireUtf8();
+                  bitField0_ |= 0x00000020;
+                  break;
+                } // case 50
+              default:
+                {
+                  if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                    done = true; // was an endgroup tag
+                  }
+                  break;
+                } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+
+      private int bitField0_;
+
+      private java.util.List<com.google.cloud.dataform.v1beta1.Target> dependencyTargets_ =
+          java.util.Collections.emptyList();
+
+      private void ensureDependencyTargetsIsMutable() {
+        if (!((bitField0_ & 0x00000001) != 0)) {
+          dependencyTargets_ =
+              new java.util.ArrayList<com.google.cloud.dataform.v1beta1.Target>(dependencyTargets_);
+          bitField0_ |= 0x00000001;
+        }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+              com.google.cloud.dataform.v1beta1.Target,
+              com.google.cloud.dataform.v1beta1.Target.Builder,
+              com.google.cloud.dataform.v1beta1.TargetOrBuilder>
+          dependencyTargetsBuilder_;
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public java.util.List<com.google.cloud.dataform.v1beta1.Target> getDependencyTargetsList() {
+        if (dependencyTargetsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(dependencyTargets_);
+        } else {
+          return dependencyTargetsBuilder_.getMessageList();
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public int getDependencyTargetsCount() {
+        if (dependencyTargetsBuilder_ == null) {
+          return dependencyTargets_.size();
+        } else {
+          return dependencyTargetsBuilder_.getCount();
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public com.google.cloud.dataform.v1beta1.Target getDependencyTargets(int index) {
+        if (dependencyTargetsBuilder_ == null) {
+          return dependencyTargets_.get(index);
+        } else {
+          return dependencyTargetsBuilder_.getMessage(index);
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public Builder setDependencyTargets(
+          int index, com.google.cloud.dataform.v1beta1.Target value) {
+        if (dependencyTargetsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureDependencyTargetsIsMutable();
+          dependencyTargets_.set(index, value);
+          onChanged();
+        } else {
+          dependencyTargetsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public Builder setDependencyTargets(
+          int index, com.google.cloud.dataform.v1beta1.Target.Builder builderForValue) {
+        if (dependencyTargetsBuilder_ == null) {
+          ensureDependencyTargetsIsMutable();
+          dependencyTargets_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          dependencyTargetsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public Builder addDependencyTargets(com.google.cloud.dataform.v1beta1.Target value) {
+        if (dependencyTargetsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureDependencyTargetsIsMutable();
+          dependencyTargets_.add(value);
+          onChanged();
+        } else {
+          dependencyTargetsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public Builder addDependencyTargets(
+          int index, com.google.cloud.dataform.v1beta1.Target value) {
+        if (dependencyTargetsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureDependencyTargetsIsMutable();
+          dependencyTargets_.add(index, value);
+          onChanged();
+        } else {
+          dependencyTargetsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public Builder addDependencyTargets(
+          com.google.cloud.dataform.v1beta1.Target.Builder builderForValue) {
+        if (dependencyTargetsBuilder_ == null) {
+          ensureDependencyTargetsIsMutable();
+          dependencyTargets_.add(builderForValue.build());
+          onChanged();
+        } else {
+          dependencyTargetsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public Builder addDependencyTargets(
+          int index, com.google.cloud.dataform.v1beta1.Target.Builder builderForValue) {
+        if (dependencyTargetsBuilder_ == null) {
+          ensureDependencyTargetsIsMutable();
+          dependencyTargets_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          dependencyTargetsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public Builder addAllDependencyTargets(
+          java.lang.Iterable<? extends com.google.cloud.dataform.v1beta1.Target> values) {
+        if (dependencyTargetsBuilder_ == null) {
+          ensureDependencyTargetsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(values, dependencyTargets_);
+          onChanged();
+        } else {
+          dependencyTargetsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public Builder clearDependencyTargets() {
+        if (dependencyTargetsBuilder_ == null) {
+          dependencyTargets_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000001);
+          onChanged();
+        } else {
+          dependencyTargetsBuilder_.clear();
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public Builder removeDependencyTargets(int index) {
+        if (dependencyTargetsBuilder_ == null) {
+          ensureDependencyTargetsIsMutable();
+          dependencyTargets_.remove(index);
+          onChanged();
+        } else {
+          dependencyTargetsBuilder_.remove(index);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public com.google.cloud.dataform.v1beta1.Target.Builder getDependencyTargetsBuilder(
+          int index) {
+        return internalGetDependencyTargetsFieldBuilder().getBuilder(index);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public com.google.cloud.dataform.v1beta1.TargetOrBuilder getDependencyTargetsOrBuilder(
+          int index) {
+        if (dependencyTargetsBuilder_ == null) {
+          return dependencyTargets_.get(index);
+        } else {
+          return dependencyTargetsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public java.util.List<? extends com.google.cloud.dataform.v1beta1.TargetOrBuilder>
+          getDependencyTargetsOrBuilderList() {
+        if (dependencyTargetsBuilder_ != null) {
+          return dependencyTargetsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(dependencyTargets_);
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public com.google.cloud.dataform.v1beta1.Target.Builder addDependencyTargetsBuilder() {
+        return internalGetDependencyTargetsFieldBuilder()
+            .addBuilder(com.google.cloud.dataform.v1beta1.Target.getDefaultInstance());
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public com.google.cloud.dataform.v1beta1.Target.Builder addDependencyTargetsBuilder(
+          int index) {
+        return internalGetDependencyTargetsFieldBuilder()
+            .addBuilder(index, com.google.cloud.dataform.v1beta1.Target.getDefaultInstance());
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public java.util.List<com.google.cloud.dataform.v1beta1.Target.Builder>
+          getDependencyTargetsBuilderList() {
+        return internalGetDependencyTargetsFieldBuilder().getBuilderList();
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+              com.google.cloud.dataform.v1beta1.Target,
+              com.google.cloud.dataform.v1beta1.Target.Builder,
+              com.google.cloud.dataform.v1beta1.TargetOrBuilder>
+          internalGetDependencyTargetsFieldBuilder() {
+        if (dependencyTargetsBuilder_ == null) {
+          dependencyTargetsBuilder_ =
+              new com.google.protobuf.RepeatedFieldBuilder<
+                  com.google.cloud.dataform.v1beta1.Target,
+                  com.google.cloud.dataform.v1beta1.Target.Builder,
+                  com.google.cloud.dataform.v1beta1.TargetOrBuilder>(
+                  dependencyTargets_,
+                  ((bitField0_ & 0x00000001) != 0),
+                  getParentForChildren(),
+                  isClean());
+          dependencyTargets_ = null;
+        }
+        return dependencyTargetsBuilder_;
+      }
+
+      private boolean disabled_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Whether this action is disabled (i.e. should not be run).
+       * </pre>
+       *
+       * <code>bool disabled = 2;</code>
+       *
+       * @return The disabled.
+       */
+      @java.lang.Override
+      public boolean getDisabled() {
+        return disabled_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Whether this action is disabled (i.e. should not be run).
+       * </pre>
+       *
+       * <code>bool disabled = 2;</code>
+       *
+       * @param value The disabled to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDisabled(boolean value) {
+
+        disabled_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Whether this action is disabled (i.e. should not be run).
+       * </pre>
+       *
+       * <code>bool disabled = 2;</code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearDisabled() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        disabled_ = false;
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.LazyStringArrayList tags_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+
+      private void ensureTagsIsMutable() {
+        if (!tags_.isModifiable()) {
+          tags_ = new com.google.protobuf.LazyStringArrayList(tags_);
+        }
+        bitField0_ |= 0x00000004;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Arbitrary, user-defined tags on this action.
+       * </pre>
+       *
+       * <code>repeated string tags = 3;</code>
+       *
+       * @return A list containing the tags.
+       */
+      public com.google.protobuf.ProtocolStringList getTagsList() {
+        tags_.makeImmutable();
+        return tags_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Arbitrary, user-defined tags on this action.
+       * </pre>
+       *
+       * <code>repeated string tags = 3;</code>
+       *
+       * @return The count of tags.
+       */
+      public int getTagsCount() {
+        return tags_.size();
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Arbitrary, user-defined tags on this action.
+       * </pre>
+       *
+       * <code>repeated string tags = 3;</code>
+       *
+       * @param index The index of the element to return.
+       * @return The tags at the given index.
+       */
+      public java.lang.String getTags(int index) {
+        return tags_.get(index);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Arbitrary, user-defined tags on this action.
+       * </pre>
+       *
+       * <code>repeated string tags = 3;</code>
+       *
+       * @param index The index of the value to return.
+       * @return The bytes of the tags at the given index.
+       */
+      public com.google.protobuf.ByteString getTagsBytes(int index) {
+        return tags_.getByteString(index);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Arbitrary, user-defined tags on this action.
+       * </pre>
+       *
+       * <code>repeated string tags = 3;</code>
+       *
+       * @param index The index to set the value at.
+       * @param value The tags to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTags(int index, java.lang.String value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureTagsIsMutable();
+        tags_.set(index, value);
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Arbitrary, user-defined tags on this action.
+       * </pre>
+       *
+       * <code>repeated string tags = 3;</code>
+       *
+       * @param value The tags to add.
+       * @return This builder for chaining.
+       */
+      public Builder addTags(java.lang.String value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureTagsIsMutable();
+        tags_.add(value);
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Arbitrary, user-defined tags on this action.
+       * </pre>
+       *
+       * <code>repeated string tags = 3;</code>
+       *
+       * @param values The tags to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllTags(java.lang.Iterable<java.lang.String> values) {
+        ensureTagsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(values, tags_);
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Arbitrary, user-defined tags on this action.
+       * </pre>
+       *
+       * <code>repeated string tags = 3;</code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearTags() {
+        tags_ = com.google.protobuf.LazyStringArrayList.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000004);
+        ;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Arbitrary, user-defined tags on this action.
+       * </pre>
+       *
+       * <code>repeated string tags = 3;</code>
+       *
+       * @param value The bytes of the tags to add.
+       * @return This builder for chaining.
+       */
+      public Builder addTagsBytes(com.google.protobuf.ByteString value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        checkByteStringIsUtf8(value);
+        ensureTagsIsMutable();
+        tags_.add(value);
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object displayName_ = "";
+
+      /**
+       *
+       *
+       * <pre>
+       * The name of the unit test.
+       * </pre>
+       *
+       * <code>string display_name = 4;</code>
+       *
+       * @return The displayName.
+       */
+      public java.lang.String getDisplayName() {
+        java.lang.Object ref = displayName_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          displayName_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * The name of the unit test.
+       * </pre>
+       *
+       * <code>string display_name = 4;</code>
+       *
+       * @return The bytes for displayName.
+       */
+      public com.google.protobuf.ByteString getDisplayNameBytes() {
+        java.lang.Object ref = displayName_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          displayName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * The name of the unit test.
+       * </pre>
+       *
+       * <code>string display_name = 4;</code>
+       *
+       * @param value The displayName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDisplayName(java.lang.String value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        displayName_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * The name of the unit test.
+       * </pre>
+       *
+       * <code>string display_name = 4;</code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearDisplayName() {
+        displayName_ = getDefaultInstance().getDisplayName();
+        bitField0_ = (bitField0_ & ~0x00000008);
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * The name of the unit test.
+       * </pre>
+       *
+       * <code>string display_name = 4;</code>
+       *
+       * @param value The bytes for displayName to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDisplayNameBytes(com.google.protobuf.ByteString value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        checkByteStringIsUtf8(value);
+        displayName_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object testQuery_ = "";
+
+      /**
+       *
+       *
+       * <pre>
+       * Test query to execute.
+       * </pre>
+       *
+       * <code>string test_query = 5;</code>
+       *
+       * @return The testQuery.
+       */
+      public java.lang.String getTestQuery() {
+        java.lang.Object ref = testQuery_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          testQuery_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Test query to execute.
+       * </pre>
+       *
+       * <code>string test_query = 5;</code>
+       *
+       * @return The bytes for testQuery.
+       */
+      public com.google.protobuf.ByteString getTestQueryBytes() {
+        java.lang.Object ref = testQuery_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          testQuery_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Test query to execute.
+       * </pre>
+       *
+       * <code>string test_query = 5;</code>
+       *
+       * @param value The testQuery to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTestQuery(java.lang.String value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        testQuery_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Test query to execute.
+       * </pre>
+       *
+       * <code>string test_query = 5;</code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearTestQuery() {
+        testQuery_ = getDefaultInstance().getTestQuery();
+        bitField0_ = (bitField0_ & ~0x00000010);
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Test query to execute.
+       * </pre>
+       *
+       * <code>string test_query = 5;</code>
+       *
+       * @param value The bytes for testQuery to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTestQueryBytes(com.google.protobuf.ByteString value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        checkByteStringIsUtf8(value);
+        testQuery_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object expectedOutputQuery_ = "";
+
+      /**
+       *
+       *
+       * <pre>
+       * Expected output query to compare against the test query.
+       * </pre>
+       *
+       * <code>string expected_output_query = 6;</code>
+       *
+       * @return The expectedOutputQuery.
+       */
+      public java.lang.String getExpectedOutputQuery() {
+        java.lang.Object ref = expectedOutputQuery_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          expectedOutputQuery_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Expected output query to compare against the test query.
+       * </pre>
+       *
+       * <code>string expected_output_query = 6;</code>
+       *
+       * @return The bytes for expectedOutputQuery.
+       */
+      public com.google.protobuf.ByteString getExpectedOutputQueryBytes() {
+        java.lang.Object ref = expectedOutputQuery_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          expectedOutputQuery_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Expected output query to compare against the test query.
+       * </pre>
+       *
+       * <code>string expected_output_query = 6;</code>
+       *
+       * @param value The expectedOutputQuery to set.
+       * @return This builder for chaining.
+       */
+      public Builder setExpectedOutputQuery(java.lang.String value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        expectedOutputQuery_ = value;
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Expected output query to compare against the test query.
+       * </pre>
+       *
+       * <code>string expected_output_query = 6;</code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearExpectedOutputQuery() {
+        expectedOutputQuery_ = getDefaultInstance().getExpectedOutputQuery();
+        bitField0_ = (bitField0_ & ~0x00000020);
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Expected output query to compare against the test query.
+       * </pre>
+       *
+       * <code>string expected_output_query = 6;</code>
+       *
+       * @param value The bytes for expectedOutputQuery to set.
+       * @return This builder for chaining.
+       */
+      public Builder setExpectedOutputQueryBytes(com.google.protobuf.ByteString value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        checkByteStringIsUtf8(value);
+        expectedOutputQuery_ = value;
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest)
+    }
+
+    // @@protoc_insertion_point(class_scope:google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest)
+    private static final com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+        DEFAULT_INSTANCE;
+
+    static {
+      DEFAULT_INSTANCE =
+          new com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest();
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+        getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<BigQueryUnitTest> PARSER =
+        new com.google.protobuf.AbstractParser<BigQueryUnitTest>() {
+          @java.lang.Override
+          public BigQueryUnitTest parsePartialFrom(
+              com.google.protobuf.CodedInputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+            Builder builder = newBuilder();
+            try {
+              builder.mergeFrom(input, extensionRegistry);
+            } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+              throw e.setUnfinishedMessage(builder.buildPartial());
+            } catch (com.google.protobuf.UninitializedMessageException e) {
+              throw e.asInvalidProtocolBufferException()
+                  .setUnfinishedMessage(builder.buildPartial());
+            } catch (java.io.IOException e) {
+              throw new com.google.protobuf.InvalidProtocolBufferException(e)
+                  .setUnfinishedMessage(builder.buildPartial());
+            }
+            return builder.buildPartial();
+          }
+        };
+
+    public static com.google.protobuf.Parser<BigQueryUnitTest> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<BigQueryUnitTest> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+        getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+  }
+
+  public interface PropertyGraphOrBuilder
+      extends
+      // @@protoc_insertion_point(interface_extends:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     *
+     *
+     * <pre>
+     * A list of actions that this action depends on.
+     * </pre>
+     *
+     * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+     */
+    java.util.List<com.google.cloud.dataform.v1beta1.Target> getDependencyTargetsList();
+
+    /**
+     *
+     *
+     * <pre>
+     * A list of actions that this action depends on.
+     * </pre>
+     *
+     * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+     */
+    com.google.cloud.dataform.v1beta1.Target getDependencyTargets(int index);
+
+    /**
+     *
+     *
+     * <pre>
+     * A list of actions that this action depends on.
+     * </pre>
+     *
+     * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+     */
+    int getDependencyTargetsCount();
+
+    /**
+     *
+     *
+     * <pre>
+     * A list of actions that this action depends on.
+     * </pre>
+     *
+     * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+     */
+    java.util.List<? extends com.google.cloud.dataform.v1beta1.TargetOrBuilder>
+        getDependencyTargetsOrBuilderList();
+
+    /**
+     *
+     *
+     * <pre>
+     * A list of actions that this action depends on.
+     * </pre>
+     *
+     * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+     */
+    com.google.cloud.dataform.v1beta1.TargetOrBuilder getDependencyTargetsOrBuilder(int index);
+
+    /**
+     *
+     *
+     * <pre>
+     * Human-readable description of the property graph.
+     * </pre>
+     *
+     * <code>string description = 2;</code>
+     *
+     * @return The description.
+     */
+    java.lang.String getDescription();
+
+    /**
+     *
+     *
+     * <pre>
+     * Human-readable description of the property graph.
+     * </pre>
+     *
+     * <code>string description = 2;</code>
+     *
+     * @return The bytes for description.
+     */
+    com.google.protobuf.ByteString getDescriptionBytes();
+
+    /**
+     *
+     *
+     * <pre>
+     * Node tables in the property graph.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+     * </code>
+     */
+    java.util.List<
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable>
+        getNodesList();
+
+    /**
+     *
+     *
+     * <pre>
+     * Node tables in the property graph.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+     * </code>
+     */
+    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable getNodes(
+        int index);
+
+    /**
+     *
+     *
+     * <pre>
+     * Node tables in the property graph.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+     * </code>
+     */
+    int getNodesCount();
+
+    /**
+     *
+     *
+     * <pre>
+     * Node tables in the property graph.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+     * </code>
+     */
+    java.util.List<
+            ? extends
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphNodeTableOrBuilder>
+        getNodesOrBuilderList();
+
+    /**
+     *
+     *
+     * <pre>
+     * Node tables in the property graph.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+     * </code>
+     */
+    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTableOrBuilder
+        getNodesOrBuilder(int index);
+
+    /**
+     *
+     *
+     * <pre>
+     * Edge tables in the property graph.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+     * </code>
+     */
+    java.util.List<
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable>
+        getEdgesList();
+
+    /**
+     *
+     *
+     * <pre>
+     * Edge tables in the property graph.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+     * </code>
+     */
+    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable getEdges(
+        int index);
+
+    /**
+     *
+     *
+     * <pre>
+     * Edge tables in the property graph.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+     * </code>
+     */
+    int getEdgesCount();
+
+    /**
+     *
+     *
+     * <pre>
+     * Edge tables in the property graph.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+     * </code>
+     */
+    java.util.List<
+            ? extends
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphEdgeTableOrBuilder>
+        getEdgesOrBuilderList();
+
+    /**
+     *
+     *
+     * <pre>
+     * Edge tables in the property graph.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+     * </code>
+     */
+    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTableOrBuilder
+        getEdgesOrBuilder(int index);
+
+    /**
+     *
+     *
+     * <pre>
+     * Rendered CREATE PROPERTY GRAPH DDL body.
+     * </pre>
+     *
+     * <code>string graph_body = 5;</code>
+     *
+     * @return The graphBody.
+     */
+    java.lang.String getGraphBody();
+
+    /**
+     *
+     *
+     * <pre>
+     * Rendered CREATE PROPERTY GRAPH DDL body.
+     * </pre>
+     *
+     * <code>string graph_body = 5;</code>
+     *
+     * @return The bytes for graphBody.
+     */
+    com.google.protobuf.ByteString getGraphBodyBytes();
+
+    /**
+     *
+     *
+     * <pre>
+     * Whether this action is disabled (i.e. should not be run).
+     * </pre>
+     *
+     * <code>bool disabled = 6;</code>
+     *
+     * @return The disabled.
+     */
+    boolean getDisabled();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Represents a BigQuery property graph action. Defines a graph schema over
+   * one or more source tables (node tables) joined by relationship tables
+   * (edge tables), rendered as a CREATE PROPERTY GRAPH DDL statement.
+   * </pre>
+   *
+   * Protobuf type {@code google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph}
+   */
+  public static final class PropertyGraph extends com.google.protobuf.GeneratedMessage
+      implements
+      // @@protoc_insertion_point(message_implements:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph)
+      PropertyGraphOrBuilder {
+    private static final long serialVersionUID = 0L;
+
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+          com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+          /* major= */ 4,
+          /* minor= */ 33,
+          /* patch= */ 6,
+          /* suffix= */ "",
+          "PropertyGraph");
+    }
+
+    // Use PropertyGraph.newBuilder() to construct.
+    private PropertyGraph(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+
+    private PropertyGraph() {
+      dependencyTargets_ = java.util.Collections.emptyList();
+      description_ = "";
+      nodes_ = java.util.Collections.emptyList();
+      edges_ = java.util.Collections.emptyList();
+      graphBody_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+      return com.google.cloud.dataform.v1beta1.DataformProto
+          .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.google.cloud.dataform.v1beta1.DataformProto
+          .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.class,
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.Builder
+                  .class);
+    }
+
+    public interface GraphNodeTableOrBuilder
+        extends
+        // @@protoc_insertion_point(interface_extends:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable)
+        com.google.protobuf.MessageOrBuilder {
+
+      /**
+       *
+       *
+       * <pre>
+       * Node table name.
+       * </pre>
+       *
+       * <code>string node_name = 1;</code>
+       *
+       * @return The nodeName.
+       */
+      java.lang.String getNodeName();
+
+      /**
+       *
+       *
+       * <pre>
+       * Node table name.
+       * </pre>
+       *
+       * <code>string node_name = 1;</code>
+       *
+       * @return The bytes for nodeName.
+       */
+      com.google.protobuf.ByteString getNodeNameBytes();
+
+      /**
+       *
+       *
+       * <pre>
+       * Backing table.
+       * </pre>
+       *
+       * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+       *
+       * @return Whether the dataSource field is set.
+       */
+      boolean hasDataSource();
+
+      /**
+       *
+       *
+       * <pre>
+       * Backing table.
+       * </pre>
+       *
+       * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+       *
+       * @return The dataSource.
+       */
+      com.google.cloud.dataform.v1beta1.Target getDataSource();
+
+      /**
+       *
+       *
+       * <pre>
+       * Backing table.
+       * </pre>
+       *
+       * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+       */
+      com.google.cloud.dataform.v1beta1.TargetOrBuilder getDataSourceOrBuilder();
+
+      /**
+       *
+       *
+       * <pre>
+       * Key columns.
+       * </pre>
+       *
+       * <code>repeated string keys = 3;</code>
+       *
+       * @return A list containing the keys.
+       */
+      java.util.List<java.lang.String> getKeysList();
+
+      /**
+       *
+       *
+       * <pre>
+       * Key columns.
+       * </pre>
+       *
+       * <code>repeated string keys = 3;</code>
+       *
+       * @return The count of keys.
+       */
+      int getKeysCount();
+
+      /**
+       *
+       *
+       * <pre>
+       * Key columns.
+       * </pre>
+       *
+       * <code>repeated string keys = 3;</code>
+       *
+       * @param index The index of the element to return.
+       * @return The keys at the given index.
+       */
+      java.lang.String getKeys(int index);
+
+      /**
+       *
+       *
+       * <pre>
+       * Key columns.
+       * </pre>
+       *
+       * <code>repeated string keys = 3;</code>
+       *
+       * @param index The index of the value to return.
+       * @return The bytes of the keys at the given index.
+       */
+      com.google.protobuf.ByteString getKeysBytes(int index);
+
+      /**
+       *
+       *
+       * <pre>
+       * Attached labels.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+       * </code>
+       */
+      java.util.List<
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel>
+          getLabelsList();
+
+      /**
+       *
+       *
+       * <pre>
+       * Attached labels.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+       * </code>
+       */
+      com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel getLabels(
+          int index);
+
+      /**
+       *
+       *
+       * <pre>
+       * Attached labels.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+       * </code>
+       */
+      int getLabelsCount();
+
+      /**
+       *
+       *
+       * <pre>
+       * Attached labels.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+       * </code>
+       */
+      java.util.List<
+              ? extends
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphLabelOrBuilder>
+          getLabelsOrBuilderList();
+
+      /**
+       *
+       *
+       * <pre>
+       * Attached labels.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+       * </code>
+       */
+      com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabelOrBuilder
+          getLabelsOrBuilder(int index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * A node table entry in the property graph schema.
+     * </pre>
+     *
+     * Protobuf type {@code
+     * google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable}
+     */
+    public static final class GraphNodeTable extends com.google.protobuf.GeneratedMessage
+        implements
+        // @@protoc_insertion_point(message_implements:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable)
+        GraphNodeTableOrBuilder {
+      private static final long serialVersionUID = 0L;
+
+      static {
+        com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+            com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+            /* major= */ 4,
+            /* minor= */ 33,
+            /* patch= */ 6,
+            /* suffix= */ "",
+            "GraphNodeTable");
+      }
+
+      // Use GraphNodeTable.newBuilder() to construct.
+      private GraphNodeTable(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+        super(builder);
+      }
+
+      private GraphNodeTable() {
+        nodeName_ = "";
+        keys_ = com.google.protobuf.LazyStringArrayList.emptyList();
+        labels_ = java.util.Collections.emptyList();
+      }
+
+      public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+        return com.google.cloud.dataform.v1beta1.DataformProto
+            .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphNodeTable_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.google.cloud.dataform.v1beta1.DataformProto
+            .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphNodeTable_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphNodeTable.class,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphNodeTable.Builder.class);
+      }
+
+      private int bitField0_;
+      public static final int NODE_NAME_FIELD_NUMBER = 1;
+
+      @SuppressWarnings("serial")
+      private volatile java.lang.Object nodeName_ = "";
+
+      /**
+       *
+       *
+       * <pre>
+       * Node table name.
+       * </pre>
+       *
+       * <code>string node_name = 1;</code>
+       *
+       * @return The nodeName.
+       */
+      @java.lang.Override
+      public java.lang.String getNodeName() {
+        java.lang.Object ref = nodeName_;
+        if (ref instanceof java.lang.String) {
+          return (java.lang.String) ref;
+        } else {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          nodeName_ = s;
+          return s;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Node table name.
+       * </pre>
+       *
+       * <code>string node_name = 1;</code>
+       *
+       * @return The bytes for nodeName.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getNodeNameBytes() {
+        java.lang.Object ref = nodeName_;
+        if (ref instanceof java.lang.String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          nodeName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      public static final int DATA_SOURCE_FIELD_NUMBER = 2;
+      private com.google.cloud.dataform.v1beta1.Target dataSource_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Backing table.
+       * </pre>
+       *
+       * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+       *
+       * @return Whether the dataSource field is set.
+       */
+      @java.lang.Override
+      public boolean hasDataSource() {
+        return ((bitField0_ & 0x00000001) != 0);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Backing table.
+       * </pre>
+       *
+       * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+       *
+       * @return The dataSource.
+       */
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.Target getDataSource() {
+        return dataSource_ == null
+            ? com.google.cloud.dataform.v1beta1.Target.getDefaultInstance()
+            : dataSource_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Backing table.
+       * </pre>
+       *
+       * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+       */
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.TargetOrBuilder getDataSourceOrBuilder() {
+        return dataSource_ == null
+            ? com.google.cloud.dataform.v1beta1.Target.getDefaultInstance()
+            : dataSource_;
+      }
+
+      public static final int KEYS_FIELD_NUMBER = 3;
+
+      @SuppressWarnings("serial")
+      private com.google.protobuf.LazyStringArrayList keys_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+
+      /**
+       *
+       *
+       * <pre>
+       * Key columns.
+       * </pre>
+       *
+       * <code>repeated string keys = 3;</code>
+       *
+       * @return A list containing the keys.
+       */
+      public com.google.protobuf.ProtocolStringList getKeysList() {
+        return keys_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Key columns.
+       * </pre>
+       *
+       * <code>repeated string keys = 3;</code>
+       *
+       * @return The count of keys.
+       */
+      public int getKeysCount() {
+        return keys_.size();
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Key columns.
+       * </pre>
+       *
+       * <code>repeated string keys = 3;</code>
+       *
+       * @param index The index of the element to return.
+       * @return The keys at the given index.
+       */
+      public java.lang.String getKeys(int index) {
+        return keys_.get(index);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Key columns.
+       * </pre>
+       *
+       * <code>repeated string keys = 3;</code>
+       *
+       * @param index The index of the value to return.
+       * @return The bytes of the keys at the given index.
+       */
+      public com.google.protobuf.ByteString getKeysBytes(int index) {
+        return keys_.getByteString(index);
+      }
+
+      public static final int LABELS_FIELD_NUMBER = 4;
+
+      @SuppressWarnings("serial")
+      private java.util.List<
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel>
+          labels_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Attached labels.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+       * </code>
+       */
+      @java.lang.Override
+      public java.util.List<
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel>
+          getLabelsList() {
+        return labels_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Attached labels.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+       * </code>
+       */
+      @java.lang.Override
+      public java.util.List<
+              ? extends
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphLabelOrBuilder>
+          getLabelsOrBuilderList() {
+        return labels_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Attached labels.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+       * </code>
+       */
+      @java.lang.Override
+      public int getLabelsCount() {
+        return labels_.size();
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Attached labels.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+       * </code>
+       */
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+          getLabels(int index) {
+        return labels_.get(index);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Attached labels.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+       * </code>
+       */
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphLabelOrBuilder
+          getLabelsOrBuilder(int index) {
+        return labels_.get(index);
+      }
+
+      private byte memoizedIsInitialized = -1;
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        byte isInitialized = memoizedIsInitialized;
+        if (isInitialized == 1) return true;
+        if (isInitialized == 0) return false;
+
+        memoizedIsInitialized = 1;
+        return true;
+      }
+
+      @java.lang.Override
+      public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
+        if (!com.google.protobuf.GeneratedMessage.isStringEmpty(nodeName_)) {
+          com.google.protobuf.GeneratedMessage.writeString(output, 1, nodeName_);
+        }
+        if (((bitField0_ & 0x00000001) != 0)) {
+          output.writeMessage(2, getDataSource());
+        }
+        for (int i = 0; i < keys_.size(); i++) {
+          com.google.protobuf.GeneratedMessage.writeString(output, 3, keys_.getRaw(i));
+        }
+        for (int i = 0; i < labels_.size(); i++) {
+          output.writeMessage(4, labels_.get(i));
+        }
+        getUnknownFields().writeTo(output);
+      }
+
+      @java.lang.Override
+      public int getSerializedSize() {
+        int size = memoizedSize;
+        if (size != -1) return size;
+
+        size = 0;
+        if (!com.google.protobuf.GeneratedMessage.isStringEmpty(nodeName_)) {
+          size += com.google.protobuf.GeneratedMessage.computeStringSize(1, nodeName_);
+        }
+        if (((bitField0_ & 0x00000001) != 0)) {
+          size += com.google.protobuf.CodedOutputStream.computeMessageSize(2, getDataSource());
+        }
+        {
+          int dataSize = 0;
+          for (int i = 0; i < keys_.size(); i++) {
+            dataSize += computeStringSizeNoTag(keys_.getRaw(i));
+          }
+          size += dataSize;
+          size += 1 * getKeysList().size();
+        }
+        for (int i = 0; i < labels_.size(); i++) {
+          size += com.google.protobuf.CodedOutputStream.computeMessageSize(4, labels_.get(i));
+        }
+        size += getUnknownFields().getSerializedSize();
+        memoizedSize = size;
+        return size;
+      }
+
+      @java.lang.Override
+      public boolean equals(final java.lang.Object obj) {
+        if (obj == this) {
+          return true;
+        }
+        if (!(obj
+            instanceof
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                .GraphNodeTable)) {
+          return super.equals(obj);
+        }
+        com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable
+            other =
+                (com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphNodeTable)
+                    obj;
+
+        if (!getNodeName().equals(other.getNodeName())) return false;
+        if (hasDataSource() != other.hasDataSource()) return false;
+        if (hasDataSource()) {
+          if (!getDataSource().equals(other.getDataSource())) return false;
+        }
+        if (!getKeysList().equals(other.getKeysList())) return false;
+        if (!getLabelsList().equals(other.getLabelsList())) return false;
+        if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+        return true;
+      }
+
+      @java.lang.Override
+      public int hashCode() {
+        if (memoizedHashCode != 0) {
+          return memoizedHashCode;
+        }
+        int hash = 41;
+        hash = (19 * hash) + getDescriptor().hashCode();
+        hash = (37 * hash) + NODE_NAME_FIELD_NUMBER;
+        hash = (53 * hash) + getNodeName().hashCode();
+        if (hasDataSource()) {
+          hash = (37 * hash) + DATA_SOURCE_FIELD_NUMBER;
+          hash = (53 * hash) + getDataSource().hashCode();
+        }
+        if (getKeysCount() > 0) {
+          hash = (37 * hash) + KEYS_FIELD_NUMBER;
+          hash = (53 * hash) + getKeysList().hashCode();
+        }
+        if (getLabelsCount() > 0) {
+          hash = (37 * hash) + LABELS_FIELD_NUMBER;
+          hash = (53 * hash) + getLabelsList().hashCode();
+        }
+        hash = (29 * hash) + getUnknownFields().hashCode();
+        memoizedHashCode = hash;
+        return hash;
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphNodeTable
+          parseFrom(java.nio.ByteBuffer data)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphNodeTable
+          parseFrom(
+              java.nio.ByteBuffer data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphNodeTable
+          parseFrom(com.google.protobuf.ByteString data)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphNodeTable
+          parseFrom(
+              com.google.protobuf.ByteString data,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphNodeTable
+          parseFrom(byte[] data) throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphNodeTable
+          parseFrom(byte[] data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphNodeTable
+          parseFrom(java.io.InputStream input) throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphNodeTable
+          parseFrom(
+              java.io.InputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(
+            PARSER, input, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphNodeTable
+          parseDelimitedFrom(java.io.InputStream input) throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(PARSER, input);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphNodeTable
+          parseDelimitedFrom(
+              java.io.InputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(
+            PARSER, input, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphNodeTable
+          parseFrom(com.google.protobuf.CodedInputStream input) throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphNodeTable
+          parseFrom(
+              com.google.protobuf.CodedInputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(
+            PARSER, input, extensionRegistry);
+      }
+
+      @java.lang.Override
+      public Builder newBuilderForType() {
+        return newBuilder();
+      }
+
+      public static Builder newBuilder() {
+        return DEFAULT_INSTANCE.toBuilder();
+      }
+
+      public static Builder newBuilder(
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable
+              prototype) {
+        return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+      }
+
+      @java.lang.Override
+      public Builder toBuilder() {
+        return this == DEFAULT_INSTANCE ? new Builder() : new Builder().mergeFrom(this);
+      }
+
+      @java.lang.Override
+      protected Builder newBuilderForType(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        Builder builder = new Builder(parent);
+        return builder;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A node table entry in the property graph schema.
+       * </pre>
+       *
+       * Protobuf type {@code
+       * google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable}
+       */
+      public static final class Builder
+          extends com.google.protobuf.GeneratedMessage.Builder<Builder>
+          implements
+          // @@protoc_insertion_point(builder_implements:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable)
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphNodeTableOrBuilder {
+        public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+          return com.google.cloud.dataform.v1beta1.DataformProto
+              .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphNodeTable_descriptor;
+        }
+
+        @java.lang.Override
+        protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+            internalGetFieldAccessorTable() {
+          return com.google.cloud.dataform.v1beta1.DataformProto
+              .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphNodeTable_fieldAccessorTable
+              .ensureFieldAccessorsInitialized(
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphNodeTable.class,
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphNodeTable.Builder.class);
+        }
+
+        // Construct using
+        // com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable.newBuilder()
+        private Builder() {
+          maybeForceBuilderInitialization();
+        }
+
+        private Builder(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+          super(parent);
+          maybeForceBuilderInitialization();
+        }
+
+        private void maybeForceBuilderInitialization() {
+          if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+            internalGetDataSourceFieldBuilder();
+            internalGetLabelsFieldBuilder();
+          }
+        }
+
+        @java.lang.Override
+        public Builder clear() {
+          super.clear();
+          bitField0_ = 0;
+          nodeName_ = "";
+          dataSource_ = null;
+          if (dataSourceBuilder_ != null) {
+            dataSourceBuilder_.dispose();
+            dataSourceBuilder_ = null;
+          }
+          keys_ = com.google.protobuf.LazyStringArrayList.emptyList();
+          if (labelsBuilder_ == null) {
+            labels_ = java.util.Collections.emptyList();
+          } else {
+            labels_ = null;
+            labelsBuilder_.clear();
+          }
+          bitField0_ = (bitField0_ & ~0x00000008);
+          return this;
+        }
+
+        @java.lang.Override
+        public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+          return com.google.cloud.dataform.v1beta1.DataformProto
+              .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphNodeTable_descriptor;
+        }
+
+        @java.lang.Override
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                .GraphNodeTable
+            getDefaultInstanceForType() {
+          return com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphNodeTable.getDefaultInstance();
+        }
+
+        @java.lang.Override
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                .GraphNodeTable
+            build() {
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable
+              result = buildPartial();
+          if (!result.isInitialized()) {
+            throw newUninitializedMessageException(result);
+          }
+          return result;
+        }
+
+        @java.lang.Override
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                .GraphNodeTable
+            buildPartial() {
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable
+              result =
+                  new com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphNodeTable(this);
+          buildPartialRepeatedFields(result);
+          if (bitField0_ != 0) {
+            buildPartial0(result);
+          }
+          onBuilt();
+          return result;
+        }
+
+        private void buildPartialRepeatedFields(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable
+                result) {
+          if (labelsBuilder_ == null) {
+            if (((bitField0_ & 0x00000008) != 0)) {
+              labels_ = java.util.Collections.unmodifiableList(labels_);
+              bitField0_ = (bitField0_ & ~0x00000008);
+            }
+            result.labels_ = labels_;
+          } else {
+            result.labels_ = labelsBuilder_.build();
+          }
+        }
+
+        private void buildPartial0(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable
+                result) {
+          int from_bitField0_ = bitField0_;
+          if (((from_bitField0_ & 0x00000001) != 0)) {
+            result.nodeName_ = nodeName_;
+          }
+          int to_bitField0_ = 0;
+          if (((from_bitField0_ & 0x00000002) != 0)) {
+            result.dataSource_ =
+                dataSourceBuilder_ == null ? dataSource_ : dataSourceBuilder_.build();
+            to_bitField0_ |= 0x00000001;
+          }
+          if (((from_bitField0_ & 0x00000004) != 0)) {
+            keys_.makeImmutable();
+            result.keys_ = keys_;
+          }
+          result.bitField0_ |= to_bitField0_;
+        }
+
+        @java.lang.Override
+        public Builder mergeFrom(com.google.protobuf.Message other) {
+          if (other
+              instanceof
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                  .GraphNodeTable) {
+            return mergeFrom(
+                (com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphNodeTable)
+                    other);
+          } else {
+            super.mergeFrom(other);
+            return this;
+          }
+        }
+
+        public Builder mergeFrom(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable
+                other) {
+          if (other
+              == com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                  .GraphNodeTable.getDefaultInstance()) return this;
+          if (!other.getNodeName().isEmpty()) {
+            nodeName_ = other.nodeName_;
+            bitField0_ |= 0x00000001;
+            onChanged();
+          }
+          if (other.hasDataSource()) {
+            mergeDataSource(other.getDataSource());
+          }
+          if (!other.keys_.isEmpty()) {
+            if (keys_.isEmpty()) {
+              keys_ = other.keys_;
+              bitField0_ |= 0x00000004;
+            } else {
+              ensureKeysIsMutable();
+              keys_.addAll(other.keys_);
+            }
+            onChanged();
+          }
+          if (labelsBuilder_ == null) {
+            if (!other.labels_.isEmpty()) {
+              if (labels_.isEmpty()) {
+                labels_ = other.labels_;
+                bitField0_ = (bitField0_ & ~0x00000008);
+              } else {
+                ensureLabelsIsMutable();
+                labels_.addAll(other.labels_);
+              }
+              onChanged();
+            }
+          } else {
+            if (!other.labels_.isEmpty()) {
+              if (labelsBuilder_.isEmpty()) {
+                labelsBuilder_.dispose();
+                labelsBuilder_ = null;
+                labels_ = other.labels_;
+                bitField0_ = (bitField0_ & ~0x00000008);
+                labelsBuilder_ =
+                    com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
+                        ? internalGetLabelsFieldBuilder()
+                        : null;
+              } else {
+                labelsBuilder_.addAllMessages(other.labels_);
+              }
+            }
+          }
+          this.mergeUnknownFields(other.getUnknownFields());
+          onChanged();
+          return this;
+        }
+
+        @java.lang.Override
+        public final boolean isInitialized() {
+          return true;
+        }
+
+        @java.lang.Override
+        public Builder mergeFrom(
+            com.google.protobuf.CodedInputStream input,
+            com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws java.io.IOException {
+          if (extensionRegistry == null) {
+            throw new java.lang.NullPointerException();
+          }
+          try {
+            boolean done = false;
+            while (!done) {
+              int tag = input.readTag();
+              switch (tag) {
+                case 0:
+                  done = true;
+                  break;
+                case 10:
+                  {
+                    nodeName_ = input.readStringRequireUtf8();
+                    bitField0_ |= 0x00000001;
+                    break;
+                  } // case 10
+                case 18:
+                  {
+                    input.readMessage(
+                        internalGetDataSourceFieldBuilder().getBuilder(), extensionRegistry);
+                    bitField0_ |= 0x00000002;
+                    break;
+                  } // case 18
+                case 26:
+                  {
+                    java.lang.String s = input.readStringRequireUtf8();
+                    ensureKeysIsMutable();
+                    keys_.add(s);
+                    break;
+                  } // case 26
+                case 34:
+                  {
+                    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                            .GraphLabel
+                        m =
+                            input.readMessage(
+                                com.google.cloud.dataform.v1beta1.CompilationResultAction
+                                    .PropertyGraph.GraphLabel.parser(),
+                                extensionRegistry);
+                    if (labelsBuilder_ == null) {
+                      ensureLabelsIsMutable();
+                      labels_.add(m);
+                    } else {
+                      labelsBuilder_.addMessage(m);
+                    }
+                    break;
+                  } // case 34
+                default:
+                  {
+                    if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                      done = true; // was an endgroup tag
+                    }
+                    break;
+                  } // default:
+              } // switch (tag)
+            } // while (!done)
+          } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+            throw e.unwrapIOException();
+          } finally {
+            onChanged();
+          } // finally
+          return this;
+        }
+
+        private int bitField0_;
+
+        private java.lang.Object nodeName_ = "";
+
+        /**
+         *
+         *
+         * <pre>
+         * Node table name.
+         * </pre>
+         *
+         * <code>string node_name = 1;</code>
+         *
+         * @return The nodeName.
+         */
+        public java.lang.String getNodeName() {
+          java.lang.Object ref = nodeName_;
+          if (!(ref instanceof java.lang.String)) {
+            com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+            java.lang.String s = bs.toStringUtf8();
+            nodeName_ = s;
+            return s;
+          } else {
+            return (java.lang.String) ref;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Node table name.
+         * </pre>
+         *
+         * <code>string node_name = 1;</code>
+         *
+         * @return The bytes for nodeName.
+         */
+        public com.google.protobuf.ByteString getNodeNameBytes() {
+          java.lang.Object ref = nodeName_;
+          if (ref instanceof String) {
+            com.google.protobuf.ByteString b =
+                com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+            nodeName_ = b;
+            return b;
+          } else {
+            return (com.google.protobuf.ByteString) ref;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Node table name.
+         * </pre>
+         *
+         * <code>string node_name = 1;</code>
+         *
+         * @param value The nodeName to set.
+         * @return This builder for chaining.
+         */
+        public Builder setNodeName(java.lang.String value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          nodeName_ = value;
+          bitField0_ |= 0x00000001;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Node table name.
+         * </pre>
+         *
+         * <code>string node_name = 1;</code>
+         *
+         * @return This builder for chaining.
+         */
+        public Builder clearNodeName() {
+          nodeName_ = getDefaultInstance().getNodeName();
+          bitField0_ = (bitField0_ & ~0x00000001);
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Node table name.
+         * </pre>
+         *
+         * <code>string node_name = 1;</code>
+         *
+         * @param value The bytes for nodeName to set.
+         * @return This builder for chaining.
+         */
+        public Builder setNodeNameBytes(com.google.protobuf.ByteString value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          checkByteStringIsUtf8(value);
+          nodeName_ = value;
+          bitField0_ |= 0x00000001;
+          onChanged();
+          return this;
+        }
+
+        private com.google.cloud.dataform.v1beta1.Target dataSource_;
+        private com.google.protobuf.SingleFieldBuilder<
+                com.google.cloud.dataform.v1beta1.Target,
+                com.google.cloud.dataform.v1beta1.Target.Builder,
+                com.google.cloud.dataform.v1beta1.TargetOrBuilder>
+            dataSourceBuilder_;
+
+        /**
+         *
+         *
+         * <pre>
+         * Backing table.
+         * </pre>
+         *
+         * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+         *
+         * @return Whether the dataSource field is set.
+         */
+        public boolean hasDataSource() {
+          return ((bitField0_ & 0x00000002) != 0);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Backing table.
+         * </pre>
+         *
+         * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+         *
+         * @return The dataSource.
+         */
+        public com.google.cloud.dataform.v1beta1.Target getDataSource() {
+          if (dataSourceBuilder_ == null) {
+            return dataSource_ == null
+                ? com.google.cloud.dataform.v1beta1.Target.getDefaultInstance()
+                : dataSource_;
+          } else {
+            return dataSourceBuilder_.getMessage();
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Backing table.
+         * </pre>
+         *
+         * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+         */
+        public Builder setDataSource(com.google.cloud.dataform.v1beta1.Target value) {
+          if (dataSourceBuilder_ == null) {
+            if (value == null) {
+              throw new NullPointerException();
+            }
+            dataSource_ = value;
+          } else {
+            dataSourceBuilder_.setMessage(value);
+          }
+          bitField0_ |= 0x00000002;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Backing table.
+         * </pre>
+         *
+         * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+         */
+        public Builder setDataSource(
+            com.google.cloud.dataform.v1beta1.Target.Builder builderForValue) {
+          if (dataSourceBuilder_ == null) {
+            dataSource_ = builderForValue.build();
+          } else {
+            dataSourceBuilder_.setMessage(builderForValue.build());
+          }
+          bitField0_ |= 0x00000002;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Backing table.
+         * </pre>
+         *
+         * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+         */
+        public Builder mergeDataSource(com.google.cloud.dataform.v1beta1.Target value) {
+          if (dataSourceBuilder_ == null) {
+            if (((bitField0_ & 0x00000002) != 0)
+                && dataSource_ != null
+                && dataSource_ != com.google.cloud.dataform.v1beta1.Target.getDefaultInstance()) {
+              getDataSourceBuilder().mergeFrom(value);
+            } else {
+              dataSource_ = value;
+            }
+          } else {
+            dataSourceBuilder_.mergeFrom(value);
+          }
+          if (dataSource_ != null) {
+            bitField0_ |= 0x00000002;
+            onChanged();
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Backing table.
+         * </pre>
+         *
+         * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+         */
+        public Builder clearDataSource() {
+          bitField0_ = (bitField0_ & ~0x00000002);
+          dataSource_ = null;
+          if (dataSourceBuilder_ != null) {
+            dataSourceBuilder_.dispose();
+            dataSourceBuilder_ = null;
+          }
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Backing table.
+         * </pre>
+         *
+         * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+         */
+        public com.google.cloud.dataform.v1beta1.Target.Builder getDataSourceBuilder() {
+          bitField0_ |= 0x00000002;
+          onChanged();
+          return internalGetDataSourceFieldBuilder().getBuilder();
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Backing table.
+         * </pre>
+         *
+         * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+         */
+        public com.google.cloud.dataform.v1beta1.TargetOrBuilder getDataSourceOrBuilder() {
+          if (dataSourceBuilder_ != null) {
+            return dataSourceBuilder_.getMessageOrBuilder();
+          } else {
+            return dataSource_ == null
+                ? com.google.cloud.dataform.v1beta1.Target.getDefaultInstance()
+                : dataSource_;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Backing table.
+         * </pre>
+         *
+         * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+         */
+        private com.google.protobuf.SingleFieldBuilder<
+                com.google.cloud.dataform.v1beta1.Target,
+                com.google.cloud.dataform.v1beta1.Target.Builder,
+                com.google.cloud.dataform.v1beta1.TargetOrBuilder>
+            internalGetDataSourceFieldBuilder() {
+          if (dataSourceBuilder_ == null) {
+            dataSourceBuilder_ =
+                new com.google.protobuf.SingleFieldBuilder<
+                    com.google.cloud.dataform.v1beta1.Target,
+                    com.google.cloud.dataform.v1beta1.Target.Builder,
+                    com.google.cloud.dataform.v1beta1.TargetOrBuilder>(
+                    getDataSource(), getParentForChildren(), isClean());
+            dataSource_ = null;
+          }
+          return dataSourceBuilder_;
+        }
+
+        private com.google.protobuf.LazyStringArrayList keys_ =
+            com.google.protobuf.LazyStringArrayList.emptyList();
+
+        private void ensureKeysIsMutable() {
+          if (!keys_.isModifiable()) {
+            keys_ = new com.google.protobuf.LazyStringArrayList(keys_);
+          }
+          bitField0_ |= 0x00000004;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Key columns.
+         * </pre>
+         *
+         * <code>repeated string keys = 3;</code>
+         *
+         * @return A list containing the keys.
+         */
+        public com.google.protobuf.ProtocolStringList getKeysList() {
+          keys_.makeImmutable();
+          return keys_;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Key columns.
+         * </pre>
+         *
+         * <code>repeated string keys = 3;</code>
+         *
+         * @return The count of keys.
+         */
+        public int getKeysCount() {
+          return keys_.size();
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Key columns.
+         * </pre>
+         *
+         * <code>repeated string keys = 3;</code>
+         *
+         * @param index The index of the element to return.
+         * @return The keys at the given index.
+         */
+        public java.lang.String getKeys(int index) {
+          return keys_.get(index);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Key columns.
+         * </pre>
+         *
+         * <code>repeated string keys = 3;</code>
+         *
+         * @param index The index of the value to return.
+         * @return The bytes of the keys at the given index.
+         */
+        public com.google.protobuf.ByteString getKeysBytes(int index) {
+          return keys_.getByteString(index);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Key columns.
+         * </pre>
+         *
+         * <code>repeated string keys = 3;</code>
+         *
+         * @param index The index to set the value at.
+         * @param value The keys to set.
+         * @return This builder for chaining.
+         */
+        public Builder setKeys(int index, java.lang.String value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureKeysIsMutable();
+          keys_.set(index, value);
+          bitField0_ |= 0x00000004;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Key columns.
+         * </pre>
+         *
+         * <code>repeated string keys = 3;</code>
+         *
+         * @param value The keys to add.
+         * @return This builder for chaining.
+         */
+        public Builder addKeys(java.lang.String value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureKeysIsMutable();
+          keys_.add(value);
+          bitField0_ |= 0x00000004;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Key columns.
+         * </pre>
+         *
+         * <code>repeated string keys = 3;</code>
+         *
+         * @param values The keys to add.
+         * @return This builder for chaining.
+         */
+        public Builder addAllKeys(java.lang.Iterable<java.lang.String> values) {
+          ensureKeysIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(values, keys_);
+          bitField0_ |= 0x00000004;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Key columns.
+         * </pre>
+         *
+         * <code>repeated string keys = 3;</code>
+         *
+         * @return This builder for chaining.
+         */
+        public Builder clearKeys() {
+          keys_ = com.google.protobuf.LazyStringArrayList.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
+          ;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Key columns.
+         * </pre>
+         *
+         * <code>repeated string keys = 3;</code>
+         *
+         * @param value The bytes of the keys to add.
+         * @return This builder for chaining.
+         */
+        public Builder addKeysBytes(com.google.protobuf.ByteString value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          checkByteStringIsUtf8(value);
+          ensureKeysIsMutable();
+          keys_.add(value);
+          bitField0_ |= 0x00000004;
+          onChanged();
+          return this;
+        }
+
+        private java.util.List<
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel>
+            labels_ = java.util.Collections.emptyList();
+
+        private void ensureLabelsIsMutable() {
+          if (!((bitField0_ & 0x00000008) != 0)) {
+            labels_ =
+                new java.util.ArrayList<
+                    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphLabel>(labels_);
+            bitField0_ |= 0x00000008;
+          }
+        }
+
+        private com.google.protobuf.RepeatedFieldBuilder<
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                    .Builder,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphLabelOrBuilder>
+            labelsBuilder_;
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+         * </code>
+         */
+        public java.util.List<
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel>
+            getLabelsList() {
+          if (labelsBuilder_ == null) {
+            return java.util.Collections.unmodifiableList(labels_);
+          } else {
+            return labelsBuilder_.getMessageList();
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+         * </code>
+         */
+        public int getLabelsCount() {
+          if (labelsBuilder_ == null) {
+            return labels_.size();
+          } else {
+            return labelsBuilder_.getCount();
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+         * </code>
+         */
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+            getLabels(int index) {
+          if (labelsBuilder_ == null) {
+            return labels_.get(index);
+          } else {
+            return labelsBuilder_.getMessage(index);
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+         * </code>
+         */
+        public Builder setLabels(
+            int index,
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                value) {
+          if (labelsBuilder_ == null) {
+            if (value == null) {
+              throw new NullPointerException();
+            }
+            ensureLabelsIsMutable();
+            labels_.set(index, value);
+            onChanged();
+          } else {
+            labelsBuilder_.setMessage(index, value);
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+         * </code>
+         */
+        public Builder setLabels(
+            int index,
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                    .Builder
+                builderForValue) {
+          if (labelsBuilder_ == null) {
+            ensureLabelsIsMutable();
+            labels_.set(index, builderForValue.build());
+            onChanged();
+          } else {
+            labelsBuilder_.setMessage(index, builderForValue.build());
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+         * </code>
+         */
+        public Builder addLabels(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                value) {
+          if (labelsBuilder_ == null) {
+            if (value == null) {
+              throw new NullPointerException();
+            }
+            ensureLabelsIsMutable();
+            labels_.add(value);
+            onChanged();
+          } else {
+            labelsBuilder_.addMessage(value);
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+         * </code>
+         */
+        public Builder addLabels(
+            int index,
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                value) {
+          if (labelsBuilder_ == null) {
+            if (value == null) {
+              throw new NullPointerException();
+            }
+            ensureLabelsIsMutable();
+            labels_.add(index, value);
+            onChanged();
+          } else {
+            labelsBuilder_.addMessage(index, value);
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+         * </code>
+         */
+        public Builder addLabels(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                    .Builder
+                builderForValue) {
+          if (labelsBuilder_ == null) {
+            ensureLabelsIsMutable();
+            labels_.add(builderForValue.build());
+            onChanged();
+          } else {
+            labelsBuilder_.addMessage(builderForValue.build());
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+         * </code>
+         */
+        public Builder addLabels(
+            int index,
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                    .Builder
+                builderForValue) {
+          if (labelsBuilder_ == null) {
+            ensureLabelsIsMutable();
+            labels_.add(index, builderForValue.build());
+            onChanged();
+          } else {
+            labelsBuilder_.addMessage(index, builderForValue.build());
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+         * </code>
+         */
+        public Builder addAllLabels(
+            java.lang.Iterable<
+                    ? extends
+                        com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                            .GraphLabel>
+                values) {
+          if (labelsBuilder_ == null) {
+            ensureLabelsIsMutable();
+            com.google.protobuf.AbstractMessageLite.Builder.addAll(values, labels_);
+            onChanged();
+          } else {
+            labelsBuilder_.addAllMessages(values);
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+         * </code>
+         */
+        public Builder clearLabels() {
+          if (labelsBuilder_ == null) {
+            labels_ = java.util.Collections.emptyList();
+            bitField0_ = (bitField0_ & ~0x00000008);
+            onChanged();
+          } else {
+            labelsBuilder_.clear();
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+         * </code>
+         */
+        public Builder removeLabels(int index) {
+          if (labelsBuilder_ == null) {
+            ensureLabelsIsMutable();
+            labels_.remove(index);
+            onChanged();
+          } else {
+            labelsBuilder_.remove(index);
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+         * </code>
+         */
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                .Builder
+            getLabelsBuilder(int index) {
+          return internalGetLabelsFieldBuilder().getBuilder(index);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+         * </code>
+         */
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                .GraphLabelOrBuilder
+            getLabelsOrBuilder(int index) {
+          if (labelsBuilder_ == null) {
+            return labels_.get(index);
+          } else {
+            return labelsBuilder_.getMessageOrBuilder(index);
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+         * </code>
+         */
+        public java.util.List<
+                ? extends
+                    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphLabelOrBuilder>
+            getLabelsOrBuilderList() {
+          if (labelsBuilder_ != null) {
+            return labelsBuilder_.getMessageOrBuilderList();
+          } else {
+            return java.util.Collections.unmodifiableList(labels_);
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+         * </code>
+         */
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                .Builder
+            addLabelsBuilder() {
+          return internalGetLabelsFieldBuilder()
+              .addBuilder(
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                      .getDefaultInstance());
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+         * </code>
+         */
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                .Builder
+            addLabelsBuilder(int index) {
+          return internalGetLabelsFieldBuilder()
+              .addBuilder(
+                  index,
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                      .getDefaultInstance());
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 4;
+         * </code>
+         */
+        public java.util.List<
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                    .Builder>
+            getLabelsBuilderList() {
+          return internalGetLabelsFieldBuilder().getBuilderList();
+        }
+
+        private com.google.protobuf.RepeatedFieldBuilder<
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                    .Builder,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphLabelOrBuilder>
+            internalGetLabelsFieldBuilder() {
+          if (labelsBuilder_ == null) {
+            labelsBuilder_ =
+                new com.google.protobuf.RepeatedFieldBuilder<
+                    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphLabel,
+                    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphLabel.Builder,
+                    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphLabelOrBuilder>(
+                    labels_, ((bitField0_ & 0x00000008) != 0), getParentForChildren(), isClean());
+            labels_ = null;
+          }
+          return labelsBuilder_;
+        }
+
+        // @@protoc_insertion_point(builder_scope:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable)
+      }
+
+      // @@protoc_insertion_point(class_scope:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable)
+      private static final com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphNodeTable
+          DEFAULT_INSTANCE;
+
+      static {
+        DEFAULT_INSTANCE =
+            new com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                .GraphNodeTable();
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphNodeTable
+          getDefaultInstance() {
+        return DEFAULT_INSTANCE;
+      }
+
+      private static final com.google.protobuf.Parser<GraphNodeTable> PARSER =
+          new com.google.protobuf.AbstractParser<GraphNodeTable>() {
+            @java.lang.Override
+            public GraphNodeTable parsePartialFrom(
+                com.google.protobuf.CodedInputStream input,
+                com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+                throws com.google.protobuf.InvalidProtocolBufferException {
+              Builder builder = newBuilder();
+              try {
+                builder.mergeFrom(input, extensionRegistry);
+              } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+                throw e.setUnfinishedMessage(builder.buildPartial());
+              } catch (com.google.protobuf.UninitializedMessageException e) {
+                throw e.asInvalidProtocolBufferException()
+                    .setUnfinishedMessage(builder.buildPartial());
+              } catch (java.io.IOException e) {
+                throw new com.google.protobuf.InvalidProtocolBufferException(e)
+                    .setUnfinishedMessage(builder.buildPartial());
+              }
+              return builder.buildPartial();
+            }
+          };
+
+      public static com.google.protobuf.Parser<GraphNodeTable> parser() {
+        return PARSER;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Parser<GraphNodeTable> getParserForType() {
+        return PARSER;
+      }
+
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable
+          getDefaultInstanceForType() {
+        return DEFAULT_INSTANCE;
+      }
+    }
+
+    public interface GraphEdgeTableOrBuilder
+        extends
+        // @@protoc_insertion_point(interface_extends:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable)
+        com.google.protobuf.MessageOrBuilder {
+
+      /**
+       *
+       *
+       * <pre>
+       * Edge table name.
+       * </pre>
+       *
+       * <code>string edge_name = 1;</code>
+       *
+       * @return The edgeName.
+       */
+      java.lang.String getEdgeName();
+
+      /**
+       *
+       *
+       * <pre>
+       * Edge table name.
+       * </pre>
+       *
+       * <code>string edge_name = 1;</code>
+       *
+       * @return The bytes for edgeName.
+       */
+      com.google.protobuf.ByteString getEdgeNameBytes();
+
+      /**
+       *
+       *
+       * <pre>
+       * Backing table.
+       * </pre>
+       *
+       * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+       *
+       * @return Whether the dataSource field is set.
+       */
+      boolean hasDataSource();
+
+      /**
+       *
+       *
+       * <pre>
+       * Backing table.
+       * </pre>
+       *
+       * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+       *
+       * @return The dataSource.
+       */
+      com.google.cloud.dataform.v1beta1.Target getDataSource();
+
+      /**
+       *
+       *
+       * <pre>
+       * Backing table.
+       * </pre>
+       *
+       * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+       */
+      com.google.cloud.dataform.v1beta1.TargetOrBuilder getDataSourceOrBuilder();
+
+      /**
+       *
+       *
+       * <pre>
+       * Key columns.
+       * </pre>
+       *
+       * <code>repeated string keys = 3;</code>
+       *
+       * @return A list containing the keys.
+       */
+      java.util.List<java.lang.String> getKeysList();
+
+      /**
+       *
+       *
+       * <pre>
+       * Key columns.
+       * </pre>
+       *
+       * <code>repeated string keys = 3;</code>
+       *
+       * @return The count of keys.
+       */
+      int getKeysCount();
+
+      /**
+       *
+       *
+       * <pre>
+       * Key columns.
+       * </pre>
+       *
+       * <code>repeated string keys = 3;</code>
+       *
+       * @param index The index of the element to return.
+       * @return The keys at the given index.
+       */
+      java.lang.String getKeys(int index);
+
+      /**
+       *
+       *
+       * <pre>
+       * Key columns.
+       * </pre>
+       *
+       * <code>repeated string keys = 3;</code>
+       *
+       * @param index The index of the value to return.
+       * @return The bytes of the keys at the given index.
+       */
+      com.google.protobuf.ByteString getKeysBytes(int index);
+
+      /**
+       *
+       *
+       * <pre>
+       * Source endpoint.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint source = 4;
+       * </code>
+       *
+       * @return Whether the source field is set.
+       */
+      boolean hasSource();
+
+      /**
+       *
+       *
+       * <pre>
+       * Source endpoint.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint source = 4;
+       * </code>
+       *
+       * @return The source.
+       */
+      com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+          getSource();
+
+      /**
+       *
+       *
+       * <pre>
+       * Source endpoint.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint source = 4;
+       * </code>
+       */
+      com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpointOrBuilder
+          getSourceOrBuilder();
+
+      /**
+       *
+       *
+       * <pre>
+       * Destination endpoint.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint destination = 5;
+       * </code>
+       *
+       * @return Whether the destination field is set.
+       */
+      boolean hasDestination();
+
+      /**
+       *
+       *
+       * <pre>
+       * Destination endpoint.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint destination = 5;
+       * </code>
+       *
+       * @return The destination.
+       */
+      com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+          getDestination();
+
+      /**
+       *
+       *
+       * <pre>
+       * Destination endpoint.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint destination = 5;
+       * </code>
+       */
+      com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpointOrBuilder
+          getDestinationOrBuilder();
+
+      /**
+       *
+       *
+       * <pre>
+       * Attached labels.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+       * </code>
+       */
+      java.util.List<
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel>
+          getLabelsList();
+
+      /**
+       *
+       *
+       * <pre>
+       * Attached labels.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+       * </code>
+       */
+      com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel getLabels(
+          int index);
+
+      /**
+       *
+       *
+       * <pre>
+       * Attached labels.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+       * </code>
+       */
+      int getLabelsCount();
+
+      /**
+       *
+       *
+       * <pre>
+       * Attached labels.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+       * </code>
+       */
+      java.util.List<
+              ? extends
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphLabelOrBuilder>
+          getLabelsOrBuilderList();
+
+      /**
+       *
+       *
+       * <pre>
+       * Attached labels.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+       * </code>
+       */
+      com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabelOrBuilder
+          getLabelsOrBuilder(int index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * An edge table entry in the property graph schema.
+     * </pre>
+     *
+     * Protobuf type {@code
+     * google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable}
+     */
+    public static final class GraphEdgeTable extends com.google.protobuf.GeneratedMessage
+        implements
+        // @@protoc_insertion_point(message_implements:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable)
+        GraphEdgeTableOrBuilder {
+      private static final long serialVersionUID = 0L;
+
+      static {
+        com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+            com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+            /* major= */ 4,
+            /* minor= */ 33,
+            /* patch= */ 6,
+            /* suffix= */ "",
+            "GraphEdgeTable");
+      }
+
+      // Use GraphEdgeTable.newBuilder() to construct.
+      private GraphEdgeTable(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+        super(builder);
+      }
+
+      private GraphEdgeTable() {
+        edgeName_ = "";
+        keys_ = com.google.protobuf.LazyStringArrayList.emptyList();
+        labels_ = java.util.Collections.emptyList();
+      }
+
+      public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+        return com.google.cloud.dataform.v1beta1.DataformProto
+            .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphEdgeTable_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.google.cloud.dataform.v1beta1.DataformProto
+            .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphEdgeTable_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphEdgeTable.class,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphEdgeTable.Builder.class);
+      }
+
+      private int bitField0_;
+      public static final int EDGE_NAME_FIELD_NUMBER = 1;
+
+      @SuppressWarnings("serial")
+      private volatile java.lang.Object edgeName_ = "";
+
+      /**
+       *
+       *
+       * <pre>
+       * Edge table name.
+       * </pre>
+       *
+       * <code>string edge_name = 1;</code>
+       *
+       * @return The edgeName.
+       */
+      @java.lang.Override
+      public java.lang.String getEdgeName() {
+        java.lang.Object ref = edgeName_;
+        if (ref instanceof java.lang.String) {
+          return (java.lang.String) ref;
+        } else {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          edgeName_ = s;
+          return s;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Edge table name.
+       * </pre>
+       *
+       * <code>string edge_name = 1;</code>
+       *
+       * @return The bytes for edgeName.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getEdgeNameBytes() {
+        java.lang.Object ref = edgeName_;
+        if (ref instanceof java.lang.String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          edgeName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      public static final int DATA_SOURCE_FIELD_NUMBER = 2;
+      private com.google.cloud.dataform.v1beta1.Target dataSource_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Backing table.
+       * </pre>
+       *
+       * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+       *
+       * @return Whether the dataSource field is set.
+       */
+      @java.lang.Override
+      public boolean hasDataSource() {
+        return ((bitField0_ & 0x00000001) != 0);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Backing table.
+       * </pre>
+       *
+       * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+       *
+       * @return The dataSource.
+       */
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.Target getDataSource() {
+        return dataSource_ == null
+            ? com.google.cloud.dataform.v1beta1.Target.getDefaultInstance()
+            : dataSource_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Backing table.
+       * </pre>
+       *
+       * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+       */
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.TargetOrBuilder getDataSourceOrBuilder() {
+        return dataSource_ == null
+            ? com.google.cloud.dataform.v1beta1.Target.getDefaultInstance()
+            : dataSource_;
+      }
+
+      public static final int KEYS_FIELD_NUMBER = 3;
+
+      @SuppressWarnings("serial")
+      private com.google.protobuf.LazyStringArrayList keys_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+
+      /**
+       *
+       *
+       * <pre>
+       * Key columns.
+       * </pre>
+       *
+       * <code>repeated string keys = 3;</code>
+       *
+       * @return A list containing the keys.
+       */
+      public com.google.protobuf.ProtocolStringList getKeysList() {
+        return keys_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Key columns.
+       * </pre>
+       *
+       * <code>repeated string keys = 3;</code>
+       *
+       * @return The count of keys.
+       */
+      public int getKeysCount() {
+        return keys_.size();
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Key columns.
+       * </pre>
+       *
+       * <code>repeated string keys = 3;</code>
+       *
+       * @param index The index of the element to return.
+       * @return The keys at the given index.
+       */
+      public java.lang.String getKeys(int index) {
+        return keys_.get(index);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Key columns.
+       * </pre>
+       *
+       * <code>repeated string keys = 3;</code>
+       *
+       * @param index The index of the value to return.
+       * @return The bytes of the keys at the given index.
+       */
+      public com.google.protobuf.ByteString getKeysBytes(int index) {
+        return keys_.getByteString(index);
+      }
+
+      public static final int SOURCE_FIELD_NUMBER = 4;
+      private com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+          source_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Source endpoint.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint source = 4;
+       * </code>
+       *
+       * @return Whether the source field is set.
+       */
+      @java.lang.Override
+      public boolean hasSource() {
+        return ((bitField0_ & 0x00000002) != 0);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Source endpoint.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint source = 4;
+       * </code>
+       *
+       * @return The source.
+       */
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+          getSource() {
+        return source_ == null
+            ? com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+                .getDefaultInstance()
+            : source_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Source endpoint.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint source = 4;
+       * </code>
+       */
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEndpointOrBuilder
+          getSourceOrBuilder() {
+        return source_ == null
+            ? com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+                .getDefaultInstance()
+            : source_;
+      }
+
+      public static final int DESTINATION_FIELD_NUMBER = 5;
+      private com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+          destination_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Destination endpoint.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint destination = 5;
+       * </code>
+       *
+       * @return Whether the destination field is set.
+       */
+      @java.lang.Override
+      public boolean hasDestination() {
+        return ((bitField0_ & 0x00000004) != 0);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Destination endpoint.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint destination = 5;
+       * </code>
+       *
+       * @return The destination.
+       */
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+          getDestination() {
+        return destination_ == null
+            ? com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+                .getDefaultInstance()
+            : destination_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Destination endpoint.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint destination = 5;
+       * </code>
+       */
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEndpointOrBuilder
+          getDestinationOrBuilder() {
+        return destination_ == null
+            ? com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+                .getDefaultInstance()
+            : destination_;
+      }
+
+      public static final int LABELS_FIELD_NUMBER = 6;
+
+      @SuppressWarnings("serial")
+      private java.util.List<
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel>
+          labels_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Attached labels.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+       * </code>
+       */
+      @java.lang.Override
+      public java.util.List<
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel>
+          getLabelsList() {
+        return labels_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Attached labels.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+       * </code>
+       */
+      @java.lang.Override
+      public java.util.List<
+              ? extends
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphLabelOrBuilder>
+          getLabelsOrBuilderList() {
+        return labels_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Attached labels.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+       * </code>
+       */
+      @java.lang.Override
+      public int getLabelsCount() {
+        return labels_.size();
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Attached labels.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+       * </code>
+       */
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+          getLabels(int index) {
+        return labels_.get(index);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Attached labels.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+       * </code>
+       */
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphLabelOrBuilder
+          getLabelsOrBuilder(int index) {
+        return labels_.get(index);
+      }
+
+      private byte memoizedIsInitialized = -1;
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        byte isInitialized = memoizedIsInitialized;
+        if (isInitialized == 1) return true;
+        if (isInitialized == 0) return false;
+
+        memoizedIsInitialized = 1;
+        return true;
+      }
+
+      @java.lang.Override
+      public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
+        if (!com.google.protobuf.GeneratedMessage.isStringEmpty(edgeName_)) {
+          com.google.protobuf.GeneratedMessage.writeString(output, 1, edgeName_);
+        }
+        if (((bitField0_ & 0x00000001) != 0)) {
+          output.writeMessage(2, getDataSource());
+        }
+        for (int i = 0; i < keys_.size(); i++) {
+          com.google.protobuf.GeneratedMessage.writeString(output, 3, keys_.getRaw(i));
+        }
+        if (((bitField0_ & 0x00000002) != 0)) {
+          output.writeMessage(4, getSource());
+        }
+        if (((bitField0_ & 0x00000004) != 0)) {
+          output.writeMessage(5, getDestination());
+        }
+        for (int i = 0; i < labels_.size(); i++) {
+          output.writeMessage(6, labels_.get(i));
+        }
+        getUnknownFields().writeTo(output);
+      }
+
+      @java.lang.Override
+      public int getSerializedSize() {
+        int size = memoizedSize;
+        if (size != -1) return size;
+
+        size = 0;
+        if (!com.google.protobuf.GeneratedMessage.isStringEmpty(edgeName_)) {
+          size += com.google.protobuf.GeneratedMessage.computeStringSize(1, edgeName_);
+        }
+        if (((bitField0_ & 0x00000001) != 0)) {
+          size += com.google.protobuf.CodedOutputStream.computeMessageSize(2, getDataSource());
+        }
+        {
+          int dataSize = 0;
+          for (int i = 0; i < keys_.size(); i++) {
+            dataSize += computeStringSizeNoTag(keys_.getRaw(i));
+          }
+          size += dataSize;
+          size += 1 * getKeysList().size();
+        }
+        if (((bitField0_ & 0x00000002) != 0)) {
+          size += com.google.protobuf.CodedOutputStream.computeMessageSize(4, getSource());
+        }
+        if (((bitField0_ & 0x00000004) != 0)) {
+          size += com.google.protobuf.CodedOutputStream.computeMessageSize(5, getDestination());
+        }
+        for (int i = 0; i < labels_.size(); i++) {
+          size += com.google.protobuf.CodedOutputStream.computeMessageSize(6, labels_.get(i));
+        }
+        size += getUnknownFields().getSerializedSize();
+        memoizedSize = size;
+        return size;
+      }
+
+      @java.lang.Override
+      public boolean equals(final java.lang.Object obj) {
+        if (obj == this) {
+          return true;
+        }
+        if (!(obj
+            instanceof
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                .GraphEdgeTable)) {
+          return super.equals(obj);
+        }
+        com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable
+            other =
+                (com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphEdgeTable)
+                    obj;
+
+        if (!getEdgeName().equals(other.getEdgeName())) return false;
+        if (hasDataSource() != other.hasDataSource()) return false;
+        if (hasDataSource()) {
+          if (!getDataSource().equals(other.getDataSource())) return false;
+        }
+        if (!getKeysList().equals(other.getKeysList())) return false;
+        if (hasSource() != other.hasSource()) return false;
+        if (hasSource()) {
+          if (!getSource().equals(other.getSource())) return false;
+        }
+        if (hasDestination() != other.hasDestination()) return false;
+        if (hasDestination()) {
+          if (!getDestination().equals(other.getDestination())) return false;
+        }
+        if (!getLabelsList().equals(other.getLabelsList())) return false;
+        if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+        return true;
+      }
+
+      @java.lang.Override
+      public int hashCode() {
+        if (memoizedHashCode != 0) {
+          return memoizedHashCode;
+        }
+        int hash = 41;
+        hash = (19 * hash) + getDescriptor().hashCode();
+        hash = (37 * hash) + EDGE_NAME_FIELD_NUMBER;
+        hash = (53 * hash) + getEdgeName().hashCode();
+        if (hasDataSource()) {
+          hash = (37 * hash) + DATA_SOURCE_FIELD_NUMBER;
+          hash = (53 * hash) + getDataSource().hashCode();
+        }
+        if (getKeysCount() > 0) {
+          hash = (37 * hash) + KEYS_FIELD_NUMBER;
+          hash = (53 * hash) + getKeysList().hashCode();
+        }
+        if (hasSource()) {
+          hash = (37 * hash) + SOURCE_FIELD_NUMBER;
+          hash = (53 * hash) + getSource().hashCode();
+        }
+        if (hasDestination()) {
+          hash = (37 * hash) + DESTINATION_FIELD_NUMBER;
+          hash = (53 * hash) + getDestination().hashCode();
+        }
+        if (getLabelsCount() > 0) {
+          hash = (37 * hash) + LABELS_FIELD_NUMBER;
+          hash = (53 * hash) + getLabelsList().hashCode();
+        }
+        hash = (29 * hash) + getUnknownFields().hashCode();
+        memoizedHashCode = hash;
+        return hash;
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEdgeTable
+          parseFrom(java.nio.ByteBuffer data)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEdgeTable
+          parseFrom(
+              java.nio.ByteBuffer data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEdgeTable
+          parseFrom(com.google.protobuf.ByteString data)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEdgeTable
+          parseFrom(
+              com.google.protobuf.ByteString data,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEdgeTable
+          parseFrom(byte[] data) throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEdgeTable
+          parseFrom(byte[] data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEdgeTable
+          parseFrom(java.io.InputStream input) throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEdgeTable
+          parseFrom(
+              java.io.InputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(
+            PARSER, input, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEdgeTable
+          parseDelimitedFrom(java.io.InputStream input) throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(PARSER, input);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEdgeTable
+          parseDelimitedFrom(
+              java.io.InputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(
+            PARSER, input, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEdgeTable
+          parseFrom(com.google.protobuf.CodedInputStream input) throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEdgeTable
+          parseFrom(
+              com.google.protobuf.CodedInputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(
+            PARSER, input, extensionRegistry);
+      }
+
+      @java.lang.Override
+      public Builder newBuilderForType() {
+        return newBuilder();
+      }
+
+      public static Builder newBuilder() {
+        return DEFAULT_INSTANCE.toBuilder();
+      }
+
+      public static Builder newBuilder(
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable
+              prototype) {
+        return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+      }
+
+      @java.lang.Override
+      public Builder toBuilder() {
+        return this == DEFAULT_INSTANCE ? new Builder() : new Builder().mergeFrom(this);
+      }
+
+      @java.lang.Override
+      protected Builder newBuilderForType(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        Builder builder = new Builder(parent);
+        return builder;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * An edge table entry in the property graph schema.
+       * </pre>
+       *
+       * Protobuf type {@code
+       * google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable}
+       */
+      public static final class Builder
+          extends com.google.protobuf.GeneratedMessage.Builder<Builder>
+          implements
+          // @@protoc_insertion_point(builder_implements:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable)
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEdgeTableOrBuilder {
+        public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+          return com.google.cloud.dataform.v1beta1.DataformProto
+              .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphEdgeTable_descriptor;
+        }
+
+        @java.lang.Override
+        protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+            internalGetFieldAccessorTable() {
+          return com.google.cloud.dataform.v1beta1.DataformProto
+              .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphEdgeTable_fieldAccessorTable
+              .ensureFieldAccessorsInitialized(
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphEdgeTable.class,
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphEdgeTable.Builder.class);
+        }
+
+        // Construct using
+        // com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable.newBuilder()
+        private Builder() {
+          maybeForceBuilderInitialization();
+        }
+
+        private Builder(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+          super(parent);
+          maybeForceBuilderInitialization();
+        }
+
+        private void maybeForceBuilderInitialization() {
+          if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+            internalGetDataSourceFieldBuilder();
+            internalGetSourceFieldBuilder();
+            internalGetDestinationFieldBuilder();
+            internalGetLabelsFieldBuilder();
+          }
+        }
+
+        @java.lang.Override
+        public Builder clear() {
+          super.clear();
+          bitField0_ = 0;
+          edgeName_ = "";
+          dataSource_ = null;
+          if (dataSourceBuilder_ != null) {
+            dataSourceBuilder_.dispose();
+            dataSourceBuilder_ = null;
+          }
+          keys_ = com.google.protobuf.LazyStringArrayList.emptyList();
+          source_ = null;
+          if (sourceBuilder_ != null) {
+            sourceBuilder_.dispose();
+            sourceBuilder_ = null;
+          }
+          destination_ = null;
+          if (destinationBuilder_ != null) {
+            destinationBuilder_.dispose();
+            destinationBuilder_ = null;
+          }
+          if (labelsBuilder_ == null) {
+            labels_ = java.util.Collections.emptyList();
+          } else {
+            labels_ = null;
+            labelsBuilder_.clear();
+          }
+          bitField0_ = (bitField0_ & ~0x00000020);
+          return this;
+        }
+
+        @java.lang.Override
+        public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+          return com.google.cloud.dataform.v1beta1.DataformProto
+              .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphEdgeTable_descriptor;
+        }
+
+        @java.lang.Override
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                .GraphEdgeTable
+            getDefaultInstanceForType() {
+          return com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEdgeTable.getDefaultInstance();
+        }
+
+        @java.lang.Override
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                .GraphEdgeTable
+            build() {
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable
+              result = buildPartial();
+          if (!result.isInitialized()) {
+            throw newUninitializedMessageException(result);
+          }
+          return result;
+        }
+
+        @java.lang.Override
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                .GraphEdgeTable
+            buildPartial() {
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable
+              result =
+                  new com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphEdgeTable(this);
+          buildPartialRepeatedFields(result);
+          if (bitField0_ != 0) {
+            buildPartial0(result);
+          }
+          onBuilt();
+          return result;
+        }
+
+        private void buildPartialRepeatedFields(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable
+                result) {
+          if (labelsBuilder_ == null) {
+            if (((bitField0_ & 0x00000020) != 0)) {
+              labels_ = java.util.Collections.unmodifiableList(labels_);
+              bitField0_ = (bitField0_ & ~0x00000020);
+            }
+            result.labels_ = labels_;
+          } else {
+            result.labels_ = labelsBuilder_.build();
+          }
+        }
+
+        private void buildPartial0(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable
+                result) {
+          int from_bitField0_ = bitField0_;
+          if (((from_bitField0_ & 0x00000001) != 0)) {
+            result.edgeName_ = edgeName_;
+          }
+          int to_bitField0_ = 0;
+          if (((from_bitField0_ & 0x00000002) != 0)) {
+            result.dataSource_ =
+                dataSourceBuilder_ == null ? dataSource_ : dataSourceBuilder_.build();
+            to_bitField0_ |= 0x00000001;
+          }
+          if (((from_bitField0_ & 0x00000004) != 0)) {
+            keys_.makeImmutable();
+            result.keys_ = keys_;
+          }
+          if (((from_bitField0_ & 0x00000008) != 0)) {
+            result.source_ = sourceBuilder_ == null ? source_ : sourceBuilder_.build();
+            to_bitField0_ |= 0x00000002;
+          }
+          if (((from_bitField0_ & 0x00000010) != 0)) {
+            result.destination_ =
+                destinationBuilder_ == null ? destination_ : destinationBuilder_.build();
+            to_bitField0_ |= 0x00000004;
+          }
+          result.bitField0_ |= to_bitField0_;
+        }
+
+        @java.lang.Override
+        public Builder mergeFrom(com.google.protobuf.Message other) {
+          if (other
+              instanceof
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                  .GraphEdgeTable) {
+            return mergeFrom(
+                (com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphEdgeTable)
+                    other);
+          } else {
+            super.mergeFrom(other);
+            return this;
+          }
+        }
+
+        public Builder mergeFrom(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable
+                other) {
+          if (other
+              == com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                  .GraphEdgeTable.getDefaultInstance()) return this;
+          if (!other.getEdgeName().isEmpty()) {
+            edgeName_ = other.edgeName_;
+            bitField0_ |= 0x00000001;
+            onChanged();
+          }
+          if (other.hasDataSource()) {
+            mergeDataSource(other.getDataSource());
+          }
+          if (!other.keys_.isEmpty()) {
+            if (keys_.isEmpty()) {
+              keys_ = other.keys_;
+              bitField0_ |= 0x00000004;
+            } else {
+              ensureKeysIsMutable();
+              keys_.addAll(other.keys_);
+            }
+            onChanged();
+          }
+          if (other.hasSource()) {
+            mergeSource(other.getSource());
+          }
+          if (other.hasDestination()) {
+            mergeDestination(other.getDestination());
+          }
+          if (labelsBuilder_ == null) {
+            if (!other.labels_.isEmpty()) {
+              if (labels_.isEmpty()) {
+                labels_ = other.labels_;
+                bitField0_ = (bitField0_ & ~0x00000020);
+              } else {
+                ensureLabelsIsMutable();
+                labels_.addAll(other.labels_);
+              }
+              onChanged();
+            }
+          } else {
+            if (!other.labels_.isEmpty()) {
+              if (labelsBuilder_.isEmpty()) {
+                labelsBuilder_.dispose();
+                labelsBuilder_ = null;
+                labels_ = other.labels_;
+                bitField0_ = (bitField0_ & ~0x00000020);
+                labelsBuilder_ =
+                    com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
+                        ? internalGetLabelsFieldBuilder()
+                        : null;
+              } else {
+                labelsBuilder_.addAllMessages(other.labels_);
+              }
+            }
+          }
+          this.mergeUnknownFields(other.getUnknownFields());
+          onChanged();
+          return this;
+        }
+
+        @java.lang.Override
+        public final boolean isInitialized() {
+          return true;
+        }
+
+        @java.lang.Override
+        public Builder mergeFrom(
+            com.google.protobuf.CodedInputStream input,
+            com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws java.io.IOException {
+          if (extensionRegistry == null) {
+            throw new java.lang.NullPointerException();
+          }
+          try {
+            boolean done = false;
+            while (!done) {
+              int tag = input.readTag();
+              switch (tag) {
+                case 0:
+                  done = true;
+                  break;
+                case 10:
+                  {
+                    edgeName_ = input.readStringRequireUtf8();
+                    bitField0_ |= 0x00000001;
+                    break;
+                  } // case 10
+                case 18:
+                  {
+                    input.readMessage(
+                        internalGetDataSourceFieldBuilder().getBuilder(), extensionRegistry);
+                    bitField0_ |= 0x00000002;
+                    break;
+                  } // case 18
+                case 26:
+                  {
+                    java.lang.String s = input.readStringRequireUtf8();
+                    ensureKeysIsMutable();
+                    keys_.add(s);
+                    break;
+                  } // case 26
+                case 34:
+                  {
+                    input.readMessage(
+                        internalGetSourceFieldBuilder().getBuilder(), extensionRegistry);
+                    bitField0_ |= 0x00000008;
+                    break;
+                  } // case 34
+                case 42:
+                  {
+                    input.readMessage(
+                        internalGetDestinationFieldBuilder().getBuilder(), extensionRegistry);
+                    bitField0_ |= 0x00000010;
+                    break;
+                  } // case 42
+                case 50:
+                  {
+                    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                            .GraphLabel
+                        m =
+                            input.readMessage(
+                                com.google.cloud.dataform.v1beta1.CompilationResultAction
+                                    .PropertyGraph.GraphLabel.parser(),
+                                extensionRegistry);
+                    if (labelsBuilder_ == null) {
+                      ensureLabelsIsMutable();
+                      labels_.add(m);
+                    } else {
+                      labelsBuilder_.addMessage(m);
+                    }
+                    break;
+                  } // case 50
+                default:
+                  {
+                    if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                      done = true; // was an endgroup tag
+                    }
+                    break;
+                  } // default:
+              } // switch (tag)
+            } // while (!done)
+          } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+            throw e.unwrapIOException();
+          } finally {
+            onChanged();
+          } // finally
+          return this;
+        }
+
+        private int bitField0_;
+
+        private java.lang.Object edgeName_ = "";
+
+        /**
+         *
+         *
+         * <pre>
+         * Edge table name.
+         * </pre>
+         *
+         * <code>string edge_name = 1;</code>
+         *
+         * @return The edgeName.
+         */
+        public java.lang.String getEdgeName() {
+          java.lang.Object ref = edgeName_;
+          if (!(ref instanceof java.lang.String)) {
+            com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+            java.lang.String s = bs.toStringUtf8();
+            edgeName_ = s;
+            return s;
+          } else {
+            return (java.lang.String) ref;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Edge table name.
+         * </pre>
+         *
+         * <code>string edge_name = 1;</code>
+         *
+         * @return The bytes for edgeName.
+         */
+        public com.google.protobuf.ByteString getEdgeNameBytes() {
+          java.lang.Object ref = edgeName_;
+          if (ref instanceof String) {
+            com.google.protobuf.ByteString b =
+                com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+            edgeName_ = b;
+            return b;
+          } else {
+            return (com.google.protobuf.ByteString) ref;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Edge table name.
+         * </pre>
+         *
+         * <code>string edge_name = 1;</code>
+         *
+         * @param value The edgeName to set.
+         * @return This builder for chaining.
+         */
+        public Builder setEdgeName(java.lang.String value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          edgeName_ = value;
+          bitField0_ |= 0x00000001;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Edge table name.
+         * </pre>
+         *
+         * <code>string edge_name = 1;</code>
+         *
+         * @return This builder for chaining.
+         */
+        public Builder clearEdgeName() {
+          edgeName_ = getDefaultInstance().getEdgeName();
+          bitField0_ = (bitField0_ & ~0x00000001);
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Edge table name.
+         * </pre>
+         *
+         * <code>string edge_name = 1;</code>
+         *
+         * @param value The bytes for edgeName to set.
+         * @return This builder for chaining.
+         */
+        public Builder setEdgeNameBytes(com.google.protobuf.ByteString value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          checkByteStringIsUtf8(value);
+          edgeName_ = value;
+          bitField0_ |= 0x00000001;
+          onChanged();
+          return this;
+        }
+
+        private com.google.cloud.dataform.v1beta1.Target dataSource_;
+        private com.google.protobuf.SingleFieldBuilder<
+                com.google.cloud.dataform.v1beta1.Target,
+                com.google.cloud.dataform.v1beta1.Target.Builder,
+                com.google.cloud.dataform.v1beta1.TargetOrBuilder>
+            dataSourceBuilder_;
+
+        /**
+         *
+         *
+         * <pre>
+         * Backing table.
+         * </pre>
+         *
+         * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+         *
+         * @return Whether the dataSource field is set.
+         */
+        public boolean hasDataSource() {
+          return ((bitField0_ & 0x00000002) != 0);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Backing table.
+         * </pre>
+         *
+         * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+         *
+         * @return The dataSource.
+         */
+        public com.google.cloud.dataform.v1beta1.Target getDataSource() {
+          if (dataSourceBuilder_ == null) {
+            return dataSource_ == null
+                ? com.google.cloud.dataform.v1beta1.Target.getDefaultInstance()
+                : dataSource_;
+          } else {
+            return dataSourceBuilder_.getMessage();
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Backing table.
+         * </pre>
+         *
+         * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+         */
+        public Builder setDataSource(com.google.cloud.dataform.v1beta1.Target value) {
+          if (dataSourceBuilder_ == null) {
+            if (value == null) {
+              throw new NullPointerException();
+            }
+            dataSource_ = value;
+          } else {
+            dataSourceBuilder_.setMessage(value);
+          }
+          bitField0_ |= 0x00000002;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Backing table.
+         * </pre>
+         *
+         * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+         */
+        public Builder setDataSource(
+            com.google.cloud.dataform.v1beta1.Target.Builder builderForValue) {
+          if (dataSourceBuilder_ == null) {
+            dataSource_ = builderForValue.build();
+          } else {
+            dataSourceBuilder_.setMessage(builderForValue.build());
+          }
+          bitField0_ |= 0x00000002;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Backing table.
+         * </pre>
+         *
+         * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+         */
+        public Builder mergeDataSource(com.google.cloud.dataform.v1beta1.Target value) {
+          if (dataSourceBuilder_ == null) {
+            if (((bitField0_ & 0x00000002) != 0)
+                && dataSource_ != null
+                && dataSource_ != com.google.cloud.dataform.v1beta1.Target.getDefaultInstance()) {
+              getDataSourceBuilder().mergeFrom(value);
+            } else {
+              dataSource_ = value;
+            }
+          } else {
+            dataSourceBuilder_.mergeFrom(value);
+          }
+          if (dataSource_ != null) {
+            bitField0_ |= 0x00000002;
+            onChanged();
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Backing table.
+         * </pre>
+         *
+         * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+         */
+        public Builder clearDataSource() {
+          bitField0_ = (bitField0_ & ~0x00000002);
+          dataSource_ = null;
+          if (dataSourceBuilder_ != null) {
+            dataSourceBuilder_.dispose();
+            dataSourceBuilder_ = null;
+          }
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Backing table.
+         * </pre>
+         *
+         * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+         */
+        public com.google.cloud.dataform.v1beta1.Target.Builder getDataSourceBuilder() {
+          bitField0_ |= 0x00000002;
+          onChanged();
+          return internalGetDataSourceFieldBuilder().getBuilder();
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Backing table.
+         * </pre>
+         *
+         * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+         */
+        public com.google.cloud.dataform.v1beta1.TargetOrBuilder getDataSourceOrBuilder() {
+          if (dataSourceBuilder_ != null) {
+            return dataSourceBuilder_.getMessageOrBuilder();
+          } else {
+            return dataSource_ == null
+                ? com.google.cloud.dataform.v1beta1.Target.getDefaultInstance()
+                : dataSource_;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Backing table.
+         * </pre>
+         *
+         * <code>.google.cloud.dataform.v1beta1.Target data_source = 2;</code>
+         */
+        private com.google.protobuf.SingleFieldBuilder<
+                com.google.cloud.dataform.v1beta1.Target,
+                com.google.cloud.dataform.v1beta1.Target.Builder,
+                com.google.cloud.dataform.v1beta1.TargetOrBuilder>
+            internalGetDataSourceFieldBuilder() {
+          if (dataSourceBuilder_ == null) {
+            dataSourceBuilder_ =
+                new com.google.protobuf.SingleFieldBuilder<
+                    com.google.cloud.dataform.v1beta1.Target,
+                    com.google.cloud.dataform.v1beta1.Target.Builder,
+                    com.google.cloud.dataform.v1beta1.TargetOrBuilder>(
+                    getDataSource(), getParentForChildren(), isClean());
+            dataSource_ = null;
+          }
+          return dataSourceBuilder_;
+        }
+
+        private com.google.protobuf.LazyStringArrayList keys_ =
+            com.google.protobuf.LazyStringArrayList.emptyList();
+
+        private void ensureKeysIsMutable() {
+          if (!keys_.isModifiable()) {
+            keys_ = new com.google.protobuf.LazyStringArrayList(keys_);
+          }
+          bitField0_ |= 0x00000004;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Key columns.
+         * </pre>
+         *
+         * <code>repeated string keys = 3;</code>
+         *
+         * @return A list containing the keys.
+         */
+        public com.google.protobuf.ProtocolStringList getKeysList() {
+          keys_.makeImmutable();
+          return keys_;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Key columns.
+         * </pre>
+         *
+         * <code>repeated string keys = 3;</code>
+         *
+         * @return The count of keys.
+         */
+        public int getKeysCount() {
+          return keys_.size();
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Key columns.
+         * </pre>
+         *
+         * <code>repeated string keys = 3;</code>
+         *
+         * @param index The index of the element to return.
+         * @return The keys at the given index.
+         */
+        public java.lang.String getKeys(int index) {
+          return keys_.get(index);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Key columns.
+         * </pre>
+         *
+         * <code>repeated string keys = 3;</code>
+         *
+         * @param index The index of the value to return.
+         * @return The bytes of the keys at the given index.
+         */
+        public com.google.protobuf.ByteString getKeysBytes(int index) {
+          return keys_.getByteString(index);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Key columns.
+         * </pre>
+         *
+         * <code>repeated string keys = 3;</code>
+         *
+         * @param index The index to set the value at.
+         * @param value The keys to set.
+         * @return This builder for chaining.
+         */
+        public Builder setKeys(int index, java.lang.String value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureKeysIsMutable();
+          keys_.set(index, value);
+          bitField0_ |= 0x00000004;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Key columns.
+         * </pre>
+         *
+         * <code>repeated string keys = 3;</code>
+         *
+         * @param value The keys to add.
+         * @return This builder for chaining.
+         */
+        public Builder addKeys(java.lang.String value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureKeysIsMutable();
+          keys_.add(value);
+          bitField0_ |= 0x00000004;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Key columns.
+         * </pre>
+         *
+         * <code>repeated string keys = 3;</code>
+         *
+         * @param values The keys to add.
+         * @return This builder for chaining.
+         */
+        public Builder addAllKeys(java.lang.Iterable<java.lang.String> values) {
+          ensureKeysIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(values, keys_);
+          bitField0_ |= 0x00000004;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Key columns.
+         * </pre>
+         *
+         * <code>repeated string keys = 3;</code>
+         *
+         * @return This builder for chaining.
+         */
+        public Builder clearKeys() {
+          keys_ = com.google.protobuf.LazyStringArrayList.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
+          ;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Key columns.
+         * </pre>
+         *
+         * <code>repeated string keys = 3;</code>
+         *
+         * @param value The bytes of the keys to add.
+         * @return This builder for chaining.
+         */
+        public Builder addKeysBytes(com.google.protobuf.ByteString value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          checkByteStringIsUtf8(value);
+          ensureKeysIsMutable();
+          keys_.add(value);
+          bitField0_ |= 0x00000004;
+          onChanged();
+          return this;
+        }
+
+        private com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                .GraphEndpoint
+            source_;
+        private com.google.protobuf.SingleFieldBuilder<
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphEndpoint,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphEndpoint.Builder,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphEndpointOrBuilder>
+            sourceBuilder_;
+
+        /**
+         *
+         *
+         * <pre>
+         * Source endpoint.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint source = 4;
+         * </code>
+         *
+         * @return Whether the source field is set.
+         */
+        public boolean hasSource() {
+          return ((bitField0_ & 0x00000008) != 0);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Source endpoint.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint source = 4;
+         * </code>
+         *
+         * @return The source.
+         */
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+            getSource() {
+          if (sourceBuilder_ == null) {
+            return source_ == null
+                ? com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphEndpoint.getDefaultInstance()
+                : source_;
+          } else {
+            return sourceBuilder_.getMessage();
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Source endpoint.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint source = 4;
+         * </code>
+         */
+        public Builder setSource(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+                value) {
+          if (sourceBuilder_ == null) {
+            if (value == null) {
+              throw new NullPointerException();
+            }
+            source_ = value;
+          } else {
+            sourceBuilder_.setMessage(value);
+          }
+          bitField0_ |= 0x00000008;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Source endpoint.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint source = 4;
+         * </code>
+         */
+        public Builder setSource(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+                    .Builder
+                builderForValue) {
+          if (sourceBuilder_ == null) {
+            source_ = builderForValue.build();
+          } else {
+            sourceBuilder_.setMessage(builderForValue.build());
+          }
+          bitField0_ |= 0x00000008;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Source endpoint.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint source = 4;
+         * </code>
+         */
+        public Builder mergeSource(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+                value) {
+          if (sourceBuilder_ == null) {
+            if (((bitField0_ & 0x00000008) != 0)
+                && source_ != null
+                && source_
+                    != com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphEndpoint.getDefaultInstance()) {
+              getSourceBuilder().mergeFrom(value);
+            } else {
+              source_ = value;
+            }
+          } else {
+            sourceBuilder_.mergeFrom(value);
+          }
+          if (source_ != null) {
+            bitField0_ |= 0x00000008;
+            onChanged();
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Source endpoint.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint source = 4;
+         * </code>
+         */
+        public Builder clearSource() {
+          bitField0_ = (bitField0_ & ~0x00000008);
+          source_ = null;
+          if (sourceBuilder_ != null) {
+            sourceBuilder_.dispose();
+            sourceBuilder_ = null;
+          }
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Source endpoint.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint source = 4;
+         * </code>
+         */
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+                .Builder
+            getSourceBuilder() {
+          bitField0_ |= 0x00000008;
+          onChanged();
+          return internalGetSourceFieldBuilder().getBuilder();
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Source endpoint.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint source = 4;
+         * </code>
+         */
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                .GraphEndpointOrBuilder
+            getSourceOrBuilder() {
+          if (sourceBuilder_ != null) {
+            return sourceBuilder_.getMessageOrBuilder();
+          } else {
+            return source_ == null
+                ? com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphEndpoint.getDefaultInstance()
+                : source_;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Source endpoint.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint source = 4;
+         * </code>
+         */
+        private com.google.protobuf.SingleFieldBuilder<
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphEndpoint,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphEndpoint.Builder,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphEndpointOrBuilder>
+            internalGetSourceFieldBuilder() {
+          if (sourceBuilder_ == null) {
+            sourceBuilder_ =
+                new com.google.protobuf.SingleFieldBuilder<
+                    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphEndpoint,
+                    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphEndpoint.Builder,
+                    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphEndpointOrBuilder>(getSource(), getParentForChildren(), isClean());
+            source_ = null;
+          }
+          return sourceBuilder_;
+        }
+
+        private com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                .GraphEndpoint
+            destination_;
+        private com.google.protobuf.SingleFieldBuilder<
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphEndpoint,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphEndpoint.Builder,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphEndpointOrBuilder>
+            destinationBuilder_;
+
+        /**
+         *
+         *
+         * <pre>
+         * Destination endpoint.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint destination = 5;
+         * </code>
+         *
+         * @return Whether the destination field is set.
+         */
+        public boolean hasDestination() {
+          return ((bitField0_ & 0x00000010) != 0);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Destination endpoint.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint destination = 5;
+         * </code>
+         *
+         * @return The destination.
+         */
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+            getDestination() {
+          if (destinationBuilder_ == null) {
+            return destination_ == null
+                ? com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphEndpoint.getDefaultInstance()
+                : destination_;
+          } else {
+            return destinationBuilder_.getMessage();
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Destination endpoint.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint destination = 5;
+         * </code>
+         */
+        public Builder setDestination(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+                value) {
+          if (destinationBuilder_ == null) {
+            if (value == null) {
+              throw new NullPointerException();
+            }
+            destination_ = value;
+          } else {
+            destinationBuilder_.setMessage(value);
+          }
+          bitField0_ |= 0x00000010;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Destination endpoint.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint destination = 5;
+         * </code>
+         */
+        public Builder setDestination(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+                    .Builder
+                builderForValue) {
+          if (destinationBuilder_ == null) {
+            destination_ = builderForValue.build();
+          } else {
+            destinationBuilder_.setMessage(builderForValue.build());
+          }
+          bitField0_ |= 0x00000010;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Destination endpoint.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint destination = 5;
+         * </code>
+         */
+        public Builder mergeDestination(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+                value) {
+          if (destinationBuilder_ == null) {
+            if (((bitField0_ & 0x00000010) != 0)
+                && destination_ != null
+                && destination_
+                    != com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphEndpoint.getDefaultInstance()) {
+              getDestinationBuilder().mergeFrom(value);
+            } else {
+              destination_ = value;
+            }
+          } else {
+            destinationBuilder_.mergeFrom(value);
+          }
+          if (destination_ != null) {
+            bitField0_ |= 0x00000010;
+            onChanged();
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Destination endpoint.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint destination = 5;
+         * </code>
+         */
+        public Builder clearDestination() {
+          bitField0_ = (bitField0_ & ~0x00000010);
+          destination_ = null;
+          if (destinationBuilder_ != null) {
+            destinationBuilder_.dispose();
+            destinationBuilder_ = null;
+          }
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Destination endpoint.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint destination = 5;
+         * </code>
+         */
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+                .Builder
+            getDestinationBuilder() {
+          bitField0_ |= 0x00000010;
+          onChanged();
+          return internalGetDestinationFieldBuilder().getBuilder();
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Destination endpoint.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint destination = 5;
+         * </code>
+         */
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                .GraphEndpointOrBuilder
+            getDestinationOrBuilder() {
+          if (destinationBuilder_ != null) {
+            return destinationBuilder_.getMessageOrBuilder();
+          } else {
+            return destination_ == null
+                ? com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphEndpoint.getDefaultInstance()
+                : destination_;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Destination endpoint.
+         * </pre>
+         *
+         * <code>
+         * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint destination = 5;
+         * </code>
+         */
+        private com.google.protobuf.SingleFieldBuilder<
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphEndpoint,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphEndpoint.Builder,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphEndpointOrBuilder>
+            internalGetDestinationFieldBuilder() {
+          if (destinationBuilder_ == null) {
+            destinationBuilder_ =
+                new com.google.protobuf.SingleFieldBuilder<
+                    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphEndpoint,
+                    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphEndpoint.Builder,
+                    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphEndpointOrBuilder>(
+                    getDestination(), getParentForChildren(), isClean());
+            destination_ = null;
+          }
+          return destinationBuilder_;
+        }
+
+        private java.util.List<
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel>
+            labels_ = java.util.Collections.emptyList();
+
+        private void ensureLabelsIsMutable() {
+          if (!((bitField0_ & 0x00000020) != 0)) {
+            labels_ =
+                new java.util.ArrayList<
+                    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphLabel>(labels_);
+            bitField0_ |= 0x00000020;
+          }
+        }
+
+        private com.google.protobuf.RepeatedFieldBuilder<
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                    .Builder,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphLabelOrBuilder>
+            labelsBuilder_;
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+         * </code>
+         */
+        public java.util.List<
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel>
+            getLabelsList() {
+          if (labelsBuilder_ == null) {
+            return java.util.Collections.unmodifiableList(labels_);
+          } else {
+            return labelsBuilder_.getMessageList();
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+         * </code>
+         */
+        public int getLabelsCount() {
+          if (labelsBuilder_ == null) {
+            return labels_.size();
+          } else {
+            return labelsBuilder_.getCount();
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+         * </code>
+         */
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+            getLabels(int index) {
+          if (labelsBuilder_ == null) {
+            return labels_.get(index);
+          } else {
+            return labelsBuilder_.getMessage(index);
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+         * </code>
+         */
+        public Builder setLabels(
+            int index,
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                value) {
+          if (labelsBuilder_ == null) {
+            if (value == null) {
+              throw new NullPointerException();
+            }
+            ensureLabelsIsMutable();
+            labels_.set(index, value);
+            onChanged();
+          } else {
+            labelsBuilder_.setMessage(index, value);
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+         * </code>
+         */
+        public Builder setLabels(
+            int index,
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                    .Builder
+                builderForValue) {
+          if (labelsBuilder_ == null) {
+            ensureLabelsIsMutable();
+            labels_.set(index, builderForValue.build());
+            onChanged();
+          } else {
+            labelsBuilder_.setMessage(index, builderForValue.build());
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+         * </code>
+         */
+        public Builder addLabels(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                value) {
+          if (labelsBuilder_ == null) {
+            if (value == null) {
+              throw new NullPointerException();
+            }
+            ensureLabelsIsMutable();
+            labels_.add(value);
+            onChanged();
+          } else {
+            labelsBuilder_.addMessage(value);
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+         * </code>
+         */
+        public Builder addLabels(
+            int index,
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                value) {
+          if (labelsBuilder_ == null) {
+            if (value == null) {
+              throw new NullPointerException();
+            }
+            ensureLabelsIsMutable();
+            labels_.add(index, value);
+            onChanged();
+          } else {
+            labelsBuilder_.addMessage(index, value);
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+         * </code>
+         */
+        public Builder addLabels(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                    .Builder
+                builderForValue) {
+          if (labelsBuilder_ == null) {
+            ensureLabelsIsMutable();
+            labels_.add(builderForValue.build());
+            onChanged();
+          } else {
+            labelsBuilder_.addMessage(builderForValue.build());
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+         * </code>
+         */
+        public Builder addLabels(
+            int index,
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                    .Builder
+                builderForValue) {
+          if (labelsBuilder_ == null) {
+            ensureLabelsIsMutable();
+            labels_.add(index, builderForValue.build());
+            onChanged();
+          } else {
+            labelsBuilder_.addMessage(index, builderForValue.build());
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+         * </code>
+         */
+        public Builder addAllLabels(
+            java.lang.Iterable<
+                    ? extends
+                        com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                            .GraphLabel>
+                values) {
+          if (labelsBuilder_ == null) {
+            ensureLabelsIsMutable();
+            com.google.protobuf.AbstractMessageLite.Builder.addAll(values, labels_);
+            onChanged();
+          } else {
+            labelsBuilder_.addAllMessages(values);
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+         * </code>
+         */
+        public Builder clearLabels() {
+          if (labelsBuilder_ == null) {
+            labels_ = java.util.Collections.emptyList();
+            bitField0_ = (bitField0_ & ~0x00000020);
+            onChanged();
+          } else {
+            labelsBuilder_.clear();
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+         * </code>
+         */
+        public Builder removeLabels(int index) {
+          if (labelsBuilder_ == null) {
+            ensureLabelsIsMutable();
+            labels_.remove(index);
+            onChanged();
+          } else {
+            labelsBuilder_.remove(index);
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+         * </code>
+         */
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                .Builder
+            getLabelsBuilder(int index) {
+          return internalGetLabelsFieldBuilder().getBuilder(index);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+         * </code>
+         */
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                .GraphLabelOrBuilder
+            getLabelsOrBuilder(int index) {
+          if (labelsBuilder_ == null) {
+            return labels_.get(index);
+          } else {
+            return labelsBuilder_.getMessageOrBuilder(index);
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+         * </code>
+         */
+        public java.util.List<
+                ? extends
+                    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphLabelOrBuilder>
+            getLabelsOrBuilderList() {
+          if (labelsBuilder_ != null) {
+            return labelsBuilder_.getMessageOrBuilderList();
+          } else {
+            return java.util.Collections.unmodifiableList(labels_);
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+         * </code>
+         */
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                .Builder
+            addLabelsBuilder() {
+          return internalGetLabelsFieldBuilder()
+              .addBuilder(
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                      .getDefaultInstance());
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+         * </code>
+         */
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                .Builder
+            addLabelsBuilder(int index) {
+          return internalGetLabelsFieldBuilder()
+              .addBuilder(
+                  index,
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                      .getDefaultInstance());
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Attached labels.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel labels = 6;
+         * </code>
+         */
+        public java.util.List<
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                    .Builder>
+            getLabelsBuilderList() {
+          return internalGetLabelsFieldBuilder().getBuilderList();
+        }
+
+        private com.google.protobuf.RepeatedFieldBuilder<
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                    .Builder,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphLabelOrBuilder>
+            internalGetLabelsFieldBuilder() {
+          if (labelsBuilder_ == null) {
+            labelsBuilder_ =
+                new com.google.protobuf.RepeatedFieldBuilder<
+                    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphLabel,
+                    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphLabel.Builder,
+                    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphLabelOrBuilder>(
+                    labels_, ((bitField0_ & 0x00000020) != 0), getParentForChildren(), isClean());
+            labels_ = null;
+          }
+          return labelsBuilder_;
+        }
+
+        // @@protoc_insertion_point(builder_scope:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable)
+      }
+
+      // @@protoc_insertion_point(class_scope:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable)
+      private static final com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEdgeTable
+          DEFAULT_INSTANCE;
+
+      static {
+        DEFAULT_INSTANCE =
+            new com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                .GraphEdgeTable();
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEdgeTable
+          getDefaultInstance() {
+        return DEFAULT_INSTANCE;
+      }
+
+      private static final com.google.protobuf.Parser<GraphEdgeTable> PARSER =
+          new com.google.protobuf.AbstractParser<GraphEdgeTable>() {
+            @java.lang.Override
+            public GraphEdgeTable parsePartialFrom(
+                com.google.protobuf.CodedInputStream input,
+                com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+                throws com.google.protobuf.InvalidProtocolBufferException {
+              Builder builder = newBuilder();
+              try {
+                builder.mergeFrom(input, extensionRegistry);
+              } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+                throw e.setUnfinishedMessage(builder.buildPartial());
+              } catch (com.google.protobuf.UninitializedMessageException e) {
+                throw e.asInvalidProtocolBufferException()
+                    .setUnfinishedMessage(builder.buildPartial());
+              } catch (java.io.IOException e) {
+                throw new com.google.protobuf.InvalidProtocolBufferException(e)
+                    .setUnfinishedMessage(builder.buildPartial());
+              }
+              return builder.buildPartial();
+            }
+          };
+
+      public static com.google.protobuf.Parser<GraphEdgeTable> parser() {
+        return PARSER;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Parser<GraphEdgeTable> getParserForType() {
+        return PARSER;
+      }
+
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable
+          getDefaultInstanceForType() {
+        return DEFAULT_INSTANCE;
+      }
+    }
+
+    public interface GraphLabelOrBuilder
+        extends
+        // @@protoc_insertion_point(interface_extends:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel)
+        com.google.protobuf.MessageOrBuilder {
+
+      /**
+       *
+       *
+       * <pre>
+       * Label name.
+       * </pre>
+       *
+       * <code>string label_name = 1;</code>
+       *
+       * @return The labelName.
+       */
+      java.lang.String getLabelName();
+
+      /**
+       *
+       *
+       * <pre>
+       * Label name.
+       * </pre>
+       *
+       * <code>string label_name = 1;</code>
+       *
+       * @return The bytes for labelName.
+       */
+      com.google.protobuf.ByteString getLabelNameBytes();
+
+      /**
+       *
+       *
+       * <pre>
+       * Human-readable description of the label.
+       * </pre>
+       *
+       * <code>string description = 2;</code>
+       *
+       * @return The description.
+       */
+      java.lang.String getDescription();
+
+      /**
+       *
+       *
+       * <pre>
+       * Human-readable description of the label.
+       * </pre>
+       *
+       * <code>string description = 2;</code>
+       *
+       * @return The bytes for description.
+       */
+      com.google.protobuf.ByteString getDescriptionBytes();
+
+      /**
+       *
+       *
+       * <pre>
+       * Alternative names for the label.
+       * </pre>
+       *
+       * <code>repeated string synonyms = 3;</code>
+       *
+       * @return A list containing the synonyms.
+       */
+      java.util.List<java.lang.String> getSynonymsList();
+
+      /**
+       *
+       *
+       * <pre>
+       * Alternative names for the label.
+       * </pre>
+       *
+       * <code>repeated string synonyms = 3;</code>
+       *
+       * @return The count of synonyms.
+       */
+      int getSynonymsCount();
+
+      /**
+       *
+       *
+       * <pre>
+       * Alternative names for the label.
+       * </pre>
+       *
+       * <code>repeated string synonyms = 3;</code>
+       *
+       * @param index The index of the element to return.
+       * @return The synonyms at the given index.
+       */
+      java.lang.String getSynonyms(int index);
+
+      /**
+       *
+       *
+       * <pre>
+       * Alternative names for the label.
+       * </pre>
+       *
+       * <code>repeated string synonyms = 3;</code>
+       *
+       * @param index The index of the value to return.
+       * @return The bytes of the synonyms at the given index.
+       */
+      com.google.protobuf.ByteString getSynonymsBytes(int index);
+
+      /**
+       *
+       *
+       * <pre>
+       * Fields exposed by this label.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+       * </code>
+       */
+      java.util.List<
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField>
+          getFieldsList();
+
+      /**
+       *
+       *
+       * <pre>
+       * Fields exposed by this label.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+       * </code>
+       */
+      com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField getFields(
+          int index);
+
+      /**
+       *
+       *
+       * <pre>
+       * Fields exposed by this label.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+       * </code>
+       */
+      int getFieldsCount();
+
+      /**
+       *
+       *
+       * <pre>
+       * Fields exposed by this label.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+       * </code>
+       */
+      java.util.List<
+              ? extends
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphFieldOrBuilder>
+          getFieldsOrBuilderList();
+
+      /**
+       *
+       *
+       * <pre>
+       * Fields exposed by this label.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+       * </code>
+       */
+      com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphFieldOrBuilder
+          getFieldsOrBuilder(int index);
+
+      /**
+       *
+       *
+       * <pre>
+       * If true, expose all source columns as fields.
+       * </pre>
+       *
+       * <code>bool all_columns = 5;</code>
+       *
+       * @return The allColumns.
+       */
+      boolean getAllColumns();
+
+      /**
+       *
+       *
+       * <pre>
+       * Columns to exclude when all_columns is true.
+       * </pre>
+       *
+       * <code>repeated string excluded_columns = 6;</code>
+       *
+       * @return A list containing the excludedColumns.
+       */
+      java.util.List<java.lang.String> getExcludedColumnsList();
+
+      /**
+       *
+       *
+       * <pre>
+       * Columns to exclude when all_columns is true.
+       * </pre>
+       *
+       * <code>repeated string excluded_columns = 6;</code>
+       *
+       * @return The count of excludedColumns.
+       */
+      int getExcludedColumnsCount();
+
+      /**
+       *
+       *
+       * <pre>
+       * Columns to exclude when all_columns is true.
+       * </pre>
+       *
+       * <code>repeated string excluded_columns = 6;</code>
+       *
+       * @param index The index of the element to return.
+       * @return The excludedColumns at the given index.
+       */
+      java.lang.String getExcludedColumns(int index);
+
+      /**
+       *
+       *
+       * <pre>
+       * Columns to exclude when all_columns is true.
+       * </pre>
+       *
+       * <code>repeated string excluded_columns = 6;</code>
+       *
+       * @param index The index of the value to return.
+       * @return The bytes of the excludedColumns at the given index.
+       */
+      com.google.protobuf.ByteString getExcludedColumnsBytes(int index);
+
+      /**
+       *
+       *
+       * <pre>
+       * Whether this is the default label for its container.
+       * </pre>
+       *
+       * <code>bool is_default = 7;</code>
+       *
+       * @return The isDefault.
+       */
+      boolean getIsDefault();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * A label attached to a node table or edge table.
+     * </pre>
+     *
+     * Protobuf type {@code
+     * google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel}
+     */
+    public static final class GraphLabel extends com.google.protobuf.GeneratedMessage
+        implements
+        // @@protoc_insertion_point(message_implements:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel)
+        GraphLabelOrBuilder {
+      private static final long serialVersionUID = 0L;
+
+      static {
+        com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+            com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+            /* major= */ 4,
+            /* minor= */ 33,
+            /* patch= */ 6,
+            /* suffix= */ "",
+            "GraphLabel");
+      }
+
+      // Use GraphLabel.newBuilder() to construct.
+      private GraphLabel(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+        super(builder);
+      }
+
+      private GraphLabel() {
+        labelName_ = "";
+        description_ = "";
+        synonyms_ = com.google.protobuf.LazyStringArrayList.emptyList();
+        fields_ = java.util.Collections.emptyList();
+        excludedColumns_ = com.google.protobuf.LazyStringArrayList.emptyList();
+      }
+
+      public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+        return com.google.cloud.dataform.v1beta1.DataformProto
+            .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphLabel_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.google.cloud.dataform.v1beta1.DataformProto
+            .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphLabel_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                    .class,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                    .Builder.class);
+      }
+
+      public static final int LABEL_NAME_FIELD_NUMBER = 1;
+
+      @SuppressWarnings("serial")
+      private volatile java.lang.Object labelName_ = "";
+
+      /**
+       *
+       *
+       * <pre>
+       * Label name.
+       * </pre>
+       *
+       * <code>string label_name = 1;</code>
+       *
+       * @return The labelName.
+       */
+      @java.lang.Override
+      public java.lang.String getLabelName() {
+        java.lang.Object ref = labelName_;
+        if (ref instanceof java.lang.String) {
+          return (java.lang.String) ref;
+        } else {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          labelName_ = s;
+          return s;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Label name.
+       * </pre>
+       *
+       * <code>string label_name = 1;</code>
+       *
+       * @return The bytes for labelName.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getLabelNameBytes() {
+        java.lang.Object ref = labelName_;
+        if (ref instanceof java.lang.String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          labelName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      public static final int DESCRIPTION_FIELD_NUMBER = 2;
+
+      @SuppressWarnings("serial")
+      private volatile java.lang.Object description_ = "";
+
+      /**
+       *
+       *
+       * <pre>
+       * Human-readable description of the label.
+       * </pre>
+       *
+       * <code>string description = 2;</code>
+       *
+       * @return The description.
+       */
+      @java.lang.Override
+      public java.lang.String getDescription() {
+        java.lang.Object ref = description_;
+        if (ref instanceof java.lang.String) {
+          return (java.lang.String) ref;
+        } else {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          description_ = s;
+          return s;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Human-readable description of the label.
+       * </pre>
+       *
+       * <code>string description = 2;</code>
+       *
+       * @return The bytes for description.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getDescriptionBytes() {
+        java.lang.Object ref = description_;
+        if (ref instanceof java.lang.String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          description_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      public static final int SYNONYMS_FIELD_NUMBER = 3;
+
+      @SuppressWarnings("serial")
+      private com.google.protobuf.LazyStringArrayList synonyms_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+
+      /**
+       *
+       *
+       * <pre>
+       * Alternative names for the label.
+       * </pre>
+       *
+       * <code>repeated string synonyms = 3;</code>
+       *
+       * @return A list containing the synonyms.
+       */
+      public com.google.protobuf.ProtocolStringList getSynonymsList() {
+        return synonyms_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Alternative names for the label.
+       * </pre>
+       *
+       * <code>repeated string synonyms = 3;</code>
+       *
+       * @return The count of synonyms.
+       */
+      public int getSynonymsCount() {
+        return synonyms_.size();
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Alternative names for the label.
+       * </pre>
+       *
+       * <code>repeated string synonyms = 3;</code>
+       *
+       * @param index The index of the element to return.
+       * @return The synonyms at the given index.
+       */
+      public java.lang.String getSynonyms(int index) {
+        return synonyms_.get(index);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Alternative names for the label.
+       * </pre>
+       *
+       * <code>repeated string synonyms = 3;</code>
+       *
+       * @param index The index of the value to return.
+       * @return The bytes of the synonyms at the given index.
+       */
+      public com.google.protobuf.ByteString getSynonymsBytes(int index) {
+        return synonyms_.getByteString(index);
+      }
+
+      public static final int FIELDS_FIELD_NUMBER = 4;
+
+      @SuppressWarnings("serial")
+      private java.util.List<
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField>
+          fields_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Fields exposed by this label.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+       * </code>
+       */
+      @java.lang.Override
+      public java.util.List<
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField>
+          getFieldsList() {
+        return fields_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Fields exposed by this label.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+       * </code>
+       */
+      @java.lang.Override
+      public java.util.List<
+              ? extends
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphFieldOrBuilder>
+          getFieldsOrBuilderList() {
+        return fields_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Fields exposed by this label.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+       * </code>
+       */
+      @java.lang.Override
+      public int getFieldsCount() {
+        return fields_.size();
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Fields exposed by this label.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+       * </code>
+       */
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+          getFields(int index) {
+        return fields_.get(index);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Fields exposed by this label.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+       * </code>
+       */
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphFieldOrBuilder
+          getFieldsOrBuilder(int index) {
+        return fields_.get(index);
+      }
+
+      public static final int ALL_COLUMNS_FIELD_NUMBER = 5;
+      private boolean allColumns_ = false;
+
+      /**
+       *
+       *
+       * <pre>
+       * If true, expose all source columns as fields.
+       * </pre>
+       *
+       * <code>bool all_columns = 5;</code>
+       *
+       * @return The allColumns.
+       */
+      @java.lang.Override
+      public boolean getAllColumns() {
+        return allColumns_;
+      }
+
+      public static final int EXCLUDED_COLUMNS_FIELD_NUMBER = 6;
+
+      @SuppressWarnings("serial")
+      private com.google.protobuf.LazyStringArrayList excludedColumns_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+
+      /**
+       *
+       *
+       * <pre>
+       * Columns to exclude when all_columns is true.
+       * </pre>
+       *
+       * <code>repeated string excluded_columns = 6;</code>
+       *
+       * @return A list containing the excludedColumns.
+       */
+      public com.google.protobuf.ProtocolStringList getExcludedColumnsList() {
+        return excludedColumns_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Columns to exclude when all_columns is true.
+       * </pre>
+       *
+       * <code>repeated string excluded_columns = 6;</code>
+       *
+       * @return The count of excludedColumns.
+       */
+      public int getExcludedColumnsCount() {
+        return excludedColumns_.size();
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Columns to exclude when all_columns is true.
+       * </pre>
+       *
+       * <code>repeated string excluded_columns = 6;</code>
+       *
+       * @param index The index of the element to return.
+       * @return The excludedColumns at the given index.
+       */
+      public java.lang.String getExcludedColumns(int index) {
+        return excludedColumns_.get(index);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Columns to exclude when all_columns is true.
+       * </pre>
+       *
+       * <code>repeated string excluded_columns = 6;</code>
+       *
+       * @param index The index of the value to return.
+       * @return The bytes of the excludedColumns at the given index.
+       */
+      public com.google.protobuf.ByteString getExcludedColumnsBytes(int index) {
+        return excludedColumns_.getByteString(index);
+      }
+
+      public static final int IS_DEFAULT_FIELD_NUMBER = 7;
+      private boolean isDefault_ = false;
+
+      /**
+       *
+       *
+       * <pre>
+       * Whether this is the default label for its container.
+       * </pre>
+       *
+       * <code>bool is_default = 7;</code>
+       *
+       * @return The isDefault.
+       */
+      @java.lang.Override
+      public boolean getIsDefault() {
+        return isDefault_;
+      }
+
+      private byte memoizedIsInitialized = -1;
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        byte isInitialized = memoizedIsInitialized;
+        if (isInitialized == 1) return true;
+        if (isInitialized == 0) return false;
+
+        memoizedIsInitialized = 1;
+        return true;
+      }
+
+      @java.lang.Override
+      public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
+        if (!com.google.protobuf.GeneratedMessage.isStringEmpty(labelName_)) {
+          com.google.protobuf.GeneratedMessage.writeString(output, 1, labelName_);
+        }
+        if (!com.google.protobuf.GeneratedMessage.isStringEmpty(description_)) {
+          com.google.protobuf.GeneratedMessage.writeString(output, 2, description_);
+        }
+        for (int i = 0; i < synonyms_.size(); i++) {
+          com.google.protobuf.GeneratedMessage.writeString(output, 3, synonyms_.getRaw(i));
+        }
+        for (int i = 0; i < fields_.size(); i++) {
+          output.writeMessage(4, fields_.get(i));
+        }
+        if (allColumns_ != false) {
+          output.writeBool(5, allColumns_);
+        }
+        for (int i = 0; i < excludedColumns_.size(); i++) {
+          com.google.protobuf.GeneratedMessage.writeString(output, 6, excludedColumns_.getRaw(i));
+        }
+        if (isDefault_ != false) {
+          output.writeBool(7, isDefault_);
+        }
+        getUnknownFields().writeTo(output);
+      }
+
+      @java.lang.Override
+      public int getSerializedSize() {
+        int size = memoizedSize;
+        if (size != -1) return size;
+
+        size = 0;
+        if (!com.google.protobuf.GeneratedMessage.isStringEmpty(labelName_)) {
+          size += com.google.protobuf.GeneratedMessage.computeStringSize(1, labelName_);
+        }
+        if (!com.google.protobuf.GeneratedMessage.isStringEmpty(description_)) {
+          size += com.google.protobuf.GeneratedMessage.computeStringSize(2, description_);
+        }
+        {
+          int dataSize = 0;
+          for (int i = 0; i < synonyms_.size(); i++) {
+            dataSize += computeStringSizeNoTag(synonyms_.getRaw(i));
+          }
+          size += dataSize;
+          size += 1 * getSynonymsList().size();
+        }
+        for (int i = 0; i < fields_.size(); i++) {
+          size += com.google.protobuf.CodedOutputStream.computeMessageSize(4, fields_.get(i));
+        }
+        if (allColumns_ != false) {
+          size += com.google.protobuf.CodedOutputStream.computeBoolSize(5, allColumns_);
+        }
+        {
+          int dataSize = 0;
+          for (int i = 0; i < excludedColumns_.size(); i++) {
+            dataSize += computeStringSizeNoTag(excludedColumns_.getRaw(i));
+          }
+          size += dataSize;
+          size += 1 * getExcludedColumnsList().size();
+        }
+        if (isDefault_ != false) {
+          size += com.google.protobuf.CodedOutputStream.computeBoolSize(7, isDefault_);
+        }
+        size += getUnknownFields().getSerializedSize();
+        memoizedSize = size;
+        return size;
+      }
+
+      @java.lang.Override
+      public boolean equals(final java.lang.Object obj) {
+        if (obj == this) {
+          return true;
+        }
+        if (!(obj
+            instanceof
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel)) {
+          return super.equals(obj);
+        }
+        com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel other =
+            (com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel)
+                obj;
+
+        if (!getLabelName().equals(other.getLabelName())) return false;
+        if (!getDescription().equals(other.getDescription())) return false;
+        if (!getSynonymsList().equals(other.getSynonymsList())) return false;
+        if (!getFieldsList().equals(other.getFieldsList())) return false;
+        if (getAllColumns() != other.getAllColumns()) return false;
+        if (!getExcludedColumnsList().equals(other.getExcludedColumnsList())) return false;
+        if (getIsDefault() != other.getIsDefault()) return false;
+        if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+        return true;
+      }
+
+      @java.lang.Override
+      public int hashCode() {
+        if (memoizedHashCode != 0) {
+          return memoizedHashCode;
+        }
+        int hash = 41;
+        hash = (19 * hash) + getDescriptor().hashCode();
+        hash = (37 * hash) + LABEL_NAME_FIELD_NUMBER;
+        hash = (53 * hash) + getLabelName().hashCode();
+        hash = (37 * hash) + DESCRIPTION_FIELD_NUMBER;
+        hash = (53 * hash) + getDescription().hashCode();
+        if (getSynonymsCount() > 0) {
+          hash = (37 * hash) + SYNONYMS_FIELD_NUMBER;
+          hash = (53 * hash) + getSynonymsList().hashCode();
+        }
+        if (getFieldsCount() > 0) {
+          hash = (37 * hash) + FIELDS_FIELD_NUMBER;
+          hash = (53 * hash) + getFieldsList().hashCode();
+        }
+        hash = (37 * hash) + ALL_COLUMNS_FIELD_NUMBER;
+        hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getAllColumns());
+        if (getExcludedColumnsCount() > 0) {
+          hash = (37 * hash) + EXCLUDED_COLUMNS_FIELD_NUMBER;
+          hash = (53 * hash) + getExcludedColumnsList().hashCode();
+        }
+        hash = (37 * hash) + IS_DEFAULT_FIELD_NUMBER;
+        hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getIsDefault());
+        hash = (29 * hash) + getUnknownFields().hashCode();
+        memoizedHashCode = hash;
+        return hash;
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphLabel
+          parseFrom(java.nio.ByteBuffer data)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphLabel
+          parseFrom(
+              java.nio.ByteBuffer data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphLabel
+          parseFrom(com.google.protobuf.ByteString data)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphLabel
+          parseFrom(
+              com.google.protobuf.ByteString data,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphLabel
+          parseFrom(byte[] data) throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphLabel
+          parseFrom(byte[] data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphLabel
+          parseFrom(java.io.InputStream input) throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphLabel
+          parseFrom(
+              java.io.InputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(
+            PARSER, input, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphLabel
+          parseDelimitedFrom(java.io.InputStream input) throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(PARSER, input);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphLabel
+          parseDelimitedFrom(
+              java.io.InputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(
+            PARSER, input, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphLabel
+          parseFrom(com.google.protobuf.CodedInputStream input) throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphLabel
+          parseFrom(
+              com.google.protobuf.CodedInputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(
+            PARSER, input, extensionRegistry);
+      }
+
+      @java.lang.Override
+      public Builder newBuilderForType() {
+        return newBuilder();
+      }
+
+      public static Builder newBuilder() {
+        return DEFAULT_INSTANCE.toBuilder();
+      }
+
+      public static Builder newBuilder(
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+              prototype) {
+        return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+      }
+
+      @java.lang.Override
+      public Builder toBuilder() {
+        return this == DEFAULT_INSTANCE ? new Builder() : new Builder().mergeFrom(this);
+      }
+
+      @java.lang.Override
+      protected Builder newBuilderForType(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        Builder builder = new Builder(parent);
+        return builder;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A label attached to a node table or edge table.
+       * </pre>
+       *
+       * Protobuf type {@code
+       * google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel}
+       */
+      public static final class Builder
+          extends com.google.protobuf.GeneratedMessage.Builder<Builder>
+          implements
+          // @@protoc_insertion_point(builder_implements:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel)
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphLabelOrBuilder {
+        public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+          return com.google.cloud.dataform.v1beta1.DataformProto
+              .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphLabel_descriptor;
+        }
+
+        @java.lang.Override
+        protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+            internalGetFieldAccessorTable() {
+          return com.google.cloud.dataform.v1beta1.DataformProto
+              .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphLabel_fieldAccessorTable
+              .ensureFieldAccessorsInitialized(
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                      .class,
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                      .Builder.class);
+        }
+
+        // Construct using
+        // com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel.newBuilder()
+        private Builder() {}
+
+        private Builder(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+          super(parent);
+        }
+
+        @java.lang.Override
+        public Builder clear() {
+          super.clear();
+          bitField0_ = 0;
+          labelName_ = "";
+          description_ = "";
+          synonyms_ = com.google.protobuf.LazyStringArrayList.emptyList();
+          if (fieldsBuilder_ == null) {
+            fields_ = java.util.Collections.emptyList();
+          } else {
+            fields_ = null;
+            fieldsBuilder_.clear();
+          }
+          bitField0_ = (bitField0_ & ~0x00000008);
+          allColumns_ = false;
+          excludedColumns_ = com.google.protobuf.LazyStringArrayList.emptyList();
+          isDefault_ = false;
+          return this;
+        }
+
+        @java.lang.Override
+        public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+          return com.google.cloud.dataform.v1beta1.DataformProto
+              .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphLabel_descriptor;
+        }
+
+        @java.lang.Override
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+            getDefaultInstanceForType() {
+          return com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+              .getDefaultInstance();
+        }
+
+        @java.lang.Override
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+            build() {
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+              result = buildPartial();
+          if (!result.isInitialized()) {
+            throw newUninitializedMessageException(result);
+          }
+          return result;
+        }
+
+        @java.lang.Override
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+            buildPartial() {
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+              result =
+                  new com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphLabel(this);
+          buildPartialRepeatedFields(result);
+          if (bitField0_ != 0) {
+            buildPartial0(result);
+          }
+          onBuilt();
+          return result;
+        }
+
+        private void buildPartialRepeatedFields(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                result) {
+          if (fieldsBuilder_ == null) {
+            if (((bitField0_ & 0x00000008) != 0)) {
+              fields_ = java.util.Collections.unmodifiableList(fields_);
+              bitField0_ = (bitField0_ & ~0x00000008);
+            }
+            result.fields_ = fields_;
+          } else {
+            result.fields_ = fieldsBuilder_.build();
+          }
+        }
+
+        private void buildPartial0(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                result) {
+          int from_bitField0_ = bitField0_;
+          if (((from_bitField0_ & 0x00000001) != 0)) {
+            result.labelName_ = labelName_;
+          }
+          if (((from_bitField0_ & 0x00000002) != 0)) {
+            result.description_ = description_;
+          }
+          if (((from_bitField0_ & 0x00000004) != 0)) {
+            synonyms_.makeImmutable();
+            result.synonyms_ = synonyms_;
+          }
+          if (((from_bitField0_ & 0x00000010) != 0)) {
+            result.allColumns_ = allColumns_;
+          }
+          if (((from_bitField0_ & 0x00000020) != 0)) {
+            excludedColumns_.makeImmutable();
+            result.excludedColumns_ = excludedColumns_;
+          }
+          if (((from_bitField0_ & 0x00000040) != 0)) {
+            result.isDefault_ = isDefault_;
+          }
+        }
+
+        @java.lang.Override
+        public Builder mergeFrom(com.google.protobuf.Message other) {
+          if (other
+              instanceof
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel) {
+            return mergeFrom(
+                (com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel)
+                    other);
+          } else {
+            super.mergeFrom(other);
+            return this;
+          }
+        }
+
+        public Builder mergeFrom(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                other) {
+          if (other
+              == com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+                  .getDefaultInstance()) return this;
+          if (!other.getLabelName().isEmpty()) {
+            labelName_ = other.labelName_;
+            bitField0_ |= 0x00000001;
+            onChanged();
+          }
+          if (!other.getDescription().isEmpty()) {
+            description_ = other.description_;
+            bitField0_ |= 0x00000002;
+            onChanged();
+          }
+          if (!other.synonyms_.isEmpty()) {
+            if (synonyms_.isEmpty()) {
+              synonyms_ = other.synonyms_;
+              bitField0_ |= 0x00000004;
+            } else {
+              ensureSynonymsIsMutable();
+              synonyms_.addAll(other.synonyms_);
+            }
+            onChanged();
+          }
+          if (fieldsBuilder_ == null) {
+            if (!other.fields_.isEmpty()) {
+              if (fields_.isEmpty()) {
+                fields_ = other.fields_;
+                bitField0_ = (bitField0_ & ~0x00000008);
+              } else {
+                ensureFieldsIsMutable();
+                fields_.addAll(other.fields_);
+              }
+              onChanged();
+            }
+          } else {
+            if (!other.fields_.isEmpty()) {
+              if (fieldsBuilder_.isEmpty()) {
+                fieldsBuilder_.dispose();
+                fieldsBuilder_ = null;
+                fields_ = other.fields_;
+                bitField0_ = (bitField0_ & ~0x00000008);
+                fieldsBuilder_ =
+                    com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
+                        ? internalGetFieldsFieldBuilder()
+                        : null;
+              } else {
+                fieldsBuilder_.addAllMessages(other.fields_);
+              }
+            }
+          }
+          if (other.getAllColumns() != false) {
+            setAllColumns(other.getAllColumns());
+          }
+          if (!other.excludedColumns_.isEmpty()) {
+            if (excludedColumns_.isEmpty()) {
+              excludedColumns_ = other.excludedColumns_;
+              bitField0_ |= 0x00000020;
+            } else {
+              ensureExcludedColumnsIsMutable();
+              excludedColumns_.addAll(other.excludedColumns_);
+            }
+            onChanged();
+          }
+          if (other.getIsDefault() != false) {
+            setIsDefault(other.getIsDefault());
+          }
+          this.mergeUnknownFields(other.getUnknownFields());
+          onChanged();
+          return this;
+        }
+
+        @java.lang.Override
+        public final boolean isInitialized() {
+          return true;
+        }
+
+        @java.lang.Override
+        public Builder mergeFrom(
+            com.google.protobuf.CodedInputStream input,
+            com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws java.io.IOException {
+          if (extensionRegistry == null) {
+            throw new java.lang.NullPointerException();
+          }
+          try {
+            boolean done = false;
+            while (!done) {
+              int tag = input.readTag();
+              switch (tag) {
+                case 0:
+                  done = true;
+                  break;
+                case 10:
+                  {
+                    labelName_ = input.readStringRequireUtf8();
+                    bitField0_ |= 0x00000001;
+                    break;
+                  } // case 10
+                case 18:
+                  {
+                    description_ = input.readStringRequireUtf8();
+                    bitField0_ |= 0x00000002;
+                    break;
+                  } // case 18
+                case 26:
+                  {
+                    java.lang.String s = input.readStringRequireUtf8();
+                    ensureSynonymsIsMutable();
+                    synonyms_.add(s);
+                    break;
+                  } // case 26
+                case 34:
+                  {
+                    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                            .GraphField
+                        m =
+                            input.readMessage(
+                                com.google.cloud.dataform.v1beta1.CompilationResultAction
+                                    .PropertyGraph.GraphField.parser(),
+                                extensionRegistry);
+                    if (fieldsBuilder_ == null) {
+                      ensureFieldsIsMutable();
+                      fields_.add(m);
+                    } else {
+                      fieldsBuilder_.addMessage(m);
+                    }
+                    break;
+                  } // case 34
+                case 40:
+                  {
+                    allColumns_ = input.readBool();
+                    bitField0_ |= 0x00000010;
+                    break;
+                  } // case 40
+                case 50:
+                  {
+                    java.lang.String s = input.readStringRequireUtf8();
+                    ensureExcludedColumnsIsMutable();
+                    excludedColumns_.add(s);
+                    break;
+                  } // case 50
+                case 56:
+                  {
+                    isDefault_ = input.readBool();
+                    bitField0_ |= 0x00000040;
+                    break;
+                  } // case 56
+                default:
+                  {
+                    if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                      done = true; // was an endgroup tag
+                    }
+                    break;
+                  } // default:
+              } // switch (tag)
+            } // while (!done)
+          } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+            throw e.unwrapIOException();
+          } finally {
+            onChanged();
+          } // finally
+          return this;
+        }
+
+        private int bitField0_;
+
+        private java.lang.Object labelName_ = "";
+
+        /**
+         *
+         *
+         * <pre>
+         * Label name.
+         * </pre>
+         *
+         * <code>string label_name = 1;</code>
+         *
+         * @return The labelName.
+         */
+        public java.lang.String getLabelName() {
+          java.lang.Object ref = labelName_;
+          if (!(ref instanceof java.lang.String)) {
+            com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+            java.lang.String s = bs.toStringUtf8();
+            labelName_ = s;
+            return s;
+          } else {
+            return (java.lang.String) ref;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Label name.
+         * </pre>
+         *
+         * <code>string label_name = 1;</code>
+         *
+         * @return The bytes for labelName.
+         */
+        public com.google.protobuf.ByteString getLabelNameBytes() {
+          java.lang.Object ref = labelName_;
+          if (ref instanceof String) {
+            com.google.protobuf.ByteString b =
+                com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+            labelName_ = b;
+            return b;
+          } else {
+            return (com.google.protobuf.ByteString) ref;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Label name.
+         * </pre>
+         *
+         * <code>string label_name = 1;</code>
+         *
+         * @param value The labelName to set.
+         * @return This builder for chaining.
+         */
+        public Builder setLabelName(java.lang.String value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          labelName_ = value;
+          bitField0_ |= 0x00000001;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Label name.
+         * </pre>
+         *
+         * <code>string label_name = 1;</code>
+         *
+         * @return This builder for chaining.
+         */
+        public Builder clearLabelName() {
+          labelName_ = getDefaultInstance().getLabelName();
+          bitField0_ = (bitField0_ & ~0x00000001);
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Label name.
+         * </pre>
+         *
+         * <code>string label_name = 1;</code>
+         *
+         * @param value The bytes for labelName to set.
+         * @return This builder for chaining.
+         */
+        public Builder setLabelNameBytes(com.google.protobuf.ByteString value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          checkByteStringIsUtf8(value);
+          labelName_ = value;
+          bitField0_ |= 0x00000001;
+          onChanged();
+          return this;
+        }
+
+        private java.lang.Object description_ = "";
+
+        /**
+         *
+         *
+         * <pre>
+         * Human-readable description of the label.
+         * </pre>
+         *
+         * <code>string description = 2;</code>
+         *
+         * @return The description.
+         */
+        public java.lang.String getDescription() {
+          java.lang.Object ref = description_;
+          if (!(ref instanceof java.lang.String)) {
+            com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+            java.lang.String s = bs.toStringUtf8();
+            description_ = s;
+            return s;
+          } else {
+            return (java.lang.String) ref;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Human-readable description of the label.
+         * </pre>
+         *
+         * <code>string description = 2;</code>
+         *
+         * @return The bytes for description.
+         */
+        public com.google.protobuf.ByteString getDescriptionBytes() {
+          java.lang.Object ref = description_;
+          if (ref instanceof String) {
+            com.google.protobuf.ByteString b =
+                com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+            description_ = b;
+            return b;
+          } else {
+            return (com.google.protobuf.ByteString) ref;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Human-readable description of the label.
+         * </pre>
+         *
+         * <code>string description = 2;</code>
+         *
+         * @param value The description to set.
+         * @return This builder for chaining.
+         */
+        public Builder setDescription(java.lang.String value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          description_ = value;
+          bitField0_ |= 0x00000002;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Human-readable description of the label.
+         * </pre>
+         *
+         * <code>string description = 2;</code>
+         *
+         * @return This builder for chaining.
+         */
+        public Builder clearDescription() {
+          description_ = getDefaultInstance().getDescription();
+          bitField0_ = (bitField0_ & ~0x00000002);
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Human-readable description of the label.
+         * </pre>
+         *
+         * <code>string description = 2;</code>
+         *
+         * @param value The bytes for description to set.
+         * @return This builder for chaining.
+         */
+        public Builder setDescriptionBytes(com.google.protobuf.ByteString value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          checkByteStringIsUtf8(value);
+          description_ = value;
+          bitField0_ |= 0x00000002;
+          onChanged();
+          return this;
+        }
+
+        private com.google.protobuf.LazyStringArrayList synonyms_ =
+            com.google.protobuf.LazyStringArrayList.emptyList();
+
+        private void ensureSynonymsIsMutable() {
+          if (!synonyms_.isModifiable()) {
+            synonyms_ = new com.google.protobuf.LazyStringArrayList(synonyms_);
+          }
+          bitField0_ |= 0x00000004;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Alternative names for the label.
+         * </pre>
+         *
+         * <code>repeated string synonyms = 3;</code>
+         *
+         * @return A list containing the synonyms.
+         */
+        public com.google.protobuf.ProtocolStringList getSynonymsList() {
+          synonyms_.makeImmutable();
+          return synonyms_;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Alternative names for the label.
+         * </pre>
+         *
+         * <code>repeated string synonyms = 3;</code>
+         *
+         * @return The count of synonyms.
+         */
+        public int getSynonymsCount() {
+          return synonyms_.size();
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Alternative names for the label.
+         * </pre>
+         *
+         * <code>repeated string synonyms = 3;</code>
+         *
+         * @param index The index of the element to return.
+         * @return The synonyms at the given index.
+         */
+        public java.lang.String getSynonyms(int index) {
+          return synonyms_.get(index);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Alternative names for the label.
+         * </pre>
+         *
+         * <code>repeated string synonyms = 3;</code>
+         *
+         * @param index The index of the value to return.
+         * @return The bytes of the synonyms at the given index.
+         */
+        public com.google.protobuf.ByteString getSynonymsBytes(int index) {
+          return synonyms_.getByteString(index);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Alternative names for the label.
+         * </pre>
+         *
+         * <code>repeated string synonyms = 3;</code>
+         *
+         * @param index The index to set the value at.
+         * @param value The synonyms to set.
+         * @return This builder for chaining.
+         */
+        public Builder setSynonyms(int index, java.lang.String value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureSynonymsIsMutable();
+          synonyms_.set(index, value);
+          bitField0_ |= 0x00000004;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Alternative names for the label.
+         * </pre>
+         *
+         * <code>repeated string synonyms = 3;</code>
+         *
+         * @param value The synonyms to add.
+         * @return This builder for chaining.
+         */
+        public Builder addSynonyms(java.lang.String value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureSynonymsIsMutable();
+          synonyms_.add(value);
+          bitField0_ |= 0x00000004;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Alternative names for the label.
+         * </pre>
+         *
+         * <code>repeated string synonyms = 3;</code>
+         *
+         * @param values The synonyms to add.
+         * @return This builder for chaining.
+         */
+        public Builder addAllSynonyms(java.lang.Iterable<java.lang.String> values) {
+          ensureSynonymsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(values, synonyms_);
+          bitField0_ |= 0x00000004;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Alternative names for the label.
+         * </pre>
+         *
+         * <code>repeated string synonyms = 3;</code>
+         *
+         * @return This builder for chaining.
+         */
+        public Builder clearSynonyms() {
+          synonyms_ = com.google.protobuf.LazyStringArrayList.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
+          ;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Alternative names for the label.
+         * </pre>
+         *
+         * <code>repeated string synonyms = 3;</code>
+         *
+         * @param value The bytes of the synonyms to add.
+         * @return This builder for chaining.
+         */
+        public Builder addSynonymsBytes(com.google.protobuf.ByteString value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          checkByteStringIsUtf8(value);
+          ensureSynonymsIsMutable();
+          synonyms_.add(value);
+          bitField0_ |= 0x00000004;
+          onChanged();
+          return this;
+        }
+
+        private java.util.List<
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField>
+            fields_ = java.util.Collections.emptyList();
+
+        private void ensureFieldsIsMutable() {
+          if (!((bitField0_ & 0x00000008) != 0)) {
+            fields_ =
+                new java.util.ArrayList<
+                    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphField>(fields_);
+            bitField0_ |= 0x00000008;
+          }
+        }
+
+        private com.google.protobuf.RepeatedFieldBuilder<
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+                    .Builder,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphFieldOrBuilder>
+            fieldsBuilder_;
+
+        /**
+         *
+         *
+         * <pre>
+         * Fields exposed by this label.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+         * </code>
+         */
+        public java.util.List<
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField>
+            getFieldsList() {
+          if (fieldsBuilder_ == null) {
+            return java.util.Collections.unmodifiableList(fields_);
+          } else {
+            return fieldsBuilder_.getMessageList();
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Fields exposed by this label.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+         * </code>
+         */
+        public int getFieldsCount() {
+          if (fieldsBuilder_ == null) {
+            return fields_.size();
+          } else {
+            return fieldsBuilder_.getCount();
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Fields exposed by this label.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+         * </code>
+         */
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+            getFields(int index) {
+          if (fieldsBuilder_ == null) {
+            return fields_.get(index);
+          } else {
+            return fieldsBuilder_.getMessage(index);
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Fields exposed by this label.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+         * </code>
+         */
+        public Builder setFields(
+            int index,
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+                value) {
+          if (fieldsBuilder_ == null) {
+            if (value == null) {
+              throw new NullPointerException();
+            }
+            ensureFieldsIsMutable();
+            fields_.set(index, value);
+            onChanged();
+          } else {
+            fieldsBuilder_.setMessage(index, value);
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Fields exposed by this label.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+         * </code>
+         */
+        public Builder setFields(
+            int index,
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+                    .Builder
+                builderForValue) {
+          if (fieldsBuilder_ == null) {
+            ensureFieldsIsMutable();
+            fields_.set(index, builderForValue.build());
+            onChanged();
+          } else {
+            fieldsBuilder_.setMessage(index, builderForValue.build());
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Fields exposed by this label.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+         * </code>
+         */
+        public Builder addFields(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+                value) {
+          if (fieldsBuilder_ == null) {
+            if (value == null) {
+              throw new NullPointerException();
+            }
+            ensureFieldsIsMutable();
+            fields_.add(value);
+            onChanged();
+          } else {
+            fieldsBuilder_.addMessage(value);
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Fields exposed by this label.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+         * </code>
+         */
+        public Builder addFields(
+            int index,
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+                value) {
+          if (fieldsBuilder_ == null) {
+            if (value == null) {
+              throw new NullPointerException();
+            }
+            ensureFieldsIsMutable();
+            fields_.add(index, value);
+            onChanged();
+          } else {
+            fieldsBuilder_.addMessage(index, value);
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Fields exposed by this label.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+         * </code>
+         */
+        public Builder addFields(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+                    .Builder
+                builderForValue) {
+          if (fieldsBuilder_ == null) {
+            ensureFieldsIsMutable();
+            fields_.add(builderForValue.build());
+            onChanged();
+          } else {
+            fieldsBuilder_.addMessage(builderForValue.build());
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Fields exposed by this label.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+         * </code>
+         */
+        public Builder addFields(
+            int index,
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+                    .Builder
+                builderForValue) {
+          if (fieldsBuilder_ == null) {
+            ensureFieldsIsMutable();
+            fields_.add(index, builderForValue.build());
+            onChanged();
+          } else {
+            fieldsBuilder_.addMessage(index, builderForValue.build());
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Fields exposed by this label.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+         * </code>
+         */
+        public Builder addAllFields(
+            java.lang.Iterable<
+                    ? extends
+                        com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                            .GraphField>
+                values) {
+          if (fieldsBuilder_ == null) {
+            ensureFieldsIsMutable();
+            com.google.protobuf.AbstractMessageLite.Builder.addAll(values, fields_);
+            onChanged();
+          } else {
+            fieldsBuilder_.addAllMessages(values);
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Fields exposed by this label.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+         * </code>
+         */
+        public Builder clearFields() {
+          if (fieldsBuilder_ == null) {
+            fields_ = java.util.Collections.emptyList();
+            bitField0_ = (bitField0_ & ~0x00000008);
+            onChanged();
+          } else {
+            fieldsBuilder_.clear();
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Fields exposed by this label.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+         * </code>
+         */
+        public Builder removeFields(int index) {
+          if (fieldsBuilder_ == null) {
+            ensureFieldsIsMutable();
+            fields_.remove(index);
+            onChanged();
+          } else {
+            fieldsBuilder_.remove(index);
+          }
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Fields exposed by this label.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+         * </code>
+         */
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+                .Builder
+            getFieldsBuilder(int index) {
+          return internalGetFieldsFieldBuilder().getBuilder(index);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Fields exposed by this label.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+         * </code>
+         */
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                .GraphFieldOrBuilder
+            getFieldsOrBuilder(int index) {
+          if (fieldsBuilder_ == null) {
+            return fields_.get(index);
+          } else {
+            return fieldsBuilder_.getMessageOrBuilder(index);
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Fields exposed by this label.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+         * </code>
+         */
+        public java.util.List<
+                ? extends
+                    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphFieldOrBuilder>
+            getFieldsOrBuilderList() {
+          if (fieldsBuilder_ != null) {
+            return fieldsBuilder_.getMessageOrBuilderList();
+          } else {
+            return java.util.Collections.unmodifiableList(fields_);
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Fields exposed by this label.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+         * </code>
+         */
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+                .Builder
+            addFieldsBuilder() {
+          return internalGetFieldsFieldBuilder()
+              .addBuilder(
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+                      .getDefaultInstance());
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Fields exposed by this label.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+         * </code>
+         */
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+                .Builder
+            addFieldsBuilder(int index) {
+          return internalGetFieldsFieldBuilder()
+              .addBuilder(
+                  index,
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+                      .getDefaultInstance());
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Fields exposed by this label.
+         * </pre>
+         *
+         * <code>
+         * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField fields = 4;
+         * </code>
+         */
+        public java.util.List<
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+                    .Builder>
+            getFieldsBuilderList() {
+          return internalGetFieldsFieldBuilder().getBuilderList();
+        }
+
+        private com.google.protobuf.RepeatedFieldBuilder<
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+                    .Builder,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphFieldOrBuilder>
+            internalGetFieldsFieldBuilder() {
+          if (fieldsBuilder_ == null) {
+            fieldsBuilder_ =
+                new com.google.protobuf.RepeatedFieldBuilder<
+                    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphField,
+                    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphField.Builder,
+                    com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphFieldOrBuilder>(
+                    fields_, ((bitField0_ & 0x00000008) != 0), getParentForChildren(), isClean());
+            fields_ = null;
+          }
+          return fieldsBuilder_;
+        }
+
+        private boolean allColumns_;
+
+        /**
+         *
+         *
+         * <pre>
+         * If true, expose all source columns as fields.
+         * </pre>
+         *
+         * <code>bool all_columns = 5;</code>
+         *
+         * @return The allColumns.
+         */
+        @java.lang.Override
+        public boolean getAllColumns() {
+          return allColumns_;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * If true, expose all source columns as fields.
+         * </pre>
+         *
+         * <code>bool all_columns = 5;</code>
+         *
+         * @param value The allColumns to set.
+         * @return This builder for chaining.
+         */
+        public Builder setAllColumns(boolean value) {
+
+          allColumns_ = value;
+          bitField0_ |= 0x00000010;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * If true, expose all source columns as fields.
+         * </pre>
+         *
+         * <code>bool all_columns = 5;</code>
+         *
+         * @return This builder for chaining.
+         */
+        public Builder clearAllColumns() {
+          bitField0_ = (bitField0_ & ~0x00000010);
+          allColumns_ = false;
+          onChanged();
+          return this;
+        }
+
+        private com.google.protobuf.LazyStringArrayList excludedColumns_ =
+            com.google.protobuf.LazyStringArrayList.emptyList();
+
+        private void ensureExcludedColumnsIsMutable() {
+          if (!excludedColumns_.isModifiable()) {
+            excludedColumns_ = new com.google.protobuf.LazyStringArrayList(excludedColumns_);
+          }
+          bitField0_ |= 0x00000020;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Columns to exclude when all_columns is true.
+         * </pre>
+         *
+         * <code>repeated string excluded_columns = 6;</code>
+         *
+         * @return A list containing the excludedColumns.
+         */
+        public com.google.protobuf.ProtocolStringList getExcludedColumnsList() {
+          excludedColumns_.makeImmutable();
+          return excludedColumns_;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Columns to exclude when all_columns is true.
+         * </pre>
+         *
+         * <code>repeated string excluded_columns = 6;</code>
+         *
+         * @return The count of excludedColumns.
+         */
+        public int getExcludedColumnsCount() {
+          return excludedColumns_.size();
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Columns to exclude when all_columns is true.
+         * </pre>
+         *
+         * <code>repeated string excluded_columns = 6;</code>
+         *
+         * @param index The index of the element to return.
+         * @return The excludedColumns at the given index.
+         */
+        public java.lang.String getExcludedColumns(int index) {
+          return excludedColumns_.get(index);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Columns to exclude when all_columns is true.
+         * </pre>
+         *
+         * <code>repeated string excluded_columns = 6;</code>
+         *
+         * @param index The index of the value to return.
+         * @return The bytes of the excludedColumns at the given index.
+         */
+        public com.google.protobuf.ByteString getExcludedColumnsBytes(int index) {
+          return excludedColumns_.getByteString(index);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Columns to exclude when all_columns is true.
+         * </pre>
+         *
+         * <code>repeated string excluded_columns = 6;</code>
+         *
+         * @param index The index to set the value at.
+         * @param value The excludedColumns to set.
+         * @return This builder for chaining.
+         */
+        public Builder setExcludedColumns(int index, java.lang.String value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureExcludedColumnsIsMutable();
+          excludedColumns_.set(index, value);
+          bitField0_ |= 0x00000020;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Columns to exclude when all_columns is true.
+         * </pre>
+         *
+         * <code>repeated string excluded_columns = 6;</code>
+         *
+         * @param value The excludedColumns to add.
+         * @return This builder for chaining.
+         */
+        public Builder addExcludedColumns(java.lang.String value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureExcludedColumnsIsMutable();
+          excludedColumns_.add(value);
+          bitField0_ |= 0x00000020;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Columns to exclude when all_columns is true.
+         * </pre>
+         *
+         * <code>repeated string excluded_columns = 6;</code>
+         *
+         * @param values The excludedColumns to add.
+         * @return This builder for chaining.
+         */
+        public Builder addAllExcludedColumns(java.lang.Iterable<java.lang.String> values) {
+          ensureExcludedColumnsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(values, excludedColumns_);
+          bitField0_ |= 0x00000020;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Columns to exclude when all_columns is true.
+         * </pre>
+         *
+         * <code>repeated string excluded_columns = 6;</code>
+         *
+         * @return This builder for chaining.
+         */
+        public Builder clearExcludedColumns() {
+          excludedColumns_ = com.google.protobuf.LazyStringArrayList.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000020);
+          ;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Columns to exclude when all_columns is true.
+         * </pre>
+         *
+         * <code>repeated string excluded_columns = 6;</code>
+         *
+         * @param value The bytes of the excludedColumns to add.
+         * @return This builder for chaining.
+         */
+        public Builder addExcludedColumnsBytes(com.google.protobuf.ByteString value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          checkByteStringIsUtf8(value);
+          ensureExcludedColumnsIsMutable();
+          excludedColumns_.add(value);
+          bitField0_ |= 0x00000020;
+          onChanged();
+          return this;
+        }
+
+        private boolean isDefault_;
+
+        /**
+         *
+         *
+         * <pre>
+         * Whether this is the default label for its container.
+         * </pre>
+         *
+         * <code>bool is_default = 7;</code>
+         *
+         * @return The isDefault.
+         */
+        @java.lang.Override
+        public boolean getIsDefault() {
+          return isDefault_;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Whether this is the default label for its container.
+         * </pre>
+         *
+         * <code>bool is_default = 7;</code>
+         *
+         * @param value The isDefault to set.
+         * @return This builder for chaining.
+         */
+        public Builder setIsDefault(boolean value) {
+
+          isDefault_ = value;
+          bitField0_ |= 0x00000040;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Whether this is the default label for its container.
+         * </pre>
+         *
+         * <code>bool is_default = 7;</code>
+         *
+         * @return This builder for chaining.
+         */
+        public Builder clearIsDefault() {
+          bitField0_ = (bitField0_ & ~0x00000040);
+          isDefault_ = false;
+          onChanged();
+          return this;
+        }
+
+        // @@protoc_insertion_point(builder_scope:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel)
+      }
+
+      // @@protoc_insertion_point(class_scope:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel)
+      private static final com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphLabel
+          DEFAULT_INSTANCE;
+
+      static {
+        DEFAULT_INSTANCE =
+            new com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                .GraphLabel();
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphLabel
+          getDefaultInstance() {
+        return DEFAULT_INSTANCE;
+      }
+
+      private static final com.google.protobuf.Parser<GraphLabel> PARSER =
+          new com.google.protobuf.AbstractParser<GraphLabel>() {
+            @java.lang.Override
+            public GraphLabel parsePartialFrom(
+                com.google.protobuf.CodedInputStream input,
+                com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+                throws com.google.protobuf.InvalidProtocolBufferException {
+              Builder builder = newBuilder();
+              try {
+                builder.mergeFrom(input, extensionRegistry);
+              } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+                throw e.setUnfinishedMessage(builder.buildPartial());
+              } catch (com.google.protobuf.UninitializedMessageException e) {
+                throw e.asInvalidProtocolBufferException()
+                    .setUnfinishedMessage(builder.buildPartial());
+              } catch (java.io.IOException e) {
+                throw new com.google.protobuf.InvalidProtocolBufferException(e)
+                    .setUnfinishedMessage(builder.buildPartial());
+              }
+              return builder.buildPartial();
+            }
+          };
+
+      public static com.google.protobuf.Parser<GraphLabel> parser() {
+        return PARSER;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Parser<GraphLabel> getParserForType() {
+        return PARSER;
+      }
+
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphLabel
+          getDefaultInstanceForType() {
+        return DEFAULT_INSTANCE;
+      }
+    }
+
+    public interface GraphFieldOrBuilder
+        extends
+        // @@protoc_insertion_point(interface_extends:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField)
+        com.google.protobuf.MessageOrBuilder {
+
+      /**
+       *
+       *
+       * <pre>
+       * Field name.
+       * </pre>
+       *
+       * <code>string field_name = 1;</code>
+       *
+       * @return The fieldName.
+       */
+      java.lang.String getFieldName();
+
+      /**
+       *
+       *
+       * <pre>
+       * Field name.
+       * </pre>
+       *
+       * <code>string field_name = 1;</code>
+       *
+       * @return The bytes for fieldName.
+       */
+      com.google.protobuf.ByteString getFieldNameBytes();
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional SQL expression. If empty, maps to a source column.
+       * </pre>
+       *
+       * <code>string expression = 2;</code>
+       *
+       * @return The expression.
+       */
+      java.lang.String getExpression();
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional SQL expression. If empty, maps to a source column.
+       * </pre>
+       *
+       * <code>string expression = 2;</code>
+       *
+       * @return The bytes for expression.
+       */
+      com.google.protobuf.ByteString getExpressionBytes();
+
+      /**
+       *
+       *
+       * <pre>
+       * Human-readable description of the field.
+       * </pre>
+       *
+       * <code>string description = 3;</code>
+       *
+       * @return The description.
+       */
+      java.lang.String getDescription();
+
+      /**
+       *
+       *
+       * <pre>
+       * Human-readable description of the field.
+       * </pre>
+       *
+       * <code>string description = 3;</code>
+       *
+       * @return The bytes for description.
+       */
+      com.google.protobuf.ByteString getDescriptionBytes();
+
+      /**
+       *
+       *
+       * <pre>
+       * Alternative names for the field.
+       * </pre>
+       *
+       * <code>repeated string synonyms = 4;</code>
+       *
+       * @return A list containing the synonyms.
+       */
+      java.util.List<java.lang.String> getSynonymsList();
+
+      /**
+       *
+       *
+       * <pre>
+       * Alternative names for the field.
+       * </pre>
+       *
+       * <code>repeated string synonyms = 4;</code>
+       *
+       * @return The count of synonyms.
+       */
+      int getSynonymsCount();
+
+      /**
+       *
+       *
+       * <pre>
+       * Alternative names for the field.
+       * </pre>
+       *
+       * <code>repeated string synonyms = 4;</code>
+       *
+       * @param index The index of the element to return.
+       * @return The synonyms at the given index.
+       */
+      java.lang.String getSynonyms(int index);
+
+      /**
+       *
+       *
+       * <pre>
+       * Alternative names for the field.
+       * </pre>
+       *
+       * <code>repeated string synonyms = 4;</code>
+       *
+       * @param index The index of the value to return.
+       * @return The bytes of the synonyms at the given index.
+       */
+      com.google.protobuf.ByteString getSynonymsBytes(int index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * A field exposed by a label.
+     * </pre>
+     *
+     * Protobuf type {@code
+     * google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField}
+     */
+    public static final class GraphField extends com.google.protobuf.GeneratedMessage
+        implements
+        // @@protoc_insertion_point(message_implements:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField)
+        GraphFieldOrBuilder {
+      private static final long serialVersionUID = 0L;
+
+      static {
+        com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+            com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+            /* major= */ 4,
+            /* minor= */ 33,
+            /* patch= */ 6,
+            /* suffix= */ "",
+            "GraphField");
+      }
+
+      // Use GraphField.newBuilder() to construct.
+      private GraphField(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+        super(builder);
+      }
+
+      private GraphField() {
+        fieldName_ = "";
+        expression_ = "";
+        description_ = "";
+        synonyms_ = com.google.protobuf.LazyStringArrayList.emptyList();
+      }
+
+      public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+        return com.google.cloud.dataform.v1beta1.DataformProto
+            .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphField_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.google.cloud.dataform.v1beta1.DataformProto
+            .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphField_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+                    .class,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+                    .Builder.class);
+      }
+
+      public static final int FIELD_NAME_FIELD_NUMBER = 1;
+
+      @SuppressWarnings("serial")
+      private volatile java.lang.Object fieldName_ = "";
+
+      /**
+       *
+       *
+       * <pre>
+       * Field name.
+       * </pre>
+       *
+       * <code>string field_name = 1;</code>
+       *
+       * @return The fieldName.
+       */
+      @java.lang.Override
+      public java.lang.String getFieldName() {
+        java.lang.Object ref = fieldName_;
+        if (ref instanceof java.lang.String) {
+          return (java.lang.String) ref;
+        } else {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          fieldName_ = s;
+          return s;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Field name.
+       * </pre>
+       *
+       * <code>string field_name = 1;</code>
+       *
+       * @return The bytes for fieldName.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getFieldNameBytes() {
+        java.lang.Object ref = fieldName_;
+        if (ref instanceof java.lang.String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          fieldName_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      public static final int EXPRESSION_FIELD_NUMBER = 2;
+
+      @SuppressWarnings("serial")
+      private volatile java.lang.Object expression_ = "";
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional SQL expression. If empty, maps to a source column.
+       * </pre>
+       *
+       * <code>string expression = 2;</code>
+       *
+       * @return The expression.
+       */
+      @java.lang.Override
+      public java.lang.String getExpression() {
+        java.lang.Object ref = expression_;
+        if (ref instanceof java.lang.String) {
+          return (java.lang.String) ref;
+        } else {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          expression_ = s;
+          return s;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional SQL expression. If empty, maps to a source column.
+       * </pre>
+       *
+       * <code>string expression = 2;</code>
+       *
+       * @return The bytes for expression.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getExpressionBytes() {
+        java.lang.Object ref = expression_;
+        if (ref instanceof java.lang.String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          expression_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      public static final int DESCRIPTION_FIELD_NUMBER = 3;
+
+      @SuppressWarnings("serial")
+      private volatile java.lang.Object description_ = "";
+
+      /**
+       *
+       *
+       * <pre>
+       * Human-readable description of the field.
+       * </pre>
+       *
+       * <code>string description = 3;</code>
+       *
+       * @return The description.
+       */
+      @java.lang.Override
+      public java.lang.String getDescription() {
+        java.lang.Object ref = description_;
+        if (ref instanceof java.lang.String) {
+          return (java.lang.String) ref;
+        } else {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          description_ = s;
+          return s;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Human-readable description of the field.
+       * </pre>
+       *
+       * <code>string description = 3;</code>
+       *
+       * @return The bytes for description.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getDescriptionBytes() {
+        java.lang.Object ref = description_;
+        if (ref instanceof java.lang.String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          description_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      public static final int SYNONYMS_FIELD_NUMBER = 4;
+
+      @SuppressWarnings("serial")
+      private com.google.protobuf.LazyStringArrayList synonyms_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+
+      /**
+       *
+       *
+       * <pre>
+       * Alternative names for the field.
+       * </pre>
+       *
+       * <code>repeated string synonyms = 4;</code>
+       *
+       * @return A list containing the synonyms.
+       */
+      public com.google.protobuf.ProtocolStringList getSynonymsList() {
+        return synonyms_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Alternative names for the field.
+       * </pre>
+       *
+       * <code>repeated string synonyms = 4;</code>
+       *
+       * @return The count of synonyms.
+       */
+      public int getSynonymsCount() {
+        return synonyms_.size();
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Alternative names for the field.
+       * </pre>
+       *
+       * <code>repeated string synonyms = 4;</code>
+       *
+       * @param index The index of the element to return.
+       * @return The synonyms at the given index.
+       */
+      public java.lang.String getSynonyms(int index) {
+        return synonyms_.get(index);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Alternative names for the field.
+       * </pre>
+       *
+       * <code>repeated string synonyms = 4;</code>
+       *
+       * @param index The index of the value to return.
+       * @return The bytes of the synonyms at the given index.
+       */
+      public com.google.protobuf.ByteString getSynonymsBytes(int index) {
+        return synonyms_.getByteString(index);
+      }
+
+      private byte memoizedIsInitialized = -1;
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        byte isInitialized = memoizedIsInitialized;
+        if (isInitialized == 1) return true;
+        if (isInitialized == 0) return false;
+
+        memoizedIsInitialized = 1;
+        return true;
+      }
+
+      @java.lang.Override
+      public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
+        if (!com.google.protobuf.GeneratedMessage.isStringEmpty(fieldName_)) {
+          com.google.protobuf.GeneratedMessage.writeString(output, 1, fieldName_);
+        }
+        if (!com.google.protobuf.GeneratedMessage.isStringEmpty(expression_)) {
+          com.google.protobuf.GeneratedMessage.writeString(output, 2, expression_);
+        }
+        if (!com.google.protobuf.GeneratedMessage.isStringEmpty(description_)) {
+          com.google.protobuf.GeneratedMessage.writeString(output, 3, description_);
+        }
+        for (int i = 0; i < synonyms_.size(); i++) {
+          com.google.protobuf.GeneratedMessage.writeString(output, 4, synonyms_.getRaw(i));
+        }
+        getUnknownFields().writeTo(output);
+      }
+
+      @java.lang.Override
+      public int getSerializedSize() {
+        int size = memoizedSize;
+        if (size != -1) return size;
+
+        size = 0;
+        if (!com.google.protobuf.GeneratedMessage.isStringEmpty(fieldName_)) {
+          size += com.google.protobuf.GeneratedMessage.computeStringSize(1, fieldName_);
+        }
+        if (!com.google.protobuf.GeneratedMessage.isStringEmpty(expression_)) {
+          size += com.google.protobuf.GeneratedMessage.computeStringSize(2, expression_);
+        }
+        if (!com.google.protobuf.GeneratedMessage.isStringEmpty(description_)) {
+          size += com.google.protobuf.GeneratedMessage.computeStringSize(3, description_);
+        }
+        {
+          int dataSize = 0;
+          for (int i = 0; i < synonyms_.size(); i++) {
+            dataSize += computeStringSizeNoTag(synonyms_.getRaw(i));
+          }
+          size += dataSize;
+          size += 1 * getSynonymsList().size();
+        }
+        size += getUnknownFields().getSerializedSize();
+        memoizedSize = size;
+        return size;
+      }
+
+      @java.lang.Override
+      public boolean equals(final java.lang.Object obj) {
+        if (obj == this) {
+          return true;
+        }
+        if (!(obj
+            instanceof
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField)) {
+          return super.equals(obj);
+        }
+        com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField other =
+            (com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField)
+                obj;
+
+        if (!getFieldName().equals(other.getFieldName())) return false;
+        if (!getExpression().equals(other.getExpression())) return false;
+        if (!getDescription().equals(other.getDescription())) return false;
+        if (!getSynonymsList().equals(other.getSynonymsList())) return false;
+        if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+        return true;
+      }
+
+      @java.lang.Override
+      public int hashCode() {
+        if (memoizedHashCode != 0) {
+          return memoizedHashCode;
+        }
+        int hash = 41;
+        hash = (19 * hash) + getDescriptor().hashCode();
+        hash = (37 * hash) + FIELD_NAME_FIELD_NUMBER;
+        hash = (53 * hash) + getFieldName().hashCode();
+        hash = (37 * hash) + EXPRESSION_FIELD_NUMBER;
+        hash = (53 * hash) + getExpression().hashCode();
+        hash = (37 * hash) + DESCRIPTION_FIELD_NUMBER;
+        hash = (53 * hash) + getDescription().hashCode();
+        if (getSynonymsCount() > 0) {
+          hash = (37 * hash) + SYNONYMS_FIELD_NUMBER;
+          hash = (53 * hash) + getSynonymsList().hashCode();
+        }
+        hash = (29 * hash) + getUnknownFields().hashCode();
+        memoizedHashCode = hash;
+        return hash;
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphField
+          parseFrom(java.nio.ByteBuffer data)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphField
+          parseFrom(
+              java.nio.ByteBuffer data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphField
+          parseFrom(com.google.protobuf.ByteString data)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphField
+          parseFrom(
+              com.google.protobuf.ByteString data,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphField
+          parseFrom(byte[] data) throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphField
+          parseFrom(byte[] data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphField
+          parseFrom(java.io.InputStream input) throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphField
+          parseFrom(
+              java.io.InputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(
+            PARSER, input, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphField
+          parseDelimitedFrom(java.io.InputStream input) throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(PARSER, input);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphField
+          parseDelimitedFrom(
+              java.io.InputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(
+            PARSER, input, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphField
+          parseFrom(com.google.protobuf.CodedInputStream input) throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphField
+          parseFrom(
+              com.google.protobuf.CodedInputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(
+            PARSER, input, extensionRegistry);
+      }
+
+      @java.lang.Override
+      public Builder newBuilderForType() {
+        return newBuilder();
+      }
+
+      public static Builder newBuilder() {
+        return DEFAULT_INSTANCE.toBuilder();
+      }
+
+      public static Builder newBuilder(
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+              prototype) {
+        return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+      }
+
+      @java.lang.Override
+      public Builder toBuilder() {
+        return this == DEFAULT_INSTANCE ? new Builder() : new Builder().mergeFrom(this);
+      }
+
+      @java.lang.Override
+      protected Builder newBuilderForType(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        Builder builder = new Builder(parent);
+        return builder;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A field exposed by a label.
+       * </pre>
+       *
+       * Protobuf type {@code
+       * google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField}
+       */
+      public static final class Builder
+          extends com.google.protobuf.GeneratedMessage.Builder<Builder>
+          implements
+          // @@protoc_insertion_point(builder_implements:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField)
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphFieldOrBuilder {
+        public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+          return com.google.cloud.dataform.v1beta1.DataformProto
+              .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphField_descriptor;
+        }
+
+        @java.lang.Override
+        protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+            internalGetFieldAccessorTable() {
+          return com.google.cloud.dataform.v1beta1.DataformProto
+              .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphField_fieldAccessorTable
+              .ensureFieldAccessorsInitialized(
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+                      .class,
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+                      .Builder.class);
+        }
+
+        // Construct using
+        // com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField.newBuilder()
+        private Builder() {}
+
+        private Builder(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+          super(parent);
+        }
+
+        @java.lang.Override
+        public Builder clear() {
+          super.clear();
+          bitField0_ = 0;
+          fieldName_ = "";
+          expression_ = "";
+          description_ = "";
+          synonyms_ = com.google.protobuf.LazyStringArrayList.emptyList();
+          return this;
+        }
+
+        @java.lang.Override
+        public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+          return com.google.cloud.dataform.v1beta1.DataformProto
+              .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphField_descriptor;
+        }
+
+        @java.lang.Override
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+            getDefaultInstanceForType() {
+          return com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+              .getDefaultInstance();
+        }
+
+        @java.lang.Override
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+            build() {
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+              result = buildPartial();
+          if (!result.isInitialized()) {
+            throw newUninitializedMessageException(result);
+          }
+          return result;
+        }
+
+        @java.lang.Override
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+            buildPartial() {
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+              result =
+                  new com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphField(this);
+          if (bitField0_ != 0) {
+            buildPartial0(result);
+          }
+          onBuilt();
+          return result;
+        }
+
+        private void buildPartial0(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+                result) {
+          int from_bitField0_ = bitField0_;
+          if (((from_bitField0_ & 0x00000001) != 0)) {
+            result.fieldName_ = fieldName_;
+          }
+          if (((from_bitField0_ & 0x00000002) != 0)) {
+            result.expression_ = expression_;
+          }
+          if (((from_bitField0_ & 0x00000004) != 0)) {
+            result.description_ = description_;
+          }
+          if (((from_bitField0_ & 0x00000008) != 0)) {
+            synonyms_.makeImmutable();
+            result.synonyms_ = synonyms_;
+          }
+        }
+
+        @java.lang.Override
+        public Builder mergeFrom(com.google.protobuf.Message other) {
+          if (other
+              instanceof
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField) {
+            return mergeFrom(
+                (com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField)
+                    other);
+          } else {
+            super.mergeFrom(other);
+            return this;
+          }
+        }
+
+        public Builder mergeFrom(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+                other) {
+          if (other
+              == com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+                  .getDefaultInstance()) return this;
+          if (!other.getFieldName().isEmpty()) {
+            fieldName_ = other.fieldName_;
+            bitField0_ |= 0x00000001;
+            onChanged();
+          }
+          if (!other.getExpression().isEmpty()) {
+            expression_ = other.expression_;
+            bitField0_ |= 0x00000002;
+            onChanged();
+          }
+          if (!other.getDescription().isEmpty()) {
+            description_ = other.description_;
+            bitField0_ |= 0x00000004;
+            onChanged();
+          }
+          if (!other.synonyms_.isEmpty()) {
+            if (synonyms_.isEmpty()) {
+              synonyms_ = other.synonyms_;
+              bitField0_ |= 0x00000008;
+            } else {
+              ensureSynonymsIsMutable();
+              synonyms_.addAll(other.synonyms_);
+            }
+            onChanged();
+          }
+          this.mergeUnknownFields(other.getUnknownFields());
+          onChanged();
+          return this;
+        }
+
+        @java.lang.Override
+        public final boolean isInitialized() {
+          return true;
+        }
+
+        @java.lang.Override
+        public Builder mergeFrom(
+            com.google.protobuf.CodedInputStream input,
+            com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws java.io.IOException {
+          if (extensionRegistry == null) {
+            throw new java.lang.NullPointerException();
+          }
+          try {
+            boolean done = false;
+            while (!done) {
+              int tag = input.readTag();
+              switch (tag) {
+                case 0:
+                  done = true;
+                  break;
+                case 10:
+                  {
+                    fieldName_ = input.readStringRequireUtf8();
+                    bitField0_ |= 0x00000001;
+                    break;
+                  } // case 10
+                case 18:
+                  {
+                    expression_ = input.readStringRequireUtf8();
+                    bitField0_ |= 0x00000002;
+                    break;
+                  } // case 18
+                case 26:
+                  {
+                    description_ = input.readStringRequireUtf8();
+                    bitField0_ |= 0x00000004;
+                    break;
+                  } // case 26
+                case 34:
+                  {
+                    java.lang.String s = input.readStringRequireUtf8();
+                    ensureSynonymsIsMutable();
+                    synonyms_.add(s);
+                    break;
+                  } // case 34
+                default:
+                  {
+                    if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                      done = true; // was an endgroup tag
+                    }
+                    break;
+                  } // default:
+              } // switch (tag)
+            } // while (!done)
+          } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+            throw e.unwrapIOException();
+          } finally {
+            onChanged();
+          } // finally
+          return this;
+        }
+
+        private int bitField0_;
+
+        private java.lang.Object fieldName_ = "";
+
+        /**
+         *
+         *
+         * <pre>
+         * Field name.
+         * </pre>
+         *
+         * <code>string field_name = 1;</code>
+         *
+         * @return The fieldName.
+         */
+        public java.lang.String getFieldName() {
+          java.lang.Object ref = fieldName_;
+          if (!(ref instanceof java.lang.String)) {
+            com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+            java.lang.String s = bs.toStringUtf8();
+            fieldName_ = s;
+            return s;
+          } else {
+            return (java.lang.String) ref;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Field name.
+         * </pre>
+         *
+         * <code>string field_name = 1;</code>
+         *
+         * @return The bytes for fieldName.
+         */
+        public com.google.protobuf.ByteString getFieldNameBytes() {
+          java.lang.Object ref = fieldName_;
+          if (ref instanceof String) {
+            com.google.protobuf.ByteString b =
+                com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+            fieldName_ = b;
+            return b;
+          } else {
+            return (com.google.protobuf.ByteString) ref;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Field name.
+         * </pre>
+         *
+         * <code>string field_name = 1;</code>
+         *
+         * @param value The fieldName to set.
+         * @return This builder for chaining.
+         */
+        public Builder setFieldName(java.lang.String value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          fieldName_ = value;
+          bitField0_ |= 0x00000001;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Field name.
+         * </pre>
+         *
+         * <code>string field_name = 1;</code>
+         *
+         * @return This builder for chaining.
+         */
+        public Builder clearFieldName() {
+          fieldName_ = getDefaultInstance().getFieldName();
+          bitField0_ = (bitField0_ & ~0x00000001);
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Field name.
+         * </pre>
+         *
+         * <code>string field_name = 1;</code>
+         *
+         * @param value The bytes for fieldName to set.
+         * @return This builder for chaining.
+         */
+        public Builder setFieldNameBytes(com.google.protobuf.ByteString value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          checkByteStringIsUtf8(value);
+          fieldName_ = value;
+          bitField0_ |= 0x00000001;
+          onChanged();
+          return this;
+        }
+
+        private java.lang.Object expression_ = "";
+
+        /**
+         *
+         *
+         * <pre>
+         * Optional SQL expression. If empty, maps to a source column.
+         * </pre>
+         *
+         * <code>string expression = 2;</code>
+         *
+         * @return The expression.
+         */
+        public java.lang.String getExpression() {
+          java.lang.Object ref = expression_;
+          if (!(ref instanceof java.lang.String)) {
+            com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+            java.lang.String s = bs.toStringUtf8();
+            expression_ = s;
+            return s;
+          } else {
+            return (java.lang.String) ref;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Optional SQL expression. If empty, maps to a source column.
+         * </pre>
+         *
+         * <code>string expression = 2;</code>
+         *
+         * @return The bytes for expression.
+         */
+        public com.google.protobuf.ByteString getExpressionBytes() {
+          java.lang.Object ref = expression_;
+          if (ref instanceof String) {
+            com.google.protobuf.ByteString b =
+                com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+            expression_ = b;
+            return b;
+          } else {
+            return (com.google.protobuf.ByteString) ref;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Optional SQL expression. If empty, maps to a source column.
+         * </pre>
+         *
+         * <code>string expression = 2;</code>
+         *
+         * @param value The expression to set.
+         * @return This builder for chaining.
+         */
+        public Builder setExpression(java.lang.String value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          expression_ = value;
+          bitField0_ |= 0x00000002;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Optional SQL expression. If empty, maps to a source column.
+         * </pre>
+         *
+         * <code>string expression = 2;</code>
+         *
+         * @return This builder for chaining.
+         */
+        public Builder clearExpression() {
+          expression_ = getDefaultInstance().getExpression();
+          bitField0_ = (bitField0_ & ~0x00000002);
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Optional SQL expression. If empty, maps to a source column.
+         * </pre>
+         *
+         * <code>string expression = 2;</code>
+         *
+         * @param value The bytes for expression to set.
+         * @return This builder for chaining.
+         */
+        public Builder setExpressionBytes(com.google.protobuf.ByteString value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          checkByteStringIsUtf8(value);
+          expression_ = value;
+          bitField0_ |= 0x00000002;
+          onChanged();
+          return this;
+        }
+
+        private java.lang.Object description_ = "";
+
+        /**
+         *
+         *
+         * <pre>
+         * Human-readable description of the field.
+         * </pre>
+         *
+         * <code>string description = 3;</code>
+         *
+         * @return The description.
+         */
+        public java.lang.String getDescription() {
+          java.lang.Object ref = description_;
+          if (!(ref instanceof java.lang.String)) {
+            com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+            java.lang.String s = bs.toStringUtf8();
+            description_ = s;
+            return s;
+          } else {
+            return (java.lang.String) ref;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Human-readable description of the field.
+         * </pre>
+         *
+         * <code>string description = 3;</code>
+         *
+         * @return The bytes for description.
+         */
+        public com.google.protobuf.ByteString getDescriptionBytes() {
+          java.lang.Object ref = description_;
+          if (ref instanceof String) {
+            com.google.protobuf.ByteString b =
+                com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+            description_ = b;
+            return b;
+          } else {
+            return (com.google.protobuf.ByteString) ref;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Human-readable description of the field.
+         * </pre>
+         *
+         * <code>string description = 3;</code>
+         *
+         * @param value The description to set.
+         * @return This builder for chaining.
+         */
+        public Builder setDescription(java.lang.String value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          description_ = value;
+          bitField0_ |= 0x00000004;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Human-readable description of the field.
+         * </pre>
+         *
+         * <code>string description = 3;</code>
+         *
+         * @return This builder for chaining.
+         */
+        public Builder clearDescription() {
+          description_ = getDefaultInstance().getDescription();
+          bitField0_ = (bitField0_ & ~0x00000004);
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Human-readable description of the field.
+         * </pre>
+         *
+         * <code>string description = 3;</code>
+         *
+         * @param value The bytes for description to set.
+         * @return This builder for chaining.
+         */
+        public Builder setDescriptionBytes(com.google.protobuf.ByteString value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          checkByteStringIsUtf8(value);
+          description_ = value;
+          bitField0_ |= 0x00000004;
+          onChanged();
+          return this;
+        }
+
+        private com.google.protobuf.LazyStringArrayList synonyms_ =
+            com.google.protobuf.LazyStringArrayList.emptyList();
+
+        private void ensureSynonymsIsMutable() {
+          if (!synonyms_.isModifiable()) {
+            synonyms_ = new com.google.protobuf.LazyStringArrayList(synonyms_);
+          }
+          bitField0_ |= 0x00000008;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Alternative names for the field.
+         * </pre>
+         *
+         * <code>repeated string synonyms = 4;</code>
+         *
+         * @return A list containing the synonyms.
+         */
+        public com.google.protobuf.ProtocolStringList getSynonymsList() {
+          synonyms_.makeImmutable();
+          return synonyms_;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Alternative names for the field.
+         * </pre>
+         *
+         * <code>repeated string synonyms = 4;</code>
+         *
+         * @return The count of synonyms.
+         */
+        public int getSynonymsCount() {
+          return synonyms_.size();
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Alternative names for the field.
+         * </pre>
+         *
+         * <code>repeated string synonyms = 4;</code>
+         *
+         * @param index The index of the element to return.
+         * @return The synonyms at the given index.
+         */
+        public java.lang.String getSynonyms(int index) {
+          return synonyms_.get(index);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Alternative names for the field.
+         * </pre>
+         *
+         * <code>repeated string synonyms = 4;</code>
+         *
+         * @param index The index of the value to return.
+         * @return The bytes of the synonyms at the given index.
+         */
+        public com.google.protobuf.ByteString getSynonymsBytes(int index) {
+          return synonyms_.getByteString(index);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Alternative names for the field.
+         * </pre>
+         *
+         * <code>repeated string synonyms = 4;</code>
+         *
+         * @param index The index to set the value at.
+         * @param value The synonyms to set.
+         * @return This builder for chaining.
+         */
+        public Builder setSynonyms(int index, java.lang.String value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureSynonymsIsMutable();
+          synonyms_.set(index, value);
+          bitField0_ |= 0x00000008;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Alternative names for the field.
+         * </pre>
+         *
+         * <code>repeated string synonyms = 4;</code>
+         *
+         * @param value The synonyms to add.
+         * @return This builder for chaining.
+         */
+        public Builder addSynonyms(java.lang.String value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureSynonymsIsMutable();
+          synonyms_.add(value);
+          bitField0_ |= 0x00000008;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Alternative names for the field.
+         * </pre>
+         *
+         * <code>repeated string synonyms = 4;</code>
+         *
+         * @param values The synonyms to add.
+         * @return This builder for chaining.
+         */
+        public Builder addAllSynonyms(java.lang.Iterable<java.lang.String> values) {
+          ensureSynonymsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(values, synonyms_);
+          bitField0_ |= 0x00000008;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Alternative names for the field.
+         * </pre>
+         *
+         * <code>repeated string synonyms = 4;</code>
+         *
+         * @return This builder for chaining.
+         */
+        public Builder clearSynonyms() {
+          synonyms_ = com.google.protobuf.LazyStringArrayList.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000008);
+          ;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Alternative names for the field.
+         * </pre>
+         *
+         * <code>repeated string synonyms = 4;</code>
+         *
+         * @param value The bytes of the synonyms to add.
+         * @return This builder for chaining.
+         */
+        public Builder addSynonymsBytes(com.google.protobuf.ByteString value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          checkByteStringIsUtf8(value);
+          ensureSynonymsIsMutable();
+          synonyms_.add(value);
+          bitField0_ |= 0x00000008;
+          onChanged();
+          return this;
+        }
+
+        // @@protoc_insertion_point(builder_scope:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField)
+      }
+
+      // @@protoc_insertion_point(class_scope:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField)
+      private static final com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphField
+          DEFAULT_INSTANCE;
+
+      static {
+        DEFAULT_INSTANCE =
+            new com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                .GraphField();
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphField
+          getDefaultInstance() {
+        return DEFAULT_INSTANCE;
+      }
+
+      private static final com.google.protobuf.Parser<GraphField> PARSER =
+          new com.google.protobuf.AbstractParser<GraphField>() {
+            @java.lang.Override
+            public GraphField parsePartialFrom(
+                com.google.protobuf.CodedInputStream input,
+                com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+                throws com.google.protobuf.InvalidProtocolBufferException {
+              Builder builder = newBuilder();
+              try {
+                builder.mergeFrom(input, extensionRegistry);
+              } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+                throw e.setUnfinishedMessage(builder.buildPartial());
+              } catch (com.google.protobuf.UninitializedMessageException e) {
+                throw e.asInvalidProtocolBufferException()
+                    .setUnfinishedMessage(builder.buildPartial());
+              } catch (java.io.IOException e) {
+                throw new com.google.protobuf.InvalidProtocolBufferException(e)
+                    .setUnfinishedMessage(builder.buildPartial());
+              }
+              return builder.buildPartial();
+            }
+          };
+
+      public static com.google.protobuf.Parser<GraphField> parser() {
+        return PARSER;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Parser<GraphField> getParserForType() {
+        return PARSER;
+      }
+
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphField
+          getDefaultInstanceForType() {
+        return DEFAULT_INSTANCE;
+      }
+    }
+
+    public interface GraphEndpointOrBuilder
+        extends
+        // @@protoc_insertion_point(interface_extends:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint)
+        com.google.protobuf.MessageOrBuilder {
+
+      /**
+       *
+       *
+       * <pre>
+       * Referenced node table name.
+       * </pre>
+       *
+       * <code>string node = 1;</code>
+       *
+       * @return The node.
+       */
+      java.lang.String getNode();
+
+      /**
+       *
+       *
+       * <pre>
+       * Referenced node table name.
+       * </pre>
+       *
+       * <code>string node = 1;</code>
+       *
+       * @return The bytes for node.
+       */
+      com.google.protobuf.ByteString getNodeBytes();
+
+      /**
+       *
+       *
+       * <pre>
+       * Join columns on the edge table.
+       * </pre>
+       *
+       * <code>repeated string edge_columns = 2;</code>
+       *
+       * @return A list containing the edgeColumns.
+       */
+      java.util.List<java.lang.String> getEdgeColumnsList();
+
+      /**
+       *
+       *
+       * <pre>
+       * Join columns on the edge table.
+       * </pre>
+       *
+       * <code>repeated string edge_columns = 2;</code>
+       *
+       * @return The count of edgeColumns.
+       */
+      int getEdgeColumnsCount();
+
+      /**
+       *
+       *
+       * <pre>
+       * Join columns on the edge table.
+       * </pre>
+       *
+       * <code>repeated string edge_columns = 2;</code>
+       *
+       * @param index The index of the element to return.
+       * @return The edgeColumns at the given index.
+       */
+      java.lang.String getEdgeColumns(int index);
+
+      /**
+       *
+       *
+       * <pre>
+       * Join columns on the edge table.
+       * </pre>
+       *
+       * <code>repeated string edge_columns = 2;</code>
+       *
+       * @param index The index of the value to return.
+       * @return The bytes of the edgeColumns at the given index.
+       */
+      com.google.protobuf.ByteString getEdgeColumnsBytes(int index);
+
+      /**
+       *
+       *
+       * <pre>
+       * Join columns on the node table.
+       * </pre>
+       *
+       * <code>repeated string node_columns = 3;</code>
+       *
+       * @return A list containing the nodeColumns.
+       */
+      java.util.List<java.lang.String> getNodeColumnsList();
+
+      /**
+       *
+       *
+       * <pre>
+       * Join columns on the node table.
+       * </pre>
+       *
+       * <code>repeated string node_columns = 3;</code>
+       *
+       * @return The count of nodeColumns.
+       */
+      int getNodeColumnsCount();
+
+      /**
+       *
+       *
+       * <pre>
+       * Join columns on the node table.
+       * </pre>
+       *
+       * <code>repeated string node_columns = 3;</code>
+       *
+       * @param index The index of the element to return.
+       * @return The nodeColumns at the given index.
+       */
+      java.lang.String getNodeColumns(int index);
+
+      /**
+       *
+       *
+       * <pre>
+       * Join columns on the node table.
+       * </pre>
+       *
+       * <code>repeated string node_columns = 3;</code>
+       *
+       * @param index The index of the value to return.
+       * @return The bytes of the nodeColumns at the given index.
+       */
+      com.google.protobuf.ByteString getNodeColumnsBytes(int index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Join specification linking an edge table to a node table.
+     * </pre>
+     *
+     * Protobuf type {@code
+     * google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint}
+     */
+    public static final class GraphEndpoint extends com.google.protobuf.GeneratedMessage
+        implements
+        // @@protoc_insertion_point(message_implements:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint)
+        GraphEndpointOrBuilder {
+      private static final long serialVersionUID = 0L;
+
+      static {
+        com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+            com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+            /* major= */ 4,
+            /* minor= */ 33,
+            /* patch= */ 6,
+            /* suffix= */ "",
+            "GraphEndpoint");
+      }
+
+      // Use GraphEndpoint.newBuilder() to construct.
+      private GraphEndpoint(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+        super(builder);
+      }
+
+      private GraphEndpoint() {
+        node_ = "";
+        edgeColumns_ = com.google.protobuf.LazyStringArrayList.emptyList();
+        nodeColumns_ = com.google.protobuf.LazyStringArrayList.emptyList();
+      }
+
+      public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+        return com.google.cloud.dataform.v1beta1.DataformProto
+            .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphEndpoint_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.google.cloud.dataform.v1beta1.DataformProto
+            .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphEndpoint_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphEndpoint.class,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphEndpoint.Builder.class);
+      }
+
+      public static final int NODE_FIELD_NUMBER = 1;
+
+      @SuppressWarnings("serial")
+      private volatile java.lang.Object node_ = "";
+
+      /**
+       *
+       *
+       * <pre>
+       * Referenced node table name.
+       * </pre>
+       *
+       * <code>string node = 1;</code>
+       *
+       * @return The node.
+       */
+      @java.lang.Override
+      public java.lang.String getNode() {
+        java.lang.Object ref = node_;
+        if (ref instanceof java.lang.String) {
+          return (java.lang.String) ref;
+        } else {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          node_ = s;
+          return s;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Referenced node table name.
+       * </pre>
+       *
+       * <code>string node = 1;</code>
+       *
+       * @return The bytes for node.
+       */
+      @java.lang.Override
+      public com.google.protobuf.ByteString getNodeBytes() {
+        java.lang.Object ref = node_;
+        if (ref instanceof java.lang.String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          node_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      public static final int EDGE_COLUMNS_FIELD_NUMBER = 2;
+
+      @SuppressWarnings("serial")
+      private com.google.protobuf.LazyStringArrayList edgeColumns_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+
+      /**
+       *
+       *
+       * <pre>
+       * Join columns on the edge table.
+       * </pre>
+       *
+       * <code>repeated string edge_columns = 2;</code>
+       *
+       * @return A list containing the edgeColumns.
+       */
+      public com.google.protobuf.ProtocolStringList getEdgeColumnsList() {
+        return edgeColumns_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Join columns on the edge table.
+       * </pre>
+       *
+       * <code>repeated string edge_columns = 2;</code>
+       *
+       * @return The count of edgeColumns.
+       */
+      public int getEdgeColumnsCount() {
+        return edgeColumns_.size();
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Join columns on the edge table.
+       * </pre>
+       *
+       * <code>repeated string edge_columns = 2;</code>
+       *
+       * @param index The index of the element to return.
+       * @return The edgeColumns at the given index.
+       */
+      public java.lang.String getEdgeColumns(int index) {
+        return edgeColumns_.get(index);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Join columns on the edge table.
+       * </pre>
+       *
+       * <code>repeated string edge_columns = 2;</code>
+       *
+       * @param index The index of the value to return.
+       * @return The bytes of the edgeColumns at the given index.
+       */
+      public com.google.protobuf.ByteString getEdgeColumnsBytes(int index) {
+        return edgeColumns_.getByteString(index);
+      }
+
+      public static final int NODE_COLUMNS_FIELD_NUMBER = 3;
+
+      @SuppressWarnings("serial")
+      private com.google.protobuf.LazyStringArrayList nodeColumns_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+
+      /**
+       *
+       *
+       * <pre>
+       * Join columns on the node table.
+       * </pre>
+       *
+       * <code>repeated string node_columns = 3;</code>
+       *
+       * @return A list containing the nodeColumns.
+       */
+      public com.google.protobuf.ProtocolStringList getNodeColumnsList() {
+        return nodeColumns_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Join columns on the node table.
+       * </pre>
+       *
+       * <code>repeated string node_columns = 3;</code>
+       *
+       * @return The count of nodeColumns.
+       */
+      public int getNodeColumnsCount() {
+        return nodeColumns_.size();
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Join columns on the node table.
+       * </pre>
+       *
+       * <code>repeated string node_columns = 3;</code>
+       *
+       * @param index The index of the element to return.
+       * @return The nodeColumns at the given index.
+       */
+      public java.lang.String getNodeColumns(int index) {
+        return nodeColumns_.get(index);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Join columns on the node table.
+       * </pre>
+       *
+       * <code>repeated string node_columns = 3;</code>
+       *
+       * @param index The index of the value to return.
+       * @return The bytes of the nodeColumns at the given index.
+       */
+      public com.google.protobuf.ByteString getNodeColumnsBytes(int index) {
+        return nodeColumns_.getByteString(index);
+      }
+
+      private byte memoizedIsInitialized = -1;
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        byte isInitialized = memoizedIsInitialized;
+        if (isInitialized == 1) return true;
+        if (isInitialized == 0) return false;
+
+        memoizedIsInitialized = 1;
+        return true;
+      }
+
+      @java.lang.Override
+      public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
+        if (!com.google.protobuf.GeneratedMessage.isStringEmpty(node_)) {
+          com.google.protobuf.GeneratedMessage.writeString(output, 1, node_);
+        }
+        for (int i = 0; i < edgeColumns_.size(); i++) {
+          com.google.protobuf.GeneratedMessage.writeString(output, 2, edgeColumns_.getRaw(i));
+        }
+        for (int i = 0; i < nodeColumns_.size(); i++) {
+          com.google.protobuf.GeneratedMessage.writeString(output, 3, nodeColumns_.getRaw(i));
+        }
+        getUnknownFields().writeTo(output);
+      }
+
+      @java.lang.Override
+      public int getSerializedSize() {
+        int size = memoizedSize;
+        if (size != -1) return size;
+
+        size = 0;
+        if (!com.google.protobuf.GeneratedMessage.isStringEmpty(node_)) {
+          size += com.google.protobuf.GeneratedMessage.computeStringSize(1, node_);
+        }
+        {
+          int dataSize = 0;
+          for (int i = 0; i < edgeColumns_.size(); i++) {
+            dataSize += computeStringSizeNoTag(edgeColumns_.getRaw(i));
+          }
+          size += dataSize;
+          size += 1 * getEdgeColumnsList().size();
+        }
+        {
+          int dataSize = 0;
+          for (int i = 0; i < nodeColumns_.size(); i++) {
+            dataSize += computeStringSizeNoTag(nodeColumns_.getRaw(i));
+          }
+          size += dataSize;
+          size += 1 * getNodeColumnsList().size();
+        }
+        size += getUnknownFields().getSerializedSize();
+        memoizedSize = size;
+        return size;
+      }
+
+      @java.lang.Override
+      public boolean equals(final java.lang.Object obj) {
+        if (obj == this) {
+          return true;
+        }
+        if (!(obj
+            instanceof
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                .GraphEndpoint)) {
+          return super.equals(obj);
+        }
+        com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+            other =
+                (com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphEndpoint)
+                    obj;
+
+        if (!getNode().equals(other.getNode())) return false;
+        if (!getEdgeColumnsList().equals(other.getEdgeColumnsList())) return false;
+        if (!getNodeColumnsList().equals(other.getNodeColumnsList())) return false;
+        if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+        return true;
+      }
+
+      @java.lang.Override
+      public int hashCode() {
+        if (memoizedHashCode != 0) {
+          return memoizedHashCode;
+        }
+        int hash = 41;
+        hash = (19 * hash) + getDescriptor().hashCode();
+        hash = (37 * hash) + NODE_FIELD_NUMBER;
+        hash = (53 * hash) + getNode().hashCode();
+        if (getEdgeColumnsCount() > 0) {
+          hash = (37 * hash) + EDGE_COLUMNS_FIELD_NUMBER;
+          hash = (53 * hash) + getEdgeColumnsList().hashCode();
+        }
+        if (getNodeColumnsCount() > 0) {
+          hash = (37 * hash) + NODE_COLUMNS_FIELD_NUMBER;
+          hash = (53 * hash) + getNodeColumnsList().hashCode();
+        }
+        hash = (29 * hash) + getUnknownFields().hashCode();
+        memoizedHashCode = hash;
+        return hash;
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEndpoint
+          parseFrom(java.nio.ByteBuffer data)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEndpoint
+          parseFrom(
+              java.nio.ByteBuffer data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEndpoint
+          parseFrom(com.google.protobuf.ByteString data)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEndpoint
+          parseFrom(
+              com.google.protobuf.ByteString data,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEndpoint
+          parseFrom(byte[] data) throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEndpoint
+          parseFrom(byte[] data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEndpoint
+          parseFrom(java.io.InputStream input) throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEndpoint
+          parseFrom(
+              java.io.InputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(
+            PARSER, input, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEndpoint
+          parseDelimitedFrom(java.io.InputStream input) throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(PARSER, input);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEndpoint
+          parseDelimitedFrom(
+              java.io.InputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(
+            PARSER, input, extensionRegistry);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEndpoint
+          parseFrom(com.google.protobuf.CodedInputStream input) throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEndpoint
+          parseFrom(
+              com.google.protobuf.CodedInputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+        return com.google.protobuf.GeneratedMessage.parseWithIOException(
+            PARSER, input, extensionRegistry);
+      }
+
+      @java.lang.Override
+      public Builder newBuilderForType() {
+        return newBuilder();
+      }
+
+      public static Builder newBuilder() {
+        return DEFAULT_INSTANCE.toBuilder();
+      }
+
+      public static Builder newBuilder(
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+              prototype) {
+        return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+      }
+
+      @java.lang.Override
+      public Builder toBuilder() {
+        return this == DEFAULT_INSTANCE ? new Builder() : new Builder().mergeFrom(this);
+      }
+
+      @java.lang.Override
+      protected Builder newBuilderForType(
+          com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        Builder builder = new Builder(parent);
+        return builder;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Join specification linking an edge table to a node table.
+       * </pre>
+       *
+       * Protobuf type {@code
+       * google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint}
+       */
+      public static final class Builder
+          extends com.google.protobuf.GeneratedMessage.Builder<Builder>
+          implements
+          // @@protoc_insertion_point(builder_implements:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint)
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEndpointOrBuilder {
+        public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+          return com.google.cloud.dataform.v1beta1.DataformProto
+              .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphEndpoint_descriptor;
+        }
+
+        @java.lang.Override
+        protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+            internalGetFieldAccessorTable() {
+          return com.google.cloud.dataform.v1beta1.DataformProto
+              .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphEndpoint_fieldAccessorTable
+              .ensureFieldAccessorsInitialized(
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphEndpoint.class,
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphEndpoint.Builder.class);
+        }
+
+        // Construct using
+        // com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint.newBuilder()
+        private Builder() {}
+
+        private Builder(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+          super(parent);
+        }
+
+        @java.lang.Override
+        public Builder clear() {
+          super.clear();
+          bitField0_ = 0;
+          node_ = "";
+          edgeColumns_ = com.google.protobuf.LazyStringArrayList.emptyList();
+          nodeColumns_ = com.google.protobuf.LazyStringArrayList.emptyList();
+          return this;
+        }
+
+        @java.lang.Override
+        public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+          return com.google.cloud.dataform.v1beta1.DataformProto
+              .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_GraphEndpoint_descriptor;
+        }
+
+        @java.lang.Override
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+            getDefaultInstanceForType() {
+          return com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEndpoint.getDefaultInstance();
+        }
+
+        @java.lang.Override
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+            build() {
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+              result = buildPartial();
+          if (!result.isInitialized()) {
+            throw newUninitializedMessageException(result);
+          }
+          return result;
+        }
+
+        @java.lang.Override
+        public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+            buildPartial() {
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+              result =
+                  new com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphEndpoint(this);
+          if (bitField0_ != 0) {
+            buildPartial0(result);
+          }
+          onBuilt();
+          return result;
+        }
+
+        private void buildPartial0(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+                result) {
+          int from_bitField0_ = bitField0_;
+          if (((from_bitField0_ & 0x00000001) != 0)) {
+            result.node_ = node_;
+          }
+          if (((from_bitField0_ & 0x00000002) != 0)) {
+            edgeColumns_.makeImmutable();
+            result.edgeColumns_ = edgeColumns_;
+          }
+          if (((from_bitField0_ & 0x00000004) != 0)) {
+            nodeColumns_.makeImmutable();
+            result.nodeColumns_ = nodeColumns_;
+          }
+        }
+
+        @java.lang.Override
+        public Builder mergeFrom(com.google.protobuf.Message other) {
+          if (other
+              instanceof
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                  .GraphEndpoint) {
+            return mergeFrom(
+                (com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                        .GraphEndpoint)
+                    other);
+          } else {
+            super.mergeFrom(other);
+            return this;
+          }
+        }
+
+        public Builder mergeFrom(
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+                other) {
+          if (other
+              == com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                  .GraphEndpoint.getDefaultInstance()) return this;
+          if (!other.getNode().isEmpty()) {
+            node_ = other.node_;
+            bitField0_ |= 0x00000001;
+            onChanged();
+          }
+          if (!other.edgeColumns_.isEmpty()) {
+            if (edgeColumns_.isEmpty()) {
+              edgeColumns_ = other.edgeColumns_;
+              bitField0_ |= 0x00000002;
+            } else {
+              ensureEdgeColumnsIsMutable();
+              edgeColumns_.addAll(other.edgeColumns_);
+            }
+            onChanged();
+          }
+          if (!other.nodeColumns_.isEmpty()) {
+            if (nodeColumns_.isEmpty()) {
+              nodeColumns_ = other.nodeColumns_;
+              bitField0_ |= 0x00000004;
+            } else {
+              ensureNodeColumnsIsMutable();
+              nodeColumns_.addAll(other.nodeColumns_);
+            }
+            onChanged();
+          }
+          this.mergeUnknownFields(other.getUnknownFields());
+          onChanged();
+          return this;
+        }
+
+        @java.lang.Override
+        public final boolean isInitialized() {
+          return true;
+        }
+
+        @java.lang.Override
+        public Builder mergeFrom(
+            com.google.protobuf.CodedInputStream input,
+            com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws java.io.IOException {
+          if (extensionRegistry == null) {
+            throw new java.lang.NullPointerException();
+          }
+          try {
+            boolean done = false;
+            while (!done) {
+              int tag = input.readTag();
+              switch (tag) {
+                case 0:
+                  done = true;
+                  break;
+                case 10:
+                  {
+                    node_ = input.readStringRequireUtf8();
+                    bitField0_ |= 0x00000001;
+                    break;
+                  } // case 10
+                case 18:
+                  {
+                    java.lang.String s = input.readStringRequireUtf8();
+                    ensureEdgeColumnsIsMutable();
+                    edgeColumns_.add(s);
+                    break;
+                  } // case 18
+                case 26:
+                  {
+                    java.lang.String s = input.readStringRequireUtf8();
+                    ensureNodeColumnsIsMutable();
+                    nodeColumns_.add(s);
+                    break;
+                  } // case 26
+                default:
+                  {
+                    if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                      done = true; // was an endgroup tag
+                    }
+                    break;
+                  } // default:
+              } // switch (tag)
+            } // while (!done)
+          } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+            throw e.unwrapIOException();
+          } finally {
+            onChanged();
+          } // finally
+          return this;
+        }
+
+        private int bitField0_;
+
+        private java.lang.Object node_ = "";
+
+        /**
+         *
+         *
+         * <pre>
+         * Referenced node table name.
+         * </pre>
+         *
+         * <code>string node = 1;</code>
+         *
+         * @return The node.
+         */
+        public java.lang.String getNode() {
+          java.lang.Object ref = node_;
+          if (!(ref instanceof java.lang.String)) {
+            com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+            java.lang.String s = bs.toStringUtf8();
+            node_ = s;
+            return s;
+          } else {
+            return (java.lang.String) ref;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Referenced node table name.
+         * </pre>
+         *
+         * <code>string node = 1;</code>
+         *
+         * @return The bytes for node.
+         */
+        public com.google.protobuf.ByteString getNodeBytes() {
+          java.lang.Object ref = node_;
+          if (ref instanceof String) {
+            com.google.protobuf.ByteString b =
+                com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+            node_ = b;
+            return b;
+          } else {
+            return (com.google.protobuf.ByteString) ref;
+          }
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Referenced node table name.
+         * </pre>
+         *
+         * <code>string node = 1;</code>
+         *
+         * @param value The node to set.
+         * @return This builder for chaining.
+         */
+        public Builder setNode(java.lang.String value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          node_ = value;
+          bitField0_ |= 0x00000001;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Referenced node table name.
+         * </pre>
+         *
+         * <code>string node = 1;</code>
+         *
+         * @return This builder for chaining.
+         */
+        public Builder clearNode() {
+          node_ = getDefaultInstance().getNode();
+          bitField0_ = (bitField0_ & ~0x00000001);
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Referenced node table name.
+         * </pre>
+         *
+         * <code>string node = 1;</code>
+         *
+         * @param value The bytes for node to set.
+         * @return This builder for chaining.
+         */
+        public Builder setNodeBytes(com.google.protobuf.ByteString value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          checkByteStringIsUtf8(value);
+          node_ = value;
+          bitField0_ |= 0x00000001;
+          onChanged();
+          return this;
+        }
+
+        private com.google.protobuf.LazyStringArrayList edgeColumns_ =
+            com.google.protobuf.LazyStringArrayList.emptyList();
+
+        private void ensureEdgeColumnsIsMutable() {
+          if (!edgeColumns_.isModifiable()) {
+            edgeColumns_ = new com.google.protobuf.LazyStringArrayList(edgeColumns_);
+          }
+          bitField0_ |= 0x00000002;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Join columns on the edge table.
+         * </pre>
+         *
+         * <code>repeated string edge_columns = 2;</code>
+         *
+         * @return A list containing the edgeColumns.
+         */
+        public com.google.protobuf.ProtocolStringList getEdgeColumnsList() {
+          edgeColumns_.makeImmutable();
+          return edgeColumns_;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Join columns on the edge table.
+         * </pre>
+         *
+         * <code>repeated string edge_columns = 2;</code>
+         *
+         * @return The count of edgeColumns.
+         */
+        public int getEdgeColumnsCount() {
+          return edgeColumns_.size();
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Join columns on the edge table.
+         * </pre>
+         *
+         * <code>repeated string edge_columns = 2;</code>
+         *
+         * @param index The index of the element to return.
+         * @return The edgeColumns at the given index.
+         */
+        public java.lang.String getEdgeColumns(int index) {
+          return edgeColumns_.get(index);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Join columns on the edge table.
+         * </pre>
+         *
+         * <code>repeated string edge_columns = 2;</code>
+         *
+         * @param index The index of the value to return.
+         * @return The bytes of the edgeColumns at the given index.
+         */
+        public com.google.protobuf.ByteString getEdgeColumnsBytes(int index) {
+          return edgeColumns_.getByteString(index);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Join columns on the edge table.
+         * </pre>
+         *
+         * <code>repeated string edge_columns = 2;</code>
+         *
+         * @param index The index to set the value at.
+         * @param value The edgeColumns to set.
+         * @return This builder for chaining.
+         */
+        public Builder setEdgeColumns(int index, java.lang.String value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureEdgeColumnsIsMutable();
+          edgeColumns_.set(index, value);
+          bitField0_ |= 0x00000002;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Join columns on the edge table.
+         * </pre>
+         *
+         * <code>repeated string edge_columns = 2;</code>
+         *
+         * @param value The edgeColumns to add.
+         * @return This builder for chaining.
+         */
+        public Builder addEdgeColumns(java.lang.String value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureEdgeColumnsIsMutable();
+          edgeColumns_.add(value);
+          bitField0_ |= 0x00000002;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Join columns on the edge table.
+         * </pre>
+         *
+         * <code>repeated string edge_columns = 2;</code>
+         *
+         * @param values The edgeColumns to add.
+         * @return This builder for chaining.
+         */
+        public Builder addAllEdgeColumns(java.lang.Iterable<java.lang.String> values) {
+          ensureEdgeColumnsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(values, edgeColumns_);
+          bitField0_ |= 0x00000002;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Join columns on the edge table.
+         * </pre>
+         *
+         * <code>repeated string edge_columns = 2;</code>
+         *
+         * @return This builder for chaining.
+         */
+        public Builder clearEdgeColumns() {
+          edgeColumns_ = com.google.protobuf.LazyStringArrayList.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000002);
+          ;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Join columns on the edge table.
+         * </pre>
+         *
+         * <code>repeated string edge_columns = 2;</code>
+         *
+         * @param value The bytes of the edgeColumns to add.
+         * @return This builder for chaining.
+         */
+        public Builder addEdgeColumnsBytes(com.google.protobuf.ByteString value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          checkByteStringIsUtf8(value);
+          ensureEdgeColumnsIsMutable();
+          edgeColumns_.add(value);
+          bitField0_ |= 0x00000002;
+          onChanged();
+          return this;
+        }
+
+        private com.google.protobuf.LazyStringArrayList nodeColumns_ =
+            com.google.protobuf.LazyStringArrayList.emptyList();
+
+        private void ensureNodeColumnsIsMutable() {
+          if (!nodeColumns_.isModifiable()) {
+            nodeColumns_ = new com.google.protobuf.LazyStringArrayList(nodeColumns_);
+          }
+          bitField0_ |= 0x00000004;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Join columns on the node table.
+         * </pre>
+         *
+         * <code>repeated string node_columns = 3;</code>
+         *
+         * @return A list containing the nodeColumns.
+         */
+        public com.google.protobuf.ProtocolStringList getNodeColumnsList() {
+          nodeColumns_.makeImmutable();
+          return nodeColumns_;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Join columns on the node table.
+         * </pre>
+         *
+         * <code>repeated string node_columns = 3;</code>
+         *
+         * @return The count of nodeColumns.
+         */
+        public int getNodeColumnsCount() {
+          return nodeColumns_.size();
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Join columns on the node table.
+         * </pre>
+         *
+         * <code>repeated string node_columns = 3;</code>
+         *
+         * @param index The index of the element to return.
+         * @return The nodeColumns at the given index.
+         */
+        public java.lang.String getNodeColumns(int index) {
+          return nodeColumns_.get(index);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Join columns on the node table.
+         * </pre>
+         *
+         * <code>repeated string node_columns = 3;</code>
+         *
+         * @param index The index of the value to return.
+         * @return The bytes of the nodeColumns at the given index.
+         */
+        public com.google.protobuf.ByteString getNodeColumnsBytes(int index) {
+          return nodeColumns_.getByteString(index);
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Join columns on the node table.
+         * </pre>
+         *
+         * <code>repeated string node_columns = 3;</code>
+         *
+         * @param index The index to set the value at.
+         * @param value The nodeColumns to set.
+         * @return This builder for chaining.
+         */
+        public Builder setNodeColumns(int index, java.lang.String value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureNodeColumnsIsMutable();
+          nodeColumns_.set(index, value);
+          bitField0_ |= 0x00000004;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Join columns on the node table.
+         * </pre>
+         *
+         * <code>repeated string node_columns = 3;</code>
+         *
+         * @param value The nodeColumns to add.
+         * @return This builder for chaining.
+         */
+        public Builder addNodeColumns(java.lang.String value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureNodeColumnsIsMutable();
+          nodeColumns_.add(value);
+          bitField0_ |= 0x00000004;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Join columns on the node table.
+         * </pre>
+         *
+         * <code>repeated string node_columns = 3;</code>
+         *
+         * @param values The nodeColumns to add.
+         * @return This builder for chaining.
+         */
+        public Builder addAllNodeColumns(java.lang.Iterable<java.lang.String> values) {
+          ensureNodeColumnsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(values, nodeColumns_);
+          bitField0_ |= 0x00000004;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Join columns on the node table.
+         * </pre>
+         *
+         * <code>repeated string node_columns = 3;</code>
+         *
+         * @return This builder for chaining.
+         */
+        public Builder clearNodeColumns() {
+          nodeColumns_ = com.google.protobuf.LazyStringArrayList.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
+          ;
+          onChanged();
+          return this;
+        }
+
+        /**
+         *
+         *
+         * <pre>
+         * Join columns on the node table.
+         * </pre>
+         *
+         * <code>repeated string node_columns = 3;</code>
+         *
+         * @param value The bytes of the nodeColumns to add.
+         * @return This builder for chaining.
+         */
+        public Builder addNodeColumnsBytes(com.google.protobuf.ByteString value) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          checkByteStringIsUtf8(value);
+          ensureNodeColumnsIsMutable();
+          nodeColumns_.add(value);
+          bitField0_ |= 0x00000004;
+          onChanged();
+          return this;
+        }
+
+        // @@protoc_insertion_point(builder_scope:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint)
+      }
+
+      // @@protoc_insertion_point(class_scope:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint)
+      private static final com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEndpoint
+          DEFAULT_INSTANCE;
+
+      static {
+        DEFAULT_INSTANCE =
+            new com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                .GraphEndpoint();
+      }
+
+      public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEndpoint
+          getDefaultInstance() {
+        return DEFAULT_INSTANCE;
+      }
+
+      private static final com.google.protobuf.Parser<GraphEndpoint> PARSER =
+          new com.google.protobuf.AbstractParser<GraphEndpoint>() {
+            @java.lang.Override
+            public GraphEndpoint parsePartialFrom(
+                com.google.protobuf.CodedInputStream input,
+                com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+                throws com.google.protobuf.InvalidProtocolBufferException {
+              Builder builder = newBuilder();
+              try {
+                builder.mergeFrom(input, extensionRegistry);
+              } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+                throw e.setUnfinishedMessage(builder.buildPartial());
+              } catch (com.google.protobuf.UninitializedMessageException e) {
+                throw e.asInvalidProtocolBufferException()
+                    .setUnfinishedMessage(builder.buildPartial());
+              } catch (java.io.IOException e) {
+                throw new com.google.protobuf.InvalidProtocolBufferException(e)
+                    .setUnfinishedMessage(builder.buildPartial());
+              }
+              return builder.buildPartial();
+            }
+          };
+
+      public static com.google.protobuf.Parser<GraphEndpoint> parser() {
+        return PARSER;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Parser<GraphEndpoint> getParserForType() {
+        return PARSER;
+      }
+
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEndpoint
+          getDefaultInstanceForType() {
+        return DEFAULT_INSTANCE;
+      }
+    }
+
+    public static final int DEPENDENCY_TARGETS_FIELD_NUMBER = 1;
+
+    @SuppressWarnings("serial")
+    private java.util.List<com.google.cloud.dataform.v1beta1.Target> dependencyTargets_;
+
+    /**
+     *
+     *
+     * <pre>
+     * A list of actions that this action depends on.
+     * </pre>
+     *
+     * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+     */
+    @java.lang.Override
+    public java.util.List<com.google.cloud.dataform.v1beta1.Target> getDependencyTargetsList() {
+      return dependencyTargets_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * A list of actions that this action depends on.
+     * </pre>
+     *
+     * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends com.google.cloud.dataform.v1beta1.TargetOrBuilder>
+        getDependencyTargetsOrBuilderList() {
+      return dependencyTargets_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * A list of actions that this action depends on.
+     * </pre>
+     *
+     * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+     */
+    @java.lang.Override
+    public int getDependencyTargetsCount() {
+      return dependencyTargets_.size();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * A list of actions that this action depends on.
+     * </pre>
+     *
+     * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+     */
+    @java.lang.Override
+    public com.google.cloud.dataform.v1beta1.Target getDependencyTargets(int index) {
+      return dependencyTargets_.get(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * A list of actions that this action depends on.
+     * </pre>
+     *
+     * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+     */
+    @java.lang.Override
+    public com.google.cloud.dataform.v1beta1.TargetOrBuilder getDependencyTargetsOrBuilder(
+        int index) {
+      return dependencyTargets_.get(index);
+    }
+
+    public static final int DESCRIPTION_FIELD_NUMBER = 2;
+
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object description_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Human-readable description of the property graph.
+     * </pre>
+     *
+     * <code>string description = 2;</code>
+     *
+     * @return The description.
+     */
+    @java.lang.Override
+    public java.lang.String getDescription() {
+      java.lang.Object ref = description_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        description_ = s;
+        return s;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Human-readable description of the property graph.
+     * </pre>
+     *
+     * <code>string description = 2;</code>
+     *
+     * @return The bytes for description.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getDescriptionBytes() {
+      java.lang.Object ref = description_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        description_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int NODES_FIELD_NUMBER = 3;
+
+    @SuppressWarnings("serial")
+    private java.util.List<
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable>
+        nodes_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Node tables in the property graph.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+     * </code>
+     */
+    @java.lang.Override
+    public java.util.List<
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable>
+        getNodesList() {
+      return nodes_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Node tables in the property graph.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+     * </code>
+     */
+    @java.lang.Override
+    public java.util.List<
+            ? extends
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphNodeTableOrBuilder>
+        getNodesOrBuilderList() {
+      return nodes_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Node tables in the property graph.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+     * </code>
+     */
+    @java.lang.Override
+    public int getNodesCount() {
+      return nodes_.size();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Node tables in the property graph.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable
+        getNodes(int index) {
+      return nodes_.get(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Node tables in the property graph.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+            .GraphNodeTableOrBuilder
+        getNodesOrBuilder(int index) {
+      return nodes_.get(index);
+    }
+
+    public static final int EDGES_FIELD_NUMBER = 4;
+
+    @SuppressWarnings("serial")
+    private java.util.List<
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable>
+        edges_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Edge tables in the property graph.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+     * </code>
+     */
+    @java.lang.Override
+    public java.util.List<
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable>
+        getEdgesList() {
+      return edges_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Edge tables in the property graph.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+     * </code>
+     */
+    @java.lang.Override
+    public java.util.List<
+            ? extends
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphEdgeTableOrBuilder>
+        getEdgesOrBuilderList() {
+      return edges_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Edge tables in the property graph.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+     * </code>
+     */
+    @java.lang.Override
+    public int getEdgesCount() {
+      return edges_.size();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Edge tables in the property graph.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable
+        getEdges(int index) {
+      return edges_.get(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Edge tables in the property graph.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+            .GraphEdgeTableOrBuilder
+        getEdgesOrBuilder(int index) {
+      return edges_.get(index);
+    }
+
+    public static final int GRAPH_BODY_FIELD_NUMBER = 5;
+
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object graphBody_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Rendered CREATE PROPERTY GRAPH DDL body.
+     * </pre>
+     *
+     * <code>string graph_body = 5;</code>
+     *
+     * @return The graphBody.
+     */
+    @java.lang.Override
+    public java.lang.String getGraphBody() {
+      java.lang.Object ref = graphBody_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        graphBody_ = s;
+        return s;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Rendered CREATE PROPERTY GRAPH DDL body.
+     * </pre>
+     *
+     * <code>string graph_body = 5;</code>
+     *
+     * @return The bytes for graphBody.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getGraphBodyBytes() {
+      java.lang.Object ref = graphBody_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        graphBody_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int DISABLED_FIELD_NUMBER = 6;
+    private boolean disabled_ = false;
+
+    /**
+     *
+     *
+     * <pre>
+     * Whether this action is disabled (i.e. should not be run).
+     * </pre>
+     *
+     * <code>bool disabled = 6;</code>
+     *
+     * @return The disabled.
+     */
+    @java.lang.Override
+    public boolean getDisabled() {
+      return disabled_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
+      for (int i = 0; i < dependencyTargets_.size(); i++) {
+        output.writeMessage(1, dependencyTargets_.get(i));
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(description_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 2, description_);
+      }
+      for (int i = 0; i < nodes_.size(); i++) {
+        output.writeMessage(3, nodes_.get(i));
+      }
+      for (int i = 0; i < edges_.size(); i++) {
+        output.writeMessage(4, edges_.get(i));
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(graphBody_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 5, graphBody_);
+      }
+      if (disabled_ != false) {
+        output.writeBool(6, disabled_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      for (int i = 0; i < dependencyTargets_.size(); i++) {
+        size +=
+            com.google.protobuf.CodedOutputStream.computeMessageSize(1, dependencyTargets_.get(i));
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(description_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(2, description_);
+      }
+      for (int i = 0; i < nodes_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream.computeMessageSize(3, nodes_.get(i));
+      }
+      for (int i = 0; i < edges_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream.computeMessageSize(4, edges_.get(i));
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(graphBody_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(5, graphBody_);
+      }
+      if (disabled_ != false) {
+        size += com.google.protobuf.CodedOutputStream.computeBoolSize(6, disabled_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+        return true;
+      }
+      if (!(obj
+          instanceof com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph)) {
+        return super.equals(obj);
+      }
+      com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph other =
+          (com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph) obj;
+
+      if (!getDependencyTargetsList().equals(other.getDependencyTargetsList())) return false;
+      if (!getDescription().equals(other.getDescription())) return false;
+      if (!getNodesList().equals(other.getNodesList())) return false;
+      if (!getEdgesList().equals(other.getEdgesList())) return false;
+      if (!getGraphBody().equals(other.getGraphBody())) return false;
+      if (getDisabled() != other.getDisabled()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (getDependencyTargetsCount() > 0) {
+        hash = (37 * hash) + DEPENDENCY_TARGETS_FIELD_NUMBER;
+        hash = (53 * hash) + getDependencyTargetsList().hashCode();
+      }
+      hash = (37 * hash) + DESCRIPTION_FIELD_NUMBER;
+      hash = (53 * hash) + getDescription().hashCode();
+      if (getNodesCount() > 0) {
+        hash = (37 * hash) + NODES_FIELD_NUMBER;
+        hash = (53 * hash) + getNodesList().hashCode();
+      }
+      if (getEdgesCount() > 0) {
+        hash = (37 * hash) + EDGES_FIELD_NUMBER;
+        hash = (53 * hash) + getEdgesList().hashCode();
+      }
+      hash = (37 * hash) + GRAPH_BODY_FIELD_NUMBER;
+      hash = (53 * hash) + getGraphBody().hashCode();
+      hash = (37 * hash) + DISABLED_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getDisabled());
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph parseFrom(
+        java.nio.ByteBuffer data) throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph parseFrom(
+        java.nio.ByteBuffer data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph parseFrom(
+        byte[] data) throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph parseFrom(
+        byte[] data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph parseFrom(
+        java.io.InputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph parseFrom(
+        java.io.InputStream input, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+        parseDelimitedFrom(java.io.InputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+        parseDelimitedFrom(
+            java.io.InputStream input, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph parseFrom(
+        com.google.protobuf.CodedInputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() {
+      return newBuilder();
+    }
+
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+
+    public static Builder newBuilder(
+        com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Represents a BigQuery property graph action. Defines a graph schema over
+     * one or more source tables (node tables) joined by relationship tables
+     * (edge tables), rendered as a CREATE PROPERTY GRAPH DDL statement.
+     * </pre>
+     *
+     * Protobuf type {@code google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph}
+     */
+    public static final class Builder extends com.google.protobuf.GeneratedMessage.Builder<Builder>
+        implements
+        // @@protoc_insertion_point(builder_implements:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph)
+        com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraphOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+        return com.google.cloud.dataform.v1beta1.DataformProto
+            .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.google.cloud.dataform.v1beta1.DataformProto
+            .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.class,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.Builder
+                    .class);
+      }
+
+      // Construct using
+      // com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.newBuilder()
+      private Builder() {}
+
+      private Builder(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+      }
+
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        if (dependencyTargetsBuilder_ == null) {
+          dependencyTargets_ = java.util.Collections.emptyList();
+        } else {
+          dependencyTargets_ = null;
+          dependencyTargetsBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000001);
+        description_ = "";
+        if (nodesBuilder_ == null) {
+          nodes_ = java.util.Collections.emptyList();
+        } else {
+          nodes_ = null;
+          nodesBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000004);
+        if (edgesBuilder_ == null) {
+          edges_ = java.util.Collections.emptyList();
+        } else {
+          edges_ = null;
+          edgesBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000008);
+        graphBody_ = "";
+        disabled_ = false;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+        return com.google.cloud.dataform.v1beta1.DataformProto
+            .internal_static_google_cloud_dataform_v1beta1_CompilationResultAction_PropertyGraph_descriptor;
+      }
+
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+          getDefaultInstanceForType() {
+        return com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+            .getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph build() {
+        com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph result =
+            buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+          buildPartial() {
+        com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph result =
+            new com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph(this);
+        buildPartialRepeatedFields(result);
+        if (bitField0_ != 0) {
+          buildPartial0(result);
+        }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartialRepeatedFields(
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph result) {
+        if (dependencyTargetsBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) != 0)) {
+            dependencyTargets_ = java.util.Collections.unmodifiableList(dependencyTargets_);
+            bitField0_ = (bitField0_ & ~0x00000001);
+          }
+          result.dependencyTargets_ = dependencyTargets_;
+        } else {
+          result.dependencyTargets_ = dependencyTargetsBuilder_.build();
+        }
+        if (nodesBuilder_ == null) {
+          if (((bitField0_ & 0x00000004) != 0)) {
+            nodes_ = java.util.Collections.unmodifiableList(nodes_);
+            bitField0_ = (bitField0_ & ~0x00000004);
+          }
+          result.nodes_ = nodes_;
+        } else {
+          result.nodes_ = nodesBuilder_.build();
+        }
+        if (edgesBuilder_ == null) {
+          if (((bitField0_ & 0x00000008) != 0)) {
+            edges_ = java.util.Collections.unmodifiableList(edges_);
+            bitField0_ = (bitField0_ & ~0x00000008);
+          }
+          result.edges_ = edges_;
+        } else {
+          result.edges_ = edgesBuilder_.build();
+        }
+      }
+
+      private void buildPartial0(
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.description_ = description_;
+        }
+        if (((from_bitField0_ & 0x00000010) != 0)) {
+          result.graphBody_ = graphBody_;
+        }
+        if (((from_bitField0_ & 0x00000020) != 0)) {
+          result.disabled_ = disabled_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other
+            instanceof com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph) {
+          return mergeFrom(
+              (com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph) other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph other) {
+        if (other
+            == com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                .getDefaultInstance()) return this;
+        if (dependencyTargetsBuilder_ == null) {
+          if (!other.dependencyTargets_.isEmpty()) {
+            if (dependencyTargets_.isEmpty()) {
+              dependencyTargets_ = other.dependencyTargets_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+            } else {
+              ensureDependencyTargetsIsMutable();
+              dependencyTargets_.addAll(other.dependencyTargets_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.dependencyTargets_.isEmpty()) {
+            if (dependencyTargetsBuilder_.isEmpty()) {
+              dependencyTargetsBuilder_.dispose();
+              dependencyTargetsBuilder_ = null;
+              dependencyTargets_ = other.dependencyTargets_;
+              bitField0_ = (bitField0_ & ~0x00000001);
+              dependencyTargetsBuilder_ =
+                  com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
+                      ? internalGetDependencyTargetsFieldBuilder()
+                      : null;
+            } else {
+              dependencyTargetsBuilder_.addAllMessages(other.dependencyTargets_);
+            }
+          }
+        }
+        if (!other.getDescription().isEmpty()) {
+          description_ = other.description_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        if (nodesBuilder_ == null) {
+          if (!other.nodes_.isEmpty()) {
+            if (nodes_.isEmpty()) {
+              nodes_ = other.nodes_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+            } else {
+              ensureNodesIsMutable();
+              nodes_.addAll(other.nodes_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.nodes_.isEmpty()) {
+            if (nodesBuilder_.isEmpty()) {
+              nodesBuilder_.dispose();
+              nodesBuilder_ = null;
+              nodes_ = other.nodes_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+              nodesBuilder_ =
+                  com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
+                      ? internalGetNodesFieldBuilder()
+                      : null;
+            } else {
+              nodesBuilder_.addAllMessages(other.nodes_);
+            }
+          }
+        }
+        if (edgesBuilder_ == null) {
+          if (!other.edges_.isEmpty()) {
+            if (edges_.isEmpty()) {
+              edges_ = other.edges_;
+              bitField0_ = (bitField0_ & ~0x00000008);
+            } else {
+              ensureEdgesIsMutable();
+              edges_.addAll(other.edges_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.edges_.isEmpty()) {
+            if (edgesBuilder_.isEmpty()) {
+              edgesBuilder_.dispose();
+              edgesBuilder_ = null;
+              edges_ = other.edges_;
+              bitField0_ = (bitField0_ & ~0x00000008);
+              edgesBuilder_ =
+                  com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
+                      ? internalGetEdgesFieldBuilder()
+                      : null;
+            } else {
+              edgesBuilder_.addAllMessages(other.edges_);
+            }
+          }
+        }
+        if (!other.getGraphBody().isEmpty()) {
+          graphBody_ = other.graphBody_;
+          bitField0_ |= 0x00000010;
+          onChanged();
+        }
+        if (other.getDisabled() != false) {
+          setDisabled(other.getDisabled());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10:
+                {
+                  com.google.cloud.dataform.v1beta1.Target m =
+                      input.readMessage(
+                          com.google.cloud.dataform.v1beta1.Target.parser(), extensionRegistry);
+                  if (dependencyTargetsBuilder_ == null) {
+                    ensureDependencyTargetsIsMutable();
+                    dependencyTargets_.add(m);
+                  } else {
+                    dependencyTargetsBuilder_.addMessage(m);
+                  }
+                  break;
+                } // case 10
+              case 18:
+                {
+                  description_ = input.readStringRequireUtf8();
+                  bitField0_ |= 0x00000002;
+                  break;
+                } // case 18
+              case 26:
+                {
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                          .GraphNodeTable
+                      m =
+                          input.readMessage(
+                              com.google.cloud.dataform.v1beta1.CompilationResultAction
+                                  .PropertyGraph.GraphNodeTable.parser(),
+                              extensionRegistry);
+                  if (nodesBuilder_ == null) {
+                    ensureNodesIsMutable();
+                    nodes_.add(m);
+                  } else {
+                    nodesBuilder_.addMessage(m);
+                  }
+                  break;
+                } // case 26
+              case 34:
+                {
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                          .GraphEdgeTable
+                      m =
+                          input.readMessage(
+                              com.google.cloud.dataform.v1beta1.CompilationResultAction
+                                  .PropertyGraph.GraphEdgeTable.parser(),
+                              extensionRegistry);
+                  if (edgesBuilder_ == null) {
+                    ensureEdgesIsMutable();
+                    edges_.add(m);
+                  } else {
+                    edgesBuilder_.addMessage(m);
+                  }
+                  break;
+                } // case 34
+              case 42:
+                {
+                  graphBody_ = input.readStringRequireUtf8();
+                  bitField0_ |= 0x00000010;
+                  break;
+                } // case 42
+              case 48:
+                {
+                  disabled_ = input.readBool();
+                  bitField0_ |= 0x00000020;
+                  break;
+                } // case 48
+              default:
+                {
+                  if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                    done = true; // was an endgroup tag
+                  }
+                  break;
+                } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+
+      private int bitField0_;
+
+      private java.util.List<com.google.cloud.dataform.v1beta1.Target> dependencyTargets_ =
+          java.util.Collections.emptyList();
+
+      private void ensureDependencyTargetsIsMutable() {
+        if (!((bitField0_ & 0x00000001) != 0)) {
+          dependencyTargets_ =
+              new java.util.ArrayList<com.google.cloud.dataform.v1beta1.Target>(dependencyTargets_);
+          bitField0_ |= 0x00000001;
+        }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+              com.google.cloud.dataform.v1beta1.Target,
+              com.google.cloud.dataform.v1beta1.Target.Builder,
+              com.google.cloud.dataform.v1beta1.TargetOrBuilder>
+          dependencyTargetsBuilder_;
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public java.util.List<com.google.cloud.dataform.v1beta1.Target> getDependencyTargetsList() {
+        if (dependencyTargetsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(dependencyTargets_);
+        } else {
+          return dependencyTargetsBuilder_.getMessageList();
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public int getDependencyTargetsCount() {
+        if (dependencyTargetsBuilder_ == null) {
+          return dependencyTargets_.size();
+        } else {
+          return dependencyTargetsBuilder_.getCount();
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public com.google.cloud.dataform.v1beta1.Target getDependencyTargets(int index) {
+        if (dependencyTargetsBuilder_ == null) {
+          return dependencyTargets_.get(index);
+        } else {
+          return dependencyTargetsBuilder_.getMessage(index);
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public Builder setDependencyTargets(
+          int index, com.google.cloud.dataform.v1beta1.Target value) {
+        if (dependencyTargetsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureDependencyTargetsIsMutable();
+          dependencyTargets_.set(index, value);
+          onChanged();
+        } else {
+          dependencyTargetsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public Builder setDependencyTargets(
+          int index, com.google.cloud.dataform.v1beta1.Target.Builder builderForValue) {
+        if (dependencyTargetsBuilder_ == null) {
+          ensureDependencyTargetsIsMutable();
+          dependencyTargets_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          dependencyTargetsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public Builder addDependencyTargets(com.google.cloud.dataform.v1beta1.Target value) {
+        if (dependencyTargetsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureDependencyTargetsIsMutable();
+          dependencyTargets_.add(value);
+          onChanged();
+        } else {
+          dependencyTargetsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public Builder addDependencyTargets(
+          int index, com.google.cloud.dataform.v1beta1.Target value) {
+        if (dependencyTargetsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureDependencyTargetsIsMutable();
+          dependencyTargets_.add(index, value);
+          onChanged();
+        } else {
+          dependencyTargetsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public Builder addDependencyTargets(
+          com.google.cloud.dataform.v1beta1.Target.Builder builderForValue) {
+        if (dependencyTargetsBuilder_ == null) {
+          ensureDependencyTargetsIsMutable();
+          dependencyTargets_.add(builderForValue.build());
+          onChanged();
+        } else {
+          dependencyTargetsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public Builder addDependencyTargets(
+          int index, com.google.cloud.dataform.v1beta1.Target.Builder builderForValue) {
+        if (dependencyTargetsBuilder_ == null) {
+          ensureDependencyTargetsIsMutable();
+          dependencyTargets_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          dependencyTargetsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public Builder addAllDependencyTargets(
+          java.lang.Iterable<? extends com.google.cloud.dataform.v1beta1.Target> values) {
+        if (dependencyTargetsBuilder_ == null) {
+          ensureDependencyTargetsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(values, dependencyTargets_);
+          onChanged();
+        } else {
+          dependencyTargetsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public Builder clearDependencyTargets() {
+        if (dependencyTargetsBuilder_ == null) {
+          dependencyTargets_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000001);
+          onChanged();
+        } else {
+          dependencyTargetsBuilder_.clear();
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public Builder removeDependencyTargets(int index) {
+        if (dependencyTargetsBuilder_ == null) {
+          ensureDependencyTargetsIsMutable();
+          dependencyTargets_.remove(index);
+          onChanged();
+        } else {
+          dependencyTargetsBuilder_.remove(index);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public com.google.cloud.dataform.v1beta1.Target.Builder getDependencyTargetsBuilder(
+          int index) {
+        return internalGetDependencyTargetsFieldBuilder().getBuilder(index);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public com.google.cloud.dataform.v1beta1.TargetOrBuilder getDependencyTargetsOrBuilder(
+          int index) {
+        if (dependencyTargetsBuilder_ == null) {
+          return dependencyTargets_.get(index);
+        } else {
+          return dependencyTargetsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public java.util.List<? extends com.google.cloud.dataform.v1beta1.TargetOrBuilder>
+          getDependencyTargetsOrBuilderList() {
+        if (dependencyTargetsBuilder_ != null) {
+          return dependencyTargetsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(dependencyTargets_);
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public com.google.cloud.dataform.v1beta1.Target.Builder addDependencyTargetsBuilder() {
+        return internalGetDependencyTargetsFieldBuilder()
+            .addBuilder(com.google.cloud.dataform.v1beta1.Target.getDefaultInstance());
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public com.google.cloud.dataform.v1beta1.Target.Builder addDependencyTargetsBuilder(
+          int index) {
+        return internalGetDependencyTargetsFieldBuilder()
+            .addBuilder(index, com.google.cloud.dataform.v1beta1.Target.getDefaultInstance());
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * A list of actions that this action depends on.
+       * </pre>
+       *
+       * <code>repeated .google.cloud.dataform.v1beta1.Target dependency_targets = 1;</code>
+       */
+      public java.util.List<com.google.cloud.dataform.v1beta1.Target.Builder>
+          getDependencyTargetsBuilderList() {
+        return internalGetDependencyTargetsFieldBuilder().getBuilderList();
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+              com.google.cloud.dataform.v1beta1.Target,
+              com.google.cloud.dataform.v1beta1.Target.Builder,
+              com.google.cloud.dataform.v1beta1.TargetOrBuilder>
+          internalGetDependencyTargetsFieldBuilder() {
+        if (dependencyTargetsBuilder_ == null) {
+          dependencyTargetsBuilder_ =
+              new com.google.protobuf.RepeatedFieldBuilder<
+                  com.google.cloud.dataform.v1beta1.Target,
+                  com.google.cloud.dataform.v1beta1.Target.Builder,
+                  com.google.cloud.dataform.v1beta1.TargetOrBuilder>(
+                  dependencyTargets_,
+                  ((bitField0_ & 0x00000001) != 0),
+                  getParentForChildren(),
+                  isClean());
+          dependencyTargets_ = null;
+        }
+        return dependencyTargetsBuilder_;
+      }
+
+      private java.lang.Object description_ = "";
+
+      /**
+       *
+       *
+       * <pre>
+       * Human-readable description of the property graph.
+       * </pre>
+       *
+       * <code>string description = 2;</code>
+       *
+       * @return The description.
+       */
+      public java.lang.String getDescription() {
+        java.lang.Object ref = description_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          description_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Human-readable description of the property graph.
+       * </pre>
+       *
+       * <code>string description = 2;</code>
+       *
+       * @return The bytes for description.
+       */
+      public com.google.protobuf.ByteString getDescriptionBytes() {
+        java.lang.Object ref = description_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          description_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Human-readable description of the property graph.
+       * </pre>
+       *
+       * <code>string description = 2;</code>
+       *
+       * @param value The description to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDescription(java.lang.String value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        description_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Human-readable description of the property graph.
+       * </pre>
+       *
+       * <code>string description = 2;</code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearDescription() {
+        description_ = getDefaultInstance().getDescription();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Human-readable description of the property graph.
+       * </pre>
+       *
+       * <code>string description = 2;</code>
+       *
+       * @param value The bytes for description to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDescriptionBytes(com.google.protobuf.ByteString value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        checkByteStringIsUtf8(value);
+        description_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                  .GraphNodeTable>
+          nodes_ = java.util.Collections.emptyList();
+
+      private void ensureNodesIsMutable() {
+        if (!((bitField0_ & 0x00000004) != 0)) {
+          nodes_ =
+              new java.util.ArrayList<
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphNodeTable>(nodes_);
+          bitField0_ |= 0x00000004;
+        }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                  .GraphNodeTable,
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable
+                  .Builder,
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                  .GraphNodeTableOrBuilder>
+          nodesBuilder_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Node tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+       * </code>
+       */
+      public java.util.List<
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                  .GraphNodeTable>
+          getNodesList() {
+        if (nodesBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(nodes_);
+        } else {
+          return nodesBuilder_.getMessageList();
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Node tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+       * </code>
+       */
+      public int getNodesCount() {
+        if (nodesBuilder_ == null) {
+          return nodes_.size();
+        } else {
+          return nodesBuilder_.getCount();
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Node tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+       * </code>
+       */
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable
+          getNodes(int index) {
+        if (nodesBuilder_ == null) {
+          return nodes_.get(index);
+        } else {
+          return nodesBuilder_.getMessage(index);
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Node tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+       * </code>
+       */
+      public Builder setNodes(
+          int index,
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable
+              value) {
+        if (nodesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureNodesIsMutable();
+          nodes_.set(index, value);
+          onChanged();
+        } else {
+          nodesBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Node tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+       * </code>
+       */
+      public Builder setNodes(
+          int index,
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable
+                  .Builder
+              builderForValue) {
+        if (nodesBuilder_ == null) {
+          ensureNodesIsMutable();
+          nodes_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          nodesBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Node tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+       * </code>
+       */
+      public Builder addNodes(
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable
+              value) {
+        if (nodesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureNodesIsMutable();
+          nodes_.add(value);
+          onChanged();
+        } else {
+          nodesBuilder_.addMessage(value);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Node tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+       * </code>
+       */
+      public Builder addNodes(
+          int index,
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable
+              value) {
+        if (nodesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureNodesIsMutable();
+          nodes_.add(index, value);
+          onChanged();
+        } else {
+          nodesBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Node tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+       * </code>
+       */
+      public Builder addNodes(
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable
+                  .Builder
+              builderForValue) {
+        if (nodesBuilder_ == null) {
+          ensureNodesIsMutable();
+          nodes_.add(builderForValue.build());
+          onChanged();
+        } else {
+          nodesBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Node tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+       * </code>
+       */
+      public Builder addNodes(
+          int index,
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable
+                  .Builder
+              builderForValue) {
+        if (nodesBuilder_ == null) {
+          ensureNodesIsMutable();
+          nodes_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          nodesBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Node tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+       * </code>
+       */
+      public Builder addAllNodes(
+          java.lang.Iterable<
+                  ? extends
+                      com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                          .GraphNodeTable>
+              values) {
+        if (nodesBuilder_ == null) {
+          ensureNodesIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(values, nodes_);
+          onChanged();
+        } else {
+          nodesBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Node tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+       * </code>
+       */
+      public Builder clearNodes() {
+        if (nodesBuilder_ == null) {
+          nodes_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
+          onChanged();
+        } else {
+          nodesBuilder_.clear();
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Node tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+       * </code>
+       */
+      public Builder removeNodes(int index) {
+        if (nodesBuilder_ == null) {
+          ensureNodesIsMutable();
+          nodes_.remove(index);
+          onChanged();
+        } else {
+          nodesBuilder_.remove(index);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Node tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+       * </code>
+       */
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable
+              .Builder
+          getNodesBuilder(int index) {
+        return internalGetNodesFieldBuilder().getBuilder(index);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Node tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+       * </code>
+       */
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphNodeTableOrBuilder
+          getNodesOrBuilder(int index) {
+        if (nodesBuilder_ == null) {
+          return nodes_.get(index);
+        } else {
+          return nodesBuilder_.getMessageOrBuilder(index);
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Node tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+       * </code>
+       */
+      public java.util.List<
+              ? extends
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphNodeTableOrBuilder>
+          getNodesOrBuilderList() {
+        if (nodesBuilder_ != null) {
+          return nodesBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(nodes_);
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Node tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+       * </code>
+       */
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable
+              .Builder
+          addNodesBuilder() {
+        return internalGetNodesFieldBuilder()
+            .addBuilder(
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphNodeTable.getDefaultInstance());
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Node tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+       * </code>
+       */
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable
+              .Builder
+          addNodesBuilder(int index) {
+        return internalGetNodesFieldBuilder()
+            .addBuilder(
+                index,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphNodeTable.getDefaultInstance());
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Node tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable nodes = 3;
+       * </code>
+       */
+      public java.util.List<
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable
+                  .Builder>
+          getNodesBuilderList() {
+        return internalGetNodesFieldBuilder().getBuilderList();
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                  .GraphNodeTable,
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphNodeTable
+                  .Builder,
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                  .GraphNodeTableOrBuilder>
+          internalGetNodesFieldBuilder() {
+        if (nodesBuilder_ == null) {
+          nodesBuilder_ =
+              new com.google.protobuf.RepeatedFieldBuilder<
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphNodeTable,
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphNodeTable.Builder,
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphNodeTableOrBuilder>(
+                  nodes_, ((bitField0_ & 0x00000004) != 0), getParentForChildren(), isClean());
+          nodes_ = null;
+        }
+        return nodesBuilder_;
+      }
+
+      private java.util.List<
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                  .GraphEdgeTable>
+          edges_ = java.util.Collections.emptyList();
+
+      private void ensureEdgesIsMutable() {
+        if (!((bitField0_ & 0x00000008) != 0)) {
+          edges_ =
+              new java.util.ArrayList<
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphEdgeTable>(edges_);
+          bitField0_ |= 0x00000008;
+        }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                  .GraphEdgeTable,
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable
+                  .Builder,
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                  .GraphEdgeTableOrBuilder>
+          edgesBuilder_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Edge tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+       * </code>
+       */
+      public java.util.List<
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                  .GraphEdgeTable>
+          getEdgesList() {
+        if (edgesBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(edges_);
+        } else {
+          return edgesBuilder_.getMessageList();
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Edge tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+       * </code>
+       */
+      public int getEdgesCount() {
+        if (edgesBuilder_ == null) {
+          return edges_.size();
+        } else {
+          return edgesBuilder_.getCount();
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Edge tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+       * </code>
+       */
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable
+          getEdges(int index) {
+        if (edgesBuilder_ == null) {
+          return edges_.get(index);
+        } else {
+          return edgesBuilder_.getMessage(index);
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Edge tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+       * </code>
+       */
+      public Builder setEdges(
+          int index,
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable
+              value) {
+        if (edgesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureEdgesIsMutable();
+          edges_.set(index, value);
+          onChanged();
+        } else {
+          edgesBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Edge tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+       * </code>
+       */
+      public Builder setEdges(
+          int index,
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable
+                  .Builder
+              builderForValue) {
+        if (edgesBuilder_ == null) {
+          ensureEdgesIsMutable();
+          edges_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          edgesBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Edge tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+       * </code>
+       */
+      public Builder addEdges(
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable
+              value) {
+        if (edgesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureEdgesIsMutable();
+          edges_.add(value);
+          onChanged();
+        } else {
+          edgesBuilder_.addMessage(value);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Edge tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+       * </code>
+       */
+      public Builder addEdges(
+          int index,
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable
+              value) {
+        if (edgesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureEdgesIsMutable();
+          edges_.add(index, value);
+          onChanged();
+        } else {
+          edgesBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Edge tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+       * </code>
+       */
+      public Builder addEdges(
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable
+                  .Builder
+              builderForValue) {
+        if (edgesBuilder_ == null) {
+          ensureEdgesIsMutable();
+          edges_.add(builderForValue.build());
+          onChanged();
+        } else {
+          edgesBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Edge tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+       * </code>
+       */
+      public Builder addEdges(
+          int index,
+          com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable
+                  .Builder
+              builderForValue) {
+        if (edgesBuilder_ == null) {
+          ensureEdgesIsMutable();
+          edges_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          edgesBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Edge tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+       * </code>
+       */
+      public Builder addAllEdges(
+          java.lang.Iterable<
+                  ? extends
+                      com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                          .GraphEdgeTable>
+              values) {
+        if (edgesBuilder_ == null) {
+          ensureEdgesIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(values, edges_);
+          onChanged();
+        } else {
+          edgesBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Edge tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+       * </code>
+       */
+      public Builder clearEdges() {
+        if (edgesBuilder_ == null) {
+          edges_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000008);
+          onChanged();
+        } else {
+          edgesBuilder_.clear();
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Edge tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+       * </code>
+       */
+      public Builder removeEdges(int index) {
+        if (edgesBuilder_ == null) {
+          ensureEdgesIsMutable();
+          edges_.remove(index);
+          onChanged();
+        } else {
+          edgesBuilder_.remove(index);
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Edge tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+       * </code>
+       */
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable
+              .Builder
+          getEdgesBuilder(int index) {
+        return internalGetEdgesFieldBuilder().getBuilder(index);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Edge tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+       * </code>
+       */
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+              .GraphEdgeTableOrBuilder
+          getEdgesOrBuilder(int index) {
+        if (edgesBuilder_ == null) {
+          return edges_.get(index);
+        } else {
+          return edgesBuilder_.getMessageOrBuilder(index);
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Edge tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+       * </code>
+       */
+      public java.util.List<
+              ? extends
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphEdgeTableOrBuilder>
+          getEdgesOrBuilderList() {
+        if (edgesBuilder_ != null) {
+          return edgesBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(edges_);
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Edge tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+       * </code>
+       */
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable
+              .Builder
+          addEdgesBuilder() {
+        return internalGetEdgesFieldBuilder()
+            .addBuilder(
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphEdgeTable.getDefaultInstance());
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Edge tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+       * </code>
+       */
+      public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable
+              .Builder
+          addEdgesBuilder(int index) {
+        return internalGetEdgesFieldBuilder()
+            .addBuilder(
+                index,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .GraphEdgeTable.getDefaultInstance());
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Edge tables in the property graph.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable edges = 4;
+       * </code>
+       */
+      public java.util.List<
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable
+                  .Builder>
+          getEdgesBuilderList() {
+        return internalGetEdgesFieldBuilder().getBuilderList();
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilder<
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                  .GraphEdgeTable,
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.GraphEdgeTable
+                  .Builder,
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                  .GraphEdgeTableOrBuilder>
+          internalGetEdgesFieldBuilder() {
+        if (edgesBuilder_ == null) {
+          edgesBuilder_ =
+              new com.google.protobuf.RepeatedFieldBuilder<
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphEdgeTable,
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphEdgeTable.Builder,
+                  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                      .GraphEdgeTableOrBuilder>(
+                  edges_, ((bitField0_ & 0x00000008) != 0), getParentForChildren(), isClean());
+          edges_ = null;
+        }
+        return edgesBuilder_;
+      }
+
+      private java.lang.Object graphBody_ = "";
+
+      /**
+       *
+       *
+       * <pre>
+       * Rendered CREATE PROPERTY GRAPH DDL body.
+       * </pre>
+       *
+       * <code>string graph_body = 5;</code>
+       *
+       * @return The graphBody.
+       */
+      public java.lang.String getGraphBody() {
+        java.lang.Object ref = graphBody_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          graphBody_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Rendered CREATE PROPERTY GRAPH DDL body.
+       * </pre>
+       *
+       * <code>string graph_body = 5;</code>
+       *
+       * @return The bytes for graphBody.
+       */
+      public com.google.protobuf.ByteString getGraphBodyBytes() {
+        java.lang.Object ref = graphBody_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          graphBody_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Rendered CREATE PROPERTY GRAPH DDL body.
+       * </pre>
+       *
+       * <code>string graph_body = 5;</code>
+       *
+       * @param value The graphBody to set.
+       * @return This builder for chaining.
+       */
+      public Builder setGraphBody(java.lang.String value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        graphBody_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Rendered CREATE PROPERTY GRAPH DDL body.
+       * </pre>
+       *
+       * <code>string graph_body = 5;</code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearGraphBody() {
+        graphBody_ = getDefaultInstance().getGraphBody();
+        bitField0_ = (bitField0_ & ~0x00000010);
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Rendered CREATE PROPERTY GRAPH DDL body.
+       * </pre>
+       *
+       * <code>string graph_body = 5;</code>
+       *
+       * @param value The bytes for graphBody to set.
+       * @return This builder for chaining.
+       */
+      public Builder setGraphBodyBytes(com.google.protobuf.ByteString value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        checkByteStringIsUtf8(value);
+        graphBody_ = value;
+        bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+
+      private boolean disabled_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Whether this action is disabled (i.e. should not be run).
+       * </pre>
+       *
+       * <code>bool disabled = 6;</code>
+       *
+       * @return The disabled.
+       */
+      @java.lang.Override
+      public boolean getDisabled() {
+        return disabled_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Whether this action is disabled (i.e. should not be run).
+       * </pre>
+       *
+       * <code>bool disabled = 6;</code>
+       *
+       * @param value The disabled to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDisabled(boolean value) {
+
+        disabled_ = value;
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Whether this action is disabled (i.e. should not be run).
+       * </pre>
+       *
+       * <code>bool disabled = 6;</code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearDisabled() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        disabled_ = false;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph)
+    }
+
+    // @@protoc_insertion_point(class_scope:google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph)
+    private static final com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+        DEFAULT_INSTANCE;
+
+    static {
+      DEFAULT_INSTANCE =
+          new com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph();
+    }
+
+    public static com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+        getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<PropertyGraph> PARSER =
+        new com.google.protobuf.AbstractParser<PropertyGraph>() {
+          @java.lang.Override
+          public PropertyGraph parsePartialFrom(
+              com.google.protobuf.CodedInputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+            Builder builder = newBuilder();
+            try {
+              builder.mergeFrom(input, extensionRegistry);
+            } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+              throw e.setUnfinishedMessage(builder.buildPartial());
+            } catch (com.google.protobuf.UninitializedMessageException e) {
+              throw e.asInvalidProtocolBufferException()
+                  .setUnfinishedMessage(builder.buildPartial());
+            } catch (java.io.IOException e) {
+              throw new com.google.protobuf.InvalidProtocolBufferException(e)
+                  .setUnfinishedMessage(builder.buildPartial());
+            }
+            return builder.buildPartial();
+          }
+        };
+
+    public static com.google.protobuf.Parser<PropertyGraph> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<PropertyGraph> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+        getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+  }
+
   public interface LoadConfigOrBuilder
       extends
       // @@protoc_insertion_point(interface_extends:google.cloud.dataform.v1beta1.CompilationResultAction.LoadConfig)
@@ -22980,6 +38171,8 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
     DECLARATION(7),
     NOTEBOOK(8),
     DATA_PREPARATION(9),
+    BIGQUERY_UNIT_TEST(11),
+    PROPERTY_GRAPH(12),
     COMPILEDOBJECT_NOT_SET(0);
     private final int value;
 
@@ -23011,6 +38204,10 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
           return NOTEBOOK;
         case 9:
           return DATA_PREPARATION;
+        case 11:
+          return BIGQUERY_UNIT_TEST;
+        case 12:
+          return PROPERTY_GRAPH;
         case 0:
           return COMPILEDOBJECT_NOT_SET;
         default:
@@ -23377,6 +38574,135 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
         .getDefaultInstance();
   }
 
+  public static final int BIGQUERY_UNIT_TEST_FIELD_NUMBER = 11;
+
+  /**
+   *
+   *
+   * <pre>
+   * The unit test executed by this action.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest bigquery_unit_test = 11;
+   * </code>
+   *
+   * @return Whether the bigqueryUnitTest field is set.
+   */
+  @java.lang.Override
+  public boolean hasBigqueryUnitTest() {
+    return compiledObjectCase_ == 11;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * The unit test executed by this action.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest bigquery_unit_test = 11;
+   * </code>
+   *
+   * @return The bigqueryUnitTest.
+   */
+  @java.lang.Override
+  public com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+      getBigqueryUnitTest() {
+    if (compiledObjectCase_ == 11) {
+      return (com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest)
+          compiledObject_;
+    }
+    return com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+        .getDefaultInstance();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * The unit test executed by this action.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest bigquery_unit_test = 11;
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTestOrBuilder
+      getBigqueryUnitTestOrBuilder() {
+    if (compiledObjectCase_ == 11) {
+      return (com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest)
+          compiledObject_;
+    }
+    return com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+        .getDefaultInstance();
+  }
+
+  public static final int PROPERTY_GRAPH_FIELD_NUMBER = 12;
+
+  /**
+   *
+   *
+   * <pre>
+   * The property graph created by this action.
+   * </pre>
+   *
+   * <code>.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph property_graph = 12;
+   * </code>
+   *
+   * @return Whether the propertyGraph field is set.
+   */
+  @java.lang.Override
+  public boolean hasPropertyGraph() {
+    return compiledObjectCase_ == 12;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * The property graph created by this action.
+   * </pre>
+   *
+   * <code>.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph property_graph = 12;
+   * </code>
+   *
+   * @return The propertyGraph.
+   */
+  @java.lang.Override
+  public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+      getPropertyGraph() {
+    if (compiledObjectCase_ == 12) {
+      return (com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph)
+          compiledObject_;
+    }
+    return com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+        .getDefaultInstance();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * The property graph created by this action.
+   * </pre>
+   *
+   * <code>.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph property_graph = 12;
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraphOrBuilder
+      getPropertyGraphOrBuilder() {
+    if (compiledObjectCase_ == 12) {
+      return (com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph)
+          compiledObject_;
+    }
+    return com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+        .getDefaultInstance();
+  }
+
   public static final int TARGET_FIELD_NUMBER = 1;
   private com.google.cloud.dataform.v1beta1.Target target_;
 
@@ -23673,6 +38999,18 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
     if (((bitField0_ & 0x00000004) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 10, internalMetadata_);
     }
+    if (compiledObjectCase_ == 11) {
+      output.writeMessage(
+          11,
+          (com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest)
+              compiledObject_);
+    }
+    if (compiledObjectCase_ == 12) {
+      output.writeMessage(
+          12,
+          (com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph)
+              compiledObject_);
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -23734,6 +39072,20 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
     if (((bitField0_ & 0x00000004) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(10, internalMetadata_);
     }
+    if (compiledObjectCase_ == 11) {
+      size +=
+          com.google.protobuf.CodedOutputStream.computeMessageSize(
+              11,
+              (com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest)
+                  compiledObject_);
+    }
+    if (compiledObjectCase_ == 12) {
+      size +=
+          com.google.protobuf.CodedOutputStream.computeMessageSize(
+              12,
+              (com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph)
+                  compiledObject_);
+    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -23782,6 +39134,12 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
         break;
       case 9:
         if (!getDataPreparation().equals(other.getDataPreparation())) return false;
+        break;
+      case 11:
+        if (!getBigqueryUnitTest().equals(other.getBigqueryUnitTest())) return false;
+        break;
+      case 12:
+        if (!getPropertyGraph().equals(other.getPropertyGraph())) return false;
         break;
       case 0:
       default:
@@ -23835,6 +39193,14 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
       case 9:
         hash = (37 * hash) + DATA_PREPARATION_FIELD_NUMBER;
         hash = (53 * hash) + getDataPreparation().hashCode();
+        break;
+      case 11:
+        hash = (37 * hash) + BIGQUERY_UNIT_TEST_FIELD_NUMBER;
+        hash = (53 * hash) + getBigqueryUnitTest().hashCode();
+        break;
+      case 12:
+        hash = (37 * hash) + PROPERTY_GRAPH_FIELD_NUMBER;
+        hash = (53 * hash) + getPropertyGraph().hashCode();
         break;
       case 0:
       default:
@@ -24008,6 +39374,12 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
       if (dataPreparationBuilder_ != null) {
         dataPreparationBuilder_.clear();
       }
+      if (bigqueryUnitTestBuilder_ != null) {
+        bigqueryUnitTestBuilder_.clear();
+      }
+      if (propertyGraphBuilder_ != null) {
+        propertyGraphBuilder_.clear();
+      }
       target_ = null;
       if (targetBuilder_ != null) {
         targetBuilder_.dispose();
@@ -24060,19 +39432,19 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
     private void buildPartial0(com.google.cloud.dataform.v1beta1.CompilationResultAction result) {
       int from_bitField0_ = bitField0_;
       int to_bitField0_ = 0;
-      if (((from_bitField0_ & 0x00000040) != 0)) {
+      if (((from_bitField0_ & 0x00000100) != 0)) {
         result.target_ = targetBuilder_ == null ? target_ : targetBuilder_.build();
         to_bitField0_ |= 0x00000001;
       }
-      if (((from_bitField0_ & 0x00000080) != 0)) {
+      if (((from_bitField0_ & 0x00000200) != 0)) {
         result.canonicalTarget_ =
             canonicalTargetBuilder_ == null ? canonicalTarget_ : canonicalTargetBuilder_.build();
         to_bitField0_ |= 0x00000002;
       }
-      if (((from_bitField0_ & 0x00000100) != 0)) {
+      if (((from_bitField0_ & 0x00000400) != 0)) {
         result.filePath_ = filePath_;
       }
-      if (((from_bitField0_ & 0x00000200) != 0)) {
+      if (((from_bitField0_ & 0x00000800) != 0)) {
         result.internalMetadata_ = internalMetadata_;
         to_bitField0_ |= 0x00000004;
       }
@@ -24101,6 +39473,12 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
       if (compiledObjectCase_ == 9 && dataPreparationBuilder_ != null) {
         result.compiledObject_ = dataPreparationBuilder_.build();
       }
+      if (compiledObjectCase_ == 11 && bigqueryUnitTestBuilder_ != null) {
+        result.compiledObject_ = bigqueryUnitTestBuilder_.build();
+      }
+      if (compiledObjectCase_ == 12 && propertyGraphBuilder_ != null) {
+        result.compiledObject_ = propertyGraphBuilder_.build();
+      }
     }
 
     @java.lang.Override
@@ -24124,12 +39502,12 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
       }
       if (!other.getFilePath().isEmpty()) {
         filePath_ = other.filePath_;
-        bitField0_ |= 0x00000100;
+        bitField0_ |= 0x00000400;
         onChanged();
       }
       if (other.hasInternalMetadata()) {
         internalMetadata_ = other.internalMetadata_;
-        bitField0_ |= 0x00000200;
+        bitField0_ |= 0x00000800;
         onChanged();
       }
       switch (other.getCompiledObjectCase()) {
@@ -24161,6 +39539,16 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
         case DATA_PREPARATION:
           {
             mergeDataPreparation(other.getDataPreparation());
+            break;
+          }
+        case BIGQUERY_UNIT_TEST:
+          {
+            mergeBigqueryUnitTest(other.getBigqueryUnitTest());
+            break;
+          }
+        case PROPERTY_GRAPH:
+          {
+            mergePropertyGraph(other.getPropertyGraph());
             break;
           }
         case COMPILEDOBJECT_NOT_SET:
@@ -24197,20 +39585,20 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
             case 10:
               {
                 input.readMessage(internalGetTargetFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00000040;
+                bitField0_ |= 0x00000100;
                 break;
               } // case 10
             case 18:
               {
                 input.readMessage(
                     internalGetCanonicalTargetFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00000080;
+                bitField0_ |= 0x00000200;
                 break;
               } // case 18
             case 26:
               {
                 filePath_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000100;
+                bitField0_ |= 0x00000400;
                 break;
               } // case 26
             case 34:
@@ -24258,9 +39646,23 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
             case 82:
               {
                 internalMetadata_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000200;
+                bitField0_ |= 0x00000800;
                 break;
               } // case 82
+            case 90:
+              {
+                input.readMessage(
+                    internalGetBigqueryUnitTestFieldBuilder().getBuilder(), extensionRegistry);
+                compiledObjectCase_ = 11;
+                break;
+              } // case 90
+            case 98:
+              {
+                input.readMessage(
+                    internalGetPropertyGraphFieldBuilder().getBuilder(), extensionRegistry);
+                compiledObjectCase_ = 12;
+                break;
+              } // case 98
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -25735,6 +41137,513 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
       return dataPreparationBuilder_;
     }
 
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest,
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest.Builder,
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTestOrBuilder>
+        bigqueryUnitTestBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * The unit test executed by this action.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest bigquery_unit_test = 11;
+     * </code>
+     *
+     * @return Whether the bigqueryUnitTest field is set.
+     */
+    @java.lang.Override
+    public boolean hasBigqueryUnitTest() {
+      return compiledObjectCase_ == 11;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The unit test executed by this action.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest bigquery_unit_test = 11;
+     * </code>
+     *
+     * @return The bigqueryUnitTest.
+     */
+    @java.lang.Override
+    public com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+        getBigqueryUnitTest() {
+      if (bigqueryUnitTestBuilder_ == null) {
+        if (compiledObjectCase_ == 11) {
+          return (com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest)
+              compiledObject_;
+        }
+        return com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+            .getDefaultInstance();
+      } else {
+        if (compiledObjectCase_ == 11) {
+          return bigqueryUnitTestBuilder_.getMessage();
+        }
+        return com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+            .getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The unit test executed by this action.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest bigquery_unit_test = 11;
+     * </code>
+     */
+    public Builder setBigqueryUnitTest(
+        com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest value) {
+      if (bigqueryUnitTestBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        compiledObject_ = value;
+        onChanged();
+      } else {
+        bigqueryUnitTestBuilder_.setMessage(value);
+      }
+      compiledObjectCase_ = 11;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The unit test executed by this action.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest bigquery_unit_test = 11;
+     * </code>
+     */
+    public Builder setBigqueryUnitTest(
+        com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest.Builder
+            builderForValue) {
+      if (bigqueryUnitTestBuilder_ == null) {
+        compiledObject_ = builderForValue.build();
+        onChanged();
+      } else {
+        bigqueryUnitTestBuilder_.setMessage(builderForValue.build());
+      }
+      compiledObjectCase_ = 11;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The unit test executed by this action.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest bigquery_unit_test = 11;
+     * </code>
+     */
+    public Builder mergeBigqueryUnitTest(
+        com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest value) {
+      if (bigqueryUnitTestBuilder_ == null) {
+        if (compiledObjectCase_ == 11
+            && compiledObject_
+                != com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+                    .getDefaultInstance()) {
+          compiledObject_ =
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest.newBuilder(
+                      (com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest)
+                          compiledObject_)
+                  .mergeFrom(value)
+                  .buildPartial();
+        } else {
+          compiledObject_ = value;
+        }
+        onChanged();
+      } else {
+        if (compiledObjectCase_ == 11) {
+          bigqueryUnitTestBuilder_.mergeFrom(value);
+        } else {
+          bigqueryUnitTestBuilder_.setMessage(value);
+        }
+      }
+      compiledObjectCase_ = 11;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The unit test executed by this action.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest bigquery_unit_test = 11;
+     * </code>
+     */
+    public Builder clearBigqueryUnitTest() {
+      if (bigqueryUnitTestBuilder_ == null) {
+        if (compiledObjectCase_ == 11) {
+          compiledObjectCase_ = 0;
+          compiledObject_ = null;
+          onChanged();
+        }
+      } else {
+        if (compiledObjectCase_ == 11) {
+          compiledObjectCase_ = 0;
+          compiledObject_ = null;
+        }
+        bigqueryUnitTestBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The unit test executed by this action.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest bigquery_unit_test = 11;
+     * </code>
+     */
+    public com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest.Builder
+        getBigqueryUnitTestBuilder() {
+      return internalGetBigqueryUnitTestFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The unit test executed by this action.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest bigquery_unit_test = 11;
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTestOrBuilder
+        getBigqueryUnitTestOrBuilder() {
+      if ((compiledObjectCase_ == 11) && (bigqueryUnitTestBuilder_ != null)) {
+        return bigqueryUnitTestBuilder_.getMessageOrBuilder();
+      } else {
+        if (compiledObjectCase_ == 11) {
+          return (com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest)
+              compiledObject_;
+        }
+        return com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+            .getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The unit test executed by this action.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest bigquery_unit_test = 11;
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest,
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest.Builder,
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTestOrBuilder>
+        internalGetBigqueryUnitTestFieldBuilder() {
+      if (bigqueryUnitTestBuilder_ == null) {
+        if (!(compiledObjectCase_ == 11)) {
+          compiledObject_ =
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest
+                  .getDefaultInstance();
+        }
+        bigqueryUnitTestBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest.Builder,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction
+                    .BigQueryUnitTestOrBuilder>(
+                (com.google.cloud.dataform.v1beta1.CompilationResultAction.BigQueryUnitTest)
+                    compiledObject_,
+                getParentForChildren(),
+                isClean());
+        compiledObject_ = null;
+      }
+      compiledObjectCase_ = 11;
+      onChanged();
+      return bigqueryUnitTestBuilder_;
+    }
+
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph,
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.Builder,
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraphOrBuilder>
+        propertyGraphBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * The property graph created by this action.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph property_graph = 12;
+     * </code>
+     *
+     * @return Whether the propertyGraph field is set.
+     */
+    @java.lang.Override
+    public boolean hasPropertyGraph() {
+      return compiledObjectCase_ == 12;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The property graph created by this action.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph property_graph = 12;
+     * </code>
+     *
+     * @return The propertyGraph.
+     */
+    @java.lang.Override
+    public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+        getPropertyGraph() {
+      if (propertyGraphBuilder_ == null) {
+        if (compiledObjectCase_ == 12) {
+          return (com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph)
+              compiledObject_;
+        }
+        return com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+            .getDefaultInstance();
+      } else {
+        if (compiledObjectCase_ == 12) {
+          return propertyGraphBuilder_.getMessage();
+        }
+        return com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+            .getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The property graph created by this action.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph property_graph = 12;
+     * </code>
+     */
+    public Builder setPropertyGraph(
+        com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph value) {
+      if (propertyGraphBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        compiledObject_ = value;
+        onChanged();
+      } else {
+        propertyGraphBuilder_.setMessage(value);
+      }
+      compiledObjectCase_ = 12;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The property graph created by this action.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph property_graph = 12;
+     * </code>
+     */
+    public Builder setPropertyGraph(
+        com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.Builder
+            builderForValue) {
+      if (propertyGraphBuilder_ == null) {
+        compiledObject_ = builderForValue.build();
+        onChanged();
+      } else {
+        propertyGraphBuilder_.setMessage(builderForValue.build());
+      }
+      compiledObjectCase_ = 12;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The property graph created by this action.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph property_graph = 12;
+     * </code>
+     */
+    public Builder mergePropertyGraph(
+        com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph value) {
+      if (propertyGraphBuilder_ == null) {
+        if (compiledObjectCase_ == 12
+            && compiledObject_
+                != com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                    .getDefaultInstance()) {
+          compiledObject_ =
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.newBuilder(
+                      (com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph)
+                          compiledObject_)
+                  .mergeFrom(value)
+                  .buildPartial();
+        } else {
+          compiledObject_ = value;
+        }
+        onChanged();
+      } else {
+        if (compiledObjectCase_ == 12) {
+          propertyGraphBuilder_.mergeFrom(value);
+        } else {
+          propertyGraphBuilder_.setMessage(value);
+        }
+      }
+      compiledObjectCase_ = 12;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The property graph created by this action.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph property_graph = 12;
+     * </code>
+     */
+    public Builder clearPropertyGraph() {
+      if (propertyGraphBuilder_ == null) {
+        if (compiledObjectCase_ == 12) {
+          compiledObjectCase_ = 0;
+          compiledObject_ = null;
+          onChanged();
+        }
+      } else {
+        if (compiledObjectCase_ == 12) {
+          compiledObjectCase_ = 0;
+          compiledObject_ = null;
+        }
+        propertyGraphBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The property graph created by this action.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph property_graph = 12;
+     * </code>
+     */
+    public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.Builder
+        getPropertyGraphBuilder() {
+      return internalGetPropertyGraphFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The property graph created by this action.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph property_graph = 12;
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraphOrBuilder
+        getPropertyGraphOrBuilder() {
+      if ((compiledObjectCase_ == 12) && (propertyGraphBuilder_ != null)) {
+        return propertyGraphBuilder_.getMessageOrBuilder();
+      } else {
+        if (compiledObjectCase_ == 12) {
+          return (com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph)
+              compiledObject_;
+        }
+        return com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+            .getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The property graph created by this action.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph property_graph = 12;
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph,
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.Builder,
+            com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraphOrBuilder>
+        internalGetPropertyGraphFieldBuilder() {
+      if (propertyGraphBuilder_ == null) {
+        if (!(compiledObjectCase_ == 12)) {
+          compiledObject_ =
+              com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph
+                  .getDefaultInstance();
+        }
+        propertyGraphBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph.Builder,
+                com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraphOrBuilder>(
+                (com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph)
+                    compiledObject_,
+                getParentForChildren(),
+                isClean());
+        compiledObject_ = null;
+      }
+      compiledObjectCase_ = 12;
+      onChanged();
+      return propertyGraphBuilder_;
+    }
+
     private com.google.cloud.dataform.v1beta1.Target target_;
     private com.google.protobuf.SingleFieldBuilder<
             com.google.cloud.dataform.v1beta1.Target,
@@ -25754,7 +41663,7 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
      * @return Whether the target field is set.
      */
     public boolean hasTarget() {
-      return ((bitField0_ & 0x00000040) != 0);
+      return ((bitField0_ & 0x00000100) != 0);
     }
 
     /**
@@ -25796,7 +41705,7 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
       } else {
         targetBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000100;
       onChanged();
       return this;
     }
@@ -25816,7 +41725,7 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
       } else {
         targetBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000100;
       onChanged();
       return this;
     }
@@ -25832,7 +41741,7 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
      */
     public Builder mergeTarget(com.google.cloud.dataform.v1beta1.Target value) {
       if (targetBuilder_ == null) {
-        if (((bitField0_ & 0x00000040) != 0)
+        if (((bitField0_ & 0x00000100) != 0)
             && target_ != null
             && target_ != com.google.cloud.dataform.v1beta1.Target.getDefaultInstance()) {
           getTargetBuilder().mergeFrom(value);
@@ -25843,7 +41752,7 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
         targetBuilder_.mergeFrom(value);
       }
       if (target_ != null) {
-        bitField0_ |= 0x00000040;
+        bitField0_ |= 0x00000100;
         onChanged();
       }
       return this;
@@ -25859,7 +41768,7 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
      * <code>.google.cloud.dataform.v1beta1.Target target = 1;</code>
      */
     public Builder clearTarget() {
-      bitField0_ = (bitField0_ & ~0x00000040);
+      bitField0_ = (bitField0_ & ~0x00000100);
       target_ = null;
       if (targetBuilder_ != null) {
         targetBuilder_.dispose();
@@ -25879,7 +41788,7 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
      * <code>.google.cloud.dataform.v1beta1.Target target = 1;</code>
      */
     public com.google.cloud.dataform.v1beta1.Target.Builder getTargetBuilder() {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000100;
       onChanged();
       return internalGetTargetFieldBuilder().getBuilder();
     }
@@ -25949,7 +41858,7 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
      * @return Whether the canonicalTarget field is set.
      */
     public boolean hasCanonicalTarget() {
-      return ((bitField0_ & 0x00000080) != 0);
+      return ((bitField0_ & 0x00000200) != 0);
     }
 
     /**
@@ -25993,7 +41902,7 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
       } else {
         canonicalTargetBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000200;
       onChanged();
       return this;
     }
@@ -26015,7 +41924,7 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
       } else {
         canonicalTargetBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000200;
       onChanged();
       return this;
     }
@@ -26032,7 +41941,7 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
      */
     public Builder mergeCanonicalTarget(com.google.cloud.dataform.v1beta1.Target value) {
       if (canonicalTargetBuilder_ == null) {
-        if (((bitField0_ & 0x00000080) != 0)
+        if (((bitField0_ & 0x00000200) != 0)
             && canonicalTarget_ != null
             && canonicalTarget_ != com.google.cloud.dataform.v1beta1.Target.getDefaultInstance()) {
           getCanonicalTargetBuilder().mergeFrom(value);
@@ -26043,7 +41952,7 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
         canonicalTargetBuilder_.mergeFrom(value);
       }
       if (canonicalTarget_ != null) {
-        bitField0_ |= 0x00000080;
+        bitField0_ |= 0x00000200;
         onChanged();
       }
       return this;
@@ -26060,7 +41969,7 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
      * <code>.google.cloud.dataform.v1beta1.Target canonical_target = 2;</code>
      */
     public Builder clearCanonicalTarget() {
-      bitField0_ = (bitField0_ & ~0x00000080);
+      bitField0_ = (bitField0_ & ~0x00000200);
       canonicalTarget_ = null;
       if (canonicalTargetBuilder_ != null) {
         canonicalTargetBuilder_.dispose();
@@ -26081,7 +41990,7 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
      * <code>.google.cloud.dataform.v1beta1.Target canonical_target = 2;</code>
      */
     public com.google.cloud.dataform.v1beta1.Target.Builder getCanonicalTargetBuilder() {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000200;
       onChanged();
       return internalGetCanonicalTargetFieldBuilder().getBuilder();
     }
@@ -26201,7 +42110,7 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
         throw new NullPointerException();
       }
       filePath_ = value;
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000400;
       onChanged();
       return this;
     }
@@ -26220,7 +42129,7 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
      */
     public Builder clearFilePath() {
       filePath_ = getDefaultInstance().getFilePath();
-      bitField0_ = (bitField0_ & ~0x00000100);
+      bitField0_ = (bitField0_ & ~0x00000400);
       onChanged();
       return this;
     }
@@ -26244,7 +42153,7 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
       }
       checkByteStringIsUtf8(value);
       filePath_ = value;
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000400;
       onChanged();
       return this;
     }
@@ -26266,7 +42175,7 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
      * @return Whether the internalMetadata field is set.
      */
     public boolean hasInternalMetadata() {
-      return ((bitField0_ & 0x00000200) != 0);
+      return ((bitField0_ & 0x00000800) != 0);
     }
 
     /**
@@ -26341,7 +42250,7 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
         throw new NullPointerException();
       }
       internalMetadata_ = value;
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000800;
       onChanged();
       return this;
     }
@@ -26362,7 +42271,7 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
      */
     public Builder clearInternalMetadata() {
       internalMetadata_ = getDefaultInstance().getInternalMetadata();
-      bitField0_ = (bitField0_ & ~0x00000200);
+      bitField0_ = (bitField0_ & ~0x00000800);
       onChanged();
       return this;
     }
@@ -26388,7 +42297,7 @@ public final class CompilationResultAction extends com.google.protobuf.Generated
       }
       checkByteStringIsUtf8(value);
       internalMetadata_ = value;
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000800;
       onChanged();
       return this;
     }

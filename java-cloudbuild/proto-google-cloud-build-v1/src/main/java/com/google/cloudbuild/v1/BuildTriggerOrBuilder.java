@@ -383,6 +383,53 @@ public interface BuildTriggerOrBuilder
    *
    *
    * <pre>
+   * BitbucketServerTriggerConfig describes the configuration of a trigger that
+   * creates a build whenever a Bitbucket Server event is received.
+   * </pre>
+   *
+   * <code>
+   * .google.devtools.cloudbuild.v1.BitbucketServerTriggerConfig bitbucket_server_trigger_config = 32;
+   * </code>
+   *
+   * @return Whether the bitbucketServerTriggerConfig field is set.
+   */
+  boolean hasBitbucketServerTriggerConfig();
+
+  /**
+   *
+   *
+   * <pre>
+   * BitbucketServerTriggerConfig describes the configuration of a trigger that
+   * creates a build whenever a Bitbucket Server event is received.
+   * </pre>
+   *
+   * <code>
+   * .google.devtools.cloudbuild.v1.BitbucketServerTriggerConfig bitbucket_server_trigger_config = 32;
+   * </code>
+   *
+   * @return The bitbucketServerTriggerConfig.
+   */
+  com.google.cloudbuild.v1.BitbucketServerTriggerConfig getBitbucketServerTriggerConfig();
+
+  /**
+   *
+   *
+   * <pre>
+   * BitbucketServerTriggerConfig describes the configuration of a trigger that
+   * creates a build whenever a Bitbucket Server event is received.
+   * </pre>
+   *
+   * <code>
+   * .google.devtools.cloudbuild.v1.BitbucketServerTriggerConfig bitbucket_server_trigger_config = 32;
+   * </code>
+   */
+  com.google.cloudbuild.v1.BitbucketServerTriggerConfigOrBuilder
+      getBitbucketServerTriggerConfigOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
    * Autodetect build configuration.  The following precedence is used (case
    * insensitive):
    *
@@ -830,32 +877,6 @@ public interface BuildTriggerOrBuilder
    *
    *
    * <pre>
-   * Optional. A Common Expression Language string.
-   * </pre>
-   *
-   * <code>string filter = 30 [(.google.api.field_behavior) = OPTIONAL];</code>
-   *
-   * @return The filter.
-   */
-  java.lang.String getFilter();
-
-  /**
-   *
-   *
-   * <pre>
-   * Optional. A Common Expression Language string.
-   * </pre>
-   *
-   * <code>string filter = 30 [(.google.api.field_behavior) = OPTIONAL];</code>
-   *
-   * @return The bytes for filter.
-   */
-  com.google.protobuf.ByteString getFilterBytes();
-
-  /**
-   *
-   *
-   * <pre>
    * The repo and ref of the repository from which to build. This field
    * is used only for those triggers that do not respond to SCM events.
    * Triggers that respond to such events build source at whatever commit
@@ -908,10 +929,76 @@ public interface BuildTriggerOrBuilder
    *
    *
    * <pre>
+   * Configuration for manual approval to start a build invocation of this
+   * BuildTrigger.
+   * </pre>
+   *
+   * <code>.google.devtools.cloudbuild.v1.ApprovalConfig approval_config = 28;</code>
+   *
+   * @return Whether the approvalConfig field is set.
+   */
+  boolean hasApprovalConfig();
+
+  /**
+   *
+   *
+   * <pre>
+   * Configuration for manual approval to start a build invocation of this
+   * BuildTrigger.
+   * </pre>
+   *
+   * <code>.google.devtools.cloudbuild.v1.ApprovalConfig approval_config = 28;</code>
+   *
+   * @return The approvalConfig.
+   */
+  com.google.cloudbuild.v1.ApprovalConfig getApprovalConfig();
+
+  /**
+   *
+   *
+   * <pre>
+   * Configuration for manual approval to start a build invocation of this
+   * BuildTrigger.
+   * </pre>
+   *
+   * <code>.google.devtools.cloudbuild.v1.ApprovalConfig approval_config = 28;</code>
+   */
+  com.google.cloudbuild.v1.ApprovalConfigOrBuilder getApprovalConfigOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
+   * A Common Expression Language string.
+   * </pre>
+   *
+   * <code>string filter = 30;</code>
+   *
+   * @return The filter.
+   */
+  java.lang.String getFilter();
+
+  /**
+   *
+   *
+   * <pre>
+   * A Common Expression Language string.
+   * </pre>
+   *
+   * <code>string filter = 30;</code>
+   *
+   * @return The bytes for filter.
+   */
+  com.google.protobuf.ByteString getFilterBytes();
+
+  /**
+   *
+   *
+   * <pre>
    * The service account used for all user-controlled operations including
    * UpdateBuildTrigger, RunBuildTrigger, CreateBuild, and CancelBuild.
    * If no service account is set and the legacy Cloud Build service account
-   * (`[PROJECT_NUM]&#64;cloudbuild.gserviceaccount.com`) is the default for the
+   * ([PROJECT_NUM]&#64;cloudbuild.gserviceaccount.com) is the default for the
    * project then it will be used instead.
    * Format: `projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT_ID_OR_EMAIL}`
    * </pre>
@@ -929,7 +1016,7 @@ public interface BuildTriggerOrBuilder
    * The service account used for all user-controlled operations including
    * UpdateBuildTrigger, RunBuildTrigger, CreateBuild, and CancelBuild.
    * If no service account is set and the legacy Cloud Build service account
-   * (`[PROJECT_NUM]&#64;cloudbuild.gserviceaccount.com`) is the default for the
+   * ([PROJECT_NUM]&#64;cloudbuild.gserviceaccount.com) is the default for the
    * project then it will be used instead.
    * Format: `projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT_ID_OR_EMAIL}`
    * </pre>
@@ -939,6 +1026,70 @@ public interface BuildTriggerOrBuilder
    * @return The bytes for serviceAccount.
    */
   com.google.protobuf.ByteString getServiceAccountBytes();
+
+  /**
+   *
+   *
+   * <pre>
+   * EventType allows the user to explicitly set the type of event
+   * to which this BuildTrigger should respond. This field will be validated
+   * against the rest of the configuration if it is set.
+   * </pre>
+   *
+   * <code>.google.devtools.cloudbuild.v1.EventType event_type = 37;</code>
+   *
+   * @return The enum numeric value on the wire for eventType.
+   */
+  int getEventTypeValue();
+
+  /**
+   *
+   *
+   * <pre>
+   * EventType allows the user to explicitly set the type of event
+   * to which this BuildTrigger should respond. This field will be validated
+   * against the rest of the configuration if it is set.
+   * </pre>
+   *
+   * <code>.google.devtools.cloudbuild.v1.EventType event_type = 37;</code>
+   *
+   * @return The eventType.
+   */
+  com.google.cloudbuild.v1.EventType getEventType();
+
+  /**
+   *
+   *
+   * <pre>
+   * If set to INCLUDE_BUILD_LOGS_WITH_STATUS, log url will be shown on GitHub
+   * page when build status is final. Setting this field to
+   * INCLUDE_BUILD_LOGS_WITH_STATUS for non GitHub triggers results in
+   * INVALID_ARGUMENT error.
+   * </pre>
+   *
+   * <code>.google.devtools.cloudbuild.v1.BuildTrigger.IncludeBuildLogs include_build_logs = 38;
+   * </code>
+   *
+   * @return The enum numeric value on the wire for includeBuildLogs.
+   */
+  int getIncludeBuildLogsValue();
+
+  /**
+   *
+   *
+   * <pre>
+   * If set to INCLUDE_BUILD_LOGS_WITH_STATUS, log url will be shown on GitHub
+   * page when build status is final. Setting this field to
+   * INCLUDE_BUILD_LOGS_WITH_STATUS for non GitHub triggers results in
+   * INVALID_ARGUMENT error.
+   * </pre>
+   *
+   * <code>.google.devtools.cloudbuild.v1.BuildTrigger.IncludeBuildLogs include_build_logs = 38;
+   * </code>
+   *
+   * @return The includeBuildLogs.
+   */
+  com.google.cloudbuild.v1.BuildTrigger.IncludeBuildLogs getIncludeBuildLogs();
 
   /**
    *
@@ -979,6 +1130,53 @@ public interface BuildTriggerOrBuilder
    * <code>.google.devtools.cloudbuild.v1.RepositoryEventConfig repository_event_config = 39;</code>
    */
   com.google.cloudbuild.v1.RepositoryEventConfigOrBuilder getRepositoryEventConfigOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The configuration of a trigger that creates a build whenever an
+   * event from the DeveloperConnect API is received.
+   * </pre>
+   *
+   * <code>
+   * .google.devtools.cloudbuild.v1.DeveloperConnectEventConfig developer_connect_event_config = 40 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the developerConnectEventConfig field is set.
+   */
+  boolean hasDeveloperConnectEventConfig();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The configuration of a trigger that creates a build whenever an
+   * event from the DeveloperConnect API is received.
+   * </pre>
+   *
+   * <code>
+   * .google.devtools.cloudbuild.v1.DeveloperConnectEventConfig developer_connect_event_config = 40 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The developerConnectEventConfig.
+   */
+  com.google.cloudbuild.v1.DeveloperConnectEventConfig getDeveloperConnectEventConfig();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The configuration of a trigger that creates a build whenever an
+   * event from the DeveloperConnect API is received.
+   * </pre>
+   *
+   * <code>
+   * .google.devtools.cloudbuild.v1.DeveloperConnectEventConfig developer_connect_event_config = 40 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.cloudbuild.v1.DeveloperConnectEventConfigOrBuilder
+      getDeveloperConnectEventConfigOrBuilder();
 
   com.google.cloudbuild.v1.BuildTrigger.BuildTemplateCase getBuildTemplateCase();
 }

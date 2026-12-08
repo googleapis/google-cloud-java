@@ -52,6 +52,7 @@ import com.google.cloud.dataform.v1.CompilationResult;
 import com.google.cloud.dataform.v1.ComputeRepositoryAccessTokenStatusRequest;
 import com.google.cloud.dataform.v1.ComputeRepositoryAccessTokenStatusResponse;
 import com.google.cloud.dataform.v1.Config;
+import com.google.cloud.dataform.v1.CreateCompilationResultMetadata;
 import com.google.cloud.dataform.v1.CreateCompilationResultRequest;
 import com.google.cloud.dataform.v1.CreateFolderRequest;
 import com.google.cloud.dataform.v1.CreateReleaseConfigRequest;
@@ -59,6 +60,7 @@ import com.google.cloud.dataform.v1.CreateRepositoryRequest;
 import com.google.cloud.dataform.v1.CreateTeamFolderRequest;
 import com.google.cloud.dataform.v1.CreateWorkflowConfigRequest;
 import com.google.cloud.dataform.v1.CreateWorkflowInvocationRequest;
+import com.google.cloud.dataform.v1.CreateWorkspaceMetadata;
 import com.google.cloud.dataform.v1.CreateWorkspaceRequest;
 import com.google.cloud.dataform.v1.DeleteFolderRequest;
 import com.google.cloud.dataform.v1.DeleteFolderTreeMetadata;
@@ -538,6 +540,17 @@ public class GrpcDataformStub extends DataformStub {
               .setSampledToLocalTracing(true)
               .build();
 
+  private static final MethodDescriptor<CreateWorkspaceRequest, Operation>
+      createWorkspaceLongRunningMethodDescriptor =
+          MethodDescriptor.<CreateWorkspaceRequest, Operation>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName("google.cloud.dataform.v1.Dataform/CreateWorkspaceLongRunning")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(CreateWorkspaceRequest.getDefaultInstance()))
+              .setResponseMarshaller(ProtoUtils.marshaller(Operation.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
   private static final MethodDescriptor<DeleteWorkspaceRequest, Empty>
       deleteWorkspaceMethodDescriptor =
           MethodDescriptor.<DeleteWorkspaceRequest, Empty>newBuilder()
@@ -840,6 +853,18 @@ public class GrpcDataformStub extends DataformStub {
               .setSampledToLocalTracing(true)
               .build();
 
+  private static final MethodDescriptor<CreateCompilationResultRequest, Operation>
+      createCompilationResultLongRunningMethodDescriptor =
+          MethodDescriptor.<CreateCompilationResultRequest, Operation>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(
+                  "google.cloud.dataform.v1.Dataform/CreateCompilationResultLongRunning")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(CreateCompilationResultRequest.getDefaultInstance()))
+              .setResponseMarshaller(ProtoUtils.marshaller(Operation.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
   private static final MethodDescriptor<
           QueryCompilationResultActionsRequest, QueryCompilationResultActionsResponse>
       queryCompilationResultActionsMethodDescriptor =
@@ -1125,6 +1150,9 @@ public class GrpcDataformStub extends DataformStub {
       listWorkspacesPagedCallable;
   private final UnaryCallable<GetWorkspaceRequest, Workspace> getWorkspaceCallable;
   private final UnaryCallable<CreateWorkspaceRequest, Workspace> createWorkspaceCallable;
+  private final UnaryCallable<CreateWorkspaceRequest, Operation> createWorkspaceLongRunningCallable;
+  private final OperationCallable<CreateWorkspaceRequest, Workspace, CreateWorkspaceMetadata>
+      createWorkspaceLongRunningOperationCallable;
   private final UnaryCallable<DeleteWorkspaceRequest, Empty> deleteWorkspaceCallable;
   private final UnaryCallable<InstallNpmPackagesRequest, InstallNpmPackagesResponse>
       installNpmPackagesCallable;
@@ -1172,6 +1200,11 @@ public class GrpcDataformStub extends DataformStub {
       getCompilationResultCallable;
   private final UnaryCallable<CreateCompilationResultRequest, CompilationResult>
       createCompilationResultCallable;
+  private final UnaryCallable<CreateCompilationResultRequest, Operation>
+      createCompilationResultLongRunningCallable;
+  private final OperationCallable<
+          CreateCompilationResultRequest, CompilationResult, CreateCompilationResultMetadata>
+      createCompilationResultLongRunningOperationCallable;
   private final UnaryCallable<
           QueryCompilationResultActionsRequest, QueryCompilationResultActionsResponse>
       queryCompilationResultActionsCallable;
@@ -1607,6 +1640,18 @@ public class GrpcDataformStub extends DataformStub {
                 })
             .setResourceNameExtractor(request -> request.getParent())
             .build();
+    GrpcCallSettings<CreateWorkspaceRequest, Operation>
+        createWorkspaceLongRunningTransportSettings =
+            GrpcCallSettings.<CreateWorkspaceRequest, Operation>newBuilder()
+                .setMethodDescriptor(createWorkspaceLongRunningMethodDescriptor)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("parent", String.valueOf(request.getParent()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getParent())
+                .build();
     GrpcCallSettings<DeleteWorkspaceRequest, Empty> deleteWorkspaceTransportSettings =
         GrpcCallSettings.<DeleteWorkspaceRequest, Empty>newBuilder()
             .setMethodDescriptor(deleteWorkspaceMethodDescriptor)
@@ -1905,6 +1950,18 @@ public class GrpcDataformStub extends DataformStub {
         createCompilationResultTransportSettings =
             GrpcCallSettings.<CreateCompilationResultRequest, CompilationResult>newBuilder()
                 .setMethodDescriptor(createCompilationResultMethodDescriptor)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("parent", String.valueOf(request.getParent()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getParent())
+                .build();
+    GrpcCallSettings<CreateCompilationResultRequest, Operation>
+        createCompilationResultLongRunningTransportSettings =
+            GrpcCallSettings.<CreateCompilationResultRequest, Operation>newBuilder()
+                .setMethodDescriptor(createCompilationResultLongRunningMethodDescriptor)
                 .setParamsExtractor(
                     request -> {
                       RequestParamsBuilder builder = RequestParamsBuilder.create();
@@ -2310,6 +2367,17 @@ public class GrpcDataformStub extends DataformStub {
     this.createWorkspaceCallable =
         callableFactory.createUnaryCallable(
             createWorkspaceTransportSettings, settings.createWorkspaceSettings(), clientContext);
+    this.createWorkspaceLongRunningCallable =
+        callableFactory.createUnaryCallable(
+            createWorkspaceLongRunningTransportSettings,
+            settings.createWorkspaceLongRunningSettings(),
+            clientContext);
+    this.createWorkspaceLongRunningOperationCallable =
+        callableFactory.createOperationCallable(
+            createWorkspaceLongRunningTransportSettings,
+            settings.createWorkspaceLongRunningOperationSettings(),
+            clientContext,
+            operationsStub);
     this.deleteWorkspaceCallable =
         callableFactory.createUnaryCallable(
             deleteWorkspaceTransportSettings, settings.deleteWorkspaceSettings(), clientContext);
@@ -2432,6 +2500,17 @@ public class GrpcDataformStub extends DataformStub {
             createCompilationResultTransportSettings,
             settings.createCompilationResultSettings(),
             clientContext);
+    this.createCompilationResultLongRunningCallable =
+        callableFactory.createUnaryCallable(
+            createCompilationResultLongRunningTransportSettings,
+            settings.createCompilationResultLongRunningSettings(),
+            clientContext);
+    this.createCompilationResultLongRunningOperationCallable =
+        callableFactory.createOperationCallable(
+            createCompilationResultLongRunningTransportSettings,
+            settings.createCompilationResultLongRunningOperationSettings(),
+            clientContext,
+            operationsStub);
     this.queryCompilationResultActionsCallable =
         callableFactory.createUnaryCallable(
             queryCompilationResultActionsTransportSettings,
@@ -2784,6 +2863,17 @@ public class GrpcDataformStub extends DataformStub {
   }
 
   @Override
+  public UnaryCallable<CreateWorkspaceRequest, Operation> createWorkspaceLongRunningCallable() {
+    return createWorkspaceLongRunningCallable;
+  }
+
+  @Override
+  public OperationCallable<CreateWorkspaceRequest, Workspace, CreateWorkspaceMetadata>
+      createWorkspaceLongRunningOperationCallable() {
+    return createWorkspaceLongRunningOperationCallable;
+  }
+
+  @Override
   public UnaryCallable<DeleteWorkspaceRequest, Empty> deleteWorkspaceCallable() {
     return deleteWorkspaceCallable;
   }
@@ -2944,6 +3034,19 @@ public class GrpcDataformStub extends DataformStub {
   public UnaryCallable<CreateCompilationResultRequest, CompilationResult>
       createCompilationResultCallable() {
     return createCompilationResultCallable;
+  }
+
+  @Override
+  public UnaryCallable<CreateCompilationResultRequest, Operation>
+      createCompilationResultLongRunningCallable() {
+    return createCompilationResultLongRunningCallable;
+  }
+
+  @Override
+  public OperationCallable<
+          CreateCompilationResultRequest, CompilationResult, CreateCompilationResultMetadata>
+      createCompilationResultLongRunningOperationCallable() {
+    return createCompilationResultLongRunningOperationCallable;
   }
 
   @Override

@@ -388,6 +388,7 @@ public class FirewallPoliciesClientTest {
             .setName("name3373707")
             .addAllPacketMirroringRules(new ArrayList<FirewallPolicyRule>())
             .setParent("parent-995424086")
+            .setPolicySource("policySource-1932866579")
             .setPolicyType("policyType1593556876")
             .setRegion("region-934795532")
             .setRuleTupleCount(388342037)
@@ -442,6 +443,7 @@ public class FirewallPoliciesClientTest {
             .setDisplayName("displayName1714148973")
             .setFirewallPolicyId("firewallPolicyId672926477")
             .setName("name3373707")
+            .setPriority(-1165461084)
             .setShortName("shortName-2028219097")
             .build();
     mockService.addResponse(expectedResponse);
@@ -489,7 +491,6 @@ public class FirewallPoliciesClientTest {
             .addAllAuditConfigs(new ArrayList<AuditConfig>())
             .addAllBindings(new ArrayList<Binding>())
             .setEtag("etag3123477")
-            .setIamOwned(true)
             .setVersion(351608024)
             .build();
     mockService.addResponse(expectedResponse);
@@ -627,10 +628,9 @@ public class FirewallPoliciesClientTest {
             .build();
     mockService.addResponse(expectedResponse);
 
-    String parentId = "parentId1175162725";
     FirewallPolicy firewallPolicyResource = FirewallPolicy.newBuilder().build();
 
-    Operation actualResponse = client.insertAsync(parentId, firewallPolicyResource).get();
+    Operation actualResponse = client.insertAsync(firewallPolicyResource).get();
     Assert.assertEquals(expectedResponse, actualResponse);
 
     List<String> actualRequests = mockService.getRequestPaths();
@@ -656,9 +656,8 @@ public class FirewallPoliciesClientTest {
     mockService.addException(exception);
 
     try {
-      String parentId = "parentId1175162725";
       FirewallPolicy firewallPolicyResource = FirewallPolicy.newBuilder().build();
-      client.insertAsync(parentId, firewallPolicyResource).get();
+      client.insertAsync(firewallPolicyResource).get();
       Assert.fail("No exception raised");
     } catch (ExecutionException e) {
     }
@@ -711,7 +710,6 @@ public class FirewallPoliciesClientTest {
               .setOrderBy("orderBy-1207110587")
               .setPageToken("pageToken873572522")
               .setParentId("parentId1175162725")
-              .setReturnPartialSuccess(true)
               .build();
       client.list(request);
       Assert.fail("No exception raised");
@@ -805,9 +803,8 @@ public class FirewallPoliciesClientTest {
     mockService.addResponse(expectedResponse);
 
     String firewallPolicy = "firewallPolicy-6600";
-    String parentId = "parentId1175162725";
 
-    Operation actualResponse = client.moveAsync(firewallPolicy, parentId).get();
+    Operation actualResponse = client.moveAsync(firewallPolicy).get();
     Assert.assertEquals(expectedResponse, actualResponse);
 
     List<String> actualRequests = mockService.getRequestPaths();
@@ -834,8 +831,7 @@ public class FirewallPoliciesClientTest {
 
     try {
       String firewallPolicy = "firewallPolicy-6600";
-      String parentId = "parentId1175162725";
-      client.moveAsync(firewallPolicy, parentId).get();
+      client.moveAsync(firewallPolicy).get();
       Assert.fail("No exception raised");
     } catch (ExecutionException e) {
     }
@@ -1141,7 +1137,6 @@ public class FirewallPoliciesClientTest {
             .addAllAuditConfigs(new ArrayList<AuditConfig>())
             .addAllBindings(new ArrayList<Binding>())
             .setEtag("etag3123477")
-            .setIamOwned(true)
             .setVersion(351608024)
             .build();
     mockService.addResponse(expectedResponse);

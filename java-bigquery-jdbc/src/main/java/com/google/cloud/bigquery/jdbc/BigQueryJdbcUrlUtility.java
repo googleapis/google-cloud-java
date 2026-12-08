@@ -20,19 +20,19 @@ import com.google.api.client.util.escape.CharEscapers;
 import com.google.cloud.bigquery.BigQueryOptions;
 import com.google.cloud.bigquery.DatasetId;
 import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryPropertyUtility;
 import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableList;
-import com.google.common.net.UrlEscapers;
 import java.security.KeyStore;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
-import java.util.Map.Entry;
-import java.util.Properties;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.regex.Matcher;
@@ -43,14 +43,6 @@ import java.util.regex.Pattern;
  * String.
  */
 final class BigQueryJdbcUrlUtility {
-
-  private static final Map<String, Map<String, String>> PARSE_CACHE =
-      Collections.synchronizedMap(
-          new LinkedHashMap<String, Map<String, String>>(50, 0.75f, true) {
-            protected boolean removeEldestEntry(Map.Entry<String, Map<String, String>> eldest) {
-              return size() > 50; // bound cache size
-            }
-          });
 
   // TODO: Add all Connection options
   static final String ALLOW_LARGE_RESULTS_PROPERTY_NAME = "AllowLargeResults";
@@ -66,6 +58,8 @@ final class BigQueryJdbcUrlUtility {
   static final String DEFAULT_QUERY_DIALECT_VALUE = "SQL";
   static final String UNIVERSE_DOMAIN_OVERRIDE_PROPERTY_NAME = "universeDomain";
   static final String DEFAULT_UNIVERSE_DOMAIN_VALUE = "googleapis.com";
+  static final String GOOGLE_CLOUD_UNIVERSE_DOMAIN_ENV_VAR = "GOOGLE_CLOUD_UNIVERSE_DOMAIN";
+  private static final String STS_TOKEN_URI_FORMAT = "https://sts.%s/v1/token";
   static final String PROJECT_ID_PROPERTY_NAME = "ProjectId";
   static final String DEFAULT_DATASET_PROPERTY_NAME = "DefaultDataset";
   static final String OAUTH_TYPE_PROPERTY_NAME = "OAuthType";
@@ -122,6 +116,8 @@ final class BigQueryJdbcUrlUtility {
   static final String LOG_PATH_PROPERTY_NAME = "LogPath";
   static final String LOG_LEVEL_ENV_VAR = "BIGQUERY_JDBC_LOG_LEVEL";
   static final String LOG_PATH_ENV_VAR = "BIGQUERY_JDBC_LOG_PATH";
+  static final String ALLOW_URL_LOG_PATH_SYSTEM_PROPERTY =
+      "com.google.cloud.bigquery.jdbc.allowUrlLogPath";
   static final String ENABLE_SESSION_PROPERTY_NAME = "EnableSession";
   static final String ENABLE_TIMESTAMP_PICOS_PROPERTY_NAME = "EnableTimestampPicos";
   static final boolean DEFAULT_ENABLE_TIMESTAMP_PICOS_VALUE = false;
@@ -175,6 +171,7 @@ final class BigQueryJdbcUrlUtility {
   static final boolean DEFAULT_ENABLE_GCP_LOG_EXPORTER_VALUE = false;
   static final String USE_GLOBAL_OTEL_PROPERTY_NAME = "useGlobalOpenTelemetry";
   static final boolean DEFAULT_USE_GLOBAL_OTEL_VALUE = false;
+  static final String ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME = "EnableDiagnosticTelemetry";
   private static final BigQueryJdbcCustomLogger LOG =
       new BigQueryJdbcCustomLogger(BigQueryJdbcUrlUtility.class.getName());
   static final String FILTER_TABLES_ON_DEFAULT_DATASET_PROPERTY_NAME =
@@ -191,6 +188,8 @@ final class BigQueryJdbcUrlUtility {
   static final String MAX_BYTES_BILLED_PROPERTY_NAME = "MaximumBytesBilled";
   static final Long DEFAULT_MAX_BYTES_BILLED_VALUE = 0L;
   static final String LABELS_PROPERTY_NAME = "Labels";
+  static final String ENABLE_GRAPH_METADATA_PROPERTY_NAME = "EnableGraphMetadata";
+  static final boolean DEFAULT_ENABLE_GRAPH_METADATA_VALUE = false;
   static final List<String> OVERRIDE_PROPERTIES =
       Arrays.asList(
           BIGQUERY_ENDPOINT_OVERRIDE_PROPERTY_NAME,
@@ -373,8 +372,8 @@ final class BigQueryJdbcUrlUtility {
                   BigQueryConnectionProperty.newBuilder()
                       .setName(UNIVERSE_DOMAIN_OVERRIDE_PROPERTY_NAME)
                       .setDescription(
-                          "The name of the partner-operated cloud which is a new instance of Google"
-                              + " production, known as a Trusted Partner Cloud universe.")
+                          "The universe domain for the target cloud environment. Defaults to"
+                              + " googleapis.com.")
                       .setDefaultValue(DEFAULT_UNIVERSE_DOMAIN_VALUE)
                       .build(),
                   BigQueryConnectionProperty.newBuilder()
@@ -604,8 +603,9 @@ final class BigQueryJdbcUrlUtility {
                   BigQueryConnectionProperty.newBuilder()
                       .setName(ENABLE_PROJECT_DISCOVERY_PROPERTY_NAME)
                       .setDescription(
-                          "Enables or disables automatic discovery of all accessible Google Cloud projects. "
-                              + "When disabled, only the default ProjectId and AdditionalProjects are listed as catalogs.")
+                          "Enables or disables automatic discovery of all accessible Google Cloud"
+                              + " projects. When disabled, only the default ProjectId and"
+                              + " AdditionalProjects are listed as catalogs.")
                       .setDefaultValue(String.valueOf(DEFAULT_ENABLE_PROJECT_DISCOVERY_VALUE))
                       .build(),
                   BigQueryConnectionProperty.newBuilder()
@@ -632,13 +632,15 @@ final class BigQueryJdbcUrlUtility {
                   BigQueryConnectionProperty.newBuilder()
                       .setName(SSL_TRUST_STORE_TYPE_PROPERTY_NAME)
                       .setDescription(
-                          "The type of the Java TrustStore specified using the property SSLTrustStore.")
+                          "The type of the Java TrustStore specified using the property"
+                              + " SSLTrustStore.")
                       .setLazyDefaultValue(KeyStore::getDefaultType)
                       .build(),
                   BigQueryConnectionProperty.newBuilder()
                       .setName(SSL_TRUST_STORE_PROVIDER_PROPERTY_NAME)
                       .setDescription(
-                          "The security provider of the Java TrustStore specified using the property SSLTrustStore.")
+                          "The security provider of the Java TrustStore specified using the"
+                              + " property SSLTrustStore.")
                       .build(),
                   BigQueryConnectionProperty.newBuilder()
                       .setName(HTTP_CONNECT_TIMEOUT_PROPERTY_NAME)
@@ -659,13 +661,15 @@ final class BigQueryJdbcUrlUtility {
                   BigQueryConnectionProperty.newBuilder()
                       .setName(ENABLE_GCP_TRACE_EXPORTER_PROPERTY_NAME)
                       .setDescription(
-                          "Enables or disables GCP OpenTelemetry Trace exporter. Disabled by default.")
+                          "Enables or disables GCP OpenTelemetry Trace exporter. Disabled by"
+                              + " default.")
                       .setDefaultValue(String.valueOf(DEFAULT_ENABLE_GCP_TRACE_EXPORTER_VALUE))
                       .build(),
                   BigQueryConnectionProperty.newBuilder()
                       .setName(ENABLE_GCP_LOG_EXPORTER_PROPERTY_NAME)
                       .setDescription(
-                          "Enables or disables GCP OpenTelemetry Log exporter. Disabled by default.")
+                          "Enables or disables GCP OpenTelemetry Log exporter. Disabled by"
+                              + " default.")
                       .setDefaultValue(String.valueOf(DEFAULT_ENABLE_GCP_LOG_EXPORTER_VALUE))
                       .build(),
                   BigQueryConnectionProperty.newBuilder()
@@ -679,8 +683,24 @@ final class BigQueryJdbcUrlUtility {
                   BigQueryConnectionProperty.newBuilder()
                       .setName(USE_GLOBAL_OTEL_PROPERTY_NAME)
                       .setDescription(
-                          "Enables usage of the Global OpenTelemetry instance when true. Default is false.")
+                          "Enables usage of the Global OpenTelemetry instance when true. Default is"
+                              + " false.")
                       .setDefaultValue(String.valueOf(DEFAULT_USE_GLOBAL_OTEL_VALUE))
+                      .build(),
+                  BigQueryConnectionProperty.newBuilder()
+                      .setName(ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME)
+                      .setDescription(
+                          "Enables or disables client-side diagnostic telemetry. Enabled by"
+                              + " default.")
+                      .setDefaultValue(
+                          String.valueOf(
+                              TelemetryPropertyUtility.DEFAULT_ENABLE_DIAGNOSTIC_TELEMETRY_VALUE))
+                      .build(),
+                  BigQueryConnectionProperty.newBuilder()
+                      .setName(ENABLE_GRAPH_METADATA_PROPERTY_NAME)
+                      .setDescription(
+                          "Enables or disables discovery of Property Graphs and related metadata in"
+                              + " DatabaseMetaData methods.")
                       .build())));
 
   private static final List<String> NETWORK_PROPERTIES =
@@ -689,27 +709,27 @@ final class BigQueryJdbcUrlUtility {
           ENDPOINT_OVERRIDES_PROPERTY_NAME,
           PRIVATE_SERVICE_CONNECT_PROPERTY_NAME);
 
-  private static final Map<String, String> PROPERTY_NAME_MAP;
+  static final Map<String, String> PROPERTY_NAME_MAP;
 
   static {
     Map<String, String> map = new HashMap<>();
     for (BigQueryConnectionProperty p : VALID_PROPERTIES) {
-      map.put(p.getName().toUpperCase(), p.getName());
+      map.put(p.getName().toUpperCase(Locale.ROOT), p.getName());
     }
     for (BigQueryConnectionProperty p : AUTH_PROPERTIES) {
-      map.put(p.getName().toUpperCase(), p.getName());
+      map.put(p.getName().toUpperCase(Locale.ROOT), p.getName());
     }
     for (BigQueryConnectionProperty p : PROXY_PROPERTIES) {
-      map.put(p.getName().toUpperCase(), p.getName());
+      map.put(p.getName().toUpperCase(Locale.ROOT), p.getName());
     }
     for (String p : OVERRIDE_PROPERTIES) {
-      map.put(p.toUpperCase(), p);
+      map.put(p.toUpperCase(Locale.ROOT), p);
     }
     for (String p : BYOID_PROPERTIES) {
-      map.put(p.toUpperCase(), p);
+      map.put(p.toUpperCase(Locale.ROOT), p);
     }
     for (String p : NETWORK_PROPERTIES) {
-      map.put(p.toUpperCase(), p);
+      map.put(p.toUpperCase(Locale.ROOT), p);
     }
     PROPERTY_NAME_MAP = Collections.unmodifiableMap(map);
   }
@@ -725,133 +745,336 @@ final class BigQueryJdbcUrlUtility {
    */
   static String parseUriProperty(String uri, String property) {
     Map<String, String> map = parseUrl(uri);
-    if (PROPERTY_NAME_MAP.containsKey(property.toUpperCase())) {
-      return map.get(PROPERTY_NAME_MAP.get(property.toUpperCase()));
+    if (PROPERTY_NAME_MAP.containsKey(property.toUpperCase(Locale.ROOT))) {
+      return map.get(PROPERTY_NAME_MAP.get(property.toUpperCase(Locale.ROOT)));
     }
     return map.get(property);
   }
 
   /**
-   * Parses a URI property from the given URI without validating any other properties.
+   * Immutable result of a single-pass, non-throwing parse of a BigQuery JDBC connection URL.
    *
-   * @param uri The URI to parse.
-   * @param property The name of the property to parse.
-   * @return The String value of the property, or null if the property is not found.
+   * <p>Connection setup uses this result in two phases:
+   *
+   * <ul>
+   *   <li><b>Phase 1 (pre-connect / bootstrap lookup):</b> "Bootstrap" here refers strictly to the
+   *       pre-connect logging and telemetry settings ({@code EnableDiagnosticTelemetry}, {@code
+   *       LogLevel}, {@code LogPath}, {@code enableGcpLogExporter}) that must be read using
+   *       last-wins semantics before opening the pre-connect log scope and before full URL
+   *       validation throws.
+   *   <li><b>Phase 2 (validation):</b> Once logging is active, callers invoke {@link
+   *       #validateAndGetProperties()} to reject malformed segments or invalid percent-encoding (by
+   *       1-based segment position only, never echoing raw secret slices) and warn on unknown keys.
+   * </ul>
    */
-  static String parseUriPropertyWithoutValidation(String uri, String property) {
-    if (uri == null) {
+  static final class ParsedConnectionUrl {
+    private final String urlPrefix;
+    private final Map<String, String> canonicalProperties;
+    private final List<Integer> malformedSegmentPositions;
+    private final List<Integer> invalidPercentEncodingPositions;
+    private final List<String> unknownPropertyKeys;
+
+    ParsedConnectionUrl(
+        String urlPrefix,
+        Map<String, String> canonicalProperties,
+        List<Integer> malformedSegmentPositions,
+        List<Integer> invalidPercentEncodingPositions,
+        List<String> unknownPropertyKeys) {
+      this.urlPrefix = urlPrefix;
+      this.canonicalProperties = Collections.unmodifiableMap(canonicalProperties);
+      this.malformedSegmentPositions = Collections.unmodifiableList(malformedSegmentPositions);
+      this.invalidPercentEncodingPositions =
+          Collections.unmodifiableList(invalidPercentEncodingPositions);
+      this.unknownPropertyKeys = Collections.unmodifiableList(unknownPropertyKeys);
+    }
+
+    /**
+     * Phase 1 non-throwing last-wins lookup for a pre-connect (bootstrap) property such as {@code
+     * LogLevel}, {@code LogPath}, {@code enableGcpLogExporter}, or {@code
+     * EnableDiagnosticTelemetry}, matched case-insensitively.
+     */
+    String getPreConnectProperty(String propertyName) {
+      if (propertyName == null) {
+        return null;
+      }
+      String canonicalPropertyName = PROPERTY_NAME_MAP.get(propertyName.toUpperCase(Locale.ROOT));
+      return canonicalPropertyName != null
+          ? canonicalProperties.get(canonicalPropertyName)
+          : canonicalProperties.get(propertyName);
+    }
+
+    /**
+     * Phase 2 validation step: rejects malformed segments or invalid percent-encoding without
+     * echoing raw parameter text, logs warnings for unknown property keys, and returns the
+     * canonicalized URL property map.
+     */
+    Map<String, String> validateAndGetProperties() {
+      if (!malformedSegmentPositions.isEmpty()) {
+        throw new BigQueryJdbcRuntimeException(
+            String.format(
+                "Malformed connection property segment at index %d. Expected key=value format.",
+                malformedSegmentPositions.get(0)));
+      }
+      if (!invalidPercentEncodingPositions.isEmpty()) {
+        throw new BigQueryJdbcRuntimeException(
+            String.format(
+                "Invalid URL-encoded value at connection property segment %d.",
+                invalidPercentEncodingPositions.get(0)));
+      }
+      for (String unknownPropertyKey : unknownPropertyKeys) {
+        LOG.warning("Wrong value or unknown setting: %s", unknownPropertyKey);
+      }
+      return canonicalProperties;
+    }
+
+    /**
+     * Builds the display URL returned by {@code DatabaseMetaData.getURL()}: the caller's connection
+     * endpoint only, for example {@code
+     * jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443}.
+     */
+    String toSanitizedDisplayUrl() {
+      if (urlPrefix == null) {
+        return null;
+      }
+      String sanitizedUrlPrefix = BigQueryConnection.sanitizeForLog(urlPrefix);
+      String normalizedUrlPrefix =
+          sanitizedUrlPrefix.startsWith("bigquery:")
+              ? "jdbc:" + sanitizedUrlPrefix
+              : sanitizedUrlPrefix;
+      if (normalizedUrlPrefix.indexOf('=') >= 0
+          || normalizedUrlPrefix.indexOf('?') >= 0
+          || normalizedUrlPrefix.indexOf('@') >= 0) {
+        // A well-formed prefix is scheme://host[:port]; anything else may carry a credential.
+        normalizedUrlPrefix = "jdbc:bigquery:";
+      }
+      // The display URL is informational only, so no connection properties are appended: with
+      // credentials removed it could not open a new connection anyway, and omitting every property
+      // guarantees no configuration or secret is exposed through metadata, traces, or logs. The
+      // caller's endpoint is kept so PSC and custom-universe connections remain identifiable.
+      return normalizedUrlPrefix;
+    }
+  }
+
+  /**
+   * Formats an already-decoded {@code PartnerToken} value into the canonical {@code " (GPN:...)"}
+   * user-agent header suffix by trimming surrounding whitespace, stripping optional outer
+   * parentheses, and requiring a case-insensitive {@code GPN:} prefix. Returns {@code null} when
+   * the value does not carry a {@code GPN:} partner identifier.
+   *
+   * <p>URL percent-decoding is intentionally performed only once in {@link
+   * #parseConnectionUrl(String)} so URL values are never double-decoded and discrete {@code
+   * Properties}/{@code DataSource} values preserve literal {@code %} sequences.
+   */
+  static String formatPartnerTokenHeaderValue(String partnerTokenValue) {
+    if (partnerTokenValue == null) {
       return null;
     }
-    int start = 0;
-    int len = uri.length();
-    while (start < len) {
-      int nextSemi = uri.indexOf(';', start);
-      int end = (nextSemi == -1) ? len : nextSemi;
-
-      int eqIndex = uri.indexOf('=', start);
-      if (eqIndex > start && eqIndex < end) {
-        String key = uri.substring(start, eqIndex).trim();
-        if (key.equalsIgnoreCase(property)) {
-          String value = uri.substring(eqIndex + 1, end);
-          return CharEscapers.decodeUriPath(value.replace("+", "%2B"));
-        }
-      }
-
-      start = end + 1;
+    String trimmedToken = partnerTokenValue.trim();
+    String unwrappedToken =
+        (trimmedToken.startsWith("(") && trimmedToken.endsWith(")") && trimmedToken.length() >= 2)
+            ? trimmedToken.substring(1, trimmedToken.length() - 1).trim()
+            : trimmedToken;
+    if (!unwrappedToken.equals(BigQueryConnection.sanitizeForLog(unwrappedToken))) {
+      return null; // control characters must never reach the user-agent header
+    }
+    if (unwrappedToken.toUpperCase(Locale.ROOT).startsWith("GPN:")) {
+      return " (" + unwrappedToken + ")";
     }
     return null;
   }
 
   /**
-   * Parses the URL into a map of key-value pairs, validating that all keys are known properties.
+   * Performs a single-pass, non-throwing parse of {@code connectionUrl} using last-wins semantics.
    *
-   * @param url The URL to parse.
-   * @return A map of property names to values.
-   * @throws BigQueryJdbcRuntimeException if an unknown property is found or the URL is malformed.
+   * <p>URLs are intentionally not cached in static memory to avoid retaining plaintext credentials
+   * across connections and to avoid global lock contention during concurrent connect bursts.
    */
-  static Map<String, String> parseUrl(String url) {
-    return PARSE_CACHE.computeIfAbsent(url, BigQueryJdbcUrlUtility::parseUrlInternal);
-  }
-
-  private static Map<String, String> parseUrlInternal(String url) {
-    Map<String, String> map = new HashMap<>();
-    if (url == null) {
-      return map;
+  static ParsedConnectionUrl parseConnectionUrl(String connectionUrl) {
+    if (connectionUrl == null) {
+      return new ParsedConnectionUrl(
+          null,
+          Collections.emptyMap(),
+          Collections.emptyList(),
+          Collections.emptyList(),
+          Collections.emptyList());
     }
 
-    String[] urlParts = url.split(";", 2);
-    if (urlParts.length < 2) {
-      return map;
+    int firstSemicolonIndex = connectionUrl.indexOf(';');
+    if (firstSemicolonIndex == -1) {
+      return new ParsedConnectionUrl(
+          connectionUrl,
+          Collections.emptyMap(),
+          Collections.emptyList(),
+          Collections.emptyList(),
+          Collections.emptyList());
     }
 
-    String urlToParse = urlParts[1];
+    String urlPrefix = connectionUrl.substring(0, firstSemicolonIndex);
+    String parameterSection = connectionUrl.substring(firstSemicolonIndex + 1);
+    Map<String, String> canonicalProperties = new LinkedHashMap<>();
+    List<Integer> malformedSegmentPositions = new ArrayList<>();
+    List<Integer> invalidPercentEncodingPositions = new ArrayList<>();
+    List<String> unknownPropertyKeys = new ArrayList<>();
 
-    // Parse PartnerToken separately as it contains ';'
-    Matcher matcher = PARTNER_TOKEN_PATTERN.matcher(urlToParse);
-    if (matcher.find()) {
-      String rawToken = matcher.group(1).trim();
-      String token =
-          (rawToken.startsWith("(") && rawToken.endsWith(")"))
-              ? rawToken.substring(1, rawToken.length() - 1).trim()
-              : rawToken;
-
-      if (token.toUpperCase().startsWith("GPN:")) {
-        map.put(PARTNER_TOKEN_PROPERTY_NAME, " (" + token + ")");
+    // Parse all PartnerToken occurrences separately because valid tokens may contain ';'.
+    Matcher partnerTokenMatcher = PARTNER_TOKEN_PATTERN.matcher(parameterSection);
+    StringBuffer remainingParameterSection = null;
+    while (partnerTokenMatcher.find()) {
+      if (remainingParameterSection == null) {
+        remainingParameterSection = new StringBuffer();
       }
-      urlToParse = matcher.replaceFirst("");
-    }
-
-    String[] parts = urlToParse.split(";");
-    for (String part : parts) {
-      if (part.trim().isEmpty()) {
-        continue;
-      }
-      String[] kv = part.split("=", 2);
-      String key = kv[0].trim().toUpperCase();
-      if (kv.length != 2 || !PROPERTY_NAME_MAP.containsKey(key)) {
-        String ref = (kv.length == 2) ? key : part;
-        String safeRef = ref.length() > 32 ? ref.substring(0, 32) + "..." : ref;
-        // Some tools can pass unknown keys. In order not to break compatibility, throw
-        // an exception only with incorrect format, otherwise log an error.
-        if (kv.length != 2) {
-          throw new BigQueryJdbcRuntimeException(
-              String.format("Wrong value or unknown setting: %s", safeRef));
-        } else {
-          LOG.warning("Wrong value or unknown setting: %s", safeRef);
-          continue;
+      String encodedPartnerToken = partnerTokenMatcher.group(1);
+      String decodedPartnerToken = encodedPartnerToken;
+      if (decodedPartnerToken.indexOf('%') >= 0) {
+        try {
+          decodedPartnerToken = CharEscapers.decodeUriPath(decodedPartnerToken.replace("+", "%2B"));
+        } catch (IllegalArgumentException ignored) {
+          // Keep original partner token text when '%' is not a valid percent-escape.
         }
       }
-      String propertyName = PROPERTY_NAME_MAP.get(key);
-      String value = CharEscapers.decodeUriPath(kv[1].replace("+", "%2B"));
-      map.put(propertyName, value);
+      String formattedPartnerToken = formatPartnerTokenHeaderValue(decodedPartnerToken);
+      if (formattedPartnerToken != null) {
+        canonicalProperties.put(PARTNER_TOKEN_PROPERTY_NAME, formattedPartnerToken);
+      } else {
+        canonicalProperties.remove(PARTNER_TOKEN_PROPERTY_NAME);
+      }
+      partnerTokenMatcher.appendReplacement(remainingParameterSection, "");
     }
-    return Collections.unmodifiableMap(map);
+    if (remainingParameterSection != null) {
+      partnerTokenMatcher.appendTail(remainingParameterSection);
+      parameterSection = remainingParameterSection.toString();
+    }
+
+    int segmentPosition = 0;
+    int segmentStart = 0;
+    int parameterSectionLength = parameterSection.length();
+    while (segmentStart <= parameterSectionLength) {
+      int nextSemicolonIndex = parameterSection.indexOf(';', segmentStart);
+      int segmentEnd = (nextSemicolonIndex == -1) ? parameterSectionLength : nextSemicolonIndex;
+      String segment = parameterSection.substring(segmentStart, segmentEnd);
+      segmentStart =
+          (nextSemicolonIndex == -1) ? parameterSectionLength + 1 : nextSemicolonIndex + 1;
+
+      if (segment.trim().isEmpty()) {
+        continue;
+      }
+      segmentPosition++;
+
+      int equalsIndex = segment.indexOf('=');
+      if (equalsIndex <= 0 || segment.substring(0, equalsIndex).trim().isEmpty()) {
+        malformedSegmentPositions.add(segmentPosition);
+        continue;
+      }
+      String uppercasePropertyKey =
+          segment.substring(0, equalsIndex).trim().toUpperCase(Locale.ROOT);
+      String canonicalPropertyName = PROPERTY_NAME_MAP.get(uppercasePropertyKey);
+      if (canonicalPropertyName == null) {
+        // Some tools pass unknown keys; preserve compatibility by warning in Phase 2 instead of
+        // failing the connection.
+        String truncatedPropertyKey =
+            uppercasePropertyKey.length() > 32
+                ? uppercasePropertyKey.substring(0, 32) + "..."
+                : uppercasePropertyKey;
+        unknownPropertyKeys.add(BigQueryConnection.sanitizeForLog(truncatedPropertyKey));
+        continue;
+      }
+
+      String encodedPropertyValue = segment.substring(equalsIndex + 1);
+      String decodedPropertyValue;
+      try {
+        decodedPropertyValue = CharEscapers.decodeUriPath(encodedPropertyValue.replace("+", "%2B"));
+      } catch (IllegalArgumentException e) {
+        invalidPercentEncodingPositions.add(segmentPosition);
+        continue;
+      }
+      canonicalProperties.put(canonicalPropertyName, decodedPropertyValue);
+    }
+
+    return new ParsedConnectionUrl(
+        urlPrefix,
+        canonicalProperties,
+        malformedSegmentPositions,
+        invalidPercentEncodingPositions,
+        unknownPropertyKeys);
   }
 
   /**
-   * Appends the given properties to the given URL.
-   *
-   * @param url The URL to append the properties to.
-   * @param properties The properties to append.
-   * @return The string value of the updated URL.
+   * Returns the display URL for {@code connectionUrl}: the {@code jdbc:bigquery:} connection
+   * endpoint only, without any connection properties.
    */
-  static String appendPropertiesToURL(String url, String callerClassName, Properties properties) {
-    LOG.finest("++enter++  " + callerClassName);
-    StringBuilder urlBuilder = new StringBuilder(url);
-    for (Entry<Object, Object> entry : properties.entrySet()) {
-      if (entry.getValue() != null && !"".equals(entry.getValue())) {
-        LOG.finest("Appending %s with value %s to URL", entry.getKey(), entry.getValue());
-        String encodedValue =
-            UrlEscapers.urlFormParameterEscaper()
-                .escape((String) entry.getValue())
-                .replace("+", "%20");
-        urlBuilder.append(";").append(entry.getKey()).append("=").append(encodedValue);
-      }
-    }
-    return urlBuilder.toString();
+  static String sanitizeUrlForDisplay(String connectionUrl) {
+    return parseConnectionUrl(connectionUrl).toSanitizedDisplayUrl();
   }
 
-  static boolean convertIntToBoolean(String value, String propertyName) {
+  /** Warning logged when {@link #extractValidPropertyKey(Object)} ignores a property key. */
+  static final String IGNORED_PROPERTY_KEY_WARNING =
+      "Ignoring a connection property key that is blank, has leading or trailing whitespace, or"
+          + " contains ';', '=', or control characters.";
+
+  /**
+   * Returns a caller-supplied {@code Properties} key, or {@code null} if the key must be ignored
+   * because it is blank, has leading/trailing whitespace, or contains {@code ';'}, {@code '='}, or
+   * ASCII control characters. Such keys can never name a connection property.
+   *
+   * @throws BigQueryJdbcRuntimeException if the key is {@code null} or not a {@link String}; JDBC
+   *     defines connection properties as String key/value pairs.
+   */
+  static String extractValidPropertyKey(Object propertyKeyObject) {
+    if (!(propertyKeyObject instanceof String)) {
+      throw new BigQueryJdbcRuntimeException("Connection property keys must be non-null strings.");
+    }
+    String propertyKey = (String) propertyKeyObject;
+    if (propertyKey.isEmpty() || !propertyKey.equals(propertyKey.trim())) {
+      return null;
+    }
+    for (int index = 0; index < propertyKey.length(); index++) {
+      char character = propertyKey.charAt(index);
+      if (character == ';' || character == '=' || character < 0x20 || character == 0x7F) {
+        return null;
+      }
+    }
+    return propertyKey;
+  }
+
+  /**
+   * Parses the URL into a map of key-value pairs, validating that all segments are well-formed.
+   *
+   * @param url The URL to parse.
+   * @return An unmodifiable map of canonical property names to decoded values.
+   * @throws BigQueryJdbcRuntimeException if any segment is malformed or has invalid URL encoding.
+   */
+  static Map<String, String> parseUrl(String url) {
+    return parseConnectionUrl(url).validateAndGetProperties();
+  }
+
+  static boolean isUrlLogPathAllowed() {
+    try {
+      String prop = System.getProperty(ALLOW_URL_LOG_PATH_SYSTEM_PROPERTY);
+      if (prop == null) {
+        return true;
+      }
+      String trimmed = prop.trim();
+      return trimmed.isEmpty() || "true".equalsIgnoreCase(trimmed) || "1".equals(trimmed);
+    } catch (SecurityException e) {
+      return true;
+    }
+  }
+
+  static String resolveEffectiveLogPath(
+      String urlLogPath, String envLogPath, boolean allowDefaultFallback) {
+    if (!isUrlLogPathAllowed()) {
+      return envLogPath;
+    }
+    if (urlLogPath != null) {
+      return urlLogPath;
+    }
+    if (envLogPath != null) {
+      return envLogPath;
+    }
+    return allowDefaultFallback ? DEFAULT_LOG_PATH : null;
+  }
+
+  static boolean convertToBoolean(String value, String propertyName) {
     int integerValue;
 
     try {
@@ -867,8 +1090,8 @@ final class BigQueryJdbcUrlUtility {
       IllegalArgumentException e =
           new IllegalArgumentException(
               String.format(
-                  "Invalid value for %s. For Boolean connection properties, use 0 for false and 1 for"
-                      + " true.",
+                  "Invalid value for %s. For Boolean connection properties, use 0 for false and 1"
+                      + " for true.",
                   propertyName),
               ex);
       LOG.severe(e.getMessage(), e);
@@ -882,8 +1105,8 @@ final class BigQueryJdbcUrlUtility {
       IllegalArgumentException ex =
           new IllegalArgumentException(
               String.format(
-                  "Invalid value for %s. For Boolean connection properties, use 0 for false and 1 for"
-                      + " true.",
+                  "Invalid value for %s. For Boolean connection properties, use 0 for false and 1"
+                      + " for true.",
                   propertyName));
       LOG.severe(ex.getMessage(), ex);
       throw ex;
@@ -922,15 +1145,26 @@ final class BigQueryJdbcUrlUtility {
       LOG.fine("Unable to parse property name: %s from context: %s", propertyName, context);
       return null;
     }
-    Map<String, String> propertiesMap = new HashMap<>();
+    Map<String, String> propertiesMap = new LinkedHashMap<>();
     for (String keyValuePair : Splitter.on(",").split(propertiesString)) {
-      List<String> parts = Splitter.on("=").limit(2).splitToList(keyValuePair);
-      if (parts.size() == 2) {
-        propertiesMap.put(parts.get(0), parts.get(1));
+      List<String> keyValueParts = Splitter.on("=").limit(2).splitToList(keyValuePair);
+      if (keyValueParts.size() == 2) {
+        String entryKey = keyValueParts.get(0).trim();
+        if (entryKey.isEmpty()) {
+          throw new BigQueryJdbcRuntimeException(
+              String.format("Invalid empty key in %s.", propertyName));
+        }
+        if (propertiesMap.containsKey(entryKey)) {
+          throw new BigQueryJdbcRuntimeException(
+              String.format(
+                  "Duplicate key '%s' in %s.",
+                  BigQueryConnection.sanitizeForLog(entryKey), propertyName));
+        }
+        propertiesMap.put(entryKey, keyValueParts.get(1));
       } else {
         LOG.warning(
             "Invalid KeyValue pair: %s found in context: %s for property name: %s",
-            keyValuePair, context, propertyName);
+            BigQueryConnection.sanitizeForLog(keyValuePair), context, propertyName);
       }
     }
     return propertiesMap;
@@ -955,5 +1189,43 @@ final class BigQueryJdbcUrlUtility {
     }
 
     return DatasetId.of(trimmed);
+  }
+
+  /**
+   * Reads {@code GOOGLE_CLOUD_UNIVERSE_DOMAIN} from the environment. Returns {@code null} when the
+   * variable is unset, or {@code googleapis.com} when set to an empty/whitespace string so callers
+   * override GAX EndpointContext's raw {@code System.getenv} read instead of producing an empty
+   * host.
+   */
+  static String getEnvUniverseDomain() {
+    return resolveEnvUniverseDomain(readRawEnvUniverseDomain());
+  }
+
+  static String readRawEnvUniverseDomain() {
+    return System.getenv(GOOGLE_CLOUD_UNIVERSE_DOMAIN_ENV_VAR);
+  }
+
+  static String resolveEnvUniverseDomain(String rawEnvValue) {
+    if (rawEnvValue == null) {
+      return null;
+    }
+    String trimmed = rawEnvValue.trim();
+    return trimmed.isEmpty() ? DEFAULT_UNIVERSE_DOMAIN_VALUE : trimmed;
+  }
+
+  /** Trims a universe domain string and normalizes empty/whitespace values to {@code null}. */
+  static String normalizeUniverseDomain(String universeDomain) {
+    if (universeDomain == null) {
+      return null;
+    }
+    String trimmed = universeDomain.trim();
+    return trimmed.isEmpty() ? null : trimmed;
+  }
+
+  /** Derives the Security Token Service (STS) token URI from the resolved universe domain. */
+  static String formatByoidTokenUri(String universeDomain) {
+    String normalized = normalizeUniverseDomain(universeDomain);
+    String domain = normalized != null ? normalized : DEFAULT_UNIVERSE_DOMAIN_VALUE;
+    return String.format(STS_TOKEN_URI_FORMAT, domain);
   }
 }

@@ -44,6 +44,7 @@ import com.google.api.client.json.GenericJson;
 import com.google.api.client.json.JsonObjectParser;
 import com.google.api.client.util.GenericData;
 import com.google.auth.CredentialTypeForMetrics;
+import com.google.auth.Credentials;
 import com.google.auth.http.HttpTransportFactory;
 import com.google.auth.oauth2.MetricsUtils.RequestType;
 import com.google.common.base.MoreObjects;
@@ -137,20 +138,34 @@ public class UserCredentials extends GoogleCredentials implements IdTokenProvide
     // currently "token_uri" is not a default field and needs to be added to json file manually
     String tokenUrl = (String) json.get("token_uri");
     URI tokenUri = (tokenUrl == null || tokenUrl.isEmpty()) ? null : URI.create(tokenUrl);
+    String universeDomain = (String) json.get("universe_domain");
+    if (universeDomain != null
+        && !universeDomain.trim().isEmpty()
+        && !Credentials.GOOGLE_DEFAULT_UNIVERSE.equals(universeDomain)) {
+      throw new IOException(
+          String.format(
+              "UserCredentials are not supported in universes other than %s (configured"
+                  + " universe_domain: %s).",
+              Credentials.GOOGLE_DEFAULT_UNIVERSE, universeDomain));
+    }
     String account = null;
     if (json.containsKey("account")) {
       account = (String) json.get("account");
     }
-    return UserCredentials.newBuilder()
-        .setClientId(clientId)
-        .setClientSecret(clientSecret)
-        .setRefreshToken(refreshToken)
-        .setAccessToken(null)
-        .setHttpTransportFactory(transportFactory)
-        .setTokenServerUri(tokenUri)
-        .setQuotaProjectId(quotaProjectId)
-        .setAccount(account)
-        .build();
+    UserCredentials.Builder builder =
+        UserCredentials.newBuilder()
+            .setClientId(clientId)
+            .setClientSecret(clientSecret)
+            .setRefreshToken(refreshToken)
+            .setAccessToken(null)
+            .setHttpTransportFactory(transportFactory)
+            .setTokenServerUri(tokenUri)
+            .setQuotaProjectId(quotaProjectId)
+            .setAccount(account);
+    if (universeDomain != null && !universeDomain.trim().isEmpty()) {
+      builder.setUniverseDomain(universeDomain);
+    }
+    return builder.build();
   }
 
   /**
@@ -208,13 +223,25 @@ public class UserCredentials extends GoogleCredentials implements IdTokenProvide
   }
 
   /**
-   * Returns a Google ID Token from the refresh token response.
+   * Requests a new Google-signed OpenID Connect (OIDC) ID token for this user by exchanging the
+   * stored refresh token (without caching).
    *
-   * @param targetAudience This can't be used for UserCredentials.
-   * @param options list of Credential specific options for the token. Currently unused for
-   *     UserCredentials.
-   * @throws IOException if the attempt to get an IdToken failed
-   * @return IdToken object which includes the raw id_token, expiration and audience
+   * <p>Ignores both {@code targetAudience} and {@code options} because <a
+   * href="https://docs.cloud.google.com/docs/authentication/token-types#user-id-tokens">user ID
+   * tokens</a> always fix {@code aud} to the login app's OAuth client ID rather than your target
+   * service's URL. For a custom target audience, wrap this credential in {@link
+   * ImpersonatedCredentials} (see {@link IdTokenCredentials} and <a
+   * href="https://docs.cloud.google.com/docs/authentication/get-id-token#impersonation">Generate an
+   * ID token by impersonating a service account</a>).
+   *
+   * <p>Throws {@code IllegalStateException} if this credential has no refresh token.
+   *
+   * @param targetAudience ignored by {@code UserCredentials}
+   * @param options ignored by {@code UserCredentials}
+   * @return the {@link IdToken} returned by the refresh token response
+   * @throws IOException if the refresh request fails, the configured universe domain is not the
+   *     default Google universe, or the token response does not include an {@code id_token} (for
+   *     example, if the credential was not granted the {@code openid} scope)
    */
   @Override
   public IdToken idTokenWithAudience(String targetAudience, List<Option> options)
@@ -270,6 +297,13 @@ public class UserCredentials extends GoogleCredentials implements IdTokenProvide
     if (refreshToken == null) {
       throw new IllegalStateException(
           "UserCredentials instance cannot refresh because there is no refresh token.");
+    }
+    String universeDomain = getUniverseDomain();
+    if (!Credentials.GOOGLE_DEFAULT_UNIVERSE.equals(universeDomain)) {
+      throw new IOException(
+          String.format(
+              "UserCredentials refresh is only supported in %s (configured universe domain: %s).",
+              Credentials.GOOGLE_DEFAULT_UNIVERSE, universeDomain));
     }
     GenericData tokenRequest = new GenericData();
     tokenRequest.set("client_id", clientId);

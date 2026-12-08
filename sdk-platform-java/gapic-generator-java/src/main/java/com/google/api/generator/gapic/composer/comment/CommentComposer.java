@@ -69,7 +69,8 @@ public class CommentComposer {
       Arrays.asList(
           CommentStatement.withComment(
               LineComment.withComment(
-                  "This snippet has been automatically generated and should be regarded as a code template only.")),
+                  "This snippet has been automatically generated and should be regarded as a code"
+                      + " template only.")),
           CommentStatement.withComment(
               LineComment.withComment("It will require modifications to work:")),
           CommentStatement.withComment(
@@ -77,7 +78,8 @@ public class CommentComposer {
                   "- It may require correct/in-range values for request initialization.")),
           CommentStatement.withComment(
               LineComment.withComment(
-                  "- It may require specifying regional endpoints when creating the service client as shown in")),
+                  "- It may require specifying regional endpoints when creating the service client"
+                      + " as shown in")),
           CommentStatement.withComment(
               LineComment.withComment(
                   "https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library")));

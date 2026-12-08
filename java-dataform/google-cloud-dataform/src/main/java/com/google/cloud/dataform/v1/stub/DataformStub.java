@@ -47,6 +47,7 @@ import com.google.cloud.dataform.v1.CompilationResult;
 import com.google.cloud.dataform.v1.ComputeRepositoryAccessTokenStatusRequest;
 import com.google.cloud.dataform.v1.ComputeRepositoryAccessTokenStatusResponse;
 import com.google.cloud.dataform.v1.Config;
+import com.google.cloud.dataform.v1.CreateCompilationResultMetadata;
 import com.google.cloud.dataform.v1.CreateCompilationResultRequest;
 import com.google.cloud.dataform.v1.CreateFolderRequest;
 import com.google.cloud.dataform.v1.CreateReleaseConfigRequest;
@@ -54,6 +55,7 @@ import com.google.cloud.dataform.v1.CreateRepositoryRequest;
 import com.google.cloud.dataform.v1.CreateTeamFolderRequest;
 import com.google.cloud.dataform.v1.CreateWorkflowConfigRequest;
 import com.google.cloud.dataform.v1.CreateWorkflowInvocationRequest;
+import com.google.cloud.dataform.v1.CreateWorkspaceMetadata;
 import com.google.cloud.dataform.v1.CreateWorkspaceRequest;
 import com.google.cloud.dataform.v1.DeleteFolderRequest;
 import com.google.cloud.dataform.v1.DeleteFolderTreeMetadata;
@@ -391,6 +393,17 @@ public abstract class DataformStub implements BackgroundResource {
     throw new UnsupportedOperationException("Not implemented: createWorkspaceCallable()");
   }
 
+  public OperationCallable<CreateWorkspaceRequest, Workspace, CreateWorkspaceMetadata>
+      createWorkspaceLongRunningOperationCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: createWorkspaceLongRunningOperationCallable()");
+  }
+
+  public UnaryCallable<CreateWorkspaceRequest, Operation> createWorkspaceLongRunningCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: createWorkspaceLongRunningCallable()");
+  }
+
   public UnaryCallable<DeleteWorkspaceRequest, Empty> deleteWorkspaceCallable() {
     throw new UnsupportedOperationException("Not implemented: deleteWorkspaceCallable()");
   }
@@ -524,6 +537,19 @@ public abstract class DataformStub implements BackgroundResource {
   public UnaryCallable<CreateCompilationResultRequest, CompilationResult>
       createCompilationResultCallable() {
     throw new UnsupportedOperationException("Not implemented: createCompilationResultCallable()");
+  }
+
+  public OperationCallable<
+          CreateCompilationResultRequest, CompilationResult, CreateCompilationResultMetadata>
+      createCompilationResultLongRunningOperationCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: createCompilationResultLongRunningOperationCallable()");
+  }
+
+  public UnaryCallable<CreateCompilationResultRequest, Operation>
+      createCompilationResultLongRunningCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: createCompilationResultLongRunningCallable()");
   }
 
   public UnaryCallable<

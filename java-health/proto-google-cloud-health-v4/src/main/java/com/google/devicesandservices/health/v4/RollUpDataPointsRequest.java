@@ -87,7 +87,13 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
    * Format: `users/{user}/dataTypes/{data_type}`, e.g.:
    *
    * - `users/me/dataTypes/steps`
+   * - `users/1234567890/dataTypes/steps`
    * - `users/me/dataTypes/distance`
+   * - `users/1234567890/dataTypes/distance`
+   *
+   * The `{user}` can be either the alias `me` or the authenticated user's
+   * numeric Health User ID (retrieved via
+   * [GetIdentity][google.devicesandservices.health.v4.HealthProfileService.GetIdentity]).
    *
    * For a list of the supported data types see the [RollupDataPoint
    * value][google.devicesandservices.health.v4.RollupDataPoint]
@@ -122,7 +128,13 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
    * Format: `users/{user}/dataTypes/{data_type}`, e.g.:
    *
    * - `users/me/dataTypes/steps`
+   * - `users/1234567890/dataTypes/steps`
    * - `users/me/dataTypes/distance`
+   * - `users/1234567890/dataTypes/distance`
+   *
+   * The `{user}` can be either the alias `me` or the authenticated user's
+   * numeric Health User ID (retrieved via
+   * [GetIdentity][google.devicesandservices.health.v4.HealthProfileService.GetIdentity]).
    *
    * For a list of the supported data types see the [RollupDataPoint
    * value][google.devicesandservices.health.v4.RollupDataPoint]
@@ -215,6 +227,10 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
    * <pre>
    * Required. The size of the time window to group data points into before
    * applying the aggregation functions. Must be at least 1 second.
+   *
+   * If the requested range is not an exact multiple of `window_size`, the final
+   * bucket chronologically will be truncated at the upper endpoint of the
+   * range and will cover a duration shorter than `window_size`.
    * </pre>
    *
    * <code>.google.protobuf.Duration window_size = 3 [(.google.api.field_behavior) = REQUIRED];
@@ -233,6 +249,10 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
    * <pre>
    * Required. The size of the time window to group data points into before
    * applying the aggregation functions. Must be at least 1 second.
+   *
+   * If the requested range is not an exact multiple of `window_size`, the final
+   * bucket chronologically will be truncated at the upper endpoint of the
+   * range and will cover a duration shorter than `window_size`.
    * </pre>
    *
    * <code>.google.protobuf.Duration window_size = 3 [(.google.api.field_behavior) = REQUIRED];
@@ -251,6 +271,10 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
    * <pre>
    * Required. The size of the time window to group data points into before
    * applying the aggregation functions. Must be at least 1 second.
+   *
+   * If the requested range is not an exact multiple of `window_size`, the final
+   * bucket chronologically will be truncated at the upper endpoint of the
+   * range and will cover a duration shorter than `window_size`.
    * </pre>
    *
    * <code>.google.protobuf.Duration window_size = 3 [(.google.api.field_behavior) = REQUIRED];
@@ -353,18 +377,36 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
    *
    * If empty, data points from all available data sources will be rolled up.
    *
-   * Format: `users/me/dataSourceFamilies/{data_source_family}`
+   * Format: `users/{user}/dataSourceFamilies/{data_source_family}`
+   *
+   * The `{user}` can be either the alias `me` or the authenticated user's
+   * numeric Health User ID, retrieved via
+   * [GetIdentity][google.devicesandservices.health.v4.HealthProfileService.GetIdentity]
+   * (e.g. `users/me/dataSourceFamilies/...` or
+   * `users/1234567890/dataSourceFamilies/...`).
    *
    * The supported values are:
    *
-   * - `users/me/dataSourceFamilies/all-sources` - Default value. Includes data
-   * from all available data sources.
-   * - `users/me/dataSourceFamilies/google-wearables` - Includes data from
+   * - `users/{user}/dataSourceFamilies/all-sources` - Default value. Includes
+   * data from all available data sources.
+   * - `users/{user}/dataSourceFamilies/google-wearables` - Includes data from
    * Google and Fitbit tracker devices (such as Fitbit trackers and Pixel
    * Watch). Excludes manually logged data.
-   * - `users/me/dataSourceFamilies/google-sources` - Includes first-party
+   * - `users/{user}/dataSourceFamilies/google-sources` - Includes first-party
    * Google data, such as data from tracker devices, manually logged data, and
    * Health Connect.
+   * - `users/{user}/dataSourceFamilies/self-sources` - Includes only the data
+   * the calling client wrote through this API, that is, data points whose data
+   * source was registered through this API with the same OAuth client ID as
+   * the caller.
+   *
+   * Callers that were only granted write scopes for the requested data type
+   * may only read the data they wrote themselves: their requests are
+   * implicitly restricted to `self-sources`, and requesting any other data
+   * source family fails with `PERMISSION_DENIED`.
+   *
+   * If no data point matches the requested data source family, the response is
+   * an empty list rather than an error.
    * </pre>
    *
    * <code>string data_source_family = 7 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -392,18 +434,36 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
    *
    * If empty, data points from all available data sources will be rolled up.
    *
-   * Format: `users/me/dataSourceFamilies/{data_source_family}`
+   * Format: `users/{user}/dataSourceFamilies/{data_source_family}`
+   *
+   * The `{user}` can be either the alias `me` or the authenticated user's
+   * numeric Health User ID, retrieved via
+   * [GetIdentity][google.devicesandservices.health.v4.HealthProfileService.GetIdentity]
+   * (e.g. `users/me/dataSourceFamilies/...` or
+   * `users/1234567890/dataSourceFamilies/...`).
    *
    * The supported values are:
    *
-   * - `users/me/dataSourceFamilies/all-sources` - Default value. Includes data
-   * from all available data sources.
-   * - `users/me/dataSourceFamilies/google-wearables` - Includes data from
+   * - `users/{user}/dataSourceFamilies/all-sources` - Default value. Includes
+   * data from all available data sources.
+   * - `users/{user}/dataSourceFamilies/google-wearables` - Includes data from
    * Google and Fitbit tracker devices (such as Fitbit trackers and Pixel
    * Watch). Excludes manually logged data.
-   * - `users/me/dataSourceFamilies/google-sources` - Includes first-party
+   * - `users/{user}/dataSourceFamilies/google-sources` - Includes first-party
    * Google data, such as data from tracker devices, manually logged data, and
    * Health Connect.
+   * - `users/{user}/dataSourceFamilies/self-sources` - Includes only the data
+   * the calling client wrote through this API, that is, data points whose data
+   * source was registered through this API with the same OAuth client ID as
+   * the caller.
+   *
+   * Callers that were only granted write scopes for the requested data type
+   * may only read the data they wrote themselves: their requests are
+   * implicitly restricted to `self-sources`, and requesting any other data
+   * source family fails with `PERMISSION_DENIED`.
+   *
+   * If no data point matches the requested data source family, the response is
+   * an empty list rather than an error.
    * </pre>
    *
    * <code>string data_source_family = 7 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -896,7 +956,13 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
      * Format: `users/{user}/dataTypes/{data_type}`, e.g.:
      *
      * - `users/me/dataTypes/steps`
+     * - `users/1234567890/dataTypes/steps`
      * - `users/me/dataTypes/distance`
+     * - `users/1234567890/dataTypes/distance`
+     *
+     * The `{user}` can be either the alias `me` or the authenticated user's
+     * numeric Health User ID (retrieved via
+     * [GetIdentity][google.devicesandservices.health.v4.HealthProfileService.GetIdentity]).
      *
      * For a list of the supported data types see the [RollupDataPoint
      * value][google.devicesandservices.health.v4.RollupDataPoint]
@@ -930,7 +996,13 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
      * Format: `users/{user}/dataTypes/{data_type}`, e.g.:
      *
      * - `users/me/dataTypes/steps`
+     * - `users/1234567890/dataTypes/steps`
      * - `users/me/dataTypes/distance`
+     * - `users/1234567890/dataTypes/distance`
+     *
+     * The `{user}` can be either the alias `me` or the authenticated user's
+     * numeric Health User ID (retrieved via
+     * [GetIdentity][google.devicesandservices.health.v4.HealthProfileService.GetIdentity]).
      *
      * For a list of the supported data types see the [RollupDataPoint
      * value][google.devicesandservices.health.v4.RollupDataPoint]
@@ -964,7 +1036,13 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
      * Format: `users/{user}/dataTypes/{data_type}`, e.g.:
      *
      * - `users/me/dataTypes/steps`
+     * - `users/1234567890/dataTypes/steps`
      * - `users/me/dataTypes/distance`
+     * - `users/1234567890/dataTypes/distance`
+     *
+     * The `{user}` can be either the alias `me` or the authenticated user's
+     * numeric Health User ID (retrieved via
+     * [GetIdentity][google.devicesandservices.health.v4.HealthProfileService.GetIdentity]).
      *
      * For a list of the supported data types see the [RollupDataPoint
      * value][google.devicesandservices.health.v4.RollupDataPoint]
@@ -997,7 +1075,13 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
      * Format: `users/{user}/dataTypes/{data_type}`, e.g.:
      *
      * - `users/me/dataTypes/steps`
+     * - `users/1234567890/dataTypes/steps`
      * - `users/me/dataTypes/distance`
+     * - `users/1234567890/dataTypes/distance`
+     *
+     * The `{user}` can be either the alias `me` or the authenticated user's
+     * numeric Health User ID (retrieved via
+     * [GetIdentity][google.devicesandservices.health.v4.HealthProfileService.GetIdentity]).
      *
      * For a list of the supported data types see the [RollupDataPoint
      * value][google.devicesandservices.health.v4.RollupDataPoint]
@@ -1026,7 +1110,13 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
      * Format: `users/{user}/dataTypes/{data_type}`, e.g.:
      *
      * - `users/me/dataTypes/steps`
+     * - `users/1234567890/dataTypes/steps`
      * - `users/me/dataTypes/distance`
+     * - `users/1234567890/dataTypes/distance`
+     *
+     * The `{user}` can be either the alias `me` or the authenticated user's
+     * numeric Health User ID (retrieved via
+     * [GetIdentity][google.devicesandservices.health.v4.HealthProfileService.GetIdentity]).
      *
      * For a list of the supported data types see the [RollupDataPoint
      * value][google.devicesandservices.health.v4.RollupDataPoint]
@@ -1280,6 +1370,10 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
      * <pre>
      * Required. The size of the time window to group data points into before
      * applying the aggregation functions. Must be at least 1 second.
+     *
+     * If the requested range is not an exact multiple of `window_size`, the final
+     * bucket chronologically will be truncated at the upper endpoint of the
+     * range and will cover a duration shorter than `window_size`.
      * </pre>
      *
      * <code>.google.protobuf.Duration window_size = 3 [(.google.api.field_behavior) = REQUIRED];
@@ -1297,6 +1391,10 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
      * <pre>
      * Required. The size of the time window to group data points into before
      * applying the aggregation functions. Must be at least 1 second.
+     *
+     * If the requested range is not an exact multiple of `window_size`, the final
+     * bucket chronologically will be truncated at the upper endpoint of the
+     * range and will cover a duration shorter than `window_size`.
      * </pre>
      *
      * <code>.google.protobuf.Duration window_size = 3 [(.google.api.field_behavior) = REQUIRED];
@@ -1320,6 +1418,10 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
      * <pre>
      * Required. The size of the time window to group data points into before
      * applying the aggregation functions. Must be at least 1 second.
+     *
+     * If the requested range is not an exact multiple of `window_size`, the final
+     * bucket chronologically will be truncated at the upper endpoint of the
+     * range and will cover a duration shorter than `window_size`.
      * </pre>
      *
      * <code>.google.protobuf.Duration window_size = 3 [(.google.api.field_behavior) = REQUIRED];
@@ -1345,6 +1447,10 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
      * <pre>
      * Required. The size of the time window to group data points into before
      * applying the aggregation functions. Must be at least 1 second.
+     *
+     * If the requested range is not an exact multiple of `window_size`, the final
+     * bucket chronologically will be truncated at the upper endpoint of the
+     * range and will cover a duration shorter than `window_size`.
      * </pre>
      *
      * <code>.google.protobuf.Duration window_size = 3 [(.google.api.field_behavior) = REQUIRED];
@@ -1367,6 +1473,10 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
      * <pre>
      * Required. The size of the time window to group data points into before
      * applying the aggregation functions. Must be at least 1 second.
+     *
+     * If the requested range is not an exact multiple of `window_size`, the final
+     * bucket chronologically will be truncated at the upper endpoint of the
+     * range and will cover a duration shorter than `window_size`.
      * </pre>
      *
      * <code>.google.protobuf.Duration window_size = 3 [(.google.api.field_behavior) = REQUIRED];
@@ -1397,6 +1507,10 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
      * <pre>
      * Required. The size of the time window to group data points into before
      * applying the aggregation functions. Must be at least 1 second.
+     *
+     * If the requested range is not an exact multiple of `window_size`, the final
+     * bucket chronologically will be truncated at the upper endpoint of the
+     * range and will cover a duration shorter than `window_size`.
      * </pre>
      *
      * <code>.google.protobuf.Duration window_size = 3 [(.google.api.field_behavior) = REQUIRED];
@@ -1419,6 +1533,10 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
      * <pre>
      * Required. The size of the time window to group data points into before
      * applying the aggregation functions. Must be at least 1 second.
+     *
+     * If the requested range is not an exact multiple of `window_size`, the final
+     * bucket chronologically will be truncated at the upper endpoint of the
+     * range and will cover a duration shorter than `window_size`.
      * </pre>
      *
      * <code>.google.protobuf.Duration window_size = 3 [(.google.api.field_behavior) = REQUIRED];
@@ -1436,6 +1554,10 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
      * <pre>
      * Required. The size of the time window to group data points into before
      * applying the aggregation functions. Must be at least 1 second.
+     *
+     * If the requested range is not an exact multiple of `window_size`, the final
+     * bucket chronologically will be truncated at the upper endpoint of the
+     * range and will cover a duration shorter than `window_size`.
      * </pre>
      *
      * <code>.google.protobuf.Duration window_size = 3 [(.google.api.field_behavior) = REQUIRED];
@@ -1457,6 +1579,10 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
      * <pre>
      * Required. The size of the time window to group data points into before
      * applying the aggregation functions. Must be at least 1 second.
+     *
+     * If the requested range is not an exact multiple of `window_size`, the final
+     * bucket chronologically will be truncated at the upper endpoint of the
+     * range and will cover a duration shorter than `window_size`.
      * </pre>
      *
      * <code>.google.protobuf.Duration window_size = 3 [(.google.api.field_behavior) = REQUIRED];
@@ -1675,18 +1801,36 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
      *
      * If empty, data points from all available data sources will be rolled up.
      *
-     * Format: `users/me/dataSourceFamilies/{data_source_family}`
+     * Format: `users/{user}/dataSourceFamilies/{data_source_family}`
+     *
+     * The `{user}` can be either the alias `me` or the authenticated user's
+     * numeric Health User ID, retrieved via
+     * [GetIdentity][google.devicesandservices.health.v4.HealthProfileService.GetIdentity]
+     * (e.g. `users/me/dataSourceFamilies/...` or
+     * `users/1234567890/dataSourceFamilies/...`).
      *
      * The supported values are:
      *
-     * - `users/me/dataSourceFamilies/all-sources` - Default value. Includes data
-     * from all available data sources.
-     * - `users/me/dataSourceFamilies/google-wearables` - Includes data from
+     * - `users/{user}/dataSourceFamilies/all-sources` - Default value. Includes
+     * data from all available data sources.
+     * - `users/{user}/dataSourceFamilies/google-wearables` - Includes data from
      * Google and Fitbit tracker devices (such as Fitbit trackers and Pixel
      * Watch). Excludes manually logged data.
-     * - `users/me/dataSourceFamilies/google-sources` - Includes first-party
+     * - `users/{user}/dataSourceFamilies/google-sources` - Includes first-party
      * Google data, such as data from tracker devices, manually logged data, and
      * Health Connect.
+     * - `users/{user}/dataSourceFamilies/self-sources` - Includes only the data
+     * the calling client wrote through this API, that is, data points whose data
+     * source was registered through this API with the same OAuth client ID as
+     * the caller.
+     *
+     * Callers that were only granted write scopes for the requested data type
+     * may only read the data they wrote themselves: their requests are
+     * implicitly restricted to `self-sources`, and requesting any other data
+     * source family fails with `PERMISSION_DENIED`.
+     *
+     * If no data point matches the requested data source family, the response is
+     * an empty list rather than an error.
      * </pre>
      *
      * <code>string data_source_family = 7 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1713,18 +1857,36 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
      *
      * If empty, data points from all available data sources will be rolled up.
      *
-     * Format: `users/me/dataSourceFamilies/{data_source_family}`
+     * Format: `users/{user}/dataSourceFamilies/{data_source_family}`
+     *
+     * The `{user}` can be either the alias `me` or the authenticated user's
+     * numeric Health User ID, retrieved via
+     * [GetIdentity][google.devicesandservices.health.v4.HealthProfileService.GetIdentity]
+     * (e.g. `users/me/dataSourceFamilies/...` or
+     * `users/1234567890/dataSourceFamilies/...`).
      *
      * The supported values are:
      *
-     * - `users/me/dataSourceFamilies/all-sources` - Default value. Includes data
-     * from all available data sources.
-     * - `users/me/dataSourceFamilies/google-wearables` - Includes data from
+     * - `users/{user}/dataSourceFamilies/all-sources` - Default value. Includes
+     * data from all available data sources.
+     * - `users/{user}/dataSourceFamilies/google-wearables` - Includes data from
      * Google and Fitbit tracker devices (such as Fitbit trackers and Pixel
      * Watch). Excludes manually logged data.
-     * - `users/me/dataSourceFamilies/google-sources` - Includes first-party
+     * - `users/{user}/dataSourceFamilies/google-sources` - Includes first-party
      * Google data, such as data from tracker devices, manually logged data, and
      * Health Connect.
+     * - `users/{user}/dataSourceFamilies/self-sources` - Includes only the data
+     * the calling client wrote through this API, that is, data points whose data
+     * source was registered through this API with the same OAuth client ID as
+     * the caller.
+     *
+     * Callers that were only granted write scopes for the requested data type
+     * may only read the data they wrote themselves: their requests are
+     * implicitly restricted to `self-sources`, and requesting any other data
+     * source family fails with `PERMISSION_DENIED`.
+     *
+     * If no data point matches the requested data source family, the response is
+     * an empty list rather than an error.
      * </pre>
      *
      * <code>string data_source_family = 7 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1751,18 +1913,36 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
      *
      * If empty, data points from all available data sources will be rolled up.
      *
-     * Format: `users/me/dataSourceFamilies/{data_source_family}`
+     * Format: `users/{user}/dataSourceFamilies/{data_source_family}`
+     *
+     * The `{user}` can be either the alias `me` or the authenticated user's
+     * numeric Health User ID, retrieved via
+     * [GetIdentity][google.devicesandservices.health.v4.HealthProfileService.GetIdentity]
+     * (e.g. `users/me/dataSourceFamilies/...` or
+     * `users/1234567890/dataSourceFamilies/...`).
      *
      * The supported values are:
      *
-     * - `users/me/dataSourceFamilies/all-sources` - Default value. Includes data
-     * from all available data sources.
-     * - `users/me/dataSourceFamilies/google-wearables` - Includes data from
+     * - `users/{user}/dataSourceFamilies/all-sources` - Default value. Includes
+     * data from all available data sources.
+     * - `users/{user}/dataSourceFamilies/google-wearables` - Includes data from
      * Google and Fitbit tracker devices (such as Fitbit trackers and Pixel
      * Watch). Excludes manually logged data.
-     * - `users/me/dataSourceFamilies/google-sources` - Includes first-party
+     * - `users/{user}/dataSourceFamilies/google-sources` - Includes first-party
      * Google data, such as data from tracker devices, manually logged data, and
      * Health Connect.
+     * - `users/{user}/dataSourceFamilies/self-sources` - Includes only the data
+     * the calling client wrote through this API, that is, data points whose data
+     * source was registered through this API with the same OAuth client ID as
+     * the caller.
+     *
+     * Callers that were only granted write scopes for the requested data type
+     * may only read the data they wrote themselves: their requests are
+     * implicitly restricted to `self-sources`, and requesting any other data
+     * source family fails with `PERMISSION_DENIED`.
+     *
+     * If no data point matches the requested data source family, the response is
+     * an empty list rather than an error.
      * </pre>
      *
      * <code>string data_source_family = 7 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1788,18 +1968,36 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
      *
      * If empty, data points from all available data sources will be rolled up.
      *
-     * Format: `users/me/dataSourceFamilies/{data_source_family}`
+     * Format: `users/{user}/dataSourceFamilies/{data_source_family}`
+     *
+     * The `{user}` can be either the alias `me` or the authenticated user's
+     * numeric Health User ID, retrieved via
+     * [GetIdentity][google.devicesandservices.health.v4.HealthProfileService.GetIdentity]
+     * (e.g. `users/me/dataSourceFamilies/...` or
+     * `users/1234567890/dataSourceFamilies/...`).
      *
      * The supported values are:
      *
-     * - `users/me/dataSourceFamilies/all-sources` - Default value. Includes data
-     * from all available data sources.
-     * - `users/me/dataSourceFamilies/google-wearables` - Includes data from
+     * - `users/{user}/dataSourceFamilies/all-sources` - Default value. Includes
+     * data from all available data sources.
+     * - `users/{user}/dataSourceFamilies/google-wearables` - Includes data from
      * Google and Fitbit tracker devices (such as Fitbit trackers and Pixel
      * Watch). Excludes manually logged data.
-     * - `users/me/dataSourceFamilies/google-sources` - Includes first-party
+     * - `users/{user}/dataSourceFamilies/google-sources` - Includes first-party
      * Google data, such as data from tracker devices, manually logged data, and
      * Health Connect.
+     * - `users/{user}/dataSourceFamilies/self-sources` - Includes only the data
+     * the calling client wrote through this API, that is, data points whose data
+     * source was registered through this API with the same OAuth client ID as
+     * the caller.
+     *
+     * Callers that were only granted write scopes for the requested data type
+     * may only read the data they wrote themselves: their requests are
+     * implicitly restricted to `self-sources`, and requesting any other data
+     * source family fails with `PERMISSION_DENIED`.
+     *
+     * If no data point matches the requested data source family, the response is
+     * an empty list rather than an error.
      * </pre>
      *
      * <code>string data_source_family = 7 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -1821,18 +2019,36 @@ public final class RollUpDataPointsRequest extends com.google.protobuf.Generated
      *
      * If empty, data points from all available data sources will be rolled up.
      *
-     * Format: `users/me/dataSourceFamilies/{data_source_family}`
+     * Format: `users/{user}/dataSourceFamilies/{data_source_family}`
+     *
+     * The `{user}` can be either the alias `me` or the authenticated user's
+     * numeric Health User ID, retrieved via
+     * [GetIdentity][google.devicesandservices.health.v4.HealthProfileService.GetIdentity]
+     * (e.g. `users/me/dataSourceFamilies/...` or
+     * `users/1234567890/dataSourceFamilies/...`).
      *
      * The supported values are:
      *
-     * - `users/me/dataSourceFamilies/all-sources` - Default value. Includes data
-     * from all available data sources.
-     * - `users/me/dataSourceFamilies/google-wearables` - Includes data from
+     * - `users/{user}/dataSourceFamilies/all-sources` - Default value. Includes
+     * data from all available data sources.
+     * - `users/{user}/dataSourceFamilies/google-wearables` - Includes data from
      * Google and Fitbit tracker devices (such as Fitbit trackers and Pixel
      * Watch). Excludes manually logged data.
-     * - `users/me/dataSourceFamilies/google-sources` - Includes first-party
+     * - `users/{user}/dataSourceFamilies/google-sources` - Includes first-party
      * Google data, such as data from tracker devices, manually logged data, and
      * Health Connect.
+     * - `users/{user}/dataSourceFamilies/self-sources` - Includes only the data
+     * the calling client wrote through this API, that is, data points whose data
+     * source was registered through this API with the same OAuth client ID as
+     * the caller.
+     *
+     * Callers that were only granted write scopes for the requested data type
+     * may only read the data they wrote themselves: their requests are
+     * implicitly restricted to `self-sources`, and requesting any other data
+     * source family fails with `PERMISSION_DENIED`.
+     *
+     * If no data point matches the requested data source family, the response is
+     * an empty list rather than an error.
      * </pre>
      *
      * <code>string data_source_family = 7 [(.google.api.field_behavior) = OPTIONAL];</code>

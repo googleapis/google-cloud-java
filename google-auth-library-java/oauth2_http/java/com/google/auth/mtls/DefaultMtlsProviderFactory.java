@@ -34,15 +34,24 @@ import com.google.api.core.InternalApi;
 import java.io.IOException;
 import org.jspecify.annotations.NullMarked;
 
+/**
+ * Internal API. This class is public only due to Java's visibility settings. Direct use by
+ * customers is not recommended, as it may be updated without any backwards compatibility
+ * guarantees.
+ *
+ * <p>Factory for creating the default {@link MtlsProvider} from available client certificate
+ * sources.
+ */
 @NullMarked
 @InternalApi
 public class DefaultMtlsProviderFactory {
 
   /**
    * Creates an instance of {@link MtlsProvider}. It first attempts to create an {@link
-   * com.google.auth.mtls.X509Provider}. If the certificate source is unavailable, it falls back to
-   * creating a {@link SecureConnectProvider}. If the secure connect provider also fails, it throws
-   * a {@link com.google.auth.mtls.CertificateSourceUnavailableException}.
+   * com.google.auth.mtls.X509Provider}, which also falls back to the GKE credential bundle when no
+   * certificate configuration is present. If the certificate source is unavailable, it falls back
+   * to creating a {@link SecureConnectProvider}. If the secure connect provider also fails, it
+   * throws a {@link com.google.auth.mtls.CertificateSourceUnavailableException}.
    *
    * @return an instance of {@link MtlsProvider}.
    * @throws com.google.auth.mtls.CertificateSourceUnavailableException if neither provider can be
@@ -53,7 +62,7 @@ public class DefaultMtlsProviderFactory {
     // Note: The caller should handle CertificateSourceUnavailableException gracefully, since
     // it is an expected error case. All other IOExceptions are unexpected and should be surfaced
     // up the call stack.
-    MtlsProvider mtlsProvider = new X509Provider();
+    MtlsProvider mtlsProvider = X509Provider.createWithGkeCredentialBundleFallback();
     if (mtlsProvider.isAvailable()) {
       return mtlsProvider;
     }

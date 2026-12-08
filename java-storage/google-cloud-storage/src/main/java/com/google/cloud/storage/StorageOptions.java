@@ -16,8 +16,12 @@
 
 package com.google.cloud.storage;
 
+import static com.google.common.base.Preconditions.checkArgument;
+
 import com.google.api.core.BetaApi;
 import com.google.api.core.InternalApi;
+import com.google.api.gax.rpc.EndpointContext;
+import com.google.auth.Credentials;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.ServiceDefaults;
 import com.google.cloud.ServiceOptions;
@@ -32,17 +36,26 @@ import com.google.cloud.storage.Retrying.RetryingDependencies;
 import com.google.cloud.storage.Storage.BlobWriteOption;
 import com.google.cloud.storage.TransportCompatibility.Transport;
 import com.google.cloud.storage.spi.StorageRpcFactory;
+import com.google.common.annotations.VisibleForTesting;
+import com.google.common.base.MoreObjects;
 import io.opentelemetry.api.OpenTelemetry;
+import io.opentelemetry.api.metrics.MeterProvider;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.ObjectInputStream;
+import java.time.Duration;
 import java.util.Locale;
 import java.util.Properties;
+import java.util.function.Function;
+import java.util.logging.Logger;
 import org.checkerframework.checker.nullness.qual.NonNull;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
 public abstract class StorageOptions extends ServiceOptions<Storage, StorageOptions> {
 
   private static final long serialVersionUID = -7295846567928013233L;
   private static final String VERSION;
+  private static volatile Function<String, String> envResolver = System::getenv;
 
   static {
     String tmp = "unresolved";
@@ -74,7 +87,8 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
   Retrier createRetrier() {
     return new DefaultRetrier(
         OtelStorageDecorator.retryContextDecorator(getOpenTelemetry()),
-        RetryingDependencies.simple(getClock(), getRetrySettings()));
+        RetryingDependencies.simple(getClock(), getRetrySettings()),
+        getStorageClientMetrics());
   }
 
   /**
@@ -112,12 +126,85 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
   public abstract static class Builder
       extends ServiceOptions.Builder<Storage, StorageOptions, Builder> {
 
+    private @Nullable Boolean enableOtelMetrics = null;
+    private @Nullable Boolean enableOtelDebugMetrics = null;
+    private @Nullable MeterProvider meterProvider = null;
+    private Duration metricInterval = Duration.ofSeconds(60);
+    private boolean customOpenTelemetryConfigured = false;
+    private boolean customMeterProviderConfigured = false;
+    private boolean hostManuallySet = false;
+    private @Nullable String explicitUniverseDomain = null;
+
     Builder() {
       setUseJwtAccessWithScope(false);
     }
 
     Builder(StorageOptions options) {
       super(options);
+      this.hostManuallySet = !options.usesDefaultHost();
+      this.explicitUniverseDomain = options.getUniverseDomain();
+      this.enableOtelMetrics = options.getRawEnableOtelMetrics();
+      this.enableOtelDebugMetrics = options.getRawEnableOtelDebugMetrics();
+      this.meterProvider = options.getMeterProvider();
+      this.metricInterval = options.metricInterval;
+      this.customMeterProviderConfigured = options.isCustomMeterProviderConfigured();
+      this.customOpenTelemetryConfigured = options.isCustomOpenTelemetryConfigured();
+    }
+
+    @Override
+    public Builder setHost(String host) {
+      this.hostManuallySet = host != null;
+      return super.setHost(host);
+    }
+
+    @Override
+    public Builder setUniverseDomain(String universeDomain) {
+      super.setUniverseDomain(universeDomain);
+      this.explicitUniverseDomain = universeDomain;
+      return this;
+    }
+
+    /** Whether the host was set with {@link #setHost(String)}. */
+    boolean isHostManuallySet() {
+      return hostManuallySet;
+    }
+
+    /** Sets a host resolved by the builder itself, leaving {@link #isHostManuallySet()} as is. */
+    Builder setResolvedHostInternal(@Nullable String host) {
+      return super.setHost(host);
+    }
+
+    /** The universe domain set on this builder, or else the configured one, if any. */
+    @Nullable String resolveBuilderUniverseDomain() {
+      return StorageOptions.resolveConfiguredUniverseDomain(explicitUniverseDomain);
+    }
+
+    @Nullable Boolean getEnableOtelMetrics() {
+      return enableOtelMetrics;
+    }
+
+    @Nullable Boolean getEnableOtelDebugMetrics() {
+      return enableOtelDebugMetrics;
+    }
+
+    @Nullable MeterProvider getMeterProvider() {
+      return meterProvider;
+    }
+
+    Duration getMetricInterval() {
+      return metricInterval;
+    }
+
+    boolean isCustomOpenTelemetryConfigured() {
+      return customOpenTelemetryConfigured;
+    }
+
+    void setCustomOpenTelemetryConfigured(boolean customOpenTelemetryConfigured) {
+      this.customOpenTelemetryConfigured = customOpenTelemetryConfigured;
+    }
+
+    boolean isCustomMeterProviderConfigured() {
+      return customMeterProviderConfigured;
     }
 
     public abstract Builder setStorageRetryStrategy(StorageRetryStrategy storageRetryStrategy);
@@ -143,12 +230,179 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
     @BetaApi
     public abstract StorageOptions.Builder setOpenTelemetry(OpenTelemetry openTelemetry);
 
+    /**
+     * Enable or disable OpenTelemetry client metrics.
+     *
+     * @param enableOtelMetrics whether OpenTelemetry client metrics should be enabled
+     * @since 2.76.0 This new api is in preview and is subject to breaking changes.
+     */
+    @BetaApi
+    public StorageOptions.Builder setEnableOtelMetrics(boolean enableOtelMetrics) {
+      this.enableOtelMetrics = enableOtelMetrics;
+      return this;
+    }
+
+    /**
+     * Enable or disable OpenTelemetry debug client metrics.
+     *
+     * @param enableOtelDebugMetrics whether OpenTelemetry debug client metrics should be enabled
+     * @since 2.76.0 This new api is in preview and is subject to breaking changes.
+     */
+    @BetaApi
+    public StorageOptions.Builder setEnableOtelDebugMetrics(boolean enableOtelDebugMetrics) {
+      this.enableOtelDebugMetrics = enableOtelDebugMetrics;
+      return this;
+    }
+
+    /**
+     * Set a custom {@link MeterProvider} for recording client metrics.
+     *
+     * @param meterProvider custom MeterProvider to use, or null to use the default
+     * @since 2.76.0 This new api is in preview and is subject to breaking changes.
+     */
+    @BetaApi
+    public StorageOptions.Builder setMeterProvider(@Nullable MeterProvider meterProvider) {
+      this.meterProvider = meterProvider;
+      this.customMeterProviderConfigured = meterProvider != null;
+      return this;
+    }
+
+    /**
+     * Set the metric export interval for periodic metric reading.
+     *
+     * <p>When using the default Cloud Monitoring exporter, the interval must be at least 60 seconds
+     * (1 minute). Intervals less than 60 seconds are permitted only when a custom {@link
+     * MeterProvider} is configured via {@link #setMeterProvider(MeterProvider)} or explicit
+     * OpenTelemetry is configured via {@link #setOpenTelemetry(OpenTelemetry)}.
+     *
+     * @param metricInterval interval duration
+     * @since 2.76.0 This new api is in preview and is subject to breaking changes.
+     */
+    @BetaApi
+    public StorageOptions.Builder setMetricInterval(Duration metricInterval) {
+      checkArgument(
+          metricInterval != null && !metricInterval.isNegative() && !metricInterval.isZero(),
+          "metricInterval must be positive");
+      this.metricInterval = metricInterval;
+      return this;
+    }
+
     @Override
     public abstract StorageOptions build();
   }
 
+  private static final Logger LOGGER = Logger.getLogger(StorageOptions.class.getName());
+
+  private final boolean enableOtelMetrics;
+  private final boolean enableOtelDebugMetrics;
+  @Nullable private final Boolean rawEnableOtelMetrics;
+  @Nullable private final Boolean rawEnableOtelDebugMetrics;
+  private transient MeterProvider meterProvider;
+  private final Duration metricInterval;
+  private final boolean customMeterProviderConfigured;
+  private final boolean customOpenTelemetryConfigured;
+  @Nullable private transient StorageClientMetrics storageClientMetrics;
+  private transient boolean storageClientMetricsInitialized;
+  private transient boolean storageClientMetricsClosed;
+
   StorageOptions(Builder builder, StorageDefaults serviceDefaults) {
     super(StorageFactory.class, StorageRpcFactory.class, builder, serviceDefaults);
+    this.rawEnableOtelMetrics = builder.getEnableOtelMetrics();
+    this.rawEnableOtelDebugMetrics = builder.getEnableOtelDebugMetrics();
+    this.enableOtelMetrics =
+        StorageMetricsConfig.isEnableOtelMetrics(builder.getEnableOtelMetrics());
+    this.enableOtelDebugMetrics =
+        this.enableOtelMetrics
+            && StorageMetricsConfig.isEnableOtelDebugMetrics(builder.getEnableOtelDebugMetrics());
+    this.meterProvider = builder.getMeterProvider();
+    this.customMeterProviderConfigured =
+        builder.isCustomMeterProviderConfigured() || builder.getMeterProvider() != null;
+    this.customOpenTelemetryConfigured = builder.isCustomOpenTelemetryConfigured();
+    this.metricInterval =
+        builder.getMetricInterval() != null ? builder.getMetricInterval() : Duration.ofSeconds(60);
+    boolean hasCustomOtelOrMeterProvider =
+        this.customMeterProviderConfigured || this.customOpenTelemetryConfigured;
+    if (!hasCustomOtelOrMeterProvider && this.metricInterval != null) {
+      checkArgument(
+          this.metricInterval.compareTo(Duration.ofSeconds(60)) >= 0,
+          "Metric export interval cannot be less than 60 seconds when using Cloud Monitoring"
+              + " exporter");
+    }
+  }
+
+  @VisibleForTesting
+  static void setEnvResolverForTesting(Function<String, String> testEnv) {
+    envResolver = testEnv != null ? testEnv : System::getenv;
+  }
+
+  @VisibleForTesting
+  static void resetEnvResolverForTesting() {
+    envResolver = System::getenv;
+  }
+
+  /**
+   * Returns the explicitly configured or environment universe domain, or {@code null} if unset.
+   *
+   * @throws IllegalArgumentException if the resolved universe domain is empty
+   */
+  private static @Nullable String resolveConfiguredUniverseDomain(
+      @Nullable String explicitUniverseDomain) {
+    String resolved =
+        explicitUniverseDomain != null
+            ? explicitUniverseDomain
+            : envResolver.apply(EndpointContext.GOOGLE_CLOUD_UNIVERSE_DOMAIN);
+    if (resolved != null && resolved.isEmpty()) {
+      throw new IllegalArgumentException("The universe domain cannot be empty");
+    }
+    return resolved;
+  }
+
+  @Nullable String getConfiguredUniverseDomain() {
+    return resolveConfiguredUniverseDomain(getUniverseDomain());
+  }
+
+  @NonNull String getResolvedUniverseDomain() {
+    return MoreObjects.firstNonNull(
+        getConfiguredUniverseDomain(), Credentials.GOOGLE_DEFAULT_UNIVERSE);
+  }
+
+  @Override
+  @InternalApi
+  public String resolveUniverseDomain() {
+    return getResolvedUniverseDomain();
+  }
+
+  /**
+   * Whether {@link #getHost()} is the host this transport derives from {@link
+   * #getResolvedUniverseDomain()} when no host is set with {@link Builder#setHost(String)}.
+   */
+  boolean usesDefaultHost() {
+    return false;
+  }
+
+  @Nullable Boolean getRawEnableOtelMetrics() {
+    return rawEnableOtelMetrics;
+  }
+
+  @Nullable Boolean getRawEnableOtelDebugMetrics() {
+    return rawEnableOtelDebugMetrics;
+  }
+
+  boolean isCustomMeterProviderConfigured() {
+    return customMeterProviderConfigured;
+  }
+
+  boolean isCustomOpenTelemetryConfigured() {
+    return customOpenTelemetryConfigured;
+  }
+
+  private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
+    in.defaultReadObject();
+    if (this.customMeterProviderConfigured || this.meterProvider != null) {
+      LOGGER.warning(
+          "Custom MeterProvider is transient and cannot be serialized across workers; falling back"
+              + " to default provider.");
+    }
   }
 
   abstract static class StorageDefaults implements ServiceDefaults<Storage, StorageOptions> {}
@@ -184,6 +438,75 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
    */
   @BetaApi
   public abstract OpenTelemetry getOpenTelemetry();
+
+  /**
+   * Whether OpenTelemetry client metrics are enabled.
+   *
+   * @since 2.76.0 This new api is in preview and is subject to breaking changes.
+   */
+  @BetaApi
+  public boolean isEnableOtelMetrics() {
+    return enableOtelMetrics;
+  }
+
+  /**
+   * Whether OpenTelemetry debug client metrics are enabled.
+   *
+   * @since 2.76.0 This new api is in preview and is subject to breaking changes.
+   */
+  @BetaApi
+  public boolean isEnableOtelDebugMetrics() {
+    return enableOtelDebugMetrics;
+  }
+
+  /**
+   * The {@link MeterProvider} configured for recording client metrics.
+   *
+   * @since 2.76.0 This new api is in preview and is subject to breaking changes.
+   */
+  @BetaApi
+  public @Nullable MeterProvider getMeterProvider() {
+    return meterProvider;
+  }
+
+  @Nullable
+  synchronized StorageClientMetrics getStorageClientMetrics() {
+    if (!isEnableOtelMetrics() || storageClientMetricsClosed) {
+      return null;
+    }
+    if (storageClientMetrics == null && !storageClientMetricsInitialized) {
+      storageClientMetrics = StorageClientMetrics.fromOptions(this);
+      storageClientMetricsInitialized = true;
+    }
+    return storageClientMetrics;
+  }
+
+  synchronized void closeStorageClientMetrics() {
+    storageClientMetricsClosed = true;
+    if (storageClientMetrics != null) {
+      try {
+        storageClientMetrics.close();
+      } finally {
+        storageClientMetrics = null;
+      }
+    }
+  }
+
+  /**
+   * The metric export interval configured for periodic metric reading.
+   *
+   * @since 2.76.0 This new api is in preview and is subject to breaking changes.
+   */
+  @BetaApi
+  public Duration getMetricInterval() {
+    Duration interval = metricInterval != null ? metricInterval : Duration.ofSeconds(60);
+    if (meterProvider == null && !customOpenTelemetryConfigured) {
+      if (interval.compareTo(Duration.ofSeconds(60)) < 0) {
+        return Duration.ofSeconds(60);
+      }
+    }
+    return interval;
+  }
 
   @SuppressWarnings("unchecked")
   @Override

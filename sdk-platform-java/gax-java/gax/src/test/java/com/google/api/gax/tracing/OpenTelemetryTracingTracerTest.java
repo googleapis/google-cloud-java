@@ -30,9 +30,11 @@
 package com.google.api.gax.tracing;
 
 import static com.google.common.truth.Truth.assertThat;
+import static io.opentelemetry.api.trace.StatusCode.ERROR;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -47,11 +49,18 @@ import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.trace.Span;
 import io.opentelemetry.api.trace.SpanBuilder;
+import io.opentelemetry.api.trace.SpanContext;
 import io.opentelemetry.api.trace.SpanKind;
+import io.opentelemetry.api.trace.TraceFlags;
+import io.opentelemetry.api.trace.TraceState;
 import io.opentelemetry.api.trace.Tracer;
 import java.net.ConnectException;
 import java.net.SocketTimeoutException;
+import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -64,15 +73,32 @@ class OpenTelemetryTracingTracerTest {
   @Mock private Tracer tracer;
   @Mock private SpanBuilder spanBuilder;
   @Mock private Span span;
+  @Mock private SpanBuilder operationSpanBuilder;
+  @Mock private Span operationSpan;
   private OpenTelemetryTracingTracer openTelemetryTracingTracer;
   private static final String ATTEMPT_SPAN_NAME = "Service/Method/attempt";
 
   @BeforeEach
   void setUp() {
-    when(tracer.spanBuilder(anyString())).thenReturn(spanBuilder);
-    when(spanBuilder.setSpanKind(any(SpanKind.class))).thenReturn(spanBuilder);
-    when(spanBuilder.setAllAttributes(any(Attributes.class))).thenReturn(spanBuilder);
-    when(spanBuilder.startSpan()).thenReturn(span);
+    lenient().when(tracer.spanBuilder(anyString())).thenReturn(spanBuilder);
+    lenient().when(spanBuilder.setSpanKind(any(SpanKind.class))).thenReturn(spanBuilder);
+    lenient().when(spanBuilder.setParent(any())).thenReturn(spanBuilder);
+    lenient().when(spanBuilder.setAllAttributes(any(Attributes.class))).thenReturn(spanBuilder);
+    lenient().when(spanBuilder.startSpan()).thenReturn(span);
+
+    lenient()
+        .when(operationSpanBuilder.setSpanKind(any(SpanKind.class)))
+        .thenReturn(operationSpanBuilder);
+    lenient().when(operationSpanBuilder.setParent(any())).thenReturn(operationSpanBuilder);
+    lenient()
+        .when(operationSpanBuilder.setAllAttributes(any(Attributes.class)))
+        .thenReturn(operationSpanBuilder);
+    lenient().when(operationSpanBuilder.startSpan()).thenReturn(operationSpan);
+    lenient()
+        .when(operationSpan.storeInContext(any(io.opentelemetry.context.Context.class)))
+        .thenAnswer(invocation -> invocation.getArgument(0));
+    lenient().when(tracer.spanBuilder("Client Request")).thenReturn(operationSpanBuilder);
+
     openTelemetryTracingTracer =
         new OpenTelemetryTracingTracer(tracer, ApiTracerContext.empty(), ATTEMPT_SPAN_NAME);
   }
@@ -679,5 +705,170 @@ class OpenTelemetryTracingTracerTest {
     assertThat(carrier).containsKey("traceparent");
     assertThat(carrier.get("traceparent")).contains("00000000000000000000000000000001");
     assertThat(carrier.get("traceparent")).contains("0000000000000002");
+  }
+
+  @Test
+  void testAttemptStarted_setsParentToParentContext() {
+    openTelemetryTracingTracer.attemptStarted(new Object(), 1);
+    verify(spanBuilder).setParent(any(io.opentelemetry.context.Context.class));
+  }
+
+  @Test
+  void testOperationSucceeded_endsActiveAttemptSpan() {
+    openTelemetryTracingTracer.attemptStarted(new Object(), 1);
+    openTelemetryTracingTracer.operationSucceeded();
+
+    verify(span).end();
+    verify(operationSpan).end();
+  }
+
+  @Test
+  void testOperationFailed_endsActiveAttemptSpanWithErrorAttributes() {
+    openTelemetryTracingTracer.attemptStarted(new Object(), 1);
+    openTelemetryTracingTracer.operationFailed(new RuntimeException("operation failed"));
+
+    verify(span).setAttribute(ObservabilityAttributes.STATUS_MESSAGE_ATTRIBUTE, "operation failed");
+    verify(span).end();
+    verify(operationSpan).setStatus(ERROR);
+    verify(operationSpan).end();
+  }
+
+  @Test
+  void testOperationCancelled_endsActiveAttemptSpanWithCancellation() {
+    openTelemetryTracingTracer.attemptStarted(new Object(), 1);
+    openTelemetryTracingTracer.operationCancelled();
+
+    ArgumentCaptor<Attributes> attrsCaptor = ArgumentCaptor.forClass(Attributes.class);
+    verify(span).setAllAttributes(attrsCaptor.capture());
+    verify(span).end();
+    verify(operationSpan).setStatus(ERROR);
+    verify(operationSpan).end();
+
+    assertThat(attrsCaptor.getValue().asMap())
+        .containsEntry(
+            AttributeKey.stringKey(ObservabilityAttributes.RPC_RESPONSE_STATUS_ATTRIBUTE),
+            "CANCELLED");
+  }
+
+  @Test
+  void testInjectTraceContext_withOperationSpanFallback() {
+    // Verifies that injectTraceContext() injects the operation span context into the carrier
+    // when between attempts so that context propagation doesn't drop trace state.
+    io.opentelemetry.api.trace.SpanContext mockSpanContext =
+        io.opentelemetry.api.trace.SpanContext.create(
+            "00000000000000000000000000000003",
+            "0000000000000004",
+            io.opentelemetry.api.trace.TraceFlags.getSampled(),
+            io.opentelemetry.api.trace.TraceState.getDefault());
+    Span realSpan = Span.wrap(mockSpanContext);
+    when(operationSpanBuilder.startSpan()).thenReturn(realSpan);
+
+    openTelemetryTracingTracer =
+        new OpenTelemetryTracingTracer(tracer, ApiTracerContext.empty(), ATTEMPT_SPAN_NAME);
+
+    Map<String, String> carrier = new HashMap<>();
+    openTelemetryTracingTracer.injectTraceContext(carrier);
+
+    assertThat(carrier).containsKey("traceparent");
+    assertThat(carrier.get("traceparent")).contains("00000000000000000000000000000003");
+    assertThat(carrier.get("traceparent")).contains("0000000000000004");
+  }
+
+  @Test
+  void testOperationSpanName_replacesSlashWithDotInFullMethodName() {
+    ApiTracerContext context =
+        ApiTracerContext.newBuilder()
+            .setLibraryMetadata(com.google.api.gax.rpc.LibraryMetadata.empty())
+            .setFullMethodName(
+                "google.cloud.secretmanager.v1.SecretManagerService/AccessSecretVersion")
+            .setTransport(ApiTracerContext.Transport.GRPC)
+            .build();
+
+    new OpenTelemetryTracingTracer(tracer, context);
+
+    verify(tracer)
+        .spanBuilder("google.cloud.secretmanager.v1.SecretManagerService.AccessSecretVersion");
+  }
+
+  @Test
+  void testInScope_withAttemptSpan_activatesAttemptSpanAndFallsBackToOperationSpan() {
+    SpanContext opContext =
+        SpanContext.create(
+            "00000000000000000000000000000001",
+            "0000000000000010",
+            TraceFlags.getSampled(),
+            TraceState.getDefault());
+    SpanContext attemptContext =
+        SpanContext.create(
+            "00000000000000000000000000000001",
+            "0000000000000020",
+            TraceFlags.getSampled(),
+            TraceState.getDefault());
+    Span realOpSpan = Span.wrap(opContext);
+    Span realAttemptSpan = Span.wrap(attemptContext);
+    when(operationSpanBuilder.startSpan()).thenReturn(realOpSpan);
+    when(spanBuilder.startSpan()).thenReturn(realAttemptSpan);
+
+    openTelemetryTracingTracer =
+        new OpenTelemetryTracingTracer(tracer, ApiTracerContext.empty(), ATTEMPT_SPAN_NAME);
+    openTelemetryTracingTracer.attemptStarted(new Object(), 0);
+
+    assertThat(Span.current().getSpanContext().isValid()).isFalse();
+
+    // While attempt is active, inScope() activates attemptSpan
+    try (ApiTracer.Scope ignored = openTelemetryTracingTracer.inScope()) {
+      assertThat(Span.current()).isEqualTo(realAttemptSpan);
+      assertThat(Span.current().getSpanContext().getSpanId()).isEqualTo("0000000000000020");
+    }
+    assertThat(Span.current().getSpanContext().isValid()).isFalse();
+
+    // After attempt ends, inScope() falls back to operationSpan
+    openTelemetryTracingTracer.attemptSucceeded();
+    try (ApiTracer.Scope ignored = openTelemetryTracingTracer.inScope()) {
+      assertThat(Span.current()).isEqualTo(realOpSpan);
+      assertThat(Span.current().getSpanContext().getSpanId()).isEqualTo("0000000000000010");
+    }
+    assertThat(Span.current().getSpanContext().isValid()).isFalse();
+
+    // After operation ends, inScope() is a no-op
+    openTelemetryTracingTracer.operationSucceeded();
+    try (ApiTracer.Scope ignored = openTelemetryTracingTracer.inScope()) {
+      assertThat(Span.current().getSpanContext().isValid()).isFalse();
+    }
+  }
+
+  @Test
+  void testInScope_multithreadedExecution_noLeakAcrossThreads() throws Exception {
+    SpanContext attemptContext =
+        SpanContext.create(
+            "00000000000000000000000000000001",
+            "0000000000000002",
+            TraceFlags.getSampled(),
+            TraceState.getDefault());
+    Span realAttemptSpan = Span.wrap(attemptContext);
+    when(spanBuilder.startSpan()).thenReturn(realAttemptSpan);
+
+    openTelemetryTracingTracer =
+        new OpenTelemetryTracingTracer(tracer, ApiTracerContext.empty(), ATTEMPT_SPAN_NAME);
+
+    openTelemetryTracingTracer.attemptStarted(new Object(), 0);
+    assertThat(Span.current().getSpanContext().isValid()).isFalse();
+
+    ExecutorService executor = Executors.newSingleThreadExecutor();
+    try {
+      executor
+          .submit(
+              () -> {
+                try (ApiTracer.Scope ignored = openTelemetryTracingTracer.inScope()) {
+                  assertThat(Span.current()).isEqualTo(realAttemptSpan);
+                }
+                assertThat(Span.current().getSpanContext().isValid()).isFalse();
+              })
+          .get(5, TimeUnit.SECONDS);
+    } finally {
+      executor.shutdownNow();
+    }
+
+    assertThat(Span.current().getSpanContext().isValid()).isFalse();
   }
 }

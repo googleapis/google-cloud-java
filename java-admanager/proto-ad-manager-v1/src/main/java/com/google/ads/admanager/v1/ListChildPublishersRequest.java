@@ -24,7 +24,7 @@ package com.google.ads.admanager.v1;
  *
  *
  * <pre>
- * Request object for [ListChildPublishers][] method.
+ * Request object for `ListChildPublishers` method.
  * </pre>
  *
  * Protobuf type {@code google.ads.admanager.v1.ListChildPublishersRequest}
@@ -83,7 +83,7 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
    *
    * <pre>
    * Required. The parent, which owns this collection of
-   * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s. Format:
+   * [ChildPublishers][google.ads.admanager.v1.ChildPublisher]. Format:
    * `networks/{network_code}`
    * </pre>
    *
@@ -111,7 +111,7 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
    *
    * <pre>
    * Required. The parent, which owns this collection of
-   * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s. Format:
+   * [ChildPublishers][google.ads.admanager.v1.ChildPublisher]. Format:
    * `networks/{network_code}`
    * </pre>
    *
@@ -142,9 +142,9 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
    *
    * <pre>
    * Optional. The maximum number of
-   * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s to return. The
+   * [ChildPublishers][google.ads.admanager.v1.ChildPublisher] to return. The
    * service may return fewer than this value. If unspecified, at most 50
-   * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s will be returned.
+   * [ChildPublishers][google.ads.admanager.v1.ChildPublisher] will be returned.
    * The maximum value is 1000; values greater than 1000 will be coerced to
    * 1000.
    * </pre>
@@ -167,10 +167,10 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
    *
    *
    * <pre>
-   * Optional. A page token, received from a previous [ListChildPublishers][]
+   * Optional. A page token, received from a previous `ListChildPublishers`
    * call. Provide this to retrieve the subsequent page.
    *
-   * When paginating, all other parameters provided to [ListChildPublishers][]
+   * When paginating, all other parameters provided to `ListChildPublishers`
    * must match the call that provided the page token.
    * </pre>
    *
@@ -195,10 +195,10 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
    *
    *
    * <pre>
-   * Optional. A page token, received from a previous [ListChildPublishers][]
+   * Optional. A page token, received from a previous `ListChildPublishers`
    * call. Provide this to retrieve the subsequent page.
    *
-   * When paginating, all other parameters provided to [ListChildPublishers][]
+   * When paginating, all other parameters provided to `ListChildPublishers`
    * must match the call that provided the page token.
    * </pre>
    *
@@ -231,6 +231,14 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
    * Optional. Expression to filter the response.
    * See syntax details at
    * https://developers.google.com/ad-manager/api/beta/filters
+   *
+   * Syntax summary: double-quoted `"..."` (never `'...'`) strings and RFC 3339
+   * timestamps, full resource names on reference fields (for example, `order =
+   * "networks/123/orders/456"`, not `*Id` or bare IDs), prefix or suffix `*`
+   * wildcards with `=` (`displayName = "foo*"`), `:` for substring or
+   * repeated-field matching, unquoted enums and booleans, uppercase
+   * `AND`/`OR`/`NOT`, and standalone `IN(field, SET(v1, v2))` (not `field IN
+   * (...)`).
    *
    * **Filterable fields:**
    *
@@ -275,6 +283,14 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
    * Optional. Expression to filter the response.
    * See syntax details at
    * https://developers.google.com/ad-manager/api/beta/filters
+   *
+   * Syntax summary: double-quoted `"..."` (never `'...'`) strings and RFC 3339
+   * timestamps, full resource names on reference fields (for example, `order =
+   * "networks/123/orders/456"`, not `*Id` or bare IDs), prefix or suffix `*`
+   * wildcards with `=` (`displayName = "foo*"`), `:` for substring or
+   * repeated-field matching, unquoted enums and booleans, uppercase
+   * `AND`/`OR`/`NOT`, and standalone `IN(field, SET(v1, v2))` (not `field IN
+   * (...)`).
    *
    * **Filterable fields:**
    *
@@ -598,7 +614,7 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
    *
    *
    * <pre>
-   * Request object for [ListChildPublishers][] method.
+   * Request object for `ListChildPublishers` method.
    * </pre>
    *
    * Protobuf type {@code google.ads.admanager.v1.ListChildPublishersRequest}
@@ -822,7 +838,7 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
      *
      * <pre>
      * Required. The parent, which owns this collection of
-     * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s. Format:
+     * [ChildPublishers][google.ads.admanager.v1.ChildPublisher]. Format:
      * `networks/{network_code}`
      * </pre>
      *
@@ -849,7 +865,7 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
      *
      * <pre>
      * Required. The parent, which owns this collection of
-     * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s. Format:
+     * [ChildPublishers][google.ads.admanager.v1.ChildPublisher]. Format:
      * `networks/{network_code}`
      * </pre>
      *
@@ -876,7 +892,7 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
      *
      * <pre>
      * Required. The parent, which owns this collection of
-     * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s. Format:
+     * [ChildPublishers][google.ads.admanager.v1.ChildPublisher]. Format:
      * `networks/{network_code}`
      * </pre>
      *
@@ -902,7 +918,7 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
      *
      * <pre>
      * Required. The parent, which owns this collection of
-     * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s. Format:
+     * [ChildPublishers][google.ads.admanager.v1.ChildPublisher]. Format:
      * `networks/{network_code}`
      * </pre>
      *
@@ -924,7 +940,7 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
      *
      * <pre>
      * Required. The parent, which owns this collection of
-     * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s. Format:
+     * [ChildPublishers][google.ads.admanager.v1.ChildPublisher]. Format:
      * `networks/{network_code}`
      * </pre>
      *
@@ -953,9 +969,9 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
      *
      * <pre>
      * Optional. The maximum number of
-     * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s to return. The
+     * [ChildPublishers][google.ads.admanager.v1.ChildPublisher] to return. The
      * service may return fewer than this value. If unspecified, at most 50
-     * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s will be returned.
+     * [ChildPublishers][google.ads.admanager.v1.ChildPublisher] will be returned.
      * The maximum value is 1000; values greater than 1000 will be coerced to
      * 1000.
      * </pre>
@@ -974,9 +990,9 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
      *
      * <pre>
      * Optional. The maximum number of
-     * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s to return. The
+     * [ChildPublishers][google.ads.admanager.v1.ChildPublisher] to return. The
      * service may return fewer than this value. If unspecified, at most 50
-     * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s will be returned.
+     * [ChildPublishers][google.ads.admanager.v1.ChildPublisher] will be returned.
      * The maximum value is 1000; values greater than 1000 will be coerced to
      * 1000.
      * </pre>
@@ -999,9 +1015,9 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
      *
      * <pre>
      * Optional. The maximum number of
-     * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s to return. The
+     * [ChildPublishers][google.ads.admanager.v1.ChildPublisher] to return. The
      * service may return fewer than this value. If unspecified, at most 50
-     * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s will be returned.
+     * [ChildPublishers][google.ads.admanager.v1.ChildPublisher] will be returned.
      * The maximum value is 1000; values greater than 1000 will be coerced to
      * 1000.
      * </pre>
@@ -1023,10 +1039,10 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
      *
      *
      * <pre>
-     * Optional. A page token, received from a previous [ListChildPublishers][]
+     * Optional. A page token, received from a previous `ListChildPublishers`
      * call. Provide this to retrieve the subsequent page.
      *
-     * When paginating, all other parameters provided to [ListChildPublishers][]
+     * When paginating, all other parameters provided to `ListChildPublishers`
      * must match the call that provided the page token.
      * </pre>
      *
@@ -1050,10 +1066,10 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
      *
      *
      * <pre>
-     * Optional. A page token, received from a previous [ListChildPublishers][]
+     * Optional. A page token, received from a previous `ListChildPublishers`
      * call. Provide this to retrieve the subsequent page.
      *
-     * When paginating, all other parameters provided to [ListChildPublishers][]
+     * When paginating, all other parameters provided to `ListChildPublishers`
      * must match the call that provided the page token.
      * </pre>
      *
@@ -1077,10 +1093,10 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
      *
      *
      * <pre>
-     * Optional. A page token, received from a previous [ListChildPublishers][]
+     * Optional. A page token, received from a previous `ListChildPublishers`
      * call. Provide this to retrieve the subsequent page.
      *
-     * When paginating, all other parameters provided to [ListChildPublishers][]
+     * When paginating, all other parameters provided to `ListChildPublishers`
      * must match the call that provided the page token.
      * </pre>
      *
@@ -1103,10 +1119,10 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
      *
      *
      * <pre>
-     * Optional. A page token, received from a previous [ListChildPublishers][]
+     * Optional. A page token, received from a previous `ListChildPublishers`
      * call. Provide this to retrieve the subsequent page.
      *
-     * When paginating, all other parameters provided to [ListChildPublishers][]
+     * When paginating, all other parameters provided to `ListChildPublishers`
      * must match the call that provided the page token.
      * </pre>
      *
@@ -1125,10 +1141,10 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
      *
      *
      * <pre>
-     * Optional. A page token, received from a previous [ListChildPublishers][]
+     * Optional. A page token, received from a previous `ListChildPublishers`
      * call. Provide this to retrieve the subsequent page.
      *
-     * When paginating, all other parameters provided to [ListChildPublishers][]
+     * When paginating, all other parameters provided to `ListChildPublishers`
      * must match the call that provided the page token.
      * </pre>
      *
@@ -1157,6 +1173,14 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
      * Optional. Expression to filter the response.
      * See syntax details at
      * https://developers.google.com/ad-manager/api/beta/filters
+     *
+     * Syntax summary: double-quoted `"..."` (never `'...'`) strings and RFC 3339
+     * timestamps, full resource names on reference fields (for example, `order =
+     * "networks/123/orders/456"`, not `*Id` or bare IDs), prefix or suffix `*`
+     * wildcards with `=` (`displayName = "foo*"`), `:` for substring or
+     * repeated-field matching, unquoted enums and booleans, uppercase
+     * `AND`/`OR`/`NOT`, and standalone `IN(field, SET(v1, v2))` (not `field IN
+     * (...)`).
      *
      * **Filterable fields:**
      *
@@ -1201,6 +1225,14 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
      * See syntax details at
      * https://developers.google.com/ad-manager/api/beta/filters
      *
+     * Syntax summary: double-quoted `"..."` (never `'...'`) strings and RFC 3339
+     * timestamps, full resource names on reference fields (for example, `order =
+     * "networks/123/orders/456"`, not `*Id` or bare IDs), prefix or suffix `*`
+     * wildcards with `=` (`displayName = "foo*"`), `:` for substring or
+     * repeated-field matching, unquoted enums and booleans, uppercase
+     * `AND`/`OR`/`NOT`, and standalone `IN(field, SET(v1, v2))` (not `field IN
+     * (...)`).
+     *
      * **Filterable fields:**
      *
      * * `accountStatus`
@@ -1244,6 +1276,14 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
      * See syntax details at
      * https://developers.google.com/ad-manager/api/beta/filters
      *
+     * Syntax summary: double-quoted `"..."` (never `'...'`) strings and RFC 3339
+     * timestamps, full resource names on reference fields (for example, `order =
+     * "networks/123/orders/456"`, not `*Id` or bare IDs), prefix or suffix `*`
+     * wildcards with `=` (`displayName = "foo*"`), `:` for substring or
+     * repeated-field matching, unquoted enums and booleans, uppercase
+     * `AND`/`OR`/`NOT`, and standalone `IN(field, SET(v1, v2))` (not `field IN
+     * (...)`).
+     *
      * **Filterable fields:**
      *
      * * `accountStatus`
@@ -1286,6 +1326,14 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
      * See syntax details at
      * https://developers.google.com/ad-manager/api/beta/filters
      *
+     * Syntax summary: double-quoted `"..."` (never `'...'`) strings and RFC 3339
+     * timestamps, full resource names on reference fields (for example, `order =
+     * "networks/123/orders/456"`, not `*Id` or bare IDs), prefix or suffix `*`
+     * wildcards with `=` (`displayName = "foo*"`), `:` for substring or
+     * repeated-field matching, unquoted enums and booleans, uppercase
+     * `AND`/`OR`/`NOT`, and standalone `IN(field, SET(v1, v2))` (not `field IN
+     * (...)`).
+     *
      * **Filterable fields:**
      *
      * * `accountStatus`
@@ -1323,6 +1371,14 @@ public final class ListChildPublishersRequest extends com.google.protobuf.Genera
      * Optional. Expression to filter the response.
      * See syntax details at
      * https://developers.google.com/ad-manager/api/beta/filters
+     *
+     * Syntax summary: double-quoted `"..."` (never `'...'`) strings and RFC 3339
+     * timestamps, full resource names on reference fields (for example, `order =
+     * "networks/123/orders/456"`, not `*Id` or bare IDs), prefix or suffix `*`
+     * wildcards with `=` (`displayName = "foo*"`), `:` for substring or
+     * repeated-field matching, unquoted enums and booleans, uppercase
+     * `AND`/`OR`/`NOT`, and standalone `IN(field, SET(v1, v2))` (not `field IN
+     * (...)`).
      *
      * **Filterable fields:**
      *

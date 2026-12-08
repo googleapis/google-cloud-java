@@ -17,6 +17,8 @@
 package com.google.cloud.bigquery.jdbc;
 
 import com.google.cloud.bigquery.Field;
+import com.google.cloud.bigquery.FieldValue;
+import com.google.cloud.bigquery.Range;
 import com.google.cloud.bigquery.StandardSQLTypeName;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import java.math.BigDecimal;
@@ -31,10 +33,13 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
-import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeFormatterBuilder;
 import java.time.format.DateTimeParseException;
+import java.time.temporal.ChronoField;
 import java.util.Calendar;
+import java.util.GregorianCalendar;
+import java.util.Map;
 import java.util.TimeZone;
 
 /**
@@ -49,6 +54,17 @@ final class BigQueryTemporalUtility {
   private static final BigDecimal MICROS_PER_SECOND = new BigDecimal("1000000");
   private static final DateTimeFormatter BASE_FORMATTER =
       DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm:ss.");
+  static final DateTimeFormatter UTC_TIMESTAMP_TO_STRING_FORMATTER =
+      new DateTimeFormatterBuilder()
+          .appendPattern("uuuu-MM-dd HH:mm:ss.")
+          .appendFraction(ChronoField.NANO_OF_SECOND, 1, 9, false)
+          .toFormatter()
+          .withZone(ZoneOffset.UTC);
+  static final DateTimeFormatter TIME_FORMATTER =
+      new DateTimeFormatterBuilder()
+          .appendPattern("HH:mm:ss")
+          .appendFraction(ChronoField.NANO_OF_SECOND, 0, 9, true)
+          .toFormatter();
   static final String TIMESTAMP_PICOSECONDS_TYPE_NAME = "TIMESTAMP_PICOSECONDS";
 
   private BigQueryTemporalUtility() {}
@@ -58,9 +74,49 @@ final class BigQueryTemporalUtility {
    * provided timezone (or JVM default if null).
    */
   public static Timestamp boxDateTime(String val, ZoneId zoneId) {
-    ZoneId targetZone = zoneId != null ? zoneId : ZoneId.systemDefault();
-    String isoString = truncateIsoFractionToNanos(val.replace(' ', 'T'));
-    return Timestamp.from(LocalDateTime.parse(isoString).atZone(targetZone).toInstant());
+    String isoString = truncateFractionalSeconds(val.replace(' ', 'T'), 9);
+    return boxDateTime(LocalDateTime.parse(isoString), zoneId);
+  }
+
+  /**
+   * Converts a civil {@link LocalDateTime} into a {@link Timestamp} by anchoring it to the provided
+   * timezone (or JVM default if null). Uses java.sql's calendar so the Timestamp keeps the digits
+   * before 1582 and before standard time, where java.time disagrees.
+   */
+  static Timestamp boxDateTime(LocalDateTime localDateTime, ZoneId zoneId) {
+    if (zoneId == null) {
+      return Timestamp.valueOf(localDateTime);
+    }
+    GregorianCalendar cal = new GregorianCalendar(TimeZone.getTimeZone(zoneId));
+    cal.clear();
+    cal.set(
+        localDateTime.getYear(),
+        localDateTime.getMonthValue() - 1,
+        localDateTime.getDayOfMonth(),
+        localDateTime.getHour(),
+        localDateTime.getMinute(),
+        localDateTime.getSecond());
+    Timestamp timestamp = new Timestamp(cal.getTimeInMillis());
+    timestamp.setNanos(localDateTime.getNano());
+    return timestamp;
+  }
+
+  /** Inverse of {@link #boxDateTime(LocalDateTime, ZoneId)}. */
+  static LocalDateTime unboxDateTime(Timestamp timestamp, ZoneId zoneId) {
+    if (zoneId == null) {
+      return timestamp.toLocalDateTime();
+    }
+    GregorianCalendar cal = new GregorianCalendar(TimeZone.getTimeZone(zoneId));
+    cal.setTimeInMillis(timestamp.getTime());
+    int year = cal.get(Calendar.YEAR);
+    return LocalDateTime.of(
+        cal.get(Calendar.ERA) == GregorianCalendar.BC ? 1 - year : year,
+        cal.get(Calendar.MONTH) + 1,
+        cal.get(Calendar.DAY_OF_MONTH),
+        cal.get(Calendar.HOUR_OF_DAY),
+        cal.get(Calendar.MINUTE),
+        cal.get(Calendar.SECOND),
+        timestamp.getNanos());
   }
 
   /**
@@ -68,8 +124,30 @@ final class BigQueryTemporalUtility {
    * provided timezone (or JVM default if null).
    */
   public static Date boxDate(String val, ZoneId zoneId) {
-    ZoneId targetZone = zoneId != null ? zoneId : ZoneId.systemDefault();
-    return new Date(LocalDate.parse(val).atStartOfDay(targetZone).toInstant().toEpochMilli());
+    return boxDate(LocalDate.parse(val), zoneId);
+  }
+
+  /**
+   * Converts a civil {@link LocalDate} into a {@link Date} by anchoring it to midnight of the
+   * provided timezone (or JVM default if null).
+   */
+  static Date boxDate(LocalDate localDate, ZoneId zoneId) {
+    if (zoneId == null) {
+      return Date.valueOf(localDate);
+    }
+    return new Date(boxDateTime(localDate.atStartOfDay(), zoneId).getTime());
+  }
+
+  /**
+   * Converts a civil {@link LocalTime} into a {@link Time} anchored to 1970-01-01 in the provided
+   * timezone (or JVM default if null).
+   */
+  static Time boxTime(LocalTime localTime, ZoneId zoneId) {
+    if (zoneId == null) {
+      return Time.valueOf(localTime);
+    }
+    long millisOfDay = localTime.toNanoOfDay() / 1_000_000;
+    return new Time(getLocalMillis(millisOfDay, zoneId));
   }
 
   /**
@@ -80,7 +158,7 @@ final class BigQueryTemporalUtility {
    * perfectly accurate modern conversions.
    */
   public static Time boxTime(String val, ZoneId zoneId) {
-    LocalTime localTime = LocalTime.parse(truncateIsoFractionToNanos(val));
+    LocalTime localTime = LocalTime.parse(truncateFractionalSeconds(val, 9));
 
     if (zoneId == null) {
       // JDBC 4.2 Modern API (no Calendar provided):
@@ -96,16 +174,12 @@ final class BigQueryTemporalUtility {
     // Legacy JDBC 3.0 API (Calendar provided):
     // Use legacy Calendar manipulation to intentionally replicate old JVM historical DST quirks
     // for January 1, 1970, ensuring strict backwards compatibility for legacy ORMs.
-    Calendar targetCal = Calendar.getInstance(TimeZone.getTimeZone(zoneId));
-    targetCal.set(Calendar.YEAR, 1970);
-    targetCal.set(Calendar.MONTH, Calendar.JANUARY);
-    targetCal.set(Calendar.DAY_OF_MONTH, 1);
-    targetCal.set(Calendar.HOUR_OF_DAY, localTime.getHour());
-    targetCal.set(Calendar.MINUTE, localTime.getMinute());
-    targetCal.set(Calendar.SECOND, localTime.getSecond());
-    targetCal.set(Calendar.MILLISECOND, localTime.getNano() / 1_000_000);
-
-    return new Time(targetCal.getTimeInMillis());
+    return createTimeInCalendar(
+        Calendar.getInstance(TimeZone.getTimeZone(zoneId)),
+        localTime.getHour(),
+        localTime.getMinute(),
+        localTime.getSecond(),
+        localTime.getNano() / 1_000_000);
   }
 
   /**
@@ -113,14 +187,12 @@ final class BigQueryTemporalUtility {
    * the Calendar timezone is explicitly ignored per JDBC 4.2 spec.
    */
   public static Timestamp boxTimestamp(String val) {
-    // Check if the value is a numeric float string (e.g. "1680174859.8202269" from JSON API)
-    try {
-      if (val.indexOf('-') < 0
-          || (val.startsWith("-")
-              && val.indexOf('-', 1) < 0)) { // Quick check to ensure it's not a date string
+    // Epoch decimals never contain ':' but may contain '-' (e.g. "1.0E-6"), so key on ':'.
+    if (val.indexOf(':') < 0) {
+      try {
         return Timestamp.from(parseEpochDecimalToInstant(val));
+      } catch (NumberFormatException ignored) {
       }
-    } catch (NumberFormatException ignored) {
     }
 
     String iso = val;
@@ -139,7 +211,7 @@ final class BigQueryTemporalUtility {
     }
 
     // Truncate sub-nanosecond fraction (> 9 digits) to prevent Instant.parse failure
-    iso = truncateIsoFractionToNanos(iso);
+    iso = truncateFractionalSeconds(iso, 9);
 
     try {
       return Timestamp.from(Instant.parse(iso));
@@ -162,7 +234,7 @@ final class BigQueryTemporalUtility {
       return null;
     }
 
-    BigDecimal bd = new BigDecimal(epochDecimal).setScale(9, RoundingMode.DOWN);
+    BigDecimal bd = parseScaledEpochDecimal(epochDecimal, 9);
     BigDecimal secondsBd = bd.setScale(0, RoundingMode.FLOOR);
     BigDecimal fractionBd = bd.subtract(secondsBd);
     int nanos = fractionBd.multiply(NANOS_PER_SECOND).intValue();
@@ -188,7 +260,7 @@ final class BigQueryTemporalUtility {
     int scale = enableTimestampPicos ? 12 : 6;
     BigDecimal bd;
     try {
-      bd = new BigDecimal(epochDecimal).setScale(scale, RoundingMode.DOWN);
+      bd = parseScaledEpochDecimal(epochDecimal, scale);
     } catch (NumberFormatException e) {
       try {
         return formatTimestampStringFromIso(epochDecimal, enableTimestampPicos);
@@ -203,10 +275,32 @@ final class BigQueryTemporalUtility {
     BigDecimal multiplier = scale == 12 ? PICOS_PER_SECOND : MICROS_PER_SECOND;
     long fractionVal = fractionBd.multiply(multiplier).setScale(0, RoundingMode.DOWN).longValue();
 
-    LocalDateTime dt = LocalDateTime.ofEpochSecond(epochSeconds, 0, ZoneOffset.UTC);
+    LocalDateTime dt;
+    try {
+      dt = LocalDateTime.ofEpochSecond(epochSeconds, 0, ZoneOffset.UTC);
+    } catch (DateTimeException e) {
+      throw new BigQueryJdbcException("Invalid timestamp value: " + epochDecimal, e);
+    }
     StringBuilder sb = formatDateTimeBase(dt, scale);
     appendPadded(sb, fractionVal, scale);
     return sb.toString();
+  }
+
+  private static BigDecimal parseScaledEpochDecimal(String epochDecimal, int scale) {
+    if (epochDecimal.length() > 128) {
+      throw new NumberFormatException("Epoch timestamp string too long");
+    }
+    BigDecimal raw = new BigDecimal(epochDecimal);
+    if (raw.signum() == 0) {
+      return BigDecimal.ZERO.setScale(scale);
+    }
+    long integerDigits = (long) raw.precision() - (long) raw.scale();
+    if (integerDigits > 17) {
+      throw new NumberFormatException("Epoch timestamp out of range");
+    }
+    return integerDigits <= -scale
+        ? BigDecimal.ZERO.setScale(scale)
+        : raw.setScale(scale, RoundingMode.DOWN);
   }
 
   /**
@@ -310,6 +404,23 @@ final class BigQueryTemporalUtility {
   }
 
   /**
+   * Formats a {@link Timestamp} in UTC using {@link Timestamp#toString()}'s fractional-second
+   * convention (1 to 9 digits with trailing zeros stripped after the first decimal place).
+   */
+  static String formatTimestampToUtcString(Timestamp ts) {
+    if (ts == null) {
+      return null;
+    }
+    return UTC_TIMESTAMP_TO_STRING_FORMATTER.format(ts.toInstant());
+  }
+
+  static boolean isCivilTemporalType(StandardSQLTypeName type) {
+    return type == StandardSQLTypeName.DATE
+        || type == StandardSQLTypeName.TIME
+        || type == StandardSQLTypeName.DATETIME;
+  }
+
+  /**
    * Formats a timestamp value (which may be a {@link Long} epoch microsecond, an ISO-8601 string, a
    * {@link java.sql.Timestamp}, or an epoch decimal string) into a standard UTC JDBC timestamp
    * string with 6 or 12 fractional digits according to {@code enableTimestampPicos}.
@@ -321,6 +432,10 @@ final class BigQueryTemporalUtility {
     }
     if (value instanceof Long) {
       return formatTimestampStringFromMicroseconds((Long) value, enableTimestampPicos);
+    }
+    if (value instanceof Timestamp) {
+      return formatTimestampStringFromIso(
+          formatTimestampToUtcString((Timestamp) value), enableTimestampPicos);
     }
     String str = value.toString();
     if (str.indexOf(':') >= 0) {
@@ -337,6 +452,103 @@ final class BigQueryTemporalUtility {
         && field.getTimestampPrecision() > 6;
   }
 
+  static boolean isRange(Field field) {
+    return field != null
+        && field.getType() != null
+        && field.getType().getStandardType() == StandardSQLTypeName.RANGE;
+  }
+
+  /**
+   * Formats a RANGE value (a REST {@link FieldValue} or an Arrow {@code start}/{@code end} map) as
+   * {@code [start, end)}. Each bound reads like {@code getString} on its element type; null bounds
+   * read as {@code UNBOUNDED}.
+   */
+  static String formatRange(Field field, Object value, boolean enableTimestampPicos)
+      throws BigQueryJdbcException {
+    Object start;
+    Object end;
+    boolean int64Timestamps = false;
+    if (value instanceof FieldValue) {
+      Range range = ((FieldValue) value).getRangeValue();
+      start = range.getStart().isNull() ? null : range.getStart().getStringValue();
+      end = range.getEnd().isNull() ? null : range.getEnd().getStringValue();
+      int64Timestamps = Boolean.TRUE.equals(((FieldValue) value).getUseInt64Timestamps());
+    } else if (value instanceof Map) {
+      start = ((Map<?, ?>) value).get("start");
+      end = ((Map<?, ?>) value).get("end");
+    } else {
+      return value == null ? null : value.toString();
+    }
+    StandardSQLTypeName elementType = getRangeElementType(field, start != null ? start : end);
+    if (int64Timestamps && elementType == StandardSQLTypeName.TIMESTAMP) {
+      try {
+        start = start == null ? null : Long.valueOf((String) start);
+        end = end == null ? null : Long.valueOf((String) end);
+      } catch (NumberFormatException e) {
+        throw new BigQueryJdbcException("Invalid RANGE bound: " + value, e);
+      }
+    }
+    return "["
+        + formatRangeBound(start, elementType, enableTimestampPicos)
+        + ", "
+        + formatRangeBound(end, elementType, enableTimestampPicos)
+        + ")";
+  }
+
+  private static StandardSQLTypeName getRangeElementType(Field field, Object bound) {
+    if (field != null
+        && field.getRangeElementType() != null
+        && field.getRangeElementType().getType() != null) {
+      try {
+        return StandardSQLTypeName.valueOf(field.getRangeElementType().getType());
+      } catch (IllegalArgumentException ignored) {
+      }
+    }
+    // Arrow bound classes: DATE -> Integer epoch days, DATETIME -> LocalDateTime, TIMESTAMP -> Long
+    // epoch micros.
+    if (bound instanceof Integer) {
+      return StandardSQLTypeName.DATE;
+    }
+    if (bound instanceof LocalDateTime) {
+      return StandardSQLTypeName.DATETIME;
+    }
+    if (bound instanceof Long) {
+      return StandardSQLTypeName.TIMESTAMP;
+    }
+    return StandardSQLTypeName.STRING;
+  }
+
+  private static String formatRangeBound(
+      Object bound, StandardSQLTypeName elementType, boolean enableTimestampPicos)
+      throws BigQueryJdbcException {
+    if (bound == null) {
+      return "UNBOUNDED";
+    }
+    try {
+      switch (elementType) {
+        case DATE:
+          return bound instanceof Integer
+              ? LocalDate.ofEpochDay((Integer) bound).toString()
+              : bound.toString();
+        case DATETIME:
+          LocalDateTime ldt =
+              bound instanceof LocalDateTime
+                  ? (LocalDateTime) bound
+                  : LocalDateTime.parse(
+                      truncateFractionalSeconds(bound.toString().replace(' ', 'T'), 9));
+          StringBuilder sb = formatDateTimeBase(ldt, 6);
+          appendPadded(sb, ldt.getNano() / 1_000, 6);
+          return sb.toString();
+        case TIMESTAMP:
+          return formatTimestampValue(bound, enableTimestampPicos);
+        default:
+          return bound.toString();
+      }
+    } catch (DateTimeException e) {
+      throw new BigQueryJdbcException("Invalid RANGE bound: " + bound, e);
+    }
+  }
+
   private static StringBuilder formatDateTimeBase(LocalDateTime dt, int scale) {
     StringBuilder sb = new StringBuilder(scale == 12 ? 32 : 26);
     BASE_FORMATTER.formatTo(dt, sb);
@@ -344,30 +556,31 @@ final class BigQueryTemporalUtility {
   }
 
   /**
-   * Truncates sub-second fractional digits to at most 9 digits (nanoseconds) so that standard JDK
-   * temporal parsers (which cap at nanosecond precision) can parse the string without throwing
-   * {@link java.time.format.DateTimeParseException}. Any trailing timezone offset or suffix is
-   * preserved intact.
+   * Truncates sub-second fractional digits in a timestamp string to at most {@code maxDigits}. Any
+   * trailing timezone offset or suffix is preserved intact.
    */
-  private static String truncateIsoFractionToNanos(String iso) {
-    int dotIdx = iso.indexOf('.');
+  static String truncateFractionalSeconds(String str, int maxDigits) {
+    if (str == null) {
+      return null;
+    }
+    int dotIdx = str.indexOf('.');
     if (dotIdx < 0) {
-      return iso;
+      return str;
     }
 
     int fractionStart = dotIdx + 1;
     int fractionEnd = fractionStart;
-    while (fractionEnd < iso.length() && Character.isDigit(iso.charAt(fractionEnd))) {
+    int len = str.length();
+    while (fractionEnd < len && Character.isDigit(str.charAt(fractionEnd))) {
       fractionEnd++;
     }
 
     int fractionDigits = fractionEnd - fractionStart;
-    if (fractionDigits <= 9) {
-      return iso;
+    if (fractionDigits <= maxDigits) {
+      return str;
     }
 
-    // Retain the first 9 fractional digits and append any trailing suffix (e.g., 'Z' or offset)
-    return iso.substring(0, fractionStart + 9) + iso.substring(fractionEnd);
+    return str.substring(0, fractionStart + maxDigits) + str.substring(fractionEnd);
   }
 
   /**
@@ -417,14 +630,12 @@ final class BigQueryTemporalUtility {
     if (date == null || cal == null) {
       return date;
     }
-    ZoneId systemZone = ZoneId.systemDefault();
-    ZoneId targetZone = cal.getTimeZone().toZoneId();
-    if (systemZone.equals(targetZone)) {
+    TimeZone systemZone = TimeZone.getDefault();
+    TimeZone targetZone = cal.getTimeZone();
+    if (systemZone.getID().equals(targetZone.getID())) {
       return date;
     }
-    LocalDate localDate = date.toLocalDate();
-    ZonedDateTime zdt = localDate.atStartOfDay(targetZone);
-    return new Date(zdt.toInstant().toEpochMilli());
+    return moveDateFields(date, systemZone, targetZone);
   }
 
   /**
@@ -441,14 +652,28 @@ final class BigQueryTemporalUtility {
     if (date == null || cal == null) {
       return date;
     }
-    ZoneId systemZone = ZoneId.systemDefault();
-    ZoneId targetZone = cal.getTimeZone().toZoneId();
-    if (systemZone.equals(targetZone)) {
+    TimeZone systemZone = TimeZone.getDefault();
+    TimeZone targetZone = cal.getTimeZone();
+    if (systemZone.getID().equals(targetZone.getID())) {
       return date;
     }
-    LocalDate localDate = Instant.ofEpochMilli(date.getTime()).atZone(targetZone).toLocalDate();
-    ZonedDateTime zdt = localDate.atStartOfDay(systemZone);
-    return new Date(zdt.toInstant().toEpochMilli());
+    return moveDateFields(date, targetZone, systemZone);
+  }
+
+  /**
+   * Returns midnight in {@code to} of the calendar date {@code date} has in {@code from}. Uses
+   * legacy calendars on both sides because {@link Date} is read with legacy rules; java.time
+   * differs before 1582 (Julian vs proleptic Gregorian) and before standard time (LMT offsets).
+   */
+  private static Date moveDateFields(Date date, TimeZone from, TimeZone to) {
+    Calendar source = new GregorianCalendar(from);
+    source.setTime(date);
+    Calendar target = new GregorianCalendar(to);
+    target.clear();
+    target.set(Calendar.ERA, source.get(Calendar.ERA));
+    target.set(
+        source.get(Calendar.YEAR), source.get(Calendar.MONTH), source.get(Calendar.DAY_OF_MONTH));
+    return new Date(target.getTimeInMillis());
   }
 
   /**
@@ -459,42 +684,55 @@ final class BigQueryTemporalUtility {
     if (time == null || cal == null) {
       return time;
     }
-    ZoneId systemZone = ZoneId.systemDefault();
-    ZoneId targetZone = cal.getTimeZone().toZoneId();
+    TimeZone systemZone = TimeZone.getDefault();
+    TimeZone targetZone = cal.getTimeZone();
     if (systemZone.equals(targetZone)) {
       return time;
     }
-    Calendar defaultCal = Calendar.getInstance();
-    defaultCal.setTime(time);
-
-    Calendar targetCal = getSafeCalendar(cal);
-    targetCal.set(Calendar.YEAR, 1970);
-    targetCal.set(Calendar.MONTH, Calendar.JANUARY);
-    targetCal.set(Calendar.DAY_OF_MONTH, 1);
-    targetCal.set(Calendar.HOUR_OF_DAY, defaultCal.get(Calendar.HOUR_OF_DAY));
-    targetCal.set(Calendar.MINUTE, defaultCal.get(Calendar.MINUTE));
-    targetCal.set(Calendar.SECOND, defaultCal.get(Calendar.SECOND));
-    targetCal.set(Calendar.MILLISECOND, defaultCal.get(Calendar.MILLISECOND));
-    return new Time(targetCal.getTimeInMillis());
+    return shiftTimeBetweenCalendars(time, Calendar.getInstance(), getSafeCalendar(cal));
   }
 
   /**
-   * Converts a java.sql.Timestamp by shifting its wall-clock fields into the target Calendar's
-   * timezone per JDBC specification while preserving nanosecond precision.
+   * Converts a {@link Time} for writing/inbound parameter setting operations (e.g., {@code
+   * setTime(..., Calendar)}) by extracting its local time fields as interpreted in the target
+   * {@link Calendar}'s timezone and normalizing them back into 1970-01-01 in the system-default
+   * timezone.
+   *
+   * @param time the time instant specified relative to the target Calendar
+   * @param cal the Calendar containing the source timezone
+   * @return the normalized Time on 1970-01-01 in the system-default timezone
    */
-  static Timestamp convertTimestampWithCalendar(Timestamp timestamp, Calendar cal) {
-    if (timestamp == null || cal == null) {
-      return timestamp;
+  static Time convertTimeToCalendar(Time time, Calendar cal) {
+    if (time == null || cal == null) {
+      return time;
     }
-    ZoneId systemZone = ZoneId.systemDefault();
-    ZoneId targetZone = cal.getTimeZone().toZoneId();
+    TimeZone systemZone = TimeZone.getDefault();
+    TimeZone targetZone = cal.getTimeZone();
     if (systemZone.equals(targetZone)) {
-      return timestamp;
+      return time;
     }
-    LocalDateTime ldt = timestamp.toLocalDateTime();
-    ZonedDateTime zdt = ldt.atZone(targetZone);
-    Timestamp adjustedTimestamp = Timestamp.from(zdt.toInstant());
-    adjustedTimestamp.setNanos(timestamp.getNanos());
-    return adjustedTimestamp;
+    return shiftTimeBetweenCalendars(time, getSafeCalendar(cal), Calendar.getInstance());
+  }
+
+  private static Time shiftTimeBetweenCalendars(Time time, Calendar sourceCal, Calendar destCal) {
+    sourceCal.setTime(time);
+    return createTimeInCalendar(
+        destCal,
+        sourceCal.get(Calendar.HOUR_OF_DAY),
+        sourceCal.get(Calendar.MINUTE),
+        sourceCal.get(Calendar.SECOND),
+        sourceCal.get(Calendar.MILLISECOND));
+  }
+
+  private static Time createTimeInCalendar(
+      Calendar destCal, int hour, int minute, int second, int millisecond) {
+    destCal.set(Calendar.YEAR, 1970);
+    destCal.set(Calendar.MONTH, Calendar.JANUARY);
+    destCal.set(Calendar.DAY_OF_MONTH, 1);
+    destCal.set(Calendar.HOUR_OF_DAY, hour);
+    destCal.set(Calendar.MINUTE, minute);
+    destCal.set(Calendar.SECOND, second);
+    destCal.set(Calendar.MILLISECOND, millisecond);
+    return new Time(destCal.getTimeInMillis());
   }
 }

@@ -57,6 +57,14 @@ public final class DataDocumentationProto extends com.google.protobuf.GeneratedF
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_dataplex_v1_DataDocumentationResult_TableResult_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataplex_v1_DataDocumentationResult_DataProductResult_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataplex_v1_DataDocumentationResult_DataProductResult_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_dataplex_v1_DataDocumentationResult_DataProductResult_AssetDescription_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_dataplex_v1_DataDocumentationResult_DataProductResult_AssetDescription_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_dataplex_v1_DataDocumentationResult_SchemaRelationship_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_dataplex_v1_DataDocumentationResult_SchemaRelationship_fieldAccessorTable;
@@ -88,46 +96,58 @@ public final class DataDocumentationProto extends com.google.protobuf.GeneratedF
       "\n"
           + "1google/cloud/dataplex/v1/data_document"
           + "ation.proto\022\030google.cloud.dataplex.v1\032\037g"
-          + "oogle/api/field_behavior.proto\032\031google/api/resource.proto\"\223\002\n"
-          + "\025DataDocumentationSpec\022\'\n"
-          + "\032catalog_publishing_enabled\030\002 \001(\010B\003\340A\001\022_\n"
-          + "\021generation_scopes\030\003 \003(\0162?.google"
-          + ".cloud.dataplex.v1.DataDocumentationSpec.GenerationScopeB\003\340A\001\"p\n"
+          + "oogle/api/field_behavior.proto\032\031google/api/resource.proto\"\225\002\n"
+          + "\025DataDocumentationSpec\022(\n"
+          + "\032catalog_publishing_enabled\030\002 \001(\010B\004\342A\001\001\022`\n"
+          + "\021generation_scopes\030\003 \003(\0162?.googl"
+          + "e.cloud.dataplex.v1.DataDocumentationSpec.GenerationScopeB\004\342A\001\001\"p\n"
           + "\017GenerationScope\022 \n"
           + "\034GENERATION_SCOPE_UNSPECIFIED\020\000\022\007\n"
           + "\003ALL\020\001\022!\n"
           + "\035TABLE_AND_COLUMN_DESCRIPTIONS\020\002\022\017\n"
-          + "\013SQL_QUERIES\020\003\"\250\014\n"
-          + "\027DataDocumentationResult\022^\n"
-          + "\016dataset_result\030\007 \001(\0132?.google.clo"
-          + "ud.dataplex.v1.DataDocumentationResult.DatasetResultB\003\340A\003H\000\022Z\n"
-          + "\014table_result\030\010 \001("
-          + "\0132=.google.cloud.dataplex.v1.DataDocumentationResult.TableResultB\003\340A\003H\000\032\336\001\n\r"
-          + "DatasetResult\022\025\n"
-          + "\010overview\030\001 \001(\tB\003\340A\003\022g\n"
-          + "\024schema_relationships\030\003 \003(\0132D.google.cloud.da"
-          + "taplex.v1.DataDocumentationResult.SchemaRelationshipB\003\340A\003\022M\n"
-          + "\007queries\030\004 \003(\01327.goo"
-          + "gle.cloud.dataplex.v1.DataDocumentationResult.QueryB\003\340A\003\032\325\001\n"
-          + "\013TableResult\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\003\022\025\n"
-          + "\010overview\030\002 \001(\tB\003\340A\003\022M\n"
+          + "\013SQL_QUERIES\020\003\"\343\017\n"
+          + "\027DataDocumentationResult\022_\n"
+          + "\016dataset_result\030\007 \001(\0132?.google.c"
+          + "loud.dataplex.v1.DataDocumentationResult.DatasetResultB\004\342A\001\003H\000\022[\n"
+          + "\014table_result\030\010"
+          + " \001(\0132=.google.cloud.dataplex.v1.DataDocumentationResult.TableResultB\004\342A\001\003H\000\022h\n"
+          + "\023data_product_result\030\t \001(\0132C.google.cloud."
+          + "dataplex.v1.DataDocumentationResult.DataProductResultB\004\342A\001\003H\000\032\341\001\n\r"
+          + "DatasetResult\022\026\n"
+          + "\010overview\030\001 \001(\tB\004\342A\001\003\022h\n"
+          + "\024schema_relationships\030\003 \003(\0132D.google.cloud.dataplex.v1"
+          + ".DataDocumentationResult.SchemaRelationshipB\004\342A\001\003\022N\n"
+          + "\007queries\030\004 \003(\01327.google.clou"
+          + "d.dataplex.v1.DataDocumentationResult.QueryB\004\342A\001\003\032\331\001\n"
+          + "\013TableResult\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\003\022\026\n"
+          + "\010overview\030\002 \001(\tB\004\342A\001\003\022N\n"
           + "\006schema\030\003"
-          + " \001(\01328.google.cloud.dataplex.v1.DataDocumentationResult.SchemaB\003\340A\003\022M\n"
+          + " \001(\01328.google.cloud.dataplex.v1.DataDocumentationResult.SchemaB\004\342A\001\003\022N\n"
           + "\007queries\030\004"
-          + " \003(\01327.google.cloud.dataplex.v1.DataDocumentationResult.QueryB\003\340A\003\032\373\004\n"
-          + "\022SchemaRelationship\022p\n"
-          + "\021left_schema_paths\030\001 \001(\0132P.google.cloud.dataplex.v1.DataDocume"
-          + "ntationResult.SchemaRelationship.SchemaPathsB\003\340A\003\022q\n"
-          + "\022right_schema_paths\030\002 \001(\0132P.google.cloud.dataplex.v1.DataDocumentati"
-          + "onResult.SchemaRelationship.SchemaPathsB\003\340A\003\022a\n"
-          + "\007sources\030\004 \003(\0162K.google.cloud.dat"
-          + "aplex.v1.DataDocumentationResult.SchemaRelationship.SourceB\003\340A\003\022\\\n"
-          + "\004type\030\006 \001(\0162I."
-          + "google.cloud.dataplex.v1.DataDocumentationResult.SchemaRelationship.TypeB\003\340A\003\0329\n"
-          + "\013SchemaPaths\022\026\n"
-          + "\ttable_fqn\030\001 \001(\tB\003\340A\003\022\022\n"
-          + "\005paths\030\002 \003(\tB\003\340A\003\"U\n"
+          + " \003(\01327.google.cloud.dataplex.v1.DataDocumentationResult.QueryB\004\342A\001\003\032\271\002\n"
+          + "\021DataProductResult\022\026\n"
+          + "\010overview\030\001 \001(\tB\004\342A\001\003\022O\n"
+          + "\007queries\030\002"
+          + " \003(\01327.google.cloud.dataplex.v1.DataDocumentationResult.QueryB\005\342A\002\003\006\022w\n"
+          + "\022asset_descriptions\030\003 \003(\0132T.google.cloud."
+          + "dataplex.v1.DataDocumentationResult.DataProductResult.AssetDescriptionB\005\342A\002\003\006\032B\n"
+          + "\020AssetDescription\022\026\n"
+          + "\010resource\030\001 \001(\tB\004\342A\001\003\022\026\n"
+          + "\010overview\030\002 \001(\tB\004\342A\001\003\032\201\005\n"
+          + "\022SchemaRelationship\022q\n"
+          + "\021left_schema_paths\030\001 \001(\0132P.google.cloud.dataplex.v1.DataDocumentation"
+          + "Result.SchemaRelationship.SchemaPathsB\004\342A\001\003\022r\n"
+          + "\022right_schema_paths\030\002 \001(\0132P.google"
+          + ".cloud.dataplex.v1.DataDocumentationResu"
+          + "lt.SchemaRelationship.SchemaPathsB\004\342A\001\003\022b\n"
+          + "\007sources\030\004 \003(\0162K.google.cloud.dataplex"
+          + ".v1.DataDocumentationResult.SchemaRelationship.SourceB\004\342A\001\003\022]\n"
+          + "\004type\030\006 \001(\0162I.goog"
+          + "le.cloud.dataplex.v1.DataDocumentationResult.SchemaRelationship.TypeB\004\342A\001\003\032;\n"
+          + "\013SchemaPaths\022\027\n"
+          + "\ttable_fqn\030\001 \001(\tB\004\342A\001\003\022\023\n"
+          + "\005paths\030\002 \003(\tB\004\342A\001\003\"U\n"
           + "\006Source\022\026\n"
           + "\022SOURCE_UNSPECIFIED\020\000\022\t\n"
           + "\005AGENT\020\004\022\021\n\r"
@@ -135,21 +155,22 @@ public final class DataDocumentationProto extends com.google.protobuf.GeneratedF
           + "\021TABLE_CONSTRAINTS\020\006\"-\n"
           + "\004Type\022\024\n"
           + "\020TYPE_UNSPECIFIED\020\000\022\017\n"
-          + "\013SCHEMA_JOIN\020\001\0323\n"
-          + "\005Query\022\020\n"
-          + "\003sql\030\001 \001(\tB\003\340A\003\022\030\n"
-          + "\013description\030\002 \001(\tB\003\340A\003\032V\n"
-          + "\006Schema\022L\n"
-          + "\006fields\030\001 \003(\01327.google.c"
-          + "loud.dataplex.v1.DataDocumentationResult.FieldB\003\340A\003\032\202\001\n"
-          + "\005Field\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\003\022\030\n"
-          + "\013description\030\002 \001(\tB\003\340A\003\022L\n"
-          + "\006fields\030\003 \003"
-          + "(\01327.google.cloud.dataplex.v1.DataDocumentationResult.FieldB\003\340A\003B\010\n"
+          + "\013SCHEMA_JOIN\020\001\0325\n"
+          + "\005Query\022\021\n"
+          + "\003sql\030\001 \001(\tB\004\342A\001\003\022\031\n"
+          + "\013description\030\002 \001(\tB\004\342A\001\003\032W\n"
+          + "\006Schema\022M\n"
+          + "\006fields\030\001 \003(\01327.google."
+          + "cloud.dataplex.v1.DataDocumentationResult.FieldB\004\342A\001\003\032\205\001\n"
+          + "\005Field\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\003\022\031\n"
+          + "\013description\030\002 \001(\tB\004\342A\001\003\022M\n"
+          + "\006fields\030\003"
+          + " \003(\01327.google.cloud.dataplex.v1.DataDocumentationResult.FieldB\004\342A\001\003B\010\n"
           + "\006resultBr\n"
-          + "\034com.google.cloud.dataplex.v1B\026DataDocument"
-          + "ationProtoP\001Z8cloud.google.com/go/dataplex/apiv1/dataplexpb;dataplexpbb\006proto3"
+          + "\034com.google.cloud.dataplex.v1B\026DataDoc"
+          + "umentationProtoP\001Z8cloud.google.com/go/dataplex/apiv1/dataplexpb;dataplexpbb\006pro"
+          + "to3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -172,7 +193,7 @@ public final class DataDocumentationProto extends com.google.protobuf.GeneratedF
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_dataplex_v1_DataDocumentationResult_descriptor,
             new java.lang.String[] {
-              "DatasetResult", "TableResult", "Result",
+              "DatasetResult", "TableResult", "DataProductResult", "Result",
             });
     internal_static_google_cloud_dataplex_v1_DataDocumentationResult_DatasetResult_descriptor =
         internal_static_google_cloud_dataplex_v1_DataDocumentationResult_descriptor.getNestedType(
@@ -192,9 +213,27 @@ public final class DataDocumentationProto extends com.google.protobuf.GeneratedF
             new java.lang.String[] {
               "Name", "Overview", "Schema", "Queries",
             });
-    internal_static_google_cloud_dataplex_v1_DataDocumentationResult_SchemaRelationship_descriptor =
+    internal_static_google_cloud_dataplex_v1_DataDocumentationResult_DataProductResult_descriptor =
         internal_static_google_cloud_dataplex_v1_DataDocumentationResult_descriptor.getNestedType(
             2);
+    internal_static_google_cloud_dataplex_v1_DataDocumentationResult_DataProductResult_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataplex_v1_DataDocumentationResult_DataProductResult_descriptor,
+            new java.lang.String[] {
+              "Overview", "Queries", "AssetDescriptions",
+            });
+    internal_static_google_cloud_dataplex_v1_DataDocumentationResult_DataProductResult_AssetDescription_descriptor =
+        internal_static_google_cloud_dataplex_v1_DataDocumentationResult_DataProductResult_descriptor
+            .getNestedType(0);
+    internal_static_google_cloud_dataplex_v1_DataDocumentationResult_DataProductResult_AssetDescription_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_dataplex_v1_DataDocumentationResult_DataProductResult_AssetDescription_descriptor,
+            new java.lang.String[] {
+              "Resource", "Overview",
+            });
+    internal_static_google_cloud_dataplex_v1_DataDocumentationResult_SchemaRelationship_descriptor =
+        internal_static_google_cloud_dataplex_v1_DataDocumentationResult_descriptor.getNestedType(
+            3);
     internal_static_google_cloud_dataplex_v1_DataDocumentationResult_SchemaRelationship_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_dataplex_v1_DataDocumentationResult_SchemaRelationship_descriptor,
@@ -212,7 +251,7 @@ public final class DataDocumentationProto extends com.google.protobuf.GeneratedF
             });
     internal_static_google_cloud_dataplex_v1_DataDocumentationResult_Query_descriptor =
         internal_static_google_cloud_dataplex_v1_DataDocumentationResult_descriptor.getNestedType(
-            3);
+            4);
     internal_static_google_cloud_dataplex_v1_DataDocumentationResult_Query_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_dataplex_v1_DataDocumentationResult_Query_descriptor,
@@ -221,7 +260,7 @@ public final class DataDocumentationProto extends com.google.protobuf.GeneratedF
             });
     internal_static_google_cloud_dataplex_v1_DataDocumentationResult_Schema_descriptor =
         internal_static_google_cloud_dataplex_v1_DataDocumentationResult_descriptor.getNestedType(
-            4);
+            5);
     internal_static_google_cloud_dataplex_v1_DataDocumentationResult_Schema_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_dataplex_v1_DataDocumentationResult_Schema_descriptor,
@@ -230,7 +269,7 @@ public final class DataDocumentationProto extends com.google.protobuf.GeneratedF
             });
     internal_static_google_cloud_dataplex_v1_DataDocumentationResult_Field_descriptor =
         internal_static_google_cloud_dataplex_v1_DataDocumentationResult_descriptor.getNestedType(
-            5);
+            6);
     internal_static_google_cloud_dataplex_v1_DataDocumentationResult_Field_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_dataplex_v1_DataDocumentationResult_Field_descriptor,

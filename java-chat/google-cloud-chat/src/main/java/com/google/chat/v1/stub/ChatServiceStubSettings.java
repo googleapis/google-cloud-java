@@ -19,6 +19,7 @@ package com.google.chat.v1.stub;
 import static com.google.chat.v1.ChatServiceClient.FindGroupChatsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListCustomEmojisPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListMembershipsPagedResponse;
+import static com.google.chat.v1.ChatServiceClient.ListMessagePinsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListMessagesPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListReactionsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListSectionItemsPagedResponse;
@@ -61,6 +62,7 @@ import com.google.chat.v1.CompleteImportSpaceRequest;
 import com.google.chat.v1.CompleteImportSpaceResponse;
 import com.google.chat.v1.CreateCustomEmojiRequest;
 import com.google.chat.v1.CreateMembershipRequest;
+import com.google.chat.v1.CreateMessagePinRequest;
 import com.google.chat.v1.CreateMessageRequest;
 import com.google.chat.v1.CreateReactionRequest;
 import com.google.chat.v1.CreateSectionRequest;
@@ -68,6 +70,7 @@ import com.google.chat.v1.CreateSpaceRequest;
 import com.google.chat.v1.CustomEmoji;
 import com.google.chat.v1.DeleteCustomEmojiRequest;
 import com.google.chat.v1.DeleteMembershipRequest;
+import com.google.chat.v1.DeleteMessagePinRequest;
 import com.google.chat.v1.DeleteMessageRequest;
 import com.google.chat.v1.DeleteReactionRequest;
 import com.google.chat.v1.DeleteSectionRequest;
@@ -89,6 +92,8 @@ import com.google.chat.v1.ListCustomEmojisRequest;
 import com.google.chat.v1.ListCustomEmojisResponse;
 import com.google.chat.v1.ListMembershipsRequest;
 import com.google.chat.v1.ListMembershipsResponse;
+import com.google.chat.v1.ListMessagePinsRequest;
+import com.google.chat.v1.ListMessagePinsResponse;
 import com.google.chat.v1.ListMessagesRequest;
 import com.google.chat.v1.ListMessagesResponse;
 import com.google.chat.v1.ListReactionsRequest;
@@ -106,11 +111,14 @@ import com.google.chat.v1.MarkAsAwayRequest;
 import com.google.chat.v1.MarkAsDoNotDisturbRequest;
 import com.google.chat.v1.Membership;
 import com.google.chat.v1.Message;
+import com.google.chat.v1.MessagePin;
 import com.google.chat.v1.MoveSectionItemRequest;
 import com.google.chat.v1.MoveSectionItemResponse;
 import com.google.chat.v1.PositionSectionRequest;
 import com.google.chat.v1.PositionSectionResponse;
 import com.google.chat.v1.Reaction;
+import com.google.chat.v1.ReplaceMessageCardsRequest;
+import com.google.chat.v1.ReplaceMessageCardsResponse;
 import com.google.chat.v1.SearchMessageResult;
 import com.google.chat.v1.SearchMessagesRequest;
 import com.google.chat.v1.SearchMessagesResponse;
@@ -131,6 +139,7 @@ import com.google.chat.v1.UpdateSectionRequest;
 import com.google.chat.v1.UpdateSpaceNotificationSettingRequest;
 import com.google.chat.v1.UpdateSpaceReadStateRequest;
 import com.google.chat.v1.UpdateSpaceRequest;
+import com.google.chat.v1.UpdateThreadReadStateRequest;
 import com.google.chat.v1.UploadAttachmentRequest;
 import com.google.chat.v1.UploadAttachmentResponse;
 import com.google.common.collect.ImmutableList;
@@ -233,6 +242,8 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
           .add("https://www.googleapis.com/auth/chat.messages.readonly")
           .add("https://www.googleapis.com/auth/chat.spaces")
           .add("https://www.googleapis.com/auth/chat.spaces.create")
+          .add("https://www.googleapis.com/auth/chat.spaces.pins")
+          .add("https://www.googleapis.com/auth/chat.spaces.pins.readonly")
           .add("https://www.googleapis.com/auth/chat.spaces.readonly")
           .add("https://www.googleapis.com/auth/chat.users.availability")
           .add("https://www.googleapis.com/auth/chat.users.availability.readonly")
@@ -284,6 +295,11 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
           ListReactionsRequest, ListReactionsResponse, ListReactionsPagedResponse>
       listReactionsSettings;
   private final UnaryCallSettings<DeleteReactionRequest, Empty> deleteReactionSettings;
+  private final PagedCallSettings<
+          ListMessagePinsRequest, ListMessagePinsResponse, ListMessagePinsPagedResponse>
+      listMessagePinsSettings;
+  private final UnaryCallSettings<CreateMessagePinRequest, MessagePin> createMessagePinSettings;
+  private final UnaryCallSettings<DeleteMessagePinRequest, Empty> deleteMessagePinSettings;
   private final UnaryCallSettings<CreateCustomEmojiRequest, CustomEmoji> createCustomEmojiSettings;
   private final UnaryCallSettings<GetCustomEmojiRequest, CustomEmoji> getCustomEmojiSettings;
   private final PagedCallSettings<
@@ -294,6 +310,8 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
       getSpaceReadStateSettings;
   private final UnaryCallSettings<UpdateSpaceReadStateRequest, SpaceReadState>
       updateSpaceReadStateSettings;
+  private final UnaryCallSettings<UpdateThreadReadStateRequest, ThreadReadState>
+      updateThreadReadStateSettings;
   private final UnaryCallSettings<GetThreadReadStateRequest, ThreadReadState>
       getThreadReadStateSettings;
   private final UnaryCallSettings<GetAvailabilityRequest, Availability> getAvailabilitySettings;
@@ -324,6 +342,8 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
       listSectionItemsSettings;
   private final UnaryCallSettings<MoveSectionItemRequest, MoveSectionItemResponse>
       moveSectionItemSettings;
+  private final UnaryCallSettings<ReplaceMessageCardsRequest, ReplaceMessageCardsResponse>
+      replaceMessageCardsSettings;
 
   private static final PagedListDescriptor<ListMessagesRequest, ListMessagesResponse, Message>
       LIST_MESSAGES_PAGE_STR_DESC =
@@ -567,6 +587,43 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
             @Override
             public Iterable<Reaction> extractResources(ListReactionsResponse payload) {
               return payload.getReactionsList();
+            }
+          };
+
+  private static final PagedListDescriptor<
+          ListMessagePinsRequest, ListMessagePinsResponse, MessagePin>
+      LIST_MESSAGE_PINS_PAGE_STR_DESC =
+          new PagedListDescriptor<ListMessagePinsRequest, ListMessagePinsResponse, MessagePin>() {
+            @Override
+            public String emptyToken() {
+              return "";
+            }
+
+            @Override
+            public ListMessagePinsRequest injectToken(
+                ListMessagePinsRequest payload, String token) {
+              return ListMessagePinsRequest.newBuilder(payload).setPageToken(token).build();
+            }
+
+            @Override
+            public ListMessagePinsRequest injectPageSize(
+                ListMessagePinsRequest payload, int pageSize) {
+              return ListMessagePinsRequest.newBuilder(payload).setPageSize(pageSize).build();
+            }
+
+            @Override
+            public Integer extractPageSize(ListMessagePinsRequest payload) {
+              return payload.getPageSize();
+            }
+
+            @Override
+            public String extractNextToken(ListMessagePinsResponse payload) {
+              return payload.getNextPageToken();
+            }
+
+            @Override
+            public Iterable<MessagePin> extractResources(ListMessagePinsResponse payload) {
+              return payload.getMessagePinsList();
             }
           };
 
@@ -838,6 +895,23 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
           };
 
   private static final PagedListResponseFactory<
+          ListMessagePinsRequest, ListMessagePinsResponse, ListMessagePinsPagedResponse>
+      LIST_MESSAGE_PINS_PAGE_STR_FACT =
+          new PagedListResponseFactory<
+              ListMessagePinsRequest, ListMessagePinsResponse, ListMessagePinsPagedResponse>() {
+            @Override
+            public ApiFuture<ListMessagePinsPagedResponse> getFuturePagedResponse(
+                UnaryCallable<ListMessagePinsRequest, ListMessagePinsResponse> callable,
+                ListMessagePinsRequest request,
+                ApiCallContext context,
+                ApiFuture<ListMessagePinsResponse> futureResponse) {
+              PageContext<ListMessagePinsRequest, ListMessagePinsResponse, MessagePin> pageContext =
+                  PageContext.create(callable, LIST_MESSAGE_PINS_PAGE_STR_DESC, request, context);
+              return ListMessagePinsPagedResponse.createAsync(pageContext, futureResponse);
+            }
+          };
+
+  private static final PagedListResponseFactory<
           ListCustomEmojisRequest, ListCustomEmojisResponse, ListCustomEmojisPagedResponse>
       LIST_CUSTOM_EMOJIS_PAGE_STR_FACT =
           new PagedListResponseFactory<
@@ -1051,6 +1125,23 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
     return deleteReactionSettings;
   }
 
+  /** Returns the object with the settings used for calls to listMessagePins. */
+  public PagedCallSettings<
+          ListMessagePinsRequest, ListMessagePinsResponse, ListMessagePinsPagedResponse>
+      listMessagePinsSettings() {
+    return listMessagePinsSettings;
+  }
+
+  /** Returns the object with the settings used for calls to createMessagePin. */
+  public UnaryCallSettings<CreateMessagePinRequest, MessagePin> createMessagePinSettings() {
+    return createMessagePinSettings;
+  }
+
+  /** Returns the object with the settings used for calls to deleteMessagePin. */
+  public UnaryCallSettings<DeleteMessagePinRequest, Empty> deleteMessagePinSettings() {
+    return deleteMessagePinSettings;
+  }
+
   /** Returns the object with the settings used for calls to createCustomEmoji. */
   public UnaryCallSettings<CreateCustomEmojiRequest, CustomEmoji> createCustomEmojiSettings() {
     return createCustomEmojiSettings;
@@ -1082,6 +1173,12 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
   public UnaryCallSettings<UpdateSpaceReadStateRequest, SpaceReadState>
       updateSpaceReadStateSettings() {
     return updateSpaceReadStateSettings;
+  }
+
+  /** Returns the object with the settings used for calls to updateThreadReadState. */
+  public UnaryCallSettings<UpdateThreadReadStateRequest, ThreadReadState>
+      updateThreadReadStateSettings() {
+    return updateThreadReadStateSettings;
   }
 
   /** Returns the object with the settings used for calls to getThreadReadState. */
@@ -1177,6 +1274,12 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
   public UnaryCallSettings<MoveSectionItemRequest, MoveSectionItemResponse>
       moveSectionItemSettings() {
     return moveSectionItemSettings;
+  }
+
+  /** Returns the object with the settings used for calls to replaceMessageCards. */
+  public UnaryCallSettings<ReplaceMessageCardsRequest, ReplaceMessageCardsResponse>
+      replaceMessageCardsSettings() {
+    return replaceMessageCardsSettings;
   }
 
   public ChatServiceStub createStub() throws IOException {
@@ -1316,12 +1419,16 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
     createReactionSettings = settingsBuilder.createReactionSettings().build();
     listReactionsSettings = settingsBuilder.listReactionsSettings().build();
     deleteReactionSettings = settingsBuilder.deleteReactionSettings().build();
+    listMessagePinsSettings = settingsBuilder.listMessagePinsSettings().build();
+    createMessagePinSettings = settingsBuilder.createMessagePinSettings().build();
+    deleteMessagePinSettings = settingsBuilder.deleteMessagePinSettings().build();
     createCustomEmojiSettings = settingsBuilder.createCustomEmojiSettings().build();
     getCustomEmojiSettings = settingsBuilder.getCustomEmojiSettings().build();
     listCustomEmojisSettings = settingsBuilder.listCustomEmojisSettings().build();
     deleteCustomEmojiSettings = settingsBuilder.deleteCustomEmojiSettings().build();
     getSpaceReadStateSettings = settingsBuilder.getSpaceReadStateSettings().build();
     updateSpaceReadStateSettings = settingsBuilder.updateSpaceReadStateSettings().build();
+    updateThreadReadStateSettings = settingsBuilder.updateThreadReadStateSettings().build();
     getThreadReadStateSettings = settingsBuilder.getThreadReadStateSettings().build();
     getAvailabilitySettings = settingsBuilder.getAvailabilitySettings().build();
     markAsActiveSettings = settingsBuilder.markAsActiveSettings().build();
@@ -1341,6 +1448,7 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
     positionSectionSettings = settingsBuilder.positionSectionSettings().build();
     listSectionItemsSettings = settingsBuilder.listSectionItemsSettings().build();
     moveSectionItemSettings = settingsBuilder.moveSectionItemSettings().build();
+    replaceMessageCardsSettings = settingsBuilder.replaceMessageCardsSettings().build();
   }
 
   @Override
@@ -1401,6 +1509,13 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
             ListReactionsRequest, ListReactionsResponse, ListReactionsPagedResponse>
         listReactionsSettings;
     private final UnaryCallSettings.Builder<DeleteReactionRequest, Empty> deleteReactionSettings;
+    private final PagedCallSettings.Builder<
+            ListMessagePinsRequest, ListMessagePinsResponse, ListMessagePinsPagedResponse>
+        listMessagePinsSettings;
+    private final UnaryCallSettings.Builder<CreateMessagePinRequest, MessagePin>
+        createMessagePinSettings;
+    private final UnaryCallSettings.Builder<DeleteMessagePinRequest, Empty>
+        deleteMessagePinSettings;
     private final UnaryCallSettings.Builder<CreateCustomEmojiRequest, CustomEmoji>
         createCustomEmojiSettings;
     private final UnaryCallSettings.Builder<GetCustomEmojiRequest, CustomEmoji>
@@ -1414,6 +1529,8 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
         getSpaceReadStateSettings;
     private final UnaryCallSettings.Builder<UpdateSpaceReadStateRequest, SpaceReadState>
         updateSpaceReadStateSettings;
+    private final UnaryCallSettings.Builder<UpdateThreadReadStateRequest, ThreadReadState>
+        updateThreadReadStateSettings;
     private final UnaryCallSettings.Builder<GetThreadReadStateRequest, ThreadReadState>
         getThreadReadStateSettings;
     private final UnaryCallSettings.Builder<GetAvailabilityRequest, Availability>
@@ -1447,6 +1564,8 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
         listSectionItemsSettings;
     private final UnaryCallSettings.Builder<MoveSectionItemRequest, MoveSectionItemResponse>
         moveSectionItemSettings;
+    private final UnaryCallSettings.Builder<ReplaceMessageCardsRequest, ReplaceMessageCardsResponse>
+        replaceMessageCardsSettings;
     private static final ImmutableMap<String, ImmutableSet<StatusCode.Code>>
         RETRYABLE_CODE_DEFINITIONS;
 
@@ -1456,6 +1575,7 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
       definitions.put(
           "retry_policy_0_codes",
           ImmutableSet.copyOf(Lists.<StatusCode.Code>newArrayList(StatusCode.Code.UNAVAILABLE)));
+      definitions.put("no_retry_codes", ImmutableSet.copyOf(Lists.<StatusCode.Code>newArrayList()));
       RETRYABLE_CODE_DEFINITIONS = definitions.build();
     }
 
@@ -1475,6 +1595,8 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
               .setTotalTimeoutDuration(Duration.ofMillis(30000L))
               .build();
       definitions.put("retry_policy_0_params", settings);
+      settings = RetrySettings.newBuilder().setRpcTimeoutMultiplier(1.0).build();
+      definitions.put("no_retry_params", settings);
       RETRY_PARAM_DEFINITIONS = definitions.build();
     }
 
@@ -1511,12 +1633,16 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
       createReactionSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       listReactionsSettings = PagedCallSettings.newBuilder(LIST_REACTIONS_PAGE_STR_FACT);
       deleteReactionSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      listMessagePinsSettings = PagedCallSettings.newBuilder(LIST_MESSAGE_PINS_PAGE_STR_FACT);
+      createMessagePinSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      deleteMessagePinSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       createCustomEmojiSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       getCustomEmojiSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       listCustomEmojisSettings = PagedCallSettings.newBuilder(LIST_CUSTOM_EMOJIS_PAGE_STR_FACT);
       deleteCustomEmojiSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       getSpaceReadStateSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       updateSpaceReadStateSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      updateThreadReadStateSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       getThreadReadStateSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       getAvailabilitySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       markAsActiveSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -1534,6 +1660,7 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
       positionSectionSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       listSectionItemsSettings = PagedCallSettings.newBuilder(LIST_SECTION_ITEMS_PAGE_STR_FACT);
       moveSectionItemSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      replaceMessageCardsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
@@ -1563,12 +1690,16 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
               createReactionSettings,
               listReactionsSettings,
               deleteReactionSettings,
+              listMessagePinsSettings,
+              createMessagePinSettings,
+              deleteMessagePinSettings,
               createCustomEmojiSettings,
               getCustomEmojiSettings,
               listCustomEmojisSettings,
               deleteCustomEmojiSettings,
               getSpaceReadStateSettings,
               updateSpaceReadStateSettings,
+              updateThreadReadStateSettings,
               getThreadReadStateSettings,
               getAvailabilitySettings,
               markAsActiveSettings,
@@ -1585,7 +1716,8 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
               listSectionsSettings,
               positionSectionSettings,
               listSectionItemsSettings,
-              moveSectionItemSettings);
+              moveSectionItemSettings,
+              replaceMessageCardsSettings);
       initDefaults(this);
     }
 
@@ -1618,12 +1750,16 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
       createReactionSettings = settings.createReactionSettings.toBuilder();
       listReactionsSettings = settings.listReactionsSettings.toBuilder();
       deleteReactionSettings = settings.deleteReactionSettings.toBuilder();
+      listMessagePinsSettings = settings.listMessagePinsSettings.toBuilder();
+      createMessagePinSettings = settings.createMessagePinSettings.toBuilder();
+      deleteMessagePinSettings = settings.deleteMessagePinSettings.toBuilder();
       createCustomEmojiSettings = settings.createCustomEmojiSettings.toBuilder();
       getCustomEmojiSettings = settings.getCustomEmojiSettings.toBuilder();
       listCustomEmojisSettings = settings.listCustomEmojisSettings.toBuilder();
       deleteCustomEmojiSettings = settings.deleteCustomEmojiSettings.toBuilder();
       getSpaceReadStateSettings = settings.getSpaceReadStateSettings.toBuilder();
       updateSpaceReadStateSettings = settings.updateSpaceReadStateSettings.toBuilder();
+      updateThreadReadStateSettings = settings.updateThreadReadStateSettings.toBuilder();
       getThreadReadStateSettings = settings.getThreadReadStateSettings.toBuilder();
       getAvailabilitySettings = settings.getAvailabilitySettings.toBuilder();
       markAsActiveSettings = settings.markAsActiveSettings.toBuilder();
@@ -1643,6 +1779,7 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
       positionSectionSettings = settings.positionSectionSettings.toBuilder();
       listSectionItemsSettings = settings.listSectionItemsSettings.toBuilder();
       moveSectionItemSettings = settings.moveSectionItemSettings.toBuilder();
+      replaceMessageCardsSettings = settings.replaceMessageCardsSettings.toBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
@@ -1672,12 +1809,16 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
               createReactionSettings,
               listReactionsSettings,
               deleteReactionSettings,
+              listMessagePinsSettings,
+              createMessagePinSettings,
+              deleteMessagePinSettings,
               createCustomEmojiSettings,
               getCustomEmojiSettings,
               listCustomEmojisSettings,
               deleteCustomEmojiSettings,
               getSpaceReadStateSettings,
               updateSpaceReadStateSettings,
+              updateThreadReadStateSettings,
               getThreadReadStateSettings,
               getAvailabilitySettings,
               markAsActiveSettings,
@@ -1694,7 +1835,8 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
               listSectionsSettings,
               positionSectionSettings,
               listSectionItemsSettings,
-              moveSectionItemSettings);
+              moveSectionItemSettings,
+              replaceMessageCardsSettings);
     }
 
     private static Builder createDefault() {
@@ -1853,6 +1995,21 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
 
       builder
+          .listMessagePinsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .createMessagePinSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .deleteMessagePinSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
           .createCustomEmojiSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
@@ -1879,6 +2036,11 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
 
       builder
           .updateSpaceReadStateSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .updateThreadReadStateSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
 
@@ -1964,6 +2126,11 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
 
       builder
           .moveSectionItemSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .replaceMessageCardsSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
 
@@ -2133,6 +2300,24 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
       return deleteReactionSettings;
     }
 
+    /** Returns the builder for the settings used for calls to listMessagePins. */
+    public PagedCallSettings.Builder<
+            ListMessagePinsRequest, ListMessagePinsResponse, ListMessagePinsPagedResponse>
+        listMessagePinsSettings() {
+      return listMessagePinsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to createMessagePin. */
+    public UnaryCallSettings.Builder<CreateMessagePinRequest, MessagePin>
+        createMessagePinSettings() {
+      return createMessagePinSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to deleteMessagePin. */
+    public UnaryCallSettings.Builder<DeleteMessagePinRequest, Empty> deleteMessagePinSettings() {
+      return deleteMessagePinSettings;
+    }
+
     /** Returns the builder for the settings used for calls to createCustomEmoji. */
     public UnaryCallSettings.Builder<CreateCustomEmojiRequest, CustomEmoji>
         createCustomEmojiSettings() {
@@ -2166,6 +2351,12 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
     public UnaryCallSettings.Builder<UpdateSpaceReadStateRequest, SpaceReadState>
         updateSpaceReadStateSettings() {
       return updateSpaceReadStateSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to updateThreadReadState. */
+    public UnaryCallSettings.Builder<UpdateThreadReadStateRequest, ThreadReadState>
+        updateThreadReadStateSettings() {
+      return updateThreadReadStateSettings;
     }
 
     /** Returns the builder for the settings used for calls to getThreadReadState. */
@@ -2266,6 +2457,12 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
     public UnaryCallSettings.Builder<MoveSectionItemRequest, MoveSectionItemResponse>
         moveSectionItemSettings() {
       return moveSectionItemSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to replaceMessageCards. */
+    public UnaryCallSettings.Builder<ReplaceMessageCardsRequest, ReplaceMessageCardsResponse>
+        replaceMessageCardsSettings() {
+      return replaceMessageCardsSettings;
     }
 
     @Override

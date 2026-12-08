@@ -85,6 +85,10 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_devtools_cloudbuild_v1_Source_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_DeveloperConnectConfig_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_DeveloperConnectConfig_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_devtools_cloudbuild_v1_BuiltImage_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_devtools_cloudbuild_v1_BuiltImage_fieldAccessorTable;
@@ -105,9 +109,21 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_devtools_cloudbuild_v1_UploadedNpmPackage_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_UploadedGenericArtifact_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_UploadedGenericArtifact_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_UploadedGenericArtifact_FileHashesEntry_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_UploadedGenericArtifact_FileHashesEntry_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_devtools_cloudbuild_v1_BuildStep_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_devtools_cloudbuild_v1_BuildStep_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_StepResult_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_StepResult_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_devtools_cloudbuild_v1_Volume_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -116,6 +132,22 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
       internal_static_google_devtools_cloudbuild_v1_Results_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_devtools_cloudbuild_v1_Results_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_Results_BuildStepResultsEntry_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_Results_BuildStepResultsEntry_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_BuildResourceUsage_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_BuildResourceUsage_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_BuildStepResults_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_BuildStepResults_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_BuildStepResults_ResultsEntry_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_BuildStepResults_ResultsEntry_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_devtools_cloudbuild_v1_ArtifactResult_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -144,6 +176,10 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
       internal_static_google_devtools_cloudbuild_v1_Dependency_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_devtools_cloudbuild_v1_Dependency_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_Dependency_GenericArtifactDependency_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_Dependency_GenericArtifactDependency_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_devtools_cloudbuild_v1_Dependency_GitSourceDependency_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -184,6 +220,14 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
       internal_static_google_devtools_cloudbuild_v1_Artifacts_NpmPackage_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_devtools_cloudbuild_v1_Artifacts_NpmPackage_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_Artifacts_Oci_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_Artifacts_Oci_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_Artifacts_GenericArtifact_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_Artifacts_GenericArtifact_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_devtools_cloudbuild_v1_TimeSpan_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -289,6 +333,10 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_devtools_cloudbuild_v1_RepositoryEventConfig_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_DeveloperConnectEventConfig_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_DeveloperConnectEventConfig_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_devtools_cloudbuild_v1_GitHubEventsConfig_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_devtools_cloudbuild_v1_GitHubEventsConfig_fieldAccessorTable;
@@ -300,6 +348,10 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
       internal_static_google_devtools_cloudbuild_v1_WebhookConfig_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_devtools_cloudbuild_v1_WebhookConfig_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_BitbucketServerTriggerConfig_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_BitbucketServerTriggerConfig_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_devtools_cloudbuild_v1_PullRequestFilter_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -341,6 +393,14 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_devtools_cloudbuild_v1_BuildOptions_PoolOption_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_WebhookRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_WebhookRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_RegionalWebhookRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_RegionalWebhookRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_devtools_cloudbuild_v1_ReceiveTriggerWebhookRequest_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_devtools_cloudbuild_v1_ReceiveTriggerWebhookRequest_fieldAccessorTable;
@@ -349,6 +409,78 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_devtools_cloudbuild_v1_ReceiveTriggerWebhookResponse_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_BitbucketServerConfig_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_BitbucketServerConfig_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_BitbucketServerSecrets_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_BitbucketServerSecrets_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_CreateBitbucketServerConfigRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_CreateBitbucketServerConfigRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_UpdateBitbucketServerConfigRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_UpdateBitbucketServerConfigRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_GetBitbucketServerConfigRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_GetBitbucketServerConfigRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_ListBitbucketServerConfigsRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_ListBitbucketServerConfigsRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_ListBitbucketServerConfigsResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_ListBitbucketServerConfigsResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_RemoveBitbucketServerConnectedRepositoryRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_RemoveBitbucketServerConnectedRepositoryRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_DeleteBitbucketServerConfigRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_DeleteBitbucketServerConfigRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_BatchCreateBitbucketServerConnectedRepositoriesRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_BatchCreateBitbucketServerConnectedRepositoriesRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_CreateBitbucketServerConnectedRepositoryRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_CreateBitbucketServerConnectedRepositoryRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_BatchCreateBitbucketServerConnectedRepositoriesResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_BatchCreateBitbucketServerConnectedRepositoriesResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_BitbucketServerConnectedRepository_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_BitbucketServerConnectedRepository_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_BitbucketServerRepositoryId_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_BitbucketServerRepositoryId_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_BitbucketServerRepository_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_BitbucketServerRepository_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_ListBitbucketServerRepositoriesRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_ListBitbucketServerRepositoriesRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_ListBitbucketServerRepositoriesResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_ListBitbucketServerRepositoriesResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_devtools_cloudbuild_v1_GitHubEnterpriseConfig_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_devtools_cloudbuild_v1_GitHubEnterpriseConfig_fieldAccessorTable;
@@ -356,6 +488,30 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
       internal_static_google_devtools_cloudbuild_v1_GitHubEnterpriseSecrets_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_devtools_cloudbuild_v1_GitHubEnterpriseSecrets_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_CreateGitHubEnterpriseConfigRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_CreateGitHubEnterpriseConfigRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_UpdateGitHubEnterpriseConfigRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_UpdateGitHubEnterpriseConfigRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_GetGitHubEnterpriseConfigRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_GetGitHubEnterpriseConfigRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_ListGithubEnterpriseConfigsRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_ListGithubEnterpriseConfigsRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_ListGithubEnterpriseConfigsResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_ListGithubEnterpriseConfigsResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_DeleteGitHubEnterpriseConfigRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_DeleteGitHubEnterpriseConfigRequest_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_devtools_cloudbuild_v1_WorkerPool_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -416,6 +572,34 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
       internal_static_google_devtools_cloudbuild_v1_DeleteWorkerPoolOperationMetadata_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_devtools_cloudbuild_v1_DeleteWorkerPoolOperationMetadata_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_CreateGitHubEnterpriseConfigOperationMetadata_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_CreateGitHubEnterpriseConfigOperationMetadata_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_UpdateGitHubEnterpriseConfigOperationMetadata_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_UpdateGitHubEnterpriseConfigOperationMetadata_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_DeleteGitHubEnterpriseConfigOperationMetadata_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_DeleteGitHubEnterpriseConfigOperationMetadata_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_ProcessAppManifestCallbackOperationMetadata_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_ProcessAppManifestCallbackOperationMetadata_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_CreateBitbucketServerConfigOperationMetadata_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_CreateBitbucketServerConfigOperationMetadata_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_UpdateBitbucketServerConfigOperationMetadata_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_UpdateBitbucketServerConfigOperationMetadata_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_devtools_cloudbuild_v1_DeleteBitbucketServerConfigOperationMetadata_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_devtools_cloudbuild_v1_DeleteBitbucketServerConfigOperationMetadata_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor getDescriptor() {
     return descriptor;
@@ -430,109 +614,139 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
           + "ld.proto\022\035google.devtools.cloudbuild.v1\032"
           + "\034google/api/annotations.proto\032\027google/ap"
           + "i/client.proto\032\037google/api/field_behavio"
-          + "r.proto\032\031google/api/httpbody.proto\032\031goog"
-          + "le/api/resource.proto\032\030google/api/routin"
-          + "g.proto\032#google/longrunning/operations.p"
-          + "roto\032\036google/protobuf/duration.proto\032\033google/protobuf/empty.proto\032"
-          + " google/protobuf/field_mask.proto\032\037google/protobuf/timestamp.proto\"h\n"
-          + "\037GetDefaultServiceAccountRequest\022E\n"
-          + "\004name\030\001 \001(\tB7\340A\002\372A1\n"
-          + "/cloudbuild.googleapis.com/DefaultServiceAccount\"\202\002\n"
-          + "\025DefaultServiceAccount\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\010\022H\n"
-          + "\025service_account_email\030\002 \001(\tB)\340A\003\372A#\n"
-          + "!iam.googleapis.com/ServiceAccount:\213\001\352A\207\001\n"
-          + "/cloudbuild.googleapis.com/DefaultServiceAccount\022=projects/{project}/locati"
-          + "ons/{location}/defaultServiceAccount2\025defaultServiceAccount\"q\n"
+          + "r.proto\032\033google/api/field_info.proto\032\031go"
+          + "ogle/api/httpbody.proto\032\031google/api/reso"
+          + "urce.proto\032\030google/api/routing.proto\032#go"
+          + "ogle/longrunning/operations.proto\032\036googl"
+          + "e/protobuf/duration.proto\032\033google/protobuf/empty.proto\032"
+          + " google/protobuf/field_ma"
+          + "sk.proto\032\037google/protobuf/timestamp.proto\032\027google/rpc/status.proto\"i\n"
+          + "\037GetDefaultServiceAccountRequest\022F\n"
+          + "\004name\030\001 \001(\tB8\342A\001\002\372A1\n"
+          + "/cloudbuild.googleapis.com/DefaultServiceAccount\"\234\002\n"
+          + "\025DefaultServiceAccount\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022I\n"
+          + "\025service_account_email\030\002 \001(\tB*\342A\001\003\372A#\n"
+          + "!iam.googleapis.com/ServiceAccount:\243\001\352A\237\001\n"
+          + "/cloudbuild.googleapis.com/DefaultServiceAccount\022=projects"
+          + "/{project}/locations/{location}/defaultS"
+          + "erviceAccount*\026defaultServiceAccounts2\025defaultServiceAccount\"s\n"
           + "\021RetryBuildRequest\0222\n"
           + "\004name\030\003 \001(\tB$\372A!\n"
-          + "\037cloudbuild.googleapis.com/Build\022\027\n\n"
-          + "project_id\030\001 \001(\tB\003\340A\002\022\017\n"
-          + "\002id\030\002 \001(\tB\003\340A\002\"\300\001\n"
+          + "\037cloudbuild.googleapis.com/Build\022\030\n\n"
+          + "project_id\030\001 \001(\tB\004\342A\001\002\022\020\n"
+          + "\002id\030\002 \001(\tB\004\342A\001\002\"\302\001\n"
           + "\026RunBuildTriggerRequest\0229\n"
           + "\004name\030\004 \001(\tB+\372A(\n"
-          + "&cloudbuild.googleapis.com/BuildTrigger\022\027\n\n"
-          + "project_id\030\001 \001(\tB\003\340A\002\022\027\n\n"
-          + "trigger_id\030\002 \001(\tB\003\340A\002\0229\n"
-          + "\006source\030\003 \001(\0132).google.devtools.cloudbuild.v1.RepoSource\"\364\001\n\r"
+          + "&cloudbuild.googleapis.com/BuildTrigger\022\030\n\n"
+          + "project_id\030\001 \001(\tB\004\342A\001\002\022\030\n\n"
+          + "trigger_id\030\002 \001(\tB\004\342A\001\002\0229\n"
+          + "\006source\030\003 \001(\0132).google.devtools.cloudbuild.v1.RepoSource\"\367\001\n\r"
           + "StorageSource\022\016\n"
-          + "\006bucket\030\001 \001(\t\022\023\n"
-          + "\006object\030\002 \001(\tB\003\340A\002\022\027\n\n"
-          + "generation\030\003 \001(\003B\003\340A\001\022W\n"
-          + "\016source_fetcher\030\005 \001(\0162:.goog"
-          + "le.devtools.cloudbuild.v1.StorageSource.SourceFetcherB\003\340A\001\"L\n\r"
+          + "\006bucket\030\001 \001(\t\022\024\n"
+          + "\006object\030\002 \001(\tB\004\342A\001\002\022\030\n\n"
+          + "generation\030\003 \001(\003B\004\342A\001\001\022X\n"
+          + "\016source_fetcher\030\005 \001(\016"
+          + "2:.google.devtools.cloudbuild.v1.StorageSource.SourceFetcherB\004\342A\001\001\"L\n\r"
           + "SourceFetcher\022\036\n"
           + "\032SOURCE_FETCHER_UNSPECIFIED\020\000\022\n\n"
           + "\006GSUTIL\020\001\022\017\n"
-          + "\013GCS_FETCHER\020\002\"F\n"
-          + "\tGitSource\022\020\n"
-          + "\003url\030\001 \001(\tB\003\340A\002\022\020\n"
-          + "\003dir\030\005 \001(\tB\003\340A\001\022\025\n"
-          + "\010revision\030\006 \001(\tB\003\340A\001\"\307\002\n\n"
-          + "RepoSource\022\027\n\n"
-          + "project_id\030\001 \001(\tB\003\340A\001\022\026\n"
-          + "\trepo_name\030\002 \001(\tB\003\340A\002\022\025\n"
+          + "\013GCS_FETCHER\020\002\"I\n"
+          + "\tGitSource\022\021\n"
+          + "\003url\030\001 \001(\tB\004\342A\001\002\022\021\n"
+          + "\003dir\030\005 \001(\tB\004\342A\001\001\022\026\n"
+          + "\010revision\030\006 \001(\tB\004\342A\001\001\"\314\002\n\n"
+          + "RepoSource\022\030\n\n"
+          + "project_id\030\001 \001(\tB\004\342A\001\001\022\027\n"
+          + "\trepo_name\030\002 \001(\tB\004\342A\001\002\022\025\n"
           + "\013branch_name\030\003 \001(\tH\000\022\022\n"
           + "\010tag_name\030\004 \001(\tH\000\022\024\n\n"
-          + "commit_sha\030\005 \001(\tH\000\022\020\n"
-          + "\003dir\030\007 \001(\tB\003\340A\001\022\031\n"
-          + "\014invert_regex\030\010 \001(\010B\003\340A\001\022X\n\r"
-          + "substitutions\030\t"
-          + " \003(\0132<.google.devtools.cloudbuild.v1.RepoSource.SubstitutionsEntryB\003\340A\001\0324\n"
+          + "commit_sha\030\005 \001(\tH\000\022\021\n"
+          + "\003dir\030\007 \001(\tB\004\342A\001\001\022\032\n"
+          + "\014invert_regex\030\010 \001(\010B\004\342A\001\001\022Y\n"
+          + "\r"
+          + "substitutions\030\t \003(\0132<.google.devtools.c"
+          + "loudbuild.v1.RepoSource.SubstitutionsEntryB\004\342A\001\001\0324\n"
           + "\022SubstitutionsEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
           + "\005value\030\002 \001(\t:\0028\001B\n\n"
-          + "\010revision\"U\n"
-          + "\025StorageSourceManifest\022\023\n"
-          + "\006bucket\030\001 \001(\tB\003\340A\002\022\023\n"
-          + "\006object\030\002 \001(\tB\003\340A\002\022\022\n\n"
-          + "generation\030\003 \001(\003\"\200\001\n"
-          + "\023ConnectedRepository\022@\n\n"
-          + "repository\030\001 \001(\tB,\340A\002\372A&\n"
-          + "$cloudbuild.googleapis.com/Repository\022\020\n"
-          + "\003dir\030\002 \001(\tB\003\340A\001\022\025\n"
-          + "\010revision\030\003 \001(\tB\003\340A\002\"\216\003\n"
+          + "\010revision\"W\n"
+          + "\025StorageSourceManifest\022\024\n"
+          + "\006bucket\030\001 \001(\tB\004\342A\001\002\022\024\n"
+          + "\006object\030\002 \001(\tB\004\342A\001\002\022\022\n\n"
+          + "generation\030\003 \001(\003\"\203\001\n"
+          + "\023ConnectedRepository\022A\n\n"
+          + "repository\030\001 \001(\tB-\342A\001\002\372A&\n"
+          + "$cloudbuild.googleapis.com/Repository\022\021\n"
+          + "\003dir\030\002 \001(\tB\004\342A\001\001\022\026\n"
+          + "\010revision\030\003 \001(\tB\004\342A\001\002\"\352\003\n"
           + "\006Source\022F\n"
-          + "\016storage_source\030\002 \001(\0132,.google"
-          + ".devtools.cloudbuild.v1.StorageSourceH\000\022@\n"
-          + "\013repo_source\030\003"
-          + " \001(\0132).google.devtools.cloudbuild.v1.RepoSourceH\000\022>\n\n"
+          + "\016storage_source\030\002"
+          + " \001(\0132,.google.devtools.cloudbuild.v1.StorageSourceH\000\022@\n"
+          + "\013repo_source\030\003 \001("
+          + "\0132).google.devtools.cloudbuild.v1.RepoSourceH\000\022>\n\n"
           + "git_source\030\005 \001(\0132(.google.devtools.cloudbuild.v1.GitSourceH\000\022W\n"
-          + "\027storage_source_manifest\030\010 \001"
-          + "(\01324.google.devtools.cloudbuild.v1.StorageSourceManifestH\000\022W\n"
-          + "\024connected_repository\030\t"
-          + " \001(\01322.google.devtools.cloudbuild.v1.ConnectedRepositoryB\003\340A\001H\000B\010\n"
-          + "\006source\"\225\001\n\n"
+          + "\027storage_source_manifest\030\010 \001(\01324.google.devtool"
+          + "s.cloudbuild.v1.StorageSourceManifestH\000\022X\n"
+          + "\024connected_repository\030\t \001(\01322.google.d"
+          + "evtools.cloudbuild.v1.ConnectedRepositoryB\004\342A\001\001H\000\022Y\n"
+          + "\030developer_connect_config\030\n"
+          + " \001(\01325.google.devtools.cloudbuild.v1.DeveloperConnectConfigH\000B\010\n"
+          + "\006source\"\234\001\n"
+          + "\026DeveloperConnectConfig\022W\n"
+          + "\023git_repository_link\030\001 \001(\tB:\342A\001\002\372A3\n"
+          + "1developerconnect.googleapis.com/GitRepositoryLink\022\021\n"
+          + "\003dir\030\002 \001(\tB\004\342A\001\002\022\026\n"
+          + "\010revision\030\003 \001(\tB\004\342A\001\002\"\302\002\n\n"
           + "BuiltImage\022\014\n"
           + "\004name\030\001 \001(\t\022\016\n"
-          + "\006digest\030\003 \001(\t\022A\n"
+          + "\006digest\030\003 \001(\t\022B\n"
           + "\013push_timing\030\004"
-          + " \001(\0132\'.google.devtools.cloudbuild.v1.TimeSpanB\003\340A\003\022&\n"
-          + "\031artifact_registry_package\030\005 \001(\tB\003\340A\003\"\317\001\n"
+          + " \001(\0132\'.google.devtools.cloudbuild.v1.TimeSpanB\004\342A\001\003\022\'\n"
+          + "\031artifact_registry_package\030\005 \001(\tB\004\342A\001\003\022T\n"
+          + "\016oci_media_type\030\006"
+          + " \001(\01626.google.devtools.cloudbuild.v1.BuiltImage.OCIMediaTypeB\004\342A\001\003\"S\n"
+          + "\014OCIMediaType\022\036\n"
+          + "\032OCI_MEDIA_TYPE_UNSPECIFIED\020\000\022\022\n"
+          + "\016IMAGE_MANIFEST\020\001\022\017\n"
+          + "\013IMAGE_INDEX\020\002\"\321\001\n"
           + "\025UploadedPythonPackage\022\013\n"
           + "\003uri\030\001 \001(\t\022>\n"
-          + "\013file_hashes\030\002 \001(\0132).google.devtools.cloudbuild.v1.FileHashes\022A\n"
-          + "\013push_timing\030\003 \001(\0132\'.goog"
-          + "le.devtools.cloudbuild.v1.TimeSpanB\003\340A\003\022&\n"
-          + "\031artifact_registry_package\030\004 \001(\tB\003\340A\003\"\317\001\n"
+          + "\013file_hashes\030\002 \001(\0132).google.devtools.cloudbuild.v1.FileHashes\022B\n"
+          + "\013push_timing\030\003 \001(\0132\'"
+          + ".google.devtools.cloudbuild.v1.TimeSpanB\004\342A\001\003\022\'\n"
+          + "\031artifact_registry_package\030\004 \001(\tB\004\342A\001\003\"\321\001\n"
           + "\025UploadedMavenArtifact\022\013\n"
           + "\003uri\030\001 \001(\t\022>\n"
-          + "\013file_hashes\030\002 \001(\0132).google.devtools.cloudbuild.v1.FileHashes\022A\n"
-          + "\013push_timing\030\003 "
-          + "\001(\0132\'.google.devtools.cloudbuild.v1.TimeSpanB\003\340A\003\022&\n"
-          + "\031artifact_registry_package\030\004 \001(\tB\003\340A\003\"\312\001\n"
+          + "\013file_hashes\030\002 \001(\0132).google.devtools.cloudbuild.v1.FileHashes\022B\n"
+          + "\013push_timing\030\003"
+          + " \001(\0132\'.google.devtools.cloudbuild.v1.TimeSpanB\004\342A\001\003\022\'\n"
+          + "\031artifact_registry_package\030\004 \001(\tB\004\342A\001\003\"\314\001\n"
           + "\020UploadedGoModule\022\013\n"
           + "\003uri\030\001 \001(\t\022>\n"
-          + "\013file_hashes\030\002 \001(\0132).google.devtools.cloudbuild.v1.FileHashes\022A\n"
+          + "\013file_hashes\030\002 \001(\0132).google.devtools.cloudbuild.v1.FileHashes\022B\n"
           + "\013push_timing\030\003"
-          + " \001(\0132\'.google.devtools.cloudbuild.v1.TimeSpanB\003\340A\003\022&\n"
-          + "\031artifact_registry_package\030\004 \001(\tB\003\340A\003\"\314\001\n"
+          + " \001(\0132\'.google.devtools.cloudbuild.v1.TimeSpanB\004\342A\001\003\022\'\n"
+          + "\031artifact_registry_package\030\004 \001(\tB\004\342A\001\003\"\316\001\n"
           + "\022UploadedNpmPackage\022\013\n"
           + "\003uri\030\001 \001(\t\022>\n"
-          + "\013file_hashes\030\002 \001(\0132).google.devtools.cloudbuild.v1.FileHashes\022A\n"
+          + "\013file_hashes\030\002 \001(\0132).google.devtools.cloudbuild.v1.FileHashes\022B\n"
           + "\013push_timing\030\003"
-          + " \001(\0132\'.google.devtools.cloudbuild.v1.TimeSpanB\003\340A\003\022&\n"
-          + "\031artifact_registry_package\030\007 \001(\tB\003\340A\003\"\305\004\n"
+          + " \001(\0132\'.google.devtools.cloudbuild.v1.TimeSpanB\004\342A\001\003\022\'\n"
+          + "\031artifact_registry_package\030\007 \001(\tB\004\342A\001\003\"\251\003\n"
+          + "\027UploadedGenericArtifact\022\021\n"
+          + "\003uri\030\001 \001(\tB\004\342A\001\003\022M\n"
+          + "\024artifact_fingerprint\030\002 \001(\0132).google"
+          + ".devtools.cloudbuild.v1.FileHashesB\004\342A\001\003\022a\n"
+          + "\013file_hashes\030\003 \003(\0132F.google.devtools."
+          + "cloudbuild.v1.UploadedGenericArtifact.FileHashesEntryB\004\342A\001\003\022B\n"
+          + "\013push_timing\030\004 \001(\013"
+          + "2\'.google.devtools.cloudbuild.v1.TimeSpanB\004\342A\001\003\022\'\n"
+          + "\031artifact_registry_package\030\005 \001(\tB\004\342A\001\003\032\\\n"
+          + "\017FileHashesEntry\022\013\n"
+          + "\003key\030\001 \001(\t\0228\n"
+          + "\005value\030\002"
+          + " \001(\0132).google.devtools.cloudbuild.v1.FileHashes:\0028\001\"\205\005\n"
           + "\tBuildStep\022\014\n"
           + "\004name\030\001 \001(\t\022\013\n"
           + "\003env\030\002 \003(\t\022\014\n"
@@ -542,99 +756,128 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
           + "\010wait_for\030\006 \003(\t\022\022\n\n"
           + "entrypoint\030\007 \001(\t\022\022\n\n"
           + "secret_env\030\010 \003(\t\0226\n"
-          + "\007volumes\030\t \003(\0132%.google.devtools.cloudbuild.v1.Volume\022<\n"
+          + "\007volumes\030\t \003(\0132%.google.devtools.cloudbuild.v1.Volume\022=\n"
           + "\006timing\030\n"
-          + " \001(\0132\'.google.devtools.cloudbuild.v1.TimeSpanB\003\340A\003\022A\n"
+          + " \001(\0132\'.google.devtools.cloudbuild.v1.TimeSpanB\004\342A\001\003\022B\n"
           + "\013pull_timing\030\r"
-          + " \001(\0132\'.google.devtools.cloudbuild.v1.TimeSpanB\003\340A\003\022*\n"
-          + "\007timeout\030\013 \001(\0132\031.google.protobuf.Duration\022@\n"
+          + " \001(\0132\'.google.devtools.cloudbuild.v1.TimeSpanB\004\342A\001\003\022*\n"
+          + "\007timeout\030\013 \001(\0132\031.google.protobuf.Duration\022A\n"
           + "\006status\030\014"
-          + " \001(\0162+.google.devtools.cloudbuild.v1.Build.StatusB\003\340A\003\022\025\n\r"
-          + "allow_failure\030\016 \001(\010\022\026\n"
-          + "\texit_code\030\020 \001(\005B\003\340A\003\022\030\n"
+          + " \001(\0162+.google.devtools.cloudbuild.v1.Build.StatusB\004\342A\001\003\022\025\n\r"
+          + "allow_failure\030\016 \001(\010\022\027\n"
+          + "\texit_code\030\020 \001(\005B\004\342A\001\003\022\030\n"
           + "\020allow_exit_codes\030\022 \003(\005\022\016\n"
           + "\006script\030\023 \001(\t\022\"\n"
-          + "\025automap_substitutions\030\024 \001(\010H\000\210\001\001B\030\n"
-          + "\026_automap_substitutions\"$\n"
+          + "\025automap_substitutions\030\024 \001(\010H\000\210\001\001\022:\n"
+          + "\007results\030\025 \003(\0132).google.devtools.cloudbuild.v1.StepResultB\030\n"
+          + "\026_automap_substitutions\"c\n\n"
+          + "StepResult\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\002\022!\n"
+          + "\023attestation_content\030\002 \001(\tB\004\342A\001\001\022\036\n"
+          + "\020attestation_type\030\003 \001(\tB\004\342A\001\001\"$\n"
           + "\006Volume\022\014\n"
           + "\004name\030\001 \001(\t\022\014\n"
-          + "\004path\030\002 \001(\t\"\240\004\n"
+          + "\004path\030\002 \001(\t\"\217\007\n"
           + "\007Results\0229\n"
           + "\006images\030\002 \003(\0132).google.devtools.cloudbuild.v1.BuiltImage\022\031\n"
           + "\021build_step_images\030\003 \003(\t\022\031\n"
           + "\021artifact_manifest\030\004 \001(\t\022\025\n\r"
           + "num_artifacts\030\005 \001(\003\022\032\n"
-          + "\022build_step_outputs\030\006 \003(\014\022@\n"
+          + "\022build_step_outputs\030\006 \003(\014\022X\n"
+          + "\022build_step_results\030\017"
+          + " \003(\0132<.google.devtools.cloudbuild.v1.Results.BuildStepResultsEntry\022@\n"
           + "\017artifact_timing\030\007 \001(\0132\'.google.devtools.cloudbuild.v1.TimeSpan\022M\n"
-          + "\017python_packages\030\010 \003(\01324.google."
-          + "devtools.cloudbuild.v1.UploadedPythonPackage\022M\n"
-          + "\017maven_artifacts\030\t \003(\01324.google.d"
-          + "evtools.cloudbuild.v1.UploadedMavenArtifact\022H\n\n"
+          + "\017python_packages\030\010"
+          + " \003(\01324.google.devtools.cloudbuild.v1.UploadedPythonPackage\022M\n"
+          + "\017maven_artifacts\030\t"
+          + " \003(\01324.google.devtools.cloudbuild.v1.UploadedMavenArtifact\022I\n\n"
           + "go_modules\030\n"
-          + " \003(\0132/.google.devtools.cloudbuild.v1.UploadedGoModuleB\003\340A\001\022G\n"
-          + "\014npm_packages\030\014"
-          + " \003(\01321.google.devtools.cloudbuild.v1.UploadedNpmPackage\"`\n"
+          + " \003(\0132/.google.devtools.cloudbuild.v1.UploadedGoModuleB\004\342A\001\001\022G\n"
+          + "\014npm_packages\030\014 \003(\01321.g"
+          + "oogle.devtools.cloudbuild.v1.UploadedNpmPackage\022W\n"
+          + "\021generic_artifacts\030\021 \003(\01326.goo"
+          + "gle.devtools.cloudbuild.v1.UploadedGenericArtifactB\004\342A\001\003\022O\n"
+          + "\016resource_usage\030\022 \001(\013"
+          + "21.google.devtools.cloudbuild.v1.BuildResourceUsageB\004\342A\001\003\032h\n"
+          + "\025BuildStepResultsEntry\022\013\n"
+          + "\003key\030\001 \001(\t\022>\n"
+          + "\005value\030\002 \001(\0132/.google."
+          + "devtools.cloudbuild.v1.BuildStepResults:\0028\001\"\355\001\n"
+          + "\022BuildResourceUsage\022;\n"
+          + "\022total_cpu_duration\030\001"
+          + " \001(\0132\031.google.protobuf.DurationB\004\342A\001\003\022%\n"
+          + "\027average_cpu_utilization\030\002 \001(\002B\004\342A\001\003\022\"\n"
+          + "\024peak_cpu_utilization\030\003 \001(\002B\004\342A\001\003\022(\n"
+          + "\032average_memory_utilization\030\004 \001(\002B\004\342A\001\003\022%\n"
+          + "\027peak_memory_utilization\030\005 \001(\002B\004\342A\001\003\"\221\001\n"
+          + "\020BuildStepResults\022M\n"
+          + "\007results\030\001 \003("
+          + "\0132<.google.devtools.cloudbuild.v1.BuildStepResults.ResultsEntry\032.\n"
+          + "\014ResultsEntry\022\013\n"
+          + "\003key\030\001 \001(\t\022\r\n"
+          + "\005value\030\002 \001(\t:\0028\001\"`\n"
           + "\016ArtifactResult\022\020\n"
           + "\010location\030\001 \001(\t\022<\n"
-          + "\tfile_hash\030\002 \003(\0132).google.devtools.cloudbuild.v1.FileHashes\"\277\023\n"
-          + "\005Build\022\021\n"
-          + "\004name\030- \001(\tB\003\340A\003\022\017\n"
-          + "\002id\030\001 \001(\tB\003\340A\003\022\027\n\n"
-          + "project_id\030\020 \001(\tB\003\340A\003\022@\n"
+          + "\tfile_hash\030\002 \003(\0132).google.devtools.cloudbuild.v1.FileHashes\"\322\023\n"
+          + "\005Build\022\022\n"
+          + "\004name\030- \001(\tB\004\342A\001\003\022\020\n"
+          + "\002id\030\001 \001(\tB\004\342A\001\003\022\030\n\n"
+          + "project_id\030\020 \001(\tB\004\342A\001\003\022A\n"
           + "\006status\030\002"
-          + " \001(\0162+.google.devtools.cloudbuild.v1.Build.StatusB\003\340A\003\022\032\n\r"
-          + "status_detail\030\030 \001(\tB\003\340A\003\022:\n"
-          + "\006source\030\003"
-          + " \001(\0132%.google.devtools.cloudbuild.v1.SourceB\003\340A\001\0227\n"
-          + "\005steps\030\013 \003(\0132(.google.devtools.cloudbuild.v1.BuildStep\022<\n"
+          + " \001(\0162+.google.devtools.cloudbuild.v1.Build.StatusB\004\342A\001\003\022\033\n\r"
+          + "status_detail\030\030 \001(\tB\004\342A\001\003\022;\n"
+          + "\006source\030\003 \001(\0132%.go"
+          + "ogle.devtools.cloudbuild.v1.SourceB\004\342A\001\001\0227\n"
+          + "\005steps\030\013 \003(\0132(.google.devtools.cloudbuild.v1.BuildStep\022=\n"
           + "\007results\030\n"
-          + " \001(\0132&.google.devtools.cloudbuild.v1.ResultsB\003\340A\003\0224\n"
+          + " \001(\0132&.google.devtools.cloudbuild.v1.ResultsB\004\342A\001\003\0225\n"
           + "\013create_time\030\006"
-          + " \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0223\n\n"
-          + "start_time\030\007 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0224\n"
-          + "\013finish_time\030\010 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022*\n"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0224\n\n"
+          + "start_time\030\007 \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
+          + "\013finish_time\030\010"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022*\n"
           + "\007timeout\030\014 \001(\0132\031.google.protobuf.Duration\022\016\n"
           + "\006images\030\r"
           + " \003(\t\022,\n"
           + "\tqueue_ttl\030( \001(\0132\031.google.protobuf.Duration\022;\n"
           + "\tartifacts\030% \001(\0132(.google.devtools.cloudbuild.v1.Artifacts\022\023\n"
-          + "\013logs_bucket\030\023 \001(\t\022O\n"
+          + "\013logs_bucket\030\023 \001(\t\022P\n"
           + "\021source_provenance\030\025"
-          + " \001(\0132/.google.devtools.cloudbuild.v1.SourceProvenanceB\003\340A\003\022\035\n"
-          + "\020build_trigger_id\030\026 \001(\tB\003\340A\003\022<\n"
-          + "\007options\030\027 \001(\0132+.google.devtools.cloudbuild.v1.BuildOptions\022\024\n"
-          + "\007log_url\030\031 \001(\tB\003\340A\003\022N\n\r"
-          + "substitutions\030\035 \003(\013"
-          + "27.google.devtools.cloudbuild.v1.Build.SubstitutionsEntry\022\014\n"
+          + " \001(\0132/.google.devtools.cloudbuild.v1.SourceProvenanceB\004\342A\001\003\022\036\n"
+          + "\020build_trigger_id\030\026 \001(\tB\004\342A\001\003\022<\n"
+          + "\007options\030\027 \001(\0132+.google.devtools.cloudbuild.v1.BuildOptions\022\025\n"
+          + "\007log_url\030\031 \001(\tB\004\342A\001\003\022N\n\r"
+          + "substitutions\030\035"
+          + " \003(\01327.google.devtools.cloudbuild.v1.Build.SubstitutionsEntry\022\014\n"
           + "\004tags\030\037 \003(\t\0226\n"
-          + "\007secrets\030  \003(\0132%.google.devtools.cloudbuild.v1.Secret\022E\n"
-          + "\006timing\030! \003(\01320.google.devtool"
-          + "s.cloudbuild.v1.Build.TimingEntryB\003\340A\003\022C\n"
-          + "\010approval\030,"
-          + " \001(\0132,.google.devtools.cloudbuild.v1.BuildApprovalB\003\340A\003\022?\n"
+          + "\007secrets\030  \003(\0132%.google.devtools.cloudbuild.v1.Secret\022F\n"
+          + "\006timing\030! \003(\01320."
+          + "google.devtools.cloudbuild.v1.Build.TimingEntryB\004\342A\001\003\022D\n"
+          + "\010approval\030, \001(\0132,.google"
+          + ".devtools.cloudbuild.v1.BuildApprovalB\004\342A\001\003\022?\n"
           + "\017service_account\030* \001(\tB&\372A#\n"
           + "!iam.googleapis.com/ServiceAccount\022A\n"
-          + "\021available_secrets\030/ \001(\0132&.google.devtools.cloudbuild.v1.Secrets\022C\n"
-          + "\010warnings\0301"
-          + " \003(\0132,.google.devtools.cloudbuild.v1.Build.WarningB\003\340A\003\022A\n\n"
+          + "\021available_secrets\030/ \001(\0132&.google.devtools.cloudbuild.v1.Secrets\022D\n"
+          + "\010warnings\0301 \003(\0132,.goog"
+          + "le.devtools.cloudbuild.v1.Build.WarningB\004\342A\001\003\022B\n\n"
           + "git_config\0300"
-          + " \001(\0132(.google.devtools.cloudbuild.v1.GitConfigB\003\340A\001\022K\n"
-          + "\014failure_info\0303 \001(\01320."
-          + "google.devtools.cloudbuild.v1.Build.FailureInfoB\003\340A\003\022D\n"
-          + "\014dependencies\0308 \003(\0132).goo"
-          + "gle.devtools.cloudbuild.v1.DependencyB\003\340A\001\032\250\001\n"
+          + " \001(\0132(.google.devtools.cloudbuild.v1.GitConfigB\004\342A\001\001\022L\n"
+          + "\014failure_info\0303"
+          + " \001(\01320.google.devtools.cloudbuild.v1.Build.FailureInfoB\004\342A\001\003\022E\n"
+          + "\014dependencies\0308"
+          + " \003(\0132).google.devtools.cloudbuild.v1.DependencyB\004\342A\001\001\032\250\001\n"
           + "\007Warning\022\014\n"
           + "\004text\030\001 \001(\t\022G\n"
-          + "\010priority\030\002"
-          + " \001(\01625.google.devtools.cloudbuild.v1.Build.Warning.Priority\"F\n"
+          + "\010priority\030\002 \001(\01625.google.devt"
+          + "ools.cloudbuild.v1.Build.Warning.Priority\"F\n"
           + "\010Priority\022\030\n"
           + "\024PRIORITY_UNSPECIFIED\020\000\022\010\n"
           + "\004INFO\020\001\022\013\n"
           + "\007WARNING\020\002\022\t\n"
           + "\005ALERT\020\003\032\236\002\n"
           + "\013FailureInfo\022J\n"
-          + "\004type\030\001 "
-          + "\001(\0162<.google.devtools.cloudbuild.v1.Build.FailureInfo.FailureType\022\016\n"
+          + "\004type\030\001 \001(\0162<.google.devtool"
+          + "s.cloudbuild.v1.Build.FailureInfo.FailureType\022\016\n"
           + "\006detail\030\002 \001(\t\"\262\001\n"
           + "\013FailureType\022\034\n"
           + "\030FAILURE_TYPE_UNSPECIFIED\020\000\022\017\n"
@@ -649,8 +892,8 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
           + "\005value\030\002 \001(\t:\0028\001\032V\n"
           + "\013TimingEntry\022\013\n"
           + "\003key\030\001 \001(\t\0226\n"
-          + "\005value\030\002 \001(\0132"
-          + "\'.google.devtools.cloudbuild.v1.TimeSpan:\0028\001\"\231\001\n"
+          + "\005value\030\002"
+          + " \001(\0132\'.google.devtools.cloudbuild.v1.TimeSpan:\0028\001\"\231\001\n"
           + "\006Status\022\022\n"
           + "\016STATUS_UNKNOWN\020\000\022\013\n"
           + "\007PENDING\020\n"
@@ -663,20 +906,26 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
           + "\007TIMEOUT\020\006\022\r\n"
           + "\tCANCELLED\020\007\022\013\n"
           + "\007EXPIRED\020\t:\217\001\352A\213\001\n"
-          + "\037cloudbuild.googleapis.com/Build\022!projects/{project}/builds/{build}\0226pro"
-          + "jects/{project}/locations/{location}/builds/{build}*\006builds2\005build\"\356\003\n\n"
+          + "\037cloudbuild.googleapis.com/Build\022!projects/{project}"
+          + "/builds/{build}\0226projects/{project}/loca"
+          + "tions/{location}/builds/{build}*\006builds2\005build\"\243\005\n\n"
           + "Dependency\022\017\n"
           + "\005empty\030\001 \001(\010H\000\022S\n\n"
-          + "git_source\030\002 \001(\0132="
-          + ".google.devtools.cloudbuild.v1.Dependency.GitSourceDependencyH\000\032\352\001\n"
-          + "\023GitSourceDependency\022V\n\n"
-          + "repository\030\001 \001(\0132=.google.dev"
-          + "tools.cloudbuild.v1.Dependency.GitSourceRepositoryB\003\340A\002\022\025\n"
-          + "\010revision\030\002 \001(\tB\003\340A\002\022\037\n"
-          + "\022recurse_submodules\030\003 \001(\010B\003\340A\001\022\022\n"
-          + "\005depth\030\004 \001(\003B\003\340A\001\022\026\n"
-          + "\tdest_path\030\005 \001(\tB\003\340A\002\022\027\n\n"
-          + "fetch_tags\030\006 \001(\010B\003\340A\001\032\205\001\n"
+          + "git_source\030\002 \001(\0132=.google.devtools.clo"
+          + "udbuild.v1.Dependency.GitSourceDependencyH\000\022_\n"
+          + "\020generic_artifact\030\003 \001(\0132C.google.d"
+          + "evtools.cloudbuild.v1.Dependency.GenericArtifactDependencyH\000\032L\n"
+          + "\031GenericArtifactDependency\022\026\n"
+          + "\010resource\030\001 \001(\tB\004\342A\001\002\022\027\n"
+          + "\tdest_path\030\002 \001(\tB\004\342A\001\001\032\360\001\n"
+          + "\023GitSourceDependency\022W\n\n"
+          + "repository\030\001 \001(\0132=.google.devtools"
+          + ".cloudbuild.v1.Dependency.GitSourceRepositoryB\004\342A\001\002\022\026\n"
+          + "\010revision\030\002 \001(\tB\004\342A\001\002\022 \n"
+          + "\022recurse_submodules\030\003 \001(\010B\004\342A\001\001\022\023\n"
+          + "\005depth\030\004 \001(\003B\004\342A\001\001\022\027\n"
+          + "\tdest_path\030\005 \001(\tB\004\342A\001\002\022\030\n\n"
+          + "fetch_tags\030\006 \001(\010B\004\342A\001\001\032\205\001\n"
           + "\023GitSourceRepository\022\r\n"
           + "\003url\030\001 \001(\tH\000\022S\n"
           + "\021developer_connect\030\002 \001(\tB6\372A3\n"
@@ -684,81 +933,95 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
           + "\010repotypeB\005\n"
           + "\003dep\"\260\001\n"
           + "\tGitConfig\022A\n"
-          + "\004http\030\001 \001(\01323.google"
-          + ".devtools.cloudbuild.v1.GitConfig.HttpConfig\032`\n\n"
+          + "\004http\030\001 \001(\01323.googl"
+          + "e.devtools.cloudbuild.v1.GitConfig.HttpConfig\032`\n\n"
           + "HttpConfig\022R\n"
           + "\031proxy_secret_version_name\030\001 \001(\tB/\372A,\n"
-          + "*secretmanager.googleapis.com/SecretVersion\"\264\007\n"
+          + "*secretmanager.googleapis.com/SecretVersion\"\212\n\n"
           + "\tArtifacts\022\016\n"
           + "\006images\030\001 \003(\t\022I\n"
-          + "\007objects\030\002 \001(\01328.google.d"
-          + "evtools.cloudbuild.v1.Artifacts.ArtifactObjects\022O\n"
-          + "\017maven_artifacts\030\003 \003(\01326.googl"
-          + "e.devtools.cloudbuild.v1.Artifacts.MavenArtifact\022J\n\n"
-          + "go_modules\030\004 \003(\01321.google.de"
-          + "vtools.cloudbuild.v1.Artifacts.GoModuleB\003\340A\001\022O\n"
-          + "\017python_packages\030\005 \003(\01326.google.d"
-          + "evtools.cloudbuild.v1.Artifacts.PythonPackage\022I\n"
-          + "\014npm_packages\030\006 \003(\01323.google.dev"
-          + "tools.cloudbuild.v1.Artifacts.NpmPackage\032p\n"
+          + "\007objects\030\002 \001(\01328.google."
+          + "devtools.cloudbuild.v1.Artifacts.ArtifactObjects\022O\n"
+          + "\017maven_artifacts\030\003 \003(\01326.goog"
+          + "le.devtools.cloudbuild.v1.Artifacts.MavenArtifact\022K\n\n"
+          + "go_modules\030\004 \003(\01321.google.d"
+          + "evtools.cloudbuild.v1.Artifacts.GoModuleB\004\342A\001\001\022O\n"
+          + "\017python_packages\030\005 \003(\01326.google"
+          + ".devtools.cloudbuild.v1.Artifacts.PythonPackage\022I\n"
+          + "\014npm_packages\030\006 \003(\01323.google.d"
+          + "evtools.cloudbuild.v1.Artifacts.NpmPackage\022?\n"
+          + "\003oci\030\010"
+          + " \003(\0132,.google.devtools.cloudbuild.v1.Artifacts.OciB\004\342A\001\001\022Y\n"
+          + "\021generic_artifacts\030\t \003(\01328.google.devtools.cloudbu"
+          + "ild.v1.Artifacts.GenericArtifactB\004\342A\001\001\032q\n"
           + "\017ArtifactObjects\022\020\n"
           + "\010location\030\001 \001(\t\022\r\n"
-          + "\005paths\030\002 \003(\t\022<\n"
+          + "\005paths\030\002 \003(\t\022=\n"
           + "\006timing\030\003"
-          + " \001(\0132\'.google.devtools.cloudbuild.v1.TimeSpanB\003\340A\003\032n\n\r"
+          + " \001(\0132\'.google.devtools.cloudbuild.v1.TimeSpanB\004\342A\001\003\032\214\001\n\r"
           + "MavenArtifact\022\022\n\n"
-          + "repository\030\001 \001(\t\022\021\n"
-          + "\004path\030\002 \001(\tB\003\340A\001\022\023\n"
+          + "repository\030\001 \001(\t\022\022\n"
+          + "\004path\030\002 \001(\tB\004\342A\001\001\022\023\n"
           + "\013artifact_id\030\003 \001(\t\022\020\n"
           + "\010group_id\030\004 \001(\t\022\017\n"
-          + "\007version\030\005 \001(\t\032\277\001\n"
-          + "\010GoModule\022\034\n"
-          + "\017repository_name\030\001 \001(\tB\003\340A\001\022 \n"
-          + "\023repository_location\030\002 \001(\tB\003\340A\001\022\"\n"
-          + "\025repository_project_id\030\003 \001(\tB\003\340A\001\022\030\n"
-          + "\013source_path\030\004 \001(\tB\003\340A\001\022\030\n"
-          + "\013module_path\030\005 \001(\tB\003\340A\001\022\033\n"
-          + "\016module_version\030\006 \001(\tB\003\340A\001\0322\n\r"
-          + "PythonPackage\022\022\n"
-          + "\n"
+          + "\007version\030\005 \001(\t\022\033\n\r"
+          + "deploy_folder\030\007 \001(\tB\004\342A\001\001\032\305\001\n"
+          + "\010GoModule\022\035\n"
+          + "\017repository_name\030\001 \001(\tB\004\342A\001\001\022!\n"
+          + "\023repository_location\030\002 \001(\tB\004\342A\001\001\022#\n"
+          + "\025repository_project_id\030\003 \001(\tB\004\342A\001\001\022\031\n"
+          + "\013source_path\030\004 \001(\tB\004\342A\001\001\022\031\n"
+          + "\013module_path\030\005 \001(\tB\004\342A\001\001\022\034\n"
+          + "\016module_version\030\006 \001(\tB\004\342A\001\001\0322\n\r"
+          + "PythonPackage\022\022\n\n"
           + "repository\030\001 \001(\t\022\r\n"
-          + "\005paths\030\002 \003(\t\032;\n\n"
+          + "\005paths\030\002 \003(\t\032<\n\n"
           + "NpmPackage\022\022\n\n"
-          + "repository\030\001 \001(\t\022\031\n"
-          + "\014package_path\030\002 \001(\tB\003\340A\001\"h\n"
+          + "repository\030\001 \001(\t\022\032\n"
+          + "\014package_path\030\002 \001(\tB\004\342A\001\001\032J\n"
+          + "\003Oci\022\022\n"
+          + "\004file\030\001 \001(\tB\004\342A\001\002\022\033\n"
+          + "\r"
+          + "registry_path\030\002 \001(\tB\004\342A\001\002\022\022\n"
+          + "\004tags\030\003 \003(\tB\004\342A\001\001\032D\n"
+          + "\017GenericArtifact\022\033\n\r"
+          + "registry_path\030\001 \001(\tB\004\342A\001\002\022\024\n"
+          + "\006folder\030\002 \001(\tB\004\342A\001\002\"h\n"
           + "\010TimeSpan\022.\n\n"
           + "start_time\030\001 \001(\0132\032.google.protobuf.Timestamp\022,\n"
           + "\010end_time\030\002 \001(\0132\032.google.protobuf.Timestamp\"M\n"
           + "\026BuildOperationMetadata\0223\n"
-          + "\005build\030\001 \001(\0132$.google.devtools.cloudbuild.v1.Build\"\357\004\n"
+          + "\005build\030\001 \001(\0132$.google.devtools.cloudbuild.v1.Build\"\362\004\n"
           + "\020SourceProvenance\022M\n"
-          + "\027resolved_storage_source\030\003"
-          + " \001(\0132,.google.devtools.cloudbuild.v1.StorageSource\022G\n"
+          + "\027resolved_storage_source\030\003 \001(\0132,.go"
+          + "ogle.devtools.cloudbuild.v1.StorageSource\022G\n"
           + "\024resolved_repo_source\030\006"
           + " \001(\0132).google.devtools.cloudbuild.v1.RepoSource\022^\n"
-          + " resolved_storage_source_manifest\030\t"
-          + " \001(\01324.google.devtools.cloudbuild.v1.StorageSourceManifest\022^\n"
+          + " resolved_storage_source_manifest\030\t \001(\01324.g"
+          + "oogle.devtools.cloudbuild.v1.StorageSourceManifest\022_\n"
           + "\035resolved_connected_repository\030\n"
-          + " \001(\01322.google.devtools.cloudbuild.v1.ConnectedRepositoryB\003\340A\003\022J\n"
-          + "\023resolved_git_source\030\013 \001(\0132(.googl"
-          + "e.devtools.cloudbuild.v1.GitSourceB\003\340A\003\022Y\n"
-          + "\013file_hashes\030\004 \003(\0132?.google.devtools.c"
-          + "loudbuild.v1.SourceProvenance.FileHashesEntryB\003\340A\003\032\\\n"
+          + " \001(\01322.google.devtools.cloudbuild.v1.ConnectedRepositoryB\004\342A\001\003\022K\n"
+          + "\023resolved_git_source\030\013"
+          + " \001(\0132(.google.devtools.cloudbuild.v1.GitSourceB\004\342A\001\003\022Z\n"
+          + "\013file_hashes\030\004"
+          + " \003(\0132?.google.devtools.cloudbuild.v1.SourceProvenance.FileHashesEntryB\004\342A\001\003\032\\\n"
           + "\017FileHashesEntry\022\013\n"
           + "\003key\030\001 \001(\t\0228\n"
-          + "\005value\030\002"
-          + " \001(\0132).google.devtools.cloudbuild.v1.FileHashes:\0028\001\"D\n\n"
+          + "\005value\030\002 "
+          + "\001(\0132).google.devtools.cloudbuild.v1.FileHashes:\0028\001\"D\n\n"
           + "FileHashes\0226\n"
-          + "\tfile_hash\030\001 \003(\0132#.google.devtools.cloudbuild.v1.Hash\"\232\001\n"
+          + "\tfile_hash\030\001 \003(\0132#.google.devtools.cloudbuild.v1.Hash\"\255\001\n"
           + "\004Hash\022:\n"
           + "\004type\030\001 \001(\0162,.google.devtools.cloudbuild.v1.Hash.HashType\022\r\n"
-          + "\005value\030\002 \001(\014\"G\n"
+          + "\005value\030\002 \001(\014\"Z\n"
           + "\010HashType\022\010\n"
           + "\004NONE\020\000\022\n\n"
           + "\006SHA256\020\001\022\007\n"
           + "\003MD5\020\002\022\020\n"
           + "\014GO_MODULE_H1\020\003\022\n\n"
-          + "\006SHA512\020\004\"\222\001\n"
+          + "\006SHA512\020\004\022\021\n"
+          + "\r"
+          + "DIRSUM_SHA256\020\005\"\222\001\n"
           + "\007Secrets\022J\n"
           + "\016secret_manager\030\001"
           + " \003(\01322.google.devtools.cloudbuild.v1.SecretManagerSecret\022;\n"
@@ -766,8 +1029,8 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
           + "\014InlineSecret\022<\n"
           + "\014kms_key_name\030\001 \001(\tB&\372A#\n"
           + "!cloudkms.googleapis.com/CryptoKey\022H\n"
-          + "\007env_map\030\002"
-          + " \003(\01327.google.devtools.cloudbuild.v1.InlineSecret.EnvMapEntry\032-\n"
+          + "\007env_map\030\002 \003(\01327.google.devtools."
+          + "cloudbuild.v1.InlineSecret.EnvMapEntry\032-\n"
           + "\013EnvMapEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
           + "\005value\030\002 \001(\014:\0028\001\"i\n"
@@ -777,45 +1040,46 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
           + "\003env\030\002 \001(\t\"\232\001\n"
           + "\006Secret\022\024\n"
           + "\014kms_key_name\030\001 \001(\t\022H\n\n"
-          + "secret_env\030\003 \003(\013"
-          + "24.google.devtools.cloudbuild.v1.Secret.SecretEnvEntry\0320\n"
+          + "secret_env\030\003"
+          + " \003(\01324.google.devtools.cloudbuild.v1.Secret.SecretEnvEntry\0320\n"
           + "\016SecretEnvEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
-          + "\005value\030\002 \001(\014:\0028\001\"\235\001\n"
+          + "\005value\030\002 \001(\014:\0028\001\"\237\001\n"
           + "\022CreateBuildRequest\0224\n"
-          + "\006parent\030\004 \001(\tB$\372A!\022\037cloudbuild.googleapis.com/Build\022\027\n\n"
-          + "project_id\030\001 \001(\tB\003\340A\002\0228\n"
-          + "\005build\030\002 \001(\0132$.google.devtools.cloudbuild.v1.BuildB\003\340A\002\"o\n"
+          + "\006parent\030\004 \001(\tB$\372A!\022\037cloudbuild.googleapis.com/Build\022\030\n\n"
+          + "project_id\030\001 \001(\tB\004\342A\001\002\0229\n"
+          + "\005build\030\002"
+          + " \001(\0132$.google.devtools.cloudbuild.v1.BuildB\004\342A\001\002\"q\n"
           + "\017GetBuildRequest\0222\n"
           + "\004name\030\004 \001(\tB$\372A!\n"
-          + "\037cloudbuild.googleapis.com/Build\022\027\n\n"
-          + "project_id\030\001 \001(\tB\003\340A\002\022\017\n"
-          + "\002id\030\002 \001(\tB\003\340A\002\"\231\001\n"
+          + "\037cloudbuild.googleapis.com/Build\022\030\n\n"
+          + "project_id\030\001 \001(\tB\004\342A\001\002\022\020\n"
+          + "\002id\030\002 \001(\tB\004\342A\001\002\"\232\001\n"
           + "\021ListBuildsRequest\0224\n"
-          + "\006parent\030\t \001(\tB$\372A!\022\037cloudbuild.googleapis.com/Build\022\027\n\n"
-          + "project_id\030\001 \001(\tB\003\340A\002\022\021\n"
+          + "\006parent\030\t \001(\tB$\372A!\022\037cloudbuild.googleapis.com/Build\022\030\n\n"
+          + "project_id\030\001 \001(\tB\004\342A\001\002\022\021\n"
           + "\tpage_size\030\002 \001(\005\022\022\n\n"
           + "page_token\030\003 \001(\t\022\016\n"
           + "\006filter\030\010 \001(\t\"c\n"
           + "\022ListBuildsResponse\0224\n"
           + "\006builds\030\001 \003(\0132$.google.devtools.cloudbuild.v1.Build\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\"r\n"
+          + "\017next_page_token\030\002 \001(\t\"t\n"
           + "\022CancelBuildRequest\0222\n"
           + "\004name\030\004 \001(\tB$\372A!\n"
-          + "\037cloudbuild.googleapis.com/Build\022\027\n\n"
-          + "project_id\030\001 \001(\tB\003\340A\002\022\017\n"
-          + "\002id\030\002 \001(\tB\003\340A\002\"p\n"
-          + "\023ApproveBuildRequest\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\002\022F\n"
-          + "\017approval_result\030\002"
-          + " \001(\0132-.google.devtools.cloudbuild.v1.ApprovalResult\"\267\002\n\r"
-          + "BuildApproval\022F\n"
-          + "\005state\030\001"
-          + " \001(\01622.google.devtools.cloudbuild.v1.BuildApproval.StateB\003\340A\003\022B\n"
+          + "\037cloudbuild.googleapis.com/Build\022\030\n\n"
+          + "project_id\030\001 \001(\tB\004\342A\001\002\022\020\n"
+          + "\002id\030\002 \001(\tB\004\342A\001\002\"q\n"
+          + "\023ApproveBuildRequest\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\002\022F\n"
+          + "\017approval_result\030\002 \001(\0132-.google."
+          + "devtools.cloudbuild.v1.ApprovalResult\"\272\002\n\r"
+          + "BuildApproval\022G\n"
+          + "\005state\030\001 \001(\01622.google."
+          + "devtools.cloudbuild.v1.BuildApproval.StateB\004\342A\001\003\022C\n"
           + "\006config\030\002"
-          + " \001(\0132-.google.devtools.cloudbuild.v1.ApprovalConfigB\003\340A\003\022B\n"
-          + "\006result\030\003 \001(\0132-"
-          + ".google.devtools.cloudbuild.v1.ApprovalResultB\003\340A\003\"V\n"
+          + " \001(\0132-.google.devtools.cloudbuild.v1.ApprovalConfigB\004\342A\001\003\022C\n"
+          + "\006result\030\003"
+          + " \001(\0132-.google.devtools.cloudbuild.v1.ApprovalResultB\004\342A\001\003\"V\n"
           + "\005State\022\025\n"
           + "\021STATE_UNSPECIFIED\020\000\022\013\n"
           + "\007PENDING\020\001\022\014\n"
@@ -823,113 +1087,153 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
           + "\010REJECTED\020\003\022\r\n"
           + "\tCANCELLED\020\005\"+\n"
           + "\016ApprovalConfig\022\031\n"
-          + "\021approval_required\030\001 \001(\010\"\240\002\n"
-          + "\016ApprovalResult\022\035\n"
-          + "\020approver_account\030\002 \001(\tB\003\340A\003\0226\n\r"
-          + "approval_time\030\003 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022M\n"
-          + "\010decision\030\004 \001(\01626.google.dev"
-          + "tools.cloudbuild.v1.ApprovalResult.DecisionB\003\340A\002\022\024\n"
-          + "\007comment\030\005 \001(\tB\003\340A\001\022\020\n"
-          + "\003url\030\006 \001(\tB\003\340A\001\"@\n"
+          + "\021approval_required\030\001 \001(\010\"\245\002\n"
+          + "\016ApprovalResult\022\036\n"
+          + "\020approver_account\030\002 \001(\tB\004\342A\001\003\0227\n\r"
+          + "approval_time\030\003"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022N\n"
+          + "\010decision\030\004"
+          + " \001(\01626.google.devtools.cloudbuild.v1.ApprovalResult.DecisionB\004\342A\001\002\022\025\n"
+          + "\007comment\030\005 \001(\tB\004\342A\001\001\022\021\n"
+          + "\003url\030\006 \001(\tB\004\342A\001\001\"@\n"
           + "\010Decision\022\030\n"
           + "\024DECISION_UNSPECIFIED\020\000\022\014\n"
           + "\010APPROVED\020\001\022\014\n"
-          + "\010REJECTED\020\002\"\256\002\n\r"
+          + "\010REJECTED\020\002\"\207\003\n\r"
           + "GitRepoSource\022\013\n"
           + "\003uri\030\001 \001(\t\022?\n\n"
           + "repository\030\006 \001(\tB)\372A&\n"
           + "$cloudbuild.googleapis.com/RepositoryH\000\022\013\n"
           + "\003ref\030\002 \001(\t\022H\n"
-          + "\trepo_type\030\003 \001"
-          + "(\01625.google.devtools.cloudbuild.v1.GitFileSource.RepoType\022Y\n"
+          + "\trepo_type\030\003 \001(\01625.google.devtool"
+          + "s.cloudbuild.v1.GitFileSource.RepoType\022Y\n"
           + "\030github_enterprise_config\030\004 \001(\tB5\372A2\n"
-          + "0cloudbuild.googleapis.com/GithubEnterpriseConfigH\001B\010\n"
+          + "0cloudbuild.googleapis.com/GithubEnterpriseConfigH\001\022W\n"
+          + "\027bitbucket_server_config\030\005 \001(\tB4\372A1\n"
+          + "/cloudbuild.googleapis.com/BitbucketServerConfigH\001B\010\n"
           + "\006sourceB\023\n"
-          + "\021enterprise_config\"\247\003\n\r"
+          + "\021enterprise_config\"\225\004\n\r"
           + "GitFileSource\022\014\n"
           + "\004path\030\001 \001(\t\022\013\n"
           + "\003uri\030\002 \001(\t\022?\n\n"
           + "repository\030\007 \001(\tB)\372A&\n"
           + "$cloudbuild.googleapis.com/RepositoryH\000\022H\n"
-          + "\trepo_type\030\003 \001(\01625.google.de"
-          + "vtools.cloudbuild.v1.GitFileSource.RepoType\022\020\n"
+          + "\trepo_type\030\003"
+          + " \001(\01625.google.devtools.cloudbuild.v1.GitFileSource.RepoType\022\020\n"
           + "\010revision\030\004 \001(\t\022Y\n"
           + "\030github_enterprise_config\030\005 \001(\tB5\372A2\n"
-          + "0cloudbuild.googleapis.com/GithubEnterpriseConfigH\001\"d\n"
+          + "0cloudbuild.googleapis.com/GithubEnterpriseConfigH\001\022W\n"
+          + "\027bitbucket_server_config\030\006 \001(\tB4\372A1\n"
+          + "/cloudbuild.googleapis.com/BitbucketServerConfigH\001\"y\n"
           + "\010RepoType\022\013\n"
           + "\007UNKNOWN\020\000\022\035\n"
           + "\031CLOUD_SOURCE_REPOSITORIES\020\001\022\n\n"
           + "\006GITHUB\020\002\022\024\n"
           + "\020BITBUCKET_SERVER\020\003\022\n\n"
-          + "\006GITLAB\020\004B\010\n"
+          + "\006GITLAB\020\004\022\023\n"
+          + "\017BITBUCKET_CLOUD\020\005B\010\n"
           + "\006sourceB\023\n"
-          + "\021enterprise_config\"\322\t\n"
+          + "\021enterprise_config\"\333\r\n"
           + "\014BuildTrigger\022\025\n\r"
-          + "resource_name\030\" \001(\t\022\017\n"
-          + "\002id\030\001 \001(\tB\003\340A\003\022\023\n"
+          + "resource_name\030\" \001(\t\022\020\n"
+          + "\002id\030\001 \001(\tB\004\342A\001\003\022\023\n"
           + "\013description\030\n"
           + " \001(\t\022\014\n"
           + "\004name\030\025 \001(\t\022\014\n"
           + "\004tags\030\023 \003(\t\022C\n"
-          + "\020trigger_template\030\007"
-          + " \001(\0132).google.devtools.cloudbuild.v1.RepoSource\022A\n"
+          + "\020trigger_template\030\007 \001(\0132)"
+          + ".google.devtools.cloudbuild.v1.RepoSource\022A\n"
           + "\006github\030\r"
           + " \001(\01321.google.devtools.cloudbuild.v1.GitHubEventsConfig\022B\n\r"
           + "pubsub_config\030\035 \001(\0132+.google.devtools.cloudbuild.v1.PubsubConfig\022D\n"
-          + "\016webhook_config\030\037"
-          + " \001(\0132,.google.devtools.cloudbuild.v1.WebhookConfig\022\024\n\n"
+          + "\016webhook_config\030\037 \001(\013"
+          + "2,.google.devtools.cloudbuild.v1.WebhookConfig\022d\n"
+          + "\037bitbucket_server_trigger_config\030 "
+          + " \001(\0132;.google.devtools.cloudbuild.v1.BitbucketServerTriggerConfig\022\024\n\n"
           + "autodetect\030\022 \001(\010H\000\0225\n"
           + "\005build\030\004 \001(\0132$.google.devtools.cloudbuild.v1.BuildH\000\022\022\n"
           + "\010filename\030\010 \001(\tH\000\022G\n"
-          + "\017git_file_source\030\030"
-          + " \001(\0132,.google.devtools.cloudbuild.v1.GitFileSourceH\000\0224\n"
+          + "\017git_file_source\030\030 \001(\0132,.google."
+          + "devtools.cloudbuild.v1.GitFileSourceH\000\0225\n"
           + "\013create_time\030\005"
-          + " \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022\020\n"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022\020\n"
           + "\010disabled\030\t \001(\010\022U\n\r"
-          + "substitutions\030\013"
-          + " \003(\0132>.google.devtools.cloudbuild.v1.BuildTrigger.SubstitutionsEntry\022\025\n\r"
+          + "substitutions\030\013 \003(\0132>.google.devtools.cloudbu"
+          + "ild.v1.BuildTrigger.SubstitutionsEntry\022\025",
+      "\n\r"
           + "ignored_files\030\017 \003(\t\022\026\n"
-          + "\016included_files\030\020 \003(\t\022\023\n"
-          + "\006filter\030\036 \001(\tB\003\340A\001\022E\n"
+          + "\016included_files\030\020 \003(\t\022E\n"
           + "\017source_to_build\030\032"
-          + " \001(\0132,.google.devtools.cloudbuild.v1.GitRepoSource\022?\n"
+          + " \001(\0132,.google.devtools.cloudbuild.v1.GitRepoSource\022F\n"
+          + "\017approval_config\030\034"
+          + " \001(\0132-.google.devtools.cloudbuild.v1.ApprovalConfig\022\016\n"
+          + "\006filter\030\036 \001(\t\022?\n"
           + "\017service_account\030! \001(\tB&\372A#\n"
-          + "!iam.googleapis.com/ServiceAccount\022U\n"
-          + "\027repository_event_config\030\' \001(\01324.google"
-          + ".devtools.cloudbuild.v1.RepositoryEventConfig\0324\n"
+          + "!iam.googleapis.com/ServiceAccount\022<\n\n"
+          + "event_type\030% \001(\0162(.google.devtools.cloudbuild.v1.EventType\022X\n"
+          + "\022include_build_logs\030& \001(\0162"
+          + "<.google.devtools.cloudbuild.v1.BuildTrigger.IncludeBuildLogs\022U\n"
+          + "\027repository_event_config\030\'"
+          + " \001(\01324.google.devtools.cloudbuild.v1.RepositoryEventConfig\022h\n"
+          + "\036developer_connect_event_config\030( \001(\0132:.google.de"
+          + "vtools.cloudbuild.v1.DeveloperConnectEventConfigB\004\342A\001\001\0324\n"
           + "\022SubstitutionsEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
-          + "\005value\030\002 \001(\t:\0028\001:\242\001\352A\236\001\n"
-          + "&cloudbuild.googleapis.com/BuildTrigger\022%projects/{pr"
-          + "oject}/triggers/{trigger}\022:projects/{pro"
-          + "ject}/locations/{location}/triggers/{trigger}*\010triggers2\007triggerB\020\n"
-          + "\016build_template\"\265\003\n"
+          + "\005value\030\002 \001(\t:\0028\001\"Z\n"
+          + "\020IncludeBuildLogs\022\"\n"
+          + "\036INCLUDE_BUILD_LOGS_UNSPECIFIED\020\000\022\"\n"
+          + "\036INCLUDE_BUILD_LOGS_WITH_STATUS\020\001:\242\001\352A\236\001\n"
+          + "&cloudbuild.googleapis.com/BuildTrigger\022%projects/{project}/triggers/{tr"
+          + "igger}\022:projects/{project}/locations/{lo"
+          + "cation}/triggers/{trigger}*\010triggers2\007triggerB\020\n"
+          + "\016build_template\"\347\003\n"
           + "\025RepositoryEventConfig\022=\n\n"
           + "repository\030\001 \001(\tB)\372A&\n"
-          + "$cloudbuild.googleapis.com/Repository\022a\n"
-          + "\017repository_type\030\002 \001(\0162C.g"
-          + "oogle.devtools.cloudbuild.v1.RepositoryEventConfig.RepositoryTypeB\003\340A\003\022H\n"
-          + "\014pull_request\030\003"
-          + " \001(\01320.google.devtools.cloudbuild.v1.PullRequestFilterH\000\0229\n"
-          + "\004push\030\004 \001(\0132).google.devtools.cloudbuild.v1.PushFilterH\000\"k\n"
+          + "$cloudbuild.googleapis.com/Repository\022b\n"
+          + "\017repository_type\030\002 \001(\0162C.google.devtools.clou"
+          + "dbuild.v1.RepositoryEventConfig.RepositoryTypeB\004\342A\001\003\022H\n"
+          + "\014pull_request\030\003 \001(\01320.goo"
+          + "gle.devtools.cloudbuild.v1.PullRequestFilterH\000\0229\n"
+          + "\004push\030\004 \001(\0132).google.devtools.cloudbuild.v1.PushFilterH\000\"\233\001\n"
           + "\016RepositoryType\022\037\n"
           + "\033REPOSITORY_TYPE_UNSPECIFIED\020\000\022\n\n"
           + "\006GITHUB\020\001\022\025\n"
           + "\021GITHUB_ENTERPRISE\020\002\022\025\n"
-          + "\021GITLAB_ENTERPRISE\020\003B\010\n"
-          + "\006filter\"\334\001\n"
+          + "\021GITLAB_ENTERPRISE\020\003\022\031\n"
+          + "\025BITBUCKET_DATA_CENTER\020\004\022\023\n"
+          + "\017BITBUCKET_CLOUD\020\005B\010\n"
+          + "\006filter\"\271\004\n"
+          + "\033DeveloperConnectEventConfig\022W\n"
+          + "\023git_repository_link\030\001 \001(\tB:\342A\001\002\372A3\n"
+          + "1developerconnect.googleapis.com/GitRepositoryLink\022x\n"
+          + "\030git_repository_link_type\030\002 \001(\0162P.google.de"
+          + "vtools.cloudbuild.v1.DeveloperConnectEventConfig.GitRepositoryLinkTypeB\004\342A\001\003\022H\n"
+          + "\014pull_request\030\003"
+          + " \001(\01320.google.devtools.cloudbuild.v1.PullRequestFilterH\000\0229\n"
+          + "\004push\030\004 \001(\0132).google.devtools.cloudbuild.v1.PushFilterH\000\"\267\001\n"
+          + "\025GitRepositoryLinkType\022(\n"
+          + "$GIT_REPOSITORY_LINK_TYPE_UNSPECIFIED\020\000\022\n\n"
+          + "\006GITHUB\020\001\022\025\n"
+          + "\021GITHUB_ENTERPRISE\020\002\022\n\n"
+          + "\006GITLAB\020\003\022\025\n"
+          + "\021GITLAB_ENTERPRISE\020\004\022\031\n"
+          + "\025BITBUCKET_DATA_CENTER\020\005\022\023\n"
+          + "\017BITBUCKET_CLOUD\020\006B\010\n"
+          + "\006filter\"\205\002\n"
           + "\022GitHubEventsConfig\022\033\n"
           + "\017installation_id\030\001 \001(\003B\002\030\001\022\r\n"
           + "\005owner\030\006 \001(\t\022\014\n"
           + "\004name\030\007 \001(\t\022H\n"
-          + "\014pull_request\030\004"
-          + " \001(\01320.google.devtools.cloudbuild.v1.PullRequestFilterH\000\0229\n"
-          + "\004push\030\005 \001(\0132).google.devtools.cloudbuild.v1.PushFilterH\000B\007\n"
-          + "\005event\"\202\003\n"
-          + "\014PubsubConfig\022@\n"
-          + "\014subscription\030\001 \001(\tB*\340A\003\372A$\n"
-          + "\"pubsub.googleapis.com/Subscription\0222\n"
-          + "\005topic\030\002 \001(\tB#\340A\001\372A\035\n"
+          + "\014pull_request\030\004 \001(\01320.google.de"
+          + "vtools.cloudbuild.v1.PullRequestFilterH\000\0229\n"
+          + "\004push\030\005 \001(\0132).google.devtools.cloudbuild.v1.PushFilterH\000\022\'\n"
+          + "\037enterprise_config_resource_name\030\n"
+          + " \001(\tB\007\n"
+          + "\005event\"\204\003\n"
+          + "\014PubsubConfig\022A\n"
+          + "\014subscription\030\001 \001(\tB+\342A\001\003\372A$\n"
+          + "\"pubsub.googleapis.com/Subscription\0223\n"
+          + "\005topic\030\002 \001(\tB$\342A\001\001\372A\035\n"
           + "\033pubsub.googleapis.com/Topic\022E\n"
           + "\025service_account_email\030\003 \001(\tB&\372A#\n"
           + "!iam.googleapis.com/ServiceAccount\022@\n"
@@ -939,20 +1243,31 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
           + "\002OK\020\001\022\030\n"
           + "\024SUBSCRIPTION_DELETED\020\002\022\021\n\r"
           + "TOPIC_DELETED\020\003\022\036\n"
-          + "\032SUBSCRIPTION_MISCONFIGURED\020\004\"\343\001\n\r"
-          + "WebhookConfig\022D\n"
-          + "\006secret\030\003 \001(\tB2\340A\002\372A,\n"
+          + "\032SUBSCRIPTION_MISCONFIGURED\020\004\"\344\001\n\r"
+          + "WebhookConfig\022E\n"
+          + "\006secret\030\003 \001(\tB3\342A\001\002\372A,\n"
           + "*secretmanager.googleapis.com/SecretVersionH\000\022A\n"
           + "\005state\030\004 \001(\01622.google.devtools.cloudbuild.v1.WebhookConfig.State\":\n"
           + "\005State\022\025\n"
           + "\021STATE_UNSPECIFIED\020\000\022\006\n"
           + "\002OK\020\001\022\022\n"
           + "\016SECRET_DELETED\020\002B\r\n"
-          + "\013auth_method\"\224\002\n"
+          + "\013auth_method\"\241\003\n"
+          + "\034BitbucketServerTriggerConfig\022\027\n"
+          + "\trepo_slug\030\001 \001(\tB\004\342A\001\002\022\031\n"
+          + "\013project_key\030\002 \001(\tB\004\342A\001\002\022H\n"
+          + "\014pull_request\030\003 \001(\01320"
+          + ".google.devtools.cloudbuild.v1.PullRequestFilterH\000\0229\n"
+          + "\004push\030\004 \001(\0132).google.devtools.cloudbuild.v1.PushFilterH\000\022b\n"
+          + " bitbucket_server_config_resource\030\005 \001(\tB8\342A\001\002\372A1\n"
+          + "/cloudbuild.googleapis.com/BitbucketServerConfig\022[\n"
+          + "\027bitbucket_server_config\030\006 \001"
+          + "(\01324.google.devtools.cloudbuild.v1.BitbucketServerConfigB\004\342A\001\003B\007\n"
+          + "\005event\"\224\002\n"
           + "\021PullRequestFilter\022\020\n"
           + "\006branch\030\002 \001(\tH\000\022X\n"
-          + "\017comment_control\030\005 \001(\0162?.google.d"
-          + "evtools.cloudbuild.v1.PullRequestFilter.CommentControl\022\024\n"
+          + "\017comment_control\030\005 \001(\0162?.google.devtools.cloud"
+          + "build.v1.PullRequestFilter.CommentControl\022\024\n"
           + "\014invert_regex\030\006 \001(\010\"r\n"
           + "\016CommentControl\022\025\n"
           + "\021COMMENTS_DISABLED\020\000\022\024\n"
@@ -963,39 +1278,38 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
           + "\006branch\030\002 \001(\tH\000\022\r\n"
           + "\003tag\030\003 \001(\tH\000\022\024\n"
           + "\014invert_regex\030\004 \001(\010B\t\n"
-          + "\007git_ref\"\264\001\n"
+          + "\007git_ref\"\266\001\n"
           + "\031CreateBuildTriggerRequest\022;\n"
-          + "\006parent\030\003 \001("
-          + "\tB+\372A(\022&cloudbuild.googleapis.com/BuildTrigger\022\027\n\n"
-          + "project_id\030\001 \001(\tB\003\340A\002\022A\n"
+          + "\006parent\030\003 \001(\tB+\372A"
+          + "(\022&cloudbuild.googleapis.com/BuildTrigger\022\030\n\n"
+          + "project_id\030\001 \001(\tB\004\342A\001\002\022B\n"
           + "\007trigger\030\002"
-          + " \001(\0132+.google.devtools.cloudbuild.v1.BuildTriggerB\003\340A\002\"\205\001\n"
+          + " \001(\0132+.google.devtools.cloudbuild.v1.BuildTriggerB\004\342A\001\002\"\207\001\n"
           + "\026GetBuildTriggerRequest\0229\n"
           + "\004name\030\003 \001(\tB+\372A(\n"
-          + "&cloudbuild.googleapis.com/BuildTrigger\022\027\n\n"
-          + "project_id\030\001 \001(\tB\003\340A\002\022\027\n\n"
-          + "trigger_id\030\002 \001(\tB\003\340A\002\"\227\001\n"
+          + "&cloudbuild.googleapis.com/BuildTrigger\022\030\n\n"
+          + "project_id\030\001 \001(\tB\004\342A\001\002\022\030\n\n"
+          + "trigger_id\030\002 \001(\tB\004\342A\001\002\"\230\001\n"
           + "\030ListBuildTriggersRequest\022;\n"
-          + "\006parent\030\004 \001("
-          + "\tB+\372A(\022&cloudbuild.googleapis.com/BuildTrigger\022\027\n\n"
-          + "project_id\030\001 \001(\tB\003\340A\002\022\021\n"
+          + "\006parent\030\004 \001(\tB+"
+          + "\372A(\022&cloudbuild.googleapis.com/BuildTrigger\022\030\n\n"
+          + "project_id\030\001 \001(\tB\004\342A\001\002\022\021\n"
           + "\tpage_size\030\002 \001(\005\022\022\n\n"
           + "page_token\030\003 \001(\t\"s\n"
           + "\031ListBuildTriggersResponse\022=\n"
           + "\010triggers\030\001 \003(\0132+.google.devtools.cloudbuild.v1.BuildTrigger\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\"\210\001\n"
-          + "\031De",
-      "leteBuildTriggerRequest\0229\n"
+          + "\017next_page_token\030\002 \001(\t\"\212\001\n"
+          + "\031DeleteBuildTriggerRequest\0229\n"
           + "\004name\030\003 \001(\tB+\372A(\n"
-          + "&cloudbuild.googleapis.com/BuildTrigger\022\027\n\n"
-          + "project_id\030\001 \001(\tB\003\340A\002\022\027\n\n"
-          + "trigger_id\030\002 \001(\tB\003\340A\002\"\301\001\n"
-          + "\031UpdateBuildTriggerRequest\022\027\n\n"
-          + "project_id\030\001 \001(\tB\003\340A\002\022\027\n\n"
-          + "trigger_id\030\002 \001(\tB\003\340A\002\022A\n"
-          + "\007trigger\030\003 \001(\0132+.google.d"
-          + "evtools.cloudbuild.v1.BuildTriggerB\003\340A\002\022/\n"
-          + "\013update_mask\030\005 \001(\0132\032.google.protobuf.FieldMask\"\276\014\n"
+          + "&cloudbuild.googleapis.com/BuildTrigger\022\030\n\n"
+          + "project_id\030\001 \001(\tB\004\342A\001\002\022\030\n\n"
+          + "trigger_id\030\002 \001(\tB\004\342A\001\002\"\304\001\n"
+          + "\031UpdateBuildTriggerRequest\022\030\n\n"
+          + "project_id\030\001 \001(\tB\004\342A\001\002\022\030\n\n"
+          + "trigger_id\030\002 \001(\tB\004\342A\001\002\022B\n"
+          + "\007trigger\030\003"
+          + " \001(\0132+.google.devtools.cloudbuild.v1.BuildTriggerB\004\342A\001\002\022/\n"
+          + "\013update_mask\030\005 \001(\0132\032.google.protobuf.FieldMask\"\363\016\n"
           + "\014BuildOptions\022L\n"
           + "\026source_provenance_hash\030\001"
           + " \003(\0162,.google.devtools.cloudbuild.v1.Hash.HashType\022Y\n"
@@ -1004,35 +1318,46 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
           + "\014machine_type\030\003"
           + " \001(\01627.google.devtools.cloudbuild.v1.BuildOptions.MachineType\022\024\n"
           + "\014disk_size_gb\030\006 \001(\003\022[\n"
-          + "\023substitution_option\030\004"
-          + " \001(\0162>.google.devtools.cloudbuild.v1.BuildOptions.SubstitutionOption\022\035\n"
+          + "\023substitution_option\030\004 \001("
+          + "\0162>.google.devtools.cloudbuild.v1.BuildOptions.SubstitutionOption\022\035\n"
           + "\025dynamic_substitutions\030\021 \001(\010\022\035\n"
           + "\025automap_substitutions\030\026 \001(\010\022\\\n"
-          + "\024log_streaming_option\030\005 \001(\016"
-          + "2>.google.devtools.cloudbuild.v1.BuildOptions.LogStreamingOption\022\027\n"
-          + "\013worker_pool\030\007 \001(\tB\002\030\001\022I\n"
-          + "\004pool\030\023 \001(\01326.google.devtool"
-          + "s.cloudbuild.v1.BuildOptions.PoolOptionB\003\340A\001\022H\n"
-          + "\007logging\030\013 \001(\01627.google.devtools."
-          + "cloudbuild.v1.BuildOptions.LoggingMode\022\013\n"
+          + "\024log_streaming_option\030\005 \001(\0162>."
+          + "google.devtools.cloudbuild.v1.BuildOptions.LogStreamingOption\022\027\n"
+          + "\013worker_pool\030\007 \001(\tB\002\030\001\022J\n"
+          + "\004pool\030\023 \001(\01326.google.devtools.c"
+          + "loudbuild.v1.BuildOptions.PoolOptionB\004\342A\001\001\022H\n"
+          + "\007logging\030\013"
+          + " \001(\01627.google.devtools.cloudbuild.v1.BuildOptions.LoggingMode\022\013\n"
           + "\003env\030\014 \003(\t\022\022\n\n"
           + "secret_env\030\r"
           + " \003(\t\0226\n"
-          + "\007volumes\030\016 \003(\0132%.google.devtools.cloudbuild.v1.Volume\022p\n"
-          + "\034default_logs_bucket_behavior\030\025 \001(\0162E.google.devtools.cloudbuild.v1.Bu"
-          + "ildOptions.DefaultLogsBucketBehaviorB\003\340A\001\022&\n"
-          + "\031enable_structured_logging\030\027 \001(\010B\003\340A\001\032E\n\n"
+          + "\007volumes\030\016 \003(\0132%.google.devtools.cloudbuild.v1.Volume\022q\n"
+          + "\034default_logs_bucket_behavior\030\025 "
+          + "\001(\0162E.google.devtools.cloudbuild.v1.Buil"
+          + "dOptions.DefaultLogsBucketBehaviorB\004\342A\001\001\022\'\n"
+          + "\031enable_structured_logging\030\027 \001(\010B\004\342A\001\001\022:\n"
+          + "\014pubsub_topic\030\030 \001(\tB$\342A\001\001\372A\035\n"
+          + "\033pubsub.googleapis.com/Topic\022\034\n"
+          + "\016worker_release\030\031 \001(\tB\004\342A\001\001\022%\n"
+          + "\027resolved_worker_release\030\032 \001(\tB\004\342A\001\003\022S\n"
+          + "\025ranked_machine_series\030\036 \003("
+          + "\0162,.google.devtools.cloudbuild.v1.MachineSeriesB\006\030\001\342A\001\001\032\212\001\n\n"
           + "PoolOption\0227\n"
           + "\004name\030\001 \001(\tB)\372A&\n"
-          + "$cloudbuild.googleapis.com/WorkerPool\".\n"
+          + "$cloudbuild.googleapis.com/WorkerPool\022\034\n"
+          + "\016worker_release\030\004 \001(\tB\004\342A\001\003\022%\n"
+          + "\027resolved_worker_release\030\005 \001(\tB\004\342A\001\003\"?\n"
           + "\014VerifyOption\022\020\n"
           + "\014NOT_VERIFIED\020\000\022\014\n"
-          + "\010VERIFIED\020\001\"\222\001\n"
+          + "\010VERIFIED\020\001\022\017\n"
+          + "\013BEST_EFFORT\020\003\"\222\001\n"
           + "\013MachineType\022\017\n"
           + "\013UNSPECIFIED\020\000\022\024\n"
           + "\014N1_HIGHCPU_8\020\001\032\002\010\001\022\025\n\r"
           + "N1_HIGHCPU_32\020\002\032\002\010\001\022\020\n"
-          + "\014E2_HIGHCPU_8\020\005\022\021\n\r"
+          + "\014E2_HIGHCPU_8\020\005\022\021\n"
+          + "\r"
           + "E2_HIGHCPU_32\020\006\022\r\n"
           + "\tE2_MEDIUM\020\007\022\021\n\r"
           + "E2_STANDARD_2\020\013\"5\n"
@@ -1049,35 +1374,152 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
           + "\010GCS_ONLY\020\002\022\030\n"
           + "\020STACKDRIVER_ONLY\020\003\032\002\010\001\022\026\n"
           + "\022CLOUD_LOGGING_ONLY\020\005\022\010\n"
-          + "\004NONE\020\004\"|\n"
+          + "\004NONE\020\004\"\200\001\n"
           + "\031DefaultLogsBucketBehavior\022,\n"
           + "(DEFAULT_LOGS_BUCKET_BEHAVIOR_UNSPECIFIED\020\000\022\036\n"
-          + "\032REGIONAL_USER_OWNED_BUCKET\020\001\022\021\n\r"
-          + "LEGACY_BUCKET\020\002\"\205\001\n"
+          + "\032REGIONAL_USER_OWNED_BUCKET\020\001\022\025\n\r"
+          + "LEGACY_BUCKET\020\002\032\002\010\001\"I\n"
+          + "\016WebhookRequest\022\"\n"
+          + "\004body\030\002 \001(\0132\024.google.api.HttpBody\022\023\n"
+          + "\013webhook_key\030\003 \001(\t\"i\n"
+          + "\026RegionalWebhookRequest\022\026\n"
+          + "\010location\030\001 \001(\tB\004\342A\001\002\022\"\n"
+          + "\004body\030\002 \001(\0132\024.google.api.HttpBody\022\023\n"
+          + "\013webhook_key\030\003 \001(\t\"\205\001\n"
           + "\034ReceiveTriggerWebhookRequest\022\014\n"
           + "\004name\030\005 \001(\t\022\"\n"
           + "\004body\030\001 \001(\0132\024.google.api.HttpBody\022\022\n\n"
           + "project_id\030\002 \001(\t\022\017\n"
           + "\007trigger\030\003 \001(\t\022\016\n"
           + "\006secret\030\004 \001(\t\"\037\n"
-          + "\035ReceiveTriggerWebhookResponse\"\216\004\n"
-          + "\026GitHubEnterpriseConfig\022\014\n"
-          + "\004name\030\007 \001(\t\022\020\n"
-          + "\010host_url\030\003 \001(\t\022\023\n"
-          + "\006app_id\030\004 \001(\003B\003\340A\002\0224\n"
+          + "\035ReceiveTriggerWebhookResponse\"\347\004\n"
+          + "\025BitbucketServerConfig\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022\027\n"
+          + "\010host_uri\030\002 \001(\tB\005\342A\002\002\005\022L\n"
+          + "\007secrets\030\003 \001(\01325.goo"
+          + "gle.devtools.cloudbuild.v1.BitbucketServerSecretsB\004\342A\001\002\022/\n"
+          + "\013create_time\030\004 \001(\0132\032.google.protobuf.Timestamp\022\020\n"
+          + "\010username\030\005 \001(\t\022\031\n"
+          + "\013webhook_key\030\006 \001(\tB\004\342A\001\003\022\026\n"
+          + "\007api_key\030\007 \001(\tB\005\342A\002\002\005\022`\n"
+          + "\026connected_repositories\030\010"
+          + " \003(\0132:.google.devtools.cloudbuild.v1.BitbucketServerRepositoryIdB\004\342A\001\003\022?\n"
+          + "\016peered_network\030\t \001(\tB\'\342A\001\001\372A \n"
+          + "\036compute.googleapis.com/Network\022\024\n"
+          + "\006ssl_ca\030\014 \001(\tB\004\342A\001\001\022%\n"
+          + "\027peered_network_ip_range\030\r"
+          + " \001(\tB\004\342A\001\005:}\352Az\n"
+          + "/cloudbuild.googleapis.com/BitbucketServerConfig\022Gprojects/{project}/location"
+          + "s/{location}/bitbucketServerConfigs/{config}\"\256\002\n"
+          + "\026BitbucketServerSecrets\022\\\n"
+          + "\037admin_access_token_version_name\030\001 \001(\tB3\342A\001\002\372A,\n"
+          + "*secretmanager.googleapis.com/SecretVersion\022[\n"
+          + "\036read_access_token_version_name\030\002 \001(\tB3\342A\001\002\372A,\n"
+          + "*secretmanager.googleapis.com/SecretVersion\022Y\n"
+          + "\033webhook_secret_version_name\030\003 \001(\tB4\342A\002\002\005\372A,\n"
+          + "*secretmanager.googleapis.com/SecretVersion\"\347\001\n"
+          + "\"CreateBitbucketServerConfigRequest\022:\n"
+          + "\006parent\030\001 \001(\tB*\342A\001\002\372A#\n"
+          + "!locations.googleapis.com/Location\022[\n"
+          + "\027bitbucket_server_config\030\002 \001("
+          + "\01324.google.devtools.cloudbuild.v1.BitbucketServerConfigB\004\342A\001\002\022(\n"
+          + "\032bitbucket_server_config_id\030\003 \001(\tB\004\342A\001\001\"\262\001\n"
+          + "\"UpdateBitbucketServerConfigRequest\022[\n"
+          + "\027bitbucket_server_config\030\001"
+          + " \001(\01324.google.devtools.cloudbuild.v1.BitbucketServerConfigB\004\342A\001\002\022/\n"
+          + "\013update_mask\030\002 \001(\0132\032.google.protobuf.FieldMask\"i\n"
+          + "\037GetBitbucketServerConfigRequest\022F\n"
+          + "\004name\030\001 \001(\tB8\342A\001\002\372A1\n"
+          + "/cloudbuild.googleapis.com/BitbucketServerConfig\"\206\001\n"
+          + "!ListBitbucketServerConfigsRequest\022:\n"
+          + "\006parent\030\001 \001(\tB*\342A\001\002\372A#\n"
+          + "!locations.googleapis.com/Location\022\021\n"
+          + "\tpage_size\030\002 \001(\005\022\022\n\n"
+          + "page_token\030\003 \001(\t\"\225\001\n"
+          + "\"ListBitbucketServerConfigsResponse\022V\n"
+          + "\030bitbucket_server_configs\030\001 \003("
+          + "\01324.google.devtools.cloudbuild.v1.BitbucketServerConfig\022\027\n"
+          + "\017next_page_token\030\002 \001(\t\"\325\001\n"
+          + "/RemoveBitbucketServerConnectedRepositoryRequest\022H\n"
+          + "\006config\030\001 \001(\tB8\342A\001\002\372A1\n"
+          + "/cloudbuild.googleapis.com/BitbucketServerConfig\022X\n"
+          + "\024connected_repository\030\002 \001(\0132:.g"
+          + "oogle.devtools.cloudbuild.v1.BitbucketServerRepositoryId\"l\n"
+          + "\"DeleteBitbucketServerConfigRequest\022F\n"
+          + "\004name\030\001 \001(\tB8\342A\001\002\372A1\n"
+          + "/cloudbuild.googleapis.com/BitbucketServerConfig\"\346\001\n"
+          + "6BatchCreateBitbucketServerConnectedRepositoriesRequest\022D\n"
+          + "\006parent\030\001 \001(\tB4\372A1\n"
+          + "/cloudbuild.googleapis.com/BitbucketServerConfig\022f\n"
+          + "\010requests\030\002 \003(\0132N.google.devtools.cloudbuild.v1.CreateBitbucke"
+          + "tServerConnectedRepositoryRequestB\004\342A\001\002\"\363\001\n"
+          + "/CreateBitbucketServerConnectedRepositoryRequest\022H\n"
+          + "\006parent\030\001 \001(\tB8\342A\001\002\372A1\n"
+          + "/cloudbuild.googleapis.com/BitbucketServerConfig\022v\n"
+          + "%bitbucket_server_connected_repository\030\002 \001(\0132A.google.devtools.cloudbuil"
+          + "d.v1.BitbucketServerConnectedRepositoryB\004\342A\001\002\"\255\001\n"
+          + "7BatchCreateBitbucketServerConnectedRepositoriesResponse\022r\n"
+          + "\'bitbucket_server_connected_repositories\030\001 \003(\0132A.goo"
+          + "gle.devtools.cloudbuild.v1.BitbucketServerConnectedRepository\"\336\001\n"
+          + "\"BitbucketServerConnectedRepository\022D\n"
+          + "\006parent\030\001 \001(\tB4\372A1\n"
+          + "/cloudbuild.googleapis.com/BitbucketServerConfig\022H\n"
+          + "\004repo\030\002 \001(\0132:.google.devtoo"
+          + "ls.cloudbuild.v1.BitbucketServerRepositoryId\022(\n"
+          + "\006status\030\003 \001(\0132\022.google.rpc.StatusB\004\342A\001\003\"\353\001\n"
+          + "?BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata\022D\n"
+          + "\006config\030\001 \001(\tB4\372A1\n"
+          + "/cloudbuild.googleapis.com/BitbucketServerConfig\022/\n"
+          + "\013create_time\030\002 \001(\0132\032.google.protobuf.Timestamp\0221\n\r"
+          + "complete_time\030\003 \001(\0132\032.google.protobuf.Timestamp\"k\n"
+          + "\033BitbucketServerRepositoryId\022\031\n"
+          + "\013project_key\030\001 \001(\tB\004\342A\001\002\022\027\n"
+          + "\trepo_slug\030\002 \001(\tB\004\342A\001\002\022\030\n\n"
+          + "webhook_id\030\003 \001(\005B\004\342A\001\003\"\307\002\n"
+          + "\031BitbucketServerRepository\022\014\n"
+          + "\004name\030\001 \001(\t\022\024\n"
+          + "\014display_name\030\002 \001(\t\022\023\n"
+          + "\013description\030\003 \001(\t\022\022\n\n"
+          + "browse_uri\030\004 \001(\t\022K\n"
+          + "\007repo_id\030\007 \001(\0132:."
+          + "google.devtools.cloudbuild.v1.BitbucketServerRepositoryId:\217\001\352A\213\001\n"
+          + "3cloudbuild.googleapis.com/BitbucketServerRepository\022Tp"
+          + "rojects/{project}/locations/{location}/b"
+          + "itbucketServerConfigs/{config}/repos/{repo}\"\231\001\n"
+          + "&ListBitbucketServerRepositoriesRequest\022H\n"
+          + "\006parent\030\001 \001(\tB8\342A\001\002\372A1\n"
+          + "/cloudbuild.googleapis.com/BitbucketServerConfig\022\021\n"
+          + "\tpage_size\030\002 \001(\005\022\022\n\n"
+          + "page_token\030\003 \001(\t\"\243\001\n"
+          + "\'ListBitbucketServerRepositoriesResponse\022_\n"
+          + "\035bitbucket_server_repositories\030\001 \003"
+          + "(\01328.google.devtools.cloudbuild.v1.BitbucketServerRepository\022\027\n"
+          + "\017next_page_token\030\002 \001(\t\"\232\004\n"
+          + "\026GitHubEnterpriseConfig\022\022\n"
+          + "\004name\030\007 \001(\tB\004\342A\001\010\022\020\n"
+          + "\010host_url\030\003 \001(\t\022\024\n"
+          + "\006app_id\030\004 \001(\003B\004\342A\001\002\0225\n"
           + "\013create_time\030\006"
-          + " \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022\023\n"
-          + "\013webhook_key\030\010 \001(\t\022>\n"
-          + "\016peered_network\030\t \001(\tB&\340A\001\372A \n"
-          + "\036compute.googleapis.com/Network\022L\n"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022\023\n"
+          + "\013webhook_key\030\010 \001(\t\022?\n"
+          + "\016peered_network\030\t \001(\tB\'\342A\001\001\372A \n"
+          + "\036compute.googleapis.com/Network\022M\n"
           + "\007secrets\030\n"
-          + " \001(\01326.google.devtools.cloudbuild.v1.GitHubEnterpriseSecretsB\003\340A\001\022\031\n"
-          + "\014display_name\030\013 \001(\tB\003\340A\001\022\023\n"
-          + "\006ssl_ca\030\014 \001(\tB\003\340A\001:\265\001\352A\261\001\n"
-          + "0cloudbuild.googleapis.com/GithubEnterpriseConfig\0223projects/{project}"
-          + "/githubEnterpriseConfigs/{config}\022Hproje"
-          + "cts/{project}/locations/{location}/githubEnterpriseConfigs/{config}\"\355\002\n"
-          + "\027GitHubEnterpriseSecrets\022Q\n"
+          + " \001(\01326.google.devtools.cloudbuild.v1.GitHubEnterpriseSecretsB\004\342A\001\001\022\032\n"
+          + "\014display_name\030\013 \001(\tB\004\342A\001\001\022\024\n"
+          + "\006ssl_ca\030\014 \001(\tB\004\342A\001\001:\265\001\352A\261\001\n"
+          + "0cloudbuild.googleapis.com/GithubEnterpriseConfig\0223projects/{project}/"
+          + "githubEnterpriseConfigs/{config}\022Hprojec"
+          + "ts/{project}/locations/{location}/githubEnterpriseConfigs/{config}\"\215\005\n"
+          + "\027GitHubEnterpriseSecrets\022D\n"
+          + "\020private_key_name\030\001 \001(\tB*\030\001\372A%\n"
+          + "#secretmanager.googleapis.com/Secret\022G\n"
+          + "\023webhook_secret_name\030\002 \001(\tB*\030\001\372A%\n"
+          + "#secretmanager.googleapis.com/Secret\022E\n"
+          + "\021oauth_secret_name\030\003 \001(\tB*\030\001\372A%\n"
+          + "#secretmanager.googleapis.com/Secret\022H\n"
+          + "\024oauth_client_id_name\030\004 \001(\tB*\030\001\372A%\n"
+          + "#secretmanager.googleapis.com/Secret\022Q\n"
           + "\030private_key_version_name\030\005 \001(\tB/\372A,\n"
           + "*secretmanager.googleapis.com/SecretVersion\022T\n"
           + "\033webhook_secret_version_name\030\006 \001(\tB/\372A,\n"
@@ -1085,21 +1527,48 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
           + "\031oauth_secret_version_name\030\007 \001(\tB/\372A,\n"
           + "*secretmanager.googleapis.com/SecretVersion\022U\n"
           + "\034oauth_client_id_version_name\030\010 \001(\tB/\372A,\n"
-          + "*secretmanager.googleapis.com/SecretVersion\"\226\006\n\n"
-          + "WorkerPool\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\003\022\024\n"
-          + "\014display_name\030\002 \001(\t\022\020\n"
-          + "\003uid\030\003 \001(\tB\003\340A\003\022O\n"
+          + "*secretmanager.googleapis.com/SecretVersion\"\267\001\n"
+          + "#CreateGitHubEnterpriseConfigRequest\022\026\n\n"
+          + "project_id\030\001 \001(\tB\002\030\001\022\016\n"
+          + "\006parent\030\003 \001(\t\022K\n"
+          + "\006config\030\002 \001(\01325.google.devtools.clo"
+          + "udbuild.v1.GitHubEnterpriseConfigB\004\342A\001\002\022\033\n\r"
+          + "ghe_config_id\030\004 \001(\tB\004\342A\001\001\"\265\001\n"
+          + "#UpdateGitHubEnterpriseConfigRequest\022]\n"
+          + "\030github_enterprise_config\030\001 \001(\01325.google.devtools"
+          + ".cloudbuild.v1.GitHubEnterpriseConfigB\004\342A\001\002\022/\n"
+          + "\013update_mask\030\002 \001(\0132\032.google.protobuf.FieldMask\"_\n"
+          + " GetGitHubEnterpriseConfigRequest\022\026\n\n"
+          + "project_id\030\001 \001(\tB\002\030\001\022\025\n"
+          + "\tconfig_id\030\002 \001(\tB\002\030\001\022\014\n"
+          + "\004name\030\003 \001(\t\"L\n"
+          + "\"ListGithubEnterpriseConfigsRequest\022\026\n\n"
+          + "project_id\030\001 \001(\tB\002\030\001\022\016\n"
+          + "\006parent\030\003 \001(\t\"m\n"
+          + "#ListGithubEnterpriseConfigsResponse\022F\n"
+          + "\007configs\030\001 "
+          + "\003(\01325.google.devtools.cloudbuild.v1.GitHubEnterpriseConfig\"b\n"
+          + "#DeleteGitHubEnterpriseConfigRequest\022\026\n\n"
+          + "project_id\030\001 \001(\tB\002\030\001\022\025\n"
+          + "\tconfig_id\030\002 \001(\tB\002\030\001\022\014\n"
+          + "\004name\030\003 \001(\t\"\235\006\n\n"
+          + "WorkerPool\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\003\022\024\n"
+          + "\014display_name\030\002 \001(\t\022\021\n"
+          + "\003uid\030\003 \001(\tB\004\342A\001\003\022O\n"
           + "\013annotations\030\004"
-          + " \003(\0132:.google.devtools.cloudbuild.v1.WorkerPool.AnnotationsEntry\0224\n"
-          + "\013create_time\030\005 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0224\n"
-          + "\013update_time\030\006 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0224\n"
-          + "\013delete_time\030\007 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022C\n"
+          + " \003(\0132:.google.devtools.cloudbuild.v1.WorkerPool.AnnotationsEntry\0225\n"
+          + "\013create_time\030\005"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
+          + "\013update_time\030\006"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
+          + "\013delete_time\030\007"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022D\n"
           + "\005state\030\010"
-          + " \001(\0162/.google.devtools.cloudbuild.v1.WorkerPool.StateB\003\340A\003\022T\n"
+          + " \001(\0162/.google.devtools.cloudbuild.v1.WorkerPool.StateB\004\342A\001\003\022T\n"
           + "\026private_pool_v1_config\030\014"
-          + " \001(\01322.google.devtools.cloudbuild.v1.PrivatePoolV1ConfigH\000\022\021\n"
-          + "\004etag\030\013 \001(\tB\003\340A\003\0322\n"
+          + " \001(\01322.google.devtools.cloudbuild.v1.PrivatePoolV1ConfigH\000\022\022\n"
+          + "\004etag\030\013 \001(\tB\004\342A\001\003\0322\n"
           + "\020AnnotationsEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
           + "\005value\030\002 \001(\t:\0028\001\"b\n"
@@ -1110,68 +1579,71 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
           + "\010DELETING\020\003\022\013\n"
           + "\007DELETED\020\004\022\014\n"
           + "\010UPDATING\020\005:\211\001\352A\205\001\n"
-          + "$cloudbuild.googleapis.com/WorkerPool\022Aprojects/{project}/locations/{locat"
-          + "ion}/workerPools/{worker_pool}*\013workerPools2\n"
+          + "$cloudbuild.googleapis.com/WorkerPool\022Aprojects/{project}/locati"
+          + "ons/{location}/workerPools/{worker_pool}*\013workerPools2\n"
           + "workerPoolR\001\001B\010\n"
-          + "\006config\"\272\007\n"
+          + "\006config\"\263\010\n"
           + "\023PrivatePoolV1Config\022V\n\r"
-          + "worker_config\030\001 \001(\0132?.go"
-          + "ogle.devtools.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig\022X\n"
-          + "\016network_config\030\002"
-          + " \001(\0132@.google.devtools.cloudbuild.v1.PrivatePoolV1Config.NetworkConfig\022n\n"
-          + "\027private_service_connect\030\005 \001(\0132H.google.devtool"
-          + "s.cloudbuild.v1.PrivatePoolV1Config.PrivateServiceConnectB\003\340A\005\032\220\001\n"
-          + "\014WorkerConfig\022\031\n"
-          + "\014machine_type\030\001 \001(\tB\003\340A\001\022\024\n"
-          + "\014disk_size_gb\030\002 \001(\003\022.\n"
+          + "worker_config\030\001"
+          + " \001(\0132?.google.devtools.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig\022X\n"
+          + "\016network_config\030\002 \001(\0132@.google.devtools.cloudbu"
+          + "ild.v1.PrivatePoolV1Config.NetworkConfig\022q\n"
+          + "\027private_service_connect\030\005 \001(\0132H.goog"
+          + "le.devtools.cloudbuild.v1.PrivatePoolV1Config.PrivateServiceConnectB\006\030\001\342A\001\005\032\203\002\n"
+          + "\014WorkerConfig\022\032\n"
+          + "\014machine_type\030\001 \001(\tB\004\342A\001\001\022Q\n"
+          + "\025ranked_machine_series\030\006 \003(\0162,.google"
+          + ".devtools.cloudbuild.v1.MachineSeriesB\004\342A\001\001\022\024\n"
+          + "\014disk_size_gb\030\002 \001(\003\022/\n"
           + "\034enable_nested_virtualization\030\003"
-          + " \001(\010B\003\340A\001H\000\210\001\001B\037\n"
+          + " \001(\010B\004\342A\001\001H\000\210\001\001\022\034\n"
+          + "\016worker_release\030\004 \001(\tB\004\342A\001\001B\037\n"
           + "\035_enable_nested_virtualization\032\266\002\n\r"
-          + "NetworkConfig\022A\n"
-          + "\016peered_network\030\001 \001(\tB)\340A\005\340A\002\372A \n"
+          + "NetworkConfig\022@\n"
+          + "\016peered_network\030\001 \001(\tB(\342A\002\005\002\372A \n"
           + "\036compute.googleapis.com/Network\022d\n\r"
-          + "egress_option\030\002 \001(\0162M."
-          + "google.devtools.cloudbuild.v1.PrivatePoolV1Config.NetworkConfig.EgressOption\022$\n"
-          + "\027peered_network_ip_range\030\003 \001(\tB\003\340A\005\"V\n"
+          + "egress_option\030\002 \001(\0162M.google.devtools.cloudbuild.v1.Pri"
+          + "vatePoolV1Config.NetworkConfig.EgressOption\022%\n"
+          + "\027peered_network_ip_range\030\003 \001(\tB\004\342A\001\005\"V\n"
           + "\014EgressOption\022\035\n"
           + "\031EGRESS_OPTION_UNSPECIFIED\020\000\022\024\n"
           + "\020NO_PUBLIC_EGRESS\020\001\022\021\n\r"
-          + "PUBLIC_EGRESS\020\002\032\264\001\n"
-          + "\025PrivateServiceConnect\022O\n"
-          + "\022network_attachment\030\001 \001(\tB3\340A\005\340A\002\372A*\n"
-          + "(compute.googleapis.com/NetworkAttachment\022*\n"
-          + "\032public_ip_address_disabled\030\002 \001(\010B\006\340A\002\340A\005\022\036\n"
-          + "\021route_all_traffic\030\003 \001(\010B\003\340A\005\"\320\001\n"
-          + "\027CreateWorkerPoolRequest\0229\n"
-          + "\006parent\030\001 \001(\tB)\340A\002\372A#\n"
-          + "!locations.googleapis.com/Location\022C\n"
+          + "PUBLIC_EGRESS\020\002\032\267\001\n"
+          + "\025PrivateServiceConnect\022N\n"
+          + "\022network_attachment\030\001 \001(\tB2\342A\002\005\002\372A*\n"
+          + "(compute.googleapis.com/NetworkAttachment\022)\n"
+          + "\032public_ip_address_disabled\030\002 \001(\010B\005\342A\002\002\005\022\037\n"
+          + "\021route_all_traffic\030\003 \001(\010B\004\342A\001\005:\002\030\001\"\321\001\n"
+          + "\027CreateWorkerPoolRequest\022:\n"
+          + "\006parent\030\001 \001(\tB*\342A\001\002\372A#\n"
+          + "!locations.googleapis.com/Location\022D\n"
           + "\013worker_pool\030\002"
-          + " \001(\0132).google.devtools.cloudbuild.v1.WorkerPoolB\003\340A\002\022\036\n"
-          + "\016worker_pool_id\030\003 \001(\tB\006\340A\005\340A\002\022\025\n\r"
-          + "validate_only\030\004 \001(\010\"R\n"
-          + "\024GetWorkerPoolRequest\022:\n"
-          + "\004name\030\001 \001(\tB,\340A\002\372A&\n"
-          + "$cloudbuild.googleapis.com/WorkerPool\"\226\001\n"
-          + "\027DeleteWorkerPoolRequest\022:\n"
-          + "\004name\030\001 \001(\tB,\340A\002\372A&\n"
-          + "$cloudbuild.googleapis.com/WorkerPool\022\021\n"
-          + "\004etag\030\002 \001(\tB\003\340A\001\022\025\n\r"
+          + " \001(\0132).google.devtools.cloudbuild.v1.WorkerPoolB\004\342A\001\002\022\035\n"
+          + "\016worker_pool_id\030\003 \001(\tB\005\342A\002\005\002\022\025\n\r"
+          + "validate_only\030\004 \001(\010\"S\n"
+          + "\024GetWorkerPoolRequest\022;\n"
+          + "\004name\030\001 \001(\tB-\342A\001\002\372A&\n"
+          + "$cloudbuild.googleapis.com/WorkerPool\"\230\001\n"
+          + "\027DeleteWorkerPoolRequest\022;\n"
+          + "\004name\030\001 \001(\tB-\342A\001\002\372A&\n"
+          + "$cloudbuild.googleapis.com/WorkerPool\022\022\n"
+          + "\004etag\030\002 \001(\tB\004\342A\001\001\022\025\n\r"
           + "allow_missing\030\003 \001(\010\022\025\n\r"
-          + "validate_only\030\004 \001(\010\"\253\001\n"
-          + "\027UpdateWorkerPoolRequest\022C\n"
-          + "\013worker_pool\030\001 \001"
-          + "(\0132).google.devtools.cloudbuild.v1.WorkerPoolB\003\340A\002\0224\n"
+          + "validate_only\030\004 \001(\010\"\255\001\n"
+          + "\027UpdateWorkerPoolRequest\022D\n"
+          + "\013worker_pool\030\001"
+          + " \001(\0132).google.devtools.cloudbuild.v1.WorkerPoolB\004\342A\001\002\0225\n"
           + "\013update_mask\030\002"
-          + " \001(\0132\032.google.protobuf.FieldMaskB\003\340A\001\022\025\n\r"
-          + "validate_only\030\004 \001(\010\"z\n"
-          + "\026ListWorkerPoolsRequest\0229\n"
-          + "\006parent\030\001 \001(\tB)\340A\002\372A#\n"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\001\022\025\n\r"
+          + "validate_only\030\004 \001(\010\"{\n"
+          + "\026ListWorkerPoolsRequest\022:\n"
+          + "\006parent\030\001 \001(\tB*\342A\001\002\372A#\n"
           + "!locations.googleapis.com/Location\022\021\n"
           + "\tpage_size\030\002 \001(\005\022\022\n\n"
           + "page_token\030\003 \001(\t\"s\n"
           + "\027ListWorkerPoolsResponse\022?\n"
-          + "\014worker_pools\030\001"
-          + " \003(\0132).google.devtools.cloudbuild.v1.WorkerPool\022\027\n"
+          + "\014worker_pools\030\001 \003(\0132)"
+          + ".google.devtools.cloudbuild.v1.WorkerPool\022\027\n"
           + "\017next_page_token\030\002 \001(\t\"\307\001\n"
           + "!CreateWorkerPoolOperationMetadata\022>\n"
           + "\013worker_pool\030\001 \001(\tB)\372A&\n"
@@ -1185,151 +1657,386 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
           + "complete_time\030\003 \001(\0132\032.google.protobuf.Timestamp\"\307\001\n"
           + "!DeleteWorkerPoolOperationMetadata\022>\n"
           + "\013worker_pool\030\001 \001(\tB)\372A&\n"
-          + "$cloudbuild.googleapis.com/WorkerPool\022/\n"
-          + "\013create_time\030\002 \001(\0132\032.google.protobuf.Timestamp\0221\n\r"
-          + "complete_time\030\003 \001(\0132\032.google.protobuf.Timestamp2\371-\n\n"
-          + "CloudBuild\022\267\002\n"
-          + "\013CreateBuild\0221.google.devtools.cloudbuild.v1.Cr"
-          + "eateBuildRequest\032\035.google.longrunning.Operation\"\325\001\312A\037\n"
-          + "\005Build\022\026BuildOperationMetadata\332A\020project_id,build\332A\006parent\202\323\344\223\002^\""
-          + " /v1/projects/{project_id}/builds:\005buildZ"
-          + "3\"*/v1/{parent=projects/*/locations/*}/builds:\005build\212\323\344\223\002-\022+\n"
-          + "\006parent\022!projects/*/locations/{location=*}\022\217\002\n"
-          + "\010GetBuild\022..google.devtools.cloudbuild.v1.GetBuildReq"
-          + "uest\032$.google.devtools.cloudbuild.v1.Build\"\254\001\332A\r"
-          + "project_id,id\332A\004name\202\323\344\223\002U\022%/v1/"
-          + "projects/{project_id}/builds/{id}Z,\022*/v1"
-          + "/{name=projects/*/locations/*/builds/*}\212\323\344\223\0024\0222\n"
-          + "\004name\022*projects/*/locations/{location=*}/builds/*\022\221\002\n\n"
-          + "ListBuilds\0220.google.devtools.cloudbuild.v1.ListBuildsReque"
-          + "st\0321.google.devtools.cloudbuild.v1.ListB"
-          + "uildsResponse\"\235\001\332A\021project_id,filter\202\323\344\223\002P\022"
-          + " /v1/projects/{project_id}/buildsZ,\022*"
-          + "/v1/{parent=projects/*/locations/*}/builds\212\323\344\223\002-\022+\n"
-          + "\006parent\022!projects/*/locations/{location=*}\022\251\002\n"
-          + "\013CancelBuild\0221.google.devtools.cloudbuild.v1.CancelBuildRequest"
-          + "\032$.google.devtools.cloudbuild.v1.Build\"\300\001\332A\r"
-          + "project_id,id\332A\004name\202\323\344\223\002i\",/v1/proj"
-          + "ects/{project_id}/builds/{id}:cancel:\001*Z"
-          + "6\"1/v1/{name=projects/*/locations/*/builds/*}:cancel:\001*\212\323\344\223\0024\0222\n"
-          + "\004name\022*projects/*/locations/{location=*}/builds/*\022\300\002\n\n"
-          + "RetryBuild\0220.google.devtools.cloudbuild.v1"
-          + ".RetryBuildRequest\032\035.google.longrunning.Operation\"\340\001\312A\037\n"
-          + "\005Build\022\026BuildOperationMetadata\332A\r"
-          + "project_id,id\332A\004name\202\323\344\223\002g\"+/v1"
-          + "/projects/{project_id}/builds/{id}:retry"
-          + ":\001*Z5\"0/v1/{name=projects/*/locations/*/builds/*}:retry:\001*\212\323\344\223\0024\0222\n"
-          + "\004name\022*projects/*/locations/{location=*}/builds/*\022\301\002\n"
-          + "\014ApproveBuild\0222.google.devtools.cloudbui"
-          + "ld.v1.ApproveBuildRequest\032\035.google.longrunning.Operation\"\335\001\312A\037\n"
-          + "\005Build\022\026BuildOperationMetadata\332A\024name,approval_result\202\323\344\223"
-          + "\002d\"&/v1/{name=projects/*/builds/*}:appro"
-          + "ve:\001*Z7\"2/v1/{name=projects/*/locations/*/builds/*}:approve:\001*\212\323\344\223\0024\0222\n"
-          + "\004name\022*projects/*/locations/{location=*}/builds/*\022\273\002\n"
-          + "\022CreateBuildTrigger\0228.google.devtools.cloudbuild.v1.CreateBuildTriggerReques"
-          + "t\032+.google.devtools.cloudbuild.v1.BuildT"
-          + "rigger\"\275\001\332A\022project_id,trigger\332A\006parent\202"
-          + "\323\344\223\002f\"\"/v1/projects/{project_id}/trigger"
-          + "s:\007triggerZ7\",/v1/{parent=projects/*/locations/*}/triggers:\007trigger\212\323\344\223\002-\022+\n"
-          + "\006parent\022!projects/*/locations/{location=*}\022\272\002\n"
-          + "\017GetBuildTrigger\0225.google.devtools.clo"
-          + "udbuild.v1.GetBuildTriggerRequest\032+.goog"
-          + "le.devtools.cloudbuild.v1.BuildTrigger\"\302"
-          + "\001\332A\025project_id,trigger_id\332A\004name\202\323\344\223\002a\022/"
-          + "/v1/projects/{project_id}/triggers/{trig"
-          + "ger_id}Z.\022,/v1/{name=projects/*/locations/*/triggers/*}\212\323\344\223\0026\0224\n"
-          + "\004name\022,projects/*/locations/{location=*}/triggers/*\022\243\002\n"
-          + "\021ListBuildTriggers\0227.google.devtools.clou"
-          + "dbuild.v1.ListBuildTriggersRequest\0328.goo"
-          + "gle.devtools.cloudbuild.v1.ListBuildTriggersResponse\"\232\001\332A\n"
-          + "project_id\202\323\344\223\002T\022\"/v1/projects/{project_id}/triggersZ.\022,/v1/{p"
-          + "arent=projects/*/locations/*}/triggers\212\323\344\223\002-\022+\n"
-          + "\006parent\022!projects/*/locations/{location=*}\022\253\002\n"
-          + "\022DeleteBuildTrigger\0228.google.devtools.cloudbuild.v1.DeleteBuildTrig"
-          + "gerRequest\032\026.google.protobuf.Empty\"\302\001\332A\025"
-          + "project_id,trigger_id\332A\004name\202\323\344\223\002a*//v1/"
-          + "projects/{project_id}/triggers/{trigger_"
-          + "id}Z.*,/v1/{name=projects/*/locations/*/triggers/*}\212\323\344\223\0026\0224\n"
-          + "\004name\022,projects/*/locations/{location=*}/triggers/*\022\366\002\n"
-          + "\022UpdateBuildTrigger\0228.google.devtools.cloudbu"
-          + "ild.v1.UpdateBuildTriggerRequest\032+.googl"
-          + "e.devtools.cloudbuild.v1.BuildTrigger\"\370\001"
-          + "\332A\035project_id,trigger_id,trigger\202\323\344\223\002\204\0012"
-          + "//v1/projects/{project_id}/triggers/{trigger_id}:\007triggerZH2=/v1/{trigger.resour"
-          + "ce_name=projects/*/locations/*/triggers/*}:\007trigger\212\323\344\223\002G\022E\n"
-          + "\025trigger.resource_na"
-          + "me\022,projects/*/locations/{location=*}/triggers/*\022\341\002\n"
-          + "\017RunBuildTrigger\0225.google.devtools.cloudbuild.v1.RunBuildTriggerRequ"
-          + "est\032\035.google.longrunning.Operation\"\367\001\312A\037\n"
-          + "\005Build\022\026BuildOperationMetadata\332A\034projec"
-          + "t_id,trigger_id,source\202\323\344\223\002t\"3/v1/projec"
-          + "ts/{project_id}/triggers/{trigger_id}:ru"
-          + "n:\006sourceZ5\"0/v1/{name=projects/*/locations/*/triggers/*}:run:\001*\212\323\344\223\0026\0224\n"
-          + "\004name\022,projects/*/locations/{location=*}/triggers/*\022\225\002\n"
-          + "\025ReceiveTriggerWebhook\022;.google.devtools.cloudbuild.v1.ReceiveTriggerWeb"
-          + "hookRequest\032<.google.devtools.cloudbuild"
-          + ".v1.ReceiveTriggerWebhookResponse\"\200\001\202\323\344\223"
-          + "\002z\"4/v1/projects/{project_id}/triggers/{"
-          + "trigger}:webhook:\004bodyZ<\"4/v1/{name=proj"
-          + "ects/*/locations/*/triggers/*}:webhook:\004body\022\271\002\n"
-          + "\020CreateWorkerPool\0226.google.devto"
-          + "ols.cloudbuild.v1.CreateWorkerPoolRequest\032\035.google.longrunning.Operation\"\315\001\312A/\n\n"
-          + "WorkerPool\022!CreateWorkerPoolOperationMetadata\332A!parent,worker_pool,worker_pool_i"
-          + "d\202\323\344\223\002>\"//v1/{parent=projects/*/locations/*}/workerPools:\013worker_pool\212\323\344\223\002-\022+\n"
-          + "\006parent\022!projects/*/locations/{location=*}\022\356\001\n\r"
-          + "GetWorkerPool\0223.google.devtools.cloudbuild.v1.GetWorkerPoolRequest\032).google"
-          + ".devtools.cloudbuild.v1.WorkerPool\"}\332A\004n"
-          + "ame\202\323\344\223\0021\022//v1/{name=projects/*/locations/*/workerPools/*}\212\323\344\223\0029\0227\n"
-          + "\004name\022/projects/*/locations/{location=*}/workerPools/*\022\246\002\n"
-          + "\020DeleteWorkerPool\0226.google.devtools"
-          + ".cloudbuild.v1.DeleteWorkerPoolRequest\032\035.google.longrunning.Operation\"\272\001\312A:\n"
-          + "\025google.protobuf.Empty\022!DeleteWorkerPoolOper"
-          + "ationMetadata\332A\004name\202\323\344\223\0021*//v1/{name=pr"
-          + "ojects/*/locations/*/workerPools/*}\212\323\344\223\0029\0227\n"
-          + "\004name\022/projects/*/locations/{location=*}/workerPools/*\022\323\002\n"
-          + "\020UpdateWorkerPool\0226.google.devtools.cloudbuild.v1.UpdateWo"
-          + "rkerPoolRequest\032\035.google.longrunning.Operation\"\347\001\312A/\n\n"
-          + "WorkerPool\022!UpdateWorkerPoolOperationMetadata\332A\027worker_pool,update"
-          + "_mask\202\323\344\223\002J2;/v1/{worker_pool.name=proje"
-          + "cts/*/locations/*/workerPools/*}:\013worker_pool\212\323\344\223\002E\022C\n"
-          + "\020worker_pool.name\022/projects/*/locations/{location=*}/workerPools/*\022\365\001\n"
-          + "\017ListWorkerPools\0225.google.devtools.cloudbuild.v1.ListWorkerPoolsRequest\0326.go"
-          + "ogle.devtools.cloudbuild.v1.ListWorkerPo"
-          + "olsResponse\"s\332A\006parent\202\323\344\223\0021\022//v1/{paren"
-          + "t=projects/*/locations/*}/workerPools\212\323\344\223\002-\022+\n"
-          + "\006parent\022!projects/*/locations/{location=*}\022\240\002\n"
-          + "\030GetDefaultServiceAccount\022>.google.devtools.cloudbuild.v1.GetDefault"
-          + "ServiceAccountRequest\0324.google.devtools."
-          + "cloudbuild.v1.DefaultServiceAccount\"\215\001\332A"
-          + "\004name\202\323\344\223\0029\0227/v1/{name=projects/*/locations/*/defaultServiceAccount}\212\323\344\223\002A\022?\n"
-          + "\004name\0227projects/*/locations/{location=*}/de"
-          + "faultServiceAccount\032M\312A\031cloudbuild.googl"
-          + "eapis.com\322A.https://www.googleapis.com/auth/cloud-platformB\256\n\n"
-          + "\030com.google.cloudbuild.v1P\001ZAcloud.google.com/go/cloudbuil"
-          + "d/apiv1/v2/cloudbuildpb;cloudbuildpb\242\002\003G"
-          + "CB\252\002\032Google.Cloud.CloudBuild.V1\312\002\025Google"
-          + "\\Cloud\\Build\\V1\352\002\030Google::Cloud::Build::V1\352AN\n"
-          + "\036compute.googleapis.com/Network\022,p"
-          + "rojects/{project}/global/networks/{network}\352AY\n"
-          + "!iam.googleapis.com/ServiceAccoun"
-          + "t\0224projects/{project}/serviceAccounts/{service_account}\352AJ\n"
-          + "#secretmanager.googleapis.com/Secret\022#projects/{project}/secrets/{secret}\352Ad\n"
-          + "*secretmanager.googleapi"
-          + "s.com/SecretVersion\0226projects/{project}/secrets/{secret}/versions/{version}\352Af\n"
-          + " gkehub.googleapis.com/Membership\022Bprojec"
-          + "ts/{project}/locations/{location}/memberships/{cluster_name}\352Ap\n"
-          + "!cloudkms.googleapis.com/CryptoKey\022Kprojects/{project}/l"
-          + "ocations/{location}/keyRings/{keyring}/cryptoKeys/{key}\352AU\n"
-          + "\"pubsub.googleapis.co"
-          + "m/Subscription\022/projects/{project}/subscriptions/{subscription}\352A@\n"
-          + "\033pubsub.googleapis.com/Topic\022!projects/{project}/topics/{topic}\352Av\n"
-          + "(compute.googleapis.com/NetworkAttachment\022Jprojects/{project}/regi"
-          + "ons/{region}/networkAttachments/{networkattachment}\352A\236\001\n"
-          + "1developerconnect.googleapis.com/GitRepositoryLink\022iprojects/{pr"
-          + "oject}/locations/{location}/connections/"
-          + "{connection}/gitRepositoryLinks/{git_repository_link}\352A\202\001\n"
-          + "$cloudbuild.googleapis.com/Repository\022Zprojects/{project}/loca"
-          + "tions/{location}/connections/{connection}/repositories/{repository}b\006proto3"
+          + "$cloudbuild.googleapis.co",
+      "m/WorkerPool\022/\n\013create_time\030\002 \001(\0132\032.goog"
+          + "le.protobuf.Timestamp\0221\n\rcomplete_time\030\003"
+          + " \001(\0132\032.google.protobuf.Timestamp\"\354\001\n-Cre"
+          + "ateGitHubEnterpriseConfigOperationMetada"
+          + "ta\022W\n\030github_enterprise_config\030\001 \001(\tB5\372A"
+          + "2\n0cloudbuild.googleapis.com/GithubEnter"
+          + "priseConfig\022/\n\013create_time\030\002 \001(\0132\032.googl"
+          + "e.protobuf.Timestamp\0221\n\rcomplete_time\030\003 "
+          + "\001(\0132\032.google.protobuf.Timestamp\"\354\001\n-Upda"
+          + "teGitHubEnterpriseConfigOperationMetadat"
+          + "a\022W\n\030github_enterprise_config\030\001 \001(\tB5\372A2"
+          + "\n0cloudbuild.googleapis.com/GithubEnterp"
+          + "riseConfig\022/\n\013create_time\030\002 \001(\0132\032.google"
+          + ".protobuf.Timestamp\0221\n\rcomplete_time\030\003 \001"
+          + "(\0132\032.google.protobuf.Timestamp\"\354\001\n-Delet"
+          + "eGitHubEnterpriseConfigOperationMetadata"
+          + "\022W\n\030github_enterprise_config\030\001 \001(\tB5\372A2\n"
+          + "0cloudbuild.googleapis.com/GithubEnterpr"
+          + "iseConfig\022/\n\013create_time\030\002 \001(\0132\032.google."
+          + "protobuf.Timestamp\0221\n\rcomplete_time\030\003 \001("
+          + "\0132\032.google.protobuf.Timestamp\"\352\001\n+Proces"
+          + "sAppManifestCallbackOperationMetadata\022W\n"
+          + "\030github_enterprise_config\030\001 \001(\tB5\372A2\n0cl"
+          + "oudbuild.googleapis.com/GithubEnterprise"
+          + "Config\022/\n\013create_time\030\002 \001(\0132\032.google.pro"
+          + "tobuf.Timestamp\0221\n\rcomplete_time\030\003 \001(\0132\032"
+          + ".google.protobuf.Timestamp\"\351\001\n,CreateBit"
+          + "bucketServerConfigOperationMetadata\022U\n\027b"
+          + "itbucket_server_config\030\001 \001(\tB4\372A1\n/cloud"
+          + "build.googleapis.com/BitbucketServerConf"
+          + "ig\022/\n\013create_time\030\002 \001(\0132\032.google.protobu"
+          + "f.Timestamp\0221\n\rcomplete_time\030\003 \001(\0132\032.goo"
+          + "gle.protobuf.Timestamp\"\351\001\n,UpdateBitbuck"
+          + "etServerConfigOperationMetadata\022U\n\027bitbu"
+          + "cket_server_config\030\001 \001(\tB4\372A1\n/cloudbuil"
+          + "d.googleapis.com/BitbucketServerConfig\022/"
+          + "\n\013create_time\030\002 \001(\0132\032.google.protobuf.Ti"
+          + "mestamp\0221\n\rcomplete_time\030\003 \001(\0132\032.google."
+          + "protobuf.Timestamp\"\351\001\n,DeleteBitbucketSe"
+          + "rverConfigOperationMetadata\022U\n\027bitbucket"
+          + "_server_config\030\001 \001(\tB4\372A1\n/cloudbuild.go"
+          + "ogleapis.com/BitbucketServerConfig\022/\n\013cr"
+          + "eate_time\030\002 \001(\0132\032.google.protobuf.Timest"
+          + "amp\0221\n\rcomplete_time\030\003 \001(\0132\032.google.prot"
+          + "obuf.Timestamp*V\n\tEventType\022\032\n\026EVENT_TYP"
+          + "E_UNSPECIFIED\020\000\022\010\n\004REPO\020\001\022\013\n\007WEBHOOK\020\002\022\n"
+          + "\n\006PUBSUB\020\003\022\n\n\006MANUAL\020\004*q\n\rMachineSeries\022"
+          + "\036\n\032MACHINE_SERIES_UNSPECIFIED\020\000\022\024\n\020MACHI"
+          + "NE_SERIES_E\020\001\022\024\n\020MACHINE_SERIES_N\020\002\022\024\n\020M"
+          + "ACHINE_SERIES_C\020\0032\212Y\n\nCloudBuild\022\267\002\n\013Cre"
+          + "ateBuild\0221.google.devtools.cloudbuild.v1"
+          + ".CreateBuildRequest\032\035.google.longrunning"
+          + ".Operation\"\325\001\312A\037\n\005Build\022\026BuildOperationM"
+          + "etadata\332A\020project_id,build\332A\006parent\202\323\344\223\002"
+          + "^\" /v1/projects/{project_id}/builds:\005bui"
+          + "ldZ3\"*/v1/{parent=projects/*/locations/*"
+          + "}/builds:\005build\212\323\344\223\002-\022+\n\006parent\022!project"
+          + "s/*/locations/{location=*}\022\217\002\n\010GetBuild\022"
+          + "..google.devtools.cloudbuild.v1.GetBuild"
+          + "Request\032$.google.devtools.cloudbuild.v1."
+          + "Build\"\254\001\332A\rproject_id,id\332A\004name\202\323\344\223\002U\022%/"
+          + "v1/projects/{project_id}/builds/{id}Z,\022*"
+          + "/v1/{name=projects/*/locations/*/builds/"
+          + "*}\212\323\344\223\0024\0222\n\004name\022*projects/*/locations/{"
+          + "location=*}/builds/*\022\221\002\n\nListBuilds\0220.go"
+          + "ogle.devtools.cloudbuild.v1.ListBuildsRe"
+          + "quest\0321.google.devtools.cloudbuild.v1.Li"
+          + "stBuildsResponse\"\235\001\332A\021project_id,filter\202"
+          + "\323\344\223\002P\022 /v1/projects/{project_id}/buildsZ"
+          + ",\022*/v1/{parent=projects/*/locations/*}/b"
+          + "uilds\212\323\344\223\002-\022+\n\006parent\022!projects/*/locati"
+          + "ons/{location=*}\022\251\002\n\013CancelBuild\0221.googl"
+          + "e.devtools.cloudbuild.v1.CancelBuildRequ"
+          + "est\032$.google.devtools.cloudbuild.v1.Buil"
+          + "d\"\300\001\332A\rproject_id,id\332A\004name\202\323\344\223\002i\",/v1/p"
+          + "rojects/{project_id}/builds/{id}:cancel:"
+          + "\001*Z6\"1/v1/{name=projects/*/locations/*/b"
+          + "uilds/*}:cancel:\001*\212\323\344\223\0024\0222\n\004name\022*projec"
+          + "ts/*/locations/{location=*}/builds/*\022\300\002\n"
+          + "\nRetryBuild\0220.google.devtools.cloudbuild"
+          + ".v1.RetryBuildRequest\032\035.google.longrunni"
+          + "ng.Operation\"\340\001\312A\037\n\005Build\022\026BuildOperatio"
+          + "nMetadata\332A\rproject_id,id\332A\004name\202\323\344\223\002g\"+"
+          + "/v1/projects/{project_id}/builds/{id}:re"
+          + "try:\001*Z5\"0/v1/{name=projects/*/locations"
+          + "/*/builds/*}:retry:\001*\212\323\344\223\0024\0222\n\004name\022*pro"
+          + "jects/*/locations/{location=*}/builds/*\022"
+          + "\301\002\n\014ApproveBuild\0222.google.devtools.cloud"
+          + "build.v1.ApproveBuildRequest\032\035.google.lo"
+          + "ngrunning.Operation\"\335\001\312A\037\n\005Build\022\026BuildO"
+          + "perationMetadata\332A\024name,approval_result\202"
+          + "\323\344\223\002d\"&/v1/{name=projects/*/builds/*}:ap"
+          + "prove:\001*Z7\"2/v1/{name=projects/*/locatio"
+          + "ns/*/builds/*}:approve:\001*\212\323\344\223\0024\0222\n\004name\022"
+          + "*projects/*/locations/{location=*}/build"
+          + "s/*\022\273\002\n\022CreateBuildTrigger\0228.google.devt"
+          + "ools.cloudbuild.v1.CreateBuildTriggerReq"
+          + "uest\032+.google.devtools.cloudbuild.v1.Bui"
+          + "ldTrigger\"\275\001\332A\022project_id,trigger\332A\006pare"
+          + "nt\202\323\344\223\002f\"\"/v1/projects/{project_id}/trig"
+          + "gers:\007triggerZ7\",/v1/{parent=projects/*/"
+          + "locations/*}/triggers:\007trigger\212\323\344\223\002-\022+\n\006"
+          + "parent\022!projects/*/locations/{location=*"
+          + "}\022\272\002\n\017GetBuildTrigger\0225.google.devtools."
+          + "cloudbuild.v1.GetBuildTriggerRequest\032+.g"
+          + "oogle.devtools.cloudbuild.v1.BuildTrigge"
+          + "r\"\302\001\332A\025project_id,trigger_id\332A\004name\202\323\344\223\002"
+          + "a\022//v1/projects/{project_id}/triggers/{t"
+          + "rigger_id}Z.\022,/v1/{name=projects/*/locat"
+          + "ions/*/triggers/*}\212\323\344\223\0026\0224\n\004name\022,projec"
+          + "ts/*/locations/{location=*}/triggers/*\022\243"
+          + "\002\n\021ListBuildTriggers\0227.google.devtools.c"
+          + "loudbuild.v1.ListBuildTriggersRequest\0328."
+          + "google.devtools.cloudbuild.v1.ListBuildT"
+          + "riggersResponse\"\232\001\332A\nproject_id\202\323\344\223\002T\022\"/"
+          + "v1/projects/{project_id}/triggersZ.\022,/v1"
+          + "/{parent=projects/*/locations/*}/trigger"
+          + "s\212\323\344\223\002-\022+\n\006parent\022!projects/*/locations/"
+          + "{location=*}\022\253\002\n\022DeleteBuildTrigger\0228.go"
+          + "ogle.devtools.cloudbuild.v1.DeleteBuildT"
+          + "riggerRequest\032\026.google.protobuf.Empty\"\302\001"
+          + "\332A\025project_id,trigger_id\332A\004name\202\323\344\223\002a*//"
+          + "v1/projects/{project_id}/triggers/{trigg"
+          + "er_id}Z.*,/v1/{name=projects/*/locations"
+          + "/*/triggers/*}\212\323\344\223\0026\0224\n\004name\022,projects/*"
+          + "/locations/{location=*}/triggers/*\022\366\002\n\022U"
+          + "pdateBuildTrigger\0228.google.devtools.clou"
+          + "dbuild.v1.UpdateBuildTriggerRequest\032+.go"
+          + "ogle.devtools.cloudbuild.v1.BuildTrigger"
+          + "\"\370\001\332A\035project_id,trigger_id,trigger\202\323\344\223\002"
+          + "\204\0012//v1/projects/{project_id}/triggers/{"
+          + "trigger_id}:\007triggerZH2=/v1/{trigger.res"
+          + "ource_name=projects/*/locations/*/trigge"
+          + "rs/*}:\007trigger\212\323\344\223\002G\022E\n\025trigger.resource"
+          + "_name\022,projects/*/locations/{location=*}"
+          + "/triggers/*\022\341\002\n\017RunBuildTrigger\0225.google"
+          + ".devtools.cloudbuild.v1.RunBuildTriggerR"
+          + "equest\032\035.google.longrunning.Operation\"\367\001"
+          + "\312A\037\n\005Build\022\026BuildOperationMetadata\332A\034pro"
+          + "ject_id,trigger_id,source\202\323\344\223\002t\"3/v1/pro"
+          + "jects/{project_id}/triggers/{trigger_id}"
+          + ":run:\006sourceZ5\"0/v1/{name=projects/*/loc"
+          + "ations/*/triggers/*}:run:\001*\212\323\344\223\0026\0224\n\004nam"
+          + "e\022,projects/*/locations/{location=*}/tri"
+          + "ggers/*\022\222\001\n\032ReceiveGitHubDotComWebhook\022-"
+          + ".google.devtools.cloudbuild.v1.WebhookRe"
+          + "quest\032\026.google.protobuf.Empty\"-\202\323\344\223\002\'\"\037/"
+          + "v1/githubDotComWebhook:receive:\004body\022\241\001\n"
+          + "\026ReceiveRegionalWebhook\0225.google.devtool"
+          + "s.cloudbuild.v1.RegionalWebhookRequest\032\026"
+          + ".google.protobuf.Empty\"8\202\323\344\223\0022\"*/v1/{loc"
+          + "ation=locations/*}/regionalWebhook:\004body"
+          + "\022r\n\016ReceiveWebhook\022-.google.devtools.clo"
+          + "udbuild.v1.WebhookRequest\032\026.google.proto"
+          + "buf.Empty\"\031\202\323\344\223\002\023\"\013/v1/webhook:\004body\022\225\002\n"
+          + "\025ReceiveTriggerWebhook\022;.google.devtools"
+          + ".cloudbuild.v1.ReceiveTriggerWebhookRequ"
+          + "est\032<.google.devtools.cloudbuild.v1.Rece"
+          + "iveTriggerWebhookResponse\"\200\001\202\323\344\223\002z\"4/v1/"
+          + "projects/{project_id}/triggers/{trigger}"
+          + ":webhook:\004bodyZ<\"4/v1/{name=projects/*/l"
+          + "ocations/*/triggers/*}:webhook:\004body\022\224\003\n"
+          + "\033CreateBitbucketServerConfig\022A.google.de"
+          + "vtools.cloudbuild.v1.CreateBitbucketServ"
+          + "erConfigRequest\032\035.google.longrunning.Ope"
+          + "ration\"\222\002\312AE\n\025BitbucketServerConfig\022,Cre"
+          + "ateBitbucketServerConfigOperationMetadat"
+          + "a\332A9parent,bitbucket_server_config,bitbu"
+          + "cket_server_config_id\202\323\344\223\002U\":/v1/{parent"
+          + "=projects/*/locations/*}/bitbucketServer"
+          + "Configs:\027bitbucket_server_config\212\323\344\223\002-\022+"
+          + "\n\006parent\022!projects/*/locations/{location"
+          + "=*}\022\305\003\n\033UpdateBitbucketServerConfig\022A.go"
+          + "ogle.devtools.cloudbuild.v1.UpdateBitbuc"
+          + "ketServerConfigRequest\032\035.google.longrunn"
+          + "ing.Operation\"\303\002\312AE\n\025BitbucketServerConf"
+          + "ig\022,UpdateBitbucketServerConfigOperation"
+          + "Metadata\332A#bitbucket_server_config,updat"
+          + "e_mask\202\323\344\223\002m2R/v1/{bitbucket_server_conf"
+          + "ig.name=projects/*/locations/*/bitbucket"
+          + "ServerConfigs/*}:\027bitbucket_server_confi"
+          + "g\212\323\344\223\002\\\022Z\n\034bitbucket_server_config.name\022"
+          + ":projects/*/locations/{location=*}/bitbu"
+          + "cketServerConfigs/*\022\246\002\n\030GetBitbucketServ"
+          + "erConfig\022>.google.devtools.cloudbuild.v1"
+          + ".GetBitbucketServerConfigRequest\0324.googl"
+          + "e.devtools.cloudbuild.v1.BitbucketServer"
+          + "Config\"\223\001\332A\004name\202\323\344\223\002<\022:/v1/{name=projec"
+          + "ts/*/locations/*/bitbucketServerConfigs/"
+          + "*}\212\323\344\223\002D\022B\n\004name\022:projects/*/locations/{"
+          + "location=*}/bitbucketServerConfigs/*\022\241\002\n"
+          + "\032ListBitbucketServerConfigs\022@.google.dev"
+          + "tools.cloudbuild.v1.ListBitbucketServerC"
+          + "onfigsRequest\032A.google.devtools.cloudbui"
+          + "ld.v1.ListBitbucketServerConfigsResponse"
+          + "\"~\332A\006parent\202\323\344\223\002<\022:/v1/{parent=projects/"
+          + "*/locations/*}/bitbucketServerConfigs\212\323\344"
+          + "\223\002-\022+\n\006parent\022!projects/*/locations/{loc"
+          + "ation=*}\022\335\002\n\033DeleteBitbucketServerConfig"
+          + "\022A.google.devtools.cloudbuild.v1.DeleteB"
+          + "itbucketServerConfigRequest\032\035.google.lon"
+          + "grunning.Operation\"\333\001\312AE\n\025google.protobu"
+          + "f.Empty\022,DeleteBitbucketServerConfigOper"
+          + "ationMetadata\332A\004name\202\323\344\223\002<*:/v1/{name=pr"
+          + "ojects/*/locations/*/bitbucketServerConf"
+          + "igs/*}\212\323\344\223\002D\022B\n\004name\022:projects/*/locatio"
+          + "ns/{location=*}/bitbucketServerConfigs/*"
+          + "\022\322\002\n\037ListBitbucketServerRepositories\022E.g"
+          + "oogle.devtools.cloudbuild.v1.ListBitbuck"
+          + "etServerRepositoriesRequest\032F.google.dev"
+          + "tools.cloudbuild.v1.ListBitbucketServerR"
+          + "epositoriesResponse\"\237\001\332A\006parent\202\323\344\223\002D\022B/"
+          + "v1/{parent=projects/*/locations/*/bitbuc"
+          + "ketServerConfigs/*}/repos\212\323\344\223\002F\022D\n\006paren"
+          + "t\022:projects/*/locations/{location=*}/bit"
+          + "bucketServerConfigs/*\022\321\002\n(RemoveBitbucke"
+          + "tServerConnectedRepository\022N.google.devt"
+          + "ools.cloudbuild.v1.RemoveBitbucketServer"
+          + "ConnectedRepositoryRequest\032\026.google.prot"
+          + "obuf.Empty\"\274\001\202\323\344\223\002j\"e/v1/{config=project"
+          + "s/*/locations/*/bitbucketServerConfigs/*"
+          + "}:removeBitbucketServerConnectedReposito"
+          + "ry:\001*\212\323\344\223\002F\022D\n\006config\022:projects/*/locati"
+          + "ons/{location=*}/bitbucketServerConfigs/"
+          + "*\022\345\003\n/BatchCreateBitbucketServerConnecte"
+          + "dRepositories\022U.google.devtools.cloudbui"
+          + "ld.v1.BatchCreateBitbucketServerConnecte"
+          + "dRepositoriesRequest\032\035.google.longrunnin"
+          + "g.Operation\"\273\002\312Az\n7BatchCreateBitbucketS"
+          + "erverConnectedRepositoriesResponse\022?Batc"
+          + "hCreateBitbucketServerConnectedRepositor"
+          + "iesResponseMetadata\332A\006parent\202\323\344\223\002c\"^/v1/"
+          + "{parent=projects/*/locations/*/bitbucket"
+          + "ServerConfigs/*}/connectedRepositories:b"
+          + "atchCreate:\001*\212\323\344\223\002F\022D\n\006parent\022:projects/"
+          + "*/locations/{location=*}/bitbucketServer"
+          + "Configs/*\022\266\003\n\034CreateGitHubEnterpriseConf"
+          + "ig\022B.google.devtools.cloudbuild.v1.Creat"
+          + "eGitHubEnterpriseConfigRequest\032\035.google."
+          + "longrunning.Operation\"\262\002\312AG\n\026GitHubEnter"
+          + "priseConfig\022-CreateGitHubEnterpriseConfi"
+          + "gOperationMetadata\332A\rparent,config\332A\033par"
+          + "ent,config,ghe_config_id\202\323\344\223\002\200\001\"//v1/{pa"
+          + "rent=projects/*}/githubEnterpriseConfigs"
+          + ":\006configZE\";/v1/{parent=projects/*/locat"
+          + "ions/*}/githubEnterpriseConfigs:\006config\212"
+          + "\323\344\223\002-\022+\n\006parent\022!projects/*/locations/{l"
+          + "ocation=*}\022\266\004\n\034UpdateGitHubEnterpriseCon"
+          + "fig\022B.google.devtools.cloudbuild.v1.Upda"
+          + "teGitHubEnterpriseConfigRequest\032\035.google"
+          + ".longrunning.Operation\"\262\003\312AG\n\026GitHubEnte"
+          + "rpriseConfig\022-UpdateGitHubEnterpriseConf"
+          + "igOperationMetadata\332A$github_enterprise_"
+          + "config,update_mask\202\323\344\223\002\326\0012H/v1/{github_e"
+          + "nterprise_config.name=projects/*/githubE"
+          + "nterpriseConfigs/*}:\030github_enterprise_c"
+          + "onfigZp2T/v1/{github_enterprise_config.n"
+          + "ame=projects/*/locations/*/githubEnterpr"
+          + "iseConfigs/*}:\030github_enterprise_config\212"
+          + "\323\344\223\002^\022\\\n\035github_enterprise_config.name\022;"
+          + "projects/*/locations/{location=*}/github"
+          + "EnterpriseConfigs/*\022\336\002\n\031GetGitHubEnterpr"
+          + "iseConfig\022?.google.devtools.cloudbuild.v"
+          + "1.GetGitHubEnterpriseConfigRequest\0325.goo"
+          + "gle.devtools.cloudbuild.v1.GitHubEnterpr"
+          + "iseConfig\"\310\001\332A\004name\202\323\344\223\002p\022//v1/{name=pro"
+          + "jects/*/githubEnterpriseConfigs/*}Z=\022;/v"
+          + "1/{name=projects/*/locations/*/githubEnt"
+          + "erpriseConfigs/*}\212\323\344\223\002E\022C\n\004name\022;project"
+          + "s/*/locations/{location=*}/githubEnterpr"
+          + "iseConfigs/*\022\331\002\n\033ListGitHubEnterpriseCon"
+          + "figs\022A.google.devtools.cloudbuild.v1.Lis"
+          + "tGithubEnterpriseConfigsRequest\032B.google"
+          + ".devtools.cloudbuild.v1.ListGithubEnterp"
+          + "riseConfigsResponse\"\262\001\332A\006parent\202\323\344\223\002p\022//"
+          + "v1/{parent=projects/*}/githubEnterpriseC"
+          + "onfigsZ=\022;/v1/{parent=projects/*/locatio"
+          + "ns/*}/githubEnterpriseConfigs\212\323\344\223\002-\022+\n\006p"
+          + "arent\022!projects/*/locations/{location=*}"
+          + "\022\225\003\n\034DeleteGitHubEnterpriseConfig\022B.goog"
+          + "le.devtools.cloudbuild.v1.DeleteGitHubEn"
+          + "terpriseConfigRequest\032\035.google.longrunni"
+          + "ng.Operation\"\221\002\312AF\n\025google.protobuf.Empt"
+          + "y\022-DeleteGitHubEnterpriseConfigOperation"
+          + "Metadata\332A\004name\202\323\344\223\002p*//v1/{name=project"
+          + "s/*/githubEnterpriseConfigs/*}Z=*;/v1/{n"
+          + "ame=projects/*/locations/*/githubEnterpr"
+          + "iseConfigs/*}\212\323\344\223\002E\022C\n\004name\022;projects/*/"
+          + "locations/{location=*}/githubEnterpriseC"
+          + "onfigs/*\022\271\002\n\020CreateWorkerPool\0226.google.d"
+          + "evtools.cloudbuild.v1.CreateWorkerPoolRe"
+          + "quest\032\035.google.longrunning.Operation\"\315\001\312"
+          + "A/\n\nWorkerPool\022!CreateWorkerPoolOperatio"
+          + "nMetadata\332A!parent,worker_pool,worker_po"
+          + "ol_id\202\323\344\223\002>\"//v1/{parent=projects/*/loca"
+          + "tions/*}/workerPools:\013worker_pool\212\323\344\223\002-\022"
+          + "+\n\006parent\022!projects/*/locations/{locatio"
+          + "n=*}\022\356\001\n\rGetWorkerPool\0223.google.devtools"
+          + ".cloudbuild.v1.GetWorkerPoolRequest\032).go"
+          + "ogle.devtools.cloudbuild.v1.WorkerPool\"}"
+          + "\332A\004name\202\323\344\223\0021\022//v1/{name=projects/*/loca"
+          + "tions/*/workerPools/*}\212\323\344\223\0029\0227\n\004name\022/pr"
+          + "ojects/*/locations/{location=*}/workerPo"
+          + "ols/*\022\246\002\n\020DeleteWorkerPool\0226.google.devt"
+          + "ools.cloudbuild.v1.DeleteWorkerPoolReque"
+          + "st\032\035.google.longrunning.Operation\"\272\001\312A:\n"
+          + "\025google.protobuf.Empty\022!DeleteWorkerPool"
+          + "OperationMetadata\332A\004name\202\323\344\223\0021*//v1/{nam"
+          + "e=projects/*/locations/*/workerPools/*}\212"
+          + "\323\344\223\0029\0227\n\004name\022/projects/*/locations/{loc"
+          + "ation=*}/workerPools/*\022\323\002\n\020UpdateWorkerP"
+          + "ool\0226.google.devtools.cloudbuild.v1.Upda"
+          + "teWorkerPoolRequest\032\035.google.longrunning"
+          + ".Operation\"\347\001\312A/\n\nWorkerPool\022!UpdateWork"
+          + "erPoolOperationMetadata\332A\027worker_pool,up"
+          + "date_mask\202\323\344\223\002J2;/v1/{worker_pool.name=p"
+          + "rojects/*/locations/*/workerPools/*}:\013wo"
+          + "rker_pool\212\323\344\223\002E\022C\n\020worker_pool.name\022/pro"
+          + "jects/*/locations/{location=*}/workerPoo"
+          + "ls/*\022\365\001\n\017ListWorkerPools\0225.google.devtoo"
+          + "ls.cloudbuild.v1.ListWorkerPoolsRequest\032"
+          + "6.google.devtools.cloudbuild.v1.ListWork"
+          + "erPoolsResponse\"s\332A\006parent\202\323\344\223\0021\022//v1/{p"
+          + "arent=projects/*/locations/*}/workerPool"
+          + "s\212\323\344\223\002-\022+\n\006parent\022!projects/*/locations/"
+          + "{location=*}\022\240\002\n\030GetDefaultServiceAccoun"
+          + "t\022>.google.devtools.cloudbuild.v1.GetDef"
+          + "aultServiceAccountRequest\0324.google.devto"
+          + "ols.cloudbuild.v1.DefaultServiceAccount\""
+          + "\215\001\332A\004name\202\323\344\223\0029\0227/v1/{name=projects/*/lo"
+          + "cations/*/defaultServiceAccount}\212\323\344\223\002A\022?"
+          + "\n\004name\0227projects/*/locations/{location=*"
+          + "}/defaultServiceAccount\032M\312A\031cloudbuild.g"
+          + "oogleapis.com\322A.https://www.googleapis.c"
+          + "om/auth/cloud-platformB\326\r\n\030com.google.cl"
+          + "oudbuild.v1P\001ZAcloud.google.com/go/cloud"
+          + "build/apiv1/v2/cloudbuildpb;cloudbuildpb"
+          + "\242\002\003GCB\252\002\032Google.Cloud.CloudBuild.V1\312\002\025Go"
+          + "ogle\\Cloud\\Build\\V1\352\002\030Google::Cloud::Bui"
+          + "ld::V1\352AN\n\036compute.googleapis.com/Networ"
+          + "k\022,projects/{project}/global/networks/{n"
+          + "etwork}\352AV\n\036cloudbuild.googleapis.com/Re"
+          + "po\0224projects/{project}/locations/{locati"
+          + "on}/repos/{repo}\352Aj\n cloudbuild.googleap"
+          + "is.com/Branch\022Fprojects/{project}/locati"
+          + "ons/{location}/repos/{repo}/branches/{br"
+          + "anch}\352A`\n\035cloudbuild.googleapis.com/Tag\022"
+          + "?projects/{project}/locations/{location}"
+          + "/repos/{repo}/tags/{tag}\352AY\n!iam.googlea"
+          + "pis.com/ServiceAccount\0224projects/{projec"
+          + "t}/serviceAccounts/{service_account}\352AJ\n"
+          + "#secretmanager.googleapis.com/Secret\022#pr"
+          + "ojects/{project}/secrets/{secret}\352Ad\n*se"
+          + "cretmanager.googleapis.com/SecretVersion"
+          + "\0226projects/{project}/secrets/{secret}/ve"
+          + "rsions/{version}\352Af\n gkehub.googleapis.c"
+          + "om/Membership\022Bprojects/{project}/locati"
+          + "ons/{location}/memberships/{cluster_name"
+          + "}\352Ap\n!cloudkms.googleapis.com/CryptoKey\022"
+          + "Kprojects/{project}/locations/{location}"
+          + "/keyRings/{keyring}/cryptoKeys/{key}\352AU\n"
+          + "\"pubsub.googleapis.com/Subscription\022/pro"
+          + "jects/{project}/subscriptions/{subscript"
+          + "ion}\352A@\n\033pubsub.googleapis.com/Topic\022!pr"
+          + "ojects/{project}/topics/{topic}\352Av\n(comp"
+          + "ute.googleapis.com/NetworkAttachment\022Jpr"
+          + "ojects/{project}/regions/{region}/networ"
+          + "kAttachments/{networkattachment}\352A\236\001\n1de"
+          + "veloperconnect.googleapis.com/GitReposit"
+          + "oryLink\022iprojects/{project}/locations/{l"
+          + "ocation}/connections/{connection}/gitRep"
+          + "ositoryLinks/{git_repository_link}\352A|\n\'s"
+          + "ervicedirectory.googleapis.com/Service\022Q"
+          + "projects/{project}/locations/{location}/"
+          + "namespaces/{namespace}/services/{service"
+          + "}\352A\202\001\n$cloudbuild.googleapis.com/Reposit"
+          + "ory\022Zprojects/{project}/locations/{locat"
+          + "ion}/connections/{connection}/repositori"
+          + "es/{repository}b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -1338,6 +2045,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               com.google.api.AnnotationsProto.getDescriptor(),
               com.google.api.ClientProto.getDescriptor(),
               com.google.api.FieldBehaviorProto.getDescriptor(),
+              com.google.api.FieldInfoProto.getDescriptor(),
               com.google.api.HttpBodyProto.getDescriptor(),
               com.google.api.ResourceProto.getDescriptor(),
               com.google.api.RoutingProto.getDescriptor(),
@@ -1346,6 +2054,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               com.google.protobuf.EmptyProto.getDescriptor(),
               com.google.protobuf.FieldMaskProto.getDescriptor(),
               com.google.protobuf.TimestampProto.getDescriptor(),
+              com.google.rpc.StatusProto.getDescriptor(),
             });
     internal_static_google_devtools_cloudbuild_v1_GetDefaultServiceAccountRequest_descriptor =
         getDescriptor().getMessageType(0);
@@ -1446,18 +2155,27 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "GitSource",
               "StorageSourceManifest",
               "ConnectedRepository",
+              "DeveloperConnectConfig",
               "Source",
             });
-    internal_static_google_devtools_cloudbuild_v1_BuiltImage_descriptor =
+    internal_static_google_devtools_cloudbuild_v1_DeveloperConnectConfig_descriptor =
         getDescriptor().getMessageType(10);
+    internal_static_google_devtools_cloudbuild_v1_DeveloperConnectConfig_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_DeveloperConnectConfig_descriptor,
+            new java.lang.String[] {
+              "GitRepositoryLink", "Dir", "Revision",
+            });
+    internal_static_google_devtools_cloudbuild_v1_BuiltImage_descriptor =
+        getDescriptor().getMessageType(11);
     internal_static_google_devtools_cloudbuild_v1_BuiltImage_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_BuiltImage_descriptor,
             new java.lang.String[] {
-              "Name", "Digest", "PushTiming", "ArtifactRegistryPackage",
+              "Name", "Digest", "PushTiming", "ArtifactRegistryPackage", "OciMediaType",
             });
     internal_static_google_devtools_cloudbuild_v1_UploadedPythonPackage_descriptor =
-        getDescriptor().getMessageType(11);
+        getDescriptor().getMessageType(12);
     internal_static_google_devtools_cloudbuild_v1_UploadedPythonPackage_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_UploadedPythonPackage_descriptor,
@@ -1465,7 +2183,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Uri", "FileHashes", "PushTiming", "ArtifactRegistryPackage",
             });
     internal_static_google_devtools_cloudbuild_v1_UploadedMavenArtifact_descriptor =
-        getDescriptor().getMessageType(12);
+        getDescriptor().getMessageType(13);
     internal_static_google_devtools_cloudbuild_v1_UploadedMavenArtifact_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_UploadedMavenArtifact_descriptor,
@@ -1473,7 +2191,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Uri", "FileHashes", "PushTiming", "ArtifactRegistryPackage",
             });
     internal_static_google_devtools_cloudbuild_v1_UploadedGoModule_descriptor =
-        getDescriptor().getMessageType(13);
+        getDescriptor().getMessageType(14);
     internal_static_google_devtools_cloudbuild_v1_UploadedGoModule_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_UploadedGoModule_descriptor,
@@ -1481,15 +2199,32 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Uri", "FileHashes", "PushTiming", "ArtifactRegistryPackage",
             });
     internal_static_google_devtools_cloudbuild_v1_UploadedNpmPackage_descriptor =
-        getDescriptor().getMessageType(14);
+        getDescriptor().getMessageType(15);
     internal_static_google_devtools_cloudbuild_v1_UploadedNpmPackage_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_UploadedNpmPackage_descriptor,
             new java.lang.String[] {
               "Uri", "FileHashes", "PushTiming", "ArtifactRegistryPackage",
             });
+    internal_static_google_devtools_cloudbuild_v1_UploadedGenericArtifact_descriptor =
+        getDescriptor().getMessageType(16);
+    internal_static_google_devtools_cloudbuild_v1_UploadedGenericArtifact_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_UploadedGenericArtifact_descriptor,
+            new java.lang.String[] {
+              "Uri", "ArtifactFingerprint", "FileHashes", "PushTiming", "ArtifactRegistryPackage",
+            });
+    internal_static_google_devtools_cloudbuild_v1_UploadedGenericArtifact_FileHashesEntry_descriptor =
+        internal_static_google_devtools_cloudbuild_v1_UploadedGenericArtifact_descriptor
+            .getNestedType(0);
+    internal_static_google_devtools_cloudbuild_v1_UploadedGenericArtifact_FileHashesEntry_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_UploadedGenericArtifact_FileHashesEntry_descriptor,
+            new java.lang.String[] {
+              "Key", "Value",
+            });
     internal_static_google_devtools_cloudbuild_v1_BuildStep_descriptor =
-        getDescriptor().getMessageType(15);
+        getDescriptor().getMessageType(17);
     internal_static_google_devtools_cloudbuild_v1_BuildStep_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_BuildStep_descriptor,
@@ -1512,9 +2247,18 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "AllowExitCodes",
               "Script",
               "AutomapSubstitutions",
+              "Results",
+            });
+    internal_static_google_devtools_cloudbuild_v1_StepResult_descriptor =
+        getDescriptor().getMessageType(18);
+    internal_static_google_devtools_cloudbuild_v1_StepResult_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_StepResult_descriptor,
+            new java.lang.String[] {
+              "Name", "AttestationContent", "AttestationType",
             });
     internal_static_google_devtools_cloudbuild_v1_Volume_descriptor =
-        getDescriptor().getMessageType(16);
+        getDescriptor().getMessageType(19);
     internal_static_google_devtools_cloudbuild_v1_Volume_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_Volume_descriptor,
@@ -1522,7 +2266,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Name", "Path",
             });
     internal_static_google_devtools_cloudbuild_v1_Results_descriptor =
-        getDescriptor().getMessageType(17);
+        getDescriptor().getMessageType(20);
     internal_static_google_devtools_cloudbuild_v1_Results_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_Results_descriptor,
@@ -1532,14 +2276,53 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "ArtifactManifest",
               "NumArtifacts",
               "BuildStepOutputs",
+              "BuildStepResults",
               "ArtifactTiming",
               "PythonPackages",
               "MavenArtifacts",
               "GoModules",
               "NpmPackages",
+              "GenericArtifacts",
+              "ResourceUsage",
+            });
+    internal_static_google_devtools_cloudbuild_v1_Results_BuildStepResultsEntry_descriptor =
+        internal_static_google_devtools_cloudbuild_v1_Results_descriptor.getNestedType(0);
+    internal_static_google_devtools_cloudbuild_v1_Results_BuildStepResultsEntry_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_Results_BuildStepResultsEntry_descriptor,
+            new java.lang.String[] {
+              "Key", "Value",
+            });
+    internal_static_google_devtools_cloudbuild_v1_BuildResourceUsage_descriptor =
+        getDescriptor().getMessageType(21);
+    internal_static_google_devtools_cloudbuild_v1_BuildResourceUsage_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_BuildResourceUsage_descriptor,
+            new java.lang.String[] {
+              "TotalCpuDuration",
+              "AverageCpuUtilization",
+              "PeakCpuUtilization",
+              "AverageMemoryUtilization",
+              "PeakMemoryUtilization",
+            });
+    internal_static_google_devtools_cloudbuild_v1_BuildStepResults_descriptor =
+        getDescriptor().getMessageType(22);
+    internal_static_google_devtools_cloudbuild_v1_BuildStepResults_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_BuildStepResults_descriptor,
+            new java.lang.String[] {
+              "Results",
+            });
+    internal_static_google_devtools_cloudbuild_v1_BuildStepResults_ResultsEntry_descriptor =
+        internal_static_google_devtools_cloudbuild_v1_BuildStepResults_descriptor.getNestedType(0);
+    internal_static_google_devtools_cloudbuild_v1_BuildStepResults_ResultsEntry_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_BuildStepResults_ResultsEntry_descriptor,
+            new java.lang.String[] {
+              "Key", "Value",
             });
     internal_static_google_devtools_cloudbuild_v1_ArtifactResult_descriptor =
-        getDescriptor().getMessageType(18);
+        getDescriptor().getMessageType(23);
     internal_static_google_devtools_cloudbuild_v1_ArtifactResult_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_ArtifactResult_descriptor,
@@ -1547,7 +2330,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Location", "FileHash",
             });
     internal_static_google_devtools_cloudbuild_v1_Build_descriptor =
-        getDescriptor().getMessageType(19);
+        getDescriptor().getMessageType(24);
     internal_static_google_devtools_cloudbuild_v1_Build_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_Build_descriptor,
@@ -1617,15 +2400,23 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Key", "Value",
             });
     internal_static_google_devtools_cloudbuild_v1_Dependency_descriptor =
-        getDescriptor().getMessageType(20);
+        getDescriptor().getMessageType(25);
     internal_static_google_devtools_cloudbuild_v1_Dependency_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_Dependency_descriptor,
             new java.lang.String[] {
-              "Empty", "GitSource", "Dep",
+              "Empty", "GitSource", "GenericArtifact", "Dep",
+            });
+    internal_static_google_devtools_cloudbuild_v1_Dependency_GenericArtifactDependency_descriptor =
+        internal_static_google_devtools_cloudbuild_v1_Dependency_descriptor.getNestedType(0);
+    internal_static_google_devtools_cloudbuild_v1_Dependency_GenericArtifactDependency_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_Dependency_GenericArtifactDependency_descriptor,
+            new java.lang.String[] {
+              "Resource", "DestPath",
             });
     internal_static_google_devtools_cloudbuild_v1_Dependency_GitSourceDependency_descriptor =
-        internal_static_google_devtools_cloudbuild_v1_Dependency_descriptor.getNestedType(0);
+        internal_static_google_devtools_cloudbuild_v1_Dependency_descriptor.getNestedType(1);
     internal_static_google_devtools_cloudbuild_v1_Dependency_GitSourceDependency_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_Dependency_GitSourceDependency_descriptor,
@@ -1633,7 +2424,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Repository", "Revision", "RecurseSubmodules", "Depth", "DestPath", "FetchTags",
             });
     internal_static_google_devtools_cloudbuild_v1_Dependency_GitSourceRepository_descriptor =
-        internal_static_google_devtools_cloudbuild_v1_Dependency_descriptor.getNestedType(1);
+        internal_static_google_devtools_cloudbuild_v1_Dependency_descriptor.getNestedType(2);
     internal_static_google_devtools_cloudbuild_v1_Dependency_GitSourceRepository_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_Dependency_GitSourceRepository_descriptor,
@@ -1641,7 +2432,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Url", "DeveloperConnect", "Repotype",
             });
     internal_static_google_devtools_cloudbuild_v1_GitConfig_descriptor =
-        getDescriptor().getMessageType(21);
+        getDescriptor().getMessageType(26);
     internal_static_google_devtools_cloudbuild_v1_GitConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_GitConfig_descriptor,
@@ -1657,12 +2448,19 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "ProxySecretVersionName",
             });
     internal_static_google_devtools_cloudbuild_v1_Artifacts_descriptor =
-        getDescriptor().getMessageType(22);
+        getDescriptor().getMessageType(27);
     internal_static_google_devtools_cloudbuild_v1_Artifacts_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_Artifacts_descriptor,
             new java.lang.String[] {
-              "Images", "Objects", "MavenArtifacts", "GoModules", "PythonPackages", "NpmPackages",
+              "Images",
+              "Objects",
+              "MavenArtifacts",
+              "GoModules",
+              "PythonPackages",
+              "NpmPackages",
+              "Oci",
+              "GenericArtifacts",
             });
     internal_static_google_devtools_cloudbuild_v1_Artifacts_ArtifactObjects_descriptor =
         internal_static_google_devtools_cloudbuild_v1_Artifacts_descriptor.getNestedType(0);
@@ -1678,7 +2476,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_Artifacts_MavenArtifact_descriptor,
             new java.lang.String[] {
-              "Repository", "Path", "ArtifactId", "GroupId", "Version",
+              "Repository", "Path", "ArtifactId", "GroupId", "Version", "DeployFolder",
             });
     internal_static_google_devtools_cloudbuild_v1_Artifacts_GoModule_descriptor =
         internal_static_google_devtools_cloudbuild_v1_Artifacts_descriptor.getNestedType(2);
@@ -1709,8 +2507,24 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
             new java.lang.String[] {
               "Repository", "PackagePath",
             });
+    internal_static_google_devtools_cloudbuild_v1_Artifacts_Oci_descriptor =
+        internal_static_google_devtools_cloudbuild_v1_Artifacts_descriptor.getNestedType(5);
+    internal_static_google_devtools_cloudbuild_v1_Artifacts_Oci_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_Artifacts_Oci_descriptor,
+            new java.lang.String[] {
+              "File", "RegistryPath", "Tags",
+            });
+    internal_static_google_devtools_cloudbuild_v1_Artifacts_GenericArtifact_descriptor =
+        internal_static_google_devtools_cloudbuild_v1_Artifacts_descriptor.getNestedType(6);
+    internal_static_google_devtools_cloudbuild_v1_Artifacts_GenericArtifact_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_Artifacts_GenericArtifact_descriptor,
+            new java.lang.String[] {
+              "RegistryPath", "Folder",
+            });
     internal_static_google_devtools_cloudbuild_v1_TimeSpan_descriptor =
-        getDescriptor().getMessageType(23);
+        getDescriptor().getMessageType(28);
     internal_static_google_devtools_cloudbuild_v1_TimeSpan_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_TimeSpan_descriptor,
@@ -1718,7 +2532,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "StartTime", "EndTime",
             });
     internal_static_google_devtools_cloudbuild_v1_BuildOperationMetadata_descriptor =
-        getDescriptor().getMessageType(24);
+        getDescriptor().getMessageType(29);
     internal_static_google_devtools_cloudbuild_v1_BuildOperationMetadata_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_BuildOperationMetadata_descriptor,
@@ -1726,7 +2540,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Build",
             });
     internal_static_google_devtools_cloudbuild_v1_SourceProvenance_descriptor =
-        getDescriptor().getMessageType(25);
+        getDescriptor().getMessageType(30);
     internal_static_google_devtools_cloudbuild_v1_SourceProvenance_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_SourceProvenance_descriptor,
@@ -1747,7 +2561,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Key", "Value",
             });
     internal_static_google_devtools_cloudbuild_v1_FileHashes_descriptor =
-        getDescriptor().getMessageType(26);
+        getDescriptor().getMessageType(31);
     internal_static_google_devtools_cloudbuild_v1_FileHashes_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_FileHashes_descriptor,
@@ -1755,7 +2569,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "FileHash",
             });
     internal_static_google_devtools_cloudbuild_v1_Hash_descriptor =
-        getDescriptor().getMessageType(27);
+        getDescriptor().getMessageType(32);
     internal_static_google_devtools_cloudbuild_v1_Hash_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_Hash_descriptor,
@@ -1763,7 +2577,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Type", "Value",
             });
     internal_static_google_devtools_cloudbuild_v1_Secrets_descriptor =
-        getDescriptor().getMessageType(28);
+        getDescriptor().getMessageType(33);
     internal_static_google_devtools_cloudbuild_v1_Secrets_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_Secrets_descriptor,
@@ -1771,7 +2585,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "SecretManager", "Inline",
             });
     internal_static_google_devtools_cloudbuild_v1_InlineSecret_descriptor =
-        getDescriptor().getMessageType(29);
+        getDescriptor().getMessageType(34);
     internal_static_google_devtools_cloudbuild_v1_InlineSecret_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_InlineSecret_descriptor,
@@ -1787,7 +2601,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Key", "Value",
             });
     internal_static_google_devtools_cloudbuild_v1_SecretManagerSecret_descriptor =
-        getDescriptor().getMessageType(30);
+        getDescriptor().getMessageType(35);
     internal_static_google_devtools_cloudbuild_v1_SecretManagerSecret_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_SecretManagerSecret_descriptor,
@@ -1795,7 +2609,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "VersionName", "Env",
             });
     internal_static_google_devtools_cloudbuild_v1_Secret_descriptor =
-        getDescriptor().getMessageType(31);
+        getDescriptor().getMessageType(36);
     internal_static_google_devtools_cloudbuild_v1_Secret_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_Secret_descriptor,
@@ -1811,7 +2625,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Key", "Value",
             });
     internal_static_google_devtools_cloudbuild_v1_CreateBuildRequest_descriptor =
-        getDescriptor().getMessageType(32);
+        getDescriptor().getMessageType(37);
     internal_static_google_devtools_cloudbuild_v1_CreateBuildRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_CreateBuildRequest_descriptor,
@@ -1819,7 +2633,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Parent", "ProjectId", "Build",
             });
     internal_static_google_devtools_cloudbuild_v1_GetBuildRequest_descriptor =
-        getDescriptor().getMessageType(33);
+        getDescriptor().getMessageType(38);
     internal_static_google_devtools_cloudbuild_v1_GetBuildRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_GetBuildRequest_descriptor,
@@ -1827,7 +2641,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Name", "ProjectId", "Id",
             });
     internal_static_google_devtools_cloudbuild_v1_ListBuildsRequest_descriptor =
-        getDescriptor().getMessageType(34);
+        getDescriptor().getMessageType(39);
     internal_static_google_devtools_cloudbuild_v1_ListBuildsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_ListBuildsRequest_descriptor,
@@ -1835,7 +2649,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Parent", "ProjectId", "PageSize", "PageToken", "Filter",
             });
     internal_static_google_devtools_cloudbuild_v1_ListBuildsResponse_descriptor =
-        getDescriptor().getMessageType(35);
+        getDescriptor().getMessageType(40);
     internal_static_google_devtools_cloudbuild_v1_ListBuildsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_ListBuildsResponse_descriptor,
@@ -1843,7 +2657,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Builds", "NextPageToken",
             });
     internal_static_google_devtools_cloudbuild_v1_CancelBuildRequest_descriptor =
-        getDescriptor().getMessageType(36);
+        getDescriptor().getMessageType(41);
     internal_static_google_devtools_cloudbuild_v1_CancelBuildRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_CancelBuildRequest_descriptor,
@@ -1851,7 +2665,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Name", "ProjectId", "Id",
             });
     internal_static_google_devtools_cloudbuild_v1_ApproveBuildRequest_descriptor =
-        getDescriptor().getMessageType(37);
+        getDescriptor().getMessageType(42);
     internal_static_google_devtools_cloudbuild_v1_ApproveBuildRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_ApproveBuildRequest_descriptor,
@@ -1859,7 +2673,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Name", "ApprovalResult",
             });
     internal_static_google_devtools_cloudbuild_v1_BuildApproval_descriptor =
-        getDescriptor().getMessageType(38);
+        getDescriptor().getMessageType(43);
     internal_static_google_devtools_cloudbuild_v1_BuildApproval_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_BuildApproval_descriptor,
@@ -1867,7 +2681,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "State", "Config", "Result",
             });
     internal_static_google_devtools_cloudbuild_v1_ApprovalConfig_descriptor =
-        getDescriptor().getMessageType(39);
+        getDescriptor().getMessageType(44);
     internal_static_google_devtools_cloudbuild_v1_ApprovalConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_ApprovalConfig_descriptor,
@@ -1875,7 +2689,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "ApprovalRequired",
             });
     internal_static_google_devtools_cloudbuild_v1_ApprovalResult_descriptor =
-        getDescriptor().getMessageType(40);
+        getDescriptor().getMessageType(45);
     internal_static_google_devtools_cloudbuild_v1_ApprovalResult_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_ApprovalResult_descriptor,
@@ -1883,7 +2697,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "ApproverAccount", "ApprovalTime", "Decision", "Comment", "Url",
             });
     internal_static_google_devtools_cloudbuild_v1_GitRepoSource_descriptor =
-        getDescriptor().getMessageType(41);
+        getDescriptor().getMessageType(46);
     internal_static_google_devtools_cloudbuild_v1_GitRepoSource_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_GitRepoSource_descriptor,
@@ -1893,11 +2707,12 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Ref",
               "RepoType",
               "GithubEnterpriseConfig",
+              "BitbucketServerConfig",
               "Source",
               "EnterpriseConfig",
             });
     internal_static_google_devtools_cloudbuild_v1_GitFileSource_descriptor =
-        getDescriptor().getMessageType(42);
+        getDescriptor().getMessageType(47);
     internal_static_google_devtools_cloudbuild_v1_GitFileSource_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_GitFileSource_descriptor,
@@ -1908,11 +2723,12 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "RepoType",
               "Revision",
               "GithubEnterpriseConfig",
+              "BitbucketServerConfig",
               "Source",
               "EnterpriseConfig",
             });
     internal_static_google_devtools_cloudbuild_v1_BuildTrigger_descriptor =
-        getDescriptor().getMessageType(43);
+        getDescriptor().getMessageType(48);
     internal_static_google_devtools_cloudbuild_v1_BuildTrigger_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_BuildTrigger_descriptor,
@@ -1926,6 +2742,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Github",
               "PubsubConfig",
               "WebhookConfig",
+              "BitbucketServerTriggerConfig",
               "Autodetect",
               "Build",
               "Filename",
@@ -1935,10 +2752,14 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Substitutions",
               "IgnoredFiles",
               "IncludedFiles",
-              "Filter",
               "SourceToBuild",
+              "ApprovalConfig",
+              "Filter",
               "ServiceAccount",
+              "EventType",
+              "IncludeBuildLogs",
               "RepositoryEventConfig",
+              "DeveloperConnectEventConfig",
               "BuildTemplate",
             });
     internal_static_google_devtools_cloudbuild_v1_BuildTrigger_SubstitutionsEntry_descriptor =
@@ -1950,23 +2771,37 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Key", "Value",
             });
     internal_static_google_devtools_cloudbuild_v1_RepositoryEventConfig_descriptor =
-        getDescriptor().getMessageType(44);
+        getDescriptor().getMessageType(49);
     internal_static_google_devtools_cloudbuild_v1_RepositoryEventConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_RepositoryEventConfig_descriptor,
             new java.lang.String[] {
               "Repository", "RepositoryType", "PullRequest", "Push", "Filter",
             });
+    internal_static_google_devtools_cloudbuild_v1_DeveloperConnectEventConfig_descriptor =
+        getDescriptor().getMessageType(50);
+    internal_static_google_devtools_cloudbuild_v1_DeveloperConnectEventConfig_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_DeveloperConnectEventConfig_descriptor,
+            new java.lang.String[] {
+              "GitRepositoryLink", "GitRepositoryLinkType", "PullRequest", "Push", "Filter",
+            });
     internal_static_google_devtools_cloudbuild_v1_GitHubEventsConfig_descriptor =
-        getDescriptor().getMessageType(45);
+        getDescriptor().getMessageType(51);
     internal_static_google_devtools_cloudbuild_v1_GitHubEventsConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_GitHubEventsConfig_descriptor,
             new java.lang.String[] {
-              "InstallationId", "Owner", "Name", "PullRequest", "Push", "Event",
+              "InstallationId",
+              "Owner",
+              "Name",
+              "PullRequest",
+              "Push",
+              "EnterpriseConfigResourceName",
+              "Event",
             });
     internal_static_google_devtools_cloudbuild_v1_PubsubConfig_descriptor =
-        getDescriptor().getMessageType(46);
+        getDescriptor().getMessageType(52);
     internal_static_google_devtools_cloudbuild_v1_PubsubConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_PubsubConfig_descriptor,
@@ -1974,15 +2809,29 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Subscription", "Topic", "ServiceAccountEmail", "State",
             });
     internal_static_google_devtools_cloudbuild_v1_WebhookConfig_descriptor =
-        getDescriptor().getMessageType(47);
+        getDescriptor().getMessageType(53);
     internal_static_google_devtools_cloudbuild_v1_WebhookConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_WebhookConfig_descriptor,
             new java.lang.String[] {
               "Secret", "State", "AuthMethod",
             });
+    internal_static_google_devtools_cloudbuild_v1_BitbucketServerTriggerConfig_descriptor =
+        getDescriptor().getMessageType(54);
+    internal_static_google_devtools_cloudbuild_v1_BitbucketServerTriggerConfig_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_BitbucketServerTriggerConfig_descriptor,
+            new java.lang.String[] {
+              "RepoSlug",
+              "ProjectKey",
+              "PullRequest",
+              "Push",
+              "BitbucketServerConfigResource",
+              "BitbucketServerConfig",
+              "Event",
+            });
     internal_static_google_devtools_cloudbuild_v1_PullRequestFilter_descriptor =
-        getDescriptor().getMessageType(48);
+        getDescriptor().getMessageType(55);
     internal_static_google_devtools_cloudbuild_v1_PullRequestFilter_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_PullRequestFilter_descriptor,
@@ -1990,7 +2839,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Branch", "CommentControl", "InvertRegex", "GitRef",
             });
     internal_static_google_devtools_cloudbuild_v1_PushFilter_descriptor =
-        getDescriptor().getMessageType(49);
+        getDescriptor().getMessageType(56);
     internal_static_google_devtools_cloudbuild_v1_PushFilter_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_PushFilter_descriptor,
@@ -1998,7 +2847,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Branch", "Tag", "InvertRegex", "GitRef",
             });
     internal_static_google_devtools_cloudbuild_v1_CreateBuildTriggerRequest_descriptor =
-        getDescriptor().getMessageType(50);
+        getDescriptor().getMessageType(57);
     internal_static_google_devtools_cloudbuild_v1_CreateBuildTriggerRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_CreateBuildTriggerRequest_descriptor,
@@ -2006,7 +2855,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Parent", "ProjectId", "Trigger",
             });
     internal_static_google_devtools_cloudbuild_v1_GetBuildTriggerRequest_descriptor =
-        getDescriptor().getMessageType(51);
+        getDescriptor().getMessageType(58);
     internal_static_google_devtools_cloudbuild_v1_GetBuildTriggerRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_GetBuildTriggerRequest_descriptor,
@@ -2014,7 +2863,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Name", "ProjectId", "TriggerId",
             });
     internal_static_google_devtools_cloudbuild_v1_ListBuildTriggersRequest_descriptor =
-        getDescriptor().getMessageType(52);
+        getDescriptor().getMessageType(59);
     internal_static_google_devtools_cloudbuild_v1_ListBuildTriggersRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_ListBuildTriggersRequest_descriptor,
@@ -2022,7 +2871,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Parent", "ProjectId", "PageSize", "PageToken",
             });
     internal_static_google_devtools_cloudbuild_v1_ListBuildTriggersResponse_descriptor =
-        getDescriptor().getMessageType(53);
+        getDescriptor().getMessageType(60);
     internal_static_google_devtools_cloudbuild_v1_ListBuildTriggersResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_ListBuildTriggersResponse_descriptor,
@@ -2030,7 +2879,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Triggers", "NextPageToken",
             });
     internal_static_google_devtools_cloudbuild_v1_DeleteBuildTriggerRequest_descriptor =
-        getDescriptor().getMessageType(54);
+        getDescriptor().getMessageType(61);
     internal_static_google_devtools_cloudbuild_v1_DeleteBuildTriggerRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_DeleteBuildTriggerRequest_descriptor,
@@ -2038,7 +2887,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Name", "ProjectId", "TriggerId",
             });
     internal_static_google_devtools_cloudbuild_v1_UpdateBuildTriggerRequest_descriptor =
-        getDescriptor().getMessageType(55);
+        getDescriptor().getMessageType(62);
     internal_static_google_devtools_cloudbuild_v1_UpdateBuildTriggerRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_UpdateBuildTriggerRequest_descriptor,
@@ -2046,7 +2895,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "ProjectId", "TriggerId", "Trigger", "UpdateMask",
             });
     internal_static_google_devtools_cloudbuild_v1_BuildOptions_descriptor =
-        getDescriptor().getMessageType(56);
+        getDescriptor().getMessageType(63);
     internal_static_google_devtools_cloudbuild_v1_BuildOptions_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_BuildOptions_descriptor,
@@ -2067,6 +2916,10 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Volumes",
               "DefaultLogsBucketBehavior",
               "EnableStructuredLogging",
+              "PubsubTopic",
+              "WorkerRelease",
+              "ResolvedWorkerRelease",
+              "RankedMachineSeries",
             });
     internal_static_google_devtools_cloudbuild_v1_BuildOptions_PoolOption_descriptor =
         internal_static_google_devtools_cloudbuild_v1_BuildOptions_descriptor.getNestedType(0);
@@ -2074,10 +2927,26 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_BuildOptions_PoolOption_descriptor,
             new java.lang.String[] {
-              "Name",
+              "Name", "WorkerRelease", "ResolvedWorkerRelease",
+            });
+    internal_static_google_devtools_cloudbuild_v1_WebhookRequest_descriptor =
+        getDescriptor().getMessageType(64);
+    internal_static_google_devtools_cloudbuild_v1_WebhookRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_WebhookRequest_descriptor,
+            new java.lang.String[] {
+              "Body", "WebhookKey",
+            });
+    internal_static_google_devtools_cloudbuild_v1_RegionalWebhookRequest_descriptor =
+        getDescriptor().getMessageType(65);
+    internal_static_google_devtools_cloudbuild_v1_RegionalWebhookRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_RegionalWebhookRequest_descriptor,
+            new java.lang.String[] {
+              "Location", "Body", "WebhookKey",
             });
     internal_static_google_devtools_cloudbuild_v1_ReceiveTriggerWebhookRequest_descriptor =
-        getDescriptor().getMessageType(57);
+        getDescriptor().getMessageType(66);
     internal_static_google_devtools_cloudbuild_v1_ReceiveTriggerWebhookRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_ReceiveTriggerWebhookRequest_descriptor,
@@ -2085,13 +2954,169 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Name", "Body", "ProjectId", "Trigger", "Secret",
             });
     internal_static_google_devtools_cloudbuild_v1_ReceiveTriggerWebhookResponse_descriptor =
-        getDescriptor().getMessageType(58);
+        getDescriptor().getMessageType(67);
     internal_static_google_devtools_cloudbuild_v1_ReceiveTriggerWebhookResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_ReceiveTriggerWebhookResponse_descriptor,
             new java.lang.String[] {});
+    internal_static_google_devtools_cloudbuild_v1_BitbucketServerConfig_descriptor =
+        getDescriptor().getMessageType(68);
+    internal_static_google_devtools_cloudbuild_v1_BitbucketServerConfig_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_BitbucketServerConfig_descriptor,
+            new java.lang.String[] {
+              "Name",
+              "HostUri",
+              "Secrets",
+              "CreateTime",
+              "Username",
+              "WebhookKey",
+              "ApiKey",
+              "ConnectedRepositories",
+              "PeeredNetwork",
+              "SslCa",
+              "PeeredNetworkIpRange",
+            });
+    internal_static_google_devtools_cloudbuild_v1_BitbucketServerSecrets_descriptor =
+        getDescriptor().getMessageType(69);
+    internal_static_google_devtools_cloudbuild_v1_BitbucketServerSecrets_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_BitbucketServerSecrets_descriptor,
+            new java.lang.String[] {
+              "AdminAccessTokenVersionName",
+              "ReadAccessTokenVersionName",
+              "WebhookSecretVersionName",
+            });
+    internal_static_google_devtools_cloudbuild_v1_CreateBitbucketServerConfigRequest_descriptor =
+        getDescriptor().getMessageType(70);
+    internal_static_google_devtools_cloudbuild_v1_CreateBitbucketServerConfigRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_CreateBitbucketServerConfigRequest_descriptor,
+            new java.lang.String[] {
+              "Parent", "BitbucketServerConfig", "BitbucketServerConfigId",
+            });
+    internal_static_google_devtools_cloudbuild_v1_UpdateBitbucketServerConfigRequest_descriptor =
+        getDescriptor().getMessageType(71);
+    internal_static_google_devtools_cloudbuild_v1_UpdateBitbucketServerConfigRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_UpdateBitbucketServerConfigRequest_descriptor,
+            new java.lang.String[] {
+              "BitbucketServerConfig", "UpdateMask",
+            });
+    internal_static_google_devtools_cloudbuild_v1_GetBitbucketServerConfigRequest_descriptor =
+        getDescriptor().getMessageType(72);
+    internal_static_google_devtools_cloudbuild_v1_GetBitbucketServerConfigRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_GetBitbucketServerConfigRequest_descriptor,
+            new java.lang.String[] {
+              "Name",
+            });
+    internal_static_google_devtools_cloudbuild_v1_ListBitbucketServerConfigsRequest_descriptor =
+        getDescriptor().getMessageType(73);
+    internal_static_google_devtools_cloudbuild_v1_ListBitbucketServerConfigsRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_ListBitbucketServerConfigsRequest_descriptor,
+            new java.lang.String[] {
+              "Parent", "PageSize", "PageToken",
+            });
+    internal_static_google_devtools_cloudbuild_v1_ListBitbucketServerConfigsResponse_descriptor =
+        getDescriptor().getMessageType(74);
+    internal_static_google_devtools_cloudbuild_v1_ListBitbucketServerConfigsResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_ListBitbucketServerConfigsResponse_descriptor,
+            new java.lang.String[] {
+              "BitbucketServerConfigs", "NextPageToken",
+            });
+    internal_static_google_devtools_cloudbuild_v1_RemoveBitbucketServerConnectedRepositoryRequest_descriptor =
+        getDescriptor().getMessageType(75);
+    internal_static_google_devtools_cloudbuild_v1_RemoveBitbucketServerConnectedRepositoryRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_RemoveBitbucketServerConnectedRepositoryRequest_descriptor,
+            new java.lang.String[] {
+              "Config", "ConnectedRepository",
+            });
+    internal_static_google_devtools_cloudbuild_v1_DeleteBitbucketServerConfigRequest_descriptor =
+        getDescriptor().getMessageType(76);
+    internal_static_google_devtools_cloudbuild_v1_DeleteBitbucketServerConfigRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_DeleteBitbucketServerConfigRequest_descriptor,
+            new java.lang.String[] {
+              "Name",
+            });
+    internal_static_google_devtools_cloudbuild_v1_BatchCreateBitbucketServerConnectedRepositoriesRequest_descriptor =
+        getDescriptor().getMessageType(77);
+    internal_static_google_devtools_cloudbuild_v1_BatchCreateBitbucketServerConnectedRepositoriesRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_BatchCreateBitbucketServerConnectedRepositoriesRequest_descriptor,
+            new java.lang.String[] {
+              "Parent", "Requests",
+            });
+    internal_static_google_devtools_cloudbuild_v1_CreateBitbucketServerConnectedRepositoryRequest_descriptor =
+        getDescriptor().getMessageType(78);
+    internal_static_google_devtools_cloudbuild_v1_CreateBitbucketServerConnectedRepositoryRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_CreateBitbucketServerConnectedRepositoryRequest_descriptor,
+            new java.lang.String[] {
+              "Parent", "BitbucketServerConnectedRepository",
+            });
+    internal_static_google_devtools_cloudbuild_v1_BatchCreateBitbucketServerConnectedRepositoriesResponse_descriptor =
+        getDescriptor().getMessageType(79);
+    internal_static_google_devtools_cloudbuild_v1_BatchCreateBitbucketServerConnectedRepositoriesResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_BatchCreateBitbucketServerConnectedRepositoriesResponse_descriptor,
+            new java.lang.String[] {
+              "BitbucketServerConnectedRepositories",
+            });
+    internal_static_google_devtools_cloudbuild_v1_BitbucketServerConnectedRepository_descriptor =
+        getDescriptor().getMessageType(80);
+    internal_static_google_devtools_cloudbuild_v1_BitbucketServerConnectedRepository_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_BitbucketServerConnectedRepository_descriptor,
+            new java.lang.String[] {
+              "Parent", "Repo", "Status",
+            });
+    internal_static_google_devtools_cloudbuild_v1_BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata_descriptor =
+        getDescriptor().getMessageType(81);
+    internal_static_google_devtools_cloudbuild_v1_BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata_descriptor,
+            new java.lang.String[] {
+              "Config", "CreateTime", "CompleteTime",
+            });
+    internal_static_google_devtools_cloudbuild_v1_BitbucketServerRepositoryId_descriptor =
+        getDescriptor().getMessageType(82);
+    internal_static_google_devtools_cloudbuild_v1_BitbucketServerRepositoryId_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_BitbucketServerRepositoryId_descriptor,
+            new java.lang.String[] {
+              "ProjectKey", "RepoSlug", "WebhookId",
+            });
+    internal_static_google_devtools_cloudbuild_v1_BitbucketServerRepository_descriptor =
+        getDescriptor().getMessageType(83);
+    internal_static_google_devtools_cloudbuild_v1_BitbucketServerRepository_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_BitbucketServerRepository_descriptor,
+            new java.lang.String[] {
+              "Name", "DisplayName", "Description", "BrowseUri", "RepoId",
+            });
+    internal_static_google_devtools_cloudbuild_v1_ListBitbucketServerRepositoriesRequest_descriptor =
+        getDescriptor().getMessageType(84);
+    internal_static_google_devtools_cloudbuild_v1_ListBitbucketServerRepositoriesRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_ListBitbucketServerRepositoriesRequest_descriptor,
+            new java.lang.String[] {
+              "Parent", "PageSize", "PageToken",
+            });
+    internal_static_google_devtools_cloudbuild_v1_ListBitbucketServerRepositoriesResponse_descriptor =
+        getDescriptor().getMessageType(85);
+    internal_static_google_devtools_cloudbuild_v1_ListBitbucketServerRepositoriesResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_ListBitbucketServerRepositoriesResponse_descriptor,
+            new java.lang.String[] {
+              "BitbucketServerRepositories", "NextPageToken",
+            });
     internal_static_google_devtools_cloudbuild_v1_GitHubEnterpriseConfig_descriptor =
-        getDescriptor().getMessageType(59);
+        getDescriptor().getMessageType(86);
     internal_static_google_devtools_cloudbuild_v1_GitHubEnterpriseConfig_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_GitHubEnterpriseConfig_descriptor,
@@ -2107,18 +3132,70 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "SslCa",
             });
     internal_static_google_devtools_cloudbuild_v1_GitHubEnterpriseSecrets_descriptor =
-        getDescriptor().getMessageType(60);
+        getDescriptor().getMessageType(87);
     internal_static_google_devtools_cloudbuild_v1_GitHubEnterpriseSecrets_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_GitHubEnterpriseSecrets_descriptor,
             new java.lang.String[] {
+              "PrivateKeyName",
+              "WebhookSecretName",
+              "OauthSecretName",
+              "OauthClientIdName",
               "PrivateKeyVersionName",
               "WebhookSecretVersionName",
               "OauthSecretVersionName",
               "OauthClientIdVersionName",
             });
+    internal_static_google_devtools_cloudbuild_v1_CreateGitHubEnterpriseConfigRequest_descriptor =
+        getDescriptor().getMessageType(88);
+    internal_static_google_devtools_cloudbuild_v1_CreateGitHubEnterpriseConfigRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_CreateGitHubEnterpriseConfigRequest_descriptor,
+            new java.lang.String[] {
+              "ProjectId", "Parent", "Config", "GheConfigId",
+            });
+    internal_static_google_devtools_cloudbuild_v1_UpdateGitHubEnterpriseConfigRequest_descriptor =
+        getDescriptor().getMessageType(89);
+    internal_static_google_devtools_cloudbuild_v1_UpdateGitHubEnterpriseConfigRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_UpdateGitHubEnterpriseConfigRequest_descriptor,
+            new java.lang.String[] {
+              "GithubEnterpriseConfig", "UpdateMask",
+            });
+    internal_static_google_devtools_cloudbuild_v1_GetGitHubEnterpriseConfigRequest_descriptor =
+        getDescriptor().getMessageType(90);
+    internal_static_google_devtools_cloudbuild_v1_GetGitHubEnterpriseConfigRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_GetGitHubEnterpriseConfigRequest_descriptor,
+            new java.lang.String[] {
+              "ProjectId", "ConfigId", "Name",
+            });
+    internal_static_google_devtools_cloudbuild_v1_ListGithubEnterpriseConfigsRequest_descriptor =
+        getDescriptor().getMessageType(91);
+    internal_static_google_devtools_cloudbuild_v1_ListGithubEnterpriseConfigsRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_ListGithubEnterpriseConfigsRequest_descriptor,
+            new java.lang.String[] {
+              "ProjectId", "Parent",
+            });
+    internal_static_google_devtools_cloudbuild_v1_ListGithubEnterpriseConfigsResponse_descriptor =
+        getDescriptor().getMessageType(92);
+    internal_static_google_devtools_cloudbuild_v1_ListGithubEnterpriseConfigsResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_ListGithubEnterpriseConfigsResponse_descriptor,
+            new java.lang.String[] {
+              "Configs",
+            });
+    internal_static_google_devtools_cloudbuild_v1_DeleteGitHubEnterpriseConfigRequest_descriptor =
+        getDescriptor().getMessageType(93);
+    internal_static_google_devtools_cloudbuild_v1_DeleteGitHubEnterpriseConfigRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_DeleteGitHubEnterpriseConfigRequest_descriptor,
+            new java.lang.String[] {
+              "ProjectId", "ConfigId", "Name",
+            });
     internal_static_google_devtools_cloudbuild_v1_WorkerPool_descriptor =
-        getDescriptor().getMessageType(61);
+        getDescriptor().getMessageType(94);
     internal_static_google_devtools_cloudbuild_v1_WorkerPool_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_WorkerPool_descriptor,
@@ -2144,7 +3221,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Key", "Value",
             });
     internal_static_google_devtools_cloudbuild_v1_PrivatePoolV1Config_descriptor =
-        getDescriptor().getMessageType(62);
+        getDescriptor().getMessageType(95);
     internal_static_google_devtools_cloudbuild_v1_PrivatePoolV1Config_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_PrivatePoolV1Config_descriptor,
@@ -2158,7 +3235,11 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_PrivatePoolV1Config_WorkerConfig_descriptor,
             new java.lang.String[] {
-              "MachineType", "DiskSizeGb", "EnableNestedVirtualization",
+              "MachineType",
+              "RankedMachineSeries",
+              "DiskSizeGb",
+              "EnableNestedVirtualization",
+              "WorkerRelease",
             });
     internal_static_google_devtools_cloudbuild_v1_PrivatePoolV1Config_NetworkConfig_descriptor =
         internal_static_google_devtools_cloudbuild_v1_PrivatePoolV1Config_descriptor.getNestedType(
@@ -2179,7 +3260,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "NetworkAttachment", "PublicIpAddressDisabled", "RouteAllTraffic",
             });
     internal_static_google_devtools_cloudbuild_v1_CreateWorkerPoolRequest_descriptor =
-        getDescriptor().getMessageType(63);
+        getDescriptor().getMessageType(96);
     internal_static_google_devtools_cloudbuild_v1_CreateWorkerPoolRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_CreateWorkerPoolRequest_descriptor,
@@ -2187,7 +3268,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Parent", "WorkerPool", "WorkerPoolId", "ValidateOnly",
             });
     internal_static_google_devtools_cloudbuild_v1_GetWorkerPoolRequest_descriptor =
-        getDescriptor().getMessageType(64);
+        getDescriptor().getMessageType(97);
     internal_static_google_devtools_cloudbuild_v1_GetWorkerPoolRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_GetWorkerPoolRequest_descriptor,
@@ -2195,7 +3276,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Name",
             });
     internal_static_google_devtools_cloudbuild_v1_DeleteWorkerPoolRequest_descriptor =
-        getDescriptor().getMessageType(65);
+        getDescriptor().getMessageType(98);
     internal_static_google_devtools_cloudbuild_v1_DeleteWorkerPoolRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_DeleteWorkerPoolRequest_descriptor,
@@ -2203,7 +3284,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Name", "Etag", "AllowMissing", "ValidateOnly",
             });
     internal_static_google_devtools_cloudbuild_v1_UpdateWorkerPoolRequest_descriptor =
-        getDescriptor().getMessageType(66);
+        getDescriptor().getMessageType(99);
     internal_static_google_devtools_cloudbuild_v1_UpdateWorkerPoolRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_UpdateWorkerPoolRequest_descriptor,
@@ -2211,7 +3292,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "WorkerPool", "UpdateMask", "ValidateOnly",
             });
     internal_static_google_devtools_cloudbuild_v1_ListWorkerPoolsRequest_descriptor =
-        getDescriptor().getMessageType(67);
+        getDescriptor().getMessageType(100);
     internal_static_google_devtools_cloudbuild_v1_ListWorkerPoolsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_ListWorkerPoolsRequest_descriptor,
@@ -2219,7 +3300,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "Parent", "PageSize", "PageToken",
             });
     internal_static_google_devtools_cloudbuild_v1_ListWorkerPoolsResponse_descriptor =
-        getDescriptor().getMessageType(68);
+        getDescriptor().getMessageType(101);
     internal_static_google_devtools_cloudbuild_v1_ListWorkerPoolsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_ListWorkerPoolsResponse_descriptor,
@@ -2227,7 +3308,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "WorkerPools", "NextPageToken",
             });
     internal_static_google_devtools_cloudbuild_v1_CreateWorkerPoolOperationMetadata_descriptor =
-        getDescriptor().getMessageType(69);
+        getDescriptor().getMessageType(102);
     internal_static_google_devtools_cloudbuild_v1_CreateWorkerPoolOperationMetadata_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_CreateWorkerPoolOperationMetadata_descriptor,
@@ -2235,7 +3316,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "WorkerPool", "CreateTime", "CompleteTime",
             });
     internal_static_google_devtools_cloudbuild_v1_UpdateWorkerPoolOperationMetadata_descriptor =
-        getDescriptor().getMessageType(70);
+        getDescriptor().getMessageType(103);
     internal_static_google_devtools_cloudbuild_v1_UpdateWorkerPoolOperationMetadata_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_UpdateWorkerPoolOperationMetadata_descriptor,
@@ -2243,17 +3324,74 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
               "WorkerPool", "CreateTime", "CompleteTime",
             });
     internal_static_google_devtools_cloudbuild_v1_DeleteWorkerPoolOperationMetadata_descriptor =
-        getDescriptor().getMessageType(71);
+        getDescriptor().getMessageType(104);
     internal_static_google_devtools_cloudbuild_v1_DeleteWorkerPoolOperationMetadata_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_devtools_cloudbuild_v1_DeleteWorkerPoolOperationMetadata_descriptor,
             new java.lang.String[] {
               "WorkerPool", "CreateTime", "CompleteTime",
             });
+    internal_static_google_devtools_cloudbuild_v1_CreateGitHubEnterpriseConfigOperationMetadata_descriptor =
+        getDescriptor().getMessageType(105);
+    internal_static_google_devtools_cloudbuild_v1_CreateGitHubEnterpriseConfigOperationMetadata_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_CreateGitHubEnterpriseConfigOperationMetadata_descriptor,
+            new java.lang.String[] {
+              "GithubEnterpriseConfig", "CreateTime", "CompleteTime",
+            });
+    internal_static_google_devtools_cloudbuild_v1_UpdateGitHubEnterpriseConfigOperationMetadata_descriptor =
+        getDescriptor().getMessageType(106);
+    internal_static_google_devtools_cloudbuild_v1_UpdateGitHubEnterpriseConfigOperationMetadata_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_UpdateGitHubEnterpriseConfigOperationMetadata_descriptor,
+            new java.lang.String[] {
+              "GithubEnterpriseConfig", "CreateTime", "CompleteTime",
+            });
+    internal_static_google_devtools_cloudbuild_v1_DeleteGitHubEnterpriseConfigOperationMetadata_descriptor =
+        getDescriptor().getMessageType(107);
+    internal_static_google_devtools_cloudbuild_v1_DeleteGitHubEnterpriseConfigOperationMetadata_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_DeleteGitHubEnterpriseConfigOperationMetadata_descriptor,
+            new java.lang.String[] {
+              "GithubEnterpriseConfig", "CreateTime", "CompleteTime",
+            });
+    internal_static_google_devtools_cloudbuild_v1_ProcessAppManifestCallbackOperationMetadata_descriptor =
+        getDescriptor().getMessageType(108);
+    internal_static_google_devtools_cloudbuild_v1_ProcessAppManifestCallbackOperationMetadata_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_ProcessAppManifestCallbackOperationMetadata_descriptor,
+            new java.lang.String[] {
+              "GithubEnterpriseConfig", "CreateTime", "CompleteTime",
+            });
+    internal_static_google_devtools_cloudbuild_v1_CreateBitbucketServerConfigOperationMetadata_descriptor =
+        getDescriptor().getMessageType(109);
+    internal_static_google_devtools_cloudbuild_v1_CreateBitbucketServerConfigOperationMetadata_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_CreateBitbucketServerConfigOperationMetadata_descriptor,
+            new java.lang.String[] {
+              "BitbucketServerConfig", "CreateTime", "CompleteTime",
+            });
+    internal_static_google_devtools_cloudbuild_v1_UpdateBitbucketServerConfigOperationMetadata_descriptor =
+        getDescriptor().getMessageType(110);
+    internal_static_google_devtools_cloudbuild_v1_UpdateBitbucketServerConfigOperationMetadata_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_UpdateBitbucketServerConfigOperationMetadata_descriptor,
+            new java.lang.String[] {
+              "BitbucketServerConfig", "CreateTime", "CompleteTime",
+            });
+    internal_static_google_devtools_cloudbuild_v1_DeleteBitbucketServerConfigOperationMetadata_descriptor =
+        getDescriptor().getMessageType(111);
+    internal_static_google_devtools_cloudbuild_v1_DeleteBitbucketServerConfigOperationMetadata_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_devtools_cloudbuild_v1_DeleteBitbucketServerConfigOperationMetadata_descriptor,
+            new java.lang.String[] {
+              "BitbucketServerConfig", "CreateTime", "CompleteTime",
+            });
     descriptor.resolveAllFeaturesImmutable();
     com.google.api.AnnotationsProto.getDescriptor();
     com.google.api.ClientProto.getDescriptor();
     com.google.api.FieldBehaviorProto.getDescriptor();
+    com.google.api.FieldInfoProto.getDescriptor();
     com.google.api.HttpBodyProto.getDescriptor();
     com.google.api.ResourceProto.getDescriptor();
     com.google.api.RoutingProto.getDescriptor();
@@ -2262,6 +3400,7 @@ public final class Cloudbuild extends com.google.protobuf.GeneratedFile {
     com.google.protobuf.EmptyProto.getDescriptor();
     com.google.protobuf.FieldMaskProto.getDescriptor();
     com.google.protobuf.TimestampProto.getDescriptor();
+    com.google.rpc.StatusProto.getDescriptor();
     com.google.protobuf.ExtensionRegistry registry =
         com.google.protobuf.ExtensionRegistry.newInstance();
     registry.add(com.google.api.ClientProto.defaultHost);

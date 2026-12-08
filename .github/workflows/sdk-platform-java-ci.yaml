@@ -2,20 +2,22 @@ permissions:
   contents: read
 
 on:
-  push:
-    branches:
-      - main
   pull_request:
 name: sdk-platform-java
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   filter:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      pull-requests: read
     outputs:
       library: ${{ steps.filter.outputs.library }}
     steps:
-    - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-      with:
-        persist-credentials: false
     - uses: dorny/paths-filter@fbd0ab8f3e69293af611ebaee6363fc25e6d187d # v4.0.1
       id: filter
       with:
@@ -23,20 +25,22 @@ jobs:
           library:
             - 'sdk-platform-java/**'
             - 'google-auth-library-java/**'
+            - 'java-shared-config/**'
             - '.github/workflows/sdk-platform-java-ci.yaml'
   units:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
     name: sdk-platform-java units
     strategy:
       matrix:
-        java: [ 11, 17, 21, 25, 26 ]
+        java: [ 11, 17, 21, 25, 27 ]
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4.8.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: ${{ matrix.java }}
           distribution: temurin
@@ -63,12 +67,13 @@ jobs:
   clirr:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
     steps:
-    - uses: actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744 # v3.6.0
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - uses: actions/setup-java@17f84c3641ba7b8f6deff6309fc4c864478f5d62 # v3.14.1
+    - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
       with:
         distribution: temurin
         java-version: 11
@@ -83,11 +88,12 @@ jobs:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
-    - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4.8.0
+    - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
       with:
         distribution: temurin
         java-version: 17
@@ -100,19 +106,20 @@ jobs:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
     name: "sdk-platform-java units (8)"
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       # Java 8 tests uses JDK 17 to compile and JDK 8 to run tests.
-      - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4.8.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 8
           distribution: temurin
           cache: maven
       - run: echo "JAVA8_HOME=${JAVA_HOME}" >> $GITHUB_ENV
-      - uses: actions/setup-java@17f84c3641ba7b8f6deff6309fc4c864478f5d62 # v3.14.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 17
           distribution: temurin
@@ -157,21 +164,26 @@ jobs:
   bazel:  
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
     name: sdk-platform-java integration
     strategy:
       matrix:
         java: [ 11, 17, 21 ]
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4.8.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: ${{ matrix.java }}
           distribution: temurin
           cache: maven
-      - run: bazelisk version
+      # Retry bazelisk version so a Bazel binary download survives transient GitHub Releases 504s.
+      - shell: bash
+        run: |
+          source .kokoro/common.sh
+          retry_with_backoff 3 10 bazelisk version
       - name: Install all modules
         shell: bash
         run: .kokoro/build.sh
@@ -179,7 +191,12 @@ jobs:
           BUILD_SUBDIR: sdk-platform-java
           JOB_TYPE: install
       - name: Integration Tests
+        shell: bash
         run: |
+          source .kokoro/common.sh
+          # Pre-fetch external repositories with retry so transient download errors (e.g. GitHub Releases 504)
+          # are retried without masking test failures during `bazelisk test`.
+          retry_with_backoff 3 10 bazelisk --batch fetch //sdk-platform-java/test/integration/...
           bazelisk --batch test //sdk-platform-java/test/integration/... --test_output=errors
 
   # JDK 24+ permanently disables Security Manager. Bazel's default test runner tries to install it.
@@ -187,21 +204,25 @@ jobs:
   bazel-no-security-manager-jdk24-plus:  
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
     name: sdk-platform-java integration (JDK 24+)
     strategy:
       matrix:
-        java: [ 25, 26 ]
+        java: [ 25, 27 ]
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4.8.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: ${{ matrix.java }}
           distribution: temurin
           cache: maven
-      - run: bazelisk version
+      - shell: bash
+        run: |
+          source .kokoro/common.sh
+          retry_with_backoff 3 10 bazelisk version
       - name: Install all modules
         shell: bash
         run: .kokoro/build.sh
@@ -209,27 +230,35 @@ jobs:
           BUILD_SUBDIR: sdk-platform-java
           JOB_TYPE: install
       - name: Integration Tests
+        shell: bash
         run: |
+          source .kokoro/common.sh
+          # Pre-fetch external repositories with retry before running tests.
+          retry_with_backoff 3 10 bazelisk --batch fetch //sdk-platform-java/test/integration/...
           bazelisk --batch test //sdk-platform-java/test/integration/... --jvmopt=-Dcom.google.testing.junit.runner.shouldInstallTestSecurityManager=false
 
   self-service:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
     name: sdk-platform-java self-service clients
     strategy:
       matrix:
         java: [ 11, 17 ]
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4.8.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: ${{ matrix.java }}
           distribution: temurin
           cache: maven
-      - run: bazelisk version
+      - shell: bash
+        run: |
+          source .kokoro/common.sh
+          retry_with_backoff 3 10 bazelisk version
       - name: Install all modules using Java 11
         shell: bash
         run: .kokoro/build.sh
@@ -237,18 +266,26 @@ jobs:
           BUILD_SUBDIR: sdk-platform-java
           JOB_TYPE: install
       - name: Gradle Build Generated Storage Client Library
+        shell: bash
         run: |
+          source .kokoro/common.sh
           echo "Building Storage lib from generated source..."
           mkdir /tmp/java-storage
+          # Pre-fetch external repositories with retry before building.
+          retry_with_backoff 3 10 bazelisk --batch fetch @com_google_googleapis//google/storage/v2:google-cloud-storage-v2-java
           bazelisk --batch build @com_google_googleapis//google/storage/v2:google-cloud-storage-v2-java
           tar zxvf bazel-bin/external/com_google_googleapis/google/storage/v2/google-cloud-storage-v2-java.tar.gz -C /tmp/java-storage
           pushd /tmp/java-storage/google-cloud-storage-v2-java
           ./gradlew clean build publishToMavenLocal sourcesJar allJars
           popd
       - name: Gradle Build Generated Compute Client Library
+        shell: bash
         run: |
+          source .kokoro/common.sh
           echo "Building Compute lib from generated source..."
           mkdir /tmp/java-compute
+          # Pre-fetch external repositories with retry before building.
+          retry_with_backoff 3 10 bazelisk --batch fetch @com_google_googleapis//google/cloud/compute/v1small:google-cloud-compute-small-v1-java
           bazelisk --batch build @com_google_googleapis//google/cloud/compute/v1small:google-cloud-compute-small-v1-java
           tar zxvf bazel-bin/external/com_google_googleapis/google/cloud/compute/v1small/google-cloud-compute-small-v1-java.tar.gz -C /tmp/java-compute
           pushd /tmp/java-compute/google-cloud-compute-small-v1-java
@@ -260,12 +297,13 @@ jobs:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
     name: "gapic-generator-java (8)"
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4.8.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 11
           distribution: temurin
@@ -276,34 +314,48 @@ jobs:
         env:
           BUILD_SUBDIR: sdk-platform-java
           JOB_TYPE: install
-      - uses: actions/setup-java@17f84c3641ba7b8f6deff6309fc4c864478f5d62 # v3.14.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           java-version: 8
           distribution: temurin
-          cache: maven
       - run: java -version
       - name: Run tests in Java 8 with the source compiled in Java 11 for gapic-generator-java
         shell: bash
         run: |
           mvn -V -B -ntp surefire:test --projects 'gapic-generator-java'
         working-directory: sdk-platform-java
-      - run: bazelisk version
-      - name: Integration Tests
+      - shell: bash
         run: |
+          source .kokoro/common.sh
+          retry_with_backoff 3 10 bazelisk version
+      - name: Integration Tests
+        shell: bash
+        run: |
+          source .kokoro/common.sh
+          # Pre-fetch external repositories with retry before running tests.
+          retry_with_backoff 3 10 bazelisk --batch fetch //sdk-platform-java/test/integration/...
           bazelisk --batch test //sdk-platform-java/test/integration/...
       - name: Gradle Build Generated Storage Client Library
+        shell: bash
         run: |
+          source .kokoro/common.sh
           echo "Building Storage lib from generated source..."
           mkdir /tmp/java-storage
+          # Pre-fetch external repositories with retry before building.
+          retry_with_backoff 3 10 bazelisk --batch fetch @com_google_googleapis//google/storage/v2:google-cloud-storage-v2-java
           bazelisk --batch build @com_google_googleapis//google/storage/v2:google-cloud-storage-v2-java
           tar zxvf bazel-bin/external/com_google_googleapis/google/storage/v2/google-cloud-storage-v2-java.tar.gz -C /tmp/java-storage
           pushd /tmp/java-storage/google-cloud-storage-v2-java
           ./gradlew clean build publishToMavenLocal sourcesJar allJars
           popd
       - name: Gradle Build Generated Compute Client Library
+        shell: bash
         run: |
+          source .kokoro/common.sh
           echo "Building Compute lib from generated source..."
           mkdir /tmp/java-compute
+          # Pre-fetch external repositories with retry before building.
+          retry_with_backoff 3 10 bazelisk --batch fetch @com_google_googleapis//google/cloud/compute/v1small:google-cloud-compute-small-v1-java
           bazelisk --batch build @com_google_googleapis//google/cloud/compute/v1small:google-cloud-compute-small-v1-java
           tar zxvf bazel-bin/external/com_google_googleapis/google/cloud/compute/v1small/google-cloud-compute-small-v1-java.tar.gz -C /tmp/java-compute
           pushd /tmp/java-compute/google-cloud-compute-small-v1-java
@@ -314,11 +366,12 @@ jobs:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
-    - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4.8.0
+    - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
       with:
         java-version: 17
         distribution: temurin
@@ -349,12 +402,13 @@ jobs:
   gapic-generator-java-bom:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
     steps:
-    - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4.8.0
+    - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
       with:
         java-version: 11
         distribution: temurin
@@ -373,13 +427,14 @@ jobs:
   unmanaged_dependency_check:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
     steps:
-    - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         ref: ${{ github.event.pull_request.head.sha }}
         persist-credentials: false
-    - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4.8.0
+    - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
       with:
         java-version: 11
         distribution: temurin
@@ -387,7 +442,7 @@ jobs:
     - run: mvn -version
     - name: Unit Tests
       run: |
-        mvn test --batch-mode --no-transfer-progress
+        mvn test -U -Dmaven.wagon.http.retryHandler.count=5 --batch-mode --no-transfer-progress
       working-directory: sdk-platform-java/java-shared-dependencies/unmanaged-dependency-check
     - name: Install Maven modules
       shell: bash
@@ -403,13 +458,14 @@ jobs:
   dependency_analyzer_unit_test:
     needs: filter
     if: ${{ needs.filter.outputs.library == 'true' }}
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
     steps:
-    - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         ref: ${{ github.event.pull_request.head.sha }}
         persist-credentials: false
-    - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4.8.0
+    - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
       with:
         java-version: 17
         distribution: temurin

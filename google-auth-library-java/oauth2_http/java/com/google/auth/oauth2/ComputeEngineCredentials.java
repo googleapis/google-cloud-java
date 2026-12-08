@@ -34,16 +34,18 @@ package com.google.auth.oauth2;
 import static com.google.common.base.MoreObjects.firstNonNull;
 
 import com.google.api.client.http.GenericUrl;
+import com.google.api.client.http.HttpContent;
 import com.google.api.client.http.HttpHeaders;
+import com.google.api.client.http.HttpMediaType;
 import com.google.api.client.http.HttpRequest;
 import com.google.api.client.http.HttpResponse;
 import com.google.api.client.http.HttpResponseException;
 import com.google.api.client.http.HttpStatusCodes;
+import com.google.api.client.http.json.JsonHttpContent;
 import com.google.api.client.json.JsonObjectParser;
 import com.google.api.client.util.GenericData;
 import com.google.auth.CredentialTypeForMetrics;
 import com.google.auth.Credentials;
-import com.google.auth.Retryable;
 import com.google.auth.ServiceAccountSigner;
 import com.google.auth.http.HttpTransportFactory;
 import com.google.auth.oauth2.MetricsUtils.RequestType;
@@ -68,6 +70,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -77,7 +80,11 @@ import org.jspecify.annotations.Nullable;
 /**
  * OAuth2 credentials representing the built-in service account for a Google Compute Engine VM.
  *
- * <p>Fetches access tokens from the Google Compute Engine metadata server.
+ * <p>Fetches access tokens from the Google Compute Engine metadata server. When a workload
+ * certificate for an agent identity is available, requests certificate-bound access tokens and ID
+ * tokens by default (see {@code IdTokenProvider.Option.DISABLE_BOUND_ID_TOKEN} and the <a
+ * href="https://docs.cloud.google.com/java/getting-started/getting-started-with-google-auth-library#certificate-bound-tokens-for-agent-identities">Google
+ * Auth Library guide</a>).
  *
  * <p>These credentials use the IAM API to sign data. See {@link #sign(byte[])} for more details.
  */
@@ -138,7 +145,8 @@ public class ComputeEngineCredentials extends GoogleCredentials
    *
    * <p>{@link GoogleAuthTransport} specifies how to authenticate to Google APIs.
    *
-   * <p>Behavior of setting {@link GoogleAuthTransport} / {@link BindingEnforcement}:
+   * <p>Behavior of setting {@link GoogleAuthTransport} / {@link
+   * ComputeEngineCredentials.BindingEnforcement}:
    *
    * <p>MTLS-bound token where binding enforcement depends on IAM policy: MTLS / IAM_POLICY
    *
@@ -168,7 +176,8 @@ public class ComputeEngineCredentials extends GoogleCredentials
    *
    * <p>{@link BindingEnforcement} specifies how binding info in tokens will be enforced.
    *
-   * <p>Behavior of setting {@link GoogleAuthTransport} / {@link BindingEnforcement}:
+   * <p>Behavior of setting {@link ComputeEngineCredentials.GoogleAuthTransport} / {@link
+   * BindingEnforcement}:
    *
    * <p>MTLS-bound token where binding enforcement depends on IAM policy: MTLS / {}, {} /
    * IAM_POLICY, MTLS / IAM_POLICY
@@ -295,8 +304,8 @@ public class ComputeEngineCredentials extends GoogleCredentials
    * <p>Any above value is cached for the credential lifetime.
    *
    * @throws IOException if a call to GCE metadata service was unsuccessful. Check if exception
-   *     implements the {@link Retryable} and {@code isRetryable()} will return true if the
-   *     operation may be retried.
+   *     implements the {@link com.google.auth.Retryable Retryable} and {@code isRetryable()} will
+   *     return true if the operation may be retried.
    * @return string representing a universe domain in the format some-domain.xyz
    */
   @Override
@@ -320,7 +329,8 @@ public class ComputeEngineCredentials extends GoogleCredentials
 
   private String getUniverseDomainFromMetadata() throws IOException {
     HttpResponse response =
-        getMetadataResponse(getUniverseDomainUrl(), RequestType.UNTRACKED, false);
+        getMetadataResponse(
+            buildMetadataRequest(getUniverseDomainUrl()), RequestType.UNTRACKED, false);
     int statusCode = response.getStatusCode();
     if (statusCode == HttpStatusCodes.STATUS_CODE_NOT_FOUND) {
       return Credentials.GOOGLE_DEFAULT_UNIVERSE;
@@ -379,7 +389,9 @@ public class ComputeEngineCredentials extends GoogleCredentials
 
   private @Nullable String getProjectIdFromMetadata() {
     try {
-      HttpResponse response = getMetadataResponse(getProjectIdUrl(), RequestType.UNTRACKED, false);
+      HttpResponse response =
+          getMetadataResponse(
+              buildMetadataRequest(getProjectIdUrl()), RequestType.UNTRACKED, false);
       int statusCode = response.getStatusCode();
       if (statusCode == HttpStatusCodes.STATUS_CODE_NOT_FOUND) {
         LoggingUtils.log(
@@ -421,10 +433,26 @@ public class ComputeEngineCredentials extends GoogleCredentials
   /** Refresh the access token by getting it from the GCE metadata server */
   @Override
   public AccessToken refreshAccessToken() throws IOException {
-    HttpResponse response =
-        getMetadataResponse(createTokenUrlWithScopes(), RequestType.ACCESS_TOKEN_REQUEST, true);
+    String tokenUrl = createTokenUrlWithScopes();
+    // Keep the CertInfo (not only its PEM payload) so the returned token records the certificate
+    // it is bound to. Callers that send the token over mTLS present exactly that certificate.
+    AgentIdentityUtils.CertInfo boundCertInfo = AgentIdentityUtils.getAgentIdentityCertInfo();
+    String boundTokenPayload = boundCertInfo != null ? boundCertInfo.getCertContent() : null;
+    HttpRequest request =
+        boundTokenPayload != null
+            ? buildBoundTokenRequest(tokenUrl, boundTokenPayload)
+            : buildMetadataRequest(tokenUrl);
+    HttpResponse response = getMetadataResponse(request, RequestType.ACCESS_TOKEN_REQUEST, true);
     int statusCode = response.getStatusCode();
     if (statusCode == HttpStatusCodes.STATUS_CODE_NOT_FOUND) {
+      if (boundTokenPayload != null) {
+        throw new IOException(
+            String.format(
+                "Error code %s trying to get bound security access token from Compute Engine"
+                    + " metadata for the default service account. The Compute Engine metadata"
+                    + " server endpoint does not support bound tokens.",
+                statusCode));
+      }
       throw new IOException(
           String.format(
               "Error code %s trying to get security access token from Compute Engine metadata for"
@@ -457,6 +485,9 @@ public class ComputeEngineCredentials extends GoogleCredentials
         OAuth2Utils.validateInt32(responseData, "expires_in", PARSE_ERROR_PREFIX);
     long expiresAtMilliseconds = clock.currentTimeMillis() + expiresInSeconds * 1000;
 
+    if (boundCertInfo != null) {
+      return new BoundAccessToken(accessToken, new Date(expiresAtMilliseconds), boundCertInfo);
+    }
     return new AccessToken(accessToken, new Date(expiresAtMilliseconds));
   }
 
@@ -465,11 +496,13 @@ public class ComputeEngineCredentials extends GoogleCredentials
    *
    * @param targetAudience the aud: field the IdToken should include
    * @param options list of Credential specific options for the token. For example, an IDToken for a
-   *     ComputeEngineCredential could have the full formatted claims returned if
-   *     IdTokenProvider.Option.FORMAT_FULL) is provided as a list option. Valid option values are:
+   *     {@link ComputeEngineCredentials} could have the full formatted claims returned if {@link
+   *     IdTokenProvider.Option#FORMAT_FULL} is provided as a list option. Valid option values are:
    *     <br>
-   *     IdTokenProvider.Option.FORMAT_FULL<br>
-   *     IdTokenProvider.Option.LICENSES_TRUE<br>
+   *     {@link IdTokenProvider.Option#FORMAT_FULL}<br>
+   *     {@link IdTokenProvider.Option#LICENSES_TRUE}<br>
+   *     {@link IdTokenProvider.Option#DISABLE_BOUND_ID_TOKEN} (request an ID token that is not
+   *     bound to the agent identity certificate)<br>
    *     If no options are set, the defaults are "&amp;format=standard&amp;licenses=false"
    * @throws IOException if the attempt to get an IdToken failed
    * @return IdToken object which includes the raw id_token, JsonWebSignature
@@ -477,7 +510,14 @@ public class ComputeEngineCredentials extends GoogleCredentials
   @Override
   public IdToken idTokenWithAudience(
       String targetAudience, @Nullable List<IdTokenProvider.Option> options) throws IOException {
+    // Checked before getBoundTokenPayload() so an opted-out target skips the certificate lookup.
+    boolean bindIdToken =
+        options == null || !options.contains(IdTokenProvider.Option.DISABLE_BOUND_ID_TOKEN);
+    String boundTokenPayload = bindIdToken ? AgentIdentityUtils.getBoundTokenPayload() : null;
     GenericUrl documentUrl = new GenericUrl(getIdentityDocumentUrl());
+    if (boundTokenPayload != null) {
+      documentUrl.set("format", "full");
+    }
     if (options != null) {
       if (options.contains(IdTokenProvider.Option.FORMAT_FULL)) {
         documentUrl.set("format", "full");
@@ -489,10 +529,21 @@ public class ComputeEngineCredentials extends GoogleCredentials
       }
     }
     documentUrl.set("audience", targetAudience);
-    HttpResponse response =
-        getMetadataResponse(documentUrl.toString(), RequestType.ID_TOKEN_REQUEST, true);
+    HttpRequest request =
+        boundTokenPayload != null
+            ? buildBoundTokenRequest(documentUrl.toString(), boundTokenPayload)
+            : buildMetadataRequest(documentUrl.toString());
+    HttpResponse response = getMetadataResponse(request, RequestType.ID_TOKEN_REQUEST, true);
     int statusCode = response.getStatusCode();
     if (statusCode == HttpStatusCodes.STATUS_CODE_NOT_FOUND) {
+      if (boundTokenPayload != null) {
+        throw new IOException(
+            String.format(
+                "Error code %s trying to get bound identity token from Compute Engine metadata."
+                    + " The Compute Engine metadata server endpoint does not support bound"
+                    + " tokens.",
+                statusCode));
+      }
       throw new IOException(
           String.format(
               "Error code %s trying to get identity token from"
@@ -519,11 +570,25 @@ public class ComputeEngineCredentials extends GoogleCredentials
     return IdToken.create(rawToken);
   }
 
+  private HttpRequest buildMetadataRequest(String url) throws IOException {
+    return transportFactory.create().createRequestFactory().buildGetRequest(new GenericUrl(url));
+  }
+
+  private HttpRequest buildBoundTokenRequest(String url, String boundTokenPayload)
+      throws IOException {
+    Map<String, String> payload = Collections.singletonMap("certificate_chain", boundTokenPayload);
+    HttpContent content =
+        new JsonHttpContent(OAuth2Utils.JSON_FACTORY, payload)
+            .setMediaType(new HttpMediaType("application/json"));
+    return transportFactory
+        .create()
+        .createRequestFactory()
+        .buildPostRequest(new GenericUrl(url), content);
+  }
+
   private HttpResponse getMetadataResponse(
-      String url, RequestType requestType, boolean shouldSendMetricsHeader) throws IOException {
-    GenericUrl genericUrl = new GenericUrl(url);
-    HttpRequest request =
-        transportFactory.create().createRequestFactory().buildGetRequest(genericUrl);
+      HttpRequest request, RequestType requestType, boolean shouldSendMetricsHeader)
+      throws IOException {
     // Disable automatic logging by google-http-java-client to prevent leakage of sensitive tokens.
     // Client Library Debug Logging via LoggingUtils is used instead where appropriate.
     request.setLoggingEnabled(false);
@@ -815,32 +880,42 @@ public class ComputeEngineCredentials extends GoogleCredentials
    * @return signed bytes
    * @throws SigningException if the attempt to sign the provided bytes failed
    * @see <a
-   *     href="https://cloud.google.com/iam/credentials/reference/rest/v1/projects.serviceAccounts/signBlob">Blob
+   *     href="https://docs.cloud.google.com/iam/docs/reference/credentials/rest/v1/projects.serviceAccounts/signBlob">Blob
    *     Signing</a>
    */
   @Override
   public byte[] sign(byte[] toSign) {
     try {
       String account = getAccount();
+      String universeDomain;
+      try {
+        universeDomain = this.getUniverseDomain();
+      } catch (IOException ex) {
+        throw new SigningException("Failed to sign: Error obtaining universe domain", ex);
+      }
+      IamUtils.IamCallTarget target;
+      try {
+        target = IamUtils.resolveCallTarget(this, transportFactory, universeDomain);
+      } catch (IOException ex) {
+        throw new SigningException("Failed to sign: Error refreshing credentials", ex);
+      }
       return IamUtils.sign(
-          account,
-          this,
-          this.getUniverseDomain(),
-          transportFactory.create(),
+          String.format(IamUtils.IAM_SIGN_BLOB_ENDPOINT_FORMAT, target.endpointDomain, account),
+          target.credentials,
+          target.transportFactory.create(),
           toSign,
           Collections.<String, Object>emptyMap());
     } catch (SigningException ex) {
       throw ex;
     } catch (RuntimeException ex) {
       throw new SigningException("Signing failed", ex);
-    } catch (IOException ex) {
-      throw new SigningException("Failed to sign: Error obtaining universe domain", ex);
     }
   }
 
   private String getDefaultServiceAccount() throws IOException {
     HttpResponse response =
-        getMetadataResponse(getDefaultServiceAccountUrl(), RequestType.UNTRACKED, false);
+        getMetadataResponse(
+            buildMetadataRequest(getDefaultServiceAccountUrl()), RequestType.UNTRACKED, false);
     int statusCode = response.getStatusCode();
     if (statusCode == HttpStatusCodes.STATUS_CODE_NOT_FOUND) {
       throw new IOException(

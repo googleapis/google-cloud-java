@@ -263,6 +263,57 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
+     * Optional. Resource name for the Account Connector used for personal
+     * authentication. Must be in the format
+     * `projects/&#42;&#47;locations/&#42;&#47;accountConnectors/&#42;`
+     * </pre>
+     *
+     * <code>
+     * optional string account_connector = 6 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return Whether the accountConnector field is set.
+     */
+    boolean hasAccountConnector();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Resource name for the Account Connector used for personal
+     * authentication. Must be in the format
+     * `projects/&#42;&#47;locations/&#42;&#47;accountConnectors/&#42;`
+     * </pre>
+     *
+     * <code>
+     * optional string account_connector = 6 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The accountConnector.
+     */
+    java.lang.String getAccountConnector();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Resource name for the Account Connector used for personal
+     * authentication. Must be in the format
+     * `projects/&#42;&#47;locations/&#42;&#47;accountConnectors/&#42;`
+     * </pre>
+     *
+     * <code>
+     * optional string account_connector = 6 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The bytes for accountConnector.
+     */
+    com.google.protobuf.ByteString getAccountConnectorBytes();
+
+    /**
+     *
+     *
+     * <pre>
      * Optional. Resource name for the `GitRepositoryLink` used for machine
      * credentials. Must be in the format
      * `projects/&#42;&#47;locations/&#42;&#47;connections/&#42;&#47;gitRepositoryLinks/&#42;`
@@ -324,7 +375,7 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
      * </code>
      *
      * @deprecated google.cloud.dataform.v1beta1.Repository.GitRemoteSettings.token_status is
-     *     deprecated. See google/cloud/dataform/v1beta1/dataform.proto;l=964
+     *     deprecated. See google/cloud/dataform/v1beta1/dataform.proto;l=1016
      * @return The enum numeric value on the wire for tokenStatus.
      */
     @java.lang.Deprecated
@@ -344,7 +395,7 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
      * </code>
      *
      * @deprecated google.cloud.dataform.v1beta1.Repository.GitRemoteSettings.token_status is
-     *     deprecated. See google/cloud/dataform/v1beta1/dataform.proto;l=964
+     *     deprecated. See google/cloud/dataform/v1beta1/dataform.proto;l=1016
      * @return The tokenStatus.
      */
     @java.lang.Deprecated
@@ -386,6 +437,7 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
       defaultBranch_ = "";
       effectiveDefaultBranch_ = "";
       authenticationTokenSecretVersion_ = "";
+      accountConnector_ = "";
       gitRepositoryLink_ = "";
       tokenStatus_ = 0;
     }
@@ -1831,6 +1883,87 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
           : sshAuthenticationConfig_;
     }
 
+    public static final int ACCOUNT_CONNECTOR_FIELD_NUMBER = 6;
+
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object accountConnector_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Resource name for the Account Connector used for personal
+     * authentication. Must be in the format
+     * `projects/&#42;&#47;locations/&#42;&#47;accountConnectors/&#42;`
+     * </pre>
+     *
+     * <code>
+     * optional string account_connector = 6 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return Whether the accountConnector field is set.
+     */
+    @java.lang.Override
+    public boolean hasAccountConnector() {
+      return ((bitField0_ & 0x00000002) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Resource name for the Account Connector used for personal
+     * authentication. Must be in the format
+     * `projects/&#42;&#47;locations/&#42;&#47;accountConnectors/&#42;`
+     * </pre>
+     *
+     * <code>
+     * optional string account_connector = 6 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The accountConnector.
+     */
+    @java.lang.Override
+    public java.lang.String getAccountConnector() {
+      java.lang.Object ref = accountConnector_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        accountConnector_ = s;
+        return s;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Resource name for the Account Connector used for personal
+     * authentication. Must be in the format
+     * `projects/&#42;&#47;locations/&#42;&#47;accountConnectors/&#42;`
+     * </pre>
+     *
+     * <code>
+     * optional string account_connector = 6 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The bytes for accountConnector.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getAccountConnectorBytes() {
+      java.lang.Object ref = accountConnector_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        accountConnector_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     public static final int GIT_REPOSITORY_LINK_FIELD_NUMBER = 7;
 
     @SuppressWarnings("serial")
@@ -1853,7 +1986,7 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasGitRepositoryLink() {
-      return ((bitField0_ & 0x00000002) != 0);
+      return ((bitField0_ & 0x00000004) != 0);
     }
 
     /**
@@ -1929,7 +2062,7 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
      * </code>
      *
      * @deprecated google.cloud.dataform.v1beta1.Repository.GitRemoteSettings.token_status is
-     *     deprecated. See google/cloud/dataform/v1beta1/dataform.proto;l=964
+     *     deprecated. See google/cloud/dataform/v1beta1/dataform.proto;l=1016
      * @return The enum numeric value on the wire for tokenStatus.
      */
     @java.lang.Override
@@ -1952,7 +2085,7 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
      * </code>
      *
      * @deprecated google.cloud.dataform.v1beta1.Repository.GitRemoteSettings.token_status is
-     *     deprecated. See google/cloud/dataform/v1beta1/dataform.proto;l=964
+     *     deprecated. See google/cloud/dataform/v1beta1/dataform.proto;l=1016
      * @return The tokenStatus.
      */
     @java.lang.Override
@@ -2001,6 +2134,9 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
         output.writeMessage(5, getSshAuthenticationConfig());
       }
       if (((bitField0_ & 0x00000002) != 0)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 6, accountConnector_);
+      }
+      if (((bitField0_ & 0x00000004) != 0)) {
         com.google.protobuf.GeneratedMessage.writeString(output, 7, gitRepositoryLink_);
       }
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(effectiveDefaultBranch_)) {
@@ -2038,6 +2174,9 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
                 5, getSshAuthenticationConfig());
       }
       if (((bitField0_ & 0x00000002) != 0)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(6, accountConnector_);
+      }
+      if (((bitField0_ & 0x00000004) != 0)) {
         size += com.google.protobuf.GeneratedMessage.computeStringSize(7, gitRepositoryLink_);
       }
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(effectiveDefaultBranch_)) {
@@ -2068,6 +2207,10 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
       if (hasSshAuthenticationConfig()) {
         if (!getSshAuthenticationConfig().equals(other.getSshAuthenticationConfig())) return false;
       }
+      if (hasAccountConnector() != other.hasAccountConnector()) return false;
+      if (hasAccountConnector()) {
+        if (!getAccountConnector().equals(other.getAccountConnector())) return false;
+      }
       if (hasGitRepositoryLink() != other.hasGitRepositoryLink()) return false;
       if (hasGitRepositoryLink()) {
         if (!getGitRepositoryLink().equals(other.getGitRepositoryLink())) return false;
@@ -2095,6 +2238,10 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
       if (hasSshAuthenticationConfig()) {
         hash = (37 * hash) + SSH_AUTHENTICATION_CONFIG_FIELD_NUMBER;
         hash = (53 * hash) + getSshAuthenticationConfig().hashCode();
+      }
+      if (hasAccountConnector()) {
+        hash = (37 * hash) + ACCOUNT_CONNECTOR_FIELD_NUMBER;
+        hash = (53 * hash) + getAccountConnector().hashCode();
       }
       if (hasGitRepositoryLink()) {
         hash = (37 * hash) + GIT_REPOSITORY_LINK_FIELD_NUMBER;
@@ -2261,6 +2408,7 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
           sshAuthenticationConfigBuilder_.dispose();
           sshAuthenticationConfigBuilder_ = null;
         }
+        accountConnector_ = "";
         gitRepositoryLink_ = "";
         tokenStatus_ = 0;
         return this;
@@ -2322,10 +2470,14 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
           to_bitField0_ |= 0x00000001;
         }
         if (((from_bitField0_ & 0x00000020) != 0)) {
-          result.gitRepositoryLink_ = gitRepositoryLink_;
+          result.accountConnector_ = accountConnector_;
           to_bitField0_ |= 0x00000002;
         }
         if (((from_bitField0_ & 0x00000040) != 0)) {
+          result.gitRepositoryLink_ = gitRepositoryLink_;
+          to_bitField0_ |= 0x00000004;
+        }
+        if (((from_bitField0_ & 0x00000080) != 0)) {
           result.tokenStatus_ = tokenStatus_;
         }
         result.bitField0_ |= to_bitField0_;
@@ -2369,9 +2521,14 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
         if (other.hasSshAuthenticationConfig()) {
           mergeSshAuthenticationConfig(other.getSshAuthenticationConfig());
         }
+        if (other.hasAccountConnector()) {
+          accountConnector_ = other.accountConnector_;
+          bitField0_ |= 0x00000020;
+          onChanged();
+        }
         if (other.hasGitRepositoryLink()) {
           gitRepositoryLink_ = other.gitRepositoryLink_;
-          bitField0_ |= 0x00000020;
+          bitField0_ |= 0x00000040;
           onChanged();
         }
         if (other.tokenStatus_ != 0) {
@@ -2424,7 +2581,7 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
               case 32:
                 {
                   tokenStatus_ = input.readEnum();
-                  bitField0_ |= 0x00000040;
+                  bitField0_ |= 0x00000080;
                   break;
                 } // case 32
               case 42:
@@ -2435,10 +2592,16 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
                   bitField0_ |= 0x00000010;
                   break;
                 } // case 42
+              case 50:
+                {
+                  accountConnector_ = input.readStringRequireUtf8();
+                  bitField0_ |= 0x00000020;
+                  break;
+                } // case 50
               case 58:
                 {
                   gitRepositoryLink_ = input.readStringRequireUtf8();
-                  bitField0_ |= 0x00000020;
+                  bitField0_ |= 0x00000040;
                   break;
                 } // case 58
               case 74:
@@ -3190,6 +3353,156 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
         return sshAuthenticationConfigBuilder_;
       }
 
+      private java.lang.Object accountConnector_ = "";
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Resource name for the Account Connector used for personal
+       * authentication. Must be in the format
+       * `projects/&#42;&#47;locations/&#42;&#47;accountConnectors/&#42;`
+       * </pre>
+       *
+       * <code>
+       * optional string account_connector = 6 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+       * </code>
+       *
+       * @return Whether the accountConnector field is set.
+       */
+      public boolean hasAccountConnector() {
+        return ((bitField0_ & 0x00000020) != 0);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Resource name for the Account Connector used for personal
+       * authentication. Must be in the format
+       * `projects/&#42;&#47;locations/&#42;&#47;accountConnectors/&#42;`
+       * </pre>
+       *
+       * <code>
+       * optional string account_connector = 6 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+       * </code>
+       *
+       * @return The accountConnector.
+       */
+      public java.lang.String getAccountConnector() {
+        java.lang.Object ref = accountConnector_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          accountConnector_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Resource name for the Account Connector used for personal
+       * authentication. Must be in the format
+       * `projects/&#42;&#47;locations/&#42;&#47;accountConnectors/&#42;`
+       * </pre>
+       *
+       * <code>
+       * optional string account_connector = 6 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+       * </code>
+       *
+       * @return The bytes for accountConnector.
+       */
+      public com.google.protobuf.ByteString getAccountConnectorBytes() {
+        java.lang.Object ref = accountConnector_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          accountConnector_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Resource name for the Account Connector used for personal
+       * authentication. Must be in the format
+       * `projects/&#42;&#47;locations/&#42;&#47;accountConnectors/&#42;`
+       * </pre>
+       *
+       * <code>
+       * optional string account_connector = 6 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+       * </code>
+       *
+       * @param value The accountConnector to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAccountConnector(java.lang.String value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        accountConnector_ = value;
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Resource name for the Account Connector used for personal
+       * authentication. Must be in the format
+       * `projects/&#42;&#47;locations/&#42;&#47;accountConnectors/&#42;`
+       * </pre>
+       *
+       * <code>
+       * optional string account_connector = 6 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+       * </code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearAccountConnector() {
+        accountConnector_ = getDefaultInstance().getAccountConnector();
+        bitField0_ = (bitField0_ & ~0x00000020);
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Resource name for the Account Connector used for personal
+       * authentication. Must be in the format
+       * `projects/&#42;&#47;locations/&#42;&#47;accountConnectors/&#42;`
+       * </pre>
+       *
+       * <code>
+       * optional string account_connector = 6 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+       * </code>
+       *
+       * @param value The bytes for accountConnector to set.
+       * @return This builder for chaining.
+       */
+      public Builder setAccountConnectorBytes(com.google.protobuf.ByteString value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        checkByteStringIsUtf8(value);
+        accountConnector_ = value;
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+
       private java.lang.Object gitRepositoryLink_ = "";
 
       /**
@@ -3208,7 +3521,7 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
        * @return Whether the gitRepositoryLink field is set.
        */
       public boolean hasGitRepositoryLink() {
-        return ((bitField0_ & 0x00000020) != 0);
+        return ((bitField0_ & 0x00000040) != 0);
       }
 
       /**
@@ -3286,7 +3599,7 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
           throw new NullPointerException();
         }
         gitRepositoryLink_ = value;
-        bitField0_ |= 0x00000020;
+        bitField0_ |= 0x00000040;
         onChanged();
         return this;
       }
@@ -3308,7 +3621,7 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
        */
       public Builder clearGitRepositoryLink() {
         gitRepositoryLink_ = getDefaultInstance().getGitRepositoryLink();
-        bitField0_ = (bitField0_ & ~0x00000020);
+        bitField0_ = (bitField0_ & ~0x00000040);
         onChanged();
         return this;
       }
@@ -3335,7 +3648,7 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
         }
         checkByteStringIsUtf8(value);
         gitRepositoryLink_ = value;
-        bitField0_ |= 0x00000020;
+        bitField0_ |= 0x00000040;
         onChanged();
         return this;
       }
@@ -3356,7 +3669,7 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
        * </code>
        *
        * @deprecated google.cloud.dataform.v1beta1.Repository.GitRemoteSettings.token_status is
-       *     deprecated. See google/cloud/dataform/v1beta1/dataform.proto;l=964
+       *     deprecated. See google/cloud/dataform/v1beta1/dataform.proto;l=1016
        * @return The enum numeric value on the wire for tokenStatus.
        */
       @java.lang.Override
@@ -3379,14 +3692,14 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
        * </code>
        *
        * @deprecated google.cloud.dataform.v1beta1.Repository.GitRemoteSettings.token_status is
-       *     deprecated. See google/cloud/dataform/v1beta1/dataform.proto;l=964
+       *     deprecated. See google/cloud/dataform/v1beta1/dataform.proto;l=1016
        * @param value The enum numeric value on the wire for tokenStatus to set.
        * @return This builder for chaining.
        */
       @java.lang.Deprecated
       public Builder setTokenStatusValue(int value) {
         tokenStatus_ = value;
-        bitField0_ |= 0x00000040;
+        bitField0_ |= 0x00000080;
         onChanged();
         return this;
       }
@@ -3405,7 +3718,7 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
        * </code>
        *
        * @deprecated google.cloud.dataform.v1beta1.Repository.GitRemoteSettings.token_status is
-       *     deprecated. See google/cloud/dataform/v1beta1/dataform.proto;l=964
+       *     deprecated. See google/cloud/dataform/v1beta1/dataform.proto;l=1016
        * @return The tokenStatus.
        */
       @java.lang.Override
@@ -3435,7 +3748,7 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
        * </code>
        *
        * @deprecated google.cloud.dataform.v1beta1.Repository.GitRemoteSettings.token_status is
-       *     deprecated. See google/cloud/dataform/v1beta1/dataform.proto;l=964
+       *     deprecated. See google/cloud/dataform/v1beta1/dataform.proto;l=1016
        * @param value The tokenStatus to set.
        * @return This builder for chaining.
        */
@@ -3445,7 +3758,7 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
         if (value == null) {
           throw new NullPointerException();
         }
-        bitField0_ |= 0x00000040;
+        bitField0_ |= 0x00000080;
         tokenStatus_ = value.getNumber();
         onChanged();
         return this;
@@ -3465,12 +3778,12 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
        * </code>
        *
        * @deprecated google.cloud.dataform.v1beta1.Repository.GitRemoteSettings.token_status is
-       *     deprecated. See google/cloud/dataform/v1beta1/dataform.proto;l=964
+       *     deprecated. See google/cloud/dataform/v1beta1/dataform.proto;l=1016
        * @return This builder for chaining.
        */
       @java.lang.Deprecated
       public Builder clearTokenStatus() {
-        bitField0_ = (bitField0_ & ~0x00000040);
+        bitField0_ = (bitField0_ & ~0x00000080);
         tokenStatus_ = 0;
         onChanged();
         return this;
@@ -4616,6 +4929,767 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
     }
   }
 
+  public interface EndUserAuthConfigOrBuilder
+      extends
+      // @@protoc_insertion_point(interface_extends:google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. OAuth configuration for repository end user authentication.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.OAuthConfig oauth_config = 1 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the oauthConfig field is set.
+     */
+    boolean hasOauthConfig();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. OAuth configuration for repository end user authentication.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.OAuthConfig oauth_config = 1 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The oauthConfig.
+     */
+    com.google.cloud.dataform.v1beta1.OAuthConfig getOauthConfig();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. OAuth configuration for repository end user authentication.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.OAuthConfig oauth_config = 1 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    com.google.cloud.dataform.v1beta1.OAuthConfigOrBuilder getOauthConfigOrBuilder();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Includes configuration options for repository end user authentication.
+   * </pre>
+   *
+   * Protobuf type {@code google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig}
+   */
+  public static final class EndUserAuthConfig extends com.google.protobuf.GeneratedMessage
+      implements
+      // @@protoc_insertion_point(message_implements:google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig)
+      EndUserAuthConfigOrBuilder {
+    private static final long serialVersionUID = 0L;
+
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+          com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+          /* major= */ 4,
+          /* minor= */ 33,
+          /* patch= */ 6,
+          /* suffix= */ "",
+          "EndUserAuthConfig");
+    }
+
+    // Use EndUserAuthConfig.newBuilder() to construct.
+    private EndUserAuthConfig(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+
+    private EndUserAuthConfig() {}
+
+    public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+      return com.google.cloud.dataform.v1beta1.DataformProto
+          .internal_static_google_cloud_dataform_v1beta1_Repository_EndUserAuthConfig_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.google.cloud.dataform.v1beta1.DataformProto
+          .internal_static_google_cloud_dataform_v1beta1_Repository_EndUserAuthConfig_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig.class,
+              com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int OAUTH_CONFIG_FIELD_NUMBER = 1;
+    private com.google.cloud.dataform.v1beta1.OAuthConfig oauthConfig_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. OAuth configuration for repository end user authentication.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.OAuthConfig oauth_config = 1 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the oauthConfig field is set.
+     */
+    @java.lang.Override
+    public boolean hasOauthConfig() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. OAuth configuration for repository end user authentication.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.OAuthConfig oauth_config = 1 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The oauthConfig.
+     */
+    @java.lang.Override
+    public com.google.cloud.dataform.v1beta1.OAuthConfig getOauthConfig() {
+      return oauthConfig_ == null
+          ? com.google.cloud.dataform.v1beta1.OAuthConfig.getDefaultInstance()
+          : oauthConfig_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. OAuth configuration for repository end user authentication.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.OAuthConfig oauth_config = 1 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.cloud.dataform.v1beta1.OAuthConfigOrBuilder getOauthConfigOrBuilder() {
+      return oauthConfig_ == null
+          ? com.google.cloud.dataform.v1beta1.OAuthConfig.getDefaultInstance()
+          : oauthConfig_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
+      if (((bitField0_ & 0x00000001) != 0)) {
+        output.writeMessage(1, getOauthConfig());
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) != 0)) {
+        size += com.google.protobuf.CodedOutputStream.computeMessageSize(1, getOauthConfig());
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+        return true;
+      }
+      if (!(obj instanceof com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig)) {
+        return super.equals(obj);
+      }
+      com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig other =
+          (com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig) obj;
+
+      if (hasOauthConfig() != other.hasOauthConfig()) return false;
+      if (hasOauthConfig()) {
+        if (!getOauthConfig().equals(other.getOauthConfig())) return false;
+      }
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (hasOauthConfig()) {
+        hash = (37 * hash) + OAUTH_CONFIG_FIELD_NUMBER;
+        hash = (53 * hash) + getOauthConfig().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig parseFrom(
+        java.nio.ByteBuffer data) throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig parseFrom(
+        java.nio.ByteBuffer data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig parseFrom(
+        byte[] data) throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig parseFrom(
+        byte[] data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig parseFrom(
+        java.io.InputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig parseFrom(
+        java.io.InputStream input, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig parseDelimitedFrom(
+        java.io.InputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig parseDelimitedFrom(
+        java.io.InputStream input, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig parseFrom(
+        com.google.protobuf.CodedInputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() {
+      return newBuilder();
+    }
+
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+
+    public static Builder newBuilder(
+        com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Includes configuration options for repository end user authentication.
+     * </pre>
+     *
+     * Protobuf type {@code google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig}
+     */
+    public static final class Builder extends com.google.protobuf.GeneratedMessage.Builder<Builder>
+        implements
+        // @@protoc_insertion_point(builder_implements:google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig)
+        com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfigOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+        return com.google.cloud.dataform.v1beta1.DataformProto
+            .internal_static_google_cloud_dataform_v1beta1_Repository_EndUserAuthConfig_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.google.cloud.dataform.v1beta1.DataformProto
+            .internal_static_google_cloud_dataform_v1beta1_Repository_EndUserAuthConfig_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig.class,
+                com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig.Builder.class);
+      }
+
+      // Construct using com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+
+      private void maybeForceBuilderInitialization() {
+        if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          internalGetOauthConfigFieldBuilder();
+        }
+      }
+
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        oauthConfig_ = null;
+        if (oauthConfigBuilder_ != null) {
+          oauthConfigBuilder_.dispose();
+          oauthConfigBuilder_ = null;
+        }
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+        return com.google.cloud.dataform.v1beta1.DataformProto
+            .internal_static_google_cloud_dataform_v1beta1_Repository_EndUserAuthConfig_descriptor;
+      }
+
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig
+          getDefaultInstanceForType() {
+        return com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig build() {
+        com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig buildPartial() {
+        com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig result =
+            new com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig(this);
+        if (bitField0_ != 0) {
+          buildPartial0(result);
+        }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(
+          com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig result) {
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.oauthConfig_ =
+              oauthConfigBuilder_ == null ? oauthConfig_ : oauthConfigBuilder_.build();
+          to_bitField0_ |= 0x00000001;
+        }
+        result.bitField0_ |= to_bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig) {
+          return mergeFrom((com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig) other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(
+          com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig other) {
+        if (other
+            == com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig.getDefaultInstance())
+          return this;
+        if (other.hasOauthConfig()) {
+          mergeOauthConfig(other.getOauthConfig());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10:
+                {
+                  input.readMessage(
+                      internalGetOauthConfigFieldBuilder().getBuilder(), extensionRegistry);
+                  bitField0_ |= 0x00000001;
+                  break;
+                } // case 10
+              default:
+                {
+                  if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                    done = true; // was an endgroup tag
+                  }
+                  break;
+                } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+
+      private int bitField0_;
+
+      private com.google.cloud.dataform.v1beta1.OAuthConfig oauthConfig_;
+      private com.google.protobuf.SingleFieldBuilder<
+              com.google.cloud.dataform.v1beta1.OAuthConfig,
+              com.google.cloud.dataform.v1beta1.OAuthConfig.Builder,
+              com.google.cloud.dataform.v1beta1.OAuthConfigOrBuilder>
+          oauthConfigBuilder_;
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. OAuth configuration for repository end user authentication.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.dataform.v1beta1.OAuthConfig oauth_config = 1 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return Whether the oauthConfig field is set.
+       */
+      public boolean hasOauthConfig() {
+        return ((bitField0_ & 0x00000001) != 0);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. OAuth configuration for repository end user authentication.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.dataform.v1beta1.OAuthConfig oauth_config = 1 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return The oauthConfig.
+       */
+      public com.google.cloud.dataform.v1beta1.OAuthConfig getOauthConfig() {
+        if (oauthConfigBuilder_ == null) {
+          return oauthConfig_ == null
+              ? com.google.cloud.dataform.v1beta1.OAuthConfig.getDefaultInstance()
+              : oauthConfig_;
+        } else {
+          return oauthConfigBuilder_.getMessage();
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. OAuth configuration for repository end user authentication.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.dataform.v1beta1.OAuthConfig oauth_config = 1 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder setOauthConfig(com.google.cloud.dataform.v1beta1.OAuthConfig value) {
+        if (oauthConfigBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          oauthConfig_ = value;
+        } else {
+          oauthConfigBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. OAuth configuration for repository end user authentication.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.dataform.v1beta1.OAuthConfig oauth_config = 1 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder setOauthConfig(
+          com.google.cloud.dataform.v1beta1.OAuthConfig.Builder builderForValue) {
+        if (oauthConfigBuilder_ == null) {
+          oauthConfig_ = builderForValue.build();
+        } else {
+          oauthConfigBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. OAuth configuration for repository end user authentication.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.dataform.v1beta1.OAuthConfig oauth_config = 1 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder mergeOauthConfig(com.google.cloud.dataform.v1beta1.OAuthConfig value) {
+        if (oauthConfigBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) != 0)
+              && oauthConfig_ != null
+              && oauthConfig_
+                  != com.google.cloud.dataform.v1beta1.OAuthConfig.getDefaultInstance()) {
+            getOauthConfigBuilder().mergeFrom(value);
+          } else {
+            oauthConfig_ = value;
+          }
+        } else {
+          oauthConfigBuilder_.mergeFrom(value);
+        }
+        if (oauthConfig_ != null) {
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. OAuth configuration for repository end user authentication.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.dataform.v1beta1.OAuthConfig oauth_config = 1 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public Builder clearOauthConfig() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        oauthConfig_ = null;
+        if (oauthConfigBuilder_ != null) {
+          oauthConfigBuilder_.dispose();
+          oauthConfigBuilder_ = null;
+        }
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. OAuth configuration for repository end user authentication.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.dataform.v1beta1.OAuthConfig oauth_config = 1 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public com.google.cloud.dataform.v1beta1.OAuthConfig.Builder getOauthConfigBuilder() {
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return internalGetOauthConfigFieldBuilder().getBuilder();
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. OAuth configuration for repository end user authentication.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.dataform.v1beta1.OAuthConfig oauth_config = 1 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      public com.google.cloud.dataform.v1beta1.OAuthConfigOrBuilder getOauthConfigOrBuilder() {
+        if (oauthConfigBuilder_ != null) {
+          return oauthConfigBuilder_.getMessageOrBuilder();
+        } else {
+          return oauthConfig_ == null
+              ? com.google.cloud.dataform.v1beta1.OAuthConfig.getDefaultInstance()
+              : oauthConfig_;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. OAuth configuration for repository end user authentication.
+       * </pre>
+       *
+       * <code>
+       * .google.cloud.dataform.v1beta1.OAuthConfig oauth_config = 1 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+              com.google.cloud.dataform.v1beta1.OAuthConfig,
+              com.google.cloud.dataform.v1beta1.OAuthConfig.Builder,
+              com.google.cloud.dataform.v1beta1.OAuthConfigOrBuilder>
+          internalGetOauthConfigFieldBuilder() {
+        if (oauthConfigBuilder_ == null) {
+          oauthConfigBuilder_ =
+              new com.google.protobuf.SingleFieldBuilder<
+                  com.google.cloud.dataform.v1beta1.OAuthConfig,
+                  com.google.cloud.dataform.v1beta1.OAuthConfig.Builder,
+                  com.google.cloud.dataform.v1beta1.OAuthConfigOrBuilder>(
+                  getOauthConfig(), getParentForChildren(), isClean());
+          oauthConfig_ = null;
+        }
+        return oauthConfigBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig)
+    }
+
+    // @@protoc_insertion_point(class_scope:google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig)
+    private static final com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig
+        DEFAULT_INSTANCE;
+
+    static {
+      DEFAULT_INSTANCE = new com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig();
+    }
+
+    public static com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig
+        getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<EndUserAuthConfig> PARSER =
+        new com.google.protobuf.AbstractParser<EndUserAuthConfig>() {
+          @java.lang.Override
+          public EndUserAuthConfig parsePartialFrom(
+              com.google.protobuf.CodedInputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+            Builder builder = newBuilder();
+            try {
+              builder.mergeFrom(input, extensionRegistry);
+            } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+              throw e.setUnfinishedMessage(builder.buildPartial());
+            } catch (com.google.protobuf.UninitializedMessageException e) {
+              throw e.asInvalidProtocolBufferException()
+                  .setUnfinishedMessage(builder.buildPartial());
+            } catch (java.io.IOException e) {
+              throw new com.google.protobuf.InvalidProtocolBufferException(e)
+                  .setUnfinishedMessage(builder.buildPartial());
+            }
+            return builder.buildPartial();
+          }
+        };
+
+    public static com.google.protobuf.Parser<EndUserAuthConfig> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<EndUserAuthConfig> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig
+        getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+  }
+
   private int bitField0_;
   public static final int NAME_FIELD_NUMBER = 1;
 
@@ -5523,6 +6597,66 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
     }
   }
 
+  public static final int END_USER_AUTH_CONFIG_FIELD_NUMBER = 28;
+  private com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig endUserAuthConfig_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Includes configuration options for end user authentication.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig end_user_auth_config = 28 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the endUserAuthConfig field is set.
+   */
+  @java.lang.Override
+  public boolean hasEndUserAuthConfig() {
+    return ((bitField0_ & 0x00000080) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Includes configuration options for end user authentication.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig end_user_auth_config = 28 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The endUserAuthConfig.
+   */
+  @java.lang.Override
+  public com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig getEndUserAuthConfig() {
+    return endUserAuthConfig_ == null
+        ? com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig.getDefaultInstance()
+        : endUserAuthConfig_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Includes configuration options for end user authentication.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig end_user_auth_config = 28 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfigOrBuilder
+      getEndUserAuthConfigOrBuilder() {
+    return endUserAuthConfig_ == null
+        ? com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig.getDefaultInstance()
+        : endUserAuthConfig_;
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -5579,6 +6713,9 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
     }
     if (((bitField0_ & 0x00000002) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 18, teamFolderName_);
+    }
+    if (((bitField0_ & 0x00000080) != 0)) {
+      output.writeMessage(28, getEndUserAuthConfig());
     }
     getUnknownFields().writeTo(output);
   }
@@ -5644,6 +6781,9 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
     if (((bitField0_ & 0x00000002) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(18, teamFolderName_);
     }
+    if (((bitField0_ & 0x00000080) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(28, getEndUserAuthConfig());
+    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -5697,6 +6837,10 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
     if (hasInternalMetadata() != other.hasInternalMetadata()) return false;
     if (hasInternalMetadata()) {
       if (!getInternalMetadata().equals(other.getInternalMetadata())) return false;
+    }
+    if (hasEndUserAuthConfig() != other.hasEndUserAuthConfig()) return false;
+    if (hasEndUserAuthConfig()) {
+      if (!getEndUserAuthConfig().equals(other.getEndUserAuthConfig())) return false;
     }
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
@@ -5752,6 +6896,10 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
     if (hasInternalMetadata()) {
       hash = (37 * hash) + INTERNAL_METADATA_FIELD_NUMBER;
       hash = (53 * hash) + getInternalMetadata().hashCode();
+    }
+    if (hasEndUserAuthConfig()) {
+      hash = (37 * hash) + END_USER_AUTH_CONFIG_FIELD_NUMBER;
+      hash = (53 * hash) + getEndUserAuthConfig().hashCode();
     }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
@@ -5920,6 +7068,7 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
         internalGetGitRemoteSettingsFieldBuilder();
         internalGetWorkspaceCompilationOverridesFieldBuilder();
         internalGetDataEncryptionStateFieldBuilder();
+        internalGetEndUserAuthConfigFieldBuilder();
       }
     }
 
@@ -5957,6 +7106,11 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
         dataEncryptionStateBuilder_ = null;
       }
       internalMetadata_ = "";
+      endUserAuthConfig_ = null;
+      if (endUserAuthConfigBuilder_ != null) {
+        endUserAuthConfigBuilder_.dispose();
+        endUserAuthConfigBuilder_ = null;
+      }
       return this;
     }
 
@@ -6053,6 +7207,13 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
         result.internalMetadata_ = internalMetadata_;
         to_bitField0_ |= 0x00000040;
       }
+      if (((from_bitField0_ & 0x00004000) != 0)) {
+        result.endUserAuthConfig_ =
+            endUserAuthConfigBuilder_ == null
+                ? endUserAuthConfig_
+                : endUserAuthConfigBuilder_.build();
+        to_bitField0_ |= 0x00000080;
+      }
       result.bitField0_ |= to_bitField0_;
     }
 
@@ -6124,6 +7285,9 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
         internalMetadata_ = other.internalMetadata_;
         bitField0_ |= 0x00002000;
         onChanged();
+      }
+      if (other.hasEndUserAuthConfig()) {
+        mergeEndUserAuthConfig(other.getEndUserAuthConfig());
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -6246,6 +7410,13 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
                 bitField0_ |= 0x00000004;
                 break;
               } // case 146
+            case 226:
+              {
+                input.readMessage(
+                    internalGetEndUserAuthConfigFieldBuilder().getBuilder(), extensionRegistry);
+                bitField0_ |= 0x00004000;
+                break;
+              } // case 226
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -8478,6 +9649,225 @@ public final class Repository extends com.google.protobuf.GeneratedMessage
       bitField0_ |= 0x00002000;
       onChanged();
       return this;
+    }
+
+    private com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig endUserAuthConfig_;
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig,
+            com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig.Builder,
+            com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfigOrBuilder>
+        endUserAuthConfigBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Includes configuration options for end user authentication.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig end_user_auth_config = 28 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the endUserAuthConfig field is set.
+     */
+    public boolean hasEndUserAuthConfig() {
+      return ((bitField0_ & 0x00004000) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Includes configuration options for end user authentication.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig end_user_auth_config = 28 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The endUserAuthConfig.
+     */
+    public com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig getEndUserAuthConfig() {
+      if (endUserAuthConfigBuilder_ == null) {
+        return endUserAuthConfig_ == null
+            ? com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig.getDefaultInstance()
+            : endUserAuthConfig_;
+      } else {
+        return endUserAuthConfigBuilder_.getMessage();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Includes configuration options for end user authentication.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig end_user_auth_config = 28 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setEndUserAuthConfig(
+        com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig value) {
+      if (endUserAuthConfigBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        endUserAuthConfig_ = value;
+      } else {
+        endUserAuthConfigBuilder_.setMessage(value);
+      }
+      bitField0_ |= 0x00004000;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Includes configuration options for end user authentication.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig end_user_auth_config = 28 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setEndUserAuthConfig(
+        com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig.Builder builderForValue) {
+      if (endUserAuthConfigBuilder_ == null) {
+        endUserAuthConfig_ = builderForValue.build();
+      } else {
+        endUserAuthConfigBuilder_.setMessage(builderForValue.build());
+      }
+      bitField0_ |= 0x00004000;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Includes configuration options for end user authentication.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig end_user_auth_config = 28 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder mergeEndUserAuthConfig(
+        com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig value) {
+      if (endUserAuthConfigBuilder_ == null) {
+        if (((bitField0_ & 0x00004000) != 0)
+            && endUserAuthConfig_ != null
+            && endUserAuthConfig_
+                != com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig
+                    .getDefaultInstance()) {
+          getEndUserAuthConfigBuilder().mergeFrom(value);
+        } else {
+          endUserAuthConfig_ = value;
+        }
+      } else {
+        endUserAuthConfigBuilder_.mergeFrom(value);
+      }
+      if (endUserAuthConfig_ != null) {
+        bitField0_ |= 0x00004000;
+        onChanged();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Includes configuration options for end user authentication.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig end_user_auth_config = 28 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder clearEndUserAuthConfig() {
+      bitField0_ = (bitField0_ & ~0x00004000);
+      endUserAuthConfig_ = null;
+      if (endUserAuthConfigBuilder_ != null) {
+        endUserAuthConfigBuilder_.dispose();
+        endUserAuthConfigBuilder_ = null;
+      }
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Includes configuration options for end user authentication.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig end_user_auth_config = 28 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig.Builder
+        getEndUserAuthConfigBuilder() {
+      bitField0_ |= 0x00004000;
+      onChanged();
+      return internalGetEndUserAuthConfigFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Includes configuration options for end user authentication.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig end_user_auth_config = 28 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfigOrBuilder
+        getEndUserAuthConfigOrBuilder() {
+      if (endUserAuthConfigBuilder_ != null) {
+        return endUserAuthConfigBuilder_.getMessageOrBuilder();
+      } else {
+        return endUserAuthConfig_ == null
+            ? com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig.getDefaultInstance()
+            : endUserAuthConfig_;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Includes configuration options for end user authentication.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig end_user_auth_config = 28 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig,
+            com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig.Builder,
+            com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfigOrBuilder>
+        internalGetEndUserAuthConfigFieldBuilder() {
+      if (endUserAuthConfigBuilder_ == null) {
+        endUserAuthConfigBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig,
+                com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfig.Builder,
+                com.google.cloud.dataform.v1beta1.Repository.EndUserAuthConfigOrBuilder>(
+                getEndUserAuthConfig(), getParentForChildren(), isClean());
+        endUserAuthConfig_ = null;
+      }
+      return endUserAuthConfigBuilder_;
     }
 
     // @@protoc_insertion_point(builder_scope:google.cloud.dataform.v1beta1.Repository)

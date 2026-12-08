@@ -29,6 +29,7 @@
  */
 package com.google.api.gax.rpc;
 
+import static com.google.common.base.MoreObjects.firstNonNull;
 import static com.google.common.base.Preconditions.checkArgument;
 import static com.google.common.base.Preconditions.checkNotNull;
 
@@ -38,16 +39,22 @@ import com.google.api.core.ApiFutures;
 import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.resumable.ChunkUploadRequest;
 import com.google.api.gax.resumable.ChunkUploadResponse;
+import com.google.api.gax.resumable.QueryStatusRequest;
+import com.google.api.gax.resumable.QueryStatusResponse;
 import com.google.api.gax.resumable.ResumableUploadSession;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.errorprone.annotations.concurrent.GuardedBy;
 import java.io.IOException;
 import java.io.InputStream;
+import java.time.Duration;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.function.Consumer;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
@@ -60,18 +67,31 @@ import org.jspecify.annotations.Nullable;
 @NullMarked
 final class ResumableUploadFutureImpl<ResponseT> implements ResumableUploadFuture<ResponseT> {
 
+  private static final Duration DEFAULT_GLOBAL_TIMEOUT = Duration.ofMinutes(15);
+
   private final Object lock = new Object();
 
-  private final ApiFuture<ResumableUploadSession> startFuture;
   private final UnaryCallable<ChunkUploadRequest, ChunkUploadResponse<ResponseT>>
       uploadChunkCallable;
-  private final InputStream payload;
-  private final ResumableUploadCallSettings settings;
-  private final ApiCallContext callContext;
+  private final UnaryCallable<QueryStatusRequest, QueryStatusResponse<ResponseT>>
+      queryStatusCallable;
+  private final ResumableUploadOptions options;
+  private final ClientContext clientContext;
+  private final ScheduledExecutorService executor;
+  private final ResumableUploadProgressTracker progressTracker;
   private final SettableApiFuture<ResponseT> resultFuture = SettableApiFuture.create();
 
-  private volatile @Nullable String uploadSessionUrl;
+  private volatile @Nullable InputStream payload;
 
+  @GuardedBy("lock")
+  private @Nullable String uploadSessionUrl;
+
+  @GuardedBy("lock")
+  private @Nullable Integer effectiveChunkSize;
+
+  // Tracks the current operation's Future (start, resume query, chunk upload) to propagate
+  // cancellation, or null once a terminal transition (succeed, fail, cancel) has claimed
+  // completion.
   @GuardedBy("lock")
   private @Nullable ApiFuture<?> inFlightFuture;
 
@@ -79,20 +99,82 @@ final class ResumableUploadFutureImpl<ResponseT> implements ResumableUploadFutur
    * Creates and initiates a new resumable upload future tracking session initiation and chunk
    * streaming.
    *
-   * <p>The provided {@code payload} stream is managed by the returned future and will be closed
-   * automatically upon completion, failure, or cancellation.
+   * <p>The stream opened from {@code payloadSupplier} is managed by the returned future and will be
+   * closed automatically upon completion, failure, or cancellation.
    */
   static <ResponseT> ResumableUploadFutureImpl<ResponseT> create(
       ApiFuture<ResumableUploadSession> startFuture,
       UnaryCallable<ChunkUploadRequest, ChunkUploadResponse<ResponseT>> uploadChunkCallable,
-      InputStream payload,
-      ResumableUploadCallSettings settings,
-      ApiCallContext callContext) {
+      UnaryCallable<QueryStatusRequest, QueryStatusResponse<ResponseT>> queryStatusCallable,
+      InputStreamSupplier payloadSupplier,
+      ResumableUploadOptions options,
+      ClientContext clientContext) {
+    checkNotNull(startFuture, "startFuture must not be null");
+    checkNotNull(payloadSupplier, "payloadSupplier must not be null");
     ResumableUploadFutureImpl<ResponseT> future =
         new ResumableUploadFutureImpl<>(
-            startFuture, uploadChunkCallable, payload, settings, callContext);
+            /* sessionUrl= */ null,
+            uploadChunkCallable,
+            queryStatusCallable,
+            options,
+            clientContext);
     try {
-      future.start();
+      future.initiate(
+          startFuture,
+          payloadSupplier,
+          session -> {
+            ResumableUploadChunkCoordinator<ResponseT> coordinator =
+                future.createAndRegisterCoordinator(
+                    session.getUploadUrl(), session.getChunkGranularity());
+            if (coordinator != null) {
+              coordinator.start();
+            }
+          });
+    } catch (Throwable t) {
+      future.fail(t);
+    }
+    return future;
+  }
+
+  /**
+   * Creates and initiates a resumable upload future that resumes an existing upload session from
+   * {@code sessionUrl} by querying the server for its committed offset.
+   *
+   * <p>The stream opened from {@code payloadSupplier} is managed by the returned future and will be
+   * closed automatically upon completion, failure, or cancellation.
+   */
+  static <ResponseT> ResumableUploadFutureImpl<ResponseT> createForResume(
+      String sessionUrl,
+      UnaryCallable<ChunkUploadRequest, ChunkUploadResponse<ResponseT>> uploadChunkCallable,
+      UnaryCallable<QueryStatusRequest, QueryStatusResponse<ResponseT>> queryStatusCallable,
+      InputStreamSupplier payloadSupplier,
+      ResumableUploadOptions options,
+      ClientContext clientContext) {
+    checkNotNull(sessionUrl, "sessionUrl must not be null");
+    checkNotNull(payloadSupplier, "payloadSupplier must not be null");
+    ResumableUploadFutureImpl<ResponseT> future =
+        new ResumableUploadFutureImpl<>(
+            sessionUrl, uploadChunkCallable, queryStatusCallable, options, clientContext);
+    ApiFuture<QueryStatusResponse<ResponseT>> queryFuture;
+    try {
+      queryFuture =
+          queryStatusCallable.futureCall(
+              QueryStatusRequest.create(sessionUrl), clientContext.getDefaultCallContext());
+    } catch (Throwable t) {
+      queryFuture = ApiFutures.immediateFailedFuture(t);
+    }
+    try {
+      future.initiate(
+          queryFuture,
+          payloadSupplier,
+          queryResponse -> {
+            ResumableUploadChunkCoordinator<ResponseT> coordinator =
+                future.createAndRegisterCoordinator(
+                    sessionUrl, queryResponse.getChunkGranularity());
+            if (coordinator != null) {
+              coordinator.resume(queryResponse);
+            }
+          });
     } catch (Throwable t) {
       future.fail(t);
     }
@@ -100,41 +182,49 @@ final class ResumableUploadFutureImpl<ResponseT> implements ResumableUploadFutur
   }
 
   private ResumableUploadFutureImpl(
-      ApiFuture<ResumableUploadSession> startFuture,
+      @Nullable String sessionUrl,
       UnaryCallable<ChunkUploadRequest, ChunkUploadResponse<ResponseT>> uploadChunkCallable,
-      InputStream payload,
-      ResumableUploadCallSettings settings,
-      ApiCallContext callContext) {
-    this.startFuture = checkNotNull(startFuture, "startFuture must not be null");
+      UnaryCallable<QueryStatusRequest, QueryStatusResponse<ResponseT>> queryStatusCallable,
+      ResumableUploadOptions options,
+      ClientContext clientContext) {
+    this.uploadSessionUrl = sessionUrl;
     this.uploadChunkCallable =
         checkNotNull(uploadChunkCallable, "uploadChunkCallable must not be null");
-    this.payload = checkNotNull(payload, "payload must not be null");
-    this.settings = checkNotNull(settings, "settings must not be null");
-    checkArgument(settings.getChunkSize() > 0, "chunkSize must be > 0");
-    this.callContext = checkNotNull(callContext, "callContext must not be null");
-    this.inFlightFuture = startFuture;
+    this.queryStatusCallable =
+        checkNotNull(queryStatusCallable, "queryStatusCallable must not be null");
+    this.options = checkNotNull(options, "options must not be null");
+    checkArgument(options.getChunkSize() > 0, "chunkSize must be > 0");
+    this.clientContext = checkNotNull(clientContext, "clientContext must not be null");
+    this.executor = checkNotNull(clientContext.getExecutor(), "executor must not be null");
+    if (sessionUrl != null) {
+      this.progressTracker = ResumableUploadProgressTracker.createForResume(sessionUrl);
+    } else {
+      this.progressTracker = ResumableUploadProgressTracker.create();
+    }
+    ResumableUploadProgressListener progressListener = options.getProgressListener();
+    if (progressListener != null) {
+      progressTracker.addListener(progressListener, executor);
+    }
   }
 
-  private void start() {
+  private <T> void initiate(
+      ApiFuture<T> initiationFuture,
+      InputStreamSupplier payloadSupplier,
+      Consumer<T> onSessionReady)
+      throws IOException {
+    // Claim inFlightFuture first so that fail() and cancel() can act on early failures.
+    synchronized (lock) {
+      this.inFlightFuture = initiationFuture;
+    }
+    setUpGlobalTimeout();
+    this.payload = checkNotNull(payloadSupplier.get(), "payload supplier returned null");
     ApiFutures.addCallback(
-        startFuture,
-        new ApiFutureCallback<ResumableUploadSession>() {
+        initiationFuture,
+        new ApiFutureCallback<T>() {
           @Override
-          public void onSuccess(ResumableUploadSession session) {
-            if (resultFuture.isDone()) {
-              return;
-            }
-            uploadSessionUrl = session.getUploadUrl();
-            ResumableUploadChunkCoordinator<ResponseT> coordinator =
-                new ResumableUploadChunkCoordinator<>(
-                    uploadChunkCallable,
-                    session.getUploadUrl(),
-                    payload,
-                    settings.getChunkSize(),
-                    callContext,
-                    ResumableUploadFutureImpl.this);
+          public void onSuccess(T result) {
             try {
-              coordinator.start();
+              onSessionReady.accept(result);
             } catch (Throwable t) {
               fail(t);
             }
@@ -151,51 +241,159 @@ final class ResumableUploadFutureImpl<ResponseT> implements ResumableUploadFutur
         MoreExecutors.directExecutor());
   }
 
-  /**
-   * Registers the active in-flight future for cancellation. If this session future has already been
-   * canceled, the supplied future is canceled immediately.
-   */
-  void setInFlightFuture(ApiFuture<?> inFlightFuture) {
-    boolean shouldCancel = false;
-    synchronized (lock) {
-      if (resultFuture.isDone()) {
-        shouldCancel = resultFuture.isCancelled();
-      } else {
-        this.inFlightFuture = inFlightFuture;
-      }
-    }
-    if (shouldCancel) {
-      inFlightFuture.cancel(true);
-    }
+  private void setUpGlobalTimeout() {
+    Duration timeout = firstNonNull(options.getGlobalTimeout(), DEFAULT_GLOBAL_TIMEOUT);
+    ScheduledFuture<?> timeoutFuture =
+        executor.schedule(this::onTimeout, timeout.toMillis(), TimeUnit.MILLISECONDS);
+    resultFuture.addListener(() -> timeoutFuture.cancel(false), MoreExecutors.directExecutor());
   }
 
-  void succeed(@Nullable ResponseT result) {
+  private @Nullable ResumableUploadChunkCoordinator<ResponseT> createAndRegisterCoordinator(
+      String sessionUrl, int chunkGranularity) {
+    int chunkSize = alignChunkSize(options.getChunkSize(), chunkGranularity);
+    ResumableUploadChunkCoordinator<ResponseT> coordinator =
+        new ResumableUploadChunkCoordinator<>(
+            uploadChunkCallable,
+            queryStatusCallable,
+            sessionUrl,
+            checkNotNull(payload),
+            chunkSize,
+            clientContext,
+            progressTracker);
+    ApiFuture<ResponseT> uploadFuture = coordinator.getFuture();
     synchronized (lock) {
+      if (inFlightFuture == null) {
+        return null;
+      }
+      effectiveChunkSize = chunkSize;
+      uploadSessionUrl = sessionUrl;
+      inFlightFuture = uploadFuture;
+    }
+    ApiFutures.addCallback(
+        uploadFuture,
+        new ApiFutureCallback<ResponseT>() {
+          @Override
+          public void onSuccess(ResponseT response) {
+            succeed(response);
+          }
+
+          @Override
+          public void onFailure(Throwable t) {
+            if (t instanceof CancellationException) {
+              return;
+            }
+            fail(t);
+          }
+        },
+        MoreExecutors.directExecutor());
+    return coordinator;
+  }
+
+  private void onTimeout() {
+    String message;
+    if (getUploadSessionUrl() != null) {
+      message = "Resumable upload timed out";
+    } else {
+      message = "Resumable upload timed out before session initiation completed";
+    }
+    fail(
+        ApiExceptionFactory.createException(
+            message, null, StatusCode.Code.DEADLINE_EXCEEDED, false));
+  }
+
+  private void succeed(@Nullable ResponseT result) {
+    synchronized (lock) {
+      if (inFlightFuture == null) {
+        return;
+      }
       inFlightFuture = null;
     }
-    closePayload();
+    closePayload(null);
     resultFuture.set(result);
   }
 
-  void fail(Throwable t) {
+  private void fail(Throwable t) {
+    ApiFuture<?> inFlight;
     synchronized (lock) {
+      if (inFlightFuture == null) {
+        return;
+      }
+      inFlight = inFlightFuture;
       inFlightFuture = null;
     }
-    closePayload();
-    resultFuture.setException(t);
+    inFlight.cancel(true);
+    ApiException terminal = toTerminalException(t);
+    progressTracker.onFailed();
+    closePayload(terminal);
+    resultFuture.setException(terminal);
   }
 
-  private void closePayload() {
+  private ApiException toTerminalException(Throwable t) {
+    String sessionUrl;
+    Integer chunkSize;
+    synchronized (lock) {
+      sessionUrl = uploadSessionUrl;
+      chunkSize = effectiveChunkSize;
+    }
+    if (t instanceof ApiException && sessionUrl == null) {
+      return (ApiException) t;
+    }
+    String message = firstNonNull(t.getMessage(), t.getClass().getSimpleName());
+    if (sessionUrl != null && chunkSize != null) {
+      message =
+          String.format(
+              "%s (upload URL: %s, effective chunk size: %d)", message, sessionUrl, chunkSize);
+    } else if (sessionUrl != null) {
+      message = String.format("%s (upload URL: %s)", message, sessionUrl);
+    }
+    // Rethrow with URL and effective chunk size included in message.
+    if (t instanceof ApiException) {
+      ApiException apiException = (ApiException) t;
+      return ApiExceptionFactory.createException(
+          message,
+          apiException.getCause(),
+          apiException.getStatusCode(),
+          apiException.isRetryable(),
+          apiException.getErrorDetails());
+    }
+    return ApiExceptionFactory.createException(message, t, StatusCode.Code.UNKNOWN, false);
+  }
+
+  static int alignChunkSize(int configuredChunkSize, int chunkGranularity) {
+    checkArgument(configuredChunkSize > 0, "configuredChunkSize must be > 0");
+    checkArgument(chunkGranularity > 0, "chunkGranularity must be > 0");
+    if (configuredChunkSize <= chunkGranularity) {
+      return chunkGranularity;
+    }
+    int unalignedRemainder = configuredChunkSize % chunkGranularity;
+    return configuredChunkSize - unalignedRemainder;
+  }
+
+  private void closePayload(@Nullable Throwable primaryException) {
+    if (payload == null) {
+      return;
+    }
     try {
       payload.close();
-    } catch (IOException ignored) {
-      // Suppressed during stream cleanup
+    } catch (Throwable e) {
+      if (primaryException != null) {
+        primaryException.addSuppressed(e);
+      }
     }
   }
 
   @Override
   public @Nullable String getUploadSessionUrl() {
-    return uploadSessionUrl;
+    synchronized (lock) {
+      return uploadSessionUrl;
+    }
+  }
+
+  @Override
+  public @Nullable Integer getEffectiveChunkSize() {
+    synchronized (lock) {
+      return effectiveChunkSize;
+    }
   }
 
   @Override
@@ -205,18 +403,18 @@ final class ResumableUploadFutureImpl<ResponseT> implements ResumableUploadFutur
 
   @Override
   public boolean cancel(boolean mayInterruptIfRunning) {
-    boolean cancelled;
     ApiFuture<?> inFlight;
     synchronized (lock) {
-      cancelled = resultFuture.cancel(mayInterruptIfRunning);
-      inFlight = this.inFlightFuture;
-      this.inFlightFuture = null;
+      if (inFlightFuture == null) {
+        return false;
+      }
+      inFlight = inFlightFuture;
+      inFlightFuture = null;
     }
-    if (inFlight != null) {
-      inFlight.cancel(mayInterruptIfRunning);
-    }
-    closePayload();
-    return cancelled;
+    inFlight.cancel(mayInterruptIfRunning);
+    progressTracker.onFailed();
+    closePayload(null);
+    return resultFuture.cancel(mayInterruptIfRunning);
   }
 
   @Override

@@ -28,6 +28,7 @@ package com.google.cloud.auditmanager.v1;
  *
  * * `projects/{project}/locations/{location}/auditSchedules/{audit_schedule}`
  * * `folders/{folder}/locations/{location}/auditSchedules/{audit_schedule}`
+ * * `organizations/{organization}/locations/{location}/auditSchedules/{audit_schedule}`
  * </pre>
  *
  * Protobuf type {@code google.cloud.auditmanager.v1.AuditSchedule}
@@ -62,11 +63,24 @@ public final class AuditSchedule extends com.google.protobuf.GeneratedMessage
     reportFormat_ = 0;
     state_ = 0;
     errorMessage_ = "";
+    reportExportFormats_ = emptyIntList();
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
     return com.google.cloud.auditmanager.v1.V1mainProto
         .internal_static_google_cloud_auditmanager_v1_AuditSchedule_descriptor;
+  }
+
+  @SuppressWarnings({"rawtypes"})
+  @java.lang.Override
+  protected com.google.protobuf.MapFieldReflectionAccessor internalGetMapFieldReflection(
+      int number) {
+    switch (number) {
+      case 14:
+        return internalGetParameterOverrides();
+      default:
+        throw new RuntimeException("Invalid map field number: " + number);
+    }
   }
 
   @java.lang.Override
@@ -876,6 +890,269 @@ public final class AuditSchedule extends com.google.protobuf.GeneratedMessage
     }
   }
 
+  public static final int PARAMETER_OVERRIDES_FIELD_NUMBER = 14;
+
+  private static final class ParameterOverridesDefaultEntryHolder {
+    static final com.google.protobuf.MapEntry<
+            java.lang.String, com.google.cloud.auditmanager.v1.ParameterOverrides>
+        defaultEntry =
+            com.google.protobuf.MapEntry
+                .<java.lang.String, com.google.cloud.auditmanager.v1.ParameterOverrides>
+                    newDefaultInstance(
+                        com.google.cloud.auditmanager.v1.V1mainProto
+                            .internal_static_google_cloud_auditmanager_v1_AuditSchedule_ParameterOverridesEntry_descriptor,
+                        com.google.protobuf.WireFormat.FieldType.STRING,
+                        "",
+                        com.google.protobuf.WireFormat.FieldType.MESSAGE,
+                        com.google.cloud.auditmanager.v1.ParameterOverrides.getDefaultInstance());
+  }
+
+  @SuppressWarnings("serial")
+  private com.google.protobuf.MapField<
+          java.lang.String, com.google.cloud.auditmanager.v1.ParameterOverrides>
+      parameterOverrides_;
+
+  private com.google.protobuf.MapField<
+          java.lang.String, com.google.cloud.auditmanager.v1.ParameterOverrides>
+      internalGetParameterOverrides() {
+    if (parameterOverrides_ == null) {
+      return com.google.protobuf.MapField.emptyMapField(
+          ParameterOverridesDefaultEntryHolder.defaultEntry);
+    }
+    return parameterOverrides_;
+  }
+
+  public int getParameterOverridesCount() {
+    return internalGetParameterOverrides().getMap().size();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Maps dynamic parameter overrides by Cloud Control resource name
+   * at execution time. For example,
+   * `{"organizations/123/locations/global/cloudControls/control-1":
+   * {parameters: [...]}}`
+   * </pre>
+   *
+   * <code>
+   * map&lt;string, .google.cloud.auditmanager.v1.ParameterOverrides&gt; parameter_overrides = 14 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public boolean containsParameterOverrides(java.lang.String key) {
+    if (key == null) {
+      throw new NullPointerException("map key");
+    }
+    return internalGetParameterOverrides().getMap().containsKey(key);
+  }
+
+  /** Use {@link #getParameterOverridesMap()} instead. */
+  @java.lang.Override
+  @java.lang.Deprecated
+  public java.util.Map<java.lang.String, com.google.cloud.auditmanager.v1.ParameterOverrides>
+      getParameterOverrides() {
+    return getParameterOverridesMap();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Maps dynamic parameter overrides by Cloud Control resource name
+   * at execution time. For example,
+   * `{"organizations/123/locations/global/cloudControls/control-1":
+   * {parameters: [...]}}`
+   * </pre>
+   *
+   * <code>
+   * map&lt;string, .google.cloud.auditmanager.v1.ParameterOverrides&gt; parameter_overrides = 14 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public java.util.Map<java.lang.String, com.google.cloud.auditmanager.v1.ParameterOverrides>
+      getParameterOverridesMap() {
+    return internalGetParameterOverrides().getMap();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Maps dynamic parameter overrides by Cloud Control resource name
+   * at execution time. For example,
+   * `{"organizations/123/locations/global/cloudControls/control-1":
+   * {parameters: [...]}}`
+   * </pre>
+   *
+   * <code>
+   * map&lt;string, .google.cloud.auditmanager.v1.ParameterOverrides&gt; parameter_overrides = 14 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public /* nullable */ com.google.cloud.auditmanager.v1.ParameterOverrides
+      getParameterOverridesOrDefault(
+          java.lang.String key,
+          /* nullable */
+          com.google.cloud.auditmanager.v1.ParameterOverrides defaultValue) {
+    if (key == null) {
+      throw new NullPointerException("map key");
+    }
+    java.util.Map<java.lang.String, com.google.cloud.auditmanager.v1.ParameterOverrides> map =
+        internalGetParameterOverrides().getMap();
+    return map.containsKey(key) ? map.get(key) : defaultValue;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Maps dynamic parameter overrides by Cloud Control resource name
+   * at execution time. For example,
+   * `{"organizations/123/locations/global/cloudControls/control-1":
+   * {parameters: [...]}}`
+   * </pre>
+   *
+   * <code>
+   * map&lt;string, .google.cloud.auditmanager.v1.ParameterOverrides&gt; parameter_overrides = 14 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloud.auditmanager.v1.ParameterOverrides getParameterOverridesOrThrow(
+      java.lang.String key) {
+    if (key == null) {
+      throw new NullPointerException("map key");
+    }
+    java.util.Map<java.lang.String, com.google.cloud.auditmanager.v1.ParameterOverrides> map =
+        internalGetParameterOverrides().getMap();
+    if (!map.containsKey(key)) {
+      throw new java.lang.IllegalArgumentException();
+    }
+    return map.get(key);
+  }
+
+  public static final int REPORT_EXPORT_FORMATS_FIELD_NUMBER = 15;
+
+  @SuppressWarnings("serial")
+  private com.google.protobuf.Internal.IntList reportExportFormats_ = emptyIntList();
+
+  private static final com.google.protobuf.Internal.IntListAdapter.IntConverter<
+          com.google.cloud.auditmanager.v1.ReportExportFormat>
+      reportExportFormats_converter_ =
+          new com.google.protobuf.Internal.IntListAdapter.IntConverter<
+              com.google.cloud.auditmanager.v1.ReportExportFormat>() {
+            public com.google.cloud.auditmanager.v1.ReportExportFormat convert(int from) {
+              com.google.cloud.auditmanager.v1.ReportExportFormat result =
+                  com.google.cloud.auditmanager.v1.ReportExportFormat.forNumber(from);
+              return result == null
+                  ? com.google.cloud.auditmanager.v1.ReportExportFormat.UNRECOGNIZED
+                  : result;
+            }
+          };
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Formats in which to export each scheduled audit report, in
+   * addition to the ODF report. Each format can be listed only once.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 15 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return A list containing the reportExportFormats.
+   */
+  @java.lang.Override
+  public java.util.List<com.google.cloud.auditmanager.v1.ReportExportFormat>
+      getReportExportFormatsList() {
+    return new com.google.protobuf.Internal.IntListAdapter<
+        com.google.cloud.auditmanager.v1.ReportExportFormat>(
+        reportExportFormats_, reportExportFormats_converter_);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Formats in which to export each scheduled audit report, in
+   * addition to the ODF report. Each format can be listed only once.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 15 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The count of reportExportFormats.
+   */
+  @java.lang.Override
+  public int getReportExportFormatsCount() {
+    return reportExportFormats_.size();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Formats in which to export each scheduled audit report, in
+   * addition to the ODF report. Each format can be listed only once.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 15 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @param index The index of the element to return.
+   * @return The reportExportFormats at the given index.
+   */
+  @java.lang.Override
+  public com.google.cloud.auditmanager.v1.ReportExportFormat getReportExportFormats(int index) {
+    return reportExportFormats_converter_.convert(reportExportFormats_.getInt(index));
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Formats in which to export each scheduled audit report, in
+   * addition to the ODF report. Each format can be listed only once.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 15 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return A list containing the enum numeric values on the wire for reportExportFormats.
+   */
+  @java.lang.Override
+  public java.util.List<java.lang.Integer> getReportExportFormatsValueList() {
+    return reportExportFormats_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Formats in which to export each scheduled audit report, in
+   * addition to the ODF report. Each format can be listed only once.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 15 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @param index The index of the value to return.
+   * @return The enum numeric value on the wire of reportExportFormats at the given index.
+   */
+  @java.lang.Override
+  public int getReportExportFormatsValue(int index) {
+    return reportExportFormats_.getInt(index);
+  }
+
+  private int reportExportFormatsMemoizedSerializedSize;
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -890,6 +1167,7 @@ public final class AuditSchedule extends com.google.protobuf.GeneratedMessage
 
   @java.lang.Override
   public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
+    getSerializedSize();
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(name_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 1, name_);
     }
@@ -929,6 +1207,18 @@ public final class AuditSchedule extends com.google.protobuf.GeneratedMessage
     }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(errorMessage_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 13, errorMessage_);
+    }
+    com.google.protobuf.GeneratedMessage.serializeStringMapTo(
+        output,
+        internalGetParameterOverrides(),
+        ParameterOverridesDefaultEntryHolder.defaultEntry,
+        14);
+    if (getReportExportFormatsList().size() > 0) {
+      output.writeUInt32NoTag(122);
+      output.writeUInt32NoTag(reportExportFormatsMemoizedSerializedSize);
+    }
+    for (int i = 0; i < reportExportFormats_.size(); i++) {
+      output.writeEnumNoTag(reportExportFormats_.getInt(i));
     }
     getUnknownFields().writeTo(output);
   }
@@ -979,6 +1269,32 @@ public final class AuditSchedule extends com.google.protobuf.GeneratedMessage
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(errorMessage_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(13, errorMessage_);
     }
+    for (java.util.Map.Entry<java.lang.String, com.google.cloud.auditmanager.v1.ParameterOverrides>
+        entry : internalGetParameterOverrides().getMap().entrySet()) {
+      com.google.protobuf.MapEntry<
+              java.lang.String, com.google.cloud.auditmanager.v1.ParameterOverrides>
+          parameterOverrides__ =
+              ParameterOverridesDefaultEntryHolder.defaultEntry
+                  .newBuilderForType()
+                  .setKey(entry.getKey())
+                  .setValue(entry.getValue())
+                  .build();
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(14, parameterOverrides__);
+    }
+    {
+      int dataSize = 0;
+      for (int i = 0; i < reportExportFormats_.size(); i++) {
+        dataSize +=
+            com.google.protobuf.CodedOutputStream.computeEnumSizeNoTag(
+                reportExportFormats_.getInt(i));
+      }
+      size += dataSize;
+      if (!getReportExportFormatsList().isEmpty()) {
+        size += 1;
+        size += com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(dataSize);
+      }
+      reportExportFormatsMemoizedSerializedSize = dataSize;
+    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -1022,6 +1338,9 @@ public final class AuditSchedule extends com.google.protobuf.GeneratedMessage
       if (!getLastTriggerTime().equals(other.getLastTriggerTime())) return false;
     }
     if (!getErrorMessage().equals(other.getErrorMessage())) return false;
+    if (!internalGetParameterOverrides().equals(other.internalGetParameterOverrides()))
+      return false;
+    if (!reportExportFormats_.equals(other.reportExportFormats_)) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -1067,6 +1386,14 @@ public final class AuditSchedule extends com.google.protobuf.GeneratedMessage
     }
     hash = (37 * hash) + ERROR_MESSAGE_FIELD_NUMBER;
     hash = (53 * hash) + getErrorMessage().hashCode();
+    if (!internalGetParameterOverrides().getMap().isEmpty()) {
+      hash = (37 * hash) + PARAMETER_OVERRIDES_FIELD_NUMBER;
+      hash = (53 * hash) + internalGetParameterOverrides().hashCode();
+    }
+    if (getReportExportFormatsCount() > 0) {
+      hash = (37 * hash) + REPORT_EXPORT_FORMATS_FIELD_NUMBER;
+      hash = (53 * hash) + reportExportFormats_.hashCode();
+    }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -1176,6 +1503,7 @@ public final class AuditSchedule extends com.google.protobuf.GeneratedMessage
    *
    * * `projects/{project}/locations/{location}/auditSchedules/{audit_schedule}`
    * * `folders/{folder}/locations/{location}/auditSchedules/{audit_schedule}`
+   * * `organizations/{organization}/locations/{location}/auditSchedules/{audit_schedule}`
    * </pre>
    *
    * Protobuf type {@code google.cloud.auditmanager.v1.AuditSchedule}
@@ -1187,6 +1515,28 @@ public final class AuditSchedule extends com.google.protobuf.GeneratedMessage
     public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
       return com.google.cloud.auditmanager.v1.V1mainProto
           .internal_static_google_cloud_auditmanager_v1_AuditSchedule_descriptor;
+    }
+
+    @SuppressWarnings({"rawtypes"})
+    protected com.google.protobuf.MapFieldReflectionAccessor internalGetMapFieldReflection(
+        int number) {
+      switch (number) {
+        case 14:
+          return internalGetParameterOverrides();
+        default:
+          throw new RuntimeException("Invalid map field number: " + number);
+      }
+    }
+
+    @SuppressWarnings({"rawtypes"})
+    protected com.google.protobuf.MapFieldReflectionAccessor internalGetMutableMapFieldReflection(
+        int number) {
+      switch (number) {
+        case 14:
+          return internalGetMutableParameterOverrides();
+        default:
+          throw new RuntimeException("Invalid map field number: " + number);
+      }
     }
 
     @java.lang.Override
@@ -1255,6 +1605,8 @@ public final class AuditSchedule extends com.google.protobuf.GeneratedMessage
         lastTriggerTimeBuilder_ = null;
       }
       errorMessage_ = "";
+      internalGetMutableParameterOverrides().clear();
+      reportExportFormats_ = emptyIntList();
       return this;
     }
 
@@ -1336,6 +1688,15 @@ public final class AuditSchedule extends com.google.protobuf.GeneratedMessage
       if (((from_bitField0_ & 0x00000800) != 0)) {
         result.errorMessage_ = errorMessage_;
       }
+      if (((from_bitField0_ & 0x00001000) != 0)) {
+        result.parameterOverrides_ =
+            internalGetParameterOverrides()
+                .build(ParameterOverridesDefaultEntryHolder.defaultEntry);
+      }
+      if (((from_bitField0_ & 0x00002000) != 0)) {
+        reportExportFormats_.makeImmutable();
+        result.reportExportFormats_ = reportExportFormats_;
+      }
       result.bitField0_ |= to_bitField0_;
     }
 
@@ -1395,6 +1756,19 @@ public final class AuditSchedule extends com.google.protobuf.GeneratedMessage
       if (!other.getErrorMessage().isEmpty()) {
         errorMessage_ = other.errorMessage_;
         bitField0_ |= 0x00000800;
+        onChanged();
+      }
+      internalGetMutableParameterOverrides().mergeFrom(other.internalGetParameterOverrides());
+      bitField0_ |= 0x00001000;
+      if (!other.reportExportFormats_.isEmpty()) {
+        if (reportExportFormats_.isEmpty()) {
+          reportExportFormats_ = other.reportExportFormats_;
+          reportExportFormats_.makeImmutable();
+          bitField0_ |= 0x00002000;
+        } else {
+          ensureReportExportFormatsIsMutable();
+          reportExportFormats_.addAll(other.reportExportFormats_);
+        }
         onChanged();
       }
       this.mergeUnknownFields(other.getUnknownFields());
@@ -1500,6 +1874,38 @@ public final class AuditSchedule extends com.google.protobuf.GeneratedMessage
                 bitField0_ |= 0x00000800;
                 break;
               } // case 106
+            case 114:
+              {
+                com.google.protobuf.MapEntry<
+                        java.lang.String, com.google.cloud.auditmanager.v1.ParameterOverrides>
+                    parameterOverrides__ =
+                        input.readMessage(
+                            ParameterOverridesDefaultEntryHolder.defaultEntry.getParserForType(),
+                            extensionRegistry);
+                internalGetMutableParameterOverrides()
+                    .ensureBuilderMap()
+                    .put(parameterOverrides__.getKey(), parameterOverrides__.getValue());
+                bitField0_ |= 0x00001000;
+                break;
+              } // case 114
+            case 120:
+              {
+                int tmpRaw = input.readEnum();
+                ensureReportExportFormatsIsMutable();
+                reportExportFormats_.addInt(tmpRaw);
+                break;
+              } // case 120
+            case 122:
+              {
+                int length = input.readRawVarint32();
+                int limit = input.pushLimit(length);
+                ensureReportExportFormatsIsMutable();
+                while (input.getBytesUntilLimit() > 0) {
+                  reportExportFormats_.addInt(input.readEnum());
+                }
+                input.popLimit(limit);
+                break;
+              } // case 122
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -3399,6 +3805,571 @@ public final class AuditSchedule extends com.google.protobuf.GeneratedMessage
       checkByteStringIsUtf8(value);
       errorMessage_ = value;
       bitField0_ |= 0x00000800;
+      onChanged();
+      return this;
+    }
+
+    private static final class ParameterOverridesConverter
+        implements com.google.protobuf.MapFieldBuilder.Converter<
+            java.lang.String,
+            com.google.cloud.auditmanager.v1.ParameterOverridesOrBuilder,
+            com.google.cloud.auditmanager.v1.ParameterOverrides> {
+      @java.lang.Override
+      public com.google.cloud.auditmanager.v1.ParameterOverrides build(
+          com.google.cloud.auditmanager.v1.ParameterOverridesOrBuilder val) {
+        if (val instanceof com.google.cloud.auditmanager.v1.ParameterOverrides) {
+          return (com.google.cloud.auditmanager.v1.ParameterOverrides) val;
+        }
+        return ((com.google.cloud.auditmanager.v1.ParameterOverrides.Builder) val).build();
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.MapEntry<
+              java.lang.String, com.google.cloud.auditmanager.v1.ParameterOverrides>
+          defaultEntry() {
+        return ParameterOverridesDefaultEntryHolder.defaultEntry;
+      }
+    }
+    ;
+
+    private static final ParameterOverridesConverter parameterOverridesConverter =
+        new ParameterOverridesConverter();
+
+    private com.google.protobuf.MapFieldBuilder<
+            java.lang.String,
+            com.google.cloud.auditmanager.v1.ParameterOverridesOrBuilder,
+            com.google.cloud.auditmanager.v1.ParameterOverrides,
+            com.google.cloud.auditmanager.v1.ParameterOverrides.Builder>
+        parameterOverrides_;
+
+    private com.google.protobuf.MapFieldBuilder<
+            java.lang.String,
+            com.google.cloud.auditmanager.v1.ParameterOverridesOrBuilder,
+            com.google.cloud.auditmanager.v1.ParameterOverrides,
+            com.google.cloud.auditmanager.v1.ParameterOverrides.Builder>
+        internalGetParameterOverrides() {
+      if (parameterOverrides_ == null) {
+        return new com.google.protobuf.MapFieldBuilder<>(parameterOverridesConverter);
+      }
+      return parameterOverrides_;
+    }
+
+    private com.google.protobuf.MapFieldBuilder<
+            java.lang.String,
+            com.google.cloud.auditmanager.v1.ParameterOverridesOrBuilder,
+            com.google.cloud.auditmanager.v1.ParameterOverrides,
+            com.google.cloud.auditmanager.v1.ParameterOverrides.Builder>
+        internalGetMutableParameterOverrides() {
+      if (parameterOverrides_ == null) {
+        parameterOverrides_ =
+            new com.google.protobuf.MapFieldBuilder<>(parameterOverridesConverter);
+      }
+      bitField0_ |= 0x00001000;
+      onChanged();
+      return parameterOverrides_;
+    }
+
+    public int getParameterOverridesCount() {
+      return internalGetParameterOverrides().ensureBuilderMap().size();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Maps dynamic parameter overrides by Cloud Control resource name
+     * at execution time. For example,
+     * `{"organizations/123/locations/global/cloudControls/control-1":
+     * {parameters: [...]}}`
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, .google.cloud.auditmanager.v1.ParameterOverrides&gt; parameter_overrides = 14 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    @java.lang.Override
+    public boolean containsParameterOverrides(java.lang.String key) {
+      if (key == null) {
+        throw new NullPointerException("map key");
+      }
+      return internalGetParameterOverrides().ensureBuilderMap().containsKey(key);
+    }
+
+    /** Use {@link #getParameterOverridesMap()} instead. */
+    @java.lang.Override
+    @java.lang.Deprecated
+    public java.util.Map<java.lang.String, com.google.cloud.auditmanager.v1.ParameterOverrides>
+        getParameterOverrides() {
+      return getParameterOverridesMap();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Maps dynamic parameter overrides by Cloud Control resource name
+     * at execution time. For example,
+     * `{"organizations/123/locations/global/cloudControls/control-1":
+     * {parameters: [...]}}`
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, .google.cloud.auditmanager.v1.ParameterOverrides&gt; parameter_overrides = 14 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    @java.lang.Override
+    public java.util.Map<java.lang.String, com.google.cloud.auditmanager.v1.ParameterOverrides>
+        getParameterOverridesMap() {
+      return internalGetParameterOverrides().getImmutableMap();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Maps dynamic parameter overrides by Cloud Control resource name
+     * at execution time. For example,
+     * `{"organizations/123/locations/global/cloudControls/control-1":
+     * {parameters: [...]}}`
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, .google.cloud.auditmanager.v1.ParameterOverrides&gt; parameter_overrides = 14 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    @java.lang.Override
+    public /* nullable */ com.google.cloud.auditmanager.v1.ParameterOverrides
+        getParameterOverridesOrDefault(
+            java.lang.String key,
+            /* nullable */
+            com.google.cloud.auditmanager.v1.ParameterOverrides defaultValue) {
+      if (key == null) {
+        throw new NullPointerException("map key");
+      }
+      java.util.Map<java.lang.String, com.google.cloud.auditmanager.v1.ParameterOverridesOrBuilder>
+          map = internalGetMutableParameterOverrides().ensureBuilderMap();
+      return map.containsKey(key) ? parameterOverridesConverter.build(map.get(key)) : defaultValue;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Maps dynamic parameter overrides by Cloud Control resource name
+     * at execution time. For example,
+     * `{"organizations/123/locations/global/cloudControls/control-1":
+     * {parameters: [...]}}`
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, .google.cloud.auditmanager.v1.ParameterOverrides&gt; parameter_overrides = 14 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.cloud.auditmanager.v1.ParameterOverrides getParameterOverridesOrThrow(
+        java.lang.String key) {
+      if (key == null) {
+        throw new NullPointerException("map key");
+      }
+      java.util.Map<java.lang.String, com.google.cloud.auditmanager.v1.ParameterOverridesOrBuilder>
+          map = internalGetMutableParameterOverrides().ensureBuilderMap();
+      if (!map.containsKey(key)) {
+        throw new java.lang.IllegalArgumentException();
+      }
+      return parameterOverridesConverter.build(map.get(key));
+    }
+
+    public Builder clearParameterOverrides() {
+      bitField0_ = (bitField0_ & ~0x00001000);
+      internalGetMutableParameterOverrides().clear();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Maps dynamic parameter overrides by Cloud Control resource name
+     * at execution time. For example,
+     * `{"organizations/123/locations/global/cloudControls/control-1":
+     * {parameters: [...]}}`
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, .google.cloud.auditmanager.v1.ParameterOverrides&gt; parameter_overrides = 14 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder removeParameterOverrides(java.lang.String key) {
+      if (key == null) {
+        throw new NullPointerException("map key");
+      }
+      internalGetMutableParameterOverrides().ensureBuilderMap().remove(key);
+      return this;
+    }
+
+    /** Use alternate mutation accessors instead. */
+    @java.lang.Deprecated
+    public java.util.Map<java.lang.String, com.google.cloud.auditmanager.v1.ParameterOverrides>
+        getMutableParameterOverrides() {
+      bitField0_ |= 0x00001000;
+      return internalGetMutableParameterOverrides().ensureMessageMap();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Maps dynamic parameter overrides by Cloud Control resource name
+     * at execution time. For example,
+     * `{"organizations/123/locations/global/cloudControls/control-1":
+     * {parameters: [...]}}`
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, .google.cloud.auditmanager.v1.ParameterOverrides&gt; parameter_overrides = 14 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder putParameterOverrides(
+        java.lang.String key, com.google.cloud.auditmanager.v1.ParameterOverrides value) {
+      if (key == null) {
+        throw new NullPointerException("map key");
+      }
+      if (value == null) {
+        throw new NullPointerException("map value");
+      }
+      internalGetMutableParameterOverrides().ensureBuilderMap().put(key, value);
+      bitField0_ |= 0x00001000;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Maps dynamic parameter overrides by Cloud Control resource name
+     * at execution time. For example,
+     * `{"organizations/123/locations/global/cloudControls/control-1":
+     * {parameters: [...]}}`
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, .google.cloud.auditmanager.v1.ParameterOverrides&gt; parameter_overrides = 14 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder putAllParameterOverrides(
+        java.util.Map<java.lang.String, com.google.cloud.auditmanager.v1.ParameterOverrides>
+            values) {
+      for (java.util.Map.Entry<
+              java.lang.String, com.google.cloud.auditmanager.v1.ParameterOverrides>
+          e : values.entrySet()) {
+        if (e.getKey() == null || e.getValue() == null) {
+          throw new NullPointerException();
+        }
+      }
+      internalGetMutableParameterOverrides().ensureBuilderMap().putAll(values);
+      bitField0_ |= 0x00001000;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Maps dynamic parameter overrides by Cloud Control resource name
+     * at execution time. For example,
+     * `{"organizations/123/locations/global/cloudControls/control-1":
+     * {parameters: [...]}}`
+     * </pre>
+     *
+     * <code>
+     * map&lt;string, .google.cloud.auditmanager.v1.ParameterOverrides&gt; parameter_overrides = 14 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.auditmanager.v1.ParameterOverrides.Builder
+        putParameterOverridesBuilderIfAbsent(java.lang.String key) {
+      java.util.Map<java.lang.String, com.google.cloud.auditmanager.v1.ParameterOverridesOrBuilder>
+          builderMap = internalGetMutableParameterOverrides().ensureBuilderMap();
+      com.google.cloud.auditmanager.v1.ParameterOverridesOrBuilder entry = builderMap.get(key);
+      if (entry == null) {
+        entry = com.google.cloud.auditmanager.v1.ParameterOverrides.newBuilder();
+        builderMap.put(key, entry);
+      }
+      if (entry instanceof com.google.cloud.auditmanager.v1.ParameterOverrides) {
+        entry = ((com.google.cloud.auditmanager.v1.ParameterOverrides) entry).toBuilder();
+        builderMap.put(key, entry);
+      }
+      return (com.google.cloud.auditmanager.v1.ParameterOverrides.Builder) entry;
+    }
+
+    private com.google.protobuf.Internal.IntList reportExportFormats_ = emptyIntList();
+
+    private void ensureReportExportFormatsIsMutable() {
+      if (!reportExportFormats_.isModifiable()) {
+        reportExportFormats_ = makeMutableCopy(reportExportFormats_);
+      }
+      bitField0_ |= 0x00002000;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Formats in which to export each scheduled audit report, in
+     * addition to the ODF report. Each format can be listed only once.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 15 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return A list containing the reportExportFormats.
+     */
+    public java.util.List<com.google.cloud.auditmanager.v1.ReportExportFormat>
+        getReportExportFormatsList() {
+      return new com.google.protobuf.Internal.IntListAdapter<
+          com.google.cloud.auditmanager.v1.ReportExportFormat>(
+          reportExportFormats_, reportExportFormats_converter_);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Formats in which to export each scheduled audit report, in
+     * addition to the ODF report. Each format can be listed only once.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 15 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The count of reportExportFormats.
+     */
+    public int getReportExportFormatsCount() {
+      return reportExportFormats_.size();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Formats in which to export each scheduled audit report, in
+     * addition to the ODF report. Each format can be listed only once.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 15 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param index The index of the element to return.
+     * @return The reportExportFormats at the given index.
+     */
+    public com.google.cloud.auditmanager.v1.ReportExportFormat getReportExportFormats(int index) {
+      return reportExportFormats_converter_.convert(reportExportFormats_.getInt(index));
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Formats in which to export each scheduled audit report, in
+     * addition to the ODF report. Each format can be listed only once.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 15 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param index The index to set the value at.
+     * @param value The reportExportFormats to set.
+     * @return This builder for chaining.
+     */
+    public Builder setReportExportFormats(
+        int index, com.google.cloud.auditmanager.v1.ReportExportFormat value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      ensureReportExportFormatsIsMutable();
+      reportExportFormats_.setInt(index, value.getNumber());
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Formats in which to export each scheduled audit report, in
+     * addition to the ODF report. Each format can be listed only once.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 15 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param value The reportExportFormats to add.
+     * @return This builder for chaining.
+     */
+    public Builder addReportExportFormats(
+        com.google.cloud.auditmanager.v1.ReportExportFormat value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      ensureReportExportFormatsIsMutable();
+      reportExportFormats_.addInt(value.getNumber());
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Formats in which to export each scheduled audit report, in
+     * addition to the ODF report. Each format can be listed only once.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 15 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param values The reportExportFormats to add.
+     * @return This builder for chaining.
+     */
+    public Builder addAllReportExportFormats(
+        java.lang.Iterable<? extends com.google.cloud.auditmanager.v1.ReportExportFormat> values) {
+      ensureReportExportFormatsIsMutable();
+      for (com.google.cloud.auditmanager.v1.ReportExportFormat value : values) {
+        reportExportFormats_.addInt(value.getNumber());
+      }
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Formats in which to export each scheduled audit report, in
+     * addition to the ODF report. Each format can be listed only once.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 15 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearReportExportFormats() {
+      reportExportFormats_ = emptyIntList();
+      bitField0_ = (bitField0_ & ~0x00002000);
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Formats in which to export each scheduled audit report, in
+     * addition to the ODF report. Each format can be listed only once.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 15 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return A list containing the enum numeric values on the wire for reportExportFormats.
+     */
+    public java.util.List<java.lang.Integer> getReportExportFormatsValueList() {
+      reportExportFormats_.makeImmutable();
+      return reportExportFormats_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Formats in which to export each scheduled audit report, in
+     * addition to the ODF report. Each format can be listed only once.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 15 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param index The index of the value to return.
+     * @return The enum numeric value on the wire of reportExportFormats at the given index.
+     */
+    public int getReportExportFormatsValue(int index) {
+      return reportExportFormats_.getInt(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Formats in which to export each scheduled audit report, in
+     * addition to the ODF report. Each format can be listed only once.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 15 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param index The index to set the value at.
+     * @param value The enum numeric value on the wire for reportExportFormats to set.
+     * @return This builder for chaining.
+     */
+    public Builder setReportExportFormatsValue(int index, int value) {
+      ensureReportExportFormatsIsMutable();
+      reportExportFormats_.setInt(index, value);
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Formats in which to export each scheduled audit report, in
+     * addition to the ODF report. Each format can be listed only once.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 15 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param value The enum numeric value on the wire for reportExportFormats to add.
+     * @return This builder for chaining.
+     */
+    public Builder addReportExportFormatsValue(int value) {
+      ensureReportExportFormatsIsMutable();
+      reportExportFormats_.addInt(value);
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Formats in which to export each scheduled audit report, in
+     * addition to the ODF report. Each format can be listed only once.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 15 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param values The enum numeric values on the wire for reportExportFormats to add.
+     * @return This builder for chaining.
+     */
+    public Builder addAllReportExportFormatsValue(java.lang.Iterable<java.lang.Integer> values) {
+      ensureReportExportFormatsIsMutable();
+      for (int value : values) {
+        reportExportFormats_.addInt(value);
+      }
       onChanged();
       return this;
     }

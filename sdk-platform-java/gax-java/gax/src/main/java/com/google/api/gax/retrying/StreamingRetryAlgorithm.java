@@ -49,9 +49,10 @@ public final class StreamingRetryAlgorithm<ResponseT> extends RetryAlgorithm<Res
 
   /**
    * Instances that are created using this constructor will ignore the {@link RetryingContext} that
-   * is passed in to the retrying methods. Use {@link
-   * #StreamingRetryAlgorithm(ResultRetryAlgorithmWithContext, TimedRetryAlgorithmWithContext)} to
-   * create an instance that will respect the {@link RetryingContext}.
+   * is passed in to the retrying methods. Use {@linkplain
+   * #StreamingRetryAlgorithm(ResultRetryAlgorithmWithContext, TimedRetryAlgorithmWithContext) the
+   * constructor that takes context-aware algorithms} to create an instance that will respect the
+   * {@link RetryingContext}.
    *
    * @deprecated use {@link #StreamingRetryAlgorithm(ResultRetryAlgorithmWithContext,
    *     TimedRetryAlgorithmWithContext)} instead
@@ -102,13 +103,26 @@ public final class StreamingRetryAlgorithm<ResponseT> extends RetryAlgorithm<Res
           (ServerStreamingAttemptException) previousThrowable;
       previousThrowable = previousThrowable.getCause();
 
-      // If we have made progress in the last attempt, then reset the delays
+      // If we have made progress in the last attempt, then reset the delays and attempt counts.
+      // The next attempt is computed from a fresh baseline, so that result algorithms comparing
+      // the attempt count with the overall attempt count see the reset stream as a new sequence
+      // of attempts. The previous overall attempt count is then added back so that it keeps
+      // increasing across resets.
       if (attemptException.hasSeenResponses()) {
-        previousSettings =
+        int previousOverallAttemptCount = previousSettings.getOverallAttemptCount();
+        TimedAttemptSettings resetSettings =
             createFirstAttempt(context).toBuilder()
                 .setFirstAttemptStartTimeNanos(previousSettings.getFirstAttemptStartTimeNanos())
-                .setOverallAttemptCount(previousSettings.getOverallAttemptCount())
                 .build();
+        TimedAttemptSettings nextSettings =
+            super.createNextAttempt(context, previousThrowable, previousResponse, resetSettings);
+        if (nextSettings == null) {
+          return null;
+        }
+        return nextSettings.toBuilder()
+            .setOverallAttemptCount(
+                nextSettings.getOverallAttemptCount() + previousOverallAttemptCount)
+            .build();
       }
     }
 

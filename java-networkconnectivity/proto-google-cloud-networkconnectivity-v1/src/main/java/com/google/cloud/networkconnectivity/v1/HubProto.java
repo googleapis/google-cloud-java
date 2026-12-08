@@ -45,6 +45,10 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_networkconnectivity_v1_Hub_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_networkconnectivity_v1_Hub_ExportPscConfig_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_networkconnectivity_v1_Hub_ExportPscConfig_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_networkconnectivity_v1_Hub_LabelsEntry_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_networkconnectivity_v1_Hub_LabelsEntry_fieldAccessorTable;
@@ -245,6 +249,46 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_networkconnectivity_v1_LinkedVpcNetwork_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_networkconnectivity_v1_Gateway_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_networkconnectivity_v1_Gateway_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_networkconnectivity_v1_Gateway_IpRangeReservation_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_networkconnectivity_v1_Gateway_IpRangeReservation_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_networkconnectivity_v1_GatewayAdvertisedRoute_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_networkconnectivity_v1_GatewayAdvertisedRoute_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_networkconnectivity_v1_GatewayAdvertisedRoute_LabelsEntry_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_networkconnectivity_v1_GatewayAdvertisedRoute_LabelsEntry_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_networkconnectivity_v1_CreateGatewayAdvertisedRouteRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_networkconnectivity_v1_CreateGatewayAdvertisedRouteRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_networkconnectivity_v1_GetGatewayAdvertisedRouteRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_networkconnectivity_v1_GetGatewayAdvertisedRouteRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_networkconnectivity_v1_ListGatewayAdvertisedRoutesRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_networkconnectivity_v1_ListGatewayAdvertisedRoutesRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_networkconnectivity_v1_ListGatewayAdvertisedRoutesResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_networkconnectivity_v1_ListGatewayAdvertisedRoutesResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_networkconnectivity_v1_UpdateGatewayAdvertisedRouteRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_networkconnectivity_v1_UpdateGatewayAdvertisedRouteRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_networkconnectivity_v1_DeleteGatewayAdvertisedRouteRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_networkconnectivity_v1_DeleteGatewayAdvertisedRouteRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_networkconnectivity_v1_LinkedProducerVpcNetwork_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_networkconnectivity_v1_LinkedProducerVpcNetwork_fieldAccessorTable;
@@ -272,6 +316,10 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
       internal_static_google_cloud_networkconnectivity_v1_NextHopInterconnectAttachment_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_networkconnectivity_v1_NextHopInterconnectAttachment_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_networkconnectivity_v1_NextHopSpoke_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_networkconnectivity_v1_NextHopSpoke_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_networkconnectivity_v1_SpokeSummary_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
@@ -313,79 +361,93 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
           + "o\032\031google/api/resource.proto\0320google/clo"
           + "ud/networkconnectivity/v1/common.proto\032#"
           + "google/longrunning/operations.proto\032\033google/protobuf/empty.proto\032"
-          + " google/protobuf/field_mask.proto\032\037google/protobuf/timestamp.proto\"\304\006\n"
-          + "\003Hub\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\005\0224\n"
-          + "\013create_time\030\002 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0224\n"
-          + "\013update_time\030\003 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022D\n"
-          + "\006labels\030\004 \003"
-          + "(\01324.google.cloud.networkconnectivity.v1.Hub.LabelsEntry\022\030\n"
-          + "\013description\030\005 \001(\tB\003\340A\001\022\026\n"
-          + "\tunique_id\030\010 \001(\tB\003\340A\003\022>\n"
-          + "\005state\030\t \001("
-          + "\0162*.google.cloud.networkconnectivity.v1.StateB\003\340A\003\022E\n"
+          + " google/protobuf/field_mask.proto\032\037google/protobuf/timestamp.proto\"\362\010\n"
+          + "\003Hub\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\005\0225\n"
+          + "\013create_time\030\002"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
+          + "\013update_time\030\003"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022D\n"
+          + "\006labels\030\004"
+          + " \003(\01324.google.cloud.networkconnectivity.v1.Hub.LabelsEntry\022\031\n"
+          + "\013description\030\005 \001(\tB\004\342A\001\001\022\027\n"
+          + "\tunique_id\030\010 \001(\tB\004\342A\001\003\022?\n"
+          + "\005state\030\t"
+          + " \001(\0162*.google.cloud.networkconnectivity.v1.StateB\004\342A\001\003\022K\n"
           + "\014routing_vpcs\030\n"
-          + " \003(\0132/.google.cloud.networkconnectivity.v1.RoutingVPC\022\031\n"
-          + "\014route_tables\030\013 \003(\tB\003\340A\003\022M\n\r"
-          + "spoke_summary\030\014"
-          + " \001(\01321.google.cloud.networkconnectivity.v1.SpokeSummaryB\003\340A\003\022I\n"
+          + " \003(\0132/"
+          + ".google.cloud.networkconnectivity.v1.RoutingVPCB\004\342A\001\003\022\032\n"
+          + "\014route_tables\030\013 \003(\tB\004\342A\001\003\022N\n\r"
+          + "spoke_summary\030\014 \001(\01321.google.cloud."
+          + "networkconnectivity.v1.SpokeSummaryB\004\342A\001\003\022J\n"
           + "\013policy_mode\030\r"
-          + " \001(\0162/.google.cloud.networkconnectivity.v1.PolicyModeB\003\340A\001\022Q\n"
-          + "\017preset_topology\030\016"
-          + " \001(\01623.google.cloud.networkconnectivity.v1.PresetTopologyB\003\340A\001\022\034\n\n"
-          + "export_psc\030\017 \001(\010B\003\340A\001H\000\210\001\001\032-\n"
+          + " \001(\0162/.google.cloud.networkconnectivity.v1.PolicyModeB\004\342A\001\001\022R\n"
+          + "\017preset_topology\030\016 \001(\01623.google.cloud.ne"
+          + "tworkconnectivity.v1.PresetTopologyB\004\342A\001\001\022\035\n\n"
+          + "export_psc\030\017 \001(\010B\004\342A\001\001H\000\210\001\001\022Y\n"
+          + "\021export_psc_config\030\021 \001(\01328.google.cloud.netwo"
+          + "rkconnectivity.v1.Hub.ExportPscConfigB\004\342A\001\001\032\277\001\n"
+          + "\017ExportPscConfig\022>\n"
+          + "+published_services_and_regional_google_apis\030\001"
+          + " \001(\010B\004\342A\001\001H\000\210\001\001\022%\n"
+          + "\022global_google_apis\030\002 \001(\010B\004\342A\001\001H\001\210\001\001B.\n"
+          + ",_published_services_and_regional_google_apisB\025\n"
+          + "\023_global_google_apis\032-\n"
           + "\013LabelsEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
           + "\005value\030\002 \001(\t:\0028\001:[\352AX\n"
-          + "&networkconn"
-          + "ectivity.googleapis.com/Hub\022.projects/{project}/locations/global/hubs/{hub}B\r\n"
-          + "\013_export_psc\"\177\n\n"
+          + "&networkconnectivity.googleapi"
+          + "s.com/Hub\022.projects/{project}/locations/global/hubs/{hub}B\r\n"
+          + "\013_export_psc\"\200\001\n\n"
           + "RoutingVPC\0220\n"
           + "\003uri\030\001 \001(\tB#\372A \n"
-          + "\036compute.googleapis.com/Network\022?\n"
+          + "\036compute.googleapis.com/Network\022@\n"
           + "2required_for_new_site_to_site_data_transfer_spokes\030\002"
-          + " \001(\010B\003\340A\003\"\305\014\n"
-          + "\005Spoke\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\005\0224\n"
-          + "\013create_time\030\002 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0224\n"
-          + "\013update_time\030\003 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022F\n"
-          + "\006labels\030\004"
-          + " \003(\01326.google.cloud.networkconnectivity.v1.Spoke.LabelsEntry\022\030\n"
-          + "\013description\030\005 \001(\tB\003\340A\001\022;\n"
-          + "\003hub\030\006 \001(\tB.\340A\005\372A(\n"
-          + "&networkconnectivity.googleapis.com/Hub\022?\n"
-          + "\005group\030\027 \001(\tB0\340A\001\372A*\n"
-          + "(networkconnectivity.googleapis.com/Group\022V\n"
-          + "\022linked_vpn_tunnels\030\021"
-          + " \001(\01325.google.cloud.networkconnectivity.v1.LinkedVpnTunnelsB\003\340A\001\022p\n"
-          + "\037linked_interconnect_attachments\030\022 \001(\0132B.google.c"
-          + "loud.networkconnectivity.v1.LinkedInterconnectAttachmentsB\003\340A\001\022s\n"
-          + "!linked_router_appliance_instances\030\023 \001(\0132C.google.cloud"
-          + ".networkconnectivity.v1.LinkedRouterApplianceInstancesB\003\340A\001\022V\n"
-          + "\022linked_vpc_network\030\024"
-          + " \001(\01325.google.cloud.networkconnectivity.v1.LinkedVpcNetworkB\003\340A\001\022g\n"
-          + "\033linked_producer_vpc_network\030\032 \001(\0132=.google.cloud."
-          + "networkconnectivity.v1.LinkedProducerVpcNetworkB\003\340A\001\022\026\n"
-          + "\tunique_id\030\013 \001(\tB\003\340A\003\022>\n"
-          + "\005state\030\017"
-          + " \001(\0162*.google.cloud.networkconnectivity.v1.StateB\003\340A\003\022L\n"
-          + "\007reasons\030\025 \003(\01326."
-          + "google.cloud.networkconnectivity.v1.Spoke.StateReasonB\003\340A\003\022G\n\n"
-          + "spoke_type\030\026 \001(\0162."
-          + ".google.cloud.networkconnectivity.v1.SpokeTypeB\003\340A\003\022\021\n"
-          + "\004etag\030\033 \001(\tB\003\340A\001\022\'\n"
-          + "\032field_paths_pending_update\030\034 \003(\tB\003\340A\001\032\233\002\n"
+          + " \001(\010B\004\342A\001\003\"\233\r\n"
+          + "\005Spoke\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\005\0225\n"
+          + "\013create_time\030\002"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
+          + "\013update_time\030\003"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022F\n"
+          + "\006labels\030\004 \003(\0132"
+          + "6.google.cloud.networkconnectivity.v1.Spoke.LabelsEntry\022\031\n"
+          + "\013description\030\005 \001(\tB\004\342A\001\001\022<\n"
+          + "\003hub\030\006 \001(\tB/\342A\001\005\372A(\n"
+          + "&networkconnectivity.googleapis.com/Hub\022@\n"
+          + "\005group\030\027 \001(\tB1\342A\001\001\372A*\n"
+          + "(networkconnectivity.googleapis.com/Group\022W\n"
+          + "\022linked_vpn_tunnels\030\021 \001(\01325"
+          + ".google.cloud.networkconnectivity.v1.LinkedVpnTunnelsB\004\342A\001\001\022q\n"
+          + "\037linked_interconnect_attachments\030\022 \001(\0132B.google.cloud.netw"
+          + "orkconnectivity.v1.LinkedInterconnectAttachmentsB\004\342A\001\001\022t\n"
+          + "!linked_router_appliance_instances\030\023 \001(\0132C.google.cloud.network"
+          + "connectivity.v1.LinkedRouterApplianceInstancesB\004\342A\001\001\022W\n"
+          + "\022linked_vpc_network\030\024 \001(\013"
+          + "25.google.cloud.networkconnectivity.v1.LinkedVpcNetworkB\004\342A\001\001\022C\n"
+          + "\007gateway\030\030 \001(\0132,"
+          + ".google.cloud.networkconnectivity.v1.GatewayB\004\342A\001\001\022h\n"
+          + "\033linked_producer_vpc_network\030\032"
+          + " \001(\0132=.google.cloud.networkconnectivity.v1.LinkedProducerVpcNetworkB\004\342A\001\001\022\027\n"
+          + "\tunique_id\030\013 \001(\tB\004\342A\001\003\022?\n"
+          + "\005state\030\017 \001(\0162*.g"
+          + "oogle.cloud.networkconnectivity.v1.StateB\004\342A\001\003\022M\n"
+          + "\007reasons\030\025 \003(\01326.google.cloud.n"
+          + "etworkconnectivity.v1.Spoke.StateReasonB\004\342A\001\003\022H\n\n"
+          + "spoke_type\030\026 \001(\0162..google.cloud"
+          + ".networkconnectivity.v1.SpokeTypeB\004\342A\001\003\022\022\n"
+          + "\004etag\030\033 \001(\tB\004\342A\001\001\022(\n"
+          + "\032field_paths_pending_update\030\034 \003(\tB\004\342A\001\003\032\233\002\n"
           + "\013StateReason\022I\n"
-          + "\004code\030\001 \001(\0162;.google.cloud.net"
-          + "workconnectivity.v1.Spoke.StateReason.Code\022\017\n"
+          + "\004code\030\001"
+          + " \001(\0162;.google.cloud.networkconnectivity.v1.Spoke.StateReason.Code\022\017\n"
           + "\007message\030\002 \001(\t\022\024\n"
           + "\014user_details\030\003 \001(\t\"\231\001\n"
           + "\004Code\022\024\n"
           + "\020CODE_UNSPECIFIED\020\000\022\022\n"
           + "\016PENDING_REVIEW\020\001\022\014\n"
           + "\010REJECTED\020\002\022\n\n"
-          + "\006PAUSED\020\003\022\n"
-          + "\n"
+          + "\006PAUSED\020\003\022\n\n"
           + "\006FAILED\020\004\022\031\n"
           + "\025UPDATE_PENDING_REVIEW\020\005\022\023\n"
           + "\017UPDATE_REJECTED\020\006\022\021\n\r"
@@ -393,77 +455,87 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
           + "\013LabelsEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
           + "\005value\030\002 \001(\t:\0028\001:e\352Ab\n"
-          + "(networkconnectivity.googleapi"
-          + "s.com/Spoke\0226projects/{project}/locations/{location}/spokes/{spoke}\"\354\003\n\n"
-          + "RouteTable\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\005\0224\n"
-          + "\013create_time\030\002 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0224\n"
-          + "\013update_time\030\003 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022K\n"
-          + "\006labels\030\004 \003(\0132;.google.cloud"
-          + ".networkconnectivity.v1.RouteTable.LabelsEntry\022\023\n"
-          + "\013description\030\005 \001(\t\022\020\n"
-          + "\003uid\030\006 \001(\tB\003\340A\003\022>\n"
+          + "(networkconnectivity.googleapis.com/Spok"
+          + "e\0226projects/{project}/locations/{location}/spokes/{spoke}\"\361\003\n\n"
+          + "RouteTable\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\005\0225\n"
+          + "\013create_time\030\002"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
+          + "\013update_time\030\003"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022K\n"
+          + "\006labels\030\004 \003(\0132;.google.cloud.networ"
+          + "kconnectivity.v1.RouteTable.LabelsEntry\022\023\n"
+          + "\013description\030\005 \001(\t\022\021\n"
+          + "\003uid\030\006 \001(\tB\004\342A\001\003\022?\n"
           + "\005state\030\007"
-          + " \001(\0162*.google.cloud.networkconnectivity.v1.StateB\003\340A\003\032-\n"
+          + " \001(\0162*.google.cloud.networkconnectivity.v1.StateB\004\342A\001\003\032-\n"
           + "\013LabelsEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
           + "\005value\030\002 \001(\t:\0028\001:|\352Ay\n"
-          + "-networkconnectivity.googleapis.com/RouteTable\022Hprojects/{project}/locations/g"
-          + "lobal/hubs/{hub}/routeTables/{route_table}\"\327\010\n"
-          + "\005Route\022\021\n"
-          + "\004name\030\003 \001(\tB\003\340A\005\0224\n"
-          + "\013create_time\030\004 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0224\n"
+          + "-networkconnectivity.googleapis.com/RouteTa"
+          + "ble\022Hprojects/{project}/locations/global/hubs/{hub}/routeTables/{route_table}\"\265"
+          + "\t\n"
+          + "\005Route\022\022\n"
+          + "\004name\030\003 \001(\tB\004\342A\001\005\0225\n"
+          + "\013create_time\030\004"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
           + "\013update_time\030\005"
-          + " \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022\025\n\r"
-          + "ip_cidr_range\030\001 \001(\t\022A\n"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022\025\n\r"
+          + "ip_cidr_range\030\001 \001(\t\022B\n"
           + "\004type\030\n"
-          + " \001(\0162..google.cloud.networkconnectivity.v1.RouteTypeB\003\340A\003\022Y\n"
-          + "\024next_hop_vpc_network\030\002 \001(\01326.google.cloud.netwo"
-          + "rkconnectivity.v1.NextHopVpcNetworkB\003\340A\005\022F\n"
+          + " \001(\0162..google.cloud.networkconnectivity.v1.RouteTypeB\004\342A\001\003\022Z\n"
+          + "\024next_hop_vpc_network\030\002 \001(\01326.google.cloud.networ"
+          + "kconnectivity.v1.NextHopVpcNetworkB\004\342A\001\005\022F\n"
           + "\006labels\030\006"
           + " \003(\01326.google.cloud.networkconnectivity.v1.Route.LabelsEntry\022\023\n"
-          + "\013description\030\007 \001(\t\022\020\n"
-          + "\003uid\030\010 \001(\tB\003\340A\003\022>\n"
+          + "\013description\030\007 \001(\t\022\021\n"
+          + "\003uid\030\010 \001(\tB\004\342A\001\003\022?\n"
           + "\005state\030\t"
-          + " \001(\0162*.google.cloud.networkconnectivity.v1.StateB\003\340A\003\022?\n"
-          + "\005spoke\030\013 \001(\tB0\340A\005\372A*\n"
-          + "(networkconnectivity.googleapis.com/Spoke\022\025\n"
-          + "\010location\030\014 \001(\tB\003\340A\003\022\025\n"
+          + " \001(\0162*.google.cloud.networkconnectivity.v1.StateB\004\342A\001\003\022@\n"
+          + "\005spoke\030\013 \001(\tB1\342A\001\005\372A*\n"
+          + "(networkconnectivity.googleapis.com/Spoke\022\026\n"
+          + "\010location\030\014 \001(\tB\004\342A\001\003\022\026\n"
           + "\010priority\030\r"
-          + " \001(\003B\003\340A\003\022W\n"
-          + "\023next_hop_vpn_tunnel\030\016 \001(\01325.go"
-          + "ogle.cloud.networkconnectivity.v1.NextHopVPNTunnelB\003\340A\005\022t\n"
-          + "\"next_hop_router_appliance_instance\030\017 \001(\0132C.google.cloud.netwo"
-          + "rkconnectivity.v1.NextHopRouterApplianceInstanceB\003\340A\005\022q\n"
-          + " next_hop_interconnect_attachment\030\020 \001(\0132B.google.cloud.networkco"
-          + "nnectivity.v1.NextHopInterconnectAttachmentB\003\340A\005\032-\n"
+          + " \001(\003B\004\342A\001\003\022X\n"
+          + "\023next_hop_vpn_tunnel\030\016 \001(\013"
+          + "25.google.cloud.networkconnectivity.v1.NextHopVPNTunnelB\004\342A\001\005\022u\n"
+          + "\"next_hop_router_appliance_instance\030\017 \001(\0132C.google.cloud"
+          + ".networkconnectivity.v1.NextHopRouterApplianceInstanceB\004\342A\001\005\022r\n"
+          + " next_hop_interconnect_attachment\030\020 \001(\0132B.google.cloud.ne"
+          + "tworkconnectivity.v1.NextHopInterconnectAttachmentB\004\342A\001\005\022O\n"
+          + "\016next_hop_spoke\030\022 \001(\013"
+          + "21.google.cloud.networkconnectivity.v1.NextHopSpokeB\004\342A\001\005\032-\n"
           + "\013LabelsEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
           + "\005value\030\002 \001(\t:\0028\001:\212\001\352A\206\001\n"
-          + "+networkconnectivity.googleapis.com/HubRoute\022Wprojects/{p"
-          + "roject}/locations/global/hubs/{hub}/routeTables/{route_table}/routes/{route}\"\301\004\n"
-          + "\005Group\022\021\n"
-          + "\004name\030\001 \001(\tB\003\340A\005\0224\n"
-          + "\013create_time\030\002 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\0224\n"
-          + "\013update_time\030\003 \001(\0132\032.google.protobuf.TimestampB\003\340A\003\022K\n"
-          + "\006labels\030\004 \003(\01326.google.c"
-          + "loud.networkconnectivity.v1.Group.LabelsEntryB\003\340A\001\022\030\n"
-          + "\013description\030\005 \001(\tB\003\340A\001\022\020\n"
-          + "\003uid\030\006 \001(\tB\003\340A\003\022>\n"
-          + "\005state\030\007 \001(\0162*.google.c"
-          + "loud.networkconnectivity.v1.StateB\003\340A\003\022I\n"
-          + "\013auto_accept\030\010"
-          + " \001(\0132/.google.cloud.networkconnectivity.v1.AutoAcceptB\003\340A\001\022\030\n"
-          + "\013route_table\030\t \001(\tB\003\340A\003\032-\n"
+          + "+networkconnectivity.googleapis.com/HubRoute\022Wpr"
+          + "ojects/{project}/locations/global/hubs/{"
+          + "hub}/routeTables/{route_table}/routes/{route}\"\374\004\n"
+          + "\005Group\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\005\0225\n"
+          + "\013create_time\030\002"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
+          + "\013update_time\030\003"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022L\n"
+          + "\006labels\030\004 \003("
+          + "\01326.google.cloud.networkconnectivity.v1.Group.LabelsEntryB\004\342A\001\001\022\031\n"
+          + "\013description\030\005 \001(\tB\004\342A\001\001\022\021\n"
+          + "\003uid\030\006 \001(\tB\004\342A\001\003\022?\n"
+          + "\005state\030\007"
+          + " \001(\0162*.google.cloud.networkconnectivity.v1.StateB\004\342A\001\003\022J\n"
+          + "\013auto_accept\030\010 \001(\0132/.go"
+          + "ogle.cloud.networkconnectivity.v1.AutoAcceptB\004\342A\001\001\022K\n"
+          + "\013route_table\030\t \001(\tB6\342A\001\003\372A/\n"
+          + "-networkconnectivity.googleapis.com/RouteTable\032-\n"
           + "\013LabelsEntry\022\013\n"
           + "\003key\030\001 \001(\t\022\r\n"
           + "\005value\030\002 \001(\t:\0028\001:l\352Ai\n"
-          + "(networkconnectivity.googleapis.com/Group\022=proje"
-          + "cts/{project}/locations/global/hubs/{hub}/groups/{group}\"/\n\n"
-          + "AutoAccept\022!\n"
-          + "\024auto_accept_projects\030\001 \003(\tB\003\340A\001\"\225\001\n"
-          + "\017ListHubsRequest\0229\n"
-          + "\006parent\030\001 \001(\tB)\340A\002\372A#\n"
+          + "(networkconnectivity.googleapis.com/Group\022=projects/{project"
+          + "}/locations/global/hubs/{hub}/groups/{group}\"0\n\n"
+          + "AutoAccept\022\"\n"
+          + "\024auto_accept_projects\030\001 \003(\tB\004\342A\001\001\"\226\001\n"
+          + "\017ListHubsRequest\022:\n"
+          + "\006parent\030\001 \001(\tB*\342A\001\002\372A#\n"
           + "!locations.googleapis.com/Location\022\021\n"
           + "\tpage_size\030\002 \001(\005\022\022\n\n"
           + "page_token\030\003 \001(\t\022\016\n"
@@ -472,36 +544,37 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
           + "\020ListHubsResponse\0226\n"
           + "\004hubs\030\001 \003(\0132(.google.cloud.networkconnectivity.v1.Hub\022\027\n"
           + "\017next_page_token\030\002 \001(\t\022\023\n"
-          + "\013unreachable\030\003 \003(\t\"M\n\r"
-          + "GetHubRequest\022<\n"
-          + "\004name\030\001 \001(\tB.\340A\002\372A(\n"
-          + "&networkconnectivity.googleapis.com/Hub\"\267\001\n"
-          + "\020CreateHubRequest\0229\n"
-          + "\006parent\030\001 \001(\tB)\340A\002\372A#\n"
-          + "!locations.googleapis.com/Location\022\023\n"
-          + "\006hub_id\030\002 \001(\tB\003\340A\002\022:\n"
+          + "\013unreachable\030\003 \003(\t\"N\n\r"
+          + "GetHubRequest\022=\n"
+          + "\004name\030\001 \001(\tB/\342A\001\002\372A(\n"
+          + "&networkconnectivity.googleapis.com/Hub\"\273\001\n"
+          + "\020CreateHubRequest\022:\n"
+          + "\006parent\030\001 \001(\tB*\342A\001\002\372A#\n"
+          + "!locations.googleapis.com/Location\022\024\n"
+          + "\006hub_id\030\002 \001(\tB\004\342A\001\002\022;\n"
           + "\003hub\030\003"
-          + " \001(\0132(.google.cloud.networkconnectivity.v1.HubB\003\340A\002\022\027\n\n"
-          + "request_id\030\004 \001(\tB\003\340A\001\"\235\001\n"
-          + "\020UpdateHubRequest\0224\n"
-          + "\013update_mask\030\001 \001(\0132\032.google.protobuf.FieldMaskB\003\340A\001\022:\n"
+          + " \001(\0132(.google.cloud.networkconnectivity.v1.HubB\004\342A\001\002\022\030\n\n"
+          + "request_id\030\004 \001(\tB\004\342A\001\001\"\240\001\n"
+          + "\020UpdateHubRequest\0225\n"
+          + "\013update_mask\030\001"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\001\022;\n"
           + "\003hub\030\002"
-          + " \001(\0132(.google.cloud.networkconnectivity.v1.HubB\003\340A\002\022\027\n\n"
-          + "request_id\030\003 \001(\tB\003\340A\001\"i\n"
-          + "\020DeleteHubRequest\022<\n"
-          + "\004name\030\001 \001(\tB.\340A\002\372A(\n"
-          + "&networkconnectivity.googleapis.com/Hub\022\027\n\n"
-          + "request_id\030\002 \001(\tB\003\340A\001\"\313\002\n"
-          + "\024ListHubSpokesRequest\022<\n"
-          + "\004name\030\001 \001(\tB.\340A\002\372A(\n"
+          + " \001(\0132(.google.cloud.networkconnectivity.v1.HubB\004\342A\001\002\022\030\n\n"
+          + "request_id\030\003 \001(\tB\004\342A\001\001\"k\n"
+          + "\020DeleteHubRequest\022=\n"
+          + "\004name\030\001 \001(\tB/\342A\001\002\372A(\n"
+          + "&networkconnectivity.googleapis.com/Hub\022\030\n\n"
+          + "request_id\030\002 \001(\tB\004\342A\001\001\"\314\002\n"
+          + "\024ListHubSpokesRequest\022=\n"
+          + "\004name\030\001 \001(\tB/\342A\001\002\372A(\n"
           + "&networkconnectivity.googleapis.com/Hub\022\027\n"
           + "\017spoke_locations\030\002 \003(\t\022\021\n"
           + "\tpage_size\030\003 \001(\005\022\022\n\n"
           + "page_token\030\004 \001(\t\022\016\n"
           + "\006filter\030\005 \001(\t\022\020\n"
           + "\010order_by\030\006 \001(\t\022Q\n"
-          + "\004view\030\007 \001(\0162C.google."
-          + "cloud.networkconnectivity.v1.ListHubSpokesRequest.SpokeView\"@\n"
+          + "\004view\030\007 \001(\0162C.google"
+          + ".cloud.networkconnectivity.v1.ListHubSpokesRequest.SpokeView\"@\n"
           + "\tSpokeView\022\032\n"
           + "\026SPOKE_VIEW_UNSPECIFIED\020\000\022\t\n"
           + "\005BASIC\020\001\022\014\n"
@@ -509,32 +582,32 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
           + "\025ListHubSpokesResponse\022:\n"
           + "\006spokes\030\001 \003(\0132*.google.cloud.networkconnectivity.v1.Spoke\022\027\n"
           + "\017next_page_token\030\002 \001(\t\022\023\n"
-          + "\013unreachable\030\003 \003(\t\"\311\001\n"
-          + "\025QueryHubStatusRequest\022<\n"
-          + "\004name\030\001 \001(\tB.\340A\002\372A(\n"
-          + "&networkconnectivity.googleapis.com/Hub\022\026\n"
-          + "\tpage_size\030\002 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\003 \001(\tB\003\340A\001\022\023\n"
-          + "\006filter\030\004 \001(\tB\003\340A\001\022\025\n"
-          + "\010order_by\030\005 \001(\tB\003\340A\001\022\025\n"
-          + "\010group_by\030\006 \001(\tB\003\340A\001\"\202\001\n"
+          + "\013unreachable\030\003 \003(\t\"\317\001\n"
+          + "\025QueryHubStatusRequest\022=\n"
+          + "\004name\030\001 \001(\tB/\342A\001\002\372A(\n"
+          + "&networkconnectivity.googleapis.com/Hub\022\027\n"
+          + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\003 \001(\tB\004\342A\001\001\022\024\n"
+          + "\006filter\030\004 \001(\tB\004\342A\001\001\022\026\n"
+          + "\010order_by\030\005 \001(\tB\004\342A\001\001\022\026\n"
+          + "\010group_by\030\006 \001(\tB\004\342A\001\001\"\202\001\n"
           + "\026QueryHubStatusResponse\022O\n"
-          + "\022hub_status_entries\030\001 \003(\01323.g"
-          + "oogle.cloud.networkconnectivity.v1.HubStatusEntry\022\027\n"
+          + "\022hub_status_entries\030\001 "
+          + "\003(\01323.google.cloud.networkconnectivity.v1.HubStatusEntry\022\027\n"
           + "\017next_page_token\030\002 \001(\t\"\214\001\n"
           + "\016HubStatusEntry\022\r\n"
           + "\005count\030\001 \001(\005\022\020\n"
           + "\010group_by\030\002 \001(\t\022Y\n"
-          + "\026psc_propagation_status\030\003 \001(\01329"
-          + ".google.cloud.networkconnectivity.v1.PscPropagationStatus\"\322\003\n"
+          + "\026psc_propagation_status\030\003"
+          + " \001(\01329.google.cloud.networkconnectivity.v1.PscPropagationStatus\"\322\003\n"
           + "\024PscPropagationStatus\022\024\n"
           + "\014source_spoke\030\001 \001(\t\022\024\n"
           + "\014source_group\030\002 \001(\t\022\036\n"
           + "\026source_forwarding_rule\030\003 \001(\t\022\024\n"
           + "\014target_spoke\030\004 \001(\t\022\024\n"
           + "\014target_group\030\005 \001(\t\022L\n"
-          + "\004code\030\006 \001(\0162>.google.cloud.networkc"
-          + "onnectivity.v1.PscPropagationStatus.Code\022\017\n"
+          + "\004code\030\006 \001(\0162>.google.cloud.n"
+          + "etworkconnectivity.v1.PscPropagationStatus.Code\022\017\n"
           + "\007message\030\007 \001(\t\"\342\001\n"
           + "\004Code\022\024\n"
           + "\020CODE_UNSPECIFIED\020\000\022\t\n"
@@ -543,9 +616,9 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
           + "3ERROR_PRODUCER_PROPAGATED_CONNECTION_LIMIT_EXCEEDED\020\003\022)\n"
           + "%ERROR_PRODUCER_NAT_IP_SPACE_EXHAUSTED\020\004\022!\n"
           + "\035ERROR_PRODUCER_QUOTA_EXCEEDED\020\005\022!\n"
-          + "\035ERROR_CONSUMER_QUOTA_EXCEEDED\020\006\"\227\001\n"
-          + "\021ListSpokesRequest\0229\n"
-          + "\006parent\030\001 \001(\tB)\340A\002\372A#\n"
+          + "\035ERROR_CONSUMER_QUOTA_EXCEEDED\020\006\"\230\001\n"
+          + "\021ListSpokesRequest\022:\n"
+          + "\006parent\030\001 \001(\tB*\342A\001\002\372A#\n"
           + "!locations.googleapis.com/Location\022\021\n"
           + "\tpage_size\030\002 \001(\005\022\022\n\n"
           + "page_token\030\003 \001(\t\022\016\n"
@@ -554,70 +627,71 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
           + "\022ListSpokesResponse\022:\n"
           + "\006spokes\030\001 \003(\0132*.google.cloud.networkconnectivity.v1.Spoke\022\027\n"
           + "\017next_page_token\030\002 \001(\t\022\023\n"
-          + "\013unreachable\030\003 \003(\t\"Q\n"
-          + "\017GetSpokeRequest\022>\n"
-          + "\004name\030\001 \001(\tB0\340A\002\372A*\n"
-          + "(networkconnectivity.googleapis.com/Spoke\"\277\001\n"
-          + "\022CreateSpokeRequest\0229\n"
-          + "\006parent\030\001 \001(\tB)\340A\002\372A#\n"
-          + "!locations.googleapis.com/Location\022\025\n"
-          + "\010spoke_id\030\002 \001(\tB\003\340A\002\022>\n"
+          + "\013unreachable\030\003 \003(\t\"R\n"
+          + "\017GetSpokeRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(networkconnectivity.googleapis.com/Spoke\"\303\001\n"
+          + "\022CreateSpokeRequest\022:\n"
+          + "\006parent\030\001 \001(\tB*\342A\001\002\372A#\n"
+          + "!locations.googleapis.com/Location\022\026\n"
+          + "\010spoke_id\030\002 \001(\tB\004\342A\001\002\022?\n"
           + "\005spoke\030\003"
-          + " \001(\0132*.google.cloud.networkconnectivity.v1.SpokeB\003\340A\002\022\027\n\n"
-          + "request_id\030\004 \001(\tB\003\340A\001\"\243\001\n"
-          + "\022UpdateSpokeRequest\0224\n"
-          + "\013update_mask\030\001 \001(\0132\032.google.protobuf.FieldMaskB\003\340A\001\022>\n"
-          + "\005spoke\030\002"
-          + " \001(\0132*.google.cloud.networkconnectivity.v1.SpokeB\003\340A\002\022\027\n\n"
-          + "request_id\030\003 \001(\tB\003\340A\001\"m\n"
-          + "\022DeleteSpokeRequest\022>\n"
-          + "\004name\030\001 \001(\tB0\340A\002\372A*\n"
-          + "(networkconnectivity.googleapis.com/Spoke\022\027\n\n"
-          + "request_id\030\002 \001(\tB\003\340A\001\"\263\001\n"
-          + "\025AcceptHubSpokeRequest\022<\n"
-          + "\004name\030\001 \001(\tB.\340A\002\372A(\n"
-          + "&networkconnectivity.googleapis.com/Hub\022C\n"
-          + "\tspoke_uri\030\002 \001(\tB0\340A\002\372A*\n"
-          + "(networkconnectivity.googleapis.com/Spoke\022\027\n\n"
-          + "request_id\030\003 \001(\tB\003\340A\001\"S\n"
+          + " \001(\0132*.google.cloud.networkconnectivity.v1.SpokeB\004\342A\001\002\022\030\n\n"
+          + "request_id\030\004 \001(\tB\004\342A\001\001\"\246\001\n"
+          + "\022UpdateSpokeRequest\0225\n"
+          + "\013update_mask\030\001"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\001\022?\n"
+          + "\005spoke\030\002 \001(\0132*.google"
+          + ".cloud.networkconnectivity.v1.SpokeB\004\342A\001\002\022\030\n\n"
+          + "request_id\030\003 \001(\tB\004\342A\001\001\"o\n"
+          + "\022DeleteSpokeRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(networkconnectivity.googleapis.com/Spoke\022\030\n\n"
+          + "request_id\030\002 \001(\tB\004\342A\001\001\"\266\001\n"
+          + "\025AcceptHubSpokeRequest\022=\n"
+          + "\004name\030\001 \001(\tB/\342A\001\002\372A(\n"
+          + "&networkconnectivity.googleapis.com/Hub\022D\n"
+          + "\tspoke_uri\030\002 \001(\tB1\342A\001\002\372A*\n"
+          + "(networkconnectivity.googleapis.com/Spoke\022\030\n\n"
+          + "request_id\030\003 \001(\tB\004\342A\001\001\"S\n"
           + "\026AcceptHubSpokeResponse\0229\n"
-          + "\005spoke\030\001 \001(\0132*.google.cloud.networkconnectivity.v1.Spoke\"\311\001\n"
-          + "\025RejectHubSpokeRequest\022<\n"
-          + "\004name\030\001 \001(\tB.\340A\002\372A(\n"
-          + "&networkconnectivity.googleapis.com/Hub\022C\n"
-          + "\tspoke_uri\030\002 \001(\tB0\340A\002\372A*\n"
-          + "(networkconnectivity.googleapis.com/Spoke\022\027\n\n"
-          + "request_id\030\003 \001(\tB\003\340A\001\022\024\n"
-          + "\007details\030\004 \001(\tB\003\340A\001\"S\n"
+          + "\005spoke\030\001 \001(\0132*.google.cloud.networkconnectivity.v1.Spoke\"\315\001\n"
+          + "\025RejectHubSpokeRequest\022=\n"
+          + "\004name\030\001 \001(\tB/\342A\001\002\372A(\n"
+          + "&networkconnectivity.googleapis.com/Hub\022D\n"
+          + "\tspoke_uri\030\002 \001(\tB1\342A\001\002\372A*\n"
+          + "(networkconnectivity.googleapis.com/Spoke\022\030\n\n"
+          + "request_id\030\003 \001(\tB\004\342A\001\001\022\025\n"
+          + "\007details\030\004 \001(\tB\004\342A\001\001\"S\n"
           + "\026RejectHubSpokeResponse\0229\n"
-          + "\005spoke\030\001 \001(\0132*.google.cloud.networkconnectivity.v1.Spoke\"\327\001\n"
-          + "\030AcceptSpokeUpdateRequest\022<\n"
-          + "\004name\030\001 \001(\tB.\340A\002\372A(\n"
-          + "&networkconnectivity.googleapis.com/Hub\022C\n"
-          + "\tspoke_uri\030\002 \001(\tB0\340A\002\372A*\n"
-          + "(networkconnectivity.googleapis.com/Spoke\022\027\n\n"
-          + "spoke_etag\030\003 \001(\tB\003\340A\002\022\037\n\n"
-          + "request_id\030\004 \001(\tB\013\340A\001\342\214\317\327\010\002\010\001\"V\n"
+          + "\005spoke\030\001 \001(\0132*.google.cloud.networkconnectivity.v1.Spoke\"\333\001\n"
+          + "\030AcceptSpokeUpdateRequest\022=\n"
+          + "\004name\030\001 \001(\tB/\342A\001\002\372A(\n"
+          + "&networkconnectivity.googleapis.com/Hub\022D\n"
+          + "\tspoke_uri\030\002 \001(\tB1\342A\001\002\372A*\n"
+          + "(networkconnectivity.googleapis.com/Spoke\022\030\n\n"
+          + "spoke_etag\030\003 \001(\tB\004\342A\001\002\022 \n\n"
+          + "request_id\030\004 \001(\tB\014\342A\001\001\342\214\317\327\010\002\010\001\"V\n"
           + "\031AcceptSpokeUpdateResponse\0229\n"
-          + "\005spoke\030\001 \001(\0132*.google.cloud.networkconnectivity.v1.Spoke\"\355\001\n"
-          + "\030RejectSpokeUpdateRequest\022<\n"
-          + "\004name\030\001 \001(\tB.\340A\002\372A(\n"
-          + "&networkconnectivity.googleapis.com/Hub\022C\n"
-          + "\tspoke_uri\030\002 \001(\tB0\340A\002\372A*\n"
-          + "(networkconnectivity.googleapis.com/Spoke\022\027\n\n"
-          + "spoke_etag\030\003 \001(\tB\003\340A\002\022\024\n"
-          + "\007details\030\004 \001(\tB\003\340A\001\022\037\n\n"
-          + "request_id\030\005 \001(\tB\013\340A\001\342\214\317\327\010\002\010\001\"V\n"
+          + "\005spoke\030\001 \001(\0132*.google.cloud.networkconnectivity.v1.Spoke\"\362\001\n"
+          + "\030RejectSpokeUpdateRequest\022=\n"
+          + "\004name\030\001 \001(\tB/\342A\001\002\372A(\n"
+          + "&networkconnectivity.googleapis.com/Hub\022D\n"
+          + "\tspoke_uri\030\002 \001(\tB1\342A\001\002\372A*\n"
+          + "(networkconnectivity.googleapis.com/Spoke\022\030\n\n"
+          + "spoke_etag\030\003 \001(\tB\004\342A\001\002\022\025\n"
+          + "\007details\030\004 \001(\tB\004\342A\001\001\022 \n\n"
+          + "request_id\030\005 \001(\tB\014\342A\001\001\342\214\317\327\010\002\010\001\"V\n"
           + "\031RejectSpokeUpdateResponse\0229\n"
-          + "\005spoke\030\001 \001(\0132*.google.cloud.networkconnectivity.v1.Spoke\"[\n"
-          + "\024GetRouteTableRequest\022C\n"
-          + "\004name\030\001 \001(\tB5\340A\002\372A/\n"
-          + "-networkconnectivity.googleapis.com/RouteTable\"T\n"
-          + "\017GetRouteRequest\022A\n"
-          + "\004name\030\001 \001(\tB3\340A\002\372A-\n"
-          + "+networkconnectivity.googleapis.com/HubRoute\"\243\001\n"
-          + "\021ListRoutesRequest\022E\n"
-          + "\006parent\030\001 \001(\tB5\340A\002\372A/\n"
+          + "\005spoke\030\001 \001(\0132*.google.cloud.networkconnectivity.v1.Spoke\"\\\n"
+          + "\024GetRouteTableRequest\022D\n"
+          + "\004name\030\001 \001(\tB6\342A\001\002\372A/\n"
+          + "-networkconnectivity.googleapis.com/RouteTable\"U\n"
+          + "\017GetRouteRequest\022B\n"
+          + "\004name\030\001 \001(\tB4\342A\001\002\372A-\n"
+          + "+networkconnectivity.googleapis.com/HubRoute\"\244\001\n"
+          + "\021ListRoutesRequest\022F\n"
+          + "\006parent\030\001 \001(\tB6\342A\001\002\372A/\n"
           + "-networkconnectivity.googleapis.com/RouteTable\022\021\n"
           + "\tpage_size\030\002 \001(\005\022\022\n\n"
           + "page_token\030\003 \001(\t\022\016\n"
@@ -626,21 +700,21 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
           + "\022ListRoutesResponse\022:\n"
           + "\006routes\030\001 \003(\0132*.google.cloud.networkconnectivity.v1.Route\022\027\n"
           + "\017next_page_token\030\002 \001(\t\022\023\n"
-          + "\013unreachable\030\003 \003(\t\"\241\001\n"
-          + "\026ListRouteTablesRequest\022>\n"
-          + "\006parent\030\001 \001(\tB.\340A\002\372A(\n"
+          + "\013unreachable\030\003 \003(\t\"\242\001\n"
+          + "\026ListRouteTablesRequest\022?\n"
+          + "\006parent\030\001 \001(\tB/\342A\001\002\372A(\n"
           + "&networkconnectivity.googleapis.com/Hub\022\021\n"
           + "\tpage_size\030\002 \001(\005\022\022\n\n"
           + "page_token\030\003 \001(\t\022\016\n"
           + "\006filter\030\004 \001(\t\022\020\n"
           + "\010order_by\030\005 \001(\t\"\216\001\n"
           + "\027ListRouteTablesResponse\022E\n"
-          + "\014route_tables\030\001 \003(\0132"
-          + "/.google.cloud.networkconnectivity.v1.RouteTable\022\027\n"
+          + "\014route_tables\030\001 \003(\0132/."
+          + "google.cloud.networkconnectivity.v1.RouteTable\022\027\n"
           + "\017next_page_token\030\002 \001(\t\022\023\n"
-          + "\013unreachable\030\003 \003(\t\"\234\001\n"
-          + "\021ListGroupsRequest\022>\n"
-          + "\006parent\030\001 \001(\tB.\340A\002\372A(\n"
+          + "\013unreachable\030\003 \003(\t\"\235\001\n"
+          + "\021ListGroupsRequest\022?\n"
+          + "\006parent\030\001 \001(\tB/\342A\001\002\372A(\n"
           + "&networkconnectivity.googleapis.com/Hub\022\021\n"
           + "\tpage_size\030\002 \001(\005\022\022\n\n"
           + "page_token\030\003 \001(\t\022\016\n"
@@ -649,52 +723,157 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
           + "\022ListGroupsResponse\022:\n"
           + "\006groups\030\001 \003(\0132*.google.cloud.networkconnectivity.v1.Group\022\027\n"
           + "\017next_page_token\030\002 \001(\t\022\023\n"
-          + "\013unreachable\030\003 \003(\t\"\314\001\n"
+          + "\013unreachable\030\003 \003(\t\"\365\003\n"
           + "\020LinkedVpnTunnels\0223\n"
           + "\004uris\030\001 \003(\tB%\372A\"\n"
           + " compute.googleapis.com/VpnTunnel\022\"\n"
-          + "\032site_to_site_data_transfer\030\002 \001(\010\022;\n"
-          + "\013vpc_network\030\003 \001(\tB&\340A\003\372A \n"
-          + "\036compute.googleapis.com/Network\022\"\n"
-          + "\025include_import_ranges\030\005 \003(\tB\003\340A\001\"\346\001\n"
+          + "\032site_to_site_data_transfer\030\002 \001(\010\022<\n"
+          + "\013vpc_network\030\003 \001(\tB\'\342A\001\003\372A \n"
+          + "\036compute.googleapis.com/Network\022#\n"
+          + "\025include_import_ranges\030\005 \003(\tB\004\342A\001\001\022,\n"
+          + "\036proposed_include_import_ranges\030\013 \003(\tB\004\342A\001\003\022#\n"
+          + "\025exclude_import_ranges\030\006 \003(\tB\004\342A\001\001\022,\n"
+          + "\036proposed_exclude_import_ranges\030\014 \003(\tB\004\342A\001\003\022#\n"
+          + "\025include_export_ranges\030\007 \003(\tB\004\342A\001\001\022,\n"
+          + "\036proposed_include_export_ranges\030\t \003(\tB\004\342A\001\003\022#\n"
+          + "\025exclude_export_ranges\030\010 \003(\tB\004\342A\001\001\022,\n"
+          + "\036proposed_exclude_export_ranges\030\n"
+          + " \003(\tB\004\342A\001\003\"\217\004\n"
           + "\035LinkedInterconnectAttachments\022@\n"
           + "\004uris\030\001 \003(\tB2\372A/\n"
           + "-compute.googleapis.com/InterconnectAttachment\022\"\n"
-          + "\032site_to_site_data_transfer\030\002 \001(\010\022;\n"
-          + "\013vpc_network\030\003 \001(\tB&\340A\003\372A \n"
-          + "\036compute.googleapis.com/Network\022\"\n"
-          + "\025include_import_ranges\030\005 \003(\tB\003\340A\001\"\366\001\n"
+          + "\032site_to_site_data_transfer\030\002 \001(\010\022<\n"
+          + "\013vpc_network\030\003 \001(\tB\'\342A\001\003\372A \n"
+          + "\036compute.googleapis.com/Network\022#\n"
+          + "\025include_import_ranges\030\005 \003(\tB\004\342A\001\001\022,\n"
+          + "\036proposed_include_import_ranges\030\013 \003(\tB\004\342A\001\003\022#\n"
+          + "\025exclude_import_ranges\030\006 \003(\tB\004\342A\001\001\022,\n"
+          + "\036proposed_exclude_import_ranges\030\014 \003(\tB\004\342A\001\003\022#\n"
+          + "\025include_export_ranges\030\007 \003(\tB\004\342A\001\001\022,\n"
+          + "\036proposed_include_export_ranges\030\t \003(\tB\004\342A\001\003\022#\n"
+          + "\025exclude_export_ranges\030\010 \003(\tB\004\342A\001\001\022,\n"
+          + "\036proposed_exclude_export_ranges\030\n"
+          + " \003(\tB\004\342A\001\003\"\237\004\n"
           + "\036LinkedRouterApplianceInstances\022O\n"
-          + "\tinstances\030\001 \003(\0132<.go"
-          + "ogle.cloud.networkconnectivity.v1.RouterApplianceInstance\022\"\n"
-          + "\032site_to_site_data_transfer\030\002 \001(\010\022;\n"
-          + "\013vpc_network\030\003 \001(\tB&\340A\003\372A \n"
-          + "\036compute.googleapis.com/Network\022\"\n"
-          + "\025include_import_ranges\030\005 \003(\tB\003\340A\001\"\270\002\n"
-          + "\020LinkedVpcNetwork\0223\n"
-          + "\003uri\030\001 \001(\tB&\340A\002\372A \n"
-          + "\036compute.googleapis.com/Network\022\"\n"
-          + "\025exclude_export_ranges\030\002 \003(\tB\003\340A\001\022\"\n"
-          + "\025include_export_ranges\030\003 \003(\tB\003\340A\001\022+\n"
-          + "\036proposed_include_export_ranges\030\005 \003(\tB\003\340A\001\022+\n"
-          + "\036proposed_exclude_export_ranges\030\006 \003(\tB\003\340A\003\022M\n"
-          + "\023producer_vpc_spokes\030\004 \003(\tB0\340A\003\372A*\n"
-          + "(networkconnectivity.googleapis.com/Spoke\"\243\003\n"
-          + "\030LinkedProducerVpcNetwork\0227\n"
-          + "\007network\030\001 \001(\tB&\340A\005\372A \n"
-          + "\036compute.googleapis.com/Network\022T\n"
-          + "\032service_consumer_vpc_spoke\030\006 \001(\tB0\340A\003\372A*\n"
-          + "(networkconnectivity.googleapis.com/Spoke\022\024\n"
-          + "\007peering\030\002 \001(\tB\003\340A\005\022@\n"
-          + "\020producer_network\030\005 \001(\tB&\340A\003\372A \n"
-          + "\036compute.googleapis.com/Network\022\"\n"
-          + "\025exclude_export_ranges\030\003 \003(\tB\003\340A\001\022\"\n"
-          + "\025include_export_ranges\030\004 \003(\tB\003\340A\001\022+\n"
-          + "\036proposed_include_export_ranges\030\007 \003(\tB\003\340A\001\022+\n"
-          + "\036proposed_exclude_export_ranges\030\010 \003(\tB\003\340A\003\"l\n"
+          + "\tinstances\030\001 \003(\0132<.google.cl"
+          + "oud.networkconnectivity.v1.RouterApplianceInstance\022\"\n"
+          + "\032site_to_site_data_transfer\030\002 \001(\010\022<\n"
+          + "\013vpc_network\030\003 \001(\tB\'\342A\001\003\372A \n"
+          + "\036compute.googleapis.com/Network\022#\n"
+          + "\025include_import_ranges\030\005 \003(\tB\004\342A\001\001\022,\n"
+          + "\036proposed_include_import_ranges\030\013 \003(\tB\004\342A\001\003\022#\n"
+          + "\025exclude_import_ranges\030\006 \003(\tB\004\342A\001\001\022,\n"
+          + "\036proposed_exclude_import_ranges\030\014 \003(\tB\004\342A\001\003\022#\n"
+          + "\025include_export_ranges\030\007 \003(\tB\004\342A\001\001\022,\n"
+          + "\036proposed_include_export_ranges\030\t \003(\tB\004\342A\001\003\022#\n"
+          + "\025exclude_export_ranges\030\010 \003(\tB\004\342A\001\001\022,\n"
+          + "\036proposed_exclude_export_ranges\030\n"
+          + " \003(\tB\004\342A\001\003\"\276\002\n"
+          + "\020LinkedVpcNetwork\0224\n"
+          + "\003uri\030\001 \001(\tB\'\342A\001\002\372A \n"
+          + "\036compute.googleapis.com/Network\022#\n"
+          + "\025exclude_export_ranges\030\002 \003(\tB\004\342A\001\001\022#\n"
+          + "\025include_export_ranges\030\003 \003(\tB\004\342A\001\001\022,\n"
+          + "\036proposed_include_export_ranges\030\005 \003(\tB\004\342A\001\003\022,\n"
+          + "\036proposed_exclude_export_ranges\030\006 \003(\tB\004\342A\001\003\022N\n"
+          + "\023producer_vpc_spokes\030\004 \003(\tB1\342A\001\003\372A*\n"
+          + "(networkconnectivity.googleapis.com/Spoke\"\277\003\n"
+          + "\007Gateway\022d\n"
+          + "\025ip_range_reservations\030\007"
+          + " \003(\0132?.google.cloud.networkconnectivity.v1.Gateway.IpRangeReservationB\004\342A\001\001\022T\n"
+          + "\010capacity\030\n"
+          + " \001(\0162<.google.cloud.networkconn"
+          + "ectivity.v1.Gateway.GatewayCapacityB\004\342A\001\001\022\033\n\r"
+          + "cloud_routers\030\r"
+          + " \003(\tB\004\342A\001\003\022M\n"
+          + "\016sac_attachment\030\016 \001(\tB5\342A\001\003\372A.\n"
+          + ",networksecurity.googleapis.com/SACAttachment\032,\n"
+          + "\022IpRangeReservation\022\026\n"
+          + "\010ip_range\030\001 \001(\tB\004\342A\001\002\"^\n"
+          + "\017GatewayCapacity\022 \n"
+          + "\034GATEWAY_CAPACITY_UNSPECIFIED\020\000\022\023\n"
+          + "\017CAPACITY_1_GBPS\020\005\022\024\n"
+          + "\020CAPACITY_10_GBPS\020\001\"\317\006\n"
+          + "\026GatewayAdvertisedRoute\022\022\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\0225\n"
+          + "\013create_time\030\002"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\0225\n"
+          + "\013update_time\030\003"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003\022W\n"
+          + "\006labels\030\004 \003(\0132G.google.cloud."
+          + "networkconnectivity.v1.GatewayAdvertisedRoute.LabelsEntry\022\023\n"
+          + "\013description\030\005 \001(\t\022\027\n"
+          + "\tunique_id\030\006 \001(\tB\004\342A\001\003\022?\n"
+          + "\005state\030\007 \001(\0162*"
+          + ".google.cloud.networkconnectivity.v1.StateB\004\342A\001\003\022\026\n"
+          + "\010ip_range\030\010 \001(\tB\004\342A\001\005\022\033\n"
+          + "\010priority\030\t \001(\005B\004\342A\001\001H\000\210\001\001\022^\n"
+          + "\trecipient\030\n"
+          + " \001(\016"
+          + "2E.google.cloud.networkconnectivity.v1.GatewayAdvertisedRoute.RecipientB\004\342A\001\001\032-\n"
+          + "\013LabelsEntry\022\013\n"
+          + "\003key\030\001 \001(\t\022\r\n"
+          + "\005value\030\002 \001(\t:\0028\001\"<\n"
+          + "\tRecipient\022\031\n"
+          + "\025RECIPIENT_UNSPECIFIED\020\000\022\024\n"
+          + "\020ADVERTISE_TO_HUB\020\001:\333\001\352A\327\001\n"
+          + "9networkconnectivity.googleapis.com/GatewayAdv"
+          + "ertisedRoute\022iprojects/{project}/locations/{location}/spokes/{spoke}/gatewayAdve"
+          + "rtisedRoutes/{gateway_advertised_route}*"
+          + "\027gatewayAdvertisedRoutes2\026gatewayAdvertisedRouteB\013\n"
+          + "\t_priority\"\232\002\n"
+          + "#CreateGatewayAdvertisedRouteRequest\022A\n"
+          + "\006parent\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(networkconnectivity.googleapis.com/Spoke\022)\n"
+          + "\033gateway_advertised_route_id\030\002 \001(\tB\004\342A\001\002\022c\n"
+          + "\030gateway_advertised_route\030\003"
+          + " \001(\0132;.google.cloud.networkconnectivity.v1.GatewayAdvertisedRouteB\004\342A\001\002\022"
+          + " \n\n"
+          + "request_id\030\004 \001(\tB\014\342A\001\001\342\214\317\327\010\002\010\001\"t\n"
+          + " GetGatewayAdvertisedRouteRequest\022P\n"
+          + "\004name\030\001 \001(\tBB\342A\001\002\372A;\n"
+          + "9networkconnectivity.googleapis.com/GatewayAdvertisedRoute\"\274\001\n"
+          + "\"ListGatewayAdvertisedRoutesRequest\022A\n"
+          + "\006parent\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(networkconnectivity.googleapis.com/Spoke\022\027\n"
+          + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\003 \001(\tB\004\342A\001\001\022\016\n"
+          + "\006filter\030\004 \001(\t\022\020\n"
+          + "\010order_by\030\005 \001(\t\"\263\001\n"
+          + "#ListGatewayAdvertisedRoutesResponse\022^\n"
+          + "\031gateway_advertised_routes\030\001"
+          + " \003(\0132;.google.cloud.networkconnectivity.v1.GatewayAdvertisedRoute\022\027\n"
+          + "\017next_page_token\030\002 \001(\t\022\023\n"
+          + "\013unreachable\030\003 \003(\t\"\343\001\n"
+          + "#UpdateGatewayAdvertisedRouteRequest\0225\n"
+          + "\013update_mask\030\001"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\001\022c\n"
+          + "\030gateway_advertised_route\030\002"
+          + " \001(\0132;.google.cloud.networkconnectivity.v1.GatewayAdvertisedRouteB\004\342A\001\002\022"
+          + " \n\n"
+          + "request_id\030\003 \001("
+          + "\tB\014\342A\001\001\342\214\317\327\010\002\010\001\"\231\001\n"
+          + "#DeleteGatewayAdvertisedRouteRequest\022P\n"
+          + "\004name\030\001 \001(\tBB\342A\001\002\372A;\n"
+          + "9networkconnectivity.googleapis.com/GatewayAdvertisedRoute\022 \n\n"
+          + "request_id\030\002 \001("
+          + "\tB\014\342A\001\001\342\214\317\327\010\002\010\001\"\253\003\n"
+          + "\030LinkedProducerVpcNetwork\0228\n"
+          + "\007network\030\001 \001(\tB\'\342A\001\005\372A \n"
+          + "\036compute.googleapis.com/Network\022U\n"
+          + "\032service_consumer_vpc_spoke\030\006 \001(\tB1\342A\001\003\372A*\n"
+          + "(networkconnectivity.googleapis.com/Spoke\022\025\n"
+          + "\007peering\030\002 \001(\tB\004\342A\001\005\022A\n"
+          + "\020producer_network\030\005 \001(\tB\'\342A\001\003\372A \n"
+          + "\036compute.googleapis.com/Network\022#\n"
+          + "\025exclude_export_ranges\030\003 \003(\tB\004\342A\001\001\022#\n"
+          + "\025include_export_ranges\030\004 \003(\tB\004\342A\001\001\022,\n"
+          + "\036proposed_include_export_ranges\030\007 \003(\tB\004\342A\001\003\022,\n"
+          + "\036proposed_exclude_export_ranges\030\010 \003(\tB\004\342A\001\003\"l\n"
           + "\027RouterApplianceInstance\022=\n"
           + "\017virtual_machine\030\001 \001(\tB$\372A!\n"
-          + "\037compute.googleapis.com/Instance\022\022\n\n"
+          + "\037compute.",
+      "googleapis.com/Instance\022\022\n\n"
           + "ip_address\030\003 \001(\t\"c\n"
           + "\020LocationMetadata\022O\n"
           + "\021location_features\030\001"
@@ -719,43 +898,46 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
           + "-compute.googleapis.com/InterconnectAttachment\0228\n"
           + "\013vpc_network\030\002 \001(\tB#\372A \n"
           + "\036compute.googleapis.com/Network\022\"\n"
-          + "\032site_to_site_data_transfer\030\003 \001(\010\"\246\005\n"
-          + "\014SpokeSummary\022`\n"
-          + "\021spoke_type_counts\030\001 \003(\0132@.goog"
-          + "le.cloud.networkconnectivity.v1.SpokeSummary.SpokeTypeCountB\003\340A\003\022b\n"
-          + "\022spoke_state_counts\030\002 \003(\0132A.google.cloud.networkconne"
-          + "ctivity.v1.SpokeSummary.SpokeStateCountB\003\340A\003\022o\n"
+          + "\032site_to_site_data_transfer\030\003 \001(\010\"n\n"
+          + "\014NextHopSpoke\022:\n"
+          + "\003uri\030\001 \001(\tB-\372A*\n"
+          + "(networkconnectivity.googleapis.com/Spoke\022\"\n"
+          + "\032site_to_site_data_transfer\030\002 \001(\010\"\257\005\n"
+          + "\014SpokeSummary\022a\n"
+          + "\021spoke_type_counts\030\001 \003(\0132@.google"
+          + ".cloud.networkconnectivity.v1.SpokeSummary.SpokeTypeCountB\004\342A\001\003\022c\n"
+          + "\022spoke_state_counts\030\002 \003(\0132A.google.cloud.networkconnec"
+          + "tivity.v1.SpokeSummary.SpokeStateCountB\004\342A\001\003\022p\n"
           + "\031spoke_state_reason_counts\030\003 \003(\0132"
-          + "G.google.cloud.networkconnectivity.v1.SpokeSummary.SpokeStateReasonCountB\003\340A\003\032m\n"
-          + "\016SpokeTypeCount\022G\n\n"
-          + "spoke_type\030\001 \001(\0162..go"
-          + "ogle.cloud.networkconnectivity.v1.SpokeTypeB\003\340A\003\022\022\n"
-          + "\005count\030\002 \001(\003B\003\340A\003\032e\n"
-          + "\017SpokeStateCount\022>\n"
+          + "G.google.cloud.networkconnectivity.v1.Sp"
+          + "okeSummary.SpokeStateReasonCountB\004\342A\001\003\032o\n"
+          + "\016SpokeTypeCount\022H\n\n"
+          + "spoke_type\030\001 \001(\0162..g"
+          + "oogle.cloud.networkconnectivity.v1.SpokeTypeB\004\342A\001\003\022\023\n"
+          + "\005count\030\002 \001(\003B\004\342A\001\003\032g\n"
+          + "\017SpokeStateCount\022?\n"
           + "\005state\030\001"
-          + " \001(\0162*.google.cloud.networkconnectivity.v1.StateB\003\340A\003\022\022\n"
-          + "\005count\030\002 \001(\003B\003\340A\003\032\210\001\n"
-          + "\025SpokeStateReasonCount\022[\n"
-          + "\021state_reason_code\030\001 \001(\0162;.google.cloud."
-          + "networkconnectivity.v1.Spoke.StateReason.CodeB\003\340A\003\022\022\n"
-          + "\005count\030\002 \001(\003B\003\340A\003\"Q\n"
-          + "\017GetGroupRequest\022>\n"
-          + "\004name\030\001 \001(\tB0\340A\002\372A*\n"
-          + "(networkconnectivity.googleapis.com/Group\"\243\001\n"
-          + "\022UpdateGroupRequest\0224\n"
-          + "\013update_mask\030\001 \001(\0132\032.google.protobuf.FieldMaskB\003\340A\001\022>\n"
+          + " \001(\0162*.google.cloud.networkconnectivity.v1.StateB\004\342A\001\003\022\023\n"
+          + "\005count\030\002 \001(\003B\004\342A\001\003\032\212\001\n"
+          + "\025SpokeStateReasonCount\022\\\n"
+          + "\021state_reason_code\030\001 \001(\0162;.google.c"
+          + "loud.networkconnectivity.v1.Spoke.StateReason.CodeB\004\342A\001\003\022\023\n"
+          + "\005count\030\002 \001(\003B\004\342A\001\003\"R\n"
+          + "\017GetGroupRequest\022?\n"
+          + "\004name\030\001 \001(\tB1\342A\001\002\372A*\n"
+          + "(networkconnectivity.googleapis.com/Group\"\246\001\n"
+          + "\022UpdateGroupRequest\0225\n"
+          + "\013update_mask\030\001"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\001\022?\n"
           + "\005group\030\002"
-          + " \001(\0132*.google.cloud.networkconnectivity.v1.GroupB\003\340A\002\022\027\n\n"
-          + "request_id\030\003 \001(\tB\003\340A\001*f\n"
-          + "\017LocationFeature\022 \n"
-          + "\034LOCATION_FEATURE_UNSPECIFIED\020\000\022\030\n"
-          + "\024SITE_TO_CLOUD_SPOKES\020\001\022\027\n"
-          + "\023SITE_TO_SITE_SPOKES\020\002*l\n"
+          + " \001(\0132*.google.cloud.networkconnectivity.v1.GroupB\004\342A\001\002\022\030\n\n"
+          + "request_id\030\003 \001(\tB\004\342A\001\001*\201\001\n"
           + "\tRouteType\022\032\n"
           + "\026ROUTE_TYPE_UNSPECIFIED\020\000\022\026\n"
           + "\022VPC_PRIMARY_SUBNET\020\001\022\030\n"
           + "\024VPC_SECONDARY_SUBNET\020\002\022\021\n\r"
-          + "DYNAMIC_ROUTE\020\003*\232\001\n"
+          + "DYNAMIC_ROUTE\020\003\022\023\n"
+          + "\017PSC_GLOBAL_GAPI\020\004*\232\001\n"
           + "\005State\022\025\n"
           + "\021STATE_UNSPECIFIED\020\000\022\014\n"
           + "\010CREATING\020\001\022\n\n"
@@ -766,153 +948,169 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
           + "\010UPDATING\020\006\022\014\n"
           + "\010INACTIVE\020\007\022\014\n"
           + "\010OBSOLETE\020\n"
-          + "\022\n"
-          + "\n"
-          + "\006FAILED\020\013*\225\001\n"
+          + "\022\n\n"
+          + "\006FAILED\020\013*\242\001\n"
           + "\tSpokeType\022\032\n"
           + "\026SPOKE_TYPE_UNSPECIFIED\020\000\022\016\n\n"
           + "VPN_TUNNEL\020\001\022\033\n"
           + "\027INTERCONNECT_ATTACHMENT\020\002\022\024\n"
           + "\020ROUTER_APPLIANCE\020\003\022\017\n"
-          + "\013VPC_NETWORK\020\004\022\030\n"
+          + "\013VPC_NETWORK\020\004\022\013\n"
+          + "\007GATEWAY\020\005\022\030\n"
           + "\024PRODUCER_VPC_NETWORK\020\007*5\n\n"
           + "PolicyMode\022\033\n"
           + "\027POLICY_MODE_UNSPECIFIED\020\000\022\n\n"
-          + "\006PRESET\020\001*E\n"
+          + "\006PRESET\020\001*\\\n"
           + "\016PresetTopology\022\037\n"
           + "\033PRESET_TOPOLOGY_UNSPECIFIED\020\000\022\010\n"
           + "\004MESH\020\002\022\010\n"
-          + "\004STAR\020\0032\360&\n\n"
+          + "\004STAR\020\003\022\025\n"
+          + "\021HYBRID_INSPECTION\020\004*\212\001\n"
+          + "\017LocationFeature\022 \n"
+          + "\034LOCATION_FEATURE_UNSPECIFIED\020\000\022\030\n"
+          + "\024SITE_TO_CLOUD_SPOKES\020\001\022\027\n"
+          + "\023SITE_TO_SITE_SPOKES\020\002\022\022\n"
+          + "\016GATEWAY_SPOKES\020\003\022\016\n\n"
+          + "TRANSPORTS\020\0042\2762\n\n"
           + "HubService\022\267\001\n"
-          + "\010ListHubs\0224.google.cloud.networkconnectivity.v1.ListH"
-          + "ubsRequest\0325.google.cloud.networkconnect"
-          + "ivity.v1.ListHubsResponse\">\332A\006parent\202\323\344\223"
-          + "\002/\022-/v1/{parent=projects/*/locations/global}/hubs\022\244\001\n"
-          + "\006GetHub\0222.google.cloud.networkconnectivity.v1.GetHubRequest\032(.googl"
-          + "e.cloud.networkconnectivity.v1.Hub\"<\332A\004n"
-          + "ame\202\323\344\223\002/\022-/v1/{name=projects/*/locations/global/hubs/*}\022\314\001\n"
-          + "\tCreateHub\0225.google.cloud.networkconnectivity.v1.CreateHubRe"
-          + "quest\032\035.google.longrunning.Operation\"i\312A\030\n"
-          + "\003Hub\022\021OperationMetadata\332A\021parent,hub,h"
-          + "ub_id\202\323\344\223\0024\"-/v1/{parent=projects/*/locations/global}/hubs:\003hub\022\316\001\n"
-          + "\tUpdateHub\0225.google.cloud.networkconnectivity.v1.Upda"
-          + "teHubRequest\032\035.google.longrunning.Operation\"k\312A\030\n"
-          + "\003Hub\022\021OperationMetadata\332A\017hub,u"
-          + "pdate_mask\202\323\344\223\002821/v1/{hub.name=projects/*/locations/global/hubs/*}:\003hub\022\314\001\n"
-          + "\tDeleteHub\0225.google.cloud.networkconnectivit"
-          + "y.v1.DeleteHubRequest\032\035.google.longrunning.Operation\"i\312A*\n"
-          + "\025google.protobuf.Empty"
-          + "\022\021OperationMetadata\332A\004name\202\323\344\223\002/*-/v1/{n"
-          + "ame=projects/*/locations/global/hubs/*}\022\317\001\n\r"
-          + "ListHubSpokes\0229.google.cloud.networkconnectivity.v1.ListHubSpokesRequest\032:.g"
+          + "\010ListHubs\0224.google.cloud.networkconnectivity.v1.ListHubsRequest\0325.g"
           + "oogle.cloud.networkconnectivity.v1.ListH"
-          + "ubSpokesResponse\"G\332A\004name\202\323\344\223\002:\0228/v1/{na"
-          + "me=projects/*/locations/global/hubs/*}:listSpokes\022\323\001\n"
-          + "\016QueryHubStatus\022:.google.cloud.networkconnectivity.v1.QueryHubStatu"
-          + "sRequest\032;.google.cloud.networkconnectiv"
-          + "ity.v1.QueryHubStatusResponse\"H\332A\004name\202\323"
-          + "\344\223\002;\0229/v1/{name=projects/*/locations/global/hubs/*}:queryStatus\022\272\001\n\n"
-          + "ListSpokes\0226.google.cloud.networkconnectivity.v1.Lis"
-          + "tSpokesRequest\0327.google.cloud.networkcon"
-          + "nectivity.v1.ListSpokesResponse\";\332A\006pare"
-          + "nt\202\323\344\223\002,\022*/v1/{parent=projects/*/locations/*}/spokes\022\247\001\n"
-          + "\010GetSpoke\0224.google.cloud",
-      ".networkconnectivity.v1.GetSpokeRequest\032"
-          + "*.google.cloud.networkconnectivity.v1.Sp"
-          + "oke\"9\332A\004name\202\323\344\223\002,\022*/v1/{name=projects/*"
-          + "/locations/*/spokes/*}\022\325\001\n\013CreateSpoke\0227"
-          + ".google.cloud.networkconnectivity.v1.Cre"
-          + "ateSpokeRequest\032\035.google.longrunning.Ope"
-          + "ration\"n\312A\032\n\005Spoke\022\021OperationMetadata\332A\025"
-          + "parent,spoke,spoke_id\202\323\344\223\0023\"*/v1/{parent"
-          + "=projects/*/locations/*}/spokes:\005spoke\022\327"
-          + "\001\n\013UpdateSpoke\0227.google.cloud.networkcon"
-          + "nectivity.v1.UpdateSpokeRequest\032\035.google"
-          + ".longrunning.Operation\"p\312A\032\n\005Spoke\022\021Oper"
-          + "ationMetadata\332A\021spoke,update_mask\202\323\344\223\00292"
-          + "0/v1/{spoke.name=projects/*/locations/*/"
-          + "spokes/*}:\005spoke\022\361\001\n\016RejectHubSpoke\022:.go"
-          + "ogle.cloud.networkconnectivity.v1.Reject"
-          + "HubSpokeRequest\032\035.google.longrunning.Ope"
-          + "ration\"\203\001\312A+\n\026RejectHubSpokeResponse\022\021Op"
-          + "erationMetadata\332A\016name,spoke_uri\202\323\344\223\002>\"9"
-          + "/v1/{name=projects/*/locations/global/hu"
-          + "bs/*}:rejectSpoke:\001*\022\361\001\n\016AcceptHubSpoke\022"
-          + ":.google.cloud.networkconnectivity.v1.Ac"
-          + "ceptHubSpokeRequest\032\035.google.longrunning"
-          + ".Operation\"\203\001\312A+\n\026AcceptHubSpokeResponse"
-          + "\022\021OperationMetadata\332A\016name,spoke_uri\202\323\344\223"
-          + "\002>\"9/v1/{name=projects/*/locations/globa"
-          + "l/hubs/*}:acceptSpoke:\001*\022\213\002\n\021AcceptSpoke"
-          + "Update\022=.google.cloud.networkconnectivit"
-          + "y.v1.AcceptSpokeUpdateRequest\032\035.google.l"
-          + "ongrunning.Operation\"\227\001\312A.\n\031AcceptSpokeU"
-          + "pdateResponse\022\021OperationMetadata\332A\031name,"
-          + "spoke_uri,spoke_etag\202\323\344\223\002D\"?/v1/{name=pr"
-          + "ojects/*/locations/global/hubs/*}:accept"
-          + "SpokeUpdate:\001*\022\213\002\n\021RejectSpokeUpdate\022=.g"
-          + "oogle.cloud.networkconnectivity.v1.Rejec"
-          + "tSpokeUpdateRequest\032\035.google.longrunning"
-          + ".Operation\"\227\001\312A.\n\031RejectSpokeUpdateRespo"
-          + "nse\022\021OperationMetadata\332A\031name,spoke_uri,"
-          + "spoke_etag\202\323\344\223\002D\"?/v1/{name=projects/*/l"
-          + "ocations/global/hubs/*}:rejectSpokeUpdat"
-          + "e:\001*\022\315\001\n\013DeleteSpoke\0227.google.cloud.netw"
-          + "orkconnectivity.v1.DeleteSpokeRequest\032\035."
-          + "google.longrunning.Operation\"f\312A*\n\025googl"
-          + "e.protobuf.Empty\022\021OperationMetadata\332A\004na"
-          + "me\202\323\344\223\002,**/v1/{name=projects/*/locations"
-          + "/*/spokes/*}\022\307\001\n\rGetRouteTable\0229.google."
-          + "cloud.networkconnectivity.v1.GetRouteTab"
-          + "leRequest\032/.google.cloud.networkconnecti"
-          + "vity.v1.RouteTable\"J\332A\004name\202\323\344\223\002=\022;/v1/{"
-          + "name=projects/*/locations/global/hubs/*/"
-          + "routeTables/*}\022\301\001\n\010GetRoute\0224.google.clo"
-          + "ud.networkconnectivity.v1.GetRouteReques"
-          + "t\032*.google.cloud.networkconnectivity.v1."
-          + "Route\"S\332A\004name\202\323\344\223\002F\022D/v1/{name=projects"
-          + "/*/locations/global/hubs/*/routeTables/*"
-          + "/routes/*}\022\324\001\n\nListRoutes\0226.google.cloud"
-          + ".networkconnectivity.v1.ListRoutesReques"
-          + "t\0327.google.cloud.networkconnectivity.v1."
-          + "ListRoutesResponse\"U\332A\006parent\202\323\344\223\002F\022D/v1"
-          + "/{parent=projects/*/locations/global/hub"
-          + "s/*/routeTables/*}/routes\022\332\001\n\017ListRouteT"
-          + "ables\022;.google.cloud.networkconnectivity"
-          + ".v1.ListRouteTablesRequest\032<.google.clou"
-          + "d.networkconnectivity.v1.ListRouteTables"
-          + "Response\"L\332A\006parent\202\323\344\223\002=\022;/v1/{parent=p"
-          + "rojects/*/locations/global/hubs/*}/route"
-          + "Tables\022\263\001\n\010GetGroup\0224.google.cloud.netwo"
-          + "rkconnectivity.v1.GetGroupRequest\032*.goog"
-          + "le.cloud.networkconnectivity.v1.Group\"E\332"
-          + "A\004name\202\323\344\223\0028\0226/v1/{name=projects/*/locat"
-          + "ions/global/hubs/*/groups/*}\022\306\001\n\nListGro"
-          + "ups\0226.google.cloud.networkconnectivity.v"
-          + "1.ListGroupsRequest\0327.google.cloud.netwo"
-          + "rkconnectivity.v1.ListGroupsResponse\"G\332A"
-          + "\006parent\202\323\344\223\0028\0226/v1/{parent=projects/*/lo"
-          + "cations/global/hubs/*}/groups\022\343\001\n\013Update"
-          + "Group\0227.google.cloud.networkconnectivity"
-          + ".v1.UpdateGroupRequest\032\035.google.longrunn"
-          + "ing.Operation\"|\312A\032\n\005Group\022\021OperationMeta"
-          + "data\332A\021group,update_mask\202\323\344\223\002E2</v1/{gro"
-          + "up.name=projects/*/locations/global/hubs"
-          + "/*/groups/*}:\005group\032V\312A\"networkconnectiv"
-          + "ity.googleapis.com\322A.https://www.googlea"
-          + "pis.com/auth/cloud-platformB\302\003\n\'com.goog"
-          + "le.cloud.networkconnectivity.v1B\010HubProt"
-          + "oP\001ZYcloud.google.com/go/networkconnecti"
-          + "vity/apiv1/networkconnectivitypb;network"
-          + "connectivitypb\252\002#Google.Cloud.NetworkCon"
-          + "nectivity.V1\312\002#Google\\Cloud\\NetworkConne"
-          + "ctivity\\V1\352\002&Google::Cloud::NetworkConne"
-          + "ctivity::V1\352A`\n compute.googleapis.com/V"
-          + "pnTunnel\022<projects/{project}/regions/{re"
-          + "gion}/vpnTunnels/{resource_id}\352AW\n\037compu"
-          + "te.googleapis.com/Instance\0224projects/{pr"
-          + "oject}/zones/{zone}/instances/{instance}"
-          + "b\006proto3"
+          + "ubsResponse\">\332A\006parent\202\323\344\223\002/\022-/v1/{parent=projects/*/locations/global}/hubs\022\244\001\n"
+          + "\006GetHub\0222.google.cloud.networkconnectivit"
+          + "y.v1.GetHubRequest\032(.google.cloud.networ"
+          + "kconnectivity.v1.Hub\"<\332A\004name\202\323\344\223\002/\022-/v1"
+          + "/{name=projects/*/locations/global/hubs/*}\022\314\001\n"
+          + "\tCreateHub\0225.google.cloud.networkc"
+          + "onnectivity.v1.CreateHubRequest\032\035.google.longrunning.Operation\"i\312A\030\n"
+          + "\003Hub\022\021OperationMetadata\332A\021parent,hub,hub_id\202\323\344\223\0024\"-/"
+          + "v1/{parent=projects/*/locations/global}/hubs:\003hub\022\316\001\n"
+          + "\tUpdateHub\0225.google.cloud.n"
+          + "etworkconnectivity.v1.UpdateHubRequest\032\035.google.longrunning.Operation\"k\312A\030\n"
+          + "\003Hub\022\021OperationMetadata\332A\017hub,update_mask\202\323\344\223"
+          + "\002821/v1/{hub.name=projects/*/locations/global/hubs/*}:\003hub\022\314\001\n"
+          + "\tDeleteHub\0225.google.cloud.networkconnectivity.v1.DeleteHub"
+          + "Request\032\035.google.longrunning.Operation\"i\312A*\n"
+          + "\025google.protobuf.Empty\022\021OperationMet"
+          + "adata\332A\004name\202\323\344\223\002/*-/v1/{name=projects/*/locations/global/hubs/*}\022\317\001\n\r"
+          + "ListHubSpokes\0229.google.cloud.networkconnectivity.v"
+          + "1.ListHubSpokesRequest\032:.google.cloud.networkconnectivity.v1.ListHubSpokesRespon"
+          + "se\"G\332A\004name\202\323\344\223\002:\0228/v1/{name=projects/*/locations/global/hubs/*}:listSpokes\022\323\001\n"
+          + "\016QueryHubStatus\022:.google.cloud.networkcon"
+          + "nectivity.v1.QueryHubStatusRequest\032;.google.cloud.networkconnectivity.v1.QueryHu"
+          + "bStatusResponse\"H\332A\004name\202\323\344\223\002;\0229/v1/{nam"
+          + "e=projects/*/locations/global/hubs/*}:queryStatus\022\272\001\n\n"
+          + "ListSpokes\0226.google.cloud.networkconnectivity.v1.ListSpokesRequest"
+          + "\0327.google.cloud.networkconnectivity.v1.L"
+          + "istSpokesResponse\";\332A\006parent\202\323\344\223\002,\022*/v1/"
+          + "{parent=projects/*/locations/*}/spokes\022\247\001\n"
+          + "\010GetSpoke\0224.google.cloud.networkconnec"
+          + "tivity.v1.GetSpokeRequest\032*.google.cloud"
+          + ".networkconnectivity.v1.Spoke\"9\332A\004name\202\323"
+          + "\344\223\002,\022*/v1/{name=projects/*/locations/*/spokes/*}\022\325\001\n"
+          + "\013CreateSpoke\0227.google.cloud."
+          + "networkconnectivity.v1.CreateSpokeRequest\032\035.google.longrunning.Operation\"n\312A\032\n"
+          + "\005Spoke\022\021OperationMetadata\332A\025parent,spoke,s"
+          + "poke_id\202\323\344\223\0023\"*/v1/{parent=projects/*/locations/*}/spokes:\005spoke\022\327\001\n"
+          + "\013UpdateSpoke\0227.google.cloud.networkconnectivity.v1.U"
+          + "pdateSpokeRequest\032\035.google.longrunning.Operation\"p\312A\032\n"
+          + "\005Spoke\022\021OperationMetadata\332"
+          + "A\021spoke,update_mask\202\323\344\223\002920/v1/{spoke.na"
+          + "me=projects/*/locations/*/spokes/*}:\005spoke\022\361\001\n"
+          + "\016RejectHubSpoke\022:.google.cloud.net"
+          + "workconnectivity.v1.RejectHubSpokeRequest\032\035.google.longrunning.Operation\"\203\001\312A+\n"
+          + "\026RejectHubSpokeResponse\022\021OperationMetadat"
+          + "a\332A\016name,spoke_uri\202\323\344\223\002>\"9/v1/{name=proj"
+          + "ects/*/locations/global/hubs/*}:rejectSpoke:\001*\022\361\001\n"
+          + "\016AcceptHubSpoke\022:.google.cloud.networkconnectivity.v1.AcceptHubSpokeRe"
+          + "quest\032\035.google.longrunning.Operation\"\203\001\312A+\n"
+          + "\026AcceptHubSpokeResponse\022\021OperationMet"
+          + "adata\332A\016name,spoke_uri\202\323\344\223\002>\"9/v1/{name="
+          + "projects/*/locations/global/hubs/*}:acceptSpoke:\001*\022\213\002\n"
+          + "\021AcceptSpokeUpdate\022=.google.cloud.networkconnectivity.v1.AcceptSpo"
+          + "keUpdateRequest\032\035.google.longrunning.Operation\"\227\001\312A.\n"
+          + "\031AcceptSpokeUpdateResponse\022\021OperationMetadata\332A\031name,spoke_uri,spok"
+          + "e_etag\202\323\344\223\002D\"?/v1/{name=projects/*/locat"
+          + "ions/global/hubs/*}:acceptSpokeUpdate:\001*\022\213\002\n"
+          + "\021RejectSpokeUpdate\022=.google.cloud.networkconnectivity.v1.RejectSpokeUpdateRe"
+          + "quest\032\035.google.longrunning.Operation\"\227\001\312A.\n"
+          + "\031RejectSpokeUpdateResponse\022\021Operation"
+          + "Metadata\332A\031name,spoke_uri,spoke_etag\202\323\344\223"
+          + "\002D\"?/v1/{name=projects/*/locations/global/hubs/*}:rejectSpokeUpdate:\001*\022\315\001\n"
+          + "\013DeleteSpoke\0227.google.cloud.networkconnectivit"
+          + "y.v1.DeleteSpokeRequest\032\035.google.longrunning.Operation\"f\312A*\n"
+          + "\025google.protobuf.Emp"
+          + "ty\022\021OperationMetadata\332A\004name\202\323\344\223\002,**/v1/"
+          + "{name=projects/*/locations/*/spokes/*}\022\307\001\n\r"
+          + "GetRouteTable\0229.google.cloud.networkconnectivity.v1.GetRouteTableRequest\032/.go"
+          + "ogle.cloud.networkconnectivity.v1.RouteT"
+          + "able\"J\332A\004name\202\323\344\223\002=\022;/v1/{name=projects/"
+          + "*/locations/global/hubs/*/routeTables/*}\022\301\001\n"
+          + "\010GetRoute\0224.google.cloud.networkconnectivity.v1.GetRouteRequest\032*.google.clo"
+          + "ud.networkconnectivity.v1.Route\"S\332A\004name"
+          + "\202\323\344\223\002F\022D/v1/{name=projects/*/locations/global/hubs/*/routeTables/*/routes/*}\022\324\001\n"
+          + "\n"
+          + "ListRoutes\0226.google.cloud.networkconnectivity.v1.ListRoutesRequest\0327.google.clo"
+          + "ud.networkconnectivity.v1.ListRoutesResp"
+          + "onse\"U\332A\006parent\202\323\344\223\002F\022D/v1/{parent=proje"
+          + "cts/*/locations/global/hubs/*/routeTables/*}/routes\022\332\001\n"
+          + "\017ListRouteTables\022;.google.cloud.networkconnectivity.v1.ListRouteT"
+          + "ablesRequest\032<.google.cloud.networkconne"
+          + "ctivity.v1.ListRouteTablesResponse\"L\332A\006p"
+          + "arent\202\323\344\223\002=\022;/v1/{parent=projects/*/locations/global/hubs/*}/routeTables\022\263\001\n"
+          + "\010GetGroup\0224.google.cloud.networkconnectivity"
+          + ".v1.GetGroupRequest\032*.google.cloud.netwo"
+          + "rkconnectivity.v1.Group\"E\332A\004name\202\323\344\223\0028\0226"
+          + "/v1/{name=projects/*/locations/global/hubs/*/groups/*}\022\306\001\n\n"
+          + "ListGroups\0226.google.cloud.networkconnectivity.v1.ListGroupsRe"
+          + "quest\0327.google.cloud.networkconnectivity"
+          + ".v1.ListGroupsResponse\"G\332A\006parent\202\323\344\223\0028\022"
+          + "6/v1/{parent=projects/*/locations/global/hubs/*}/groups\022\343\001\n"
+          + "\013UpdateGroup\0227.google.cloud.networkconnectivity.v1.UpdateGrou"
+          + "pRequest\032\035.google.longrunning.Operation\"|\312A\032\n"
+          + "\005Group\022\021OperationMetadata\332A\021group,u"
+          + "pdate_mask\202\323\344\223\002E2</v1/{group.name=projec"
+          + "ts/*/locations/global/hubs/*/groups/*}:\005group\022\334\002\n"
+          + "\034CreateGatewayAdvertisedRoute\022H.google.cloud.networkconnectivity.v1.Cre"
+          + "ateGatewayAdvertisedRouteRequest\032\035.google.longrunning.Operation\"\322\001\312A+\n"
+          + "\026GatewayAdvertisedRoute\022\021OperationMetadata\332A;paren"
+          + "t,gateway_advertised_route,gateway_adver"
+          + "tised_route_id\202\323\344\223\002`\"D/v1/{parent=projec"
+          + "ts/*/locations/*/spokes/*}/gatewayAdvertisedRoutes:\030gateway_advertised_route\022\364\001\n"
+          + "\031GetGatewayAdvertisedRoute\022E.google.cloud.networkconnectivity.v1.GetGatewayAdver"
+          + "tisedRouteRequest\032;.google.cloud.networkconnectivity.v1.GatewayAdvertisedRoute\"S"
+          + "\332A\004name\202\323\344\223\002F\022D/v1/{name=projects/*/loca"
+          + "tions/*/spokes/*/gatewayAdvertisedRoutes/*}\022\207\002\n"
+          + "\033ListGatewayAdvertisedRoutes\022G.google.cloud.networkconnectivity.v1.ListGa"
+          + "tewayAdvertisedRoutesRequest\032H.google.cloud.networkconnectivity.v1.ListGatewayAd"
+          + "vertisedRoutesResponse\"U\332A\006parent\202\323\344\223\002F\022"
+          + "D/v1/{parent=projects/*/locations/*/spokes/*}/gatewayAdvertisedRoutes\022\336\002\n"
+          + "\034UpdateGatewayAdvertisedRoute\022H.google.cloud.ne"
+          + "tworkconnectivity.v1.UpdateGatewayAdvert"
+          + "isedRouteRequest\032\035.google.longrunning.Operation\"\324\001\312A+\n"
+          + "\026GatewayAdvertisedRoute\022\021OperationMetadata\332A$gateway_advertised_ro"
+          + "ute,update_mask\202\323\344\223\002y2]/v1/{gateway_adve"
+          + "rtised_route.name=projects/*/locations/*"
+          + "/spokes/*/gatewayAdvertisedRoutes/*}:\030gateway_advertised_route\022\212\002\n"
+          + "\034DeleteGatewayAdvertisedRoute\022H.google.cloud.networkco"
+          + "nnectivity.v1.DeleteGatewayAdvertisedRou"
+          + "teRequest\032\035.google.longrunning.Operation\"\200\001\312A*\n"
+          + "\025google.protobuf.Empty\022\021Operation"
+          + "Metadata\332A\004name\202\323\344\223\002F*D/v1/{name=project"
+          + "s/*/locations/*/spokes/*/gatewayAdvertis"
+          + "edRoutes/*}\032V\312A\"networkconnectivity.goog"
+          + "leapis.com\322A.https://www.googleapis.com/auth/cloud-platformB\274\004\n"
+          + "\'com.google.cloud.networkconnectivity.v1B\010HubProtoP\001ZYclo"
+          + "ud.google.com/go/networkconnectivity/apiv1/networkconnectivitypb;networkconnecti"
+          + "vitypb\252\002#Google.Cloud.NetworkConnectivit"
+          + "y.V1\312\002#Google\\Cloud\\NetworkConnectivity\\"
+          + "V1\352\002&Google::Cloud::NetworkConnectivity::V1\352A`\n"
+          + " compute.googleapis.com/VpnTunnel"
+          + "\022<projects/{project}/regions/{region}/vpnTunnels/{resource_id}\352AW\n"
+          + "\037compute.googl"
+          + "eapis.com/Instance\0224projects/{project}/zones/{zone}/instances/{instance}\352Aw\n"
+          + ",networksecurity.googleapis.com/SACAttachmen"
+          + "t\022Gprojects/{project}/locations/{location}/sacAttachments/{sac_attachment}b\006prot"
+          + "o3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -948,9 +1146,18 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
               "PolicyMode",
               "PresetTopology",
               "ExportPsc",
+              "ExportPscConfig",
+            });
+    internal_static_google_cloud_networkconnectivity_v1_Hub_ExportPscConfig_descriptor =
+        internal_static_google_cloud_networkconnectivity_v1_Hub_descriptor.getNestedType(0);
+    internal_static_google_cloud_networkconnectivity_v1_Hub_ExportPscConfig_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_networkconnectivity_v1_Hub_ExportPscConfig_descriptor,
+            new java.lang.String[] {
+              "PublishedServicesAndRegionalGoogleApis", "GlobalGoogleApis",
             });
     internal_static_google_cloud_networkconnectivity_v1_Hub_LabelsEntry_descriptor =
-        internal_static_google_cloud_networkconnectivity_v1_Hub_descriptor.getNestedType(0);
+        internal_static_google_cloud_networkconnectivity_v1_Hub_descriptor.getNestedType(1);
     internal_static_google_cloud_networkconnectivity_v1_Hub_LabelsEntry_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_networkconnectivity_v1_Hub_LabelsEntry_descriptor,
@@ -982,6 +1189,7 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
               "LinkedInterconnectAttachments",
               "LinkedRouterApplianceInstances",
               "LinkedVpcNetwork",
+              "Gateway",
               "LinkedProducerVpcNetwork",
               "UniqueId",
               "State",
@@ -1044,6 +1252,7 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
               "NextHopVpnTunnel",
               "NextHopRouterApplianceInstance",
               "NextHopInterconnectAttachment",
+              "NextHopSpoke",
             });
     internal_static_google_cloud_networkconnectivity_v1_Route_LabelsEntry_descriptor =
         internal_static_google_cloud_networkconnectivity_v1_Route_descriptor.getNestedType(0);
@@ -1369,7 +1578,17 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_networkconnectivity_v1_LinkedVpnTunnels_descriptor,
             new java.lang.String[] {
-              "Uris", "SiteToSiteDataTransfer", "VpcNetwork", "IncludeImportRanges",
+              "Uris",
+              "SiteToSiteDataTransfer",
+              "VpcNetwork",
+              "IncludeImportRanges",
+              "ProposedIncludeImportRanges",
+              "ExcludeImportRanges",
+              "ProposedExcludeImportRanges",
+              "IncludeExportRanges",
+              "ProposedIncludeExportRanges",
+              "ExcludeExportRanges",
+              "ProposedExcludeExportRanges",
             });
     internal_static_google_cloud_networkconnectivity_v1_LinkedInterconnectAttachments_descriptor =
         getDescriptor().getMessageType(42);
@@ -1377,7 +1596,17 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_networkconnectivity_v1_LinkedInterconnectAttachments_descriptor,
             new java.lang.String[] {
-              "Uris", "SiteToSiteDataTransfer", "VpcNetwork", "IncludeImportRanges",
+              "Uris",
+              "SiteToSiteDataTransfer",
+              "VpcNetwork",
+              "IncludeImportRanges",
+              "ProposedIncludeImportRanges",
+              "ExcludeImportRanges",
+              "ProposedExcludeImportRanges",
+              "IncludeExportRanges",
+              "ProposedIncludeExportRanges",
+              "ExcludeExportRanges",
+              "ProposedExcludeExportRanges",
             });
     internal_static_google_cloud_networkconnectivity_v1_LinkedRouterApplianceInstances_descriptor =
         getDescriptor().getMessageType(43);
@@ -1385,7 +1614,17 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_networkconnectivity_v1_LinkedRouterApplianceInstances_descriptor,
             new java.lang.String[] {
-              "Instances", "SiteToSiteDataTransfer", "VpcNetwork", "IncludeImportRanges",
+              "Instances",
+              "SiteToSiteDataTransfer",
+              "VpcNetwork",
+              "IncludeImportRanges",
+              "ProposedIncludeImportRanges",
+              "ExcludeImportRanges",
+              "ProposedExcludeImportRanges",
+              "IncludeExportRanges",
+              "ProposedIncludeExportRanges",
+              "ExcludeExportRanges",
+              "ProposedExcludeExportRanges",
             });
     internal_static_google_cloud_networkconnectivity_v1_LinkedVpcNetwork_descriptor =
         getDescriptor().getMessageType(44);
@@ -1400,8 +1639,98 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
               "ProposedExcludeExportRanges",
               "ProducerVpcSpokes",
             });
-    internal_static_google_cloud_networkconnectivity_v1_LinkedProducerVpcNetwork_descriptor =
+    internal_static_google_cloud_networkconnectivity_v1_Gateway_descriptor =
         getDescriptor().getMessageType(45);
+    internal_static_google_cloud_networkconnectivity_v1_Gateway_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_networkconnectivity_v1_Gateway_descriptor,
+            new java.lang.String[] {
+              "IpRangeReservations", "Capacity", "CloudRouters", "SacAttachment",
+            });
+    internal_static_google_cloud_networkconnectivity_v1_Gateway_IpRangeReservation_descriptor =
+        internal_static_google_cloud_networkconnectivity_v1_Gateway_descriptor.getNestedType(0);
+    internal_static_google_cloud_networkconnectivity_v1_Gateway_IpRangeReservation_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_networkconnectivity_v1_Gateway_IpRangeReservation_descriptor,
+            new java.lang.String[] {
+              "IpRange",
+            });
+    internal_static_google_cloud_networkconnectivity_v1_GatewayAdvertisedRoute_descriptor =
+        getDescriptor().getMessageType(46);
+    internal_static_google_cloud_networkconnectivity_v1_GatewayAdvertisedRoute_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_networkconnectivity_v1_GatewayAdvertisedRoute_descriptor,
+            new java.lang.String[] {
+              "Name",
+              "CreateTime",
+              "UpdateTime",
+              "Labels",
+              "Description",
+              "UniqueId",
+              "State",
+              "IpRange",
+              "Priority",
+              "Recipient",
+            });
+    internal_static_google_cloud_networkconnectivity_v1_GatewayAdvertisedRoute_LabelsEntry_descriptor =
+        internal_static_google_cloud_networkconnectivity_v1_GatewayAdvertisedRoute_descriptor
+            .getNestedType(0);
+    internal_static_google_cloud_networkconnectivity_v1_GatewayAdvertisedRoute_LabelsEntry_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_networkconnectivity_v1_GatewayAdvertisedRoute_LabelsEntry_descriptor,
+            new java.lang.String[] {
+              "Key", "Value",
+            });
+    internal_static_google_cloud_networkconnectivity_v1_CreateGatewayAdvertisedRouteRequest_descriptor =
+        getDescriptor().getMessageType(47);
+    internal_static_google_cloud_networkconnectivity_v1_CreateGatewayAdvertisedRouteRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_networkconnectivity_v1_CreateGatewayAdvertisedRouteRequest_descriptor,
+            new java.lang.String[] {
+              "Parent", "GatewayAdvertisedRouteId", "GatewayAdvertisedRoute", "RequestId",
+            });
+    internal_static_google_cloud_networkconnectivity_v1_GetGatewayAdvertisedRouteRequest_descriptor =
+        getDescriptor().getMessageType(48);
+    internal_static_google_cloud_networkconnectivity_v1_GetGatewayAdvertisedRouteRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_networkconnectivity_v1_GetGatewayAdvertisedRouteRequest_descriptor,
+            new java.lang.String[] {
+              "Name",
+            });
+    internal_static_google_cloud_networkconnectivity_v1_ListGatewayAdvertisedRoutesRequest_descriptor =
+        getDescriptor().getMessageType(49);
+    internal_static_google_cloud_networkconnectivity_v1_ListGatewayAdvertisedRoutesRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_networkconnectivity_v1_ListGatewayAdvertisedRoutesRequest_descriptor,
+            new java.lang.String[] {
+              "Parent", "PageSize", "PageToken", "Filter", "OrderBy",
+            });
+    internal_static_google_cloud_networkconnectivity_v1_ListGatewayAdvertisedRoutesResponse_descriptor =
+        getDescriptor().getMessageType(50);
+    internal_static_google_cloud_networkconnectivity_v1_ListGatewayAdvertisedRoutesResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_networkconnectivity_v1_ListGatewayAdvertisedRoutesResponse_descriptor,
+            new java.lang.String[] {
+              "GatewayAdvertisedRoutes", "NextPageToken", "Unreachable",
+            });
+    internal_static_google_cloud_networkconnectivity_v1_UpdateGatewayAdvertisedRouteRequest_descriptor =
+        getDescriptor().getMessageType(51);
+    internal_static_google_cloud_networkconnectivity_v1_UpdateGatewayAdvertisedRouteRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_networkconnectivity_v1_UpdateGatewayAdvertisedRouteRequest_descriptor,
+            new java.lang.String[] {
+              "UpdateMask", "GatewayAdvertisedRoute", "RequestId",
+            });
+    internal_static_google_cloud_networkconnectivity_v1_DeleteGatewayAdvertisedRouteRequest_descriptor =
+        getDescriptor().getMessageType(52);
+    internal_static_google_cloud_networkconnectivity_v1_DeleteGatewayAdvertisedRouteRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_networkconnectivity_v1_DeleteGatewayAdvertisedRouteRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "RequestId",
+            });
+    internal_static_google_cloud_networkconnectivity_v1_LinkedProducerVpcNetwork_descriptor =
+        getDescriptor().getMessageType(53);
     internal_static_google_cloud_networkconnectivity_v1_LinkedProducerVpcNetwork_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_networkconnectivity_v1_LinkedProducerVpcNetwork_descriptor,
@@ -1416,7 +1745,7 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
               "ProposedExcludeExportRanges",
             });
     internal_static_google_cloud_networkconnectivity_v1_RouterApplianceInstance_descriptor =
-        getDescriptor().getMessageType(46);
+        getDescriptor().getMessageType(54);
     internal_static_google_cloud_networkconnectivity_v1_RouterApplianceInstance_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_networkconnectivity_v1_RouterApplianceInstance_descriptor,
@@ -1424,7 +1753,7 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
               "VirtualMachine", "IpAddress",
             });
     internal_static_google_cloud_networkconnectivity_v1_LocationMetadata_descriptor =
-        getDescriptor().getMessageType(47);
+        getDescriptor().getMessageType(55);
     internal_static_google_cloud_networkconnectivity_v1_LocationMetadata_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_networkconnectivity_v1_LocationMetadata_descriptor,
@@ -1432,7 +1761,7 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
               "LocationFeatures",
             });
     internal_static_google_cloud_networkconnectivity_v1_NextHopVpcNetwork_descriptor =
-        getDescriptor().getMessageType(48);
+        getDescriptor().getMessageType(56);
     internal_static_google_cloud_networkconnectivity_v1_NextHopVpcNetwork_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_networkconnectivity_v1_NextHopVpcNetwork_descriptor,
@@ -1440,7 +1769,7 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
               "Uri",
             });
     internal_static_google_cloud_networkconnectivity_v1_NextHopVPNTunnel_descriptor =
-        getDescriptor().getMessageType(49);
+        getDescriptor().getMessageType(57);
     internal_static_google_cloud_networkconnectivity_v1_NextHopVPNTunnel_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_networkconnectivity_v1_NextHopVPNTunnel_descriptor,
@@ -1448,7 +1777,7 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
               "Uri", "VpcNetwork", "SiteToSiteDataTransfer",
             });
     internal_static_google_cloud_networkconnectivity_v1_NextHopRouterApplianceInstance_descriptor =
-        getDescriptor().getMessageType(50);
+        getDescriptor().getMessageType(58);
     internal_static_google_cloud_networkconnectivity_v1_NextHopRouterApplianceInstance_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_networkconnectivity_v1_NextHopRouterApplianceInstance_descriptor,
@@ -1456,15 +1785,23 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
               "Uri", "VpcNetwork", "SiteToSiteDataTransfer",
             });
     internal_static_google_cloud_networkconnectivity_v1_NextHopInterconnectAttachment_descriptor =
-        getDescriptor().getMessageType(51);
+        getDescriptor().getMessageType(59);
     internal_static_google_cloud_networkconnectivity_v1_NextHopInterconnectAttachment_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_networkconnectivity_v1_NextHopInterconnectAttachment_descriptor,
             new java.lang.String[] {
               "Uri", "VpcNetwork", "SiteToSiteDataTransfer",
             });
+    internal_static_google_cloud_networkconnectivity_v1_NextHopSpoke_descriptor =
+        getDescriptor().getMessageType(60);
+    internal_static_google_cloud_networkconnectivity_v1_NextHopSpoke_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_networkconnectivity_v1_NextHopSpoke_descriptor,
+            new java.lang.String[] {
+              "Uri", "SiteToSiteDataTransfer",
+            });
     internal_static_google_cloud_networkconnectivity_v1_SpokeSummary_descriptor =
-        getDescriptor().getMessageType(52);
+        getDescriptor().getMessageType(61);
     internal_static_google_cloud_networkconnectivity_v1_SpokeSummary_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_networkconnectivity_v1_SpokeSummary_descriptor,
@@ -1499,7 +1836,7 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
               "StateReasonCode", "Count",
             });
     internal_static_google_cloud_networkconnectivity_v1_GetGroupRequest_descriptor =
-        getDescriptor().getMessageType(53);
+        getDescriptor().getMessageType(62);
     internal_static_google_cloud_networkconnectivity_v1_GetGroupRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_networkconnectivity_v1_GetGroupRequest_descriptor,
@@ -1507,7 +1844,7 @@ public final class HubProto extends com.google.protobuf.GeneratedFile {
               "Name",
             });
     internal_static_google_cloud_networkconnectivity_v1_UpdateGroupRequest_descriptor =
-        getDescriptor().getMessageType(54);
+        getDescriptor().getMessageType(63);
     internal_static_google_cloud_networkconnectivity_v1_UpdateGroupRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_networkconnectivity_v1_UpdateGroupRequest_descriptor,

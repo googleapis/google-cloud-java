@@ -1079,6 +1079,129 @@ public final class ChatServiceGrpc {
   }
 
   private static volatile io.grpc.MethodDescriptor<
+          com.google.chat.v1.ListMessagePinsRequest, com.google.chat.v1.ListMessagePinsResponse>
+      getListMessagePinsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListMessagePins",
+      requestType = com.google.chat.v1.ListMessagePinsRequest.class,
+      responseType = com.google.chat.v1.ListMessagePinsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.chat.v1.ListMessagePinsRequest, com.google.chat.v1.ListMessagePinsResponse>
+      getListMessagePinsMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.chat.v1.ListMessagePinsRequest, com.google.chat.v1.ListMessagePinsResponse>
+        getListMessagePinsMethod;
+    if ((getListMessagePinsMethod = ChatServiceGrpc.getListMessagePinsMethod) == null) {
+      synchronized (ChatServiceGrpc.class) {
+        if ((getListMessagePinsMethod = ChatServiceGrpc.getListMessagePinsMethod) == null) {
+          ChatServiceGrpc.getListMessagePinsMethod =
+              getListMessagePinsMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.chat.v1.ListMessagePinsRequest,
+                          com.google.chat.v1.ListMessagePinsResponse>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ListMessagePins"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.chat.v1.ListMessagePinsRequest.getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.chat.v1.ListMessagePinsResponse.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new ChatServiceMethodDescriptorSupplier("ListMessagePins"))
+                      .build();
+        }
+      }
+    }
+    return getListMessagePinsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.chat.v1.CreateMessagePinRequest, com.google.chat.v1.MessagePin>
+      getCreateMessagePinMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "CreateMessagePin",
+      requestType = com.google.chat.v1.CreateMessagePinRequest.class,
+      responseType = com.google.chat.v1.MessagePin.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.chat.v1.CreateMessagePinRequest, com.google.chat.v1.MessagePin>
+      getCreateMessagePinMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.chat.v1.CreateMessagePinRequest, com.google.chat.v1.MessagePin>
+        getCreateMessagePinMethod;
+    if ((getCreateMessagePinMethod = ChatServiceGrpc.getCreateMessagePinMethod) == null) {
+      synchronized (ChatServiceGrpc.class) {
+        if ((getCreateMessagePinMethod = ChatServiceGrpc.getCreateMessagePinMethod) == null) {
+          ChatServiceGrpc.getCreateMessagePinMethod =
+              getCreateMessagePinMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.chat.v1.CreateMessagePinRequest, com.google.chat.v1.MessagePin>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(generateFullMethodName(SERVICE_NAME, "CreateMessagePin"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.chat.v1.CreateMessagePinRequest.getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.chat.v1.MessagePin.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new ChatServiceMethodDescriptorSupplier("CreateMessagePin"))
+                      .build();
+        }
+      }
+    }
+    return getCreateMessagePinMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.chat.v1.DeleteMessagePinRequest, com.google.protobuf.Empty>
+      getDeleteMessagePinMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "DeleteMessagePin",
+      requestType = com.google.chat.v1.DeleteMessagePinRequest.class,
+      responseType = com.google.protobuf.Empty.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.chat.v1.DeleteMessagePinRequest, com.google.protobuf.Empty>
+      getDeleteMessagePinMethod() {
+    io.grpc.MethodDescriptor<com.google.chat.v1.DeleteMessagePinRequest, com.google.protobuf.Empty>
+        getDeleteMessagePinMethod;
+    if ((getDeleteMessagePinMethod = ChatServiceGrpc.getDeleteMessagePinMethod) == null) {
+      synchronized (ChatServiceGrpc.class) {
+        if ((getDeleteMessagePinMethod = ChatServiceGrpc.getDeleteMessagePinMethod) == null) {
+          ChatServiceGrpc.getDeleteMessagePinMethod =
+              getDeleteMessagePinMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.chat.v1.DeleteMessagePinRequest, com.google.protobuf.Empty>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(generateFullMethodName(SERVICE_NAME, "DeleteMessagePin"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.chat.v1.DeleteMessagePinRequest.getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.protobuf.Empty.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new ChatServiceMethodDescriptorSupplier("DeleteMessagePin"))
+                      .build();
+        }
+      }
+    }
+    return getDeleteMessagePinMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
           com.google.chat.v1.CreateCustomEmojiRequest, com.google.chat.v1.CustomEmoji>
       getCreateCustomEmojiMethod;
 
@@ -1326,6 +1449,50 @@ public final class ChatServiceGrpc {
       }
     }
     return getUpdateSpaceReadStateMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.chat.v1.UpdateThreadReadStateRequest, com.google.chat.v1.ThreadReadState>
+      getUpdateThreadReadStateMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "UpdateThreadReadState",
+      requestType = com.google.chat.v1.UpdateThreadReadStateRequest.class,
+      responseType = com.google.chat.v1.ThreadReadState.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.chat.v1.UpdateThreadReadStateRequest, com.google.chat.v1.ThreadReadState>
+      getUpdateThreadReadStateMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.chat.v1.UpdateThreadReadStateRequest, com.google.chat.v1.ThreadReadState>
+        getUpdateThreadReadStateMethod;
+    if ((getUpdateThreadReadStateMethod = ChatServiceGrpc.getUpdateThreadReadStateMethod) == null) {
+      synchronized (ChatServiceGrpc.class) {
+        if ((getUpdateThreadReadStateMethod = ChatServiceGrpc.getUpdateThreadReadStateMethod)
+            == null) {
+          ChatServiceGrpc.getUpdateThreadReadStateMethod =
+              getUpdateThreadReadStateMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.chat.v1.UpdateThreadReadStateRequest,
+                          com.google.chat.v1.ThreadReadState>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(SERVICE_NAME, "UpdateThreadReadState"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.chat.v1.UpdateThreadReadStateRequest.getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.chat.v1.ThreadReadState.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new ChatServiceMethodDescriptorSupplier("UpdateThreadReadState"))
+                      .build();
+        }
+      }
+    }
+    return getUpdateThreadReadStateMethod;
   }
 
   private static volatile io.grpc.MethodDescriptor<
@@ -2039,6 +2206,52 @@ public final class ChatServiceGrpc {
       }
     }
     return getMoveSectionItemMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.chat.v1.ReplaceMessageCardsRequest,
+          com.google.chat.v1.ReplaceMessageCardsResponse>
+      getReplaceMessageCardsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ReplaceMessageCards",
+      requestType = com.google.chat.v1.ReplaceMessageCardsRequest.class,
+      responseType = com.google.chat.v1.ReplaceMessageCardsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.chat.v1.ReplaceMessageCardsRequest,
+          com.google.chat.v1.ReplaceMessageCardsResponse>
+      getReplaceMessageCardsMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.chat.v1.ReplaceMessageCardsRequest,
+            com.google.chat.v1.ReplaceMessageCardsResponse>
+        getReplaceMessageCardsMethod;
+    if ((getReplaceMessageCardsMethod = ChatServiceGrpc.getReplaceMessageCardsMethod) == null) {
+      synchronized (ChatServiceGrpc.class) {
+        if ((getReplaceMessageCardsMethod = ChatServiceGrpc.getReplaceMessageCardsMethod) == null) {
+          ChatServiceGrpc.getReplaceMessageCardsMethod =
+              getReplaceMessageCardsMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.chat.v1.ReplaceMessageCardsRequest,
+                          com.google.chat.v1.ReplaceMessageCardsResponse>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(SERVICE_NAME, "ReplaceMessageCards"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.chat.v1.ReplaceMessageCardsRequest.getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.chat.v1.ReplaceMessageCardsResponse.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new ChatServiceMethodDescriptorSupplier("ReplaceMessageCards"))
+                      .build();
+        }
+      }
+    }
+    return getReplaceMessageCardsMethod;
   }
 
   /** Creates a new async stub that supports all call types for the service */
@@ -3030,6 +3243,70 @@ public final class ChatServiceGrpc {
      *
      *
      * <pre>
+     * Lists message pins in a space. Users can pin important messages in spaces
+     * for easy access. For more information, see [Pin or unpin a conversation in
+     * Google Chat](https://support.google.com/chat/answer/15622437).
+     * Requires [user
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+     * with one of the following [authorization
+     * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.spaces.pins.readonly`
+     *   - `https://www.googleapis.com/auth/chat.spaces.pins`
+     *   - `https://www.googleapis.com/auth/chat.spaces.readonly`
+     *   - `https://www.googleapis.com/auth/chat.spaces`
+     * </pre>
+     */
+    default void listMessagePins(
+        com.google.chat.v1.ListMessagePinsRequest request,
+        io.grpc.stub.StreamObserver<com.google.chat.v1.ListMessagePinsResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getListMessagePinsMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Creates a message pin.
+     * Requires [user
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+     * with one of the following [authorization
+     * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.spaces.pins`
+     *   - `https://www.googleapis.com/auth/chat.spaces`
+     * </pre>
+     */
+    default void createMessagePin(
+        com.google.chat.v1.CreateMessagePinRequest request,
+        io.grpc.stub.StreamObserver<com.google.chat.v1.MessagePin> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getCreateMessagePinMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Deletes a message pin.
+     * Requires [user
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+     * with one of the following [authorization
+     * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.spaces.pins`
+     *   - `https://www.googleapis.com/auth/chat.spaces`
+     * </pre>
+     */
+    default void deleteMessagePin(
+        com.google.chat.v1.DeleteMessagePinRequest request,
+        io.grpc.stub.StreamObserver<com.google.protobuf.Empty> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getDeleteMessagePinMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * Creates a custom emoji.
      * Custom emojis are only available for Google Workspace accounts, and the
      * administrator must turn custom emojis on for the organization. For more
@@ -3174,6 +3451,27 @@ public final class ChatServiceGrpc {
         io.grpc.stub.StreamObserver<com.google.chat.v1.SpaceReadState> responseObserver) {
       io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
           getUpdateSpaceReadStateMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Updates a user's read state within a thread, used to identify read and
+     * unread messages. For an example, see [Update a user's thread read
+     * state](https://developers.google.com/workspace/chat/update-thread-read-state).
+     * Requires [user
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+     * with the [authorization
+     * scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.users.readstate`
+     * </pre>
+     */
+    default void updateThreadReadState(
+        com.google.chat.v1.UpdateThreadReadStateRequest request,
+        io.grpc.stub.StreamObserver<com.google.chat.v1.ThreadReadState> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getUpdateThreadReadStateMethod(), responseObserver);
     }
 
     /**
@@ -3607,6 +3905,30 @@ public final class ChatServiceGrpc {
         io.grpc.stub.StreamObserver<com.google.chat.v1.MoveSectionItemResponse> responseObserver) {
       io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
           getMoveSectionItemMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Replaces the cards included in a message.
+     * A Chat app can only replace cards on a human-created message if the message
+     * already contains cards, and the cards were created by the app.
+     * If the app replaces the cards with an empty list, the cards are removed.
+     * After removing the cards, the app cannot add cards back to the message.
+     * Requires [app
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+     * with the [authorization
+     * scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.bot`
+     * </pre>
+     */
+    default void replaceMessageCards(
+        com.google.chat.v1.ReplaceMessageCardsRequest request,
+        io.grpc.stub.StreamObserver<com.google.chat.v1.ReplaceMessageCardsResponse>
+            responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getReplaceMessageCardsMethod(), responseObserver);
     }
   }
 
@@ -4620,6 +4942,76 @@ public final class ChatServiceGrpc {
      *
      *
      * <pre>
+     * Lists message pins in a space. Users can pin important messages in spaces
+     * for easy access. For more information, see [Pin or unpin a conversation in
+     * Google Chat](https://support.google.com/chat/answer/15622437).
+     * Requires [user
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+     * with one of the following [authorization
+     * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.spaces.pins.readonly`
+     *   - `https://www.googleapis.com/auth/chat.spaces.pins`
+     *   - `https://www.googleapis.com/auth/chat.spaces.readonly`
+     *   - `https://www.googleapis.com/auth/chat.spaces`
+     * </pre>
+     */
+    public void listMessagePins(
+        com.google.chat.v1.ListMessagePinsRequest request,
+        io.grpc.stub.StreamObserver<com.google.chat.v1.ListMessagePinsResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListMessagePinsMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Creates a message pin.
+     * Requires [user
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+     * with one of the following [authorization
+     * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.spaces.pins`
+     *   - `https://www.googleapis.com/auth/chat.spaces`
+     * </pre>
+     */
+    public void createMessagePin(
+        com.google.chat.v1.CreateMessagePinRequest request,
+        io.grpc.stub.StreamObserver<com.google.chat.v1.MessagePin> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getCreateMessagePinMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Deletes a message pin.
+     * Requires [user
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+     * with one of the following [authorization
+     * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.spaces.pins`
+     *   - `https://www.googleapis.com/auth/chat.spaces`
+     * </pre>
+     */
+    public void deleteMessagePin(
+        com.google.chat.v1.DeleteMessagePinRequest request,
+        io.grpc.stub.StreamObserver<com.google.protobuf.Empty> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getDeleteMessagePinMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * Creates a custom emoji.
      * Custom emojis are only available for Google Workspace accounts, and the
      * administrator must turn custom emojis on for the organization. For more
@@ -4774,6 +5166,29 @@ public final class ChatServiceGrpc {
         io.grpc.stub.StreamObserver<com.google.chat.v1.SpaceReadState> responseObserver) {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
           getChannel().newCall(getUpdateSpaceReadStateMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Updates a user's read state within a thread, used to identify read and
+     * unread messages. For an example, see [Update a user's thread read
+     * state](https://developers.google.com/workspace/chat/update-thread-read-state).
+     * Requires [user
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+     * with the [authorization
+     * scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.users.readstate`
+     * </pre>
+     */
+    public void updateThreadReadState(
+        com.google.chat.v1.UpdateThreadReadStateRequest request,
+        io.grpc.stub.StreamObserver<com.google.chat.v1.ThreadReadState> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getUpdateThreadReadStateMethod(), getCallOptions()),
           request,
           responseObserver);
     }
@@ -5240,6 +5655,32 @@ public final class ChatServiceGrpc {
         io.grpc.stub.StreamObserver<com.google.chat.v1.MoveSectionItemResponse> responseObserver) {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
           getChannel().newCall(getMoveSectionItemMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Replaces the cards included in a message.
+     * A Chat app can only replace cards on a human-created message if the message
+     * already contains cards, and the cards were created by the app.
+     * If the app replaces the cards with an empty list, the cards are removed.
+     * After removing the cards, the app cannot add cards back to the message.
+     * Requires [app
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+     * with the [authorization
+     * scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.bot`
+     * </pre>
+     */
+    public void replaceMessageCards(
+        com.google.chat.v1.ReplaceMessageCardsRequest request,
+        io.grpc.stub.StreamObserver<com.google.chat.v1.ReplaceMessageCardsResponse>
+            responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getReplaceMessageCardsMethod(), getCallOptions()),
           request,
           responseObserver);
     }
@@ -6168,6 +6609,67 @@ public final class ChatServiceGrpc {
      *
      *
      * <pre>
+     * Lists message pins in a space. Users can pin important messages in spaces
+     * for easy access. For more information, see [Pin or unpin a conversation in
+     * Google Chat](https://support.google.com/chat/answer/15622437).
+     * Requires [user
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+     * with one of the following [authorization
+     * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.spaces.pins.readonly`
+     *   - `https://www.googleapis.com/auth/chat.spaces.pins`
+     *   - `https://www.googleapis.com/auth/chat.spaces.readonly`
+     *   - `https://www.googleapis.com/auth/chat.spaces`
+     * </pre>
+     */
+    public com.google.chat.v1.ListMessagePinsResponse listMessagePins(
+        com.google.chat.v1.ListMessagePinsRequest request) throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getListMessagePinsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Creates a message pin.
+     * Requires [user
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+     * with one of the following [authorization
+     * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.spaces.pins`
+     *   - `https://www.googleapis.com/auth/chat.spaces`
+     * </pre>
+     */
+    public com.google.chat.v1.MessagePin createMessagePin(
+        com.google.chat.v1.CreateMessagePinRequest request) throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getCreateMessagePinMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Deletes a message pin.
+     * Requires [user
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+     * with one of the following [authorization
+     * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.spaces.pins`
+     *   - `https://www.googleapis.com/auth/chat.spaces`
+     * </pre>
+     */
+    public com.google.protobuf.Empty deleteMessagePin(
+        com.google.chat.v1.DeleteMessagePinRequest request) throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getDeleteMessagePinMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * Creates a custom emoji.
      * Custom emojis are only available for Google Workspace accounts, and the
      * administrator must turn custom emojis on for the organization. For more
@@ -6306,6 +6808,26 @@ public final class ChatServiceGrpc {
         com.google.chat.v1.UpdateSpaceReadStateRequest request) throws io.grpc.StatusException {
       return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
           getChannel(), getUpdateSpaceReadStateMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Updates a user's read state within a thread, used to identify read and
+     * unread messages. For an example, see [Update a user's thread read
+     * state](https://developers.google.com/workspace/chat/update-thread-read-state).
+     * Requires [user
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+     * with the [authorization
+     * scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.users.readstate`
+     * </pre>
+     */
+    public com.google.chat.v1.ThreadReadState updateThreadReadState(
+        com.google.chat.v1.UpdateThreadReadStateRequest request) throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getUpdateThreadReadStateMethod(), getCallOptions(), request);
     }
 
     /**
@@ -6725,6 +7247,28 @@ public final class ChatServiceGrpc {
         com.google.chat.v1.MoveSectionItemRequest request) throws io.grpc.StatusException {
       return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
           getChannel(), getMoveSectionItemMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Replaces the cards included in a message.
+     * A Chat app can only replace cards on a human-created message if the message
+     * already contains cards, and the cards were created by the app.
+     * If the app replaces the cards with an empty list, the cards are removed.
+     * After removing the cards, the app cannot add cards back to the message.
+     * Requires [app
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+     * with the [authorization
+     * scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.bot`
+     * </pre>
+     */
+    public com.google.chat.v1.ReplaceMessageCardsResponse replaceMessageCards(
+        com.google.chat.v1.ReplaceMessageCardsRequest request) throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getReplaceMessageCardsMethod(), getCallOptions(), request);
     }
   }
 
@@ -7645,6 +8189,67 @@ public final class ChatServiceGrpc {
      *
      *
      * <pre>
+     * Lists message pins in a space. Users can pin important messages in spaces
+     * for easy access. For more information, see [Pin or unpin a conversation in
+     * Google Chat](https://support.google.com/chat/answer/15622437).
+     * Requires [user
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+     * with one of the following [authorization
+     * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.spaces.pins.readonly`
+     *   - `https://www.googleapis.com/auth/chat.spaces.pins`
+     *   - `https://www.googleapis.com/auth/chat.spaces.readonly`
+     *   - `https://www.googleapis.com/auth/chat.spaces`
+     * </pre>
+     */
+    public com.google.chat.v1.ListMessagePinsResponse listMessagePins(
+        com.google.chat.v1.ListMessagePinsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListMessagePinsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Creates a message pin.
+     * Requires [user
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+     * with one of the following [authorization
+     * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.spaces.pins`
+     *   - `https://www.googleapis.com/auth/chat.spaces`
+     * </pre>
+     */
+    public com.google.chat.v1.MessagePin createMessagePin(
+        com.google.chat.v1.CreateMessagePinRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getCreateMessagePinMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Deletes a message pin.
+     * Requires [user
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+     * with one of the following [authorization
+     * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.spaces.pins`
+     *   - `https://www.googleapis.com/auth/chat.spaces`
+     * </pre>
+     */
+    public com.google.protobuf.Empty deleteMessagePin(
+        com.google.chat.v1.DeleteMessagePinRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getDeleteMessagePinMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * Creates a custom emoji.
      * Custom emojis are only available for Google Workspace accounts, and the
      * administrator must turn custom emojis on for the organization. For more
@@ -7783,6 +8388,26 @@ public final class ChatServiceGrpc {
         com.google.chat.v1.UpdateSpaceReadStateRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getUpdateSpaceReadStateMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Updates a user's read state within a thread, used to identify read and
+     * unread messages. For an example, see [Update a user's thread read
+     * state](https://developers.google.com/workspace/chat/update-thread-read-state).
+     * Requires [user
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+     * with the [authorization
+     * scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.users.readstate`
+     * </pre>
+     */
+    public com.google.chat.v1.ThreadReadState updateThreadReadState(
+        com.google.chat.v1.UpdateThreadReadStateRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getUpdateThreadReadStateMethod(), getCallOptions(), request);
     }
 
     /**
@@ -8200,6 +8825,28 @@ public final class ChatServiceGrpc {
         com.google.chat.v1.MoveSectionItemRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getMoveSectionItemMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Replaces the cards included in a message.
+     * A Chat app can only replace cards on a human-created message if the message
+     * already contains cards, and the cards were created by the app.
+     * If the app replaces the cards with an empty list, the cards are removed.
+     * After removing the cards, the app cannot add cards back to the message.
+     * Requires [app
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+     * with the [authorization
+     * scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.bot`
+     * </pre>
+     */
+    public com.google.chat.v1.ReplaceMessageCardsResponse replaceMessageCards(
+        com.google.chat.v1.ReplaceMessageCardsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getReplaceMessageCardsMethod(), getCallOptions(), request);
     }
   }
 
@@ -9134,6 +9781,68 @@ public final class ChatServiceGrpc {
      *
      *
      * <pre>
+     * Lists message pins in a space. Users can pin important messages in spaces
+     * for easy access. For more information, see [Pin or unpin a conversation in
+     * Google Chat](https://support.google.com/chat/answer/15622437).
+     * Requires [user
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+     * with one of the following [authorization
+     * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.spaces.pins.readonly`
+     *   - `https://www.googleapis.com/auth/chat.spaces.pins`
+     *   - `https://www.googleapis.com/auth/chat.spaces.readonly`
+     *   - `https://www.googleapis.com/auth/chat.spaces`
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<
+            com.google.chat.v1.ListMessagePinsResponse>
+        listMessagePins(com.google.chat.v1.ListMessagePinsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListMessagePinsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Creates a message pin.
+     * Requires [user
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+     * with one of the following [authorization
+     * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.spaces.pins`
+     *   - `https://www.googleapis.com/auth/chat.spaces`
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.google.chat.v1.MessagePin>
+        createMessagePin(com.google.chat.v1.CreateMessagePinRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getCreateMessagePinMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Deletes a message pin.
+     * Requires [user
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+     * with one of the following [authorization
+     * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.spaces.pins`
+     *   - `https://www.googleapis.com/auth/chat.spaces`
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.google.protobuf.Empty>
+        deleteMessagePin(com.google.chat.v1.DeleteMessagePinRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getDeleteMessagePinMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * Creates a custom emoji.
      * Custom emojis are only available for Google Workspace accounts, and the
      * administrator must turn custom emojis on for the organization. For more
@@ -9273,6 +9982,26 @@ public final class ChatServiceGrpc {
         updateSpaceReadState(com.google.chat.v1.UpdateSpaceReadStateRequest request) {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
           getChannel().newCall(getUpdateSpaceReadStateMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Updates a user's read state within a thread, used to identify read and
+     * unread messages. For an example, see [Update a user's thread read
+     * state](https://developers.google.com/workspace/chat/update-thread-read-state).
+     * Requires [user
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+     * with the [authorization
+     * scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.users.readstate`
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.google.chat.v1.ThreadReadState>
+        updateThreadReadState(com.google.chat.v1.UpdateThreadReadStateRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getUpdateThreadReadStateMethod(), getCallOptions()), request);
     }
 
     /**
@@ -9700,6 +10429,29 @@ public final class ChatServiceGrpc {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
           getChannel().newCall(getMoveSectionItemMethod(), getCallOptions()), request);
     }
+
+    /**
+     *
+     *
+     * <pre>
+     * Replaces the cards included in a message.
+     * A Chat app can only replace cards on a human-created message if the message
+     * already contains cards, and the cards were created by the app.
+     * If the app replaces the cards with an empty list, the cards are removed.
+     * After removing the cards, the app cannot add cards back to the message.
+     * Requires [app
+     * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+     * with the [authorization
+     * scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+     *   - `https://www.googleapis.com/auth/chat.bot`
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<
+            com.google.chat.v1.ReplaceMessageCardsResponse>
+        replaceMessageCards(com.google.chat.v1.ReplaceMessageCardsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getReplaceMessageCardsMethod(), getCallOptions()), request);
+    }
   }
 
   private static final int METHODID_CREATE_MESSAGE = 0;
@@ -9728,29 +10480,34 @@ public final class ChatServiceGrpc {
   private static final int METHODID_CREATE_REACTION = 23;
   private static final int METHODID_LIST_REACTIONS = 24;
   private static final int METHODID_DELETE_REACTION = 25;
-  private static final int METHODID_CREATE_CUSTOM_EMOJI = 26;
-  private static final int METHODID_GET_CUSTOM_EMOJI = 27;
-  private static final int METHODID_LIST_CUSTOM_EMOJIS = 28;
-  private static final int METHODID_DELETE_CUSTOM_EMOJI = 29;
-  private static final int METHODID_GET_SPACE_READ_STATE = 30;
-  private static final int METHODID_UPDATE_SPACE_READ_STATE = 31;
-  private static final int METHODID_GET_THREAD_READ_STATE = 32;
-  private static final int METHODID_GET_AVAILABILITY = 33;
-  private static final int METHODID_MARK_AS_ACTIVE = 34;
-  private static final int METHODID_MARK_AS_AWAY = 35;
-  private static final int METHODID_MARK_AS_DO_NOT_DISTURB = 36;
-  private static final int METHODID_UPDATE_AVAILABILITY = 37;
-  private static final int METHODID_GET_SPACE_EVENT = 38;
-  private static final int METHODID_LIST_SPACE_EVENTS = 39;
-  private static final int METHODID_GET_SPACE_NOTIFICATION_SETTING = 40;
-  private static final int METHODID_UPDATE_SPACE_NOTIFICATION_SETTING = 41;
-  private static final int METHODID_CREATE_SECTION = 42;
-  private static final int METHODID_DELETE_SECTION = 43;
-  private static final int METHODID_UPDATE_SECTION = 44;
-  private static final int METHODID_LIST_SECTIONS = 45;
-  private static final int METHODID_POSITION_SECTION = 46;
-  private static final int METHODID_LIST_SECTION_ITEMS = 47;
-  private static final int METHODID_MOVE_SECTION_ITEM = 48;
+  private static final int METHODID_LIST_MESSAGE_PINS = 26;
+  private static final int METHODID_CREATE_MESSAGE_PIN = 27;
+  private static final int METHODID_DELETE_MESSAGE_PIN = 28;
+  private static final int METHODID_CREATE_CUSTOM_EMOJI = 29;
+  private static final int METHODID_GET_CUSTOM_EMOJI = 30;
+  private static final int METHODID_LIST_CUSTOM_EMOJIS = 31;
+  private static final int METHODID_DELETE_CUSTOM_EMOJI = 32;
+  private static final int METHODID_GET_SPACE_READ_STATE = 33;
+  private static final int METHODID_UPDATE_SPACE_READ_STATE = 34;
+  private static final int METHODID_UPDATE_THREAD_READ_STATE = 35;
+  private static final int METHODID_GET_THREAD_READ_STATE = 36;
+  private static final int METHODID_GET_AVAILABILITY = 37;
+  private static final int METHODID_MARK_AS_ACTIVE = 38;
+  private static final int METHODID_MARK_AS_AWAY = 39;
+  private static final int METHODID_MARK_AS_DO_NOT_DISTURB = 40;
+  private static final int METHODID_UPDATE_AVAILABILITY = 41;
+  private static final int METHODID_GET_SPACE_EVENT = 42;
+  private static final int METHODID_LIST_SPACE_EVENTS = 43;
+  private static final int METHODID_GET_SPACE_NOTIFICATION_SETTING = 44;
+  private static final int METHODID_UPDATE_SPACE_NOTIFICATION_SETTING = 45;
+  private static final int METHODID_CREATE_SECTION = 46;
+  private static final int METHODID_DELETE_SECTION = 47;
+  private static final int METHODID_UPDATE_SECTION = 48;
+  private static final int METHODID_LIST_SECTIONS = 49;
+  private static final int METHODID_POSITION_SECTION = 50;
+  private static final int METHODID_LIST_SECTION_ITEMS = 51;
+  private static final int METHODID_MOVE_SECTION_ITEM = 52;
+  private static final int METHODID_REPLACE_MESSAGE_CARDS = 53;
 
   private static final class MethodHandlers<Req, Resp>
       implements io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -9908,6 +10665,22 @@ public final class ChatServiceGrpc {
               (com.google.chat.v1.DeleteReactionRequest) request,
               (io.grpc.stub.StreamObserver<com.google.protobuf.Empty>) responseObserver);
           break;
+        case METHODID_LIST_MESSAGE_PINS:
+          serviceImpl.listMessagePins(
+              (com.google.chat.v1.ListMessagePinsRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.chat.v1.ListMessagePinsResponse>)
+                  responseObserver);
+          break;
+        case METHODID_CREATE_MESSAGE_PIN:
+          serviceImpl.createMessagePin(
+              (com.google.chat.v1.CreateMessagePinRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.chat.v1.MessagePin>) responseObserver);
+          break;
+        case METHODID_DELETE_MESSAGE_PIN:
+          serviceImpl.deleteMessagePin(
+              (com.google.chat.v1.DeleteMessagePinRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.protobuf.Empty>) responseObserver);
+          break;
         case METHODID_CREATE_CUSTOM_EMOJI:
           serviceImpl.createCustomEmoji(
               (com.google.chat.v1.CreateCustomEmojiRequest) request,
@@ -9938,6 +10711,11 @@ public final class ChatServiceGrpc {
           serviceImpl.updateSpaceReadState(
               (com.google.chat.v1.UpdateSpaceReadStateRequest) request,
               (io.grpc.stub.StreamObserver<com.google.chat.v1.SpaceReadState>) responseObserver);
+          break;
+        case METHODID_UPDATE_THREAD_READ_STATE:
+          serviceImpl.updateThreadReadState(
+              (com.google.chat.v1.UpdateThreadReadStateRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.chat.v1.ThreadReadState>) responseObserver);
           break;
         case METHODID_GET_THREAD_READ_STATE:
           serviceImpl.getThreadReadState(
@@ -10029,6 +10807,12 @@ public final class ChatServiceGrpc {
           serviceImpl.moveSectionItem(
               (com.google.chat.v1.MoveSectionItemRequest) request,
               (io.grpc.stub.StreamObserver<com.google.chat.v1.MoveSectionItemResponse>)
+                  responseObserver);
+          break;
+        case METHODID_REPLACE_MESSAGE_CARDS:
+          serviceImpl.replaceMessageCards(
+              (com.google.chat.v1.ReplaceMessageCardsRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.chat.v1.ReplaceMessageCardsResponse>)
                   responseObserver);
           break;
         default:
@@ -10205,6 +10989,25 @@ public final class ChatServiceGrpc {
                     com.google.chat.v1.DeleteReactionRequest, com.google.protobuf.Empty>(
                     service, METHODID_DELETE_REACTION)))
         .addMethod(
+            getListMessagePinsMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.chat.v1.ListMessagePinsRequest,
+                    com.google.chat.v1.ListMessagePinsResponse>(
+                    service, METHODID_LIST_MESSAGE_PINS)))
+        .addMethod(
+            getCreateMessagePinMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.chat.v1.CreateMessagePinRequest, com.google.chat.v1.MessagePin>(
+                    service, METHODID_CREATE_MESSAGE_PIN)))
+        .addMethod(
+            getDeleteMessagePinMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.chat.v1.DeleteMessagePinRequest, com.google.protobuf.Empty>(
+                    service, METHODID_DELETE_MESSAGE_PIN)))
+        .addMethod(
             getCreateCustomEmojiMethod(),
             io.grpc.stub.ServerCalls.asyncUnaryCall(
                 new MethodHandlers<
@@ -10241,6 +11044,13 @@ public final class ChatServiceGrpc {
                 new MethodHandlers<
                     com.google.chat.v1.UpdateSpaceReadStateRequest,
                     com.google.chat.v1.SpaceReadState>(service, METHODID_UPDATE_SPACE_READ_STATE)))
+        .addMethod(
+            getUpdateThreadReadStateMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.chat.v1.UpdateThreadReadStateRequest,
+                    com.google.chat.v1.ThreadReadState>(
+                    service, METHODID_UPDATE_THREAD_READ_STATE)))
         .addMethod(
             getGetThreadReadStateMethod(),
             io.grpc.stub.ServerCalls.asyncUnaryCall(
@@ -10349,6 +11159,13 @@ public final class ChatServiceGrpc {
                     com.google.chat.v1.MoveSectionItemRequest,
                     com.google.chat.v1.MoveSectionItemResponse>(
                     service, METHODID_MOVE_SECTION_ITEM)))
+        .addMethod(
+            getReplaceMessageCardsMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.chat.v1.ReplaceMessageCardsRequest,
+                    com.google.chat.v1.ReplaceMessageCardsResponse>(
+                    service, METHODID_REPLACE_MESSAGE_CARDS)))
         .build();
   }
 
@@ -10426,12 +11243,16 @@ public final class ChatServiceGrpc {
                       .addMethod(getCreateReactionMethod())
                       .addMethod(getListReactionsMethod())
                       .addMethod(getDeleteReactionMethod())
+                      .addMethod(getListMessagePinsMethod())
+                      .addMethod(getCreateMessagePinMethod())
+                      .addMethod(getDeleteMessagePinMethod())
                       .addMethod(getCreateCustomEmojiMethod())
                       .addMethod(getGetCustomEmojiMethod())
                       .addMethod(getListCustomEmojisMethod())
                       .addMethod(getDeleteCustomEmojiMethod())
                       .addMethod(getGetSpaceReadStateMethod())
                       .addMethod(getUpdateSpaceReadStateMethod())
+                      .addMethod(getUpdateThreadReadStateMethod())
                       .addMethod(getGetThreadReadStateMethod())
                       .addMethod(getGetAvailabilityMethod())
                       .addMethod(getMarkAsActiveMethod())
@@ -10449,6 +11270,7 @@ public final class ChatServiceGrpc {
                       .addMethod(getPositionSectionMethod())
                       .addMethod(getListSectionItemsMethod())
                       .addMethod(getMoveSectionItemMethod())
+                      .addMethod(getReplaceMessageCardsMethod())
                       .build();
         }
       }

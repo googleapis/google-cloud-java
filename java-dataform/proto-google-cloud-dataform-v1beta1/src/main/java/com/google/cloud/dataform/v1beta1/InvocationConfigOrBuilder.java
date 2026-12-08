@@ -220,6 +220,54 @@ public interface InvocationConfigOrBuilder
    *
    *
    * <pre>
+   * Optional. Configuration for end user authentication.
+   * Do not set if `service_account` is used.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.dataform.v1beta1.InvocationConfig.EndUserAuthenticationConfig end_user_auth_config = 7 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the endUserAuthConfig field is set.
+   */
+  boolean hasEndUserAuthConfig();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Configuration for end user authentication.
+   * Do not set if `service_account` is used.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.dataform.v1beta1.InvocationConfig.EndUserAuthenticationConfig end_user_auth_config = 7 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The endUserAuthConfig.
+   */
+  com.google.cloud.dataform.v1beta1.InvocationConfig.EndUserAuthenticationConfig
+      getEndUserAuthConfig();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Configuration for end user authentication.
+   * Do not set if `service_account` is used.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.dataform.v1beta1.InvocationConfig.EndUserAuthenticationConfig end_user_auth_config = 7 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.cloud.dataform.v1beta1.InvocationConfig.EndUserAuthenticationConfigOrBuilder
+      getEndUserAuthConfigOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
    * Optional. Specifies the priority for query execution in BigQuery.
    * More information can be found at
    * https://cloud.google.com/bigquery/docs/running-queries#queries.
@@ -266,4 +314,145 @@ public interface InvocationConfigOrBuilder
    * @return The queryPriority.
    */
   com.google.cloud.dataform.v1beta1.InvocationConfig.QueryPriority getQueryPriority();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Maximum number of actions that can be executed concurrently.
+   * </pre>
+   *
+   * <code>optional int32 concurrent_actions_limit = 10 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the concurrentActionsLimit field is set.
+   */
+  boolean hasConcurrentActionsLimit();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Maximum number of actions that can be executed concurrently.
+   * </pre>
+   *
+   * <code>optional int32 concurrent_actions_limit = 10 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The concurrentActionsLimit.
+   */
+  int getConcurrentActionsLimit();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Override for OpenLineage emission (set on an invocation or a
+   * WorkflowConfig).
+   * </pre>
+   *
+   * <code>
+   * optional .google.cloud.dataform.v1beta1.InvocationConfig.LineageEmissionMode lineage_emission_mode = 11 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the lineageEmissionMode field is set.
+   */
+  boolean hasLineageEmissionMode();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Override for OpenLineage emission (set on an invocation or a
+   * WorkflowConfig).
+   * </pre>
+   *
+   * <code>
+   * optional .google.cloud.dataform.v1beta1.InvocationConfig.LineageEmissionMode lineage_emission_mode = 11 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The enum numeric value on the wire for lineageEmissionMode.
+   */
+  int getLineageEmissionModeValue();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Override for OpenLineage emission (set on an invocation or a
+   * WorkflowConfig).
+   * </pre>
+   *
+   * <code>
+   * optional .google.cloud.dataform.v1beta1.InvocationConfig.LineageEmissionMode lineage_emission_mode = 11 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The lineageEmissionMode.
+   */
+  com.google.cloud.dataform.v1beta1.InvocationConfig.LineageEmissionMode getLineageEmissionMode();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Indicates whether OpenLineage events are emitted for actions
+   * in this workflow invocation. Reflects the resolved emission state (from
+   * `workflow_settings.yaml` and `lineage_emission_mode`).
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.dataform.v1beta1.InvocationConfig.LineageEmissionMode effective_lineage_emission_mode = 12 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The enum numeric value on the wire for effectiveLineageEmissionMode.
+   */
+  int getEffectiveLineageEmissionModeValue();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Indicates whether OpenLineage events are emitted for actions
+   * in this workflow invocation. Reflects the resolved emission state (from
+   * `workflow_settings.yaml` and `lineage_emission_mode`).
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.dataform.v1beta1.InvocationConfig.LineageEmissionMode effective_lineage_emission_mode = 12 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The effectiveLineageEmissionMode.
+   */
+  com.google.cloud.dataform.v1beta1.InvocationConfig.LineageEmissionMode
+      getEffectiveLineageEmissionMode();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Specifies the execution mode for the workflow invocation.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.dataform.v1beta1.InvocationConfig.ExecutionMode execution_mode = 16 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The enum numeric value on the wire for executionMode.
+   */
+  int getExecutionModeValue();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Specifies the execution mode for the workflow invocation.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.dataform.v1beta1.InvocationConfig.ExecutionMode execution_mode = 16 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The executionMode.
+   */
+  com.google.cloud.dataform.v1beta1.InvocationConfig.ExecutionMode getExecutionMode();
 }

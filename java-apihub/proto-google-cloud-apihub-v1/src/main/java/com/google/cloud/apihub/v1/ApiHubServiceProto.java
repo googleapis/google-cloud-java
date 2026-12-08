@@ -117,6 +117,14 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_apihub_v1_GetSpecContentsRequest_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_apihub_v1_FetchAdditionalSpecContentRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_apihub_v1_FetchAdditionalSpecContentRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_apihub_v1_FetchAdditionalSpecContentResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_apihub_v1_FetchAdditionalSpecContentResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
       internal_static_google_cloud_apihub_v1_CreateApiOperationRequest_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_apihub_v1_CreateApiOperationRequest_fieldAccessorTable;
@@ -256,6 +264,62 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
       internal_static_google_cloud_apihub_v1_ListExternalApisResponse_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_apihub_v1_ListExternalApisResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_apihub_v1_RetrieveApiViewsRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_apihub_v1_RetrieveApiViewsRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_apihub_v1_ApiView_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_apihub_v1_ApiView_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_apihub_v1_FlattenedApiVersionDeploymentView_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_apihub_v1_FlattenedApiVersionDeploymentView_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_apihub_v1_FlattenedApiVersionOperationDeploymentView_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_apihub_v1_FlattenedApiVersionOperationDeploymentView_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_apihub_v1_RetrieveApiViewsResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_apihub_v1_RetrieveApiViewsResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_apihub_v1_ConfigureAndDeployServerRequest_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_apihub_v1_ConfigureAndDeployServerRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_apihub_v1_McpServerConfig_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_apihub_v1_McpServerConfig_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_apihub_v1_McpServerConfig_McpToolConfig_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_apihub_v1_McpServerConfig_McpToolConfig_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_apihub_v1_ApigeeXTargetDetails_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_apihub_v1_ApigeeXTargetDetails_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_apihub_v1_ApigeeXTargetDetails_MetaData_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_apihub_v1_ApigeeXTargetDetails_MetaData_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_apihub_v1_OperationConfig_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_apihub_v1_OperationConfig_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_apihub_v1_OperationConfig_HttpOperationConfig_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_apihub_v1_OperationConfig_HttpOperationConfig_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_apihub_v1_ConfigureAndDeployServerResponse_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_apihub_v1_ConfigureAndDeployServerResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_apihub_v1_McpServerDetails_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_apihub_v1_McpServerDetails_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor getDescriptor() {
     return descriptor;
@@ -270,164 +334,184 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
           + "proto\022\026google.cloud.apihub.v1\032\034google/ap"
           + "i/annotations.proto\032\027google/api/client.p"
           + "roto\032\037google/api/field_behavior.proto\032\031g"
-          + "oogle/api/resource.proto\032*google/cloud/a"
-          + "pihub/v1/common_fields.proto\032\033google/protobuf/empty.proto\032"
-          + " google/protobuf/field_mask.proto\"\211\001\n"
-          + "\020CreateApiRequest\0221\n"
+          + "oogle/api/resource.proto\032*google/cloud/apihub/v1/common_fields.proto\032#google/lon"
+          + "grunning/operations.proto\032\033google/protobuf/empty.proto\032"
+          + " google/protobuf/field_mask.proto\"\214\001\n"
+          + "\020CreateApiRequest\0222\n"
           + "\006parent\030\001 \001("
-          + "\tB!\340A\002\372A\033\022\031apihub.googleapis.com/Api\022\023\n"
-          + "\006api_id\030\002 \001(\tB\003\340A\001\022-\n"
-          + "\003api\030\003 \001(\0132\033.google.cloud.apihub.v1.ApiB\003\340A\002\"@\n\r"
-          + "GetApiRequest\022/\n"
-          + "\004name\030\001 \001(\tB!\340A\002\372A\033\n"
-          + "\031apihub.googleapis.com/Api\"w\n"
-          + "\020UpdateApiRequest\022-\n"
-          + "\003api\030\001 \001(\0132\033.google.cloud.apihub.v1.ApiB\003\340A\002\0224\n"
-          + "\013update_mask\030\002 \001(\0132\032.google.protobuf.FieldMaskB\003\340A\002\"W\n"
-          + "\020DeleteApiRequest\022/\n"
-          + "\004name\030\001 \001(\tB!\340A\002\372A\033\n"
-          + "\031apihub.googleapis.com/Api\022\022\n"
-          + "\005force\030\002 \001(\010B\003\340A\001\"\212\001\n"
-          + "\017ListApisRequest\0221\n"
+          + "\tB\"\342A\001\002\372A\033\022\031apihub.googleapis.com/Api\022\024\n"
+          + "\006api_id\030\002 \001(\tB\004\342A\001\001\022.\n"
+          + "\003api\030\003 \001(\0132\033.google.cloud.apihub.v1.ApiB\004\342A\001\002\"A\n\r"
+          + "GetApiRequest\0220\n"
+          + "\004name\030\001 \001(\tB\"\342A\001\002\372A\033\n"
+          + "\031apihub.googleapis.com/Api\"y\n"
+          + "\020UpdateApiRequest\022.\n"
+          + "\003api\030\001 \001(\0132\033.google.cloud.apihub.v1.ApiB\004\342A\001\002\0225\n"
+          + "\013update_mask\030\002"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\002\"Y\n"
+          + "\020DeleteApiRequest\0220\n"
+          + "\004name\030\001 \001(\tB\"\342A\001\002\372A\033\n"
+          + "\031apihub.googleapis.com/Api\022\023\n"
+          + "\005force\030\002 \001(\010B\004\342A\001\001\"\216\001\n"
+          + "\017ListApisRequest\0222\n"
           + "\006parent\030\001 \001("
-          + "\tB!\340A\002\372A\033\022\031apihub.googleapis.com/Api\022\023\n"
-          + "\006filter\030\002 \001(\tB\003\340A\001\022\026\n"
-          + "\tpage_size\030\003 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\004 \001(\tB\003\340A\001\"V\n"
+          + "\tB\"\342A\001\002\372A\033\022\031apihub.googleapis.com/Api\022\024\n"
+          + "\006filter\030\002 \001(\tB\004\342A\001\001\022\027\n"
+          + "\tpage_size\030\003 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\004 \001(\tB\004\342A\001\001\"V\n"
           + "\020ListApisResponse\022)\n"
           + "\004apis\030\001 \003(\0132\033.google.cloud.apihub.v1.Api\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\"\231\001\n"
-          + "\024CreateVersionRequest\0221\n"
-          + "\006parent\030\001 \001(\tB!\340A\002\372A\033\n"
-          + "\031apihub.googleapis.com/Api\022\027\n\n"
-          + "version_id\030\002 \001(\tB\003\340A\001\0225\n"
-          + "\007version\030\003 \001(\0132\037.google.cloud.apihub.v1.VersionB\003\340A\002\"H\n"
-          + "\021GetVersionRequest\0223\n"
-          + "\004name\030\001 \001(\tB%\340A\002\372A\037\n"
-          + "\035apihub.googleapis.com/Version\"\203\001\n"
-          + "\024UpdateVersionRequest\0225\n"
-          + "\007version\030\001 \001(\0132\037.google.cloud.apihub.v1.VersionB\003\340A\002\0224\n"
-          + "\013update_mask\030\002 \001(\0132\032.google.protobuf.FieldMaskB\003\340A\002\"_\n"
-          + "\024DeleteVersionRequest\0223\n"
-          + "\004name\030\001 \001(\tB%\340A\002\372A\037\n"
-          + "\035apihub.googleapis.com/Version\022\022\n"
-          + "\005force\030\002 \001(\010B\003\340A\001\"\222\001\n"
-          + "\023ListVersionsRequest\0225\n"
+          + "\017next_page_token\030\002 \001(\t\"\234\001\n"
+          + "\024CreateVersionRequest\0222\n"
+          + "\006parent\030\001 \001(\tB\"\342A\001\002\372A\033\n"
+          + "\031apihub.googleapis.com/Api\022\030\n\n"
+          + "version_id\030\002 \001(\tB\004\342A\001\001\0226\n"
+          + "\007version\030\003"
+          + " \001(\0132\037.google.cloud.apihub.v1.VersionB\004\342A\001\002\"I\n"
+          + "\021GetVersionRequest\0224\n"
+          + "\004name\030\001 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035apihub.googleapis.com/Version\"\205\001\n"
+          + "\024UpdateVersionRequest\0226\n"
+          + "\007version\030\001"
+          + " \001(\0132\037.google.cloud.apihub.v1.VersionB\004\342A\001\002\0225\n"
+          + "\013update_mask\030\002"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\002\"a\n"
+          + "\024DeleteVersionRequest\0224\n"
+          + "\004name\030\001 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035apihub.googleapis.com/Version\022\023\n"
+          + "\005force\030\002 \001(\010B\004\342A\001\001\"\226\001\n"
+          + "\023ListVersionsRequest\0226\n"
           + "\006parent\030\001 \001("
-          + "\tB%\340A\002\372A\037\022\035apihub.googleapis.com/Version\022\023\n"
-          + "\006filter\030\002 \001(\tB\003\340A\001\022\026\n"
-          + "\tpage_size\030\003 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\004 \001(\tB\003\340A\001\"b\n"
+          + "\tB&\342A\001\002\372A\037\022\035apihub.googleapis.com/Version\022\024\n"
+          + "\006filter\030\002 \001(\tB\004\342A\001\001\022\027\n"
+          + "\tpage_size\030\003 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\004 \001(\tB\004\342A\001\001\"b\n"
           + "\024ListVersionsResponse\0221\n"
           + "\010versions\030\001 \003(\0132\037.google.cloud.apihub.v1.Version\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\"\221\001\n"
-          + "\021CreateSpecRequest\0225\n"
-          + "\006parent\030\001 \001(\tB%\340A\002\372A\037\n"
-          + "\035apihub.googleapis.com/Version\022\024\n"
-          + "\007spec_id\030\002 \001(\tB\003\340A\001\022/\n"
-          + "\004spec\030\003 \001(\0132\034.google.cloud.apihub.v1.SpecB\003\340A\002\"B\n"
-          + "\016GetSpecRequest\0220\n"
-          + "\004name\030\001 \001(\tB\"\340A\002\372A\034\n"
-          + "\032apihub.googleapis.com/Spec\"z\n"
-          + "\021UpdateSpecRequest\022/\n"
-          + "\004spec\030\001 \001(\0132\034.google.cloud.apihub.v1.SpecB\003\340A\002\0224\n"
-          + "\013update_mask\030\002 \001(\0132\032.google.protobuf.FieldMaskB\003\340A\002\"E\n"
-          + "\021DeleteSpecRequest\0220\n"
-          + "\004name\030\001 \001(\tB\"\340A\002\372A\034\n"
-          + "\032apihub.googleapis.com/Spec\"\214\001\n"
-          + "\020ListSpecsRequest\0222\n"
+          + "\017next_page_token\030\002 \001(\t\"\224\001\n"
+          + "\021CreateSpecRequest\0226\n"
+          + "\006parent\030\001 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035apihub.googleapis.com/Version\022\025\n"
+          + "\007spec_id\030\002 \001(\tB\004\342A\001\001\0220\n"
+          + "\004spec\030\003 \001(\0132\034.google.cloud.apihub.v1.SpecB\004\342A\001\002\"C\n"
+          + "\016GetSpecRequest\0221\n"
+          + "\004name\030\001 \001(\tB#\342A\001\002\372A\034\n"
+          + "\032apihub.googleapis.com/Spec\"|\n"
+          + "\021UpdateSpecRequest\0220\n"
+          + "\004spec\030\001 \001(\0132\034.google.cloud.apihub.v1.SpecB\004\342A\001\002\0225\n"
+          + "\013update_mask\030\002"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\002\"F\n"
+          + "\021DeleteSpecRequest\0221\n"
+          + "\004name\030\001 \001(\tB#\342A\001\002\372A\034\n"
+          + "\032apihub.googleapis.com/Spec\"\220\001\n"
+          + "\020ListSpecsRequest\0223\n"
           + "\006parent\030\001 \001("
-          + "\tB\"\340A\002\372A\034\022\032apihub.googleapis.com/Spec\022\023\n"
-          + "\006filter\030\002 \001(\tB\003\340A\001\022\026\n"
-          + "\tpage_size\030\003 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\004 \001(\tB\003\340A\001\"Y\n"
+          + "\tB#\342A\001\002\372A\034\022\032apihub.googleapis.com/Spec\022\024\n"
+          + "\006filter\030\002 \001(\tB\004\342A\001\001\022\027\n"
+          + "\tpage_size\030\003 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\004 \001(\tB\004\342A\001\001\"Y\n"
           + "\021ListSpecsResponse\022+\n"
           + "\005specs\030\001 \003(\0132\034.google.cloud.apihub.v1.Spec\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\"J\n"
-          + "\026GetSpecContentsRequest\0220\n"
-          + "\004name\030\001 \001(\tB\"\340A\002\372A\034\n"
-          + "\032apihub.googleapis.com/Spec\"\270\001\n"
-          + "\031CreateApiOperationRequest\022:\n"
+          + "\017next_page_token\030\002 \001(\t\"K\n"
+          + "\026GetSpecContentsRequest\0221\n"
+          + "\004name\030\001 \001(\tB#\342A\001\002\372A\034\n"
+          + "\032apihub.googleapis.com/Spec\"\240\001\n"
+          + "!FetchAdditionalSpecContentRequest\0221\n"
+          + "\004name\030\001 \001(\tB#\342A\001\002\372A\034\n"
+          + "\032apihub.googleapis.com/Spec\022H\n"
+          + "\021spec_content_type\030\002 \001(\0162\'.g"
+          + "oogle.cloud.apihub.v1.SpecContentTypeB\004\342A\001\001\"t\n"
+          + "\"FetchAdditionalSpecContentResponse\022N\n"
+          + "\027additional_spec_content\030\001 \001(\0132-.goo"
+          + "gle.cloud.apihub.v1.AdditionalSpecContent\"\273\001\n"
+          + "\031CreateApiOperationRequest\022;\n"
           + "\006parent\030\001 \001("
-          + "\tB*\340A\002\372A$\022\"apihub.googleapis.com/ApiOperation\022\035\n"
-          + "\020api_operation_id\030\002 \001(\tB\003\340A\001\022@\n\r"
+          + "\tB+\342A\001\002\372A$\022\"apihub.googleapis.com/ApiOperation\022\036\n"
+          + "\020api_operation_id\030\002 \001(\tB\004\342A\001\001\022A\n\r"
           + "api_operation\030\003"
-          + " \001(\0132$.google.cloud.apihub.v1.ApiOperationB\003\340A\002\"R\n"
-          + "\026GetApiOperationRequest\0228\n"
-          + "\004name\030\001 \001(\tB*\340A\002\372A$\n"
-          + "\"apihub.googleapis.com/ApiOperation\"\223\001\n"
-          + "\031UpdateApiOperationRequest\022@\n\r"
+          + " \001(\0132$.google.cloud.apihub.v1.ApiOperationB\004\342A\001\002\"S\n"
+          + "\026GetApiOperationRequest\0229\n"
+          + "\004name\030\001 \001(\tB+\342A\001\002\372A$\n"
+          + "\"apihub.googleapis.com/ApiOperation\"\225\001\n"
+          + "\031UpdateApiOperationRequest\022A\n\r"
           + "api_operation\030\001"
-          + " \001(\0132$.google.cloud.apihub.v1.ApiOperationB\003\340A\002\0224\n"
-          + "\013update_mask\030\002 \001(\0132\032.google.protobuf.FieldMaskB\003\340A\002\"U\n"
-          + "\031DeleteApiOperationRequest\0228\n"
-          + "\004name\030\001 \001(\tB*\340A\002\372A$\n"
-          + "\"apihub.googleapis.com/ApiOperation\"\234\001\n"
-          + "\030ListApiOperationsRequest\022:\n"
-          + "\006parent\030\001 \001(\t"
-          + "B*\340A\002\372A$\022\"apihub.googleapis.com/ApiOperation\022\023\n"
-          + "\006filter\030\002 \001(\tB\003\340A\001\022\026\n"
-          + "\tpage_size\030\003 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\004 \001(\tB\003\340A\001\"r\n"
+          + " \001(\0132$.google.cloud.apihub.v1.ApiOperationB\004\342A\001\002\0225\n"
+          + "\013update_mask\030\002"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\002\"V\n"
+          + "\031DeleteApiOperationRequest\0229\n"
+          + "\004name\030\001 \001(\tB+\342A\001\002\372A$\n"
+          + "\"apihub.googleapis.com/ApiOperation\"\240\001\n"
+          + "\030ListApiOperationsRequest\022;\n"
+          + "\006parent\030\001 \001("
+          + "\tB+\342A\001\002\372A$\022\"apihub.googleapis.com/ApiOperation\022\024\n"
+          + "\006filter\030\002 \001(\tB\004\342A\001\001\022\027\n"
+          + "\tpage_size\030\003 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\004 \001(\tB\004\342A\001\001\"r\n"
           + "\031ListApiOperationsResponse\022<\n"
           + "\016api_operations\030\001 \003(\0132$.google.cloud.apihub.v1.ApiOperation\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\"N\n"
-          + "\024GetDefinitionRequest\0226\n"
-          + "\004name\030\001 \001(\tB(\340A\002\372A\"\n"
-          + " apihub.googleapis.com/Definition\"\254\001\n"
-          + "\027CreateDeploymentRequest\0228\n"
-          + "\006parent\030\001 \001(\tB(\340A\002\372A\"\022"
-          + " apihub.googleapis.com/Deployment\022\032\n\r"
-          + "deployment_id\030\002 \001(\tB\003\340A\001\022;\n\n"
-          + "deployment\030\003 \001(\0132\".google.cloud.apihub.v1.DeploymentB\003\340A\002\"N\n"
-          + "\024GetDeploymentRequest\0226\n"
-          + "\004name\030\001 \001(\tB(\340A\002\372A\"\n"
-          + " apihub.googleapis.com/Deployment\"\214\001\n"
-          + "\027UpdateDeploymentRequest\022;\n\n"
-          + "deployment\030\001 \001(\0132\".google.cloud.apihub.v1.DeploymentB\003\340A\002\0224\n"
-          + "\013update_mask\030\002 \001(\0132\032.google.protobuf.FieldMaskB\003\340A\002\"Q\n"
-          + "\027DeleteDeploymentRequest\0226\n"
-          + "\004name\030\001 \001(\tB(\340A\002\372A\"\n"
-          + " apihub.googleapis.com/Deployment\"\230\001\n"
-          + "\026ListDeploymentsRequest\0228\n"
-          + "\006parent\030\001 \001(\tB(\340A\002\372A\"\022"
-          + " apihub.googleapis.com/Deployment\022\023\n"
-          + "\006filter\030\002 \001(\tB\003\340A\001\022\026\n"
-          + "\tpage_size\030\003 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\004 \001(\tB\003\340A\001\"k\n"
+          + "\017next_page_token\030\002 \001(\t\"O\n"
+          + "\024GetDefinitionRequest\0227\n"
+          + "\004name\030\001 \001(\tB)\342A\001\002\372A\"\n"
+          + " apihub.googleapis.com/Definition\"\257\001\n"
+          + "\027CreateDeploymentRequest\0229\n"
+          + "\006parent\030\001 \001(\tB)\342A\001\002\372A\"\022"
+          + " apihub.googleapis.com/Deployment\022\033\n\r"
+          + "deployment_id\030\002 \001(\tB\004\342A\001\001\022<\n\n"
+          + "deployment\030\003"
+          + " \001(\0132\".google.cloud.apihub.v1.DeploymentB\004\342A\001\002\"O\n"
+          + "\024GetDeploymentRequest\0227\n"
+          + "\004name\030\001 \001(\tB)\342A\001\002\372A\"\n"
+          + " apihub.googleapis.com/Deployment\"\216\001\n"
+          + "\027UpdateDeploymentRequest\022<\n\n"
+          + "deployment\030\001"
+          + " \001(\0132\".google.cloud.apihub.v1.DeploymentB\004\342A\001\002\0225\n"
+          + "\013update_mask\030\002"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\002\"R\n"
+          + "\027DeleteDeploymentRequest\0227\n"
+          + "\004name\030\001 \001(\tB)\342A\001\002\372A\"\n"
+          + " apihub.googleapis.com/Deployment\"\234\001\n"
+          + "\026ListDeploymentsRequest\0229\n"
+          + "\006parent\030\001 \001(\tB)\342A\001\002\372A\"\022"
+          + " apihub.googleapis.com/Deployment\022\024\n"
+          + "\006filter\030\002 \001(\tB\004\342A\001\001\022\027\n"
+          + "\tpage_size\030\003 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\004 \001(\tB\004\342A\001\001\"k\n"
           + "\027ListDeploymentsResponse\0227\n"
           + "\013deployments\030\001 \003(\0132\".google.cloud.apihub.v1.Deployment\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\"\247\001\n"
-          + "\026CreateAttributeRequest\0227\n"
+          + "\017next_page_token\030\002 \001(\t\"\252\001\n"
+          + "\026CreateAttributeRequest\0228\n"
           + "\006parent\030\001 \001("
-          + "\tB\'\340A\002\372A!\022\037apihub.googleapis.com/Attribute\022\031\n"
-          + "\014attribute_id\030\002 \001(\tB\003\340A\001\0229\n"
-          + "\tattribute\030\003 \001(\0132!.google.cloud.apihub.v1.AttributeB\003\340A\002\"L\n"
-          + "\023GetAttributeRequest\0225\n"
-          + "\004name\030\001 \001(\tB\'\340A\002\372A!\n"
-          + "\037apihub.googleapis.com/Attribute\"\211\001\n"
-          + "\026UpdateAttributeRequest\0229\n"
-          + "\tattribute\030\001 \001(\0132!.google.cloud.apihub.v1.AttributeB\003\340A\002\0224\n"
-          + "\013update_mask\030\002 \001(\0132\032.google.protobuf.FieldMaskB\003\340A\002\"O\n"
-          + "\026DeleteAttributeRequest\0225\n"
-          + "\004name\030\001 \001(\tB\'\340A\002\372A!\n"
-          + "\037apihub.googleapis.com/Attribute\"\226\001\n"
-          + "\025ListAttributesRequest\0227\n"
+          + "\tB(\342A\001\002\372A!\022\037apihub.googleapis.com/Attribute\022\032\n"
+          + "\014attribute_id\030\002 \001(\tB\004\342A\001\001\022:\n"
+          + "\tattribute\030\003"
+          + " \001(\0132!.google.cloud.apihub.v1.AttributeB\004\342A\001\002\"M\n"
+          + "\023GetAttributeRequest\0226\n"
+          + "\004name\030\001 \001(\tB(\342A\001\002\372A!\n"
+          + "\037apihub.googleapis.com/Attribute\"\213\001\n"
+          + "\026UpdateAttributeRequest\022:\n"
+          + "\tattribute\030\001"
+          + " \001(\0132!.google.cloud.apihub.v1.AttributeB\004\342A\001\002\0225\n"
+          + "\013update_mask\030\002"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\002\"P\n"
+          + "\026DeleteAttributeRequest\0226\n"
+          + "\004name\030\001 \001(\tB(\342A\001\002\372A!\n"
+          + "\037apihub.googleapis.com/Attribute\"\232\001\n"
+          + "\025ListAttributesRequest\0228\n"
           + "\006parent\030\001 \001("
-          + "\tB\'\340A\002\372A!\022\037apihub.googleapis.com/Attribute\022\023\n"
-          + "\006filter\030\002 \001(\tB\003\340A\001\022\026\n"
-          + "\tpage_size\030\003 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\004 \001(\tB\003\340A\001\"h\n"
+          + "\tB(\342A\001\002\372A!\022\037apihub.googleapis.com/Attribute\022\024\n"
+          + "\006filter\030\002 \001(\tB\004\342A\001\001\022\027\n"
+          + "\tpage_size\030\003 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\004 \001(\tB\004\342A\001\001\"h\n"
           + "\026ListAttributesResponse\0225\n\n"
           + "attributes\030\001 \003(\0132!.google.cloud.apihub.v1.Attribute\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\"\257\001\n"
-          + "\026SearchResourcesRequest\022;\n"
-          + "\010location\030\001 \001(\tB)\340A\002\372A#\n"
-          + "!locations.googleapis.com/Location\022\022\n"
-          + "\005query\030\002 \001(\tB\003\340A\002\022\023\n"
-          + "\006filter\030\003 \001(\tB\003\340A\001\022\026\n"
-          + "\tpage_size\030\004 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\005 \001(\tB\003\340A\001\"\331\002\n"
+          + "\017next_page_token\030\002 \001(\t\"\264\001\n"
+          + "\026SearchResourcesRequest\022<\n"
+          + "\010location\030\001 \001(\tB*\342A\001\002\372A#\n"
+          + "!locations.googleapis.com/Location\022\023\n"
+          + "\005query\030\002 \001(\tB\004\342A\001\002\022\024\n"
+          + "\006filter\030\003 \001(\tB\004\342A\001\001\022\027\n"
+          + "\tpage_size\030\004 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\005 \001(\tB\004\342A\001\001\"\331\002\n"
           + "\016ApiHubResource\022*\n"
           + "\003api\030\001 \001(\0132\033.google.cloud.apihub.v1.ApiH\000\0229\n"
           + "\toperation\030\002 \001(\0132$.google.cloud.apihub.v1.ApiOperationH\000\0228\n\n"
@@ -440,222 +524,343 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
           + "\010resource\030\001 \001(\0132&.google.cloud.apihub.v1.ApiHubResource\"p\n"
           + "\027SearchResourcesResponse\022<\n"
           + "\016search_results\030\001 \003(\0132$.google.cloud.apihub.v1.SearchResult\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\"\254\001\n"
-          + "\027CreateDependencyRequest\0228\n"
-          + "\006parent\030\001 \001(\tB(\340A\002\372A\"\022"
-          + " apihub.googleapis.com/Dependency\022\032\n\r"
-          + "dependency_id\030\002 \001(\tB\003\340A\001\022;\n\n"
-          + "dependency\030\003 \001(\0132\".google.cloud.apihub.v1.DependencyB\003\340A\002\"N\n"
-          + "\024GetDependencyRequest\0226\n"
-          + "\004name\030\001 \001(\tB(\340A\002\372A\"\n"
-          + " apihub.googleapis.com/Dependency\"\214\001\n"
-          + "\027UpdateDependencyRequest\022;\n\n"
-          + "dependency\030\001 \001(\0132\".google.cloud.apihub.v1.DependencyB\003\340A\002\0224\n"
-          + "\013update_mask\030\002 \001(\0132\032.google.protobuf.FieldMaskB\003\340A\002\"Q\n"
-          + "\027DeleteDependencyRequest\0226\n"
-          + "\004name\030\001 \001(\tB(\340A\002\372A\"\n"
-          + " apihub.googleapis.com/Dependency\"\231\001\n"
-          + "\027ListDependenciesRequest\0228\n"
-          + "\006parent\030\001 \001(\tB(\340A\002\372A\"\022"
-          + " apihub.googleapis.com/Dependency\022\023\n"
-          + "\006filter\030\002 \001(\tB\003\340A\001\022\026\n"
-          + "\tpage_size\030\003 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\004 \001(\tB\003\340A\001\"m\n"
+          + "\017next_page_token\030\002 \001(\t\"\257\001\n"
+          + "\027CreateDependencyRequest\0229\n"
+          + "\006parent\030\001 \001(\tB)\342A\001\002\372A\"\022"
+          + " apihub.googleapis.com/Dependency\022\033\n\r"
+          + "dependency_id\030\002 \001(\tB\004\342A\001\001\022<\n\n"
+          + "dependency\030\003"
+          + " \001(\0132\".google.cloud.apihub.v1.DependencyB\004\342A\001\002\"O\n"
+          + "\024GetDependencyRequest\0227\n"
+          + "\004name\030\001 \001(\tB)\342A\001\002\372A\"\n"
+          + " apihub.googleapis.com/Dependency\"\216\001\n"
+          + "\027UpdateDependencyRequest\022<\n\n"
+          + "dependency\030\001 \001(\0132\"."
+          + "google.cloud.apihub.v1.DependencyB\004\342A\001\002\0225\n"
+          + "\013update_mask\030\002"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\002\"R\n"
+          + "\027DeleteDependencyRequest\0227\n"
+          + "\004name\030\001 \001(\tB)\342A\001\002\372A\"\n"
+          + " apihub.googleapis.com/Dependency\"\235\001\n"
+          + "\027ListDependenciesRequest\0229\n"
+          + "\006parent\030\001 \001(\tB)\342A\001\002\372A\"\022"
+          + " apihub.googleapis.com/Dependency\022\024\n"
+          + "\006filter\030\002 \001(\tB\004\342A\001\001\022\027\n"
+          + "\tpage_size\030\003 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\004 \001(\tB\004\342A\001\001\"m\n"
           + "\030ListDependenciesResponse\0228\n"
           + "\014dependencies\030\001 \003(\0132\".google.cloud.apihub.v1.Dependency\022\027\n"
-          + "\017next_page_token\030\002 \001(\t\"\263\001\n"
-          + "\030CreateExternalApiRequest\0229\n"
+          + "\017next_page_token\030\002 \001(\t\"\266\001\n"
+          + "\030CreateExternalApiRequest\022:\n"
           + "\006parent\030\001 \001("
-          + "\tB)\340A\002\372A#\022!apihub.googleapis.com/ExternalApi\022\034\n"
-          + "\017external_api_id\030\002 \001(\tB\003\340A\001\022>\n"
+          + "\tB*\342A\001\002\372A#\022!apihub.googleapis.com/ExternalApi\022\035\n"
+          + "\017external_api_id\030\002 \001(\tB\004\342A\001\001\022?\n"
           + "\014external_api\030\003"
-          + " \001(\0132#.google.cloud.apihub.v1.ExternalApiB\003\340A\002\"P\n"
-          + "\025GetExternalApiRequest\0227\n"
-          + "\004name\030\001 \001(\tB)\340A\002\372A#\n"
-          + "!apihub.googleapis.com/ExternalApi\"\220\001\n"
-          + "\030UpdateExternalApiRequest\022>\n"
-          + "\014external_api\030\001 \001(\013"
-          + "2#.google.cloud.apihub.v1.ExternalApiB\003\340A\002\0224\n"
-          + "\013update_mask\030\002 \001(\0132\032.google.protobuf.FieldMaskB\003\340A\002\"S\n"
-          + "\030DeleteExternalApiRequest\0227\n"
-          + "\004name\030\001 \001(\tB)\340A\002\372A#\n"
-          + "!apihub.googleapis.com/ExternalApi\"\205\001\n"
-          + "\027ListExternalApisRequest\0229\n"
-          + "\006parent\030\001 \001("
-          + "\tB)\340A\002\372A#\022!apihub.googleapis.com/ExternalApi\022\026\n"
-          + "\tpage_size\030\002 \001(\005B\003\340A\001\022\027\n\n"
-          + "page_token\030\003 \001(\tB\003\340A\001\"o\n"
+          + " \001(\0132#.google.cloud.apihub.v1.ExternalApiB\004\342A\001\002\"Q\n"
+          + "\025GetExternalApiRequest\0228\n"
+          + "\004name\030\001 \001(\tB*\342A\001\002\372A#\n"
+          + "!apihub.googleapis.com/ExternalApi\"\222\001\n"
+          + "\030UpdateExternalApiRequest\022?\n"
+          + "\014external_api\030\001"
+          + " \001(\0132#.google.cloud.apihub.v1.ExternalApiB\004\342A\001\002\0225\n"
+          + "\013update_mask\030\002"
+          + " \001(\0132\032.google.protobuf.FieldMaskB\004\342A\001\002\"T\n"
+          + "\030DeleteExternalApiRequest\0228\n"
+          + "\004name\030\001 \001(\tB*\342A\001\002\372A#\n"
+          + "!apihub.googleapis.com/ExternalApi\"\210\001\n"
+          + "\027ListExternalApisRequest\022:\n"
+          + "\006parent\030\001 \001(\tB*\342A"
+          + "\001\002\372A#\022!apihub.googleapis.com/ExternalApi\022\027\n"
+          + "\tpage_size\030\002 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\003 \001(\tB\004\342A\001\001\"o\n"
           + "\030ListExternalApisResponse\022:\n\r"
           + "external_apis\030\001 \003(\0132#.google.cloud.apihub.v1.ExternalApi\022\027\n"
-          + "\017next_page_token\030\002 \001(\t2\3226\n"
+          + "\017next_page_token\030\002 \001(\t\"\327\001\n"
+          + "\027RetrieveApiViewsRequest\022:\n"
+          + "\006parent\030\001 \001(\tB*\342A\001\002\372A#\n"
+          + "!locations.googleapis.com/Location\022\024\n"
+          + "\006filter\030\002 \001(\tB\004\342A\001\001\022\027\n"
+          + "\tpage_size\030\003 \001(\005B\004\342A\001\001\022\030\n\n"
+          + "page_token\030\004 \001(\tB\004\342A\001\001\0227\n"
+          + "\004view\030\005"
+          + " \001(\0162#.google.cloud.apihub.v1.ApiViewTypeB\004\342A\001\002\"\304\001\n"
+          + "\007ApiView\022T\n"
+          + "\017mcp_server_view\030\001 \001(\01329.google.cloud.apihu"
+          + "b.v1.FlattenedApiVersionDeploymentViewH\000\022[\n\r"
+          + "mcp_tool_view\030\002 \001(\0132B.google.cloud.a"
+          + "pihub.v1.FlattenedApiVersionOperationDeploymentViewH\000B\006\n"
+          + "\004view\"\311\001\n"
+          + "!FlattenedApiVersionDeploymentView\022.\n"
+          + "\003api\030\001 \001(\0132\033.google.cloud.apihub.v1.ApiB\004\342A\001\001\0226\n"
+          + "\007version\030\002"
+          + " \001(\0132\037.google.cloud.apihub.v1.VersionB\004\342A\001\001\022<\n\n"
+          + "deployment\030\003"
+          + " \001(\0132\".google.cloud.apihub.v1.DeploymentB\004\342A\001\001\"\225\002\n"
+          + "*FlattenedApiVersionOperationDeploymentView\022.\n"
+          + "\003api\030\001 \001(\0132\033.google.cloud.apihub.v1.ApiB\004\342A\001\001\0226\n"
+          + "\007version\030\002"
+          + " \001(\0132\037.google.cloud.apihub.v1.VersionB\004\342A\001\001\022A\n\r"
+          + "api_operation\030\003 \001(\0132"
+          + "$.google.cloud.apihub.v1.ApiOperationB\004\342A\001\001\022<\n\n"
+          + "deployment\030\004"
+          + " \001(\0132\".google.cloud.apihub.v1.DeploymentB\004\342A\001\001\"m\n"
+          + "\030RetrieveApiViewsResponse\0228\n"
+          + "\tapi_views\030\001"
+          + " \003(\0132\037.google.cloud.apihub.v1.ApiViewB\004\342A\001\003\022\027\n"
+          + "\017next_page_token\030\002 \001(\t\"\264\001\n"
+          + "\037ConfigureAndDeployServerRequest\022D\n"
+          + "\021mcp_server_config\030\002 \001(\0132"
+          + "\'.google.cloud.apihub.v1.McpServerConfigH\000\022:\n"
+          + "\006parent\030\001 \001(\tB*\342A\001\002\372A#\n"
+          + "!locations.googleapis.com/LocationB\017\n\r"
+          + "server_config\"\304\002\n"
+          + "\017McpServerConfig\022U\n"
+          + "\027apigee_x_target_details\030\002"
+          + " \001(\0132,.google.cloud.apihub.v1.ApigeeXTargetDetailsB\004\342A\001\001H\000\022J\n"
+          + "\005tools\030\001 \003("
+          + "\01325.google.cloud.apihub.v1.McpServerConfig.McpToolConfigB\004\342A\001\002\032\203\001\n\r"
+          + "McpToolConfig\022\025\n"
+          + "\007tool_id\030\001 \001(\tB\004\342A\001\002\022\031\n"
+          + "\013description\030\002 \001(\tB\004\342A\001\002\022@\n"
+          + "\toperation\030\003"
+          + " \001(\0132\'.google.cloud.apihub.v1.OperationConfigB\004\342A\001\002B\010\n"
+          + "\006target\"\227\002\n"
+          + "\024ApigeeXTargetDetails\022\031\n"
+          + "\013environment\030\002 \001(\tB\004\342A\001\002\022\023\n"
+          + "\005proxy\030\003 \001(\tB\004\342A\001\002\022\034\n"
+          + "\016target_project\030\004 \001(\tB\004\342A\001\002\022M\n"
+          + "\010metadata\030\005"
+          + " \001(\01325.google.cloud.apihub.v1.ApigeeXTargetDetails.MetaDataB\004\342A\001\001\022\037\n"
+          + "\021deployed_revision\030\006 \001(\tB\004\342A\001\003\032A\n"
+          + "\010MetaData\022\032\n"
+          + "\014display_name\030\001 \001(\tB\004\342A\001\001\022\031\n"
+          + "\013description\030\002 \001(\tB\004\342A\001\001\"\327\002\n"
+          + "\017OperationConfig\022<\n"
+          + "\toperation\030\001 \001(\tB\'\372A$\n"
+          + "\"apihub.googleapis.com/ApiOperationH\000\022U\n"
+          + "\016http_operation\030\002 \001(\0132;.goo"
+          + "gle.cloud.apihub.v1.OperationConfig.HttpOperationConfigH\000\032\240\001\n"
+          + "\023HttpOperationConfig\0221\n"
+          + "\004spec\030\001 \001(\tB#\342A\001\002\372A\034\n"
+          + "\032apihub.googleapis.com/Spec\022\022\n"
+          + "\004path\030\002 \001(\tB\004\342A\001\002\022B\n"
+          + "\006method\030\003"
+          + " \001(\0162,.google.cloud.apihub.v1.HttpOperation.MethodB\004\342A\001\002B\014\n\n"
+          + "identifier\"|\n"
+          + " ConfigureAndDeployServerResponse\022F\n"
+          + "\022mcp_server_details\030\001"
+          + " \001(\0132(.google.cloud.apihub.v1.McpServerDetailsH\000B\020\n"
+          + "\016server_details\"g\n"
+          + "\020McpServerDetails\022H\n"
+          + "\020apigee_x_details\030\001"
+          + " \001(\0132,.google.cloud.apihub.v1.ApigeeXTargetDetailsH\000B\t\n"
+          + "\007details*J\n"
+          + "\013ApiViewType\022\035\n"
+          + "\031API_VIEW_TYPE_UNSPECIFIED\020\000\022\016\n\n"
+          + "MCP_SERVER\020\001\022\014\n"
+          + "\010MCP_TOOL\020\0022\242=\n"
           + "\006ApiHub\022\235\001\n"
-          + "\tCreateApi\022(.google.cloud.apihub.v1.CreateApiRequest\032\033.google.cloud.apihub."
-          + "v1.Api\"I\332A\021parent,api,api_id\202\323\344\223\002/\"(/v1/"
-          + "{parent=projects/*/locations/*}/apis:\003api\022\205\001\n"
-          + "\006GetApi\022%.google.cloud.apihub.v1.Ge"
-          + "tApiRequest\032\033.google.cloud.apihub.v1.Api"
-          + "\"7\332A\004name\202\323\344\223\002*\022(/v1/{name=projects/*/locations/*/apis/*}\022\230\001\n"
-          + "\010ListApis\022\'.google.cloud.apihub.v1.ListApisRequest\032(.google"
-          + ".cloud.apihub.v1.ListApisResponse\"9\332A\006pa"
-          + "rent\202\323\344\223\002*\022(/v1/{parent=projects/*/locations/*}/apis\022\237\001\n"
-          + "\tUpdateApi\022(.google.cloud.apihub.v1.UpdateApiRequest\032\033.google.cl"
-          + "oud.apihub.v1.Api\"K\332A\017api,update_mask\202\323\344"
-          + "\223\00232,/v1/{api.name=projects/*/locations/*/apis/*}:\003api\022\206\001\n"
-          + "\tDeleteApi\022(.google.cloud.apihub.v1.DeleteApiRequest\032\026.google."
-          + "protobuf.Empty\"7\332A\004name\202\323\344\223\002**(/v1/{name=projects/*/locations/*/apis/*}\022\300\001\n\r"
-          + "CreateVersion\022,.google.cloud.apihub.v1.Creat"
-          + "eVersionRequest\032\037.google.cloud.apihub.v1"
-          + ".Version\"`\332A\031parent,version,version_id\202\323"
-          + "\344\223\002>\"3/v1/{parent=projects/*/locations/*/apis/*}/versions:\007version\022\234\001\n\n"
-          + "GetVersion\022).google.cloud.apihub.v1.GetVersionReq"
-          + "uest\032\037.google.cloud.apihub.v1.Version\"B\332"
-          + "A\004name\202\323\344\223\0025\0223/v1/{name=projects/*/locations/*/apis/*/versions/*}\022\257\001\n"
-          + "\014ListVersions\022+.google.cloud.apihub.v1.ListVersions"
-          + "Request\032,.google.cloud.apihub.v1.ListVer"
-          + "sionsResponse\"D\332A\006parent\202\323\344\223\0025\0223/v1/{par"
-          + "ent=projects/*/locations/*/apis/*}/versions\022\302\001\n\r"
-          + "UpdateVersion\022,.google.cloud.apihub.v1.UpdateVersionRequest\032\037.google.clo"
-          + "ud.apihub.v1.Version\"b\332A\023version,update_"
-          + "mask\202\323\344\223\002F2;/v1/{version.name=projects/*"
-          + "/locations/*/apis/*/versions/*}:\007version\022\231\001\n\r"
-          + "DeleteVersion\022,.google.cloud.apihub.v1.DeleteVersionRequest\032\026.google.protob"
-          + "uf.Empty\"B\332A\004name\202\323\344\223\0025*3/v1/{name=projects/*/locations/*/apis/*/versions/*}\022\266\001\n"
+          + "\tCreateApi\022(.google.cloud.apihub.v1.CreateAp"
+          + "iRequest\032\033.google.cloud.apihub.v1.Api\"I\332"
+          + "A\021parent,api,api_id\202\323\344\223\002/\"(/v1/{parent=projects/*/locations/*}/apis:\003api\022\205\001\n"
+          + "\006GetApi\022%.google.cloud.apihub.v1.GetApiReque"
+          + "st\032\033.google.cloud.apihub.v1.Api\"7\332A\004name"
+          + "\202\323\344\223\002*\022(/v1/{name=projects/*/locations/*/apis/*}\022\230\001\n"
+          + "\010ListApis\022\'.google.cloud.apihub.v1.ListApisRequest\032(.google.cloud.ap"
+          + "ihub.v1.ListApisResponse\"9\332A\006parent\202\323\344\223\002"
+          + "*\022(/v1/{parent=projects/*/locations/*}/apis\022\237\001\n"
+          + "\tUpdateApi\022(.google.cloud.apihub.v1.UpdateApiRequest\032\033.google.cloud.apihu"
+          + "b.v1.Api\"K\332A\017api,update_mask\202\323\344\223\00232,/v1/"
+          + "{api.name=projects/*/locations/*/apis/*}:\003api\022\206\001\n"
+          + "\tDeleteApi\022(.google.cloud.apihub.v1.DeleteApiRequest\032\026.google.protobuf."
+          + "Empty\"7\332A\004name\202\323\344\223\002**(/v1/{name=projects/*/locations/*/apis/*}\022\300\001\n\r"
+          + "CreateVersion\022,.google.cloud.apihub.v1.CreateVersionR"
+          + "equest\032\037.google.cloud.apihub.v1.Version\""
+          + "`\332A\031parent,version,version_id\202\323\344\223\002>\"3/v1"
+          + "/{parent=projects/*/locations/*/apis/*}/versions:\007version\022\234\001\n\n"
+          + "GetVersion\022).google.cloud.apihub.v1.GetVersionRequest\032\037.go"
+          + "ogle.cloud.apihub.v1.Version\"B\332A\004name\202\323\344"
+          + "\223\0025\0223/v1/{name=projects/*/locations/*/apis/*/versions/*}\022\257\001\n"
+          + "\014ListVersions\022+.google.cloud.apihub.v1.ListVersionsRequest\032,"
+          + ".google.cloud.apihub.v1.ListVersionsResp"
+          + "onse\"D\332A\006parent\202\323\344\223\0025\0223/v1/{parent=projects/*/locations/*/apis/*}/versions\022\302\001\n\r"
+          + "UpdateVersion\022,.google.cloud.apihub.v1.Up"
+          + "dateVersionRequest\032\037.google.cloud.apihub"
+          + ".v1.Version\"b\332A\023version,update_mask\202\323\344\223\002"
+          + "F2;/v1/{version.name=projects/*/locations/*/apis/*/versions/*}:\007version\022\231\001\n\r"
+          + "DeleteVersion\022,.google.cloud.apihub.v1.Delet"
+          + "eVersionRequest\032\026.google.protobuf.Empty\""
+          + "B\332A\004name\202\323\344\223\0025*3/v1/{name=projects/*/locations/*/apis/*/versions/*}\022\266\001\n\n"
+          + "CreateSpec\022).google.cloud.apihub.v1.CreateSpecRe"
+          + "quest\032\034.google.cloud.apihub.v1.Spec\"_\332A\023"
+          + "parent,spec,spec_id\202\323\344\223\002C\";/v1/{parent=p"
+          + "rojects/*/locations/*/apis/*/versions/*}/specs:\004spec\022\233\001\n"
+          + "\007GetSpec\022&.google.cloud.apihub.v1.GetSpecRequest\032\034.google.cloud."
+          + "apihub.v1.Spec\"J\332A\004name\202\323\344\223\002=\022;/v1/{name"
+          + "=projects/*/locations/*/apis/*/versions/*/specs/*}\022\274\001\n"
+          + "\017GetSpecContents\022..google.cloud.apihub.v1.GetSpecContentsRequest\032$"
+          + ".google.cloud.apihub.v1.SpecContents\"S\332A"
+          + "\004name\202\323\344\223\002F\022D/v1/{name=projects/*/locati"
+          + "ons/*/apis/*/versions/*/specs/*}:contents\022\214\002\n"
+          + "\032FetchAdditionalSpecContent\0229.google.cloud.apihub.v1.FetchAdditionalSpecCon"
+          + "tentRequest\032:.google.cloud.apihub.v1.Fet"
+          + "chAdditionalSpecContentResponse\"w\332A\026name"
+          + ",spec_content_type\202\323\344\223\002X\022V/v1/{name=proj"
+          + "ects/*/locations/*/apis/*/versions/*/specs/*}:fetchAdditionalSpecContent\022\256\001\n"
+          + "\tListSpecs\022(.google.cloud.apihub.v1.ListSpec"
+          + "sRequest\032).google.cloud.apihub.v1.ListSp"
+          + "ecsResponse\"L\332A\006parent\202\323\344\223\002=\022;/v1/{paren"
+          + "t=projects/*/locations/*/apis/*/versions/*}/specs\022\270\001\n\n"
+          + "UpdateSpec\022).google.cloud.apihub.v1.UpdateSpecRequest\032\034.google.clo"
+          + "ud.apihub.v1.Spec\"a\332A\020spec,update_mask\202\323"
+          + "\344\223\002H2@/v1/{spec.name=projects/*/locations/*/apis/*/versions/*/specs/*}:\004spec\022\233\001\n"
           + "\n"
-          + "CreateSpec\022).google.cloud.apihub.v1.Cre"
-          + "ateSpecRequest\032\034.google.cloud.apihub.v1."
-          + "Spec\"_\332A\023parent,spec,spec_id\202\323\344\223\002C\";/v1/"
-          + "{parent=projects/*/locations/*/apis/*/versions/*}/specs:\004spec\022\233\001\n"
-          + "\007GetSpec\022&.google.cloud.apihub.v1.GetSpecRequest\032\034.goog"
-          + "le.cloud.apihub.v1.Spec\"J\332A\004name\202\323\344\223\002=\022;"
-          + "/v1/{name=projects/*/locations/*/apis/*/versions/*/specs/*}\022\274\001\n"
-          + "\017GetSpecContents\022..google.cloud.apihub.v1.GetSpecContents"
-          + "Request\032$.google.cloud.apihub.v1.SpecCon"
-          + "tents\"S\332A\004name\202\323\344\223\002F\022D/v1/{name=projects"
-          + "/*/locations/*/apis/*/versions/*/specs/*}:contents\022\256\001\n"
-          + "\tListSpecs\022(.google.cloud.apihub.v1.ListSpecsRequest\032).google.clou"
-          + "d.apihub.v1.ListSpecsResponse\"L\332A\006parent"
-          + "\202\323\344\223\002=\022;/v1/{parent=projects/*/locations/*/apis/*/versions/*}/specs\022\270\001\n\n"
-          + "UpdateSpec\022).google.cloud.apihub.v1.UpdateSpecRe"
-          + "quest\032\034.google.cloud.apihub.v1.Spec\"a\332A\020"
-          + "spec,update_mask\202\323\344\223\002H2@/v1/{spec.name=p"
-          + "rojects/*/locations/*/apis/*/versions/*/specs/*}:\004spec\022\233\001\n\n"
-          + "DeleteSpec\022).google.cloud.apihub.v1.DeleteSpecRequest\032\026.googl"
-          + "e.protobuf.Empty\"J\332A\004name\202\323\344\223\002=*;/v1/{na"
-          + "me=projects/*/locations/*/apis/*/versions/*/specs/*}\022\356\001\n"
-          + "\022CreateApiOperation\0221.google.cloud.apihub.v1.CreateApiOperationR"
-          + "equest\032$.google.cloud.apihub.v1.ApiOpera"
-          + "tion\"\177\332A%parent,api_operation,api_operat"
-          + "ion_id\202\323\344\223\002Q\"@/v1/{parent=projects/*/locations/*/apis/*/versions/*}/operations:\r"
+          + "DeleteSpec\022).google.cloud.apihub.v1.Del"
+          + "eteSpecRequest\032\026.google.protobuf.Empty\"J"
+          + "\332A\004name\202\323\344\223\002=*;/v1/{name=projects/*/locations/*/apis/*/versions/*/specs/*}\022\356\001\n"
+          + "\022CreateApiOperation\0221.google.cloud.apihub."
+          + "v1.CreateApiOperationRequest\032$.google.cl"
+          + "oud.apihub.v1.ApiOperation\"\177\332A%parent,ap"
+          + "i_operation,api_operation_id\202\323\344\223\002Q\"@/v1/"
+          + "{parent=projects/*/locations/*/apis/*/versions/*}/operations:\r"
           + "api_operation\022\270\001\n"
-          + "\017GetApiOperation\022..google.cloud.apihub.v1.GetApiOperationReques"
-          + "t\032$.google.cloud.apihub.v1.ApiOperation\""
-          + "O\332A\004name\202\323\344\223\002B\022@/v1/{name=projects/*/loc"
-          + "ations/*/apis/*/versions/*/operations/*}\022\313\001\n"
-          + "\021ListApiOperations\0220.google.cloud.apihub.v1.ListApiOperationsRequest\0321.googl"
-          + "e.cloud.apihub.v1.ListApiOperationsRespo"
-          + "nse\"Q\332A\006parent\202\323\344\223\002B\022@/v1/{parent=projec"
-          + "ts/*/locations/*/apis/*/versions/*}/operations\022\361\001\n"
-          + "\022UpdateApiOperation\0221.google.cloud.apihub.v1.UpdateApiOperationRequest"
-          + "\032$.google.cloud.apihub.v1.ApiOperation\"\201"
-          + "\001\332A\031api_operation,update_mask\202\323\344\223\002_2N/v1"
-          + "/{api_operation.name=projects/*/locations/*/apis/*/versions/*/operations/*}:\r"
+          + "\017GetApiOperation\022..google.cloud.apihub.v1"
+          + ".GetApiOperationRequest\032$.google.cloud.a"
+          + "pihub.v1.ApiOperation\"O\332A\004name\202\323\344\223\002B\022@/v"
+          + "1/{name=projects/*/locations/*/apis/*/versions/*/operations/*}\022\313\001\n"
+          + "\021ListApiOperations\0220.google.cloud.apihub.v1.ListApiOpe"
+          + "rationsRequest\0321.google.cloud.apihub.v1."
+          + "ListApiOperationsResponse\"Q\332A\006parent\202\323\344\223"
+          + "\002B\022@/v1/{parent=projects/*/locations/*/apis/*/versions/*}/operations\022\361\001\n"
+          + "\022UpdateApiOperation\0221.google.cloud.apihub.v1.Upd"
+          + "ateApiOperationRequest\032$.google.cloud.ap"
+          + "ihub.v1.ApiOperation\"\201\001\332A\031api_operation,"
+          + "update_mask\202\323\344\223\002_2N/v1/{api_operation.na"
+          + "me=projects/*/locations/*/apis/*/versions/*/operations/*}:\r"
           + "api_operation\022\260\001\n"
-          + "\022DeleteApiOperation\0221.google.cloud.apihub.v1.DeleteApiOperationReq"
-          + "uest\032\026.google.protobuf.Empty\"O\332A\004name\202\323\344"
-          + "\223\002B*@/v1/{name=projects/*/locations/*/apis/*/versions/*/operations/*}\022\263\001\n\r"
-          + "GetDefinition\022,.google.cloud.apihub.v1.GetDefi"
-          + "nitionRequest\032\".google.cloud.apihub.v1.D"
-          + "efinition\"P\332A\004name\202\323\344\223\002C\022A/v1/{name=proj"
-          + "ects/*/locations/*/apis/*/versions/*/definitions/*}\022\316\001\n"
-          + "\020CreateDeployment\022/.google.cloud.apihub.v1.CreateDeploymentReques"
-          + "t\032\".google.cloud.apihub.v1.Deployment\"e\332"
-          + "A\037parent,deployment,deployment_id\202\323\344\223\002=\""
-          + "//v1/{parent=projects/*/locations/*}/deployments:\n"
+          + "\022DeleteApiOperation\0221.google.cloud.apihub.v1"
+          + ".DeleteApiOperationRequest\032\026.google.prot"
+          + "obuf.Empty\"O\332A\004name\202\323\344\223\002B*@/v1/{name=pro"
+          + "jects/*/locations/*/apis/*/versions/*/operations/*}\022\263\001\n\r"
+          + "GetDefinition\022,.google.cloud.apihub.v1.GetDefinitionRequest\032\".go"
+          + "ogle.cloud.apihub.v1.Definition\"P\332A\004name"
+          + "\202\323\344\223\002C\022A/v1/{name=projects/*/locations/*/apis/*/versions/*/definitions/*}\022\316\001\n"
+          + "\020CreateDeployment\022/.google.cloud.apihub.v1."
+          + "CreateDeploymentRequest\032\".google.cloud.a"
+          + "pihub.v1.Deployment\"e\332A\037parent,deploymen"
+          + "t,deployment_id\202\323\344\223\002=\"//v1/{parent=projects/*/locations/*}/deployments:\n"
           + "deployment\022\241\001\n\r"
-          + "GetDeployment\022,.google.cloud.apihub.v1.GetDeploymentReq"
-          + "uest\032\".google.cloud.apihub.v1.Deployment"
-          + "\">\332A\004name\202\323\344\223\0021\022//v1/{name=projects/*/locations/*/deployments/*}\022\264\001\n"
-          + "\017ListDeployments\022..google.cloud.apihub.v1.ListDeploy"
-          + "mentsRequest\032/.google.cloud.apihub.v1.Li"
-          + "stDeploymentsResponse\"@\332A\006parent\202\323\344\223\0021\022/"
-          + "/v1/{parent=projects/*/locations/*}/deployments\022\320\001\n"
-          + "\020UpdateDeployment\022/.google.cloud.apihub.v1.UpdateDeploymentRequest\032\"."
-          + "google.cloud.apihub.v1.Deployment\"g\332A\026de"
-          + "ployment,update_mask\202\323\344\223\002H2:/v1/{deploym"
-          + "ent.name=projects/*/locations/*/deployments/*}:\n"
+          + "GetDeployment\022,.google.cloud.apihub.v1.GetDeploymentRequest\032\".google.clou"
+          + "d.apihub.v1.Deployment\">\332A\004name\202\323\344\223\0021\022//"
+          + "v1/{name=projects/*/locations/*/deployments/*}\022\264\001\n"
+          + "\017ListDeployments\022..google.cloud.apihub.v1.ListDeploymentsRequest\032/.goo"
+          + "gle.cloud.apihub.v1.ListDeploymentsRespo"
+          + "nse\"@\332A\006parent\202\323\344\223\0021\022//v1/{parent=projects/*/locations/*}/deployments\022\320\001\n"
+          + "\020UpdateDeployment\022/.google.cloud.apihub.v1.Upda"
+          + "teDeploymentRequest\032\".google.cloud.apihu"
+          + "b.v1.Deployment\"g\332A\026deployment,update_ma"
+          + "sk\202\323\344\223\002H2:/v1/{deployment.name=projects/*/locations/*/deployments/*}:\n"
           + "deployment\022\233\001\n"
-          + "\020DeleteDeployment\022/.google.cloud.apihub.v1.DeleteDeploymen"
-          + "tRequest\032\026.google.protobuf.Empty\">\332A\004nam"
-          + "e\202\323\344\223\0021*//v1/{name=projects/*/locations/*/deployments/*}\022\307\001\n"
-          + "\017CreateAttribute\022..google.cloud.apihub.v1.CreateAttributeReq"
-          + "uest\032!.google.cloud.apihub.v1.Attribute\""
-          + "a\332A\035parent,attribute,attribute_id\202\323\344\223\002;\""
-          + "./v1/{parent=projects/*/locations/*}/attributes:\tattribute\022\235\001\n"
-          + "\014GetAttribute\022+.google.cloud.apihub.v1.GetAttributeRequest"
-          + "\032!.google.cloud.apihub.v1.Attribute\"=\332A\004"
-          + "name\202\323\344\223\0020\022./v1/{name=projects/*/locations/*/attributes/*}\022\311\001\n"
-          + "\017UpdateAttribute\022..google.cloud.apihub.v1.UpdateAttributeR"
-          + "equest\032!.google.cloud.apihub.v1.Attribut"
-          + "e\"c\332A\025attribute,update_mask\202\323\344\223\002E28/v1/{"
-          + "attribute.name=projects/*/locations/*/attributes/*}:\tattribute\022\230\001\n"
-          + "\017DeleteAttribute\022..google.cloud.apihub.v1.DeleteAttrib"
-          + "uteRequest\032\026.google.protobuf.Empty\"=\332A\004n"
-          + "ame\202\323\344\223\0020*./v1/{name=projects/*/locations/*/attributes/*}\022\260\001\n"
-          + "\016ListAttributes\022-.google.cloud.apihub.v1.ListAttributesRequ"
-          + "est\032..google.cloud.apihub.v1.ListAttribu"
-          + "tesResponse\"?\332A\006parent\202\323\344\223\0020\022./v1/{parent=projects/*/locations/*}/attributes\022\305\001\n"
-          + "\017SearchResources\022..google.cloud.apihub.v"
-          + "1.SearchResourcesRequest\032/.google.cloud."
-          + "apihub.v1.SearchResourcesResponse\"Q\332A\016lo"
-          + "cation,query\202\323\344\223\002:\"5/v1/{location=projects/*/locations/*}:searchResources:\001*\022\330\001\n"
-          + "\021CreateExternalApi\0220.google.cloud.apihub"
-          + ".v1.CreateExternalApiRequest\032#.google.cl"
-          + "oud.apihub.v1.ExternalApi\"l\332A#parent,ext"
-          + "ernal_api,external_api_id\202\323\344\223\002@\"0/v1/{pa"
-          + "rent=projects/*/locations/*}/externalApis:\014external_api\022\245\001\n"
-          + "\016GetExternalApi\022-.google.cloud.apihub.v1.GetExternalApiReques"
-          + "t\032#.google.cloud.apihub.v1.ExternalApi\"?"
-          + "\332A\004name\202\323\344\223\0022\0220/v1/{name=projects/*/locations/*/externalApis/*}\022\332\001\n"
-          + "\021UpdateExternalApi\0220.google.cloud.apihub.v1.UpdateExt"
-          + "ernalApiRequest\032#.google.cloud.apihub.v1"
-          + ".ExternalApi\"n\332A\030external_api,update_mas"
-          + "k\202\323\344\223\002M2=/v1/{external_api.name=projects"
-          + "/*/locations/*/externalApis/*}:\014external_api\022\236\001\n"
-          + "\021DeleteExternalApi\0220.google.cloud.apihub.v1.DeleteExternalApiRequest\032\026.g"
-          + "oogle.protobuf.Empty\"?\332A\004name\202\323\344\223\0022*0/v1"
-          + "/{name=projects/*/locations/*/externalApis/*}\022\270\001\n"
-          + "\020ListExternalApis\022/.google.cloud.apihub.v1.ListExternalApisRequest\0320.go"
-          + "ogle.cloud.apihub.v1.ListExternalApisRes"
-          + "ponse\"A\332A\006parent\202\323\344\223\0022\0220/v1/{parent=proj"
-          + "ects/*/locations/*}/externalApis\032I\312A\025api"
-          + "hub.googleapis.com\322A.https://www.googleapis.com/auth/cloud-platform2\204\010\n"
-          + "\022ApiHubDependencies\022\317\001\n"
-          + "\020CreateDependency\022/.google.cloud.apihub.v1.CreateDependencyRequest"
-          + "\032\".google.cloud.apihub.v1.Dependency\"f\332A"
-          + "\037parent,dependency,dependency_id\202\323\344\223\002>\"0"
-          + "/v1/{parent=projects/*/locations/*}/dependencies:\n"
-          + "dependency\022\242\001\n\r"
-          + "GetDependency\022,.google.cloud.apihub.v1.GetDependencyReq"
-          + "uest\032\".google.cloud.apihub.v1.Dependency"
-          + "\"?\332A\004name\202\323\344\223\0022\0220/v1/{name=projects/*/locations/*/dependencies/*}\022\321\001\n"
-          + "\020UpdateDependency\022/.google.cloud.apihub.v1.UpdateDe"
-          + "pendencyRequest\032\".google.cloud.apihub.v1"
-          + ".Dependency\"h\332A\026dependency,update_mask\202\323"
-          + "\344\223\002I2;/v1/{dependency.name=projects/*/locations/*/dependencies/*}:\n"
-          + "dependency\022\234\001\n"
-          + "\020DeleteDependency\022/.google.cloud.apihub"
-          + ".v1.DeleteDependencyRequest\032\026.google.pro"
-          + "tobuf.Empty\"?\332A\004name\202\323\344\223\0022*0/v1/{name=projects/*/locations/*/dependencies/*}\022\270\001\n"
-          + "\020ListDependencies\022/.google.cloud.apihub."
-          + "v1.ListDependenciesRequest\0320.google.clou"
-          + "d.apihub.v1.ListDependenciesResponse\"A\332A"
-          + "\006parent\202\323\344\223\0022\0220/v1/{parent=projects/*/lo"
-          + "cations/*}/dependencies\032I\312A\025apihub.googl"
-          + "eapis.com\322A.https://www.googleapis.com/auth/cloud-platformB\264\001\n"
-          + "\032com.google.cloud.apihub.v1B\022ApiHubServiceProtoP\001Z2cloud.g"
-          + "oogle.com/go/apihub/apiv1/apihubpb;apihu"
-          + "bpb\252\002\026Google.Cloud.ApiHub.V1\312\002\026Google\\Cl"
-          + "oud\\ApiHub\\V1\352\002\031Google::Cloud::ApiHub::V1b\006proto3"
+          + "\020DeleteDeployment\022/.google.cloud.api"
+          + "hub.v1.DeleteDeploymentRequest\032\026.google."
+          + "protobuf.Empty\">\332A\004name\202\323\344\223\0021*//v1/{name"
+          + "=projects/*/locations/*/deployments/*}\022\307\001\n"
+          + "\017CreateAttribute\022..google.cloud.apihub"
+          + ".v1.CreateAttributeRequest\032!.google.clou"
+          + "d.apihub.v1.Attribute\"a\332A\035parent,attribu"
+          + "te,attribute_id\202\323\344\223\002;\"./v1/{parent=projects/*/locations/*}/attributes:"
+          + "\tattribute\022\235\001\n"
+          + "\014GetAttribute\022+.google.cloud.apihub.v1.GetAttributeRequest\032!.google.cloud.ap"
+          + "ihub.v1.Attribute\"=\332A\004name\202\323\344\223\0020\022./v1/{n"
+          + "ame=projects/*/locations/*/attributes/*}\022\311\001\n"
+          + "\017UpdateAttribute\022..google.cloud.apihub.v1.UpdateAttributeRequest\032!.google.cl"
+          + "oud.apihub.v1.Attribute\"c\332A\025attribute,up"
+          + "date_mask\202\323\344\223\002E28/v1/{attribute.name=projects/*/locations/*/attributes/*}:"
+          + "\tattribute\022\230\001\n"
+          + "\017DeleteAttribute\022..google.cloud.apihub.v1.DeleteAttributeRequest\032\026.googl"
+          + "e.protobuf.Empty\"=\332A\004name\202\323\344\223\0020*./v1/{na"
+          + "me=projects/*/locations/*/attributes/*}\022\260\001\n"
+          + "\016ListAttributes\022-.google.cloud.apihub.v1.ListAttributesRequest\032..google.cloud"
+          + ".apihub.v1.ListAttributesResponse\"?\332A\006pa"
+          + "rent\202\323\344\223\0020\022./v1/{parent=projects/*/locations/*}/attributes\022\305\001\n"
+          + "\017SearchResources\022..google.cloud.apihub.v1.SearchResourcesR"
+          + "equest\032/.google.cloud.apihub.v1.SearchRe"
+          + "sourcesResponse\"Q\332A\016location,query\202\323\344\223\002:"
+          + "\"5/v1/{location=projects/*/locations/*}:",
+      "searchResources:\001*\022\330\001\n\021CreateExternalApi"
+          + "\0220.google.cloud.apihub.v1.CreateExternal"
+          + "ApiRequest\032#.google.cloud.apihub.v1.Exte"
+          + "rnalApi\"l\332A#parent,external_api,external"
+          + "_api_id\202\323\344\223\002@\"0/v1/{parent=projects/*/lo"
+          + "cations/*}/externalApis:\014external_api\022\245\001"
+          + "\n\016GetExternalApi\022-.google.cloud.apihub.v"
+          + "1.GetExternalApiRequest\032#.google.cloud.a"
+          + "pihub.v1.ExternalApi\"?\332A\004name\202\323\344\223\0022\0220/v1"
+          + "/{name=projects/*/locations/*/externalAp"
+          + "is/*}\022\332\001\n\021UpdateExternalApi\0220.google.clo"
+          + "ud.apihub.v1.UpdateExternalApiRequest\032#."
+          + "google.cloud.apihub.v1.ExternalApi\"n\332A\030e"
+          + "xternal_api,update_mask\202\323\344\223\002M2=/v1/{exte"
+          + "rnal_api.name=projects/*/locations/*/ext"
+          + "ernalApis/*}:\014external_api\022\236\001\n\021DeleteExt"
+          + "ernalApi\0220.google.cloud.apihub.v1.Delete"
+          + "ExternalApiRequest\032\026.google.protobuf.Emp"
+          + "ty\"?\332A\004name\202\323\344\223\0022*0/v1/{name=projects/*/"
+          + "locations/*/externalApis/*}\022\270\001\n\020ListExte"
+          + "rnalApis\022/.google.cloud.apihub.v1.ListEx"
+          + "ternalApisRequest\0320.google.cloud.apihub."
+          + "v1.ListExternalApisResponse\"A\332A\006parent\202\323"
+          + "\344\223\0022\0220/v1/{parent=projects/*/locations/*"
+          + "}/externalApis\022\301\001\n\020RetrieveApiViews\022/.go"
+          + "ogle.cloud.apihub.v1.RetrieveApiViewsReq"
+          + "uest\0320.google.cloud.apihub.v1.RetrieveAp"
+          + "iViewsResponse\"J\332A\013parent,view\202\323\344\223\0026\0224/v"
+          + "1/{parent=projects/*/locations/*}:retrie"
+          + "veApiViews\022\227\002\n\030ConfigureAndDeployServer\022"
+          + "7.google.cloud.apihub.v1.ConfigureAndDep"
+          + "loyServerRequest\032\035.google.longrunning.Op"
+          + "eration\"\242\001\312A5\n ConfigureAndDeployServerR"
+          + "esponse\022\021OperationMetadata\332A\030parent,mcp_"
+          + "server_config\202\323\344\223\002I\"D/v1/{parent=project"
+          + "s/*/locations/*}/servers:configureAndDep"
+          + "loyServer:\001*\032\253\001\312A\025apihub.googleapis.com\322"
+          + "A\217\001https://www.googleapis.com/auth/apihu"
+          + "b.readonly,https://www.googleapis.com/au"
+          + "th/apihub.readwrite,https://www.googleap"
+          + "is.com/auth/cloud-platform2\347\010\n\022ApiHubDep"
+          + "endencies\022\317\001\n\020CreateDependency\022/.google."
+          + "cloud.apihub.v1.CreateDependencyRequest\032"
+          + "\".google.cloud.apihub.v1.Dependency\"f\332A\037"
+          + "parent,dependency,dependency_id\202\323\344\223\002>\"0/"
+          + "v1/{parent=projects/*/locations/*}/depen"
+          + "dencies:\ndependency\022\242\001\n\rGetDependency\022,."
+          + "google.cloud.apihub.v1.GetDependencyRequ"
+          + "est\032\".google.cloud.apihub.v1.Dependency\""
+          + "?\332A\004name\202\323\344\223\0022\0220/v1/{name=projects/*/loc"
+          + "ations/*/dependencies/*}\022\321\001\n\020UpdateDepen"
+          + "dency\022/.google.cloud.apihub.v1.UpdateDep"
+          + "endencyRequest\032\".google.cloud.apihub.v1."
+          + "Dependency\"h\332A\026dependency,update_mask\202\323\344"
+          + "\223\002I2;/v1/{dependency.name=projects/*/loc"
+          + "ations/*/dependencies/*}:\ndependency\022\234\001\n"
+          + "\020DeleteDependency\022/.google.cloud.apihub."
+          + "v1.DeleteDependencyRequest\032\026.google.prot"
+          + "obuf.Empty\"?\332A\004name\202\323\344\223\0022*0/v1/{name=pro"
+          + "jects/*/locations/*/dependencies/*}\022\270\001\n\020"
+          + "ListDependencies\022/.google.cloud.apihub.v"
+          + "1.ListDependenciesRequest\0320.google.cloud"
+          + ".apihub.v1.ListDependenciesResponse\"A\332A\006"
+          + "parent\202\323\344\223\0022\0220/v1/{parent=projects/*/loc"
+          + "ations/*}/dependencies\032\253\001\312A\025apihub.googl"
+          + "eapis.com\322A\217\001https://www.googleapis.com/"
+          + "auth/apihub.readonly,https://www.googlea"
+          + "pis.com/auth/apihub.readwrite,https://ww"
+          + "w.googleapis.com/auth/cloud-platformB\264\001\n"
+          + "\032com.google.cloud.apihub.v1B\022ApiHubServi"
+          + "ceProtoP\001Z2cloud.google.com/go/apihub/ap"
+          + "iv1/apihubpb;apihubpb\252\002\026Google.Cloud.Api"
+          + "Hub.V1\312\002\026Google\\Cloud\\ApiHub\\V1\352\002\031Google"
+          + "::Cloud::ApiHub::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -666,6 +871,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               com.google.api.FieldBehaviorProto.getDescriptor(),
               com.google.api.ResourceProto.getDescriptor(),
               com.google.cloud.apihub.v1.CommonFieldsProto.getDescriptor(),
+              com.google.longrunning.OperationsProto.getDescriptor(),
               com.google.protobuf.EmptyProto.getDescriptor(),
               com.google.protobuf.FieldMaskProto.getDescriptor(),
             });
@@ -821,8 +1027,24 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
             new java.lang.String[] {
               "Name",
             });
-    internal_static_google_cloud_apihub_v1_CreateApiOperationRequest_descriptor =
+    internal_static_google_cloud_apihub_v1_FetchAdditionalSpecContentRequest_descriptor =
         getDescriptor().getMessageType(19);
+    internal_static_google_cloud_apihub_v1_FetchAdditionalSpecContentRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_apihub_v1_FetchAdditionalSpecContentRequest_descriptor,
+            new java.lang.String[] {
+              "Name", "SpecContentType",
+            });
+    internal_static_google_cloud_apihub_v1_FetchAdditionalSpecContentResponse_descriptor =
+        getDescriptor().getMessageType(20);
+    internal_static_google_cloud_apihub_v1_FetchAdditionalSpecContentResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_apihub_v1_FetchAdditionalSpecContentResponse_descriptor,
+            new java.lang.String[] {
+              "AdditionalSpecContent",
+            });
+    internal_static_google_cloud_apihub_v1_CreateApiOperationRequest_descriptor =
+        getDescriptor().getMessageType(21);
     internal_static_google_cloud_apihub_v1_CreateApiOperationRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_CreateApiOperationRequest_descriptor,
@@ -830,7 +1052,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Parent", "ApiOperationId", "ApiOperation",
             });
     internal_static_google_cloud_apihub_v1_GetApiOperationRequest_descriptor =
-        getDescriptor().getMessageType(20);
+        getDescriptor().getMessageType(22);
     internal_static_google_cloud_apihub_v1_GetApiOperationRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_GetApiOperationRequest_descriptor,
@@ -838,7 +1060,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Name",
             });
     internal_static_google_cloud_apihub_v1_UpdateApiOperationRequest_descriptor =
-        getDescriptor().getMessageType(21);
+        getDescriptor().getMessageType(23);
     internal_static_google_cloud_apihub_v1_UpdateApiOperationRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_UpdateApiOperationRequest_descriptor,
@@ -846,7 +1068,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "ApiOperation", "UpdateMask",
             });
     internal_static_google_cloud_apihub_v1_DeleteApiOperationRequest_descriptor =
-        getDescriptor().getMessageType(22);
+        getDescriptor().getMessageType(24);
     internal_static_google_cloud_apihub_v1_DeleteApiOperationRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_DeleteApiOperationRequest_descriptor,
@@ -854,7 +1076,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Name",
             });
     internal_static_google_cloud_apihub_v1_ListApiOperationsRequest_descriptor =
-        getDescriptor().getMessageType(23);
+        getDescriptor().getMessageType(25);
     internal_static_google_cloud_apihub_v1_ListApiOperationsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_ListApiOperationsRequest_descriptor,
@@ -862,7 +1084,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Parent", "Filter", "PageSize", "PageToken",
             });
     internal_static_google_cloud_apihub_v1_ListApiOperationsResponse_descriptor =
-        getDescriptor().getMessageType(24);
+        getDescriptor().getMessageType(26);
     internal_static_google_cloud_apihub_v1_ListApiOperationsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_ListApiOperationsResponse_descriptor,
@@ -870,7 +1092,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "ApiOperations", "NextPageToken",
             });
     internal_static_google_cloud_apihub_v1_GetDefinitionRequest_descriptor =
-        getDescriptor().getMessageType(25);
+        getDescriptor().getMessageType(27);
     internal_static_google_cloud_apihub_v1_GetDefinitionRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_GetDefinitionRequest_descriptor,
@@ -878,7 +1100,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Name",
             });
     internal_static_google_cloud_apihub_v1_CreateDeploymentRequest_descriptor =
-        getDescriptor().getMessageType(26);
+        getDescriptor().getMessageType(28);
     internal_static_google_cloud_apihub_v1_CreateDeploymentRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_CreateDeploymentRequest_descriptor,
@@ -886,7 +1108,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Parent", "DeploymentId", "Deployment",
             });
     internal_static_google_cloud_apihub_v1_GetDeploymentRequest_descriptor =
-        getDescriptor().getMessageType(27);
+        getDescriptor().getMessageType(29);
     internal_static_google_cloud_apihub_v1_GetDeploymentRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_GetDeploymentRequest_descriptor,
@@ -894,7 +1116,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Name",
             });
     internal_static_google_cloud_apihub_v1_UpdateDeploymentRequest_descriptor =
-        getDescriptor().getMessageType(28);
+        getDescriptor().getMessageType(30);
     internal_static_google_cloud_apihub_v1_UpdateDeploymentRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_UpdateDeploymentRequest_descriptor,
@@ -902,7 +1124,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Deployment", "UpdateMask",
             });
     internal_static_google_cloud_apihub_v1_DeleteDeploymentRequest_descriptor =
-        getDescriptor().getMessageType(29);
+        getDescriptor().getMessageType(31);
     internal_static_google_cloud_apihub_v1_DeleteDeploymentRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_DeleteDeploymentRequest_descriptor,
@@ -910,7 +1132,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Name",
             });
     internal_static_google_cloud_apihub_v1_ListDeploymentsRequest_descriptor =
-        getDescriptor().getMessageType(30);
+        getDescriptor().getMessageType(32);
     internal_static_google_cloud_apihub_v1_ListDeploymentsRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_ListDeploymentsRequest_descriptor,
@@ -918,7 +1140,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Parent", "Filter", "PageSize", "PageToken",
             });
     internal_static_google_cloud_apihub_v1_ListDeploymentsResponse_descriptor =
-        getDescriptor().getMessageType(31);
+        getDescriptor().getMessageType(33);
     internal_static_google_cloud_apihub_v1_ListDeploymentsResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_ListDeploymentsResponse_descriptor,
@@ -926,7 +1148,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Deployments", "NextPageToken",
             });
     internal_static_google_cloud_apihub_v1_CreateAttributeRequest_descriptor =
-        getDescriptor().getMessageType(32);
+        getDescriptor().getMessageType(34);
     internal_static_google_cloud_apihub_v1_CreateAttributeRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_CreateAttributeRequest_descriptor,
@@ -934,7 +1156,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Parent", "AttributeId", "Attribute",
             });
     internal_static_google_cloud_apihub_v1_GetAttributeRequest_descriptor =
-        getDescriptor().getMessageType(33);
+        getDescriptor().getMessageType(35);
     internal_static_google_cloud_apihub_v1_GetAttributeRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_GetAttributeRequest_descriptor,
@@ -942,7 +1164,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Name",
             });
     internal_static_google_cloud_apihub_v1_UpdateAttributeRequest_descriptor =
-        getDescriptor().getMessageType(34);
+        getDescriptor().getMessageType(36);
     internal_static_google_cloud_apihub_v1_UpdateAttributeRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_UpdateAttributeRequest_descriptor,
@@ -950,7 +1172,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Attribute", "UpdateMask",
             });
     internal_static_google_cloud_apihub_v1_DeleteAttributeRequest_descriptor =
-        getDescriptor().getMessageType(35);
+        getDescriptor().getMessageType(37);
     internal_static_google_cloud_apihub_v1_DeleteAttributeRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_DeleteAttributeRequest_descriptor,
@@ -958,7 +1180,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Name",
             });
     internal_static_google_cloud_apihub_v1_ListAttributesRequest_descriptor =
-        getDescriptor().getMessageType(36);
+        getDescriptor().getMessageType(38);
     internal_static_google_cloud_apihub_v1_ListAttributesRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_ListAttributesRequest_descriptor,
@@ -966,7 +1188,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Parent", "Filter", "PageSize", "PageToken",
             });
     internal_static_google_cloud_apihub_v1_ListAttributesResponse_descriptor =
-        getDescriptor().getMessageType(37);
+        getDescriptor().getMessageType(39);
     internal_static_google_cloud_apihub_v1_ListAttributesResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_ListAttributesResponse_descriptor,
@@ -974,7 +1196,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Attributes", "NextPageToken",
             });
     internal_static_google_cloud_apihub_v1_SearchResourcesRequest_descriptor =
-        getDescriptor().getMessageType(38);
+        getDescriptor().getMessageType(40);
     internal_static_google_cloud_apihub_v1_SearchResourcesRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_SearchResourcesRequest_descriptor,
@@ -982,7 +1204,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Location", "Query", "Filter", "PageSize", "PageToken",
             });
     internal_static_google_cloud_apihub_v1_ApiHubResource_descriptor =
-        getDescriptor().getMessageType(39);
+        getDescriptor().getMessageType(41);
     internal_static_google_cloud_apihub_v1_ApiHubResource_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_ApiHubResource_descriptor,
@@ -990,7 +1212,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Api", "Operation", "Deployment", "Spec", "Definition", "Version", "Resource",
             });
     internal_static_google_cloud_apihub_v1_SearchResult_descriptor =
-        getDescriptor().getMessageType(40);
+        getDescriptor().getMessageType(42);
     internal_static_google_cloud_apihub_v1_SearchResult_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_SearchResult_descriptor,
@@ -998,7 +1220,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Resource",
             });
     internal_static_google_cloud_apihub_v1_SearchResourcesResponse_descriptor =
-        getDescriptor().getMessageType(41);
+        getDescriptor().getMessageType(43);
     internal_static_google_cloud_apihub_v1_SearchResourcesResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_SearchResourcesResponse_descriptor,
@@ -1006,7 +1228,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "SearchResults", "NextPageToken",
             });
     internal_static_google_cloud_apihub_v1_CreateDependencyRequest_descriptor =
-        getDescriptor().getMessageType(42);
+        getDescriptor().getMessageType(44);
     internal_static_google_cloud_apihub_v1_CreateDependencyRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_CreateDependencyRequest_descriptor,
@@ -1014,7 +1236,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Parent", "DependencyId", "Dependency",
             });
     internal_static_google_cloud_apihub_v1_GetDependencyRequest_descriptor =
-        getDescriptor().getMessageType(43);
+        getDescriptor().getMessageType(45);
     internal_static_google_cloud_apihub_v1_GetDependencyRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_GetDependencyRequest_descriptor,
@@ -1022,7 +1244,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Name",
             });
     internal_static_google_cloud_apihub_v1_UpdateDependencyRequest_descriptor =
-        getDescriptor().getMessageType(44);
+        getDescriptor().getMessageType(46);
     internal_static_google_cloud_apihub_v1_UpdateDependencyRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_UpdateDependencyRequest_descriptor,
@@ -1030,7 +1252,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Dependency", "UpdateMask",
             });
     internal_static_google_cloud_apihub_v1_DeleteDependencyRequest_descriptor =
-        getDescriptor().getMessageType(45);
+        getDescriptor().getMessageType(47);
     internal_static_google_cloud_apihub_v1_DeleteDependencyRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_DeleteDependencyRequest_descriptor,
@@ -1038,7 +1260,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Name",
             });
     internal_static_google_cloud_apihub_v1_ListDependenciesRequest_descriptor =
-        getDescriptor().getMessageType(46);
+        getDescriptor().getMessageType(48);
     internal_static_google_cloud_apihub_v1_ListDependenciesRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_ListDependenciesRequest_descriptor,
@@ -1046,7 +1268,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Parent", "Filter", "PageSize", "PageToken",
             });
     internal_static_google_cloud_apihub_v1_ListDependenciesResponse_descriptor =
-        getDescriptor().getMessageType(47);
+        getDescriptor().getMessageType(49);
     internal_static_google_cloud_apihub_v1_ListDependenciesResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_ListDependenciesResponse_descriptor,
@@ -1054,7 +1276,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Dependencies", "NextPageToken",
             });
     internal_static_google_cloud_apihub_v1_CreateExternalApiRequest_descriptor =
-        getDescriptor().getMessageType(48);
+        getDescriptor().getMessageType(50);
     internal_static_google_cloud_apihub_v1_CreateExternalApiRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_CreateExternalApiRequest_descriptor,
@@ -1062,7 +1284,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Parent", "ExternalApiId", "ExternalApi",
             });
     internal_static_google_cloud_apihub_v1_GetExternalApiRequest_descriptor =
-        getDescriptor().getMessageType(49);
+        getDescriptor().getMessageType(51);
     internal_static_google_cloud_apihub_v1_GetExternalApiRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_GetExternalApiRequest_descriptor,
@@ -1070,7 +1292,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Name",
             });
     internal_static_google_cloud_apihub_v1_UpdateExternalApiRequest_descriptor =
-        getDescriptor().getMessageType(50);
+        getDescriptor().getMessageType(52);
     internal_static_google_cloud_apihub_v1_UpdateExternalApiRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_UpdateExternalApiRequest_descriptor,
@@ -1078,7 +1300,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "ExternalApi", "UpdateMask",
             });
     internal_static_google_cloud_apihub_v1_DeleteExternalApiRequest_descriptor =
-        getDescriptor().getMessageType(51);
+        getDescriptor().getMessageType(53);
     internal_static_google_cloud_apihub_v1_DeleteExternalApiRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_DeleteExternalApiRequest_descriptor,
@@ -1086,7 +1308,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Name",
             });
     internal_static_google_cloud_apihub_v1_ListExternalApisRequest_descriptor =
-        getDescriptor().getMessageType(52);
+        getDescriptor().getMessageType(54);
     internal_static_google_cloud_apihub_v1_ListExternalApisRequest_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_ListExternalApisRequest_descriptor,
@@ -1094,12 +1316,123 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
               "Parent", "PageSize", "PageToken",
             });
     internal_static_google_cloud_apihub_v1_ListExternalApisResponse_descriptor =
-        getDescriptor().getMessageType(53);
+        getDescriptor().getMessageType(55);
     internal_static_google_cloud_apihub_v1_ListExternalApisResponse_fieldAccessorTable =
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_cloud_apihub_v1_ListExternalApisResponse_descriptor,
             new java.lang.String[] {
               "ExternalApis", "NextPageToken",
+            });
+    internal_static_google_cloud_apihub_v1_RetrieveApiViewsRequest_descriptor =
+        getDescriptor().getMessageType(56);
+    internal_static_google_cloud_apihub_v1_RetrieveApiViewsRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_apihub_v1_RetrieveApiViewsRequest_descriptor,
+            new java.lang.String[] {
+              "Parent", "Filter", "PageSize", "PageToken", "View",
+            });
+    internal_static_google_cloud_apihub_v1_ApiView_descriptor = getDescriptor().getMessageType(57);
+    internal_static_google_cloud_apihub_v1_ApiView_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_apihub_v1_ApiView_descriptor,
+            new java.lang.String[] {
+              "McpServerView", "McpToolView", "View",
+            });
+    internal_static_google_cloud_apihub_v1_FlattenedApiVersionDeploymentView_descriptor =
+        getDescriptor().getMessageType(58);
+    internal_static_google_cloud_apihub_v1_FlattenedApiVersionDeploymentView_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_apihub_v1_FlattenedApiVersionDeploymentView_descriptor,
+            new java.lang.String[] {
+              "Api", "Version", "Deployment",
+            });
+    internal_static_google_cloud_apihub_v1_FlattenedApiVersionOperationDeploymentView_descriptor =
+        getDescriptor().getMessageType(59);
+    internal_static_google_cloud_apihub_v1_FlattenedApiVersionOperationDeploymentView_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_apihub_v1_FlattenedApiVersionOperationDeploymentView_descriptor,
+            new java.lang.String[] {
+              "Api", "Version", "ApiOperation", "Deployment",
+            });
+    internal_static_google_cloud_apihub_v1_RetrieveApiViewsResponse_descriptor =
+        getDescriptor().getMessageType(60);
+    internal_static_google_cloud_apihub_v1_RetrieveApiViewsResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_apihub_v1_RetrieveApiViewsResponse_descriptor,
+            new java.lang.String[] {
+              "ApiViews", "NextPageToken",
+            });
+    internal_static_google_cloud_apihub_v1_ConfigureAndDeployServerRequest_descriptor =
+        getDescriptor().getMessageType(61);
+    internal_static_google_cloud_apihub_v1_ConfigureAndDeployServerRequest_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_apihub_v1_ConfigureAndDeployServerRequest_descriptor,
+            new java.lang.String[] {
+              "McpServerConfig", "Parent", "ServerConfig",
+            });
+    internal_static_google_cloud_apihub_v1_McpServerConfig_descriptor =
+        getDescriptor().getMessageType(62);
+    internal_static_google_cloud_apihub_v1_McpServerConfig_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_apihub_v1_McpServerConfig_descriptor,
+            new java.lang.String[] {
+              "ApigeeXTargetDetails", "Tools", "Target",
+            });
+    internal_static_google_cloud_apihub_v1_McpServerConfig_McpToolConfig_descriptor =
+        internal_static_google_cloud_apihub_v1_McpServerConfig_descriptor.getNestedType(0);
+    internal_static_google_cloud_apihub_v1_McpServerConfig_McpToolConfig_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_apihub_v1_McpServerConfig_McpToolConfig_descriptor,
+            new java.lang.String[] {
+              "ToolId", "Description", "Operation",
+            });
+    internal_static_google_cloud_apihub_v1_ApigeeXTargetDetails_descriptor =
+        getDescriptor().getMessageType(63);
+    internal_static_google_cloud_apihub_v1_ApigeeXTargetDetails_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_apihub_v1_ApigeeXTargetDetails_descriptor,
+            new java.lang.String[] {
+              "Environment", "Proxy", "TargetProject", "Metadata", "DeployedRevision",
+            });
+    internal_static_google_cloud_apihub_v1_ApigeeXTargetDetails_MetaData_descriptor =
+        internal_static_google_cloud_apihub_v1_ApigeeXTargetDetails_descriptor.getNestedType(0);
+    internal_static_google_cloud_apihub_v1_ApigeeXTargetDetails_MetaData_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_apihub_v1_ApigeeXTargetDetails_MetaData_descriptor,
+            new java.lang.String[] {
+              "DisplayName", "Description",
+            });
+    internal_static_google_cloud_apihub_v1_OperationConfig_descriptor =
+        getDescriptor().getMessageType(64);
+    internal_static_google_cloud_apihub_v1_OperationConfig_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_apihub_v1_OperationConfig_descriptor,
+            new java.lang.String[] {
+              "Operation", "HttpOperation", "Identifier",
+            });
+    internal_static_google_cloud_apihub_v1_OperationConfig_HttpOperationConfig_descriptor =
+        internal_static_google_cloud_apihub_v1_OperationConfig_descriptor.getNestedType(0);
+    internal_static_google_cloud_apihub_v1_OperationConfig_HttpOperationConfig_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_apihub_v1_OperationConfig_HttpOperationConfig_descriptor,
+            new java.lang.String[] {
+              "Spec", "Path", "Method",
+            });
+    internal_static_google_cloud_apihub_v1_ConfigureAndDeployServerResponse_descriptor =
+        getDescriptor().getMessageType(65);
+    internal_static_google_cloud_apihub_v1_ConfigureAndDeployServerResponse_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_apihub_v1_ConfigureAndDeployServerResponse_descriptor,
+            new java.lang.String[] {
+              "McpServerDetails", "ServerDetails",
+            });
+    internal_static_google_cloud_apihub_v1_McpServerDetails_descriptor =
+        getDescriptor().getMessageType(66);
+    internal_static_google_cloud_apihub_v1_McpServerDetails_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_apihub_v1_McpServerDetails_descriptor,
+            new java.lang.String[] {
+              "ApigeeXDetails", "Details",
             });
     descriptor.resolveAllFeaturesImmutable();
     com.google.api.AnnotationsProto.getDescriptor();
@@ -1107,6 +1440,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
     com.google.api.FieldBehaviorProto.getDescriptor();
     com.google.api.ResourceProto.getDescriptor();
     com.google.cloud.apihub.v1.CommonFieldsProto.getDescriptor();
+    com.google.longrunning.OperationsProto.getDescriptor();
     com.google.protobuf.EmptyProto.getDescriptor();
     com.google.protobuf.FieldMaskProto.getDescriptor();
     com.google.protobuf.ExtensionRegistry registry =
@@ -1117,6 +1451,7 @@ public final class ApiHubServiceProto extends com.google.protobuf.GeneratedFile 
     registry.add(com.google.api.ClientProto.methodSignature);
     registry.add(com.google.api.ClientProto.oauthScopes);
     registry.add(com.google.api.ResourceProto.resourceReference);
+    registry.add(com.google.longrunning.OperationsProto.operationInfo);
     com.google.protobuf.Descriptors.FileDescriptor.internalUpdateFileDescriptor(
         descriptor, registry);
   }

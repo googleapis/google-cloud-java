@@ -17,19 +17,44 @@
 package com.google.cloud.bigquery.jdbc;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.CALLS_REAL_METHODS;
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockStatic;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.spy;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.google.api.gax.grpc.GrpcStatusCode;
+import com.google.api.gax.rpc.ApiException;
+import com.google.api.gax.rpc.ApiExceptionFactory;
+import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.Field;
 import com.google.cloud.bigquery.FieldList;
+import com.google.cloud.bigquery.JobInfo;
 import com.google.cloud.bigquery.QueryJobConfiguration;
+import com.google.cloud.bigquery.QueryParameterValue;
 import com.google.cloud.bigquery.Schema;
 import com.google.cloud.bigquery.StandardSQLTypeName;
+import com.google.cloud.bigquery.exception.BigQueryJdbcException;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.DriverFeature;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.QueryApiType;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.StatementExecution;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.Status;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
 import com.google.gson.Gson;
 import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
@@ -45,11 +70,18 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.OffsetDateTime;
+import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.List;
 import java.util.TimeZone;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.mockito.ArgumentCaptor;
+import org.mockito.MockedStatic;
 
 public class BigQueryPreparedStatementSettersTest {
 
@@ -60,7 +92,10 @@ public class BigQueryPreparedStatementSettersTest {
   public void setUp() throws Exception {
     connection = mock(BigQueryConnection.class);
     when(connection.getQueryDialect()).thenReturn("SQL");
-    preparedStatement = new BigQueryPreparedStatement(connection, "SELECT ?, ?, ?, ?, ?");
+    when(connection.getConnectionId()).thenReturn("test-connection-id");
+    doReturn(BigQueryConnection.SessionState.empty()).when(connection).getSessionStateSnapshot();
+
+    preparedStatement = new BigQueryPreparedStatement(connection, "SELECT ?, ?, ?, ?, ?", false);
   }
 
   @Test
@@ -216,37 +251,43 @@ public class BigQueryPreparedStatementSettersTest {
     assertEquals(originalMillis, cal.getTimeInMillis());
   }
 
-  @Test
-  public void testSetTimeWithCalendar() throws Exception {
-    Calendar cal = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+  @ParameterizedTest
+  @ValueSource(strings = {"UTC", "America/New_York", "Asia/Tokyo"})
+  public void testSetTimeWithCalendar(String zoneId) throws Exception {
+    Calendar cal = Calendar.getInstance(TimeZone.getTimeZone(zoneId));
     cal.setTimeInMillis(1000000L);
     long originalMillis = cal.getTimeInMillis();
-    Time time = new Time(43200000L); // 12:00:00
+    Calendar sourceCal = Calendar.getInstance(TimeZone.getTimeZone(zoneId));
+    sourceCal.clear();
+    sourceCal.set(1970, Calendar.JANUARY, 1, 12, 34, 56);
+    Time time = new Time(sourceCal.getTimeInMillis());
 
     preparedStatement.setTime(1, time, cal);
     assertEquals(Time.class, preparedStatement.parameterHandler.getType(1));
+    assertEquals("12:34:56", preparedStatement.parameterHandler.getParameter(1).toString());
     assertEquals(originalMillis, cal.getTimeInMillis());
   }
 
-  @Test
-  public void testSetTimestampWithCalendar() throws Exception {
-    Calendar cal = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+  @ParameterizedTest
+  @ValueSource(strings = {"America/New_York", "Asia/Tokyo"})
+  public void testSetTimestampWithCalendar(String zoneId) throws Exception {
+    Calendar cal = Calendar.getInstance(TimeZone.getTimeZone(zoneId));
     cal.setTimeInMillis(1000000L);
     long originalMillis = cal.getTimeInMillis();
     Timestamp ts = new Timestamp(1700000000000L);
 
     preparedStatement.setTimestamp(1, ts, cal);
     assertEquals(Timestamp.class, preparedStatement.parameterHandler.getType(1));
+    assertEquals(ts, preparedStatement.parameterHandler.getParameter(1));
     assertEquals(originalMillis, cal.getTimeInMillis());
   }
 
   @Test
   public void testGetMetaData() throws Exception {
-    // Before execution/insertSchema initialization, getMetaData() returns null
+    // Until a dry run describes the query, there are no result columns to report.
     assertNull(preparedStatement.getMetaData());
 
-    // When insertSchema is present, getMetaData() returns ResultSetMetaData
-    preparedStatement.insertSchema =
+    preparedStatement.resultSchema =
         Schema.of(
             Field.of("col1", StandardSQLTypeName.STRING),
             Field.of("col2", StandardSQLTypeName.INT64));
@@ -261,22 +302,59 @@ public class BigQueryPreparedStatementSettersTest {
   }
 
   @Test
+  public void testGetMetaDataReturnsNullForInsert() throws Exception {
+    // An INSERT returns no ResultSet, so the columns it writes must not be reported as result
+    // metadata even though the Storage Write API path has captured them.
+    preparedStatement.insertSchema = Schema.of(Field.of("col1", StandardSQLTypeName.STRING));
+
+    assertNull(preparedStatement.getMetaData());
+  }
+
+  @Test
   public void testSetObjectWithJavaTime() throws Exception {
-    LocalDate localDate = LocalDate.of(2025, 12, 3);
-    preparedStatement.setObject(1, localDate);
-    assertEquals(Date.class, preparedStatement.parameterHandler.getType(1));
+    preparedStatement = new BigQueryPreparedStatement(connection, "SELECT ?, ?, ?, ?, ?, ?", false);
+    // 1582-10-10 does not exist in java.sql's calendar; the time has sub-second digits.
+    preparedStatement.setObject(1, LocalDate.of(1582, 10, 10));
+    preparedStatement.setObject(2, LocalTime.of(12, 34, 56, 789_123_000));
 
-    LocalTime localTime = LocalTime.of(12, 30, 0);
-    preparedStatement.setObject(2, localTime);
-    assertEquals(Time.class, preparedStatement.parameterHandler.getType(2));
-
+    // LocalDateTime is bound as STRING so it is accepted by both DATETIME and TIMESTAMP columns.
     LocalDateTime localDateTime = LocalDateTime.of(2025, 12, 3, 12, 30, 0);
     preparedStatement.setObject(3, localDateTime);
-    assertEquals(Timestamp.class, preparedStatement.parameterHandler.getType(3));
+    assertEquals(String.class, preparedStatement.parameterHandler.getType(3));
+    assertEquals(
+        BigQueryParameterHandler.formatDateTimeDigits(localDateTime),
+        preparedStatement.parameterHandler.getParameter(3));
 
     Instant instant = Instant.now();
     preparedStatement.setObject(4, instant);
     assertEquals(Timestamp.class, preparedStatement.parameterHandler.getType(4));
+    assertEquals(Timestamp.from(instant), preparedStatement.parameterHandler.getParameter(4));
+
+    OffsetDateTime offsetDateTime = OffsetDateTime.now();
+    preparedStatement.setObject(5, offsetDateTime);
+    assertEquals(Timestamp.class, preparedStatement.parameterHandler.getType(5));
+    assertEquals(
+        Timestamp.from(offsetDateTime.toInstant()),
+        preparedStatement.parameterHandler.getParameter(5));
+
+    ZonedDateTime zonedDateTime = ZonedDateTime.now();
+    preparedStatement.setObject(6, zonedDateTime);
+    assertEquals(Timestamp.class, preparedStatement.parameterHandler.getType(6));
+    assertEquals(
+        Timestamp.from(zonedDateTime.toInstant()),
+        preparedStatement.parameterHandler.getParameter(6));
+
+    QueryJobConfiguration.Builder builder = QueryJobConfiguration.newBuilder("SELECT 1");
+    List<QueryParameterValue> sent =
+        preparedStatement
+            .parameterHandler
+            .configureParameters(builder)
+            .build()
+            .getPositionalParameters();
+    assertEquals(StandardSQLTypeName.DATE, sent.get(0).getType());
+    assertEquals("1582-10-10", sent.get(0).getValue());
+    assertEquals(StandardSQLTypeName.TIME, sent.get(1).getType());
+    assertEquals("12:34:56.789123", sent.get(1).getValue());
   }
 
   // Verifies standard DML QueryJobConfiguration creates positional parameters with null values when
@@ -324,5 +402,318 @@ public class BigQueryPreparedStatementSettersTest {
     assertEquals(JsonNull.INSTANCE, jsonRow.get("col1"));
     assertTrue(jsonRow.get("col1").isJsonNull());
     assertEquals("42", jsonRow.get("col2").getAsString());
+  }
+
+  @Test
+  public void testInferredParameterTypeKnownBeforeSetters() throws Exception {
+    preparedStatement = new BigQueryPreparedStatement(connection, "SELECT ?", false);
+
+    // 1. Inferred type is known immediately without calling setInt/setString
+    preparedStatement.parameterHandler.setInferredParameterType(1, StandardSQLTypeName.INT64);
+
+    ParameterMetaData pmd = preparedStatement.getParameterMetaData();
+    assertEquals(Types.BIGINT, pmd.getParameterType(1));
+    assertEquals("INT64", pmd.getParameterTypeName(1));
+
+    // 2. configureParameters fails before value is supplied
+    QueryJobConfiguration.Builder configBuilder = QueryJobConfiguration.newBuilder("SELECT ?");
+    BigQueryJdbcException ex =
+        assertThrows(
+            BigQueryJdbcException.class,
+            () -> preparedStatement.parameterHandler.configureParameters(configBuilder));
+    assertTrue(ex.getMessage().contains("One or more parameters missing"));
+    // 3. Once setter is called, configureParameters succeeds and populates QueryJobConfiguration
+
+    preparedStatement.setLong(1, 42L);
+    assertDoesNotThrow(() -> preparedStatement.parameterHandler.configureParameters(configBuilder));
+
+    QueryJobConfiguration config = configBuilder.build();
+    assertEquals(1, config.getPositionalParameters().size());
+    assertEquals("42", config.getPositionalParameters().get(0).getValue());
+    assertEquals(StandardSQLTypeName.INT64, config.getPositionalParameters().get(0).getType());
+  }
+
+  @Test
+  public void testSetObjectWithTimestampStringAndTypesTimestamp_picosEnabled() throws Exception {
+    BigQueryConnection picosConnection = mock(BigQueryConnection.class);
+    doReturn(BigQueryConnection.SessionState.empty())
+        .when(picosConnection)
+        .getSessionStateSnapshot();
+    doReturn(true).when(picosConnection).isEnableTimestampPicos();
+    doReturn(BigQueryJdbcUrlUtility.DEFAULT_QUERY_DIALECT_VALUE)
+        .when(picosConnection)
+        .getQueryDialect();
+    BigQueryPreparedStatement ps =
+        new BigQueryPreparedStatement(picosConnection, "INSERT INTO t (col) VALUES (?)", false);
+
+    ps.setObject(1, "2024-01-01 12:34:56.123456789012", Types.TIMESTAMP);
+    assertEquals(Timestamp.class, ps.parameterHandler.getType(1));
+    assertEquals(StandardSQLTypeName.TIMESTAMP, ps.parameterHandler.getSqlType(1));
+
+    QueryJobConfiguration.Builder builder = QueryJobConfiguration.newBuilder("SELECT ?");
+    ps.parameterHandler.configureParameters(builder);
+    QueryJobConfiguration config = builder.build();
+
+    assertEquals(1, config.getPositionalParameters().size());
+    assertEquals(
+        "2024-01-01 12:34:56.123456789012", config.getPositionalParameters().get(0).getValue());
+    assertEquals(StandardSQLTypeName.TIMESTAMP, config.getPositionalParameters().get(0).getType());
+  }
+
+  @Test
+  public void testSetTimestamp_picosEnabledPreservesNanoseconds() throws Exception {
+    BigQueryConnection picosConnection = mock(BigQueryConnection.class);
+    doReturn(BigQueryConnection.SessionState.empty())
+        .when(picosConnection)
+        .getSessionStateSnapshot();
+    doReturn(true).when(picosConnection).isEnableTimestampPicos();
+    doReturn(BigQueryJdbcUrlUtility.DEFAULT_QUERY_DIALECT_VALUE)
+        .when(picosConnection)
+        .getQueryDialect();
+    BigQueryPreparedStatement ps =
+        new BigQueryPreparedStatement(picosConnection, "INSERT INTO t (col) VALUES (?)", false);
+
+    // Built from an Instant so the expected UTC rendering does not depend on the JVM zone.
+    Timestamp ts = Timestamp.from(Instant.parse("2024-01-01T12:34:56.123456789Z"));
+    ps.setTimestamp(1, ts);
+
+    QueryJobConfiguration.Builder builder = QueryJobConfiguration.newBuilder("SELECT ?");
+    ps.parameterHandler.configureParameters(builder);
+    QueryJobConfiguration config = builder.build();
+
+    assertEquals(1, config.getPositionalParameters().size());
+    assertEquals(
+        "2024-01-01 12:34:56.123456789Z", config.getPositionalParameters().get(0).getValue());
+  }
+
+  @Test
+  public void testSetTimestamp_picosDisabledTruncatesToMicroseconds() throws Exception {
+    BigQueryConnection nonPicosConnection = mock(BigQueryConnection.class);
+    doReturn(BigQueryConnection.SessionState.empty())
+        .when(nonPicosConnection)
+        .getSessionStateSnapshot();
+    doReturn(false).when(nonPicosConnection).isEnableTimestampPicos();
+    doReturn(BigQueryJdbcUrlUtility.DEFAULT_QUERY_DIALECT_VALUE)
+        .when(nonPicosConnection)
+        .getQueryDialect();
+    BigQueryPreparedStatement ps =
+        new BigQueryPreparedStatement(nonPicosConnection, "INSERT INTO t (col) VALUES (?)", false);
+
+    Timestamp ts = Timestamp.from(Instant.parse("2024-01-01T12:34:56.123456789Z"));
+    ps.setTimestamp(1, ts);
+
+    QueryJobConfiguration.Builder builder = QueryJobConfiguration.newBuilder("SELECT ?");
+    ps.parameterHandler.configureParameters(builder);
+    QueryJobConfiguration config = builder.build();
+
+    assertEquals(1, config.getPositionalParameters().size());
+    assertEquals("2024-01-01 12:34:56.123456Z", config.getPositionalParameters().get(0).getValue());
+  }
+
+  @Test
+  public void testBatchConfiguration_withEnableTimestampPicos() throws Exception {
+    BigQueryConnection picosConnection = mock(BigQueryConnection.class);
+    doReturn(BigQueryConnection.SessionState.empty())
+        .when(picosConnection)
+        .getSessionStateSnapshot();
+    doReturn(true).when(picosConnection).isEnableTimestampPicos();
+    doReturn(BigQueryJdbcUrlUtility.DEFAULT_QUERY_DIALECT_VALUE)
+        .when(picosConnection)
+        .getQueryDialect();
+    BigQueryPreparedStatement ps =
+        new BigQueryPreparedStatement(picosConnection, "INSERT INTO t (col) VALUES (?)", false);
+
+    ps.setTimestamp(1, Timestamp.from(Instant.parse("2024-01-01T12:34:56.123456789Z")));
+    ps.addBatch();
+
+    QueryJobConfiguration batchConfig =
+        ps.getStandardBatchJobConfiguration("INSERT INTO t (col) VALUES (?)");
+    assertEquals(1, batchConfig.getPositionalParameters().size());
+    assertEquals(
+        "2024-01-01 12:34:56.123456789Z", batchConfig.getPositionalParameters().get(0).getValue());
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"UTC", "America/New_York", "Asia/Kolkata"})
+  public void testSetObjectLocalDateTime_bindsDigitsAsString_inAnyJvmZone(String zone)
+      throws SQLException {
+    TimeZone previous = TimeZone.getDefault();
+    try {
+      TimeZone.setDefault(TimeZone.getTimeZone(zone));
+      preparedStatement.setObject(1, LocalDateTime.of(2025, 1, 1, 12, 34, 56, 123_000_000));
+      assertEquals(
+          "2025-01-01 12:34:56.123000", preparedStatement.parameterHandler.getParameter(1));
+      assertEquals(StandardSQLTypeName.STRING, preparedStatement.parameterHandler.getSqlType(1));
+    } finally {
+      TimeZone.setDefault(previous);
+    }
+  }
+
+  @Test
+  public void testSetObjectLocalDateTime_zeroSecondsStillHasFullDigits() throws SQLException {
+    // LocalDateTime.toString() would print "2025-01-01T12:00"; BigQuery needs full HH:mm:ss.SSSSSS.
+    preparedStatement.setObject(1, LocalDateTime.of(2025, 1, 1, 12, 0));
+    assertEquals("2025-01-01 12:00:00.000000", preparedStatement.parameterHandler.getParameter(1));
+  }
+
+  @Test
+  public void testSetters_recordParameterBindingFeatureOncePerStatement() throws SQLException {
+    // DRIVER_FEATURE_PARAMETER_BINDING is an adoption signal: one record per prepared statement,
+    // regardless of how many setX calls are made or which handler overload they use.
+    try (MockedStatic<TelemetryManager> telemetry = mockStatic(TelemetryManager.class)) {
+      preparedStatement.setInt(1, 42);
+      preparedStatement.setLong(2, 42L);
+      preparedStatement.setString(3, "x");
+      preparedStatement.setNull(4, Types.VARCHAR);
+      telemetry.verify(
+          () -> TelemetryManager.recordFeatureUsage(DriverFeature.DRIVER_FEATURE_PARAMETER_BINDING),
+          times(1));
+    }
+  }
+
+  @Test
+  public void testExecuteBatch_success_recordsBatchOperationsOnce() throws SQLException {
+    // Standard (non-Write-API) batch path. Stub the query run so no BigQuery client is needed.
+    BigQueryPreparedStatement spy = spy(preparedStatement);
+    doReturn(null).when(spy).getStandardBatchJobConfiguration(anyString());
+    doNothing().when(spy).runQuery(anyString(), any());
+    doReturn(-1).when(spy).getUpdateCount();
+    spy.setInt(1, 1);
+    spy.addBatch();
+
+    try (MockedStatic<TelemetryManager> telemetry = mockStatic(TelemetryManager.class)) {
+      spy.executeBatch();
+      telemetry.verify(
+          () -> TelemetryManager.recordFeatureUsage(DriverFeature.DRIVER_FEATURE_BATCH_OPERATIONS),
+          times(1));
+    }
+  }
+
+  @Test
+  public void testExecuteBatch_failure_doesNotRecordBatchOperations() throws SQLException {
+    // Regression guard: BATCH_OPERATIONS is success-only; the failure is already captured by
+    // the StatementExecution status, so recording the feature here would double-report it.
+    BigQueryPreparedStatement spy = spy(preparedStatement);
+    doReturn(null).when(spy).getStandardBatchJobConfiguration(anyString());
+    doThrow(new BigQueryJdbcException("simulated batch failure"))
+        .when(spy)
+        .runQuery(anyString(), any());
+    spy.setInt(1, 1);
+    spy.addBatch();
+
+    try (MockedStatic<TelemetryManager> telemetry = mockStatic(TelemetryManager.class)) {
+      assertThrows(BigQueryJdbcException.class, spy::executeBatch);
+      telemetry.verify(
+          () -> TelemetryManager.recordFeatureUsage(DriverFeature.DRIVER_FEATURE_BATCH_OPERATIONS),
+          never());
+    }
+  }
+
+  @Test
+  public void testExecuteBatch_writeApiFailure_recordsErrorStatusAndNoBatchFeature()
+      throws SQLException {
+    // Write API branch. When bulkInsertWithWriteAPI throws an unchecked ApiException, executeBatch
+    // must wrap it in BigQueryJdbcException (JDBC 4.3), record STATUS_ERROR with the HTTP status
+    // code, and not count as a BATCH_OPERATIONS feature use.
+    BigQueryPreparedStatement spy = spy(preparedStatement);
+    doReturn(true).when(spy).useWriteAPI();
+    ApiException apiException =
+        ApiExceptionFactory.createException(
+            "write failed", null, GrpcStatusCode.of(io.grpc.Status.Code.PERMISSION_DENIED), false);
+    when(connection.getBigQueryWriteClient()).thenThrow(apiException);
+    spy.setInt(1, 1);
+    spy.addBatch();
+
+    try (MockedStatic<TelemetryManager> telemetry =
+        mockStatic(TelemetryManager.class, CALLS_REAL_METHODS)) {
+      assertThrows(BigQueryJdbcException.class, spy::executeBatch);
+      ArgumentCaptor<StatementExecution.Builder> execution =
+          ArgumentCaptor.forClass(StatementExecution.Builder.class);
+      telemetry.verify(
+          () -> TelemetryManager.recordStatementExecution(execution.capture(), anyLong()),
+          times(1));
+      assertEquals(Status.STATUS_ERROR, execution.getValue().getStatus());
+      assertEquals(403, execution.getValue().getErrorCode());
+      assertEquals(QueryApiType.QUERY_API_TYPE_WRITE_API, execution.getValue().getQueryApiType());
+      telemetry.verify(
+          () -> TelemetryManager.recordFeatureUsage(DriverFeature.DRIVER_FEATURE_BATCH_OPERATIONS),
+          never());
+    }
+  }
+
+  @Test
+  public void testExecuteBatch_internalStatement_recordsNothing() throws SQLException {
+    BigQueryPreparedStatement spy =
+        spy(new BigQueryPreparedStatement(connection, "SELECT ?", false, false));
+    doReturn(null).when(spy).getStandardBatchJobConfiguration(anyString());
+    doNothing().when(spy).runQuery(anyString(), any());
+    doReturn(-1).when(spy).getUpdateCount();
+    spy.setInt(1, 1);
+    spy.addBatch();
+
+    try (MockedStatic<TelemetryManager> telemetry = mockStatic(TelemetryManager.class)) {
+      spy.executeBatch();
+      telemetry.verifyNoInteractions();
+    }
+  }
+
+  @Test
+  public void testGetMetaData_recordsResultSetMetadataRetrievalOncePerStatement()
+      throws SQLException {
+    preparedStatement.resultSchema = Schema.of(Field.of("c", StandardSQLTypeName.INT64));
+    try (MockedStatic<TelemetryManager> telemetry = mockStatic(TelemetryManager.class)) {
+      preparedStatement.getMetaData();
+      preparedStatement.getMetaData();
+      telemetry.verify(
+          () ->
+              TelemetryManager.recordFeatureUsage(
+                  DriverFeature.DRIVER_FEATURE_METADATA_RETRIEVAL,
+                  "DRIVER_FEATURE_RESULTSET_METADATA_RETRIEVAL"),
+          times(1));
+    }
+  }
+
+  @Test
+  public void testGetMetaData_noResultSchema_returnsNullAndRecordsNothing() throws SQLException {
+    // JDBC: null for a statement that produces no result set. No metadata, no record.
+    preparedStatement.resultSchema = null;
+    try (MockedStatic<TelemetryManager> telemetry = mockStatic(TelemetryManager.class)) {
+      assertNull(preparedStatement.getMetaData());
+      telemetry.verifyNoInteractions();
+    }
+  }
+
+  @Test
+  public void testGetMetaData_internalStatement_recordsNothing() throws SQLException {
+    BigQueryPreparedStatement internal =
+        new BigQueryPreparedStatement(connection, "SELECT ?", false, false);
+    internal.resultSchema = Schema.of(Field.of("c", StandardSQLTypeName.INT64));
+    try (MockedStatic<TelemetryManager> telemetry = mockStatic(TelemetryManager.class)) {
+      assertNotNull(internal.getMetaData());
+      telemetry.verifyNoInteractions();
+    }
+  }
+
+  @Test
+  public void testSkipDryRun_bypassesDryRunAndResolvesParametersFromSql() throws SQLException {
+    BigQuery mockBigQuery = mock(BigQuery.class);
+    when(connection.getBigQuery()).thenReturn(mockBigQuery);
+
+    BigQueryPreparedStatement skipDryRunStmt =
+        new BigQueryPreparedStatement(connection, "SELECT ?, ?", true);
+    verify(mockBigQuery, never()).create(any(JobInfo.class));
+    assertEquals(2, skipDryRunStmt.parameterCount);
+
+    skipDryRunStmt.setString(1, "first");
+    skipDryRunStmt.setString(2, "second");
+    QueryJobConfiguration.Builder configBuilder = QueryJobConfiguration.newBuilder("SELECT ?, ?");
+    skipDryRunStmt.parameterHandler.configureParameters(configBuilder);
+    QueryJobConfiguration config = configBuilder.build();
+    assertEquals(2, config.getPositionalParameters().size());
+    assertEquals("first", config.getPositionalParameters().get(0).getValue());
+    assertEquals("second", config.getPositionalParameters().get(1).getValue());
+
+    new BigQueryPreparedStatement(connection, "SELECT ?", false);
+    verify(mockBigQuery).create(any(JobInfo.class));
   }
 }

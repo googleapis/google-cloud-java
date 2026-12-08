@@ -19,16 +19,26 @@ package com.google.cloud.bigquery.jdbc.utils;
 import com.google.cloud.Tuple;
 import com.google.cloud.bigquery.Field;
 import com.google.cloud.bigquery.Field.Mode;
+import com.google.cloud.bigquery.FieldElementType;
 import com.google.cloud.bigquery.FieldList;
 import com.google.cloud.bigquery.FieldValue;
 import com.google.cloud.bigquery.FieldValue.Attribute;
 import com.google.cloud.bigquery.FieldValueList;
 import com.google.cloud.bigquery.StandardSQLTypeName;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.URISyntaxException;
+import java.net.URL;
+import java.security.GeneralSecurityException;
+import java.security.KeyStore;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.stream.Collectors;
+import javax.net.ssl.KeyManagerFactory;
+import javax.net.ssl.SSLContext;
 import javax.sql.ConnectionEvent;
 import javax.sql.ConnectionEventListener;
 import org.apache.arrow.vector.util.JsonStringArrayList;
@@ -106,6 +116,20 @@ public class TestUtilities {
     return arrayValues;
   }
 
+  public static Field rangeField(String name, String elementType) {
+    return Field.newBuilder(name, StandardSQLTypeName.RANGE)
+        .setRangeElementType(FieldElementType.newBuilder().setType(elementType).build())
+        .build();
+  }
+
+  /** Arrow RANGE value; a null bound is unbounded. */
+  public static JsonStringHashMap<String, Object> arrowRange(Object start, Object end) {
+    JsonStringHashMap<String, Object> range = new JsonStringHashMap<>();
+    range.put("start", start);
+    range.put("end", end);
+    return range;
+  }
+
   // struct of arrays
   public static JsonStringHashMap<String, Object> toArrowStruct(
       Iterable<Tuple<Field, JsonStringArrayList<Object>>> schemaAndValues) {
@@ -162,5 +186,36 @@ public class TestUtilities {
     String baseUrl = getBaseUrl();
     String flags = getUrlFlags().trim();
     return "jdbc:bigquery://" + baseUrl + ";" + flags + ";";
+  }
+
+  public static String getTestResourcePath(String resourceName) throws URISyntaxException {
+    URL resourceUrl = TestUtilities.class.getClassLoader().getResource(resourceName);
+    if (resourceUrl == null) {
+      throw new IllegalStateException("Test resource not found: " + resourceName);
+    }
+    return new File(resourceUrl.toURI()).getAbsolutePath();
+  }
+
+  public static KeyManagerFactory loadLocalhostKeyManagerFactory()
+      throws IOException, GeneralSecurityException {
+    KeyStore serverKeyStore = KeyStore.getInstance("JKS");
+    try (InputStream ksStream =
+        TestUtilities.class.getResourceAsStream("/localhost-keystore.jks")) {
+      if (ksStream == null) {
+        throw new IllegalStateException("Test resource not found: /localhost-keystore.jks");
+      }
+      serverKeyStore.load(ksStream, "changeit".toCharArray());
+    }
+    KeyManagerFactory kmf = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm());
+    kmf.init(serverKeyStore, "changeit".toCharArray());
+    return kmf;
+  }
+
+  public static SSLContext createLocalhostServerSslContext()
+      throws IOException, GeneralSecurityException {
+    KeyManagerFactory kmf = loadLocalhostKeyManagerFactory();
+    SSLContext serverSslContext = SSLContext.getInstance("TLS");
+    serverSslContext.init(kmf.getKeyManagers(), null, null);
+    return serverSslContext;
   }
 }

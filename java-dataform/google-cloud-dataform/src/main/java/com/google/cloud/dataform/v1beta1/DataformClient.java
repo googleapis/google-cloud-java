@@ -648,6 +648,26 @@ import org.jspecify.annotations.Nullable;
  *       </td>
  *    </tr>
  *    <tr>
+ *      <td><p> CreateWorkspaceLongRunning</td>
+ *      <td><p> Creates a new Workspace in a given Repository asynchronously.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> createWorkspaceLongRunningAsync(CreateWorkspaceRequest request)
+ *      </ul>
+ *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <ul>
+ *           <li><p> createWorkspaceLongRunningAsync(RepositoryName parent, Workspace workspace, String workspaceId)
+ *           <li><p> createWorkspaceLongRunningAsync(String parent, Workspace workspace, String workspaceId)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> createWorkspaceLongRunningOperationCallable()
+ *           <li><p> createWorkspaceLongRunningCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
  *      <td><p> DeleteWorkspace</td>
  *      <td><p> Deletes a single Workspace.</td>
  *      <td>
@@ -804,6 +824,21 @@ import org.jspecify.annotations.Nullable;
  *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
  *      <ul>
  *           <li><p> fetchGitAheadBehindCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> FetchWorkspaceHistory</td>
+ *      <td><p> Fetches a Workspace's history of commits.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> fetchWorkspaceHistory(FetchWorkspaceHistoryRequest request)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> fetchWorkspaceHistoryPagedCallable()
+ *           <li><p> fetchWorkspaceHistoryCallable()
  *      </ul>
  *       </td>
  *    </tr>
@@ -1128,6 +1163,26 @@ import org.jspecify.annotations.Nullable;
  *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
  *      <ul>
  *           <li><p> createCompilationResultCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> CreateCompilationResultLongRunning</td>
+ *      <td><p> Creates a new CompilationResult in a given project and location asynchronously.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> createCompilationResultLongRunningAsync(CreateCompilationResultRequest request)
+ *      </ul>
+ *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <ul>
+ *           <li><p> createCompilationResultLongRunningAsync(RepositoryName parent, CompilationResult compilationResult)
+ *           <li><p> createCompilationResultLongRunningAsync(String parent, CompilationResult compilationResult)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> createCompilationResultLongRunningOperationCallable()
+ *           <li><p> createCompilationResultLongRunningCallable()
  *      </ul>
  *       </td>
  *    </tr>
@@ -5475,6 +5530,177 @@ public class DataformClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
+   * Creates a new Workspace in a given Repository asynchronously.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DataformClient dataformClient = DataformClient.create()) {
+   *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
+   *   Workspace workspace = Workspace.newBuilder().build();
+   *   String workspaceId = "workspaceId466560144";
+   *   Workspace response =
+   *       dataformClient.createWorkspaceLongRunningAsync(parent, workspace, workspaceId).get();
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The repository in which to create the workspace. Must be in the format
+   *     `projects/&#42;/locations/&#42;/repositories/&#42;`.
+   * @param workspace Required. The workspace to create.
+   * @param workspaceId Required. The ID to use for the workspace, which will become the final
+   *     component of the workspace's resource name.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<Workspace, CreateWorkspaceMetadata> createWorkspaceLongRunningAsync(
+      @Nullable RepositoryName parent, Workspace workspace, String workspaceId) {
+    CreateWorkspaceRequest request =
+        CreateWorkspaceRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .setWorkspace(workspace)
+            .setWorkspaceId(workspaceId)
+            .build();
+    return createWorkspaceLongRunningAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates a new Workspace in a given Repository asynchronously.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DataformClient dataformClient = DataformClient.create()) {
+   *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
+   *   Workspace workspace = Workspace.newBuilder().build();
+   *   String workspaceId = "workspaceId466560144";
+   *   Workspace response =
+   *       dataformClient.createWorkspaceLongRunningAsync(parent, workspace, workspaceId).get();
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The repository in which to create the workspace. Must be in the format
+   *     `projects/&#42;/locations/&#42;/repositories/&#42;`.
+   * @param workspace Required. The workspace to create.
+   * @param workspaceId Required. The ID to use for the workspace, which will become the final
+   *     component of the workspace's resource name.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<Workspace, CreateWorkspaceMetadata> createWorkspaceLongRunningAsync(
+      String parent, Workspace workspace, String workspaceId) {
+    CreateWorkspaceRequest request =
+        CreateWorkspaceRequest.newBuilder()
+            .setParent(parent)
+            .setWorkspace(workspace)
+            .setWorkspaceId(workspaceId)
+            .build();
+    return createWorkspaceLongRunningAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates a new Workspace in a given Repository asynchronously.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DataformClient dataformClient = DataformClient.create()) {
+   *   CreateWorkspaceRequest request =
+   *       CreateWorkspaceRequest.newBuilder()
+   *           .setParent(RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString())
+   *           .setWorkspace(Workspace.newBuilder().build())
+   *           .setWorkspaceId("workspaceId466560144")
+   *           .build();
+   *   Workspace response = dataformClient.createWorkspaceLongRunningAsync(request).get();
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<Workspace, CreateWorkspaceMetadata> createWorkspaceLongRunningAsync(
+      CreateWorkspaceRequest request) {
+    return createWorkspaceLongRunningOperationCallable().futureCall(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates a new Workspace in a given Repository asynchronously.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DataformClient dataformClient = DataformClient.create()) {
+   *   CreateWorkspaceRequest request =
+   *       CreateWorkspaceRequest.newBuilder()
+   *           .setParent(RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString())
+   *           .setWorkspace(Workspace.newBuilder().build())
+   *           .setWorkspaceId("workspaceId466560144")
+   *           .build();
+   *   OperationFuture<Workspace, CreateWorkspaceMetadata> future =
+   *       dataformClient.createWorkspaceLongRunningOperationCallable().futureCall(request);
+   *   // Do something.
+   *   Workspace response = future.get();
+   * }
+   * }</pre>
+   */
+  public final OperationCallable<CreateWorkspaceRequest, Workspace, CreateWorkspaceMetadata>
+      createWorkspaceLongRunningOperationCallable() {
+    return stub.createWorkspaceLongRunningOperationCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates a new Workspace in a given Repository asynchronously.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DataformClient dataformClient = DataformClient.create()) {
+   *   CreateWorkspaceRequest request =
+   *       CreateWorkspaceRequest.newBuilder()
+   *           .setParent(RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString())
+   *           .setWorkspace(Workspace.newBuilder().build())
+   *           .setWorkspaceId("workspaceId466560144")
+   *           .build();
+   *   ApiFuture<Operation> future =
+   *       dataformClient.createWorkspaceLongRunningCallable().futureCall(request);
+   *   // Do something.
+   *   Operation response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<CreateWorkspaceRequest, Operation>
+      createWorkspaceLongRunningCallable() {
+    return stub.createWorkspaceLongRunningCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
    * Deletes a single Workspace.
    *
    * <p>Sample code:
@@ -6273,6 +6499,118 @@ public class DataformClient implements BackgroundResource {
   public final UnaryCallable<FetchGitAheadBehindRequest, FetchGitAheadBehindResponse>
       fetchGitAheadBehindCallable() {
     return stub.fetchGitAheadBehindCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches a Workspace's history of commits.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DataformClient dataformClient = DataformClient.create()) {
+   *   FetchWorkspaceHistoryRequest request =
+   *       FetchWorkspaceHistoryRequest.newBuilder()
+   *           .setName(
+   *               WorkspaceName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKSPACE]")
+   *                   .toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   for (CommitLogEntry element : dataformClient.fetchWorkspaceHistory(request).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchWorkspaceHistoryPagedResponse fetchWorkspaceHistory(
+      FetchWorkspaceHistoryRequest request) {
+    return fetchWorkspaceHistoryPagedCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches a Workspace's history of commits.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DataformClient dataformClient = DataformClient.create()) {
+   *   FetchWorkspaceHistoryRequest request =
+   *       FetchWorkspaceHistoryRequest.newBuilder()
+   *           .setName(
+   *               WorkspaceName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKSPACE]")
+   *                   .toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   ApiFuture<CommitLogEntry> future =
+   *       dataformClient.fetchWorkspaceHistoryPagedCallable().futureCall(request);
+   *   // Do something.
+   *   for (CommitLogEntry element : future.get().iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryPagedResponse>
+      fetchWorkspaceHistoryPagedCallable() {
+    return stub.fetchWorkspaceHistoryPagedCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches a Workspace's history of commits.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DataformClient dataformClient = DataformClient.create()) {
+   *   FetchWorkspaceHistoryRequest request =
+   *       FetchWorkspaceHistoryRequest.newBuilder()
+   *           .setName(
+   *               WorkspaceName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKSPACE]")
+   *                   .toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   while (true) {
+   *     FetchWorkspaceHistoryResponse response =
+   *         dataformClient.fetchWorkspaceHistoryCallable().call(request);
+   *     for (CommitLogEntry element : response.getCommitsList()) {
+   *       // doThingsWith(element);
+   *     }
+   *     String nextPageToken = response.getNextPageToken();
+   *     if (!Strings.isNullOrEmpty(nextPageToken)) {
+   *       request = request.toBuilder().setPageToken(nextPageToken).build();
+   *     } else {
+   *       break;
+   *     }
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryResponse>
+      fetchWorkspaceHistoryCallable() {
+    return stub.fetchWorkspaceHistoryCallable();
   }
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
@@ -8221,6 +8559,169 @@ public class DataformClient implements BackgroundResource {
   public final UnaryCallable<CreateCompilationResultRequest, CompilationResult>
       createCompilationResultCallable() {
     return stub.createCompilationResultCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates a new CompilationResult in a given project and location asynchronously.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DataformClient dataformClient = DataformClient.create()) {
+   *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
+   *   CompilationResult compilationResult = CompilationResult.newBuilder().build();
+   *   CompilationResult response =
+   *       dataformClient.createCompilationResultLongRunningAsync(parent, compilationResult).get();
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The repository in which to create the compilation result. Must be in
+   *     the format `projects/&#42;/locations/&#42;/repositories/&#42;`.
+   * @param compilationResult Required. The compilation result to create.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<CompilationResult, CreateCompilationResultMetadata>
+      createCompilationResultLongRunningAsync(
+          @Nullable RepositoryName parent, CompilationResult compilationResult) {
+    CreateCompilationResultRequest request =
+        CreateCompilationResultRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .setCompilationResult(compilationResult)
+            .build();
+    return createCompilationResultLongRunningAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates a new CompilationResult in a given project and location asynchronously.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DataformClient dataformClient = DataformClient.create()) {
+   *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
+   *   CompilationResult compilationResult = CompilationResult.newBuilder().build();
+   *   CompilationResult response =
+   *       dataformClient.createCompilationResultLongRunningAsync(parent, compilationResult).get();
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The repository in which to create the compilation result. Must be in
+   *     the format `projects/&#42;/locations/&#42;/repositories/&#42;`.
+   * @param compilationResult Required. The compilation result to create.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<CompilationResult, CreateCompilationResultMetadata>
+      createCompilationResultLongRunningAsync(String parent, CompilationResult compilationResult) {
+    CreateCompilationResultRequest request =
+        CreateCompilationResultRequest.newBuilder()
+            .setParent(parent)
+            .setCompilationResult(compilationResult)
+            .build();
+    return createCompilationResultLongRunningAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates a new CompilationResult in a given project and location asynchronously.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DataformClient dataformClient = DataformClient.create()) {
+   *   CreateCompilationResultRequest request =
+   *       CreateCompilationResultRequest.newBuilder()
+   *           .setParent(RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString())
+   *           .setCompilationResult(CompilationResult.newBuilder().build())
+   *           .build();
+   *   CompilationResult response =
+   *       dataformClient.createCompilationResultLongRunningAsync(request).get();
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<CompilationResult, CreateCompilationResultMetadata>
+      createCompilationResultLongRunningAsync(CreateCompilationResultRequest request) {
+    return createCompilationResultLongRunningOperationCallable().futureCall(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates a new CompilationResult in a given project and location asynchronously.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DataformClient dataformClient = DataformClient.create()) {
+   *   CreateCompilationResultRequest request =
+   *       CreateCompilationResultRequest.newBuilder()
+   *           .setParent(RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString())
+   *           .setCompilationResult(CompilationResult.newBuilder().build())
+   *           .build();
+   *   OperationFuture<CompilationResult, CreateCompilationResultMetadata> future =
+   *       dataformClient.createCompilationResultLongRunningOperationCallable().futureCall(request);
+   *   // Do something.
+   *   CompilationResult response = future.get();
+   * }
+   * }</pre>
+   */
+  public final OperationCallable<
+          CreateCompilationResultRequest, CompilationResult, CreateCompilationResultMetadata>
+      createCompilationResultLongRunningOperationCallable() {
+    return stub.createCompilationResultLongRunningOperationCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates a new CompilationResult in a given project and location asynchronously.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DataformClient dataformClient = DataformClient.create()) {
+   *   CreateCompilationResultRequest request =
+   *       CreateCompilationResultRequest.newBuilder()
+   *           .setParent(RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString())
+   *           .setCompilationResult(CompilationResult.newBuilder().build())
+   *           .build();
+   *   ApiFuture<Operation> future =
+   *       dataformClient.createCompilationResultLongRunningCallable().futureCall(request);
+   *   // Do something.
+   *   Operation response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<CreateCompilationResultRequest, Operation>
+      createCompilationResultLongRunningCallable() {
+    return stub.createCompilationResultLongRunningCallable();
   }
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
@@ -11251,6 +11752,93 @@ public class DataformClient implements BackgroundResource {
     protected FetchWorkspaceBranchesFixedSizeCollection createCollection(
         @Nullable List<FetchWorkspaceBranchesPage> pages, int collectionSize) {
       return new FetchWorkspaceBranchesFixedSizeCollection(pages, collectionSize);
+    }
+  }
+
+  public static class FetchWorkspaceHistoryPagedResponse
+      extends AbstractPagedListResponse<
+          FetchWorkspaceHistoryRequest,
+          FetchWorkspaceHistoryResponse,
+          CommitLogEntry,
+          FetchWorkspaceHistoryPage,
+          FetchWorkspaceHistoryFixedSizeCollection> {
+
+    public static ApiFuture<FetchWorkspaceHistoryPagedResponse> createAsync(
+        PageContext<FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryResponse, CommitLogEntry>
+            context,
+        ApiFuture<FetchWorkspaceHistoryResponse> futureResponse) {
+      ApiFuture<FetchWorkspaceHistoryPage> futurePage =
+          FetchWorkspaceHistoryPage.createEmptyPage().createPageAsync(context, futureResponse);
+      return ApiFutures.transform(
+          futurePage,
+          input -> new FetchWorkspaceHistoryPagedResponse(input),
+          MoreExecutors.directExecutor());
+    }
+
+    private FetchWorkspaceHistoryPagedResponse(FetchWorkspaceHistoryPage page) {
+      super(page, FetchWorkspaceHistoryFixedSizeCollection.createEmptyCollection());
+    }
+  }
+
+  public static class FetchWorkspaceHistoryPage
+      extends AbstractPage<
+          FetchWorkspaceHistoryRequest,
+          FetchWorkspaceHistoryResponse,
+          CommitLogEntry,
+          FetchWorkspaceHistoryPage> {
+
+    private FetchWorkspaceHistoryPage(
+        @Nullable
+            PageContext<FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryResponse, CommitLogEntry>
+            context,
+        @Nullable FetchWorkspaceHistoryResponse response) {
+      super(context, response);
+    }
+
+    private static FetchWorkspaceHistoryPage createEmptyPage() {
+      return new FetchWorkspaceHistoryPage(null, null);
+    }
+
+    @Override
+    protected FetchWorkspaceHistoryPage createPage(
+        @Nullable
+            PageContext<FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryResponse, CommitLogEntry>
+            context,
+        @Nullable FetchWorkspaceHistoryResponse response) {
+      return new FetchWorkspaceHistoryPage(context, response);
+    }
+
+    @Override
+    public ApiFuture<FetchWorkspaceHistoryPage> createPageAsync(
+        @Nullable
+            PageContext<FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryResponse, CommitLogEntry>
+            context,
+        ApiFuture<FetchWorkspaceHistoryResponse> futureResponse) {
+      return super.createPageAsync(context, futureResponse);
+    }
+  }
+
+  public static class FetchWorkspaceHistoryFixedSizeCollection
+      extends AbstractFixedSizeCollection<
+          FetchWorkspaceHistoryRequest,
+          FetchWorkspaceHistoryResponse,
+          CommitLogEntry,
+          FetchWorkspaceHistoryPage,
+          FetchWorkspaceHistoryFixedSizeCollection> {
+
+    private FetchWorkspaceHistoryFixedSizeCollection(
+        @Nullable List<FetchWorkspaceHistoryPage> pages, int collectionSize) {
+      super(pages, collectionSize);
+    }
+
+    private static FetchWorkspaceHistoryFixedSizeCollection createEmptyCollection() {
+      return new FetchWorkspaceHistoryFixedSizeCollection(null, 0);
+    }
+
+    @Override
+    protected FetchWorkspaceHistoryFixedSizeCollection createCollection(
+        @Nullable List<FetchWorkspaceHistoryPage> pages, int collectionSize) {
+      return new FetchWorkspaceHistoryFixedSizeCollection(pages, collectionSize);
     }
   }
 

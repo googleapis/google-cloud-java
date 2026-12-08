@@ -17,7 +17,6 @@
 package com.google.cloud.bigquery.jdbc;
 
 import com.google.cloud.bigquery.FieldValue;
-import com.google.cloud.bigquery.Range;
 import com.google.cloud.bigquery.StandardSQLTypeName;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.exception.BigQueryJdbcSqlFeatureNotSupportedException;
@@ -58,8 +57,6 @@ final class BigQueryTypeRegistry {
 
   private static final DateTimeFormatter TIMESTAMP_FORMATTER =
       DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSSSSS");
-  private static final DateTimeFormatter TIME_FORMATTER =
-      DateTimeFormatter.ofPattern("HH:mm:ss.SSS");
 
   static {
     DESCRIPTORS_BY_ORDINAL = new TypeDescriptor<?>[StandardSQLTypeName.values().length];
@@ -122,7 +119,10 @@ final class BigQueryTypeRegistry {
             return TIMESTAMP_FORMATTER.format(((Timestamp) val).toLocalDateTime());
           }
           if (val instanceof Time) {
-            return TIME_FORMATTER.format(((Time) val).toLocalTime());
+            return BigQueryTemporalUtility.TIME_FORMATTER.format(
+                Instant.ofEpochMilli(((Time) val).getTime())
+                    .atZone(ZoneId.systemDefault())
+                    .toLocalTime());
           }
           return String.valueOf(val);
         });
@@ -226,26 +226,40 @@ final class BigQueryTypeRegistry {
         Arrays.asList(Date.class, LocalDate.class),
         (val, targetClass, zone) -> {
           // Modern fast-path: Bypass intermediate object creation for JSR-310 targets
-          if (targetClass == LocalDate.class) {
+          if (targetClass == LocalDate.class
+              || targetClass == String.class
+              || targetClass == LocalDateTime.class
+              || isInstantView(targetClass)) {
+            LocalDate localDate;
             if (val instanceof LocalDate) {
-              return val;
+              localDate = (LocalDate) val;
             } else if (val instanceof Date) {
-              return ((Date) val).toLocalDate();
+              localDate = ((Date) val).toLocalDate();
             } else if (val instanceof Timestamp) {
-              return ((Timestamp) val).toLocalDateTime().toLocalDate();
+              localDate = ((Timestamp) val).toLocalDateTime().toLocalDate();
             } else if (val instanceof java.sql.Time) {
               throw new BigQueryJdbcException("Cannot convert to DATE: " + val);
             } else if (val instanceof java.util.Date) {
-              return new Date(((java.util.Date) val).getTime()).toLocalDate();
+              localDate = new Date(((java.util.Date) val).getTime()).toLocalDate();
             } else if (val instanceof LocalDateTime) {
-              return ((LocalDateTime) val).toLocalDate();
+              localDate = ((LocalDateTime) val).toLocalDate();
             } else if (val instanceof Integer) {
-              return LocalDate.ofEpochDay(((Integer) val).longValue());
+              localDate = LocalDate.ofEpochDay(((Integer) val).longValue());
             } else if (val instanceof String) {
-              return LocalDate.parse((String) val);
+              localDate = LocalDate.parse((String) val);
             } else {
               throw new BigQueryJdbcException("Cannot convert to DATE: " + val);
             }
+            if (targetClass == LocalDate.class) {
+              return localDate;
+            }
+            if (targetClass == String.class) {
+              return localDate.toString();
+            }
+            if (targetClass == LocalDateTime.class) {
+              return localDate.atStartOfDay();
+            }
+            return anchorCivil(localDate.atStartOfDay(), targetClass, zone);
           }
 
           // Legacy path: Box values into java.sql.Date
@@ -253,17 +267,20 @@ final class BigQueryTypeRegistry {
           if (val instanceof Date) {
             sqlDate = (Date) val;
           } else if (val instanceof Timestamp) {
-            sqlDate = Date.valueOf(((Timestamp) val).toLocalDateTime().toLocalDate());
+            LocalDate localDate =
+                BigQueryTemporalUtility.unboxDateTime((Timestamp) val, zone).toLocalDate();
+            sqlDate = BigQueryTemporalUtility.boxDate(localDate, zone);
           } else if (val instanceof java.sql.Time) {
             throw new BigQueryJdbcException("Cannot convert to DATE: " + val);
           } else if (val instanceof java.util.Date) {
             sqlDate = new Date(((java.util.Date) val).getTime());
           } else if (val instanceof LocalDate) {
-            sqlDate = Date.valueOf((LocalDate) val);
+            sqlDate = BigQueryTemporalUtility.boxDate((LocalDate) val, zone);
           } else if (val instanceof LocalDateTime) {
-            sqlDate = Date.valueOf(((LocalDateTime) val).toLocalDate());
+            sqlDate = BigQueryTemporalUtility.boxDate(((LocalDateTime) val).toLocalDate(), zone);
           } else if (val instanceof Integer) {
-            sqlDate = Date.valueOf(LocalDate.ofEpochDay(((Integer) val).longValue()));
+            LocalDate localDate = LocalDate.ofEpochDay(((Integer) val).longValue());
+            sqlDate = BigQueryTemporalUtility.boxDate(localDate, zone);
           } else if (val instanceof String) {
             sqlDate = BigQueryTemporalUtility.boxDate((String) val, zone);
           } else {
@@ -281,36 +298,56 @@ final class BigQueryTypeRegistry {
         StandardSQLTypeName.DATETIME,
         Arrays.asList(Timestamp.class, LocalDateTime.class),
         (val, targetClass, zone) -> {
-          // Modern fast-path: Bypass intermediate object creation for JSR-310 targets
-          if (targetClass == LocalDateTime.class) {
-            if (val instanceof LocalDateTime) {
-              return val;
-            } else if (val instanceof Timestamp) {
-              return ((Timestamp) val).toLocalDateTime();
-            } else if (val instanceof java.util.Date) {
-              return new Timestamp(((java.util.Date) val).getTime()).toLocalDateTime();
-            } else if (val instanceof String) {
-              return LocalDateTime.parse(((String) val).replace(' ', 'T'));
-            } else {
-              throw new BigQueryJdbcException("Cannot convert to DATETIME: " + val);
-            }
+          if (val instanceof Timestamp && targetClass == Timestamp.class && zone == null) {
+            return val;
+          }
+          if (val instanceof java.util.Date
+              && !(val instanceof Timestamp)
+              && targetClass == Timestamp.class
+              && zone == null) {
+            return new Timestamp(((java.util.Date) val).getTime());
           }
 
-          // Legacy path: Box values into java.sql.Timestamp
-          Timestamp ts;
-          if (val instanceof Timestamp) {
-            ts = (Timestamp) val;
+          LocalDateTime localDateTime;
+          if (val instanceof LocalDateTime) {
+            localDateTime = (LocalDateTime) val;
+          } else if (val instanceof Timestamp) {
+            localDateTime = BigQueryTemporalUtility.unboxDateTime((Timestamp) val, zone);
           } else if (val instanceof java.util.Date) {
-            ts = new Timestamp(((java.util.Date) val).getTime());
-          } else if (val instanceof LocalDateTime) {
-            ts = Timestamp.valueOf((LocalDateTime) val);
+            localDateTime =
+                BigQueryTemporalUtility.unboxDateTime(
+                    new Timestamp(((java.util.Date) val).getTime()), zone);
           } else if (val instanceof String) {
-            ts = BigQueryTemporalUtility.boxDateTime((String) val, zone);
+            String isoString =
+                BigQueryTemporalUtility.truncateFractionalSeconds(
+                    ((String) val).replace(' ', 'T'), 9);
+            localDateTime = LocalDateTime.parse(isoString);
           } else {
             throw new BigQueryJdbcException("Cannot convert to DATETIME: " + val);
           }
 
-          return ts;
+          if (targetClass == LocalDateTime.class) {
+            return localDateTime;
+          }
+          if (targetClass == String.class) {
+            return TIMESTAMP_FORMATTER.format(localDateTime);
+          }
+          if (targetClass == LocalDate.class) {
+            return localDateTime.toLocalDate();
+          }
+          if (targetClass == LocalTime.class) {
+            return localDateTime.toLocalTime();
+          }
+          if (targetClass == Date.class) {
+            return BigQueryTemporalUtility.boxDate(localDateTime.toLocalDate(), zone);
+          }
+          if (targetClass == Time.class) {
+            return BigQueryTemporalUtility.boxTime(localDateTime.toLocalTime(), zone);
+          }
+          if (isInstantView(targetClass)) {
+            return anchorCivil(localDateTime, targetClass, zone);
+          }
+          return BigQueryTemporalUtility.boxDateTime(localDateTime, zone);
         });
   }
 
@@ -322,9 +359,13 @@ final class BigQueryTypeRegistry {
         Arrays.asList(Timestamp.class, OffsetDateTime.class, Instant.class, ZonedDateTime.class),
         (val, targetClass, zone) -> {
           // Modern fast-path: Bypass intermediate object creation for JSR-310 targets
-          if (targetClass == Instant.class
-              || targetClass == OffsetDateTime.class
-              || targetClass == ZonedDateTime.class) {
+          if (isInstantView(targetClass)
+              || targetClass == String.class
+              || targetClass == LocalDateTime.class
+              || targetClass == LocalDate.class
+              || targetClass == LocalTime.class
+              || targetClass == Date.class
+              || targetClass == Time.class) {
             Instant instant;
             if (val instanceof Instant) {
               instant = (Instant) val;
@@ -346,15 +387,27 @@ final class BigQueryTypeRegistry {
               throw new BigQueryJdbcException("Cannot convert to TIMESTAMP: " + val);
             }
 
-            if (targetClass == Instant.class) {
-              return instant;
+            if (isInstantView(targetClass)) {
+              return renderInstant(instant, targetClass);
             }
-            if (targetClass == OffsetDateTime.class) {
-              return instant.atOffset(ZoneOffset.UTC);
+            if (targetClass == String.class) {
+              return TIMESTAMP_FORMATTER.format(instant.atOffset(ZoneOffset.UTC));
             }
-            if (targetClass == ZonedDateTime.class) {
-              return instant.atZone(ZoneOffset.UTC);
+            // java.time, not Timestamp.toLocalDateTime(), which shifts dates before 1582.
+            ZonedDateTime local = instant.atZone(zone != null ? zone : ZoneId.systemDefault());
+            if (targetClass == LocalDateTime.class) {
+              return local.toLocalDateTime();
             }
+            if (targetClass == LocalDate.class) {
+              return local.toLocalDate();
+            }
+            if (targetClass == LocalTime.class) {
+              return local.toLocalTime();
+            }
+            if (targetClass == Date.class) {
+              return BigQueryTemporalUtility.boxDate(local.toLocalDate(), zone);
+            }
+            return BigQueryTemporalUtility.boxTime(local.toLocalTime(), zone);
           }
 
           // Legacy path: Box values into java.sql.Timestamp
@@ -392,29 +445,47 @@ final class BigQueryTypeRegistry {
         StandardSQLTypeName.TIME,
         Arrays.asList(Time.class, LocalTime.class),
         (val, targetClass, zone) -> {
-          if (targetClass == LocalTime.class) {
+          if (targetClass == LocalTime.class || targetClass == String.class) {
+            LocalTime localTime = null;
             if (val instanceof LocalTime) {
-              return val;
+              localTime = (LocalTime) val;
             } else if (val instanceof String) {
               // Fast Path: Parse directly to LocalTime to preserve microsecond precision
-              return LocalTime.parse((String) val);
+              localTime =
+                  LocalTime.parse(
+                      BigQueryTemporalUtility.truncateFractionalSeconds((String) val, 9));
+            } else if (val instanceof Long) {
+              localTime = LocalTime.ofNanoOfDay((Long) val * 1_000L);
             } else if (val instanceof LocalDateTime) {
-              return ((LocalDateTime) val).toLocalTime();
+              localTime = ((LocalDateTime) val).toLocalTime();
             } else if (val instanceof Timestamp) {
-              return ((Timestamp) val).toLocalDateTime().toLocalTime();
+              localTime = ((Timestamp) val).toLocalDateTime().toLocalTime();
+            } else if (val instanceof Time) {
+              localTime =
+                  Instant.ofEpochMilli(((Time) val).getTime())
+                      .atZone(ZoneId.systemDefault())
+                      .toLocalTime();
+            }
+            if (localTime != null) {
+              return targetClass == String.class
+                  ? BigQueryTemporalUtility.TIME_FORMATTER.format(localTime)
+                  : localTime;
             }
           }
 
           Time sqlTime;
           if (val instanceof Time) sqlTime = (Time) val;
           else if (val instanceof Timestamp) {
-            sqlTime = Time.valueOf(((Timestamp) val).toLocalDateTime().toLocalTime());
-          } else if (val instanceof java.sql.Date) {
+            LocalTime localTime =
+                BigQueryTemporalUtility.unboxDateTime((Timestamp) val, zone).toLocalTime();
+            sqlTime = BigQueryTemporalUtility.boxTime(localTime, zone);
+          } else if (val instanceof Date) {
             throw new BigQueryJdbcException("Cannot convert to TIME: " + val);
           } else if (val instanceof java.util.Date)
             sqlTime = new Time(((java.util.Date) val).getTime());
-          else if (val instanceof LocalTime) sqlTime = Time.valueOf((LocalTime) val);
-          else if (val instanceof LocalDateTime) {
+          else if (val instanceof LocalTime) {
+            sqlTime = BigQueryTemporalUtility.boxTime((LocalTime) val, zone);
+          } else if (val instanceof LocalDateTime) {
             long millisOfDay = ((LocalDateTime) val).toLocalTime().toNanoOfDay() / 1_000_000;
             sqlTime = new Time(BigQueryTemporalUtility.getLocalMillis(millisOfDay, zone));
           } else if (val instanceof Long) {
@@ -583,17 +654,7 @@ final class BigQueryTypeRegistry {
         String.class,
         StandardSQLTypeName.RANGE,
         Arrays.asList(String.class),
-        (val, targetClass, zone) -> {
-          if (val == null) return null;
-          if (val instanceof Range) {
-            Range range = (Range) val;
-            String start =
-                range.getStart().isNull() ? "UNBOUNDED" : range.getStart().getStringValue();
-            String end = range.getEnd().isNull() ? "UNBOUNDED" : range.getEnd().getStringValue();
-            return String.format("[%s, %s)", start, end);
-          }
-          return String.valueOf(val);
-        });
+        (val, targetClass, zone) -> val == null ? null : String.valueOf(val));
   }
 
   private static void register(TypeDescriptor<?> descriptor) {
@@ -608,6 +669,27 @@ final class BigQueryTypeRegistry {
     for (Class<?> clazz : descriptor.getSupportedJavaTypes()) {
       DESCRIPTORS_BY_CLASS.putIfAbsent(clazz, descriptor);
     }
+  }
+
+  private static boolean isInstantView(Class<?> targetClass) {
+    return targetClass == Instant.class
+        || targetClass == OffsetDateTime.class
+        || targetClass == ZonedDateTime.class;
+  }
+
+  private static Object renderInstant(Instant instant, Class<?> targetClass) {
+    if (targetClass == OffsetDateTime.class) {
+      return instant.atOffset(ZoneOffset.UTC);
+    }
+    if (targetClass == ZonedDateTime.class) {
+      return instant.atZone(ZoneOffset.UTC);
+    }
+    return instant;
+  }
+
+  private static Object anchorCivil(LocalDateTime civil, Class<?> targetClass, ZoneId zone) {
+    ZoneId targetZone = zone != null ? zone : ZoneId.systemDefault();
+    return renderInstant(civil.atZone(targetZone).toInstant(), targetClass);
   }
 
   private BigQueryTypeRegistry() {}
@@ -746,7 +828,7 @@ final class BigQueryTypeRegistry {
       if (fv.isNull()) {
         return null;
       }
-      input = fv.getValue();
+      input = unwrap(fv, bqType);
     }
     int ordinal = bqType.ordinal();
     if (ordinal >= DESCRIPTORS_BY_ORDINAL.length || DESCRIPTORS_BY_ORDINAL[ordinal] == null) {
@@ -772,12 +854,28 @@ final class BigQueryTypeRegistry {
     if (input == null) {
       return null;
     }
+    if (input instanceof FieldValue) {
+      FieldValue fv = (FieldValue) input;
+      if (fv.isNull()) {
+        return null;
+      }
+      input = unwrap(fv, bqType);
+    }
     int ordinal = bqType.ordinal();
     if (ordinal >= DESCRIPTORS_BY_ORDINAL.length || DESCRIPTORS_BY_ORDINAL[ordinal] == null) {
       throw new BigQueryJdbcException("No type descriptor registered for BigQuery type: " + bqType);
     }
+    ZoneId effectiveZone = (bqType == StandardSQLTypeName.TIMESTAMP) ? null : zoneId;
     try {
-      return (T) DESCRIPTORS_BY_ORDINAL[ordinal].convert(input, targetClass, zoneId);
+      Object result = DESCRIPTORS_BY_ORDINAL[ordinal].convert(input, targetClass, effectiveZone);
+      if (!targetClass.isInstance(result)) {
+        TypeDescriptor<?> targetDescriptor = getDescriptorForClass(targetClass);
+        if (targetDescriptor == null) {
+          throw new BigQueryJdbcException("Unsupported target class: " + targetClass.getName());
+        }
+        result = targetDescriptor.convert(result, targetClass, effectiveZone);
+      }
+      return (T) result;
     } catch (Exception e) {
       throw new BigQueryJdbcException(
           String.format(
@@ -785,6 +883,37 @@ final class BigQueryTypeRegistry {
               input, bqType, targetClass.getName()),
           e);
     }
+  }
+
+  /**
+   * Formats a raw civil temporal value ({@code DATE}, {@code TIME}, or {@code DATETIME}) as a
+   * string for complex types ({@code ARRAY} and {@code STRUCT}) without boxing through {@code
+   * java.sql} types.
+   */
+  static String formatCivilTemporalElement(StandardSQLTypeName type, Object rawValue)
+      throws BigQueryJdbcException {
+    if (type == StandardSQLTypeName.DATETIME) {
+      LocalDateTime ldt =
+          convert(rawValue, StandardSQLTypeName.DATETIME, LocalDateTime.class, null);
+      return ldt == null
+          ? null
+          : BigQueryTemporalUtility.UTC_TIMESTAMP_TO_STRING_FORMATTER.format(ldt);
+    }
+    return convert(rawValue, type, String.class, null);
+  }
+
+  /** Returns int64-encoded TIMESTAMP values as epoch micros, as the Arrow path delivers them. */
+  private static Object unwrap(FieldValue fv, StandardSQLTypeName bqType)
+      throws BigQueryJdbcException {
+    if (bqType == StandardSQLTypeName.TIMESTAMP
+        && Boolean.TRUE.equals(fv.getUseInt64Timestamps())) {
+      try {
+        return Long.valueOf(fv.getStringValue());
+      } catch (NumberFormatException e) {
+        throw new BigQueryJdbcException("Invalid int64 TIMESTAMP value: " + fv.getValue(), e);
+      }
+    }
+    return fv.getValue();
   }
 
   private static TypeDescriptor<?> getDescriptorForClass(Class<?> clazz) {

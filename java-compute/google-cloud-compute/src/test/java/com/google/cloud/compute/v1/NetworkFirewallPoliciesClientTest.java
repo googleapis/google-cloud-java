@@ -532,6 +532,7 @@ public class NetworkFirewallPoliciesClientTest {
             .setName("name3373707")
             .addAllPacketMirroringRules(new ArrayList<FirewallPolicyRule>())
             .setParent("parent-995424086")
+            .setPolicySource("policySource-1932866579")
             .setPolicyType("policyType1593556876")
             .setRegion("region-934795532")
             .setRuleTupleCount(388342037)
@@ -588,6 +589,7 @@ public class NetworkFirewallPoliciesClientTest {
             .setDisplayName("displayName1714148973")
             .setFirewallPolicyId("firewallPolicyId672926477")
             .setName("name3373707")
+            .setPriority(-1165461084)
             .setShortName("shortName-2028219097")
             .build();
     mockService.addResponse(expectedResponse);
@@ -637,7 +639,6 @@ public class NetworkFirewallPoliciesClientTest {
             .addAllAuditConfigs(new ArrayList<AuditConfig>())
             .addAllBindings(new ArrayList<Binding>())
             .setEtag("etag3123477")
-            .setIamOwned(true)
             .setVersion(351608024)
             .build();
     mockService.addResponse(expectedResponse);
@@ -1392,7 +1393,6 @@ public class NetworkFirewallPoliciesClientTest {
             .addAllAuditConfigs(new ArrayList<AuditConfig>())
             .addAllBindings(new ArrayList<Binding>())
             .setEtag("etag3123477")
-            .setIamOwned(true)
             .setVersion(351608024)
             .build();
     mockService.addResponse(expectedResponse);

@@ -42,17 +42,30 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.api.client.http.HttpTransport;
+import com.google.api.client.http.LowLevelHttpRequest;
+import com.google.api.client.http.LowLevelHttpResponse;
 import com.google.api.client.json.GenericJson;
+import com.google.api.client.json.Json;
 import com.google.api.client.json.JsonParser;
+import com.google.api.client.testing.http.MockHttpTransport;
+import com.google.api.client.testing.http.MockLowLevelHttpRequest;
+import com.google.api.client.testing.http.MockLowLevelHttpResponse;
 import com.google.api.client.util.Clock;
+import com.google.api.client.util.SecurityUtils;
 import com.google.auth.TestUtils;
 import com.google.auth.http.HttpTransportFactory;
 import com.google.auth.oauth2.ExternalAccountCredentials.SubjectTokenTypes;
 import com.google.auth.oauth2.ExternalAccountCredentialsTest.TestExternalAccountCredentials.TestCredentialSource;
 import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.SequenceInputStream;
 import java.math.BigDecimal;
 import java.net.URI;
+import java.security.KeyStore;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
@@ -66,7 +79,20 @@ import org.junit.jupiter.api.Test;
 class ExternalAccountCredentialsTest extends BaseSerializationTest {
 
   private static final String STS_URL = "https://sts.googleapis.com/v1/token";
+  private static final String STS_MTLS_URL = "https://sts.mtls.googleapis.com/v1/token";
+  private static final String CUSTOM_STS_URL = "https://sts.custom.example.com/v1/token";
   private static final String GOOGLE_DEFAULT_UNIVERSE = "googleapis.com";
+
+  private static KeyStore createPopulatedKeyStore() {
+    try (InputStream certStream =
+            new FileInputStream(new File("testresources/mtls/test_cert.pem"));
+        InputStream keyStream = new FileInputStream(new File("testresources/mtls/test_key.pem"));
+        InputStream combined = new SequenceInputStream(certStream, keyStream)) {
+      return SecurityUtils.createMtlsKeyStore(combined);
+    } catch (Exception e) {
+      throw new RuntimeException("Failed to create test KeyStore", e);
+    }
+  }
 
   private static final Map<String, Object> FILE_CREDENTIAL_SOURCE_MAP =
       new HashMap<String, Object>() {
@@ -198,6 +224,32 @@ class ExternalAccountCredentialsTest extends BaseSerializationTest {
     assertEquals("tokenInfoUrl", credential.getTokenInfoUrl());
     assertNotNull(credential.getCredentialSource());
     assertEquals(GOOGLE_DEFAULT_UNIVERSE, credential.getUniverseDomain());
+  }
+
+  @Test
+  void fromJson_identityPoolCredentials_withActorTokenType() throws Exception {
+    GenericJson json = buildJsonIdentityPoolCredential();
+    json.put("token_url", STS_MTLS_URL);
+    json.put("actor_token_type", "actorTokenType");
+
+    Map<String, Object> credentialSource = (Map<String, Object>) json.get("credential_source");
+    Map<String, String> formatMap = new HashMap<>();
+    formatMap.put("type", "json");
+    formatMap.put("actor_token_field_name", "actor_token");
+    formatMap.put("subject_token_field_name", "subject_token");
+    credentialSource.put("format", formatMap);
+
+    java.security.KeyStore ks = createPopulatedKeyStore();
+    com.google.auth.mtls.MtlsHttpTransportFactory mockTransportFactory =
+        new com.google.auth.mtls.MtlsHttpTransportFactory(ks);
+
+    ExternalAccountCredentials credential =
+        ExternalAccountCredentials.fromJson(json, mockTransportFactory);
+
+    assertInstanceOf(IdentityPoolCredentials.class, credential);
+    IdentityPoolCredentials idpCreds = (IdentityPoolCredentials) credential;
+    assertEquals("subjectTokenType", idpCreds.getSubjectTokenType());
+    assertEquals("actorTokenType", idpCreds.getActorTokenType());
   }
 
   @Test
@@ -509,7 +561,8 @@ class ExternalAccountCredentialsTest extends BaseSerializationTest {
                       ExternalAccountCredentials.fromJson(
                           json, OAuth2Utils.HTTP_TRANSPORT_FACTORY));
       assertEquals(
-          "The workforce_pool_user_project parameter should only be provided for a Workforce Pool configuration.",
+          "The workforce_pool_user_project parameter should only be provided for a Workforce Pool"
+              + " configuration.",
           e.getMessage());
     }
   }
@@ -587,6 +640,252 @@ class ExternalAccountCredentialsTest extends BaseSerializationTest {
             .build();
 
     assertEquals("https://sts.testdomain.org/v1/token", credentials.getTokenUrl());
+  }
+
+  // Covers IdentityPoolCredentials, AwsCredentials, and PluggableAuthCredentials because all
+  // subclasses inherit ExternalAccountCredentials.Builder(ExternalAccountCredentials) without
+  // overriding tokenUrl or universeDomain handling.
+  @Test
+  void toBuilder_setUniverseDomain_updatesDefaultTokenUrl() {
+    IdentityPoolCredentials gduCredentials = newIdentityPoolBuilder().build();
+
+    IdentityPoolCredentials customUniverseCredentials =
+        gduCredentials.toBuilder().setUniverseDomain("testdomain.org").build();
+
+    assertEquals("testdomain.org", customUniverseCredentials.getUniverseDomain());
+    assertEquals("https://sts.testdomain.org/v1/token", customUniverseCredentials.getTokenUrl());
+  }
+
+  @Test
+  void toBuilder_nonDefaultUniverse_setUniverseDomain_updatesDefaultTokenUrl() {
+    IdentityPoolCredentials firstUniverseCredentials =
+        newIdentityPoolBuilder().setUniverseDomain("testdomain.org").build();
+
+    IdentityPoolCredentials secondUniverseCredentials =
+        firstUniverseCredentials.toBuilder().setUniverseDomain("other-universe.org").build();
+
+    assertEquals("other-universe.org", secondUniverseCredentials.getUniverseDomain());
+    assertEquals(
+        "https://sts.other-universe.org/v1/token", secondUniverseCredentials.getTokenUrl());
+  }
+
+  @Test
+  void toBuilder_withoutSetUniverseDomain_preservesDefaultTokenUrl() {
+    IdentityPoolCredentials gduCredentials = newIdentityPoolBuilder().build();
+
+    IdentityPoolCredentials rebuilt = gduCredentials.toBuilder().build();
+
+    assertEquals(GOOGLE_DEFAULT_UNIVERSE, rebuilt.getUniverseDomain());
+    assertEquals(STS_URL, rebuilt.getTokenUrl());
+  }
+
+  @Test
+  void toBuilder_nonDefaultUniverse_withoutSetUniverseDomain_preservesDefaultTokenUrl() {
+    GenericJson nonDefaultJson = buildJsonIdentityPoolCredential();
+    nonDefaultJson.put("universe_domain", "testdomain.org");
+    nonDefaultJson.put("token_url", "https://sts.testdomain.org/v1/token");
+    ExternalAccountCredentials credentials =
+        ExternalAccountCredentials.fromJson(nonDefaultJson, transportFactory);
+
+    ExternalAccountCredentials rebuilt =
+        (ExternalAccountCredentials) credentials.toBuilder().build();
+
+    assertEquals("testdomain.org", rebuilt.getUniverseDomain());
+    assertEquals("https://sts.testdomain.org/v1/token", rebuilt.getTokenUrl());
+  }
+
+  @Test
+  void toBuilder_fromGduJson_setUniverseDomain_updatesTokenUrl() {
+    // Standard gcloud credential files include token_url=https://sts.googleapis.com/v1/token;
+    // switching universe domain via toBuilder() must still recompute it.
+    GenericJson gduJson = buildJsonIdentityPoolCredential();
+    ExternalAccountCredentials gduCredentials =
+        ExternalAccountCredentials.fromJson(gduJson, transportFactory);
+
+    ExternalAccountCredentials customUniverseCredentials =
+        (ExternalAccountCredentials)
+            gduCredentials.toBuilder().setUniverseDomain("testdomain.org").build();
+
+    assertEquals("testdomain.org", customUniverseCredentials.getUniverseDomain());
+    assertEquals("https://sts.testdomain.org/v1/token", customUniverseCredentials.getTokenUrl());
+  }
+
+  @Test
+  void toBuilder_setUniverseDomain_updatesDefaultMtlsTokenUrl() {
+    IdentityPoolCredentials mtlsCredentials =
+        newIdentityPoolBuilder().setTokenUrl(STS_MTLS_URL).build();
+
+    IdentityPoolCredentials customUniverseCredentials =
+        mtlsCredentials.toBuilder().setUniverseDomain("testdomain.org").build();
+
+    assertEquals("testdomain.org", customUniverseCredentials.getUniverseDomain());
+    assertEquals(
+        "https://sts.mtls.testdomain.org/v1/token", customUniverseCredentials.getTokenUrl());
+  }
+
+  @Test
+  void toBuilder_nonDefaultUniverseMtls_setUniverseDomain_updatesDefaultMtlsTokenUrl() {
+    IdentityPoolCredentials firstUniverseCredentials =
+        newIdentityPoolBuilder()
+            .setUniverseDomain("testdomain.org")
+            .setTokenUrl("https://sts.mtls.testdomain.org/v1/token")
+            .build();
+
+    IdentityPoolCredentials secondUniverseCredentials =
+        firstUniverseCredentials.toBuilder().setUniverseDomain("other-universe.org").build();
+
+    assertEquals("other-universe.org", secondUniverseCredentials.getUniverseDomain());
+    assertEquals(
+        "https://sts.mtls.other-universe.org/v1/token", secondUniverseCredentials.getTokenUrl());
+  }
+
+  @Test
+  void toBuilder_mtls_withoutSetUniverseDomain_preservesDefaultMtlsTokenUrl() {
+    IdentityPoolCredentials mtlsCredentials =
+        newIdentityPoolBuilder().setTokenUrl(STS_MTLS_URL).build();
+
+    IdentityPoolCredentials rebuilt = mtlsCredentials.toBuilder().build();
+
+    assertEquals(GOOGLE_DEFAULT_UNIVERSE, rebuilt.getUniverseDomain());
+    assertEquals(STS_MTLS_URL, rebuilt.getTokenUrl());
+  }
+
+  @Test
+  void toBuilder_nonDefaultUniverseMtls_withoutSetUniverseDomain_preservesDefaultMtlsTokenUrl() {
+    GenericJson nonDefaultJson = buildJsonIdentityPoolCredential();
+    nonDefaultJson.put("universe_domain", "testdomain.org");
+    nonDefaultJson.put("token_url", "https://sts.mtls.testdomain.org/v1/token");
+    ExternalAccountCredentials credentials =
+        ExternalAccountCredentials.fromJson(nonDefaultJson, transportFactory);
+
+    ExternalAccountCredentials rebuilt =
+        (ExternalAccountCredentials) credentials.toBuilder().build();
+
+    assertEquals("testdomain.org", rebuilt.getUniverseDomain());
+    assertEquals("https://sts.mtls.testdomain.org/v1/token", rebuilt.getTokenUrl());
+  }
+
+  @Test
+  void toBuilder_mtls_setTokenUrl_overridesMtlsDefault() {
+    IdentityPoolCredentials mtlsCredentials =
+        newIdentityPoolBuilder().setTokenUrl(STS_MTLS_URL).build();
+
+    IdentityPoolCredentials rebuilt =
+        mtlsCredentials.toBuilder()
+            .setTokenUrl(CUSTOM_STS_URL)
+            .setUniverseDomain("testdomain.org")
+            .build();
+
+    assertEquals("testdomain.org", rebuilt.getUniverseDomain());
+    assertEquals(CUSTOM_STS_URL, rebuilt.getTokenUrl());
+  }
+
+  @Test
+  void toBuilder_setUniverseDomain_preservesInheritedCustomTokenUrl() {
+    IdentityPoolCredentials customUrlCredentials =
+        newIdentityPoolBuilder().setTokenUrl(CUSTOM_STS_URL).build();
+
+    IdentityPoolCredentials rebuilt =
+        customUrlCredentials.toBuilder().setUniverseDomain("testdomain.org").build();
+
+    assertEquals("testdomain.org", rebuilt.getUniverseDomain());
+    assertEquals(CUSTOM_STS_URL, rebuilt.getTokenUrl());
+  }
+
+  @Test
+  void toBuilder_mismatchedUniverseAndDefaultTokenUrl_setUniverseDomain_preservesTokenUrl() {
+    IdentityPoolCredentials mismatchedCredentials =
+        newIdentityPoolBuilder().setUniverseDomain("testdomain.org").setTokenUrl(STS_URL).build();
+
+    IdentityPoolCredentials rebuilt =
+        mismatchedCredentials.toBuilder().setUniverseDomain("other-universe.org").build();
+
+    assertEquals("other-universe.org", rebuilt.getUniverseDomain());
+    assertEquals(STS_URL, rebuilt.getTokenUrl());
+  }
+
+  @Test
+  void toBuilder_setTokenUrlBeforeSetUniverseDomain_preservesCustomTokenUrl() {
+    IdentityPoolCredentials gduCredentials = newIdentityPoolBuilder().build();
+
+    IdentityPoolCredentials rebuilt =
+        gduCredentials.toBuilder()
+            .setTokenUrl(CUSTOM_STS_URL)
+            .setUniverseDomain("testdomain.org")
+            .build();
+
+    assertEquals("testdomain.org", rebuilt.getUniverseDomain());
+    assertEquals(CUSTOM_STS_URL, rebuilt.getTokenUrl());
+  }
+
+  @Test
+  void toBuilder_setTokenUrlAfterSetUniverseDomain_preservesCustomTokenUrl() {
+    IdentityPoolCredentials gduCredentials = newIdentityPoolBuilder().build();
+
+    IdentityPoolCredentials rebuilt =
+        gduCredentials.toBuilder()
+            .setUniverseDomain("testdomain.org")
+            .setTokenUrl(CUSTOM_STS_URL)
+            .build();
+
+    assertEquals("testdomain.org", rebuilt.getUniverseDomain());
+    assertEquals(CUSTOM_STS_URL, rebuilt.getTokenUrl());
+  }
+
+  @Test
+  void toBuilder_setUniverseDomain_preservesServiceAccountImpersonationUrl() {
+    IdentityPoolCredentials gduCredentials =
+        newIdentityPoolBuilder()
+            .setServiceAccountImpersonationUrl(SERVICE_ACCOUNT_IMPERSONATION_URL)
+            .build();
+
+    IdentityPoolCredentials customUniverseCredentials =
+        gduCredentials.toBuilder().setUniverseDomain("testdomain.org").build();
+
+    assertEquals(
+        SERVICE_ACCOUNT_IMPERSONATION_URL,
+        customUniverseCredentials.getServiceAccountImpersonationUrl());
+  }
+
+  @Test
+  void toBuilder_setUniverseDomain_withImpersonation_updatesSourceTokenUrl() {
+    IdentityPoolCredentials gduCredentials =
+        newIdentityPoolBuilder()
+            .setServiceAccountImpersonationUrl(SERVICE_ACCOUNT_IMPERSONATION_URL)
+            .build();
+    assertNotNull(gduCredentials.getImpersonatedCredentials());
+
+    IdentityPoolCredentials customUniverseCredentials =
+        gduCredentials.toBuilder().setUniverseDomain("testdomain.org").build();
+
+    ImpersonatedCredentials impersonated = customUniverseCredentials.getImpersonatedCredentials();
+    assertNotNull(impersonated);
+    ExternalAccountCredentials sourceCredentials =
+        (ExternalAccountCredentials) impersonated.getSourceCredentials();
+    assertEquals("testdomain.org", sourceCredentials.getUniverseDomain());
+    assertEquals("https://sts.testdomain.org/v1/token", sourceCredentials.getTokenUrl());
+  }
+
+  @Test
+  void toBuilder_setUniverseDomain_exchangesTokenAgainstUpdatedStsUrl() throws IOException {
+    List<String> requestedUrls = new ArrayList<>();
+    String expectedAccessToken = "customUniverseAccessToken";
+    IdentityPoolCredentials gduCredentials =
+        newIdentityPoolBuilder()
+            .setHttpTransportFactory(
+                recordingStsTransportFactory(requestedUrls, expectedAccessToken))
+            .build();
+
+    IdentityPoolCredentials customUniverseCredentials =
+        gduCredentials.toBuilder().setUniverseDomain("testdomain.org").build();
+
+    StsTokenExchangeRequest stsRequest =
+        StsTokenExchangeRequest.newBuilder("subjectToken", "subjectTokenType").build();
+    AccessToken accessToken =
+        customUniverseCredentials.exchangeExternalCredentialForAccessToken(stsRequest);
+
+    assertEquals(expectedAccessToken, accessToken.getTokenValue());
+    assertEquals(Arrays.asList("https://sts.testdomain.org/v1/token"), requestedUrls);
   }
 
   @Test
@@ -673,7 +972,8 @@ class ExternalAccountCredentialsTest extends BaseSerializationTest {
                           .setCredentialSource(new TestCredentialSource(credentialSource))
                           .build());
       assertEquals(
-          "The workforce_pool_user_project parameter should only be provided for a Workforce Pool configuration.",
+          "The workforce_pool_user_project parameter should only be provided for a Workforce Pool"
+              + " configuration.",
           exception.getMessage());
     }
   }
@@ -1238,6 +1538,65 @@ class ExternalAccountCredentialsTest extends BaseSerializationTest {
                   () -> ExternalAccountCredentials.validateServiceAccountImpersonationInfoUrl(url));
       assertEquals("The provided service account impersonation URL is invalid.", e.getMessage());
     }
+  }
+
+  @Test
+  void
+      serialize_deserialize_withServiceAccountImpersonation_rebuildsTransientImpersonatedCredentials()
+          throws Exception {
+    IdentityPoolCredentials credential =
+        IdentityPoolCredentials.newBuilder()
+            .setHttpTransportFactory(new OAuth2Utils.DefaultHttpTransportFactory())
+            .setAudience("audience")
+            .setSubjectTokenType("subjectTokenType")
+            .setTokenUrl(STS_URL)
+            .setServiceAccountImpersonationUrl(SERVICE_ACCOUNT_IMPERSONATION_URL)
+            .setCredentialSource(new IdentityPoolCredentialSource(FILE_CREDENTIAL_SOURCE_MAP))
+            .build();
+
+    assertNotNull(credential.getImpersonatedCredentials());
+    assertNotNull(credential.impersonatedCredentials);
+
+    IdentityPoolCredentials deserialized = serializeAndDeserialize(credential);
+    assertNull(deserialized.impersonatedCredentials);
+
+    ImpersonatedCredentials rebuilt = deserialized.getImpersonatedCredentials();
+    assertNotNull(rebuilt);
+    assertEquals(
+        credential.getServiceAccountEmail(),
+        ((ExternalAccountCredentials) rebuilt.getSourceCredentials()).getServiceAccountEmail());
+  }
+
+  private IdentityPoolCredentials.Builder newIdentityPoolBuilder() {
+    return IdentityPoolCredentials.newBuilder()
+        .setHttpTransportFactory(transportFactory)
+        .setAudience("//iam.googleapis.com/locations/global/workforcePools/pool/providers/provider")
+        .setSubjectTokenType("subjectTokenType")
+        .setCredentialSource(new TestCredentialSource(FILE_CREDENTIAL_SOURCE_MAP));
+  }
+
+  private static HttpTransportFactory recordingStsTransportFactory(
+      List<String> requestedUrls, String accessToken) {
+    return () ->
+        new MockHttpTransport() {
+          @Override
+          public LowLevelHttpRequest buildRequest(String method, String url) {
+            requestedUrls.add(url);
+            return new MockLowLevelHttpRequest(url) {
+              @Override
+              public LowLevelHttpResponse execute() {
+                return new MockLowLevelHttpResponse()
+                    .setContentType(Json.MEDIA_TYPE)
+                    .setContent(
+                        "{\"access_token\":\""
+                            + accessToken
+                            + "\",\"issued_token_type\":"
+                            + "\"urn:ietf:params:oauth:token-type:access_token\","
+                            + "\"token_type\":\"Bearer\",\"expires_in\":3600}");
+              }
+            };
+          }
+        };
   }
 
   private GenericJson buildJsonIdentityPoolCredential() {

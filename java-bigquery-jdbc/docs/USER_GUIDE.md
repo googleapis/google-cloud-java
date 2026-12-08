@@ -14,10 +14,11 @@ This guide provides comprehensive instructions for configuring, developing with,
 4. [Connection Properties Reference](#4-connection-properties-reference)
 5. [Data Type Mapping Reference](#5-data-type-mapping-reference)
 6. [JDBC Driver Architecture & Core Features](#6-jdbc-driver-architecture--core-features)
-   - [Transaction Management & Multi-Statement Sessions](#transaction-management--multi-statement-sessions)
+   - [Multi-Statement Sessions & Transaction Management](#multi-statement-sessions--transaction-management)
    - [High-Throughput Storage Read & Write APIs](#high-throughput-storage-read--write-apis)
 7. [Feature Examples & Code Snippets](#7-feature-examples--code-snippets)
    - [Transactions (Manual Commit & Rollback)](#transactions-manual-commit--rollback)
+   - [Connecting to a Pre-Existing Session](#connecting-to-a-pre-existing-session)
    - [Prepared Statements & Parameter Binding](#prepared-statements--parameter-binding)
    - [Callable Statements & Stored Procedures](#callable-statements--stored-procedures)
    - [Batch Ingestion with Storage Write API](#batch-ingestion-with-storage-write-api)
@@ -108,7 +109,7 @@ The driver supports multiple OAuth 2.0 and identity workflows specified via the 
 | **`0`** | **Service Account Key File (P12)** | `OAuthPvtKeyPath`, `OAuthServiceAcctEmail` | `OAuthP12Password` | Path to `.p12` key file. Requires explicit `OAuthServiceAcctEmail` as `.p12` files do not contain email metadata. `OAuthP12Password` defaults to `notasecret`. |
 | **`0`** | **Service Account Key String (JSON)** | `OAuthPvtKey` | `OAuthServiceAcctEmail` | Raw JSON key file string content in URL. Service account email and private key are automatically extracted from the JSON string. |
 | **`0`** | **Service Account Key String (PKCS#8 / P12 Bytes)** | `OAuthPvtKey`, `OAuthServiceAcctEmail` | `OAuthP12Password` | Raw PKCS#8 or P12 bytes key string content in URL. Requires explicit `OAuthServiceAcctEmail`. |
-| **`1`** | **User Account (Interactive 3-Legged OAuth)** | None (for built-in client app) | `OAuthClientId`, `OAuthClientSecret` | Launches local browser tab for interactive user login on desktop. Built-in client ID/secret used if omitted. |
+| **`1`** | **User Account (Interactive 3-Legged OAuth)** | None (for built-in client app) | `OAuthClientId`, `OAuthClientSecret` | Launches local browser tab for interactive user login on desktop. Built-in client ID/secret used if omitted. Custom `OAuthClientId` values must be configured as a **Desktop app** OAuth 2.0 client. |
 | **`2`** | **Pre-generated Access Token** | `OAuthAccessToken` | `OAuthAccessTokenReadonly` | Uses short-lived bearer token directly. `OAuthAccessTokenReadonly` defaults to `false`. |
 | **`2`** | **Pre-generated Refresh Token** | `OAuthRefreshToken`, `OAuthClientId`, `OAuthClientSecret` | None | Uses refresh token with client credentials to automatically mint access tokens. |
 | **`3`** | **Application Default Credentials (ADC)** | None | None | Uses GCP standard credential resolution (`GOOGLE_APPLICATION_CREDENTIALS` env var or `gcloud` CLI context). |
@@ -159,7 +160,7 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 | `OAuthAccessToken` | `null` | Pre-generated OAuth 2.0 access token string. |
 | `OAuthAccessTokenReadonly` | `false` | Indicates whether the pre-generated access token has read-only scope. |
 | `OAuthRefreshToken` | `null` | Pre-generated refresh token to automatically mint access tokens. |
-| `OAuthClientId` | *Google Client ID* | OAuth 2.0 Client ID for user authentication or refresh token flows. |
+| `OAuthClientId` | *Google Client ID* | OAuth 2.0 Client ID for user authentication or refresh token flows. For `OAuthType=1`, custom client IDs must be configured as a **Desktop app** OAuth 2.0 client so dynamic loopback redirect URIs (`http://127.0.0.1:<port>` or `http://[::1]:<port>`) are accepted. |
 | `OAuthClientSecret` | *Google Secret* | OAuth 2.0 Client Secret for user authentication or refresh token flows. |
 | `ServiceAccountImpersonationEmail` | `null` | Target Service Account email to impersonate for query job execution. |
 | `ServiceAccountImpersonationChain` | `null` | Comma-separated list of service account emails representing the impersonation chain. |
@@ -176,7 +177,7 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 | `BYOID_PoolUserProject` | `null` | Google Cloud project number associated with the workforce pool. |
 | `BYOID_SA_Impersonation_Uri` | `null` | Service Account impersonation URL for Workload Identity Federation. |
 | `BYOID_SubjectTokenType` | `urn:ietf:params:oauth:tokentype:id_token` | Type of subject token provided (e.g., `urn:ietf:params:oauth:tokentype:jwt`). |
-| `BYOID_TokenUri` | `https://sts.googleapis.com/v1/token` | Security Token Service (STS) token exchange endpoint URI. |
+| `BYOID_TokenUri` | `https://sts.<universeDomain>/v1/token` (`https://sts.googleapis.com/v1/token`) | Security Token Service (STS) token exchange endpoint URI. Derived from explicit `universeDomain` when omitted (defaults to `https://sts.googleapis.com/v1/token`). |
 
 ### Core Query & Catalog Properties
 
@@ -205,13 +206,30 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 
 | Property Name | Default Value | Description |
 | :--- | :---: | :--- |
-| `EnableSession` | `false` | Enables multi-statement session creation and transaction support (`BEGIN`, `COMMIT`, `ROLLBACK`). |
+| `EnableSession` | `false` | Enables BigQuery multi-statement session creation and transaction support (`BEGIN`, `COMMIT`, `ROLLBACK`). |
+| `QueryProperties` | `null` | Comma- or semicolon-separated key-value pairs passed as connection-level job properties (e.g., `QueryProperties=session_id=<session_id>` to connect to a pre-existing session). |
 
 ### Data Types & Extended Precision Properties
 
 | Property Name | Default Value | Description |
 | :--- | :---: | :--- |
 | `EnableTimestampPicos` | `false` | Enables 12-digit picosecond precision for `TIMESTAMP(12)` data types. When enabled, `TIMESTAMP(12)` columns are retrieved with 12 fractional digits formatted in UTC (`YYYY-MM-DD HH:MM:SS.ffffffffffff`) via `getString()` and `getObject()`, typed as `Types.VARCHAR` (`12`) with type name `"TIMESTAMP_PICOSECONDS"`. Picosecond precision is incompatible with Legacy SQL (`QueryDialect=BIG_QUERY`). |
+
+> [!IMPORTANT]
+> **Writing picosecond values with a `PreparedStatement`.** BigQuery currently truncates
+> `TIMESTAMP`-typed query parameters to microsecond precision, even when the target column is
+> `TIMESTAMP(12)`. Binding a value via `setTimestamp()` or `setObject(..., Types.TIMESTAMP)`
+> therefore silently drops any sub-microsecond digits.
+>
+> To write full picosecond precision, bind the value as a string; it is coerced to `TIMESTAMP(12)`
+> server side with all 12 digits intact:
+>
+> ```java
+> ps.setString(1, "2026-10-05 08:15:30.987654321098");
+> ```
+>
+> Reading picosecond values is unaffected; `getString()` returns all 12 digits on both the REST and
+> Storage Read API paths.
 
 ### High-Throughput Storage & Write API Properties
 
@@ -235,7 +253,7 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 | `ProxyPwd` | `null` | Password for proxy server authentication. |
 | `EndpointOverrides` | `null` | Semicolon or comma-separated list of custom service endpoint overrides. Supported keys: `BIGQUERY`, `READ_API`, `OAUTH2`, `STS`, `ACCOUNTS`. |
 | `PrivateServiceConnectUris` | `null` | Alias for `EndpointOverrides`. Accepts the same custom service endpoint override format and supported keys. |
-| `universeDomain` | `googleapis.com` | Domain name for Google Cloud Dedicated (GCD) or custom Google universe instances. |
+| `universeDomain` | `null` (falls back to `GOOGLE_CLOUD_UNIVERSE_DOMAIN`, then `googleapis.com`) | Domain name for Google Cloud Dedicated (GCD) or custom universe domain instances. Configures BigQuery, Storage Read/Write, and Cloud Logging client endpoints. Explicit `universeDomain` also applies to non-JSON credentials (PKCS#8/P12 keys, pre-generated tokens, and inline `BYOID_*` properties), while `GOOGLE_CLOUD_UNIVERSE_DOMAIN` applies to client endpoints only and JSON credentials always preserve their own `universe_domain`. |
 | `SSLTrustStore` | `null` | Path to custom Java TrustStore file containing trusted server certificates for SSL. |
 | `SSLTrustStorePwd` | `null` | Password for accessing the custom Java TrustStore file. |
 | `SSLTrustStoreType` | *System Default* (`JKS`/`PKCS12`) | Type of the custom Java TrustStore file. |
@@ -254,8 +272,8 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 | `RetryInitialDelay` | `0` | Initial delay (in seconds) before executing the first retry attempt. |
 | `RetryMaxDelay` | `0` | Maximum delay limit (in seconds) between retry attempts. |
 | `MetaDataFetchThreadCount` | `32` | Thread pool size used to parallelize `DatabaseMetaData` catalog RPC calls. |
-| `ConnectionPoolSize` | `10` | Maximum size of the internal connection pool when connection pooling is enabled. |
-| `ListenerPoolSize` | `10` | Maximum size of the listener thread pool when connection pooling is enabled. |
+| `ConnectionPoolSize` | `10` | Maximum number of idle physical connections retained in `PooledConnectionDataSource`'s built-in pool (`0` = unbounded). Latched from the first physical connection checkout; changing it on the same `PooledConnectionDataSource` afterward has no effect. |
+| `ListenerPoolSize` | `10` | Maximum number of `ConnectionEventListener` instances that can be registered on a single `PooledConnection` (`0` = unbounded). |
 | `RequestReason` | `null` | Reason string passed in the `x-goog-request-reason` HTTP header for auditing. |
 
 ### OpenTelemetry & Cloud Observability Exporters
@@ -267,6 +285,21 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 | `gcpTelemetryProjectId` | `null` | GCP Project ID target for OpenTelemetry log and trace telemetry export. Defaults to query `ProjectId` if omitted. |
 | `gcpTelemetryCredentials` | `null` | File path or raw JSON credentials string for OpenTelemetry GCP exporters. |
 | `useGlobalOpenTelemetry` | `false` | Instructs the driver to register with the global OpenTelemetry instance (`GlobalOpenTelemetry`) in the JVM environment. |
+
+### Configuration precedence and credential handling
+
+- When a property is set in more than one place, `DataSource` setters win over
+  `Properties`, which win over the JDBC URL. An explicit
+  `EnableDiagnosticTelemetry` opt-out (`0` or `false`) in any source always wins.
+- `DatabaseMetaData.getURL()` returns only the connection endpoint, without any
+  connection properties, so it cannot be used to open a second connection.
+- `Driver.getPropertyInfo()` returns `null` as the value of credentials and of any
+  other property that is not on the driver's safe-to-log list.
+- `Labels` and `QueryProperties` reject duplicate or empty keys.
+- `Properties` keys that contain `;`, `=`, control characters, or leading or
+  trailing spaces are ignored with a warning.
+- Empty values (`""`), whether from `Properties` or `DataSource` setters, are
+  treated as unset.
 
 ---
 
@@ -297,58 +330,26 @@ When running queries through the JDBC driver for BigQuery, data types map as spe
 
 ## 6. JDBC Driver Architecture & Core Features
 
-### Transaction Management & Multi-Statement Sessions
+### Multi-Statement Sessions & Transaction Management
 
-BigQuery supports **Multi-Statement Transactions** across tables using standard SQL primitives (`BEGIN TRANSACTION`, `COMMIT TRANSACTION`, `ROLLBACK TRANSACTION`). The driver bridges standard JDBC methods (`setAutoCommit`, `commit`, `rollback`) directly to BigQuery's underlying session engine.
+BigQuery supports **Multi-Statement Sessions**, which preserve state across multiple SQL statements executed on the same connection.
 
-#### Session Lifecycle Flow:
+1. **Enabling Sessions (`EnableSession=true`)**:
+   - Add `;EnableSession=true` (or `EnableSession=1`) to the JDBC connection URL or DataSource properties.
+   - Under default auto-commit mode (`autoCommit=true`), statements execute and commit individually while sharing session state.
 
-```
-[DriverManager.getConnection()]
-             │
-   (EnableSession=true)
-             │
-  ┌──────────▼──────────┐
-  │ setAutoCommit(false)│ ──────► Begins transaction block in session
-  └──────────┬──────────┘
-             │
-  ┌──────────▼──────────┐
-  │ Execute DML & SQL   │ ──────► Runs queries within active session
-  │ Statements          │
-  └──────────┬──────────┘
-             │
-     ┌───────┴───────┐
-     │               │
-     ▼               ▼
-┌─────────┐     ┌──────────┐
-│commit() │     │rollback()│
-└────┬────┘     └────┬─────┘
-     │               │
-     ▼               ▼
-Executes:        Executes:
-COMMIT           ROLLBACK
-TRANSACTION;     TRANSACTION;
-     │               │
-     └───────┬───────┘
-             │
-             ▼
-(Auto-re-executes BEGIN TRANSACTION; if setAutoCommit remains false)
-```
+2. **Multi-Statement Transactions (`setAutoCommit(false)`)**:
+   - Multi-statement transactions require `;EnableSession=true` (calling `setAutoCommit(false)`, `commit()`, or `rollback()` with sessions disabled throws an exception).
+   - Calling `conn.setAutoCommit(false)` begins a multi-statement transaction in BigQuery. Statements executed within the transaction block remain uncommitted until `conn.commit()` is explicitly called (or discarded via `conn.rollback()`).
+   - If `autoCommit` remains `false`, the driver automatically starts the next transaction block for subsequent statements.
+   - Isolation level: `Connection.TRANSACTION_SERIALIZABLE` (BigQuery snapshot isolation).
 
-1. **Pre-requisite Check**: Calling `setAutoCommit(false)`, `commit()`, or `rollback()` requires `;EnableSession=true` in the connection URL. If disabled or invoked without an active transaction, an exception is thrown by the driver.
-2. **Session & Transaction Start**:
-   - `setAutoCommit(false)` initiates a multi-statement transaction session in BigQuery.
-3. **Statement Propagation**:
-   - All `Statement` or `PreparedStatement` instances created on the connection execute within the scope of the active session.
-4. **Commit & Rollback**:
-   - `commit()` executes `COMMIT TRANSACTION;` to commit changes.
-   - `rollback()` executes `ROLLBACK TRANSACTION;` to discard changes.
-   - If `autoCommit` remains `false`, the driver automatically starts the next transaction block.
-5. **Connection Close Safety**:
-   - If an uncommitted transaction is pending when `conn.close()` is invoked, the driver automatically rolls back the transaction to prevent uncommitted changes from persisting.
-6. **Isolation Level & Holdability**:
-   - Isolation level: `Connection.TRANSACTION_SERIALIZABLE` (BigQuery multi-statement snapshot isolation).
-   - Holdability: `ResultSet.CLOSE_CURSORS_AT_COMMIT`.
+3. **Using an Existing Session (`QueryProperties=session_id=...`)**:
+   - You can attach to a pre-existing BigQuery session by specifying `;QueryProperties=session_id=<existing_session_id>` in the connection URL.
+
+4. **Connection Closure & Lifecycle**:
+   - When `conn.close()` is called, sessions created by the driver are automatically terminated to release BigQuery server resources.
+   - If a pre-existing session ID was supplied by the user (`QueryProperties=session_id=...`), the session is preserved when the connection is closed.
 
 ---
 
@@ -366,7 +367,7 @@ For enterprise data ingestion and analytics extraction, the driver integrates wi
 ## 7. Feature Examples & Code Snippets
 
 ### Transactions (Manual Commit & Rollback)
-Transactions require `;EnableSession=true` in the connection URL to enable multi-statement sessions in BigQuery.
+Transactions require `;EnableSession=true` in the connection URL to enable multi-statement transactions in BigQuery:
 
 ```java
 String url = "jdbc:bigquery://https://bigquery.googleapis.com:443;ProjectId=my-project;EnableSession=true;OAuthType=3";
@@ -389,6 +390,28 @@ try (Connection conn = DriverManager.getConnection(url)) {
     } catch (SQLException e) {
         conn.rollback(); // Rollback on error
         throw e;
+    }
+}
+```
+
+---
+
+### Connecting to a Pre-Existing Session
+To attach to an existing BigQuery session created outside the driver:
+
+```java
+String existingSessionId = "your_existing_session_id_here";
+String url = "jdbc:bigquery://https://bigquery.googleapis.com:443;ProjectId=my-project;EnableSession=true;"
+           + "QueryProperties=session_id=" + existingSessionId + ";OAuthType=3";
+
+try (Connection conn = DriverManager.getConnection(url);
+     Statement stmt = conn.createStatement()) {
+
+    // Query tables or temporary objects in the pre-existing session
+    try (ResultSet rs = stmt.executeQuery("SELECT * FROM ExistingTempTable")) {
+        while (rs.next()) {
+            // Process rows...
+        }
     }
 }
 ```
@@ -617,9 +640,9 @@ jdbc:bigquery://https://bigquery.googleapis.com:443
   ;PrivateServiceConnectUris=BIGQUERY=https://bigquery-privateendpoint.p.googleapis.com
 ```
 
-#### 3. Custom Universe Domains (`universeDomain`)
+#### 3. Custom Universe Domains (`universeDomain` / `GOOGLE_CLOUD_UNIVERSE_DOMAIN`)
 
-To target Google Cloud Dedicated (GCD) or non-default Universe Domain instances, specify `universeDomain`:
+To target Google Cloud Dedicated (GCD) or custom universe domain instances, specify `universeDomain` in the connection URL (or set the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment variable):
 
 ```
 jdbc:bigquery://https://www.my-universe.cloud:443
@@ -691,7 +714,12 @@ Logging can also be configured globally across all driver connections using envi
 
 #### Log File Naming & Format
 
-Log files are generated inside the specified `LogPath` directory with per-connection log isolation.
+Log files are generated inside the specified `LogPath` directory with per-connection log isolation:
+- **Global log file**: `BQ-JDBC-GLOBAL.log` (or `BQ-JDBC-GLOBAL-<timestamp>-<rand>.log` on lock/ownership contention), used for pre-connection driver events (such as URL parsing warnings and connection-setup failures before a connection ID exists) and fallback records when a per-connection file cannot be opened; all connection-scoped logs go to the per-connection file.
+- **Per-connection log file**: `BQ-JDBC-<yyyyMMddHHmmss>-<shortId>.log` (with a numeric collision suffix if needed).
+- **File permissions**: Created directories and log files enforce owner-only permissions (`0700` on directories, `0600` on files) on POSIX filesystems and reject symbolic links.
+- **Size cap & rotation**: Each active log file is capped at `1 GiB` by default (configurable via `-Dcom.google.cloud.bigquery.jdbc.maxLogFileBytes=<bytes>`) and rotates onto a single `.1.log` backup file (falling back to in-place truncation if rotation is blocked).
+- **URL `LogPath` restriction**: Set `-Dcom.google.cloud.bigquery.jdbc.allowUrlLogPath=false` to ignore `LogPath` values supplied via JDBC URLs or connection `Properties` and restrict file logging to `BIGQUERY_JDBC_LOG_PATH`.
 
 **Standard Log Record Format**:
 ```text

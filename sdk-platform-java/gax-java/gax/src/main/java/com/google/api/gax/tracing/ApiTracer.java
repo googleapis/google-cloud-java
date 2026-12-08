@@ -210,9 +210,9 @@ public interface ApiTracer {
   ;
 
   /**
-   * A context class to be used with {@link #inScope()} and a try-with-resources block. Closing a
-   * {@link Scope} removes any context that the underlying implementation might've set in {@link
-   * #inScope()}.
+   * A context class to be used with {@link ApiTracer#inScope()} and a try-with-resources block.
+   * Closing a {@link ApiTracer.Scope} removes any context that the underlying implementation
+   * might've set in {@link ApiTracer#inScope()}.
    */
   interface Scope extends AutoCloseable {
     @Override

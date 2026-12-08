@@ -189,7 +189,7 @@ public interface AuditReportOrBuilder
    * </code>
    *
    * @deprecated google.cloud.auditmanager.v1.AuditReport.compliance_standard is deprecated. See
-   *     google/cloud/auditmanager/v1/auditmanager.proto;l=877
+   *     google/cloud/auditmanager/v1/auditmanager.proto;l=913
    * @return The complianceStandard.
    */
   @java.lang.Deprecated
@@ -209,7 +209,7 @@ public interface AuditReportOrBuilder
    * </code>
    *
    * @deprecated google.cloud.auditmanager.v1.AuditReport.compliance_standard is deprecated. See
-   *     google/cloud/auditmanager/v1/auditmanager.proto;l=877
+   *     google/cloud/auditmanager/v1/auditmanager.proto;l=913
    * @return The bytes for complianceStandard.
    */
   @java.lang.Deprecated
@@ -442,4 +442,168 @@ public interface AuditReportOrBuilder
    * @return The bytes for scopeId.
    */
   com.google.protobuf.ByteString getScopeIdBytes();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Parameter values provided by the user and values for
+   * tunable parameters, stored in the DB, keyed by control name.
+   * </pre>
+   *
+   * <code>
+   * map&lt;string, .google.cloud.auditmanager.v1.CloudControlParameterStates&gt; cloud_control_parameter_states = 16 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  int getCloudControlParameterStatesCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Parameter values provided by the user and values for
+   * tunable parameters, stored in the DB, keyed by control name.
+   * </pre>
+   *
+   * <code>
+   * map&lt;string, .google.cloud.auditmanager.v1.CloudControlParameterStates&gt; cloud_control_parameter_states = 16 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  boolean containsCloudControlParameterStates(java.lang.String key);
+
+  /** Use {@link #getCloudControlParameterStatesMap()} instead. */
+  @java.lang.Deprecated
+  java.util.Map<java.lang.String, com.google.cloud.auditmanager.v1.CloudControlParameterStates>
+      getCloudControlParameterStates();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Parameter values provided by the user and values for
+   * tunable parameters, stored in the DB, keyed by control name.
+   * </pre>
+   *
+   * <code>
+   * map&lt;string, .google.cloud.auditmanager.v1.CloudControlParameterStates&gt; cloud_control_parameter_states = 16 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  java.util.Map<java.lang.String, com.google.cloud.auditmanager.v1.CloudControlParameterStates>
+      getCloudControlParameterStatesMap();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Parameter values provided by the user and values for
+   * tunable parameters, stored in the DB, keyed by control name.
+   * </pre>
+   *
+   * <code>
+   * map&lt;string, .google.cloud.auditmanager.v1.CloudControlParameterStates&gt; cloud_control_parameter_states = 16 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  /* nullable */
+  com.google.cloud.auditmanager.v1.CloudControlParameterStates
+      getCloudControlParameterStatesOrDefault(
+          java.lang.String key,
+          /* nullable */
+          com.google.cloud.auditmanager.v1.CloudControlParameterStates defaultValue);
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Parameter values provided by the user and values for
+   * tunable parameters, stored in the DB, keyed by control name.
+   * </pre>
+   *
+   * <code>
+   * map&lt;string, .google.cloud.auditmanager.v1.CloudControlParameterStates&gt; cloud_control_parameter_states = 16 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  com.google.cloud.auditmanager.v1.CloudControlParameterStates
+      getCloudControlParameterStatesOrThrow(java.lang.String key);
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Additional formats in which the audit report was requested to
+   * be exported.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return A list containing the reportExportFormats.
+   */
+  java.util.List<com.google.cloud.auditmanager.v1.ReportExportFormat> getReportExportFormatsList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Additional formats in which the audit report was requested to
+   * be exported.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The count of reportExportFormats.
+   */
+  int getReportExportFormatsCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Additional formats in which the audit report was requested to
+   * be exported.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @param index The index of the element to return.
+   * @return The reportExportFormats at the given index.
+   */
+  com.google.cloud.auditmanager.v1.ReportExportFormat getReportExportFormats(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Additional formats in which the audit report was requested to
+   * be exported.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return A list containing the enum numeric values on the wire for reportExportFormats.
+   */
+  java.util.List<java.lang.Integer> getReportExportFormatsValueList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Additional formats in which the audit report was requested to
+   * be exported.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.auditmanager.v1.ReportExportFormat report_export_formats = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @param index The index of the value to return.
+   * @return The enum numeric value on the wire of reportExportFormats at the given index.
+   */
+  int getReportExportFormatsValue(int index);
 }

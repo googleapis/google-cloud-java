@@ -55,6 +55,7 @@ public final class GitHubEventsConfig extends com.google.protobuf.GeneratedMessa
   private GitHubEventsConfig() {
     owner_ = "";
     name_ = "";
+    enterpriseConfigResourceName_ = "";
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
@@ -135,7 +136,7 @@ public final class GitHubEventsConfig extends com.google.protobuf.GeneratedMessa
    * <code>int64 installation_id = 1 [deprecated = true];</code>
    *
    * @deprecated google.devtools.cloudbuild.v1.GitHubEventsConfig.installation_id is deprecated. See
-   *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=2146
+   *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=2815
    * @return The installationId.
    */
   @java.lang.Override
@@ -364,6 +365,65 @@ public final class GitHubEventsConfig extends com.google.protobuf.GeneratedMessa
     return com.google.cloudbuild.v1.PushFilter.getDefaultInstance();
   }
 
+  public static final int ENTERPRISE_CONFIG_RESOURCE_NAME_FIELD_NUMBER = 10;
+
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object enterpriseConfigResourceName_ = "";
+
+  /**
+   *
+   *
+   * <pre>
+   * The resource name of the github enterprise config that should be
+   * applied to this installation.
+   * For example:
+   * "projects/{$project_id}/locations/{$location_id}/githubEnterpriseConfigs/{$config_id}"
+   * </pre>
+   *
+   * <code>string enterprise_config_resource_name = 10;</code>
+   *
+   * @return The enterpriseConfigResourceName.
+   */
+  @java.lang.Override
+  public java.lang.String getEnterpriseConfigResourceName() {
+    java.lang.Object ref = enterpriseConfigResourceName_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      enterpriseConfigResourceName_ = s;
+      return s;
+    }
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * The resource name of the github enterprise config that should be
+   * applied to this installation.
+   * For example:
+   * "projects/{$project_id}/locations/{$location_id}/githubEnterpriseConfigs/{$config_id}"
+   * </pre>
+   *
+   * <code>string enterprise_config_resource_name = 10;</code>
+   *
+   * @return The bytes for enterpriseConfigResourceName.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString getEnterpriseConfigResourceNameBytes() {
+    java.lang.Object ref = enterpriseConfigResourceName_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b =
+          com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+      enterpriseConfigResourceName_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -393,6 +453,9 @@ public final class GitHubEventsConfig extends com.google.protobuf.GeneratedMessa
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(name_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 7, name_);
     }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(enterpriseConfigResourceName_)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 10, enterpriseConfigResourceName_);
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -421,6 +484,10 @@ public final class GitHubEventsConfig extends com.google.protobuf.GeneratedMessa
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(name_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(7, name_);
     }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(enterpriseConfigResourceName_)) {
+      size +=
+          com.google.protobuf.GeneratedMessage.computeStringSize(10, enterpriseConfigResourceName_);
+    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -440,6 +507,8 @@ public final class GitHubEventsConfig extends com.google.protobuf.GeneratedMessa
     if (getInstallationId() != other.getInstallationId()) return false;
     if (!getOwner().equals(other.getOwner())) return false;
     if (!getName().equals(other.getName())) return false;
+    if (!getEnterpriseConfigResourceName().equals(other.getEnterpriseConfigResourceName()))
+      return false;
     if (!getEventCase().equals(other.getEventCase())) return false;
     switch (eventCase_) {
       case 4:
@@ -468,6 +537,8 @@ public final class GitHubEventsConfig extends com.google.protobuf.GeneratedMessa
     hash = (53 * hash) + getOwner().hashCode();
     hash = (37 * hash) + NAME_FIELD_NUMBER;
     hash = (53 * hash) + getName().hashCode();
+    hash = (37 * hash) + ENTERPRISE_CONFIG_RESOURCE_NAME_FIELD_NUMBER;
+    hash = (53 * hash) + getEnterpriseConfigResourceName().hashCode();
     switch (eventCase_) {
       case 4:
         hash = (37 * hash) + PULL_REQUEST_FIELD_NUMBER;
@@ -630,6 +701,7 @@ public final class GitHubEventsConfig extends com.google.protobuf.GeneratedMessa
       if (pushBuilder_ != null) {
         pushBuilder_.clear();
       }
+      enterpriseConfigResourceName_ = "";
       eventCase_ = 0;
       event_ = null;
       return this;
@@ -678,6 +750,9 @@ public final class GitHubEventsConfig extends com.google.protobuf.GeneratedMessa
       if (((from_bitField0_ & 0x00000004) != 0)) {
         result.name_ = name_;
       }
+      if (((from_bitField0_ & 0x00000020) != 0)) {
+        result.enterpriseConfigResourceName_ = enterpriseConfigResourceName_;
+      }
     }
 
     private void buildPartialOneofs(com.google.cloudbuild.v1.GitHubEventsConfig result) {
@@ -714,6 +789,11 @@ public final class GitHubEventsConfig extends com.google.protobuf.GeneratedMessa
       if (!other.getName().isEmpty()) {
         name_ = other.name_;
         bitField0_ |= 0x00000004;
+        onChanged();
+      }
+      if (!other.getEnterpriseConfigResourceName().isEmpty()) {
+        enterpriseConfigResourceName_ = other.enterpriseConfigResourceName_;
+        bitField0_ |= 0x00000020;
         onChanged();
       }
       switch (other.getEventCase()) {
@@ -789,6 +869,12 @@ public final class GitHubEventsConfig extends com.google.protobuf.GeneratedMessa
                 bitField0_ |= 0x00000004;
                 break;
               } // case 58
+            case 82:
+              {
+                enterpriseConfigResourceName_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000020;
+                break;
+              } // case 82
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -834,7 +920,7 @@ public final class GitHubEventsConfig extends com.google.protobuf.GeneratedMessa
      * <code>int64 installation_id = 1 [deprecated = true];</code>
      *
      * @deprecated google.devtools.cloudbuild.v1.GitHubEventsConfig.installation_id is deprecated.
-     *     See google/devtools/cloudbuild/v1/cloudbuild.proto;l=2146
+     *     See google/devtools/cloudbuild/v1/cloudbuild.proto;l=2815
      * @return The installationId.
      */
     @java.lang.Override
@@ -853,7 +939,7 @@ public final class GitHubEventsConfig extends com.google.protobuf.GeneratedMessa
      * <code>int64 installation_id = 1 [deprecated = true];</code>
      *
      * @deprecated google.devtools.cloudbuild.v1.GitHubEventsConfig.installation_id is deprecated.
-     *     See google/devtools/cloudbuild/v1/cloudbuild.proto;l=2146
+     *     See google/devtools/cloudbuild/v1/cloudbuild.proto;l=2815
      * @param value The installationId to set.
      * @return This builder for chaining.
      */
@@ -876,7 +962,7 @@ public final class GitHubEventsConfig extends com.google.protobuf.GeneratedMessa
      * <code>int64 installation_id = 1 [deprecated = true];</code>
      *
      * @deprecated google.devtools.cloudbuild.v1.GitHubEventsConfig.installation_id is deprecated.
-     *     See google/devtools/cloudbuild/v1/cloudbuild.proto;l=2146
+     *     See google/devtools/cloudbuild/v1/cloudbuild.proto;l=2815
      * @return This builder for chaining.
      */
     @java.lang.Deprecated
@@ -1554,6 +1640,132 @@ public final class GitHubEventsConfig extends com.google.protobuf.GeneratedMessa
       eventCase_ = 5;
       onChanged();
       return pushBuilder_;
+    }
+
+    private java.lang.Object enterpriseConfigResourceName_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name of the github enterprise config that should be
+     * applied to this installation.
+     * For example:
+     * "projects/{$project_id}/locations/{$location_id}/githubEnterpriseConfigs/{$config_id}"
+     * </pre>
+     *
+     * <code>string enterprise_config_resource_name = 10;</code>
+     *
+     * @return The enterpriseConfigResourceName.
+     */
+    public java.lang.String getEnterpriseConfigResourceName() {
+      java.lang.Object ref = enterpriseConfigResourceName_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        enterpriseConfigResourceName_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name of the github enterprise config that should be
+     * applied to this installation.
+     * For example:
+     * "projects/{$project_id}/locations/{$location_id}/githubEnterpriseConfigs/{$config_id}"
+     * </pre>
+     *
+     * <code>string enterprise_config_resource_name = 10;</code>
+     *
+     * @return The bytes for enterpriseConfigResourceName.
+     */
+    public com.google.protobuf.ByteString getEnterpriseConfigResourceNameBytes() {
+      java.lang.Object ref = enterpriseConfigResourceName_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        enterpriseConfigResourceName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name of the github enterprise config that should be
+     * applied to this installation.
+     * For example:
+     * "projects/{$project_id}/locations/{$location_id}/githubEnterpriseConfigs/{$config_id}"
+     * </pre>
+     *
+     * <code>string enterprise_config_resource_name = 10;</code>
+     *
+     * @param value The enterpriseConfigResourceName to set.
+     * @return This builder for chaining.
+     */
+    public Builder setEnterpriseConfigResourceName(java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      enterpriseConfigResourceName_ = value;
+      bitField0_ |= 0x00000020;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name of the github enterprise config that should be
+     * applied to this installation.
+     * For example:
+     * "projects/{$project_id}/locations/{$location_id}/githubEnterpriseConfigs/{$config_id}"
+     * </pre>
+     *
+     * <code>string enterprise_config_resource_name = 10;</code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearEnterpriseConfigResourceName() {
+      enterpriseConfigResourceName_ = getDefaultInstance().getEnterpriseConfigResourceName();
+      bitField0_ = (bitField0_ & ~0x00000020);
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name of the github enterprise config that should be
+     * applied to this installation.
+     * For example:
+     * "projects/{$project_id}/locations/{$location_id}/githubEnterpriseConfigs/{$config_id}"
+     * </pre>
+     *
+     * <code>string enterprise_config_resource_name = 10;</code>
+     *
+     * @param value The bytes for enterpriseConfigResourceName to set.
+     * @return This builder for chaining.
+     */
+    public Builder setEnterpriseConfigResourceNameBytes(com.google.protobuf.ByteString value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      checkByteStringIsUtf8(value);
+      enterpriseConfigResourceName_ = value;
+      bitField0_ |= 0x00000020;
+      onChanged();
+      return this;
     }
 
     // @@protoc_insertion_point(builder_scope:google.devtools.cloudbuild.v1.GitHubEventsConfig)

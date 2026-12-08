@@ -112,8 +112,8 @@ class BigQueryJsonArray extends BigQueryBaseArray {
   @Override
   Object getCoercedValue(int index) throws SQLException {
     LOG.finestTrace("getCoercedValue");
-    FieldValue fieldValue = this.values.get(index);
-    if (fieldValue == null || fieldValue.isNull()) {
+    FieldValue fieldValue = getRawElement(index);
+    if (fieldValue == null) {
       return null;
     }
     if (this.arrayOfStruct) {
@@ -126,9 +126,16 @@ class BigQueryJsonArray extends BigQueryBaseArray {
     if (this.enableTimestampPicos && BigQueryTemporalUtility.isPicosecondTimestamp(this.schema)) {
       return BigQueryTemporalUtility.formatTimestampValue(fieldValue.getStringValue(), true);
     }
-    if (this.enableTimestampPicos && BigQueryJsonResultSet.isRangeTimestamp(this.schema)) {
-      return BigQueryJsonResultSet.formatRangeTimestamp(fieldValue);
+    if (BigQueryTemporalUtility.isRange(this.schema)) {
+      return BigQueryTemporalUtility.formatRange(
+          this.schema, fieldValue, this.enableTimestampPicos);
     }
     return BigQueryTypeRegistry.convert(fieldValue, this.schema.getType().getStandardType(), null);
+  }
+
+  @Override
+  FieldValue getRawElement(int index) {
+    FieldValue fieldValue = this.values.get(index);
+    return (fieldValue == null || fieldValue.isNull()) ? null : fieldValue;
   }
 }
