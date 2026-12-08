@@ -30,20 +30,39 @@ import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_TIMEOUT;
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertThrows;
 
+import com.google.api.client.http.GenericUrl;
+import com.google.api.client.http.HttpRequest;
+import com.google.api.client.http.LowLevelHttpRequest;
+import com.google.api.client.http.LowLevelHttpResponse;
+import com.google.api.client.testing.http.MockHttpTransport;
+import com.google.api.client.testing.http.MockLowLevelHttpRequest;
+import com.google.api.client.testing.http.MockLowLevelHttpResponse;
 import com.google.api.core.ApiClock;
+import com.google.api.core.CurrentMillisClock;
+import com.google.api.core.NanoClock;
+import com.google.api.gax.rpc.FixedHeaderProvider;
+import com.google.api.gax.rpc.internal.QuotaProjectIdHidingCredentials;
 import com.google.auth.CredentialTypeForMetrics;
 import com.google.auth.Credentials;
 import com.google.auth.RequestMetadataCallback;
+import com.google.auth.ServiceAccountSigner;
+import com.google.auth.http.HttpCredentialsAdapter;
 import com.google.auth.http.HttpTransportFactory;
 import com.google.auth.oauth2.AccessToken;
+import com.google.auth.oauth2.ComputeEngineCredentials;
 import com.google.auth.oauth2.GdchCredentials;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.auth.oauth2.OAuth2Credentials;
 import com.google.auth.oauth2.QuotaProjectIdProvider;
 import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.google.cloud.NoCredentials;
+import com.google.cloud.http.HttpTransportOptions;
+import com.google.cloud.storage.spi.v1.HttpStorageRpc;
+import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableMap;
 import com.google.common.util.concurrent.MoreExecutors;
 import io.opentelemetry.api.common.Attributes;
+import io.opentelemetry.api.metrics.MeterProvider;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
 import io.opentelemetry.sdk.metrics.data.HistogramPointData;
 import io.opentelemetry.sdk.metrics.data.MetricData;
@@ -56,6 +75,7 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.SocketTimeoutException;
 import java.net.URI;
+import java.security.KeyPairGenerator;
 import java.security.PrivateKey;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -574,6 +594,419 @@ public final class MetricsRecordingCredentialsTest {
     assertThat(okPoint.getSum()).isEqualTo(0.0);
   }
 
+  @Test
+  public void httpGetScopedCredentials_returnsUnwrappedWithoutInitializingMetrics()
+      throws Exception {
+    SigningTestCredentials signingCreds = new SigningTestCredentials();
+    MeterProvider throwingMeterProvider =
+        name -> {
+          throw new AssertionError("metrics should not be initialized");
+        };
+
+    HttpStorageOptions lazyOptions =
+        StorageOptions.http()
+            .setProjectId("test-project")
+            .setCredentials(signingCreds)
+            .setEnableOtelMetrics(true)
+            .setEnableOtelDebugMetrics(true)
+            .setMeterProvider(throwingMeterProvider)
+            .build();
+
+    Credentials publicScoped = lazyOptions.getScopedCredentials();
+    assertThat(lazyOptions.getCredentials()).isSameInstanceAs(signingCreds);
+    assertThat(publicScoped).isSameInstanceAs(signingCreds);
+    assertThat(publicScoped).isNotInstanceOf(MetricsRecordingCredentials.class);
+    assertThat(((GoogleCredentials) publicScoped).refreshAccessToken().getTokenValue())
+        .isEqualTo("gtoken-1");
+    assertThat(lazyOptions.hasInitializedStorageClientMetrics()).isFalse();
+
+    HttpStorageOptions copy = lazyOptions.toBuilder().build();
+    assertThat(lazyOptions).isEqualTo(copy);
+    assertThat(lazyOptions.hashCode()).isEqualTo(copy.hashCode());
+  }
+
+  @Test
+  public void httpStorageRpc_wrapsCredentialsAndRecordsRefresh() throws Exception {
+    SigningTestCredentials signingCreds = new SigningTestCredentials();
+    signingCreds.onRefresh = () -> clockNanos.addAndGet(150_000_000L);
+    MockHttpTransport okTransport = createJsonTransport(200, "{}");
+
+    HttpStorageOptions httpDebugOptions =
+        httpDebugBuilder(signingCreds)
+            .setTransportOptions(
+                HttpTransportOptions.newBuilder()
+                    .setHttpTransportFactory(() -> okTransport)
+                    .build())
+            .build();
+    Credentials publicScoped = httpDebugOptions.getScopedCredentials();
+    assertThat(publicScoped).isSameInstanceAs(signingCreds);
+    assertThat(((GoogleCredentials) publicScoped).refreshAccessToken().getTokenValue())
+        .isEqualTo("gtoken-1");
+
+    HttpStorageRpc rpc = (HttpStorageRpc) httpDebugOptions.getRpc();
+    rpc.getStorage().buckets().get("test-bucket").execute();
+    HistogramPointData okPoint = findPointByError(STATUS_OK);
+    assertThat(okPoint.getCount()).isEqualTo(1L);
+    assertThat(okPoint.getSum()).isWithin(0.0001).of(0.15);
+    assertThat(((GoogleCredentials) publicScoped).getAccessToken().getTokenValue())
+        .isEqualTo("gtoken-2");
+  }
+
+  @Test
+  public void httpInitializer_preservesCustomHeaderProviderAndNullQuotaProjectId()
+      throws Exception {
+    SigningTestCredentials signingCreds = new SigningTestCredentials();
+    HttpStorageOptions httpOptions =
+        httpDebugBuilder(signingCreds)
+            .setHeaderProvider(
+                FixedHeaderProvider.create(ImmutableMap.of("x-custom-header", "custom-value")))
+            .setQuotaProjectId(null)
+            .build();
+    assertThat(httpOptions.getQuotaProjectId()).isNull();
+
+    HttpRequest request =
+        createJsonTransport(200, "{}")
+            .createRequestFactory(
+                httpOptions.getHttpRequestInitializer(
+                    (HttpTransportOptions) httpOptions.getTransportOptions()))
+            .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/b"));
+    assertThat(((HttpCredentialsAdapter) request.getUnsuccessfulResponseHandler()).getCredentials())
+        .isInstanceOf(MetricsRecordingCredentials.class);
+    assertThat(request.getHeaders().getFirstHeaderStringValue("x-custom-header"))
+        .isEqualTo("custom-value");
+    assertThat(request.getHeaders().get("x-goog-user-project")).isNull();
+  }
+
+  @Test
+  public void httpInitializer_wrapsComputeEngineCredentials() throws Exception {
+    ComputeEngineCredentials computeCreds =
+        ComputeEngineCredentials.newBuilder()
+            .setUniverseDomain("googleapis.com")
+            .setHttpTransportFactory(
+                () ->
+                    createJsonTransport(200, "{\"access_token\":\"ce-token\",\"expires_in\":3600}"))
+            .build();
+    HttpStorageOptions httpComputeOptions =
+        StorageOptions.http()
+            .setProjectId("test-project")
+            .setCredentials(computeCreds)
+            .setClock(fakeClock)
+            .setEnableOtelMetrics(true)
+            .setEnableOtelDebugMetrics(true)
+            .setMeterProvider(provider)
+            .build();
+
+    assertThat(httpComputeOptions.getScopedCredentials()).isSameInstanceAs(computeCreds);
+    HttpRequest computeReq =
+        createJsonTransport(200, "{}")
+            .createRequestFactory(
+                httpComputeOptions.getHttpRequestInitializer(
+                    (HttpTransportOptions) httpComputeOptions.getTransportOptions()))
+            .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/b"));
+    assertThat(
+            ((HttpCredentialsAdapter) computeReq.getUnsuccessfulResponseHandler()).getCredentials())
+        .isInstanceOf(MetricsRecordingCredentials.class);
+    assertThat(findPointByError(STATUS_OK).getCount()).isEqualTo(1L);
+  }
+
+  @Test
+  public void httpInitializer_debugDisabled_passesThroughWithoutInitializingMetrics()
+      throws Exception {
+    SigningTestCredentials signingCreds = new SigningTestCredentials();
+    MeterProvider throwingMeterProvider =
+        name -> {
+          throw new AssertionError("metrics should not be initialized");
+        };
+    HttpStorageOptions httpStdOptions =
+        httpDebugBuilder(signingCreds)
+            .setEnableOtelDebugMetrics(false)
+            .setMeterProvider(throwingMeterProvider)
+            .build();
+
+    assertThat(httpStdOptions.getScopedCredentials()).isSameInstanceAs(signingCreds);
+    HttpRequest stdReq =
+        createJsonTransport(200, "{}")
+            .createRequestFactory(
+                httpStdOptions.getHttpRequestInitializer(
+                    (HttpTransportOptions) httpStdOptions.getTransportOptions()))
+            .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/b"));
+    assertThat(((HttpCredentialsAdapter) stdReq.getUnsuccessfulResponseHandler()).getCredentials())
+        .isSameInstanceAs(signingCreds);
+    assertThat(httpStdOptions.hasInitializedStorageClientMetrics()).isFalse();
+  }
+
+  @Test
+  public void httpStorageOptions_unscopedServiceAccountCredentials_scopedBeforeWrapping()
+      throws Exception {
+    KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance("RSA");
+    keyPairGenerator.initialize(2048);
+    PrivateKey rsaKey = keyPairGenerator.generateKeyPair().getPrivate();
+    MockHttpTransport tokenTransport =
+        new MockHttpTransport() {
+          @Override
+          public LowLevelHttpRequest buildRequest(String method, String url) {
+            return new MockLowLevelHttpRequest() {
+              @Override
+              public LowLevelHttpResponse execute() {
+                clockNanos.addAndGet(150_000_000L);
+                return new MockLowLevelHttpResponse()
+                    .setStatusCode(200)
+                    .setContentType("application/json")
+                    .setContent(
+                        "{\"access_token\":\"sa-token\",\"expires_in\":3600,\"token_type\":\"Bearer\"}");
+              }
+            };
+          }
+        };
+    ServiceAccountCredentials unscopedSa =
+        ServiceAccountCredentials.newBuilder()
+            .setClientEmail("test@test-project.iam.gserviceaccount.com")
+            .setPrivateKey(rsaKey)
+            .setHttpTransportFactory(() -> tokenTransport)
+            .build();
+    assertThat(unscopedSa.createScopedRequired()).isTrue();
+
+    MockHttpTransport apiTransport = createJsonTransport(200, "{}");
+    HttpStorageOptions saOptions =
+        StorageOptions.http()
+            .setProjectId("test-project")
+            .setCredentials(unscopedSa)
+            .setClock(fakeClock)
+            .setTransportOptions(
+                HttpTransportOptions.newBuilder()
+                    .setHttpTransportFactory(() -> apiTransport)
+                    .build())
+            .setEnableOtelMetrics(true)
+            .setEnableOtelDebugMetrics(true)
+            .setMeterProvider(provider)
+            .build();
+
+    // getScopedCredentials() scopes without wrapping; HttpStorageRpc scopes before wrapping.
+    Credentials scopedPublic = saOptions.getScopedCredentials();
+    assertThat(scopedPublic).isInstanceOf(ServiceAccountCredentials.class);
+    assertThat(scopedPublic).isNotInstanceOf(MetricsRecordingCredentials.class);
+    assertThat(((ServiceAccountCredentials) scopedPublic).createScopedRequired()).isFalse();
+    assertThat(((ServiceAccountCredentials) scopedPublic).getScopes()).isNotEmpty();
+
+    // Wrapper delegates createScopedRequired(); this asserts end-to-end scoped token auth.
+    HttpStorageRpc rpc = (HttpStorageRpc) saOptions.getRpc();
+    rpc.getStorage().buckets().get("test-bucket").execute();
+    HistogramPointData okPoint = findPointByError(STATUS_OK);
+    assertThat(okPoint.getCount()).isEqualTo(1L);
+    assertThat(okPoint.getSum()).isWithin(0.0001).of(0.15);
+  }
+
+  @Test
+  public void defaultCurrentMillisClock_fallsBackToNanoClockOnHttpAndGrpc() throws Exception {
+    TestGoogleCredentials creds = new TestGoogleCredentials();
+    HttpStorageOptions httpDefaultClock =
+        StorageOptions.http()
+            .setProjectId("test-project")
+            .setUniverseDomain("custom.universe.test")
+            .setCredentials(creds)
+            .setEnableOtelMetrics(true)
+            .setEnableOtelDebugMetrics(true)
+            .setMeterProvider(provider)
+            .build();
+    assertThat(httpDefaultClock.getClock()).isInstanceOf(CurrentMillisClock.class);
+    HttpRequest httpReq =
+        createJsonTransport(200, "{}")
+            .createRequestFactory(
+                httpDefaultClock.getHttpRequestInitializer(
+                    (HttpTransportOptions) httpDefaultClock.getTransportOptions()))
+            .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/b"));
+    Credentials httpWrapped =
+        ((HttpCredentialsAdapter) httpReq.getUnsuccessfulResponseHandler()).getCredentials();
+    assertThat(httpWrapped).isInstanceOf(MetricsRecordingCredentials.class);
+    assertThat(((MetricsRecordingCredentials) httpWrapped).getClock())
+        .isSameInstanceAs(NanoClock.getDefaultClock());
+
+    TestGoogleCredentials grpcCreds = new TestGoogleCredentials();
+    GrpcStorageOptions grpcDefaultClock =
+        StorageOptions.grpc()
+            .setProjectId("test-project")
+            .setCredentials(grpcCreds)
+            .setEnableGrpcClientMetrics(false)
+            .setEnableOtelMetrics(true)
+            .setEnableOtelDebugMetrics(true)
+            .setMeterProvider(provider)
+            .build();
+    assertThat(grpcDefaultClock.getClock()).isInstanceOf(CurrentMillisClock.class);
+    Credentials grpcWrapped =
+        grpcDefaultClock.getStorageSettings().getCredentialsProvider().getCredentials();
+    assertThat(grpcWrapped).isInstanceOf(MetricsRecordingCredentials.class);
+    assertThat(((MetricsRecordingCredentials) grpcWrapped).getClock())
+        .isSameInstanceAs(NanoClock.getDefaultClock());
+  }
+
+  @Test
+  public void grpcNullAccessToken_probeIllegalState_recordsNothing() throws Exception {
+    // GoogleCredentials.create(null) is wrapped by MetricsRecordingCredentials and throws
+    // IllegalStateException during the quota-project probe; must not emit a spurious error.
+    GrpcStorageOptions nullTokenOptions =
+        grpcDebugBuilder(GoogleCredentials.create(/* accessToken= */ null)).build();
+    assertThat(nullTokenOptions.getStorageSettings().getCredentialsProvider().getCredentials())
+        .isInstanceOf(MetricsRecordingCredentials.class);
+    assertThat(findRefreshMetric()).isNull();
+  }
+
+  @Test
+  public void grpcQuotaProject_wrapsInsideQuotaProjectIdHidingCredentials() throws Exception {
+    TestGoogleCredentials grpcCreds = new TestGoogleCredentials();
+    grpcCreds.extraHeaders = ImmutableMap.of("x-goog-user-project", ImmutableList.of("quota-proj"));
+    grpcCreds.onRefresh = () -> clockNanos.addAndGet(150_000_000L);
+    GrpcStorageOptions grpcDebugOptions = grpcDebugBuilder(grpcCreds).build();
+
+    assertThat(grpcDebugOptions.getCredentials()).isSameInstanceAs(grpcCreds);
+    Credentials providerCreds =
+        grpcDebugOptions.getStorageSettings().getCredentialsProvider().getCredentials();
+    assertThat(providerCreds).isInstanceOf(QuotaProjectIdHidingCredentials.class);
+    assertThat(providerCreds.getRequestMetadata(STORAGE_URI))
+        .doesNotContainKey("x-goog-user-project");
+    HistogramPointData okPoint = findPointByError(STATUS_OK);
+    assertThat(okPoint.getCount()).isEqualTo(1L);
+    assertThat(okPoint.getSum()).isWithin(0.0001).of(0.15);
+    providerCreds.refresh();
+    assertThat(findPointByError(STATUS_OK).getCount()).isEqualTo(2L);
+  }
+
+  @Test
+  public void grpcNoQuotaProject_wrapsWhenDebugEnabledAndPassesThroughWhenDisabled()
+      throws Exception {
+    TestGoogleCredentials noQuotaCreds = new TestGoogleCredentials();
+    GrpcStorageOptions grpcNoQuotaDebug = grpcDebugBuilder(noQuotaCreds).build();
+    assertThat(grpcNoQuotaDebug.getStorageSettings().getCredentialsProvider().getCredentials())
+        .isInstanceOf(MetricsRecordingCredentials.class);
+
+    GrpcStorageOptions grpcNoQuotaStd =
+        grpcNoQuotaDebug.toBuilder().setEnableOtelDebugMetrics(false).build();
+    assertThat(grpcNoQuotaStd.getStorageSettings().getCredentialsProvider().getCredentials())
+        .isSameInstanceAs(noQuotaCreds);
+  }
+
+  @Test
+  public void grpcComputeEngineCredentials_staysUnwrapped() throws Exception {
+    // gRPC keeps ComputeEngineCredentials unwrapped for DirectPath ALTS hard-bound tokens.
+    // Construct a real instance with a fresh AccessToken instead of a Mockito mock because
+    // JSpecify @NullMarked on google-auth-library classes triggers ArrayStoreException under
+    // ByteBuddy on JDK 8.
+    ComputeEngineCredentials.Builder computeBuilder =
+        ComputeEngineCredentials.newBuilder()
+            .setUniverseDomain("googleapis.com")
+            .setHttpTransportFactory(
+                () -> {
+                  throw new UnsupportedOperationException("unused");
+                });
+    computeBuilder.setAccessToken(
+        new AccessToken(
+            "compute-token", new Date(System.currentTimeMillis() + TimeUnit.HOURS.toMillis(1))));
+    ComputeEngineCredentials computeCreds = computeBuilder.build();
+    GrpcStorageOptions grpcComputeOptions = grpcDebugBuilder(computeCreds).build();
+    assertThat(grpcComputeOptions.getStorageSettings().getCredentialsProvider().getCredentials())
+        .isSameInstanceAs(computeCreds);
+  }
+
+  @Test
+  public void getStorageSettings_probeIOException_resetsNewlyInitializedMetricsAndAllowsRetry()
+      throws Exception {
+    TestGoogleCredentials failingCreds = new TestGoogleCredentials();
+    failingCreds.failureToThrow = new IOException("probe network error");
+    GrpcStorageOptions options = grpcDebugBuilder(failingCreds).build();
+    assertThat(options.hasInitializedStorageClientMetrics()).isFalse();
+
+    assertThrows(IOException.class, options::getStorageSettings);
+    assertThat(options.hasInitializedStorageClientMetrics()).isFalse();
+    assertThat(findPointByError(STATUS_AUTHENTICATION_ERROR).getCount()).isEqualTo(1L);
+
+    failingCreds.failureToThrow = null;
+    assertThat(options.getStorageSettings().getCredentialsProvider().getCredentials())
+        .isInstanceOf(MetricsRecordingCredentials.class);
+    assertThat(options.hasInitializedStorageClientMetrics()).isTrue();
+  }
+
+  @Test
+  public void grpcStorageFactory_probeFailure_resetsNewlyInitializedMetricsAndAllowsRetry()
+      throws Exception {
+    TestGoogleCredentials failingCreds = new TestGoogleCredentials();
+    failingCreds.failureToThrow = new IOException("probe network error");
+    GrpcStorageOptions freshOptions = grpcDebugBuilder(failingCreds).build();
+    assertThat(freshOptions.hasInitializedStorageClientMetrics()).isFalse();
+
+    IllegalStateException thrown =
+        assertThrows(IllegalStateException.class, freshOptions::getService);
+    assertThat(thrown).hasCauseThat().isInstanceOf(IOException.class);
+    assertThat(freshOptions.hasInitializedStorageClientMetrics()).isFalse();
+    assertThat(findPointByError(STATUS_AUTHENTICATION_ERROR).getCount()).isEqualTo(1L);
+
+    failingCreds.failureToThrow = null;
+    assertThat(freshOptions.getStorageSettings().getCredentialsProvider().getCredentials())
+        .isInstanceOf(MetricsRecordingCredentials.class);
+    assertThat(freshOptions.hasInitializedStorageClientMetrics()).isTrue();
+  }
+
+  @Test
+  public void grpcStorageFactory_probeRuntimeException_propagatesUnwrappedAndResetsMetrics() {
+    TestGoogleCredentials failingCreds = new TestGoogleCredentials();
+    failingCreds.runtimeFailureToThrow = new IllegalArgumentException("boom");
+    GrpcStorageOptions options = grpcDebugBuilder(failingCreds).build();
+
+    IllegalArgumentException thrown =
+        assertThrows(IllegalArgumentException.class, options::getService);
+    assertThat(thrown).hasMessageThat().isEqualTo("boom");
+    assertThat(options.hasInitializedStorageClientMetrics()).isFalse();
+  }
+
+  @Test
+  public void grpcStorageFactory_probeFailure_preservesPreExistingMetrics() {
+    TestGoogleCredentials failingCreds = new TestGoogleCredentials();
+    failingCreds.failureToThrow = new IOException("probe network error");
+    GrpcStorageOptions preInitOptions = grpcDebugBuilder(failingCreds).build();
+    assertThat(preInitOptions.getStorageClientMetrics()).isNotNull();
+    assertThat(preInitOptions.hasInitializedStorageClientMetrics()).isTrue();
+
+    assertThrows(IllegalStateException.class, preInitOptions::getService);
+    assertThat(preInitOptions.hasInitializedStorageClientMetrics()).isTrue();
+  }
+
+  private HttpStorageOptions.Builder httpDebugBuilder(Credentials credentials) {
+    return StorageOptions.http()
+        .setProjectId("test-project")
+        .setUniverseDomain("custom.universe.test")
+        .setCredentials(credentials)
+        .setClock(fakeClock)
+        .setEnableOtelMetrics(true)
+        .setEnableOtelDebugMetrics(true)
+        .setMeterProvider(provider);
+  }
+
+  private GrpcStorageOptions.Builder grpcDebugBuilder(Credentials credentials) {
+    return StorageOptions.grpc()
+        .setProjectId("test-project")
+        .setCredentials(credentials)
+        .setClock(fakeClock)
+        .setEnableGrpcClientMetrics(false)
+        .setEnableOtelMetrics(true)
+        .setEnableOtelDebugMetrics(true)
+        .setMeterProvider(provider);
+  }
+
+  private static MockHttpTransport createJsonTransport(int statusCode, String jsonBody) {
+    return new MockHttpTransport() {
+      @Override
+      public LowLevelHttpRequest buildRequest(String method, String url) {
+        return new MockLowLevelHttpRequest() {
+          @Override
+          public LowLevelHttpResponse execute() {
+            return new MockLowLevelHttpResponse()
+                .setStatusCode(statusCode)
+                .setContentType("application/json")
+                .setContent(jsonBody);
+          }
+        };
+      }
+    };
+  }
+
   private StorageClientMetrics createMetrics(boolean debug) {
     return StorageOptions.http()
         .setProjectId("test-project")
@@ -602,7 +1035,7 @@ public final class MetricsRecordingCredentialsTest {
         .orElseThrow(() -> new AssertionError("Missing point for error.type=" + errorType));
   }
 
-  private static final class TestGoogleCredentials extends GoogleCredentials {
+  private static class TestGoogleCredentials extends GoogleCredentials {
     private static final long serialVersionUID = 1L;
     private final AtomicInteger counter = new AtomicInteger();
     String credentialSource = "test-source";
@@ -612,6 +1045,7 @@ public final class MetricsRecordingCredentialsTest {
     transient boolean useBlockingGetToCallback;
     transient @Nullable Runnable onRefresh;
     transient @Nullable IOException failureToThrow;
+    transient @Nullable Map<String, List<String>> extraHeaders;
     transient @Nullable RuntimeException runtimeFailureToThrow;
     transient @Nullable RuntimeException throwRuntimeOnAsync;
 
@@ -629,6 +1063,11 @@ public final class MetricsRecordingCredentialsTest {
       return new AccessToken(
           "gtoken-" + counter.incrementAndGet(),
           new Date(System.currentTimeMillis() + TimeUnit.HOURS.toMillis(1)));
+    }
+
+    @Override
+    protected Map<String, List<String>> getAdditionalHeaders() {
+      return extraHeaders != null ? extraHeaders : ImmutableMap.of();
     }
 
     @Override
@@ -758,6 +1197,21 @@ public final class MetricsRecordingCredentialsTest {
     @Override
     public byte[] getEncoded() {
       return new byte[0];
+    }
+  }
+
+  private static final class SigningTestCredentials extends TestGoogleCredentials
+      implements ServiceAccountSigner {
+    private static final long serialVersionUID = 1L;
+
+    @Override
+    public String getAccount() {
+      return "sa@test-project.iam.gserviceaccount.com";
+    }
+
+    @Override
+    public byte[] sign(byte[] toSign) {
+      return toSign;
     }
   }
 }

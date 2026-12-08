@@ -26,6 +26,7 @@ import com.google.auth.oauth2.AccessToken;
 import com.google.auth.oauth2.GdchCredentials;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.auth.oauth2.ServiceAccountCredentials;
+import com.google.common.annotations.VisibleForTesting;
 import io.opentelemetry.context.Context;
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -88,6 +89,11 @@ final class MetricsRecordingCredentials extends GoogleCredentials {
       return credentials;
     }
     return new MetricsRecordingCredentials((GoogleCredentials) credentials, metrics, clock);
+  }
+
+  @VisibleForTesting
+  @Nullable ApiClock getClock() {
+    return clock;
   }
 
   @Override
