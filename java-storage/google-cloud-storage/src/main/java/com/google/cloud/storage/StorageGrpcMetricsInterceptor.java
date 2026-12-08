@@ -27,6 +27,7 @@ import io.grpc.CallOptions;
 import io.grpc.Channel;
 import io.grpc.ClientCall;
 import io.grpc.ClientInterceptor;
+import io.grpc.ClientStreamTracer;
 import io.grpc.ForwardingClientCall.SimpleForwardingClientCall;
 import io.grpc.ForwardingClientCallListener.SimpleForwardingClientCallListener;
 import io.grpc.Grpc;
@@ -90,7 +91,12 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
             : defaultOperationName(
                 requireNonNull(method.getBareMethodName(), "bareMethod cannot be null"));
 
-    return new SimpleForwardingClientCall<ReqT, RespT>(next.newCall(method, callOptions)) {
+    CallOptions effectiveCallOptions =
+        metrics.getNetworkIo() != null
+            ? callOptions.withStreamTracerFactory(new NetworkIoTracerFactory(metrics, otelContext))
+            : callOptions;
+
+    return new SimpleForwardingClientCall<ReqT, RespT>(next.newCall(method, effectiveCallOptions)) {
       private final AtomicBoolean ttfbRecorded = new AtomicBoolean(false);
       private final AtomicBoolean ttfbReanchored = new AtomicBoolean(false);
       private final AtomicLong ttfbStartNanos = new AtomicLong();
@@ -327,5 +333,58 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
   private static boolean hasNonEmptyMetadata(Metadata metadata, Metadata.Key<String> key) {
     String value = metadata.get(key);
     return value != null && !value.isEmpty();
+  }
+
+  /**
+   * {@link ClientStreamTracer.Factory} that tracks compressed gRPC message payload bytes per stream
+   * via {@link ClientStreamTracer#outboundWireSize} and {@link ClientStreamTracer#inboundWireSize}
+   * (excluding gRPC/HTTP/2 framing, header and trailer metadata, and TLS overhead). Uses the public
+   * gRPC {@link ClientStreamTracer} API rather than hooking {@code grpc-netty-shaded} socket
+   * internals, matching {@code grpc-java} OpenTelemetry conventions, and attributes bytes to each
+   * stream's transport {@code network.path} on {@link ClientStreamTracer#streamClosed}.
+   */
+  private static final class NetworkIoTracerFactory extends ClientStreamTracer.Factory {
+    private final StorageClientMetrics metrics;
+    private final Context otelContext;
+
+    NetworkIoTracerFactory(StorageClientMetrics metrics, Context otelContext) {
+      this.metrics = metrics;
+      this.otelContext = otelContext;
+    }
+
+    @Override
+    public ClientStreamTracer newClientStreamTracer(
+        ClientStreamTracer.StreamInfo info, Metadata headers) {
+      return new ClientStreamTracer() {
+        private final AtomicLong outboundBytes = new AtomicLong();
+        private final AtomicLong inboundBytes = new AtomicLong();
+        private volatile String streamNetworkPath = StorageClientMetrics.NETWORK_PATH_UNKNOWN;
+
+        @Override
+        public void streamCreated(Attributes transportAttrs, Metadata headers) {
+          streamNetworkPath = detectNetworkPath(transportAttrs);
+        }
+
+        @Override
+        public void outboundWireSize(long bytes) {
+          if (bytes > 0) {
+            outboundBytes.addAndGet(bytes);
+          }
+        }
+
+        @Override
+        public void inboundWireSize(long bytes) {
+          if (bytes > 0) {
+            inboundBytes.addAndGet(bytes);
+          }
+        }
+
+        @Override
+        public void streamClosed(Status status) {
+          metrics.recordNetworkIo(
+              otelContext, streamNetworkPath, outboundBytes.get(), inboundBytes.get());
+        }
+      };
+    }
   }
 }
