@@ -149,7 +149,15 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
       initCtx.resetHttpResponseReceived();
     }
     if (delegate != null) {
-      delegate.initialize(request);
+      boolean initialized = false;
+      try {
+        delegate.initialize(request);
+        initialized = true;
+      } finally {
+        if (!initialized && initCtx != null) {
+          initCtx.markHttpRequestInitFailed();
+        }
+      }
     }
 
     HttpExecuteInterceptor existingExec = request.getInterceptor();
@@ -178,7 +186,19 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
             ctx.resetHttpResponseReceived();
           }
           if (existingExec != null) {
-            existingExec.intercept(req);
+            boolean intercepted = false;
+            try {
+              existingExec.intercept(req);
+              intercepted = true;
+            } finally {
+              if (!intercepted && ctx != null) {
+                ctx.markHttpRequestInitFailed();
+              }
+            }
+          }
+          if (ctx != null) {
+            // Reset activity after auth and internal retries so pre-send latency is not a stall.
+            ctx.markActivity();
           }
           HttpContent content = req.getContent();
           if (content != null && isMediaUploadRequest(req)) {

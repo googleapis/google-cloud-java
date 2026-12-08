@@ -36,17 +36,24 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.google.api.client.http.LowLevelHttpRequest;
+import com.google.api.client.http.LowLevelHttpResponse;
+import com.google.api.client.testing.http.MockHttpTransport;
+import com.google.api.client.testing.http.MockLowLevelHttpRequest;
+import com.google.api.client.testing.http.MockLowLevelHttpResponse;
 import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.paging.Page;
 import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.services.storage.model.BucketAccessControl;
 import com.google.api.services.storage.model.ObjectAccessControl;
 import com.google.api.services.storage.model.StorageObject;
+import com.google.cloud.NoCredentials;
 import com.google.cloud.ReadChannel;
 import com.google.cloud.RestorableState;
 import com.google.cloud.ServiceOptions;
 import com.google.cloud.Tuple;
 import com.google.cloud.WriteChannel;
+import com.google.cloud.http.HttpTransportOptions;
 import com.google.cloud.storage.Acl.User;
 import com.google.cloud.storage.BufferedWritableByteChannelSession.BufferedWritableByteChannel;
 import com.google.cloud.storage.UnifiedOpts.Opts;
@@ -56,6 +63,7 @@ import com.google.common.collect.ImmutableList;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.sdk.OpenTelemetrySdk;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
+import io.opentelemetry.sdk.metrics.data.HistogramPointData;
 import io.opentelemetry.sdk.metrics.data.LongPointData;
 import io.opentelemetry.sdk.metrics.data.MetricData;
 import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
@@ -63,15 +71,21 @@ import io.opentelemetry.sdk.testing.exporter.InMemorySpanExporter;
 import io.opentelemetry.sdk.trace.SdkTracerProvider;
 import io.opentelemetry.sdk.trace.data.SpanData;
 import io.opentelemetry.sdk.trace.export.SimpleSpanProcessor;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.SocketTimeoutException;
 import java.net.URL;
 import java.nio.ByteBuffer;
 import java.nio.channels.ReadableByteChannel;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Collection;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.Consumer;
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mockito;
@@ -680,6 +694,95 @@ public class StorageImplMetricsTest {
     for (SpanData span : spans) {
       assertThat(span.getEvents()).isEmpty();
     }
+  }
+
+  @Test
+  public void downloadTo_midStreamSocketTimeout_excludesPriorTransferTimeFromStallDuration() {
+    assertStreamingMidStreamStallDuration(
+        storage -> storage.downloadTo(BLOB_ID, new ByteArrayOutputStream()));
+  }
+
+  @Test
+  public void readAllBytes_midStreamSocketTimeout_excludesPriorTransferTimeFromStallDuration() {
+    assertStreamingMidStreamStallDuration(storage -> storage.readAllBytes(BLOB_ID));
+  }
+
+  private static void assertStreamingMidStreamStallDuration(Consumer<Storage> operation) {
+    AtomicLong nanos = new AtomicLong(1_000_000_000L);
+    MockHttpTransport transport =
+        new MockHttpTransport() {
+          @Override
+          public LowLevelHttpRequest buildRequest(String method, String url) {
+            return new MockLowLevelHttpRequest() {
+              @Override
+              public LowLevelHttpResponse execute() {
+                AtomicBoolean firstChunkServed = new AtomicBoolean(false);
+                InputStream body =
+                    new InputStream() {
+                      @Override
+                      public int read() throws IOException {
+                        byte[] single = new byte[1];
+                        int n = read(single, 0, 1);
+                        return n == -1 ? -1 : (single[0] & 0xFF);
+                      }
+
+                      @Override
+                      public int read(byte[] b, int off, int len) throws IOException {
+                        if (firstChunkServed.compareAndSet(false, true)) {
+                          // Simulate 5.0s of streaming data before the mid-stream stall.
+                          nanos.addAndGet(5_000_000_000L);
+                          byte[] chunk = "hello".getBytes(StandardCharsets.UTF_8);
+                          int copy = Math.min(len, chunk.length);
+                          System.arraycopy(chunk, 0, b, off, copy);
+                          return copy;
+                        }
+                        // Simulate a 0.6s stall after the last byte was written.
+                        nanos.addAndGet(600_000_000L);
+                        throw new SocketTimeoutException("mid-stream socket timeout");
+                      }
+                    };
+                return new MockLowLevelHttpResponse()
+                    .setStatusCode(200)
+                    .setContent(body)
+                    .addHeader("Content-Type", "application/octet-stream");
+              }
+            };
+          }
+        };
+
+    InMemoryMetricReader metricReader = InMemoryMetricReader.create();
+    SdkMeterProvider meterProvider =
+        SdkMeterProvider.builder().registerMetricReader(metricReader).build();
+    Storage storage =
+        StorageOptions.http()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .setClock(StorageMetricsContextTest.fakeClock(nanos))
+            .setRetrySettings(ServiceOptions.getNoRetrySettings())
+            .setTransportOptions(
+                HttpTransportOptions.newBuilder().setHttpTransportFactory(() -> transport).build())
+            .setEnableOtelMetrics(true)
+            .setEnableOtelDebugMetrics(true)
+            .setMeterProvider(meterProvider)
+            .build()
+            .getService();
+
+    StorageException thrown = assertThrows(StorageException.class, () -> operation.accept(storage));
+    assertThat(thrown.getCause()).isInstanceOf(SocketTimeoutException.class);
+
+    MetricData stallMetric =
+        metricReader.collectAllMetrics().stream()
+            .filter(
+                m ->
+                    m.getName()
+                        .equals(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_STALL_DURATION))
+            .findFirst()
+            .orElse(null);
+    assertThat(stallMetric).isNotNull();
+    assertThat(stallMetric.getHistogramData().getPoints()).hasSize(1);
+    HistogramPointData point = stallMetric.getHistogramData().getPoints().iterator().next();
+    assertThat(point.getCount()).isEqualTo(1L);
+    assertThat(point.getSum()).isWithin(0.0001).of(0.6);
   }
 
   private static void assertMetricErrorType(

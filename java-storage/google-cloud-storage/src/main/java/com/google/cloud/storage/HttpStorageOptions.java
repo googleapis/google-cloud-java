@@ -46,6 +46,7 @@ import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.metrics.MeterProvider;
 import java.io.IOException;
 import java.io.ObjectInputStream;
+import java.io.OutputStream;
 import java.io.Serializable;
 import java.time.Clock;
 import java.time.Duration;
@@ -178,6 +179,12 @@ public class HttpStorageOptions extends StorageOptions {
       return initializer;
     }
     return new StorageHttpMetricsInterceptor(initializer, metrics, getClock());
+  }
+
+  @InternalApi
+  public static OutputStream trackCurrentMetricsActivity(OutputStream out) {
+    StorageMetricsContext ctx = StorageMetricsContext.current();
+    return ctx != null ? ctx.wrapActivityTracking(out) : out;
   }
 
   public static class Builder extends StorageOptions.Builder {

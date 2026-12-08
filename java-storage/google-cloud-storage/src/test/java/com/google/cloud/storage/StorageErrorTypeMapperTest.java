@@ -740,6 +740,44 @@ public final class StorageErrorTypeMapperTest {
   }
 
   @Test
+  public void hasSocketTimeoutCause_detectsAndBoundsDepth() {
+    assertThat(StorageErrorTypeMapper.hasSocketTimeoutCause(null)).isFalse();
+    assertThat(StorageErrorTypeMapper.hasSocketTimeoutCause(new SocketTimeoutException("read")))
+        .isTrue();
+    assertThat(
+            StorageErrorTypeMapper.hasSocketTimeoutCause(
+                new StorageException(new IOException(new SocketTimeoutException("nested")))))
+        .isTrue();
+    assertThat(StorageErrorTypeMapper.hasSocketTimeoutCause(new ConnectException("refused")))
+        .isFalse();
+
+    Throwable deep = new SocketTimeoutException("too deep");
+    for (int i = 0; i < 25; i++) {
+      deep = new RuntimeException("wrap " + i, deep);
+    }
+    assertThat(StorageErrorTypeMapper.hasSocketTimeoutCause(deep)).isFalse();
+
+    RuntimeException cycleA = new RuntimeException("cycleA");
+    RuntimeException cycleB = new RuntimeException("cycleB", cycleA);
+    cycleA.initCause(cycleB);
+    assertThat(StorageErrorTypeMapper.hasSocketTimeoutCause(cycleA)).isFalse();
+  }
+
+  @Test
+  public void hasSocketTimeoutCause_stopsAtAuthExceptions() {
+    SocketTimeoutException tokenTimeout = new SocketTimeoutException("token refresh timed out");
+    assertThat(
+            StorageErrorTypeMapper.hasSocketTimeoutCause(
+                new GoogleAuthException("Token refresh failed", tokenTimeout)))
+        .isFalse();
+    assertThat(
+            StorageErrorTypeMapper.hasSocketTimeoutCause(
+                new StorageException(
+                    0, "Auth failed", new SigningException("Token endpoint failed", tokenTimeout))))
+        .isFalse();
+  }
+
+  @Test
   public void extractHttpStatusCode_stopsAtAuthExceptions() {
     HttpResponseException tokenEndpointError =
         new HttpResponseException.Builder(503, "Token Unavailable", new HttpHeaders()).build();
