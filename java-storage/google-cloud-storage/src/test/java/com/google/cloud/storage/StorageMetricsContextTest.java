@@ -76,6 +76,8 @@ import io.grpc.stub.StreamObserver;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.context.Context;
+import io.opentelemetry.context.ContextKey;
+import io.opentelemetry.context.Scope;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
 import io.opentelemetry.sdk.metrics.data.HistogramPointData;
 import io.opentelemetry.sdk.metrics.data.LongPointData;
@@ -299,6 +301,36 @@ public final class StorageMetricsContextTest {
 
     assertThat(StorageMetricsContext.from((GrpcCallContext) null)).isNull();
     assertThat(StorageMetricsContext.from(GrpcCallContext.createDefault())).isNull();
+  }
+
+  @Test
+  public void makeCurrent_setsAndRestoresThreadLocalAndOtelContext() {
+    assertThat(StorageMetricsContext.current()).isNull();
+    Context initialOtelContext = Context.current();
+
+    ContextKey<String> key = ContextKey.named("storage-metrics-context-test");
+    Context outerOtel = Context.root().with(key, "outer");
+    Context innerOtel = Context.root().with(key, "inner");
+    StorageMetricsContext outer =
+        StorageMetricsContext.create("GetBucket", Attributes.empty(), outerOtel);
+    StorageMetricsContext inner =
+        StorageMetricsContext.create("UpdateBucket", Attributes.empty(), innerOtel);
+
+    try (Scope outerScope = outer.makeCurrent()) {
+      assertThat(StorageMetricsContext.current()).isSameInstanceAs(outer);
+      assertThat(Context.current()).isSameInstanceAs(outerOtel);
+
+      try (Scope innerScope = inner.makeCurrent()) {
+        assertThat(StorageMetricsContext.current()).isSameInstanceAs(inner);
+        assertThat(Context.current()).isSameInstanceAs(innerOtel);
+      }
+
+      assertThat(StorageMetricsContext.current()).isSameInstanceAs(outer);
+      assertThat(Context.current()).isSameInstanceAs(outerOtel);
+    }
+
+    assertThat(StorageMetricsContext.current()).isNull();
+    assertThat(Context.current()).isSameInstanceAs(initialOtelContext);
   }
 
   @Test
