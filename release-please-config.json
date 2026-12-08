@@ -17,7 +17,12 @@
         "java-bigquery/google-cloud-bigquery/src/main/java/com/google/cloud/bigquery/telemetry/Version.java",
         "java-firestore/google-cloud-firestore-admin/src/main/java/com/google/cloud/firestore/v1/stub/FirestoreAdminVersion.java",
         "java-logging/google-cloud-logging/src/main/java/com/google/cloud/logging/Instrumentation.java",
-        "java-logging-logback/src/main/java/com/google/cloud/logging/logback/LoggingAppender.java"
+        "java-logging-logback/src/main/java/com/google/cloud/logging/logback/LoggingAppender.java",
+        "java-bigquery-jdbc/pom-it.xml",
+        "java-shared-config/.cloudbuild/cloudbuild.yaml",
+        "java-shared-config/.cloudbuild/cloudbuild-test-a.yaml",
+        "java-shared-config/.cloudbuild/cloudbuild-test-b.yaml",
+        "java-shared-config/.cloudbuild/cloudbuild-test-c.yaml"
       ]
     }
   }
