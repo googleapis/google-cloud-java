@@ -178,9 +178,6 @@ abstract class BaseStorageReadChannel<T> implements StorageReadChannel {
         Throwable coalesced = unwrapStorageException(StorageException.coalesce(e));
         lastOperationError = coalesced;
         throw new IOException(coalesced);
-      } catch (Error e) {
-        lastOperationError = e;
-        throw e;
       }
     } finally {
       lock.unlock();
