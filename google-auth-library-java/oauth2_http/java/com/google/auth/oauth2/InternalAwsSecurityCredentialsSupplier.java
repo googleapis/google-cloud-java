@@ -222,6 +222,7 @@ class InternalAwsSecurityCredentialsSupplier implements AwsSecurityCredentialsSu
       HttpRequestFactory requestFactory = transportFactory.create().createRequestFactory();
       HttpRequest request =
           requestFactory.buildRequest(requestMethod, new GenericUrl(url), content);
+      request.setFollowRedirects(false);
 
       // Disable automatic logging by google-http-java-client to prevent leakage of sensitive
       // metadata responses.
