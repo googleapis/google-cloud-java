@@ -1563,6 +1563,37 @@ public class StorageImplMetricsTest {
     }
   }
 
+  @Test
+  public void grpc_deleteBucket_onTransientUnavailable_retriesAndSucceeds() throws Exception {
+    AtomicInteger calls = new AtomicInteger(0);
+    StorageImplBase service =
+        new StorageImplBase() {
+          @Override
+          public void deleteBucket(
+              DeleteBucketRequest request, StreamObserver<Empty> responseObserver) {
+            if (calls.getAndIncrement() == 0) {
+              responseObserver.onError(
+                  Status.UNAVAILABLE.withDescription("transient").asRuntimeException());
+            } else {
+              respondUnary(responseObserver, Empty.getDefaultInstance());
+            }
+          }
+        };
+
+    try (FakeServer server = FakeServer.of(service);
+        GrpcStorageImpl storage =
+            newGrpcStorage(
+                server,
+                true,
+                null,
+                b -> b.setRetrySettings(RetrySettings.newBuilder().setMaxAttempts(3).build()))) {
+      assertThat(storage.delete(GRPC_BUCKET_NAME)).isTrue();
+      assertThat(calls.get()).isEqualTo(2);
+      assertGrpcOperationCount("DeleteBucket", STATUS_OK, 1L);
+      assertGrpcAttemptCount("DeleteBucket", 2L);
+    }
+  }
+
   private static void assertMetricErrorType(
       Collection<MetricData> metrics,
       String metricName,
@@ -1952,7 +1983,7 @@ public class StorageImplMetricsTest {
       return interceptedCallCount.get();
     }
 
-    StorageMetricsContext getCapturedContext() {
+    @Nullable StorageMetricsContext getCapturedContext() {
       synchronized (capturedContexts) {
         return capturedContexts.isEmpty()
             ? null
