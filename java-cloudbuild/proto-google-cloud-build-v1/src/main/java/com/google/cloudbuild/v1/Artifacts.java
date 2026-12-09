@@ -58,6 +58,8 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
     goModules_ = java.util.Collections.emptyList();
     pythonPackages_ = java.util.Collections.emptyList();
     npmPackages_ = java.util.Collections.emptyList();
+    oci_ = java.util.Collections.emptyList();
+    genericArtifacts_ = java.util.Collections.emptyList();
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
@@ -1582,6 +1584,38 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
      * @return The bytes for version.
      */
     com.google.protobuf.ByteString getVersionBytes();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Path to a folder containing the files to upload to Artifact
+     * Registry. This can be either an absolute path, e.g.
+     * `/workspace/my-app/target/`, or a relative path from /workspace, e.g.
+     * `my-app/target/`. This field is mutually exclusive with the `path` field.
+     * </pre>
+     *
+     * <code>string deploy_folder = 7 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The deployFolder.
+     */
+    java.lang.String getDeployFolder();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Path to a folder containing the files to upload to Artifact
+     * Registry. This can be either an absolute path, e.g.
+     * `/workspace/my-app/target/`, or a relative path from /workspace, e.g.
+     * `my-app/target/`. This field is mutually exclusive with the `path` field.
+     * </pre>
+     *
+     * <code>string deploy_folder = 7 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The bytes for deployFolder.
+     */
+    com.google.protobuf.ByteString getDeployFolderBytes();
   }
 
   /**
@@ -1621,6 +1655,7 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
       artifactId_ = "";
       groupId_ = "";
       version_ = "";
+      deployFolder_ = "";
     }
 
     public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
@@ -1927,6 +1962,65 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
       }
     }
 
+    public static final int DEPLOY_FOLDER_FIELD_NUMBER = 7;
+
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object deployFolder_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Path to a folder containing the files to upload to Artifact
+     * Registry. This can be either an absolute path, e.g.
+     * `/workspace/my-app/target/`, or a relative path from /workspace, e.g.
+     * `my-app/target/`. This field is mutually exclusive with the `path` field.
+     * </pre>
+     *
+     * <code>string deploy_folder = 7 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The deployFolder.
+     */
+    @java.lang.Override
+    public java.lang.String getDeployFolder() {
+      java.lang.Object ref = deployFolder_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        deployFolder_ = s;
+        return s;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Path to a folder containing the files to upload to Artifact
+     * Registry. This can be either an absolute path, e.g.
+     * `/workspace/my-app/target/`, or a relative path from /workspace, e.g.
+     * `my-app/target/`. This field is mutually exclusive with the `path` field.
+     * </pre>
+     *
+     * <code>string deploy_folder = 7 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The bytes for deployFolder.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getDeployFolderBytes() {
+      java.lang.Object ref = deployFolder_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        deployFolder_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
     private byte memoizedIsInitialized = -1;
 
     @java.lang.Override
@@ -1956,6 +2050,9 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(version_)) {
         com.google.protobuf.GeneratedMessage.writeString(output, 5, version_);
       }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(deployFolder_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 7, deployFolder_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -1980,6 +2077,9 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(version_)) {
         size += com.google.protobuf.GeneratedMessage.computeStringSize(5, version_);
       }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(deployFolder_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(7, deployFolder_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -2001,6 +2101,7 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
       if (!getArtifactId().equals(other.getArtifactId())) return false;
       if (!getGroupId().equals(other.getGroupId())) return false;
       if (!getVersion().equals(other.getVersion())) return false;
+      if (!getDeployFolder().equals(other.getDeployFolder())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -2022,6 +2123,8 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
       hash = (53 * hash) + getGroupId().hashCode();
       hash = (37 * hash) + VERSION_FIELD_NUMBER;
       hash = (53 * hash) + getVersion().hashCode();
+      hash = (37 * hash) + DEPLOY_FOLDER_FIELD_NUMBER;
+      hash = (53 * hash) + getDeployFolder().hashCode();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -2168,6 +2271,7 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
         artifactId_ = "";
         groupId_ = "";
         version_ = "";
+        deployFolder_ = "";
         return this;
       }
 
@@ -2219,6 +2323,9 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
         if (((from_bitField0_ & 0x00000010) != 0)) {
           result.version_ = version_;
         }
+        if (((from_bitField0_ & 0x00000020) != 0)) {
+          result.deployFolder_ = deployFolder_;
+        }
       }
 
       @java.lang.Override
@@ -2257,6 +2364,11 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
         if (!other.getVersion().isEmpty()) {
           version_ = other.version_;
           bitField0_ |= 0x00000010;
+          onChanged();
+        }
+        if (!other.getDeployFolder().isEmpty()) {
+          deployFolder_ = other.deployFolder_;
+          bitField0_ |= 0x00000020;
           onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
@@ -2315,6 +2427,12 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
                   bitField0_ |= 0x00000010;
                   break;
                 } // case 42
+              case 58:
+                {
+                  deployFolder_ = input.readStringRequireUtf8();
+                  bitField0_ |= 0x00000020;
+                  break;
+                } // case 58
               default:
                 {
                   if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -2945,6 +3063,132 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
         checkByteStringIsUtf8(value);
         version_ = value;
         bitField0_ |= 0x00000010;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object deployFolder_ = "";
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Path to a folder containing the files to upload to Artifact
+       * Registry. This can be either an absolute path, e.g.
+       * `/workspace/my-app/target/`, or a relative path from /workspace, e.g.
+       * `my-app/target/`. This field is mutually exclusive with the `path` field.
+       * </pre>
+       *
+       * <code>string deploy_folder = 7 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return The deployFolder.
+       */
+      public java.lang.String getDeployFolder() {
+        java.lang.Object ref = deployFolder_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          deployFolder_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Path to a folder containing the files to upload to Artifact
+       * Registry. This can be either an absolute path, e.g.
+       * `/workspace/my-app/target/`, or a relative path from /workspace, e.g.
+       * `my-app/target/`. This field is mutually exclusive with the `path` field.
+       * </pre>
+       *
+       * <code>string deploy_folder = 7 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return The bytes for deployFolder.
+       */
+      public com.google.protobuf.ByteString getDeployFolderBytes() {
+        java.lang.Object ref = deployFolder_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          deployFolder_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Path to a folder containing the files to upload to Artifact
+       * Registry. This can be either an absolute path, e.g.
+       * `/workspace/my-app/target/`, or a relative path from /workspace, e.g.
+       * `my-app/target/`. This field is mutually exclusive with the `path` field.
+       * </pre>
+       *
+       * <code>string deploy_folder = 7 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @param value The deployFolder to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDeployFolder(java.lang.String value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        deployFolder_ = value;
+        bitField0_ |= 0x00000020;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Path to a folder containing the files to upload to Artifact
+       * Registry. This can be either an absolute path, e.g.
+       * `/workspace/my-app/target/`, or a relative path from /workspace, e.g.
+       * `my-app/target/`. This field is mutually exclusive with the `path` field.
+       * </pre>
+       *
+       * <code>string deploy_folder = 7 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearDeployFolder() {
+        deployFolder_ = getDefaultInstance().getDeployFolder();
+        bitField0_ = (bitField0_ & ~0x00000020);
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Path to a folder containing the files to upload to Artifact
+       * Registry. This can be either an absolute path, e.g.
+       * `/workspace/my-app/target/`, or a relative path from /workspace, e.g.
+       * `my-app/target/`. This field is mutually exclusive with the `path` field.
+       * </pre>
+       *
+       * <code>string deploy_folder = 7 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @param value The bytes for deployFolder to set.
+       * @return This builder for chaining.
+       */
+      public Builder setDeployFolderBytes(com.google.protobuf.ByteString value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        checkByteStringIsUtf8(value);
+        deployFolder_ = value;
+        bitField0_ |= 0x00000020;
         onChanged();
         return this;
       }
@@ -6704,6 +6948,2049 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
     }
   }
 
+  public interface OciOrBuilder
+      extends
+      // @@protoc_insertion_point(interface_extends:google.devtools.cloudbuild.v1.Artifacts.Oci)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. Path on the local file system where to find the container to
+     * upload. e.g. /workspace/my-image.tar
+     * </pre>
+     *
+     * <code>string file = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+     *
+     * @return The file.
+     */
+    java.lang.String getFile();
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. Path on the local file system where to find the container to
+     * upload. e.g. /workspace/my-image.tar
+     * </pre>
+     *
+     * <code>string file = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+     *
+     * @return The bytes for file.
+     */
+    com.google.protobuf.ByteString getFileBytes();
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. Registry path to upload the container to.
+     * e.g. us-east1-docker.pkg.dev/my-project/my-repo/my-image
+     * </pre>
+     *
+     * <code>string registry_path = 2 [(.google.api.field_behavior) = REQUIRED];</code>
+     *
+     * @return The registryPath.
+     */
+    java.lang.String getRegistryPath();
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. Registry path to upload the container to.
+     * e.g. us-east1-docker.pkg.dev/my-project/my-repo/my-image
+     * </pre>
+     *
+     * <code>string registry_path = 2 [(.google.api.field_behavior) = REQUIRED];</code>
+     *
+     * @return The bytes for registryPath.
+     */
+    com.google.protobuf.ByteString getRegistryPathBytes();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Tags to apply to the uploaded image.
+     * e.g. latest, 1.0.0
+     * </pre>
+     *
+     * <code>repeated string tags = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return A list containing the tags.
+     */
+    java.util.List<java.lang.String> getTagsList();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Tags to apply to the uploaded image.
+     * e.g. latest, 1.0.0
+     * </pre>
+     *
+     * <code>repeated string tags = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The count of tags.
+     */
+    int getTagsCount();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Tags to apply to the uploaded image.
+     * e.g. latest, 1.0.0
+     * </pre>
+     *
+     * <code>repeated string tags = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @param index The index of the element to return.
+     * @return The tags at the given index.
+     */
+    java.lang.String getTags(int index);
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Tags to apply to the uploaded image.
+     * e.g. latest, 1.0.0
+     * </pre>
+     *
+     * <code>repeated string tags = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @param index The index of the value to return.
+     * @return The bytes of the tags at the given index.
+     */
+    com.google.protobuf.ByteString getTagsBytes(int index);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * OCI image to upload to Artifact Registry upon successful completion of all
+   * build steps.
+   * </pre>
+   *
+   * Protobuf type {@code google.devtools.cloudbuild.v1.Artifacts.Oci}
+   */
+  public static final class Oci extends com.google.protobuf.GeneratedMessage
+      implements
+      // @@protoc_insertion_point(message_implements:google.devtools.cloudbuild.v1.Artifacts.Oci)
+      OciOrBuilder {
+    private static final long serialVersionUID = 0L;
+
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+          com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+          /* major= */ 4,
+          /* minor= */ 33,
+          /* patch= */ 6,
+          /* suffix= */ "",
+          "Oci");
+    }
+
+    // Use Oci.newBuilder() to construct.
+    private Oci(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+
+    private Oci() {
+      file_ = "";
+      registryPath_ = "";
+      tags_ = com.google.protobuf.LazyStringArrayList.emptyList();
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+      return com.google.cloudbuild.v1.Cloudbuild
+          .internal_static_google_devtools_cloudbuild_v1_Artifacts_Oci_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.google.cloudbuild.v1.Cloudbuild
+          .internal_static_google_devtools_cloudbuild_v1_Artifacts_Oci_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.google.cloudbuild.v1.Artifacts.Oci.class,
+              com.google.cloudbuild.v1.Artifacts.Oci.Builder.class);
+    }
+
+    public static final int FILE_FIELD_NUMBER = 1;
+
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object file_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. Path on the local file system where to find the container to
+     * upload. e.g. /workspace/my-image.tar
+     * </pre>
+     *
+     * <code>string file = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+     *
+     * @return The file.
+     */
+    @java.lang.Override
+    public java.lang.String getFile() {
+      java.lang.Object ref = file_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        file_ = s;
+        return s;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. Path on the local file system where to find the container to
+     * upload. e.g. /workspace/my-image.tar
+     * </pre>
+     *
+     * <code>string file = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+     *
+     * @return The bytes for file.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getFileBytes() {
+      java.lang.Object ref = file_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        file_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int REGISTRY_PATH_FIELD_NUMBER = 2;
+
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object registryPath_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. Registry path to upload the container to.
+     * e.g. us-east1-docker.pkg.dev/my-project/my-repo/my-image
+     * </pre>
+     *
+     * <code>string registry_path = 2 [(.google.api.field_behavior) = REQUIRED];</code>
+     *
+     * @return The registryPath.
+     */
+    @java.lang.Override
+    public java.lang.String getRegistryPath() {
+      java.lang.Object ref = registryPath_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        registryPath_ = s;
+        return s;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. Registry path to upload the container to.
+     * e.g. us-east1-docker.pkg.dev/my-project/my-repo/my-image
+     * </pre>
+     *
+     * <code>string registry_path = 2 [(.google.api.field_behavior) = REQUIRED];</code>
+     *
+     * @return The bytes for registryPath.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getRegistryPathBytes() {
+      java.lang.Object ref = registryPath_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        registryPath_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int TAGS_FIELD_NUMBER = 3;
+
+    @SuppressWarnings("serial")
+    private com.google.protobuf.LazyStringArrayList tags_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Tags to apply to the uploaded image.
+     * e.g. latest, 1.0.0
+     * </pre>
+     *
+     * <code>repeated string tags = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return A list containing the tags.
+     */
+    public com.google.protobuf.ProtocolStringList getTagsList() {
+      return tags_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Tags to apply to the uploaded image.
+     * e.g. latest, 1.0.0
+     * </pre>
+     *
+     * <code>repeated string tags = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The count of tags.
+     */
+    public int getTagsCount() {
+      return tags_.size();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Tags to apply to the uploaded image.
+     * e.g. latest, 1.0.0
+     * </pre>
+     *
+     * <code>repeated string tags = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @param index The index of the element to return.
+     * @return The tags at the given index.
+     */
+    public java.lang.String getTags(int index) {
+      return tags_.get(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Tags to apply to the uploaded image.
+     * e.g. latest, 1.0.0
+     * </pre>
+     *
+     * <code>repeated string tags = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @param index The index of the value to return.
+     * @return The bytes of the tags at the given index.
+     */
+    public com.google.protobuf.ByteString getTagsBytes(int index) {
+      return tags_.getByteString(index);
+    }
+
+    private byte memoizedIsInitialized = -1;
+
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(file_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, file_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(registryPath_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 2, registryPath_);
+      }
+      for (int i = 0; i < tags_.size(); i++) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 3, tags_.getRaw(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(file_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(1, file_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(registryPath_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(2, registryPath_);
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < tags_.size(); i++) {
+          dataSize += computeStringSizeNoTag(tags_.getRaw(i));
+        }
+        size += dataSize;
+        size += 1 * getTagsList().size();
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+        return true;
+      }
+      if (!(obj instanceof com.google.cloudbuild.v1.Artifacts.Oci)) {
+        return super.equals(obj);
+      }
+      com.google.cloudbuild.v1.Artifacts.Oci other = (com.google.cloudbuild.v1.Artifacts.Oci) obj;
+
+      if (!getFile().equals(other.getFile())) return false;
+      if (!getRegistryPath().equals(other.getRegistryPath())) return false;
+      if (!getTagsList().equals(other.getTagsList())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + FILE_FIELD_NUMBER;
+      hash = (53 * hash) + getFile().hashCode();
+      hash = (37 * hash) + REGISTRY_PATH_FIELD_NUMBER;
+      hash = (53 * hash) + getRegistryPath().hashCode();
+      if (getTagsCount() > 0) {
+        hash = (37 * hash) + TAGS_FIELD_NUMBER;
+        hash = (53 * hash) + getTagsList().hashCode();
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.Oci parseFrom(java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.Oci parseFrom(
+        java.nio.ByteBuffer data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.Oci parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.Oci parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.Oci parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.Oci parseFrom(
+        byte[] data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.Oci parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.Oci parseFrom(
+        java.io.InputStream input, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.Oci parseDelimitedFrom(
+        java.io.InputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.Oci parseDelimitedFrom(
+        java.io.InputStream input, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.Oci parseFrom(
+        com.google.protobuf.CodedInputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.Oci parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() {
+      return newBuilder();
+    }
+
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+
+    public static Builder newBuilder(com.google.cloudbuild.v1.Artifacts.Oci prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * OCI image to upload to Artifact Registry upon successful completion of all
+     * build steps.
+     * </pre>
+     *
+     * Protobuf type {@code google.devtools.cloudbuild.v1.Artifacts.Oci}
+     */
+    public static final class Builder extends com.google.protobuf.GeneratedMessage.Builder<Builder>
+        implements
+        // @@protoc_insertion_point(builder_implements:google.devtools.cloudbuild.v1.Artifacts.Oci)
+        com.google.cloudbuild.v1.Artifacts.OciOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+        return com.google.cloudbuild.v1.Cloudbuild
+            .internal_static_google_devtools_cloudbuild_v1_Artifacts_Oci_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.google.cloudbuild.v1.Cloudbuild
+            .internal_static_google_devtools_cloudbuild_v1_Artifacts_Oci_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.google.cloudbuild.v1.Artifacts.Oci.class,
+                com.google.cloudbuild.v1.Artifacts.Oci.Builder.class);
+      }
+
+      // Construct using com.google.cloudbuild.v1.Artifacts.Oci.newBuilder()
+      private Builder() {}
+
+      private Builder(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+      }
+
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        file_ = "";
+        registryPath_ = "";
+        tags_ = com.google.protobuf.LazyStringArrayList.emptyList();
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+        return com.google.cloudbuild.v1.Cloudbuild
+            .internal_static_google_devtools_cloudbuild_v1_Artifacts_Oci_descriptor;
+      }
+
+      @java.lang.Override
+      public com.google.cloudbuild.v1.Artifacts.Oci getDefaultInstanceForType() {
+        return com.google.cloudbuild.v1.Artifacts.Oci.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public com.google.cloudbuild.v1.Artifacts.Oci build() {
+        com.google.cloudbuild.v1.Artifacts.Oci result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public com.google.cloudbuild.v1.Artifacts.Oci buildPartial() {
+        com.google.cloudbuild.v1.Artifacts.Oci result =
+            new com.google.cloudbuild.v1.Artifacts.Oci(this);
+        if (bitField0_ != 0) {
+          buildPartial0(result);
+        }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(com.google.cloudbuild.v1.Artifacts.Oci result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.file_ = file_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.registryPath_ = registryPath_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          tags_.makeImmutable();
+          result.tags_ = tags_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.google.cloudbuild.v1.Artifacts.Oci) {
+          return mergeFrom((com.google.cloudbuild.v1.Artifacts.Oci) other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.google.cloudbuild.v1.Artifacts.Oci other) {
+        if (other == com.google.cloudbuild.v1.Artifacts.Oci.getDefaultInstance()) return this;
+        if (!other.getFile().isEmpty()) {
+          file_ = other.file_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (!other.getRegistryPath().isEmpty()) {
+          registryPath_ = other.registryPath_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        if (!other.tags_.isEmpty()) {
+          if (tags_.isEmpty()) {
+            tags_ = other.tags_;
+            bitField0_ |= 0x00000004;
+          } else {
+            ensureTagsIsMutable();
+            tags_.addAll(other.tags_);
+          }
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10:
+                {
+                  file_ = input.readStringRequireUtf8();
+                  bitField0_ |= 0x00000001;
+                  break;
+                } // case 10
+              case 18:
+                {
+                  registryPath_ = input.readStringRequireUtf8();
+                  bitField0_ |= 0x00000002;
+                  break;
+                } // case 18
+              case 26:
+                {
+                  java.lang.String s = input.readStringRequireUtf8();
+                  ensureTagsIsMutable();
+                  tags_.add(s);
+                  break;
+                } // case 26
+              default:
+                {
+                  if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                    done = true; // was an endgroup tag
+                  }
+                  break;
+                } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+
+      private int bitField0_;
+
+      private java.lang.Object file_ = "";
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. Path on the local file system where to find the container to
+       * upload. e.g. /workspace/my-image.tar
+       * </pre>
+       *
+       * <code>string file = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @return The file.
+       */
+      public java.lang.String getFile() {
+        java.lang.Object ref = file_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          file_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. Path on the local file system where to find the container to
+       * upload. e.g. /workspace/my-image.tar
+       * </pre>
+       *
+       * <code>string file = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @return The bytes for file.
+       */
+      public com.google.protobuf.ByteString getFileBytes() {
+        java.lang.Object ref = file_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          file_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. Path on the local file system where to find the container to
+       * upload. e.g. /workspace/my-image.tar
+       * </pre>
+       *
+       * <code>string file = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @param value The file to set.
+       * @return This builder for chaining.
+       */
+      public Builder setFile(java.lang.String value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        file_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. Path on the local file system where to find the container to
+       * upload. e.g. /workspace/my-image.tar
+       * </pre>
+       *
+       * <code>string file = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearFile() {
+        file_ = getDefaultInstance().getFile();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. Path on the local file system where to find the container to
+       * upload. e.g. /workspace/my-image.tar
+       * </pre>
+       *
+       * <code>string file = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @param value The bytes for file to set.
+       * @return This builder for chaining.
+       */
+      public Builder setFileBytes(com.google.protobuf.ByteString value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        checkByteStringIsUtf8(value);
+        file_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object registryPath_ = "";
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. Registry path to upload the container to.
+       * e.g. us-east1-docker.pkg.dev/my-project/my-repo/my-image
+       * </pre>
+       *
+       * <code>string registry_path = 2 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @return The registryPath.
+       */
+      public java.lang.String getRegistryPath() {
+        java.lang.Object ref = registryPath_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          registryPath_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. Registry path to upload the container to.
+       * e.g. us-east1-docker.pkg.dev/my-project/my-repo/my-image
+       * </pre>
+       *
+       * <code>string registry_path = 2 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @return The bytes for registryPath.
+       */
+      public com.google.protobuf.ByteString getRegistryPathBytes() {
+        java.lang.Object ref = registryPath_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          registryPath_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. Registry path to upload the container to.
+       * e.g. us-east1-docker.pkg.dev/my-project/my-repo/my-image
+       * </pre>
+       *
+       * <code>string registry_path = 2 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @param value The registryPath to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRegistryPath(java.lang.String value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        registryPath_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. Registry path to upload the container to.
+       * e.g. us-east1-docker.pkg.dev/my-project/my-repo/my-image
+       * </pre>
+       *
+       * <code>string registry_path = 2 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearRegistryPath() {
+        registryPath_ = getDefaultInstance().getRegistryPath();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. Registry path to upload the container to.
+       * e.g. us-east1-docker.pkg.dev/my-project/my-repo/my-image
+       * </pre>
+       *
+       * <code>string registry_path = 2 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @param value The bytes for registryPath to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRegistryPathBytes(com.google.protobuf.ByteString value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        checkByteStringIsUtf8(value);
+        registryPath_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      private com.google.protobuf.LazyStringArrayList tags_ =
+          com.google.protobuf.LazyStringArrayList.emptyList();
+
+      private void ensureTagsIsMutable() {
+        if (!tags_.isModifiable()) {
+          tags_ = new com.google.protobuf.LazyStringArrayList(tags_);
+        }
+        bitField0_ |= 0x00000004;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Tags to apply to the uploaded image.
+       * e.g. latest, 1.0.0
+       * </pre>
+       *
+       * <code>repeated string tags = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return A list containing the tags.
+       */
+      public com.google.protobuf.ProtocolStringList getTagsList() {
+        tags_.makeImmutable();
+        return tags_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Tags to apply to the uploaded image.
+       * e.g. latest, 1.0.0
+       * </pre>
+       *
+       * <code>repeated string tags = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return The count of tags.
+       */
+      public int getTagsCount() {
+        return tags_.size();
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Tags to apply to the uploaded image.
+       * e.g. latest, 1.0.0
+       * </pre>
+       *
+       * <code>repeated string tags = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @param index The index of the element to return.
+       * @return The tags at the given index.
+       */
+      public java.lang.String getTags(int index) {
+        return tags_.get(index);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Tags to apply to the uploaded image.
+       * e.g. latest, 1.0.0
+       * </pre>
+       *
+       * <code>repeated string tags = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @param index The index of the value to return.
+       * @return The bytes of the tags at the given index.
+       */
+      public com.google.protobuf.ByteString getTagsBytes(int index) {
+        return tags_.getByteString(index);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Tags to apply to the uploaded image.
+       * e.g. latest, 1.0.0
+       * </pre>
+       *
+       * <code>repeated string tags = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @param index The index to set the value at.
+       * @param value The tags to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTags(int index, java.lang.String value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureTagsIsMutable();
+        tags_.set(index, value);
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Tags to apply to the uploaded image.
+       * e.g. latest, 1.0.0
+       * </pre>
+       *
+       * <code>repeated string tags = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @param value The tags to add.
+       * @return This builder for chaining.
+       */
+      public Builder addTags(java.lang.String value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureTagsIsMutable();
+        tags_.add(value);
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Tags to apply to the uploaded image.
+       * e.g. latest, 1.0.0
+       * </pre>
+       *
+       * <code>repeated string tags = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @param values The tags to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllTags(java.lang.Iterable<java.lang.String> values) {
+        ensureTagsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(values, tags_);
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Tags to apply to the uploaded image.
+       * e.g. latest, 1.0.0
+       * </pre>
+       *
+       * <code>repeated string tags = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearTags() {
+        tags_ = com.google.protobuf.LazyStringArrayList.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000004);
+        ;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Tags to apply to the uploaded image.
+       * e.g. latest, 1.0.0
+       * </pre>
+       *
+       * <code>repeated string tags = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
+       *
+       * @param value The bytes of the tags to add.
+       * @return This builder for chaining.
+       */
+      public Builder addTagsBytes(com.google.protobuf.ByteString value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        checkByteStringIsUtf8(value);
+        ensureTagsIsMutable();
+        tags_.add(value);
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:google.devtools.cloudbuild.v1.Artifacts.Oci)
+    }
+
+    // @@protoc_insertion_point(class_scope:google.devtools.cloudbuild.v1.Artifacts.Oci)
+    private static final com.google.cloudbuild.v1.Artifacts.Oci DEFAULT_INSTANCE;
+
+    static {
+      DEFAULT_INSTANCE = new com.google.cloudbuild.v1.Artifacts.Oci();
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.Oci getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<Oci> PARSER =
+        new com.google.protobuf.AbstractParser<Oci>() {
+          @java.lang.Override
+          public Oci parsePartialFrom(
+              com.google.protobuf.CodedInputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+            Builder builder = newBuilder();
+            try {
+              builder.mergeFrom(input, extensionRegistry);
+            } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+              throw e.setUnfinishedMessage(builder.buildPartial());
+            } catch (com.google.protobuf.UninitializedMessageException e) {
+              throw e.asInvalidProtocolBufferException()
+                  .setUnfinishedMessage(builder.buildPartial());
+            } catch (java.io.IOException e) {
+              throw new com.google.protobuf.InvalidProtocolBufferException(e)
+                  .setUnfinishedMessage(builder.buildPartial());
+            }
+            return builder.buildPartial();
+          }
+        };
+
+    public static com.google.protobuf.Parser<Oci> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<Oci> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.cloudbuild.v1.Artifacts.Oci getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+  }
+
+  public interface GenericArtifactOrBuilder
+      extends
+      // @@protoc_insertion_point(interface_extends:google.devtools.cloudbuild.v1.Artifacts.GenericArtifact)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. Registry path to upload the generic artifact to, in the form
+     * projects/$PROJECT/locations/$LOCATION/repositories/$REPO/packages/$PACKAGE/versions/$VERSION
+     * </pre>
+     *
+     * <code>string registry_path = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+     *
+     * @return The registryPath.
+     */
+    java.lang.String getRegistryPath();
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. Registry path to upload the generic artifact to, in the form
+     * projects/$PROJECT/locations/$LOCATION/repositories/$REPO/packages/$PACKAGE/versions/$VERSION
+     * </pre>
+     *
+     * <code>string registry_path = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+     *
+     * @return The bytes for registryPath.
+     */
+    com.google.protobuf.ByteString getRegistryPathBytes();
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. Path to the generic artifact in the build's workspace to be
+     * uploaded to Artifact Registry.
+     * </pre>
+     *
+     * <code>string folder = 2 [(.google.api.field_behavior) = REQUIRED];</code>
+     *
+     * @return The folder.
+     */
+    java.lang.String getFolder();
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. Path to the generic artifact in the build's workspace to be
+     * uploaded to Artifact Registry.
+     * </pre>
+     *
+     * <code>string folder = 2 [(.google.api.field_behavior) = REQUIRED];</code>
+     *
+     * @return The bytes for folder.
+     */
+    com.google.protobuf.ByteString getFolderBytes();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Generic artifact to upload to Artifact Registry upon successful completion
+   * of all build steps.
+   * </pre>
+   *
+   * Protobuf type {@code google.devtools.cloudbuild.v1.Artifacts.GenericArtifact}
+   */
+  public static final class GenericArtifact extends com.google.protobuf.GeneratedMessage
+      implements
+      // @@protoc_insertion_point(message_implements:google.devtools.cloudbuild.v1.Artifacts.GenericArtifact)
+      GenericArtifactOrBuilder {
+    private static final long serialVersionUID = 0L;
+
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+          com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+          /* major= */ 4,
+          /* minor= */ 33,
+          /* patch= */ 6,
+          /* suffix= */ "",
+          "GenericArtifact");
+    }
+
+    // Use GenericArtifact.newBuilder() to construct.
+    private GenericArtifact(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+
+    private GenericArtifact() {
+      registryPath_ = "";
+      folder_ = "";
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+      return com.google.cloudbuild.v1.Cloudbuild
+          .internal_static_google_devtools_cloudbuild_v1_Artifacts_GenericArtifact_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.google.cloudbuild.v1.Cloudbuild
+          .internal_static_google_devtools_cloudbuild_v1_Artifacts_GenericArtifact_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.google.cloudbuild.v1.Artifacts.GenericArtifact.class,
+              com.google.cloudbuild.v1.Artifacts.GenericArtifact.Builder.class);
+    }
+
+    public static final int REGISTRY_PATH_FIELD_NUMBER = 1;
+
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object registryPath_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. Registry path to upload the generic artifact to, in the form
+     * projects/$PROJECT/locations/$LOCATION/repositories/$REPO/packages/$PACKAGE/versions/$VERSION
+     * </pre>
+     *
+     * <code>string registry_path = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+     *
+     * @return The registryPath.
+     */
+    @java.lang.Override
+    public java.lang.String getRegistryPath() {
+      java.lang.Object ref = registryPath_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        registryPath_ = s;
+        return s;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. Registry path to upload the generic artifact to, in the form
+     * projects/$PROJECT/locations/$LOCATION/repositories/$REPO/packages/$PACKAGE/versions/$VERSION
+     * </pre>
+     *
+     * <code>string registry_path = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+     *
+     * @return The bytes for registryPath.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getRegistryPathBytes() {
+      java.lang.Object ref = registryPath_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        registryPath_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int FOLDER_FIELD_NUMBER = 2;
+
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object folder_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. Path to the generic artifact in the build's workspace to be
+     * uploaded to Artifact Registry.
+     * </pre>
+     *
+     * <code>string folder = 2 [(.google.api.field_behavior) = REQUIRED];</code>
+     *
+     * @return The folder.
+     */
+    @java.lang.Override
+    public java.lang.String getFolder() {
+      java.lang.Object ref = folder_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        folder_ = s;
+        return s;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. Path to the generic artifact in the build's workspace to be
+     * uploaded to Artifact Registry.
+     * </pre>
+     *
+     * <code>string folder = 2 [(.google.api.field_behavior) = REQUIRED];</code>
+     *
+     * @return The bytes for folder.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getFolderBytes() {
+      java.lang.Object ref = folder_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        folder_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    private byte memoizedIsInitialized = -1;
+
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(registryPath_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, registryPath_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(folder_)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 2, folder_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(registryPath_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(1, registryPath_);
+      }
+      if (!com.google.protobuf.GeneratedMessage.isStringEmpty(folder_)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(2, folder_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+        return true;
+      }
+      if (!(obj instanceof com.google.cloudbuild.v1.Artifacts.GenericArtifact)) {
+        return super.equals(obj);
+      }
+      com.google.cloudbuild.v1.Artifacts.GenericArtifact other =
+          (com.google.cloudbuild.v1.Artifacts.GenericArtifact) obj;
+
+      if (!getRegistryPath().equals(other.getRegistryPath())) return false;
+      if (!getFolder().equals(other.getFolder())) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + REGISTRY_PATH_FIELD_NUMBER;
+      hash = (53 * hash) + getRegistryPath().hashCode();
+      hash = (37 * hash) + FOLDER_FIELD_NUMBER;
+      hash = (53 * hash) + getFolder().hashCode();
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.GenericArtifact parseFrom(
+        java.nio.ByteBuffer data) throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.GenericArtifact parseFrom(
+        java.nio.ByteBuffer data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.GenericArtifact parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.GenericArtifact parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.GenericArtifact parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.GenericArtifact parseFrom(
+        byte[] data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.GenericArtifact parseFrom(
+        java.io.InputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.GenericArtifact parseFrom(
+        java.io.InputStream input, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.GenericArtifact parseDelimitedFrom(
+        java.io.InputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.GenericArtifact parseDelimitedFrom(
+        java.io.InputStream input, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.GenericArtifact parseFrom(
+        com.google.protobuf.CodedInputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.GenericArtifact parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() {
+      return newBuilder();
+    }
+
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+
+    public static Builder newBuilder(com.google.cloudbuild.v1.Artifacts.GenericArtifact prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Generic artifact to upload to Artifact Registry upon successful completion
+     * of all build steps.
+     * </pre>
+     *
+     * Protobuf type {@code google.devtools.cloudbuild.v1.Artifacts.GenericArtifact}
+     */
+    public static final class Builder extends com.google.protobuf.GeneratedMessage.Builder<Builder>
+        implements
+        // @@protoc_insertion_point(builder_implements:google.devtools.cloudbuild.v1.Artifacts.GenericArtifact)
+        com.google.cloudbuild.v1.Artifacts.GenericArtifactOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+        return com.google.cloudbuild.v1.Cloudbuild
+            .internal_static_google_devtools_cloudbuild_v1_Artifacts_GenericArtifact_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.google.cloudbuild.v1.Cloudbuild
+            .internal_static_google_devtools_cloudbuild_v1_Artifacts_GenericArtifact_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.google.cloudbuild.v1.Artifacts.GenericArtifact.class,
+                com.google.cloudbuild.v1.Artifacts.GenericArtifact.Builder.class);
+      }
+
+      // Construct using com.google.cloudbuild.v1.Artifacts.GenericArtifact.newBuilder()
+      private Builder() {}
+
+      private Builder(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+      }
+
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        registryPath_ = "";
+        folder_ = "";
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+        return com.google.cloudbuild.v1.Cloudbuild
+            .internal_static_google_devtools_cloudbuild_v1_Artifacts_GenericArtifact_descriptor;
+      }
+
+      @java.lang.Override
+      public com.google.cloudbuild.v1.Artifacts.GenericArtifact getDefaultInstanceForType() {
+        return com.google.cloudbuild.v1.Artifacts.GenericArtifact.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public com.google.cloudbuild.v1.Artifacts.GenericArtifact build() {
+        com.google.cloudbuild.v1.Artifacts.GenericArtifact result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public com.google.cloudbuild.v1.Artifacts.GenericArtifact buildPartial() {
+        com.google.cloudbuild.v1.Artifacts.GenericArtifact result =
+            new com.google.cloudbuild.v1.Artifacts.GenericArtifact(this);
+        if (bitField0_ != 0) {
+          buildPartial0(result);
+        }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(com.google.cloudbuild.v1.Artifacts.GenericArtifact result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.registryPath_ = registryPath_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.folder_ = folder_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.google.cloudbuild.v1.Artifacts.GenericArtifact) {
+          return mergeFrom((com.google.cloudbuild.v1.Artifacts.GenericArtifact) other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.google.cloudbuild.v1.Artifacts.GenericArtifact other) {
+        if (other == com.google.cloudbuild.v1.Artifacts.GenericArtifact.getDefaultInstance())
+          return this;
+        if (!other.getRegistryPath().isEmpty()) {
+          registryPath_ = other.registryPath_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (!other.getFolder().isEmpty()) {
+          folder_ = other.folder_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10:
+                {
+                  registryPath_ = input.readStringRequireUtf8();
+                  bitField0_ |= 0x00000001;
+                  break;
+                } // case 10
+              case 18:
+                {
+                  folder_ = input.readStringRequireUtf8();
+                  bitField0_ |= 0x00000002;
+                  break;
+                } // case 18
+              default:
+                {
+                  if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                    done = true; // was an endgroup tag
+                  }
+                  break;
+                } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+
+      private int bitField0_;
+
+      private java.lang.Object registryPath_ = "";
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. Registry path to upload the generic artifact to, in the form
+       * projects/$PROJECT/locations/$LOCATION/repositories/$REPO/packages/$PACKAGE/versions/$VERSION
+       * </pre>
+       *
+       * <code>string registry_path = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @return The registryPath.
+       */
+      public java.lang.String getRegistryPath() {
+        java.lang.Object ref = registryPath_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          registryPath_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. Registry path to upload the generic artifact to, in the form
+       * projects/$PROJECT/locations/$LOCATION/repositories/$REPO/packages/$PACKAGE/versions/$VERSION
+       * </pre>
+       *
+       * <code>string registry_path = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @return The bytes for registryPath.
+       */
+      public com.google.protobuf.ByteString getRegistryPathBytes() {
+        java.lang.Object ref = registryPath_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          registryPath_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. Registry path to upload the generic artifact to, in the form
+       * projects/$PROJECT/locations/$LOCATION/repositories/$REPO/packages/$PACKAGE/versions/$VERSION
+       * </pre>
+       *
+       * <code>string registry_path = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @param value The registryPath to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRegistryPath(java.lang.String value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        registryPath_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. Registry path to upload the generic artifact to, in the form
+       * projects/$PROJECT/locations/$LOCATION/repositories/$REPO/packages/$PACKAGE/versions/$VERSION
+       * </pre>
+       *
+       * <code>string registry_path = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearRegistryPath() {
+        registryPath_ = getDefaultInstance().getRegistryPath();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. Registry path to upload the generic artifact to, in the form
+       * projects/$PROJECT/locations/$LOCATION/repositories/$REPO/packages/$PACKAGE/versions/$VERSION
+       * </pre>
+       *
+       * <code>string registry_path = 1 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @param value The bytes for registryPath to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRegistryPathBytes(com.google.protobuf.ByteString value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        checkByteStringIsUtf8(value);
+        registryPath_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object folder_ = "";
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. Path to the generic artifact in the build's workspace to be
+       * uploaded to Artifact Registry.
+       * </pre>
+       *
+       * <code>string folder = 2 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @return The folder.
+       */
+      public java.lang.String getFolder() {
+        java.lang.Object ref = folder_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          folder_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. Path to the generic artifact in the build's workspace to be
+       * uploaded to Artifact Registry.
+       * </pre>
+       *
+       * <code>string folder = 2 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @return The bytes for folder.
+       */
+      public com.google.protobuf.ByteString getFolderBytes() {
+        java.lang.Object ref = folder_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          folder_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. Path to the generic artifact in the build's workspace to be
+       * uploaded to Artifact Registry.
+       * </pre>
+       *
+       * <code>string folder = 2 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @param value The folder to set.
+       * @return This builder for chaining.
+       */
+      public Builder setFolder(java.lang.String value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        folder_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. Path to the generic artifact in the build's workspace to be
+       * uploaded to Artifact Registry.
+       * </pre>
+       *
+       * <code>string folder = 2 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearFolder() {
+        folder_ = getDefaultInstance().getFolder();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. Path to the generic artifact in the build's workspace to be
+       * uploaded to Artifact Registry.
+       * </pre>
+       *
+       * <code>string folder = 2 [(.google.api.field_behavior) = REQUIRED];</code>
+       *
+       * @param value The bytes for folder to set.
+       * @return This builder for chaining.
+       */
+      public Builder setFolderBytes(com.google.protobuf.ByteString value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        checkByteStringIsUtf8(value);
+        folder_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:google.devtools.cloudbuild.v1.Artifacts.GenericArtifact)
+    }
+
+    // @@protoc_insertion_point(class_scope:google.devtools.cloudbuild.v1.Artifacts.GenericArtifact)
+    private static final com.google.cloudbuild.v1.Artifacts.GenericArtifact DEFAULT_INSTANCE;
+
+    static {
+      DEFAULT_INSTANCE = new com.google.cloudbuild.v1.Artifacts.GenericArtifact();
+    }
+
+    public static com.google.cloudbuild.v1.Artifacts.GenericArtifact getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<GenericArtifact> PARSER =
+        new com.google.protobuf.AbstractParser<GenericArtifact>() {
+          @java.lang.Override
+          public GenericArtifact parsePartialFrom(
+              com.google.protobuf.CodedInputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+            Builder builder = newBuilder();
+            try {
+              builder.mergeFrom(input, extensionRegistry);
+            } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+              throw e.setUnfinishedMessage(builder.buildPartial());
+            } catch (com.google.protobuf.UninitializedMessageException e) {
+              throw e.asInvalidProtocolBufferException()
+                  .setUnfinishedMessage(builder.buildPartial());
+            } catch (java.io.IOException e) {
+              throw new com.google.protobuf.InvalidProtocolBufferException(e)
+                  .setUnfinishedMessage(builder.buildPartial());
+            }
+            return builder.buildPartial();
+          }
+        };
+
+    public static com.google.protobuf.Parser<GenericArtifact> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<GenericArtifact> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.cloudbuild.v1.Artifacts.GenericArtifact getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+  }
+
   private int bitField0_;
   public static final int IMAGES_FIELD_NUMBER = 1;
 
@@ -7324,6 +9611,230 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
     return npmPackages_.get(index);
   }
 
+  public static final int OCI_FIELD_NUMBER = 8;
+
+  @SuppressWarnings("serial")
+  private java.util.List<com.google.cloudbuild.v1.Artifacts.Oci> oci_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+   * successful completion of all build steps.
+   *
+   * OCI images in the specified paths will be uploaded
+   * to the specified Artifact Registry repository using the builder service
+   * account's credentials.
+   *
+   * If any images fail to be pushed, the build is marked FAILURE.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public java.util.List<com.google.cloudbuild.v1.Artifacts.Oci> getOciList() {
+    return oci_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+   * successful completion of all build steps.
+   *
+   * OCI images in the specified paths will be uploaded
+   * to the specified Artifact Registry repository using the builder service
+   * account's credentials.
+   *
+   * If any images fail to be pushed, the build is marked FAILURE.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public java.util.List<? extends com.google.cloudbuild.v1.Artifacts.OciOrBuilder>
+      getOciOrBuilderList() {
+    return oci_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+   * successful completion of all build steps.
+   *
+   * OCI images in the specified paths will be uploaded
+   * to the specified Artifact Registry repository using the builder service
+   * account's credentials.
+   *
+   * If any images fail to be pushed, the build is marked FAILURE.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public int getOciCount() {
+    return oci_.size();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+   * successful completion of all build steps.
+   *
+   * OCI images in the specified paths will be uploaded
+   * to the specified Artifact Registry repository using the builder service
+   * account's credentials.
+   *
+   * If any images fail to be pushed, the build is marked FAILURE.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloudbuild.v1.Artifacts.Oci getOci(int index) {
+    return oci_.get(index);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+   * successful completion of all build steps.
+   *
+   * OCI images in the specified paths will be uploaded
+   * to the specified Artifact Registry repository using the builder service
+   * account's credentials.
+   *
+   * If any images fail to be pushed, the build is marked FAILURE.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloudbuild.v1.Artifacts.OciOrBuilder getOciOrBuilder(int index) {
+    return oci_.get(index);
+  }
+
+  public static final int GENERIC_ARTIFACTS_FIELD_NUMBER = 9;
+
+  @SuppressWarnings("serial")
+  private java.util.List<com.google.cloudbuild.v1.Artifacts.GenericArtifact> genericArtifacts_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+   * upon successful completion of all build steps.
+   *
+   * If any artifacts fail to be pushed, the build is marked FAILURE.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public java.util.List<com.google.cloudbuild.v1.Artifacts.GenericArtifact>
+      getGenericArtifactsList() {
+    return genericArtifacts_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+   * upon successful completion of all build steps.
+   *
+   * If any artifacts fail to be pushed, the build is marked FAILURE.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public java.util.List<? extends com.google.cloudbuild.v1.Artifacts.GenericArtifactOrBuilder>
+      getGenericArtifactsOrBuilderList() {
+    return genericArtifacts_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+   * upon successful completion of all build steps.
+   *
+   * If any artifacts fail to be pushed, the build is marked FAILURE.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public int getGenericArtifactsCount() {
+    return genericArtifacts_.size();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+   * upon successful completion of all build steps.
+   *
+   * If any artifacts fail to be pushed, the build is marked FAILURE.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloudbuild.v1.Artifacts.GenericArtifact getGenericArtifacts(int index) {
+    return genericArtifacts_.get(index);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+   * upon successful completion of all build steps.
+   *
+   * If any artifacts fail to be pushed, the build is marked FAILURE.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloudbuild.v1.Artifacts.GenericArtifactOrBuilder getGenericArtifactsOrBuilder(
+      int index) {
+    return genericArtifacts_.get(index);
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -7355,6 +9866,12 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
     }
     for (int i = 0; i < npmPackages_.size(); i++) {
       output.writeMessage(6, npmPackages_.get(i));
+    }
+    for (int i = 0; i < oci_.size(); i++) {
+      output.writeMessage(8, oci_.get(i));
+    }
+    for (int i = 0; i < genericArtifacts_.size(); i++) {
+      output.writeMessage(9, genericArtifacts_.get(i));
     }
     getUnknownFields().writeTo(output);
   }
@@ -7388,6 +9905,12 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
     for (int i = 0; i < npmPackages_.size(); i++) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(6, npmPackages_.get(i));
     }
+    for (int i = 0; i < oci_.size(); i++) {
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(8, oci_.get(i));
+    }
+    for (int i = 0; i < genericArtifacts_.size(); i++) {
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(9, genericArtifacts_.get(i));
+    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -7412,6 +9935,8 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
     if (!getGoModulesList().equals(other.getGoModulesList())) return false;
     if (!getPythonPackagesList().equals(other.getPythonPackagesList())) return false;
     if (!getNpmPackagesList().equals(other.getNpmPackagesList())) return false;
+    if (!getOciList().equals(other.getOciList())) return false;
+    if (!getGenericArtifactsList().equals(other.getGenericArtifactsList())) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -7446,6 +9971,14 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
     if (getNpmPackagesCount() > 0) {
       hash = (37 * hash) + NPM_PACKAGES_FIELD_NUMBER;
       hash = (53 * hash) + getNpmPackagesList().hashCode();
+    }
+    if (getOciCount() > 0) {
+      hash = (37 * hash) + OCI_FIELD_NUMBER;
+      hash = (53 * hash) + getOciList().hashCode();
+    }
+    if (getGenericArtifactsCount() > 0) {
+      hash = (37 * hash) + GENERIC_ARTIFACTS_FIELD_NUMBER;
+      hash = (53 * hash) + getGenericArtifactsList().hashCode();
     }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
@@ -7593,6 +10126,8 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
         internalGetGoModulesFieldBuilder();
         internalGetPythonPackagesFieldBuilder();
         internalGetNpmPackagesFieldBuilder();
+        internalGetOciFieldBuilder();
+        internalGetGenericArtifactsFieldBuilder();
       }
     }
 
@@ -7634,6 +10169,20 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
         npmPackagesBuilder_.clear();
       }
       bitField0_ = (bitField0_ & ~0x00000020);
+      if (ociBuilder_ == null) {
+        oci_ = java.util.Collections.emptyList();
+      } else {
+        oci_ = null;
+        ociBuilder_.clear();
+      }
+      bitField0_ = (bitField0_ & ~0x00000040);
+      if (genericArtifactsBuilder_ == null) {
+        genericArtifacts_ = java.util.Collections.emptyList();
+      } else {
+        genericArtifacts_ = null;
+        genericArtifactsBuilder_.clear();
+      }
+      bitField0_ = (bitField0_ & ~0x00000080);
       return this;
     }
 
@@ -7704,6 +10253,24 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
         result.npmPackages_ = npmPackages_;
       } else {
         result.npmPackages_ = npmPackagesBuilder_.build();
+      }
+      if (ociBuilder_ == null) {
+        if (((bitField0_ & 0x00000040) != 0)) {
+          oci_ = java.util.Collections.unmodifiableList(oci_);
+          bitField0_ = (bitField0_ & ~0x00000040);
+        }
+        result.oci_ = oci_;
+      } else {
+        result.oci_ = ociBuilder_.build();
+      }
+      if (genericArtifactsBuilder_ == null) {
+        if (((bitField0_ & 0x00000080) != 0)) {
+          genericArtifacts_ = java.util.Collections.unmodifiableList(genericArtifacts_);
+          bitField0_ = (bitField0_ & ~0x00000080);
+        }
+        result.genericArtifacts_ = genericArtifacts_;
+      } else {
+        result.genericArtifacts_ = genericArtifactsBuilder_.build();
       }
     }
 
@@ -7854,6 +10421,60 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
           }
         }
       }
+      if (ociBuilder_ == null) {
+        if (!other.oci_.isEmpty()) {
+          if (oci_.isEmpty()) {
+            oci_ = other.oci_;
+            bitField0_ = (bitField0_ & ~0x00000040);
+          } else {
+            ensureOciIsMutable();
+            oci_.addAll(other.oci_);
+          }
+          onChanged();
+        }
+      } else {
+        if (!other.oci_.isEmpty()) {
+          if (ociBuilder_.isEmpty()) {
+            ociBuilder_.dispose();
+            ociBuilder_ = null;
+            oci_ = other.oci_;
+            bitField0_ = (bitField0_ & ~0x00000040);
+            ociBuilder_ =
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
+                    ? internalGetOciFieldBuilder()
+                    : null;
+          } else {
+            ociBuilder_.addAllMessages(other.oci_);
+          }
+        }
+      }
+      if (genericArtifactsBuilder_ == null) {
+        if (!other.genericArtifacts_.isEmpty()) {
+          if (genericArtifacts_.isEmpty()) {
+            genericArtifacts_ = other.genericArtifacts_;
+            bitField0_ = (bitField0_ & ~0x00000080);
+          } else {
+            ensureGenericArtifactsIsMutable();
+            genericArtifacts_.addAll(other.genericArtifacts_);
+          }
+          onChanged();
+        }
+      } else {
+        if (!other.genericArtifacts_.isEmpty()) {
+          if (genericArtifactsBuilder_.isEmpty()) {
+            genericArtifactsBuilder_.dispose();
+            genericArtifactsBuilder_ = null;
+            genericArtifacts_ = other.genericArtifacts_;
+            bitField0_ = (bitField0_ & ~0x00000080);
+            genericArtifactsBuilder_ =
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
+                    ? internalGetGenericArtifactsFieldBuilder()
+                    : null;
+          } else {
+            genericArtifactsBuilder_.addAllMessages(other.genericArtifacts_);
+          }
+        }
+      }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
       return this;
@@ -7947,6 +10568,33 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
                 }
                 break;
               } // case 50
+            case 66:
+              {
+                com.google.cloudbuild.v1.Artifacts.Oci m =
+                    input.readMessage(
+                        com.google.cloudbuild.v1.Artifacts.Oci.parser(), extensionRegistry);
+                if (ociBuilder_ == null) {
+                  ensureOciIsMutable();
+                  oci_.add(m);
+                } else {
+                  ociBuilder_.addMessage(m);
+                }
+                break;
+              } // case 66
+            case 74:
+              {
+                com.google.cloudbuild.v1.Artifacts.GenericArtifact m =
+                    input.readMessage(
+                        com.google.cloudbuild.v1.Artifacts.GenericArtifact.parser(),
+                        extensionRegistry);
+                if (genericArtifactsBuilder_ == null) {
+                  ensureGenericArtifactsIsMutable();
+                  genericArtifacts_.add(m);
+                } else {
+                  genericArtifactsBuilder_.addMessage(m);
+                }
+                break;
+              } // case 74
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -10466,6 +13114,1002 @@ public final class Artifacts extends com.google.protobuf.GeneratedMessage
         npmPackages_ = null;
       }
       return npmPackagesBuilder_;
+    }
+
+    private java.util.List<com.google.cloudbuild.v1.Artifacts.Oci> oci_ =
+        java.util.Collections.emptyList();
+
+    private void ensureOciIsMutable() {
+      if (!((bitField0_ & 0x00000040) != 0)) {
+        oci_ = new java.util.ArrayList<com.google.cloudbuild.v1.Artifacts.Oci>(oci_);
+        bitField0_ |= 0x00000040;
+      }
+    }
+
+    private com.google.protobuf.RepeatedFieldBuilder<
+            com.google.cloudbuild.v1.Artifacts.Oci,
+            com.google.cloudbuild.v1.Artifacts.Oci.Builder,
+            com.google.cloudbuild.v1.Artifacts.OciOrBuilder>
+        ociBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+     * successful completion of all build steps.
+     *
+     * OCI images in the specified paths will be uploaded
+     * to the specified Artifact Registry repository using the builder service
+     * account's credentials.
+     *
+     * If any images fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public java.util.List<com.google.cloudbuild.v1.Artifacts.Oci> getOciList() {
+      if (ociBuilder_ == null) {
+        return java.util.Collections.unmodifiableList(oci_);
+      } else {
+        return ociBuilder_.getMessageList();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+     * successful completion of all build steps.
+     *
+     * OCI images in the specified paths will be uploaded
+     * to the specified Artifact Registry repository using the builder service
+     * account's credentials.
+     *
+     * If any images fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public int getOciCount() {
+      if (ociBuilder_ == null) {
+        return oci_.size();
+      } else {
+        return ociBuilder_.getCount();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+     * successful completion of all build steps.
+     *
+     * OCI images in the specified paths will be uploaded
+     * to the specified Artifact Registry repository using the builder service
+     * account's credentials.
+     *
+     * If any images fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloudbuild.v1.Artifacts.Oci getOci(int index) {
+      if (ociBuilder_ == null) {
+        return oci_.get(index);
+      } else {
+        return ociBuilder_.getMessage(index);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+     * successful completion of all build steps.
+     *
+     * OCI images in the specified paths will be uploaded
+     * to the specified Artifact Registry repository using the builder service
+     * account's credentials.
+     *
+     * If any images fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setOci(int index, com.google.cloudbuild.v1.Artifacts.Oci value) {
+      if (ociBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureOciIsMutable();
+        oci_.set(index, value);
+        onChanged();
+      } else {
+        ociBuilder_.setMessage(index, value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+     * successful completion of all build steps.
+     *
+     * OCI images in the specified paths will be uploaded
+     * to the specified Artifact Registry repository using the builder service
+     * account's credentials.
+     *
+     * If any images fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setOci(
+        int index, com.google.cloudbuild.v1.Artifacts.Oci.Builder builderForValue) {
+      if (ociBuilder_ == null) {
+        ensureOciIsMutable();
+        oci_.set(index, builderForValue.build());
+        onChanged();
+      } else {
+        ociBuilder_.setMessage(index, builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+     * successful completion of all build steps.
+     *
+     * OCI images in the specified paths will be uploaded
+     * to the specified Artifact Registry repository using the builder service
+     * account's credentials.
+     *
+     * If any images fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addOci(com.google.cloudbuild.v1.Artifacts.Oci value) {
+      if (ociBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureOciIsMutable();
+        oci_.add(value);
+        onChanged();
+      } else {
+        ociBuilder_.addMessage(value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+     * successful completion of all build steps.
+     *
+     * OCI images in the specified paths will be uploaded
+     * to the specified Artifact Registry repository using the builder service
+     * account's credentials.
+     *
+     * If any images fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addOci(int index, com.google.cloudbuild.v1.Artifacts.Oci value) {
+      if (ociBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureOciIsMutable();
+        oci_.add(index, value);
+        onChanged();
+      } else {
+        ociBuilder_.addMessage(index, value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+     * successful completion of all build steps.
+     *
+     * OCI images in the specified paths will be uploaded
+     * to the specified Artifact Registry repository using the builder service
+     * account's credentials.
+     *
+     * If any images fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addOci(com.google.cloudbuild.v1.Artifacts.Oci.Builder builderForValue) {
+      if (ociBuilder_ == null) {
+        ensureOciIsMutable();
+        oci_.add(builderForValue.build());
+        onChanged();
+      } else {
+        ociBuilder_.addMessage(builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+     * successful completion of all build steps.
+     *
+     * OCI images in the specified paths will be uploaded
+     * to the specified Artifact Registry repository using the builder service
+     * account's credentials.
+     *
+     * If any images fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addOci(
+        int index, com.google.cloudbuild.v1.Artifacts.Oci.Builder builderForValue) {
+      if (ociBuilder_ == null) {
+        ensureOciIsMutable();
+        oci_.add(index, builderForValue.build());
+        onChanged();
+      } else {
+        ociBuilder_.addMessage(index, builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+     * successful completion of all build steps.
+     *
+     * OCI images in the specified paths will be uploaded
+     * to the specified Artifact Registry repository using the builder service
+     * account's credentials.
+     *
+     * If any images fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addAllOci(
+        java.lang.Iterable<? extends com.google.cloudbuild.v1.Artifacts.Oci> values) {
+      if (ociBuilder_ == null) {
+        ensureOciIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(values, oci_);
+        onChanged();
+      } else {
+        ociBuilder_.addAllMessages(values);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+     * successful completion of all build steps.
+     *
+     * OCI images in the specified paths will be uploaded
+     * to the specified Artifact Registry repository using the builder service
+     * account's credentials.
+     *
+     * If any images fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder clearOci() {
+      if (ociBuilder_ == null) {
+        oci_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000040);
+        onChanged();
+      } else {
+        ociBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+     * successful completion of all build steps.
+     *
+     * OCI images in the specified paths will be uploaded
+     * to the specified Artifact Registry repository using the builder service
+     * account's credentials.
+     *
+     * If any images fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder removeOci(int index) {
+      if (ociBuilder_ == null) {
+        ensureOciIsMutable();
+        oci_.remove(index);
+        onChanged();
+      } else {
+        ociBuilder_.remove(index);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+     * successful completion of all build steps.
+     *
+     * OCI images in the specified paths will be uploaded
+     * to the specified Artifact Registry repository using the builder service
+     * account's credentials.
+     *
+     * If any images fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloudbuild.v1.Artifacts.Oci.Builder getOciBuilder(int index) {
+      return internalGetOciFieldBuilder().getBuilder(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+     * successful completion of all build steps.
+     *
+     * OCI images in the specified paths will be uploaded
+     * to the specified Artifact Registry repository using the builder service
+     * account's credentials.
+     *
+     * If any images fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloudbuild.v1.Artifacts.OciOrBuilder getOciOrBuilder(int index) {
+      if (ociBuilder_ == null) {
+        return oci_.get(index);
+      } else {
+        return ociBuilder_.getMessageOrBuilder(index);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+     * successful completion of all build steps.
+     *
+     * OCI images in the specified paths will be uploaded
+     * to the specified Artifact Registry repository using the builder service
+     * account's credentials.
+     *
+     * If any images fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public java.util.List<? extends com.google.cloudbuild.v1.Artifacts.OciOrBuilder>
+        getOciOrBuilderList() {
+      if (ociBuilder_ != null) {
+        return ociBuilder_.getMessageOrBuilderList();
+      } else {
+        return java.util.Collections.unmodifiableList(oci_);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+     * successful completion of all build steps.
+     *
+     * OCI images in the specified paths will be uploaded
+     * to the specified Artifact Registry repository using the builder service
+     * account's credentials.
+     *
+     * If any images fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloudbuild.v1.Artifacts.Oci.Builder addOciBuilder() {
+      return internalGetOciFieldBuilder()
+          .addBuilder(com.google.cloudbuild.v1.Artifacts.Oci.getDefaultInstance());
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+     * successful completion of all build steps.
+     *
+     * OCI images in the specified paths will be uploaded
+     * to the specified Artifact Registry repository using the builder service
+     * account's credentials.
+     *
+     * If any images fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloudbuild.v1.Artifacts.Oci.Builder addOciBuilder(int index) {
+      return internalGetOciFieldBuilder()
+          .addBuilder(index, com.google.cloudbuild.v1.Artifacts.Oci.getDefaultInstance());
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+     * successful completion of all build steps.
+     *
+     * OCI images in the specified paths will be uploaded
+     * to the specified Artifact Registry repository using the builder service
+     * account's credentials.
+     *
+     * If any images fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public java.util.List<com.google.cloudbuild.v1.Artifacts.Oci.Builder> getOciBuilderList() {
+      return internalGetOciFieldBuilder().getBuilderList();
+    }
+
+    private com.google.protobuf.RepeatedFieldBuilder<
+            com.google.cloudbuild.v1.Artifacts.Oci,
+            com.google.cloudbuild.v1.Artifacts.Oci.Builder,
+            com.google.cloudbuild.v1.Artifacts.OciOrBuilder>
+        internalGetOciFieldBuilder() {
+      if (ociBuilder_ == null) {
+        ociBuilder_ =
+            new com.google.protobuf.RepeatedFieldBuilder<
+                com.google.cloudbuild.v1.Artifacts.Oci,
+                com.google.cloudbuild.v1.Artifacts.Oci.Builder,
+                com.google.cloudbuild.v1.Artifacts.OciOrBuilder>(
+                oci_, ((bitField0_ & 0x00000040) != 0), getParentForChildren(), isClean());
+        oci_ = null;
+      }
+      return ociBuilder_;
+    }
+
+    private java.util.List<com.google.cloudbuild.v1.Artifacts.GenericArtifact> genericArtifacts_ =
+        java.util.Collections.emptyList();
+
+    private void ensureGenericArtifactsIsMutable() {
+      if (!((bitField0_ & 0x00000080) != 0)) {
+        genericArtifacts_ =
+            new java.util.ArrayList<com.google.cloudbuild.v1.Artifacts.GenericArtifact>(
+                genericArtifacts_);
+        bitField0_ |= 0x00000080;
+      }
+    }
+
+    private com.google.protobuf.RepeatedFieldBuilder<
+            com.google.cloudbuild.v1.Artifacts.GenericArtifact,
+            com.google.cloudbuild.v1.Artifacts.GenericArtifact.Builder,
+            com.google.cloudbuild.v1.Artifacts.GenericArtifactOrBuilder>
+        genericArtifactsBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+     * upon successful completion of all build steps.
+     *
+     * If any artifacts fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public java.util.List<com.google.cloudbuild.v1.Artifacts.GenericArtifact>
+        getGenericArtifactsList() {
+      if (genericArtifactsBuilder_ == null) {
+        return java.util.Collections.unmodifiableList(genericArtifacts_);
+      } else {
+        return genericArtifactsBuilder_.getMessageList();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+     * upon successful completion of all build steps.
+     *
+     * If any artifacts fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public int getGenericArtifactsCount() {
+      if (genericArtifactsBuilder_ == null) {
+        return genericArtifacts_.size();
+      } else {
+        return genericArtifactsBuilder_.getCount();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+     * upon successful completion of all build steps.
+     *
+     * If any artifacts fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloudbuild.v1.Artifacts.GenericArtifact getGenericArtifacts(int index) {
+      if (genericArtifactsBuilder_ == null) {
+        return genericArtifacts_.get(index);
+      } else {
+        return genericArtifactsBuilder_.getMessage(index);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+     * upon successful completion of all build steps.
+     *
+     * If any artifacts fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setGenericArtifacts(
+        int index, com.google.cloudbuild.v1.Artifacts.GenericArtifact value) {
+      if (genericArtifactsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureGenericArtifactsIsMutable();
+        genericArtifacts_.set(index, value);
+        onChanged();
+      } else {
+        genericArtifactsBuilder_.setMessage(index, value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+     * upon successful completion of all build steps.
+     *
+     * If any artifacts fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setGenericArtifacts(
+        int index, com.google.cloudbuild.v1.Artifacts.GenericArtifact.Builder builderForValue) {
+      if (genericArtifactsBuilder_ == null) {
+        ensureGenericArtifactsIsMutable();
+        genericArtifacts_.set(index, builderForValue.build());
+        onChanged();
+      } else {
+        genericArtifactsBuilder_.setMessage(index, builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+     * upon successful completion of all build steps.
+     *
+     * If any artifacts fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addGenericArtifacts(com.google.cloudbuild.v1.Artifacts.GenericArtifact value) {
+      if (genericArtifactsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureGenericArtifactsIsMutable();
+        genericArtifacts_.add(value);
+        onChanged();
+      } else {
+        genericArtifactsBuilder_.addMessage(value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+     * upon successful completion of all build steps.
+     *
+     * If any artifacts fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addGenericArtifacts(
+        int index, com.google.cloudbuild.v1.Artifacts.GenericArtifact value) {
+      if (genericArtifactsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureGenericArtifactsIsMutable();
+        genericArtifacts_.add(index, value);
+        onChanged();
+      } else {
+        genericArtifactsBuilder_.addMessage(index, value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+     * upon successful completion of all build steps.
+     *
+     * If any artifacts fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addGenericArtifacts(
+        com.google.cloudbuild.v1.Artifacts.GenericArtifact.Builder builderForValue) {
+      if (genericArtifactsBuilder_ == null) {
+        ensureGenericArtifactsIsMutable();
+        genericArtifacts_.add(builderForValue.build());
+        onChanged();
+      } else {
+        genericArtifactsBuilder_.addMessage(builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+     * upon successful completion of all build steps.
+     *
+     * If any artifacts fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addGenericArtifacts(
+        int index, com.google.cloudbuild.v1.Artifacts.GenericArtifact.Builder builderForValue) {
+      if (genericArtifactsBuilder_ == null) {
+        ensureGenericArtifactsIsMutable();
+        genericArtifacts_.add(index, builderForValue.build());
+        onChanged();
+      } else {
+        genericArtifactsBuilder_.addMessage(index, builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+     * upon successful completion of all build steps.
+     *
+     * If any artifacts fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addAllGenericArtifacts(
+        java.lang.Iterable<? extends com.google.cloudbuild.v1.Artifacts.GenericArtifact> values) {
+      if (genericArtifactsBuilder_ == null) {
+        ensureGenericArtifactsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(values, genericArtifacts_);
+        onChanged();
+      } else {
+        genericArtifactsBuilder_.addAllMessages(values);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+     * upon successful completion of all build steps.
+     *
+     * If any artifacts fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder clearGenericArtifacts() {
+      if (genericArtifactsBuilder_ == null) {
+        genericArtifacts_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000080);
+        onChanged();
+      } else {
+        genericArtifactsBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+     * upon successful completion of all build steps.
+     *
+     * If any artifacts fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder removeGenericArtifacts(int index) {
+      if (genericArtifactsBuilder_ == null) {
+        ensureGenericArtifactsIsMutable();
+        genericArtifacts_.remove(index);
+        onChanged();
+      } else {
+        genericArtifactsBuilder_.remove(index);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+     * upon successful completion of all build steps.
+     *
+     * If any artifacts fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloudbuild.v1.Artifacts.GenericArtifact.Builder getGenericArtifactsBuilder(
+        int index) {
+      return internalGetGenericArtifactsFieldBuilder().getBuilder(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+     * upon successful completion of all build steps.
+     *
+     * If any artifacts fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloudbuild.v1.Artifacts.GenericArtifactOrBuilder getGenericArtifactsOrBuilder(
+        int index) {
+      if (genericArtifactsBuilder_ == null) {
+        return genericArtifacts_.get(index);
+      } else {
+        return genericArtifactsBuilder_.getMessageOrBuilder(index);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+     * upon successful completion of all build steps.
+     *
+     * If any artifacts fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public java.util.List<? extends com.google.cloudbuild.v1.Artifacts.GenericArtifactOrBuilder>
+        getGenericArtifactsOrBuilderList() {
+      if (genericArtifactsBuilder_ != null) {
+        return genericArtifactsBuilder_.getMessageOrBuilderList();
+      } else {
+        return java.util.Collections.unmodifiableList(genericArtifacts_);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+     * upon successful completion of all build steps.
+     *
+     * If any artifacts fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloudbuild.v1.Artifacts.GenericArtifact.Builder addGenericArtifactsBuilder() {
+      return internalGetGenericArtifactsFieldBuilder()
+          .addBuilder(com.google.cloudbuild.v1.Artifacts.GenericArtifact.getDefaultInstance());
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+     * upon successful completion of all build steps.
+     *
+     * If any artifacts fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloudbuild.v1.Artifacts.GenericArtifact.Builder addGenericArtifactsBuilder(
+        int index) {
+      return internalGetGenericArtifactsFieldBuilder()
+          .addBuilder(
+              index, com.google.cloudbuild.v1.Artifacts.GenericArtifact.getDefaultInstance());
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+     * upon successful completion of all build steps.
+     *
+     * If any artifacts fail to be pushed, the build is marked FAILURE.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public java.util.List<com.google.cloudbuild.v1.Artifacts.GenericArtifact.Builder>
+        getGenericArtifactsBuilderList() {
+      return internalGetGenericArtifactsFieldBuilder().getBuilderList();
+    }
+
+    private com.google.protobuf.RepeatedFieldBuilder<
+            com.google.cloudbuild.v1.Artifacts.GenericArtifact,
+            com.google.cloudbuild.v1.Artifacts.GenericArtifact.Builder,
+            com.google.cloudbuild.v1.Artifacts.GenericArtifactOrBuilder>
+        internalGetGenericArtifactsFieldBuilder() {
+      if (genericArtifactsBuilder_ == null) {
+        genericArtifactsBuilder_ =
+            new com.google.protobuf.RepeatedFieldBuilder<
+                com.google.cloudbuild.v1.Artifacts.GenericArtifact,
+                com.google.cloudbuild.v1.Artifacts.GenericArtifact.Builder,
+                com.google.cloudbuild.v1.Artifacts.GenericArtifactOrBuilder>(
+                genericArtifacts_,
+                ((bitField0_ & 0x00000080) != 0),
+                getParentForChildren(),
+                isClean());
+        genericArtifacts_ = null;
+      }
+      return genericArtifactsBuilder_;
     }
 
     // @@protoc_insertion_point(builder_scope:google.devtools.cloudbuild.v1.Artifacts)

@@ -23,6 +23,7 @@
     <module>java-advisorynotifications</module>
     <module>java-agentidentity</module>
     <module>java-agentregistry</module>
+    <module>java-agentregistryendpoint</module>
     <module>java-aiplatform</module>
     <module>java-alloydb</module>
     <module>java-alloydb-connectors</module>
@@ -45,11 +46,6 @@
     <module>java-backupdr</module>
     <module>java-bare-metal-solution</module>
     <module>java-batch</module>
-    <module>java-beyondcorp-appconnections</module>
-    <module>java-beyondcorp-appconnectors</module>
-    <module>java-beyondcorp-appgateways</module>
-    <module>java-beyondcorp-clientconnectorservices</module>
-    <module>java-beyondcorp-clientgateways</module>
     <module>java-biglake</module>
     <module>java-biglake-hive</module>
     <module>java-bigquery</module>
@@ -263,6 +259,7 @@
     <module>java-tpu</module>
     <module>java-trace</module>
     <module>java-translate</module>
+    <module>java-universalledger</module>
     <module>java-valkey</module>
     <module>java-vectorsearch</module>
     <module>java-vertexai</module>

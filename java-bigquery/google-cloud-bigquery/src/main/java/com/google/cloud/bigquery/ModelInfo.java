@@ -38,7 +38,7 @@ import java.util.Objects;
  * a CREATE MODEL query.
  *
  * @see <a
- *     href="https://cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create">CREATE
+ *     href="https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create">CREATE
  *     MODEL statement</a>
  */
 public class ModelInfo implements Serializable {
@@ -93,9 +93,9 @@ public class ModelInfo implements Serializable {
     /**
      * Set the labels applied to this model.
      *
-     * <p>When used with {@link BigQuery#update(ModelInfo, ModelOption...)}, setting {@code labels}
-     * to {@code null} removes all labels; otherwise all keys that are mapped to {@code null} values
-     * are removed and other keys are updated to their respective values.
+     * <p>When used with {@link BigQuery#update(ModelInfo, BigQuery.ModelOption[])}, setting {@code
+     * labels} to {@code null} removes all labels; otherwise all keys that are mapped to {@code
+     * null} values are removed and other keys are updated to their respective values.
      */
     public abstract Builder setLabels(Map<String, String> labels);
 

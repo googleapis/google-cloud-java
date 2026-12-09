@@ -19,8 +19,8 @@ package com.google.cloud.datastore;
 import com.google.common.collect.ImmutableList;
 
 /**
- * A helper for creating keys for a specific {@link Datastore}, using its associated projectId and
- * namespace.
+ * A helper for creating keys for a specific {@link com.google.cloud.datastore.Datastore Datastore},
+ * using its associated projectId and namespace.
  */
 public final class KeyFactory extends BaseKey.Builder<KeyFactory> {
 

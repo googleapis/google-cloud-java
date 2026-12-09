@@ -847,4 +847,59 @@ public interface BuildStepOrBuilder
    * @return The automapSubstitutions.
    */
   boolean getAutomapSubstitutions();
+
+  /**
+   *
+   *
+   * <pre>
+   * Declaration of results for this build step.
+   * </pre>
+   *
+   * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+   */
+  java.util.List<com.google.cloudbuild.v1.StepResult> getResultsList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Declaration of results for this build step.
+   * </pre>
+   *
+   * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+   */
+  com.google.cloudbuild.v1.StepResult getResults(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Declaration of results for this build step.
+   * </pre>
+   *
+   * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+   */
+  int getResultsCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Declaration of results for this build step.
+   * </pre>
+   *
+   * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+   */
+  java.util.List<? extends com.google.cloudbuild.v1.StepResultOrBuilder> getResultsOrBuilderList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Declaration of results for this build step.
+   * </pre>
+   *
+   * <code>repeated .google.devtools.cloudbuild.v1.StepResult results = 21;</code>
+   */
+  com.google.cloudbuild.v1.StepResultOrBuilder getResultsOrBuilder(int index);
 }

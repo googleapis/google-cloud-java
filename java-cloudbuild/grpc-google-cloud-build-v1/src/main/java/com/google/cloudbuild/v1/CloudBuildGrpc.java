@@ -544,6 +544,133 @@ public final class CloudBuildGrpc {
   }
 
   private static volatile io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.WebhookRequest, com.google.protobuf.Empty>
+      getReceiveGitHubDotComWebhookMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ReceiveGitHubDotComWebhook",
+      requestType = com.google.cloudbuild.v1.WebhookRequest.class,
+      responseType = com.google.protobuf.Empty.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.WebhookRequest, com.google.protobuf.Empty>
+      getReceiveGitHubDotComWebhookMethod() {
+    io.grpc.MethodDescriptor<com.google.cloudbuild.v1.WebhookRequest, com.google.protobuf.Empty>
+        getReceiveGitHubDotComWebhookMethod;
+    if ((getReceiveGitHubDotComWebhookMethod = CloudBuildGrpc.getReceiveGitHubDotComWebhookMethod)
+        == null) {
+      synchronized (CloudBuildGrpc.class) {
+        if ((getReceiveGitHubDotComWebhookMethod =
+                CloudBuildGrpc.getReceiveGitHubDotComWebhookMethod)
+            == null) {
+          CloudBuildGrpc.getReceiveGitHubDotComWebhookMethod =
+              getReceiveGitHubDotComWebhookMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloudbuild.v1.WebhookRequest, com.google.protobuf.Empty>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(SERVICE_NAME, "ReceiveGitHubDotComWebhook"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloudbuild.v1.WebhookRequest.getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.protobuf.Empty.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new CloudBuildMethodDescriptorSupplier("ReceiveGitHubDotComWebhook"))
+                      .build();
+        }
+      }
+    }
+    return getReceiveGitHubDotComWebhookMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.RegionalWebhookRequest, com.google.protobuf.Empty>
+      getReceiveRegionalWebhookMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ReceiveRegionalWebhook",
+      requestType = com.google.cloudbuild.v1.RegionalWebhookRequest.class,
+      responseType = com.google.protobuf.Empty.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.RegionalWebhookRequest, com.google.protobuf.Empty>
+      getReceiveRegionalWebhookMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloudbuild.v1.RegionalWebhookRequest, com.google.protobuf.Empty>
+        getReceiveRegionalWebhookMethod;
+    if ((getReceiveRegionalWebhookMethod = CloudBuildGrpc.getReceiveRegionalWebhookMethod)
+        == null) {
+      synchronized (CloudBuildGrpc.class) {
+        if ((getReceiveRegionalWebhookMethod = CloudBuildGrpc.getReceiveRegionalWebhookMethod)
+            == null) {
+          CloudBuildGrpc.getReceiveRegionalWebhookMethod =
+              getReceiveRegionalWebhookMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloudbuild.v1.RegionalWebhookRequest, com.google.protobuf.Empty>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(SERVICE_NAME, "ReceiveRegionalWebhook"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloudbuild.v1.RegionalWebhookRequest.getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.protobuf.Empty.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new CloudBuildMethodDescriptorSupplier("ReceiveRegionalWebhook"))
+                      .build();
+        }
+      }
+    }
+    return getReceiveRegionalWebhookMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.WebhookRequest, com.google.protobuf.Empty>
+      getReceiveWebhookMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ReceiveWebhook",
+      requestType = com.google.cloudbuild.v1.WebhookRequest.class,
+      responseType = com.google.protobuf.Empty.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.WebhookRequest, com.google.protobuf.Empty>
+      getReceiveWebhookMethod() {
+    io.grpc.MethodDescriptor<com.google.cloudbuild.v1.WebhookRequest, com.google.protobuf.Empty>
+        getReceiveWebhookMethod;
+    if ((getReceiveWebhookMethod = CloudBuildGrpc.getReceiveWebhookMethod) == null) {
+      synchronized (CloudBuildGrpc.class) {
+        if ((getReceiveWebhookMethod = CloudBuildGrpc.getReceiveWebhookMethod) == null) {
+          CloudBuildGrpc.getReceiveWebhookMethod =
+              getReceiveWebhookMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloudbuild.v1.WebhookRequest, com.google.protobuf.Empty>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ReceiveWebhook"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloudbuild.v1.WebhookRequest.getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.protobuf.Empty.getDefaultInstance()))
+                      .setSchemaDescriptor(new CloudBuildMethodDescriptorSupplier("ReceiveWebhook"))
+                      .build();
+        }
+      }
+    }
+    return getReceiveWebhookMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
           com.google.cloudbuild.v1.ReceiveTriggerWebhookRequest,
           com.google.cloudbuild.v1.ReceiveTriggerWebhookResponse>
       getReceiveTriggerWebhookMethod;
@@ -590,6 +717,671 @@ public final class CloudBuildGrpc {
       }
     }
     return getReceiveTriggerWebhookMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.CreateBitbucketServerConfigRequest,
+          com.google.longrunning.Operation>
+      getCreateBitbucketServerConfigMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "CreateBitbucketServerConfig",
+      requestType = com.google.cloudbuild.v1.CreateBitbucketServerConfigRequest.class,
+      responseType = com.google.longrunning.Operation.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.CreateBitbucketServerConfigRequest,
+          com.google.longrunning.Operation>
+      getCreateBitbucketServerConfigMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloudbuild.v1.CreateBitbucketServerConfigRequest,
+            com.google.longrunning.Operation>
+        getCreateBitbucketServerConfigMethod;
+    if ((getCreateBitbucketServerConfigMethod = CloudBuildGrpc.getCreateBitbucketServerConfigMethod)
+        == null) {
+      synchronized (CloudBuildGrpc.class) {
+        if ((getCreateBitbucketServerConfigMethod =
+                CloudBuildGrpc.getCreateBitbucketServerConfigMethod)
+            == null) {
+          CloudBuildGrpc.getCreateBitbucketServerConfigMethod =
+              getCreateBitbucketServerConfigMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloudbuild.v1.CreateBitbucketServerConfigRequest,
+                          com.google.longrunning.Operation>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(SERVICE_NAME, "CreateBitbucketServerConfig"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloudbuild.v1.CreateBitbucketServerConfigRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.longrunning.Operation.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new CloudBuildMethodDescriptorSupplier("CreateBitbucketServerConfig"))
+                      .build();
+        }
+      }
+    }
+    return getCreateBitbucketServerConfigMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.UpdateBitbucketServerConfigRequest,
+          com.google.longrunning.Operation>
+      getUpdateBitbucketServerConfigMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "UpdateBitbucketServerConfig",
+      requestType = com.google.cloudbuild.v1.UpdateBitbucketServerConfigRequest.class,
+      responseType = com.google.longrunning.Operation.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.UpdateBitbucketServerConfigRequest,
+          com.google.longrunning.Operation>
+      getUpdateBitbucketServerConfigMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloudbuild.v1.UpdateBitbucketServerConfigRequest,
+            com.google.longrunning.Operation>
+        getUpdateBitbucketServerConfigMethod;
+    if ((getUpdateBitbucketServerConfigMethod = CloudBuildGrpc.getUpdateBitbucketServerConfigMethod)
+        == null) {
+      synchronized (CloudBuildGrpc.class) {
+        if ((getUpdateBitbucketServerConfigMethod =
+                CloudBuildGrpc.getUpdateBitbucketServerConfigMethod)
+            == null) {
+          CloudBuildGrpc.getUpdateBitbucketServerConfigMethod =
+              getUpdateBitbucketServerConfigMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloudbuild.v1.UpdateBitbucketServerConfigRequest,
+                          com.google.longrunning.Operation>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(SERVICE_NAME, "UpdateBitbucketServerConfig"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloudbuild.v1.UpdateBitbucketServerConfigRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.longrunning.Operation.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new CloudBuildMethodDescriptorSupplier("UpdateBitbucketServerConfig"))
+                      .build();
+        }
+      }
+    }
+    return getUpdateBitbucketServerConfigMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.GetBitbucketServerConfigRequest,
+          com.google.cloudbuild.v1.BitbucketServerConfig>
+      getGetBitbucketServerConfigMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetBitbucketServerConfig",
+      requestType = com.google.cloudbuild.v1.GetBitbucketServerConfigRequest.class,
+      responseType = com.google.cloudbuild.v1.BitbucketServerConfig.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.GetBitbucketServerConfigRequest,
+          com.google.cloudbuild.v1.BitbucketServerConfig>
+      getGetBitbucketServerConfigMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloudbuild.v1.GetBitbucketServerConfigRequest,
+            com.google.cloudbuild.v1.BitbucketServerConfig>
+        getGetBitbucketServerConfigMethod;
+    if ((getGetBitbucketServerConfigMethod = CloudBuildGrpc.getGetBitbucketServerConfigMethod)
+        == null) {
+      synchronized (CloudBuildGrpc.class) {
+        if ((getGetBitbucketServerConfigMethod = CloudBuildGrpc.getGetBitbucketServerConfigMethod)
+            == null) {
+          CloudBuildGrpc.getGetBitbucketServerConfigMethod =
+              getGetBitbucketServerConfigMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloudbuild.v1.GetBitbucketServerConfigRequest,
+                          com.google.cloudbuild.v1.BitbucketServerConfig>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(SERVICE_NAME, "GetBitbucketServerConfig"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloudbuild.v1.GetBitbucketServerConfigRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloudbuild.v1.BitbucketServerConfig.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new CloudBuildMethodDescriptorSupplier("GetBitbucketServerConfig"))
+                      .build();
+        }
+      }
+    }
+    return getGetBitbucketServerConfigMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.ListBitbucketServerConfigsRequest,
+          com.google.cloudbuild.v1.ListBitbucketServerConfigsResponse>
+      getListBitbucketServerConfigsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListBitbucketServerConfigs",
+      requestType = com.google.cloudbuild.v1.ListBitbucketServerConfigsRequest.class,
+      responseType = com.google.cloudbuild.v1.ListBitbucketServerConfigsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.ListBitbucketServerConfigsRequest,
+          com.google.cloudbuild.v1.ListBitbucketServerConfigsResponse>
+      getListBitbucketServerConfigsMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloudbuild.v1.ListBitbucketServerConfigsRequest,
+            com.google.cloudbuild.v1.ListBitbucketServerConfigsResponse>
+        getListBitbucketServerConfigsMethod;
+    if ((getListBitbucketServerConfigsMethod = CloudBuildGrpc.getListBitbucketServerConfigsMethod)
+        == null) {
+      synchronized (CloudBuildGrpc.class) {
+        if ((getListBitbucketServerConfigsMethod =
+                CloudBuildGrpc.getListBitbucketServerConfigsMethod)
+            == null) {
+          CloudBuildGrpc.getListBitbucketServerConfigsMethod =
+              getListBitbucketServerConfigsMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloudbuild.v1.ListBitbucketServerConfigsRequest,
+                          com.google.cloudbuild.v1.ListBitbucketServerConfigsResponse>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(SERVICE_NAME, "ListBitbucketServerConfigs"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloudbuild.v1.ListBitbucketServerConfigsRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloudbuild.v1.ListBitbucketServerConfigsResponse
+                                  .getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new CloudBuildMethodDescriptorSupplier("ListBitbucketServerConfigs"))
+                      .build();
+        }
+      }
+    }
+    return getListBitbucketServerConfigsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.DeleteBitbucketServerConfigRequest,
+          com.google.longrunning.Operation>
+      getDeleteBitbucketServerConfigMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "DeleteBitbucketServerConfig",
+      requestType = com.google.cloudbuild.v1.DeleteBitbucketServerConfigRequest.class,
+      responseType = com.google.longrunning.Operation.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.DeleteBitbucketServerConfigRequest,
+          com.google.longrunning.Operation>
+      getDeleteBitbucketServerConfigMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloudbuild.v1.DeleteBitbucketServerConfigRequest,
+            com.google.longrunning.Operation>
+        getDeleteBitbucketServerConfigMethod;
+    if ((getDeleteBitbucketServerConfigMethod = CloudBuildGrpc.getDeleteBitbucketServerConfigMethod)
+        == null) {
+      synchronized (CloudBuildGrpc.class) {
+        if ((getDeleteBitbucketServerConfigMethod =
+                CloudBuildGrpc.getDeleteBitbucketServerConfigMethod)
+            == null) {
+          CloudBuildGrpc.getDeleteBitbucketServerConfigMethod =
+              getDeleteBitbucketServerConfigMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloudbuild.v1.DeleteBitbucketServerConfigRequest,
+                          com.google.longrunning.Operation>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(SERVICE_NAME, "DeleteBitbucketServerConfig"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloudbuild.v1.DeleteBitbucketServerConfigRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.longrunning.Operation.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new CloudBuildMethodDescriptorSupplier("DeleteBitbucketServerConfig"))
+                      .build();
+        }
+      }
+    }
+    return getDeleteBitbucketServerConfigMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.ListBitbucketServerRepositoriesRequest,
+          com.google.cloudbuild.v1.ListBitbucketServerRepositoriesResponse>
+      getListBitbucketServerRepositoriesMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListBitbucketServerRepositories",
+      requestType = com.google.cloudbuild.v1.ListBitbucketServerRepositoriesRequest.class,
+      responseType = com.google.cloudbuild.v1.ListBitbucketServerRepositoriesResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.ListBitbucketServerRepositoriesRequest,
+          com.google.cloudbuild.v1.ListBitbucketServerRepositoriesResponse>
+      getListBitbucketServerRepositoriesMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloudbuild.v1.ListBitbucketServerRepositoriesRequest,
+            com.google.cloudbuild.v1.ListBitbucketServerRepositoriesResponse>
+        getListBitbucketServerRepositoriesMethod;
+    if ((getListBitbucketServerRepositoriesMethod =
+            CloudBuildGrpc.getListBitbucketServerRepositoriesMethod)
+        == null) {
+      synchronized (CloudBuildGrpc.class) {
+        if ((getListBitbucketServerRepositoriesMethod =
+                CloudBuildGrpc.getListBitbucketServerRepositoriesMethod)
+            == null) {
+          CloudBuildGrpc.getListBitbucketServerRepositoriesMethod =
+              getListBitbucketServerRepositoriesMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloudbuild.v1.ListBitbucketServerRepositoriesRequest,
+                          com.google.cloudbuild.v1.ListBitbucketServerRepositoriesResponse>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(SERVICE_NAME, "ListBitbucketServerRepositories"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloudbuild.v1.ListBitbucketServerRepositoriesRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloudbuild.v1.ListBitbucketServerRepositoriesResponse
+                                  .getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new CloudBuildMethodDescriptorSupplier("ListBitbucketServerRepositories"))
+                      .build();
+        }
+      }
+    }
+    return getListBitbucketServerRepositoriesMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.RemoveBitbucketServerConnectedRepositoryRequest,
+          com.google.protobuf.Empty>
+      getRemoveBitbucketServerConnectedRepositoryMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "RemoveBitbucketServerConnectedRepository",
+      requestType = com.google.cloudbuild.v1.RemoveBitbucketServerConnectedRepositoryRequest.class,
+      responseType = com.google.protobuf.Empty.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.RemoveBitbucketServerConnectedRepositoryRequest,
+          com.google.protobuf.Empty>
+      getRemoveBitbucketServerConnectedRepositoryMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloudbuild.v1.RemoveBitbucketServerConnectedRepositoryRequest,
+            com.google.protobuf.Empty>
+        getRemoveBitbucketServerConnectedRepositoryMethod;
+    if ((getRemoveBitbucketServerConnectedRepositoryMethod =
+            CloudBuildGrpc.getRemoveBitbucketServerConnectedRepositoryMethod)
+        == null) {
+      synchronized (CloudBuildGrpc.class) {
+        if ((getRemoveBitbucketServerConnectedRepositoryMethod =
+                CloudBuildGrpc.getRemoveBitbucketServerConnectedRepositoryMethod)
+            == null) {
+          CloudBuildGrpc.getRemoveBitbucketServerConnectedRepositoryMethod =
+              getRemoveBitbucketServerConnectedRepositoryMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloudbuild.v1.RemoveBitbucketServerConnectedRepositoryRequest,
+                          com.google.protobuf.Empty>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(
+                              SERVICE_NAME, "RemoveBitbucketServerConnectedRepository"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloudbuild.v1
+                                  .RemoveBitbucketServerConnectedRepositoryRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.protobuf.Empty.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new CloudBuildMethodDescriptorSupplier(
+                              "RemoveBitbucketServerConnectedRepository"))
+                      .build();
+        }
+      }
+    }
+    return getRemoveBitbucketServerConnectedRepositoryMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesRequest,
+          com.google.longrunning.Operation>
+      getBatchCreateBitbucketServerConnectedRepositoriesMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "BatchCreateBitbucketServerConnectedRepositories",
+      requestType =
+          com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesRequest.class,
+      responseType = com.google.longrunning.Operation.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesRequest,
+          com.google.longrunning.Operation>
+      getBatchCreateBitbucketServerConnectedRepositoriesMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesRequest,
+            com.google.longrunning.Operation>
+        getBatchCreateBitbucketServerConnectedRepositoriesMethod;
+    if ((getBatchCreateBitbucketServerConnectedRepositoriesMethod =
+            CloudBuildGrpc.getBatchCreateBitbucketServerConnectedRepositoriesMethod)
+        == null) {
+      synchronized (CloudBuildGrpc.class) {
+        if ((getBatchCreateBitbucketServerConnectedRepositoriesMethod =
+                CloudBuildGrpc.getBatchCreateBitbucketServerConnectedRepositoriesMethod)
+            == null) {
+          CloudBuildGrpc.getBatchCreateBitbucketServerConnectedRepositoriesMethod =
+              getBatchCreateBitbucketServerConnectedRepositoriesMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloudbuild.v1
+                              .BatchCreateBitbucketServerConnectedRepositoriesRequest,
+                          com.google.longrunning.Operation>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(
+                              SERVICE_NAME, "BatchCreateBitbucketServerConnectedRepositories"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloudbuild.v1
+                                  .BatchCreateBitbucketServerConnectedRepositoriesRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.longrunning.Operation.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new CloudBuildMethodDescriptorSupplier(
+                              "BatchCreateBitbucketServerConnectedRepositories"))
+                      .build();
+        }
+      }
+    }
+    return getBatchCreateBitbucketServerConnectedRepositoriesMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.CreateGitHubEnterpriseConfigRequest,
+          com.google.longrunning.Operation>
+      getCreateGitHubEnterpriseConfigMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "CreateGitHubEnterpriseConfig",
+      requestType = com.google.cloudbuild.v1.CreateGitHubEnterpriseConfigRequest.class,
+      responseType = com.google.longrunning.Operation.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.CreateGitHubEnterpriseConfigRequest,
+          com.google.longrunning.Operation>
+      getCreateGitHubEnterpriseConfigMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloudbuild.v1.CreateGitHubEnterpriseConfigRequest,
+            com.google.longrunning.Operation>
+        getCreateGitHubEnterpriseConfigMethod;
+    if ((getCreateGitHubEnterpriseConfigMethod =
+            CloudBuildGrpc.getCreateGitHubEnterpriseConfigMethod)
+        == null) {
+      synchronized (CloudBuildGrpc.class) {
+        if ((getCreateGitHubEnterpriseConfigMethod =
+                CloudBuildGrpc.getCreateGitHubEnterpriseConfigMethod)
+            == null) {
+          CloudBuildGrpc.getCreateGitHubEnterpriseConfigMethod =
+              getCreateGitHubEnterpriseConfigMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloudbuild.v1.CreateGitHubEnterpriseConfigRequest,
+                          com.google.longrunning.Operation>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(SERVICE_NAME, "CreateGitHubEnterpriseConfig"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloudbuild.v1.CreateGitHubEnterpriseConfigRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.longrunning.Operation.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new CloudBuildMethodDescriptorSupplier("CreateGitHubEnterpriseConfig"))
+                      .build();
+        }
+      }
+    }
+    return getCreateGitHubEnterpriseConfigMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.UpdateGitHubEnterpriseConfigRequest,
+          com.google.longrunning.Operation>
+      getUpdateGitHubEnterpriseConfigMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "UpdateGitHubEnterpriseConfig",
+      requestType = com.google.cloudbuild.v1.UpdateGitHubEnterpriseConfigRequest.class,
+      responseType = com.google.longrunning.Operation.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.UpdateGitHubEnterpriseConfigRequest,
+          com.google.longrunning.Operation>
+      getUpdateGitHubEnterpriseConfigMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloudbuild.v1.UpdateGitHubEnterpriseConfigRequest,
+            com.google.longrunning.Operation>
+        getUpdateGitHubEnterpriseConfigMethod;
+    if ((getUpdateGitHubEnterpriseConfigMethod =
+            CloudBuildGrpc.getUpdateGitHubEnterpriseConfigMethod)
+        == null) {
+      synchronized (CloudBuildGrpc.class) {
+        if ((getUpdateGitHubEnterpriseConfigMethod =
+                CloudBuildGrpc.getUpdateGitHubEnterpriseConfigMethod)
+            == null) {
+          CloudBuildGrpc.getUpdateGitHubEnterpriseConfigMethod =
+              getUpdateGitHubEnterpriseConfigMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloudbuild.v1.UpdateGitHubEnterpriseConfigRequest,
+                          com.google.longrunning.Operation>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(SERVICE_NAME, "UpdateGitHubEnterpriseConfig"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloudbuild.v1.UpdateGitHubEnterpriseConfigRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.longrunning.Operation.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new CloudBuildMethodDescriptorSupplier("UpdateGitHubEnterpriseConfig"))
+                      .build();
+        }
+      }
+    }
+    return getUpdateGitHubEnterpriseConfigMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.GetGitHubEnterpriseConfigRequest,
+          com.google.cloudbuild.v1.GitHubEnterpriseConfig>
+      getGetGitHubEnterpriseConfigMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "GetGitHubEnterpriseConfig",
+      requestType = com.google.cloudbuild.v1.GetGitHubEnterpriseConfigRequest.class,
+      responseType = com.google.cloudbuild.v1.GitHubEnterpriseConfig.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.GetGitHubEnterpriseConfigRequest,
+          com.google.cloudbuild.v1.GitHubEnterpriseConfig>
+      getGetGitHubEnterpriseConfigMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloudbuild.v1.GetGitHubEnterpriseConfigRequest,
+            com.google.cloudbuild.v1.GitHubEnterpriseConfig>
+        getGetGitHubEnterpriseConfigMethod;
+    if ((getGetGitHubEnterpriseConfigMethod = CloudBuildGrpc.getGetGitHubEnterpriseConfigMethod)
+        == null) {
+      synchronized (CloudBuildGrpc.class) {
+        if ((getGetGitHubEnterpriseConfigMethod = CloudBuildGrpc.getGetGitHubEnterpriseConfigMethod)
+            == null) {
+          CloudBuildGrpc.getGetGitHubEnterpriseConfigMethod =
+              getGetGitHubEnterpriseConfigMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloudbuild.v1.GetGitHubEnterpriseConfigRequest,
+                          com.google.cloudbuild.v1.GitHubEnterpriseConfig>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(SERVICE_NAME, "GetGitHubEnterpriseConfig"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloudbuild.v1.GetGitHubEnterpriseConfigRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloudbuild.v1.GitHubEnterpriseConfig.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new CloudBuildMethodDescriptorSupplier("GetGitHubEnterpriseConfig"))
+                      .build();
+        }
+      }
+    }
+    return getGetGitHubEnterpriseConfigMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.ListGithubEnterpriseConfigsRequest,
+          com.google.cloudbuild.v1.ListGithubEnterpriseConfigsResponse>
+      getListGitHubEnterpriseConfigsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ListGitHubEnterpriseConfigs",
+      requestType = com.google.cloudbuild.v1.ListGithubEnterpriseConfigsRequest.class,
+      responseType = com.google.cloudbuild.v1.ListGithubEnterpriseConfigsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.ListGithubEnterpriseConfigsRequest,
+          com.google.cloudbuild.v1.ListGithubEnterpriseConfigsResponse>
+      getListGitHubEnterpriseConfigsMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloudbuild.v1.ListGithubEnterpriseConfigsRequest,
+            com.google.cloudbuild.v1.ListGithubEnterpriseConfigsResponse>
+        getListGitHubEnterpriseConfigsMethod;
+    if ((getListGitHubEnterpriseConfigsMethod = CloudBuildGrpc.getListGitHubEnterpriseConfigsMethod)
+        == null) {
+      synchronized (CloudBuildGrpc.class) {
+        if ((getListGitHubEnterpriseConfigsMethod =
+                CloudBuildGrpc.getListGitHubEnterpriseConfigsMethod)
+            == null) {
+          CloudBuildGrpc.getListGitHubEnterpriseConfigsMethod =
+              getListGitHubEnterpriseConfigsMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloudbuild.v1.ListGithubEnterpriseConfigsRequest,
+                          com.google.cloudbuild.v1.ListGithubEnterpriseConfigsResponse>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(SERVICE_NAME, "ListGitHubEnterpriseConfigs"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloudbuild.v1.ListGithubEnterpriseConfigsRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloudbuild.v1.ListGithubEnterpriseConfigsResponse
+                                  .getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new CloudBuildMethodDescriptorSupplier("ListGitHubEnterpriseConfigs"))
+                      .build();
+        }
+      }
+    }
+    return getListGitHubEnterpriseConfigsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.DeleteGitHubEnterpriseConfigRequest,
+          com.google.longrunning.Operation>
+      getDeleteGitHubEnterpriseConfigMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "DeleteGitHubEnterpriseConfig",
+      requestType = com.google.cloudbuild.v1.DeleteGitHubEnterpriseConfigRequest.class,
+      responseType = com.google.longrunning.Operation.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloudbuild.v1.DeleteGitHubEnterpriseConfigRequest,
+          com.google.longrunning.Operation>
+      getDeleteGitHubEnterpriseConfigMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloudbuild.v1.DeleteGitHubEnterpriseConfigRequest,
+            com.google.longrunning.Operation>
+        getDeleteGitHubEnterpriseConfigMethod;
+    if ((getDeleteGitHubEnterpriseConfigMethod =
+            CloudBuildGrpc.getDeleteGitHubEnterpriseConfigMethod)
+        == null) {
+      synchronized (CloudBuildGrpc.class) {
+        if ((getDeleteGitHubEnterpriseConfigMethod =
+                CloudBuildGrpc.getDeleteGitHubEnterpriseConfigMethod)
+            == null) {
+          CloudBuildGrpc.getDeleteGitHubEnterpriseConfigMethod =
+              getDeleteGitHubEnterpriseConfigMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloudbuild.v1.DeleteGitHubEnterpriseConfigRequest,
+                          com.google.longrunning.Operation>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(SERVICE_NAME, "DeleteGitHubEnterpriseConfig"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloudbuild.v1.DeleteGitHubEnterpriseConfigRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.longrunning.Operation.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new CloudBuildMethodDescriptorSupplier("DeleteGitHubEnterpriseConfig"))
+                      .build();
+        }
+      }
+    }
+    return getDeleteGitHubEnterpriseConfigMethod;
   }
 
   private static volatile io.grpc.MethodDescriptor<
@@ -932,6 +1724,10 @@ public final class CloudBuildGrpc {
      * This method returns a long-running `Operation`, which includes the build
      * ID. Pass the build ID to `GetBuild` to determine the build status (such as
      * `SUCCESS` or `FAILURE`).
+     * Note: This method only creates builds in the "global" region when using the
+     * legacy resource path projects/{project_id}/builds. For all regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds`.
      * </pre>
      */
     default void createBuild(
@@ -948,6 +1744,11 @@ public final class CloudBuildGrpc {
      * Returns information about a previously requested build.
      * The `Build` that is returned includes its status (such as `SUCCESS`,
      * `FAILURE`, or `WORKING`), and timing information.
+     * Note: This method only gets builds in the "global" region when using
+     * the legacy resource path projects/{project_id}/builds/{id}. For all
+     * regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds/{id}`.
      * </pre>
      */
     default void getBuild(
@@ -963,6 +1764,10 @@ public final class CloudBuildGrpc {
      * Lists previously requested builds.
      * Previously requested builds may still be in-progress, or may have finished
      * successfully or unsuccessfully.
+     * Note: This method only lists builds in the "global" region when using the
+     * legacy resource path projects/{project_id}/builds. For all regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds`.
      * </pre>
      */
     default void listBuilds(
@@ -976,6 +1781,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Cancels a build in progress.
+     * Note: This method only cancels builds in the "global" region when using the
+     * legacy resource path projects/{project_id}/builds/{id}:cancel. For all
+     * regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds/{id}:cancel`.
      * </pre>
      */
     default void cancelBuild(
@@ -990,6 +1799,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Creates a new build based on the specified build.
+     * Note: This method only creates builds in the "global" region when using the
+     * legacy resource path projects/{project_id}/builds/{id}:retry. For all
+     * regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds/{id}:retry`.
      * This method creates a new build using the original build request, which may
      * or may not result in an identical build.
      * For triggered builds:
@@ -1025,6 +1838,11 @@ public final class CloudBuildGrpc {
      * If approved, the returned long-running operation (LRO) will be analogous to
      * the LRO returned from a CreateBuild call.
      * If rejected, the returned LRO will be immediately done.
+     * Note: This method only approves or rejects builds in the "global" region
+     * when using the legacy resource path
+     * projects/{project_id}/builds/{id}:approve. For all regions, use the
+     * regional resource path:
+     * `projects/{project_id}/locations/{location}/builds/{id}:approve`.
      * </pre>
      */
     default void approveBuild(
@@ -1039,6 +1857,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Creates a new `BuildTrigger`.
+     * Note: This method only creates triggers in the "global" region when using
+     * the legacy resource path projects/{project_id}/triggers. For all regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers`.
      * </pre>
      */
     default void createBuildTrigger(
@@ -1053,6 +1875,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Returns information about a `BuildTrigger`.
+     * Note: This method only gets triggers in the "global" region when using the
+     * legacy resource path projects/{project_id}/triggers/{trigger_id}. For all
+     * regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
      * </pre>
      */
     default void getBuildTrigger(
@@ -1067,6 +1893,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Lists existing `BuildTrigger`s.
+     * Note: This method only lists triggers in the "global" region when using the
+     * legacy resource path projects/{project_id}/triggers. For all regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers`.
      * </pre>
      */
     default void listBuildTriggers(
@@ -1082,6 +1912,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Deletes a `BuildTrigger` by its project ID and trigger ID.
+     * Note: This method only deletes triggers in the "global" region when using
+     * the legacy resource path projects/{project_id}/triggers/{trigger_id}. For
+     * all regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
      * </pre>
      */
     default void deleteBuildTrigger(
@@ -1096,6 +1930,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Updates a `BuildTrigger` by its project ID and trigger ID.
+     * Note: This method only updates triggers in the "global" region when using
+     * the legacy resource path projects/{project_id}/triggers/{trigger_id}. For
+     * all regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
      * </pre>
      */
     default void updateBuildTrigger(
@@ -1128,6 +1966,50 @@ public final class CloudBuildGrpc {
      *
      *
      * <pre>
+     * ReceiveGitHubDotComWebhook is called when the API receives a github.com
+     * webhook.
+     * </pre>
+     */
+    default void receiveGitHubDotComWebhook(
+        com.google.cloudbuild.v1.WebhookRequest request,
+        io.grpc.stub.StreamObserver<com.google.protobuf.Empty> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getReceiveGitHubDotComWebhookMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * ReceiveRegionalWebhook is called when the API receives a regional GitHub
+     * webhook.
+     * </pre>
+     */
+    default void receiveRegionalWebhook(
+        com.google.cloudbuild.v1.RegionalWebhookRequest request,
+        io.grpc.stub.StreamObserver<com.google.protobuf.Empty> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getReceiveRegionalWebhookMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * ReceiveWebhook is called when the API receives a GitHub webhook.
+     * </pre>
+     */
+    default void receiveWebhook(
+        com.google.cloudbuild.v1.WebhookRequest request,
+        io.grpc.stub.StreamObserver<com.google.protobuf.Empty> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getReceiveWebhookMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * ReceiveTriggerWebhook [Experimental] is called when the API receives a
      * webhook request targeted at a specific trigger.
      * </pre>
@@ -1138,6 +2020,202 @@ public final class CloudBuildGrpc {
             responseObserver) {
       io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
           getReceiveTriggerWebhookMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Creates a new `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    default void createBitbucketServerConfig(
+        com.google.cloudbuild.v1.CreateBitbucketServerConfigRequest request,
+        io.grpc.stub.StreamObserver<com.google.longrunning.Operation> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getCreateBitbucketServerConfigMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Updates an existing `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    default void updateBitbucketServerConfig(
+        com.google.cloudbuild.v1.UpdateBitbucketServerConfigRequest request,
+        io.grpc.stub.StreamObserver<com.google.longrunning.Operation> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getUpdateBitbucketServerConfigMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Retrieve a `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    default void getBitbucketServerConfig(
+        com.google.cloudbuild.v1.GetBitbucketServerConfigRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloudbuild.v1.BitbucketServerConfig>
+            responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getGetBitbucketServerConfigMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * List all `BitbucketServerConfigs` for a given project.
+     * This API is experimental.
+     * </pre>
+     */
+    default void listBitbucketServerConfigs(
+        com.google.cloudbuild.v1.ListBitbucketServerConfigsRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloudbuild.v1.ListBitbucketServerConfigsResponse>
+            responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getListBitbucketServerConfigsMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Delete a `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    default void deleteBitbucketServerConfig(
+        com.google.cloudbuild.v1.DeleteBitbucketServerConfigRequest request,
+        io.grpc.stub.StreamObserver<com.google.longrunning.Operation> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getDeleteBitbucketServerConfigMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * List all repositories for a given `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    default void listBitbucketServerRepositories(
+        com.google.cloudbuild.v1.ListBitbucketServerRepositoriesRequest request,
+        io.grpc.stub.StreamObserver<
+                com.google.cloudbuild.v1.ListBitbucketServerRepositoriesResponse>
+            responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getListBitbucketServerRepositoriesMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Remove a Bitbucket Server repository from a given
+     * BitbucketServerConfig's connected repositories.
+     * This API is experimental.
+     * </pre>
+     */
+    default void removeBitbucketServerConnectedRepository(
+        com.google.cloudbuild.v1.RemoveBitbucketServerConnectedRepositoryRequest request,
+        io.grpc.stub.StreamObserver<com.google.protobuf.Empty> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getRemoveBitbucketServerConnectedRepositoryMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Batch connecting Bitbucket Server repositories to Cloud Build.
+     * </pre>
+     */
+    default void batchCreateBitbucketServerConnectedRepositories(
+        com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesRequest request,
+        io.grpc.stub.StreamObserver<com.google.longrunning.Operation> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getBatchCreateBitbucketServerConnectedRepositoriesMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Create an association between a GCP project and a GitHub Enterprise server.
+     * </pre>
+     */
+    default void createGitHubEnterpriseConfig(
+        com.google.cloudbuild.v1.CreateGitHubEnterpriseConfigRequest request,
+        io.grpc.stub.StreamObserver<com.google.longrunning.Operation> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getCreateGitHubEnterpriseConfigMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Update an association between a GCP project and a GitHub Enterprise server.
+     * </pre>
+     */
+    default void updateGitHubEnterpriseConfig(
+        com.google.cloudbuild.v1.UpdateGitHubEnterpriseConfigRequest request,
+        io.grpc.stub.StreamObserver<com.google.longrunning.Operation> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getUpdateGitHubEnterpriseConfigMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Retrieve a GitHubEnterpriseConfig.
+     * </pre>
+     */
+    default void getGitHubEnterpriseConfig(
+        com.google.cloudbuild.v1.GetGitHubEnterpriseConfigRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloudbuild.v1.GitHubEnterpriseConfig>
+            responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getGetGitHubEnterpriseConfigMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * List all GitHubEnterpriseConfigs for a given project.
+     * </pre>
+     */
+    default void listGitHubEnterpriseConfigs(
+        com.google.cloudbuild.v1.ListGithubEnterpriseConfigsRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloudbuild.v1.ListGithubEnterpriseConfigsResponse>
+            responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getListGitHubEnterpriseConfigsMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Delete an association between a GCP project and a GitHub Enterprise server.
+     * </pre>
+     */
+    default void deleteGitHubEnterpriseConfig(
+        com.google.cloudbuild.v1.DeleteGitHubEnterpriseConfigRequest request,
+        io.grpc.stub.StreamObserver<com.google.longrunning.Operation> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getDeleteGitHubEnterpriseConfigMethod(), responseObserver);
     }
 
     /**
@@ -1277,6 +2355,10 @@ public final class CloudBuildGrpc {
      * This method returns a long-running `Operation`, which includes the build
      * ID. Pass the build ID to `GetBuild` to determine the build status (such as
      * `SUCCESS` or `FAILURE`).
+     * Note: This method only creates builds in the "global" region when using the
+     * legacy resource path projects/{project_id}/builds. For all regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds`.
      * </pre>
      */
     public void createBuild(
@@ -1295,6 +2377,11 @@ public final class CloudBuildGrpc {
      * Returns information about a previously requested build.
      * The `Build` that is returned includes its status (such as `SUCCESS`,
      * `FAILURE`, or `WORKING`), and timing information.
+     * Note: This method only gets builds in the "global" region when using
+     * the legacy resource path projects/{project_id}/builds/{id}. For all
+     * regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds/{id}`.
      * </pre>
      */
     public void getBuild(
@@ -1311,6 +2398,10 @@ public final class CloudBuildGrpc {
      * Lists previously requested builds.
      * Previously requested builds may still be in-progress, or may have finished
      * successfully or unsuccessfully.
+     * Note: This method only lists builds in the "global" region when using the
+     * legacy resource path projects/{project_id}/builds. For all regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds`.
      * </pre>
      */
     public void listBuilds(
@@ -1325,6 +2416,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Cancels a build in progress.
+     * Note: This method only cancels builds in the "global" region when using the
+     * legacy resource path projects/{project_id}/builds/{id}:cancel. For all
+     * regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds/{id}:cancel`.
      * </pre>
      */
     public void cancelBuild(
@@ -1341,6 +2436,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Creates a new build based on the specified build.
+     * Note: This method only creates builds in the "global" region when using the
+     * legacy resource path projects/{project_id}/builds/{id}:retry. For all
+     * regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds/{id}:retry`.
      * This method creates a new build using the original build request, which may
      * or may not result in an identical build.
      * For triggered builds:
@@ -1377,6 +2476,11 @@ public final class CloudBuildGrpc {
      * If approved, the returned long-running operation (LRO) will be analogous to
      * the LRO returned from a CreateBuild call.
      * If rejected, the returned LRO will be immediately done.
+     * Note: This method only approves or rejects builds in the "global" region
+     * when using the legacy resource path
+     * projects/{project_id}/builds/{id}:approve. For all regions, use the
+     * regional resource path:
+     * `projects/{project_id}/locations/{location}/builds/{id}:approve`.
      * </pre>
      */
     public void approveBuild(
@@ -1393,6 +2497,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Creates a new `BuildTrigger`.
+     * Note: This method only creates triggers in the "global" region when using
+     * the legacy resource path projects/{project_id}/triggers. For all regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers`.
      * </pre>
      */
     public void createBuildTrigger(
@@ -1409,6 +2517,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Returns information about a `BuildTrigger`.
+     * Note: This method only gets triggers in the "global" region when using the
+     * legacy resource path projects/{project_id}/triggers/{trigger_id}. For all
+     * regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
      * </pre>
      */
     public void getBuildTrigger(
@@ -1425,6 +2537,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Lists existing `BuildTrigger`s.
+     * Note: This method only lists triggers in the "global" region when using the
+     * legacy resource path projects/{project_id}/triggers. For all regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers`.
      * </pre>
      */
     public void listBuildTriggers(
@@ -1442,6 +2558,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Deletes a `BuildTrigger` by its project ID and trigger ID.
+     * Note: This method only deletes triggers in the "global" region when using
+     * the legacy resource path projects/{project_id}/triggers/{trigger_id}. For
+     * all regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
      * </pre>
      */
     public void deleteBuildTrigger(
@@ -1458,6 +2578,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Updates a `BuildTrigger` by its project ID and trigger ID.
+     * Note: This method only updates triggers in the "global" region when using
+     * the legacy resource path projects/{project_id}/triggers/{trigger_id}. For
+     * all regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
      * </pre>
      */
     public void updateBuildTrigger(
@@ -1494,6 +2618,56 @@ public final class CloudBuildGrpc {
      *
      *
      * <pre>
+     * ReceiveGitHubDotComWebhook is called when the API receives a github.com
+     * webhook.
+     * </pre>
+     */
+    public void receiveGitHubDotComWebhook(
+        com.google.cloudbuild.v1.WebhookRequest request,
+        io.grpc.stub.StreamObserver<com.google.protobuf.Empty> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getReceiveGitHubDotComWebhookMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * ReceiveRegionalWebhook is called when the API receives a regional GitHub
+     * webhook.
+     * </pre>
+     */
+    public void receiveRegionalWebhook(
+        com.google.cloudbuild.v1.RegionalWebhookRequest request,
+        io.grpc.stub.StreamObserver<com.google.protobuf.Empty> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getReceiveRegionalWebhookMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * ReceiveWebhook is called when the API receives a GitHub webhook.
+     * </pre>
+     */
+    public void receiveWebhook(
+        com.google.cloudbuild.v1.WebhookRequest request,
+        io.grpc.stub.StreamObserver<com.google.protobuf.Empty> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getReceiveWebhookMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * ReceiveTriggerWebhook [Experimental] is called when the API receives a
      * webhook request targeted at a specific trigger.
      * </pre>
@@ -1504,6 +2678,231 @@ public final class CloudBuildGrpc {
             responseObserver) {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
           getChannel().newCall(getReceiveTriggerWebhookMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Creates a new `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    public void createBitbucketServerConfig(
+        com.google.cloudbuild.v1.CreateBitbucketServerConfigRequest request,
+        io.grpc.stub.StreamObserver<com.google.longrunning.Operation> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getCreateBitbucketServerConfigMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Updates an existing `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    public void updateBitbucketServerConfig(
+        com.google.cloudbuild.v1.UpdateBitbucketServerConfigRequest request,
+        io.grpc.stub.StreamObserver<com.google.longrunning.Operation> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getUpdateBitbucketServerConfigMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Retrieve a `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    public void getBitbucketServerConfig(
+        com.google.cloudbuild.v1.GetBitbucketServerConfigRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloudbuild.v1.BitbucketServerConfig>
+            responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetBitbucketServerConfigMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * List all `BitbucketServerConfigs` for a given project.
+     * This API is experimental.
+     * </pre>
+     */
+    public void listBitbucketServerConfigs(
+        com.google.cloudbuild.v1.ListBitbucketServerConfigsRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloudbuild.v1.ListBitbucketServerConfigsResponse>
+            responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListBitbucketServerConfigsMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Delete a `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    public void deleteBitbucketServerConfig(
+        com.google.cloudbuild.v1.DeleteBitbucketServerConfigRequest request,
+        io.grpc.stub.StreamObserver<com.google.longrunning.Operation> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getDeleteBitbucketServerConfigMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * List all repositories for a given `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    public void listBitbucketServerRepositories(
+        com.google.cloudbuild.v1.ListBitbucketServerRepositoriesRequest request,
+        io.grpc.stub.StreamObserver<
+                com.google.cloudbuild.v1.ListBitbucketServerRepositoriesResponse>
+            responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListBitbucketServerRepositoriesMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Remove a Bitbucket Server repository from a given
+     * BitbucketServerConfig's connected repositories.
+     * This API is experimental.
+     * </pre>
+     */
+    public void removeBitbucketServerConnectedRepository(
+        com.google.cloudbuild.v1.RemoveBitbucketServerConnectedRepositoryRequest request,
+        io.grpc.stub.StreamObserver<com.google.protobuf.Empty> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel()
+              .newCall(getRemoveBitbucketServerConnectedRepositoryMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Batch connecting Bitbucket Server repositories to Cloud Build.
+     * </pre>
+     */
+    public void batchCreateBitbucketServerConnectedRepositories(
+        com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesRequest request,
+        io.grpc.stub.StreamObserver<com.google.longrunning.Operation> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel()
+              .newCall(
+                  getBatchCreateBitbucketServerConnectedRepositoriesMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Create an association between a GCP project and a GitHub Enterprise server.
+     * </pre>
+     */
+    public void createGitHubEnterpriseConfig(
+        com.google.cloudbuild.v1.CreateGitHubEnterpriseConfigRequest request,
+        io.grpc.stub.StreamObserver<com.google.longrunning.Operation> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getCreateGitHubEnterpriseConfigMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Update an association between a GCP project and a GitHub Enterprise server.
+     * </pre>
+     */
+    public void updateGitHubEnterpriseConfig(
+        com.google.cloudbuild.v1.UpdateGitHubEnterpriseConfigRequest request,
+        io.grpc.stub.StreamObserver<com.google.longrunning.Operation> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getUpdateGitHubEnterpriseConfigMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Retrieve a GitHubEnterpriseConfig.
+     * </pre>
+     */
+    public void getGitHubEnterpriseConfig(
+        com.google.cloudbuild.v1.GetGitHubEnterpriseConfigRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloudbuild.v1.GitHubEnterpriseConfig>
+            responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getGetGitHubEnterpriseConfigMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * List all GitHubEnterpriseConfigs for a given project.
+     * </pre>
+     */
+    public void listGitHubEnterpriseConfigs(
+        com.google.cloudbuild.v1.ListGithubEnterpriseConfigsRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloudbuild.v1.ListGithubEnterpriseConfigsResponse>
+            responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getListGitHubEnterpriseConfigsMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Delete an association between a GCP project and a GitHub Enterprise server.
+     * </pre>
+     */
+    public void deleteGitHubEnterpriseConfig(
+        com.google.cloudbuild.v1.DeleteGitHubEnterpriseConfigRequest request,
+        io.grpc.stub.StreamObserver<com.google.longrunning.Operation> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getDeleteGitHubEnterpriseConfigMethod(), getCallOptions()),
           request,
           responseObserver);
     }
@@ -1639,6 +3038,10 @@ public final class CloudBuildGrpc {
      * This method returns a long-running `Operation`, which includes the build
      * ID. Pass the build ID to `GetBuild` to determine the build status (such as
      * `SUCCESS` or `FAILURE`).
+     * Note: This method only creates builds in the "global" region when using the
+     * legacy resource path projects/{project_id}/builds. For all regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds`.
      * </pre>
      */
     public com.google.longrunning.Operation createBuild(
@@ -1654,6 +3057,11 @@ public final class CloudBuildGrpc {
      * Returns information about a previously requested build.
      * The `Build` that is returned includes its status (such as `SUCCESS`,
      * `FAILURE`, or `WORKING`), and timing information.
+     * Note: This method only gets builds in the "global" region when using
+     * the legacy resource path projects/{project_id}/builds/{id}. For all
+     * regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds/{id}`.
      * </pre>
      */
     public com.google.cloudbuild.v1.Build getBuild(com.google.cloudbuild.v1.GetBuildRequest request)
@@ -1669,6 +3077,10 @@ public final class CloudBuildGrpc {
      * Lists previously requested builds.
      * Previously requested builds may still be in-progress, or may have finished
      * successfully or unsuccessfully.
+     * Note: This method only lists builds in the "global" region when using the
+     * legacy resource path projects/{project_id}/builds. For all regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds`.
      * </pre>
      */
     public com.google.cloudbuild.v1.ListBuildsResponse listBuilds(
@@ -1682,6 +3094,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Cancels a build in progress.
+     * Note: This method only cancels builds in the "global" region when using the
+     * legacy resource path projects/{project_id}/builds/{id}:cancel. For all
+     * regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds/{id}:cancel`.
      * </pre>
      */
     public com.google.cloudbuild.v1.Build cancelBuild(
@@ -1695,6 +3111,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Creates a new build based on the specified build.
+     * Note: This method only creates builds in the "global" region when using the
+     * legacy resource path projects/{project_id}/builds/{id}:retry. For all
+     * regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds/{id}:retry`.
      * This method creates a new build using the original build request, which may
      * or may not result in an identical build.
      * For triggered builds:
@@ -1730,6 +3150,11 @@ public final class CloudBuildGrpc {
      * If approved, the returned long-running operation (LRO) will be analogous to
      * the LRO returned from a CreateBuild call.
      * If rejected, the returned LRO will be immediately done.
+     * Note: This method only approves or rejects builds in the "global" region
+     * when using the legacy resource path
+     * projects/{project_id}/builds/{id}:approve. For all regions, use the
+     * regional resource path:
+     * `projects/{project_id}/locations/{location}/builds/{id}:approve`.
      * </pre>
      */
     public com.google.longrunning.Operation approveBuild(
@@ -1743,6 +3168,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Creates a new `BuildTrigger`.
+     * Note: This method only creates triggers in the "global" region when using
+     * the legacy resource path projects/{project_id}/triggers. For all regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers`.
      * </pre>
      */
     public com.google.cloudbuild.v1.BuildTrigger createBuildTrigger(
@@ -1756,6 +3185,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Returns information about a `BuildTrigger`.
+     * Note: This method only gets triggers in the "global" region when using the
+     * legacy resource path projects/{project_id}/triggers/{trigger_id}. For all
+     * regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
      * </pre>
      */
     public com.google.cloudbuild.v1.BuildTrigger getBuildTrigger(
@@ -1769,6 +3202,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Lists existing `BuildTrigger`s.
+     * Note: This method only lists triggers in the "global" region when using the
+     * legacy resource path projects/{project_id}/triggers. For all regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers`.
      * </pre>
      */
     public com.google.cloudbuild.v1.ListBuildTriggersResponse listBuildTriggers(
@@ -1782,6 +3219,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Deletes a `BuildTrigger` by its project ID and trigger ID.
+     * Note: This method only deletes triggers in the "global" region when using
+     * the legacy resource path projects/{project_id}/triggers/{trigger_id}. For
+     * all regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
      * </pre>
      */
     public com.google.protobuf.Empty deleteBuildTrigger(
@@ -1795,6 +3236,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Updates a `BuildTrigger` by its project ID and trigger ID.
+     * Note: This method only updates triggers in the "global" region when using
+     * the legacy resource path projects/{project_id}/triggers/{trigger_id}. For
+     * all regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
      * </pre>
      */
     public com.google.cloudbuild.v1.BuildTrigger updateBuildTrigger(
@@ -1825,6 +3270,47 @@ public final class CloudBuildGrpc {
      *
      *
      * <pre>
+     * ReceiveGitHubDotComWebhook is called when the API receives a github.com
+     * webhook.
+     * </pre>
+     */
+    public com.google.protobuf.Empty receiveGitHubDotComWebhook(
+        com.google.cloudbuild.v1.WebhookRequest request) throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getReceiveGitHubDotComWebhookMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * ReceiveRegionalWebhook is called when the API receives a regional GitHub
+     * webhook.
+     * </pre>
+     */
+    public com.google.protobuf.Empty receiveRegionalWebhook(
+        com.google.cloudbuild.v1.RegionalWebhookRequest request) throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getReceiveRegionalWebhookMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * ReceiveWebhook is called when the API receives a GitHub webhook.
+     * </pre>
+     */
+    public com.google.protobuf.Empty receiveWebhook(com.google.cloudbuild.v1.WebhookRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getReceiveWebhookMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * ReceiveTriggerWebhook [Experimental] is called when the API receives a
      * webhook request targeted at a specific trigger.
      * </pre>
@@ -1834,6 +3320,203 @@ public final class CloudBuildGrpc {
         throws io.grpc.StatusException {
       return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
           getChannel(), getReceiveTriggerWebhookMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Creates a new `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    public com.google.longrunning.Operation createBitbucketServerConfig(
+        com.google.cloudbuild.v1.CreateBitbucketServerConfigRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getCreateBitbucketServerConfigMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Updates an existing `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    public com.google.longrunning.Operation updateBitbucketServerConfig(
+        com.google.cloudbuild.v1.UpdateBitbucketServerConfigRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getUpdateBitbucketServerConfigMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Retrieve a `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    public com.google.cloudbuild.v1.BitbucketServerConfig getBitbucketServerConfig(
+        com.google.cloudbuild.v1.GetBitbucketServerConfigRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getGetBitbucketServerConfigMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * List all `BitbucketServerConfigs` for a given project.
+     * This API is experimental.
+     * </pre>
+     */
+    public com.google.cloudbuild.v1.ListBitbucketServerConfigsResponse listBitbucketServerConfigs(
+        com.google.cloudbuild.v1.ListBitbucketServerConfigsRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getListBitbucketServerConfigsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Delete a `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    public com.google.longrunning.Operation deleteBitbucketServerConfig(
+        com.google.cloudbuild.v1.DeleteBitbucketServerConfigRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getDeleteBitbucketServerConfigMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * List all repositories for a given `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    public com.google.cloudbuild.v1.ListBitbucketServerRepositoriesResponse
+        listBitbucketServerRepositories(
+            com.google.cloudbuild.v1.ListBitbucketServerRepositoriesRequest request)
+            throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getListBitbucketServerRepositoriesMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Remove a Bitbucket Server repository from a given
+     * BitbucketServerConfig's connected repositories.
+     * This API is experimental.
+     * </pre>
+     */
+    public com.google.protobuf.Empty removeBitbucketServerConnectedRepository(
+        com.google.cloudbuild.v1.RemoveBitbucketServerConnectedRepositoryRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(),
+          getRemoveBitbucketServerConnectedRepositoryMethod(),
+          getCallOptions(),
+          request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Batch connecting Bitbucket Server repositories to Cloud Build.
+     * </pre>
+     */
+    public com.google.longrunning.Operation batchCreateBitbucketServerConnectedRepositories(
+        com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(),
+          getBatchCreateBitbucketServerConnectedRepositoriesMethod(),
+          getCallOptions(),
+          request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Create an association between a GCP project and a GitHub Enterprise server.
+     * </pre>
+     */
+    public com.google.longrunning.Operation createGitHubEnterpriseConfig(
+        com.google.cloudbuild.v1.CreateGitHubEnterpriseConfigRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getCreateGitHubEnterpriseConfigMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Update an association between a GCP project and a GitHub Enterprise server.
+     * </pre>
+     */
+    public com.google.longrunning.Operation updateGitHubEnterpriseConfig(
+        com.google.cloudbuild.v1.UpdateGitHubEnterpriseConfigRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getUpdateGitHubEnterpriseConfigMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Retrieve a GitHubEnterpriseConfig.
+     * </pre>
+     */
+    public com.google.cloudbuild.v1.GitHubEnterpriseConfig getGitHubEnterpriseConfig(
+        com.google.cloudbuild.v1.GetGitHubEnterpriseConfigRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getGetGitHubEnterpriseConfigMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * List all GitHubEnterpriseConfigs for a given project.
+     * </pre>
+     */
+    public com.google.cloudbuild.v1.ListGithubEnterpriseConfigsResponse listGitHubEnterpriseConfigs(
+        com.google.cloudbuild.v1.ListGithubEnterpriseConfigsRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getListGitHubEnterpriseConfigsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Delete an association between a GCP project and a GitHub Enterprise server.
+     * </pre>
+     */
+    public com.google.longrunning.Operation deleteGitHubEnterpriseConfig(
+        com.google.cloudbuild.v1.DeleteGitHubEnterpriseConfigRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getDeleteGitHubEnterpriseConfigMethod(), getCallOptions(), request);
     }
 
     /**
@@ -1948,6 +3631,10 @@ public final class CloudBuildGrpc {
      * This method returns a long-running `Operation`, which includes the build
      * ID. Pass the build ID to `GetBuild` to determine the build status (such as
      * `SUCCESS` or `FAILURE`).
+     * Note: This method only creates builds in the "global" region when using the
+     * legacy resource path projects/{project_id}/builds. For all regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds`.
      * </pre>
      */
     public com.google.longrunning.Operation createBuild(
@@ -1963,6 +3650,11 @@ public final class CloudBuildGrpc {
      * Returns information about a previously requested build.
      * The `Build` that is returned includes its status (such as `SUCCESS`,
      * `FAILURE`, or `WORKING`), and timing information.
+     * Note: This method only gets builds in the "global" region when using
+     * the legacy resource path projects/{project_id}/builds/{id}. For all
+     * regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds/{id}`.
      * </pre>
      */
     public com.google.cloudbuild.v1.Build getBuild(
@@ -1978,6 +3670,10 @@ public final class CloudBuildGrpc {
      * Lists previously requested builds.
      * Previously requested builds may still be in-progress, or may have finished
      * successfully or unsuccessfully.
+     * Note: This method only lists builds in the "global" region when using the
+     * legacy resource path projects/{project_id}/builds. For all regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds`.
      * </pre>
      */
     public com.google.cloudbuild.v1.ListBuildsResponse listBuilds(
@@ -1991,6 +3687,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Cancels a build in progress.
+     * Note: This method only cancels builds in the "global" region when using the
+     * legacy resource path projects/{project_id}/builds/{id}:cancel. For all
+     * regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds/{id}:cancel`.
      * </pre>
      */
     public com.google.cloudbuild.v1.Build cancelBuild(
@@ -2004,6 +3704,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Creates a new build based on the specified build.
+     * Note: This method only creates builds in the "global" region when using the
+     * legacy resource path projects/{project_id}/builds/{id}:retry. For all
+     * regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds/{id}:retry`.
      * This method creates a new build using the original build request, which may
      * or may not result in an identical build.
      * For triggered builds:
@@ -2039,6 +3743,11 @@ public final class CloudBuildGrpc {
      * If approved, the returned long-running operation (LRO) will be analogous to
      * the LRO returned from a CreateBuild call.
      * If rejected, the returned LRO will be immediately done.
+     * Note: This method only approves or rejects builds in the "global" region
+     * when using the legacy resource path
+     * projects/{project_id}/builds/{id}:approve. For all regions, use the
+     * regional resource path:
+     * `projects/{project_id}/locations/{location}/builds/{id}:approve`.
      * </pre>
      */
     public com.google.longrunning.Operation approveBuild(
@@ -2052,6 +3761,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Creates a new `BuildTrigger`.
+     * Note: This method only creates triggers in the "global" region when using
+     * the legacy resource path projects/{project_id}/triggers. For all regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers`.
      * </pre>
      */
     public com.google.cloudbuild.v1.BuildTrigger createBuildTrigger(
@@ -2065,6 +3778,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Returns information about a `BuildTrigger`.
+     * Note: This method only gets triggers in the "global" region when using the
+     * legacy resource path projects/{project_id}/triggers/{trigger_id}. For all
+     * regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
      * </pre>
      */
     public com.google.cloudbuild.v1.BuildTrigger getBuildTrigger(
@@ -2078,6 +3795,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Lists existing `BuildTrigger`s.
+     * Note: This method only lists triggers in the "global" region when using the
+     * legacy resource path projects/{project_id}/triggers. For all regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers`.
      * </pre>
      */
     public com.google.cloudbuild.v1.ListBuildTriggersResponse listBuildTriggers(
@@ -2091,6 +3812,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Deletes a `BuildTrigger` by its project ID and trigger ID.
+     * Note: This method only deletes triggers in the "global" region when using
+     * the legacy resource path projects/{project_id}/triggers/{trigger_id}. For
+     * all regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
      * </pre>
      */
     public com.google.protobuf.Empty deleteBuildTrigger(
@@ -2104,6 +3829,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Updates a `BuildTrigger` by its project ID and trigger ID.
+     * Note: This method only updates triggers in the "global" region when using
+     * the legacy resource path projects/{project_id}/triggers/{trigger_id}. For
+     * all regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
      * </pre>
      */
     public com.google.cloudbuild.v1.BuildTrigger updateBuildTrigger(
@@ -2134,6 +3863,47 @@ public final class CloudBuildGrpc {
      *
      *
      * <pre>
+     * ReceiveGitHubDotComWebhook is called when the API receives a github.com
+     * webhook.
+     * </pre>
+     */
+    public com.google.protobuf.Empty receiveGitHubDotComWebhook(
+        com.google.cloudbuild.v1.WebhookRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getReceiveGitHubDotComWebhookMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * ReceiveRegionalWebhook is called when the API receives a regional GitHub
+     * webhook.
+     * </pre>
+     */
+    public com.google.protobuf.Empty receiveRegionalWebhook(
+        com.google.cloudbuild.v1.RegionalWebhookRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getReceiveRegionalWebhookMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * ReceiveWebhook is called when the API receives a GitHub webhook.
+     * </pre>
+     */
+    public com.google.protobuf.Empty receiveWebhook(
+        com.google.cloudbuild.v1.WebhookRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getReceiveWebhookMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * ReceiveTriggerWebhook [Experimental] is called when the API receives a
      * webhook request targeted at a specific trigger.
      * </pre>
@@ -2142,6 +3912,190 @@ public final class CloudBuildGrpc {
         com.google.cloudbuild.v1.ReceiveTriggerWebhookRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getReceiveTriggerWebhookMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Creates a new `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    public com.google.longrunning.Operation createBitbucketServerConfig(
+        com.google.cloudbuild.v1.CreateBitbucketServerConfigRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getCreateBitbucketServerConfigMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Updates an existing `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    public com.google.longrunning.Operation updateBitbucketServerConfig(
+        com.google.cloudbuild.v1.UpdateBitbucketServerConfigRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getUpdateBitbucketServerConfigMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Retrieve a `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    public com.google.cloudbuild.v1.BitbucketServerConfig getBitbucketServerConfig(
+        com.google.cloudbuild.v1.GetBitbucketServerConfigRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetBitbucketServerConfigMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * List all `BitbucketServerConfigs` for a given project.
+     * This API is experimental.
+     * </pre>
+     */
+    public com.google.cloudbuild.v1.ListBitbucketServerConfigsResponse listBitbucketServerConfigs(
+        com.google.cloudbuild.v1.ListBitbucketServerConfigsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListBitbucketServerConfigsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Delete a `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    public com.google.longrunning.Operation deleteBitbucketServerConfig(
+        com.google.cloudbuild.v1.DeleteBitbucketServerConfigRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getDeleteBitbucketServerConfigMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * List all repositories for a given `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    public com.google.cloudbuild.v1.ListBitbucketServerRepositoriesResponse
+        listBitbucketServerRepositories(
+            com.google.cloudbuild.v1.ListBitbucketServerRepositoriesRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListBitbucketServerRepositoriesMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Remove a Bitbucket Server repository from a given
+     * BitbucketServerConfig's connected repositories.
+     * This API is experimental.
+     * </pre>
+     */
+    public com.google.protobuf.Empty removeBitbucketServerConnectedRepository(
+        com.google.cloudbuild.v1.RemoveBitbucketServerConnectedRepositoryRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(),
+          getRemoveBitbucketServerConnectedRepositoryMethod(),
+          getCallOptions(),
+          request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Batch connecting Bitbucket Server repositories to Cloud Build.
+     * </pre>
+     */
+    public com.google.longrunning.Operation batchCreateBitbucketServerConnectedRepositories(
+        com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(),
+          getBatchCreateBitbucketServerConnectedRepositoriesMethod(),
+          getCallOptions(),
+          request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Create an association between a GCP project and a GitHub Enterprise server.
+     * </pre>
+     */
+    public com.google.longrunning.Operation createGitHubEnterpriseConfig(
+        com.google.cloudbuild.v1.CreateGitHubEnterpriseConfigRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getCreateGitHubEnterpriseConfigMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Update an association between a GCP project and a GitHub Enterprise server.
+     * </pre>
+     */
+    public com.google.longrunning.Operation updateGitHubEnterpriseConfig(
+        com.google.cloudbuild.v1.UpdateGitHubEnterpriseConfigRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getUpdateGitHubEnterpriseConfigMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Retrieve a GitHubEnterpriseConfig.
+     * </pre>
+     */
+    public com.google.cloudbuild.v1.GitHubEnterpriseConfig getGitHubEnterpriseConfig(
+        com.google.cloudbuild.v1.GetGitHubEnterpriseConfigRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getGetGitHubEnterpriseConfigMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * List all GitHubEnterpriseConfigs for a given project.
+     * </pre>
+     */
+    public com.google.cloudbuild.v1.ListGithubEnterpriseConfigsResponse listGitHubEnterpriseConfigs(
+        com.google.cloudbuild.v1.ListGithubEnterpriseConfigsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getListGitHubEnterpriseConfigsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Delete an association between a GCP project and a GitHub Enterprise server.
+     * </pre>
+     */
+    public com.google.longrunning.Operation deleteGitHubEnterpriseConfig(
+        com.google.cloudbuild.v1.DeleteGitHubEnterpriseConfigRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getDeleteGitHubEnterpriseConfigMethod(), getCallOptions(), request);
     }
 
     /**
@@ -2254,6 +4208,10 @@ public final class CloudBuildGrpc {
      * This method returns a long-running `Operation`, which includes the build
      * ID. Pass the build ID to `GetBuild` to determine the build status (such as
      * `SUCCESS` or `FAILURE`).
+     * Note: This method only creates builds in the "global" region when using the
+     * legacy resource path projects/{project_id}/builds. For all regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds`.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<com.google.longrunning.Operation>
@@ -2269,6 +4227,11 @@ public final class CloudBuildGrpc {
      * Returns information about a previously requested build.
      * The `Build` that is returned includes its status (such as `SUCCESS`,
      * `FAILURE`, or `WORKING`), and timing information.
+     * Note: This method only gets builds in the "global" region when using
+     * the legacy resource path projects/{project_id}/builds/{id}. For all
+     * regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds/{id}`.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<com.google.cloudbuild.v1.Build>
@@ -2284,6 +4247,10 @@ public final class CloudBuildGrpc {
      * Lists previously requested builds.
      * Previously requested builds may still be in-progress, or may have finished
      * successfully or unsuccessfully.
+     * Note: This method only lists builds in the "global" region when using the
+     * legacy resource path projects/{project_id}/builds. For all regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds`.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<
@@ -2298,6 +4265,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Cancels a build in progress.
+     * Note: This method only cancels builds in the "global" region when using the
+     * legacy resource path projects/{project_id}/builds/{id}:cancel. For all
+     * regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds/{id}:cancel`.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<com.google.cloudbuild.v1.Build>
@@ -2311,6 +4282,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Creates a new build based on the specified build.
+     * Note: This method only creates builds in the "global" region when using the
+     * legacy resource path projects/{project_id}/builds/{id}:retry. For all
+     * regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/builds/{id}:retry`.
      * This method creates a new build using the original build request, which may
      * or may not result in an identical build.
      * For triggered builds:
@@ -2346,6 +4321,11 @@ public final class CloudBuildGrpc {
      * If approved, the returned long-running operation (LRO) will be analogous to
      * the LRO returned from a CreateBuild call.
      * If rejected, the returned LRO will be immediately done.
+     * Note: This method only approves or rejects builds in the "global" region
+     * when using the legacy resource path
+     * projects/{project_id}/builds/{id}:approve. For all regions, use the
+     * regional resource path:
+     * `projects/{project_id}/locations/{location}/builds/{id}:approve`.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<com.google.longrunning.Operation>
@@ -2359,6 +4339,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Creates a new `BuildTrigger`.
+     * Note: This method only creates triggers in the "global" region when using
+     * the legacy resource path projects/{project_id}/triggers. For all regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers`.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<com.google.cloudbuild.v1.BuildTrigger>
@@ -2372,6 +4356,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Returns information about a `BuildTrigger`.
+     * Note: This method only gets triggers in the "global" region when using the
+     * legacy resource path projects/{project_id}/triggers/{trigger_id}. For all
+     * regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<com.google.cloudbuild.v1.BuildTrigger>
@@ -2385,6 +4373,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Lists existing `BuildTrigger`s.
+     * Note: This method only lists triggers in the "global" region when using the
+     * legacy resource path projects/{project_id}/triggers. For all regions,
+     * use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers`.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<
@@ -2399,6 +4391,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Deletes a `BuildTrigger` by its project ID and trigger ID.
+     * Note: This method only deletes triggers in the "global" region when using
+     * the legacy resource path projects/{project_id}/triggers/{trigger_id}. For
+     * all regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<com.google.protobuf.Empty>
@@ -2412,6 +4408,10 @@ public final class CloudBuildGrpc {
      *
      * <pre>
      * Updates a `BuildTrigger` by its project ID and trigger ID.
+     * Note: This method only updates triggers in the "global" region when using
+     * the legacy resource path projects/{project_id}/triggers/{trigger_id}. For
+     * all regions, use the regional resource path:
+     * `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<com.google.cloudbuild.v1.BuildTrigger>
@@ -2442,6 +4442,47 @@ public final class CloudBuildGrpc {
      *
      *
      * <pre>
+     * ReceiveGitHubDotComWebhook is called when the API receives a github.com
+     * webhook.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.google.protobuf.Empty>
+        receiveGitHubDotComWebhook(com.google.cloudbuild.v1.WebhookRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getReceiveGitHubDotComWebhookMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * ReceiveRegionalWebhook is called when the API receives a regional GitHub
+     * webhook.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.google.protobuf.Empty>
+        receiveRegionalWebhook(com.google.cloudbuild.v1.RegionalWebhookRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getReceiveRegionalWebhookMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * ReceiveWebhook is called when the API receives a GitHub webhook.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.google.protobuf.Empty>
+        receiveWebhook(com.google.cloudbuild.v1.WebhookRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getReceiveWebhookMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * ReceiveTriggerWebhook [Experimental] is called when the API receives a
      * webhook request targeted at a specific trigger.
      * </pre>
@@ -2451,6 +4492,207 @@ public final class CloudBuildGrpc {
         receiveTriggerWebhook(com.google.cloudbuild.v1.ReceiveTriggerWebhookRequest request) {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
           getChannel().newCall(getReceiveTriggerWebhookMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Creates a new `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.google.longrunning.Operation>
+        createBitbucketServerConfig(
+            com.google.cloudbuild.v1.CreateBitbucketServerConfigRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getCreateBitbucketServerConfigMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Updates an existing `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.google.longrunning.Operation>
+        updateBitbucketServerConfig(
+            com.google.cloudbuild.v1.UpdateBitbucketServerConfigRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getUpdateBitbucketServerConfigMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Retrieve a `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<
+            com.google.cloudbuild.v1.BitbucketServerConfig>
+        getBitbucketServerConfig(com.google.cloudbuild.v1.GetBitbucketServerConfigRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetBitbucketServerConfigMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * List all `BitbucketServerConfigs` for a given project.
+     * This API is experimental.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<
+            com.google.cloudbuild.v1.ListBitbucketServerConfigsResponse>
+        listBitbucketServerConfigs(
+            com.google.cloudbuild.v1.ListBitbucketServerConfigsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListBitbucketServerConfigsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Delete a `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.google.longrunning.Operation>
+        deleteBitbucketServerConfig(
+            com.google.cloudbuild.v1.DeleteBitbucketServerConfigRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getDeleteBitbucketServerConfigMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * List all repositories for a given `BitbucketServerConfig`.
+     * This API is experimental.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<
+            com.google.cloudbuild.v1.ListBitbucketServerRepositoriesResponse>
+        listBitbucketServerRepositories(
+            com.google.cloudbuild.v1.ListBitbucketServerRepositoriesRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListBitbucketServerRepositoriesMethod(), getCallOptions()),
+          request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Remove a Bitbucket Server repository from a given
+     * BitbucketServerConfig's connected repositories.
+     * This API is experimental.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.google.protobuf.Empty>
+        removeBitbucketServerConnectedRepository(
+            com.google.cloudbuild.v1.RemoveBitbucketServerConnectedRepositoryRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel()
+              .newCall(getRemoveBitbucketServerConnectedRepositoryMethod(), getCallOptions()),
+          request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Batch connecting Bitbucket Server repositories to Cloud Build.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.google.longrunning.Operation>
+        batchCreateBitbucketServerConnectedRepositories(
+            com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesRequest
+                request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel()
+              .newCall(
+                  getBatchCreateBitbucketServerConnectedRepositoriesMethod(), getCallOptions()),
+          request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Create an association between a GCP project and a GitHub Enterprise server.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.google.longrunning.Operation>
+        createGitHubEnterpriseConfig(
+            com.google.cloudbuild.v1.CreateGitHubEnterpriseConfigRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getCreateGitHubEnterpriseConfigMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Update an association between a GCP project and a GitHub Enterprise server.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.google.longrunning.Operation>
+        updateGitHubEnterpriseConfig(
+            com.google.cloudbuild.v1.UpdateGitHubEnterpriseConfigRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getUpdateGitHubEnterpriseConfigMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Retrieve a GitHubEnterpriseConfig.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<
+            com.google.cloudbuild.v1.GitHubEnterpriseConfig>
+        getGitHubEnterpriseConfig(
+            com.google.cloudbuild.v1.GetGitHubEnterpriseConfigRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getGetGitHubEnterpriseConfigMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * List all GitHubEnterpriseConfigs for a given project.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<
+            com.google.cloudbuild.v1.ListGithubEnterpriseConfigsResponse>
+        listGitHubEnterpriseConfigs(
+            com.google.cloudbuild.v1.ListGithubEnterpriseConfigsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getListGitHubEnterpriseConfigsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Delete an association between a GCP project and a GitHub Enterprise server.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.google.longrunning.Operation>
+        deleteGitHubEnterpriseConfig(
+            com.google.cloudbuild.v1.DeleteGitHubEnterpriseConfigRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getDeleteGitHubEnterpriseConfigMethod(), getCallOptions()), request);
     }
 
     /**
@@ -2546,13 +4788,29 @@ public final class CloudBuildGrpc {
   private static final int METHODID_DELETE_BUILD_TRIGGER = 9;
   private static final int METHODID_UPDATE_BUILD_TRIGGER = 10;
   private static final int METHODID_RUN_BUILD_TRIGGER = 11;
-  private static final int METHODID_RECEIVE_TRIGGER_WEBHOOK = 12;
-  private static final int METHODID_CREATE_WORKER_POOL = 13;
-  private static final int METHODID_GET_WORKER_POOL = 14;
-  private static final int METHODID_DELETE_WORKER_POOL = 15;
-  private static final int METHODID_UPDATE_WORKER_POOL = 16;
-  private static final int METHODID_LIST_WORKER_POOLS = 17;
-  private static final int METHODID_GET_DEFAULT_SERVICE_ACCOUNT = 18;
+  private static final int METHODID_RECEIVE_GIT_HUB_DOT_COM_WEBHOOK = 12;
+  private static final int METHODID_RECEIVE_REGIONAL_WEBHOOK = 13;
+  private static final int METHODID_RECEIVE_WEBHOOK = 14;
+  private static final int METHODID_RECEIVE_TRIGGER_WEBHOOK = 15;
+  private static final int METHODID_CREATE_BITBUCKET_SERVER_CONFIG = 16;
+  private static final int METHODID_UPDATE_BITBUCKET_SERVER_CONFIG = 17;
+  private static final int METHODID_GET_BITBUCKET_SERVER_CONFIG = 18;
+  private static final int METHODID_LIST_BITBUCKET_SERVER_CONFIGS = 19;
+  private static final int METHODID_DELETE_BITBUCKET_SERVER_CONFIG = 20;
+  private static final int METHODID_LIST_BITBUCKET_SERVER_REPOSITORIES = 21;
+  private static final int METHODID_REMOVE_BITBUCKET_SERVER_CONNECTED_REPOSITORY = 22;
+  private static final int METHODID_BATCH_CREATE_BITBUCKET_SERVER_CONNECTED_REPOSITORIES = 23;
+  private static final int METHODID_CREATE_GIT_HUB_ENTERPRISE_CONFIG = 24;
+  private static final int METHODID_UPDATE_GIT_HUB_ENTERPRISE_CONFIG = 25;
+  private static final int METHODID_GET_GIT_HUB_ENTERPRISE_CONFIG = 26;
+  private static final int METHODID_LIST_GIT_HUB_ENTERPRISE_CONFIGS = 27;
+  private static final int METHODID_DELETE_GIT_HUB_ENTERPRISE_CONFIG = 28;
+  private static final int METHODID_CREATE_WORKER_POOL = 29;
+  private static final int METHODID_GET_WORKER_POOL = 30;
+  private static final int METHODID_DELETE_WORKER_POOL = 31;
+  private static final int METHODID_UPDATE_WORKER_POOL = 32;
+  private static final int METHODID_LIST_WORKER_POOLS = 33;
+  private static final int METHODID_GET_DEFAULT_SERVICE_ACCOUNT = 34;
 
   private static final class MethodHandlers<Req, Resp>
       implements io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -2636,11 +4894,100 @@ public final class CloudBuildGrpc {
               (com.google.cloudbuild.v1.RunBuildTriggerRequest) request,
               (io.grpc.stub.StreamObserver<com.google.longrunning.Operation>) responseObserver);
           break;
+        case METHODID_RECEIVE_GIT_HUB_DOT_COM_WEBHOOK:
+          serviceImpl.receiveGitHubDotComWebhook(
+              (com.google.cloudbuild.v1.WebhookRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.protobuf.Empty>) responseObserver);
+          break;
+        case METHODID_RECEIVE_REGIONAL_WEBHOOK:
+          serviceImpl.receiveRegionalWebhook(
+              (com.google.cloudbuild.v1.RegionalWebhookRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.protobuf.Empty>) responseObserver);
+          break;
+        case METHODID_RECEIVE_WEBHOOK:
+          serviceImpl.receiveWebhook(
+              (com.google.cloudbuild.v1.WebhookRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.protobuf.Empty>) responseObserver);
+          break;
         case METHODID_RECEIVE_TRIGGER_WEBHOOK:
           serviceImpl.receiveTriggerWebhook(
               (com.google.cloudbuild.v1.ReceiveTriggerWebhookRequest) request,
               (io.grpc.stub.StreamObserver<com.google.cloudbuild.v1.ReceiveTriggerWebhookResponse>)
                   responseObserver);
+          break;
+        case METHODID_CREATE_BITBUCKET_SERVER_CONFIG:
+          serviceImpl.createBitbucketServerConfig(
+              (com.google.cloudbuild.v1.CreateBitbucketServerConfigRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.longrunning.Operation>) responseObserver);
+          break;
+        case METHODID_UPDATE_BITBUCKET_SERVER_CONFIG:
+          serviceImpl.updateBitbucketServerConfig(
+              (com.google.cloudbuild.v1.UpdateBitbucketServerConfigRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.longrunning.Operation>) responseObserver);
+          break;
+        case METHODID_GET_BITBUCKET_SERVER_CONFIG:
+          serviceImpl.getBitbucketServerConfig(
+              (com.google.cloudbuild.v1.GetBitbucketServerConfigRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.cloudbuild.v1.BitbucketServerConfig>)
+                  responseObserver);
+          break;
+        case METHODID_LIST_BITBUCKET_SERVER_CONFIGS:
+          serviceImpl.listBitbucketServerConfigs(
+              (com.google.cloudbuild.v1.ListBitbucketServerConfigsRequest) request,
+              (io.grpc.stub.StreamObserver<
+                      com.google.cloudbuild.v1.ListBitbucketServerConfigsResponse>)
+                  responseObserver);
+          break;
+        case METHODID_DELETE_BITBUCKET_SERVER_CONFIG:
+          serviceImpl.deleteBitbucketServerConfig(
+              (com.google.cloudbuild.v1.DeleteBitbucketServerConfigRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.longrunning.Operation>) responseObserver);
+          break;
+        case METHODID_LIST_BITBUCKET_SERVER_REPOSITORIES:
+          serviceImpl.listBitbucketServerRepositories(
+              (com.google.cloudbuild.v1.ListBitbucketServerRepositoriesRequest) request,
+              (io.grpc.stub.StreamObserver<
+                      com.google.cloudbuild.v1.ListBitbucketServerRepositoriesResponse>)
+                  responseObserver);
+          break;
+        case METHODID_REMOVE_BITBUCKET_SERVER_CONNECTED_REPOSITORY:
+          serviceImpl.removeBitbucketServerConnectedRepository(
+              (com.google.cloudbuild.v1.RemoveBitbucketServerConnectedRepositoryRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.protobuf.Empty>) responseObserver);
+          break;
+        case METHODID_BATCH_CREATE_BITBUCKET_SERVER_CONNECTED_REPOSITORIES:
+          serviceImpl.batchCreateBitbucketServerConnectedRepositories(
+              (com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesRequest)
+                  request,
+              (io.grpc.stub.StreamObserver<com.google.longrunning.Operation>) responseObserver);
+          break;
+        case METHODID_CREATE_GIT_HUB_ENTERPRISE_CONFIG:
+          serviceImpl.createGitHubEnterpriseConfig(
+              (com.google.cloudbuild.v1.CreateGitHubEnterpriseConfigRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.longrunning.Operation>) responseObserver);
+          break;
+        case METHODID_UPDATE_GIT_HUB_ENTERPRISE_CONFIG:
+          serviceImpl.updateGitHubEnterpriseConfig(
+              (com.google.cloudbuild.v1.UpdateGitHubEnterpriseConfigRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.longrunning.Operation>) responseObserver);
+          break;
+        case METHODID_GET_GIT_HUB_ENTERPRISE_CONFIG:
+          serviceImpl.getGitHubEnterpriseConfig(
+              (com.google.cloudbuild.v1.GetGitHubEnterpriseConfigRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.cloudbuild.v1.GitHubEnterpriseConfig>)
+                  responseObserver);
+          break;
+        case METHODID_LIST_GIT_HUB_ENTERPRISE_CONFIGS:
+          serviceImpl.listGitHubEnterpriseConfigs(
+              (com.google.cloudbuild.v1.ListGithubEnterpriseConfigsRequest) request,
+              (io.grpc.stub.StreamObserver<
+                      com.google.cloudbuild.v1.ListGithubEnterpriseConfigsResponse>)
+                  responseObserver);
+          break;
+        case METHODID_DELETE_GIT_HUB_ENTERPRISE_CONFIG:
+          serviceImpl.deleteGitHubEnterpriseConfig(
+              (com.google.cloudbuild.v1.DeleteGitHubEnterpriseConfigRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.longrunning.Operation>) responseObserver);
           break;
         case METHODID_CREATE_WORKER_POOL:
           serviceImpl.createWorkerPool(
@@ -2766,12 +5113,121 @@ public final class CloudBuildGrpc {
                     com.google.cloudbuild.v1.RunBuildTriggerRequest,
                     com.google.longrunning.Operation>(service, METHODID_RUN_BUILD_TRIGGER)))
         .addMethod(
+            getReceiveGitHubDotComWebhookMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloudbuild.v1.WebhookRequest, com.google.protobuf.Empty>(
+                    service, METHODID_RECEIVE_GIT_HUB_DOT_COM_WEBHOOK)))
+        .addMethod(
+            getReceiveRegionalWebhookMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloudbuild.v1.RegionalWebhookRequest, com.google.protobuf.Empty>(
+                    service, METHODID_RECEIVE_REGIONAL_WEBHOOK)))
+        .addMethod(
+            getReceiveWebhookMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloudbuild.v1.WebhookRequest, com.google.protobuf.Empty>(
+                    service, METHODID_RECEIVE_WEBHOOK)))
+        .addMethod(
             getReceiveTriggerWebhookMethod(),
             io.grpc.stub.ServerCalls.asyncUnaryCall(
                 new MethodHandlers<
                     com.google.cloudbuild.v1.ReceiveTriggerWebhookRequest,
                     com.google.cloudbuild.v1.ReceiveTriggerWebhookResponse>(
                     service, METHODID_RECEIVE_TRIGGER_WEBHOOK)))
+        .addMethod(
+            getCreateBitbucketServerConfigMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloudbuild.v1.CreateBitbucketServerConfigRequest,
+                    com.google.longrunning.Operation>(
+                    service, METHODID_CREATE_BITBUCKET_SERVER_CONFIG)))
+        .addMethod(
+            getUpdateBitbucketServerConfigMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloudbuild.v1.UpdateBitbucketServerConfigRequest,
+                    com.google.longrunning.Operation>(
+                    service, METHODID_UPDATE_BITBUCKET_SERVER_CONFIG)))
+        .addMethod(
+            getGetBitbucketServerConfigMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloudbuild.v1.GetBitbucketServerConfigRequest,
+                    com.google.cloudbuild.v1.BitbucketServerConfig>(
+                    service, METHODID_GET_BITBUCKET_SERVER_CONFIG)))
+        .addMethod(
+            getListBitbucketServerConfigsMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloudbuild.v1.ListBitbucketServerConfigsRequest,
+                    com.google.cloudbuild.v1.ListBitbucketServerConfigsResponse>(
+                    service, METHODID_LIST_BITBUCKET_SERVER_CONFIGS)))
+        .addMethod(
+            getDeleteBitbucketServerConfigMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloudbuild.v1.DeleteBitbucketServerConfigRequest,
+                    com.google.longrunning.Operation>(
+                    service, METHODID_DELETE_BITBUCKET_SERVER_CONFIG)))
+        .addMethod(
+            getListBitbucketServerRepositoriesMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloudbuild.v1.ListBitbucketServerRepositoriesRequest,
+                    com.google.cloudbuild.v1.ListBitbucketServerRepositoriesResponse>(
+                    service, METHODID_LIST_BITBUCKET_SERVER_REPOSITORIES)))
+        .addMethod(
+            getRemoveBitbucketServerConnectedRepositoryMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloudbuild.v1.RemoveBitbucketServerConnectedRepositoryRequest,
+                    com.google.protobuf.Empty>(
+                    service, METHODID_REMOVE_BITBUCKET_SERVER_CONNECTED_REPOSITORY)))
+        .addMethod(
+            getBatchCreateBitbucketServerConnectedRepositoriesMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesRequest,
+                    com.google.longrunning.Operation>(
+                    service, METHODID_BATCH_CREATE_BITBUCKET_SERVER_CONNECTED_REPOSITORIES)))
+        .addMethod(
+            getCreateGitHubEnterpriseConfigMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloudbuild.v1.CreateGitHubEnterpriseConfigRequest,
+                    com.google.longrunning.Operation>(
+                    service, METHODID_CREATE_GIT_HUB_ENTERPRISE_CONFIG)))
+        .addMethod(
+            getUpdateGitHubEnterpriseConfigMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloudbuild.v1.UpdateGitHubEnterpriseConfigRequest,
+                    com.google.longrunning.Operation>(
+                    service, METHODID_UPDATE_GIT_HUB_ENTERPRISE_CONFIG)))
+        .addMethod(
+            getGetGitHubEnterpriseConfigMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloudbuild.v1.GetGitHubEnterpriseConfigRequest,
+                    com.google.cloudbuild.v1.GitHubEnterpriseConfig>(
+                    service, METHODID_GET_GIT_HUB_ENTERPRISE_CONFIG)))
+        .addMethod(
+            getListGitHubEnterpriseConfigsMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloudbuild.v1.ListGithubEnterpriseConfigsRequest,
+                    com.google.cloudbuild.v1.ListGithubEnterpriseConfigsResponse>(
+                    service, METHODID_LIST_GIT_HUB_ENTERPRISE_CONFIGS)))
+        .addMethod(
+            getDeleteGitHubEnterpriseConfigMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloudbuild.v1.DeleteGitHubEnterpriseConfigRequest,
+                    com.google.longrunning.Operation>(
+                    service, METHODID_DELETE_GIT_HUB_ENTERPRISE_CONFIG)))
         .addMethod(
             getCreateWorkerPoolMethod(),
             io.grpc.stub.ServerCalls.asyncUnaryCall(
@@ -2873,7 +5329,23 @@ public final class CloudBuildGrpc {
                       .addMethod(getDeleteBuildTriggerMethod())
                       .addMethod(getUpdateBuildTriggerMethod())
                       .addMethod(getRunBuildTriggerMethod())
+                      .addMethod(getReceiveGitHubDotComWebhookMethod())
+                      .addMethod(getReceiveRegionalWebhookMethod())
+                      .addMethod(getReceiveWebhookMethod())
                       .addMethod(getReceiveTriggerWebhookMethod())
+                      .addMethod(getCreateBitbucketServerConfigMethod())
+                      .addMethod(getUpdateBitbucketServerConfigMethod())
+                      .addMethod(getGetBitbucketServerConfigMethod())
+                      .addMethod(getListBitbucketServerConfigsMethod())
+                      .addMethod(getDeleteBitbucketServerConfigMethod())
+                      .addMethod(getListBitbucketServerRepositoriesMethod())
+                      .addMethod(getRemoveBitbucketServerConnectedRepositoryMethod())
+                      .addMethod(getBatchCreateBitbucketServerConnectedRepositoriesMethod())
+                      .addMethod(getCreateGitHubEnterpriseConfigMethod())
+                      .addMethod(getUpdateGitHubEnterpriseConfigMethod())
+                      .addMethod(getGetGitHubEnterpriseConfigMethod())
+                      .addMethod(getListGitHubEnterpriseConfigsMethod())
+                      .addMethod(getDeleteGitHubEnterpriseConfigMethod())
                       .addMethod(getCreateWorkerPoolMethod())
                       .addMethod(getGetWorkerPoolMethod())
                       .addMethod(getDeleteWorkerPoolMethod())
