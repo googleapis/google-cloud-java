@@ -47,14 +47,12 @@ import com.google.storage.v2.StorageGrpc.StorageImplBase;
 import io.grpc.Status;
 import io.grpc.stub.StreamObserver;
 import io.opentelemetry.api.common.AttributeKey;
-import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
 import io.opentelemetry.sdk.metrics.data.LongPointData;
 import io.opentelemetry.sdk.metrics.data.MetricData;
 import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
 import java.util.Collection;
 import java.util.Map;
-import java.util.function.Predicate;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -473,6 +471,28 @@ public class CopyWriterTest {
     }
   }
 
+  @Test
+  public void grpc_copy_initialRewriteFailure_recordsFailedOperation() throws Exception {
+    StorageImplBase service =
+        new StorageImplBase() {
+          @Override
+          public void rewriteObject(
+              RewriteObjectRequest request,
+              StreamObserver<com.google.storage.v2.RewriteResponse> responseObserver) {
+            responseObserver.onError(
+                Status.UNAVAILABLE.withDescription("Service Unavailable").asRuntimeException());
+          }
+        };
+
+    try (FakeServer server = FakeServer.of(service);
+        Storage storage = newGrpcStorage(server)) {
+      assertThrows(StorageException.class, () -> storage.copy(newGrpcCopyRequest()));
+      assertGrpcOperationCount(STATUS_UNAVAILABLE, 1L);
+      assertGrpcOperationCount(STATUS_OK, 0L);
+      assertGrpcAttemptCount(1L);
+    }
+  }
+
   private static long getCounterValueWithAttr(
       Collection<MetricData> metrics,
       String metricName,
@@ -510,34 +530,21 @@ public class CopyWriterTest {
   }
 
   private void assertGrpcOperationCount(String errorType, long expectedCount) {
-    long count =
-        sumGrpcMetricPoints(
-            METRIC_GCP_STORAGE_CLIENT_OPERATIONS,
-            attrs ->
-                "RewriteObject".equals(attrs.get(KEY_GCP_STORAGE_OPERATION))
-                    && errorType.equals(attrs.get(KEY_ERROR_TYPE)));
-    assertThat(count).isEqualTo(expectedCount);
+    StorageImplMetricsTest.assertMetricErrorType(
+        grpcMetricReader.collectAllMetrics(),
+        METRIC_GCP_STORAGE_CLIENT_OPERATIONS,
+        "RewriteObject",
+        errorType,
+        expectedCount);
   }
 
   private void assertGrpcAttemptCount(long expectedCount) {
-    long count =
-        sumGrpcMetricPoints(
-            METRIC_GCP_STORAGE_CLIENT_ATTEMPTS,
-            attrs -> "RewriteObject".equals(attrs.get(KEY_GCP_STORAGE_OPERATION)));
-    assertThat(count).isEqualTo(expectedCount);
-  }
-
-  private long sumGrpcMetricPoints(String metricName, Predicate<Attributes> filter) {
-    long count = 0;
-    for (MetricData md : grpcMetricReader.collectAllMetrics()) {
-      if (md.getName().equals(metricName)) {
-        for (LongPointData point : md.getLongSumData().getPoints()) {
-          if (filter.test(point.getAttributes())) {
-            count += point.getValue();
-          }
-        }
-      }
-    }
-    return count;
+    assertThat(
+            getCounterValueWithAttr(
+                grpcMetricReader.collectAllMetrics(),
+                METRIC_GCP_STORAGE_CLIENT_ATTEMPTS,
+                KEY_GCP_STORAGE_OPERATION,
+                "RewriteObject"))
+        .isEqualTo(expectedCount);
   }
 }

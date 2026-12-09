@@ -268,22 +268,23 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
 
   @Override
   public Blob create(BlobInfo blobInfo, InputStream content, BlobWriteOption... options) {
+    requireNonNull(blobInfo, "blobInfo must be non null");
+    InputStream inputStreamParam = firstNonNull(content, new ByteArrayInputStream(ZERO_BYTES));
+
+    Opts<ObjectTargetOpt> optsWithDefaults = Opts.unwrap(options).prepend(defaultOpts);
+    GrpcCallContext grpcCallContext =
+        optsWithDefaults.grpcMetadataMapper().apply(GrpcCallContext.createDefault());
+    WriteObjectRequest req = getWriteObjectRequest(blobInfo, optsWithDefaults);
+    Hasher hasher = optsWithDefaults.getHasher();
+
     StorageMetricsContext metricsContext =
         StorageClientMetrics.createContext(getOptions().getStorageClientMetrics(), "WriteObject");
+    GrpcCallContext merge = Utils.merge(grpcCallContext, Retrying.newCallContext(metricsContext));
     Throwable error = null;
-    // Record metrics inline rather than via retrier.run(neverRetry()) so only IOException and
-    // ApiException are coalesced into StorageException (matching main).
+    // Record inline rather than via retrier.run(neverRetry()) so only IOException and
+    // ApiException are coalesced into StorageException; other exceptions propagate unchanged.
     try (Scope ignore = makeCurrent(metricsContext)) {
       incrementAttempts(metricsContext);
-      requireNonNull(blobInfo, "blobInfo must be non null");
-      InputStream inputStreamParam = firstNonNull(content, new ByteArrayInputStream(ZERO_BYTES));
-
-      Opts<ObjectTargetOpt> optsWithDefaults = Opts.unwrap(options).prepend(defaultOpts);
-      GrpcCallContext grpcCallContext =
-          optsWithDefaults.grpcMetadataMapper().apply(GrpcCallContext.createDefault());
-      WriteObjectRequest req = getWriteObjectRequest(blobInfo, optsWithDefaults);
-      Hasher hasher = optsWithDefaults.getHasher();
-      GrpcCallContext merge = Utils.merge(grpcCallContext, Retrying.newCallContext(metricsContext));
       UnbufferedWritableByteChannelSession<WriteObjectResponse> session =
           ResumableMedia.gapic()
               .write()
@@ -327,42 +328,6 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
       throws IOException {
     Opts<ObjectTargetOpt> opts = Opts.unwrap(options).resolveFrom(blobInfo).prepend(defaultOpts);
     return internalCreateFrom(path, blobInfo, opts);
-  }
-
-  @Nullable
-  private StorageMetricsContext startMultiStep(String operationName) {
-    return StorageClientMetrics.createMultiStepContext(
-        getOptions().getStorageClientMetrics(), operationName);
-  }
-
-  @Nullable
-  private static Scope makeCurrent(@Nullable StorageMetricsContext ctx) {
-    return ctx != null ? ctx.getOtelContext().makeCurrent() : null;
-  }
-
-  private static void incrementAttempts(@Nullable StorageMetricsContext ctx) {
-    if (ctx != null) {
-      ctx.incrementAttempts();
-    }
-  }
-
-  private static void recordAttemptSuccess(@Nullable StorageMetricsContext ctx) {
-    if (ctx != null) {
-      ctx.recordAttemptSuccess();
-    }
-  }
-
-  private static void recordAttemptFailure(@Nullable StorageMetricsContext ctx, Throwable error) {
-    if (ctx != null) {
-      ctx.recordAttemptFailure(error);
-    }
-  }
-
-  private static void recordOperation(
-      @Nullable StorageMetricsContext ctx, @Nullable Throwable error) {
-    if (ctx != null) {
-      ctx.recordOperation(error);
-    }
   }
 
   @Override
@@ -564,20 +529,19 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
         // Do not attach metricsContext to CallOptions: GAX's PageContext reuses this call context
         // for page 2+, which would attribute later pages to page 1's context.
         GrpcCallContext merge = Utils.merge(grpcCallContext, Retrying.newCallContext());
-        ResultRetryAlgorithm<?> retryAlgorithm = retryAlgorithmManager.getFor(request);
         Supplier<StorageMetricsContext> pageMetricsContextSupplier =
             clientMetrics != null
                 ? () -> clientMetrics.createMultiStepContext("ListBuckets")
                 : null;
         return retrier.run(
-            retryAlgorithm,
+            retryAlgorithmManager.getFor(request),
             () -> storageClient.listBucketsPagedCallable().call(request, merge),
             resp ->
                 new TransformingPageDecorator<>(
                     resp.getPage(),
                     syntaxDecoders.bucket.andThen(opts.clearBucketFields()),
                     retrier,
-                    retryAlgorithm,
+                    retryAlgorithmManager.getFor(request),
                     pageMetricsContextSupplier),
             metricsContext);
       } catch (Exception e) {
@@ -694,6 +658,21 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     DeleteBucketRequest req = opts.deleteBucketsRequest().apply(builder).build();
     StorageMetricsContext metricsContext =
         StorageClientMetrics.createContext(getOptions().getStorageClientMetrics(), "DeleteBucket");
+    if (metricsContext == null) {
+      GrpcCallContext merge = Utils.merge(grpcCallContext, Retrying.newCallContext());
+      return Boolean.TRUE.equals(
+          retrier.run(
+              retryAlgorithmManager.getFor(req),
+              () -> {
+                try {
+                  storageClient.deleteBucketCallable().call(req, merge);
+                  return true;
+                } catch (NotFoundException e) {
+                  return false;
+                }
+              },
+              Decoder.identity()));
+    }
     GrpcCallContext merge = Utils.merge(grpcCallContext, Retrying.newCallContext(metricsContext));
     try {
       return Boolean.TRUE.equals(
@@ -1713,9 +1692,7 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
       ListObjectsRequest nextPageReq =
           req.toBuilder().setPageToken(resp.getNextPageToken()).build();
       try {
-        StorageMetricsContext metricsContext =
-            StorageClientMetrics.createMultiStepContext(
-                getOptions().getStorageClientMetrics(), "ListObjects");
+        StorageMetricsContext metricsContext = startMultiStep("ListObjects");
         GrpcCallContext merge = Utils.merge(ctx, Retrying.newCallContext(metricsContext));
         ListObjectsResponse nextPageResp =
             retrier.run(
@@ -1800,11 +1777,7 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
           req.toBuilder().setPageToken(resp.getNextPageToken()).build();
       try {
         com.google.storage.v2.ListBucketsResponse nextPageResp =
-            listBuckets(
-                ctx,
-                nextPageReq,
-                StorageClientMetrics.createMultiStepContext(
-                    getOptions().getStorageClientMetrics(), "ListBuckets"));
+            listBuckets(ctx, nextPageReq, startMultiStep("ListBuckets"));
         return new ListBucketsWithPartialSuccessPage(ctx, nextPageReq, nextPageResp, opts);
       } catch (Exception e) {
         throw StorageException.coalesce(e);
@@ -1840,7 +1813,10 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     }
   }
 
-  /** Page 1 records the list operation; later pages record attempts only, matching HTTP. */
+  /**
+   * Page 1's operation is recorded by {@link GrpcStorageImpl#list}; pages fetched through this
+   * decorator record attempts only, matching HTTP.
+   */
   static final class TransformingPageDecorator<
           RequestT,
           ResponseT,
@@ -2053,19 +2029,16 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     return opts.bidiWriteObjectRequest().apply(requestBuilder).build();
   }
 
-  @FunctionalInterface
-  private interface WritableChannelSupplier {
-    WritableByteChannel get() throws IOException;
-  }
-
   private void readToChannel(
-      BlobId blob, WritableChannelSupplier targetSupplier, BlobSourceOption... options) {
+      BlobId blob,
+      StorageException.IOExceptionCallable<WritableByteChannel> targetSupplier,
+      BlobSourceOption... options) {
     StorageMetricsContext multiContext = startMultiStep("ReadObject");
     UnbufferedReadableByteChannelSession<Object> session =
         unbufferedReadSession(blob, options, multiContext);
     Throwable error = null;
     try (UnbufferedReadableByteChannel r = session.open();
-        WritableByteChannel w = targetSupplier.get()) {
+        WritableByteChannel w = targetSupplier.call()) {
       ByteStreams.copy(r, w);
     } catch (ApiException | IOException e) {
       BaseServiceException se = StorageException.coalesce(e);
@@ -2486,6 +2459,19 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     GetBucketRequest req = opts.getBucketsRequest().apply(builder).build();
     StorageMetricsContext metricsContext =
         StorageClientMetrics.createContext(getOptions().getStorageClientMetrics(), operationName);
+    if (metricsContext == null) {
+      GrpcCallContext merge = Utils.merge(grpcCallContext, Retrying.newCallContext());
+      return retrier.run(
+          retryAlgorithmManager.getFor(req),
+          () -> {
+            try {
+              return storageClient.getBucketCallable().call(req, merge);
+            } catch (NotFoundException e) {
+              return null;
+            }
+          },
+          syntaxDecoders.bucket.andThen(opts.clearBucketFields()));
+    }
     GrpcCallContext merge = Utils.merge(grpcCallContext, Retrying.newCallContext(metricsContext));
     try {
       return retrier.run(
@@ -2504,9 +2490,9 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
   // Treats NOT_FOUND as terminal. DefaultRetryContext only calls shouldRetry(Throwable, null), so
   // the delegate's response argument is never consulted.
   private static ResultRetryAlgorithm<?> nonRetryingOnNotFound(ResultRetryAlgorithm<?> delegate) {
-    return new BasicResultRetryAlgorithm<java.lang.Object>() {
+    return new BasicResultRetryAlgorithm<Void>() {
       @Override
-      public boolean shouldRetry(Throwable previousThrowable, java.lang.Object previousResponse) {
+      public boolean shouldRetry(Throwable previousThrowable, Void previousResponse) {
         if (previousThrowable != null
             && previousThrowable.getCause() instanceof NotFoundException) {
           return false;
@@ -2514,6 +2500,42 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
         return delegate.shouldRetry(previousThrowable, null);
       }
     };
+  }
+
+  @Nullable
+  private StorageMetricsContext startMultiStep(String operationName) {
+    return StorageClientMetrics.createMultiStepContext(
+        getOptions().getStorageClientMetrics(), operationName);
+  }
+
+  @Nullable
+  private static Scope makeCurrent(@Nullable StorageMetricsContext ctx) {
+    return ctx != null ? ctx.getOtelContext().makeCurrent() : null;
+  }
+
+  private static void incrementAttempts(@Nullable StorageMetricsContext ctx) {
+    if (ctx != null) {
+      ctx.incrementAttempts();
+    }
+  }
+
+  private static void recordAttemptSuccess(@Nullable StorageMetricsContext ctx) {
+    if (ctx != null) {
+      ctx.recordAttemptSuccess();
+    }
+  }
+
+  private static void recordAttemptFailure(@Nullable StorageMetricsContext ctx, Throwable error) {
+    if (ctx != null) {
+      ctx.recordAttemptFailure(error);
+    }
+  }
+
+  private static void recordOperation(
+      @Nullable StorageMetricsContext ctx, @Nullable Throwable error) {
+    if (ctx != null) {
+      ctx.recordOperation(error);
+    }
   }
 
   private ZeroCopyServerStreamingCallable<ReadObjectRequest, ReadObjectResponse> readObjectCallable(

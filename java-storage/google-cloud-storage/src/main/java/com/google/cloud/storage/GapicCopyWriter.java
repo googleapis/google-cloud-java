@@ -26,8 +26,8 @@ import com.google.storage.v2.RewriteResponse;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
- * The RewriteObject operation metric is recorded once, when the copy completes or fails. A
- * CopyWriter abandoned before completion records no operation.
+ * gRPC {@link CopyWriter}. Records the RewriteObject operation once, when the copy completes or
+ * fails; a writer abandoned before completion records no operation.
  */
 final class GapicCopyWriter extends CopyWriter {
 
