@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 language: java
-version: v0.55.0
+version: v0.55.1-0.20261209211059-0bb033335379
 repo: googleapis/google-cloud-java
 sources:
   googleapis:
@@ -369,7 +369,6 @@ libraries:
       - proto-google-cloud-asset-v1/src/main/java/com/google/cloud/asset/v1/ProjectName.java
     java:
       api_description_override: provides inventory services based on a time series database. This database keeps a five week history of Google Cloud asset metadata. The Cloud Asset Inventory export service allows you to export all asset metadata at a certain timestamp or export event change history during a timeframe.
-      issue_tracker_override: https://issuetracker.google.com/issues/new?component=187210
       released_version: 3.108.0
       name_pretty_override: Cloud Asset Inventory
       product_documentation_override: https://cloud.google.com/resource-manager/docs/cloud-asset-inventory/overview
@@ -806,7 +805,6 @@ libraries:
       - google-cloud-billing/src/test/java/com/google/cloud/billing/v1/CloudBillingClientHttpJsonTest.java
     java:
       api_description_override: allows developers to manage their billing accounts or browse the catalog of SKUs and pricing.
-      issue_tracker_override: https://issuetracker.google.com/savedsearches/559770
       released_version: 2.104.0
       name_pretty_override: Cloud Billing
       product_documentation_override: https://cloud.google.com/billing/docs
@@ -1659,7 +1657,6 @@ libraries:
           func_name: public static List<String> toStringList(List<@Nullable StoredInfoTypeName> values)
     java:
       api_description_override: provides programmatic access to a powerful detection engine for personally identifiable information and other privacy-sensitive data in unstructured data streams, like text blocks and images.
-      issue_tracker_override: https://issuetracker.google.com/savedsearches/5548083
       released_version: 3.108.0
       name_pretty_override: Cloud Data Loss Prevention
       product_documentation_override: https://cloud.google.com/dlp/docs/
@@ -2302,7 +2299,6 @@ libraries:
       - path: google/iam/credentials/v1
     java:
       api_description_override: creates short-lived, limited-privilege credentials for IAM service accounts.
-      issue_tracker_override: https://issuetracker.google.com/issues/new?component=187161
       released_version: 2.104.0
       name_pretty_override: IAM Service Account Credentials API
       product_documentation_override: https://cloud.google.com/iam/credentials/reference/rest/
@@ -2348,7 +2344,6 @@ libraries:
       - path: google/cloud/iot/v1
     java:
       api_description_override: is a complete set of tools to connect, process, store, and analyze data both at the edge and in the cloud. The platform consists of scalable, fully-managed cloud services; an integrated software stack for edge/on-premises computing with machine learning capabilities for all your IoT needs.
-      issue_tracker_override: https://issuetracker.google.com/issues?q=status:open%20componentid:310170
       released_version: 2.104.0
       name_pretty_override: Cloud Internet of Things (IoT) Core
       product_documentation_override: https://cloud.google.com/iot
