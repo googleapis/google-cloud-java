@@ -557,13 +557,14 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
       try {
         StorageMetricsContext metricsContext =
             StorageClientMetrics.createContext(clientMetrics, "ListBuckets");
-        GrpcCallContext merge =
-            Utils.merge(grpcCallContext, Retrying.newCallContext(metricsContext));
+        // Do not attach metricsContext to CallOptions: GAX's PageContext reuses this call context
+        // for page 2+, which would attribute later pages to page 1's context.
+        GrpcCallContext merge = Utils.merge(grpcCallContext, Retrying.newCallContext());
         ResultRetryAlgorithm<?> retryAlgorithm = retryAlgorithmManager.getFor(request);
-        UnaryOperator<StorageClient.ListBucketsPage> nextPageFetcher =
-            clientMetrics == null
-                ? null
-                : listBucketsNextPageFetcher(grpcCallContext, request, clientMetrics);
+        Supplier<StorageMetricsContext> pageMetricsContextSupplier =
+            clientMetrics != null
+                ? () -> clientMetrics.createMultiStepContext("ListBuckets")
+                : null;
         return retrier.run(
             retryAlgorithm,
             () -> storageClient.listBucketsPagedCallable().call(request, merge),
@@ -573,7 +574,7 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
                     syntaxDecoders.bucket.andThen(opts.clearBucketFields()),
                     retrier,
                     retryAlgorithm,
-                    nextPageFetcher),
+                    pageMetricsContextSupplier),
             metricsContext);
       } catch (Exception e) {
         throw StorageException.coalesce(e);
@@ -1855,7 +1856,7 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     private final Decoder<ResourceT, ModelT> translator;
     private final Retrier retrier;
     private final ResultRetryAlgorithm<?> resultRetryAlgorithm;
-    @Nullable private final UnaryOperator<PageT> nextPageFetcher;
+    @Nullable private final Supplier<StorageMetricsContext> pageMetricsContextSupplier;
 
     TransformingPageDecorator(
         PageT page,
@@ -1865,21 +1866,17 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
       this(page, translator, retrier, resultRetryAlgorithm, null);
     }
 
-    /**
-     * @param nextPageFetcher if non-null, replaces {@code PageT#getNextPage()}; only invoked when
-     *     the previous page {@code hasNextPage()}.
-     */
     TransformingPageDecorator(
         PageT page,
         Decoder<ResourceT, ModelT> translator,
         Retrier retrier,
         ResultRetryAlgorithm<?> resultRetryAlgorithm,
-        @Nullable UnaryOperator<PageT> nextPageFetcher) {
+        @Nullable Supplier<StorageMetricsContext> pageMetricsContextSupplier) {
       this.page = page;
       this.translator = translator;
       this.retrier = retrier;
       this.resultRetryAlgorithm = resultRetryAlgorithm;
-      this.nextPageFetcher = nextPageFetcher;
+      this.pageMetricsContextSupplier = pageMetricsContextSupplier;
     }
 
     @Override
@@ -1894,12 +1891,27 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
 
     @Override
     public Page<ModelT> getNextPage() {
-      PageT nextPage =
-          nextPageFetcher != null && hasNextPage()
-              ? nextPageFetcher.apply(page)
-              : page.getNextPage();
       return new TransformingPageDecorator<>(
-          nextPage, translator, retrier, resultRetryAlgorithm, nextPageFetcher);
+          fetchNextPage(), translator, retrier, resultRetryAlgorithm, pageMetricsContextSupplier);
+    }
+
+    private PageT fetchNextPage() {
+      StorageMetricsContext pageCtx =
+          pageMetricsContextSupplier != null && page.hasNextPage()
+              ? pageMetricsContextSupplier.get()
+              : null;
+      if (pageCtx == null) {
+        return page.getNextPage();
+      }
+      try (Scope ignore = pageCtx.getOtelContext().makeCurrent()) {
+        pageCtx.incrementAttempts();
+        PageT nextPage = page.getNextPage();
+        pageCtx.recordAttemptSuccess();
+        return nextPage;
+      } catch (Throwable t) {
+        pageCtx.recordAttemptFailure(t);
+        throw t;
+      }
     }
 
     @SuppressWarnings({"Convert2MethodRef"})
@@ -1918,11 +1930,12 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
                     // explicitly define this callable rather than using the method reference to
                     // prevent a javac 1.8 exception
                     // https://bugs.java.com/bugdatabase/view_bug.do?bug_id=8056984
-                    Callable<PageT> c =
-                        nextPageFetcher != null
-                            ? () -> nextPageFetcher.apply(prev)
-                            : () -> prev.getNextPage();
-                    return retrier.run(resultRetryAlgorithm, c, Decoder.identity());
+                    Callable<PageT> c = () -> prev.getNextPage();
+                    StorageMetricsContext pageCtx =
+                        pageMetricsContextSupplier != null
+                            ? pageMetricsContextSupplier.get()
+                            : null;
+                    return retrier.run(resultRetryAlgorithm, c, Decoder.identity(), pageCtx);
                   })
               .filter(Objects::nonNull)
               .flatMap(p -> StreamSupport.stream(p.getValues().spliterator(), false))
@@ -2135,29 +2148,6 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     to.setName(from.getName());
     ifNonNull(from.getGeneration(), to::setGeneration);
     return to.build();
-  }
-
-  private UnaryOperator<StorageClient.ListBucketsPage> listBucketsNextPageFetcher(
-      GrpcCallContext baseCallContext,
-      ListBucketsRequest request,
-      StorageClientMetrics clientMetrics) {
-    return prev -> {
-      StorageMetricsContext pageCtx = clientMetrics.createMultiStepContext("ListBuckets");
-      GrpcCallContext pageCallContext =
-          Utils.merge(baseCallContext, Retrying.newCallContext(pageCtx));
-      ListBucketsRequest nextReq =
-          request.toBuilder().setPageToken(prev.getNextPageToken()).build();
-      try (Scope ignore = pageCtx.getOtelContext().makeCurrent()) {
-        pageCtx.incrementAttempts();
-        StorageClient.ListBucketsPage next =
-            storageClient.listBucketsPagedCallable().call(nextReq, pageCallContext).getPage();
-        pageCtx.recordAttemptSuccess();
-        return next;
-      } catch (Throwable t) {
-        pageCtx.recordAttemptFailure(t);
-        throw t;
-      }
-    };
   }
 
   /**

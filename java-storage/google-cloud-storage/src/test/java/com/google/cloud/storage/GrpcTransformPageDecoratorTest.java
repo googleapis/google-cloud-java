@@ -16,11 +16,15 @@
 
 package com.google.cloud.storage;
 
+import static com.google.cloud.storage.StorageClientMetrics.KEY_GCP_STORAGE_OPERATION;
+import static com.google.cloud.storage.StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS;
+import static com.google.cloud.storage.StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS;
+import static com.google.cloud.storage.StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS;
 import static com.google.common.truth.Truth.assertThat;
-import static org.junit.Assert.assertThrows;
 
 import com.google.api.core.ApiFuture;
 import com.google.api.core.ApiFutures;
+import com.google.api.core.NanoClock;
 import com.google.api.gax.paging.AbstractPage;
 import com.google.api.gax.paging.Page;
 import com.google.api.gax.retrying.ResultRetryAlgorithm;
@@ -30,14 +34,27 @@ import com.google.api.gax.rpc.PageContext;
 import com.google.api.gax.rpc.PagedListDescriptor;
 import com.google.api.gax.rpc.UnaryCallable;
 import com.google.cloud.storage.GrpcStorageImpl.TransformingPageDecorator;
+import com.google.cloud.storage.Retrying.DefaultRetrier;
+import com.google.cloud.storage.Retrying.Retrier;
 import com.google.common.base.MoreObjects;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Streams;
+import io.opentelemetry.api.common.Attributes;
+import io.opentelemetry.context.Context;
+import io.opentelemetry.context.ContextKey;
+import io.opentelemetry.sdk.metrics.SdkMeterProvider;
+import io.opentelemetry.sdk.metrics.data.LongPointData;
+import io.opentelemetry.sdk.metrics.data.MetricData;
+import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+import java.util.function.UnaryOperator;
 import java.util.stream.Collectors;
 import org.junit.Test;
 import org.mockito.Mockito;
@@ -116,139 +133,142 @@ public class GrpcTransformPageDecoratorTest {
   }
 
   @Test
-  public void nextPageFetcherHook_usedForGetNextPage() {
-    UnaryCallable<Req, Resp> callable = new DataDrivenCallable(data);
-    ReqRespDescriptor descriptor = new ReqRespDescriptor();
-    PageContext<Req, Resp, String> context =
-        PageContext.create(callable, descriptor, req1, apiCallContext);
-    ReqRespPage page = new ReqRespPage(context, resp1);
-    AtomicInteger fetchCount = new AtomicInteger(0);
+  public void metricsOff_pagingMatchesMain() {
+    List<Req> requests = new ArrayList<>();
     TransformingPageDecorator<Req, Resp, String, ReqRespPage, String> decorator =
         new TransformingPageDecorator<>(
-            page,
+            new ReqRespPage(
+                PageContext.create(
+                    new DataDrivenCallable(data, requests::add),
+                    new ReqRespDescriptor(),
+                    req1,
+                    apiCallContext),
+                resp1),
             String::toUpperCase,
             TestUtils.defaultRetrier(),
             StorageRetryStrategy.getUniformStorageRetryStrategy().getIdempotentHandler(),
-            prev -> {
-              fetchCount.incrementAndGet();
-              return prev.getNextPage();
-            });
-
-    Page<String> second = decorator.getNextPage();
-    assertThat(fetchCount.get()).isEqualTo(1);
-    assertThat(ImmutableList.copyOf(second.getValues()))
-        .containsExactlyElementsIn(
-            page2.stream().map(String::toUpperCase).collect(Collectors.toList()));
-  }
-
-  @Test
-  public void nextPageFetcherHook_usedForIterateAll() {
-    UnaryCallable<Req, Resp> callable = new DataDrivenCallable(data);
-    ReqRespDescriptor descriptor = new ReqRespDescriptor();
-    PageContext<Req, Resp, String> context =
-        PageContext.create(callable, descriptor, req1, apiCallContext);
-    ReqRespPage page = new ReqRespPage(context, resp1);
-    AtomicInteger fetchCount = new AtomicInteger(0);
-    TransformingPageDecorator<Req, Resp, String, ReqRespPage, String> decorator =
-        new TransformingPageDecorator<>(
-            page,
-            String::toUpperCase,
-            TestUtils.defaultRetrier(),
-            StorageRetryStrategy.getUniformStorageRetryStrategy().getIdempotentHandler(),
-            prev -> {
-              fetchCount.incrementAndGet();
-              return prev.getNextPage();
-            });
+            /* pageMetricsContextSupplier= */ null);
 
     assertThat(ImmutableList.copyOf(decorator.iterateAll()))
-        .containsExactlyElementsIn(expectedValues);
-    assertThat(fetchCount.get()).isEqualTo(2);
-  }
-
-  @Test
-  public void lastPageGetNextPage_doesNotInvokeNextPageFetcherAndMatchesMain() {
-    UnaryCallable<Req, Resp> callable = new DataDrivenCallable(data);
-    ReqRespDescriptor descriptor = new ReqRespDescriptor();
-    PageContext<Req, Resp, String> context =
-        PageContext.create(callable, descriptor, req3, apiCallContext);
-    ReqRespPage lastPage = new ReqRespPage(context, resp3);
-    AtomicInteger fetchCount = new AtomicInteger(0);
-    TransformingPageDecorator<Req, Resp, String, ReqRespPage, String> defaultDecorator =
-        new TransformingPageDecorator<>(
-            lastPage,
-            String::toUpperCase,
-            TestUtils.defaultRetrier(),
-            StorageRetryStrategy.getUniformStorageRetryStrategy().getIdempotentHandler());
-    TransformingPageDecorator<Req, Resp, String, ReqRespPage, String> hookedDecorator =
-        new TransformingPageDecorator<>(
-            lastPage,
-            String::toUpperCase,
-            TestUtils.defaultRetrier(),
-            StorageRetryStrategy.getUniformStorageRetryStrategy().getIdempotentHandler(),
-            prev -> {
-              fetchCount.incrementAndGet();
-              return prev.getNextPage();
-            });
-
-    assertThat(defaultDecorator.hasNextPage()).isFalse();
-    assertThat(hookedDecorator.hasNextPage()).isFalse();
+        .containsExactlyElementsIn(expectedValues)
+        .inOrder();
+    Page<String> last = decorator.getNextPage().getNextPage();
+    assertThat(last.hasNextPage()).isFalse();
     // main returns a decorator wrapping a null page here; behavior intentionally unchanged.
-    Page<String> defaultAfterLast = defaultDecorator.getNextPage();
-    Page<String> hookedAfterLast = hookedDecorator.getNextPage();
-    assertThat(fetchCount.get()).isEqualTo(0);
-    assertThat(defaultAfterLast).isNotNull();
-    assertThat(hookedAfterLast).isNotNull();
+    assertThat(last.getNextPage()).isNotNull();
+    assertThat(requests).containsExactly(req2, req3, req2, req3).inOrder();
   }
 
   @Test
-  public void nextPageFetcherHook_getNextPage_propagatesExceptionWithoutRetrying() {
-    UnaryCallable<Req, Resp> callable = new DataDrivenCallable(data);
-    ReqRespDescriptor descriptor = new ReqRespDescriptor();
-    PageContext<Req, Resp, String> context =
-        PageContext.create(callable, descriptor, req1, apiCallContext);
-    ReqRespPage page = new ReqRespPage(context, resp1);
-    AtomicInteger fetchCount = new AtomicInteger(0);
-    TransformingPageDecorator<Req, Resp, String, ReqRespPage, String> decorator =
-        new TransformingPageDecorator<>(
-            page,
-            String::toUpperCase,
-            TestUtils.defaultRetrier(),
-            new ShouldRetryExceptionAlgorithm(),
-            prev -> {
-              fetchCount.incrementAndGet();
-              throw new ShouldRetryException();
-            });
+  public void metricsOn_createsFreshContextPerPage() {
+    ContextKey<Integer> pageKey = ContextKey.named("test-page-id");
+    InMemoryMetricReader metricReader = InMemoryMetricReader.create();
+    try (SdkMeterProvider meterProvider =
+        SdkMeterProvider.builder().registerMetricReader(metricReader).build()) {
+      StorageClientMetrics clientMetrics = StorageClientMetrics.create(meterProvider, true, false);
+      Retrier metricsRetrier =
+          new DefaultRetrier(
+              UnaryOperator.identity(), TestUtils.defaultRetryingDeps(), clientMetrics);
+      List<StorageMetricsContext> createdContexts = new ArrayList<>();
+      AtomicInteger nextPageId = new AtomicInteger(1);
+      Supplier<StorageMetricsContext> supplier =
+          () -> {
+            StorageMetricsContext ctx =
+                StorageMetricsContext.createForMultiStep(
+                    clientMetrics,
+                    "ListBuckets",
+                    Attributes.empty(),
+                    Context.root().with(pageKey, nextPageId.getAndIncrement()),
+                    NanoClock.getDefaultClock());
+            createdContexts.add(ctx);
+            return ctx;
+          };
 
-    assertThrows(ShouldRetryException.class, decorator::getNextPage);
-    assertThat(fetchCount.get()).isEqualTo(1);
+      List<Integer> observedPageIds = new ArrayList<>();
+      UnaryCallable<Req, Resp> callable =
+          new DataDrivenCallable(data, req -> observedPageIds.add(Context.current().get(pageKey)));
+      ReqRespDescriptor descriptor = new ReqRespDescriptor();
+      PageContext<Req, Resp, String> pageContext =
+          PageContext.create(callable, descriptor, req1, apiCallContext);
+      TransformingPageDecorator<Req, Resp, String, ReqRespPage, String> decorator =
+          new TransformingPageDecorator<>(
+              new ReqRespPage(pageContext, resp1),
+              String::toUpperCase,
+              metricsRetrier,
+              StorageRetryStrategy.getUniformStorageRetryStrategy().getIdempotentHandler(),
+              supplier);
+
+      Page<String> second = decorator.getNextPage();
+      Page<String> third = second.getNextPage();
+      assertThat(third.hasNextPage()).isFalse();
+      assertThat(third.getNextPage()).isNotNull();
+      assertThat(createdContexts).hasSize(2);
+      assertThat(observedPageIds).containsExactly(1, 2).inOrder();
+
+      assertThat(ImmutableList.copyOf(decorator.iterateAll()))
+          .containsExactlyElementsIn(expectedValues)
+          .inOrder();
+      assertThat(createdContexts).hasSize(4);
+      assertThat(observedPageIds).containsExactly(1, 2, 3, 4).inOrder();
+      for (StorageMetricsContext ctx : createdContexts) {
+        assertThat(ctx.getAttemptCount()).isEqualTo(1);
+      }
+      assertThat(sumMetric(metricReader, METRIC_GCP_STORAGE_CLIENT_ATTEMPTS)).isEqualTo(4L);
+      assertThat(sumMetric(metricReader, METRIC_GCP_STORAGE_CLIENT_OPERATIONS)).isEqualTo(0L);
+    }
   }
 
   @Test
-  public void nextPageFetcherHook_iterateAll_retriesTransientFailure() {
-    UnaryCallable<Req, Resp> callable = new DataDrivenCallable(data);
-    ReqRespDescriptor descriptor = new ReqRespDescriptor();
-    PageContext<Req, Resp, String> context =
-        PageContext.create(callable, descriptor, req1, apiCallContext);
-    ReqRespPage page = new ReqRespPage(context, resp1);
-    AtomicInteger fetchCount = new AtomicInteger(0);
-    ShouldRetryExceptionAlgorithm alg = new ShouldRetryExceptionAlgorithm();
-    TransformingPageDecorator<Req, Resp, String, ReqRespPage, String> decorator =
-        new TransformingPageDecorator<>(
-            page,
-            String::toUpperCase,
-            TestUtils.defaultRetrier(),
-            alg,
-            prev -> {
-              if (fetchCount.getAndIncrement() == 0) {
-                throw new ShouldRetryException();
-              }
-              return prev.getNextPage();
-            });
+  public void metricsOn_iterateAll_groupsRetriesUnderSinglePageContext() {
+    InMemoryMetricReader metricReader = InMemoryMetricReader.create();
+    try (SdkMeterProvider meterProvider =
+        SdkMeterProvider.builder().registerMetricReader(metricReader).build()) {
+      StorageClientMetrics clientMetrics = StorageClientMetrics.create(meterProvider, true, false);
+      Retrier metricsRetrier =
+          new DefaultRetrier(
+              UnaryOperator.identity(), TestUtils.defaultRetryingDeps(), clientMetrics);
+      List<StorageMetricsContext> createdContexts = new ArrayList<>();
+      FailureInducingCallable callable = new FailureInducingCallable(new DataDrivenCallable(data));
+      ShouldRetryExceptionAlgorithm alg = new ShouldRetryExceptionAlgorithm();
+      ReqRespDescriptor descriptor = new ReqRespDescriptor();
+      PageContext<Req, Resp, String> pageContext =
+          PageContext.create(callable, descriptor, req1, apiCallContext);
+      TransformingPageDecorator<Req, Resp, String, ReqRespPage, String> decorator =
+          new TransformingPageDecorator<>(
+              new ReqRespPage(pageContext, resp1),
+              String::toUpperCase,
+              metricsRetrier,
+              alg,
+              () -> {
+                StorageMetricsContext ctx = clientMetrics.createMultiStepContext("ListBuckets");
+                createdContexts.add(ctx);
+                return ctx;
+              });
 
-    assertThat(ImmutableList.copyOf(decorator.iterateAll()))
-        .containsExactlyElementsIn(expectedValues);
-    assertThat(alg.shouldRetryCallCount.get()).isAtLeast(1);
-    assertThat(fetchCount.get()).isEqualTo(3);
+      assertThat(ImmutableList.copyOf(decorator.iterateAll()))
+          .containsExactlyElementsIn(expectedValues)
+          .inOrder();
+      assertThat(createdContexts).hasSize(2);
+      assertThat(createdContexts.get(0).getAttemptCount()).isEqualTo(2);
+      assertThat(createdContexts.get(1).getAttemptCount()).isEqualTo(1);
+      assertThat(sumMetric(metricReader, METRIC_GCP_STORAGE_CLIENT_ATTEMPTS)).isEqualTo(3L);
+      assertThat(sumMetric(metricReader, METRIC_GCP_STORAGE_CLIENT_ERRORS)).isEqualTo(1L);
+      assertThat(sumMetric(metricReader, METRIC_GCP_STORAGE_CLIENT_OPERATIONS)).isEqualTo(0L);
+    }
+  }
+
+  private static long sumMetric(InMemoryMetricReader metricReader, String metricName) {
+    long total = 0L;
+    for (MetricData md : metricReader.collectAllMetrics()) {
+      if (md.getName().equals(metricName)) {
+        for (LongPointData point : md.getLongSumData().getPoints()) {
+          if ("ListBuckets".equals(point.getAttributes().get(KEY_GCP_STORAGE_OPERATION))) {
+            total += point.getValue();
+          }
+        }
+      }
+    }
+    return total;
   }
 
   private static class ReqRespPage extends AbstractPage<Req, Resp, String, ReqRespPage> {
@@ -311,13 +331,20 @@ public class GrpcTransformPageDecoratorTest {
    */
   private static class DataDrivenCallable extends UnaryCallable<Req, Resp> {
     private final ImmutableMap<Req, Resp> data;
+    private final Consumer<Req> onCall;
 
     private DataDrivenCallable(ImmutableMap<Req, Resp> data) {
+      this(data, req -> {});
+    }
+
+    private DataDrivenCallable(ImmutableMap<Req, Resp> data, Consumer<Req> onCall) {
       this.data = data;
+      this.onCall = onCall;
     }
 
     @Override
     public ApiFuture<Resp> futureCall(Req request, ApiCallContext context) {
+      onCall.accept(request);
       if (data.containsKey(request)) {
         return ApiFutures.immediateFuture(data.get(request));
       }

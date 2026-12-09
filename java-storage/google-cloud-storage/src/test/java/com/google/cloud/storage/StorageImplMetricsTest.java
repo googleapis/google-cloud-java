@@ -1025,6 +1025,31 @@ public class StorageImplMetricsTest {
   }
 
   @Test
+  public void grpc_listBuckets_metricsDisabled_matchesMainPagination() throws Exception {
+    CapturingMetricsContextInterceptor interceptor =
+        new CapturingMetricsContextInterceptor("/ListBuckets");
+    List<ListBucketsRequest> capturedRequests = Collections.synchronizedList(new ArrayList<>());
+
+    try (FakeServer server = FakeServer.of(listBucketsService(capturedRequests));
+        GrpcStorageImpl storage = newGrpcStorage(server, false, interceptor)) {
+      Page<Bucket> firstBucketPage = storage.list();
+      Page<Bucket> secondBucketPage = firstBucketPage.getNextPage();
+      assertThat(secondBucketPage).isNotNull();
+      assertThat(bucketNames(secondBucketPage.getValues())).containsExactly("b2");
+      assertThat(secondBucketPage.hasNextPage()).isFalse();
+      // main returns a decorator wrapping a null page here; behavior intentionally unchanged.
+      assertThat(secondBucketPage.getNextPage()).isNotNull();
+      assertListBucketsPageTokens(capturedRequests);
+
+      capturedRequests.clear();
+      assertThat(bucketNames(storage.list().iterateAll())).containsExactly("b1", "b2").inOrder();
+      assertListBucketsPageTokens(capturedRequests);
+      assertThat(interceptor.getCapturedContexts()).containsExactly(null, null, null, null);
+      assertThat(grpcMetricReader.collectAllMetrics()).isEmpty();
+    }
+  }
+
+  @Test
   public void grpc_listBuckets_getNextPage_recordsSingleOperationAndMultipleAttempts()
       throws Exception {
     CapturingMetricsContextInterceptor interceptor =
@@ -1037,8 +1062,10 @@ public class StorageImplMetricsTest {
       Page<Bucket> secondBucketPage = firstBucketPage.getNextPage();
       assertThat(secondBucketPage).isNotNull();
       assertThat(bucketNames(secondBucketPage.getValues())).containsExactly("b2");
+      assertThat(secondBucketPage.hasNextPage()).isFalse();
+      assertThat(secondBucketPage.getNextPage()).isNotNull();
       assertListBucketsPageTokens(capturedRequests);
-      assertFreshContextPerPage(interceptor);
+      assertThat(interceptor.getCapturedContexts()).containsExactly(null, null);
       assertGrpcOperationCount("ListBuckets", STATUS_OK, 1L);
       assertGrpcAttemptCount("ListBuckets", 2L);
     }
@@ -1055,7 +1082,7 @@ public class StorageImplMetricsTest {
         GrpcStorageImpl storage = newGrpcStorage(server, true, interceptor)) {
       assertThat(bucketNames(storage.list().iterateAll())).containsExactly("b1", "b2").inOrder();
       assertListBucketsPageTokens(capturedRequests);
-      assertFreshContextPerPage(interceptor);
+      assertThat(interceptor.getCapturedContexts()).containsExactly(null, null);
       assertGrpcOperationCount("ListBuckets", STATUS_OK, 1L);
       assertGrpcAttemptCount("ListBuckets", 2L);
     }
@@ -1092,16 +1119,7 @@ public class StorageImplMetricsTest {
     try (FakeServer server = FakeServer.of(service);
         GrpcStorageImpl storage = newGrpcStorage(server, true, interceptor)) {
       assertThat(bucketNames(storage.list().iterateAll())).containsExactly("b1", "b2").inOrder();
-      List<StorageMetricsContext> contexts = interceptor.getCapturedContexts();
-      assertThat(contexts).hasSize(3);
-      assertThat(contexts.get(0)).isNotNull();
-      assertThat(contexts.get(1)).isNotNull();
-      assertThat(contexts.get(2)).isNotNull();
-      assertThat(contexts.get(1)).isNotSameInstanceAs(contexts.get(0));
-      assertThat(contexts.get(2)).isNotSameInstanceAs(contexts.get(1));
-      assertThat(contexts.get(0).shouldRecordOperationOnRetrierExit()).isTrue();
-      assertThat(contexts.get(1).shouldRecordOperationOnRetrierExit()).isFalse();
-      assertThat(contexts.get(2).shouldRecordOperationOnRetrierExit()).isFalse();
+      assertThat(interceptor.getCapturedContexts()).containsExactly(null, null, null);
       assertGrpcOperationCount("ListBuckets", STATUS_OK, 1L);
       assertGrpcAttemptCount("ListBuckets", 3L);
       assertThat(
@@ -1180,72 +1198,6 @@ public class StorageImplMetricsTest {
       assertFreshContextPerPage(interceptor);
       assertGrpcOperationCount("ListBuckets", STATUS_OK, 1L);
       assertGrpcAttemptCount("ListBuckets", 2L);
-    }
-  }
-
-  @Test
-  public void grpc_listBuckets_metricsDisabled_getNextPage_matchesMainWithoutMetrics()
-      throws Exception {
-    CapturingMetricsContextInterceptor interceptor =
-        new CapturingMetricsContextInterceptor("/ListBuckets");
-    List<ListBucketsRequest> capturedRequests = Collections.synchronizedList(new ArrayList<>());
-
-    try (FakeServer server = FakeServer.of(listBucketsService(capturedRequests));
-        GrpcStorageImpl storage = newGrpcStorage(server, false, interceptor)) {
-      Page<Bucket> firstBucketPage = storage.list();
-      Page<Bucket> secondBucketPage = firstBucketPage.getNextPage();
-      assertThat(secondBucketPage).isNotNull();
-      assertThat(bucketNames(secondBucketPage.getValues())).containsExactly("b2");
-      assertListBucketsPageTokens(capturedRequests);
-      assertThat(interceptor.getCapturedContexts()).containsExactly(null, null);
-      assertThat(grpcMetricReader.collectAllMetrics()).isEmpty();
-    }
-  }
-
-  @Test
-  public void grpc_listBuckets_metricsDisabled_iterateAll_matchesMainWithoutMetrics()
-      throws Exception {
-    CapturingMetricsContextInterceptor interceptor =
-        new CapturingMetricsContextInterceptor("/ListBuckets");
-    List<ListBucketsRequest> capturedRequests = Collections.synchronizedList(new ArrayList<>());
-
-    try (FakeServer server = FakeServer.of(listBucketsService(capturedRequests));
-        GrpcStorageImpl storage = newGrpcStorage(server, false, interceptor)) {
-      assertThat(bucketNames(storage.list().iterateAll())).containsExactly("b1", "b2").inOrder();
-      assertListBucketsPageTokens(capturedRequests);
-      assertThat(interceptor.getCapturedContexts()).containsExactly(null, null);
-      assertThat(grpcMetricReader.collectAllMetrics()).isEmpty();
-    }
-  }
-
-  @Test
-  public void grpc_listBuckets_lastPage_matchesMainAndIssuesNoExtraRpc() throws Exception {
-    for (boolean metricsEnabled : new boolean[] {true, false}) {
-      grpcMeterProvider.close();
-      grpcMetricReader = InMemoryMetricReader.create();
-      grpcMeterProvider = SdkMeterProvider.builder().registerMetricReader(grpcMetricReader).build();
-      CapturingMetricsContextInterceptor interceptor =
-          new CapturingMetricsContextInterceptor("/ListBuckets");
-
-      try (FakeServer server = FakeServer.of(listBucketsService());
-          GrpcStorageImpl storage = newGrpcStorage(server, metricsEnabled, interceptor)) {
-        Page<Bucket> lastPage = storage.list().getNextPage();
-        assertWithMessage("metricsEnabled=%s", metricsEnabled)
-            .that(lastPage.hasNextPage())
-            .isFalse();
-        // main returns a decorator wrapping a null page here; behavior intentionally unchanged.
-        Page<Bucket> afterLast = lastPage.getNextPage();
-        assertWithMessage("metricsEnabled=%s", metricsEnabled).that(afterLast).isNotNull();
-        assertWithMessage("metricsEnabled=%s", metricsEnabled)
-            .that(interceptor.getInterceptedCallCount())
-            .isEqualTo(2);
-        if (metricsEnabled) {
-          assertGrpcOperationCount("ListBuckets", STATUS_OK, 1L);
-          assertGrpcAttemptCount("ListBuckets", 2L);
-        } else {
-          assertThat(grpcMetricReader.collectAllMetrics()).isEmpty();
-        }
-      }
     }
   }
 
