@@ -561,17 +561,52 @@ public final class ITFastOpenFakeTest {
   }
 
   @Test
-  public void blobReadSession_withANullFastOpenConfig_isAPlainOpen() throws Exception {
-    FakeStorage server = fakeServer(ImmutableMap.of(OPEN, metadataOnly()));
+  public void blobReadSession_withTracing_whenConfigIsRejected_endsReadyAndSessionSpans()
+      throws Exception {
+    FakeStorage server = fakeServer(ImmutableMap.of());
+    TestExporter exporter = new TestExporter();
+    OpenTelemetrySdk otel =
+        OpenTelemetrySdk.builder()
+            .setTracerProvider(
+                SdkTracerProvider.builder()
+                    .addSpanProcessor(SimpleSpanProcessor.create(exporter))
+                    .build())
+            .build();
+
+    try (FakeServer fakeServer = FakeServer.of(server);
+        Storage storage =
+            fakeServer.getGrpcStorageOptions().toBuilder()
+                .setOpenTelemetry(otel)
+                .build()
+                .getService()) {
+      assertThrows(
+          IllegalArgumentException.class,
+          () -> storage.blobReadSession(BLOB_ID, ReadProjectionConfigs.asSeekableChannel()));
+    }
+
+    assertThat(exporter.getExportedSpans().stream().map(SpanData::getName).collect(toList()))
+        .containsExactly(
+            "com.google.cloud.storage.Storage/blobReadSession/ready",
+            "com.google.cloud.storage.Storage/blobReadSession");
+    assertThat(
+            exporter.getExportedSpans().stream()
+                .map(s -> s.getStatus().getStatusCode())
+                .collect(toList()))
+        .containsExactly(StatusCode.ERROR, StatusCode.ERROR);
+  }
+
+  @Test
+  public void blobReadSession_withANullInitialReadConfig_isRejected() throws Exception {
+    FakeStorage server = fakeServer(ImmutableMap.of());
 
     try (FakeServer fakeServer = FakeServer.of(server);
         Storage storage = fakeServer.getGrpcStorageOptions().getService()) {
-      BlobReadSession session =
-          storage.blobReadSession(BLOB_ID, (ReadAsFutureBytes) null).get(5, SECONDS);
-      session.close();
+      assertThrows(
+          NullPointerException.class,
+          () -> storage.blobReadSession(BLOB_ID, (ReadProjectionConfig<?>) null));
     }
 
-    assertThat(requestsReceived).containsExactly(OPEN);
+    assertThat(requestsReceived).isEmpty();
   }
 
   @Test
@@ -584,7 +619,9 @@ public final class ITFastOpenFakeTest {
           assertThrows(
               IllegalArgumentException.class,
               () -> storage.blobReadSession(BLOB_ID, ReadProjectionConfigs.asSeekableChannel()));
-      assertThat(e).hasMessageThat().startsWith("fastOpenConfig must be");
+      assertThat(e)
+          .hasMessageThat()
+          .contains("asFutureBytes(), asFutureByteString() or asChannel()");
     }
 
     assertThat(requestsReceived).isEmpty();
@@ -624,11 +661,10 @@ public final class ITFastOpenFakeTest {
 
     try (FakeServer fakeServer = FakeServer.of(server);
         Storage storage = fakeServer.getGrpcStorageOptions().getService()) {
-      BlobReadSession session =
+      try (BlobReadSession session =
           storage
               .blobReadSession(BLOB_ID, READ_10_TO_20, BlobSourceOption.generationMatch(1))
-              .get(5, SECONDS);
-      session.close();
+              .get(5, SECONDS)) {}
     }
 
     assertThat(requestsReceived).containsExactly(openWithGenerationMatchAndRead);

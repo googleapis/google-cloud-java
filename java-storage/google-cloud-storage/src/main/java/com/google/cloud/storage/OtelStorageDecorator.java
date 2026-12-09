@@ -1476,13 +1476,19 @@ final class OtelStorageDecorator implements Storage {
 
   @Override
   public ApiFuture<BlobReadSession> blobReadSession(BlobId id, BlobSourceOption... options) {
-    return blobReadSession(id, null, options);
+    return blobReadSessionInternal(id, null, options);
   }
 
   @Override
-  public <Projection> ApiFuture<BlobReadSession> blobReadSession(
+  public ApiFuture<BlobReadSession> blobReadSession(
+      BlobId id, ReadProjectionConfig<?> initialReadConfig, BlobSourceOption... options) {
+    requireNonNull(initialReadConfig, "initialReadConfig must be non null");
+    return blobReadSessionInternal(id, initialReadConfig, options);
+  }
+
+  private ApiFuture<BlobReadSession> blobReadSessionInternal(
       BlobId id,
-      @Nullable ReadProjectionConfig<Projection> fastOpenConfig,
+      @Nullable ReadProjectionConfig<?> initialReadConfig,
       BlobSourceOption... options) {
     Span blobReadSessionSpan =
         tracer
@@ -1492,30 +1498,39 @@ final class OtelStorageDecorator implements Storage {
     try (Scope ignore1 = blobReadSessionSpan.makeCurrent()) {
       Context blobReadSessionContext = Context.current();
       Span ready = tracer.spanBuilder(BLOB_READ_SESSION + "/ready").startSpan();
-      ApiFuture<BlobReadSession> blobReadSessionApiFuture =
-          delegate.blobReadSession(id, fastOpenConfig, options);
-      ApiFuture<BlobReadSession> futureDecorated =
-          ApiFutures.transform(
-              blobReadSessionApiFuture,
-              delegate -> {
-                ready.end();
-                return new OtelDecoratingBlobReadSession(
-                    delegate, id, blobReadSessionContext, blobReadSessionSpan);
-              },
-              MoreExecutors.directExecutor());
-      ApiFutures.addCallback(
-          futureDecorated,
-          (OnFailureApiFutureCallback<BlobReadSession>)
-              t -> {
-                blobReadSessionSpan.recordException(t);
-                blobReadSessionSpan.setStatus(StatusCode.ERROR, t.getClass().getSimpleName());
-                blobReadSessionSpan.end();
-                ready.recordException(t);
-                ready.setStatus(StatusCode.ERROR, t.getClass().getSimpleName());
-                ready.end();
-              },
-          MoreExecutors.directExecutor());
-      return futureDecorated;
+      try {
+        ApiFuture<BlobReadSession> blobReadSessionApiFuture =
+            initialReadConfig == null
+                ? delegate.blobReadSession(id, options)
+                : delegate.blobReadSession(id, initialReadConfig, options);
+        ApiFuture<BlobReadSession> futureDecorated =
+            ApiFutures.transform(
+                blobReadSessionApiFuture,
+                delegate -> {
+                  ready.end();
+                  return new OtelDecoratingBlobReadSession(
+                      delegate, id, blobReadSessionContext, blobReadSessionSpan);
+                },
+                MoreExecutors.directExecutor());
+        ApiFutures.addCallback(
+            futureDecorated,
+            (OnFailureApiFutureCallback<BlobReadSession>)
+                t -> {
+                  blobReadSessionSpan.recordException(t);
+                  blobReadSessionSpan.setStatus(StatusCode.ERROR, t.getClass().getSimpleName());
+                  blobReadSessionSpan.end();
+                  ready.recordException(t);
+                  ready.setStatus(StatusCode.ERROR, t.getClass().getSimpleName());
+                  ready.end();
+                },
+            MoreExecutors.directExecutor());
+        return futureDecorated;
+      } catch (Throwable t) {
+        ready.recordException(t);
+        ready.setStatus(StatusCode.ERROR, t.getClass().getSimpleName());
+        ready.end();
+        throw t;
+      }
     } catch (Throwable t) {
       blobReadSessionSpan.recordException(t);
       blobReadSessionSpan.setStatus(StatusCode.ERROR, t.getClass().getSimpleName());

@@ -500,9 +500,9 @@ abstract class AbstractStorageProxy implements Storage {
   }
 
   @Override
-  public <Projection> ApiFuture<BlobReadSession> blobReadSession(
-      BlobId id, ReadProjectionConfig<Projection> fastOpenConfig, BlobSourceOption... options) {
-    return delegate.blobReadSession(id, fastOpenConfig, options);
+  public ApiFuture<BlobReadSession> blobReadSession(
+      BlobId id, ReadProjectionConfig<?> initialReadConfig, BlobSourceOption... options) {
+    return delegate.blobReadSession(id, initialReadConfig, options);
   }
 
   @Override

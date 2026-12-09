@@ -5957,14 +5957,15 @@ public interface Storage extends Service<StorageOptions>, AutoCloseable {
 
   /**
    * Asynchronously set up a new {@link BlobReadSession} for the specified {@link BlobId} and {@code
-   * options}, sending the read described by {@code fastOpenConfig} in the same request that opens
-   * the session ("fast open"). This saves the round trip a separate first read would take.
+   * options}, sending the initial read described by {@code initialReadConfig} in the same request
+   * that opens the session. This saves the round trip a separate first read would take.
    *
    * <p>The first {@link BlobReadSession#readAs(ReadProjectionConfig)} with a config equal to {@code
-   * fastOpenConfig} is given that read; any other {@code readAs} sends a new read. If the fast open
-   * read fails, the error is reported by the returned future or by that first {@code readAs}.
+   * initialReadConfig} is given that read; any other {@code readAs} sends a new read. If the
+   * initial read fails, the error is reported by the returned future or by that first {@code
+   * readAs}.
    *
-   * <h4>Example of reading the first 1 KiB of an object with fast open:</h4>
+   * <h4>Example of reading the first 1 KiB of an object along with opening the session:</h4>
    *
    * <pre>{@code
    * ReadAsFutureBytes first1KiB =
@@ -5976,18 +5977,20 @@ public interface Storage extends Service<StorageOptions>, AutoCloseable {
    * }</pre>
    *
    * @param id the blob to read from
-   * @param fastOpenConfig the read to send with the open, or {@code null} to only open the session.
-   *     Must be {@link ReadProjectionConfigs#asFutureBytes()}, {@link
+   * @param initialReadConfig the read to send with the open. Must be non-null and one of {@link
+   *     ReadProjectionConfigs#asFutureBytes()}, {@link
    *     ReadProjectionConfigs#asFutureByteString()} or {@link ReadProjectionConfigs#asChannel()},
-   *     optionally with a range.
-   * @since 2.77.0 This new api is in preview and is subject to breaking changes.
+   *     optionally with a range. To only open the session without an initial read, use {@link
+   *     #blobReadSession(BlobId, BlobSourceOption...)}.
+   * @throws NullPointerException if {@code initialReadConfig} is {@code null}
+   * @throws IllegalArgumentException if {@code initialReadConfig} is unsupported (for example
+   *     {@link ReadProjectionConfigs#asSeekableChannel()})
+   * @since 2.81.0 This new api is in preview and is subject to breaking changes.
    */
   @BetaApi
   @TransportCompatibility({Transport.GRPC})
-  default <Projection> ApiFuture<BlobReadSession> blobReadSession(
-      BlobId id,
-      @Nullable ReadProjectionConfig<Projection> fastOpenConfig,
-      BlobSourceOption... options) {
+  default ApiFuture<BlobReadSession> blobReadSession(
+      BlobId id, ReadProjectionConfig<?> initialReadConfig, BlobSourceOption... options) {
     return throwGrpcOnly(
         fmtMethodName(
             "blobReadSession", BlobId.class, ReadProjectionConfig.class, BlobSourceOption.class));
