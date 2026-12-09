@@ -13,6 +13,6 @@
   "api_id": "storage.googleapis.com",
   "library_type": "GAPIC_COMBO",
   "codeowner_team": "@googleapis/gcs-team",
-  "issue_tracker": "https://issuetracker.google.com/savedsearches/559782",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=187243\u0026template=1162869",
   "recommended_package": "com.google.cloud.storage"
 }
