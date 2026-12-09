@@ -22,12 +22,14 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
+import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.google.api.core.ApiFuture;
 import com.google.api.gax.core.ExecutorProvider;
+import com.google.api.gax.grpc.GrpcCallContext;
 import com.google.api.gax.retrying.RetrySettings;
 import com.google.cloud.spanner.AbstractResultSet.CloseableIterator;
 import com.google.cloud.spanner.AsyncResultSet.CallbackResponse;
@@ -53,14 +55,22 @@ import io.grpc.Metadata;
 import io.grpc.Status;
 import io.grpc.StatusRuntimeException;
 import io.grpc.protobuf.ProtoUtils;
+import io.opencensus.trace.AttributeValue;
 import io.opencensus.trace.Span;
 import io.opencensus.trace.Tracing;
 import io.opentelemetry.api.OpenTelemetry;
+import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
+import io.opentelemetry.sdk.testing.exporter.InMemorySpanExporter;
+import io.opentelemetry.sdk.trace.SdkTracerProvider;
+import io.opentelemetry.sdk.trace.data.EventData;
+import io.opentelemetry.sdk.trace.data.SpanData;
+import io.opentelemetry.sdk.trace.export.SimpleSpanProcessor;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutionException;
@@ -73,6 +83,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.DoubleSupplier;
 import java.util.function.LongSupplier;
+import java.util.logging.Level;
+import java.util.logging.LogRecord;
 import org.jspecify.annotations.Nullable;
 import org.junit.After;
 import org.junit.Before;
@@ -81,6 +93,7 @@ import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import org.junit.runners.Parameterized.Parameter;
 import org.junit.runners.Parameterized.Parameters;
+import org.mockito.ArgumentCaptor;
 import org.mockito.Mockito;
 
 /** Unit tests for {@link ResumableStreamIterator}. */
@@ -3365,6 +3378,143 @@ public class ResumableStreamIteratorTest {
           retrySettings,
           SpannerStubSettings.newBuilder().executeStreamingSqlSettings().getRetryableCodes(),
           NoopRequestIdCreator.INSTANCE);
+    }
+  }
+
+  @Test
+  @SuppressWarnings("unchecked")
+  public void onErrorAtFinestDoesNotLeakParametersToOpenTelemetryOrOpenCensusSpansOrRetryLogs() {
+    Statement statement =
+        Statement.newBuilder("SELECT * FROM Users WHERE ssn = @ssn")
+            .bind("ssn")
+            .to("123-45-6789")
+            .build();
+    String expectedSqlFragment = "Statement: 'SELECT * FROM Users WHERE ssn = @ssn'";
+    String expectedFinestLogMessage =
+        "Error executing statement: 'SELECT * FROM Users WHERE ssn = @ssn {ssn: 123-45-6789}'";
+
+    InMemorySpanExporter spanExporter = InMemorySpanExporter.create();
+    try (CapturingLogHandler grpcLogs =
+            CapturingLogHandler.install(GrpcStreamIterator.class, Level.FINEST);
+        CapturingLogHandler resumableLogs =
+            CapturingLogHandler.install(ResumableStreamIterator.class, Level.FINE);
+        SdkTracerProvider tracerProvider =
+            SdkTracerProvider.builder()
+                .addSpanProcessor(SimpleSpanProcessor.create(spanExporter))
+                .build()) {
+      when(starter.startStream(Mockito.any(), Mockito.any()))
+          .thenAnswer(
+              invocation -> {
+                SpannerRpc.StreamingCall call = mock(SpannerRpc.StreamingCall.class);
+                when(call.getCallContext()).thenReturn(GrpcCallContext.createDefault());
+                GrpcStreamIterator stream = new GrpcStreamIterator(statement, false, 1, false);
+                stream.setCall(call);
+                stream
+                    .consumer()
+                    .onError(
+                        SpannerExceptionFactory.newSpannerException(
+                            statusWithRetryInfo(errorCodeParameter)));
+                return stream;
+              });
+
+      RetrySettings retrySettings = RetrySettings.newBuilder().setMaxAttempts(2).build();
+
+      // (a) Real OpenTelemetrySpan backed by InMemorySpanExporter.
+      io.opentelemetry.api.trace.Span rawOtelSpan =
+          tracerProvider.get("test").spanBuilder("ExecuteStreamingQuery").startSpan();
+      TraceWrapper otelTracer = mockTracerWithSpan(new OpenTelemetrySpan(rawOtelSpan));
+      List<Long> otelSleeps = new ArrayList<>();
+      initWithLimitAndRetrySettings(Integer.MAX_VALUE, retrySettings, otelTracer, otelSleeps);
+
+      SpannerException otelThrown =
+          assertThrows(SpannerException.class, () -> consume(resumableStreamIterator));
+      assertEquals(errorCodeParameter, otelThrown.getErrorCode());
+      assertThat(otelThrown.getMessage()).contains(expectedSqlFragment);
+      assertThat(otelThrown.getMessage()).doesNotContain("123-45-6789");
+      assertEquals(1, otelSleeps.size());
+
+      assertThat(resumableLogs.getRecords()).hasSize(1);
+      LogRecord retryRecord = resumableLogs.getRecords().get(0);
+      assertEquals(Level.FINE, retryRecord.getLevel());
+      assertEquals("Retryable exception, will sleep and retry", retryRecord.getMessage());
+      assertThat(retryRecord.getThrown()).isNotNull();
+      assertThat(retryRecord.getThrown().getMessage()).contains(expectedSqlFragment);
+      assertThat(retryRecord.getThrown().getMessage()).doesNotContain("123-45-6789");
+
+      assertThat(grpcLogs.getRecords()).hasSize(2);
+      for (LogRecord record : grpcLogs.getRecords()) {
+        assertEquals(Level.FINEST, record.getLevel());
+        assertEquals(expectedFinestLogMessage, record.getMessage());
+        assertThat(record.getThrown()).isNotNull();
+        assertThat(record.getThrown().getMessage()).doesNotContain("123-45-6789");
+      }
+
+      List<SpanData> exportedSpans = spanExporter.getFinishedSpanItems();
+      assertEquals(1, exportedSpans.size());
+      SpanData spanData = exportedSpans.get(0);
+      List<String> eventNames = new ArrayList<>();
+      boolean sawExceptionEvent = false;
+      for (EventData event : spanData.getEvents()) {
+        eventNames.add(event.getName());
+        assertThat(event.getName()).doesNotContain("123-45-6789");
+        event
+            .getAttributes()
+            .forEach(
+                (key, value) -> assertThat(String.valueOf(value)).doesNotContain("123-45-6789"));
+        if ("exception".equals(event.getName())) {
+          sawExceptionEvent = true;
+          String exceptionMessage =
+              event.getAttributes().get(AttributeKey.stringKey("exception.message"));
+          assertThat(exceptionMessage).contains(expectedSqlFragment);
+          assertThat(exceptionMessage).doesNotContain("123-45-6789");
+        }
+      }
+      assertTrue(sawExceptionEvent);
+      assertThat(eventNames).contains("Stream broken. Safe to retry");
+      assertThat(eventNames)
+          .contains(
+              "Stream broken. Not retrying because the maximum number of attempts has been"
+                  + " exhausted");
+
+      // (b) OpenCensusSpan wrapping a mocked OpenCensus Span.
+      Span mockOcSpan = mock(Span.class);
+      TraceWrapper ocTracer = mockTracerWithSpan(new OpenCensusSpan(mockOcSpan));
+      List<Long> ocSleeps = new ArrayList<>();
+      initWithLimitAndRetrySettings(Integer.MAX_VALUE, retrySettings, ocTracer, ocSleeps);
+
+      SpannerException ocThrown =
+          assertThrows(SpannerException.class, () -> consume(resumableStreamIterator));
+      assertEquals(errorCodeParameter, ocThrown.getErrorCode());
+      assertThat(ocThrown.getMessage()).contains(expectedSqlFragment);
+      assertThat(ocThrown.getMessage()).doesNotContain("123-45-6789");
+      assertEquals(1, ocSleeps.size());
+
+      ArgumentCaptor<io.opencensus.trace.Status> statusCaptor =
+          ArgumentCaptor.forClass(io.opencensus.trace.Status.class);
+      verify(mockOcSpan).setStatus(statusCaptor.capture());
+      assertThat(statusCaptor.getValue().getDescription()).contains(expectedSqlFragment);
+      assertThat(statusCaptor.getValue().getDescription()).doesNotContain("123-45-6789");
+
+      ArgumentCaptor<String> annotationDescCaptor = ArgumentCaptor.forClass(String.class);
+      ArgumentCaptor<Map<String, AttributeValue>> annotationAttrsCaptor =
+          ArgumentCaptor.forClass(Map.class);
+      verify(mockOcSpan, atLeastOnce())
+          .addAnnotation(annotationDescCaptor.capture(), annotationAttrsCaptor.capture());
+      assertThat(annotationDescCaptor.getAllValues()).contains("Stream broken. Safe to retry");
+      assertThat(annotationDescCaptor.getAllValues())
+          .contains(
+              "Stream broken. Not retrying because the maximum number of attempts has been"
+                  + " exhausted");
+      for (String desc : annotationDescCaptor.getAllValues()) {
+        assertThat(desc).doesNotContain("123-45-6789");
+      }
+      for (Map<String, AttributeValue> attrs : annotationAttrsCaptor.getAllValues()) {
+        for (AttributeValue val : attrs.values()) {
+          assertThat(String.valueOf(val)).doesNotContain("123-45-6789");
+        }
+      }
+    } finally {
+      spanExporter.reset();
     }
   }
 

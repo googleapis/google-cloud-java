@@ -124,8 +124,10 @@ public class LoggingAppender extends UnsynchronizedAppenderBase<ILoggingEvent> {
   // Using release-please annotations to update DEFAULT_INSTRUMENTATION_VERSION with latest version.
   // See
   // https://github.com/googleapis/release-please/blob/main/docs/customizing.md#updating-arbitrary-files
+  // Keep this file listed in extra-files in release-please-config.json, or release-please
+  // will not update the version below.
   // {x-version-update-start:google-cloud-logging-logback:current}
-  public static final String DEFAULT_INSTRUMENTATION_VERSION = "0.134.1-alpha-SNAPSHOT";
+  public static final String DEFAULT_INSTRUMENTATION_VERSION = "0.153.0-alpha";
   // {x-version-update-end}
   private static boolean instrumentationAdded = false;
   private static final Object instrumentationLock = new Object();
@@ -213,7 +215,8 @@ public class LoggingAppender extends UnsynchronizedAppenderBase<ILoggingEvent> {
    * @param credentialsFile the path to the credentials file.
    */
   @ObsoleteApi(
-      "This method is obsolete because of a potential security risk. Use the setCredentials() method instead")
+      "This method is obsolete because of a potential security risk. Use the setCredentials()"
+          + " method instead")
   public void setCredentialsFile(String credentialsFile) {
     this.credentialsFile = credentialsFile;
   }
@@ -487,7 +490,8 @@ public class LoggingAppender extends UnsynchronizedAppenderBase<ILoggingEvent> {
         } catch (IOException e) {
           throw new RuntimeException(
               String.format(
-                  "Could not read credentials file %s. Please verify that the file exists and is a valid Google credentials file.",
+                  "Could not read credentials file %s. Please verify that the file exists and is a"
+                      + " valid Google credentials file.",
                   credentialsFile),
               e);
         }

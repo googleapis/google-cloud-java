@@ -17,6 +17,15 @@
 package com.google.cloud.dataproc.v1;
 
 import static com.google.cloud.dataproc.v1.SessionControllerClient.ListSessionsPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationExecutorStageSummaryPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationExecutorsPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationJobsPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationNativeSqlQueriesPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationSqlQueriesPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationStageAttemptTasksPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationStageAttemptsPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationStagesPagedResponse;
+import static com.google.cloud.dataproc.v1.SessionControllerClient.SearchSessionSparkApplicationsPagedResponse;
 
 import com.google.api.core.ApiFunction;
 import com.google.api.core.BetaApi;
@@ -166,6 +175,256 @@ public class SessionControllerSettings extends ClientSettings<SessionControllerS
   public OperationCallSettings<DeleteSessionRequest, Session, SessionOperationMetadata>
       deleteSessionOperationSettings() {
     return ((SessionControllerStubSettings) getStubSettings()).deleteSessionOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to searchSessionSparkApplications. */
+  public PagedCallSettings<
+          SearchSessionSparkApplicationsRequest,
+          SearchSessionSparkApplicationsResponse,
+          SearchSessionSparkApplicationsPagedResponse>
+      searchSessionSparkApplicationsSettings() {
+    return ((SessionControllerStubSettings) getStubSettings())
+        .searchSessionSparkApplicationsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to accessSessionSparkApplication. */
+  public UnaryCallSettings<
+          AccessSessionSparkApplicationRequest, AccessSessionSparkApplicationResponse>
+      accessSessionSparkApplicationSettings() {
+    return ((SessionControllerStubSettings) getStubSettings())
+        .accessSessionSparkApplicationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to searchSessionSparkApplicationJobs. */
+  public PagedCallSettings<
+          SearchSessionSparkApplicationJobsRequest,
+          SearchSessionSparkApplicationJobsResponse,
+          SearchSessionSparkApplicationJobsPagedResponse>
+      searchSessionSparkApplicationJobsSettings() {
+    return ((SessionControllerStubSettings) getStubSettings())
+        .searchSessionSparkApplicationJobsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to accessSessionSparkApplicationJob. */
+  public UnaryCallSettings<
+          AccessSessionSparkApplicationJobRequest, AccessSessionSparkApplicationJobResponse>
+      accessSessionSparkApplicationJobSettings() {
+    return ((SessionControllerStubSettings) getStubSettings())
+        .accessSessionSparkApplicationJobSettings();
+  }
+
+  /** Returns the object with the settings used for calls to searchSessionSparkApplicationStages. */
+  public PagedCallSettings<
+          SearchSessionSparkApplicationStagesRequest,
+          SearchSessionSparkApplicationStagesResponse,
+          SearchSessionSparkApplicationStagesPagedResponse>
+      searchSessionSparkApplicationStagesSettings() {
+    return ((SessionControllerStubSettings) getStubSettings())
+        .searchSessionSparkApplicationStagesSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * searchSessionSparkApplicationStageAttempts.
+   */
+  public PagedCallSettings<
+          SearchSessionSparkApplicationStageAttemptsRequest,
+          SearchSessionSparkApplicationStageAttemptsResponse,
+          SearchSessionSparkApplicationStageAttemptsPagedResponse>
+      searchSessionSparkApplicationStageAttemptsSettings() {
+    return ((SessionControllerStubSettings) getStubSettings())
+        .searchSessionSparkApplicationStageAttemptsSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * accessSessionSparkApplicationStageAttempt.
+   */
+  public UnaryCallSettings<
+          AccessSessionSparkApplicationStageAttemptRequest,
+          AccessSessionSparkApplicationStageAttemptResponse>
+      accessSessionSparkApplicationStageAttemptSettings() {
+    return ((SessionControllerStubSettings) getStubSettings())
+        .accessSessionSparkApplicationStageAttemptSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * searchSessionSparkApplicationStageAttemptTasks.
+   */
+  public PagedCallSettings<
+          SearchSessionSparkApplicationStageAttemptTasksRequest,
+          SearchSessionSparkApplicationStageAttemptTasksResponse,
+          SearchSessionSparkApplicationStageAttemptTasksPagedResponse>
+      searchSessionSparkApplicationStageAttemptTasksSettings() {
+    return ((SessionControllerStubSettings) getStubSettings())
+        .searchSessionSparkApplicationStageAttemptTasksSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to searchSessionSparkApplicationExecutors.
+   */
+  public PagedCallSettings<
+          SearchSessionSparkApplicationExecutorsRequest,
+          SearchSessionSparkApplicationExecutorsResponse,
+          SearchSessionSparkApplicationExecutorsPagedResponse>
+      searchSessionSparkApplicationExecutorsSettings() {
+    return ((SessionControllerStubSettings) getStubSettings())
+        .searchSessionSparkApplicationExecutorsSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * searchSessionSparkApplicationExecutorStageSummary.
+   */
+  public PagedCallSettings<
+          SearchSessionSparkApplicationExecutorStageSummaryRequest,
+          SearchSessionSparkApplicationExecutorStageSummaryResponse,
+          SearchSessionSparkApplicationExecutorStageSummaryPagedResponse>
+      searchSessionSparkApplicationExecutorStageSummarySettings() {
+    return ((SessionControllerStubSettings) getStubSettings())
+        .searchSessionSparkApplicationExecutorStageSummarySettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to searchSessionSparkApplicationSqlQueries.
+   */
+  public PagedCallSettings<
+          SearchSessionSparkApplicationSqlQueriesRequest,
+          SearchSessionSparkApplicationSqlQueriesResponse,
+          SearchSessionSparkApplicationSqlQueriesPagedResponse>
+      searchSessionSparkApplicationSqlQueriesSettings() {
+    return ((SessionControllerStubSettings) getStubSettings())
+        .searchSessionSparkApplicationSqlQueriesSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to accessSessionSparkApplicationSqlQuery.
+   */
+  public UnaryCallSettings<
+          AccessSessionSparkApplicationSqlQueryRequest,
+          AccessSessionSparkApplicationSqlQueryResponse>
+      accessSessionSparkApplicationSqlQuerySettings() {
+    return ((SessionControllerStubSettings) getStubSettings())
+        .accessSessionSparkApplicationSqlQuerySettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * accessSessionSparkApplicationSqlSparkPlanGraph.
+   */
+  public UnaryCallSettings<
+          AccessSessionSparkApplicationSqlSparkPlanGraphRequest,
+          AccessSessionSparkApplicationSqlSparkPlanGraphResponse>
+      accessSessionSparkApplicationSqlSparkPlanGraphSettings() {
+    return ((SessionControllerStubSettings) getStubSettings())
+        .accessSessionSparkApplicationSqlSparkPlanGraphSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * accessSessionSparkApplicationStageRddOperationGraph.
+   */
+  public UnaryCallSettings<
+          AccessSessionSparkApplicationStageRddOperationGraphRequest,
+          AccessSessionSparkApplicationStageRddOperationGraphResponse>
+      accessSessionSparkApplicationStageRddOperationGraphSettings() {
+    return ((SessionControllerStubSettings) getStubSettings())
+        .accessSessionSparkApplicationStageRddOperationGraphSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * accessSessionSparkApplicationEnvironmentInfo.
+   */
+  public UnaryCallSettings<
+          AccessSessionSparkApplicationEnvironmentInfoRequest,
+          AccessSessionSparkApplicationEnvironmentInfoResponse>
+      accessSessionSparkApplicationEnvironmentInfoSettings() {
+    return ((SessionControllerStubSettings) getStubSettings())
+        .accessSessionSparkApplicationEnvironmentInfoSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to summarizeSessionSparkApplicationJobs.
+   */
+  public UnaryCallSettings<
+          SummarizeSessionSparkApplicationJobsRequest, SummarizeSessionSparkApplicationJobsResponse>
+      summarizeSessionSparkApplicationJobsSettings() {
+    return ((SessionControllerStubSettings) getStubSettings())
+        .summarizeSessionSparkApplicationJobsSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to summarizeSessionSparkApplicationStages.
+   */
+  public UnaryCallSettings<
+          SummarizeSessionSparkApplicationStagesRequest,
+          SummarizeSessionSparkApplicationStagesResponse>
+      summarizeSessionSparkApplicationStagesSettings() {
+    return ((SessionControllerStubSettings) getStubSettings())
+        .summarizeSessionSparkApplicationStagesSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * summarizeSessionSparkApplicationStageAttemptTasks.
+   */
+  public UnaryCallSettings<
+          SummarizeSessionSparkApplicationStageAttemptTasksRequest,
+          SummarizeSessionSparkApplicationStageAttemptTasksResponse>
+      summarizeSessionSparkApplicationStageAttemptTasksSettings() {
+    return ((SessionControllerStubSettings) getStubSettings())
+        .summarizeSessionSparkApplicationStageAttemptTasksSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * summarizeSessionSparkApplicationExecutors.
+   */
+  public UnaryCallSettings<
+          SummarizeSessionSparkApplicationExecutorsRequest,
+          SummarizeSessionSparkApplicationExecutorsResponse>
+      summarizeSessionSparkApplicationExecutorsSettings() {
+    return ((SessionControllerStubSettings) getStubSettings())
+        .summarizeSessionSparkApplicationExecutorsSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * searchSessionSparkApplicationNativeSqlQueries.
+   */
+  public PagedCallSettings<
+          SearchSessionSparkApplicationNativeSqlQueriesRequest,
+          SearchSessionSparkApplicationNativeSqlQueriesResponse,
+          SearchSessionSparkApplicationNativeSqlQueriesPagedResponse>
+      searchSessionSparkApplicationNativeSqlQueriesSettings() {
+    return ((SessionControllerStubSettings) getStubSettings())
+        .searchSessionSparkApplicationNativeSqlQueriesSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * accessSessionSparkApplicationNativeSqlQuery.
+   */
+  public UnaryCallSettings<
+          AccessSessionSparkApplicationNativeSqlQueryRequest,
+          AccessSessionSparkApplicationNativeSqlQueryResponse>
+      accessSessionSparkApplicationNativeSqlQuerySettings() {
+    return ((SessionControllerStubSettings) getStubSettings())
+        .accessSessionSparkApplicationNativeSqlQuerySettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * accessSessionSparkApplicationNativeBuildInfo.
+   */
+  public UnaryCallSettings<
+          AccessSessionSparkApplicationNativeBuildInfoRequest,
+          AccessSessionSparkApplicationNativeBuildInfoResponse>
+      accessSessionSparkApplicationNativeBuildInfoSettings() {
+    return ((SessionControllerStubSettings) getStubSettings())
+        .accessSessionSparkApplicationNativeBuildInfoSettings();
   }
 
   /** Returns the object with the settings used for calls to setIamPolicy. */
@@ -340,6 +599,240 @@ public class SessionControllerSettings extends ClientSettings<SessionControllerS
     public OperationCallSettings.Builder<DeleteSessionRequest, Session, SessionOperationMetadata>
         deleteSessionOperationSettings() {
       return getStubSettingsBuilder().deleteSessionOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to searchSessionSparkApplications. */
+    public PagedCallSettings.Builder<
+            SearchSessionSparkApplicationsRequest,
+            SearchSessionSparkApplicationsResponse,
+            SearchSessionSparkApplicationsPagedResponse>
+        searchSessionSparkApplicationsSettings() {
+      return getStubSettingsBuilder().searchSessionSparkApplicationsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to accessSessionSparkApplication. */
+    public UnaryCallSettings.Builder<
+            AccessSessionSparkApplicationRequest, AccessSessionSparkApplicationResponse>
+        accessSessionSparkApplicationSettings() {
+      return getStubSettingsBuilder().accessSessionSparkApplicationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to searchSessionSparkApplicationJobs. */
+    public PagedCallSettings.Builder<
+            SearchSessionSparkApplicationJobsRequest,
+            SearchSessionSparkApplicationJobsResponse,
+            SearchSessionSparkApplicationJobsPagedResponse>
+        searchSessionSparkApplicationJobsSettings() {
+      return getStubSettingsBuilder().searchSessionSparkApplicationJobsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to accessSessionSparkApplicationJob. */
+    public UnaryCallSettings.Builder<
+            AccessSessionSparkApplicationJobRequest, AccessSessionSparkApplicationJobResponse>
+        accessSessionSparkApplicationJobSettings() {
+      return getStubSettingsBuilder().accessSessionSparkApplicationJobSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to searchSessionSparkApplicationStages.
+     */
+    public PagedCallSettings.Builder<
+            SearchSessionSparkApplicationStagesRequest,
+            SearchSessionSparkApplicationStagesResponse,
+            SearchSessionSparkApplicationStagesPagedResponse>
+        searchSessionSparkApplicationStagesSettings() {
+      return getStubSettingsBuilder().searchSessionSparkApplicationStagesSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * searchSessionSparkApplicationStageAttempts.
+     */
+    public PagedCallSettings.Builder<
+            SearchSessionSparkApplicationStageAttemptsRequest,
+            SearchSessionSparkApplicationStageAttemptsResponse,
+            SearchSessionSparkApplicationStageAttemptsPagedResponse>
+        searchSessionSparkApplicationStageAttemptsSettings() {
+      return getStubSettingsBuilder().searchSessionSparkApplicationStageAttemptsSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * accessSessionSparkApplicationStageAttempt.
+     */
+    public UnaryCallSettings.Builder<
+            AccessSessionSparkApplicationStageAttemptRequest,
+            AccessSessionSparkApplicationStageAttemptResponse>
+        accessSessionSparkApplicationStageAttemptSettings() {
+      return getStubSettingsBuilder().accessSessionSparkApplicationStageAttemptSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * searchSessionSparkApplicationStageAttemptTasks.
+     */
+    public PagedCallSettings.Builder<
+            SearchSessionSparkApplicationStageAttemptTasksRequest,
+            SearchSessionSparkApplicationStageAttemptTasksResponse,
+            SearchSessionSparkApplicationStageAttemptTasksPagedResponse>
+        searchSessionSparkApplicationStageAttemptTasksSettings() {
+      return getStubSettingsBuilder().searchSessionSparkApplicationStageAttemptTasksSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * searchSessionSparkApplicationExecutors.
+     */
+    public PagedCallSettings.Builder<
+            SearchSessionSparkApplicationExecutorsRequest,
+            SearchSessionSparkApplicationExecutorsResponse,
+            SearchSessionSparkApplicationExecutorsPagedResponse>
+        searchSessionSparkApplicationExecutorsSettings() {
+      return getStubSettingsBuilder().searchSessionSparkApplicationExecutorsSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * searchSessionSparkApplicationExecutorStageSummary.
+     */
+    public PagedCallSettings.Builder<
+            SearchSessionSparkApplicationExecutorStageSummaryRequest,
+            SearchSessionSparkApplicationExecutorStageSummaryResponse,
+            SearchSessionSparkApplicationExecutorStageSummaryPagedResponse>
+        searchSessionSparkApplicationExecutorStageSummarySettings() {
+      return getStubSettingsBuilder().searchSessionSparkApplicationExecutorStageSummarySettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * searchSessionSparkApplicationSqlQueries.
+     */
+    public PagedCallSettings.Builder<
+            SearchSessionSparkApplicationSqlQueriesRequest,
+            SearchSessionSparkApplicationSqlQueriesResponse,
+            SearchSessionSparkApplicationSqlQueriesPagedResponse>
+        searchSessionSparkApplicationSqlQueriesSettings() {
+      return getStubSettingsBuilder().searchSessionSparkApplicationSqlQueriesSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to accessSessionSparkApplicationSqlQuery.
+     */
+    public UnaryCallSettings.Builder<
+            AccessSessionSparkApplicationSqlQueryRequest,
+            AccessSessionSparkApplicationSqlQueryResponse>
+        accessSessionSparkApplicationSqlQuerySettings() {
+      return getStubSettingsBuilder().accessSessionSparkApplicationSqlQuerySettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * accessSessionSparkApplicationSqlSparkPlanGraph.
+     */
+    public UnaryCallSettings.Builder<
+            AccessSessionSparkApplicationSqlSparkPlanGraphRequest,
+            AccessSessionSparkApplicationSqlSparkPlanGraphResponse>
+        accessSessionSparkApplicationSqlSparkPlanGraphSettings() {
+      return getStubSettingsBuilder().accessSessionSparkApplicationSqlSparkPlanGraphSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * accessSessionSparkApplicationStageRddOperationGraph.
+     */
+    public UnaryCallSettings.Builder<
+            AccessSessionSparkApplicationStageRddOperationGraphRequest,
+            AccessSessionSparkApplicationStageRddOperationGraphResponse>
+        accessSessionSparkApplicationStageRddOperationGraphSettings() {
+      return getStubSettingsBuilder().accessSessionSparkApplicationStageRddOperationGraphSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * accessSessionSparkApplicationEnvironmentInfo.
+     */
+    public UnaryCallSettings.Builder<
+            AccessSessionSparkApplicationEnvironmentInfoRequest,
+            AccessSessionSparkApplicationEnvironmentInfoResponse>
+        accessSessionSparkApplicationEnvironmentInfoSettings() {
+      return getStubSettingsBuilder().accessSessionSparkApplicationEnvironmentInfoSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to summarizeSessionSparkApplicationJobs.
+     */
+    public UnaryCallSettings.Builder<
+            SummarizeSessionSparkApplicationJobsRequest,
+            SummarizeSessionSparkApplicationJobsResponse>
+        summarizeSessionSparkApplicationJobsSettings() {
+      return getStubSettingsBuilder().summarizeSessionSparkApplicationJobsSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * summarizeSessionSparkApplicationStages.
+     */
+    public UnaryCallSettings.Builder<
+            SummarizeSessionSparkApplicationStagesRequest,
+            SummarizeSessionSparkApplicationStagesResponse>
+        summarizeSessionSparkApplicationStagesSettings() {
+      return getStubSettingsBuilder().summarizeSessionSparkApplicationStagesSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * summarizeSessionSparkApplicationStageAttemptTasks.
+     */
+    public UnaryCallSettings.Builder<
+            SummarizeSessionSparkApplicationStageAttemptTasksRequest,
+            SummarizeSessionSparkApplicationStageAttemptTasksResponse>
+        summarizeSessionSparkApplicationStageAttemptTasksSettings() {
+      return getStubSettingsBuilder().summarizeSessionSparkApplicationStageAttemptTasksSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * summarizeSessionSparkApplicationExecutors.
+     */
+    public UnaryCallSettings.Builder<
+            SummarizeSessionSparkApplicationExecutorsRequest,
+            SummarizeSessionSparkApplicationExecutorsResponse>
+        summarizeSessionSparkApplicationExecutorsSettings() {
+      return getStubSettingsBuilder().summarizeSessionSparkApplicationExecutorsSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * searchSessionSparkApplicationNativeSqlQueries.
+     */
+    public PagedCallSettings.Builder<
+            SearchSessionSparkApplicationNativeSqlQueriesRequest,
+            SearchSessionSparkApplicationNativeSqlQueriesResponse,
+            SearchSessionSparkApplicationNativeSqlQueriesPagedResponse>
+        searchSessionSparkApplicationNativeSqlQueriesSettings() {
+      return getStubSettingsBuilder().searchSessionSparkApplicationNativeSqlQueriesSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * accessSessionSparkApplicationNativeSqlQuery.
+     */
+    public UnaryCallSettings.Builder<
+            AccessSessionSparkApplicationNativeSqlQueryRequest,
+            AccessSessionSparkApplicationNativeSqlQueryResponse>
+        accessSessionSparkApplicationNativeSqlQuerySettings() {
+      return getStubSettingsBuilder().accessSessionSparkApplicationNativeSqlQuerySettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * accessSessionSparkApplicationNativeBuildInfo.
+     */
+    public UnaryCallSettings.Builder<
+            AccessSessionSparkApplicationNativeBuildInfoRequest,
+            AccessSessionSparkApplicationNativeBuildInfoResponse>
+        accessSessionSparkApplicationNativeBuildInfoSettings() {
+      return getStubSettingsBuilder().accessSessionSparkApplicationNativeBuildInfoSettings();
     }
 
     /** Returns the builder for the settings used for calls to setIamPolicy. */

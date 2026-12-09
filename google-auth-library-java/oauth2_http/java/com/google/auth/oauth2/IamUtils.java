@@ -91,7 +91,7 @@ class IamUtils {
   private static final LoggerProvider LOGGER_PROVIDER = LoggerProvider.forClazz(IamUtils.class);
 
   // Following guidance for IAM retries:
-  // https://cloud.google.com/iam/docs/retry-strategy#errors-to-retry
+  // https://docs.cloud.google.com/iam/docs/retry-strategy#errors-to-retry
   static final Set<Integer> IAM_RETRYABLE_STATUS_CODES =
       new HashSet<>(Arrays.asList(500, 502, 503, 504));
 
@@ -504,7 +504,8 @@ class IamUtils {
    * @return IdToken issed to the serviceAccount
    * @throws IOException if the IdToken cannot be issued.
    * @see <a
-   *     href="https://cloud.google.com/iam/credentials/reference/rest/v1/projects.serviceAccounts/generateIdToken">...</a>
+   *     href="https://docs.cloud.google.com/iam/docs/reference/credentials/rest/v1/projects.serviceAccounts/generateIdToken">IAM
+   *     Credentials API: generateIdToken</a>
    */
   static IdToken getIdToken(
       String idTokenUrl,

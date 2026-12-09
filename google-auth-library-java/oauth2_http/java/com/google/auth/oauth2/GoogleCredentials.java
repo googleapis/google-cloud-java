@@ -168,6 +168,9 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
    *
    * @return the credentials instance.
    * @throws IOException if the credentials cannot be created in the current environment.
+   * @see <a
+   *     href="https://docs.cloud.google.com/docs/authentication/application-default-credentials#order">Application
+   *     Default Credentials search order</a>
    */
   public static GoogleCredentials getApplicationDefault() throws IOException {
     return getApplicationDefault(OAuth2Utils.HTTP_TRANSPORT_FACTORY);
@@ -183,8 +186,12 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
    * <ol>
    *   <li>Credentials file pointed to by the {@code GOOGLE_APPLICATION_CREDENTIALS} environment
    *       variable
-   *   <li>Credentials provided by the Google Cloud SDK {@code gcloud auth application-default
-   *       login} command
+   *   <li>Credentials provided by the Google Cloud SDK.
+   *       <ol>
+   *         <li>{@code gcloud auth application-default login} for user account credentials.
+   *         <li>{@code gcloud auth application-default login --impersonate-service-account} for
+   *             impersonated service account credentials.
+   *       </ol>
    *   <li>Google App Engine built-in credentials
    *   <li>Google Cloud Shell built-in credentials
    *   <li>Google Compute Engine built-in credentials
@@ -194,6 +201,9 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
    *     tokens.
    * @return the credentials instance.
    * @throws IOException if the credentials cannot be created in the current environment.
+   * @see <a
+   *     href="https://docs.cloud.google.com/docs/authentication/application-default-credentials#order">Application
+   *     Default Credentials search order</a>
    */
   public static GoogleCredentials getApplicationDefault(HttpTransportFactory transportFactory)
       throws IOException {
@@ -210,11 +220,11 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
    * used without validation on your side.
    *
    * <p>If you know that you will be loading credential configurations of a specific type, it is
-   * recommended to use a credential-type-specific `fromStream()` method. This will ensure that an
-   * unexpected credential type with potential for malicious intent is not loaded unintentionally.
-   * You might still have to do validation for certain credential types. Please follow the
-   * recommendation for that method. For example, if you want to load only service accounts, you can
-   * use: <code>
+   * recommended to use a credential-type-specific {@code fromStream()} method. This will ensure
+   * that an unexpected credential type with potential for malicious intent is not loaded
+   * unintentionally. You might still have to do validation for certain credential types. Please
+   * follow the recommendation for that method. For example, if you want to load only service
+   * accounts, you can use: <code>
    *  GoogleCredentials credentials = ServiceAccountCredentials.fromStream(json);
    * </code>. See {@link ServiceAccountCredentials#fromStream(InputStream, HttpTransportFactory)}.
    *
@@ -225,14 +235,18 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
    * <p>Regardless of the method used, it is always your responsibility to validate configurations
    * received from external sources.
    *
-   * <p>See the {@see <a
-   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>}
+   * <p>See the <a
+   * href="https://docs.cloud.google.com/docs/authentication/client-libraries#external-credentials">documentation</a>
    * for more details.
    *
    * <p>Returns credentials defined by a JSON file stream.
    *
-   * <p>The stream can contain a Service Account key file in JSON format from the Google Developers
-   * Console or a stored user credential using the format supported by the Cloud SDK.
+   * <p>The stream can contain a JSON credential configuration for any supported type: {@link
+   * ServiceAccountCredentials} ({@code service_account}), {@link UserCredentials} ({@code
+   * authorized_user}), {@link ExternalAccountCredentials} ({@code external_account}), {@link
+   * ExternalAccountAuthorizedUserCredentials} ({@code external_account_authorized_user}), {@link
+   * ImpersonatedCredentials} ({@code impersonated_service_account}), or {@link GdchCredentials}
+   * ({@code gdch_service_account}).
    *
    * @param credentialsStream the stream with the credential definition.
    * @return the credential defined by the credentialsStream.
@@ -277,11 +291,11 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
    * used without validation on your side.
    *
    * <p>If you know that you will be loading credential configurations of a specific type, it is
-   * recommended to use a credential-type-specific `fromStream()` method. This will ensure that an
-   * unexpected credential type with potential for malicious intent is not loaded unintentionally.
-   * You might still have to do validation for certain credential types. Please follow the
-   * recommendation for that method. For example, if you want to load only service accounts, you can
-   * use: <code>
+   * recommended to use a credential-type-specific {@code fromStream()} method. This will ensure
+   * that an unexpected credential type with potential for malicious intent is not loaded
+   * unintentionally. You might still have to do validation for certain credential types. Please
+   * follow the recommendation for that method. For example, if you want to load only service
+   * accounts, you can use: <code>
    *  GoogleCredentials credentials = ServiceAccountCredentials.fromStream(json);
    * </code>. See {@link ServiceAccountCredentials#fromStream(InputStream, HttpTransportFactory)}.
    *
@@ -292,16 +306,22 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
    * <p>Regardless of the method used, it is always your responsibility to validate configurations
    * received from external sources.
    *
-   * <p>See the {@see <a
-   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>}
+   * <p>See the <a
+   * href="https://docs.cloud.google.com/docs/authentication/client-libraries#external-credentials">documentation</a>
    * for more details.
    *
    * <p>Returns credentials defined by a JSON file stream.
    *
-   * <p>The stream can contain a Service Account key file in JSON format from the Google Developers
-   * Console or a stored user credential using the format supported by the Cloud SDK.
+   * <p>The stream can contain a JSON credential configuration for any supported type: {@link
+   * ServiceAccountCredentials} ({@code service_account}), {@link UserCredentials} ({@code
+   * authorized_user}), {@link ExternalAccountCredentials} ({@code external_account}), {@link
+   * ExternalAccountAuthorizedUserCredentials} ({@code external_account_authorized_user}), {@link
+   * ImpersonatedCredentials} ({@code impersonated_service_account}), or {@link GdchCredentials}
+   * ({@code gdch_service_account}).
    *
    * @param credentialsStream the stream with the credential definition.
+   * @param transportFactory HTTP transport factory, creates the transport used to get access
+   *     tokens.
    * @return the credential defined by the credentialsStream.
    * @throws IOException if the credential cannot be created from the stream.
    */
@@ -352,10 +372,19 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
   /**
    * Creates a credential with the provided quota project.
    *
-   * @param quotaProject the quota project to set on the credential
+   * <p>Pass {@code null} to clear any existing quota project so that the {@code
+   * x-goog-user-project} header is not sent, for example when Application Default Credentials
+   * inherit a workstation quota project whose API is not enabled or when billing should follow the
+   * resource project. See <a href="https://docs.cloud.google.com/docs/quotas/set-quota-project">Set
+   * the quota project</a> and <a
+   * href="https://docs.cloud.google.com/sdk/gcloud/reference/auth/application-default/login#--disable-quota-project">{@code
+   * gcloud auth application-default login --disable-quota-project}</a>.
+   *
+   * @param quotaProject the quota project to set on the credential, or {@code null} to clear the
+   *     quota project
    * @return credential with the provided quota project
    */
-  public GoogleCredentials createWithQuotaProject(String quotaProject) {
+  public GoogleCredentials createWithQuotaProject(@Nullable String quotaProject) {
     return this.toBuilder().setQuotaProjectId(quotaProject).build();
   }
 
@@ -429,16 +458,18 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
    * Constructor with an explicit access token and quotaProjectId.
    *
    * <p>Defaults to {@link Credentials#GOOGLE_DEFAULT_UNIVERSE} ({@code googleapis.com}). Callers
-   * with an access token for a non-default universe domain should use {@link #create(String,
-   * AccessToken)} (or {@link #newBuilder()} with {@link Builder#setAccessToken(AccessToken)} and
-   * {@link Builder#setUniverseDomain(String)}) to specify the universe domain explicitly.
+   * with an access token for a non-default universe domain should use {@link
+   * #create(String,AccessToken)} (or {@link #newBuilder()} with {@link
+   * GoogleCredentials.Builder#setAccessToken} and {@link
+   * GoogleCredentials.Builder#setUniverseDomain(String)}) to specify the universe domain
+   * explicitly.
    *
    * @param accessToken initial or temporary access token
    * @param quotaProjectId a quotaProjectId, a project id to be used for billing purposes
-   * @deprecated Use {@link #GoogleCredentials(Builder)} for subclasses, or {@link #newBuilder()}
-   *     with {@link Builder#setAccessToken(AccessToken)} and {@link
-   *     Builder#setQuotaProjectId(String)} (and {@link Builder#setUniverseDomain(String)} for a
-   *     non-default universe domain).
+   * @deprecated Use {@link #GoogleCredentials(GoogleCredentials.Builder)} for subclasses, or {@link
+   *     #newBuilder()} with {@link GoogleCredentials.Builder#setAccessToken} and {@link
+   *     GoogleCredentials.Builder#setQuotaProjectId} (and {@link
+   *     GoogleCredentials.Builder#setUniverseDomain(String)} for a non-default universe domain).
    */
   @Deprecated
   protected GoogleCredentials(@Nullable AccessToken accessToken, @Nullable String quotaProjectId) {
@@ -452,8 +483,8 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
    * Constructor with explicit access token.
    *
    * <p>Defaults to {@link Credentials#GOOGLE_DEFAULT_UNIVERSE} ({@code googleapis.com}). Callers
-   * with an access token for a non-default universe domain should use {@link #create(String,
-   * AccessToken)} to specify the universe domain explicitly.
+   * with an access token for a non-default universe domain should use {@link
+   * #create(String,AccessToken)} to specify the universe domain explicitly.
    *
    * @param accessToken initial or temporary access token
    * @deprecated Use {@link #create(AccessToken)} for {@code googleapis.com}, or {@link
@@ -465,8 +496,8 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
   }
 
   /**
-   * Constructor that relies on a {@link Builder} to provide all the necessary field values for
-   * initialization.
+   * Constructor that relies on a {@link GoogleCredentials.Builder} to provide all the necessary
+   * field values for initialization.
    *
    * @param builder an instance of a builder
    */
@@ -489,14 +520,18 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
    * Constructor with explicit access token and refresh margins.
    *
    * <p>Defaults to {@link Credentials#GOOGLE_DEFAULT_UNIVERSE} ({@code googleapis.com}). Callers
-   * with an access token for a non-default universe domain should use {@link #create(String,
-   * AccessToken)} (or {@link #newBuilder()} with {@link Builder#setAccessToken(AccessToken)} and
-   * {@link Builder#setUniverseDomain(String)}) to specify the universe domain explicitly.
+   * with an access token for a non-default universe domain should use {@link
+   * #create(String,AccessToken)} (or {@link #newBuilder()} with {@link
+   * GoogleCredentials.Builder#setAccessToken} and {@link
+   * GoogleCredentials.Builder#setUniverseDomain(String)}) to specify the universe domain
+   * explicitly.
    *
    * @param accessToken initial or temporary access token
-   * @deprecated Use {@link #GoogleCredentials(Builder)} for subclasses, or {@link #newBuilder()}
-   *     with {@link Builder#setAccessToken(AccessToken)} and {@link
-   *     Builder#setUniverseDomain(String)} for a non-default universe domain.
+   * @param refreshMargin margin before expiration to trigger an asynchronous refresh
+   * @param expirationMargin margin before expiration to treat the token as expired
+   * @deprecated Use {@link #GoogleCredentials(GoogleCredentials.Builder)} for subclasses, or {@link
+   *     #newBuilder()} with {@link GoogleCredentials.Builder#setAccessToken} and {@link
+   *     GoogleCredentials.Builder#setUniverseDomain(String)} for a non-default universe domain.
    */
   @Deprecated
   protected GoogleCredentials(
@@ -655,14 +690,14 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
    *   <li>principal - Identity used for the credential
    * </ul>
    *
-   * Unknown field values (i.e. null) are not included in the mapping (e.g. ComputeCredentials may
-   * not know the principal value until after a call to MDS is made and the field will be excluded
-   * if `getCredentialInfo` is called prior to retrieving that value). A new map of the fields is
-   * created on every time this method is called as fields may be updated throughout the Credential
-   * lifecycle. This mapping is intended to provide information about the Credential that is created
-   * via ADC. Some fields may not be known if a Credential is directly created (e.g.
-   * `ServiceAccountCredential.fromStream(InputStream)` may not know the source of the file stream).
-   * These fields are populated on a best effort basis.
+   * Unknown field values (i.e. null) are not included in the mapping (e.g. {@link
+   * ComputeEngineCredentials} may not know the principal value until after a call to MDS is made
+   * and the field will be excluded if {@link #getCredentialInfo()} is called prior to retrieving
+   * that value). A new map of the fields is created every time this method is called as fields may
+   * be updated throughout the Credential lifecycle. This mapping is intended to provide information
+   * about the Credential that is created via ADC. Some fields may not be known if a Credential is
+   * directly created (e.g. {@link ServiceAccountCredentials#fromStream(InputStream)} may not know
+   * the source of the file stream). These fields are populated on a best effort basis.
    *
    * @return ImmutableMap of information regarding how the Credential was initialized
    */

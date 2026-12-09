@@ -3463,4 +3463,217 @@ public class ConnectionOptionsTest {
     assertEquals("custom.example", parsed.get("explicitSpannerUniverseDomain"));
     assertEquals("custom.example", parsed.get("explicitStubUniverseDomain"));
   }
+
+  @Test
+  public void testGetChannelProviderNameNormalization() throws Throwable {
+    String baseUri =
+        "cloudspanner:/projects/test-project-123/instances/test-instance/databases/test-database";
+    runWithSystemPropertyDisabled(
+        ConnectionOptions.ENABLE_CHANNEL_PROVIDER_SYSTEM_PROPERTY,
+        () -> {
+          ConnectionOptions omitted =
+              ConnectionOptions.newBuilder()
+                  .setUri(baseUri + "?usePlainText=true")
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          assertNull(omitted.getChannelProviderName());
+          assertNull(omitted.getChannelProvider());
+
+          ConnectionOptions emptyUri =
+              ConnectionOptions.newBuilder()
+                  .setUri(baseUri + "?usePlainText=true;channelProvider=")
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          assertNull(emptyUri.getChannelProviderName());
+          assertNull(emptyUri.getChannelProvider());
+
+          ConnectionOptions emptyProgrammatic =
+              ConnectionOptions.newBuilder()
+                  .setUri(baseUri + "?usePlainText=true")
+                  .setConnectionPropertyValue(
+                      ConnectionPropertyValue.of(ConnectionProperties.CHANNEL_PROVIDER, ""))
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          assertNull(emptyProgrammatic.getChannelProviderName());
+          assertNull(emptyProgrammatic.getChannelProvider());
+        });
+
+    runWithSystemPropertyEnabled(
+        ConnectionOptions.ENABLE_CHANNEL_PROVIDER_SYSTEM_PROPERTY,
+        () -> {
+          ConnectionOptions valid =
+              ConnectionOptions.newBuilder()
+                  .setUri(
+                      baseUri
+                          + "?usePlainText=true;channelProvider="
+                          + TestChannelProvider.class.getName())
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          assertEquals(TestChannelProvider.class.getName(), valid.getChannelProviderName());
+
+          ConnectionOptions whitespace =
+              ConnectionOptions.newBuilder()
+                  .setUri(baseUri + "?usePlainText=true;channelProvider=   ")
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          assertEquals("   ", whitespace.getChannelProviderName());
+
+          ConnectionOptions overriddenToEmpty =
+              ConnectionOptions.newBuilder()
+                  .setUri(
+                      baseUri
+                          + "?usePlainText=true;channelProvider="
+                          + TestChannelProvider.class.getName())
+                  .setConnectionPropertyValue(
+                      ConnectionPropertyValue.of(ConnectionProperties.CHANNEL_PROVIDER, ""))
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          assertNull(overriddenToEmpty.getChannelProviderName());
+          assertNull(overriddenToEmpty.getChannelProvider());
+        });
+  }
+
+  @Test
+  public void testGetGrpcInterceptorProviderNameNormalization() throws Throwable {
+    String baseUri =
+        "cloudspanner:/projects/test-project-123/instances/test-instance/databases/test-database";
+    runWithSystemPropertyDisabled(
+        ConnectionOptions.ENABLE_GRPC_INTERCEPTOR_PROVIDER_SYSTEM_PROPERTY,
+        () -> {
+          ConnectionOptions omitted =
+              ConnectionOptions.newBuilder()
+                  .setUri(baseUri + "?usePlainText=true")
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          assertNull(omitted.getGrpcInterceptorProviderName());
+          assertNull(omitted.getGrpcInterceptorProvider());
+
+          ConnectionOptions emptyUri =
+              ConnectionOptions.newBuilder()
+                  .setUri(baseUri + "?usePlainText=true;grpc_interceptor_provider=")
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          assertNull(emptyUri.getGrpcInterceptorProviderName());
+          assertNull(emptyUri.getGrpcInterceptorProvider());
+
+          ConnectionOptions emptyProgrammatic =
+              ConnectionOptions.newBuilder()
+                  .setUri(baseUri + "?usePlainText=true")
+                  .setConnectionPropertyValue(
+                      ConnectionPropertyValue.of(
+                          ConnectionProperties.GRPC_INTERCEPTOR_PROVIDER, ""))
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          assertNull(emptyProgrammatic.getGrpcInterceptorProviderName());
+          assertNull(emptyProgrammatic.getGrpcInterceptorProvider());
+        });
+
+    runWithSystemPropertyEnabled(
+        ConnectionOptions.ENABLE_GRPC_INTERCEPTOR_PROVIDER_SYSTEM_PROPERTY,
+        () -> {
+          String providerName =
+              GrpcInterceptorProviderTest.TestGrpcInterceptorProvider.class.getName();
+          ConnectionOptions valid =
+              ConnectionOptions.newBuilder()
+                  .setUri(baseUri + "?usePlainText=true;grpc_interceptor_provider=" + providerName)
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          assertEquals(providerName, valid.getGrpcInterceptorProviderName());
+
+          ConnectionOptions whitespace =
+              ConnectionOptions.newBuilder()
+                  .setUri(baseUri + "?usePlainText=true;grpc_interceptor_provider=   ")
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          assertEquals("   ", whitespace.getGrpcInterceptorProviderName());
+        });
+  }
+
+  @Test
+  public void testDefaultSequenceKindUriValidation() {
+    String baseUri =
+        "cloudspanner:/projects/test-project/instances/test-instance/databases/test-db";
+
+    for (String valid :
+        new String[] {
+          "",
+          "bit_reversed_positive",
+          "BIT_REVERSED_POSITIVE",
+          "bit_reversed_positive_v2",
+          "_CUSTOM_KIND_2"
+        }) {
+      ConnectionOptions options =
+          ConnectionOptions.newBuilder()
+              .setUri(baseUri + "?defaultSequenceKind=" + valid)
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertEquals(
+          valid,
+          options
+              .getInitialConnectionPropertyValues()
+              .get(ConnectionProperties.DEFAULT_SEQUENCE_KIND.getKey())
+              .getValue());
+    }
+
+    // Programmatic override takes precedence over explicit empty URI value.
+    ConnectionOptions overriddenEmpty =
+        ConnectionOptions.newBuilder()
+            .setUri(baseUri + ";defaultSequenceKind=")
+            .setConnectionPropertyValue(
+                ConnectionProperties.DEFAULT_SEQUENCE_KIND, "bit_reversed_positive")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    assertEquals(
+        "bit_reversed_positive",
+        overriddenEmpty
+            .getInitialConnectionPropertyValues()
+            .get(ConnectionProperties.DEFAULT_SEQUENCE_KIND.getKey())
+            .getValue());
+
+    String[] invalidValues =
+        new String[] {
+          "bit_reversed_positive', enable_drop_protection=false, version_retention_period='1h",
+          "bit_reversed_positive%27%2C%20enable_drop_protection%3Dfalse",
+          "1_invalid",
+          "bit-reversed",
+          "bit_reversed_positivé",
+          " bit_reversed_positive "
+        };
+    for (String invalid : invalidValues) {
+      SpannerException exception =
+          assertThrows(
+              "Expected invalid URI defaultSequenceKind to fail: " + invalid,
+              SpannerException.class,
+              () ->
+                  ConnectionOptions.newBuilder()
+                      .setUri(baseUri + "?defaultSequenceKind=" + invalid)
+                      .setCredentials(NoCredentials.getInstance())
+                      .build());
+      assertEquals(ErrorCode.INVALID_ARGUMENT, exception.getErrorCode());
+
+      // lenient=true must not bypass validation of known properties.
+      SpannerException lenientException =
+          assertThrows(
+              SpannerException.class,
+              () ->
+                  ConnectionOptions.newBuilder()
+                      .setUri(baseUri + "?lenient=true;defaultSequenceKind=" + invalid)
+                      .setCredentials(NoCredentials.getInstance())
+                      .build());
+      assertEquals(ErrorCode.INVALID_ARGUMENT, lenientException.getErrorCode());
+
+      // Invalid URI value must still fail closed even when a programmatic override is set.
+      SpannerException overrideException =
+          assertThrows(
+              SpannerException.class,
+              () ->
+                  ConnectionOptions.newBuilder()
+                      .setConnectionPropertyValue(
+                          ConnectionProperties.DEFAULT_SEQUENCE_KIND, "bit_reversed_positive")
+                      .setUri(baseUri + "?defaultSequenceKind=" + invalid)
+                      .setCredentials(NoCredentials.getInstance())
+                      .build());
+      assertEquals(ErrorCode.INVALID_ARGUMENT, overrideException.getErrorCode());
+    }
+  }
 }

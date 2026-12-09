@@ -39,9 +39,8 @@ import org.checkerframework.checker.nullness.qual.NonNull;
  * An interface for Google Cloud BigQuery.
  *
  * <p>Provides synchronous operations to manage BigQuery resources ({@link Dataset}, {@link Table},
- * {@link Model}, {@link Routine}), run SQL queries ({@link #query(QueryJobConfiguration,
- * JobOption...)}), submit and monitor asynchronous {@link Job}s, and ingest data ({@link #writer},
- * {@link #insertAll}).
+ * {@link Model}, {@link Routine}), run SQL queries ({@link #query}), submit and monitor
+ * asynchronous {@link Job}s, and ingest data ({@link #writer}, {@link #insertAll}).
  *
  * <p>Typically, create one {@code BigQuery} instance per application via {@link
  * BigQueryOptions#getService()} and reuse it across threads. Call {@link #close()} on application
@@ -350,7 +349,7 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
     /**
      * Returns an option to specify the dataset's fields to be returned by the RPC call. If this
      * option is not provided all dataset's fields are returned. {@code DatasetOption.fields} can be
-     * used to specify only the fields of interest. {@link Dataset#getDatasetId()} is always
+     * used to specify only the fields of interest. {@link DatasetInfo#getDatasetId()} is always
      * returned, even if not specified.
      */
     public static DatasetOption fields(DatasetField... fields) {
@@ -486,8 +485,9 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
     /**
      * Returns an option to specify the table's fields to be returned by the RPC call. If this
      * option is not provided all table's fields are returned. {@code TableOption.fields} can be
-     * used to specify only the fields of interest. {@link Table#getTableId()} and type (which is
-     * part of {@link Table#getDefinition()}) are always returned, even if not specified.
+     * used to specify only the fields of interest. {@link TableInfo#getTableId()} and type (which
+     * is part of {@link com.google.cloud.bigquery.TableInfo#getDefinition()
+     * TableInfo#getDefinition()}) are always returned, even if not specified.
      */
     public static TableOption fields(TableField... fields) {
       return new TableOption(
@@ -649,10 +649,11 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
     /**
      * Returns an option to specify the job's fields to be returned by the RPC call. If this option
      * is not provided all job's fields are returned. {@code JobListOption.fields()} can be used to
-     * specify only the fields of interest. {@link Job#getJobId()}, {@link JobStatus#getState()},
-     * {@link JobStatus#getError()} as well as type-specific configuration (e.g. {@link
-     * QueryJobConfiguration#getQuery()} for Query Jobs) are always returned, even if not specified.
-     * {@link JobField#SELF_LINK} and {@link JobField#ETAG} can not be selected when listing jobs.
+     * specify only the fields of interest. {@link JobInfo#getJobId()}, {@link
+     * JobStatus#getState()}, {@link JobStatus#getError()} as well as type-specific configuration
+     * (e.g. {@link QueryJobConfiguration#getQuery()} for Query Jobs) are always returned, even if
+     * not specified. {@link JobField#SELF_LINK} and {@link JobField#ETAG} can not be selected when
+     * listing jobs.
      */
     public static JobListOption fields(JobField... fields) {
       return new JobListOption(
@@ -673,7 +674,7 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
     /**
      * Returns an option to specify the job's fields to be returned by the RPC call. If this option
      * is not provided all job's fields are returned. {@code JobOption.fields()} can be used to
-     * specify only the fields of interest. {@link Job#getJobId()} as well as type-specific
+     * specify only the fields of interest. {@link JobInfo#getJobId()} as well as type-specific
      * configuration (e.g. {@link QueryJobConfiguration#getQuery()} for Query Jobs) are always
      * returned, even if not specified.
      */
@@ -966,8 +967,8 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
 
   /**
    * Lists the project's datasets. This method returns partial information on each dataset: ({@link
-   * Dataset#getDatasetId()}, {@link Dataset#getFriendlyName()} and {@link
-   * Dataset#getGeneratedId()}). To get complete information use {@link #getDataset}.
+   * DatasetInfo#getDatasetId()}, {@link DatasetInfo#getFriendlyName()} and {@link
+   * DatasetInfo#getGeneratedId()}). To get complete information use {@link #getDataset}.
    *
    * <p>Example of listing datasets, specifying the page size.
    *
@@ -994,8 +995,8 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
 
   /**
    * Lists the datasets in the provided project. This method returns partial information on each
-   * dataset: ({@link Dataset#getDatasetId()}, {@link Dataset#getFriendlyName()} and {@link
-   * Dataset#getGeneratedId()}). To get complete information use either {@link #getDataset}.
+   * dataset: ({@link DatasetInfo#getDatasetId()}, {@link DatasetInfo#getFriendlyName()} and {@link
+   * DatasetInfo#getGeneratedId()}). To get complete information use either {@link #getDataset}.
    *
    * <p>Example of listing datasets in a project, specifying the page size.
    *
@@ -1307,9 +1308,10 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
 
   /**
    * Lists the tables in the dataset. This method returns partial information on each table: ({@link
-   * Table#getTableId()}, {@link Table#getFriendlyName()}, {@link Table#getGeneratedId()} and type,
-   * which is part of {@link Table#getDefinition()}). To get complete information use either {@link
-   * #getTable}.
+   * TableInfo#getTableId()}, {@link TableInfo#getFriendlyName()}, {@link
+   * TableInfo#getGeneratedId()} and type, which is part of {@link
+   * com.google.cloud.bigquery.TableInfo#getDefinition() TableInfo#getDefinition()}). To get
+   * complete information use either {@link #getTable}.
    *
    * <p>Example of listing the tables in a dataset, specifying the page size.
    *
@@ -1327,9 +1329,10 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
 
   /**
    * Lists the tables in the dataset. This method returns partial information on each table: ({@link
-   * Table#getTableId()}, {@link Table#getFriendlyName()}, {@link Table#getGeneratedId()} and type,
-   * which is part of {@link Table#getDefinition()}). To get complete information use either {@link
-   * #getTable}.
+   * TableInfo#getTableId()}, {@link TableInfo#getFriendlyName()}, {@link
+   * TableInfo#getGeneratedId()} and type, which is part of {@link
+   * com.google.cloud.bigquery.TableInfo#getDefinition() TableInfo#getDefinition()}). To get
+   * complete information use either {@link #getTable}.
    *
    * <p>Example of listing the tables in a dataset.
    *
@@ -1483,7 +1486,7 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
 
   /**
    * Returns the requested job or {@code null} if not found. If the location of the job is not "US"
-   * or "EU", {@link #getJob(JobId, JobOption...)} must be used instead.
+   * or "EU", {@link #getJob(JobId, BigQuery.JobOption[])} must be used instead.
    *
    * <p>Example of getting a job.
    *
@@ -1587,8 +1590,8 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
   /**
    * Runs the query associated with the request, using an internally-generated random JobId.
    *
-   * <p>If the location of the job is not "US" or "EU", {@link #query(QueryJobConfiguration, JobId,
-   * JobOption...)} must be used instead.
+   * <p>If the location of the job is not "US" or "EU", specify the job location via {@link
+   * #query(QueryJobConfiguration, JobId, BigQuery.JobOption[])} instead.
    *
    * <p>This method cannot be used in conjuction with {@link QueryJobConfiguration#dryRun()}
    * queries. Since dry-run queries are not actually executed, there's no way to retrieve results.
@@ -1626,8 +1629,8 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
    * <p>This method cannot be used in conjunction with {@link QueryJobConfiguration#dryRun()}
    * queries. Since dry-run queries are not actually executed, there's no way to retrieve results.
    *
-   * <p>See {@link #query(QueryJobConfiguration, JobOption...)} for examples on populating a {@link
-   * QueryJobConfiguration}.
+   * <p>See {@link #query(QueryJobConfiguration, BigQuery.JobOption[])} for examples on populating a
+   * {@link QueryJobConfiguration}.
    *
    * @throws BigQueryException upon failure
    * @throws InterruptedException if the current thread gets interrupted while waiting for the query
@@ -1715,8 +1718,8 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
    * <p>This method cannot be used in conjunction with {@link QueryJobConfiguration#dryRun()}
    * queries. Since dry-run queries are not actually executed, there's no way to retrieve results.
    *
-   * <p>See {@link #query(QueryJobConfiguration, JobOption...)} for examples on populating a {@link
-   * QueryJobConfiguration}.
+   * <p>See {@link #query(QueryJobConfiguration, BigQuery.JobOption[])} for examples on populating a
+   * {@link QueryJobConfiguration}.
    *
    * @throws BigQueryException upon failure
    * @throws InterruptedException if the current thread gets interrupted while waiting for the query

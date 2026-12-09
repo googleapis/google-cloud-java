@@ -44,6 +44,8 @@ import com.google.api.gax.rpc.testing.FakeMtlsProvider;
 import com.google.auth.mtls.CertificateSourceUnavailableException;
 import com.google.auth.mtls.MtlsProvider;
 import java.io.IOException;
+import java.lang.reflect.Field;
+import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -55,9 +57,14 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.atomic.AtomicReference;
+import javax.net.ssl.SSLSocket;
+import javax.net.ssl.SSLSocketFactory;
+import org.conscrypt.Conscrypt;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.api.parallel.ResourceLock;
+import org.junit.jupiter.api.parallel.Resources;
 import org.mockito.Mockito;
 
 class InstantiatingHttpJsonChannelProviderTest extends AbstractMtlsTransportChannelTest {
@@ -591,6 +598,55 @@ class InstantiatingHttpJsonChannelProviderTest extends AbstractMtlsTransportChan
     NetHttpTransport.Builder result =
         HttpJsonConscryptUtils.configureConscryptSecurityProvider(builder);
     assertThat(result).isSameInstanceAs(builder);
+  }
+
+  @Test
+  @ResourceLock(Resources.SYSTEM_PROPERTIES)
+  void testCreateHttpTransport_withMtls_disabledBySystemProperty_skipsConscrypt() throws Exception {
+    String previous = System.getProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY);
+    try {
+      System.setProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY, "true");
+      Mockito.when(certificateBasedAccess.useMtlsClientCertificate()).thenReturn(true);
+      MtlsProvider mtlsProvider =
+          new FakeMtlsProvider(FakeMtlsProvider.createTestMtlsKeyStore(), "", false);
+      InstantiatingHttpJsonChannelProvider channelProvider =
+          InstantiatingHttpJsonChannelProvider.newBuilder()
+              .setEndpoint(DEFAULT_ENDPOINT)
+              .setMtlsProvider(mtlsProvider)
+              .setCertificateBasedAccess(certificateBasedAccess)
+              .setHeaderProvider(Collections::emptyMap)
+              .setExecutor(Runnable::run)
+              .build();
+
+      NetHttpTransport transport = (NetHttpTransport) channelProvider.createHttpTransport();
+      assertThat(transport.isMtls()).isTrue();
+      SSLSocketFactory socketFactory = getSslSocketFactory(transport);
+      assertThat(socketFactory).isNotNull();
+      try (Socket socket = socketFactory.createSocket()) {
+        assertThat(socket).isInstanceOf(SSLSocket.class);
+        assertThat(Conscrypt.isConscrypt((SSLSocket) socket)).isFalse();
+      }
+    } finally {
+      restoreSystemProperty(HttpJsonConscryptUtils.DISABLE_CONSCRYPT_PROPERTY, previous);
+    }
+  }
+
+  /**
+   * Reads {@link NetHttpTransport}'s package-private {@code sslSocketFactory} field via reflection
+   * because {@code NetHttpTransport} does not expose a getter for it.
+   */
+  private static SSLSocketFactory getSslSocketFactory(NetHttpTransport transport) throws Exception {
+    Field field = NetHttpTransport.class.getDeclaredField("sslSocketFactory");
+    field.setAccessible(true);
+    return (SSLSocketFactory) field.get(transport);
+  }
+
+  private static void restoreSystemProperty(String key, String previousValue) {
+    if (previousValue == null) {
+      System.clearProperty(key);
+    } else {
+      System.setProperty(key, previousValue);
+    }
   }
 
   @Override
