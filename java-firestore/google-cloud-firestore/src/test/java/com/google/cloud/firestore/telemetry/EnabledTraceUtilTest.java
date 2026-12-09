@@ -16,21 +16,20 @@
 package com.google.cloud.firestore.telemetry;
 
 import static com.google.common.truth.Truth.assertThat;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
 
 import com.google.cloud.firestore.FirestoreOpenTelemetryOptions;
 import com.google.cloud.firestore.FirestoreOptions;
 import io.grpc.CallOptions;
-import io.grpc.Channel;
 import io.grpc.ClientCall;
-import io.grpc.ClientInterceptor;
-import io.grpc.ManagedChannelBuilder;
+import io.grpc.ManagedChannel;
 import io.grpc.Metadata;
 import io.grpc.MethodDescriptor;
+import io.grpc.Server;
+import io.grpc.ServerCall;
+import io.grpc.ServerServiceDefinition;
 import io.grpc.Status;
+import io.grpc.inprocess.InProcessChannelBuilder;
+import io.grpc.inprocess.InProcessServerBuilder;
 import io.opentelemetry.api.GlobalOpenTelemetry;
 import io.opentelemetry.api.trace.Span;
 import io.opentelemetry.api.trace.TracerProvider;
@@ -43,12 +42,13 @@ import io.opentelemetry.sdk.trace.export.SimpleSpanProcessor;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import org.junit.Before;
 import org.junit.Test;
-import org.mockito.ArgumentCaptor;
 
 public class EnabledTraceUtilTest {
   @Before
@@ -223,93 +223,145 @@ public class EnabledTraceUtilTest {
   }
 
   @Test
-  public void grpcChannelConfiguratorPreservesClientSpanInOnMessageWithoutOuterSpan() {
+  public void grpcChannelConfiguratorPreservesClientSpanInOnMessageWithoutOuterSpan()
+      throws Exception {
     InMemorySpanExporter spanExporter = InMemorySpanExporter.create();
-    OpenTelemetrySdk openTelemetrySdk =
-        OpenTelemetrySdk.builder()
-            .setTracerProvider(
-                SdkTracerProvider.builder()
-                    .addSpanProcessor(SimpleSpanProcessor.create(spanExporter))
-                    .build())
+    EnabledTraceUtil traceUtil = createEnabledTraceUtil(spanExporter);
+    MethodDescriptor<String, String> method = batchGetDocumentsMethod();
+    List<Boolean> spanValidAfterEachOnMessage = new ArrayList<>();
+    String serverName = InProcessServerBuilder.generateName();
+    Server server =
+        startInProcessStreamingServer(
+            serverName,
+            method,
+            serverCall -> {
+              serverCall.sendMessage("response-1");
+              spanValidAfterEachOnMessage.add(Span.current().getSpanContext().isValid());
+              serverCall.sendMessage("response-2");
+              spanValidAfterEachOnMessage.add(Span.current().getSpanContext().isValid());
+              serverCall.close(Status.OK, new Metadata());
+            });
+    ManagedChannel channel =
+        traceUtil
+            .getChannelConfigurator()
+            .apply(InProcessChannelBuilder.forName(serverName).directExecutor())
             .build();
-    FirestoreOptions firestoreOptions =
-        getBaseOptions()
-            .setOpenTelemetryOptions(
-                FirestoreOpenTelemetryOptions.newBuilder()
-                    .setOpenTelemetry(openTelemetrySdk)
-                    .build())
-            .build();
-    EnabledTraceUtil traceUtil = new EnabledTraceUtil(firestoreOptions);
 
-    ClientInterceptor interceptor = captureChannelInterceptor(traceUtil);
-    AtomicReference<ClientCall.Listener<String>> serverListener = new AtomicReference<>();
-    Channel fakeChannel = createFakeChannel(serverListener);
+    try {
+      assertThat(Span.current().getSpanContext().isValid()).isFalse();
+      AtomicReference<Status> closedStatus = new AtomicReference<>();
+      ClientCall<String, String> call = channel.newCall(method, CallOptions.DEFAULT);
+      call.start(
+          new ClientCall.Listener<String>() {
+            int messageCount = 0;
 
-    ClientCall<String, String> call =
-        interceptor.interceptCall(batchGetDocumentsMethod(), CallOptions.DEFAULT, fakeChannel);
-    call.start(
-        new ClientCall.Listener<String>() {
-          @Override
-          public void onMessage(String message) {
-            traceUtil.currentSpan().addEvent("BatchGetDocuments: First response received");
-          }
-        },
-        new Metadata());
+            @Override
+            public void onMessage(String message) {
+              messageCount++;
+              if (messageCount == 1) {
+                traceUtil.currentSpan().addEvent("BatchGetDocuments: First response received");
+              } else {
+                traceUtil
+                    .currentSpan()
+                    .addEvent("BatchGetDocuments: Completed with " + messageCount + " responses.");
+              }
+            }
 
-    serverListener.get().onMessage("response");
-    serverListener.get().onClose(Status.OK, new Metadata());
+            @Override
+            public void onClose(Status status, Metadata trailers) {
+              closedStatus.set(status);
+            }
+          },
+          new Metadata());
+      call.request(2);
+      call.sendMessage("request");
+      call.halfClose();
+
+      assertThat(Span.current().getSpanContext().isValid()).isFalse();
+      assertThat(spanValidAfterEachOnMessage).containsExactly(false, false);
+      assertThat(closedStatus.get().isOk()).isTrue();
+    } finally {
+      channel.shutdownNow();
+      server.shutdownNow();
+    }
 
     List<SpanData> spans = spanExporter.getFinishedSpanItems();
     assertThat(spans).hasSize(1);
     assertThat(spans.get(0).getName()).isEqualTo("google.firestore.v1.Firestore/BatchGetDocuments");
     List<String> eventNames =
         spans.get(0).getEvents().stream().map(EventData::getName).collect(Collectors.toList());
-    assertThat(eventNames).contains("BatchGetDocuments: First response received");
+    assertThat(eventNames)
+        .containsAtLeast(
+            "BatchGetDocuments: First response received",
+            "BatchGetDocuments: Completed with 2 responses.");
   }
 
   @Test
-  public void grpcChannelConfiguratorRestoresOuterSpanAfterOnMessage() {
+  public void grpcChannelConfiguratorRestoresOuterSpanAfterOnMessage() throws Exception {
     InMemorySpanExporter spanExporter = InMemorySpanExporter.create();
-    OpenTelemetrySdk openTelemetrySdk =
-        OpenTelemetrySdk.builder()
-            .setTracerProvider(
-                SdkTracerProvider.builder()
-                    .addSpanProcessor(SimpleSpanProcessor.create(spanExporter))
-                    .build())
+    EnabledTraceUtil traceUtil = createEnabledTraceUtil(spanExporter);
+    MethodDescriptor<String, String> method = batchGetDocumentsMethod();
+    List<String> spanIdAfterEachOnMessage = new ArrayList<>();
+    String serverName = InProcessServerBuilder.generateName();
+    Server server =
+        startInProcessStreamingServer(
+            serverName,
+            method,
+            serverCall -> {
+              serverCall.sendMessage("response-1");
+              spanIdAfterEachOnMessage.add(Span.current().getSpanContext().getSpanId());
+              serverCall.sendMessage("response-2");
+              spanIdAfterEachOnMessage.add(Span.current().getSpanContext().getSpanId());
+            });
+    ManagedChannel channel =
+        traceUtil
+            .getChannelConfigurator()
+            .apply(InProcessChannelBuilder.forName(serverName).directExecutor())
             .build();
-    FirestoreOptions firestoreOptions =
-        getBaseOptions()
-            .setOpenTelemetryOptions(
-                FirestoreOpenTelemetryOptions.newBuilder()
-                    .setOpenTelemetry(openTelemetrySdk)
-                    .build())
-            .build();
-    EnabledTraceUtil traceUtil = new EnabledTraceUtil(firestoreOptions);
-
-    ClientInterceptor interceptor = captureChannelInterceptor(traceUtil);
-    AtomicReference<ClientCall.Listener<String>> serverListener = new AtomicReference<>();
-    Channel fakeChannel = createFakeChannel(serverListener);
 
     TraceUtil.Span outerSpan = traceUtil.startSpan("DocumentReference.Get");
     String outerSpanId;
     try (TraceUtil.Scope ignored = outerSpan.makeCurrent()) {
       outerSpanId = Span.current().getSpanContext().getSpanId();
-      ClientCall<String, String> call =
-          interceptor.interceptCall(batchGetDocumentsMethod(), CallOptions.DEFAULT, fakeChannel);
+      AtomicReference<Status> closedStatus = new AtomicReference<>();
+      AtomicReference<String> spanIdInOnClose = new AtomicReference<>();
+      ClientCall<String, String> call = channel.newCall(method, CallOptions.DEFAULT);
       call.start(
           new ClientCall.Listener<String>() {
+            int messageCount = 0;
+
             @Override
             public void onMessage(String message) {
-              traceUtil.currentSpan().addEvent("BatchGetDocuments: First response received");
+              messageCount++;
+              if (messageCount == 1) {
+                traceUtil.currentSpan().addEvent("BatchGetDocuments: First response received");
+              } else {
+                throw new RuntimeException("simulated onMessage failure");
+              }
+            }
+
+            @Override
+            public void onClose(Status status, Metadata trailers) {
+              closedStatus.set(status);
+              spanIdInOnClose.set(Span.current().getSpanContext().getSpanId());
             }
           },
           new Metadata());
+      call.request(2);
+      call.sendMessage("request");
+      call.halfClose();
 
-      serverListener.get().onMessage("response");
       assertThat(Span.current().getSpanContext().getSpanId()).isEqualTo(outerSpanId);
-      serverListener.get().onClose(Status.OK, new Metadata());
+      assertThat(spanIdAfterEachOnMessage).containsExactly(outerSpanId, outerSpanId);
+      assertThat(closedStatus.get().getCode()).isEqualTo(Status.Code.CANCELLED);
+      assertThat(closedStatus.get().getCause())
+          .hasMessageThat()
+          .isEqualTo("simulated onMessage failure");
+      assertThat(spanIdInOnClose.get()).isEqualTo(outerSpanId);
     } finally {
       outerSpan.end();
+      channel.shutdownNow();
+      server.shutdownNow();
     }
 
     List<SpanData> spans = spanExporter.getFinishedSpanItems();
@@ -325,50 +377,51 @@ public class EnabledTraceUtilTest {
     assertThat(eventNames).contains("BatchGetDocuments: First response received");
   }
 
-  /** Captures the gRPC {@link ClientInterceptor} registered by {@link EnabledTraceUtil}. */
-  @SuppressWarnings({"rawtypes", "unchecked"})
-  private static ClientInterceptor captureChannelInterceptor(EnabledTraceUtil traceUtil) {
-    ManagedChannelBuilder channelBuilder = mock(ManagedChannelBuilder.class);
-    when(channelBuilder.intercept(any(ClientInterceptor[].class))).thenReturn(channelBuilder);
-    traceUtil.getChannelConfigurator().apply(channelBuilder);
-    ArgumentCaptor<ClientInterceptor> captor = ArgumentCaptor.forClass(ClientInterceptor.class);
-    verify(channelBuilder).intercept(captor.capture());
-    return captor.getValue();
+  /** Creates an {@link EnabledTraceUtil} backed by the given {@link InMemorySpanExporter}. */
+  private EnabledTraceUtil createEnabledTraceUtil(InMemorySpanExporter spanExporter) {
+    OpenTelemetrySdk openTelemetrySdk =
+        OpenTelemetrySdk.builder()
+            .setTracerProvider(
+                SdkTracerProvider.builder()
+                    .addSpanProcessor(SimpleSpanProcessor.create(spanExporter))
+                    .build())
+            .build();
+    FirestoreOptions firestoreOptions =
+        getBaseOptions()
+            .setOpenTelemetryOptions(
+                FirestoreOpenTelemetryOptions.newBuilder()
+                    .setOpenTelemetry(openTelemetrySdk)
+                    .build())
+            .build();
+    return new EnabledTraceUtil(firestoreOptions);
   }
 
-  /** Creates a fake gRPC {@link Channel} that records the listener passed to {@code start}. */
-  private static Channel createFakeChannel(
-      AtomicReference<ClientCall.Listener<String>> serverListener) {
-    return new Channel() {
-      @Override
-      @SuppressWarnings("unchecked")
-      public <RequestT, ResponseT> ClientCall<RequestT, ResponseT> newCall(
-          MethodDescriptor<RequestT, ResponseT> methodDescriptor, CallOptions callOptions) {
-        return new ClientCall<RequestT, ResponseT>() {
-          @Override
-          public void start(Listener<ResponseT> responseListener, Metadata headers) {
-            serverListener.set((Listener<String>) responseListener);
-          }
-
-          @Override
-          public void request(int numMessages) {}
-
-          @Override
-          public void cancel(String message, Throwable cause) {}
-
-          @Override
-          public void halfClose() {}
-
-          @Override
-          public void sendMessage(RequestT message) {}
-        };
-      }
-
-      @Override
-      public String authority() {
-        return "firestore.googleapis.com:443";
-      }
-    };
+  /** Starts an in-process gRPC server invoking {@code onHalfClose} when the client half-closes. */
+  private static Server startInProcessStreamingServer(
+      String serverName,
+      MethodDescriptor<String, String> method,
+      Consumer<ServerCall<String, String>> onHalfClose)
+      throws Exception {
+    ServerServiceDefinition serviceDefinition =
+        ServerServiceDefinition.builder("google.firestore.v1.Firestore")
+            .addMethod(
+                method,
+                (serverCall, headers) -> {
+                  serverCall.sendHeaders(new Metadata());
+                  serverCall.request(1);
+                  return new ServerCall.Listener<String>() {
+                    @Override
+                    public void onHalfClose() {
+                      onHalfClose.accept(serverCall);
+                    }
+                  };
+                })
+            .build();
+    return InProcessServerBuilder.forName(serverName)
+        .directExecutor()
+        .addService(serviceDefinition)
+        .build()
+        .start();
   }
 
   /** Builds a minimal server-streaming {@link MethodDescriptor} for {@code BatchGetDocuments}. */
