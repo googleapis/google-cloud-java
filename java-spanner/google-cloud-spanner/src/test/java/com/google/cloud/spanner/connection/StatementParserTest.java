@@ -2304,13 +2304,24 @@ public class StatementParserTest {
     assertFalse(mixedClientAndServerHint.hasReturningClause());
 
     String trimmedHintedQuery = parser.removeCommentsAndTrim("/*@ force_index=idx */ SELECT 1");
+    assertEquals("/*@ force_index=idx */ SELECT 1", trimmedHintedQuery);
     assertTrue(parser.isQuery(trimmedHintedQuery));
     assertFalse(parser.isUpdateStatement(trimmedHintedQuery));
 
     String trimmedHintedUpdate =
         parser.removeCommentsAndTrim("/*@ x.y='*/ SELECT 1 /*' */ DELETE FROM t");
+    assertEquals("/*@ x.y='*/ SELECT 1 /*' */ DELETE FROM t", trimmedHintedUpdate);
     assertTrue(parser.isUpdateStatement(trimmedHintedUpdate));
     assertFalse(parser.isQuery(trimmedHintedUpdate));
+
+    assertFalse(parser.isQuery("@ /* unterminated"));
+    assertFalse(parser.isUpdateStatement("@ /* unterminated"));
+
+    ParsedStatement returningColumnAfterEarlierHint =
+        parser.parse(
+            Statement.of("DELETE FROM t /*@ force_index=idx */ WHERE t.returning * 2 = 4"));
+    assertEquals(StatementType.UPDATE, returningColumnAfterEarlierHint.getType());
+    assertFalse(returningColumnAfterEarlierHint.hasReturningClause());
 
     ParsedStatement realReturningAfterHint =
         parser.parse(Statement.of("DELETE FROM t /*@ force_index='*/ SELECT 1 /*' */ RETURNING *"));
@@ -2334,6 +2345,11 @@ public class StatementParserTest {
     assertEquals(
         "SELECT * FROM t /*@ force_index='*/ ? /*' */ WHERE id = $1",
         paramInfo.sqlWithNamedParameters);
+
+    assertEquals(
+        ImmutableSet.of("$2"),
+        ((PostgreSQLStatementParser) parser)
+            .getQueryParameters("SELECT * FROM t /*@ force_index='*/ $1 /*' */ WHERE id = $2"));
 
     SpannerException unterminatedTrailingComment =
         assertThrows(SpannerException.class, () -> parser.removeCommentsAndTrim("SELECT 1 /*"));
@@ -2367,7 +2383,7 @@ public class StatementParserTest {
   }
 
   @Test
-  public void testGoogleSqlStatementHintEscapesAndClientSide() {
+  public void testStatementHintEscapesAndClientSide() {
     String hintedSet =
         dialect == Dialect.POSTGRESQL
             ? "/*@ STATEMENT_TAG='x' */ SET AUTOCOMMIT=false"
@@ -2392,6 +2408,15 @@ public class StatementParserTest {
               SpannerException.class,
               () -> parser.parse(Statement.of("@{STATEMENT_TAG='\\' } DELETE FROM t")));
       assertEquals(ErrorCode.INVALID_ARGUMENT, unclosedEscape.getErrorCode());
+
+      assertEquals("SELECT 1", parser.removeCommentsAndTrim("/*@ comment 'unclosed */ SELECT 1"));
+      ParsedStatement blockCommentWithAt =
+          parser.parse(Statement.of("/*@ comment 'unclosed */ SELECT 1"));
+      assertEquals(StatementType.QUERY, blockCommentWithAt.getType());
+
+      String spoofedGoogleSqlHint = "@{x.y='} SELECT 1 {'} DELETE FROM t";
+      assertFalse(parser.isQuery(spoofedGoogleSqlHint));
+      assertTrue(parser.isUpdateStatement(spoofedGoogleSqlHint));
     }
   }
 

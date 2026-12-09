@@ -34,10 +34,6 @@ import java.util.Map.Entry;
 
 /** A simple parser for extracting statement hints from SQL strings. */
 class StatementHintParser {
-  private static final char[] GOOGLE_SQL_START_HINT_TOKENS = new char[] {'@', '{'};
-  private static final char[] GOOGLE_SQL_END_HINT_TOKENS = new char[] {'}'};
-  private static final String POSTGRESQL_START_HINT = "/*@";
-  private static final String POSTGRESQL_END_HINT = "*/";
   private static final String STATEMENT_TAG_HINT_NAME = "STATEMENT_TAG";
   private static final String RPC_PRIORITY_HINT_NAME = "RPC_PRIORITY";
   private static final ImmutableSet<String> CLIENT_SIDE_STATEMENT_HINT_NAMES =
@@ -57,13 +53,8 @@ class StatementHintParser {
 
   StatementHintParser(
       ImmutableSet<String> clientSideStatementHintNames, Dialect dialect, String sql) {
-    SimpleParser parser =
-        new SimpleParser(
-            dialect,
-            sql,
-            /* pos= */ 0,
-            /* treatHintCommentsAsTokens= */ dialect == Dialect.POSTGRESQL);
-    this.hasStatementHints = peekStartHint(parser);
+    SimpleParser parser = new SimpleParser(dialect, sql);
+    this.hasStatementHints = parser.peekStartHint();
     if (this.hasStatementHints) {
       Tuple<String, Map<String, String>> hints = extract(parser, clientSideStatementHintNames);
       this.sqlWithoutClientSideHints = hints.x();
@@ -71,36 +62,6 @@ class StatementHintParser {
     } else {
       this.sqlWithoutClientSideHints = sql;
       this.hints = NO_HINTS;
-    }
-  }
-
-  private static boolean peekStartHint(SimpleParser parser) {
-    if (parser.getDialect() == Dialect.POSTGRESQL) {
-      return parser.peekPrefix(POSTGRESQL_START_HINT);
-    }
-    return parser.peekTokens(GOOGLE_SQL_START_HINT_TOKENS);
-  }
-
-  private static void eatStartHint(SimpleParser parser) {
-    if (parser.getDialect() == Dialect.POSTGRESQL) {
-      parser.eatPrefix(POSTGRESQL_START_HINT);
-    } else {
-      parser.eatTokens(GOOGLE_SQL_START_HINT_TOKENS);
-    }
-  }
-
-  private static boolean peekEndHint(SimpleParser parser) {
-    if (parser.getDialect() == Dialect.POSTGRESQL) {
-      return parser.peekPrefix(POSTGRESQL_END_HINT);
-    }
-    return parser.peekTokens(GOOGLE_SQL_END_HINT_TOKENS);
-  }
-
-  private static void eatEndHint(SimpleParser parser) {
-    if (parser.getDialect() == Dialect.POSTGRESQL) {
-      parser.eatPrefix(POSTGRESQL_END_HINT);
-    } else {
-      parser.eatTokens(GOOGLE_SQL_END_HINT_TOKENS);
     }
   }
 
@@ -162,7 +123,7 @@ class StatementHintParser {
     int removedHintsLength = 0;
     boolean allClientSideHints = true;
     // This method is only called if the parser has hints, so it is safe to ignore this result.
-    eatStartHint(parser);
+    parser.eatStartHint();
     ImmutableMap.Builder<String, String> builder = ImmutableMap.builder();
     boolean endOfHints = false;
     while (parser.hasMoreTokens()) {
@@ -185,7 +146,7 @@ class StatementHintParser {
       } else {
         allClientSideHints = false;
       }
-      endOfHints = peekEndHint(parser);
+      endOfHints = parser.peekEndHint();
       if (!endOfHints && !parser.eatToken(',')) {
         return Tuple.of(parser.getSql(), NO_HINTS);
       }
@@ -203,7 +164,7 @@ class StatementHintParser {
     if (!endOfHints) {
       return Tuple.of(parser.getSql(), NO_HINTS);
     }
-    eatEndHint(parser);
+    parser.eatEndHint();
     if (allClientSideHints) {
       // Only client-side hints found. Remove the entire hint block.
       updatedSql =

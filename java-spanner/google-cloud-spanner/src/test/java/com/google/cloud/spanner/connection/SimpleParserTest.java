@@ -25,6 +25,7 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import com.google.cloud.spanner.Dialect;
+import com.google.common.base.Strings;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
@@ -270,7 +271,9 @@ public class SimpleParserTest {
       assertEquals(" DELETE FROM t", skipHint("/*@ x.y='*/ SELECT 1 /*' */ DELETE FROM t"));
       assertEquals(" DELETE FROM t", skipHint("/*@ /* nested */ x='1' */ DELETE FROM t"));
       assertEquals(" DELETE FROM t", skipHint("/*@ /*@ x='*/ */ SELECT 1 /*' */ DELETE FROM t"));
+      assertEquals(" DELETE FROM t", skipHint("/*@    x='1'    */ DELETE FROM t"));
       assertEquals("", skipHint("/*@ x='y'"));
+      assertEquals("", skipHint("/*@ x='y'   "));
       assertEquals("", skipHint("/*@ x='1' * / DELETE FROM t"));
     }
   }
@@ -281,12 +284,18 @@ public class SimpleParserTest {
     return parser.getSql().substring(parser.getPos());
   }
 
+  @Test(timeout = 10_000L)
+  public void testSkipHintScansWhitespaceLinearly() {
+    String startHint = dialect == Dialect.POSTGRESQL ? "/*@" : "@{";
+    String endHint = dialect == Dialect.POSTGRESQL ? "*/" : "}";
+    String padding = Strings.repeat(" ", 1_000_000);
+
+    assertEquals(" SELECT 1", skipHint(startHint + "x=1" + padding + endHint + " SELECT 1"));
+  }
+
   @Test
   public void testPeekAndEatPrefix() {
     SimpleParser parser = parserFor("  /*@ statement_tag='x' */ SELECT 1");
-    if (dialect == Dialect.POSTGRESQL) {
-      parser = new SimpleParser(dialect, "  /*@ statement_tag='x' */ SELECT 1", 0, true);
-    }
     assertEquals(dialect == Dialect.POSTGRESQL, parser.peekPrefix("/*@"));
     assertEquals(0, parser.getPos());
     if (dialect == Dialect.POSTGRESQL) {

@@ -581,19 +581,14 @@ public abstract class AbstractStatementParser {
       optionsFromHints = convertHintsToOptions(statementHintParser.getClientSideStatementHints());
     }
     String sql = statement.getSql();
-    // Create a supplier that will actually remove all comments and hints from the SQL string to be
-    // backwards compatible with anything that really needs the SQL string without comments.
+    // Create a supplier that removes comments from the SQL string while preserving statement hints
+    // to be backwards compatible with anything that really needs the SQL string without comments.
     Supplier<String> sqlWithoutCommentsSupplier =
         Suppliers.memoize(() -> removeCommentsAndTrim(sql));
 
-    // Skip leading spaces/comments while preserving PostgreSQL '/*@' hint-start tokens so
-    // skipHint() lexes unstripped hints in token mode.
-    SimpleParser simpleParser =
-        new SimpleParser(
-            getDialect(),
-            sql,
-            /* pos= */ 0,
-            /* treatHintCommentsAsTokens= */ getDialect() == Dialect.POSTGRESQL);
+    // Skip leading spaces and comments while preserving comment-style statement hints so
+    // skipHint() can scan them as SQL tokens.
+    SimpleParser simpleParser = new SimpleParser(getDialect(), sql);
     simpleParser.skipWhitespaces();
     // Create a wrapper around the SQL string from the point after the first whitespace.
     CharBuffer charBuffer = CharBuffer.wrap(sql, simpleParser.getPos(), sql.length());
@@ -716,9 +711,11 @@ public abstract class AbstractStatementParser {
     return statementStartsWith(sql, dmlStatements);
   }
 
-  private boolean startsWithStatementHint(String sql) {
-    return sql.startsWith("@") || (getDialect() == Dialect.POSTGRESQL && sql.startsWith("/*@"));
-  }
+  /**
+   * Returns true if {@code sql} (already stripped of leading comments and whitespace) starts with
+   * this dialect's statement-hint prefix.
+   */
+  abstract boolean startsWithStatementHint(String sql);
 
   private boolean statementStartsWith(String sql, Iterable<String> checkStatements) {
     Preconditions.checkNotNull(sql);
@@ -770,7 +767,13 @@ public abstract class AbstractStatementParser {
   }
 
   /** Removes any statement hints at the beginning of the statement. */
-  abstract String removeStatementHint(String sql);
+  String removeStatementHint(String sql) {
+    SimpleParser parser = new SimpleParser(getDialect(), sql);
+    while (parser.peekStartHint()) {
+      parser.skipHint();
+    }
+    return removeCommentsAndTrim(sql.substring(parser.getPos()));
+  }
 
   private String removeOpeningBrackets(String sql) {
     int index = 0;
@@ -952,6 +955,12 @@ public abstract class AbstractStatementParser {
    */
   abstract boolean supportsLineFeedInQuotedString();
 
+  /**
+   * Returns true for dialects that use comment-style statement hints ({@code /&#42;@ ... &#42;/})
+   * outside of regular block comments and string literals.
+   */
+  abstract boolean supportsCommentStyleHints();
+
   /** Returns the query parameter prefix that should be used for this dialect. */
   abstract String getQueryParameterPrefix();
 
@@ -1039,13 +1048,12 @@ public abstract class AbstractStatementParser {
     } else if (currentChar == SLASH
         && sql.length() > (currentIndex + 1)
         && sql.charAt(currentIndex + 1) == ASTERISK) {
-      if (getDialect() == Dialect.POSTGRESQL
-          && sql.length() > (currentIndex + 2)
-          && sql.charAt(currentIndex + 2) == '@') {
-        // Spanner PostgreSQL lexes '/*@' as a hint-start token rather than a block comment so
-        // quoted literals inside hints are scanned by skipQuoted().
-        appendIfNotNull(result, "/*@");
-        return currentIndex + 3;
+      if (supportsCommentStyleHints()
+          && sql.startsWith(SimpleParser.COMMENT_STYLE_START_HINT, currentIndex)) {
+        // Treat '/*@' as a hint-start token rather than a block comment so quoted literals inside
+        // hints are scanned by skipQuoted().
+        appendIfNotNull(result, SimpleParser.COMMENT_STYLE_START_HINT);
+        return currentIndex + SimpleParser.COMMENT_STYLE_START_HINT.length();
       }
       return skipMultiLineComment(sql, currentIndex, result);
     }
@@ -1066,7 +1074,7 @@ public abstract class AbstractStatementParser {
       int prefixLength,
       int startIndex,
       @Nullable StringBuilder result) {
-    SimpleParser simpleParser = new SimpleParser(dialect, sql, startIndex, false);
+    SimpleParser simpleParser = new SimpleParser(dialect, sql, startIndex);
     if (simpleParser.skipSingleLineComment(prefixLength)) {
       appendIfNotNull(result, sql.substring(startIndex, simpleParser.getPos()));
     }
@@ -1075,7 +1083,7 @@ public abstract class AbstractStatementParser {
 
   /** Skips a multi-line comment from startIndex and adds it to result if result is not null. */
   int skipMultiLineComment(String sql, int startIndex, @Nullable StringBuilder result) {
-    SimpleParser simpleParser = new SimpleParser(getDialect(), sql, startIndex, false);
+    SimpleParser simpleParser = new SimpleParser(getDialect(), sql, startIndex);
     simpleParser.skipMultiLineComment();
     // Always preserve the comment text even when unterminated so malformed SQL is not truncated
     // before reaching the server.

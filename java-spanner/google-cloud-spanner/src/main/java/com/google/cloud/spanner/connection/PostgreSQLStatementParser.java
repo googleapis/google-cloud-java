@@ -95,6 +95,16 @@ public class PostgreSQLStatementParser extends AbstractStatementParser {
   }
 
   @Override
+  boolean supportsCommentStyleHints() {
+    return true;
+  }
+
+  @Override
+  boolean startsWithStatementHint(String sql) {
+    return sql.startsWith(SimpleParser.COMMENT_STYLE_START_HINT);
+  }
+
+  @Override
   String getQueryParameterPrefix() {
     return "$";
   }
@@ -109,7 +119,11 @@ public class PostgreSQLStatementParser extends AbstractStatementParser {
    *       comments, including the nested comments, must be terminated.
    * </ul>
    *
-   * Reference: https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-COMMENTS
+   * <p>Spanner PostgreSQL statement hints ({@code /&#42;@ ... &#42;/}) outside of regular block
+   * comments and string literals are preserved rather than stripped as block comments.
+   *
+   * <p>Reference:
+   * https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-COMMENTS
    *
    * @param sql The sql statement to remove comments from and to trim.
    * @return the sql statement without the comments and leading and trailing spaces.
@@ -162,11 +176,11 @@ public class PostgreSQLStatementParser extends AbstractStatementParser {
           index += 2;
           continue;
         } else if (length > index + 1 && c == SLASH && sql.charAt(index + 1) == ASTERISK) {
-          if (length > index + 2 && sql.charAt(index + 2) == '@') {
+          if (sql.startsWith(SimpleParser.COMMENT_STYLE_START_HINT, index)) {
             // Spanner PostgreSQL lexes '/*@' as a hint-start token outside block comments rather
             // than entering comment state, so preserve it for skip() / skipQuoted().
-            res.append("/*@");
-            index += 3;
+            res.append(SimpleParser.COMMENT_STYLE_START_HINT);
+            index += SimpleParser.COMMENT_STYLE_START_HINT.length();
             continue;
           }
           multiLineCommentLevel++;
@@ -192,15 +206,6 @@ public class PostgreSQLStatementParser extends AbstractStatementParser {
       res.deleteCharAt(res.length() - 1);
     }
     return res.toString().trim();
-  }
-
-  /** Removes any PostgreSQL statement hint at the beginning of the statement. */
-  @Override
-  String removeStatementHint(String sql) {
-    SimpleParser parser =
-        new SimpleParser(Dialect.POSTGRESQL, sql, 0, /* treatHintCommentsAsTokens= */ true);
-    parser.skipHint();
-    return removeCommentsAndTrim(sql.substring(parser.getPos()));
   }
 
   /**
@@ -300,11 +305,10 @@ public class PostgreSQLStatementParser extends AbstractStatementParser {
     int index = 0;
     boolean precededByHint = false;
     while (index < sql.length()) {
-      if (sql.startsWith("/*@", index)) {
+      if (sql.startsWith(SimpleParser.COMMENT_STYLE_START_HINT, index)) {
         // PostgreSQL hint blocks cannot contain a SQL RETURNING clause; skip the entire hint
-        // block in token mode so unquoted 'returning' identifiers inside hints are ignored.
-        SimpleParser hintParser =
-            new SimpleParser(Dialect.POSTGRESQL, sql, index, /* treatHintCommentsAsTokens= */ true);
+        // block so unquoted 'returning' identifiers inside hints are ignored.
+        SimpleParser hintParser = new SimpleParser(Dialect.POSTGRESQL, sql, index);
         hintParser.skipHint();
         index = hintParser.getPos();
         precededByHint = true;

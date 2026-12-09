@@ -88,6 +88,11 @@ class SimpleParser {
     }
   }
 
+  private static final char[] GOOGLE_SQL_START_HINT_TOKENS = new char[] {'@', '{'};
+  private static final char[] GOOGLE_SQL_END_HINT_TOKENS = new char[] {'}'};
+  static final String COMMENT_STYLE_START_HINT = "/*@";
+  private static final String COMMENT_STYLE_END_HINT = "*/";
+
   // TODO: Replace this with a direct reference to the dialect, and move the isXYZSupported methods
   //       from the AbstractStatementParser class to the Dialect class.
   private final AbstractStatementParser statementParser;
@@ -97,29 +102,21 @@ class SimpleParser {
   // TODO: Use this length field instead of repeatedly calling sql.length()
   private final int length;
 
-  private final boolean treatHintCommentsAsTokens;
-
   private int pos;
 
   /** Constructs a simple parser for the given SQL string and dialect. */
   SimpleParser(Dialect dialect, String sql) {
-    this(dialect, sql, 0, /* treatHintCommentsAsTokens= */ false);
+    this(dialect, sql, 0);
   }
 
   /**
-   * Constructs a simple parser for the given SQL string and dialect. <code>
-   * treatHintCommentsAsTokens</code> indicates whether comments that start with '/*@' should be
-   * treated as tokens or not. This option may only be enabled if the dialect is PostgreSQL.
+   * Constructs a simple parser for the given SQL string and dialect starting at the given position.
    */
-  SimpleParser(Dialect dialect, String sql, int pos, boolean treatHintCommentsAsTokens) {
-    Preconditions.checkArgument(
-        !(treatHintCommentsAsTokens && dialect != Dialect.POSTGRESQL),
-        "treatHintCommentsAsTokens can only be enabled for PostgreSQL");
+  SimpleParser(Dialect dialect, String sql, int pos) {
     this.sql = sql;
     this.length = sql.length();
     this.pos = pos;
     this.statementParser = AbstractStatementParser.getInstance(dialect);
-    this.treatHintCommentsAsTokens = treatHintCommentsAsTokens;
   }
 
   Dialect getDialect() {
@@ -134,18 +131,65 @@ class SimpleParser {
     return this.pos;
   }
 
+  /**
+   * Returns true if the next token(s) after whitespace/comments match this dialect's statement-hint
+   * start delimiter ({@code /&#42;@} for comment-style hints, or {@code @} followed by {@code
+   * &#123;} otherwise), without advancing the parser position.
+   */
+  boolean peekStartHint() {
+    if (statementParser.supportsCommentStyleHints()) {
+      return peekPrefix(COMMENT_STYLE_START_HINT);
+    }
+    return peekTokens(GOOGLE_SQL_START_HINT_TOKENS);
+  }
+
+  /**
+   * Eats this dialect's statement-hint start delimiter after skipping leading whitespace/comments.
+   * Advances the parser position only if matched.
+   */
+  boolean eatStartHint() {
+    if (statementParser.supportsCommentStyleHints()) {
+      return eatPrefix(COMMENT_STYLE_START_HINT);
+    }
+    return eatTokens(GOOGLE_SQL_START_HINT_TOKENS);
+  }
+
+  /**
+   * Returns true if the next token(s) after whitespace/comments match this dialect's statement-hint
+   * end delimiter ({@code &#42;/} for comment-style hints, or {@code &#125;} otherwise), without
+   * advancing the parser position.
+   */
+  boolean peekEndHint() {
+    if (statementParser.supportsCommentStyleHints()) {
+      return peekPrefix(COMMENT_STYLE_END_HINT);
+    }
+    return peekTokens(GOOGLE_SQL_END_HINT_TOKENS);
+  }
+
+  /**
+   * Eats this dialect's statement-hint end delimiter after skipping leading whitespace/comments.
+   * Advances the parser position only if matched.
+   */
+  boolean eatEndHint() {
+    if (statementParser.supportsCommentStyleHints()) {
+      return eatPrefix(COMMENT_STYLE_END_HINT);
+    }
+    return eatTokens(GOOGLE_SQL_END_HINT_TOKENS);
+  }
+
   void skipHint() {
-    if (getDialect() == Dialect.GOOGLE_STANDARD_SQL && eatTokens('@', '{')) {
-      while (pos < length && !eatToken('}')) {
-        pos = statementParser.skip(sql, pos, /* result= */ null);
+    if (!eatStartHint()) {
+      return;
+    }
+    // Skip whitespace and comments once per iteration so that a missed end delimiter does not
+    // rescan them, keeping hint scanning linear. Comment-style hints end only at a contiguous '*/'
+    // outside of regular block comments and string literals.
+    while (pos < length) {
+      skipWhitespaces();
+      if (eatEndHint()) {
+        return;
       }
-    } else if (getDialect() == Dialect.POSTGRESQL
-        && eatPrefix("/*@", /* stopAtHintComment= */ true)) {
-      // Spanner PostgreSQL lexes '/*@' as a hint-start token in INITIAL state, so skip hint
-      // contents using standard SQL token/literal scanning until contiguous '*/'.
-      while (pos < length && !eatPrefix("*/", /* stopAtHintComment= */ true)) {
-        pos = statementParser.skip(sql, pos, /* result= */ null);
-      }
+      pos = statementParser.skip(sql, pos, /* result= */ null);
     }
   }
 
@@ -268,12 +312,8 @@ class SimpleParser {
    * whitespace/comments match {@code prefix}; otherwise leaves the parser position unchanged.
    */
   boolean eatPrefix(String prefix) {
-    return eatPrefix(prefix, this.treatHintCommentsAsTokens);
-  }
-
-  private boolean eatPrefix(String prefix, boolean stopAtHintComment) {
     int currentPos = pos;
-    skipWhitespaces(stopAtHintComment);
+    skipWhitespaces();
     if (sql.startsWith(prefix, pos)) {
       pos += prefix.length();
       return true;
@@ -405,10 +445,6 @@ class SimpleParser {
    */
   @VisibleForTesting
   void skipWhitespaces() {
-    skipWhitespaces(this.treatHintCommentsAsTokens);
-  }
-
-  private void skipWhitespaces(boolean stopAtHintComment) {
     while (pos < sql.length()) {
       if (sql.charAt(pos) == HYPHEN && sql.length() > (pos + 1) && sql.charAt(pos + 1) == HYPHEN) {
         skipSingleLineComment(/* prefixLength= */ 2);
@@ -417,7 +453,8 @@ class SimpleParser {
       } else if (sql.charAt(pos) == SLASH
           && sql.length() > (pos + 1)
           && sql.charAt(pos + 1) == ASTERISK) {
-        if (stopAtHintComment && sql.startsWith("/*@", pos)) {
+        if (statementParser.supportsCommentStyleHints()
+            && sql.startsWith(COMMENT_STYLE_START_HINT, pos)) {
           break;
         }
         skipMultiLineComment();
