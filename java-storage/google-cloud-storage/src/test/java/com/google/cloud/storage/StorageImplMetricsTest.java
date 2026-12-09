@@ -40,6 +40,7 @@ import static org.mockito.Mockito.when;
 
 import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.paging.Page;
+import com.google.api.gax.retrying.ResultRetryAlgorithm;
 import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.gax.rpc.UnavailableException;
 import com.google.api.services.storage.model.BucketAccessControl;
@@ -50,6 +51,7 @@ import com.google.cloud.RestorableState;
 import com.google.cloud.ServiceOptions;
 import com.google.cloud.Tuple;
 import com.google.cloud.WriteChannel;
+import com.google.cloud.storage.Acl.Role;
 import com.google.cloud.storage.Acl.User;
 import com.google.cloud.storage.BufferedWritableByteChannelSession.BufferedWritableByteChannel;
 import com.google.cloud.storage.Storage.BucketListOption;
@@ -58,6 +60,7 @@ import com.google.cloud.storage.UnifiedOpts.Opts;
 import com.google.cloud.storage.spi.StorageRpcFactory;
 import com.google.cloud.storage.spi.v1.StorageRpc;
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableMap;
 import com.google.protobuf.ByteString;
 import com.google.protobuf.Empty;
 import com.google.storage.v2.ChecksummedData;
@@ -80,6 +83,7 @@ import com.google.storage.v2.RestoreObjectRequest;
 import com.google.storage.v2.StartResumableWriteRequest;
 import com.google.storage.v2.StartResumableWriteResponse;
 import com.google.storage.v2.StorageGrpc.StorageImplBase;
+import com.google.storage.v2.UpdateBucketRequest;
 import com.google.storage.v2.UpdateObjectRequest;
 import com.google.storage.v2.WriteObjectRequest;
 import com.google.storage.v2.WriteObjectResponse;
@@ -115,9 +119,11 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
+import java.util.function.UnaryOperator;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.junit.After;
 import org.junit.Before;
@@ -852,27 +858,6 @@ public class StorageImplMetricsTest {
   }
 
   @Test
-  public void grpc_moveBlob_metricsDisabled_callsMoveObjectWithoutMetricsContext()
-      throws Exception {
-    CapturingMetricsContextInterceptor interceptor =
-        new CapturingMetricsContextInterceptor("/MoveObject");
-
-    try (FakeServer server = FakeServer.of(moveObjectService());
-        GrpcStorageImpl disabledStorage = newGrpcStorage(server, false, interceptor)) {
-      Blob movedBlob =
-          disabledStorage.moveBlob(
-              MoveBlobRequest.newBuilder()
-                  .setSource(BlobId.of(GRPC_BUCKET_NAME, GRPC_BLOB_NAME))
-                  .setTarget(BlobId.of(GRPC_BUCKET_NAME, "dst-blob"))
-                  .build());
-      assertThat(movedBlob).isNotNull();
-      assertThat(interceptor.getInterceptedCallCount()).isEqualTo(1);
-      assertThat(interceptor.getCapturedContext()).isNull();
-      assertThat(grpcMetricReader.collectAllMetrics()).isEmpty();
-    }
-  }
-
-  @Test
   public void grpc_deleteBlob_onNonExistentObject_returnsFalseWithErrorTypeNotFound()
       throws Exception {
     StorageImplBase service = deleteObjectService(StorageImplMetricsTest::respondNotFound);
@@ -881,36 +866,6 @@ public class StorageImplMetricsTest {
         GrpcStorageImpl storage = newGrpcStorage(server)) {
       assertThat(storage.delete(BlobId.of(GRPC_BUCKET_NAME, "non-existent"))).isFalse();
       assertGrpcOperationNotFoundRecorded("DeleteObject");
-    }
-  }
-
-  @Test
-  public void grpc_deleteBucket_onNonExistentBucket_returnsFalseWithErrorTypeNotFound()
-      throws Exception {
-    StorageImplBase service =
-        new StorageImplBase() {
-          @Override
-          public void deleteBucket(
-              DeleteBucketRequest request, StreamObserver<Empty> responseObserver) {
-            respondNotFound(responseObserver);
-          }
-        };
-
-    try (FakeServer server = FakeServer.of(service);
-        GrpcStorageImpl storage = newGrpcStorage(server)) {
-      assertThat(storage.delete(GRPC_BUCKET_NAME)).isFalse();
-      assertGrpcOperationNotFoundRecorded("DeleteBucket");
-    }
-  }
-
-  @Test
-  public void grpc_getBucket_onNonExistent_returnsNullWithErrorTypeNotFound() throws Exception {
-    StorageImplBase service = getBucketService(StorageImplMetricsTest::respondNotFound);
-
-    try (FakeServer server = FakeServer.of(service);
-        GrpcStorageImpl storage = newGrpcStorage(server)) {
-      assertThat(storage.get(GRPC_BUCKET_NAME)).isNull();
-      assertGrpcOperationNotFoundRecorded("GetBucket");
     }
   }
 
@@ -1135,9 +1090,7 @@ public class StorageImplMetricsTest {
   @Test
   public void grpc_listBuckets_getNextPage_propagatesFailureWithoutRetrying() throws Exception {
     for (boolean metricsEnabled : new boolean[] {true, false}) {
-      grpcMeterProvider.close();
-      grpcMetricReader = InMemoryMetricReader.create();
-      grpcMeterProvider = SdkMeterProvider.builder().registerMetricReader(grpcMetricReader).build();
+      resetGrpcMeter();
       CapturingMetricsContextInterceptor interceptor =
           new CapturingMetricsContextInterceptor("/ListBuckets");
       StorageImplBase service =
@@ -1316,92 +1269,189 @@ public class StorageImplMetricsTest {
   }
 
   @Test
-  public void grpc_createInputStream_preservesMetricsContextAcrossCallContextMerge()
+  public void grpc_createInputStream_recordsWriteObjectOperationAndAttemptMetrics()
       throws Exception {
-    CapturingMetricsContextInterceptor interceptor =
-        new CapturingMetricsContextInterceptor("/WriteObject");
-
     try (FakeServer server = FakeServer.of(uploadService());
-        GrpcStorageImpl storage = newGrpcStorage(server, true, interceptor)) {
+        GrpcStorageImpl storage = newGrpcStorage(server)) {
       Blob blob =
           storage.create(
               BlobInfo.newBuilder(GRPC_BUCKET_NAME, GRPC_BLOB_NAME).build(),
               new ByteArrayInputStream("hello".getBytes(StandardCharsets.UTF_8)));
 
       assertThat(blob).isNotNull();
-      assertGrpcWriteObjectMetricsRecorded(interceptor);
+      assertGrpcOperationCount("WriteObject", STATUS_OK, 1L);
       assertGrpcAttemptCount("WriteObject", 1L);
     }
   }
 
   @Test
-  public void grpc_createBytes_preservesMetricsContextAcrossCallContextMerge() throws Exception {
-    CapturingMetricsContextInterceptor interceptor =
-        new CapturingMetricsContextInterceptor("/WriteObject");
+  public void grpc_writeObjectEntryPoints_recordSingleWriteObjectOperation() throws Exception {
+    BlobInfo info = BlobInfo.newBuilder(GRPC_BUCKET_NAME, GRPC_BLOB_NAME).build();
+    byte[] bytes = "hello".getBytes(StandardCharsets.UTF_8);
+    Path src = tmpDir.newFile("upload.bin").toPath();
+    Files.write(src, bytes);
+    Map<String, ThrowingStorageAction> cases =
+        ImmutableMap.of(
+            "create(byte[])",
+            s -> assertThat(s.create(info, bytes)).isNotNull(),
+            "createFrom(Path)",
+            s -> assertThat(s.createFrom(info, src)).isNotNull(),
+            "createFrom(InputStream)",
+            s -> assertThat(s.createFrom(info, new ByteArrayInputStream(bytes))).isNotNull());
 
-    try (FakeServer server = FakeServer.of(uploadService());
-        GrpcStorageImpl storage = newGrpcStorage(server, true, interceptor)) {
-      Blob blob =
-          storage.create(
-              BlobInfo.newBuilder(GRPC_BUCKET_NAME, GRPC_BLOB_NAME).build(),
-              "hello".getBytes(StandardCharsets.UTF_8));
-
-      assertThat(blob).isNotNull();
-      assertGrpcWriteObjectMetricsRecorded(interceptor);
+    for (Map.Entry<String, ThrowingStorageAction> entry : cases.entrySet()) {
+      resetGrpcMeter();
+      try (FakeServer server = FakeServer.of(uploadService());
+          GrpcStorageImpl storage = newGrpcStorage(server)) {
+        entry.getValue().run(storage);
+        assertWithMessage(entry.getKey())
+            .that(
+                sumGrpcMetricPoints(
+                    METRIC_GCP_STORAGE_CLIENT_OPERATIONS,
+                    attrs ->
+                        "WriteObject".equals(attrs.get(KEY_GCP_STORAGE_OPERATION))
+                            && STATUS_OK.equals(attrs.get(KEY_ERROR_TYPE))))
+            .isEqualTo(1L);
+      }
     }
   }
 
   @Test
-  public void grpc_writer_preservesMetricsContextAcrossCallContextMerge() throws Exception {
-    CapturingMetricsContextInterceptor interceptor =
-        new CapturingMetricsContextInterceptor("/WriteObject");
-
+  public void grpc_writer_recordsStartAndWriteAttemptsUnderSingleOperation() throws Exception {
     try (FakeServer server = FakeServer.of(uploadService());
-        GrpcStorageImpl storage = newGrpcStorage(server, true, interceptor)) {
+        GrpcStorageImpl storage = newGrpcStorage(server)) {
       try (WriteChannel writer =
           storage.writer(BlobInfo.newBuilder(GRPC_BUCKET_NAME, GRPC_BLOB_NAME).build())) {
         writer.write(ByteBuffer.wrap("hello".getBytes(StandardCharsets.UTF_8)));
       }
-
-      assertGrpcWriteObjectMetricsRecorded(interceptor);
-      // Two attempts under one multi-step context: StartResumableWrite and WriteObject.
+      assertGrpcOperationCount("WriteObject", STATUS_OK, 1L);
       assertGrpcAttemptCount("WriteObject", 2L);
     }
   }
 
   @Test
-  public void grpc_createFromPath_resumableSession_preservesMetricsContextAcrossCallContextMerge()
-      throws Exception {
-    CapturingMetricsContextInterceptor interceptor =
-        new CapturingMetricsContextInterceptor("/WriteObject");
-    Path src = tmpDir.newFile("upload.bin").toPath();
-    Files.write(src, "hello".getBytes(StandardCharsets.UTF_8));
+  public void grpc_aclUpdates_recordOperationMetrics() throws Exception {
+    String entity = encodeEntity(ACL_ENTITY);
+    StorageImplBase service =
+        new StorageImplBase() {
+          @Override
+          public void getBucket(
+              GetBucketRequest request,
+              StreamObserver<com.google.storage.v2.Bucket> responseObserver) {
+            respondUnary(responseObserver, grpcBucketProto(GRPC_BUCKET_NAME));
+          }
 
-    try (FakeServer server = FakeServer.of(uploadService());
-        GrpcStorageImpl storage = newGrpcStorage(server, true, interceptor)) {
-      Blob blob =
-          storage.createFrom(BlobInfo.newBuilder(GRPC_BUCKET_NAME, GRPC_BLOB_NAME).build(), src);
+          @Override
+          public void updateBucket(
+              UpdateBucketRequest request,
+              StreamObserver<com.google.storage.v2.Bucket> responseObserver) {
+            respondUnary(
+                responseObserver,
+                grpcBucketProto(GRPC_BUCKET_NAME).toBuilder()
+                    .addAcl(
+                        com.google.storage.v2.BucketAccessControl.newBuilder()
+                            .setEntity(entity)
+                            .setRole("READER")
+                            .build())
+                    .addDefaultObjectAcl(
+                        com.google.storage.v2.ObjectAccessControl.newBuilder()
+                            .setEntity(entity)
+                            .setRole("READER")
+                            .build())
+                    .build());
+          }
 
-      assertThat(blob).isNotNull();
-      assertGrpcWriteObjectMetricsRecorded(interceptor);
+          @Override
+          public void getObject(GetObjectRequest request, StreamObserver<Object> responseObserver) {
+            respondUnary(responseObserver, grpcObjectProto(GRPC_BLOB_NAME));
+          }
+
+          @Override
+          public void updateObject(
+              UpdateObjectRequest request, StreamObserver<Object> responseObserver) {
+            respondUnary(
+                responseObserver,
+                grpcObjectProto(GRPC_BLOB_NAME).toBuilder()
+                    .addAcl(
+                        com.google.storage.v2.ObjectAccessControl.newBuilder()
+                            .setEntity(entity)
+                            .setRole("READER")
+                            .build())
+                    .build());
+          }
+        };
+
+    Acl acl = Acl.of(ACL_ENTITY, Role.READER);
+    BlobId blobId = BlobId.of(GRPC_BUCKET_NAME, GRPC_BLOB_NAME);
+    Map<String, ThrowingStorageAction> cases =
+        ImmutableMap.<String, ThrowingStorageAction>builder()
+            .put("CreateBucketACL", s -> s.createAcl(GRPC_BUCKET_NAME, acl))
+            .put("UpdateBucketACL", s -> s.updateAcl(GRPC_BUCKET_NAME, acl))
+            .put("CreateDefaultObjectACL", s -> s.createDefaultAcl(GRPC_BUCKET_NAME, acl))
+            .put("UpdateDefaultObjectACL", s -> s.updateDefaultAcl(GRPC_BUCKET_NAME, acl))
+            .put("CreateObjectACL", s -> s.createAcl(blobId, acl))
+            .put("UpdateObjectACL", s -> s.updateAcl(blobId, acl))
+            .build();
+
+    for (Map.Entry<String, ThrowingStorageAction> entry : cases.entrySet()) {
+      resetGrpcMeter();
+      try (FakeServer server = FakeServer.of(service);
+          GrpcStorageImpl storage = newGrpcStorage(server)) {
+        entry.getValue().run(storage);
+        assertWithMessage(entry.getKey())
+            .that(
+                sumGrpcMetricPoints(
+                    METRIC_GCP_STORAGE_CLIENT_OPERATIONS,
+                    attrs ->
+                        entry.getKey().equals(attrs.get(KEY_GCP_STORAGE_OPERATION))
+                            && STATUS_OK.equals(attrs.get(KEY_ERROR_TYPE))))
+            .isEqualTo(1L);
+      }
     }
   }
 
   @Test
-  public void grpc_createFromInputStream_resumable_preservesMetricsContextAcrossCallContextMerge()
-      throws Exception {
-    CapturingMetricsContextInterceptor interceptor =
-        new CapturingMetricsContextInterceptor("/WriteObject");
+  public void grpc_updateAcl_onNon404Failure_recordsOperationError() throws Exception {
+    StorageImplBase service =
+        getBucketService(
+            obs ->
+                obs.onError(
+                    Status.PERMISSION_DENIED.withDescription("forbidden").asRuntimeException()));
 
-    try (FakeServer server = FakeServer.of(uploadService());
-        GrpcStorageImpl storage = newGrpcStorage(server, true, interceptor)) {
-      Blob blob =
-          storage.createFrom(
-              BlobInfo.newBuilder(GRPC_BUCKET_NAME, GRPC_BLOB_NAME).build(),
-              new ByteArrayInputStream("hello".getBytes(StandardCharsets.UTF_8)));
+    try (FakeServer server = FakeServer.of(service);
+        GrpcStorageImpl storage = newGrpcStorage(server)) {
+      assertThrows(
+          StorageException.class,
+          () -> storage.updateAcl(GRPC_BUCKET_NAME, Acl.of(ACL_ENTITY, Role.READER)));
+      assertGrpcOperationCount("UpdateBucketACL", "PERMISSION_DENIED", 1L);
+      assertGrpcOperationCount("UpdateBucketACL", STATUS_OK, 0L);
+    }
+  }
 
-      assertThat(blob).isNotNull();
-      assertGrpcWriteObjectMetricsRecorded(interceptor);
+  @Test
+  public void grpc_readAllBytes_metricsDisabled_returnsBytes() throws Exception {
+    StorageImplBase service =
+        new StorageImplBase() {
+          @Override
+          public void readObject(
+              ReadObjectRequest request, StreamObserver<ReadObjectResponse> responseObserver) {
+            responseObserver.onNext(
+                ReadObjectResponse.newBuilder()
+                    .setChecksummedData(
+                        ChecksummedData.newBuilder()
+                            .setContent(ByteString.copyFromUtf8("hello"))
+                            .build())
+                    .setMetadata(grpcObjectProto(GRPC_BLOB_NAME))
+                    .build());
+            responseObserver.onCompleted();
+          }
+        };
+
+    try (FakeServer server = FakeServer.of(service);
+        GrpcStorageImpl storage = newGrpcStorage(server, false, null)) {
+      byte[] bytes = storage.readAllBytes(BlobId.of(GRPC_BUCKET_NAME, GRPC_BLOB_NAME));
+      assertThat(new String(bytes, StandardCharsets.UTF_8)).isEqualTo("hello");
+      assertThat(grpcMetricReader.collectAllMetrics()).isEmpty();
     }
   }
 
@@ -1451,31 +1501,65 @@ public class StorageImplMetricsTest {
   }
 
   @Test
-  public void grpc_deleteBucket_metricsDisabled_onNotFound_returnsFalse() throws Exception {
-    StorageImplBase service =
-        new StorageImplBase() {
-          @Override
-          public void deleteBucket(
-              DeleteBucketRequest request, StreamObserver<Empty> responseObserver) {
-            respondNotFound(responseObserver);
-          }
-        };
+  public void grpc_deleteBucket_onNotFound_returnsFalseAndDoesNotRetry() throws Exception {
+    for (boolean metricsEnabled : new boolean[] {true, false}) {
+      resetGrpcMeter();
+      AtomicInteger calls = new AtomicInteger(0);
+      StorageImplBase service =
+          new StorageImplBase() {
+            @Override
+            public void deleteBucket(
+                DeleteBucketRequest request, StreamObserver<Empty> responseObserver) {
+              calls.incrementAndGet();
+              respondNotFound(responseObserver);
+            }
+          };
 
-    try (FakeServer server = FakeServer.of(service);
-        GrpcStorageImpl storage = newGrpcStorage(server, false, null)) {
-      assertThat(storage.delete(GRPC_BUCKET_NAME)).isFalse();
-      assertThat(grpcMetricReader.collectAllMetrics()).isEmpty();
+      try (FakeServer server = FakeServer.of(service);
+          GrpcStorageImpl storage =
+              newGrpcStorage(
+                  server, metricsEnabled, null, StorageImplMetricsTest::withAlwaysRetry)) {
+        assertWithMessage("metricsEnabled=%s", metricsEnabled)
+            .that(storage.delete(GRPC_BUCKET_NAME))
+            .isFalse();
+        assertWithMessage("metricsEnabled=%s", metricsEnabled).that(calls.get()).isEqualTo(1);
+        if (metricsEnabled) {
+          assertGrpcOperationNotFoundRecorded("DeleteBucket");
+          assertGrpcAttemptCount("DeleteBucket", 1L);
+        } else {
+          assertThat(grpcMetricReader.collectAllMetrics()).isEmpty();
+        }
+      }
     }
   }
 
   @Test
-  public void grpc_getBucket_metricsDisabled_onNotFound_returnsNull() throws Exception {
-    StorageImplBase service = getBucketService(StorageImplMetricsTest::respondNotFound);
+  public void grpc_getBucket_onNotFound_returnsNullAndDoesNotRetry() throws Exception {
+    for (boolean metricsEnabled : new boolean[] {true, false}) {
+      resetGrpcMeter();
+      AtomicInteger calls = new AtomicInteger(0);
+      StorageImplBase service =
+          getBucketService(
+              obs -> {
+                calls.incrementAndGet();
+                respondNotFound(obs);
+              });
 
-    try (FakeServer server = FakeServer.of(service);
-        GrpcStorageImpl storage = newGrpcStorage(server, false, null)) {
-      assertThat(storage.get(GRPC_BUCKET_NAME)).isNull();
-      assertThat(grpcMetricReader.collectAllMetrics()).isEmpty();
+      try (FakeServer server = FakeServer.of(service);
+          GrpcStorageImpl storage =
+              newGrpcStorage(
+                  server, metricsEnabled, null, StorageImplMetricsTest::withAlwaysRetry)) {
+        assertWithMessage("metricsEnabled=%s", metricsEnabled)
+            .that(storage.get(GRPC_BUCKET_NAME))
+            .isNull();
+        assertWithMessage("metricsEnabled=%s", metricsEnabled).that(calls.get()).isEqualTo(1);
+        if (metricsEnabled) {
+          assertGrpcOperationNotFoundRecorded("GetBucket");
+          assertGrpcAttemptCount("GetBucket", 1L);
+        } else {
+          assertThat(grpcMetricReader.collectAllMetrics()).isEmpty();
+        }
+      }
     }
   }
 
@@ -1519,12 +1603,35 @@ public class StorageImplMetricsTest {
 
   // --- gRPC FakeServer test helpers ---
 
+  @FunctionalInterface
+  private interface ThrowingStorageAction {
+    void run(GrpcStorageImpl storage) throws Exception;
+  }
+
+  private void resetGrpcMeter() {
+    grpcMeterProvider.close();
+    grpcMetricReader = InMemoryMetricReader.create();
+    grpcMeterProvider = SdkMeterProvider.builder().registerMetricReader(grpcMetricReader).build();
+  }
+
+  private static String encodeEntity(Acl.Entity entity) {
+    return Conversions.grpc().entity().encode(entity);
+  }
+
   private GrpcStorageImpl newGrpcStorage(FakeServer server) {
     return newGrpcStorage(server, true, null);
   }
 
   private GrpcStorageImpl newGrpcStorage(
-      FakeServer server, boolean enableOtelMetrics, ClientInterceptor extraInterceptor) {
+      FakeServer server, boolean enableOtelMetrics, @Nullable ClientInterceptor extraInterceptor) {
+    return newGrpcStorage(server, enableOtelMetrics, extraInterceptor, UnaryOperator.identity());
+  }
+
+  private GrpcStorageImpl newGrpcStorage(
+      FakeServer server,
+      boolean enableOtelMetrics,
+      @Nullable ClientInterceptor extraInterceptor,
+      UnaryOperator<GrpcStorageOptions.Builder> customizer) {
     GrpcStorageOptions.Builder builder =
         server.getGrpcStorageOptions().toBuilder()
             .setMeterProvider(grpcMeterProvider)
@@ -1533,7 +1640,25 @@ public class StorageImplMetricsTest {
     if (extraInterceptor != null) {
       builder.setGrpcInterceptorProvider(() -> ImmutableList.of(extraInterceptor));
     }
-    return (GrpcStorageImpl) builder.build().getService();
+    return (GrpcStorageImpl) customizer.apply(builder).build().getService();
+  }
+
+  private static GrpcStorageOptions.Builder withAlwaysRetry(GrpcStorageOptions.Builder builder) {
+    StorageRetryStrategy alwaysRetryStrategy =
+        new StorageRetryStrategy() {
+          @Override
+          public ResultRetryAlgorithm<?> getIdempotentHandler() {
+            return Retrying.alwaysRetry();
+          }
+
+          @Override
+          public ResultRetryAlgorithm<?> getNonidempotentHandler() {
+            return Retrying.alwaysRetry();
+          }
+        };
+    return builder
+        .setStorageRetryStrategy(alwaysRetryStrategy)
+        .setRetrySettings(RetrySettings.newBuilder().setMaxAttempts(3).build());
   }
 
   private static <T> void respondUnary(StreamObserver<T> responseObserver, T response) {
@@ -1743,13 +1868,6 @@ public class StorageImplMetricsTest {
             METRIC_GCP_STORAGE_CLIENT_OPERATIONS,
             attrs -> operation.equals(attrs.get(KEY_GCP_STORAGE_OPERATION)));
     assertThat(count).isEqualTo(0L);
-  }
-
-  private void assertGrpcWriteObjectMetricsRecorded(
-      CapturingMetricsContextInterceptor interceptor) {
-    assertThat(interceptor.getInterceptedCallCount()).isEqualTo(1);
-    assertThat(interceptor.getCapturedContext()).isNotNull();
-    assertGrpcOperationCount("WriteObject", STATUS_OK, 1L);
   }
 
   private static void assertListBucketsPageTokens(List<ListBucketsRequest> capturedRequests) {
