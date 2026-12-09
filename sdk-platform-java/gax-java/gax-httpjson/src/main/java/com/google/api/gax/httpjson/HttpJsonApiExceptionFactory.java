@@ -30,6 +30,7 @@
 package com.google.api.gax.httpjson;
 
 import com.google.api.client.http.HttpResponseException;
+import com.google.api.client.http.HttpStatusCodes;
 import com.google.api.gax.rpc.ApiException;
 import com.google.api.gax.rpc.ApiExceptionFactory;
 import com.google.api.gax.rpc.ErrorDetails;
@@ -52,8 +53,11 @@ class HttpJsonApiExceptionFactory {
   ApiException create(Throwable throwable) {
     if (throwable instanceof HttpResponseException) {
       HttpResponseException e = (HttpResponseException) throwable;
-      StatusCode statusCode = HttpJsonStatusCode.of(e.getStatusCode());
-      boolean canRetry = retryableCodes.contains(statusCode.getCode());
+      int httpStatusCode = e.getStatusCode();
+      StatusCode statusCode = HttpJsonStatusCode.of(httpStatusCode);
+      boolean canRetry =
+          !HttpStatusCodes.isRedirect(httpStatusCode)
+              && retryableCodes.contains(statusCode.getCode());
       String message = e.getStatusMessage();
       Status status = HttpJsonErrorParser.parseStatus(e.getContent());
 
@@ -72,9 +76,12 @@ class HttpJsonApiExceptionFactory {
           message, throwable, statusCode, canRetry, errorDetails);
     } else if (throwable instanceof HttpJsonStatusRuntimeException) {
       HttpJsonStatusRuntimeException e = (HttpJsonStatusRuntimeException) throwable;
-      StatusCode statusCode = HttpJsonStatusCode.of(e.getStatusCode());
-      return createApiException(
-          throwable, statusCode, e.getMessage(), retryableCodes.contains(statusCode.getCode()));
+      int httpStatusCode = e.getStatusCode();
+      StatusCode statusCode = HttpJsonStatusCode.of(httpStatusCode);
+      boolean canRetry =
+          !HttpStatusCodes.isRedirect(httpStatusCode)
+              && retryableCodes.contains(statusCode.getCode());
+      return createApiException(throwable, statusCode, e.getMessage(), canRetry);
     } else if (throwable instanceof CancellationException) {
       return ApiExceptionFactory.createException(
           throwable, HttpJsonStatusCode.of(Code.CANCELLED), false);
