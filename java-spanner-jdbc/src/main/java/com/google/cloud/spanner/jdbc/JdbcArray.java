@@ -148,7 +148,8 @@ class JdbcArray implements Array {
         intervalElements[i] = (Interval) elements[i];
       } else {
         throw JdbcSqlExceptionFactory.of(
-            "Could not copy array elements. Make sure the supplied array only contains elements of class "
+            "Could not copy array elements. Make sure the supplied array only contains elements of"
+                + " class "
                 + Interval.class.getName()
                 + ", "
                 + Duration.class.getName()

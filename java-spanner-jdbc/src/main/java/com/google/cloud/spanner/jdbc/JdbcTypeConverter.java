@@ -754,8 +754,9 @@ class JdbcTypeConverter {
     }
     if (interval.getNanos().signum() != 0) {
       throw JdbcSqlExceptionFactory.of(
-          "Cannot convert an Interval with time components (hours, minutes, seconds, nanos) to java.time.Period. "
-              + "java.time.Period only supports date components (years, months, days).",
+          "Cannot convert an Interval with time components (hours, minutes, seconds, nanos) to"
+              + " java.time.Period. java.time.Period only supports date components (years, months,"
+              + " days).",
           com.google.rpc.Code.INVALID_ARGUMENT);
     }
     int totalMonths = interval.getMonths();
