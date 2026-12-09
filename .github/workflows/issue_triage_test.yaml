@@ -21,6 +21,7 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - .github/issue_triage_config.json
       - .github/scripts/issue_triage/**
       - .github/workflows/issue_triage.yaml
       - .github/workflows/issue_triage_test.yaml

@@ -64,7 +64,7 @@ jobs:
           INPUT_ISSUE_NUMBER: ${{ inputs.issue_number }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
         run: |
-          args=()
+          args=("--config=../issue_triage_config.json")
           if [ -n "${INPUT_ISSUE_NUMBER}" ]; then
             args+=("--issue=${INPUT_ISSUE_NUMBER}")
           fi

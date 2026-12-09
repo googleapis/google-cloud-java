@@ -27,7 +27,42 @@ import (
 	"testing"
 )
 
+func loadRepoRules(t *testing.T) []verticalRule {
+	t.Helper()
+	rules, err := loadRules(filepath.Join("..", "..", "issue_triage_config.json"))
+	if err != nil {
+		t.Fatalf("loadRules(repo config) failed: %v", err)
+	}
+	return rules
+}
+
+func TestLoadRulesValidation(t *testing.T) {
+	dir := t.TempDir()
+	cases := []struct {
+		name string
+		body string
+	}{
+		{name: "empty rules", body: `{"rules":[]}`},
+		{name: "invalid name", body: `{"rules":[{"name":"spanner","label":"api: spanner","assignees":["a"]}]}`},
+		{name: "duplicate name", body: `{"rules":[{"name":"java-spanner","label":"api: spanner","assignees":["a"]},{"name":"java-spanner","label":"api: spanner","assignees":["b"]}]}`},
+		{name: "empty assignees", body: `{"rules":[{"name":"java-spanner","label":"api: spanner","assignees":[]}]}`},
+		{name: "unknown parent", body: `{"rules":[{"name":"java-spanner-jdbc","parent":"java-missing","label":"api: spanner","assignees":["a"]}]}`},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			p := filepath.Join(dir, tc.name+".json")
+			if err := os.WriteFile(p, []byte(tc.body), 0o600); err != nil {
+				t.Fatalf("write temp config: %v", err)
+			}
+			if _, err := loadRules(p); err == nil {
+				t.Fatalf("loadRules(%s) = nil error, want validation error", tc.name)
+			}
+		})
+	}
+}
+
 func TestBuildTriagePlan(t *testing.T) {
+	rules := loadRepoRules(t)
 	prMarker := json.RawMessage(`{}`)
 
 	tests := []struct {
@@ -265,7 +300,7 @@ func TestBuildTriagePlan(t *testing.T) {
 
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
-			plan := buildTriagePlan(tc.issue)
+			plan := buildTriagePlan(tc.issue, rules)
 			if tc.wantRule == "" {
 				if plan != nil {
 					t.Fatalf("buildTriagePlan() = rule %q, want nil", plan.Rule.Name)
@@ -292,6 +327,7 @@ func TestBuildTriagePlan(t *testing.T) {
 }
 
 func TestRunAppliesUpdatesAndRespectsDryRun(t *testing.T) {
+	rules := loadRepoRules(t)
 	var patchedPayload map[string]any
 	var addedLabels []string
 
@@ -332,7 +368,7 @@ func TestRunAppliesUpdatesAndRespectsDryRun(t *testing.T) {
 	}
 
 	var dryOut bytes.Buffer
-	if err := run(context.Background(), client, "googleapis/google-cloud-java", 42, true, &dryOut); err != nil {
+	if err := run(context.Background(), client, "googleapis/google-cloud-java", 42, rules, true, &dryOut); err != nil {
 		t.Fatalf("dry-run failed: %v", err)
 	}
 	if patchedPayload != nil || addedLabels != nil {
@@ -343,7 +379,7 @@ func TestRunAppliesUpdatesAndRespectsDryRun(t *testing.T) {
 	}
 
 	var liveOut bytes.Buffer
-	if err := run(context.Background(), client, "googleapis/google-cloud-java", 42, false, &liveOut); err != nil {
+	if err := run(context.Background(), client, "googleapis/google-cloud-java", 42, rules, false, &liveOut); err != nil {
 		t.Fatalf("live run failed: %v", err)
 	}
 	if got := patchedPayload["title"]; got != "[java-firestore] NPE in google-cloud-firestore" {

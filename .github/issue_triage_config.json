@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "name": "java-spanner-jdbc",
+      "parent": "java-spanner",
+      "label": "api: spanner",
+      "assignees": ["olavloite"],
+      "artifacts": ["java-spanner-jdbc", "google-cloud-spanner-jdbc"],
+      "packages": ["com.google.cloud.spanner.jdbc"]
+    },
+    {
+      "name": "java-spanneradapter",
+      "parent": "java-spanner",
+      "label": "api: spanner",
+      "assignees": ["sakthivelmanii", "rahul2393"],
+      "artifacts": ["java-spanneradapter", "google-cloud-spanneradapter"],
+      "packages": ["com.google.cloud.spanner.adapter"]
+    },
+    {
+      "name": "java-storage-nio",
+      "parent": "java-storage",
+      "label": "api: storage",
+      "assignees": ["ShreyasSinha"],
+      "artifacts": ["java-storage-nio", "google-cloud-nio"],
+      "packages": ["com.google.cloud.storage.contrib.nio"]
+    },
+    {
+      "name": "java-bigquery-jdbc",
+      "label": "bigquery-jdbc",
+      "label_triggers": ["bigquery-jdbc"],
+      "assignees": ["logachev"],
+      "artifacts": ["java-bigquery-jdbc", "google-cloud-bigquery-jdbc"],
+      "packages": ["com.google.cloud.bigquery.jdbc"]
+    },
+    {
+      "name": "java-spanner",
+      "label": "api: spanner",
+      "label_triggers": ["api: spanner"],
+      "assignees": ["sakthivelmanii", "rahul2393"],
+      "artifacts": ["java-spanner", "google-cloud-spanner"],
+      "packages": ["com.google.cloud.spanner"]
+    },
+    {
+      "name": "java-storage",
+      "label": "api: storage",
+      "label_triggers": ["api: storage"],
+      "assignees": ["ShreyasSinha"],
+      "artifacts": ["java-storage", "google-cloud-storage"],
+      "packages": ["com.google.cloud.storage"]
+    },
+    {
+      "name": "java-bigtable",
+      "label": "api: bigtable",
+      "label_triggers": ["api: bigtable", "api: bigtableadmin"],
+      "assignees": ["mutianf", "igorbernstein2"],
+      "artifacts": ["java-bigtable", "google-cloud-bigtable"],
+      "packages": ["com.google.cloud.bigtable"]
+    },
+    {
+      "name": "java-pubsub",
+      "label": "api: pubsub",
+      "label_triggers": ["api: pubsub"],
+      "assignees": ["tonyyyycui"],
+      "artifacts": ["java-pubsub", "google-cloud-pubsub"],
+      "packages": ["com.google.cloud.pubsub"]
+    },
+    {
+      "name": "java-firestore",
+      "label": "api: firestore",
+      "label_triggers": ["api: firestore"],
+      "assignees": ["wu-hui"],
+      "artifacts": ["java-firestore", "google-cloud-firestore"],
+      "packages": ["com.google.cloud.firestore"]
+    }
+  ]
+}
