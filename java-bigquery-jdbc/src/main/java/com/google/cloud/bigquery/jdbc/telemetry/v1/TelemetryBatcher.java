@@ -68,6 +68,10 @@ final class TelemetryBatcher implements AutoCloseable {
   private volatile boolean backoffActive;
 
   private final AtomicBoolean isClosed = new AtomicBoolean(false);
+  // Set concurrently by close(false) without acquiring flushLock so opt-out or suppression
+  // teardown never blocks on an in-flight upload and aborts or skips requeue on the batcher
+  // thread.
+  private volatile boolean discardPending = false;
   private final AtomicBoolean flushPending = new AtomicBoolean();
   private final AtomicLong currentScheduleDelayMs = new AtomicLong(-1);
   private volatile ScheduledFuture<?> scheduledTask;
@@ -132,11 +136,30 @@ final class TelemetryBatcher implements AutoCloseable {
 
   @Override
   public void close() {
+    close(true);
+  }
+
+  /**
+   * Stops background flushing.
+   *
+   * <p>Called with {@code flush = false} on opt-out, suppression, or race-loser teardown so
+   * buffered metrics are discarded immediately without attempting an outbound upload or blocking on
+   * an in-flight flush.
+   */
+  void close(boolean flush) {
+    if (!flush) {
+      discardPending = true;
+    }
     if (isClosed.compareAndSet(false, true)) {
       if (scheduledTask != null) {
         scheduledTask.cancel(false);
       }
-      boolean flushed = flushOnClose();
+      boolean flushed = false;
+      if (flush) {
+        flushed = flushOnClose();
+      } else {
+        metricsMap = new ConcurrentHashMap<>();
+      }
       if (ownsExecutor && executorService != null) {
         if (flushed) {
           executorService.shutdown();
@@ -206,7 +229,10 @@ final class TelemetryBatcher implements AutoCloseable {
   TransportResult flush() {
     flushLock.lock();
     try {
-      if (!isConfigured()) {
+      if (!isConfigured() || discardPending) {
+        if (discardPending) {
+          this.metricsMap = new ConcurrentHashMap<>();
+        }
         return TransportResult.disabled();
       }
 
@@ -232,6 +258,12 @@ final class TelemetryBatcher implements AutoCloseable {
         accumulator.addToPayload(payloadBuilder);
       }
 
+      // Re-check before sending: close(false) may set discardPending concurrently without
+      // flushLock.
+      if (discardPending) {
+        return TransportResult.disabled();
+      }
+
       TransportResult result;
       try {
         result = transport.send(payloadBuilder.build());
@@ -241,6 +273,11 @@ final class TelemetryBatcher implements AutoCloseable {
       }
 
       if (!result.isSuccess()) {
+        // Re-check after send: close(false) may have fired (or interrupted send) while in flight;
+        // skip re-merging discarded metrics back into metricsMap.
+        if (discardPending) {
+          return result;
+        }
         // Suppress the size trigger until a flush succeeds; reschedule() below spaces the retries.
         backoffActive = true;
         // Simple requeue logic for failed requests
