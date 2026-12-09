@@ -318,6 +318,8 @@ jobs:
         with:
           java-version: 8
           distribution: temurin
+          # Preserve the GCS Maven Central mirror settings.xml written by .kokoro/build.sh.
+          overwrite-settings: false
       - run: java -version
       - name: Run tests in Java 8 with the source compiled in Java 11 for gapic-generator-java
         shell: bash
