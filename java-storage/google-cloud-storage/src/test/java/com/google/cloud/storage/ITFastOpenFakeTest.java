@@ -562,8 +562,7 @@ public final class ITFastOpenFakeTest {
     }
 
     @Override
-    void onFastOpenReadClaimed(
-        ObjectReadSessionStreamRead<?> read, ApiFuture<byte[]> projection) {
+    void onFastOpenReadClaimed(ObjectReadSessionStreamRead<?> read, ApiFuture<byte[]> projection) {
       claimed.add(projection);
     }
   }
