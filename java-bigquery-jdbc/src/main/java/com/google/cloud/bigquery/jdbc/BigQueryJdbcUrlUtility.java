@@ -772,6 +772,7 @@ final class BigQueryJdbcUrlUtility {
     private final Map<String, String> canonicalProperties;
     private final List<Integer> malformedSegmentPositions;
     private final List<Integer> invalidPercentEncodingPositions;
+    private final Set<String> invalidPercentEncodedProperties;
     private final List<String> unknownPropertyKeys;
 
     ParsedConnectionUrl(
@@ -779,12 +780,15 @@ final class BigQueryJdbcUrlUtility {
         Map<String, String> canonicalProperties,
         List<Integer> malformedSegmentPositions,
         List<Integer> invalidPercentEncodingPositions,
+        Set<String> invalidPercentEncodedProperties,
         List<String> unknownPropertyKeys) {
       this.urlPrefix = urlPrefix;
       this.canonicalProperties = Collections.unmodifiableMap(canonicalProperties);
       this.malformedSegmentPositions = Collections.unmodifiableList(malformedSegmentPositions);
       this.invalidPercentEncodingPositions =
           Collections.unmodifiableList(invalidPercentEncodingPositions);
+      this.invalidPercentEncodedProperties =
+          Collections.unmodifiableSet(invalidPercentEncodedProperties);
       this.unknownPropertyKeys = Collections.unmodifiableList(unknownPropertyKeys);
     }
 
@@ -801,6 +805,19 @@ final class BigQueryJdbcUrlUtility {
       return canonicalPropertyName != null
           ? canonicalProperties.get(canonicalPropertyName)
           : canonicalProperties.get(propertyName);
+    }
+
+    /**
+     * Returns {@code true} if any occurrence of {@code propertyName} in the URL failed
+     * percent-decoding during Phase 1 parsing.
+     */
+    boolean hasInvalidPercentEncodedProperty(String propertyName) {
+      if (propertyName == null) {
+        return false;
+      }
+      String canonicalPropertyName = PROPERTY_NAME_MAP.get(propertyName.toUpperCase(Locale.ROOT));
+      String lookupKey = canonicalPropertyName != null ? canonicalPropertyName : propertyName;
+      return invalidPercentEncodedProperties.contains(lookupKey);
     }
 
     /**
@@ -896,6 +913,7 @@ final class BigQueryJdbcUrlUtility {
           Collections.emptyMap(),
           Collections.emptyList(),
           Collections.emptyList(),
+          Collections.emptySet(),
           Collections.emptyList());
     }
 
@@ -906,6 +924,7 @@ final class BigQueryJdbcUrlUtility {
           Collections.emptyMap(),
           Collections.emptyList(),
           Collections.emptyList(),
+          Collections.emptySet(),
           Collections.emptyList());
     }
 
@@ -914,6 +933,7 @@ final class BigQueryJdbcUrlUtility {
     Map<String, String> canonicalProperties = new LinkedHashMap<>();
     List<Integer> malformedSegmentPositions = new ArrayList<>();
     List<Integer> invalidPercentEncodingPositions = new ArrayList<>();
+    Set<String> invalidPercentEncodedProperties = new HashSet<>();
     List<String> unknownPropertyKeys = new ArrayList<>();
 
     // Parse all PartnerToken occurrences separately because valid tokens may contain ';'.
@@ -985,6 +1005,7 @@ final class BigQueryJdbcUrlUtility {
         decodedPropertyValue = CharEscapers.decodeUriPath(encodedPropertyValue.replace("+", "%2B"));
       } catch (IllegalArgumentException e) {
         invalidPercentEncodingPositions.add(segmentPosition);
+        invalidPercentEncodedProperties.add(canonicalPropertyName);
         continue;
       }
       canonicalProperties.put(canonicalPropertyName, decodedPropertyValue);
@@ -995,6 +1016,7 @@ final class BigQueryJdbcUrlUtility {
         canonicalProperties,
         malformedSegmentPositions,
         invalidPercentEncodingPositions,
+        invalidPercentEncodedProperties,
         unknownPropertyKeys);
   }
 
