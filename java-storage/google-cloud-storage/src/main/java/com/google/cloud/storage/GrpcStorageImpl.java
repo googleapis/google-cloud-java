@@ -180,6 +180,7 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
   // workaround for https://github.com/googleapis/java-storage/issues/1736
   private final Opts<UserProject> defaultOpts;
   @Deprecated private final Supplier<ProjectId> defaultProjectId;
+  @Nullable private final StorageClientMetrics clientMetrics;
 
   GrpcStorageImpl(
       GrpcStorageOptions options,
@@ -188,7 +189,8 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
       ResponseContentLifecycleManager<ReadObjectResponse> responseContentLifecycleManager,
       WriterFactory writerFactory,
       Retrier retrier,
-      Opts<UserProject> defaultOpts) {
+      Opts<UserProject> defaultOpts,
+      @Nullable StorageClientMetrics clientMetrics) {
     super(options);
     this.storageClient = storageClient;
     this.storageDataClient = storageDataClient;
@@ -200,6 +202,12 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     this.retryAlgorithmManager = options.getRetryAlgorithmManager();
     this.syntaxDecoders = new SyntaxDecoders();
     this.defaultProjectId = Suppliers.memoize(() -> UnifiedOpts.projectId(options.getProjectId()));
+    this.clientMetrics = clientMetrics;
+  }
+
+  @VisibleForTesting
+  @Nullable StorageClientMetrics getClientMetrics() {
+    return clientMetrics;
   }
 
   @Override
@@ -209,6 +217,10 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
       s.shutdownNow();
       java.time.Duration terminationAwaitDuration = getOptions().getTerminationAwaitDuration();
       s.awaitTermination(terminationAwaitDuration.toMillis(), TimeUnit.MILLISECONDS);
+    } finally {
+      if (clientMetrics != null) {
+        clientMetrics.close();
+      }
     }
   }
 

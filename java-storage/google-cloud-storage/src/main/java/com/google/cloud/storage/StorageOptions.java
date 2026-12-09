@@ -84,11 +84,11 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
     VERSION = tmp;
   }
 
-  Retrier createRetrier() {
+  Retrier createRetrier(@Nullable StorageClientMetrics clientMetrics) {
     return new DefaultRetrier(
         OtelStorageDecorator.retryContextDecorator(getOpenTelemetry()),
         RetryingDependencies.simple(getClock(), getRetrySettings()),
-        getStorageClientMetrics());
+        clientMetrics);
   }
 
   /**
@@ -301,9 +301,6 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
   private final Duration metricInterval;
   private final boolean customMeterProviderConfigured;
   private final boolean customOpenTelemetryConfigured;
-  @Nullable private transient StorageClientMetrics storageClientMetrics;
-  private transient boolean storageClientMetricsInitialized;
-  private transient boolean storageClientMetricsClosed;
 
   StorageOptions(Builder builder, StorageDefaults serviceDefaults) {
     super(StorageFactory.class, StorageRpcFactory.class, builder, serviceDefaults);
@@ -467,29 +464,6 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
   @BetaApi
   public @Nullable MeterProvider getMeterProvider() {
     return meterProvider;
-  }
-
-  @Nullable
-  synchronized StorageClientMetrics getStorageClientMetrics() {
-    if (!isEnableOtelMetrics() || storageClientMetricsClosed) {
-      return null;
-    }
-    if (storageClientMetrics == null && !storageClientMetricsInitialized) {
-      storageClientMetrics = StorageClientMetrics.fromOptions(this);
-      storageClientMetricsInitialized = true;
-    }
-    return storageClientMetrics;
-  }
-
-  synchronized void closeStorageClientMetrics() {
-    storageClientMetricsClosed = true;
-    if (storageClientMetrics != null) {
-      try {
-        storageClientMetrics.close();
-      } finally {
-        storageClientMetrics = null;
-      }
-    }
   }
 
   /**

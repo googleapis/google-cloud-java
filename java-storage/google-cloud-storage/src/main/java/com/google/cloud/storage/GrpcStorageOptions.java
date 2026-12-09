@@ -121,6 +121,7 @@ import java.util.Map.Entry;
 import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ScheduledExecutorService;
+import java.util.function.Function;
 import java.util.logging.Logger;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -1009,8 +1010,16 @@ public final class GrpcStorageOptions extends StorageOptions
 
     @Override
     public Storage create(StorageOptions options) {
+      return create(options, StorageClientMetrics::fromOptions);
+    }
+
+    @VisibleForTesting
+    Storage create(
+        StorageOptions options,
+        Function<StorageOptions, @Nullable StorageClientMetrics> metricsFactory) {
       if (options instanceof GrpcStorageOptions) {
         GrpcStorageOptions grpcStorageOptions = (GrpcStorageOptions) options;
+        StorageClientMetrics clientMetrics = metricsFactory.apply(grpcStorageOptions);
         try {
           Tuple<StorageSettings, Opts<UserProject>> t = grpcStorageOptions.resolveSettingsAndOpts();
           StorageSettings storageSettings = t.x();
@@ -1030,7 +1039,7 @@ public final class GrpcStorageOptions extends StorageOptions
               new DefaultRetrier(
                   OtelStorageDecorator.retryContextDecorator(otel),
                   grpcStorageOptions,
-                  grpcStorageOptions.getStorageClientMetrics());
+                  clientMetrics);
           if (ZeroCopyReadinessChecker.isReady()) {
             LOGGER.config("zero-copy protobuf deserialization available, using it");
             StorageStubSettings baseSettings =
@@ -1060,7 +1069,8 @@ public final class GrpcStorageOptions extends StorageOptions
                     stub.readObjectResponseMarshaller,
                     grpcStorageOptions.blobWriteSessionConfig.createFactory(Clock.systemUTC()),
                     retrier,
-                    defaultOpts);
+                    defaultOpts,
+                    clientMetrics);
             return OtelStorageDecorator.decorate(grpcStorage, otel, Transport.GRPC);
           } else {
             LOGGER.config(
@@ -1083,12 +1093,17 @@ public final class GrpcStorageOptions extends StorageOptions
                     ResponseContentLifecycleManager.noop(),
                     grpcStorageOptions.blobWriteSessionConfig.createFactory(Clock.systemUTC()),
                     retrier,
-                    defaultOpts);
+                    defaultOpts,
+                    clientMetrics);
             return OtelStorageDecorator.decorate(grpcStorage, otel, Transport.GRPC);
           }
         } catch (IOException e) {
+          StorageClientMetrics.closeOnFailure(clientMetrics, e);
           throw new IllegalStateException(
               "Unable to instantiate gRPC com.google.cloud.storage.Storage client.", e);
+        } catch (RuntimeException | Error t) {
+          StorageClientMetrics.closeOnFailure(clientMetrics, t);
+          throw t;
         }
       } else {
         throw new IllegalArgumentException("Only GrpcStorageOptions supported");

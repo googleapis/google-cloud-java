@@ -56,6 +56,7 @@ public final class GrpcStorageUniverseDomainTest {
             .setCredentials(customCreds)
             .setEnableOtelMetrics(true)
             .build();
+    StorageClientMetrics metrics = StorageClientMetrics.fromOptions(grpcOptions);
     try {
       assertThat(grpcOptions.getUniverseDomain()).isNull();
       assertThat(grpcOptions.getHost()).isEqualTo("https://storage.custom.example.com");
@@ -68,9 +69,11 @@ public final class GrpcStorageUniverseDomainTest {
           (InstantiatingGrpcChannelProvider) settings.getTransportChannelProvider();
       assertThat(provider.toBuilder().getChannelConfigurator())
           .isNotSameInstanceAs(ChannelConfigurator.identity());
-      assertThat(grpcOptions.getStorageClientMetrics()).isNotNull();
+      assertThat(metrics).isNotNull();
     } finally {
-      grpcOptions.closeStorageClientMetrics();
+      if (metrics != null) {
+        metrics.close();
+      }
     }
 
     Credentials explicitCreds =
@@ -142,15 +145,18 @@ public final class GrpcStorageUniverseDomainTest {
               .setCredentials(GoogleCredentials.create(new AccessToken("test-token", null)))
               .setEnableOtelMetrics(true)
               .build();
+      StorageClientMetrics metrics = StorageClientMetrics.fromOptions(httpsCustomHostGrpc);
       try {
         InstantiatingGrpcChannelProvider customHostProvider =
             (InstantiatingGrpcChannelProvider)
                 httpsCustomHostGrpc.getStorageSettings().getTransportChannelProvider();
         assertThat(customHostProvider.toBuilder().getChannelConfigurator())
             .isSameInstanceAs(ChannelConfigurator.identity());
-        assertThat(httpsCustomHostGrpc.getStorageClientMetrics()).isNull();
+        assertThat(metrics).isNull();
       } finally {
-        httpsCustomHostGrpc.closeStorageClientMetrics();
+        if (metrics != null) {
+          metrics.close();
+        }
       }
     }
   }

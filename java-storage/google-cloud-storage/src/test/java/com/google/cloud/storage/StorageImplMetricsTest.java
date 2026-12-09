@@ -36,23 +36,38 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.google.api.client.http.HttpTransport;
+import com.google.api.client.http.LowLevelHttpRequest;
+import com.google.api.client.http.LowLevelHttpResponse;
+import com.google.api.client.testing.http.MockLowLevelHttpRequest;
+import com.google.api.client.testing.http.MockLowLevelHttpResponse;
 import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.paging.Page;
 import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.services.storage.model.BucketAccessControl;
 import com.google.api.services.storage.model.ObjectAccessControl;
 import com.google.api.services.storage.model.StorageObject;
+import com.google.cloud.NoCredentials;
 import com.google.cloud.ReadChannel;
 import com.google.cloud.RestorableState;
 import com.google.cloud.ServiceOptions;
 import com.google.cloud.Tuple;
 import com.google.cloud.WriteChannel;
+import com.google.cloud.http.HttpTransportOptions;
 import com.google.cloud.storage.Acl.User;
+import com.google.cloud.storage.BlobWriteSessionConfig.GrpcCompatible;
+import com.google.cloud.storage.BlobWriteSessionConfig.HttpCompatible;
 import com.google.cloud.storage.BufferedWritableByteChannelSession.BufferedWritableByteChannel;
+import com.google.cloud.storage.Conversions.Decoder;
+import com.google.cloud.storage.GrpcStorageOptions.GrpcStorageFactory;
+import com.google.cloud.storage.HttpStorageOptions.HttpStorageFactory;
+import com.google.cloud.storage.Retrying.DefaultRetrier;
+import com.google.cloud.storage.StorageClientMetricsTest.TestMetricReader;
 import com.google.cloud.storage.UnifiedOpts.Opts;
 import com.google.cloud.storage.spi.StorageRpcFactory;
 import com.google.cloud.storage.spi.v1.StorageRpc;
 import com.google.common.collect.ImmutableList;
+import com.google.storage.v2.StorageClient;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.sdk.OpenTelemetrySdk;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
@@ -68,10 +83,13 @@ import java.io.InputStream;
 import java.net.URL;
 import java.nio.ByteBuffer;
 import java.nio.channels.ReadableByteChannel;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Clock;
 import java.util.Collection;
 import java.util.List;
+import java.util.function.UnaryOperator;
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mockito;
@@ -122,8 +140,7 @@ public class StorageImplMetricsTest {
     when(channelMock.read(any(ByteBuffer.class))).thenThrow(new StorageException(404, "Not Found"));
 
     BaseStorageReadChannel<StorageObject> readChannel =
-        new BaseStorageReadChannel<StorageObject>(
-            Conversions.json().blobInfo(), metricsContext, clientMetrics) {
+        new BaseStorageReadChannel<StorageObject>(Conversions.json().blobInfo(), metricsContext) {
           @Override
           public RestorableState<ReadChannel> capture() {
             return null;
@@ -169,8 +186,7 @@ public class StorageImplMetricsTest {
         .thenThrow(new StorageException(416, "Range Not Satisfiable"));
 
     BaseStorageReadChannel<StorageObject> readChannel =
-        new BaseStorageReadChannel<StorageObject>(
-            Conversions.json().blobInfo(), metricsContext, clientMetrics) {
+        new BaseStorageReadChannel<StorageObject>(Conversions.json().blobInfo(), metricsContext) {
           @Override
           public RestorableState<ReadChannel> capture() {
             return null;
@@ -212,8 +228,7 @@ public class StorageImplMetricsTest {
         .thenThrow(new StorageException(503, "Service Unavailable"));
 
     BaseStorageWriteChannel<StorageObject> writeChannel =
-        new BaseStorageWriteChannel<StorageObject>(
-            Conversions.json().blobInfo(), metricsContext, clientMetrics) {
+        new BaseStorageWriteChannel<StorageObject>(Conversions.json().blobInfo(), metricsContext) {
           @Override
           public RestorableState<WriteChannel> capture() {
             return null;
@@ -261,7 +276,7 @@ public class StorageImplMetricsTest {
 
     BaseStorageWriteChannel<StorageObject> writeChannel =
         new BaseStorageWriteChannel<StorageObject>(
-            Conversions.json().blobInfo(), writeMetricsContext, clientMetrics) {
+            Conversions.json().blobInfo(), writeMetricsContext) {
           @Override
           public RestorableState<WriteChannel> capture() {
             return null;
@@ -291,7 +306,7 @@ public class StorageImplMetricsTest {
 
     BaseStorageReadChannel<StorageObject> readChannel =
         new BaseStorageReadChannel<StorageObject>(
-            Conversions.json().blobInfo(), readMetricsContext, clientMetrics) {
+            Conversions.json().blobInfo(), readMetricsContext) {
           @Override
           public RestorableState<ReadChannel> capture() {
             return null;
@@ -679,6 +694,449 @@ public class StorageImplMetricsTest {
     assertThat(spans).isNotEmpty();
     for (SpanData span : spans) {
       assertThat(span.getEvents()).isEmpty();
+    }
+  }
+
+  @Test
+  public void testGrpcCloseThenGetServiceGivesNewInstanceWithWorkingMetrics() throws Exception {
+    InMemoryMetricReader metricReader = InMemoryMetricReader.create();
+    SdkMeterProvider meterProvider =
+        SdkMeterProvider.builder().registerMetricReader(metricReader).build();
+    GrpcStorageOptions grpcOptions =
+        GrpcStorageOptions.newBuilder()
+            .setProjectId("projectid")
+            .setHost("http://localhost:8080")
+            .setCredentials(NoCredentials.getInstance())
+            .setEnableGrpcClientMetrics(false)
+            .setAttemptDirectPath(false)
+            .setEnableOtelMetrics(true)
+            .setMeterProvider(meterProvider)
+            .build();
+
+    Storage first = grpcOptions.getService();
+    Storage second = null;
+    try {
+      GrpcStorageImpl firstImpl = unwrapGrpcStorage(first);
+      StorageClientMetrics firstMetrics = firstImpl.getClientMetrics();
+      assertThat(firstMetrics).isNotNull();
+
+      first.close();
+      assertThat(firstImpl.isClosed()).isTrue();
+
+      second = grpcOptions.getService();
+      assertThat(second).isNotSameInstanceAs(first);
+
+      GrpcStorageImpl secondImpl = unwrapGrpcStorage(second);
+      assertThat(secondImpl.isClosed()).isFalse();
+      StorageClientMetrics secondMetrics = secondImpl.getClientMetrics();
+      assertThat(secondMetrics).isNotNull();
+      assertThat(secondMetrics).isNotSameInstanceAs(firstMetrics);
+
+      String result =
+          secondImpl.retrier.run(
+              Retrying.neverRetry(),
+              () -> "grpc-refreshed",
+              Decoder.identity(),
+              StorageMetricsContext.create("GetObject"));
+      assertThat(result).isEqualTo("grpc-refreshed");
+
+      Collection<MetricData> metrics = metricReader.collectAllMetrics();
+      assertMetricErrorType(
+          metrics, METRIC_GCP_STORAGE_CLIENT_OPERATIONS, "GetObject", STATUS_OK, 1L);
+      assertMetricErrorType(
+          metrics, METRIC_GCP_STORAGE_CLIENT_ATTEMPTS, "GetObject", STATUS_OK, 1L);
+    } finally {
+      if (second != null) {
+        second.close();
+      } else {
+        first.close();
+      }
+      meterProvider.close();
+    }
+  }
+
+  @Test
+  public void testClosingOneHttpStorageDoesNotDisableOtherInstancesMetrics() throws Exception {
+    InMemoryMetricReader metricReader = InMemoryMetricReader.create();
+    SdkMeterProvider meterProvider =
+        SdkMeterProvider.builder().registerMetricReader(metricReader).build();
+    HttpStorageOptions metricsOptions =
+        options.toBuilder().setEnableOtelMetrics(true).setMeterProvider(meterProvider).build();
+    HttpStorageFactory factory =
+        (HttpStorageFactory) HttpStorageOptions.defaults().getDefaultServiceFactory();
+    Storage first = factory.create(metricsOptions);
+    Storage second = factory.create(metricsOptions);
+    try {
+      StorageObject encodedResult = Conversions.json().blobInfo().encode(RESULT_INFO);
+      when(storageRpcMock.get(any(StorageObject.class), anyMap())).thenReturn(encodedResult);
+
+      first.close();
+
+      assertThat(second.get(BLOB_ID)).isNotNull();
+      Collection<MetricData> metrics = metricReader.collectAllMetrics();
+      assertMetricErrorType(
+          metrics, METRIC_GCP_STORAGE_CLIENT_OPERATIONS, "GetObject", STATUS_OK, 1L);
+      assertMetricErrorType(
+          metrics, METRIC_GCP_STORAGE_CLIENT_ATTEMPTS, "GetObject", STATUS_OK, 1L);
+    } finally {
+      first.close();
+      second.close();
+      meterProvider.close();
+    }
+  }
+
+  @Test
+  public void testClosingOneGrpcStorageDoesNotDisableOtherInstancesMetrics() throws Exception {
+    InMemoryMetricReader metricReader = InMemoryMetricReader.create();
+    SdkMeterProvider meterProvider =
+        SdkMeterProvider.builder().registerMetricReader(metricReader).build();
+    GrpcStorageOptions grpcOptions =
+        GrpcStorageOptions.newBuilder()
+            .setProjectId("projectid")
+            .setHost("http://localhost:8080")
+            .setCredentials(NoCredentials.getInstance())
+            .setEnableGrpcClientMetrics(false)
+            .setAttemptDirectPath(false)
+            .setEnableOtelMetrics(true)
+            .setMeterProvider(meterProvider)
+            .build();
+    GrpcStorageFactory factory =
+        (GrpcStorageFactory) GrpcStorageOptions.defaults().getDefaultServiceFactory();
+    Storage first = factory.create(grpcOptions);
+    Storage second = factory.create(grpcOptions);
+    try {
+      GrpcStorageImpl firstImpl = unwrapGrpcStorage(first);
+      GrpcStorageImpl secondImpl = unwrapGrpcStorage(second);
+      assertThat(secondImpl.getClientMetrics()).isNotSameInstanceAs(firstImpl.getClientMetrics());
+
+      first.close();
+      assertThat(firstImpl.isClosed()).isTrue();
+      assertThat(secondImpl.isClosed()).isFalse();
+
+      String result =
+          secondImpl.retrier.run(
+              Retrying.neverRetry(),
+              () -> "still-active",
+              Decoder.identity(),
+              StorageMetricsContext.create("GetObject"));
+      assertThat(result).isEqualTo("still-active");
+
+      Collection<MetricData> metrics = metricReader.collectAllMetrics();
+      assertMetricErrorType(
+          metrics, METRIC_GCP_STORAGE_CLIENT_OPERATIONS, "GetObject", STATUS_OK, 1L);
+      assertMetricErrorType(
+          metrics, METRIC_GCP_STORAGE_CLIENT_ATTEMPTS, "GetObject", STATUS_OK, 1L);
+    } finally {
+      first.close();
+      second.close();
+      meterProvider.close();
+    }
+  }
+
+  @Test
+  public void testHttpCloseClosesOwnedMeterProvider() throws Exception {
+    TestMetricReader reader = new TestMetricReader();
+    SdkMeterProvider ownedProvider =
+        SdkMeterProvider.builder().registerMetricReader(reader).build();
+    StorageClientMetrics clientMetrics =
+        StorageClientMetrics.create(ownedProvider, ownedProvider, true, false);
+    StorageImpl storage =
+        new StorageImpl(
+            options,
+            HttpStorageOptions.defaults()
+                .getDefaultStorageWriterConfig()
+                .createFactory(Clock.systemUTC()),
+            options.createRetrier(clientMetrics),
+            clientMetrics);
+
+    assertThat(reader.shutdownCalled.get()).isFalse();
+    storage.close();
+    assertThat(reader.shutdownCalled.get()).isTrue();
+  }
+
+  @Test
+  public void testGrpcCloseClosesOwnedMeterProvider() throws Exception {
+    TestMetricReader reader = new TestMetricReader();
+    SdkMeterProvider ownedProvider =
+        SdkMeterProvider.builder().registerMetricReader(reader).build();
+    StorageClientMetrics clientMetrics =
+        StorageClientMetrics.create(ownedProvider, ownedProvider, true, false);
+    GrpcStorageOptions grpcOptions =
+        GrpcStorageOptions.newBuilder()
+            .setProjectId("projectid")
+            .setHost("http://localhost:8080")
+            .setCredentials(NoCredentials.getInstance())
+            .setEnableGrpcClientMetrics(false)
+            .setAttemptDirectPath(false)
+            .build();
+    StorageClient storageClient = StorageClient.create(grpcOptions.getStorageSettings());
+    GrpcStorageImpl grpcStorage =
+        new GrpcStorageImpl(
+            grpcOptions,
+            storageClient,
+            null,
+            ResponseContentLifecycleManager.noop(),
+            null,
+            new DefaultRetrier(UnaryOperator.identity(), grpcOptions, clientMetrics),
+            Opts.empty(),
+            clientMetrics);
+
+    assertThat(reader.shutdownCalled.get()).isFalse();
+    grpcStorage.close();
+    assertThat(grpcStorage.isClosed()).isTrue();
+    assertThat(reader.shutdownCalled.get()).isTrue();
+  }
+
+  @Test
+  public void testGrpcCloseTwiceIsIdempotent() throws Exception {
+    TestMetricReader reader = new TestMetricReader();
+    SdkMeterProvider ownedProvider =
+        SdkMeterProvider.builder().registerMetricReader(reader).build();
+    StorageClientMetrics clientMetrics =
+        StorageClientMetrics.create(ownedProvider, ownedProvider, true, false);
+    GrpcStorageOptions grpcOptions =
+        GrpcStorageOptions.newBuilder()
+            .setProjectId("projectid")
+            .setHost("http://localhost:8080")
+            .setCredentials(NoCredentials.getInstance())
+            .setEnableGrpcClientMetrics(false)
+            .setAttemptDirectPath(false)
+            .build();
+    StorageClient storageClient = StorageClient.create(grpcOptions.getStorageSettings());
+    GrpcStorageImpl grpcStorage =
+        new GrpcStorageImpl(
+            grpcOptions,
+            storageClient,
+            null,
+            ResponseContentLifecycleManager.noop(),
+            null,
+            new DefaultRetrier(UnaryOperator.identity(), grpcOptions, clientMetrics),
+            Opts.empty(),
+            clientMetrics);
+
+    grpcStorage.close();
+    grpcStorage.close();
+    assertThat(grpcStorage.isClosed()).isTrue();
+    assertThat(reader.shutdownCalled.get()).isTrue();
+  }
+
+  @Test
+  public void testHttpFactoryFailureClosesCreatedClientMetrics() {
+    TestMetricReader reader = new TestMetricReader();
+    SdkMeterProvider ownedProvider =
+        SdkMeterProvider.builder().registerMetricReader(reader).build();
+    StorageClientMetrics clientMetrics =
+        StorageClientMetrics.create(ownedProvider, ownedProvider, true, false);
+    BlobWriteSessionConfig failingConfig = new FailingBlobWriteSessionConfig();
+    HttpStorageOptions failingOptions =
+        options.toBuilder()
+            .setEnableOtelMetrics(true)
+            .setBlobWriteSessionConfig(failingConfig)
+            .build();
+
+    HttpStorageFactory factory =
+        (HttpStorageFactory) HttpStorageOptions.defaults().getDefaultServiceFactory();
+    assertThrows(
+        IllegalStateException.class, () -> factory.create(failingOptions, opts -> clientMetrics));
+    assertThat(reader.shutdownCalled.get()).isTrue();
+  }
+
+  @Test
+  public void testGrpcFactoryFailureClosesCreatedClientMetrics() {
+    TestMetricReader reader = new TestMetricReader();
+    SdkMeterProvider ownedProvider =
+        SdkMeterProvider.builder().registerMetricReader(reader).build();
+    StorageClientMetrics clientMetrics =
+        StorageClientMetrics.create(ownedProvider, ownedProvider, true, false);
+    GrpcStorageOptions failingOptions =
+        GrpcStorageOptions.newBuilder()
+            .setProjectId("projectid")
+            .setHost("http://localhost:8080")
+            .setCredentials(NoCredentials.getInstance())
+            .setEnableGrpcClientMetrics(false)
+            .setAttemptDirectPath(false)
+            .setEnableOtelMetrics(true)
+            .setGrpcInterceptorProvider(
+                () -> {
+                  throw new RuntimeException("injected interceptor failure");
+                })
+            .build();
+
+    GrpcStorageFactory factory =
+        (GrpcStorageFactory) GrpcStorageOptions.defaults().getDefaultServiceFactory();
+    RuntimeException thrown =
+        assertThrows(
+            RuntimeException.class, () -> factory.create(failingOptions, opts -> clientMetrics));
+    assertThat(thrown).hasMessageThat().contains("injected interceptor failure");
+    assertThat(reader.shutdownCalled.get()).isTrue();
+  }
+
+  @Test
+  public void testRestoredReadChannelRecordsOperationAndAttempts() throws Exception {
+    InMemoryMetricReader metricReader = InMemoryMetricReader.create();
+    SdkMeterProvider meterProvider =
+        SdkMeterProvider.builder().registerMetricReader(metricReader).build();
+    HttpTransport transport =
+        new HttpTransport() {
+          @Override
+          protected LowLevelHttpRequest buildRequest(String method, String url) {
+            return new MockLowLevelHttpRequest() {
+              @Override
+              public LowLevelHttpResponse execute() {
+                return new MockLowLevelHttpResponse()
+                    .setStatusCode(200)
+                    .setContent("hello".getBytes(StandardCharsets.UTF_8));
+              }
+            };
+          }
+        };
+    HttpStorageOptions metricsOptions =
+        HttpStorageOptions.newBuilder()
+            .setProjectId("projectid")
+            .setCredentials(NoCredentials.getInstance())
+            .setTransportOptions(
+                HttpTransportOptions.newBuilder().setHttpTransportFactory(() -> transport).build())
+            .setRetrySettings(ServiceOptions.getNoRetrySettings())
+            .setEnableOtelMetrics(true)
+            .setMeterProvider(meterProvider)
+            .build();
+    Storage storage = metricsOptions.getService();
+    try {
+      RestorableState<ReadChannel> captured = storage.reader(BLOB_ID).capture();
+      try (ReadChannel restored = captured.restore()) {
+        ByteBuffer buf = ByteBuffer.allocate(16);
+        int read = restored.read(buf);
+        assertThat(read).isEqualTo(5);
+      }
+
+      Collection<MetricData> metrics = metricReader.collectAllMetrics();
+      assertMetricErrorType(
+          metrics, METRIC_GCP_STORAGE_CLIENT_OPERATIONS, "ReadObject", STATUS_OK, 1L);
+      assertMetricErrorType(
+          metrics, METRIC_GCP_STORAGE_CLIENT_ATTEMPTS, "ReadObject", STATUS_OK, 1L);
+    } finally {
+      storage.close();
+      meterProvider.close();
+    }
+  }
+
+  @Test
+  public void testRestoredWriteChannelRecordsOperationAndAttempts() throws Exception {
+    InMemoryMetricReader metricReader = InMemoryMetricReader.create();
+    SdkMeterProvider meterProvider =
+        SdkMeterProvider.builder().registerMetricReader(metricReader).build();
+    HttpTransport transport =
+        new HttpTransport() {
+          @Override
+          protected LowLevelHttpRequest buildRequest(String method, String url) {
+            return new MockLowLevelHttpRequest() {
+              @Override
+              public LowLevelHttpResponse execute() {
+                if ("POST".equals(method)) {
+                  return new MockLowLevelHttpResponse()
+                      .setStatusCode(200)
+                      .addHeader("Location", "https://storage.googleapis.com/upload/resumable-id");
+                }
+                return new MockLowLevelHttpResponse()
+                    .setStatusCode(200)
+                    .addHeader("Content-Type", "application/json; charset=UTF-8")
+                    .setContentType("application/json")
+                    .setContent("{\"bucket\":\"b1\",\"name\":\"n1\",\"size\":\"5\"}");
+              }
+            };
+          }
+        };
+    HttpStorageOptions metricsOptions =
+        HttpStorageOptions.newBuilder()
+            .setProjectId("projectid")
+            .setCredentials(NoCredentials.getInstance())
+            .setTransportOptions(
+                HttpTransportOptions.newBuilder().setHttpTransportFactory(() -> transport).build())
+            .setRetrySettings(ServiceOptions.getNoRetrySettings())
+            .setEnableOtelMetrics(true)
+            .setMeterProvider(meterProvider)
+            .build();
+    Storage storage = metricsOptions.getService();
+    try {
+      RestorableState<WriteChannel> captured = storage.writer(BLOB_INFO).capture();
+      try (WriteChannel restored = captured.restore()) {
+        restored.write(ByteBuffer.wrap("hello".getBytes(StandardCharsets.UTF_8)));
+      }
+
+      Collection<MetricData> metrics = metricReader.collectAllMetrics();
+      assertMetricErrorType(
+          metrics, METRIC_GCP_STORAGE_CLIENT_OPERATIONS, "WriteObject", STATUS_OK, 1L);
+      assertMetricErrorType(
+          metrics, METRIC_GCP_STORAGE_CLIENT_ATTEMPTS, "WriteObject", STATUS_OK, 2L);
+    } finally {
+      storage.close();
+      meterProvider.close();
+    }
+  }
+
+  @Test
+  public void testHttpCloseWithNullClientMetricsDoesNotThrow() throws Exception {
+    StorageImpl storage =
+        new StorageImpl(
+            options,
+            HttpStorageOptions.defaults()
+                .getDefaultStorageWriterConfig()
+                .createFactory(Clock.systemUTC()),
+            options.createRetrier(null),
+            null);
+    storage.close();
+  }
+
+  @Test
+  public void testGrpcCloseWithNullClientMetricsDoesNotThrow() throws Exception {
+    GrpcStorageOptions grpcOptions =
+        GrpcStorageOptions.newBuilder()
+            .setProjectId("projectid")
+            .setHost("http://localhost:8080")
+            .setCredentials(NoCredentials.getInstance())
+            .setEnableGrpcClientMetrics(false)
+            .setAttemptDirectPath(false)
+            .build();
+    StorageClient storageClient = StorageClient.create(grpcOptions.getStorageSettings());
+    GrpcStorageImpl grpcStorage =
+        new GrpcStorageImpl(
+            grpcOptions,
+            storageClient,
+            null,
+            ResponseContentLifecycleManager.noop(),
+            null,
+            new DefaultRetrier(UnaryOperator.identity(), grpcOptions, null),
+            Opts.empty(),
+            null);
+    grpcStorage.close();
+    assertThat(grpcStorage.isClosed()).isTrue();
+  }
+
+  private static GrpcStorageImpl unwrapGrpcStorage(Storage storage) {
+    Storage current = storage;
+    if (current instanceof OtelStorageDecorator) {
+      current = ((OtelStorageDecorator) current).delegate;
+    }
+    return (GrpcStorageImpl) current;
+  }
+
+  private static final class FailingBlobWriteSessionConfig extends BlobWriteSessionConfig
+      implements HttpCompatible, GrpcCompatible {
+    private static final long serialVersionUID = 1L;
+
+    @Override
+    WriterFactory createFactory(Clock clock) throws IOException {
+      throw new IOException("injected factory failure");
+    }
+
+    @Override
+    public int hashCode() {
+      return FailingBlobWriteSessionConfig.class.hashCode();
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+      return obj instanceof FailingBlobWriteSessionConfig;
     }
   }
 

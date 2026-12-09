@@ -127,8 +127,13 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
   final StorageRpc storageRpc;
   final WriterFactory writerFactory;
   final Retrier retrier;
+  @Nullable private final StorageClientMetrics clientMetrics;
 
-  StorageImpl(HttpStorageOptions options, WriterFactory writerFactory, Retrier retrier) {
+  StorageImpl(
+      HttpStorageOptions options,
+      WriterFactory writerFactory,
+      Retrier retrier,
+      @Nullable StorageClientMetrics clientMetrics) {
     super(options);
     this.retryAlgorithmManager = options.getRetryAlgorithmManager();
     this.storageRpc = options.getStorageRpcV1();
@@ -142,11 +147,25 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
       throw StorageException.coalesce(e);
     }
     this.retrier = retrier;
+    this.clientMetrics = clientMetrics;
+  }
+
+  @Nullable StorageClientMetrics getClientMetrics() {
+    return clientMetrics;
+  }
+
+  static @Nullable StorageImpl unwrap(Storage storage) {
+    if (storage instanceof OtelStorageDecorator) {
+      storage = ((OtelStorageDecorator) storage).delegate;
+    }
+    return storage instanceof StorageImpl ? (StorageImpl) storage : null;
   }
 
   @Override
   public void close() throws Exception {
-    getOptions().closeStorageClientMetrics();
+    if (clientMetrics != null) {
+      clientMetrics.close();
+    }
   }
 
   @Override
@@ -171,8 +190,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
             blobInfo,
             opts,
             Buffers.allocate(0),
-            StorageClientMetrics.createContext(
-                getOptions().getStorageClientMetrics(), "WriteObject"))
+            StorageClientMetrics.createContext(clientMetrics, "WriteObject"))
         .asBlob(this);
   }
 
@@ -184,8 +202,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
             blobInfo,
             opts,
             ByteBuffer.wrap(content),
-            StorageClientMetrics.createContext(
-                getOptions().getStorageClientMetrics(), "WriteObject"))
+            StorageClientMetrics.createContext(clientMetrics, "WriteObject"))
         .asBlob(this);
   }
 
@@ -197,8 +214,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
             blobInfo,
             opts,
             ByteBuffer.wrap(content, offset, length),
-            StorageClientMetrics.createContext(
-                getOptions().getStorageClientMetrics(), "WriteObject"))
+            StorageClientMetrics.createContext(clientMetrics, "WriteObject"))
         .asBlob(this);
   }
 
@@ -325,16 +341,19 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
     private final Map<StorageRpc.Option, ?> requestOptions;
     private final HttpStorageOptions serviceOptions;
     private final Retrier retrier;
+    @Nullable private final transient StorageClientMetrics clientMetrics;
 
     BucketPageFetcher(
         HttpStorageOptions serviceOptions,
         String cursor,
         Map<StorageRpc.Option, ?> optionMap,
-        Retrier retrier) {
+        Retrier retrier,
+        @Nullable StorageClientMetrics clientMetrics) {
       this.requestOptions =
           PageImpl.nextRequestOptions(StorageRpc.Option.PAGE_TOKEN, cursor, optionMap);
       this.serviceOptions = serviceOptions;
       this.retrier = retrier;
+      this.clientMetrics = clientMetrics;
     }
 
     @Override
@@ -343,8 +362,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
           serviceOptions,
           requestOptions,
           retrier,
-          StorageClientMetrics.createMultiStepContext(
-              serviceOptions.getStorageClientMetrics(), "ListBuckets"));
+          StorageClientMetrics.createMultiStepContext(clientMetrics, "ListBuckets"));
     }
   }
 
@@ -355,18 +373,21 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
     private final HttpStorageOptions serviceOptions;
     private final String bucket;
     private final Retrier retrier;
+    @Nullable private final transient StorageClientMetrics clientMetrics;
 
     BlobPageFetcher(
         String bucket,
         HttpStorageOptions serviceOptions,
         String cursor,
         Map<StorageRpc.Option, ?> optionMap,
-        Retrier retrier) {
+        Retrier retrier,
+        @Nullable StorageClientMetrics clientMetrics) {
       this.retrier = retrier;
       this.requestOptions =
           PageImpl.nextRequestOptions(StorageRpc.Option.PAGE_TOKEN, cursor, optionMap);
       this.serviceOptions = serviceOptions;
       this.bucket = bucket;
+      this.clientMetrics = clientMetrics;
     }
 
     @Override
@@ -376,8 +397,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
           serviceOptions,
           requestOptions,
           retrier,
-          StorageClientMetrics.createMultiStepContext(
-              serviceOptions.getStorageClientMetrics(), "ListObjects"));
+          StorageClientMetrics.createMultiStepContext(clientMetrics, "ListObjects"));
     }
   }
 
@@ -388,16 +408,19 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
     private final HttpRetryAlgorithmManager retryAlgorithmManager;
     private final Map<StorageRpc.Option, ?> options;
     private final Retrier retrier;
+    @Nullable private final transient StorageClientMetrics clientMetrics;
 
     HmacKeyMetadataPageFetcher(
         HttpStorageOptions serviceOptions,
         HttpRetryAlgorithmManager retryAlgorithmManager,
         Map<StorageRpc.Option, ?> options,
-        Retrier retrier) {
+        Retrier retrier,
+        @Nullable StorageClientMetrics clientMetrics) {
       this.serviceOptions = serviceOptions;
       this.retryAlgorithmManager = retryAlgorithmManager;
       this.options = options;
       this.retrier = retrier;
+      this.clientMetrics = clientMetrics;
     }
 
     @Override
@@ -407,8 +430,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
           retryAlgorithmManager,
           options,
           retrier,
-          StorageClientMetrics.createMultiStepContext(
-              serviceOptions.getStorageClientMetrics(), "ListHMACKeys"));
+          StorageClientMetrics.createMultiStepContext(clientMetrics, "ListHMACKeys"));
     }
   }
 
@@ -419,7 +441,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
         getOptions(),
         optionsMap,
         retrier,
-        StorageClientMetrics.createContext(getOptions().getStorageClientMetrics(), "ListBuckets"));
+        StorageClientMetrics.createContext(clientMetrics, "ListBuckets"));
   }
 
   @Override
@@ -430,7 +452,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
         getOptions(),
         optionsMap,
         retrier,
-        StorageClientMetrics.createContext(getOptions().getStorageClientMetrics(), "ListObjects"));
+        StorageClientMetrics.createContext(clientMetrics, "ListObjects"));
   }
 
   private static Page<Bucket> listBuckets(
@@ -438,6 +460,8 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
       final Map<StorageRpc.Option, ?> optionsMap,
       Retrier retrier,
       @Nullable StorageMetricsContext metricsContext) {
+    StorageClientMetrics clientMetrics =
+        metricsContext != null ? metricsContext.getMetrics() : null;
     ResultRetryAlgorithm<?> algorithm =
         serviceOptions.getRetryAlgorithmManager().getForBucketsList(optionsMap);
     return retrier.run(
@@ -456,7 +480,9 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
                               .decode(bucketPb)
                               .asBucket(serviceOptions.getService()));
           return new PageImpl<>(
-              new BucketPageFetcher(serviceOptions, cursor, optionsMap, retrier), cursor, buckets);
+              new BucketPageFetcher(serviceOptions, cursor, optionsMap, retrier, clientMetrics),
+              cursor,
+              buckets);
         },
         metricsContext);
   }
@@ -467,6 +493,8 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
       final Map<StorageRpc.Option, ?> optionsMap,
       Retrier retrier,
       @Nullable StorageMetricsContext metricsContext) {
+    StorageClientMetrics clientMetrics =
+        metricsContext != null ? metricsContext.getMetrics() : null;
     ResultRetryAlgorithm<?> algorithm =
         serviceOptions.getRetryAlgorithmManager().getForObjectsList(bucket, optionsMap);
     return retrier.run(
@@ -484,7 +512,8 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
                         return info.asBlob(serviceOptions.getService());
                       });
           return new PageImpl<>(
-              new BlobPageFetcher(bucket, serviceOptions, cursor, optionsMap, retrier),
+              new BlobPageFetcher(
+                  bucket, serviceOptions, cursor, optionsMap, retrier, clientMetrics),
               cursor,
               blobs);
         },
@@ -717,8 +746,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
             copyRequest.getMegabytesCopiedPerChunk());
     ResultRetryAlgorithm<?> algorithm = retryAlgorithmManager.getForObjectsRewrite(rewriteRequest);
     StorageMetricsContext multiContext =
-        StorageClientMetrics.createMultiStepContext(
-            getOptions().getStorageClientMetrics(), "RewriteObject");
+        StorageClientMetrics.createMultiStepContext(clientMetrics, "RewriteObject");
     try {
       return retrier.run(
           algorithm,
@@ -726,14 +754,14 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
           (r) -> {
             HttpCopyWriter writer = new HttpCopyWriter(getOptions(), r, retrier, multiContext);
             if (r.isDone && multiContext != null) {
-              multiContext.recordOperation(getOptions().getStorageClientMetrics(), null);
+              multiContext.recordOperation(null);
             }
             return writer;
           },
           multiContext);
     } catch (Throwable t) {
       if (multiContext != null) {
-        multiContext.recordOperation(getOptions().getStorageClientMetrics(), t);
+        multiContext.recordOperation(t);
       }
       throw t;
     }
@@ -775,8 +803,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
     StorageObject storageObject = Conversions.json().blobId().encode(blob);
     ImmutableMap<StorageRpc.Option, ?> optionsMap = opts.getRpcOptions();
     StorageMetricsContext metricsContext =
-        StorageClientMetrics.createMultiStepContext(
-            getOptions().getStorageClientMetrics(), "ReadObject");
+        StorageClientMetrics.createMultiStepContext(clientMetrics, "ReadObject");
     return new BlobReadChannelV2(
         storageObject, optionsMap, BlobReadChannelContext.from(this), metricsContext);
   }
@@ -817,8 +844,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
 
     StorageObject encode = codecs.blobInfo().encode(updated);
     StorageMetricsContext metricsContext =
-        StorageClientMetrics.createMultiStepContext(
-            getOptions().getStorageClientMetrics(), "WriteObject");
+        StorageClientMetrics.createMultiStepContext(clientMetrics, "WriteObject");
     try {
       // open the resumable session outside the write channel
       // the exception behavior of open is different from #write(ByteBuffer)
@@ -842,7 +868,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
           BlobReadChannelContext.from(this), jsonResumableWrite, metricsContext);
     } catch (Throwable t) {
       if (metricsContext != null) {
-        metricsContext.recordOperation(getOptions().getStorageClientMetrics(), t);
+        metricsContext.recordOperation(t);
       }
       throw t;
     }
@@ -858,8 +884,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
     // the exception behavior of open is different from #write(ByteBuffer)
     String signedUrlString = signedURL.toString();
     StorageMetricsContext metricsContext =
-        StorageClientMetrics.createMultiStepContext(
-            getOptions().getStorageClientMetrics(), "WriteObject");
+        StorageClientMetrics.createMultiStepContext(clientMetrics, "WriteObject");
     try {
       Supplier<String> uploadIdSupplier =
           ResumableMedia.startUploadForSignedUrl(
@@ -872,7 +897,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
           BlobReadChannelContext.from(this), jsonResumableWrite, metricsContext);
     } catch (Throwable t) {
       if (metricsContext != null) {
-        metricsContext.recordOperation(getOptions().getStorageClientMetrics(), t);
+        metricsContext.recordOperation(t);
       }
       throw t;
     }
@@ -1625,7 +1650,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
         retryAlgorithmManager,
         optionsMap,
         retrier,
-        StorageClientMetrics.createContext(getOptions().getStorageClientMetrics(), "ListHMACKeys"));
+        StorageClientMetrics.createContext(clientMetrics, "ListHMACKeys"));
   }
 
   @Override
@@ -1690,6 +1715,8 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
       final Map<StorageRpc.Option, ?> options,
       Retrier retrier,
       @Nullable StorageMetricsContext metricsContext) {
+    StorageClientMetrics clientMetrics =
+        metricsContext != null ? metricsContext.getMetrics() : null;
     ResultRetryAlgorithm<?> algorithm = retryAlgorithmManager.getForHmacKeyList(options);
     return retrier.run(
         algorithm,
@@ -1702,7 +1729,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
                   : Iterables.transform(result.y(), codecs.hmacKeyMetadata()::decode);
           return new PageImpl<>(
               new HmacKeyMetadataPageFetcher(
-                  serviceOptions, retryAlgorithmManager, options, retrier),
+                  serviceOptions, retryAlgorithmManager, options, retrier, clientMetrics),
               cursor,
               metadata);
         },
@@ -1785,16 +1812,13 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
   private <T, U> U run(
       String operationName, ResultRetryAlgorithm<?> algorithm, Callable<T> c, Decoder<T, U> f) {
     return retrier.run(
-        algorithm,
-        c,
-        f,
-        StorageClientMetrics.createContext(getOptions().getStorageClientMetrics(), operationName));
+        algorithm, c, f, StorageClientMetrics.createContext(clientMetrics, operationName));
   }
 
   private <T, U> U runNullable(
       String operationName, ResultRetryAlgorithm<?> algorithm, Callable<T> c, Decoder<T, U> f) {
     StorageMetricsContext metricsContext =
-        StorageClientMetrics.createContext(getOptions().getStorageClientMetrics(), operationName);
+        StorageClientMetrics.createContext(clientMetrics, operationName);
     if (metricsContext == null) {
       return retrier.run(algorithm, c, f);
     }
@@ -1978,12 +2002,10 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
           info,
           opts,
           ByteBuffer.allocate(0),
-          StorageClientMetrics.createContext(
-              getOptions().getStorageClientMetrics(), "WriteObject"));
+          StorageClientMetrics.createContext(clientMetrics, "WriteObject"));
     }
     StorageMetricsContext multiContext =
-        StorageClientMetrics.createMultiStepContext(
-            getOptions().getStorageClientMetrics(), "WriteObject");
+        StorageClientMetrics.createMultiStepContext(clientMetrics, "WriteObject");
     Throwable error = null;
     try {
       final Map<StorageRpc.Option, ?> optionsMap = opts.getRpcOptions();
@@ -2029,7 +2051,7 @@ final class StorageImpl extends BaseService<StorageOptions> implements Storage, 
       throw t;
     } finally {
       if (multiContext != null) {
-        multiContext.recordOperation(getOptions().getStorageClientMetrics(), error);
+        multiContext.recordOperation(error);
       }
     }
   }

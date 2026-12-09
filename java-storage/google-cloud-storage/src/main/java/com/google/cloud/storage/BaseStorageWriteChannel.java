@@ -45,7 +45,6 @@ abstract class BaseStorageWriteChannel<T> implements StorageWriteChannel {
   private LazyWriteChannel<T> lazyWriteChannel;
   private BufferHandle bufferHandle;
   @Nullable private final StorageMetricsContext metricsContext;
-  @Nullable private final StorageClientMetrics storageClientMetrics;
   @Nullable private Throwable lastOperationError;
 
   /**
@@ -58,13 +57,11 @@ abstract class BaseStorageWriteChannel<T> implements StorageWriteChannel {
   protected boolean writeCalledAtLeastOnce;
 
   protected BaseStorageWriteChannel(Decoder<T, BlobInfo> objectDecoder) {
-    this(objectDecoder, null, null);
+    this(objectDecoder, null);
   }
 
   protected BaseStorageWriteChannel(
-      Decoder<T, BlobInfo> objectDecoder,
-      @Nullable StorageMetricsContext metricsContext,
-      @Nullable StorageClientMetrics storageClientMetrics) {
+      Decoder<T, BlobInfo> objectDecoder, @Nullable StorageMetricsContext metricsContext) {
     this.objectDecoder = objectDecoder;
     this.result = SettableApiFuture.create();
     this.lock = new ReentrantLock();
@@ -72,7 +69,6 @@ abstract class BaseStorageWriteChannel<T> implements StorageWriteChannel {
     this.chunkSize = _16MiB;
     this.writeCalledAtLeastOnce = false;
     this.metricsContext = metricsContext;
-    this.storageClientMetrics = storageClientMetrics;
   }
 
   @Override
@@ -116,9 +112,8 @@ abstract class BaseStorageWriteChannel<T> implements StorageWriteChannel {
     } finally {
       open = false;
       try {
-        if (metricsContext != null && storageClientMetrics != null) {
-          metricsContext.recordOperation(
-              storageClientMetrics, error != null ? error : lastOperationError);
+        if (metricsContext != null) {
+          metricsContext.recordOperation(error != null ? error : lastOperationError);
         }
       } finally {
         lock.unlock();

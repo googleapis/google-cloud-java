@@ -115,7 +115,7 @@ public abstract class MultipartUploadClient {
     HttpStorageOptions options = config.getOptions();
     MultipartUploadClient client =
         new MultipartUploadClientImpl(
-            options.createRetrier(),
+            options.createRetrier(null),
             MultipartUploadHttpRequestManager.createFrom(options),
             options.getRetryAlgorithmManager());
     Storage service = options.getService();

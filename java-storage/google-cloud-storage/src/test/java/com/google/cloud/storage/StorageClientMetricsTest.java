@@ -346,65 +346,78 @@ public final class StorageClientMetricsTest {
   @Test
   public void createContext_httpOptions_populatesRpcSystemNameAndServerAddress() {
     SdkMeterProvider meterProvider = SdkMeterProvider.builder().build();
-    HttpStorageOptions httpOptions =
-        StorageOptions.http()
-            .setEnableOtelMetrics(true)
-            .setMeterProvider(meterProvider)
-            .setHost("https://storage.googleapis.com")
-            .build();
-    StorageClientMetrics httpMetrics = httpOptions.getStorageClientMetrics();
-    assertThat(httpMetrics).isNotNull();
+    try {
+      HttpStorageOptions httpOptions =
+          StorageOptions.http()
+              .setEnableOtelMetrics(true)
+              .setMeterProvider(meterProvider)
+              .setHost("https://storage.googleapis.com")
+              .build();
+      StorageClientMetrics httpMetrics = StorageClientMetrics.fromOptions(httpOptions);
+      assertThat(httpMetrics).isNotNull();
 
-    StorageMetricsContext httpContext = httpMetrics.createContext("GetObject");
+      StorageMetricsContext httpContext = httpMetrics.createContext("GetObject");
 
-    assertThat(httpContext).isNotNull();
-    assertThat(httpContext.getBaseAttributes().get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
-        .isEqualTo("http");
-    assertThat(httpContext.getBaseAttributes().get(StorageClientMetrics.KEY_SERVER_ADDRESS))
-        .isEqualTo("storage.googleapis.com");
-    assertThat(httpContext.shouldRecordOperationOnRetrierExit()).isTrue();
+      assertThat(httpContext).isNotNull();
+      assertThat(httpContext.getBaseAttributes().get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
+          .isEqualTo("http");
+      assertThat(httpContext.getBaseAttributes().get(StorageClientMetrics.KEY_SERVER_ADDRESS))
+          .isEqualTo("storage.googleapis.com");
+      assertThat(httpContext.shouldRecordOperationOnRetrierExit()).isTrue();
+    } finally {
+      meterProvider.close();
+    }
   }
 
   @Test
   public void createMultiStepContext_disablesRecordOperationOnRetrierExit() {
     SdkMeterProvider meterProvider = SdkMeterProvider.builder().build();
-    HttpStorageOptions httpOptions =
-        StorageOptions.http()
-            .setEnableOtelMetrics(true)
-            .setMeterProvider(meterProvider)
-            .setHost("https://storage.googleapis.com")
-            .build();
-    StorageClientMetrics httpMetrics = httpOptions.getStorageClientMetrics();
+    try {
+      HttpStorageOptions httpOptions =
+          StorageOptions.http()
+              .setEnableOtelMetrics(true)
+              .setMeterProvider(meterProvider)
+              .setHost("https://storage.googleapis.com")
+              .build();
+      StorageClientMetrics httpMetrics = StorageClientMetrics.fromOptions(httpOptions);
 
-    StorageMetricsContext httpMultiStep =
-        StorageClientMetrics.createMultiStepContext(httpMetrics, "WriteObject");
+      StorageMetricsContext httpMultiStep =
+          StorageClientMetrics.createMultiStepContext(httpMetrics, "WriteObject");
 
-    assertThat(httpMultiStep).isNotNull();
-    assertThat(httpMultiStep.getBaseAttributes().get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
-        .isEqualTo("http");
-    assertThat(httpMultiStep.shouldRecordOperationOnRetrierExit()).isFalse();
+      assertThat(httpMultiStep).isNotNull();
+      assertThat(httpMultiStep.getBaseAttributes().get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
+          .isEqualTo("http");
+      assertThat(httpMultiStep.shouldRecordOperationOnRetrierExit()).isFalse();
+    } finally {
+      meterProvider.close();
+    }
   }
 
   @Test
   public void createContext_grpcOptions_extractsServerAddressFromC2pUri() {
     SdkMeterProvider meterProvider = SdkMeterProvider.builder().build();
-    GrpcStorageOptions grpcOptions =
-        StorageOptions.grpc()
-            .setEnableOtelMetrics(true)
-            .setMeterProvider(meterProvider)
-            .setHost("google-c2p:///storage.googleapis.com")
-            .build();
-    StorageClientMetrics grpcMetrics = grpcOptions.getStorageClientMetrics();
-    assertThat(grpcMetrics).isNotNull();
+    try {
+      GrpcStorageOptions grpcOptions =
+          StorageOptions.grpc()
+              .setEnableOtelMetrics(true)
+              .setEnableGrpcClientMetrics(false)
+              .setMeterProvider(meterProvider)
+              .setHost("google-c2p:///storage.googleapis.com")
+              .build();
+      StorageClientMetrics grpcMetrics = StorageClientMetrics.fromOptions(grpcOptions);
+      assertThat(grpcMetrics).isNotNull();
 
-    StorageMetricsContext grpcContext =
-        StorageClientMetrics.createContext(grpcMetrics, "GetObject");
+      StorageMetricsContext grpcContext =
+          StorageClientMetrics.createContext(grpcMetrics, "GetObject");
 
-    assertThat(grpcContext).isNotNull();
-    assertThat(grpcContext.getBaseAttributes().get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
-        .isEqualTo("grpc");
-    assertThat(grpcContext.getBaseAttributes().get(StorageClientMetrics.KEY_SERVER_ADDRESS))
-        .isEqualTo("storage.googleapis.com");
+      assertThat(grpcContext).isNotNull();
+      assertThat(grpcContext.getBaseAttributes().get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
+          .isEqualTo("grpc");
+      assertThat(grpcContext.getBaseAttributes().get(StorageClientMetrics.KEY_SERVER_ADDRESS))
+          .isEqualTo("storage.googleapis.com");
+    } finally {
+      meterProvider.close();
+    }
   }
 
   @Test

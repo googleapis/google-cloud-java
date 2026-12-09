@@ -27,6 +27,7 @@ import io.opentelemetry.api.metrics.LongUpDownCounter;
 import io.opentelemetry.api.metrics.Meter;
 import io.opentelemetry.api.metrics.MeterProvider;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Logger;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -201,6 +202,7 @@ final class StorageClientMetrics implements AutoCloseable {
   private final Attributes clientAttributes;
   private final Attributes baseAttributes;
   @Nullable private final SdkMeterProvider ownedMeterProvider;
+  private final AtomicBoolean closed = new AtomicBoolean(false);
 
   private StorageClientMetrics(
       Meter meter,
@@ -463,11 +465,21 @@ final class StorageClientMetrics implements AutoCloseable {
 
   @Override
   public void close() {
-    if (ownedMeterProvider != null) {
+    if (closed.compareAndSet(false, true) && ownedMeterProvider != null) {
       try {
         ownedMeterProvider.close();
       } catch (Exception e) {
         LOGGER.warning("Failed to close storageClientMetrics: " + e.getMessage());
+      }
+    }
+  }
+
+  static void closeOnFailure(@Nullable StorageClientMetrics metrics, Throwable failure) {
+    if (metrics != null) {
+      try {
+        metrics.close();
+      } catch (Throwable closeError) {
+        failure.addSuppressed(closeError);
       }
     }
   }

@@ -40,12 +40,7 @@ final class BlobWriteChannelV2 extends BaseStorageWriteChannel<StorageObject> {
       BlobReadChannelContext blobChannelContext,
       JsonResumableWrite start,
       @Nullable StorageMetricsContext metricsContext) {
-    super(
-        Conversions.json().blobInfo(),
-        metricsContext,
-        blobChannelContext.getStorageOptions() != null
-            ? blobChannelContext.getStorageOptions().getStorageClientMetrics()
-            : null);
+    super(Conversions.json().blobInfo(), metricsContext);
     this.start = start;
     this.blobChannelContext = blobChannelContext;
   }
@@ -138,12 +133,13 @@ final class BlobWriteChannelV2 extends BaseStorageWriteChannel<StorageObject> {
       if (position != null) {
         resumableWrite = resumableWrite.withBeginOffset(position);
       }
+      BlobReadChannelContext context = BlobReadChannelContext.from(options);
       BlobWriteChannelV2 channel =
           new BlobWriteChannelV2(
-              BlobReadChannelContext.from(options),
+              context,
               resumableWrite,
               StorageClientMetrics.createMultiStepContext(
-                  options.getStorageClientMetrics(), "WriteObject"));
+                  context.getClientMetrics(), "WriteObject"));
       if (chunkSize != null) {
         channel.setChunkSize(chunkSize);
       }

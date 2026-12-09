@@ -477,14 +477,18 @@ public final class StorageOptionsTest {
 
   @Test
   public void meterProvider_usedWhenExplicitlySet() throws Exception {
-    MeterProvider customMeterProvider = SdkMeterProvider.builder().build();
-    forEachTransport(
-        builder -> {
-          StorageOptions options =
-              builder.setEnableOtelMetrics(true).setMeterProvider(customMeterProvider).build();
-          StorageClientMetrics metrics = options.getStorageClientMetrics();
-          assertThat(metrics).isNotNull();
-        });
+    SdkMeterProvider customMeterProvider = SdkMeterProvider.builder().build();
+    try {
+      forEachTransport(
+          builder -> {
+            StorageOptions options =
+                builder.setEnableOtelMetrics(true).setMeterProvider(customMeterProvider).build();
+            StorageClientMetrics metrics = StorageClientMetrics.fromOptions(options);
+            assertThat(metrics).isNotNull();
+          });
+    } finally {
+      customMeterProvider.close();
+    }
   }
 
   @Test
@@ -492,83 +496,74 @@ public final class StorageOptionsTest {
     SdkMeterProvider sdkMeterProvider = SdkMeterProvider.builder().build();
     OpenTelemetry customOtel =
         OpenTelemetrySdk.builder().setMeterProvider(sdkMeterProvider).build();
-    forEachTransport(
-        builder -> {
-          StorageOptions options =
-              builder.setEnableOtelMetrics(true).setOpenTelemetry(customOtel).build();
-          assertThat(options.isCustomOpenTelemetryConfigured()).isTrue();
-          StorageClientMetrics metrics = options.getStorageClientMetrics();
-          assertThat(metrics).isNotNull();
-        });
+    try {
+      forEachTransport(
+          builder -> {
+            StorageOptions options =
+                builder.setEnableOtelMetrics(true).setOpenTelemetry(customOtel).build();
+            assertThat(options.isCustomOpenTelemetryConfigured()).isTrue();
+            StorageClientMetrics metrics = StorageClientMetrics.fromOptions(options);
+            assertThat(metrics).isNotNull();
+          });
+    } finally {
+      sdkMeterProvider.close();
+    }
   }
 
   @Test
-  public void getStorageClientMetrics_initializedOnceWhenMetricsAreNotExported() throws Exception {
-    forEachTransport(
-        builder -> {
-          AtomicInteger universeDomainRequests = new AtomicInteger();
-          Credentials credentials =
-              new GoogleCredentials() {
-                @Override
-                public String getUniverseDomain() {
-                  universeDomainRequests.incrementAndGet();
-                  return "another-universe.com";
-                }
-              };
-          StorageOptions options =
-              builder
-                  .setProjectId("project")
-                  .setCredentials(credentials)
-                  .setEnableOtelMetrics(true)
-                  .build();
-
-          assertThat(options.getStorageClientMetrics()).isNull();
-          assertThat(options.getStorageClientMetrics()).isNull();
-          assertThat(universeDomainRequests.get()).isEqualTo(1);
-        });
-  }
-
-  @Test
-  public void closeStorageClientMetrics_cleansUpMetricsAndClosesSdkOwnedProvider()
+  public void httpFactory_initializesClientMetricsOncePerInstanceWhenMetricsAreNotExported()
       throws Exception {
-    Field metricsField = StorageOptions.class.getDeclaredField("storageClientMetrics");
-    metricsField.setAccessible(true);
+    AtomicInteger universeDomainRequests = new AtomicInteger();
+    Credentials credentials =
+        new GoogleCredentials() {
+          @Override
+          public String getUniverseDomain() {
+            universeDomainRequests.incrementAndGet();
+            return "another-universe.com";
+          }
+        };
+    HttpStorageOptions options =
+        StorageOptions.http()
+            .setProjectId("project")
+            .setCredentials(credentials)
+            .setEnableOtelMetrics(true)
+            .build();
 
-    forEachTransport(
-        builder -> {
-          StorageClientMetricsTest.TestMetricReader reader =
-              new StorageClientMetricsTest.TestMetricReader();
-          SdkMeterProvider mockOwnedProvider =
-              SdkMeterProvider.builder().registerMetricReader(reader).build();
-          StorageOptions options =
-              builder.setEnableOtelMetrics(true).setMeterProvider(mockOwnedProvider).build();
-          StorageClientMetrics metrics =
-              StorageClientMetrics.create(mockOwnedProvider, mockOwnedProvider, true, false);
-          metricsField.set(options, metrics);
-
-          options.closeStorageClientMetrics();
-
-          assertThat(options.getStorageClientMetrics()).isNull();
-          assertThat(reader.shutdownCalled.get()).isTrue();
-        });
+    try (Storage storage =
+        HttpStorageOptions.defaults().getDefaultServiceFactory().create(options)) {
+      assertThat(StorageImpl.unwrap(storage).getClientMetrics()).isNull();
+      assertThat(universeDomainRequests.get()).isEqualTo(1);
+    }
   }
 
   @Test
-  public void closeStorageClientMetrics_doesNotFailOnUserSuppliedMeterProvider() throws Exception {
+  public void storageClose_doesNotCloseUserSuppliedMeterProvider() throws Exception {
     forEachTransport(
         builder -> {
           StorageClientMetricsTest.TestMetricReader reader =
               new StorageClientMetricsTest.TestMetricReader();
-          MeterProvider userProvider =
+          SdkMeterProvider userProvider =
               SdkMeterProvider.builder().registerMetricReader(reader).build();
-          StorageOptions options =
-              builder.setEnableOtelMetrics(true).setMeterProvider(userProvider).build();
-          assertThat(options.getStorageClientMetrics()).isNotNull();
-
-          options.closeStorageClientMetrics();
-
-          assertThat(options.getStorageClientMetrics()).isNull();
-          assertThat(reader.shutdownCalled.get()).isFalse();
+          try {
+            if (builder instanceof GrpcStorageOptions.Builder) {
+              ((GrpcStorageOptions.Builder) builder)
+                  .setEnableGrpcClientMetrics(false)
+                  .setAttemptDirectPath(false);
+            }
+            StorageOptions options =
+                builder
+                    .setProjectId("project")
+                    .setHost("http://localhost:8080")
+                    .setCredentials(NoCredentials.getInstance())
+                    .setEnableOtelMetrics(true)
+                    .setMeterProvider(userProvider)
+                    .build();
+            Storage storage = options.getService();
+            storage.close();
+            assertThat(reader.shutdownCalled.get()).isFalse();
+          } finally {
+            userProvider.close();
+          }
         });
   }
 

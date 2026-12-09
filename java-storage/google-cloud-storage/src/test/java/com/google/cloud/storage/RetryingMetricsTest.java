@@ -218,6 +218,7 @@ public final class RetryingMetricsTest {
         GrpcStorageOptions.newBuilder()
             .setMeterProvider(provider)
             .setEnableOtelMetrics(true)
+            .setEnableGrpcClientMetrics(false)
             .build());
   }
 
@@ -227,6 +228,7 @@ public final class RetryingMetricsTest {
         GrpcStorageOptions.newBuilder()
             .setMeterProvider(provider)
             .setEnableOtelMetrics(false)
+            .setEnableGrpcClientMetrics(false)
             .build());
   }
 
@@ -501,19 +503,21 @@ public final class RetryingMetricsTest {
   }
 
   private void assertCreateRetrierWiresMetricsWhenEnabled(StorageOptions options) {
-    assertThat(options.getStorageClientMetrics()).isNotNull();
-    Retrier retrier = options.createRetrier();
+    StorageClientMetrics clientMetrics = StorageClientMetrics.fromOptions(options);
+    assertThat(clientMetrics).isNotNull();
+    Retrier retrier = options.createRetrier(clientMetrics);
     assertThat(retrier).isNotNull();
 
-    StorageMetricsContext ctx = options.getStorageClientMetrics().createContext("GetObject");
+    StorageMetricsContext ctx = clientMetrics.createContext("GetObject");
     assertThat(retrier.run(Retrying.neverRetry(), () -> "options-success", Decoder.identity(), ctx))
         .isEqualTo("options-success");
     assertAttr(METRIC_GCP_STORAGE_CLIENT_OPERATIONS, KEY_ERROR_TYPE, STATUS_OK, 1L);
   }
 
   private void assertCreateRetrierNoMetricsWhenDisabled(StorageOptions options) {
-    assertThat(options.getStorageClientMetrics()).isNull();
-    Retrier retrier = options.createRetrier();
+    StorageClientMetrics clientMetrics = StorageClientMetrics.fromOptions(options);
+    assertThat(clientMetrics).isNull();
+    Retrier retrier = options.createRetrier(clientMetrics);
     assertThat(retrier.run(Retrying.neverRetry(), () -> "options-disabled", Decoder.identity()))
         .isEqualTo("options-disabled");
     assertThat(collect()).isEmpty();

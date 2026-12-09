@@ -49,12 +49,7 @@ final class BlobReadChannelV2 extends BaseStorageReadChannel<StorageObject> {
       Map<StorageRpc.Option, ?> opts,
       BlobReadChannelContext blobReadChannelContext,
       @Nullable StorageMetricsContext metricsContext) {
-    super(
-        Conversions.json().blobInfo(),
-        metricsContext,
-        blobReadChannelContext.getStorageOptions() != null
-            ? blobReadChannelContext.getStorageOptions().getStorageClientMetrics()
-            : null);
+    super(Conversions.json().blobInfo(), metricsContext);
     this.storageObject = storageObject;
     this.opts = opts;
     this.blobReadChannelContext = blobReadChannelContext;
@@ -125,13 +120,14 @@ final class BlobReadChannelV2 extends BaseStorageReadChannel<StorageObject> {
 
     @Override
     public ReadChannel restore() {
+      BlobReadChannelContext context = BlobReadChannelContext.from(options);
       BlobReadChannelV2 channel =
           new BlobReadChannelV2(
               request.getObject(),
               request.getOptions(),
-              BlobReadChannelContext.from(options),
+              context,
               StorageClientMetrics.createMultiStepContext(
-                  options.getStorageClientMetrics(), "ReadObject"));
+                  context.getClientMetrics(), "ReadObject"));
       channel.setByteRangeSpec(request.getByteRangeSpec());
       if (chunkSize != null) {
         channel.setChunkSize(chunkSize);
@@ -174,18 +170,21 @@ final class BlobReadChannelV2 extends BaseStorageReadChannel<StorageObject> {
     private final HttpClientContext httpClientContext;
     private final Storage apiaryClient;
     private final Retrier retrier;
+    @Nullable private final StorageClientMetrics clientMetrics;
 
     private BlobReadChannelContext(
         HttpStorageOptions storageOptions,
         HttpRetryAlgorithmManager retryAlgorithmManager,
         HttpClientContext httpClientContext,
         Storage apiaryClient,
-        Retrier retrier) {
+        Retrier retrier,
+        @Nullable StorageClientMetrics clientMetrics) {
       this.storageOptions = storageOptions;
       this.retryAlgorithmManager = retryAlgorithmManager;
       this.httpClientContext = httpClientContext;
       this.apiaryClient = apiaryClient;
       this.retrier = retrier;
+      this.clientMetrics = clientMetrics;
     }
 
     public HttpStorageOptions getStorageOptions() {
@@ -208,9 +207,19 @@ final class BlobReadChannelV2 extends BaseStorageReadChannel<StorageObject> {
       return retrier;
     }
 
+    @Nullable
+    public StorageClientMetrics getClientMetrics() {
+      return clientMetrics;
+    }
+
     BlobReadChannelContext withRetrier(Retrier retrier) {
       return new BlobReadChannelContext(
-          storageOptions, retryAlgorithmManager, httpClientContext, apiaryClient, retrier);
+          storageOptions,
+          retryAlgorithmManager,
+          httpClientContext,
+          apiaryClient,
+          retrier,
+          clientMetrics);
     }
 
     /**
@@ -222,13 +231,8 @@ final class BlobReadChannelV2 extends BaseStorageReadChannel<StorageObject> {
      * root around to try and find its retrier.
      */
     static BlobReadChannelContext from(HttpStorageOptions options) {
-      com.google.cloud.storage.Storage storage = options.getService();
-      if (storage instanceof OtelStorageDecorator) {
-        OtelStorageDecorator decorator = (OtelStorageDecorator) storage;
-        storage = decorator.delegate;
-      }
-      if (storage instanceof StorageImpl) {
-        StorageImpl impl = (StorageImpl) storage;
+      StorageImpl impl = StorageImpl.unwrap(options.getService());
+      if (impl != null) {
         return from(impl);
       }
       throw new IllegalArgumentException(
@@ -242,7 +246,8 @@ final class BlobReadChannelV2 extends BaseStorageReadChannel<StorageObject> {
           options.getRetryAlgorithmManager(),
           HttpClientContext.from(options.getStorageRpcV1()),
           options.getStorageRpcV1().getStorage(),
-          s.retrier);
+          s.retrier,
+          s.getClientMetrics());
     }
 
     @Override

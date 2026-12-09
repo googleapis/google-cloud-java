@@ -229,21 +229,23 @@ public class CopyWriterTest {
 
   @Test
   public void testCopyChunkPassesMetricsContext() {
-    HttpStorageOptions metricsOptions =
-        options.toBuilder()
-            .setEnableOtelMetrics(true)
-            .setMeterProvider(SdkMeterProvider.builder().build())
-            .build();
-    Retrier retrierMock = Mockito.mock(Retrier.class);
-    copyWriter = new HttpCopyWriter(metricsOptions, RESPONSE_WITH_OBJECT, retrierMock);
-    copyWriter.copyChunk();
-    ArgumentCaptor<StorageMetricsContext> captor =
-        ArgumentCaptor.forClass(StorageMetricsContext.class);
-    verify(retrierMock).run(any(), any(), any(), captor.capture());
-    StorageMetricsContext context = captor.getValue();
-    assertThat(context).isNotNull();
-    assertThat(context.getOperationName()).isEqualTo("RewriteObject");
-    assertThat(context.shouldRecordOperationOnRetrierExit()).isFalse();
+    SdkMeterProvider meterProvider = SdkMeterProvider.builder().build();
+    try {
+      HttpStorageOptions metricsOptions =
+          options.toBuilder().setEnableOtelMetrics(true).setMeterProvider(meterProvider).build();
+      Retrier retrierMock = Mockito.mock(Retrier.class);
+      copyWriter = new HttpCopyWriter(metricsOptions, RESPONSE_WITH_OBJECT, retrierMock);
+      copyWriter.copyChunk();
+      ArgumentCaptor<StorageMetricsContext> captor =
+          ArgumentCaptor.forClass(StorageMetricsContext.class);
+      verify(retrierMock).run(any(), any(), any(), captor.capture());
+      StorageMetricsContext context = captor.getValue();
+      assertThat(context).isNotNull();
+      assertThat(context.getOperationName()).isEqualTo("RewriteObject");
+      assertThat(context.shouldRecordOperationOnRetrierExit()).isFalse();
+    } finally {
+      meterProvider.close();
+    }
   }
 
   @Test
@@ -251,35 +253,41 @@ public class CopyWriterTest {
     InMemoryMetricReader metricReader = InMemoryMetricReader.create();
     SdkMeterProvider meterProvider =
         SdkMeterProvider.builder().registerMetricReader(metricReader).build();
-    HttpStorageOptions metricsOptions =
-        options.toBuilder().setEnableOtelMetrics(true).setMeterProvider(meterProvider).build();
-    when(storageRpcMock.continueRewrite(RESPONSE_WITH_OBJECT))
-        .thenReturn(RESPONSE_WITH_OBJECT, RESPONSE_WITH_OBJECT_DONE);
+    try {
+      HttpStorageOptions metricsOptions =
+          options.toBuilder().setEnableOtelMetrics(true).setMeterProvider(meterProvider).build();
+      when(storageRpcMock.continueRewrite(RESPONSE_WITH_OBJECT))
+          .thenReturn(RESPONSE_WITH_OBJECT, RESPONSE_WITH_OBJECT_DONE);
 
-    copyWriter =
-        new HttpCopyWriter(metricsOptions, RESPONSE_WITH_OBJECT, metricsOptions.createRetrier());
-    Blob copied = copyWriter.getResult();
-    assertThat(copied.asBlobInfo()).isEqualTo(RESULT_INFO);
+      StorageClientMetrics clientMetrics = StorageClientMetrics.fromOptions(metricsOptions);
+      copyWriter =
+          new HttpCopyWriter(
+              metricsOptions, RESPONSE_WITH_OBJECT, metricsOptions.createRetrier(clientMetrics));
+      Blob copied = copyWriter.getResult();
+      assertThat(copied.asBlobInfo()).isEqualTo(RESULT_INFO);
 
-    Collection<MetricData> metrics = metricReader.collectAllMetrics();
-    assertThat(
-            getCounterValueWithAttr(
-                metrics,
-                METRIC_GCP_STORAGE_CLIENT_OPERATIONS,
-                KEY_GCP_STORAGE_OPERATION,
-                "RewriteObject"))
-        .isEqualTo(1L);
-    assertThat(
-            getCounterValueWithAttr(
-                metrics, METRIC_GCP_STORAGE_CLIENT_OPERATIONS, KEY_ERROR_TYPE, STATUS_OK))
-        .isEqualTo(1L);
-    assertThat(
-            getCounterValueWithAttr(
-                metrics,
-                METRIC_GCP_STORAGE_CLIENT_ATTEMPTS,
-                KEY_GCP_STORAGE_OPERATION,
-                "RewriteObject"))
-        .isEqualTo(2L);
+      Collection<MetricData> metrics = metricReader.collectAllMetrics();
+      assertThat(
+              getCounterValueWithAttr(
+                  metrics,
+                  METRIC_GCP_STORAGE_CLIENT_OPERATIONS,
+                  KEY_GCP_STORAGE_OPERATION,
+                  "RewriteObject"))
+          .isEqualTo(1L);
+      assertThat(
+              getCounterValueWithAttr(
+                  metrics, METRIC_GCP_STORAGE_CLIENT_OPERATIONS, KEY_ERROR_TYPE, STATUS_OK))
+          .isEqualTo(1L);
+      assertThat(
+              getCounterValueWithAttr(
+                  metrics,
+                  METRIC_GCP_STORAGE_CLIENT_ATTEMPTS,
+                  KEY_GCP_STORAGE_OPERATION,
+                  "RewriteObject"))
+          .isEqualTo(2L);
+    } finally {
+      meterProvider.close();
+    }
   }
 
   @Test
@@ -287,33 +295,39 @@ public class CopyWriterTest {
     InMemoryMetricReader metricReader = InMemoryMetricReader.create();
     SdkMeterProvider meterProvider =
         SdkMeterProvider.builder().registerMetricReader(metricReader).build();
-    HttpStorageOptions metricsOptions =
-        options.toBuilder().setEnableOtelMetrics(true).setMeterProvider(meterProvider).build();
-    when(storageRpcMock.continueRewrite(RESPONSE_WITH_OBJECT))
-        .thenReturn(RESPONSE_WITH_OBJECT, RESPONSE_WITH_OBJECT_DONE);
+    try {
+      HttpStorageOptions metricsOptions =
+          options.toBuilder().setEnableOtelMetrics(true).setMeterProvider(meterProvider).build();
+      when(storageRpcMock.continueRewrite(RESPONSE_WITH_OBJECT))
+          .thenReturn(RESPONSE_WITH_OBJECT, RESPONSE_WITH_OBJECT_DONE);
 
-    copyWriter =
-        new HttpCopyWriter(metricsOptions, RESPONSE_WITH_OBJECT, metricsOptions.createRetrier());
-    RestorableState<CopyWriter> captured = copyWriter.capture();
-    CopyWriter restored = captured.restore();
-    Blob copied = restored.getResult();
-    assertThat(copied.asBlobInfo()).isEqualTo(RESULT_INFO);
+      StorageClientMetrics clientMetrics = StorageClientMetrics.fromOptions(metricsOptions);
+      copyWriter =
+          new HttpCopyWriter(
+              metricsOptions, RESPONSE_WITH_OBJECT, metricsOptions.createRetrier(clientMetrics));
+      RestorableState<CopyWriter> captured = copyWriter.capture();
+      CopyWriter restored = captured.restore();
+      Blob copied = restored.getResult();
+      assertThat(copied.asBlobInfo()).isEqualTo(RESULT_INFO);
 
-    Collection<MetricData> metrics = metricReader.collectAllMetrics();
-    assertThat(
-            getCounterValueWithAttr(
-                metrics,
-                METRIC_GCP_STORAGE_CLIENT_OPERATIONS,
-                KEY_GCP_STORAGE_OPERATION,
-                "RewriteObject"))
-        .isEqualTo(1L);
-    assertThat(
-            getCounterValueWithAttr(
-                metrics,
-                METRIC_GCP_STORAGE_CLIENT_ATTEMPTS,
-                KEY_GCP_STORAGE_OPERATION,
-                "RewriteObject"))
-        .isEqualTo(2L);
+      Collection<MetricData> metrics = metricReader.collectAllMetrics();
+      assertThat(
+              getCounterValueWithAttr(
+                  metrics,
+                  METRIC_GCP_STORAGE_CLIENT_OPERATIONS,
+                  KEY_GCP_STORAGE_OPERATION,
+                  "RewriteObject"))
+          .isEqualTo(1L);
+      assertThat(
+              getCounterValueWithAttr(
+                  metrics,
+                  METRIC_GCP_STORAGE_CLIENT_ATTEMPTS,
+                  KEY_GCP_STORAGE_OPERATION,
+                  "RewriteObject"))
+          .isEqualTo(2L);
+    } finally {
+      meterProvider.close();
+    }
   }
 
   @Test
@@ -321,24 +335,33 @@ public class CopyWriterTest {
     InMemoryMetricReader metricReader = InMemoryMetricReader.create();
     SdkMeterProvider meterProvider =
         SdkMeterProvider.builder().registerMetricReader(metricReader).build();
-    HttpStorageOptions metricsOptions =
-        options.toBuilder().setEnableOtelMetrics(true).setMeterProvider(meterProvider).build();
-    when(storageRpcMock.continueRewrite(RESPONSE_WITH_OBJECT))
-        .thenThrow(new StorageException(503, "Service Unavailable"));
+    try {
+      HttpStorageOptions metricsOptions =
+          options.toBuilder().setEnableOtelMetrics(true).setMeterProvider(meterProvider).build();
+      when(storageRpcMock.continueRewrite(RESPONSE_WITH_OBJECT))
+          .thenThrow(new StorageException(503, "Service Unavailable"));
 
-    copyWriter =
-        new HttpCopyWriter(metricsOptions, RESPONSE_WITH_OBJECT, metricsOptions.createRetrier());
-    assertThrows(StorageException.class, () -> copyWriter.copyChunk());
+      StorageClientMetrics clientMetrics = StorageClientMetrics.fromOptions(metricsOptions);
+      copyWriter =
+          new HttpCopyWriter(
+              metricsOptions, RESPONSE_WITH_OBJECT, metricsOptions.createRetrier(clientMetrics));
+      assertThrows(StorageException.class, () -> copyWriter.copyChunk());
 
-    Collection<MetricData> metrics = metricReader.collectAllMetrics();
-    assertThat(
-            getCounterValueWithAttr(
-                metrics, METRIC_GCP_STORAGE_CLIENT_OPERATIONS, KEY_ERROR_TYPE, STATUS_UNAVAILABLE))
-        .isEqualTo(1L);
-    assertThat(
-            getCounterValueWithAttr(
-                metrics, METRIC_GCP_STORAGE_CLIENT_ERRORS, KEY_ERROR_TYPE, STATUS_UNAVAILABLE))
-        .isEqualTo(1L);
+      Collection<MetricData> metrics = metricReader.collectAllMetrics();
+      assertThat(
+              getCounterValueWithAttr(
+                  metrics,
+                  METRIC_GCP_STORAGE_CLIENT_OPERATIONS,
+                  KEY_ERROR_TYPE,
+                  STATUS_UNAVAILABLE))
+          .isEqualTo(1L);
+      assertThat(
+              getCounterValueWithAttr(
+                  metrics, METRIC_GCP_STORAGE_CLIENT_ERRORS, KEY_ERROR_TYPE, STATUS_UNAVAILABLE))
+          .isEqualTo(1L);
+    } finally {
+      meterProvider.close();
+    }
   }
 
   private static long getCounterValueWithAttr(

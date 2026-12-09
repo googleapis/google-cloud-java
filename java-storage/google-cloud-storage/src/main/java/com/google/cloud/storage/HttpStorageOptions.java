@@ -39,6 +39,7 @@ import com.google.cloud.storage.TransportCompatibility.Transport;
 import com.google.cloud.storage.spi.StorageRpcFactory;
 import com.google.cloud.storage.spi.v1.HttpStorageRpc;
 import com.google.cloud.storage.spi.v1.StorageRpc;
+import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.MoreObjects;
 import com.google.common.collect.ImmutableSet;
 import io.opentelemetry.api.OpenTelemetry;
@@ -50,6 +51,7 @@ import java.time.Clock;
 import java.time.Duration;
 import java.util.Objects;
 import java.util.Set;
+import java.util.function.Function;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -476,9 +478,17 @@ public class HttpStorageOptions extends StorageOptions {
 
     @Override
     public Storage create(StorageOptions options) {
+      return create(options, StorageClientMetrics::fromOptions);
+    }
+
+    @VisibleForTesting
+    Storage create(
+        StorageOptions options,
+        Function<StorageOptions, @Nullable StorageClientMetrics> metricsFactory) {
       if (options instanceof HttpStorageOptions) {
         HttpStorageOptions httpStorageOptions = (HttpStorageOptions) options;
         Clock clock = Clock.systemUTC();
+        StorageClientMetrics clientMetrics = metricsFactory.apply(httpStorageOptions);
         try {
           OpenTelemetry otel = httpStorageOptions.getOpenTelemetry();
           BlobWriteSessionConfig blobWriteSessionConfig = httpStorageOptions.blobWriteSessionConfig;
@@ -488,11 +498,18 @@ public class HttpStorageOptions extends StorageOptions {
           WriterFactory factory = blobWriteSessionConfig.createFactory(clock);
           StorageImpl storage =
               new StorageImpl(
-                  httpStorageOptions, factory, new HttpRetrier(options.createRetrier()));
+                  httpStorageOptions,
+                  factory,
+                  new HttpRetrier(options.createRetrier(clientMetrics)),
+                  clientMetrics);
           return OtelStorageDecorator.decorate(storage, otel, Transport.HTTP);
         } catch (IOException e) {
+          StorageClientMetrics.closeOnFailure(clientMetrics, e);
           throw new IllegalStateException(
               "Unable to instantiate HTTP com.google.cloud.storage.Storage client.", e);
+        } catch (RuntimeException | Error t) {
+          StorageClientMetrics.closeOnFailure(clientMetrics, t);
+          throw t;
         }
       } else {
         throw new IllegalArgumentException("Only HttpStorageOptions supported");

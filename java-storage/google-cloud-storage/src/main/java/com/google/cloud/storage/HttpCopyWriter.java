@@ -46,7 +46,7 @@ public class HttpCopyWriter extends CopyWriter {
         rewriteResponse,
         retrier,
         StorageClientMetrics.createMultiStepContext(
-            serviceOptions.getStorageClientMetrics(), "RewriteObject"));
+            resolveClientMetrics(serviceOptions), "RewriteObject"));
   }
 
   HttpCopyWriter(
@@ -68,13 +68,13 @@ public class HttpCopyWriter extends CopyWriter {
         copyChunk();
       }
       if (metricsContext != null) {
-        metricsContext.recordOperation(serviceOptions.getStorageClientMetrics(), null);
+        metricsContext.recordOperation(null);
       }
       BlobInfo info = Conversions.json().blobInfo().decode(rewriteResponse.result);
       return info.asBlob(serviceOptions.getService());
     } catch (Throwable t) {
       if (metricsContext != null) {
-        metricsContext.recordOperation(serviceOptions.getStorageClientMetrics(), t);
+        metricsContext.recordOperation(t);
       }
       throw t;
     }
@@ -110,12 +110,12 @@ public class HttpCopyWriter extends CopyWriter {
           this.rewriteResponse = resp;
         }
         if (isDone() && metricsContext != null) {
-          metricsContext.recordOperation(serviceOptions.getStorageClientMetrics(), null);
+          metricsContext.recordOperation(null);
         }
       }
     } catch (Throwable t) {
       if (metricsContext != null) {
-        metricsContext.recordOperation(serviceOptions.getStorageClientMetrics(), t);
+        metricsContext.recordOperation(t);
       }
       throw t;
     }
@@ -140,6 +140,15 @@ public class HttpCopyWriter extends CopyWriter {
         .setRewriteToken(rewriteResponse.rewriteToken)
         .setTotalBytesRewritten(getTotalBytesCopied())
         .build();
+  }
+
+  private static @Nullable StorageClientMetrics resolveClientMetrics(
+      HttpStorageOptions serviceOptions) {
+    if (!serviceOptions.isEnableOtelMetrics()) {
+      return null;
+    }
+    StorageImpl impl = StorageImpl.unwrap(serviceOptions.getService());
+    return impl != null ? impl.getClientMetrics() : null;
   }
 
   static class StateImpl implements RestorableState<CopyWriter>, Serializable {
@@ -267,18 +276,16 @@ public class HttpCopyWriter extends CopyWriter {
               isDone,
               rewriteToken,
               totalBytesCopied);
+      StorageClientMetrics clientMetrics = resolveClientMetrics(serviceOptions);
       HttpRetrier httpRetrier =
           new HttpRetrier(
               new DefaultRetrier(
-                  UnaryOperator.identity(),
-                  serviceOptions.asRetryDependencies(),
-                  serviceOptions.getStorageClientMetrics()));
+                  UnaryOperator.identity(), serviceOptions.asRetryDependencies(), clientMetrics));
       return new HttpCopyWriter(
           serviceOptions,
           rewriteResponse,
           httpRetrier,
-          StorageClientMetrics.createMultiStepContext(
-              serviceOptions.getStorageClientMetrics(), "RewriteObject"));
+          StorageClientMetrics.createMultiStepContext(clientMetrics, "RewriteObject"));
     }
 
     @Override
