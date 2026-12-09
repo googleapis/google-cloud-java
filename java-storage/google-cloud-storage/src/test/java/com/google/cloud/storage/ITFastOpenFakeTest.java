@@ -276,11 +276,15 @@ public final class ITFastOpenFakeTest {
         Storage storage = fakeServer.getGrpcStorageOptions().getService()) {
       StorageDataClient dataClient = maybeGetStorageDataClient(storage);
 
-      assertThrows(
-          IllegalArgumentException.class,
-          () ->
-              dataClient.readSession(
-                  OPEN, CTX, ImmutableList.of(ReadProjectionConfigs.asSeekableChannel())));
+      IllegalArgumentException thrown =
+          assertThrows(
+              IllegalArgumentException.class,
+              () ->
+                  dataClient.readSession(
+                      OPEN, CTX, ImmutableList.of(ReadProjectionConfigs.asSeekableChannel())));
+      assertThat(thrown)
+          .hasMessageThat()
+          .contains("an initial read must be asFutureBytes(), asFutureByteString() or asChannel()");
     }
 
     assertThat(requestsReceived).isEmpty();
