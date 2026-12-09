@@ -58,8 +58,8 @@ final class ObjectReadSessionImpl implements ObjectReadSession {
   // Fast open reads: reads sent in the request that opened the stream, keyed by the config each was
   // created from. The first readAs with an equal config is given the read instead of sending a new
   // one.
-  private final ConcurrentMap<ReadProjectionConfig<?>, ObjectReadSessionStreamRead<?>>
-      fastOpenReads;
+  @VisibleForTesting
+  final ConcurrentMap<ReadProjectionConfig<?>, ObjectReadSessionStreamRead<?>> fastOpenReads;
 
   private volatile boolean open;
 

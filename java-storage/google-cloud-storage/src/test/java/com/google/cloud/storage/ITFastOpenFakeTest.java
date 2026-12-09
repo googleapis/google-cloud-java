@@ -26,6 +26,7 @@ import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.junit.Assert.assertThrows;
 
 import com.google.api.gax.grpc.GrpcCallContext;
+import com.google.cloud.storage.BaseObjectReadSessionStreamRead.AccumulatingRead;
 import com.google.cloud.storage.ITObjectReadSessionFakeTest.FakeStorage;
 import com.google.cloud.storage.it.ChecksummedTestContent;
 import com.google.common.collect.ImmutableList;
@@ -197,10 +198,15 @@ public final class ITFastOpenFakeTest {
         Storage storage = fakeServer.getGrpcStorageOptions().getService()) {
       StorageDataClient dataClient = maybeGetStorageDataClient(storage);
 
-      ObjectReadSession session =
-          dataClient.readSession(OPEN, CTX, ImmutableList.of(READ_10_TO_20)).get(5, SECONDS);
+      ObjectReadSessionImpl session =
+          (ObjectReadSessionImpl)
+              dataClient.readSession(OPEN, CTX, ImmutableList.of(READ_10_TO_20)).get(5, SECONDS);
+      AccumulatingRead<?> read = (AccumulatingRead<?>) session.fastOpenReads.get(READ_10_TO_20);
       session.close();
 
+      assertThat(session.fastOpenReads).isEmpty();
+      assertThat(read.closed.get()).isTrue();
+      assertThat(read.childRefs).isEmpty();
       assertThrows(IllegalStateException.class, () -> session.readAs(READ_10_TO_20));
     }
 
@@ -218,10 +224,20 @@ public final class ITFastOpenFakeTest {
         Storage storage = fakeServer.getGrpcStorageOptions().getService()) {
       StorageDataClient dataClient = maybeGetStorageDataClient(storage);
 
-      ObjectReadSession session =
-          dataClient.readSession(OPEN, CTX, ImmutableList.of(read10To20)).get(5, SECONDS);
+      ObjectReadSessionImpl session =
+          (ObjectReadSessionImpl)
+              dataClient.readSession(OPEN, CTX, ImmutableList.of(read10To20)).get(5, SECONDS);
+      AccumulatingRead<?> read = (AccumulatingRead<?>) session.fastOpenReads.get(read10To20);
+      // wait for eof() so the read is complete and out of state before closing the session
+      read.get(2, SECONDS);
+      assertThat(read.closed.get()).isFalse();
+      assertThat(read.childRefs).isNotEmpty();
+
       session.close();
 
+      assertThat(session.fastOpenReads).isEmpty();
+      assertThat(read.closed.get()).isTrue();
+      assertThat(read.childRefs).isEmpty();
       assertThrows(IllegalStateException.class, () -> session.readAs(read10To20));
     }
 
