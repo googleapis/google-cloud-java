@@ -35,104 +35,100 @@ public class CompositeVRpcTracer implements VRpcTracer {
 
   @Override
   public void onOperationStart() {
-    children.forEach(
-        c -> {
-          try {
-            c.onOperationStart();
-          } catch (Throwable e) {
-            logger.log(
-                Level.WARNING,
-                "Failed to log operation start on tracer {0}",
-                c.getClass().getName());
-          }
-        });
+    for (int i = 0; i < children.size(); i++) {
+      VRpcTracer c = children.get(i);
+      try {
+        c.onOperationStart();
+      } catch (Throwable e) {
+        logger.log(
+            Level.WARNING, "Failed to log operation start on tracer {0}", c.getClass().getName());
+      }
+    }
   }
 
   @Override
   public void onAttemptStart(Object req) {
-    children.forEach(
-        c -> {
-          try {
-            c.onAttemptStart(req);
-          } catch (Throwable e) {
-            logger.log(
-                Level.WARNING, "Failed to log attempt start on tracer {0}", c.getClass().getName());
-          }
-        });
+    for (int i = 0; i < children.size(); i++) {
+      VRpcTracer c = children.get(i);
+      try {
+        c.onAttemptStart(req);
+      } catch (Throwable e) {
+        logger.log(
+            Level.WARNING, "Failed to log attempt start on tracer {0}", c.getClass().getName());
+      }
+    }
   }
 
   @Override
   public void onRequestSent(PeerInfo peerInfo) {
-    children.forEach(
-        c -> {
-          try {
-            c.onRequestSent(peerInfo);
-          } catch (Throwable e) {
-            logger.log(
-                Level.WARNING,
-                "Failed to log request sent on tracer {0} for peer {1}",
-                new Object[] {c.getClass().getName(), peerInfo});
-          }
-        });
+    for (int i = 0; i < children.size(); i++) {
+      VRpcTracer c = children.get(i);
+      try {
+        c.onRequestSent(peerInfo);
+      } catch (Throwable e) {
+        logger.log(
+            Level.WARNING,
+            "Failed to log request sent on tracer {0} for peer {1}",
+            new Object[] {c.getClass().getName(), peerInfo});
+      }
+    }
   }
 
   @Override
   public void onResponseReceived() {
-    children.forEach(
-        c -> {
-          try {
-            c.onResponseReceived();
-          } catch (Throwable e) {
-            logger.log(
-                Level.WARNING,
-                "Failed to log response received on tracer {0}",
-                c.getClass().getName());
-          }
-        });
+    for (int i = 0; i < children.size(); i++) {
+      VRpcTracer c = children.get(i);
+      try {
+        c.onResponseReceived();
+      } catch (Throwable e) {
+        logger.log(
+            Level.WARNING, "Failed to log response received on tracer {0}", c.getClass().getName());
+      }
+    }
   }
 
   @Override
   public void recordApplicationBlockingLatencies(Duration elapsed) {
-    children.forEach(
-        c -> {
-          try {
-            c.recordApplicationBlockingLatencies(elapsed);
-          } catch (Throwable e) {
-            logger.log(
-                Level.WARNING,
-                "Failed to log application latencies on tracer {0} with duration {1}",
-                new Object[] {c.getClass().getName(), elapsed});
-          }
-        });
+    for (int i = 0; i < children.size(); i++) {
+      VRpcTracer c = children.get(i);
+      try {
+        c.recordApplicationBlockingLatencies(elapsed);
+      } catch (Throwable e) {
+        logger.log(
+            Level.WARNING,
+            "Failed to log application latencies on tracer {0} with duration {1}",
+            new Object[] {c.getClass().getName(), elapsed});
+      }
+    }
   }
 
   @Override
   public void onAttemptFinish(VRpc.VRpcResult result) {
-    children.forEach(
-        c -> {
-          try {
-            c.onAttemptFinish(result);
-          } catch (Throwable e) {
-            logger.log(
-                Level.WARNING,
-                "Failed to log attempt finish on tracer {0} with result {1}",
-                new Object[] {c.getClass().getName(), result});
-          }
-        });
+    for (int i = 0; i < children.size(); i++) {
+      VRpcTracer c = children.get(i);
+      try {
+        c.onAttemptFinish(result);
+      } catch (Throwable e) {
+        logger.log(
+            Level.WARNING,
+            "Failed to log attempt finish on tracer {0} with result {1}",
+            new Object[] {c.getClass().getName(), result});
+      }
+    }
   }
 
   @Override
   public void onOperationFinish(VRpc.VRpcResult result) {
-    children.forEach(
-        c -> {
-          try {
-            c.onOperationFinish(result);
-          } catch (Throwable e) {
-            logger.log(
-                Level.WARNING,
-                "Failed to log operation finish on tracer {0} with result {1}",
-                new Object[] {c.getClass().getName(), result});
-          }
-        });
+    for (int i = 0; i < children.size(); i++) {
+      VRpcTracer c = children.get(i);
+      try {
+        c.onOperationFinish(result);
+      } catch (Throwable e) {
+        logger.log(
+            Level.WARNING,
+            "Failed to log operation finish on tracer {0} with result {1}",
+            new Object[] {c.getClass().getName(), result});
+      }
+    }
   }
 }
