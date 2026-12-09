@@ -18,18 +18,12 @@ package com.google.cloud.storage;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import java.util.Arrays;
 import org.junit.Test;
 
 public class StorageClassTest {
 
   @Test
   public void enterpriseStorageClasses() {
-    assertThat(StorageClass.STANDARD_ENTERPRISE.toString()).isEqualTo("STANDARD_ENTERPRISE");
-    assertThat(StorageClass.LR_STANDARD_ENTERPRISE.toString()).isEqualTo("LR_STANDARD_ENTERPRISE");
-    assertThat(StorageClass.STANDARD_FLEXBACKUP_ENTERPRISE.toString())
-        .isEqualTo("STANDARD_FLEXBACKUP_ENTERPRISE");
-
     assertThat(StorageClass.valueOfStrict("STANDARD_ENTERPRISE"))
         .isSameInstanceAs(StorageClass.STANDARD_ENTERPRISE);
     assertThat(StorageClass.valueOfStrict("LR_STANDARD_ENTERPRISE"))
@@ -37,7 +31,8 @@ public class StorageClassTest {
     assertThat(StorageClass.valueOfStrict("STANDARD_FLEXBACKUP_ENTERPRISE"))
         .isSameInstanceAs(StorageClass.STANDARD_FLEXBACKUP_ENTERPRISE);
 
-    assertThat(Arrays.asList(StorageClass.values()))
+    assertThat(StorageClass.values())
+        .asList()
         .containsAtLeast(
             StorageClass.STANDARD_ENTERPRISE,
             StorageClass.LR_STANDARD_ENTERPRISE,

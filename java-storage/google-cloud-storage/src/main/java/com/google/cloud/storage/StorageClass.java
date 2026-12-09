@@ -74,6 +74,18 @@ public final class StorageClass extends StringEnumValue {
    */
   public static final StorageClass ARCHIVE = type.createAndRegister("ARCHIVE");
 
+  /** Standard Enterprise storage class. */
+  public static final StorageClass STANDARD_ENTERPRISE =
+      type.createAndRegister("STANDARD_ENTERPRISE");
+
+  /** Locally Redundant Standard Enterprise storage class. */
+  public static final StorageClass LR_STANDARD_ENTERPRISE =
+      type.createAndRegister("LR_STANDARD_ENTERPRISE");
+
+  /** Standard Flexbackup Enterprise storage class. */
+  public static final StorageClass STANDARD_FLEXBACKUP_ENTERPRISE =
+      type.createAndRegister("STANDARD_FLEXBACKUP_ENTERPRISE");
+
   /**
    * Legacy Regional storage class, use {@link #STANDARD} instead. This class will be deprecated in
    * the future.
@@ -101,18 +113,6 @@ public final class StorageClass extends StringEnumValue {
    */
   public static final StorageClass DURABLE_REDUCED_AVAILABILITY =
       type.createAndRegister("DURABLE_REDUCED_AVAILABILITY");
-
-  /** Standard Enterprise storage class. */
-  public static final StorageClass STANDARD_ENTERPRISE =
-      type.createAndRegister("STANDARD_ENTERPRISE");
-
-  /** Locally Redundant Standard Enterprise storage class. */
-  public static final StorageClass LR_STANDARD_ENTERPRISE =
-      type.createAndRegister("LR_STANDARD_ENTERPRISE");
-
-  /** Standard Flexbackup Enterprise storage class. */
-  public static final StorageClass STANDARD_FLEXBACKUP_ENTERPRISE =
-      type.createAndRegister("STANDARD_FLEXBACKUP_ENTERPRISE");
 
   /**
    * Get the StorageClass for the given String constant, and throw an exception if the constant is

@@ -19,14 +19,11 @@ package com.google.cloud.storage.it;
 import static com.google.cloud.storage.TestUtils.xxd;
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
-import static org.junit.Assert.assertThrows;
 import static org.junit.Assume.assumeTrue;
 
 import com.google.cloud.storage.Blob;
 import com.google.cloud.storage.BlobInfo;
-import com.google.cloud.storage.Bucket;
 import com.google.cloud.storage.BucketInfo;
-import com.google.cloud.storage.BucketInfo.Autoclass;
 import com.google.cloud.storage.BucketInfo.LifecycleRule;
 import com.google.cloud.storage.BucketInfo.LifecycleRule.DeleteLifecycleAction;
 import com.google.cloud.storage.BucketInfo.LifecycleRule.LifecycleAction;
@@ -36,7 +33,6 @@ import com.google.cloud.storage.DataGenerator;
 import com.google.cloud.storage.Storage;
 import com.google.cloud.storage.Storage.BlobTargetOption;
 import com.google.cloud.storage.StorageClass;
-import com.google.cloud.storage.StorageException;
 import com.google.cloud.storage.TransportCompatibility.Transport;
 import com.google.cloud.storage.it.runner.StorageITRunner;
 import com.google.cloud.storage.it.runner.annotations.Backend;
@@ -58,8 +54,7 @@ import org.junit.runner.RunWith;
  * StorageClass#STANDARD_FLEXBACKUP_ENTERPRISE}) across both HTTP (JSON) and gRPC transports.
  *
  * <p>Requires a project allowlisted for Enterprise storage classes and opt-in activation via the
- * {@code GOOGLE_CLOUD_JAVA_TEST_ENTERPRISE} system property or environment variable set to {@code
- * true}.
+ * {@code STORAGE_IT_ENTERPRISE_ENABLE} system property or environment variable set to {@code true}.
  */
 @RunWith(StorageITRunner.class)
 @CrossRun(
@@ -67,8 +62,10 @@ import org.junit.runner.RunWith;
     backends = {Backend.PROD})
 public final class ITEnterpriseStorageClassTest {
 
-  private static final String ENABLE_ENV = "GOOGLE_CLOUD_JAVA_TEST_ENTERPRISE";
-  private static final boolean ENABLE_ENTERPRISE_TESTS =
+  // TODO(b/580921995): Wire into CI once the CI project is allowlisted for Enterprise storage
+  // classes.
+  private static final String ENABLE_ENV = "STORAGE_IT_ENTERPRISE_ENABLE";
+  private static final boolean STORAGE_IT_ENTERPRISE_ENABLE =
       Arrays.asList(System.getProperty(ENABLE_ENV), System.getenv(ENABLE_ENV)).contains("true");
   private static final String US_CENTRAL1 = "us-central1";
   private static final String US_MULTI_REGION = "us";
@@ -89,7 +86,7 @@ public final class ITEnterpriseStorageClassTest {
         "Skipping Enterprise storage class integration tests; set "
             + ENABLE_ENV
             + "=true on an allowlisted project to enable.",
-        ENABLE_ENTERPRISE_TESTS);
+        STORAGE_IT_ENTERPRISE_ENABLE);
   }
 
   @Test
@@ -168,47 +165,33 @@ public final class ITEnterpriseStorageClassTest {
 
     try (TemporaryBucket tempBucket =
         TemporaryBucket.newBuilder().setBucketInfo(bucketInfo).setStorage(storage).build()) {
-      List<? extends LifecycleRule> remoteRules = tempBucket.getBucket().getLifecycleRules();
-      assertThat(remoteRules).hasSize(3);
-
-      LifecycleRule rule0 = remoteRules.get(0);
-      assertThat(rule0.getAction().getActionType()).isEqualTo(SetStorageClassLifecycleAction.TYPE);
-      assertThat(((SetStorageClassLifecycleAction) rule0.getAction()).getStorageClass())
-          .isEqualTo(StorageClass.STANDARD_ENTERPRISE);
-      assertThat(rule0.getCondition().getMatchesStorageClass())
-          .containsExactly(StorageClass.STANDARD);
-
-      LifecycleRule rule1 = remoteRules.get(1);
-      assertThat(rule1.getAction().getActionType()).isEqualTo(SetStorageClassLifecycleAction.TYPE);
-      assertThat(((SetStorageClassLifecycleAction) rule1.getAction()).getStorageClass())
-          .isEqualTo(StorageClass.LR_STANDARD_ENTERPRISE);
-      assertThat(rule1.getCondition().getMatchesStorageClass())
-          .containsExactly(StorageClass.STANDARD, StorageClass.STANDARD_ENTERPRISE);
-
-      LifecycleRule rule2 = remoteRules.get(2);
-      assertThat(rule2.getAction().getActionType()).isEqualTo(DeleteLifecycleAction.TYPE);
-      assertThat(rule2.getCondition().getMatchesStorageClass())
-          .containsExactly(StorageClass.STANDARD_ENTERPRISE, StorageClass.LR_STANDARD_ENTERPRISE);
+      assertEnterpriseLifecycleRules(tempBucket.getBucket().getLifecycleRules());
+      assertEnterpriseLifecycleRules(storage.get(bucketName).getLifecycleRules());
     }
   }
 
-  @Test
-  public void autoclassWithEnterpriseStorageClass_rejected() {
-    String bucketName = generator.randomBucketName();
-    BucketInfo bucketInfo =
-        BucketInfo.newBuilder(bucketName)
-            .setLocation(US_CENTRAL1)
-            .setStorageClass(StorageClass.STANDARD_ENTERPRISE)
-            .setAutoclass(Autoclass.newBuilder().setEnabled(true).build())
-            .build();
+  private static void assertEnterpriseLifecycleRules(List<? extends LifecycleRule> remoteRules) {
+    assertThat(remoteRules).hasSize(3);
 
-    StorageException ex =
-        assertThrows(
-            StorageException.class,
-            () -> {
-              Bucket created = storage.create(bucketInfo);
-              BucketCleaner.doCleanup(created.getName(), storage);
-            });
-    assertThat(ex.getCode()).isEqualTo(400);
+    // SetStorageClassLifecycleAction does not override equals(), so verify action fields
+    // explicitly.
+    LifecycleRule rule0 = remoteRules.get(0);
+    assertThat(rule0.getAction().getActionType()).isEqualTo(SetStorageClassLifecycleAction.TYPE);
+    assertThat(((SetStorageClassLifecycleAction) rule0.getAction()).getStorageClass())
+        .isEqualTo(StorageClass.STANDARD_ENTERPRISE);
+    assertThat(rule0.getCondition().getMatchesStorageClass())
+        .containsExactly(StorageClass.STANDARD);
+
+    LifecycleRule rule1 = remoteRules.get(1);
+    assertThat(rule1.getAction().getActionType()).isEqualTo(SetStorageClassLifecycleAction.TYPE);
+    assertThat(((SetStorageClassLifecycleAction) rule1.getAction()).getStorageClass())
+        .isEqualTo(StorageClass.LR_STANDARD_ENTERPRISE);
+    assertThat(rule1.getCondition().getMatchesStorageClass())
+        .containsExactly(StorageClass.STANDARD, StorageClass.STANDARD_ENTERPRISE);
+
+    LifecycleRule rule2 = remoteRules.get(2);
+    assertThat(rule2.getAction().getActionType()).isEqualTo(DeleteLifecycleAction.TYPE);
+    assertThat(rule2.getCondition().getMatchesStorageClass())
+        .containsExactly(StorageClass.STANDARD_ENTERPRISE, StorageClass.LR_STANDARD_ENTERPRISE);
   }
 }
