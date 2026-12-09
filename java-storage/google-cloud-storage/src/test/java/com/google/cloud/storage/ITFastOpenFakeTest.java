@@ -24,7 +24,6 @@ import static com.google.cloud.storage.TestUtils.GRPC_STATUS_DETAILS_KEY;
 import static com.google.cloud.storage.TestUtils.xxd;
 import static com.google.common.truth.Truth.assertThat;
 import static java.util.concurrent.TimeUnit.SECONDS;
-import static java.util.stream.Collectors.toList;
 import static org.junit.Assert.assertThrows;
 
 import com.google.api.core.ApiFuture;
@@ -32,7 +31,6 @@ import com.google.api.gax.grpc.GrpcCallContext;
 import com.google.api.gax.rpc.OutOfRangeException;
 import com.google.cloud.storage.ITObjectReadSessionFakeTest.FakeStorage;
 import com.google.cloud.storage.it.ChecksummedTestContent;
-import com.google.common.base.Throwables;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.protobuf.Any;
@@ -318,12 +316,7 @@ public final class ITFastOpenFakeTest {
           dataClient.readSession(OPEN, CTX, ImmutableList.of(READ_10_TO_20));
 
       ExecutionException e = assertThrows(ExecutionException.class, () -> open.get(5, SECONDS));
-      // the error the server returned is somewhere in the chain of causes
-      assertThat(
-              Throwables.getCausalChain(e).stream()
-                  .<Class<?>>map(Throwable::getClass)
-                  .collect(toList()))
-          .contains(OutOfRangeException.class);
+      assertThat(e).hasCauseThat().isInstanceOf(OutOfRangeException.class);
     }
 
     assertThat(requestsReceived).containsExactly(OPEN_WITH_READ_OF_10_TO_20);
@@ -372,11 +365,7 @@ public final class ITFastOpenFakeTest {
         ApiFuture<byte[]> read = session.readAs(READ_10_TO_20);
 
         ExecutionException e = assertThrows(ExecutionException.class, () -> read.get(5, SECONDS));
-        assertThat(
-                Throwables.getCausalChain(e).stream()
-                    .<Class<?>>map(Throwable::getClass)
-                    .collect(toList()))
-            .contains(OutOfRangeException.class);
+        assertThat(e).hasCauseThat().isInstanceOf(OutOfRangeException.class);
       }
     }
 
