@@ -558,11 +558,12 @@ public final class ITFastOpenFakeTest {
 
     @Override
     ReadProjectionConfig<ApiFuture<byte[]>> unwrap() {
-      return delegate;
+      return delegate.unwrap();
     }
 
     @Override
-    void onFastOpenReadClaimed(ApiFuture<byte[]> projection) {
+    void onFastOpenReadClaimed(
+        ObjectReadSessionStreamRead<?> read, ApiFuture<byte[]> projection) {
       claimed.add(projection);
     }
   }

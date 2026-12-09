@@ -1899,9 +1899,9 @@ final class OtelStorageDecorator implements Storage {
     }
 
     @Override
-    void onFastOpenReadClaimed(Projection projection) {
+    void onFastOpenReadClaimed(ObjectReadSessionStreamRead<?> read, Projection projection) {
       if (!(projection instanceof ApiFuture)) {
-        parentSpan.end();
+        read.setOnCloseCallback(parentSpan::end);
         return;
       }
       // the fast open read may still be in progress or may fail, so end the span when it's done

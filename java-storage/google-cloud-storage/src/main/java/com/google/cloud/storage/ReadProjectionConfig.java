@@ -49,7 +49,7 @@ public abstract class ReadProjectionConfig<Projection> {
   }
 
   /** Called when {@code readAs} with this config is served from the fast open read. */
-  void onFastOpenReadClaimed(Projection projection) {}
+  void onFastOpenReadClaimed(ObjectReadSessionStreamRead<?> read, Projection projection) {}
 
   Projection project(ObjectReadSession session, IOAutoCloseable closeAlongWith) {
     throw new UnsupportedOperationException(

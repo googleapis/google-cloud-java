@@ -97,7 +97,7 @@ final class ObjectReadSessionImpl implements ObjectReadSession {
           // Projection type
           @SuppressWarnings("unchecked")
           Projection projection = (Projection) fastOpenRead.project();
-          config.onFastOpenReadClaimed(projection);
+          config.onFastOpenReadClaimed(fastOpenRead, projection);
           return projection;
         }
         long readId = state.newReadId();

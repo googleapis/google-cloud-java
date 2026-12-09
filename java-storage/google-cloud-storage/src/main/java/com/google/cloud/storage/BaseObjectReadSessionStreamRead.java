@@ -58,7 +58,7 @@ abstract class BaseObjectReadSessionStreamRead<Projection>
   protected final AtomicLong readOffset;
   protected volatile boolean closed;
   protected boolean tombstoned;
-  protected IOAutoCloseable onCloseCallback;
+  protected volatile IOAutoCloseable onCloseCallback;
 
   BaseObjectReadSessionStreamRead(
       RangeSpec rangeSpec, RetryContext retryContext, IOAutoCloseable onCloseCallback) {
