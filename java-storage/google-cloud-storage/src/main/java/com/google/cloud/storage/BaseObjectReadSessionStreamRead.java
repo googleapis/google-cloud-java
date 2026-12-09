@@ -581,11 +581,18 @@ abstract class BaseObjectReadSessionStreamRead<Projection>
     public void eof() throws IOException {
       retryContext.reset();
       try {
-        ByteString base = ByteString.empty();
-        for (ChildRef ref : childRefs) {
-          base = base.concat(ref.byteString());
+        byte[] bytes;
+        synchronized (childRefs) {
+          if (closed) {
+            return;
+          }
+          ByteString base = ByteString.empty();
+          for (ChildRef ref : childRefs) {
+            base = base.concat(ref.byteString());
+          }
+          bytes = base.toByteArray();
         }
-        complete.set(base.toByteArray());
+        complete.set(bytes);
       } finally {
         close();
       }
@@ -658,11 +665,16 @@ abstract class BaseObjectReadSessionStreamRead<Projection>
     @Override
     public void eof() throws IOException {
       retryContext.reset();
-      ByteString base = ByteString.empty();
-      for (ChildRef ref : childRefs) {
-        base = base.concat(ref.byteString());
+      synchronized (childRefs) {
+        if (closed) {
+          return;
+        }
+        ByteString base = ByteString.empty();
+        for (ChildRef ref : childRefs) {
+          base = base.concat(ref.byteString());
+        }
+        byteString = base;
       }
-      byteString = base;
       complete.set(this);
     }
 
