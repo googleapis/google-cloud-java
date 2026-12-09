@@ -33,6 +33,7 @@ import io.grpc.StatusRuntimeException;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.context.Context;
+import io.opentelemetry.context.ContextKey;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
 import io.opentelemetry.sdk.metrics.data.HistogramPointData;
 import io.opentelemetry.sdk.metrics.data.LongPointData;
@@ -74,15 +75,19 @@ public final class StorageMetricsContextTest {
     assertThat(context.getRequestBytes()).isEqualTo(0L);
     assertThat(context.getResponseBytes()).isEqualTo(0L);
     assertThat(context.getBaseAttributes()).isEqualTo(Attributes.empty());
-    assertThat(context.getOtelContext()).isSameInstanceAs(Context.current());
+    assertThat(StorageMetricsContext.fromContext(context.getOtelContext()))
+        .isSameInstanceAs(context);
   }
 
   @Test
   public void create_withOtelContext() {
-    Context customContext = Context.root();
+    ContextKey<String> testKey = ContextKey.named("test-parent-key");
+    Context customContext = Context.root().with(testKey, "parent-value");
     StorageMetricsContext context =
         StorageMetricsContext.create("GetObject", Attributes.empty(), customContext);
-    assertThat(context.getOtelContext()).isSameInstanceAs(customContext);
+    assertThat(context.getOtelContext().get(testKey)).isEqualTo("parent-value");
+    assertThat(StorageMetricsContext.fromContext(context.getOtelContext()))
+        .isSameInstanceAs(context);
   }
 
   @Test
@@ -226,7 +231,8 @@ public final class StorageMetricsContextTest {
     assertThat(context1.shouldRecordOperationOnRetrierExit()).isFalse();
     assertThat(context1.getOperationName()).isEqualTo("WriteObject");
     assertThat(context1.getBaseAttributes()).isEqualTo(Attributes.empty());
-    assertThat(context1.getOtelContext()).isSameInstanceAs(Context.current());
+    assertThat(StorageMetricsContext.fromContext(context1.getOtelContext()))
+        .isSameInstanceAs(context1);
 
     Attributes customAttrs = Attributes.of(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "grpc");
     StorageMetricsContext context2 =
@@ -235,13 +241,16 @@ public final class StorageMetricsContextTest {
     assertThat(context2.getOperationName()).isEqualTo("ReadObject");
     assertThat(context2.getBaseAttributes()).isEqualTo(customAttrs);
 
-    Context customContext = Context.root();
+    ContextKey<String> testKey = ContextKey.named("multi-step-parent-key");
+    Context customContext = Context.root().with(testKey, "multi-step-value");
     StorageMetricsContext context3 =
         StorageMetricsContext.createForMultiStep("DeleteObject", customAttrs, customContext);
     assertThat(context3.shouldRecordOperationOnRetrierExit()).isFalse();
     assertThat(context3.getOperationName()).isEqualTo("DeleteObject");
     assertThat(context3.getBaseAttributes()).isEqualTo(customAttrs);
-    assertThat(context3.getOtelContext()).isSameInstanceAs(customContext);
+    assertThat(context3.getOtelContext().get(testKey)).isEqualTo("multi-step-value");
+    assertThat(StorageMetricsContext.fromContext(context3.getOtelContext()))
+        .isSameInstanceAs(context3);
 
     StorageMetricsContext context4 =
         StorageMetricsContext.createForMultiStep(metrics, "WriteObject", customAttrs);
@@ -898,6 +907,11 @@ public final class StorageMetricsContextTest {
         getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS);
     assertThat(attemptPoint.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
         .isEqualTo(StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
+  }
+
+  @Test
+  public void fromContext_returnsNullWhenAbsent() {
+    assertThat(StorageMetricsContext.fromContext(Context.root())).isNull();
   }
 
   private static @Nullable MetricData findMetric(

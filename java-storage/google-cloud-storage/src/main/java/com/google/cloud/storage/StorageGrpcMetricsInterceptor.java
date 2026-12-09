@@ -40,6 +40,10 @@ import org.jspecify.annotations.NullMarked;
 /**
  * {@link ClientInterceptor} that records {@code rpc.client.call.duration} for every gRPC call and
  * publishes the peer-detected {@code network.path} to the call's {@link StorageMetricsContext}.
+ *
+ * <p>Resolves {@link StorageMetricsContext} from {@link CallOptions} first (which survives thread
+ * hops) and falls back to {@link StorageMetricsContext#fromContext(Context)} from {@code
+ * Context.current()} when {@link CallOptions} does not carry one (e.g., GAX paged calls).
  */
 @NullMarked
 final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
@@ -61,7 +65,11 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
   public <ReqT, RespT> ClientCall<ReqT, RespT> interceptCall(
       MethodDescriptor<ReqT, RespT> method, CallOptions callOptions, Channel next) {
     String rpcMethod = method.getFullMethodName();
-    StorageMetricsContext metricsCtx = StorageMetricsContext.from(callOptions);
+    StorageMetricsContext fromCallOptions = StorageMetricsContext.from(callOptions);
+    StorageMetricsContext metricsCtx =
+        fromCallOptions != null
+            ? fromCallOptions
+            : StorageMetricsContext.fromContext(Context.current());
     Context otelContext = metricsCtx != null ? metricsCtx.getOtelContext() : Context.current();
 
     return new SimpleForwardingClientCall<ReqT, RespT>(next.newCall(method, callOptions)) {
