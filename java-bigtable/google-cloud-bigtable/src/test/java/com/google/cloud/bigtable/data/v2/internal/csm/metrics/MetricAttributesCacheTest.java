@@ -236,18 +236,19 @@ class MetricAttributesCacheTest {
     ExecutorService executor = Executors.newSingleThreadExecutor();
     try {
       Future<?> lockHolder =
-          executor.submit(() -> {
-            synchronized (cache.tableCache) {
-              synchronized (cache.transportCache) {
-                locksHeld.countDown();
-                try {
-                  releaseLocks.await(5, TimeUnit.SECONDS);
-                } catch (InterruptedException e) {
-                  Thread.currentThread().interrupt();
+          executor.submit(
+              () -> {
+                synchronized (cache.tableCache) {
+                  synchronized (cache.transportCache) {
+                    locksHeld.countDown();
+                    try {
+                      releaseLocks.await(5, TimeUnit.SECONDS);
+                    } catch (InterruptedException e) {
+                      Thread.currentThread().interrupt();
+                    }
+                  }
                 }
-              }
-            }
-          });
+              });
 
       assertThat(locksHeld.await(5, TimeUnit.SECONDS)).isTrue();
 
@@ -284,27 +285,28 @@ class MetricAttributesCacheTest {
       for (int t = 0; t < threads; t++) {
         final int threadId = t;
         futures[t] =
-            executor.submit(() -> {
-              try {
-                startGate.await(5, TimeUnit.SECONDS);
-              } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                return;
-              }
-              for (int i = 0; i < 100; i++) {
-                String table = "t-" + threadId + "-" + i;
-                Attributes tableAttrs =
-                    cache.getTableStatusStreaming(
-                        clientInfo, table, clusterInfo, readRowMethod, Status.Code.OK);
-                assertThat(tableAttrs.get(TableSchema.TABLE_ID_KEY)).isEqualTo(table);
+            executor.submit(
+                () -> {
+                  try {
+                    startGate.await(5, TimeUnit.SECONDS);
+                  } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    return;
+                  }
+                  for (int i = 0; i < 100; i++) {
+                    String table = "t-" + threadId + "-" + i;
+                    Attributes tableAttrs =
+                        cache.getTableStatusStreaming(
+                            clientInfo, table, clusterInfo, readRowMethod, Status.Code.OK);
+                    assertThat(tableAttrs.get(TableSchema.TABLE_ID_KEY)).isEqualTo(table);
 
-                SessionPoolInfo poolInfo =
-                    SessionPoolInfo.create(clientInfo, VRpcDescriptor.TABLE_SESSION, table);
-                Attributes transportAttrs =
-                    cache.getClientTransport(poolInfo, peerInfo, readRowMethod);
-                assertThat(transportAttrs.get(MetricLabels.SESSION_NAME)).isEqualTo(table);
-              }
-            });
+                    SessionPoolInfo poolInfo =
+                        SessionPoolInfo.create(clientInfo, VRpcDescriptor.TABLE_SESSION, table);
+                    Attributes transportAttrs =
+                        cache.getClientTransport(poolInfo, peerInfo, readRowMethod);
+                    assertThat(transportAttrs.get(MetricLabels.SESSION_NAME)).isEqualTo(table);
+                  }
+                });
       }
       startGate.countDown();
       for (Future<?> f : futures) {

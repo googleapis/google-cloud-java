@@ -15,6 +15,7 @@
  */
 package com.google.cloud.bigtable.data.v2.internal.csm.metrics;
 
+import com.google.auto.value.AutoValue;
 import com.google.bigtable.v2.ClusterInformation;
 import com.google.bigtable.v2.PeerInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
@@ -29,7 +30,6 @@ import com.google.common.base.Preconditions;
 import io.grpc.Status;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.common.AttributesBuilder;
-import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import javax.annotation.Nullable;
 
@@ -95,7 +95,7 @@ public final class MetricAttributesCache {
       String zoneId,
       MethodInfo methodInfo) {
     TableAttrKey key =
-        new TableAttrKey(
+        TableAttrKey.create(
             TableAttrShape.BASE,
             clientInfo,
             tableId,
@@ -134,7 +134,7 @@ public final class MetricAttributesCache {
       MethodInfo methodInfo,
       Status.Code code) {
     TableAttrKey key =
-        new TableAttrKey(
+        TableAttrKey.create(
             TableAttrShape.STATUS,
             clientInfo,
             tableId,
@@ -173,7 +173,7 @@ public final class MetricAttributesCache {
       MethodInfo methodInfo,
       Status.Code code) {
     TableAttrKey key =
-        new TableAttrKey(
+        TableAttrKey.create(
             TableAttrShape.STATUS_STREAMING,
             clientInfo,
             tableId,
@@ -215,7 +215,7 @@ public final class MetricAttributesCache {
       MethodInfo methodInfo,
       Status.Code code) {
     TableAttrKey key =
-        new TableAttrKey(
+        TableAttrKey.create(
             TableAttrShape.STATUS_STREAMING_TRANSPORT,
             clientInfo,
             tableId,
@@ -234,7 +234,7 @@ public final class MetricAttributesCache {
   public Attributes getClientTransport(
       SessionPoolInfo poolInfo, @Nullable PeerInfo peerInfo, MethodInfo methodInfo) {
     TransportAttrKey key =
-        new TransportAttrKey(
+        TransportAttrKey.create(
             poolInfo.getClientInfo(),
             poolInfo.getTypeLabel(),
             poolInfo.getName(),
@@ -261,34 +261,34 @@ public final class MetricAttributesCache {
         Attributes.builder()
             .put(
                 TableSchema.BIGTABLE_PROJECT_ID_KEY,
-                key.clientInfo.getInstanceName().getProjectId())
-            .put(TableSchema.INSTANCE_ID_KEY, key.clientInfo.getInstanceName().getInstanceId())
-            .put(TableSchema.TABLE_ID_KEY, key.tableId)
-            .put(TableSchema.CLUSTER_ID_KEY, key.clusterId)
-            .put(TableSchema.ZONE_ID_KEY, key.zoneId)
-            .put(MetricLabels.METHOD_KEY, key.methodName)
-            .put(MetricLabels.APP_PROFILE_KEY, key.clientInfo.getAppProfileId())
-            .put(MetricLabels.CLIENT_NAME, key.clientInfo.getClientName());
+                key.clientInfo().getInstanceName().getProjectId())
+            .put(TableSchema.INSTANCE_ID_KEY, key.clientInfo().getInstanceName().getInstanceId())
+            .put(TableSchema.TABLE_ID_KEY, key.tableId())
+            .put(TableSchema.CLUSTER_ID_KEY, key.clusterId())
+            .put(TableSchema.ZONE_ID_KEY, key.zoneId())
+            .put(MetricLabels.METHOD_KEY, key.methodName())
+            .put(MetricLabels.APP_PROFILE_KEY, key.clientInfo().getAppProfileId())
+            .put(MetricLabels.CLIENT_NAME, key.clientInfo().getClientName());
 
-    switch (key.shape) {
+    switch (key.shape()) {
       case BASE:
         break;
       case STATUS:
-        builder.put(MetricLabels.STATUS_KEY, key.statusCode.name());
+        builder.put(MetricLabels.STATUS_KEY, key.statusCode().name());
         break;
       case STATUS_STREAMING:
         builder
-            .put(MetricLabels.STATUS_KEY, key.statusCode.name())
-            .put(MetricLabels.STREAMING_KEY, key.streaming);
+            .put(MetricLabels.STATUS_KEY, key.statusCode().name())
+            .put(MetricLabels.STREAMING_KEY, key.streaming());
         break;
       case STATUS_STREAMING_TRANSPORT:
         builder
-            .put(MetricLabels.STATUS_KEY, key.statusCode.name())
-            .put(MetricLabels.STREAMING_KEY, key.streaming)
-            .put(MetricLabels.TRANSPORT_TYPE, key.transportType)
-            .put(MetricLabels.TRANSPORT_REGION, key.transportRegion)
-            .put(MetricLabels.TRANSPORT_ZONE, key.transportZone)
-            .put(MetricLabels.TRANSPORT_SUBZONE, key.transportSubzone);
+            .put(MetricLabels.STATUS_KEY, key.statusCode().name())
+            .put(MetricLabels.STREAMING_KEY, key.streaming())
+            .put(MetricLabels.TRANSPORT_TYPE, key.transportType())
+            .put(MetricLabels.TRANSPORT_REGION, key.transportRegion())
+            .put(MetricLabels.TRANSPORT_ZONE, key.transportZone())
+            .put(MetricLabels.TRANSPORT_SUBZONE, key.transportSubzone());
         break;
     }
     return builder.build();
@@ -296,12 +296,12 @@ public final class MetricAttributesCache {
 
   private static Attributes buildTransportAttributes(TransportAttrKey key) {
     return ClientSchema.INSTANCE
-        .createResourceAttrs(key.clientInfo)
-        .put(MetricLabels.SESSION_TYPE_KEY, key.sessionType)
-        .put(MetricLabels.SESSION_NAME, key.sessionName)
-        .put(MetricLabels.TRANSPORT_TYPE, key.transportType)
-        .put(MetricLabels.AFE_LOCATION_KEY, key.afeLocation)
-        .put(MetricLabels.METHOD_KEY, key.methodName)
+        .createResourceAttrs(key.clientInfo())
+        .put(MetricLabels.SESSION_TYPE_KEY, key.sessionType())
+        .put(MetricLabels.SESSION_NAME, key.sessionName())
+        .put(MetricLabels.TRANSPORT_TYPE, key.transportType())
+        .put(MetricLabels.AFE_LOCATION_KEY, key.afeLocation())
+        .put(MetricLabels.METHOD_KEY, key.methodName())
         .build();
   }
 
@@ -382,21 +382,38 @@ public final class MetricAttributesCache {
     }
   }
 
-  static final class TableAttrKey {
-    final TableAttrShape shape;
-    final ClientInfo clientInfo;
-    final String tableId;
-    final String clusterId;
-    final String zoneId;
-    final String methodName;
-    final boolean streaming;
-    @Nullable final Status.Code statusCode;
-    @Nullable final String transportType;
-    @Nullable final String transportRegion;
-    @Nullable final String transportZone;
-    @Nullable final String transportSubzone;
+  @AutoValue
+  abstract static class TableAttrKey {
+    abstract TableAttrShape shape();
 
-    TableAttrKey(
+    abstract ClientInfo clientInfo();
+
+    abstract String tableId();
+
+    abstract String clusterId();
+
+    abstract String zoneId();
+
+    abstract String methodName();
+
+    abstract boolean streaming();
+
+    @Nullable
+    abstract Status.Code statusCode();
+
+    @Nullable
+    abstract String transportType();
+
+    @Nullable
+    abstract String transportRegion();
+
+    @Nullable
+    abstract String transportZone();
+
+    @Nullable
+    abstract String transportSubzone();
+
+    static TableAttrKey create(
         TableAttrShape shape,
         ClientInfo clientInfo,
         String tableId,
@@ -409,117 +426,45 @@ public final class MetricAttributesCache {
         @Nullable String transportRegion,
         @Nullable String transportZone,
         @Nullable String transportSubzone) {
-      this.shape = shape;
-      this.clientInfo = clientInfo;
-      this.tableId = tableId;
-      this.clusterId = clusterId;
-      this.zoneId = zoneId;
-      this.methodName = methodName;
-      this.streaming = streaming;
-      this.statusCode = statusCode;
-      this.transportType = transportType;
-      this.transportRegion = transportRegion;
-      this.transportZone = transportZone;
-      this.transportSubzone = transportSubzone;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-      if (this == o) {
-        return true;
-      }
-      if (!(o instanceof TableAttrKey)) {
-        return false;
-      }
-      TableAttrKey other = (TableAttrKey) o;
-      return shape == other.shape
-          && streaming == other.streaming
-          && statusCode == other.statusCode
-          && (tableId == other.tableId || Objects.equals(tableId, other.tableId))
-          && (methodName == other.methodName || Objects.equals(methodName, other.methodName))
-          && (clusterId == other.clusterId || Objects.equals(clusterId, other.clusterId))
-          && (zoneId == other.zoneId || Objects.equals(zoneId, other.zoneId))
-          && (clientInfo == other.clientInfo || clientInfo.equals(other.clientInfo))
-          && (transportType == other.transportType
-              || Objects.equals(transportType, other.transportType))
-          && (transportRegion == other.transportRegion
-              || Objects.equals(transportRegion, other.transportRegion))
-          && (transportZone == other.transportZone
-              || Objects.equals(transportZone, other.transportZone))
-          && (transportSubzone == other.transportSubzone
-              || Objects.equals(transportSubzone, other.transportSubzone));
-    }
-
-    @Override
-    public int hashCode() {
-      int h = shape.ordinal();
-      h = 31 * h + clientInfo.hashCode();
-      h = 31 * h + (tableId != null ? tableId.hashCode() : 0);
-      h = 31 * h + (clusterId != null ? clusterId.hashCode() : 0);
-      h = 31 * h + (zoneId != null ? zoneId.hashCode() : 0);
-      h = 31 * h + (methodName != null ? methodName.hashCode() : 0);
-      h = 31 * h + (streaming ? 1231 : 1237);
-      h = 31 * h + (statusCode != null ? statusCode.ordinal() : 0);
-      if (shape == TableAttrShape.STATUS_STREAMING_TRANSPORT) {
-        h = 31 * h + (transportType != null ? transportType.hashCode() : 0);
-        h = 31 * h + (transportRegion != null ? transportRegion.hashCode() : 0);
-        h = 31 * h + (transportZone != null ? transportZone.hashCode() : 0);
-        h = 31 * h + (transportSubzone != null ? transportSubzone.hashCode() : 0);
-      }
-      return h;
+      return new AutoValue_MetricAttributesCache_TableAttrKey(
+          shape,
+          clientInfo,
+          tableId,
+          clusterId,
+          zoneId,
+          methodName,
+          streaming,
+          statusCode,
+          transportType,
+          transportRegion,
+          transportZone,
+          transportSubzone);
     }
   }
 
-  static final class TransportAttrKey {
-    final ClientInfo clientInfo;
-    final String sessionType;
-    final String sessionName;
-    final String transportType;
-    final String afeLocation;
-    final String methodName;
+  @AutoValue
+  abstract static class TransportAttrKey {
+    abstract ClientInfo clientInfo();
 
-    TransportAttrKey(
+    abstract String sessionType();
+
+    abstract String sessionName();
+
+    abstract String transportType();
+
+    abstract String afeLocation();
+
+    abstract String methodName();
+
+    static TransportAttrKey create(
         ClientInfo clientInfo,
         String sessionType,
         String sessionName,
         String transportType,
         String afeLocation,
         String methodName) {
-      this.clientInfo = clientInfo;
-      this.sessionType = sessionType;
-      this.sessionName = sessionName;
-      this.transportType = transportType;
-      this.afeLocation = afeLocation;
-      this.methodName = methodName;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-      if (this == o) {
-        return true;
-      }
-      if (!(o instanceof TransportAttrKey)) {
-        return false;
-      }
-      TransportAttrKey other = (TransportAttrKey) o;
-      return (sessionName == other.sessionName || Objects.equals(sessionName, other.sessionName))
-          && (methodName == other.methodName || Objects.equals(methodName, other.methodName))
-          && (afeLocation == other.afeLocation || Objects.equals(afeLocation, other.afeLocation))
-          && (transportType == other.transportType
-              || Objects.equals(transportType, other.transportType))
-          && (sessionType == other.sessionType || Objects.equals(sessionType, other.sessionType))
-          && (clientInfo == other.clientInfo || clientInfo.equals(other.clientInfo));
-    }
-
-    @Override
-    public int hashCode() {
-      int h = clientInfo.hashCode();
-      h = 31 * h + (sessionType != null ? sessionType.hashCode() : 0);
-      h = 31 * h + (sessionName != null ? sessionName.hashCode() : 0);
-      h = 31 * h + (transportType != null ? transportType.hashCode() : 0);
-      h = 31 * h + (afeLocation != null ? afeLocation.hashCode() : 0);
-      h = 31 * h + (methodName != null ? methodName.hashCode() : 0);
-      return h;
+      return new AutoValue_MetricAttributesCache_TransportAttrKey(
+          clientInfo, sessionType, sessionName, transportType, afeLocation, methodName);
     }
   }
 }
