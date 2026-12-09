@@ -154,6 +154,7 @@
                       <excludes>
                         <exclude>com.google.cloud.bigquery.**</exclude>
                         <exclude>com.google.api.services.bigquery.**</exclude>
+                        <exclude>com.google.api.gax.httpjson.disableConscrypt</exclude>
                       </excludes>
                     </relocation>
                     <relocation>
