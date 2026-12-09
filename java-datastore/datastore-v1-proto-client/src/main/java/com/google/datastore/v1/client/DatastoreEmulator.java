@@ -282,6 +282,7 @@ public class DatastoreEmulator extends Datastore {
     try {
       URL url = new URL(this.host + path);
       connection = (HttpURLConnection) url.openConnection();
+      connection.setInstanceFollowRedirects(false);
       connection.setDoOutput(true);
       connection.setRequestMethod(method);
       connection.getOutputStream().close();
