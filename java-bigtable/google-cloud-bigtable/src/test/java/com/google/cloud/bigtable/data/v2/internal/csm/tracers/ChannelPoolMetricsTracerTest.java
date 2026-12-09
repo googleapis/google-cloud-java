@@ -90,7 +90,7 @@ public class ChannelPoolMetricsTracerTest {
 
     tracker =
         new ChannelPoolMetricsTracer(
-            mr.newInternalRecorderRegistry(openTelemetry.getMeterProvider()), clientInfo);
+            mr.newBuiltinRecorderRegistry(openTelemetry.getMeterProvider()), clientInfo);
 
     runnableCaptor = ArgumentCaptor.forClass(Runnable.class);
     // Configure mockScheduler to capture the runnable when tracker.start() is called

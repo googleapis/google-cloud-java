@@ -25,10 +25,10 @@ import com.google.common.base.Preconditions;
 @InternalApi
 public class DirectPathCompatibleTracerImpl implements DirectPathCompatibleTracer {
   private final ClientInfo clientInfo;
-  private final MetricRegistry.RecorderRegistry recorder;
+  private final MetricRegistry.BuiltinRecorderRegistry recorder;
 
   public DirectPathCompatibleTracerImpl(
-      ClientInfo clientInfo, MetricRegistry.RecorderRegistry recorder) {
+      ClientInfo clientInfo, MetricRegistry.BuiltinRecorderRegistry recorder) {
     this.clientInfo = Preconditions.checkNotNull(clientInfo);
     this.recorder = Preconditions.checkNotNull(recorder);
   }
