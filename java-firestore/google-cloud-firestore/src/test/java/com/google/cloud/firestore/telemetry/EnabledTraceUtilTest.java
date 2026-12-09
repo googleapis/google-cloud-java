@@ -16,15 +16,39 @@
 package com.google.cloud.firestore.telemetry;
 
 import static com.google.common.truth.Truth.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 import com.google.cloud.firestore.FirestoreOpenTelemetryOptions;
 import com.google.cloud.firestore.FirestoreOptions;
+import io.grpc.CallOptions;
+import io.grpc.Channel;
+import io.grpc.ClientCall;
+import io.grpc.ClientInterceptor;
+import io.grpc.ManagedChannelBuilder;
+import io.grpc.Metadata;
+import io.grpc.MethodDescriptor;
+import io.grpc.Status;
 import io.opentelemetry.api.GlobalOpenTelemetry;
+import io.opentelemetry.api.trace.Span;
 import io.opentelemetry.api.trace.TracerProvider;
 import io.opentelemetry.sdk.OpenTelemetrySdk;
+import io.opentelemetry.sdk.testing.exporter.InMemorySpanExporter;
+import io.opentelemetry.sdk.trace.SdkTracerProvider;
+import io.opentelemetry.sdk.trace.data.EventData;
+import io.opentelemetry.sdk.trace.data.SpanData;
+import io.opentelemetry.sdk.trace.export.SimpleSpanProcessor;
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
 import java.time.Duration;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.stream.Collectors;
 import org.junit.Before;
 import org.junit.Test;
+import org.mockito.ArgumentCaptor;
 
 public class EnabledTraceUtilTest {
   @Before
@@ -196,5 +220,176 @@ public class EnabledTraceUtilTest {
 
     duration = Duration.ofSeconds(1, 100_000_001);
     assertThat(traceUtil.durationString(duration)).isEqualTo("1.100000001s");
+  }
+
+  @Test
+  public void grpcChannelConfiguratorPreservesClientSpanInOnMessageWithoutOuterSpan() {
+    InMemorySpanExporter spanExporter = InMemorySpanExporter.create();
+    OpenTelemetrySdk openTelemetrySdk =
+        OpenTelemetrySdk.builder()
+            .setTracerProvider(
+                SdkTracerProvider.builder()
+                    .addSpanProcessor(SimpleSpanProcessor.create(spanExporter))
+                    .build())
+            .build();
+    FirestoreOptions firestoreOptions =
+        getBaseOptions()
+            .setOpenTelemetryOptions(
+                FirestoreOpenTelemetryOptions.newBuilder()
+                    .setOpenTelemetry(openTelemetrySdk)
+                    .build())
+            .build();
+    EnabledTraceUtil traceUtil = new EnabledTraceUtil(firestoreOptions);
+
+    ClientInterceptor interceptor = captureChannelInterceptor(traceUtil);
+    AtomicReference<ClientCall.Listener<String>> serverListener = new AtomicReference<>();
+    Channel fakeChannel = createFakeChannel(serverListener);
+
+    ClientCall<String, String> call =
+        interceptor.interceptCall(batchGetDocumentsMethod(), CallOptions.DEFAULT, fakeChannel);
+    call.start(
+        new ClientCall.Listener<String>() {
+          @Override
+          public void onMessage(String message) {
+            traceUtil.currentSpan().addEvent("BatchGetDocuments: First response received");
+          }
+        },
+        new Metadata());
+
+    serverListener.get().onMessage("response");
+    serverListener.get().onClose(Status.OK, new Metadata());
+
+    List<SpanData> spans = spanExporter.getFinishedSpanItems();
+    assertThat(spans).hasSize(1);
+    assertThat(spans.get(0).getName()).isEqualTo("google.firestore.v1.Firestore/BatchGetDocuments");
+    List<String> eventNames =
+        spans.get(0).getEvents().stream().map(EventData::getName).collect(Collectors.toList());
+    assertThat(eventNames).contains("BatchGetDocuments: First response received");
+  }
+
+  @Test
+  public void grpcChannelConfiguratorRestoresOuterSpanAfterOnMessage() {
+    InMemorySpanExporter spanExporter = InMemorySpanExporter.create();
+    OpenTelemetrySdk openTelemetrySdk =
+        OpenTelemetrySdk.builder()
+            .setTracerProvider(
+                SdkTracerProvider.builder()
+                    .addSpanProcessor(SimpleSpanProcessor.create(spanExporter))
+                    .build())
+            .build();
+    FirestoreOptions firestoreOptions =
+        getBaseOptions()
+            .setOpenTelemetryOptions(
+                FirestoreOpenTelemetryOptions.newBuilder()
+                    .setOpenTelemetry(openTelemetrySdk)
+                    .build())
+            .build();
+    EnabledTraceUtil traceUtil = new EnabledTraceUtil(firestoreOptions);
+
+    ClientInterceptor interceptor = captureChannelInterceptor(traceUtil);
+    AtomicReference<ClientCall.Listener<String>> serverListener = new AtomicReference<>();
+    Channel fakeChannel = createFakeChannel(serverListener);
+
+    TraceUtil.Span outerSpan = traceUtil.startSpan("DocumentReference.Get");
+    String outerSpanId;
+    try (TraceUtil.Scope ignored = outerSpan.makeCurrent()) {
+      outerSpanId = Span.current().getSpanContext().getSpanId();
+      ClientCall<String, String> call =
+          interceptor.interceptCall(batchGetDocumentsMethod(), CallOptions.DEFAULT, fakeChannel);
+      call.start(
+          new ClientCall.Listener<String>() {
+            @Override
+            public void onMessage(String message) {
+              traceUtil.currentSpan().addEvent("BatchGetDocuments: First response received");
+            }
+          },
+          new Metadata());
+
+      serverListener.get().onMessage("response");
+      assertThat(Span.current().getSpanContext().getSpanId()).isEqualTo(outerSpanId);
+      serverListener.get().onClose(Status.OK, new Metadata());
+    } finally {
+      outerSpan.end();
+    }
+
+    List<SpanData> spans = spanExporter.getFinishedSpanItems();
+    assertThat(spans).hasSize(2);
+    SpanData grpcSpan =
+        spans.stream()
+            .filter(s -> s.getName().equals("google.firestore.v1.Firestore/BatchGetDocuments"))
+            .findFirst()
+            .orElseThrow(AssertionError::new);
+    assertThat(grpcSpan.getParentSpanId()).isEqualTo(outerSpanId);
+    List<String> eventNames =
+        grpcSpan.getEvents().stream().map(EventData::getName).collect(Collectors.toList());
+    assertThat(eventNames).contains("BatchGetDocuments: First response received");
+  }
+
+  /** Captures the gRPC {@link ClientInterceptor} registered by {@link EnabledTraceUtil}. */
+  @SuppressWarnings({"rawtypes", "unchecked"})
+  private static ClientInterceptor captureChannelInterceptor(EnabledTraceUtil traceUtil) {
+    ManagedChannelBuilder channelBuilder = mock(ManagedChannelBuilder.class);
+    when(channelBuilder.intercept(any(ClientInterceptor[].class))).thenReturn(channelBuilder);
+    traceUtil.getChannelConfigurator().apply(channelBuilder);
+    ArgumentCaptor<ClientInterceptor> captor = ArgumentCaptor.forClass(ClientInterceptor.class);
+    verify(channelBuilder).intercept(captor.capture());
+    return captor.getValue();
+  }
+
+  /** Creates a fake gRPC {@link Channel} that records the listener passed to {@code start}. */
+  private static Channel createFakeChannel(
+      AtomicReference<ClientCall.Listener<String>> serverListener) {
+    return new Channel() {
+      @Override
+      @SuppressWarnings("unchecked")
+      public <RequestT, ResponseT> ClientCall<RequestT, ResponseT> newCall(
+          MethodDescriptor<RequestT, ResponseT> methodDescriptor, CallOptions callOptions) {
+        return new ClientCall<RequestT, ResponseT>() {
+          @Override
+          public void start(Listener<ResponseT> responseListener, Metadata headers) {
+            serverListener.set((Listener<String>) responseListener);
+          }
+
+          @Override
+          public void request(int numMessages) {}
+
+          @Override
+          public void cancel(String message, Throwable cause) {}
+
+          @Override
+          public void halfClose() {}
+
+          @Override
+          public void sendMessage(RequestT message) {}
+        };
+      }
+
+      @Override
+      public String authority() {
+        return "firestore.googleapis.com:443";
+      }
+    };
+  }
+
+  /** Builds a minimal server-streaming {@link MethodDescriptor} for {@code BatchGetDocuments}. */
+  private static MethodDescriptor<String, String> batchGetDocumentsMethod() {
+    MethodDescriptor.Marshaller<String> stringMarshaller =
+        new MethodDescriptor.Marshaller<String>() {
+          @Override
+          public InputStream stream(String value) {
+            return new ByteArrayInputStream(new byte[0]);
+          }
+
+          @Override
+          public String parse(InputStream stream) {
+            return "";
+          }
+        };
+    return MethodDescriptor.<String, String>newBuilder()
+        .setType(MethodDescriptor.MethodType.SERVER_STREAMING)
+        .setFullMethodName("google.firestore.v1.Firestore/BatchGetDocuments")
+        .setRequestMarshaller(stringMarshaller)
+        .setResponseMarshaller(stringMarshaller)
+        .build();
   }
 }
