@@ -20,7 +20,6 @@ import com.google.bigtable.v2.PeerInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.EnvInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
-import com.google.cloud.bigtable.data.v2.internal.csm.attributes.Util;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.Constants.Buckets;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.Constants.MetricLabels;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.Constants.Units;
@@ -50,13 +49,19 @@ public class TableAttemptLatency2 extends MetricWrapper<TableSchema> {
   }
 
   public Recorder newRecorder(Meter meter) {
-    return new Recorder(meter);
+    return newRecorder(meter, new MetricAttributesCache());
+  }
+
+  public Recorder newRecorder(Meter meter, MetricAttributesCache attrCache) {
+    return new Recorder(meter, attrCache);
   }
 
   public class Recorder {
     private final DoubleHistogram instrument;
+    private final MetricAttributesCache attrCache;
 
-    private Recorder(Meter meter) {
+    private Recorder(Meter meter, MetricAttributesCache attrCache) {
+      this.attrCache = attrCache;
       instrument =
           meter
               .histogramBuilder(NAME)
@@ -74,23 +79,14 @@ public class TableAttemptLatency2 extends MetricWrapper<TableSchema> {
         MethodInfo methodInfo,
         Status.Code code,
         Duration latency) {
-
       Attributes attributes =
-          getSchema()
-              .createResourceAttrs(clientInfo, tableId, clusterInfo)
-              .put(MetricLabels.TRANSPORT_TYPE, Util.formatTransportType(peerInfo))
-              .put(MetricLabels.STATUS_KEY, code.name())
-              .put(MetricLabels.TRANSPORT_REGION, Util.formatTransportRegion(peerInfo))
-              // To maintain backwards compat CLIENT_UID is set using sideband data in the exporter
-              .put(MetricLabels.TRANSPORT_ZONE, Util.formatTransportZone(peerInfo))
-              .put(MetricLabels.TRANSPORT_SUBZONE, Util.formatTransportSubzone(peerInfo))
-              .put(MetricLabels.CLIENT_NAME, clientInfo.getClientName())
-              .put(MetricLabels.APP_PROFILE_KEY, clientInfo.getAppProfileId())
-              .put(MetricLabels.METHOD_KEY, methodInfo.getName())
-              .put(MetricLabels.STREAMING_KEY, methodInfo.getStreaming())
-              .build();
-
+          attrCache.getTableStatusStreamingTransport(
+              clientInfo, tableId, clusterInfo, peerInfo, methodInfo, code);
       instrument.record(toMillis(latency), attributes);
+    }
+
+    public void record(Attributes attributes, long latencyNanos) {
+      instrument.record(nanosToMillis(latencyNanos), attributes);
     }
   }
 }

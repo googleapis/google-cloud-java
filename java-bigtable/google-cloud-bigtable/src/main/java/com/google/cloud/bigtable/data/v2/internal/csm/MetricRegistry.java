@@ -29,6 +29,7 @@ import com.google.cloud.bigtable.data.v2.internal.csm.metrics.ClientSessionUptim
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.ClientTransportLatency;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.CustomAttemptLatency;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.GrpcMetric;
+import com.google.cloud.bigtable.data.v2.internal.csm.metrics.MetricAttributesCache;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.MetricWrapper;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.PacemakerDelay;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.TableApplicationBlockingLatency;
@@ -41,6 +42,7 @@ import com.google.cloud.bigtable.data.v2.internal.csm.metrics.TableOperationLate
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.TableRemainingDeadline;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.TableRetryCount;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.TableServerLatency;
+import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableList;
 import io.opentelemetry.api.metrics.Meter;
 import io.opentelemetry.api.metrics.MeterProvider;
@@ -92,8 +94,15 @@ public class MetricRegistry {
 
   private final Map<String, MetricWrapper<?>> metrics = new HashMap<>();
   private final List<String> grpcMetricNames = new ArrayList<>();
+  private final MetricAttributesCache attrCache;
 
   public MetricRegistry() {
+    this(new MetricAttributesCache());
+  }
+
+  @VisibleForTesting
+  public MetricRegistry(MetricAttributesCache attrCache) {
+    this.attrCache = attrCache;
     operationLatencyMetric = register(new TableOperationLatency());
     attemptLatencyMetric = register(new TableAttemptLatency());
     attemptLatency2Metric = register(new TableAttemptLatency2());
@@ -194,6 +203,11 @@ public class MetricRegistry {
     return metrics.get(name);
   }
 
+  @VisibleForTesting
+  public MetricAttributesCache getAttributesCache() {
+    return attrCache;
+  }
+
   public InternalRecorderRegistry newInternalRecorderRegistry(MeterProvider meterProvider) {
     return new InternalRecorderRegistry(meterProvider.get(METER_NAME));
   }
@@ -212,15 +226,22 @@ public class MetricRegistry {
     public final TableApplicationBlockingLatency.Recorder applicationBlockingLatency;
     public final TableClientBlockingLatency.Recorder clientBlockingLatency;
 
+    private final MetricAttributesCache attributesCache;
+
     PublicRecorderRegistry(Meter meter) {
-      operationLatency = operationLatencyMetric.newRecorder(meter);
-      attemptLatency = attemptLatencyMetric.newRecorder(meter);
-      retryCount = retryCountMetric.newRecorder(meter);
-      firstResponseLantency = firstResponseLantencyMetric.newRecorder(meter);
-      serverLatency = serverLatencyMetric.newRecorder(meter);
-      connectivityErrorCount = connectivityErrorCountMetric.newRecorder(meter);
-      applicationBlockingLatency = applicationBlockingLatencyMetric.newRecorder(meter);
-      clientBlockingLatency = clientBlockingLatencyMetric.newRecorder(meter);
+      this.attributesCache = attrCache;
+      operationLatency = operationLatencyMetric.newRecorder(meter, attrCache);
+      attemptLatency = attemptLatencyMetric.newRecorder(meter, attrCache);
+      retryCount = retryCountMetric.newRecorder(meter, attrCache);
+      firstResponseLantency = firstResponseLantencyMetric.newRecorder(meter, attrCache);
+      serverLatency = serverLatencyMetric.newRecorder(meter, attrCache);
+      connectivityErrorCount = connectivityErrorCountMetric.newRecorder(meter, attrCache);
+      applicationBlockingLatency = applicationBlockingLatencyMetric.newRecorder(meter, attrCache);
+      clientBlockingLatency = clientBlockingLatencyMetric.newRecorder(meter, attrCache);
+    }
+
+    public MetricAttributesCache getAttributesCache() {
+      return attributesCache;
     }
   }
 
@@ -249,15 +270,15 @@ public class MetricRegistry {
 
     InternalRecorderRegistry(Meter meter) {
       super(meter);
-      attemptLatency2 = attemptLatency2Metric.newRecorder(meter);
+      attemptLatency2 = attemptLatency2Metric.newRecorder(meter, attrCache);
       channelPoolOutstandingRpcs = channelPoolOutstandingRpcsMetric.newRecorder(meter);
       dpCompatGuage = dpCompatGuageMetric.newRecorder(meter);
       perConnectionErrorCount = perConnectionErrorCountMetric.newRecorder(meter);
-      remainingDeadline = remainingDeadlineMetric.newRecorder(meter);
+      remainingDeadline = remainingDeadlineMetric.newRecorder(meter, attrCache);
       batchWriteFlowControlTargetQps = batchWriteFlowControlTargetQpsMetric.newRecorder(meter);
       batchWriteFlowControlFactor = batchWriteFlowControlFactorMetric.newRecorder(meter);
 
-      transportLatency = transportLatencyMetric.newRecorder(meter);
+      transportLatency = transportLatencyMetric.newRecorder(meter, attrCache);
 
       sessionUptime = sessionUptimeMetric.newRecorder(meter);
       sessionDuration = sessionDurationMetric.newRecorder(meter);

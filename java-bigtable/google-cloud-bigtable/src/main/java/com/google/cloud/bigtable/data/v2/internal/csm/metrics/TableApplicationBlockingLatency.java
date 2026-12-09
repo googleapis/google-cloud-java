@@ -48,13 +48,19 @@ public class TableApplicationBlockingLatency extends MetricWrapper<TableSchema> 
   }
 
   public Recorder newRecorder(Meter meter) {
-    return new Recorder(meter);
+    return newRecorder(meter, new MetricAttributesCache());
+  }
+
+  public Recorder newRecorder(Meter meter, MetricAttributesCache attrCache) {
+    return new Recorder(meter, attrCache);
   }
 
   public class Recorder {
     private final DoubleHistogram instrument;
+    private final MetricAttributesCache attrCache;
 
-    private Recorder(Meter meter) {
+    private Recorder(Meter meter, MetricAttributesCache attrCache) {
+      this.attrCache = attrCache;
       this.instrument =
           meter
               .histogramBuilder(NAME)
@@ -71,16 +77,12 @@ public class TableApplicationBlockingLatency extends MetricWrapper<TableSchema> 
         MethodInfo methodInfo,
         @Nullable ClusterInformation clusterInfo,
         Duration duration) {
-      Attributes attributes =
-          getSchema()
-              .createResourceAttrs(clientInfo, tableId, clusterInfo)
-              .put(MetricLabels.METHOD_KEY, methodInfo.getName())
-              .put(MetricLabels.APP_PROFILE_KEY, clientInfo.getAppProfileId())
-              .put(MetricLabels.CLIENT_NAME, clientInfo.getClientName())
-              // To maintain backwards compat CLIENT_UID is set using sideband data in the exporter
-              .build();
-
+      Attributes attributes = attrCache.getTableBase(clientInfo, tableId, clusterInfo, methodInfo);
       instrument.record(toMillis(duration), attributes);
+    }
+
+    public void record(Attributes attributes, long durationNanos) {
+      instrument.record(nanosToMillis(durationNanos), attributes);
     }
   }
 }

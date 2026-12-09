@@ -17,9 +17,7 @@ package com.google.cloud.bigtable.data.v2.internal.csm.metrics;
 
 import com.google.bigtable.v2.PeerInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
-import com.google.cloud.bigtable.data.v2.internal.csm.attributes.Util;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.Constants.Buckets;
-import com.google.cloud.bigtable.data.v2.internal.csm.metrics.Constants.MetricLabels;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.Constants.Units;
 import com.google.cloud.bigtable.data.v2.internal.csm.schema.ClientSchema;
 import com.google.cloud.bigtable.data.v2.internal.session.SessionPoolInfo;
@@ -37,13 +35,19 @@ public class ClientTransportLatency extends MetricWrapper<ClientSchema> {
   }
 
   public Recorder newRecorder(Meter meter) {
-    return new Recorder(meter);
+    return newRecorder(meter, new MetricAttributesCache());
+  }
+
+  public Recorder newRecorder(Meter meter, MetricAttributesCache attrCache) {
+    return new Recorder(meter, attrCache);
   }
 
   public class Recorder {
     private final DoubleHistogram instrument;
+    private final MetricAttributesCache attrCache;
 
-    private Recorder(Meter meter) {
+    private Recorder(Meter meter, MetricAttributesCache attrCache) {
+      this.attrCache = attrCache;
       instrument =
           meter
               .histogramBuilder(NAME)
@@ -58,18 +62,12 @@ public class ClientTransportLatency extends MetricWrapper<ClientSchema> {
         @Nullable PeerInfo peerInfo,
         MethodInfo methodInfo,
         Duration duration) {
-      Attributes attributes =
-          getSchema()
-              .createResourceAttrs(poolInfo.getClientInfo())
-              // Shared session labels
-              .put(MetricLabels.SESSION_TYPE_KEY, poolInfo.getTypeLabel())
-              .put(MetricLabels.SESSION_NAME, poolInfo.getName())
-              .put(MetricLabels.TRANSPORT_TYPE, Util.formatTransportType(peerInfo))
-              .put(MetricLabels.AFE_LOCATION_KEY, Util.formatTransportSubzone(peerInfo))
-              .put(MetricLabels.METHOD_KEY, methodInfo.getName())
-              .build();
-
+      Attributes attributes = attrCache.getClientTransport(poolInfo, peerInfo, methodInfo);
       instrument.record(toMillis(duration), attributes);
+    }
+
+    public void record(Attributes attributes, long durationNanos) {
+      instrument.record(nanosToMillis(durationNanos), attributes);
     }
   }
 }
