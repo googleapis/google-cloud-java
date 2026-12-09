@@ -90,11 +90,31 @@ public abstract class JavaDocComment implements Comment {
       return this;
     }
 
+    /**
+     * Appends {@code comment} without passing it through {@link HtmlEscaper}, preserving characters
+     * such as {@code <}, {@code >}, {@code &}, {@code *}, and {@code @}. Use this when {@code
+     * comment} intentionally contains Javadoc inline tags (such as {@code @link}) or HTML markup
+     * (such as {@code <p>} or {@code <a>} tags). Callers must ensure any interpolated text does not
+     * require escaping.
+     *
+     * <p>Control characters and backslashes are still escaped by {@link MetacharEscaper} in {@link
+     * #build()}.
+     *
+     * @param comment raw Javadoc text to append without HTML escaping
+     * @return this builder
+     */
     public Builder addUnescapedComment(String comment) {
       componentsList.add(comment);
       return this;
     }
 
+    /**
+     * Escapes {@code comment} with {@link HtmlEscaper} (escaping {@code <}, {@code >}, {@code &},
+     * {@code *}, and {@code @}) and appends it directly without a {@code <p>} paragraph tag.
+     *
+     * @param comment plain text to HTML-escape and append
+     * @return this builder
+     */
     public Builder addComment(String comment) {
       componentsList.add(HtmlEscaper.process(comment));
       return this;
@@ -114,6 +134,14 @@ public abstract class JavaDocComment implements Comment {
       return this;
     }
 
+    /**
+     * Escapes {@code paragraph} with {@link HtmlEscaper} (escaping {@code <}, {@code >}, {@code &},
+     * {@code *}, and {@code @}) and appends it prefixed with {@code <p> } to start a new Javadoc
+     * paragraph.
+     *
+     * @param paragraph plain text to HTML-escape and append as a new paragraph
+     * @return this builder
+     */
     public Builder addParagraph(String paragraph) {
       componentsList.add(String.format("<p> %s", HtmlEscaper.process(paragraph)));
       return this;
