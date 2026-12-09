@@ -15,7 +15,7 @@
  */
 package com.google.cloud.bigtable.data.v2.internal.csm.tracers;
 
-import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.RecorderRegistry;
+import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.InternalRecorderRegistry;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
 import java.time.Duration;
 import java.time.Instant;
@@ -27,13 +27,13 @@ public class Pacemaker implements Runnable {
 
   static final Duration PACEMAKER_INTERVAL = Duration.ofMillis(100);
 
-  private final RecorderRegistry registry;
+  private final InternalRecorderRegistry registry;
   private final ClientInfo clientInfo;
   private final String executorName;
 
   private Instant prev;
 
-  public Pacemaker(RecorderRegistry registry, ClientInfo clientInfo, String name) {
+  public Pacemaker(InternalRecorderRegistry registry, ClientInfo clientInfo, String name) {
     this.prev = Instant.now();
     this.registry = registry;
     this.clientInfo = clientInfo;

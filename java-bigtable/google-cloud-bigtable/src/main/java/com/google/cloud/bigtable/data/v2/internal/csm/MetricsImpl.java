@@ -24,7 +24,8 @@ import com.google.api.gax.tracing.SpanName;
 import com.google.auth.Credentials;
 import com.google.cloud.bigtable.Version;
 import com.google.cloud.bigtable.data.v2.BigtableDataSettings;
-import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.RecorderRegistry;
+import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.InternalRecorderRegistry;
+import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.PublicRecorderRegistry;
 import com.google.cloud.bigtable.data.v2.internal.csm.NoopMetrics.NoopPoolFallbackListener;
 import com.google.cloud.bigtable.data.v2.internal.csm.NoopMetrics.NoopSessionTracer;
 import com.google.cloud.bigtable.data.v2.internal.csm.NoopMetrics.NoopVrpcTracer;
@@ -97,8 +98,8 @@ public class MetricsImpl implements Metrics, Closeable {
 
   private final ApiTracerFactory userTracerFactory;
   private final @Nullable OpenTelemetrySdk internalOtel;
-  private final @Nullable MetricRegistry.RecorderRegistry internalRecorder;
-  private final @Nullable MetricRegistry.RecorderRegistry userRecorder;
+  private final @Nullable InternalRecorderRegistry internalRecorder;
+  private final @Nullable PublicRecorderRegistry userRecorder;
   private final ScheduledExecutorService executor;
   private final Tagger ocTagger;
   private final StatsRecorder ocRecorder;
@@ -394,7 +395,7 @@ public class MetricsImpl implements Metrics, Closeable {
   }
 
   private static BuiltinMetricsTracerFactory createOtelMetricsFactory(
-      RecorderRegistry recorder, ClientInfo clientInfo) {
+      PublicRecorderRegistry recorder, ClientInfo clientInfo) {
 
     return BuiltinMetricsTracerFactory.create(recorder, clientInfo);
   }
