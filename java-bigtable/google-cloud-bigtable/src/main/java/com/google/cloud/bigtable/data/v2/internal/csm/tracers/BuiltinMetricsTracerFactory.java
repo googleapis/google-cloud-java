@@ -23,6 +23,7 @@ import com.google.api.gax.tracing.SpanName;
 import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.PublicRecorderRegistry;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * {@link ApiTracerFactory} that will generate OpenTelemetry metrics by using the {@link ApiTracer}
@@ -31,8 +32,16 @@ import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
 @InternalApi("For internal use only")
 public class BuiltinMetricsTracerFactory extends BaseApiTracerFactory {
 
+  private static final int MAX_METHOD_INFO_CACHE_ENTRIES = 128;
+
   private final PublicRecorderRegistry recorder;
   private final ClientInfo clientInfo;
+  private final ConcurrentHashMap<SpanName, MethodInfo> unaryMethodInfos =
+      new ConcurrentHashMap<>();
+  private final ConcurrentHashMap<SpanName, MethodInfo> streamingMethodInfos =
+      new ConcurrentHashMap<>();
+  private volatile boolean unaryCacheFull;
+  private volatile boolean streamingCacheFull;
 
   public static BuiltinMetricsTracerFactory create(
       PublicRecorderRegistry recorder, ClientInfo clientInfo) {
@@ -46,11 +55,47 @@ public class BuiltinMetricsTracerFactory extends BaseApiTracerFactory {
 
   @Override
   public ApiTracer newTracer(ApiTracer parent, SpanName spanName, OperationType operationType) {
-    MethodInfo methodInfo =
-        MethodInfo.builder()
-            .setName(spanName.toString())
-            .setStreaming(operationType == OperationType.ServerStreaming)
-            .build();
+    boolean streaming = operationType == OperationType.ServerStreaming;
+    MethodInfo methodInfo = resolveMethodInfo(spanName, streaming);
     return new BuiltinMetricsTracer(recorder, clientInfo, methodInfo);
+  }
+
+  private MethodInfo resolveMethodInfo(SpanName spanName, boolean streaming) {
+    ConcurrentHashMap<SpanName, MethodInfo> cache =
+        streaming ? streamingMethodInfos : unaryMethodInfos;
+    MethodInfo cached = cache.get(spanName);
+    if (cached != null) {
+      return cached;
+    }
+    MethodInfo built = MethodInfo.of(spanName.toString(), streaming);
+    if (streaming ? streamingCacheFull : unaryCacheFull) {
+      return built;
+    }
+    synchronized (cache) {
+      if (streaming ? streamingCacheFull : unaryCacheFull) {
+        return built;
+      }
+      MethodInfo existing = cache.get(spanName);
+      if (existing != null) {
+        return existing;
+      }
+      if (cache.size() >= MAX_METHOD_INFO_CACHE_ENTRIES) {
+        if (streaming) {
+          streamingCacheFull = true;
+        } else {
+          unaryCacheFull = true;
+        }
+        return built;
+      }
+      cache.put(spanName, built);
+      if (cache.size() >= MAX_METHOD_INFO_CACHE_ENTRIES) {
+        if (streaming) {
+          streamingCacheFull = true;
+        } else {
+          unaryCacheFull = true;
+        }
+      }
+      return built;
+    }
   }
 }

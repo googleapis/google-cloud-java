@@ -35,8 +35,8 @@ import com.google.bigtable.v2.TableName;
 import com.google.common.annotations.VisibleForTesting;
 import io.grpc.Status;
 import java.util.Locale;
-import java.util.Optional;
 import java.util.concurrent.CancellationException;
+import java.util.concurrent.ConcurrentHashMap;
 import javax.annotation.Nullable;
 
 public class Util {
@@ -57,30 +57,36 @@ public class Util {
   }
 
   static final String TRANSPORT_TYPE_PREFIX = "TRANSPORT_TYPE_";
+  private static final int MAX_RESOURCE_NAME_CACHE_ENTRIES = 4096;
+
+  private static final BoundedNameCache TABLE_NAME_CACHE =
+      new BoundedNameCache(MAX_RESOURCE_NAME_CACHE_ENTRIES);
+  private static final BoundedNameCache AUTHORIZED_VIEW_NAME_CACHE =
+      new BoundedNameCache(MAX_RESOURCE_NAME_CACHE_ENTRIES);
+  private static final BoundedNameCache MATERIALIZED_VIEW_NAME_CACHE =
+      new BoundedNameCache(MAX_RESOURCE_NAME_CACHE_ENTRIES);
 
   public static String formatTransportRegion(@Nullable PeerInfo peerInfo) {
-    return Optional.ofNullable(peerInfo).map(PeerInfo::getApplicationFrontendRegion).orElse("");
+    return peerInfo != null ? peerInfo.getApplicationFrontendRegion() : "";
   }
 
   @SuppressWarnings("deprecation")
   // TODO: server is still sending back zone instead of region. Update this after server is updated
   public static String formatTransportZone(@Nullable PeerInfo peerInfo) {
-    return Optional.ofNullable(peerInfo).map(PeerInfo::getApplicationFrontendZone).orElse("");
+    return peerInfo != null ? peerInfo.getApplicationFrontendZone() : "";
   }
 
   public static String formatTransportSubzone(@Nullable PeerInfo peerInfo) {
-    return Optional.ofNullable(peerInfo).map(PeerInfo::getApplicationFrontendSubzone).orElse("");
+    return peerInfo != null ? peerInfo.getApplicationFrontendSubzone() : "";
   }
 
   public static String formatTransportType(@Nullable PeerInfo peerInfo) {
     return transportTypeToString(
-        Optional.ofNullable(peerInfo)
-            .map(PeerInfo::getTransportType)
-            .orElse(TransportType.TRANSPORT_TYPE_UNKNOWN));
+        peerInfo != null ? peerInfo.getTransportType() : TransportType.TRANSPORT_TYPE_UNKNOWN);
   }
 
   public static long formatAfeId(@Nullable PeerInfo peerInfo) {
-    return Optional.ofNullable(peerInfo).map(PeerInfo::getApplicationFrontendId).orElse(0L);
+    return peerInfo != null ? peerInfo.getApplicationFrontendId() : 0L;
   }
 
   public static String transportTypeToString(TransportType transportType) {
@@ -129,17 +135,23 @@ public class Util {
   }
 
   public static String formatClusterIdMetricLabel(@Nullable ClusterInformation clusterInfo) {
-    return Optional.ofNullable(clusterInfo)
-        .map(ClusterInformation::getClusterId)
-        .filter(s -> !s.isEmpty())
-        .orElse("<unspecified>");
+    if (clusterInfo != null) {
+      String clusterId = clusterInfo.getClusterId();
+      if (!clusterId.isEmpty()) {
+        return clusterId;
+      }
+    }
+    return "<unspecified>";
   }
 
   public static String formatZoneIdMetricLabel(@Nullable ClusterInformation clusterInfo) {
-    return Optional.ofNullable(clusterInfo)
-        .map(ClusterInformation::getZoneId)
-        .filter(s -> !s.isEmpty())
-        .orElse("global");
+    if (clusterInfo != null) {
+      String zoneId = clusterInfo.getZoneId();
+      if (!zoneId.isEmpty()) {
+        return zoneId;
+      }
+    }
+    return "global";
   }
 
   public static Status.Code extractStatus(@Nullable Throwable error) {
@@ -194,14 +206,68 @@ public class Util {
       tableName = ((ReadChangeStreamRequest) request).getTableName();
     }
     if (tableName != null && !tableName.isEmpty()) {
-      return TableName.parse(tableName).getTable();
+      String cached = TABLE_NAME_CACHE.get(tableName);
+      if (cached != null) {
+        return cached;
+      }
+      return TABLE_NAME_CACHE.putIfNotFull(tableName, TableName.parse(tableName).getTable());
     }
     if (authorizedViewName != null && !authorizedViewName.isEmpty()) {
-      return AuthorizedViewName.parse(authorizedViewName).getTable();
+      String cached = AUTHORIZED_VIEW_NAME_CACHE.get(authorizedViewName);
+      if (cached != null) {
+        return cached;
+      }
+      return AUTHORIZED_VIEW_NAME_CACHE.putIfNotFull(
+          authorizedViewName, AuthorizedViewName.parse(authorizedViewName).getTable());
     }
     if (materializedViewName != null && !materializedViewName.isEmpty()) {
-      return MaterializedViewName.parse(materializedViewName).getMaterializedView();
+      String cached = MATERIALIZED_VIEW_NAME_CACHE.get(materializedViewName);
+      if (cached != null) {
+        return cached;
+      }
+      return MATERIALIZED_VIEW_NAME_CACHE.putIfNotFull(
+          materializedViewName,
+          MaterializedViewName.parse(materializedViewName).getMaterializedView());
     }
     return "<unspecified>";
+  }
+
+  private static final class BoundedNameCache {
+    private final int maxEntries;
+    private final ConcurrentHashMap<String, String> map = new ConcurrentHashMap<>();
+    private volatile boolean full;
+
+    BoundedNameCache(int maxEntries) {
+      this.maxEntries = maxEntries;
+    }
+
+    @Nullable
+    String get(String key) {
+      return map.get(key);
+    }
+
+    String putIfNotFull(String key, String value) {
+      if (full) {
+        return value;
+      }
+      synchronized (this) {
+        if (full) {
+          return value;
+        }
+        String existing = map.get(key);
+        if (existing != null) {
+          return existing;
+        }
+        if (map.size() >= maxEntries) {
+          full = true;
+          return value;
+        }
+        map.put(key, value);
+        if (map.size() >= maxEntries) {
+          full = true;
+        }
+        return value;
+      }
+    }
   }
 }
