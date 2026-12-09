@@ -46,9 +46,12 @@ public class SettingsCommentComposer {
           + " of %s:";
 
   private static final String CLASS_HEADER_LRO_SAMPLE_CODE_PATTERN =
-      "To configure the RetrySettings of a Long Running Operation method, create an"
-          + " OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For"
-          + " example, to configure the RetrySettings for %s:";
+      "<p> To configure the <a"
+          + " href=\"https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings\">RetrySettings</a>"
+          + " of a Long Running Operation method, create an <a"
+          + " href=\"https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm\">OperationTimedPollAlgorithm</a>"
+          + " object and update the RPC's polling algorithm. For example, to configure the"
+          + " RetrySettings for %s:";
 
   private static final String CLASS_HEADER_SAMPLE_CODE_SUFFIX =
       "<p> Please refer to the <a href=\"https://docs.cloud.google.com/java/docs/client-retries\">"
@@ -195,7 +198,7 @@ public class SettingsCommentComposer {
     if (lroMethodNameOpt.isPresent() && lroSampleCodeOpt.isPresent()) {
       javaDocCommentBuilder =
           javaDocCommentBuilder
-              .addParagraph(
+              .addUnescapedComment(
                   String.format(
                       CLASS_HEADER_LRO_SAMPLE_CODE_PATTERN,
                       JavaStyle.toLowerCamelCase(lroMethodNameOpt.get())))
