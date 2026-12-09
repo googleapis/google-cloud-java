@@ -1468,6 +1468,18 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
 
   @Override
   public ApiFuture<BlobReadSession> blobReadSession(BlobId id, BlobSourceOption... options) {
+    return blobReadSession(id, ImmutableList.of(), options);
+  }
+
+  @Override
+  public ApiFuture<BlobReadSession> blobReadSession(
+      BlobId id, ReadProjectionConfig<?> initialReadConfig, BlobSourceOption... options) {
+    requireNonNull(initialReadConfig, "initialReadConfig must be non null");
+    return blobReadSession(id, ImmutableList.of(initialReadConfig), options);
+  }
+
+  private ApiFuture<BlobReadSession> blobReadSession(
+      BlobId id, List<ReadProjectionConfig<?>> fastOpenConfigs, BlobSourceOption... options) {
     Opts<ObjectSourceOpt> opts = Opts.unwrap(options);
     Object object = codecs.blobId().encode(id);
 
@@ -1484,7 +1496,8 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     BidiReadObjectRequest req = b.build();
 
     GrpcCallContext context = opts.grpcMetadataMapper().apply(GrpcCallContext.createDefault());
-    ApiFuture<ObjectReadSession> session = storageDataClient.readSession(req, context);
+    ApiFuture<ObjectReadSession> session =
+        storageDataClient.readSession(req, context, fastOpenConfigs);
 
     return BlobReadSessionAdapter.wrap(session);
   }
