@@ -60,65 +60,90 @@ public interface PrivateAuctionDealOrBuilder
    *
    *
    * <pre>
-   * Output only. Deprecated: `PrivateAuctionDeal` ID.
-   * </pre>
-   *
-   * <code>
-   * optional int64 private_auction_deal_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.PrivateAuctionDeal.private_auction_deal_id is deprecated.
-   *     See google/ads/admanager/v1/private_auction_deal_messages.proto;l=57
-   * @return Whether the privateAuctionDealId field is set.
-   */
-  @java.lang.Deprecated
-  boolean hasPrivateAuctionDealId();
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: `PrivateAuctionDeal` ID.
-   * </pre>
-   *
-   * <code>
-   * optional int64 private_auction_deal_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.PrivateAuctionDeal.private_auction_deal_id is deprecated.
-   *     See google/ads/admanager/v1/private_auction_deal_messages.proto;l=57
-   * @return The privateAuctionDealId.
-   */
-  @java.lang.Deprecated
-  long getPrivateAuctionDealId();
-
-  /**
-   *
-   *
-   * <pre>
-   * Immutable. The ID of the
+   * Immutable. Deprecated: The ID of the
    * [PrivateAuction][google.ads.admanager.v1.PrivateAuction].
    * </pre>
    *
-   * <code>optional int64 private_auction_id = 3 [(.google.api.field_behavior) = IMMUTABLE];</code>
+   * <code>
+   * optional int64 private_auction_id = 3 [deprecated = true, (.google.api.field_behavior) = IMMUTABLE];
+   * </code>
    *
+   * @deprecated google.ads.admanager.v1.PrivateAuctionDeal.private_auction_id is deprecated. See
+   *     google/ads/admanager/v1/private_auction_deal_messages.proto;l=58
    * @return Whether the privateAuctionId field is set.
    */
+  @java.lang.Deprecated
   boolean hasPrivateAuctionId();
 
   /**
    *
    *
    * <pre>
-   * Immutable. The ID of the
+   * Immutable. Deprecated: The ID of the
    * [PrivateAuction][google.ads.admanager.v1.PrivateAuction].
    * </pre>
    *
-   * <code>optional int64 private_auction_id = 3 [(.google.api.field_behavior) = IMMUTABLE];</code>
+   * <code>
+   * optional int64 private_auction_id = 3 [deprecated = true, (.google.api.field_behavior) = IMMUTABLE];
+   * </code>
    *
+   * @deprecated google.ads.admanager.v1.PrivateAuctionDeal.private_auction_id is deprecated. See
+   *     google/ads/admanager/v1/private_auction_deal_messages.proto;l=58
    * @return The privateAuctionId.
    */
+  @java.lang.Deprecated
   long getPrivateAuctionId();
+
+  /**
+   *
+   *
+   * <pre>
+   * Immutable. The resource name of the
+   * [PrivateAuction][google.ads.admanager.v1.PrivateAuction]. Format:
+   * `networks/{network_code}/privateAuctions/{private_auction_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string private_auction = 29 [(.google.api.field_behavior) = IMMUTABLE, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return Whether the privateAuction field is set.
+   */
+  boolean hasPrivateAuction();
+
+  /**
+   *
+   *
+   * <pre>
+   * Immutable. The resource name of the
+   * [PrivateAuction][google.ads.admanager.v1.PrivateAuction]. Format:
+   * `networks/{network_code}/privateAuctions/{private_auction_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string private_auction = 29 [(.google.api.field_behavior) = IMMUTABLE, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The privateAuction.
+   */
+  java.lang.String getPrivateAuction();
+
+  /**
+   *
+   *
+   * <pre>
+   * Immutable. The resource name of the
+   * [PrivateAuction][google.ads.admanager.v1.PrivateAuction]. Format:
+   * `networks/{network_code}/privateAuctions/{private_auction_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string private_auction = 29 [(.google.api.field_behavior) = IMMUTABLE, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The bytes for privateAuction.
+   */
+  com.google.protobuf.ByteString getPrivateAuctionBytes();
 
   /**
    *
@@ -172,27 +197,96 @@ public interface PrivateAuctionDealOrBuilder
    *
    *
    * <pre>
-   * Immutable. The account ID of the buyer of the `PrivateAuctionDeal`.
+   * Immutable. Deprecated: The account ID of the buyer of the
+   * `PrivateAuctionDeal`.
    * </pre>
    *
-   * <code>optional int64 buyer_account_id = 4 [(.google.api.field_behavior) = IMMUTABLE];</code>
+   * <code>
+   * optional int64 buyer_account_id = 4 [deprecated = true, (.google.api.field_behavior) = IMMUTABLE];
+   * </code>
    *
+   * @deprecated google.ads.admanager.v1.PrivateAuctionDeal.buyer_account_id is deprecated. See
+   *     google/ads/admanager/v1/private_auction_deal_messages.proto;l=78
    * @return Whether the buyerAccountId field is set.
    */
+  @java.lang.Deprecated
   boolean hasBuyerAccountId();
 
   /**
    *
    *
    * <pre>
-   * Immutable. The account ID of the buyer of the `PrivateAuctionDeal`.
+   * Immutable. Deprecated: The account ID of the buyer of the
+   * `PrivateAuctionDeal`.
    * </pre>
    *
-   * <code>optional int64 buyer_account_id = 4 [(.google.api.field_behavior) = IMMUTABLE];</code>
+   * <code>
+   * optional int64 buyer_account_id = 4 [deprecated = true, (.google.api.field_behavior) = IMMUTABLE];
+   * </code>
    *
+   * @deprecated google.ads.admanager.v1.PrivateAuctionDeal.buyer_account_id is deprecated. See
+   *     google/ads/admanager/v1/private_auction_deal_messages.proto;l=78
    * @return The buyerAccountId.
    */
+  @java.lang.Deprecated
   long getBuyerAccountId();
+
+  /**
+   *
+   *
+   * <pre>
+   * Immutable. The resource name of the buyer
+   * [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer] of the
+   * `PrivateAuctionDeal`.
+   * Format:
+   * `networks/{network_code}/programmaticBuyers/{buyer_account_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string programmatic_buyer = 30 [(.google.api.field_behavior) = IMMUTABLE, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return Whether the programmaticBuyer field is set.
+   */
+  boolean hasProgrammaticBuyer();
+
+  /**
+   *
+   *
+   * <pre>
+   * Immutable. The resource name of the buyer
+   * [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer] of the
+   * `PrivateAuctionDeal`.
+   * Format:
+   * `networks/{network_code}/programmaticBuyers/{buyer_account_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string programmatic_buyer = 30 [(.google.api.field_behavior) = IMMUTABLE, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The programmaticBuyer.
+   */
+  java.lang.String getProgrammaticBuyer();
+
+  /**
+   *
+   *
+   * <pre>
+   * Immutable. The resource name of the buyer
+   * [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer] of the
+   * `PrivateAuctionDeal`.
+   * Format:
+   * `networks/{network_code}/programmaticBuyers/{buyer_account_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string programmatic_buyer = 30 [(.google.api.field_behavior) = IMMUTABLE, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The bytes for programmaticBuyer.
+   */
+  com.google.protobuf.ByteString getProgrammaticBuyerBytes();
 
   /**
    *
@@ -509,34 +603,6 @@ public interface PrivateAuctionDealOrBuilder
    */
   com.google.ads.admanager.v1.PrivateMarketplaceDealStatusEnum.PrivateMarketplaceDealStatus
       getStatus();
-
-  /**
-   *
-   *
-   * <pre>
-   * Optional. Whether the deal is enabled with priority over open auction.
-   * </pre>
-   *
-   * <code>optional bool auction_priority_enabled = 11 [(.google.api.field_behavior) = OPTIONAL];
-   * </code>
-   *
-   * @return Whether the auctionPriorityEnabled field is set.
-   */
-  boolean hasAuctionPriorityEnabled();
-
-  /**
-   *
-   *
-   * <pre>
-   * Optional. Whether the deal is enabled with priority over open auction.
-   * </pre>
-   *
-   * <code>optional bool auction_priority_enabled = 11 [(.google.api.field_behavior) = OPTIONAL];
-   * </code>
-   *
-   * @return The auctionPriorityEnabled.
-   */
-  boolean getAuctionPriorityEnabled();
 
   /**
    *

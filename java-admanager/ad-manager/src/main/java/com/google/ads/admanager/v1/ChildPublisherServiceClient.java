@@ -213,28 +213,6 @@ import org.jspecify.annotations.Nullable;
  *       </td>
  *    </tr>
  *    <tr>
- *      <td><p> BatchRejectChildPublishers</td>
- *      <td><p> Batch rejects [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s.
- * <p>  Only pending or active [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s can be rejected. Expired, rejected, and withdrawn [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s will be ignored.
- * <p>  This method is only intended to be called in response to a child user rejecting an invitation and exists to support the rejection of [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s that are not yet associated with an Ad Manager network.
- * <p>  To sever the relationship from the parent publisher's side, use `BatchWithdrawChildPublishers`.</td>
- *      <td>
- *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
- *      <ul>
- *           <li><p> batchRejectChildPublishers(BatchRejectChildPublishersRequest request)
- *      </ul>
- *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
- *      <ul>
- *           <li><p> batchRejectChildPublishers(NetworkName parent, List&lt;String&gt; names)
- *           <li><p> batchRejectChildPublishers(String parent, List&lt;String&gt; names)
- *      </ul>
- *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
- *      <ul>
- *           <li><p> batchRejectChildPublishersCallable()
- *      </ul>
- *       </td>
- *    </tr>
- *    <tr>
  *      <td><p> BatchWithdrawChildPublishers</td>
  *      <td><p> Batch withdraws [ChildPublishers][google.ads.admanager.v1.ChildPublisher].
  * <p>  Only expired, pending, and accepted [ChildPublishers][google.ads.admanager.v1.ChildPublisher] can be withdrawn. Rejected or withdrawn [ChildPublishers][google.ads.admanager.v1.ChildPublisher] will be ignored.</td>
@@ -1199,7 +1177,7 @@ public class ChildPublisherServiceClient implements BackgroundResource {
    * @param parent Required. Format: `networks/{network_code}`
    * @param names Required. Resource names of the
    *     [ChildPublishers][google.ads.admanager.v1.ChildPublisher] that should be resent invitation
-   *     emails. Format: `networks/{network_code}/childPublisher/{child_publisher_id}`
+   *     emails. Format: `networks/{network_code}/childPublishers/{child_publisher_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchResendChildPublisherInvitationEmailsResponse
@@ -1240,7 +1218,7 @@ public class ChildPublisherServiceClient implements BackgroundResource {
    * @param parent Required. Format: `networks/{network_code}`
    * @param names Required. Resource names of the
    *     [ChildPublishers][google.ads.admanager.v1.ChildPublisher] that should be resent invitation
-   *     emails. Format: `networks/{network_code}/childPublisher/{child_publisher_id}`
+   *     emails. Format: `networks/{network_code}/childPublishers/{child_publisher_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchResendChildPublisherInvitationEmailsResponse
@@ -1497,188 +1475,6 @@ public class ChildPublisherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch rejects [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s.
-   *
-   * <p>Only pending or active [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s can be
-   * rejected. Expired, rejected, and withdrawn
-   * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s will be ignored.
-   *
-   * <p>This method is only intended to be called in response to a child user rejecting an
-   * invitation and exists to support the rejection of
-   * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s that are not yet associated with an
-   * Ad Manager network.
-   *
-   * <p>To sever the relationship from the parent publisher's side, use
-   * `BatchWithdrawChildPublishers`.
-   *
-   * <p>Sample code:
-   *
-   * <pre>{@code
-   * // This snippet has been automatically generated and should be regarded as a code template only.
-   * // It will require modifications to work:
-   * // - It may require correct/in-range values for request initialization.
-   * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
-   * try (ChildPublisherServiceClient childPublisherServiceClient =
-   *     ChildPublisherServiceClient.create()) {
-   *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
-   *   List<String> names = new ArrayList<>();
-   *   BatchRejectChildPublishersResponse response =
-   *       childPublisherServiceClient.batchRejectChildPublishers(parent, names);
-   * }
-   * }</pre>
-   *
-   * @param parent Required. Format: `networks/{network_code}`
-   * @param names Required. Resource names of the
-   *     [ChildPublishers][google.ads.admanager.v1.ChildPublisher] to reject. Format:
-   *     `networks/{network_code}/childPublisher/{child_publisher_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
-   */
-  public final BatchRejectChildPublishersResponse batchRejectChildPublishers(
-      @Nullable NetworkName parent, List<String> names) {
-    BatchRejectChildPublishersRequest request =
-        BatchRejectChildPublishersRequest.newBuilder()
-            .setParent(parent == null ? null : parent.toString())
-            .addAllNames(names)
-            .build();
-    return batchRejectChildPublishers(request);
-  }
-
-  // AUTO-GENERATED DOCUMENTATION AND METHOD.
-  /**
-   * Batch rejects [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s.
-   *
-   * <p>Only pending or active [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s can be
-   * rejected. Expired, rejected, and withdrawn
-   * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s will be ignored.
-   *
-   * <p>This method is only intended to be called in response to a child user rejecting an
-   * invitation and exists to support the rejection of
-   * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s that are not yet associated with an
-   * Ad Manager network.
-   *
-   * <p>To sever the relationship from the parent publisher's side, use
-   * `BatchWithdrawChildPublishers`.
-   *
-   * <p>Sample code:
-   *
-   * <pre>{@code
-   * // This snippet has been automatically generated and should be regarded as a code template only.
-   * // It will require modifications to work:
-   * // - It may require correct/in-range values for request initialization.
-   * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
-   * try (ChildPublisherServiceClient childPublisherServiceClient =
-   *     ChildPublisherServiceClient.create()) {
-   *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
-   *   List<String> names = new ArrayList<>();
-   *   BatchRejectChildPublishersResponse response =
-   *       childPublisherServiceClient.batchRejectChildPublishers(parent, names);
-   * }
-   * }</pre>
-   *
-   * @param parent Required. Format: `networks/{network_code}`
-   * @param names Required. Resource names of the
-   *     [ChildPublishers][google.ads.admanager.v1.ChildPublisher] to reject. Format:
-   *     `networks/{network_code}/childPublisher/{child_publisher_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
-   */
-  public final BatchRejectChildPublishersResponse batchRejectChildPublishers(
-      String parent, List<String> names) {
-    BatchRejectChildPublishersRequest request =
-        BatchRejectChildPublishersRequest.newBuilder().setParent(parent).addAllNames(names).build();
-    return batchRejectChildPublishers(request);
-  }
-
-  // AUTO-GENERATED DOCUMENTATION AND METHOD.
-  /**
-   * Batch rejects [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s.
-   *
-   * <p>Only pending or active [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s can be
-   * rejected. Expired, rejected, and withdrawn
-   * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s will be ignored.
-   *
-   * <p>This method is only intended to be called in response to a child user rejecting an
-   * invitation and exists to support the rejection of
-   * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s that are not yet associated with an
-   * Ad Manager network.
-   *
-   * <p>To sever the relationship from the parent publisher's side, use
-   * `BatchWithdrawChildPublishers`.
-   *
-   * <p>Sample code:
-   *
-   * <pre>{@code
-   * // This snippet has been automatically generated and should be regarded as a code template only.
-   * // It will require modifications to work:
-   * // - It may require correct/in-range values for request initialization.
-   * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
-   * try (ChildPublisherServiceClient childPublisherServiceClient =
-   *     ChildPublisherServiceClient.create()) {
-   *   BatchRejectChildPublishersRequest request =
-   *       BatchRejectChildPublishersRequest.newBuilder()
-   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
-   *           .addAllNames(new ArrayList<String>())
-   *           .build();
-   *   BatchRejectChildPublishersResponse response =
-   *       childPublisherServiceClient.batchRejectChildPublishers(request);
-   * }
-   * }</pre>
-   *
-   * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
-   */
-  public final BatchRejectChildPublishersResponse batchRejectChildPublishers(
-      BatchRejectChildPublishersRequest request) {
-    return batchRejectChildPublishersCallable().call(request);
-  }
-
-  // AUTO-GENERATED DOCUMENTATION AND METHOD.
-  /**
-   * Batch rejects [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s.
-   *
-   * <p>Only pending or active [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s can be
-   * rejected. Expired, rejected, and withdrawn
-   * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s will be ignored.
-   *
-   * <p>This method is only intended to be called in response to a child user rejecting an
-   * invitation and exists to support the rejection of
-   * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s that are not yet associated with an
-   * Ad Manager network.
-   *
-   * <p>To sever the relationship from the parent publisher's side, use
-   * `BatchWithdrawChildPublishers`.
-   *
-   * <p>Sample code:
-   *
-   * <pre>{@code
-   * // This snippet has been automatically generated and should be regarded as a code template only.
-   * // It will require modifications to work:
-   * // - It may require correct/in-range values for request initialization.
-   * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
-   * try (ChildPublisherServiceClient childPublisherServiceClient =
-   *     ChildPublisherServiceClient.create()) {
-   *   BatchRejectChildPublishersRequest request =
-   *       BatchRejectChildPublishersRequest.newBuilder()
-   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
-   *           .addAllNames(new ArrayList<String>())
-   *           .build();
-   *   ApiFuture<BatchRejectChildPublishersResponse> future =
-   *       childPublisherServiceClient.batchRejectChildPublishersCallable().futureCall(request);
-   *   // Do something.
-   *   BatchRejectChildPublishersResponse response = future.get();
-   * }
-   * }</pre>
-   */
-  public final UnaryCallable<BatchRejectChildPublishersRequest, BatchRejectChildPublishersResponse>
-      batchRejectChildPublishersCallable() {
-    return stub.batchRejectChildPublishersCallable();
-  }
-
-  // AUTO-GENERATED DOCUMENTATION AND METHOD.
-  /**
    * Batch withdraws [ChildPublishers][google.ads.admanager.v1.ChildPublisher].
    *
    * <p>Only expired, pending, and accepted
@@ -1705,7 +1501,7 @@ public class ChildPublisherServiceClient implements BackgroundResource {
    * @param parent Required. Format: `networks/{network_code}`
    * @param names Required. Resource names of the
    *     [ChildPublishers][google.ads.admanager.v1.ChildPublisher] to withdraw. Format:
-   *     `networks/{network_code}/childPublisher/{child_publisher_id}`
+   *     `networks/{network_code}/childPublishers/{child_publisher_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchWithdrawChildPublishersResponse batchWithdrawChildPublishers(
@@ -1746,7 +1542,7 @@ public class ChildPublisherServiceClient implements BackgroundResource {
    * @param parent Required. Format: `networks/{network_code}`
    * @param names Required. Resource names of the
    *     [ChildPublishers][google.ads.admanager.v1.ChildPublisher] to withdraw. Format:
-   *     `networks/{network_code}/childPublisher/{child_publisher_id}`
+   *     `networks/{network_code}/childPublishers/{child_publisher_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchWithdrawChildPublishersResponse batchWithdrawChildPublishers(

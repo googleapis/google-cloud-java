@@ -503,6 +503,18 @@ public class DesignCenterSettings extends ClientSettings<DesignCenterSettings> {
     return ((DesignCenterStubSettings) getStubSettings()).listSharedTemplateRevisionsSettings();
   }
 
+  /**
+   * Returns the object with the settings used for calls to
+   * fetchSharedTemplateRevisionAssessmentReport.
+   */
+  public UnaryCallSettings<
+          FetchSharedTemplateRevisionAssessmentReportRequest,
+          FetchSharedTemplateRevisionAssessmentReportResponse>
+      fetchSharedTemplateRevisionAssessmentReportSettings() {
+    return ((DesignCenterStubSettings) getStubSettings())
+        .fetchSharedTemplateRevisionAssessmentReportSettings();
+  }
+
   /** Returns the object with the settings used for calls to createCatalogTemplateRevision. */
   public UnaryCallSettings<CreateCatalogTemplateRevisionRequest, Operation>
       createCatalogTemplateRevisionSettings() {
@@ -530,6 +542,18 @@ public class DesignCenterSettings extends ClientSettings<DesignCenterSettings> {
           ListCatalogTemplateRevisionsPagedResponse>
       listCatalogTemplateRevisionsSettings() {
     return ((DesignCenterStubSettings) getStubSettings()).listCatalogTemplateRevisionsSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * fetchCatalogTemplateRevisionAssessmentReport.
+   */
+  public UnaryCallSettings<
+          FetchCatalogTemplateRevisionAssessmentReportRequest,
+          FetchCatalogTemplateRevisionAssessmentReportResponse>
+      fetchCatalogTemplateRevisionAssessmentReportSettings() {
+    return ((DesignCenterStubSettings) getStubSettings())
+        .fetchCatalogTemplateRevisionAssessmentReportSettings();
   }
 
   /** Returns the object with the settings used for calls to deleteCatalogTemplateRevision. */
@@ -1330,6 +1354,17 @@ public class DesignCenterSettings extends ClientSettings<DesignCenterSettings> {
       return getStubSettingsBuilder().listSharedTemplateRevisionsSettings();
     }
 
+    /**
+     * Returns the builder for the settings used for calls to
+     * fetchSharedTemplateRevisionAssessmentReport.
+     */
+    public UnaryCallSettings.Builder<
+            FetchSharedTemplateRevisionAssessmentReportRequest,
+            FetchSharedTemplateRevisionAssessmentReportResponse>
+        fetchSharedTemplateRevisionAssessmentReportSettings() {
+      return getStubSettingsBuilder().fetchSharedTemplateRevisionAssessmentReportSettings();
+    }
+
     /** Returns the builder for the settings used for calls to createCatalogTemplateRevision. */
     public UnaryCallSettings.Builder<CreateCatalogTemplateRevisionRequest, Operation>
         createCatalogTemplateRevisionSettings() {
@@ -1356,6 +1391,17 @@ public class DesignCenterSettings extends ClientSettings<DesignCenterSettings> {
             ListCatalogTemplateRevisionsPagedResponse>
         listCatalogTemplateRevisionsSettings() {
       return getStubSettingsBuilder().listCatalogTemplateRevisionsSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * fetchCatalogTemplateRevisionAssessmentReport.
+     */
+    public UnaryCallSettings.Builder<
+            FetchCatalogTemplateRevisionAssessmentReportRequest,
+            FetchCatalogTemplateRevisionAssessmentReportResponse>
+        fetchCatalogTemplateRevisionAssessmentReportSettings() {
+      return getStubSettingsBuilder().fetchCatalogTemplateRevisionAssessmentReportSettings();
     }
 
     /** Returns the builder for the settings used for calls to deleteCatalogTemplateRevision. */

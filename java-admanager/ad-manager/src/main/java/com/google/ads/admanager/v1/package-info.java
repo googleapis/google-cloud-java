@@ -19,11 +19,11 @@
  *
  * <p>The interfaces provided are listed below, along with usage samples.
  *
- * <p>======================= AdBreakServiceClient =======================
+ * <p>======================= AdCategoryServiceClient =======================
  *
- * <p>Service Description: Provides methods for handling `AdBreak` objects.
+ * <p>Service Description: Provides methods for reading `AdCategory` objects.
  *
- * <p>Sample for AdBreakServiceClient:
+ * <p>Sample for AdCategoryServiceClient:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
@@ -31,9 +31,9 @@
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
  * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
- * try (AdBreakServiceClient adBreakServiceClient = AdBreakServiceClient.create()) {
- *   AdBreakName name = AdBreakName.of("[NETWORK_CODE]", "[ASSET_KEY]", "[AD_BREAK]");
- *   AdBreak response = adBreakServiceClient.getAdBreak(name);
+ * try (AdCategoryServiceClient adCategoryServiceClient = AdCategoryServiceClient.create()) {
+ *   AdCategoryName name = AdCategoryName.of("[NETWORK_CODE]", "[AD_CATEGORY]");
+ *   AdCategory response = adCategoryServiceClient.getAdCategory(name);
  * }
  * }</pre>
  *
@@ -185,6 +185,24 @@
  *     BandwidthGroupServiceClient.create()) {
  *   BandwidthGroupName name = BandwidthGroupName.of("[NETWORK_CODE]", "[BANDWIDTH_GROUP]");
  *   BandwidthGroup response = bandwidthGroupServiceClient.getBandwidthGroup(name);
+ * }
+ * }</pre>
+ *
+ * <p>======================= BidderServiceClient =======================
+ *
+ * <p>Service Description: Provides methods for handling `Bidder` objects.
+ *
+ * <p>Sample for BidderServiceClient:
+ *
+ * <pre>{@code
+ * // This snippet has been automatically generated and should be regarded as a code template only.
+ * // It will require modifications to work:
+ * // - It may require correct/in-range values for request initialization.
+ * // - It may require specifying regional endpoints when creating the service client as shown in
+ * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * try (BidderServiceClient bidderServiceClient = BidderServiceClient.create()) {
+ *   BidderName name = BidderName.of("[NETWORK_CODE]", "[BIDDER]");
+ *   Bidder response = bidderServiceClient.getBidder(name);
  * }
  * }</pre>
  *
@@ -701,6 +719,45 @@
  * }
  * }</pre>
  *
+ * <p>======================= ExchangeAdvertiserServiceClient =======================
+ *
+ * <p>Service Description: Provides methods for handling `ExchangeAdvertiser` objects.
+ *
+ * <p>Sample for ExchangeAdvertiserServiceClient:
+ *
+ * <pre>{@code
+ * // This snippet has been automatically generated and should be regarded as a code template only.
+ * // It will require modifications to work:
+ * // - It may require correct/in-range values for request initialization.
+ * // - It may require specifying regional endpoints when creating the service client as shown in
+ * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * try (ExchangeAdvertiserServiceClient exchangeAdvertiserServiceClient =
+ *     ExchangeAdvertiserServiceClient.create()) {
+ *   ExchangeAdvertiserName name =
+ *       ExchangeAdvertiserName.of("[NETWORK_CODE]", "[EXCHANGE_ADVERTISER]");
+ *   ExchangeAdvertiser response = exchangeAdvertiserServiceClient.getExchangeAdvertiser(name);
+ * }
+ * }</pre>
+ *
+ * <p>======================= ExchangeBrandServiceClient =======================
+ *
+ * <p>Service Description: Provides methods for handling `ExchangeBrand` objects.
+ *
+ * <p>Sample for ExchangeBrandServiceClient:
+ *
+ * <pre>{@code
+ * // This snippet has been automatically generated and should be regarded as a code template only.
+ * // It will require modifications to work:
+ * // - It may require correct/in-range values for request initialization.
+ * // - It may require specifying regional endpoints when creating the service client as shown in
+ * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * try (ExchangeBrandServiceClient exchangeBrandServiceClient =
+ *     ExchangeBrandServiceClient.create()) {
+ *   ExchangeBrandName name = ExchangeBrandName.of("[NETWORK_CODE]", "[EXCHANGE_BRAND]");
+ *   ExchangeBrand response = exchangeBrandServiceClient.getExchangeBrand(name);
+ * }
+ * }</pre>
+ *
  * <p>======================= ForecastAdjustmentServiceClient =======================
  *
  * <p>Service Description: Provides methods for handling `ForecastAdjustment` objects.
@@ -1079,6 +1136,24 @@
  * }
  * }</pre>
  *
+ * <p>======================= PricingRuleServiceClient =======================
+ *
+ * <p>Service Description: Provides methods for handling `PricingRule` objects.
+ *
+ * <p>Sample for PricingRuleServiceClient:
+ *
+ * <pre>{@code
+ * // This snippet has been automatically generated and should be regarded as a code template only.
+ * // It will require modifications to work:
+ * // - It may require correct/in-range values for request initialization.
+ * // - It may require specifying regional endpoints when creating the service client as shown in
+ * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * try (PricingRuleServiceClient pricingRuleServiceClient = PricingRuleServiceClient.create()) {
+ *   PricingRuleName name = PricingRuleName.of("[NETWORK_CODE]", "[PRICING_RULE]");
+ *   PricingRule response = pricingRuleServiceClient.getPricingRule(name);
+ * }
+ * }</pre>
+ *
  * <p>======================= PrivateAuctionDealServiceClient =======================
  *
  * <p>Service Description: Provides methods for handling `PrivateAuctionDeal` objects.
@@ -1135,6 +1210,25 @@
  *   ProgrammaticBuyerName name =
  *       ProgrammaticBuyerName.of("[NETWORK_CODE]", "[PROGRAMMATIC_BUYER]");
  *   ProgrammaticBuyer response = programmaticBuyerServiceClient.getProgrammaticBuyer(name);
+ * }
+ * }</pre>
+ *
+ * <p>======================= ProposalLineItemServiceClient =======================
+ *
+ * <p>Service Description: Provides methods for handling `ProposalLineItem` objects.
+ *
+ * <p>Sample for ProposalLineItemServiceClient:
+ *
+ * <pre>{@code
+ * // This snippet has been automatically generated and should be regarded as a code template only.
+ * // It will require modifications to work:
+ * // - It may require correct/in-range values for request initialization.
+ * // - It may require specifying regional endpoints when creating the service client as shown in
+ * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * try (ProposalLineItemServiceClient proposalLineItemServiceClient =
+ *     ProposalLineItemServiceClient.create()) {
+ *   ProposalLineItemName name = ProposalLineItemName.of("[NETWORK_CODE]", "[PROPOSAL_LINE_ITEM]");
+ *   ProposalLineItem response = proposalLineItemServiceClient.getProposalLineItem(name);
  * }
  * }</pre>
  *

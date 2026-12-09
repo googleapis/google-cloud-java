@@ -141,14 +141,6 @@ public class LineItemServiceSettings extends ClientSettings<LineItemServiceSetti
     return ((LineItemServiceStubSettings) getStubSettings()).batchResumeLineItemsSettings();
   }
 
-  /** Returns the object with the settings used for calls to batchResumeAndOverbookLineItems. */
-  public UnaryCallSettings<
-          BatchResumeAndOverbookLineItemsRequest, BatchResumeAndOverbookLineItemsResponse>
-      batchResumeAndOverbookLineItemsSettings() {
-    return ((LineItemServiceStubSettings) getStubSettings())
-        .batchResumeAndOverbookLineItemsSettings();
-  }
-
   /** Returns the object with the settings used for calls to batchDeleteLineItems. */
   public UnaryCallSettings<BatchDeleteLineItemsRequest, Empty> batchDeleteLineItemsSettings() {
     return ((LineItemServiceStubSettings) getStubSettings()).batchDeleteLineItemsSettings();
@@ -158,14 +150,6 @@ public class LineItemServiceSettings extends ClientSettings<LineItemServiceSetti
   public UnaryCallSettings<BatchReserveLineItemsRequest, BatchReserveLineItemsResponse>
       batchReserveLineItemsSettings() {
     return ((LineItemServiceStubSettings) getStubSettings()).batchReserveLineItemsSettings();
-  }
-
-  /** Returns the object with the settings used for calls to batchReserveAndOverbookLineItems. */
-  public UnaryCallSettings<
-          BatchReserveAndOverbookLineItemsRequest, BatchReserveAndOverbookLineItemsResponse>
-      batchReserveAndOverbookLineItemsSettings() {
-    return ((LineItemServiceStubSettings) getStubSettings())
-        .batchReserveAndOverbookLineItemsSettings();
   }
 
   /** Returns the object with the settings used for calls to batchReleaseLineItems. */
@@ -335,13 +319,6 @@ public class LineItemServiceSettings extends ClientSettings<LineItemServiceSetti
       return getStubSettingsBuilder().batchResumeLineItemsSettings();
     }
 
-    /** Returns the builder for the settings used for calls to batchResumeAndOverbookLineItems. */
-    public UnaryCallSettings.Builder<
-            BatchResumeAndOverbookLineItemsRequest, BatchResumeAndOverbookLineItemsResponse>
-        batchResumeAndOverbookLineItemsSettings() {
-      return getStubSettingsBuilder().batchResumeAndOverbookLineItemsSettings();
-    }
-
     /** Returns the builder for the settings used for calls to batchDeleteLineItems. */
     public UnaryCallSettings.Builder<BatchDeleteLineItemsRequest, Empty>
         batchDeleteLineItemsSettings() {
@@ -352,13 +329,6 @@ public class LineItemServiceSettings extends ClientSettings<LineItemServiceSetti
     public UnaryCallSettings.Builder<BatchReserveLineItemsRequest, BatchReserveLineItemsResponse>
         batchReserveLineItemsSettings() {
       return getStubSettingsBuilder().batchReserveLineItemsSettings();
-    }
-
-    /** Returns the builder for the settings used for calls to batchReserveAndOverbookLineItems. */
-    public UnaryCallSettings.Builder<
-            BatchReserveAndOverbookLineItemsRequest, BatchReserveAndOverbookLineItemsResponse>
-        batchReserveAndOverbookLineItemsSettings() {
-      return getStubSettingsBuilder().batchReserveAndOverbookLineItemsSettings();
     }
 
     /** Returns the builder for the settings used for calls to batchReleaseLineItems. */

@@ -40,6 +40,7 @@ public class SyncBatchReserveLineItems {
           BatchReserveLineItemsRequest.newBuilder()
               .setParent(NetworkName.of("[NETWORK_CODE]").toString())
               .addAllNames(new ArrayList<String>())
+              .setAllowOverbook(true)
               .build();
       BatchReserveLineItemsResponse response = lineItemServiceClient.batchReserveLineItems(request);
     }

@@ -152,13 +152,6 @@ public class ChildPublisherServiceSettings extends ClientSettings<ChildPublisher
         .batchRenegotiateChildPublisherAgreementsSettings();
   }
 
-  /** Returns the object with the settings used for calls to batchRejectChildPublishers. */
-  public UnaryCallSettings<BatchRejectChildPublishersRequest, BatchRejectChildPublishersResponse>
-      batchRejectChildPublishersSettings() {
-    return ((ChildPublisherServiceStubSettings) getStubSettings())
-        .batchRejectChildPublishersSettings();
-  }
-
   /** Returns the object with the settings used for calls to batchWithdrawChildPublishers. */
   public UnaryCallSettings<
           BatchWithdrawChildPublishersRequest, BatchWithdrawChildPublishersResponse>
@@ -326,13 +319,6 @@ public class ChildPublisherServiceSettings extends ClientSettings<ChildPublisher
             BatchRenegotiateChildPublisherAgreementsResponse>
         batchRenegotiateChildPublisherAgreementsSettings() {
       return getStubSettingsBuilder().batchRenegotiateChildPublisherAgreementsSettings();
-    }
-
-    /** Returns the builder for the settings used for calls to batchRejectChildPublishers. */
-    public UnaryCallSettings.Builder<
-            BatchRejectChildPublishersRequest, BatchRejectChildPublishersResponse>
-        batchRejectChildPublishersSettings() {
-      return getStubSettingsBuilder().batchRejectChildPublishersSettings();
     }
 
     /** Returns the builder for the settings used for calls to batchWithdrawChildPublishers. */

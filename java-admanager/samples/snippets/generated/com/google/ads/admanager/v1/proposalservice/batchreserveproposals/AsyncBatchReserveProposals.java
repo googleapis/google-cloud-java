@@ -41,7 +41,7 @@ public class AsyncBatchReserveProposals {
           BatchReserveProposalsRequest.newBuilder()
               .setParent(NetworkName.of("[NETWORK_CODE]").toString())
               .addAllNames(new ArrayList<String>())
-              .setOverbookingAllowed(true)
+              .setAllowOverbook(true)
               .build();
       ApiFuture<BatchReserveProposalsResponse> future =
           proposalServiceClient.batchReserveProposalsCallable().futureCall(request);

@@ -269,53 +269,136 @@ public interface AudienceSegmentOrBuilder
    *
    *
    * <pre>
-   * Optional. Unordered list. IDs of the categories that this audience segment
-   * belongs to. See `segment_categories` for additional information about the
-   * categories.
+   * Optional. Unordered list. Deprecated: Use `audience_segment_categories`
+   * instead. IDs of the categories that this audience segment belongs to. See
+   * `segment_categories` for additional information about the categories.
    * </pre>
    *
    * <code>
-   * repeated int64 category_ids = 3 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
+   * repeated int64 category_ids = 3 [deprecated = true, (.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.AudienceSegment.category_ids is deprecated. See
+   *     google/ads/admanager/v1/audience_segment_messages.proto;l=162
    * @return A list containing the categoryIds.
    */
+  @java.lang.Deprecated
   java.util.List<java.lang.Long> getCategoryIdsList();
 
   /**
    *
    *
    * <pre>
-   * Optional. Unordered list. IDs of the categories that this audience segment
-   * belongs to. See `segment_categories` for additional information about the
-   * categories.
+   * Optional. Unordered list. Deprecated: Use `audience_segment_categories`
+   * instead. IDs of the categories that this audience segment belongs to. See
+   * `segment_categories` for additional information about the categories.
    * </pre>
    *
    * <code>
-   * repeated int64 category_ids = 3 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
+   * repeated int64 category_ids = 3 [deprecated = true, (.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.AudienceSegment.category_ids is deprecated. See
+   *     google/ads/admanager/v1/audience_segment_messages.proto;l=162
    * @return The count of categoryIds.
    */
+  @java.lang.Deprecated
   int getCategoryIdsCount();
 
   /**
    *
    *
    * <pre>
-   * Optional. Unordered list. IDs of the categories that this audience segment
-   * belongs to. See `segment_categories` for additional information about the
-   * categories.
+   * Optional. Unordered list. Deprecated: Use `audience_segment_categories`
+   * instead. IDs of the categories that this audience segment belongs to. See
+   * `segment_categories` for additional information about the categories.
    * </pre>
    *
    * <code>
-   * repeated int64 category_ids = 3 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
+   * repeated int64 category_ids = 3 [deprecated = true, (.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.AudienceSegment.category_ids is deprecated. See
+   *     google/ads/admanager/v1/audience_segment_messages.proto;l=162
    * @param index The index of the element to return.
    * @return The categoryIds at the given index.
    */
+  @java.lang.Deprecated
   long getCategoryIds(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Unordered list. The resource names of the
+   * [AudienceSegmentCategory][google.ads.admanager.v1.AudienceSegmentCategory]
+   * resources that this audience segment belongs to. Format:
+   * `networks/{network_code}/audienceSegmentCategories/{audience_segment_category_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string audience_segment_categories = 33 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return A list containing the audienceSegmentCategories.
+   */
+  java.util.List<java.lang.String> getAudienceSegmentCategoriesList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Unordered list. The resource names of the
+   * [AudienceSegmentCategory][google.ads.admanager.v1.AudienceSegmentCategory]
+   * resources that this audience segment belongs to. Format:
+   * `networks/{network_code}/audienceSegmentCategories/{audience_segment_category_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string audience_segment_categories = 33 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The count of audienceSegmentCategories.
+   */
+  int getAudienceSegmentCategoriesCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Unordered list. The resource names of the
+   * [AudienceSegmentCategory][google.ads.admanager.v1.AudienceSegmentCategory]
+   * resources that this audience segment belongs to. Format:
+   * `networks/{network_code}/audienceSegmentCategories/{audience_segment_category_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string audience_segment_categories = 33 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @param index The index of the element to return.
+   * @return The audienceSegmentCategories at the given index.
+   */
+  java.lang.String getAudienceSegmentCategories(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Unordered list. The resource names of the
+   * [AudienceSegmentCategory][google.ads.admanager.v1.AudienceSegmentCategory]
+   * resources that this audience segment belongs to. Format:
+   * `networks/{network_code}/audienceSegmentCategories/{audience_segment_category_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string audience_segment_categories = 33 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @param index The index of the value to return.
+   * @return The bytes of the audienceSegmentCategories at the given index.
+   */
+  com.google.protobuf.ByteString getAudienceSegmentCategoriesBytes(int index);
 
   /**
    *

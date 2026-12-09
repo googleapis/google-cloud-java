@@ -40,7 +40,7 @@ public class SyncBatchReserveProposals {
           BatchReserveProposalsRequest.newBuilder()
               .setParent(NetworkName.of("[NETWORK_CODE]").toString())
               .addAllNames(new ArrayList<String>())
-              .setOverbookingAllowed(true)
+              .setAllowOverbook(true)
               .build();
       BatchReserveProposalsResponse response = proposalServiceClient.batchReserveProposals(request);
     }

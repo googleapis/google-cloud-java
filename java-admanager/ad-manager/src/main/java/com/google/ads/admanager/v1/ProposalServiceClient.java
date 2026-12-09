@@ -2001,7 +2001,7 @@ public class ProposalServiceClient implements BackgroundResource {
    *       BatchRequestBuyerAcceptProposalsRequest.newBuilder()
    *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
    *           .addAllNames(new ArrayList<String>())
-   *           .setOverbookingAllowed(true)
+   *           .setAllowOverbook(true)
    *           .build();
    *   BatchRequestBuyerAcceptProposalsResponse response =
    *       proposalServiceClient.batchRequestBuyerAcceptProposals(request);
@@ -2033,7 +2033,7 @@ public class ProposalServiceClient implements BackgroundResource {
    *       BatchRequestBuyerAcceptProposalsRequest.newBuilder()
    *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
    *           .addAllNames(new ArrayList<String>())
-   *           .setOverbookingAllowed(true)
+   *           .setAllowOverbook(true)
    *           .build();
    *   ApiFuture<BatchRequestBuyerAcceptProposalsResponse> future =
    *       proposalServiceClient.batchRequestBuyerAcceptProposalsCallable().futureCall(request);
@@ -2134,7 +2134,7 @@ public class ProposalServiceClient implements BackgroundResource {
    *       BatchReserveProposalsRequest.newBuilder()
    *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
    *           .addAllNames(new ArrayList<String>())
-   *           .setOverbookingAllowed(true)
+   *           .setAllowOverbook(true)
    *           .build();
    *   BatchReserveProposalsResponse response = proposalServiceClient.batchReserveProposals(request);
    * }
@@ -2165,7 +2165,7 @@ public class ProposalServiceClient implements BackgroundResource {
    *       BatchReserveProposalsRequest.newBuilder()
    *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
    *           .addAllNames(new ArrayList<String>())
-   *           .setOverbookingAllowed(true)
+   *           .setAllowOverbook(true)
    *           .build();
    *   ApiFuture<BatchReserveProposalsResponse> future =
    *       proposalServiceClient.batchReserveProposalsCallable().futureCall(request);

@@ -41,6 +41,7 @@ public class SyncBatchResumeOrders {
               .setParent(NetworkName.of("[NETWORK_CODE]").toString())
               .addAllNames(new ArrayList<String>())
               .setSkipInventoryCheck(true)
+              .setAllowOverbook(true)
               .build();
       BatchResumeOrdersResponse response = orderServiceClient.batchResumeOrders(request);
     }

@@ -29,12 +29,8 @@ import com.google.ads.admanager.v1.BatchPauseLineItemsRequest;
 import com.google.ads.admanager.v1.BatchPauseLineItemsResponse;
 import com.google.ads.admanager.v1.BatchReleaseLineItemsRequest;
 import com.google.ads.admanager.v1.BatchReleaseLineItemsResponse;
-import com.google.ads.admanager.v1.BatchReserveAndOverbookLineItemsRequest;
-import com.google.ads.admanager.v1.BatchReserveAndOverbookLineItemsResponse;
 import com.google.ads.admanager.v1.BatchReserveLineItemsRequest;
 import com.google.ads.admanager.v1.BatchReserveLineItemsResponse;
-import com.google.ads.admanager.v1.BatchResumeAndOverbookLineItemsRequest;
-import com.google.ads.admanager.v1.BatchResumeAndOverbookLineItemsResponse;
 import com.google.ads.admanager.v1.BatchResumeLineItemsRequest;
 import com.google.ads.admanager.v1.BatchResumeLineItemsResponse;
 import com.google.ads.admanager.v1.BatchUnarchiveLineItemsRequest;
@@ -109,13 +105,6 @@ public abstract class LineItemServiceStub implements BackgroundResource {
     throw new UnsupportedOperationException("Not implemented: batchResumeLineItemsCallable()");
   }
 
-  public UnaryCallable<
-          BatchResumeAndOverbookLineItemsRequest, BatchResumeAndOverbookLineItemsResponse>
-      batchResumeAndOverbookLineItemsCallable() {
-    throw new UnsupportedOperationException(
-        "Not implemented: batchResumeAndOverbookLineItemsCallable()");
-  }
-
   public UnaryCallable<BatchDeleteLineItemsRequest, Empty> batchDeleteLineItemsCallable() {
     throw new UnsupportedOperationException("Not implemented: batchDeleteLineItemsCallable()");
   }
@@ -123,13 +112,6 @@ public abstract class LineItemServiceStub implements BackgroundResource {
   public UnaryCallable<BatchReserveLineItemsRequest, BatchReserveLineItemsResponse>
       batchReserveLineItemsCallable() {
     throw new UnsupportedOperationException("Not implemented: batchReserveLineItemsCallable()");
-  }
-
-  public UnaryCallable<
-          BatchReserveAndOverbookLineItemsRequest, BatchReserveAndOverbookLineItemsResponse>
-      batchReserveAndOverbookLineItemsCallable() {
-    throw new UnsupportedOperationException(
-        "Not implemented: batchReserveAndOverbookLineItemsCallable()");
   }
 
   public UnaryCallable<BatchReleaseLineItemsRequest, BatchReleaseLineItemsResponse>

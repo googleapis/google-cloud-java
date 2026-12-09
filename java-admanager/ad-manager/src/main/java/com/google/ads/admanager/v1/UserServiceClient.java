@@ -855,7 +855,8 @@ public class UserServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. Format: `networks/{network_code}`
-   * @param names Required. The resource names of the `User` objects to activate.
+   * @param names Required. The resource names of the `User` objects to activate. Format:
+   *     `networks/{network_code}/users/{user_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchActivateUsersResponse batchActivateUsers(
@@ -888,7 +889,8 @@ public class UserServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. Format: `networks/{network_code}`
-   * @param names Required. The resource names of the `User` objects to activate.
+   * @param names Required. The resource names of the `User` objects to activate. Format:
+   *     `networks/{network_code}/users/{user_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchActivateUsersResponse batchActivateUsers(String parent, List<String> names) {
@@ -976,7 +978,8 @@ public class UserServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. Format: `networks/{network_code}`
-   * @param names Required. The resource names of the `User` objects to deactivate.
+   * @param names Required. The resource names of the `User` objects to deactivate. Format:
+   *     `networks/{network_code}/users/{user_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchDeactivateUsersResponse batchDeactivateUsers(
@@ -1009,7 +1012,8 @@ public class UserServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. Format: `networks/{network_code}`
-   * @param names Required. The resource names of the `User` objects to deactivate.
+   * @param names Required. The resource names of the `User` objects to deactivate. Format:
+   *     `networks/{network_code}/users/{user_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchDeactivateUsersResponse batchDeactivateUsers(

@@ -130,51 +130,6 @@ public final class User extends com.google.protobuf.GeneratedMessage
     }
   }
 
-  public static final int USER_ID_FIELD_NUMBER = 10;
-  private long userId_ = 0L;
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: `User` ID.
-   * </pre>
-   *
-   * <code>
-   * optional int64 user_id = 10 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.User.user_id is deprecated. See
-   *     google/ads/admanager/v1/user_messages.proto;l=43
-   * @return Whether the userId field is set.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public boolean hasUserId() {
-    return ((bitField0_ & 0x00000001) != 0);
-  }
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: `User` ID.
-   * </pre>
-   *
-   * <code>
-   * optional int64 user_id = 10 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.User.user_id is deprecated. See
-   *     google/ads/admanager/v1/user_messages.proto;l=43
-   * @return The userId.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public long getUserId() {
-    return userId_;
-  }
-
   public static final int DISPLAY_NAME_FIELD_NUMBER = 2;
 
   @SuppressWarnings("serial")
@@ -193,7 +148,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasDisplayName() {
-    return ((bitField0_ & 0x00000002) != 0);
+    return ((bitField0_ & 0x00000001) != 0);
   }
 
   /**
@@ -263,7 +218,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasEmail() {
-    return ((bitField0_ & 0x00000004) != 0);
+    return ((bitField0_ & 0x00000002) != 0);
   }
 
   /**
@@ -337,7 +292,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasRole() {
-    return ((bitField0_ & 0x00000008) != 0);
+    return ((bitField0_ & 0x00000004) != 0);
   }
 
   /**
@@ -411,7 +366,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasActive() {
-    return ((bitField0_ & 0x00000010) != 0);
+    return ((bitField0_ & 0x00000008) != 0);
   }
 
   /**
@@ -450,7 +405,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasExternalId() {
-    return ((bitField0_ & 0x00000020) != 0);
+    return ((bitField0_ & 0x00000010) != 0);
   }
 
   /**
@@ -520,7 +475,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasServiceAccount() {
-    return ((bitField0_ & 0x00000040) != 0);
+    return ((bitField0_ & 0x00000020) != 0);
   }
 
   /**
@@ -563,7 +518,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasOrdersUiLocalTimeZone() {
-    return ((bitField0_ & 0x00000080) != 0);
+    return ((bitField0_ & 0x00000040) != 0);
   }
 
   /**
@@ -641,29 +596,26 @@ public final class User extends com.google.protobuf.GeneratedMessage
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(name_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 1, name_);
     }
-    if (((bitField0_ & 0x00000002) != 0)) {
+    if (((bitField0_ & 0x00000001) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 2, displayName_);
     }
-    if (((bitField0_ & 0x00000004) != 0)) {
+    if (((bitField0_ & 0x00000002) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 3, email_);
     }
-    if (((bitField0_ & 0x00000008) != 0)) {
+    if (((bitField0_ & 0x00000004) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 4, role_);
     }
-    if (((bitField0_ & 0x00000010) != 0)) {
+    if (((bitField0_ & 0x00000008) != 0)) {
       output.writeBool(6, active_);
     }
-    if (((bitField0_ & 0x00000020) != 0)) {
+    if (((bitField0_ & 0x00000010) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 7, externalId_);
     }
-    if (((bitField0_ & 0x00000040) != 0)) {
+    if (((bitField0_ & 0x00000020) != 0)) {
       output.writeBool(8, serviceAccount_);
     }
-    if (((bitField0_ & 0x00000080) != 0)) {
+    if (((bitField0_ & 0x00000040) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 9, ordersUiLocalTimeZone_);
-    }
-    if (((bitField0_ & 0x00000001) != 0)) {
-      output.writeInt64(10, userId_);
     }
     getUnknownFields().writeTo(output);
   }
@@ -677,29 +629,26 @@ public final class User extends com.google.protobuf.GeneratedMessage
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(name_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(1, name_);
     }
-    if (((bitField0_ & 0x00000002) != 0)) {
+    if (((bitField0_ & 0x00000001) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(2, displayName_);
     }
-    if (((bitField0_ & 0x00000004) != 0)) {
+    if (((bitField0_ & 0x00000002) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(3, email_);
     }
-    if (((bitField0_ & 0x00000008) != 0)) {
+    if (((bitField0_ & 0x00000004) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(4, role_);
     }
-    if (((bitField0_ & 0x00000010) != 0)) {
+    if (((bitField0_ & 0x00000008) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeBoolSize(6, active_);
     }
-    if (((bitField0_ & 0x00000020) != 0)) {
+    if (((bitField0_ & 0x00000010) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(7, externalId_);
     }
-    if (((bitField0_ & 0x00000040) != 0)) {
+    if (((bitField0_ & 0x00000020) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeBoolSize(8, serviceAccount_);
     }
-    if (((bitField0_ & 0x00000080) != 0)) {
+    if (((bitField0_ & 0x00000040) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(9, ordersUiLocalTimeZone_);
-    }
-    if (((bitField0_ & 0x00000001) != 0)) {
-      size += com.google.protobuf.CodedOutputStream.computeInt64Size(10, userId_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -717,10 +666,6 @@ public final class User extends com.google.protobuf.GeneratedMessage
     com.google.ads.admanager.v1.User other = (com.google.ads.admanager.v1.User) obj;
 
     if (!getName().equals(other.getName())) return false;
-    if (hasUserId() != other.hasUserId()) return false;
-    if (hasUserId()) {
-      if (getUserId() != other.getUserId()) return false;
-    }
     if (hasDisplayName() != other.hasDisplayName()) return false;
     if (hasDisplayName()) {
       if (!getDisplayName().equals(other.getDisplayName())) return false;
@@ -762,10 +707,6 @@ public final class User extends com.google.protobuf.GeneratedMessage
     hash = (19 * hash) + getDescriptor().hashCode();
     hash = (37 * hash) + NAME_FIELD_NUMBER;
     hash = (53 * hash) + getName().hashCode();
-    if (hasUserId()) {
-      hash = (37 * hash) + USER_ID_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(getUserId());
-    }
     if (hasDisplayName()) {
       hash = (37 * hash) + DISPLAY_NAME_FIELD_NUMBER;
       hash = (53 * hash) + getDisplayName().hashCode();
@@ -934,7 +875,6 @@ public final class User extends com.google.protobuf.GeneratedMessage
       super.clear();
       bitField0_ = 0;
       name_ = "";
-      userId_ = 0L;
       displayName_ = "";
       email_ = "";
       role_ = "";
@@ -982,36 +922,32 @@ public final class User extends com.google.protobuf.GeneratedMessage
       }
       int to_bitField0_ = 0;
       if (((from_bitField0_ & 0x00000002) != 0)) {
-        result.userId_ = userId_;
+        result.displayName_ = displayName_;
         to_bitField0_ |= 0x00000001;
       }
       if (((from_bitField0_ & 0x00000004) != 0)) {
-        result.displayName_ = displayName_;
+        result.email_ = email_;
         to_bitField0_ |= 0x00000002;
       }
       if (((from_bitField0_ & 0x00000008) != 0)) {
-        result.email_ = email_;
+        result.role_ = role_;
         to_bitField0_ |= 0x00000004;
       }
       if (((from_bitField0_ & 0x00000010) != 0)) {
-        result.role_ = role_;
+        result.active_ = active_;
         to_bitField0_ |= 0x00000008;
       }
       if (((from_bitField0_ & 0x00000020) != 0)) {
-        result.active_ = active_;
+        result.externalId_ = externalId_;
         to_bitField0_ |= 0x00000010;
       }
       if (((from_bitField0_ & 0x00000040) != 0)) {
-        result.externalId_ = externalId_;
+        result.serviceAccount_ = serviceAccount_;
         to_bitField0_ |= 0x00000020;
       }
       if (((from_bitField0_ & 0x00000080) != 0)) {
-        result.serviceAccount_ = serviceAccount_;
-        to_bitField0_ |= 0x00000040;
-      }
-      if (((from_bitField0_ & 0x00000100) != 0)) {
         result.ordersUiLocalTimeZone_ = ordersUiLocalTimeZone_;
-        to_bitField0_ |= 0x00000080;
+        to_bitField0_ |= 0x00000040;
       }
       result.bitField0_ |= to_bitField0_;
     }
@@ -1033,22 +969,19 @@ public final class User extends com.google.protobuf.GeneratedMessage
         bitField0_ |= 0x00000001;
         onChanged();
       }
-      if (other.hasUserId()) {
-        setUserId(other.getUserId());
-      }
       if (other.hasDisplayName()) {
         displayName_ = other.displayName_;
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000002;
         onChanged();
       }
       if (other.hasEmail()) {
         email_ = other.email_;
-        bitField0_ |= 0x00000008;
+        bitField0_ |= 0x00000004;
         onChanged();
       }
       if (other.hasRole()) {
         role_ = other.role_;
-        bitField0_ |= 0x00000010;
+        bitField0_ |= 0x00000008;
         onChanged();
       }
       if (other.hasActive()) {
@@ -1056,7 +989,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
       }
       if (other.hasExternalId()) {
         externalId_ = other.externalId_;
-        bitField0_ |= 0x00000040;
+        bitField0_ |= 0x00000020;
         onChanged();
       }
       if (other.hasServiceAccount()) {
@@ -1064,7 +997,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
       }
       if (other.hasOrdersUiLocalTimeZone()) {
         ordersUiLocalTimeZone_ = other.ordersUiLocalTimeZone_;
-        bitField0_ |= 0x00000100;
+        bitField0_ |= 0x00000080;
         onChanged();
       }
       this.mergeUnknownFields(other.getUnknownFields());
@@ -1102,51 +1035,45 @@ public final class User extends com.google.protobuf.GeneratedMessage
             case 18:
               {
                 displayName_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000004;
+                bitField0_ |= 0x00000002;
                 break;
               } // case 18
             case 26:
               {
                 email_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000008;
+                bitField0_ |= 0x00000004;
                 break;
               } // case 26
             case 34:
               {
                 role_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000010;
+                bitField0_ |= 0x00000008;
                 break;
               } // case 34
             case 48:
               {
                 active_ = input.readBool();
-                bitField0_ |= 0x00000020;
+                bitField0_ |= 0x00000010;
                 break;
               } // case 48
             case 58:
               {
                 externalId_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000040;
+                bitField0_ |= 0x00000020;
                 break;
               } // case 58
             case 64:
               {
                 serviceAccount_ = input.readBool();
-                bitField0_ |= 0x00000080;
+                bitField0_ |= 0x00000040;
                 break;
               } // case 64
             case 74:
               {
                 ordersUiLocalTimeZone_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000100;
+                bitField0_ |= 0x00000080;
                 break;
               } // case 74
-            case 80:
-              {
-                userId_ = input.readInt64();
-                bitField0_ |= 0x00000002;
-                break;
-              } // case 80
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -1282,98 +1209,6 @@ public final class User extends com.google.protobuf.GeneratedMessage
       return this;
     }
 
-    private long userId_;
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: `User` ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 user_id = 10 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.User.user_id is deprecated. See
-     *     google/ads/admanager/v1/user_messages.proto;l=43
-     * @return Whether the userId field is set.
-     */
-    @java.lang.Override
-    @java.lang.Deprecated
-    public boolean hasUserId() {
-      return ((bitField0_ & 0x00000002) != 0);
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: `User` ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 user_id = 10 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.User.user_id is deprecated. See
-     *     google/ads/admanager/v1/user_messages.proto;l=43
-     * @return The userId.
-     */
-    @java.lang.Override
-    @java.lang.Deprecated
-    public long getUserId() {
-      return userId_;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: `User` ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 user_id = 10 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.User.user_id is deprecated. See
-     *     google/ads/admanager/v1/user_messages.proto;l=43
-     * @param value The userId to set.
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder setUserId(long value) {
-
-      userId_ = value;
-      bitField0_ |= 0x00000002;
-      onChanged();
-      return this;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: `User` ID.
-     * </pre>
-     *
-     * <code>
-     * optional int64 user_id = 10 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.User.user_id is deprecated. See
-     *     google/ads/admanager/v1/user_messages.proto;l=43
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder clearUserId() {
-      bitField0_ = (bitField0_ & ~0x00000002);
-      userId_ = 0L;
-      onChanged();
-      return this;
-    }
-
     private java.lang.Object displayName_ = "";
 
     /**
@@ -1388,7 +1223,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      * @return Whether the displayName field is set.
      */
     public boolean hasDisplayName() {
-      return ((bitField0_ & 0x00000004) != 0);
+      return ((bitField0_ & 0x00000002) != 0);
     }
 
     /**
@@ -1454,7 +1289,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       displayName_ = value;
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
@@ -1472,7 +1307,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearDisplayName() {
       displayName_ = getDefaultInstance().getDisplayName();
-      bitField0_ = (bitField0_ & ~0x00000004);
+      bitField0_ = (bitField0_ & ~0x00000002);
       onChanged();
       return this;
     }
@@ -1495,7 +1330,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       displayName_ = value;
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
@@ -1515,7 +1350,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      * @return Whether the email field is set.
      */
     public boolean hasEmail() {
-      return ((bitField0_ & 0x00000008) != 0);
+      return ((bitField0_ & 0x00000004) != 0);
     }
 
     /**
@@ -1584,7 +1419,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       email_ = value;
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000004;
       onChanged();
       return this;
     }
@@ -1603,7 +1438,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearEmail() {
       email_ = getDefaultInstance().getEmail();
-      bitField0_ = (bitField0_ & ~0x00000008);
+      bitField0_ = (bitField0_ & ~0x00000004);
       onChanged();
       return this;
     }
@@ -1627,7 +1462,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       email_ = value;
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000004;
       onChanged();
       return this;
     }
@@ -1649,7 +1484,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      * @return Whether the role field is set.
      */
     public boolean hasRole() {
-      return ((bitField0_ & 0x00000010) != 0);
+      return ((bitField0_ & 0x00000008) != 0);
     }
 
     /**
@@ -1724,7 +1559,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       role_ = value;
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
       onChanged();
       return this;
     }
@@ -1745,7 +1580,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearRole() {
       role_ = getDefaultInstance().getRole();
-      bitField0_ = (bitField0_ & ~0x00000010);
+      bitField0_ = (bitField0_ & ~0x00000008);
       onChanged();
       return this;
     }
@@ -1771,7 +1606,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       role_ = value;
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
       onChanged();
       return this;
     }
@@ -1792,7 +1627,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasActive() {
-      return ((bitField0_ & 0x00000020) != 0);
+      return ((bitField0_ & 0x00000010) != 0);
     }
 
     /**
@@ -1828,7 +1663,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
     public Builder setActive(boolean value) {
 
       active_ = value;
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000010;
       onChanged();
       return this;
     }
@@ -1846,7 +1681,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearActive() {
-      bitField0_ = (bitField0_ & ~0x00000020);
+      bitField0_ = (bitField0_ & ~0x00000010);
       active_ = false;
       onChanged();
       return this;
@@ -1867,7 +1702,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      * @return Whether the externalId field is set.
      */
     public boolean hasExternalId() {
-      return ((bitField0_ & 0x00000040) != 0);
+      return ((bitField0_ & 0x00000020) != 0);
     }
 
     /**
@@ -1936,7 +1771,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       externalId_ = value;
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000020;
       onChanged();
       return this;
     }
@@ -1955,7 +1790,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearExternalId() {
       externalId_ = getDefaultInstance().getExternalId();
-      bitField0_ = (bitField0_ & ~0x00000040);
+      bitField0_ = (bitField0_ & ~0x00000020);
       onChanged();
       return this;
     }
@@ -1979,7 +1814,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       externalId_ = value;
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000020;
       onChanged();
       return this;
     }
@@ -2000,7 +1835,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasServiceAccount() {
-      return ((bitField0_ & 0x00000080) != 0);
+      return ((bitField0_ & 0x00000040) != 0);
     }
 
     /**
@@ -2036,7 +1871,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
     public Builder setServiceAccount(boolean value) {
 
       serviceAccount_ = value;
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000040;
       onChanged();
       return this;
     }
@@ -2054,7 +1889,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearServiceAccount() {
-      bitField0_ = (bitField0_ & ~0x00000080);
+      bitField0_ = (bitField0_ & ~0x00000040);
       serviceAccount_ = false;
       onChanged();
       return this;
@@ -2080,7 +1915,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      * @return Whether the ordersUiLocalTimeZone field is set.
      */
     public boolean hasOrdersUiLocalTimeZone() {
-      return ((bitField0_ & 0x00000100) != 0);
+      return ((bitField0_ & 0x00000080) != 0);
     }
 
     /**
@@ -2164,7 +1999,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       ordersUiLocalTimeZone_ = value;
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000080;
       onChanged();
       return this;
     }
@@ -2188,7 +2023,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearOrdersUiLocalTimeZone() {
       ordersUiLocalTimeZone_ = getDefaultInstance().getOrdersUiLocalTimeZone();
-      bitField0_ = (bitField0_ & ~0x00000100);
+      bitField0_ = (bitField0_ & ~0x00000080);
       onChanged();
       return this;
     }
@@ -2217,7 +2052,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       ordersUiLocalTimeZone_ = value;
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000080;
       onChanged();
       return this;
     }

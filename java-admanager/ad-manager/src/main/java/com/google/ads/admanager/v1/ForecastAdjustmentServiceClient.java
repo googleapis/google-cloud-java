@@ -938,6 +938,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    *
    * @param parent Required. Format: `networks/{network_code}`
    * @param names Required. The resource names of the `ForecastAdjustment` objects to activate.
+   *     Format: `networks/{network_code}/forecastAdjustments/{forecastAdjustmentId}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchActivateForecastAdjustmentsResponse batchActivateForecastAdjustments(
@@ -973,6 +974,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    *
    * @param parent Required. Format: `networks/{network_code}`
    * @param names Required. The resource names of the `ForecastAdjustment` objects to activate.
+   *     Format: `networks/{network_code}/forecastAdjustments/{forecastAdjustmentId}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchActivateForecastAdjustmentsResponse batchActivateForecastAdjustments(
@@ -1074,6 +1076,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    *
    * @param parent Required. Format: `networks/{network_code}`
    * @param names Required. The resource names of the `ForecastAdjustment` objects to deactivate.
+   *     Format: `networks/{network_code}/forecastAdjustments/{forecastAdjustmentId}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchDeactivateForecastAdjustmentsResponse batchDeactivateForecastAdjustments(
@@ -1109,6 +1112,7 @@ public class ForecastAdjustmentServiceClient implements BackgroundResource {
    *
    * @param parent Required. Format: `networks/{network_code}`
    * @param names Required. The resource names of the `ForecastAdjustment` objects to deactivate.
+   *     Format: `networks/{network_code}/forecastAdjustments/{forecastAdjustmentId}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchDeactivateForecastAdjustmentsResponse batchDeactivateForecastAdjustments(

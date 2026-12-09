@@ -82,8 +82,12 @@ import com.google.cloud.designcenter.v1.ExportApplicationTemplateRevisionIaCRequ
 import com.google.cloud.designcenter.v1.ExportApplicationTemplateRevisionIaCResponse;
 import com.google.cloud.designcenter.v1.FetchApplicationAssessmentReportRequest;
 import com.google.cloud.designcenter.v1.FetchApplicationAssessmentReportResponse;
+import com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportRequest;
+import com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportResponse;
 import com.google.cloud.designcenter.v1.FetchFrameworksRequest;
 import com.google.cloud.designcenter.v1.FetchFrameworksResponse;
+import com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportRequest;
+import com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportResponse;
 import com.google.cloud.designcenter.v1.GenerateApplicationAssessmentReportRequest;
 import com.google.cloud.designcenter.v1.GenerateApplicationAssessmentReportResponse;
 import com.google.cloud.designcenter.v1.GenerateApplicationIaCRequest;
@@ -773,6 +777,26 @@ public class GrpcDesignCenterStub extends DesignCenterStub {
               .setSampledToLocalTracing(true)
               .build();
 
+  private static final MethodDescriptor<
+          FetchSharedTemplateRevisionAssessmentReportRequest,
+          FetchSharedTemplateRevisionAssessmentReportResponse>
+      fetchSharedTemplateRevisionAssessmentReportMethodDescriptor =
+          MethodDescriptor
+              .<FetchSharedTemplateRevisionAssessmentReportRequest,
+                  FetchSharedTemplateRevisionAssessmentReportResponse>
+                  newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(
+                  "google.cloud.designcenter.v1.DesignCenter/FetchSharedTemplateRevisionAssessmentReport")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(
+                      FetchSharedTemplateRevisionAssessmentReportRequest.getDefaultInstance()))
+              .setResponseMarshaller(
+                  ProtoUtils.marshaller(
+                      FetchSharedTemplateRevisionAssessmentReportResponse.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
   private static final MethodDescriptor<CreateCatalogTemplateRevisionRequest, Operation>
       createCatalogTemplateRevisionMethodDescriptor =
           MethodDescriptor.<CreateCatalogTemplateRevisionRequest, Operation>newBuilder()
@@ -811,6 +835,26 @@ public class GrpcDesignCenterStub extends DesignCenterStub {
                   ProtoUtils.marshaller(ListCatalogTemplateRevisionsRequest.getDefaultInstance()))
               .setResponseMarshaller(
                   ProtoUtils.marshaller(ListCatalogTemplateRevisionsResponse.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
+  private static final MethodDescriptor<
+          FetchCatalogTemplateRevisionAssessmentReportRequest,
+          FetchCatalogTemplateRevisionAssessmentReportResponse>
+      fetchCatalogTemplateRevisionAssessmentReportMethodDescriptor =
+          MethodDescriptor
+              .<FetchCatalogTemplateRevisionAssessmentReportRequest,
+                  FetchCatalogTemplateRevisionAssessmentReportResponse>
+                  newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(
+                  "google.cloud.designcenter.v1.DesignCenter/FetchCatalogTemplateRevisionAssessmentReport")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(
+                      FetchCatalogTemplateRevisionAssessmentReportRequest.getDefaultInstance()))
+              .setResponseMarshaller(
+                  ProtoUtils.marshaller(
+                      FetchCatalogTemplateRevisionAssessmentReportResponse.getDefaultInstance()))
               .setSampledToLocalTracing(true)
               .build();
 
@@ -1339,6 +1383,10 @@ public class GrpcDesignCenterStub extends DesignCenterStub {
   private final UnaryCallable<
           ListSharedTemplateRevisionsRequest, ListSharedTemplateRevisionsPagedResponse>
       listSharedTemplateRevisionsPagedCallable;
+  private final UnaryCallable<
+          FetchSharedTemplateRevisionAssessmentReportRequest,
+          FetchSharedTemplateRevisionAssessmentReportResponse>
+      fetchSharedTemplateRevisionAssessmentReportCallable;
   private final UnaryCallable<CreateCatalogTemplateRevisionRequest, Operation>
       createCatalogTemplateRevisionCallable;
   private final OperationCallable<
@@ -1352,6 +1400,10 @@ public class GrpcDesignCenterStub extends DesignCenterStub {
   private final UnaryCallable<
           ListCatalogTemplateRevisionsRequest, ListCatalogTemplateRevisionsPagedResponse>
       listCatalogTemplateRevisionsPagedCallable;
+  private final UnaryCallable<
+          FetchCatalogTemplateRevisionAssessmentReportRequest,
+          FetchCatalogTemplateRevisionAssessmentReportResponse>
+      fetchCatalogTemplateRevisionAssessmentReportCallable;
   private final UnaryCallable<DeleteCatalogTemplateRevisionRequest, Operation>
       deleteCatalogTemplateRevisionCallable;
   private final OperationCallable<DeleteCatalogTemplateRevisionRequest, Empty, OperationMetadata>
@@ -2082,6 +2134,23 @@ public class GrpcDesignCenterStub extends DesignCenterStub {
                     })
                 .setResourceNameExtractor(request -> request.getParent())
                 .build();
+    GrpcCallSettings<
+            FetchSharedTemplateRevisionAssessmentReportRequest,
+            FetchSharedTemplateRevisionAssessmentReportResponse>
+        fetchSharedTemplateRevisionAssessmentReportTransportSettings =
+            GrpcCallSettings
+                .<FetchSharedTemplateRevisionAssessmentReportRequest,
+                    FetchSharedTemplateRevisionAssessmentReportResponse>
+                    newBuilder()
+                .setMethodDescriptor(fetchSharedTemplateRevisionAssessmentReportMethodDescriptor)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
     GrpcCallSettings<CreateCatalogTemplateRevisionRequest, Operation>
         createCatalogTemplateRevisionTransportSettings =
             GrpcCallSettings.<CreateCatalogTemplateRevisionRequest, Operation>newBuilder()
@@ -2120,6 +2189,23 @@ public class GrpcDesignCenterStub extends DesignCenterStub {
                       return builder.build();
                     })
                 .setResourceNameExtractor(request -> request.getParent())
+                .build();
+    GrpcCallSettings<
+            FetchCatalogTemplateRevisionAssessmentReportRequest,
+            FetchCatalogTemplateRevisionAssessmentReportResponse>
+        fetchCatalogTemplateRevisionAssessmentReportTransportSettings =
+            GrpcCallSettings
+                .<FetchCatalogTemplateRevisionAssessmentReportRequest,
+                    FetchCatalogTemplateRevisionAssessmentReportResponse>
+                    newBuilder()
+                .setMethodDescriptor(fetchCatalogTemplateRevisionAssessmentReportMethodDescriptor)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
                 .build();
     GrpcCallSettings<DeleteCatalogTemplateRevisionRequest, Operation>
         deleteCatalogTemplateRevisionTransportSettings =
@@ -2794,6 +2880,11 @@ public class GrpcDesignCenterStub extends DesignCenterStub {
             listSharedTemplateRevisionsTransportSettings,
             settings.listSharedTemplateRevisionsSettings(),
             clientContext);
+    this.fetchSharedTemplateRevisionAssessmentReportCallable =
+        callableFactory.createUnaryCallable(
+            fetchSharedTemplateRevisionAssessmentReportTransportSettings,
+            settings.fetchSharedTemplateRevisionAssessmentReportSettings(),
+            clientContext);
     this.createCatalogTemplateRevisionCallable =
         callableFactory.createUnaryCallable(
             createCatalogTemplateRevisionTransportSettings,
@@ -2819,6 +2910,11 @@ public class GrpcDesignCenterStub extends DesignCenterStub {
         callableFactory.createPagedCallable(
             listCatalogTemplateRevisionsTransportSettings,
             settings.listCatalogTemplateRevisionsSettings(),
+            clientContext);
+    this.fetchCatalogTemplateRevisionAssessmentReportCallable =
+        callableFactory.createUnaryCallable(
+            fetchCatalogTemplateRevisionAssessmentReportTransportSettings,
+            settings.fetchCatalogTemplateRevisionAssessmentReportSettings(),
             clientContext);
     this.deleteCatalogTemplateRevisionCallable =
         callableFactory.createUnaryCallable(
@@ -3445,6 +3541,14 @@ public class GrpcDesignCenterStub extends DesignCenterStub {
   }
 
   @Override
+  public UnaryCallable<
+          FetchSharedTemplateRevisionAssessmentReportRequest,
+          FetchSharedTemplateRevisionAssessmentReportResponse>
+      fetchSharedTemplateRevisionAssessmentReportCallable() {
+    return fetchSharedTemplateRevisionAssessmentReportCallable;
+  }
+
+  @Override
   public UnaryCallable<CreateCatalogTemplateRevisionRequest, Operation>
       createCatalogTemplateRevisionCallable() {
     return createCatalogTemplateRevisionCallable;
@@ -3474,6 +3578,14 @@ public class GrpcDesignCenterStub extends DesignCenterStub {
           ListCatalogTemplateRevisionsRequest, ListCatalogTemplateRevisionsPagedResponse>
       listCatalogTemplateRevisionsPagedCallable() {
     return listCatalogTemplateRevisionsPagedCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          FetchCatalogTemplateRevisionAssessmentReportRequest,
+          FetchCatalogTemplateRevisionAssessmentReportResponse>
+      fetchCatalogTemplateRevisionAssessmentReportCallable() {
+    return fetchCatalogTemplateRevisionAssessmentReportCallable;
   }
 
   @Override

@@ -59,7 +59,7 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> RunAvailabilityForecast</td>
- *      <td><p> Gets the availability forecast for a [ProposalLineItem][] or [LineItem][google.ads.admanager.v1.LineItem]. An availability forecast reports the maximum number of available units that the line item can book, and the total number of units matching the line item's targeting.</td>
+ *      <td><p> Gets the availability forecast for a [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] or [LineItem][google.ads.admanager.v1.LineItem]. An availability forecast reports the maximum number of available units that the line item can book, and the total number of units matching the line item's targeting.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -210,7 +210,8 @@ public class ForecastServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the availability forecast for a [ProposalLineItem][] or
+   * Gets the availability forecast for a
+   * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] or
    * [LineItem][google.ads.admanager.v1.LineItem]. An availability forecast reports the maximum
    * number of available units that the line item can book, and the total number of units matching
    * the line item's targeting.
@@ -244,7 +245,8 @@ public class ForecastServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the availability forecast for a [ProposalLineItem][] or
+   * Gets the availability forecast for a
+   * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] or
    * [LineItem][google.ads.admanager.v1.LineItem]. An availability forecast reports the maximum
    * number of available units that the line item can book, and the total number of units matching
    * the line item's targeting.
@@ -275,7 +277,8 @@ public class ForecastServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the availability forecast for a [ProposalLineItem][] or
+   * Gets the availability forecast for a
+   * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] or
    * [LineItem][google.ads.admanager.v1.LineItem]. An availability forecast reports the maximum
    * number of available units that the line item can book, and the total number of units matching
    * the line item's targeting.
@@ -309,7 +312,8 @@ public class ForecastServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the availability forecast for a [ProposalLineItem][] or
+   * Gets the availability forecast for a
+   * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] or
    * [LineItem][google.ads.admanager.v1.LineItem]. An availability forecast reports the maximum
    * number of available units that the line item can book, and the total number of units matching
    * the line item's targeting.

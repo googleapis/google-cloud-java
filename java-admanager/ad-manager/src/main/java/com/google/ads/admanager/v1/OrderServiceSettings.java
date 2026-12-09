@@ -117,29 +117,11 @@ public class OrderServiceSettings extends ClientSettings<OrderServiceSettings> {
     return ((OrderServiceStubSettings) getStubSettings()).batchApproveOrdersSettings();
   }
 
-  /** Returns the object with the settings used for calls to batchApproveAndOverbookOrders. */
-  public UnaryCallSettings<
-          BatchApproveAndOverbookOrdersRequest, BatchApproveAndOverbookOrdersResponse>
-      batchApproveAndOverbookOrdersSettings() {
-    return ((OrderServiceStubSettings) getStubSettings()).batchApproveAndOverbookOrdersSettings();
-  }
-
   /** Returns the object with the settings used for calls to batchSubmitOrdersForApproval. */
   public UnaryCallSettings<
           BatchSubmitOrdersForApprovalRequest, BatchSubmitOrdersForApprovalResponse>
       batchSubmitOrdersForApprovalSettings() {
     return ((OrderServiceStubSettings) getStubSettings()).batchSubmitOrdersForApprovalSettings();
-  }
-
-  /**
-   * Returns the object with the settings used for calls to batchSubmitOrdersForApprovalAndOverbook.
-   */
-  public UnaryCallSettings<
-          BatchSubmitOrdersForApprovalAndOverbookRequest,
-          BatchSubmitOrdersForApprovalAndOverbookResponse>
-      batchSubmitOrdersForApprovalAndOverbookSettings() {
-    return ((OrderServiceStubSettings) getStubSettings())
-        .batchSubmitOrdersForApprovalAndOverbookSettings();
   }
 
   /**
@@ -164,13 +146,6 @@ public class OrderServiceSettings extends ClientSettings<OrderServiceSettings> {
   public UnaryCallSettings<BatchResumeOrdersRequest, BatchResumeOrdersResponse>
       batchResumeOrdersSettings() {
     return ((OrderServiceStubSettings) getStubSettings()).batchResumeOrdersSettings();
-  }
-
-  /** Returns the object with the settings used for calls to batchResumeAndOverbookOrders. */
-  public UnaryCallSettings<
-          BatchResumeAndOverbookOrdersRequest, BatchResumeAndOverbookOrdersResponse>
-      batchResumeAndOverbookOrdersSettings() {
-    return ((OrderServiceStubSettings) getStubSettings()).batchResumeAndOverbookOrdersSettings();
   }
 
   /**
@@ -363,29 +338,11 @@ public class OrderServiceSettings extends ClientSettings<OrderServiceSettings> {
       return getStubSettingsBuilder().batchApproveOrdersSettings();
     }
 
-    /** Returns the builder for the settings used for calls to batchApproveAndOverbookOrders. */
-    public UnaryCallSettings.Builder<
-            BatchApproveAndOverbookOrdersRequest, BatchApproveAndOverbookOrdersResponse>
-        batchApproveAndOverbookOrdersSettings() {
-      return getStubSettingsBuilder().batchApproveAndOverbookOrdersSettings();
-    }
-
     /** Returns the builder for the settings used for calls to batchSubmitOrdersForApproval. */
     public UnaryCallSettings.Builder<
             BatchSubmitOrdersForApprovalRequest, BatchSubmitOrdersForApprovalResponse>
         batchSubmitOrdersForApprovalSettings() {
       return getStubSettingsBuilder().batchSubmitOrdersForApprovalSettings();
-    }
-
-    /**
-     * Returns the builder for the settings used for calls to
-     * batchSubmitOrdersForApprovalAndOverbook.
-     */
-    public UnaryCallSettings.Builder<
-            BatchSubmitOrdersForApprovalAndOverbookRequest,
-            BatchSubmitOrdersForApprovalAndOverbookResponse>
-        batchSubmitOrdersForApprovalAndOverbookSettings() {
-      return getStubSettingsBuilder().batchSubmitOrdersForApprovalAndOverbookSettings();
     }
 
     /**
@@ -410,13 +367,6 @@ public class OrderServiceSettings extends ClientSettings<OrderServiceSettings> {
     public UnaryCallSettings.Builder<BatchResumeOrdersRequest, BatchResumeOrdersResponse>
         batchResumeOrdersSettings() {
       return getStubSettingsBuilder().batchResumeOrdersSettings();
-    }
-
-    /** Returns the builder for the settings used for calls to batchResumeAndOverbookOrders. */
-    public UnaryCallSettings.Builder<
-            BatchResumeAndOverbookOrdersRequest, BatchResumeAndOverbookOrdersResponse>
-        batchResumeAndOverbookOrdersSettings() {
-      return getStubSettingsBuilder().batchResumeAndOverbookOrdersSettings();
     }
 
     /**

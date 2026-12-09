@@ -52,7 +52,9 @@ public final class VideoCreativeDetails extends com.google.protobuf.GeneratedMes
     super(builder);
   }
 
-  private VideoCreativeDetails() {}
+  private VideoCreativeDetails() {
+    sourceUrl_ = "";
+  }
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
     return com.google.ads.admanager.v1.CreativeMessagesProto
@@ -129,6 +131,78 @@ public final class VideoCreativeDetails extends com.google.protobuf.GeneratedMes
         : vastInfo_;
   }
 
+  public static final int SOURCE_URL_FIELD_NUMBER = 2;
+
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object sourceUrl_ = "";
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A URL that points to the source media that will be used for
+   * transcoding.
+   * </pre>
+   *
+   * <code>optional string source_url = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return Whether the sourceUrl field is set.
+   */
+  @java.lang.Override
+  public boolean hasSourceUrl() {
+    return ((bitField0_ & 0x00000002) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A URL that points to the source media that will be used for
+   * transcoding.
+   * </pre>
+   *
+   * <code>optional string source_url = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The sourceUrl.
+   */
+  @java.lang.Override
+  public java.lang.String getSourceUrl() {
+    java.lang.Object ref = sourceUrl_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      sourceUrl_ = s;
+      return s;
+    }
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A URL that points to the source media that will be used for
+   * transcoding.
+   * </pre>
+   *
+   * <code>optional string source_url = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The bytes for sourceUrl.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString getSourceUrlBytes() {
+    java.lang.Object ref = sourceUrl_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b =
+          com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+      sourceUrl_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -146,6 +220,9 @@ public final class VideoCreativeDetails extends com.google.protobuf.GeneratedMes
     if (((bitField0_ & 0x00000001) != 0)) {
       output.writeMessage(1, getVastInfo());
     }
+    if (((bitField0_ & 0x00000002) != 0)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 2, sourceUrl_);
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -157,6 +234,9 @@ public final class VideoCreativeDetails extends com.google.protobuf.GeneratedMes
     size = 0;
     if (((bitField0_ & 0x00000001) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(1, getVastInfo());
+    }
+    if (((bitField0_ & 0x00000002) != 0)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(2, sourceUrl_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -178,6 +258,10 @@ public final class VideoCreativeDetails extends com.google.protobuf.GeneratedMes
     if (hasVastInfo()) {
       if (!getVastInfo().equals(other.getVastInfo())) return false;
     }
+    if (hasSourceUrl() != other.hasSourceUrl()) return false;
+    if (hasSourceUrl()) {
+      if (!getSourceUrl().equals(other.getSourceUrl())) return false;
+    }
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -192,6 +276,10 @@ public final class VideoCreativeDetails extends com.google.protobuf.GeneratedMes
     if (hasVastInfo()) {
       hash = (37 * hash) + VAST_INFO_FIELD_NUMBER;
       hash = (53 * hash) + getVastInfo().hashCode();
+    }
+    if (hasSourceUrl()) {
+      hash = (37 * hash) + SOURCE_URL_FIELD_NUMBER;
+      hash = (53 * hash) + getSourceUrl().hashCode();
     }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
@@ -348,6 +436,7 @@ public final class VideoCreativeDetails extends com.google.protobuf.GeneratedMes
         vastInfoBuilder_.dispose();
         vastInfoBuilder_ = null;
       }
+      sourceUrl_ = "";
       return this;
     }
 
@@ -389,6 +478,10 @@ public final class VideoCreativeDetails extends com.google.protobuf.GeneratedMes
         result.vastInfo_ = vastInfoBuilder_ == null ? vastInfo_ : vastInfoBuilder_.build();
         to_bitField0_ |= 0x00000001;
       }
+      if (((from_bitField0_ & 0x00000002) != 0)) {
+        result.sourceUrl_ = sourceUrl_;
+        to_bitField0_ |= 0x00000002;
+      }
       result.bitField0_ |= to_bitField0_;
     }
 
@@ -407,6 +500,11 @@ public final class VideoCreativeDetails extends com.google.protobuf.GeneratedMes
         return this;
       if (other.hasVastInfo()) {
         mergeVastInfo(other.getVastInfo());
+      }
+      if (other.hasSourceUrl()) {
+        sourceUrl_ = other.sourceUrl_;
+        bitField0_ |= 0x00000002;
+        onChanged();
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -441,6 +539,12 @@ public final class VideoCreativeDetails extends com.google.protobuf.GeneratedMes
                 bitField0_ |= 0x00000001;
                 break;
               } // case 10
+            case 18:
+              {
+                sourceUrl_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -670,6 +774,138 @@ public final class VideoCreativeDetails extends com.google.protobuf.GeneratedMes
         vastInfo_ = null;
       }
       return vastInfoBuilder_;
+    }
+
+    private java.lang.Object sourceUrl_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A URL that points to the source media that will be used for
+     * transcoding.
+     * </pre>
+     *
+     * <code>optional string source_url = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return Whether the sourceUrl field is set.
+     */
+    public boolean hasSourceUrl() {
+      return ((bitField0_ & 0x00000002) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A URL that points to the source media that will be used for
+     * transcoding.
+     * </pre>
+     *
+     * <code>optional string source_url = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The sourceUrl.
+     */
+    public java.lang.String getSourceUrl() {
+      java.lang.Object ref = sourceUrl_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        sourceUrl_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A URL that points to the source media that will be used for
+     * transcoding.
+     * </pre>
+     *
+     * <code>optional string source_url = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The bytes for sourceUrl.
+     */
+    public com.google.protobuf.ByteString getSourceUrlBytes() {
+      java.lang.Object ref = sourceUrl_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        sourceUrl_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A URL that points to the source media that will be used for
+     * transcoding.
+     * </pre>
+     *
+     * <code>optional string source_url = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @param value The sourceUrl to set.
+     * @return This builder for chaining.
+     */
+    public Builder setSourceUrl(java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      sourceUrl_ = value;
+      bitField0_ |= 0x00000002;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A URL that points to the source media that will be used for
+     * transcoding.
+     * </pre>
+     *
+     * <code>optional string source_url = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearSourceUrl() {
+      sourceUrl_ = getDefaultInstance().getSourceUrl();
+      bitField0_ = (bitField0_ & ~0x00000002);
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A URL that points to the source media that will be used for
+     * transcoding.
+     * </pre>
+     *
+     * <code>optional string source_url = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @param value The bytes for sourceUrl to set.
+     * @return This builder for chaining.
+     */
+    public Builder setSourceUrlBytes(com.google.protobuf.ByteString value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      checkByteStringIsUtf8(value);
+      sourceUrl_ = value;
+      bitField0_ |= 0x00000002;
+      onChanged();
+      return this;
     }
 
     // @@protoc_insertion_point(builder_scope:google.ads.admanager.v1.VideoCreativeDetails)

@@ -40,7 +40,7 @@ public class SyncBatchRequestBuyerAcceptProposals {
           BatchRequestBuyerAcceptProposalsRequest.newBuilder()
               .setParent(NetworkName.of("[NETWORK_CODE]").toString())
               .addAllNames(new ArrayList<String>())
-              .setOverbookingAllowed(true)
+              .setAllowOverbook(true)
               .build();
       BatchRequestBuyerAcceptProposalsResponse response =
           proposalServiceClient.batchRequestBuyerAcceptProposals(request);

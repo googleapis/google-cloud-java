@@ -20,8 +20,6 @@ import static com.google.ads.admanager.v1.ChildPublisherServiceClient.ListChildP
 
 import com.google.ads.admanager.v1.BatchCreateChildPublishersRequest;
 import com.google.ads.admanager.v1.BatchCreateChildPublishersResponse;
-import com.google.ads.admanager.v1.BatchRejectChildPublishersRequest;
-import com.google.ads.admanager.v1.BatchRejectChildPublishersResponse;
 import com.google.ads.admanager.v1.BatchRenegotiateChildPublisherAgreementsRequest;
 import com.google.ads.admanager.v1.BatchRenegotiateChildPublisherAgreementsResponse;
 import com.google.ads.admanager.v1.BatchResendChildPublisherInvitationEmailsRequest;
@@ -156,9 +154,6 @@ public class ChildPublisherServiceStubSettings
           BatchRenegotiateChildPublisherAgreementsResponse>
       batchRenegotiateChildPublisherAgreementsSettings;
   private final UnaryCallSettings<
-          BatchRejectChildPublishersRequest, BatchRejectChildPublishersResponse>
-      batchRejectChildPublishersSettings;
-  private final UnaryCallSettings<
           BatchWithdrawChildPublishersRequest, BatchWithdrawChildPublishersResponse>
       batchWithdrawChildPublishersSettings;
 
@@ -279,12 +274,6 @@ public class ChildPublisherServiceStubSettings
     return batchRenegotiateChildPublisherAgreementsSettings;
   }
 
-  /** Returns the object with the settings used for calls to batchRejectChildPublishers. */
-  public UnaryCallSettings<BatchRejectChildPublishersRequest, BatchRejectChildPublishersResponse>
-      batchRejectChildPublishersSettings() {
-    return batchRejectChildPublishersSettings;
-  }
-
   /** Returns the object with the settings used for calls to batchWithdrawChildPublishers. */
   public UnaryCallSettings<
           BatchWithdrawChildPublishersRequest, BatchWithdrawChildPublishersResponse>
@@ -386,8 +375,6 @@ public class ChildPublisherServiceStubSettings
         settingsBuilder.batchResendChildPublisherInvitationEmailsSettings().build();
     batchRenegotiateChildPublisherAgreementsSettings =
         settingsBuilder.batchRenegotiateChildPublisherAgreementsSettings().build();
-    batchRejectChildPublishersSettings =
-        settingsBuilder.batchRejectChildPublishersSettings().build();
     batchWithdrawChildPublishersSettings =
         settingsBuilder.batchWithdrawChildPublishersSettings().build();
   }
@@ -431,9 +418,6 @@ public class ChildPublisherServiceStubSettings
             BatchRenegotiateChildPublisherAgreementsResponse>
         batchRenegotiateChildPublisherAgreementsSettings;
     private final UnaryCallSettings.Builder<
-            BatchRejectChildPublishersRequest, BatchRejectChildPublishersResponse>
-        batchRejectChildPublishersSettings;
-    private final UnaryCallSettings.Builder<
             BatchWithdrawChildPublishersRequest, BatchWithdrawChildPublishersResponse>
         batchWithdrawChildPublishersSettings;
     private static final ImmutableMap<String, ImmutableSet<StatusCode.Code>>
@@ -474,7 +458,6 @@ public class ChildPublisherServiceStubSettings
           UnaryCallSettings.newUnaryCallSettingsBuilder();
       batchRenegotiateChildPublisherAgreementsSettings =
           UnaryCallSettings.newUnaryCallSettingsBuilder();
-      batchRejectChildPublishersSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       batchWithdrawChildPublishersSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
 
       unaryMethodSettingsBuilders =
@@ -487,7 +470,6 @@ public class ChildPublisherServiceStubSettings
               batchUpdateChildPublishersSettings,
               batchResendChildPublisherInvitationEmailsSettings,
               batchRenegotiateChildPublisherAgreementsSettings,
-              batchRejectChildPublishersSettings,
               batchWithdrawChildPublishersSettings);
       initDefaults(this);
     }
@@ -505,7 +487,6 @@ public class ChildPublisherServiceStubSettings
           settings.batchResendChildPublisherInvitationEmailsSettings.toBuilder();
       batchRenegotiateChildPublisherAgreementsSettings =
           settings.batchRenegotiateChildPublisherAgreementsSettings.toBuilder();
-      batchRejectChildPublishersSettings = settings.batchRejectChildPublishersSettings.toBuilder();
       batchWithdrawChildPublishersSettings =
           settings.batchWithdrawChildPublishersSettings.toBuilder();
 
@@ -519,7 +500,6 @@ public class ChildPublisherServiceStubSettings
               batchUpdateChildPublishersSettings,
               batchResendChildPublisherInvitationEmailsSettings,
               batchRenegotiateChildPublisherAgreementsSettings,
-              batchRejectChildPublishersSettings,
               batchWithdrawChildPublishersSettings);
     }
 
@@ -573,11 +553,6 @@ public class ChildPublisherServiceStubSettings
 
       builder
           .batchRenegotiateChildPublisherAgreementsSettings()
-          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
-          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
-
-      builder
-          .batchRejectChildPublishersSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
@@ -665,13 +640,6 @@ public class ChildPublisherServiceStubSettings
             BatchRenegotiateChildPublisherAgreementsResponse>
         batchRenegotiateChildPublisherAgreementsSettings() {
       return batchRenegotiateChildPublisherAgreementsSettings;
-    }
-
-    /** Returns the builder for the settings used for calls to batchRejectChildPublishers. */
-    public UnaryCallSettings.Builder<
-            BatchRejectChildPublishersRequest, BatchRejectChildPublishersResponse>
-        batchRejectChildPublishersSettings() {
-      return batchRejectChildPublishersSettings;
     }
 
     /** Returns the builder for the settings used for calls to batchWithdrawChildPublishers. */

@@ -311,10 +311,12 @@ public final class Proposal extends com.google.protobuf.GeneratedMessage
    * Output only. The time at which the [Order][google.ads.admanager.v1.Order]
    * and [LineItems][google.ads.admanager.v1.LineItem] associated with the
    * Proposal are eligible to begin serving. This attribute is derived from the
-   * [ProposalLineItem][] with the earliest
-   * [startTime][ProposalLineItem.start_time]. This attribute will be empty if
-   * this Proposal has no associated [ProposalLineItems][ProposalLineItem] or if
-   * none of its [ProposalLineItems][ProposalLineItem] have a start time.
+   * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] with the
+   * earliest [startTime][google.ads.admanager.v1.ProposalLineItem.start_time].
+   * This attribute will be empty if this Proposal has no associated
+   * [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] or if none of
+   * its [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] have a
+   * start time.
    * </pre>
    *
    * <code>
@@ -335,10 +337,12 @@ public final class Proposal extends com.google.protobuf.GeneratedMessage
    * Output only. The time at which the [Order][google.ads.admanager.v1.Order]
    * and [LineItems][google.ads.admanager.v1.LineItem] associated with the
    * Proposal are eligible to begin serving. This attribute is derived from the
-   * [ProposalLineItem][] with the earliest
-   * [startTime][ProposalLineItem.start_time]. This attribute will be empty if
-   * this Proposal has no associated [ProposalLineItems][ProposalLineItem] or if
-   * none of its [ProposalLineItems][ProposalLineItem] have a start time.
+   * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] with the
+   * earliest [startTime][google.ads.admanager.v1.ProposalLineItem.start_time].
+   * This attribute will be empty if this Proposal has no associated
+   * [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] or if none of
+   * its [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] have a
+   * start time.
    * </pre>
    *
    * <code>
@@ -359,10 +363,12 @@ public final class Proposal extends com.google.protobuf.GeneratedMessage
    * Output only. The time at which the [Order][google.ads.admanager.v1.Order]
    * and [LineItems][google.ads.admanager.v1.LineItem] associated with the
    * Proposal are eligible to begin serving. This attribute is derived from the
-   * [ProposalLineItem][] with the earliest
-   * [startTime][ProposalLineItem.start_time]. This attribute will be empty if
-   * this Proposal has no associated [ProposalLineItems][ProposalLineItem] or if
-   * none of its [ProposalLineItems][ProposalLineItem] have a start time.
+   * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] with the
+   * earliest [startTime][google.ads.admanager.v1.ProposalLineItem.start_time].
+   * This attribute will be empty if this Proposal has no associated
+   * [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] or if none of
+   * its [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] have a
+   * start time.
    * </pre>
    *
    * <code>
@@ -384,10 +390,12 @@ public final class Proposal extends com.google.protobuf.GeneratedMessage
    * Output only. The time at which the [Order][google.ads.admanager.v1.Order]
    * and [LineItems][google.ads.admanager.v1.LineItem] associated with the
    * Proposal stop serving. This attribute is derived from the
-   * [ProposalLineItem][] with the latest [endTime][ProposalLineItem.end_time].
-   * This attribute will be empty if this Proposal has no associated
-   * [ProposalLineItems][ProposalLineItem] or if none of its
-   * [ProposalLineItems][ProposalLineItem] have an end time.
+   * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] with the
+   * latest [endTime][google.ads.admanager.v1.ProposalLineItem.end_time]. This
+   * attribute will be empty if this Proposal has no associated
+   * [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] or if none of
+   * its [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] have an
+   * end time.
    * </pre>
    *
    * <code>
@@ -408,10 +416,12 @@ public final class Proposal extends com.google.protobuf.GeneratedMessage
    * Output only. The time at which the [Order][google.ads.admanager.v1.Order]
    * and [LineItems][google.ads.admanager.v1.LineItem] associated with the
    * Proposal stop serving. This attribute is derived from the
-   * [ProposalLineItem][] with the latest [endTime][ProposalLineItem.end_time].
-   * This attribute will be empty if this Proposal has no associated
-   * [ProposalLineItems][ProposalLineItem] or if none of its
-   * [ProposalLineItems][ProposalLineItem] have an end time.
+   * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] with the
+   * latest [endTime][google.ads.admanager.v1.ProposalLineItem.end_time]. This
+   * attribute will be empty if this Proposal has no associated
+   * [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] or if none of
+   * its [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] have an
+   * end time.
    * </pre>
    *
    * <code>
@@ -432,10 +442,12 @@ public final class Proposal extends com.google.protobuf.GeneratedMessage
    * Output only. The time at which the [Order][google.ads.admanager.v1.Order]
    * and [LineItems][google.ads.admanager.v1.LineItem] associated with the
    * Proposal stop serving. This attribute is derived from the
-   * [ProposalLineItem][] with the latest [endTime][ProposalLineItem.end_time].
-   * This attribute will be empty if this Proposal has no associated
-   * [ProposalLineItems][ProposalLineItem] or if none of its
-   * [ProposalLineItems][ProposalLineItem] have an end time.
+   * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] with the
+   * latest [endTime][google.ads.admanager.v1.ProposalLineItem.end_time]. This
+   * attribute will be empty if this Proposal has no associated
+   * [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] or if none of
+   * its [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] have an
+   * end time.
    * </pre>
    *
    * <code>
@@ -3494,10 +3506,12 @@ public final class Proposal extends com.google.protobuf.GeneratedMessage
      * Output only. The time at which the [Order][google.ads.admanager.v1.Order]
      * and [LineItems][google.ads.admanager.v1.LineItem] associated with the
      * Proposal are eligible to begin serving. This attribute is derived from the
-     * [ProposalLineItem][] with the earliest
-     * [startTime][ProposalLineItem.start_time]. This attribute will be empty if
-     * this Proposal has no associated [ProposalLineItems][ProposalLineItem] or if
-     * none of its [ProposalLineItems][ProposalLineItem] have a start time.
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] with the
+     * earliest [startTime][google.ads.admanager.v1.ProposalLineItem.start_time].
+     * This attribute will be empty if this Proposal has no associated
+     * [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] or if none of
+     * its [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] have a
+     * start time.
      * </pre>
      *
      * <code>
@@ -3517,10 +3531,12 @@ public final class Proposal extends com.google.protobuf.GeneratedMessage
      * Output only. The time at which the [Order][google.ads.admanager.v1.Order]
      * and [LineItems][google.ads.admanager.v1.LineItem] associated with the
      * Proposal are eligible to begin serving. This attribute is derived from the
-     * [ProposalLineItem][] with the earliest
-     * [startTime][ProposalLineItem.start_time]. This attribute will be empty if
-     * this Proposal has no associated [ProposalLineItems][ProposalLineItem] or if
-     * none of its [ProposalLineItems][ProposalLineItem] have a start time.
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] with the
+     * earliest [startTime][google.ads.admanager.v1.ProposalLineItem.start_time].
+     * This attribute will be empty if this Proposal has no associated
+     * [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] or if none of
+     * its [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] have a
+     * start time.
      * </pre>
      *
      * <code>
@@ -3544,10 +3560,12 @@ public final class Proposal extends com.google.protobuf.GeneratedMessage
      * Output only. The time at which the [Order][google.ads.admanager.v1.Order]
      * and [LineItems][google.ads.admanager.v1.LineItem] associated with the
      * Proposal are eligible to begin serving. This attribute is derived from the
-     * [ProposalLineItem][] with the earliest
-     * [startTime][ProposalLineItem.start_time]. This attribute will be empty if
-     * this Proposal has no associated [ProposalLineItems][ProposalLineItem] or if
-     * none of its [ProposalLineItems][ProposalLineItem] have a start time.
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] with the
+     * earliest [startTime][google.ads.admanager.v1.ProposalLineItem.start_time].
+     * This attribute will be empty if this Proposal has no associated
+     * [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] or if none of
+     * its [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] have a
+     * start time.
      * </pre>
      *
      * <code>
@@ -3575,10 +3593,12 @@ public final class Proposal extends com.google.protobuf.GeneratedMessage
      * Output only. The time at which the [Order][google.ads.admanager.v1.Order]
      * and [LineItems][google.ads.admanager.v1.LineItem] associated with the
      * Proposal are eligible to begin serving. This attribute is derived from the
-     * [ProposalLineItem][] with the earliest
-     * [startTime][ProposalLineItem.start_time]. This attribute will be empty if
-     * this Proposal has no associated [ProposalLineItems][ProposalLineItem] or if
-     * none of its [ProposalLineItems][ProposalLineItem] have a start time.
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] with the
+     * earliest [startTime][google.ads.admanager.v1.ProposalLineItem.start_time].
+     * This attribute will be empty if this Proposal has no associated
+     * [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] or if none of
+     * its [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] have a
+     * start time.
      * </pre>
      *
      * <code>
@@ -3603,10 +3623,12 @@ public final class Proposal extends com.google.protobuf.GeneratedMessage
      * Output only. The time at which the [Order][google.ads.admanager.v1.Order]
      * and [LineItems][google.ads.admanager.v1.LineItem] associated with the
      * Proposal are eligible to begin serving. This attribute is derived from the
-     * [ProposalLineItem][] with the earliest
-     * [startTime][ProposalLineItem.start_time]. This attribute will be empty if
-     * this Proposal has no associated [ProposalLineItems][ProposalLineItem] or if
-     * none of its [ProposalLineItems][ProposalLineItem] have a start time.
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] with the
+     * earliest [startTime][google.ads.admanager.v1.ProposalLineItem.start_time].
+     * This attribute will be empty if this Proposal has no associated
+     * [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] or if none of
+     * its [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] have a
+     * start time.
      * </pre>
      *
      * <code>
@@ -3639,10 +3661,12 @@ public final class Proposal extends com.google.protobuf.GeneratedMessage
      * Output only. The time at which the [Order][google.ads.admanager.v1.Order]
      * and [LineItems][google.ads.admanager.v1.LineItem] associated with the
      * Proposal are eligible to begin serving. This attribute is derived from the
-     * [ProposalLineItem][] with the earliest
-     * [startTime][ProposalLineItem.start_time]. This attribute will be empty if
-     * this Proposal has no associated [ProposalLineItems][ProposalLineItem] or if
-     * none of its [ProposalLineItems][ProposalLineItem] have a start time.
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] with the
+     * earliest [startTime][google.ads.admanager.v1.ProposalLineItem.start_time].
+     * This attribute will be empty if this Proposal has no associated
+     * [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] or if none of
+     * its [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] have a
+     * start time.
      * </pre>
      *
      * <code>
@@ -3667,10 +3691,12 @@ public final class Proposal extends com.google.protobuf.GeneratedMessage
      * Output only. The time at which the [Order][google.ads.admanager.v1.Order]
      * and [LineItems][google.ads.admanager.v1.LineItem] associated with the
      * Proposal are eligible to begin serving. This attribute is derived from the
-     * [ProposalLineItem][] with the earliest
-     * [startTime][ProposalLineItem.start_time]. This attribute will be empty if
-     * this Proposal has no associated [ProposalLineItems][ProposalLineItem] or if
-     * none of its [ProposalLineItems][ProposalLineItem] have a start time.
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] with the
+     * earliest [startTime][google.ads.admanager.v1.ProposalLineItem.start_time].
+     * This attribute will be empty if this Proposal has no associated
+     * [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] or if none of
+     * its [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] have a
+     * start time.
      * </pre>
      *
      * <code>
@@ -3690,10 +3716,12 @@ public final class Proposal extends com.google.protobuf.GeneratedMessage
      * Output only. The time at which the [Order][google.ads.admanager.v1.Order]
      * and [LineItems][google.ads.admanager.v1.LineItem] associated with the
      * Proposal are eligible to begin serving. This attribute is derived from the
-     * [ProposalLineItem][] with the earliest
-     * [startTime][ProposalLineItem.start_time]. This attribute will be empty if
-     * this Proposal has no associated [ProposalLineItems][ProposalLineItem] or if
-     * none of its [ProposalLineItems][ProposalLineItem] have a start time.
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] with the
+     * earliest [startTime][google.ads.admanager.v1.ProposalLineItem.start_time].
+     * This attribute will be empty if this Proposal has no associated
+     * [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] or if none of
+     * its [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] have a
+     * start time.
      * </pre>
      *
      * <code>
@@ -3715,10 +3743,12 @@ public final class Proposal extends com.google.protobuf.GeneratedMessage
      * Output only. The time at which the [Order][google.ads.admanager.v1.Order]
      * and [LineItems][google.ads.admanager.v1.LineItem] associated with the
      * Proposal are eligible to begin serving. This attribute is derived from the
-     * [ProposalLineItem][] with the earliest
-     * [startTime][ProposalLineItem.start_time]. This attribute will be empty if
-     * this Proposal has no associated [ProposalLineItems][ProposalLineItem] or if
-     * none of its [ProposalLineItems][ProposalLineItem] have a start time.
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] with the
+     * earliest [startTime][google.ads.admanager.v1.ProposalLineItem.start_time].
+     * This attribute will be empty if this Proposal has no associated
+     * [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] or if none of
+     * its [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] have a
+     * start time.
      * </pre>
      *
      * <code>
@@ -3756,10 +3786,12 @@ public final class Proposal extends com.google.protobuf.GeneratedMessage
      * Output only. The time at which the [Order][google.ads.admanager.v1.Order]
      * and [LineItems][google.ads.admanager.v1.LineItem] associated with the
      * Proposal stop serving. This attribute is derived from the
-     * [ProposalLineItem][] with the latest [endTime][ProposalLineItem.end_time].
-     * This attribute will be empty if this Proposal has no associated
-     * [ProposalLineItems][ProposalLineItem] or if none of its
-     * [ProposalLineItems][ProposalLineItem] have an end time.
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] with the
+     * latest [endTime][google.ads.admanager.v1.ProposalLineItem.end_time]. This
+     * attribute will be empty if this Proposal has no associated
+     * [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] or if none of
+     * its [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] have an
+     * end time.
      * </pre>
      *
      * <code>
@@ -3779,10 +3811,12 @@ public final class Proposal extends com.google.protobuf.GeneratedMessage
      * Output only. The time at which the [Order][google.ads.admanager.v1.Order]
      * and [LineItems][google.ads.admanager.v1.LineItem] associated with the
      * Proposal stop serving. This attribute is derived from the
-     * [ProposalLineItem][] with the latest [endTime][ProposalLineItem.end_time].
-     * This attribute will be empty if this Proposal has no associated
-     * [ProposalLineItems][ProposalLineItem] or if none of its
-     * [ProposalLineItems][ProposalLineItem] have an end time.
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] with the
+     * latest [endTime][google.ads.admanager.v1.ProposalLineItem.end_time]. This
+     * attribute will be empty if this Proposal has no associated
+     * [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] or if none of
+     * its [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] have an
+     * end time.
      * </pre>
      *
      * <code>
@@ -3806,10 +3840,12 @@ public final class Proposal extends com.google.protobuf.GeneratedMessage
      * Output only. The time at which the [Order][google.ads.admanager.v1.Order]
      * and [LineItems][google.ads.admanager.v1.LineItem] associated with the
      * Proposal stop serving. This attribute is derived from the
-     * [ProposalLineItem][] with the latest [endTime][ProposalLineItem.end_time].
-     * This attribute will be empty if this Proposal has no associated
-     * [ProposalLineItems][ProposalLineItem] or if none of its
-     * [ProposalLineItems][ProposalLineItem] have an end time.
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] with the
+     * latest [endTime][google.ads.admanager.v1.ProposalLineItem.end_time]. This
+     * attribute will be empty if this Proposal has no associated
+     * [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] or if none of
+     * its [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] have an
+     * end time.
      * </pre>
      *
      * <code>
@@ -3837,10 +3873,12 @@ public final class Proposal extends com.google.protobuf.GeneratedMessage
      * Output only. The time at which the [Order][google.ads.admanager.v1.Order]
      * and [LineItems][google.ads.admanager.v1.LineItem] associated with the
      * Proposal stop serving. This attribute is derived from the
-     * [ProposalLineItem][] with the latest [endTime][ProposalLineItem.end_time].
-     * This attribute will be empty if this Proposal has no associated
-     * [ProposalLineItems][ProposalLineItem] or if none of its
-     * [ProposalLineItems][ProposalLineItem] have an end time.
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] with the
+     * latest [endTime][google.ads.admanager.v1.ProposalLineItem.end_time]. This
+     * attribute will be empty if this Proposal has no associated
+     * [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] or if none of
+     * its [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] have an
+     * end time.
      * </pre>
      *
      * <code>
@@ -3865,10 +3903,12 @@ public final class Proposal extends com.google.protobuf.GeneratedMessage
      * Output only. The time at which the [Order][google.ads.admanager.v1.Order]
      * and [LineItems][google.ads.admanager.v1.LineItem] associated with the
      * Proposal stop serving. This attribute is derived from the
-     * [ProposalLineItem][] with the latest [endTime][ProposalLineItem.end_time].
-     * This attribute will be empty if this Proposal has no associated
-     * [ProposalLineItems][ProposalLineItem] or if none of its
-     * [ProposalLineItems][ProposalLineItem] have an end time.
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] with the
+     * latest [endTime][google.ads.admanager.v1.ProposalLineItem.end_time]. This
+     * attribute will be empty if this Proposal has no associated
+     * [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] or if none of
+     * its [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] have an
+     * end time.
      * </pre>
      *
      * <code>
@@ -3901,10 +3941,12 @@ public final class Proposal extends com.google.protobuf.GeneratedMessage
      * Output only. The time at which the [Order][google.ads.admanager.v1.Order]
      * and [LineItems][google.ads.admanager.v1.LineItem] associated with the
      * Proposal stop serving. This attribute is derived from the
-     * [ProposalLineItem][] with the latest [endTime][ProposalLineItem.end_time].
-     * This attribute will be empty if this Proposal has no associated
-     * [ProposalLineItems][ProposalLineItem] or if none of its
-     * [ProposalLineItems][ProposalLineItem] have an end time.
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] with the
+     * latest [endTime][google.ads.admanager.v1.ProposalLineItem.end_time]. This
+     * attribute will be empty if this Proposal has no associated
+     * [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] or if none of
+     * its [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] have an
+     * end time.
      * </pre>
      *
      * <code>
@@ -3929,10 +3971,12 @@ public final class Proposal extends com.google.protobuf.GeneratedMessage
      * Output only. The time at which the [Order][google.ads.admanager.v1.Order]
      * and [LineItems][google.ads.admanager.v1.LineItem] associated with the
      * Proposal stop serving. This attribute is derived from the
-     * [ProposalLineItem][] with the latest [endTime][ProposalLineItem.end_time].
-     * This attribute will be empty if this Proposal has no associated
-     * [ProposalLineItems][ProposalLineItem] or if none of its
-     * [ProposalLineItems][ProposalLineItem] have an end time.
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] with the
+     * latest [endTime][google.ads.admanager.v1.ProposalLineItem.end_time]. This
+     * attribute will be empty if this Proposal has no associated
+     * [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] or if none of
+     * its [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] have an
+     * end time.
      * </pre>
      *
      * <code>
@@ -3952,10 +3996,12 @@ public final class Proposal extends com.google.protobuf.GeneratedMessage
      * Output only. The time at which the [Order][google.ads.admanager.v1.Order]
      * and [LineItems][google.ads.admanager.v1.LineItem] associated with the
      * Proposal stop serving. This attribute is derived from the
-     * [ProposalLineItem][] with the latest [endTime][ProposalLineItem.end_time].
-     * This attribute will be empty if this Proposal has no associated
-     * [ProposalLineItems][ProposalLineItem] or if none of its
-     * [ProposalLineItems][ProposalLineItem] have an end time.
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] with the
+     * latest [endTime][google.ads.admanager.v1.ProposalLineItem.end_time]. This
+     * attribute will be empty if this Proposal has no associated
+     * [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] or if none of
+     * its [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] have an
+     * end time.
      * </pre>
      *
      * <code>
@@ -3977,10 +4023,12 @@ public final class Proposal extends com.google.protobuf.GeneratedMessage
      * Output only. The time at which the [Order][google.ads.admanager.v1.Order]
      * and [LineItems][google.ads.admanager.v1.LineItem] associated with the
      * Proposal stop serving. This attribute is derived from the
-     * [ProposalLineItem][] with the latest [endTime][ProposalLineItem.end_time].
-     * This attribute will be empty if this Proposal has no associated
-     * [ProposalLineItems][ProposalLineItem] or if none of its
-     * [ProposalLineItems][ProposalLineItem] have an end time.
+     * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] with the
+     * latest [endTime][google.ads.admanager.v1.ProposalLineItem.end_time]. This
+     * attribute will be empty if this Proposal has no associated
+     * [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] or if none of
+     * its [ProposalLineItems][google.ads.admanager.v1.ProposalLineItem] have an
+     * end time.
      * </pre>
      *
      * <code>

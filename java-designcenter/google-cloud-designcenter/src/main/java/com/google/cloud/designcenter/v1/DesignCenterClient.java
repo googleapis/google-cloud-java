@@ -1026,6 +1026,25 @@ import org.jspecify.annotations.Nullable;
  *       </td>
  *    </tr>
  *    <tr>
+ *      <td><p> FetchSharedTemplateRevisionAssessmentReport</td>
+ *      <td><p> Fetches the assessment report of a shared template revision if present.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> fetchSharedTemplateRevisionAssessmentReport(FetchSharedTemplateRevisionAssessmentReportRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> fetchSharedTemplateRevisionAssessmentReport(SharedTemplateRevisionName name)
+ *           <li><p> fetchSharedTemplateRevisionAssessmentReport(String name)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> fetchSharedTemplateRevisionAssessmentReportCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
  *      <td><p> CreateCatalogTemplateRevision</td>
  *      <td><p> Creates a template revision.</td>
  *      <td>
@@ -1081,6 +1100,25 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> listCatalogTemplateRevisionsPagedCallable()
  *           <li><p> listCatalogTemplateRevisionsCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> FetchCatalogTemplateRevisionAssessmentReport</td>
+ *      <td><p> Fetches the assessment report of a catalog template revision if present.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> fetchCatalogTemplateRevisionAssessmentReport(FetchCatalogTemplateRevisionAssessmentReportRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> fetchCatalogTemplateRevisionAssessmentReport(CatalogTemplateRevisionName name)
+ *           <li><p> fetchCatalogTemplateRevisionAssessmentReport(String name)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> fetchCatalogTemplateRevisionAssessmentReportCallable()
  *      </ul>
  *       </td>
  *    </tr>
@@ -8840,6 +8878,143 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
+   * Fetches the assessment report of a shared template revision if present.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
+   *   SharedTemplateRevisionName name =
+   *       SharedTemplateRevisionName.of(
+   *           "[PROJECT]", "[LOCATION]", "[SPACE]", "[SHARED_TEMPLATE]", "[REVISION]");
+   *   FetchSharedTemplateRevisionAssessmentReportResponse response =
+   *       designCenterClient.fetchSharedTemplateRevisionAssessmentReport(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The shared template revision name in the following format:
+   *     `projects/{project}/locations/{location}/spaces/{space}/sharedTemplates/{shared_template}/revisions/{revision}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchSharedTemplateRevisionAssessmentReportResponse
+      fetchSharedTemplateRevisionAssessmentReport(@Nullable SharedTemplateRevisionName name) {
+    FetchSharedTemplateRevisionAssessmentReportRequest request =
+        FetchSharedTemplateRevisionAssessmentReportRequest.newBuilder()
+            .setName(name == null ? null : name.toString())
+            .build();
+    return fetchSharedTemplateRevisionAssessmentReport(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches the assessment report of a shared template revision if present.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
+   *   String name =
+   *       SharedTemplateRevisionName.of(
+   *               "[PROJECT]", "[LOCATION]", "[SPACE]", "[SHARED_TEMPLATE]", "[REVISION]")
+   *           .toString();
+   *   FetchSharedTemplateRevisionAssessmentReportResponse response =
+   *       designCenterClient.fetchSharedTemplateRevisionAssessmentReport(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The shared template revision name in the following format:
+   *     `projects/{project}/locations/{location}/spaces/{space}/sharedTemplates/{shared_template}/revisions/{revision}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchSharedTemplateRevisionAssessmentReportResponse
+      fetchSharedTemplateRevisionAssessmentReport(String name) {
+    FetchSharedTemplateRevisionAssessmentReportRequest request =
+        FetchSharedTemplateRevisionAssessmentReportRequest.newBuilder().setName(name).build();
+    return fetchSharedTemplateRevisionAssessmentReport(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches the assessment report of a shared template revision if present.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
+   *   FetchSharedTemplateRevisionAssessmentReportRequest request =
+   *       FetchSharedTemplateRevisionAssessmentReportRequest.newBuilder()
+   *           .setName(
+   *               SharedTemplateRevisionName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[SPACE]", "[SHARED_TEMPLATE]", "[REVISION]")
+   *                   .toString())
+   *           .build();
+   *   FetchSharedTemplateRevisionAssessmentReportResponse response =
+   *       designCenterClient.fetchSharedTemplateRevisionAssessmentReport(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchSharedTemplateRevisionAssessmentReportResponse
+      fetchSharedTemplateRevisionAssessmentReport(
+          FetchSharedTemplateRevisionAssessmentReportRequest request) {
+    return fetchSharedTemplateRevisionAssessmentReportCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches the assessment report of a shared template revision if present.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
+   *   FetchSharedTemplateRevisionAssessmentReportRequest request =
+   *       FetchSharedTemplateRevisionAssessmentReportRequest.newBuilder()
+   *           .setName(
+   *               SharedTemplateRevisionName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[SPACE]", "[SHARED_TEMPLATE]", "[REVISION]")
+   *                   .toString())
+   *           .build();
+   *   ApiFuture<FetchSharedTemplateRevisionAssessmentReportResponse> future =
+   *       designCenterClient
+   *           .fetchSharedTemplateRevisionAssessmentReportCallable()
+   *           .futureCall(request);
+   *   // Do something.
+   *   FetchSharedTemplateRevisionAssessmentReportResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          FetchSharedTemplateRevisionAssessmentReportRequest,
+          FetchSharedTemplateRevisionAssessmentReportResponse>
+      fetchSharedTemplateRevisionAssessmentReportCallable() {
+    return stub.fetchSharedTemplateRevisionAssessmentReportCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
    * Creates a template revision.
    *
    * <p>Sample code:
@@ -9378,6 +9553,163 @@ public class DesignCenterClient implements BackgroundResource {
           ListCatalogTemplateRevisionsRequest, ListCatalogTemplateRevisionsResponse>
       listCatalogTemplateRevisionsCallable() {
     return stub.listCatalogTemplateRevisionsCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches the assessment report of a catalog template revision if present.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
+   *   CatalogTemplateRevisionName name =
+   *       CatalogTemplateRevisionName.of(
+   *           "[PROJECT]",
+   *           "[LOCATION]",
+   *           "[SPACE]",
+   *           "[CATALOG]",
+   *           "[CATALOG_TEMPLATE]",
+   *           "[REVISION]");
+   *   FetchCatalogTemplateRevisionAssessmentReportResponse response =
+   *       designCenterClient.fetchCatalogTemplateRevisionAssessmentReport(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The catalog template revision name in the following format:
+   *     `projects/{project}/locations/{location}/spaces/{space}/catalogs/{catalog}/templates/{template}/revisions/{revision}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchCatalogTemplateRevisionAssessmentReportResponse
+      fetchCatalogTemplateRevisionAssessmentReport(@Nullable CatalogTemplateRevisionName name) {
+    FetchCatalogTemplateRevisionAssessmentReportRequest request =
+        FetchCatalogTemplateRevisionAssessmentReportRequest.newBuilder()
+            .setName(name == null ? null : name.toString())
+            .build();
+    return fetchCatalogTemplateRevisionAssessmentReport(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches the assessment report of a catalog template revision if present.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
+   *   String name =
+   *       CatalogTemplateRevisionName.of(
+   *               "[PROJECT]",
+   *               "[LOCATION]",
+   *               "[SPACE]",
+   *               "[CATALOG]",
+   *               "[CATALOG_TEMPLATE]",
+   *               "[REVISION]")
+   *           .toString();
+   *   FetchCatalogTemplateRevisionAssessmentReportResponse response =
+   *       designCenterClient.fetchCatalogTemplateRevisionAssessmentReport(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The catalog template revision name in the following format:
+   *     `projects/{project}/locations/{location}/spaces/{space}/catalogs/{catalog}/templates/{template}/revisions/{revision}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchCatalogTemplateRevisionAssessmentReportResponse
+      fetchCatalogTemplateRevisionAssessmentReport(String name) {
+    FetchCatalogTemplateRevisionAssessmentReportRequest request =
+        FetchCatalogTemplateRevisionAssessmentReportRequest.newBuilder().setName(name).build();
+    return fetchCatalogTemplateRevisionAssessmentReport(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches the assessment report of a catalog template revision if present.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
+   *   FetchCatalogTemplateRevisionAssessmentReportRequest request =
+   *       FetchCatalogTemplateRevisionAssessmentReportRequest.newBuilder()
+   *           .setName(
+   *               CatalogTemplateRevisionName.of(
+   *                       "[PROJECT]",
+   *                       "[LOCATION]",
+   *                       "[SPACE]",
+   *                       "[CATALOG]",
+   *                       "[CATALOG_TEMPLATE]",
+   *                       "[REVISION]")
+   *                   .toString())
+   *           .build();
+   *   FetchCatalogTemplateRevisionAssessmentReportResponse response =
+   *       designCenterClient.fetchCatalogTemplateRevisionAssessmentReport(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchCatalogTemplateRevisionAssessmentReportResponse
+      fetchCatalogTemplateRevisionAssessmentReport(
+          FetchCatalogTemplateRevisionAssessmentReportRequest request) {
+    return fetchCatalogTemplateRevisionAssessmentReportCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches the assessment report of a catalog template revision if present.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
+   *   FetchCatalogTemplateRevisionAssessmentReportRequest request =
+   *       FetchCatalogTemplateRevisionAssessmentReportRequest.newBuilder()
+   *           .setName(
+   *               CatalogTemplateRevisionName.of(
+   *                       "[PROJECT]",
+   *                       "[LOCATION]",
+   *                       "[SPACE]",
+   *                       "[CATALOG]",
+   *                       "[CATALOG_TEMPLATE]",
+   *                       "[REVISION]")
+   *                   .toString())
+   *           .build();
+   *   ApiFuture<FetchCatalogTemplateRevisionAssessmentReportResponse> future =
+   *       designCenterClient
+   *           .fetchCatalogTemplateRevisionAssessmentReportCallable()
+   *           .futureCall(request);
+   *   // Do something.
+   *   FetchCatalogTemplateRevisionAssessmentReportResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          FetchCatalogTemplateRevisionAssessmentReportRequest,
+          FetchCatalogTemplateRevisionAssessmentReportResponse>
+      fetchCatalogTemplateRevisionAssessmentReportCallable() {
+    return stub.fetchCatalogTemplateRevisionAssessmentReportCallable();
   }
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
