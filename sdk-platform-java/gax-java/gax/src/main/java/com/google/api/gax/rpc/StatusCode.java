@@ -31,17 +31,42 @@ package com.google.api.gax.rpc;
 
 import com.google.api.core.InternalExtensionOnly;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
- * Transport-specific status code.
+ * Status code of an API call, pairing a canonical {@link StatusCode.Code} with the underlying
+ * transport status.
  *
- * <p>The status codes are modeled after the status codes in gRPC. For more information about gRPC
- * status codes, see <a href="https://grpc.io/docs/guides/status-codes/">gRPC status codes</a>.
+ * <p>Use {@link #getCode()} for the standard, transport-independent {@link StatusCode.Code} value
+ * and {@link #getTransportCode()} for the raw transport status ({@code io.grpc.Status.Code} over
+ * gRPC, a numeric HTTP status {@code Integer} over HTTP/JSON, or {@code null} for local client-side
+ * failures).
+ *
+ * <p>gRPC status codes map 1:1 to {@link StatusCode.Code}, whereas HTTP/JSON derives {@link
+ * StatusCode.Code} from numeric HTTP status codes, where multiple canonical codes share the same
+ * HTTP status (such as 400, 409, and 500). For transport-specific behavior, see <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.grpc.GrpcStatusCode">GrpcStatusCode</a>
+ * and <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.httpjson.HttpJsonStatusCode">HttpJsonStatusCode</a>.
+ *
+ * <p>The canonical status codes are modeled after gRPC status codes. For more information, see <a
+ * href="https://grpc.io/docs/guides/status-codes/">gRPC status codes</a>.
  */
 @NullMarked
 @InternalExtensionOnly
 public interface StatusCode {
 
+  /**
+   * Canonical transport-independent status codes matching <a
+   * href="https://docs.cloud.google.com/java/docs/reference/proto-google-common-protos/latest/com.google.rpc.Code">google.rpc.Code</a>.
+   *
+   * <p>Multiple canonical codes share the same default HTTP status code (for example, {@link
+   * #ALREADY_EXISTS} and {@link #ABORTED} both map to HTTP 409, and HTTP 400 and 500 are also
+   * shared), so mapping from a numeric HTTP status code cannot distinguish between codes that share
+   * the same HTTP status. See <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.httpjson.HttpJsonStatusCode">HttpJsonStatusCode</a>
+   * for the HTTP/JSON mapping rules.
+   */
   enum Code {
     OK(200),
     CANCELLED(499),
@@ -67,14 +92,20 @@ public interface StatusCode {
 
     private int httpStatusCode;
 
+    /** Returns the canonical HTTP status code associated with this {@code Code}. */
     public int getHttpStatusCode() {
       return httpStatusCode;
     }
   }
 
-  /** Return the code enum value. */
+  /** Returns the canonical transport-independent {@link StatusCode.Code} enum value. */
   Code getCode();
 
-  /** Return the transport-specific status code value. */
-  Object getTransportCode();
+  /**
+   * Returns the transport-specific status code value (such as {@code io.grpc.Status.Code} for gRPC
+   * or an HTTP status {@code Integer} for HTTP/JSON), or {@code null} for local client-side
+   * failures that did not come from a transport response (such as {@link
+   * WatchdogTimeoutException}).
+   */
+  @Nullable Object getTransportCode();
 }
