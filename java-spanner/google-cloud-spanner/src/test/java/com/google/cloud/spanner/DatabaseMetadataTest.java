@@ -22,6 +22,7 @@ import static org.junit.Assert.assertThrows;
 
 import com.google.cloud.spanner.Type.StructField;
 import com.google.spanner.v1.TransactionOptions.IsolationLevel;
+import com.google.spanner.v1.TransactionOptions.ReadWrite.ReadLockMode;
 import java.util.Arrays;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -51,6 +52,7 @@ public class DatabaseMetadataTest {
     assertEquals(Dialect.GOOGLE_STANDARD_SQL, metadata.getDialect());
     assertEquals(IsolationLevel.ISOLATION_LEVEL_UNSPECIFIED, metadata.getDefaultIsolationLevel());
     assertNull(metadata.getDefaultIsolationLevelValue());
+    assertEquals(ReadLockMode.READ_LOCK_MODE_UNSPECIFIED, metadata.getDefaultReadLockMode());
   }
 
   @Test
@@ -58,11 +60,13 @@ public class DatabaseMetadataTest {
     DatabaseMetadata metadata =
         fromOptions(
             option(DatabaseMetadata.DATABASE_DIALECT_OPTION, "POSTGRESQL"),
-            option(DatabaseMetadata.DEFAULT_TRANSACTION_ISOLATION_OPTION, "repeatable read"));
+            option(DatabaseMetadata.DEFAULT_TRANSACTION_ISOLATION_OPTION, "repeatable read"),
+            option(DatabaseMetadata.DEFAULT_READ_LOCK_MODE_OPTION, "optimistic"));
 
     assertEquals(Dialect.POSTGRESQL, metadata.getDialect());
     assertEquals(IsolationLevel.REPEATABLE_READ, metadata.getDefaultIsolationLevel());
     assertEquals("repeatable read", metadata.getDefaultIsolationLevelValue());
+    assertEquals(ReadLockMode.OPTIMISTIC, metadata.getDefaultReadLockMode());
   }
 
   @Test
@@ -90,6 +94,47 @@ public class DatabaseMetadataTest {
 
     assertEquals(IsolationLevel.UNRECOGNIZED, metadata.getDefaultIsolationLevel());
     assertEquals("read committed", metadata.getDefaultIsolationLevelValue());
+  }
+
+  @Test
+  public void testFromResultSetWithReadLockMode() {
+    assertEquals(
+        ReadLockMode.OPTIMISTIC,
+        fromOptions(option(DatabaseMetadata.DEFAULT_READ_LOCK_MODE_OPTION, "optimistic"))
+            .getDefaultReadLockMode());
+    assertEquals(
+        ReadLockMode.PESSIMISTIC,
+        fromOptions(option(DatabaseMetadata.DEFAULT_READ_LOCK_MODE_OPTION, "pessimistic"))
+            .getDefaultReadLockMode());
+    // The value is not case-sensitive.
+    assertEquals(
+        ReadLockMode.OPTIMISTIC,
+        fromOptions(option(DatabaseMetadata.DEFAULT_READ_LOCK_MODE_OPTION, "Optimistic"))
+            .getDefaultReadLockMode());
+    assertEquals(
+        ReadLockMode.PESSIMISTIC,
+        fromOptions(option(DatabaseMetadata.DEFAULT_READ_LOCK_MODE_OPTION, "PESSIMISTIC"))
+            .getDefaultReadLockMode());
+  }
+
+  @Test
+  public void testFromResultSetWithNullReadLockModeReturnsDefault() {
+    DatabaseMetadata metadata =
+        fromOptions(option(DatabaseMetadata.DEFAULT_READ_LOCK_MODE_OPTION, null));
+
+    assertEquals(ReadLockMode.READ_LOCK_MODE_UNSPECIFIED, metadata.getDefaultReadLockMode());
+  }
+
+  @Test
+  public void testFromResultSetWithUnknownReadLockMode() {
+    DatabaseMetadata metadata =
+        fromOptions(
+            option(DatabaseMetadata.DEFAULT_TRANSACTION_ISOLATION_OPTION, "repeatable read"),
+            option(DatabaseMetadata.DEFAULT_READ_LOCK_MODE_OPTION, "some new mode"));
+
+    assertEquals(ReadLockMode.UNRECOGNIZED, metadata.getDefaultReadLockMode());
+    // The other options can still be read.
+    assertEquals(IsolationLevel.REPEATABLE_READ, metadata.getDefaultIsolationLevel());
   }
 
   @Test

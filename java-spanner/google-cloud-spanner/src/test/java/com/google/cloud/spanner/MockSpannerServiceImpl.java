@@ -75,7 +75,6 @@ import com.google.spanner.v1.TransactionOptions;
 import com.google.spanner.v1.TransactionOptions.IsolationLevel;
 import com.google.spanner.v1.TransactionOptions.ModeCase;
 import com.google.spanner.v1.TransactionOptions.ReadWrite;
-import com.google.spanner.v1.TransactionOptions.ReadWrite.ReadLockMode;
 import com.google.spanner.v1.TransactionSelector;
 import com.google.spanner.v1.Type;
 import com.google.spanner.v1.TypeAnnotationCode;
@@ -333,36 +332,8 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
      */
     public static StatementResult detectDialectResult(
         Dialect resultDialect, IsolationLevel defaultIsolationLevel) {
-      return detectDialectResult(
-          resultDialect, defaultIsolationLevel, ReadLockMode.READ_LOCK_MODE_UNSPECIFIED);
-    }
-
-    /**
-     * Creates a result for the query that detects the dialect, default transaction isolation level
-     * and default read lock mode of the database. {@link
-     * IsolationLevel#ISOLATION_LEVEL_UNSPECIFIED} and {@link
-     * ReadLockMode#READ_LOCK_MODE_UNSPECIFIED} mean that the database option has not been set.
-     */
-    public static StatementResult detectDialectResult(
-        Dialect resultDialect,
-        IsolationLevel defaultIsolationLevel,
-        ReadLockMode defaultReadLockMode) {
       Map<String, String> options = new LinkedHashMap<>();
       options.put(DatabaseMetadata.DATABASE_DIALECT_OPTION, resultDialect.toString());
-      switch (defaultReadLockMode) {
-        case READ_LOCK_MODE_UNSPECIFIED:
-          break;
-        case OPTIMISTIC:
-          options.put(
-              DatabaseMetadata.DEFAULT_READ_LOCK_MODE_OPTION, DatabaseMetadata.OPTIMISTIC_VALUE);
-          break;
-        case PESSIMISTIC:
-          options.put(
-              DatabaseMetadata.DEFAULT_READ_LOCK_MODE_OPTION, DatabaseMetadata.PESSIMISTIC_VALUE);
-          break;
-        default:
-          throw new IllegalArgumentException("Unsupported read lock mode: " + defaultReadLockMode);
-      }
       switch (defaultIsolationLevel) {
         case ISOLATION_LEVEL_UNSPECIFIED:
           break;
@@ -390,14 +361,18 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
      */
     public static StatementResult detectDialectResult(
         Dialect resultDialect, String defaultIsolationLevelValue) {
-      return detectDialectResult(resultDialect, defaultIsolationLevelValue, null);
+      Map<String, String> options = new LinkedHashMap<>();
+      options.put(DatabaseMetadata.DATABASE_DIALECT_OPTION, resultDialect.toString());
+      options.put(
+          DatabaseMetadata.DEFAULT_TRANSACTION_ISOLATION_OPTION, defaultIsolationLevelValue);
+      return detectDatabaseMetadataResult(options);
     }
 
     /**
      * Creates a result for the query that detects the dialect, default transaction isolation level
-     * and default read lock mode of the database, with the given raw option values. A null value
-     * means that the option has not been set. Use this to return values that are not known to the
-     * client.
+     * and default read lock mode of the database, with the given option values in the format that
+     * Spanner returns them, for example {@link DatabaseMetadata#REPEATABLE_READ_VALUE} and {@link
+     * DatabaseMetadata#OPTIMISTIC_VALUE}. A null value means that the option has not been set.
      */
     public static StatementResult detectDialectResult(
         Dialect resultDialect,
@@ -720,11 +695,19 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
   private double abortProbability = 0.0010D;
 
   /**
-   * Flip this switch to true if you want the {@link DatabaseMetadata#STATEMENT} statement to be
-   * included in the recorded requests on the mock server. It is ignored by default to prevent tests
-   * that do not expect this request to suddenly start failing.
+   * Whether the {@link DatabaseMetadata#STATEMENT} query is added to the recorded requests of the
+   * mock server. It is not recorded by default, so tests that verify the requests that the server
+   * received do not have to take this background query into account.
    */
-  private boolean includeDetermineDialectStatementInRequests = false;
+  private volatile boolean includeDetermineDialectStatementInRequests = false;
+
+  /**
+   * Whether freezing, simulated execution times, injected errors and simulated aborts are applied
+   * to the {@link DatabaseMetadata#STATEMENT} query. They are not applied by default, so the
+   * background query does not consume a delay or an error that a test set up for its own
+   * statements.
+   */
+  private volatile boolean applyFaultInjectionToDatabaseMetadataStatement = false;
 
   private final Object lock = new Object();
   private Deque<AbstractMessage> requests = new ConcurrentLinkedDeque<>();
@@ -886,12 +869,32 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
   }
 
   /**
-   * Set this to true if you want the {@link DatabaseMetadata#STATEMENT} statement to be included in
-   * the recorded requests on the mock server. It is ignored by default to prevent tests that do not
-   * expect this request to suddenly start failing.
+   * Set this to true to add the {@link DatabaseMetadata#STATEMENT} query to the recorded requests
+   * of the mock server. The client executes this query in the background when it creates a
+   * multiplexed session. It is not recorded by default, so tests that verify the requests that the
+   * server received do not have to take it into account.
+   *
+   * <p>This only controls recording. Use {@link
+   * #setApplyFaultInjectionToDatabaseMetadataStatement(boolean)} to also freeze, delay or fail the
+   * query.
    */
   public void setIncludeDetermineDialectStatementInRequests(boolean include) {
     this.includeDetermineDialectStatementInRequests = include;
+  }
+
+  /**
+   * Set this to true to treat the {@link DatabaseMetadata#STATEMENT} query like any other
+   * ExecuteStreamingSql request for fault injection: {@link #freeze()}, {@link #freezeAfter(int)},
+   * {@link #setExecuteStreamingSqlExecutionTime(SimulatedExecutionTime)}, {@link
+   * #addException(Exception)} and simulated aborts then also apply to it. It is exempt from all of
+   * these by default, so the background query does not consume a delay or an error that a test set
+   * up for its own statements.
+   *
+   * <p>A result that is registered for the statement itself, for example with {@link
+   * StatementResult#exception(Statement, StatusRuntimeException)}, is always returned.
+   */
+  public void setApplyFaultInjectionToDatabaseMetadataStatement(boolean apply) {
+    this.applyFaultInjectionToDatabaseMetadataStatement = apply;
   }
 
   /**
@@ -966,16 +969,23 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
   }
 
   private void maybeFreezeAndRecordRequest(AbstractMessage request) {
+    maybeFreezeAndRecordRequest(request, /* maybeFreeze= */ true, /* record= */ true);
+  }
+
+  private void maybeFreezeAndRecordRequest(
+      AbstractMessage request, boolean maybeFreeze, boolean record) {
     if (!recordRequests) {
       return;
     }
     synchronized (lock) {
-      if (freezeAfterNumRequests.get() >= 0) {
+      if (maybeFreeze && freezeAfterNumRequests.get() >= 0) {
         if (freezeAfterNumRequests.decrementAndGet() == -1) {
           freeze();
         }
       }
-      requests.add(request);
+      if (record) {
+        requests.add(request);
+      }
     }
   }
 
@@ -1391,14 +1401,16 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
   public void executeStreamingSql(
       ExecuteSqlRequest request, StreamObserver<PartialResultSet> responseObserver) {
     // The client reads the database metadata in the background when it creates a multiplexed
-    // session. This query is ignored by default, so tests that set up a simulated execution time
-    // or error for ExecuteStreamingSql do not have to take this background query into account.
-    boolean ignoreDatabaseMetadataStatement =
-        !includeDetermineDialectStatementInRequests
-            && request.getSql().equals(DatabaseMetadata.STATEMENT.getSql());
-    if (!ignoreDatabaseMetadataStatement) {
-      maybeFreezeAndRecordRequest(request);
-    }
+    // session. By default, this query is neither recorded nor subject to fault injection, so tests
+    // do not have to take this background query into account.
+    boolean isDatabaseMetadataStatement =
+        request.getSql().equals(DatabaseMetadata.STATEMENT.getSql());
+    boolean applyFaultInjection =
+        !isDatabaseMetadataStatement || applyFaultInjectionToDatabaseMetadataStatement;
+    maybeFreezeAndRecordRequest(
+        request,
+        applyFaultInjection,
+        !isDatabaseMetadataStatement || includeDetermineDialectStatementInRequests);
     Preconditions.checkNotNull(request.getSession());
     Session session = getSession(request.getSession());
     if (session == null) {
@@ -1431,7 +1443,7 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
             break;
         }
       }
-      if (!ignoreDatabaseMetadataStatement) {
+      if (applyFaultInjection) {
         executeStreamingSqlExecutionTime.simulateExecutionTime(
             exceptions, stickyGlobalExceptions, freezeLock);
       }
@@ -1448,7 +1460,7 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
               .asRuntimeException();
         }
       }
-      if (!ignoreDatabaseMetadataStatement) {
+      if (applyFaultInjection) {
         simulateAbort(session, transactionId);
       }
       StatementResult res = getResult(statement);
@@ -1462,9 +1474,9 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
               request.getTransaction(),
               request.getResumeToken(),
               responseObserver,
-              ignoreDatabaseMetadataStatement
-                  ? SimulatedExecutionTime.none()
-                  : getExecuteStreamingSqlExecutionTime(),
+              applyFaultInjection
+                  ? getExecuteStreamingSqlExecutionTime()
+                  : SimulatedExecutionTime.none(),
               session.getMultiplexed());
           break;
         case UPDATE_COUNT:

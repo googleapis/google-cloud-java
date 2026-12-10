@@ -230,6 +230,35 @@ public class TransactionRoutingTest {
   }
 
   @Test
+  public void testClientDefaultWithoutReadWriteOptions() {
+    // The client only sets a default isolation level. The default transaction options do not
+    // contain a ReadWrite message, so the read lock mode comes from the database or from Spanner.
+    when(spannerOptions.getDefaultTransactionOptions())
+        .thenReturn(
+            TransactionOptions.newBuilder()
+                .setIsolationLevel(IsolationLevel.REPEATABLE_READ)
+                .build());
+    assertFalse(createContext().isRouteToLeader());
+
+    setDatabaseDefaults(null, DatabaseMetadata.PESSIMISTIC_VALUE);
+    assertTrue(createContext().isRouteToLeader());
+  }
+
+  @Test
+  public void testRoutingIsResolvedAgainForEachAttempt() {
+    // The database metadata is not yet available for the first attempt.
+    TransactionContextImpl firstAttempt = createContext();
+    assertTrue(firstAttempt.isRouteToLeader());
+
+    // A retry creates a new context, which picks up the metadata that has since been read.
+    setDatabaseDefaults(null, DatabaseMetadata.OPTIMISTIC_VALUE);
+    TransactionContextImpl secondAttempt = createContext();
+    assertFalse(secondAttempt.isRouteToLeader());
+    // The routing of an attempt does not change after it has been created.
+    assertTrue(firstAttempt.isRouteToLeader());
+  }
+
+  @Test
   public void testRegularSession_alwaysRoutesToLeader() {
     when(session.getIsMultiplexed()).thenReturn(false);
     setDatabaseDefaults(DatabaseMetadata.REPEATABLE_READ_VALUE, DatabaseMetadata.OPTIMISTIC_VALUE);

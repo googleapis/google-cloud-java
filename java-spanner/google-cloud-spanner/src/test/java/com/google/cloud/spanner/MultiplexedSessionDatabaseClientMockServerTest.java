@@ -25,6 +25,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
@@ -75,6 +76,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.LockSupport;
 import java.util.stream.Collectors;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
@@ -2632,6 +2634,15 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
     }
   }
 
+  /** Restores the mock server defaults that the database metadata tests change. */
+  @After
+  public void restoreDatabaseMetadataDefaults() {
+    mockSpanner.unfreeze();
+    mockSpanner.setApplyFaultInjectionToDatabaseMetadataStatement(false);
+    mockSpanner.putStatementResult(
+        StatementResult.detectDialectResult(Dialect.GOOGLE_STANDARD_SQL));
+  }
+
   private Spanner createSpanner() {
     return SpannerOptions.newBuilder()
         .setProjectId("test-project")
@@ -2660,7 +2671,9 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
   public void testDatabaseMetadata_isAttachedToSession() {
     mockSpanner.putStatementResult(
         StatementResult.detectDialectResult(
-            Dialect.POSTGRESQL, IsolationLevel.REPEATABLE_READ, ReadLockMode.OPTIMISTIC));
+            Dialect.POSTGRESQL,
+            DatabaseMetadata.REPEATABLE_READ_VALUE,
+            DatabaseMetadata.OPTIMISTIC_VALUE));
     try (Spanner testSpanner = createSpanner()) {
       DatabaseClientImpl client =
           (DatabaseClientImpl) testSpanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
@@ -2712,8 +2725,8 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
     mockSpanner.putStatementResult(
         StatementResult.detectDialectResult(
             Dialect.GOOGLE_STANDARD_SQL,
-            IsolationLevel.ISOLATION_LEVEL_UNSPECIFIED,
-            ReadLockMode.OPTIMISTIC));
+            /* defaultIsolationLevelValue= */ null,
+            DatabaseMetadata.OPTIMISTIC_VALUE));
     try (Spanner testSpanner = createSpanner()) {
       DatabaseClientImpl client =
           (DatabaseClientImpl) testSpanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
@@ -2730,24 +2743,28 @@ public class MultiplexedSessionDatabaseClientMockServerTest extends AbstractMock
 
   @Test
   public void testReadWriteTransaction_metadataNotYetAvailable_routesToLeader() {
-    // Block the metadata query so the transaction starts before the metadata is available.
     mockSpanner.putStatementResult(
         StatementResult.detectDialectResult(
             Dialect.GOOGLE_STANDARD_SQL,
-            IsolationLevel.ISOLATION_LEVEL_UNSPECIFIED,
-            ReadLockMode.OPTIMISTIC));
-    mockSpanner.setIncludeDetermineDialectStatementInRequests(true);
-    mockSpanner.setExecuteStreamingSqlExecutionTime(
-        SimulatedExecutionTime.ofMinimumAndRandomTime(2000, 0));
+            /* defaultIsolationLevelValue= */ null,
+            DatabaseMetadata.OPTIMISTIC_VALUE));
+    // Hold the metadata query on the mock server, so the transaction starts before the metadata
+    // is available. The first request is CreateSession for the multiplexed session. The mock
+    // server freezes when it receives the next request, which is the metadata query.
+    mockSpanner.setApplyFaultInjectionToDatabaseMetadataStatement(true);
+    mockSpanner.freezeAfter(1);
     try (Spanner testSpanner = createSpanner()) {
       DatabaseClientImpl client =
           (DatabaseClientImpl) testSpanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
-      // Wait for the multiplexed session to be created, but not for the database metadata.
-      client.multiplexedSessionDatabaseClient.getCurrentSessionReference();
+      SessionReference sessionReference =
+          client.multiplexedSessionDatabaseClient.getCurrentSessionReference();
+      assertNull(sessionReference.getDatabaseMetadata());
       assertRouteToLeader(testSpanner, client, Options.fromTransactionOptions(), true);
-    } finally {
-      mockSpanner.setExecuteStreamingSqlExecutionTime(SimulatedExecutionTime.none());
-      mockSpanner.setIncludeDetermineDialectStatementInRequests(false);
+
+      // New transactions use the database defaults once the metadata query has returned.
+      mockSpanner.unfreeze();
+      waitForDatabaseMetadata(client);
+      assertRouteToLeader(testSpanner, client, Options.fromTransactionOptions(), false);
     }
   }
 
