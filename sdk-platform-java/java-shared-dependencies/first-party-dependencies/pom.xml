@@ -23,7 +23,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <site.installationModule>${project.artifactId}</site.installationModule>
     <grpc-gcp.version>1.22.0</grpc-gcp.version><!-- {x-version-update:grpc-gcp:current} -->
-    <google.oauth-client.version>1.39.0</google.oauth-client.version>
+    <google.oauth-client.version>1.40.0</google.oauth-client.version>
     <google.api-client.version>2.9.3</google.api-client.version>
   </properties>
 
