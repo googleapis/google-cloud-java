@@ -24,6 +24,7 @@ import com.google.api.client.http.HttpResponseException;
 import com.google.api.services.storage.model.StorageObject;
 import com.google.cloud.storage.HttpContentRange.HasRange;
 import com.google.cloud.storage.StorageException.IOExceptionCallable;
+import com.google.cloud.storage.spi.v1.ResumableSessionUriValidator;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Preconditions;
 import io.opencensus.common.Scope;
@@ -38,6 +39,9 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 
 final class JsonResumableSessionPutTask
     implements Callable<ResumableOperationResult<@Nullable StorageObject>> {
+
+  private static final String UNEXPECTED_308_MESSAGE =
+      "Resumable upload received unexpected 308 response";
 
   private final HttpClientContext context;
   private final JsonResumableWrite jsonResumableWrite;
@@ -125,9 +129,15 @@ final class JsonResumableSessionPutTask
       int code = response.getStatusCode();
 
       if (!finalizing && UploadFailureScenario.isContinue(code)) {
-        long effectiveEnd = ((HttpContentRange.HasRange<?>) contentRange).range().endOffset();
-        @Nullable String range = response.getHeaders().getRange();
-        ByteRangeSpec ackRange = ByteRangeSpec.parse(range);
+        ResumableSessionUriValidator.validateOptionalLocation(
+            response.getHeaders().getLocation(), uploadId);
+        ByteRangeSpec sentRange = ((HttpContentRange.HasRange<?>) contentRange).range();
+        long beginOffset = sentRange.beginOffset();
+        long effectiveEnd = sentRange.endOffset();
+        ByteRangeSpec ackRange = parseAckRange(response.getHeaders().getRange());
+        if (ackRange.endOffset() <= beginOffset) {
+          throw unexpected308Exception();
+        }
         if (ackRange.endOffset() == effectiveEnd) {
           success = true;
           return ResumableOperationResult.incremental(ackRange.endOffset());
@@ -198,10 +208,11 @@ final class JsonResumableSessionPutTask
         span.setStatus(Status.UNKNOWN.withDescription(se.getMessage()));
         throw se;
       } else if (finalizing && UploadFailureScenario.isContinue(code)) {
+        ResumableSessionUriValidator.validateOptionalLocation(
+            response.getHeaders().getLocation(), uploadId);
         // in order to finalize the content range must have a size, cast down to read it
         HttpContentRange.HasSize size = (HttpContentRange.HasSize) contentRange;
-
-        ByteRangeSpec range = ByteRangeSpec.parse(response.getHeaders().getRange());
+        ByteRangeSpec range = parseAckRange(response.getHeaders().getRange());
         if (range.endOffsetInclusive() < size.getSize()) {
           StorageException se =
               UploadFailureScenario.SCENARIO_3.toStorageException(uploadId, response);
@@ -259,6 +270,21 @@ final class JsonResumableSessionPutTask
       scope.close();
       span.end(JsonResumableSession.END_SPAN_OPTIONS);
     }
+  }
+
+  static ByteRangeSpec parseAckRange(@Nullable String rangeHeader) {
+    if (rangeHeader == null) {
+      throw unexpected308Exception();
+    }
+    try {
+      return ByteRangeSpec.parse(rangeHeader);
+    } catch (IllegalArgumentException | IndexOutOfBoundsException e) {
+      throw unexpected308Exception();
+    }
+  }
+
+  private static StorageException unexpected308Exception() {
+    return new StorageException(308, UNEXPECTED_308_MESSAGE, "invalid", null);
   }
 
   static IOExceptionCallable<@Nullable String> toString(@Nullable Object o) {

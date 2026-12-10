@@ -152,6 +152,8 @@ public class HttpStorageRpc implements StorageRpc {
 
   private static final long MEGABYTE = 1024L * 1024L;
   private static final FileNameMap FILE_NAME_MAP = URLConnection.getFileNameMap();
+  private static final String UNEXPECTED_308_MESSAGE =
+      "Resumable upload received unexpected 308 response";
 
   public HttpStorageRpc(StorageOptions options) {
     this(options, new JacksonFactory());
@@ -1112,14 +1114,14 @@ public class HttpStorageRpc implements StorageRpc {
       } catch (HttpResponseException ex) {
         int code = ex.getStatusCode();
         if (code == 308) {
+          ResumableSessionUriValidator.validateOptionalLocation(
+              ex.getHeaders().getLocation(), uploadId);
           if (ex.getHeaders().getRange() == null) {
             // No progress has been made.
             return 0;
           }
-          // API returns last byte received offset
-          String range = ex.getHeaders().getRange();
-          // Return next byte offset by adding 1 to last byte received offset
-          return Long.parseLong(range.substring(range.indexOf("-") + 1)) + 1;
+          // API returns last byte received offset; return the next byte offset
+          return parseRangeEndExclusive(ex.getHeaders().getRange());
         } else {
           // Something else occurred like a 5xx so translate and throw.
           throw translate(ex);
@@ -1194,7 +1196,7 @@ public class HttpStorageRpc implements StorageRpc {
       }
       int code;
       String message;
-      IOException exception = null;
+      HttpResponseException exception = null;
       HttpResponse response = null;
       try {
         response = httpRequest.execute();
@@ -1216,8 +1218,22 @@ public class HttpStorageRpc implements StorageRpc {
           response.disconnect();
         }
       }
-      if (!last && code != 308 || last && !(code == 200 || code == 201)) {
+      if (!last && code == 308) {
+        if (exception == null) {
+          throw unexpected308Exception();
+        }
+        HttpHeaders respHeaders = exception.getHeaders();
+        ResumableSessionUriValidator.validateOptionalLocation(respHeaders.getLocation(), uploadId);
+        long ackEndExclusive = parseRangeEndExclusive(respHeaders.getRange());
+        if (ackEndExclusive <= destOffset || ackEndExclusive > limit) {
+          throw unexpected308Exception();
+        }
+      } else if (!last || !(code == 200 || code == 201)) {
         if (exception != null) {
+          if (code == 308) {
+            ResumableSessionUriValidator.validateOptionalLocation(
+                exception.getHeaders().getLocation(), uploadId);
+          }
           throw exception;
         }
         throw buildStorageException(code, message);
@@ -2065,6 +2081,30 @@ public class HttpStorageRpc implements StorageRpc {
       scope.close();
       span.end(HttpStorageRpcSpans.END_SPAN_OPTIONS);
     }
+  }
+
+  private static long parseRangeEndExclusive(@Nullable String rangeHeader) {
+    if (rangeHeader == null || !rangeHeader.startsWith("bytes=")) {
+      throw unexpected308Exception();
+    }
+    int dashIdx = rangeHeader.indexOf('-', 6);
+    if (dashIdx <= 6 || dashIdx >= rangeHeader.length() - 1) {
+      throw unexpected308Exception();
+    }
+    try {
+      long begin = Long.parseLong(rangeHeader.substring(6, dashIdx));
+      long endInclusive = Long.parseLong(rangeHeader.substring(dashIdx + 1));
+      if (endInclusive < begin) {
+        throw unexpected308Exception();
+      }
+      return endInclusive + 1;
+    } catch (NumberFormatException e) {
+      throw unexpected308Exception();
+    }
+  }
+
+  private static StorageException unexpected308Exception() {
+    return new StorageException(308, UNEXPECTED_308_MESSAGE, "invalid", null);
   }
 
   private static StorageException buildStorageException(int statusCode, String statusMessage) {

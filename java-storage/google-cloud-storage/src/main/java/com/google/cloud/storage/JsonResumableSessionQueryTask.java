@@ -25,6 +25,7 @@ import com.google.api.client.http.HttpRequest;
 import com.google.api.client.http.HttpResponse;
 import com.google.api.client.http.HttpResponseException;
 import com.google.api.services.storage.model.StorageObject;
+import com.google.cloud.storage.spi.v1.ResumableSessionUriValidator;
 import java.io.IOException;
 import java.math.BigInteger;
 import java.util.Locale;
@@ -99,9 +100,11 @@ final class JsonResumableSessionQueryTask
               () -> storageObject != null ? storageObject.toString() : null);
         }
       } else if (UploadFailureScenario.isContinue(code)) {
+        ResumableSessionUriValidator.validateOptionalLocation(
+            response.getHeaders().getLocation(), uploadId);
         String range1 = response.getHeaders().getRange();
         if (range1 != null) {
-          ByteRangeSpec range = ByteRangeSpec.parse(range1);
+          ByteRangeSpec range = JsonResumableSessionPutTask.parseAckRange(range1);
           long endOffset = range.endOffset();
           return ResumableOperationResult.incremental(endOffset);
         } else {
