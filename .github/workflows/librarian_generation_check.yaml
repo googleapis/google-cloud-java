@@ -48,7 +48,7 @@ jobs:
         persist-credentials: false
     # Version of librarian is pulled from librarian.yaml,
     # action is pinned to commit SHA to satisfy blanket security policy.
-    - uses: googleapis/librarian@0bb03333537985487d9908af3c44cbc0df92298c # v0.55.1-0.20261209211059-0bb033335379
+    - uses: googleapis/librarian@0bb03333537985487d9908af3c44cbc0df92298c # v0.55.1-0.20261209211059-0bb033335379 # zizmor: ignore[ref-version-mismatch]
     - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4.8.0
       with:
         java-version: "17"
@@ -96,7 +96,7 @@ jobs:
         fi
     - name: Create issue if previous step fails
       if: ${{ failure() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-      uses: googleapis/librarian/.github/actions/create-issue-on-failure@0bb03333537985487d9908af3c44cbc0df92298c # v0.55.1-0.20261209211059-0bb033335379
+      uses: googleapis/librarian/.github/actions/create-issue-on-failure@0bb03333537985487d9908af3c44cbc0df92298c # v0.55.1-0.20261209211059-0bb033335379 # zizmor: ignore[ref-version-mismatch]
       with:
         title: "Librarian generate diff check failed on main branch"
         body: |
