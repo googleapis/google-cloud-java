@@ -30,10 +30,10 @@ public interface CloudStorageDestinationOptionsOrBuilder
    *
    *
    * <pre>
-   * Destination bucket.
+   * Optional. The destination bucket for the inventory reports.
    * </pre>
    *
-   * <code>string bucket = 1;</code>
+   * <code>string bucket = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The bucket.
    */
@@ -43,10 +43,10 @@ public interface CloudStorageDestinationOptionsOrBuilder
    *
    *
    * <pre>
-   * Destination bucket.
+   * Optional. The destination bucket for the inventory reports.
    * </pre>
    *
-   * <code>string bucket = 1;</code>
+   * <code>string bucket = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The bytes for bucket.
    */
@@ -56,11 +56,11 @@ public interface CloudStorageDestinationOptionsOrBuilder
    *
    *
    * <pre>
-   * Destination path is the path in the bucket where the report should be
-   * generated.
+   * Optional. The destination path within the bucket where the inventory
+   * reports are stored.
    * </pre>
    *
-   * <code>string destination_path = 2;</code>
+   * <code>string destination_path = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The destinationPath.
    */
@@ -70,11 +70,11 @@ public interface CloudStorageDestinationOptionsOrBuilder
    *
    *
    * <pre>
-   * Destination path is the path in the bucket where the report should be
-   * generated.
+   * Optional. The destination path within the bucket where the inventory
+   * reports are stored.
    * </pre>
    *
-   * <code>string destination_path = 2;</code>
+   * <code>string destination_path = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The bytes for destinationPath.
    */

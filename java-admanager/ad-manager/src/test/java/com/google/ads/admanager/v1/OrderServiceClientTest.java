@@ -82,7 +82,6 @@ public class OrderServiceClientTest {
     Order expectedResponse =
         Order.newBuilder()
             .setName(OrderName.of("[NETWORK_CODE]", "[ORDER]").toString())
-            .setOrderId(1234304940)
             .setDisplayName("displayName1714148973")
             .setProgrammatic(true)
             .setTrafficker(UserName.of("[NETWORK_CODE]", "[USER]").toString())
@@ -96,7 +95,6 @@ public class OrderServiceClientTest {
             .setCurrencyCode("currencyCode1004773790")
             .setStartTime(Timestamp.newBuilder().build())
             .setEndTime(Timestamp.newBuilder().build())
-            .setUnlimitedEndTime(true)
             .setEndTimeUnlimited(true)
             .setExternalOrderId(-1332092512)
             .setArchived(true)
@@ -157,7 +155,6 @@ public class OrderServiceClientTest {
     Order expectedResponse =
         Order.newBuilder()
             .setName(OrderName.of("[NETWORK_CODE]", "[ORDER]").toString())
-            .setOrderId(1234304940)
             .setDisplayName("displayName1714148973")
             .setProgrammatic(true)
             .setTrafficker(UserName.of("[NETWORK_CODE]", "[USER]").toString())
@@ -171,7 +168,6 @@ public class OrderServiceClientTest {
             .setCurrencyCode("currencyCode1004773790")
             .setStartTime(Timestamp.newBuilder().build())
             .setEndTime(Timestamp.newBuilder().build())
-            .setUnlimitedEndTime(true)
             .setEndTimeUnlimited(true)
             .setExternalOrderId(-1332092512)
             .setArchived(true)
@@ -590,96 +586,6 @@ public class OrderServiceClientTest {
   }
 
   @Test
-  public void batchApproveAndOverbookOrdersTest() throws Exception {
-    BatchApproveAndOverbookOrdersResponse expectedResponse =
-        BatchApproveAndOverbookOrdersResponse.newBuilder().build();
-    mockService.addResponse(expectedResponse);
-
-    NetworkName parent = NetworkName.of("[NETWORK_CODE]");
-    List<String> names = new ArrayList<>();
-
-    BatchApproveAndOverbookOrdersResponse actualResponse =
-        client.batchApproveAndOverbookOrders(parent, names);
-    Assert.assertEquals(expectedResponse, actualResponse);
-
-    List<String> actualRequests = mockService.getRequestPaths();
-    Assert.assertEquals(1, actualRequests.size());
-
-    String apiClientHeaderKey =
-        mockService
-            .getRequestHeaders()
-            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
-            .iterator()
-            .next();
-    Assert.assertTrue(
-        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
-            .matcher(apiClientHeaderKey)
-            .matches());
-  }
-
-  @Test
-  public void batchApproveAndOverbookOrdersExceptionTest() throws Exception {
-    ApiException exception =
-        ApiExceptionFactory.createException(
-            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
-    mockService.addException(exception);
-
-    try {
-      NetworkName parent = NetworkName.of("[NETWORK_CODE]");
-      List<String> names = new ArrayList<>();
-      client.batchApproveAndOverbookOrders(parent, names);
-      Assert.fail("No exception raised");
-    } catch (InvalidArgumentException e) {
-      // Expected exception.
-    }
-  }
-
-  @Test
-  public void batchApproveAndOverbookOrdersTest2() throws Exception {
-    BatchApproveAndOverbookOrdersResponse expectedResponse =
-        BatchApproveAndOverbookOrdersResponse.newBuilder().build();
-    mockService.addResponse(expectedResponse);
-
-    String parent = "networks/network-5450";
-    List<String> names = new ArrayList<>();
-
-    BatchApproveAndOverbookOrdersResponse actualResponse =
-        client.batchApproveAndOverbookOrders(parent, names);
-    Assert.assertEquals(expectedResponse, actualResponse);
-
-    List<String> actualRequests = mockService.getRequestPaths();
-    Assert.assertEquals(1, actualRequests.size());
-
-    String apiClientHeaderKey =
-        mockService
-            .getRequestHeaders()
-            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
-            .iterator()
-            .next();
-    Assert.assertTrue(
-        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
-            .matcher(apiClientHeaderKey)
-            .matches());
-  }
-
-  @Test
-  public void batchApproveAndOverbookOrdersExceptionTest2() throws Exception {
-    ApiException exception =
-        ApiExceptionFactory.createException(
-            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
-    mockService.addException(exception);
-
-    try {
-      String parent = "networks/network-5450";
-      List<String> names = new ArrayList<>();
-      client.batchApproveAndOverbookOrders(parent, names);
-      Assert.fail("No exception raised");
-    } catch (InvalidArgumentException e) {
-      // Expected exception.
-    }
-  }
-
-  @Test
   public void batchSubmitOrdersForApprovalTest() throws Exception {
     BatchSubmitOrdersForApprovalResponse expectedResponse =
         BatchSubmitOrdersForApprovalResponse.newBuilder().build();
@@ -763,96 +669,6 @@ public class OrderServiceClientTest {
       String parent = "networks/network-5450";
       List<String> names = new ArrayList<>();
       client.batchSubmitOrdersForApproval(parent, names);
-      Assert.fail("No exception raised");
-    } catch (InvalidArgumentException e) {
-      // Expected exception.
-    }
-  }
-
-  @Test
-  public void batchSubmitOrdersForApprovalAndOverbookTest() throws Exception {
-    BatchSubmitOrdersForApprovalAndOverbookResponse expectedResponse =
-        BatchSubmitOrdersForApprovalAndOverbookResponse.newBuilder().build();
-    mockService.addResponse(expectedResponse);
-
-    NetworkName parent = NetworkName.of("[NETWORK_CODE]");
-    List<String> names = new ArrayList<>();
-
-    BatchSubmitOrdersForApprovalAndOverbookResponse actualResponse =
-        client.batchSubmitOrdersForApprovalAndOverbook(parent, names);
-    Assert.assertEquals(expectedResponse, actualResponse);
-
-    List<String> actualRequests = mockService.getRequestPaths();
-    Assert.assertEquals(1, actualRequests.size());
-
-    String apiClientHeaderKey =
-        mockService
-            .getRequestHeaders()
-            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
-            .iterator()
-            .next();
-    Assert.assertTrue(
-        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
-            .matcher(apiClientHeaderKey)
-            .matches());
-  }
-
-  @Test
-  public void batchSubmitOrdersForApprovalAndOverbookExceptionTest() throws Exception {
-    ApiException exception =
-        ApiExceptionFactory.createException(
-            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
-    mockService.addException(exception);
-
-    try {
-      NetworkName parent = NetworkName.of("[NETWORK_CODE]");
-      List<String> names = new ArrayList<>();
-      client.batchSubmitOrdersForApprovalAndOverbook(parent, names);
-      Assert.fail("No exception raised");
-    } catch (InvalidArgumentException e) {
-      // Expected exception.
-    }
-  }
-
-  @Test
-  public void batchSubmitOrdersForApprovalAndOverbookTest2() throws Exception {
-    BatchSubmitOrdersForApprovalAndOverbookResponse expectedResponse =
-        BatchSubmitOrdersForApprovalAndOverbookResponse.newBuilder().build();
-    mockService.addResponse(expectedResponse);
-
-    String parent = "networks/network-5450";
-    List<String> names = new ArrayList<>();
-
-    BatchSubmitOrdersForApprovalAndOverbookResponse actualResponse =
-        client.batchSubmitOrdersForApprovalAndOverbook(parent, names);
-    Assert.assertEquals(expectedResponse, actualResponse);
-
-    List<String> actualRequests = mockService.getRequestPaths();
-    Assert.assertEquals(1, actualRequests.size());
-
-    String apiClientHeaderKey =
-        mockService
-            .getRequestHeaders()
-            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
-            .iterator()
-            .next();
-    Assert.assertTrue(
-        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
-            .matcher(apiClientHeaderKey)
-            .matches());
-  }
-
-  @Test
-  public void batchSubmitOrdersForApprovalAndOverbookExceptionTest2() throws Exception {
-    ApiException exception =
-        ApiExceptionFactory.createException(
-            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
-    mockService.addException(exception);
-
-    try {
-      String parent = "networks/network-5450";
-      List<String> names = new ArrayList<>();
-      client.batchSubmitOrdersForApprovalAndOverbook(parent, names);
       Assert.fail("No exception raised");
     } catch (InvalidArgumentException e) {
       // Expected exception.
@@ -1117,96 +933,6 @@ public class OrderServiceClientTest {
       String parent = "networks/network-5450";
       List<String> names = new ArrayList<>();
       client.batchResumeOrders(parent, names);
-      Assert.fail("No exception raised");
-    } catch (InvalidArgumentException e) {
-      // Expected exception.
-    }
-  }
-
-  @Test
-  public void batchResumeAndOverbookOrdersTest() throws Exception {
-    BatchResumeAndOverbookOrdersResponse expectedResponse =
-        BatchResumeAndOverbookOrdersResponse.newBuilder().build();
-    mockService.addResponse(expectedResponse);
-
-    NetworkName parent = NetworkName.of("[NETWORK_CODE]");
-    List<String> names = new ArrayList<>();
-
-    BatchResumeAndOverbookOrdersResponse actualResponse =
-        client.batchResumeAndOverbookOrders(parent, names);
-    Assert.assertEquals(expectedResponse, actualResponse);
-
-    List<String> actualRequests = mockService.getRequestPaths();
-    Assert.assertEquals(1, actualRequests.size());
-
-    String apiClientHeaderKey =
-        mockService
-            .getRequestHeaders()
-            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
-            .iterator()
-            .next();
-    Assert.assertTrue(
-        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
-            .matcher(apiClientHeaderKey)
-            .matches());
-  }
-
-  @Test
-  public void batchResumeAndOverbookOrdersExceptionTest() throws Exception {
-    ApiException exception =
-        ApiExceptionFactory.createException(
-            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
-    mockService.addException(exception);
-
-    try {
-      NetworkName parent = NetworkName.of("[NETWORK_CODE]");
-      List<String> names = new ArrayList<>();
-      client.batchResumeAndOverbookOrders(parent, names);
-      Assert.fail("No exception raised");
-    } catch (InvalidArgumentException e) {
-      // Expected exception.
-    }
-  }
-
-  @Test
-  public void batchResumeAndOverbookOrdersTest2() throws Exception {
-    BatchResumeAndOverbookOrdersResponse expectedResponse =
-        BatchResumeAndOverbookOrdersResponse.newBuilder().build();
-    mockService.addResponse(expectedResponse);
-
-    String parent = "networks/network-5450";
-    List<String> names = new ArrayList<>();
-
-    BatchResumeAndOverbookOrdersResponse actualResponse =
-        client.batchResumeAndOverbookOrders(parent, names);
-    Assert.assertEquals(expectedResponse, actualResponse);
-
-    List<String> actualRequests = mockService.getRequestPaths();
-    Assert.assertEquals(1, actualRequests.size());
-
-    String apiClientHeaderKey =
-        mockService
-            .getRequestHeaders()
-            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
-            .iterator()
-            .next();
-    Assert.assertTrue(
-        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
-            .matcher(apiClientHeaderKey)
-            .matches());
-  }
-
-  @Test
-  public void batchResumeAndOverbookOrdersExceptionTest2() throws Exception {
-    ApiException exception =
-        ApiExceptionFactory.createException(
-            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
-    mockService.addException(exception);
-
-    try {
-      String parent = "networks/network-5450";
-      List<String> names = new ArrayList<>();
-      client.batchResumeAndOverbookOrders(parent, names);
       Assert.fail("No exception raised");
     } catch (InvalidArgumentException e) {
       // Expected exception.

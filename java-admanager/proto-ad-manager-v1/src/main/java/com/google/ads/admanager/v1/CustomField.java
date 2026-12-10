@@ -133,51 +133,6 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
     }
   }
 
-  public static final int CUSTOM_FIELD_ID_FIELD_NUMBER = 2;
-  private long customFieldId_ = 0L;
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: Unique ID of the CustomField.
-   * </pre>
-   *
-   * <code>
-   * optional int64 custom_field_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.CustomField.custom_field_id is deprecated. See
-   *     google/ads/admanager/v1/custom_field_messages.proto;l=44
-   * @return Whether the customFieldId field is set.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public boolean hasCustomFieldId() {
-    return ((bitField0_ & 0x00000001) != 0);
-  }
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: Unique ID of the CustomField.
-   * </pre>
-   *
-   * <code>
-   * optional int64 custom_field_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.CustomField.custom_field_id is deprecated. See
-   *     google/ads/admanager/v1/custom_field_messages.proto;l=44
-   * @return The customFieldId.
-   */
-  @java.lang.Override
-  @java.lang.Deprecated
-  public long getCustomFieldId() {
-    return customFieldId_;
-  }
-
   public static final int DISPLAY_NAME_FIELD_NUMBER = 3;
 
   @SuppressWarnings("serial")
@@ -196,7 +151,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasDisplayName() {
-    return ((bitField0_ & 0x00000002) != 0);
+    return ((bitField0_ & 0x00000001) != 0);
   }
 
   /**
@@ -266,7 +221,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasDescription() {
-    return ((bitField0_ & 0x00000004) != 0);
+    return ((bitField0_ & 0x00000002) != 0);
   }
 
   /**
@@ -337,7 +292,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasStatus() {
-    return ((bitField0_ & 0x00000008) != 0);
+    return ((bitField0_ & 0x00000004) != 0);
   }
 
   /**
@@ -398,7 +353,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasEntityType() {
-    return ((bitField0_ & 0x00000010) != 0);
+    return ((bitField0_ & 0x00000008) != 0);
   }
 
   /**
@@ -461,7 +416,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasDataType() {
-    return ((bitField0_ & 0x00000020) != 0);
+    return ((bitField0_ & 0x00000010) != 0);
   }
 
   /**
@@ -523,7 +478,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasVisibility() {
-    return ((bitField0_ & 0x00000040) != 0);
+    return ((bitField0_ & 0x00000020) != 0);
   }
 
   /**
@@ -682,24 +637,21 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
       com.google.protobuf.GeneratedMessage.writeString(output, 1, name_);
     }
     if (((bitField0_ & 0x00000001) != 0)) {
-      output.writeInt64(2, customFieldId_);
-    }
-    if (((bitField0_ & 0x00000002) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 3, displayName_);
     }
-    if (((bitField0_ & 0x00000004) != 0)) {
+    if (((bitField0_ & 0x00000002) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 4, description_);
     }
-    if (((bitField0_ & 0x00000008) != 0)) {
+    if (((bitField0_ & 0x00000004) != 0)) {
       output.writeEnum(5, status_);
     }
-    if (((bitField0_ & 0x00000010) != 0)) {
+    if (((bitField0_ & 0x00000008) != 0)) {
       output.writeEnum(7, entityType_);
     }
-    if (((bitField0_ & 0x00000020) != 0)) {
+    if (((bitField0_ & 0x00000010) != 0)) {
       output.writeEnum(8, dataType_);
     }
-    if (((bitField0_ & 0x00000040) != 0)) {
+    if (((bitField0_ & 0x00000020) != 0)) {
       output.writeEnum(9, visibility_);
     }
     for (int i = 0; i < options_.size(); i++) {
@@ -718,24 +670,21 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
       size += com.google.protobuf.GeneratedMessage.computeStringSize(1, name_);
     }
     if (((bitField0_ & 0x00000001) != 0)) {
-      size += com.google.protobuf.CodedOutputStream.computeInt64Size(2, customFieldId_);
-    }
-    if (((bitField0_ & 0x00000002) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(3, displayName_);
     }
-    if (((bitField0_ & 0x00000004) != 0)) {
+    if (((bitField0_ & 0x00000002) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(4, description_);
     }
-    if (((bitField0_ & 0x00000008) != 0)) {
+    if (((bitField0_ & 0x00000004) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeEnumSize(5, status_);
     }
-    if (((bitField0_ & 0x00000010) != 0)) {
+    if (((bitField0_ & 0x00000008) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeEnumSize(7, entityType_);
     }
-    if (((bitField0_ & 0x00000020) != 0)) {
+    if (((bitField0_ & 0x00000010) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeEnumSize(8, dataType_);
     }
-    if (((bitField0_ & 0x00000040) != 0)) {
+    if (((bitField0_ & 0x00000020) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeEnumSize(9, visibility_);
     }
     for (int i = 0; i < options_.size(); i++) {
@@ -757,10 +706,6 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
     com.google.ads.admanager.v1.CustomField other = (com.google.ads.admanager.v1.CustomField) obj;
 
     if (!getName().equals(other.getName())) return false;
-    if (hasCustomFieldId() != other.hasCustomFieldId()) return false;
-    if (hasCustomFieldId()) {
-      if (getCustomFieldId() != other.getCustomFieldId()) return false;
-    }
     if (hasDisplayName() != other.hasDisplayName()) return false;
     if (hasDisplayName()) {
       if (!getDisplayName().equals(other.getDisplayName())) return false;
@@ -799,10 +744,6 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
     hash = (19 * hash) + getDescriptor().hashCode();
     hash = (37 * hash) + NAME_FIELD_NUMBER;
     hash = (53 * hash) + getName().hashCode();
-    if (hasCustomFieldId()) {
-      hash = (37 * hash) + CUSTOM_FIELD_ID_FIELD_NUMBER;
-      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(getCustomFieldId());
-    }
     if (hasDisplayName()) {
       hash = (37 * hash) + DISPLAY_NAME_FIELD_NUMBER;
       hash = (53 * hash) + getDisplayName().hashCode();
@@ -972,7 +913,6 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
       super.clear();
       bitField0_ = 0;
       name_ = "";
-      customFieldId_ = 0L;
       displayName_ = "";
       description_ = "";
       status_ = 0;
@@ -985,7 +925,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
         options_ = null;
         optionsBuilder_.clear();
       }
-      bitField0_ = (bitField0_ & ~0x00000100);
+      bitField0_ = (bitField0_ & ~0x00000080);
       return this;
     }
 
@@ -1023,9 +963,9 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
 
     private void buildPartialRepeatedFields(com.google.ads.admanager.v1.CustomField result) {
       if (optionsBuilder_ == null) {
-        if (((bitField0_ & 0x00000100) != 0)) {
+        if (((bitField0_ & 0x00000080) != 0)) {
           options_ = java.util.Collections.unmodifiableList(options_);
-          bitField0_ = (bitField0_ & ~0x00000100);
+          bitField0_ = (bitField0_ & ~0x00000080);
         }
         result.options_ = options_;
       } else {
@@ -1040,32 +980,28 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
       }
       int to_bitField0_ = 0;
       if (((from_bitField0_ & 0x00000002) != 0)) {
-        result.customFieldId_ = customFieldId_;
+        result.displayName_ = displayName_;
         to_bitField0_ |= 0x00000001;
       }
       if (((from_bitField0_ & 0x00000004) != 0)) {
-        result.displayName_ = displayName_;
+        result.description_ = description_;
         to_bitField0_ |= 0x00000002;
       }
       if (((from_bitField0_ & 0x00000008) != 0)) {
-        result.description_ = description_;
+        result.status_ = status_;
         to_bitField0_ |= 0x00000004;
       }
       if (((from_bitField0_ & 0x00000010) != 0)) {
-        result.status_ = status_;
+        result.entityType_ = entityType_;
         to_bitField0_ |= 0x00000008;
       }
       if (((from_bitField0_ & 0x00000020) != 0)) {
-        result.entityType_ = entityType_;
+        result.dataType_ = dataType_;
         to_bitField0_ |= 0x00000010;
       }
       if (((from_bitField0_ & 0x00000040) != 0)) {
-        result.dataType_ = dataType_;
-        to_bitField0_ |= 0x00000020;
-      }
-      if (((from_bitField0_ & 0x00000080) != 0)) {
         result.visibility_ = visibility_;
-        to_bitField0_ |= 0x00000040;
+        to_bitField0_ |= 0x00000020;
       }
       result.bitField0_ |= to_bitField0_;
     }
@@ -1087,17 +1023,14 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
         bitField0_ |= 0x00000001;
         onChanged();
       }
-      if (other.hasCustomFieldId()) {
-        setCustomFieldId(other.getCustomFieldId());
-      }
       if (other.hasDisplayName()) {
         displayName_ = other.displayName_;
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000002;
         onChanged();
       }
       if (other.hasDescription()) {
         description_ = other.description_;
-        bitField0_ |= 0x00000008;
+        bitField0_ |= 0x00000004;
         onChanged();
       }
       if (other.hasStatus()) {
@@ -1116,7 +1049,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
         if (!other.options_.isEmpty()) {
           if (options_.isEmpty()) {
             options_ = other.options_;
-            bitField0_ = (bitField0_ & ~0x00000100);
+            bitField0_ = (bitField0_ & ~0x00000080);
           } else {
             ensureOptionsIsMutable();
             options_.addAll(other.options_);
@@ -1129,7 +1062,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
             optionsBuilder_.dispose();
             optionsBuilder_ = null;
             options_ = other.options_;
-            bitField0_ = (bitField0_ & ~0x00000100);
+            bitField0_ = (bitField0_ & ~0x00000080);
             optionsBuilder_ =
                 com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
                     ? internalGetOptionsFieldBuilder()
@@ -1171,46 +1104,40 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
                 bitField0_ |= 0x00000001;
                 break;
               } // case 10
-            case 16:
-              {
-                customFieldId_ = input.readInt64();
-                bitField0_ |= 0x00000002;
-                break;
-              } // case 16
             case 26:
               {
                 displayName_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000004;
+                bitField0_ |= 0x00000002;
                 break;
               } // case 26
             case 34:
               {
                 description_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000008;
+                bitField0_ |= 0x00000004;
                 break;
               } // case 34
             case 40:
               {
                 status_ = input.readEnum();
-                bitField0_ |= 0x00000010;
+                bitField0_ |= 0x00000008;
                 break;
               } // case 40
             case 56:
               {
                 entityType_ = input.readEnum();
-                bitField0_ |= 0x00000020;
+                bitField0_ |= 0x00000010;
                 break;
               } // case 56
             case 64:
               {
                 dataType_ = input.readEnum();
-                bitField0_ |= 0x00000040;
+                bitField0_ |= 0x00000020;
                 break;
               } // case 64
             case 72:
               {
                 visibility_ = input.readEnum();
-                bitField0_ |= 0x00000080;
+                bitField0_ |= 0x00000040;
                 break;
               } // case 72
             case 82:
@@ -1361,98 +1288,6 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
       return this;
     }
 
-    private long customFieldId_;
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: Unique ID of the CustomField.
-     * </pre>
-     *
-     * <code>
-     * optional int64 custom_field_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.CustomField.custom_field_id is deprecated. See
-     *     google/ads/admanager/v1/custom_field_messages.proto;l=44
-     * @return Whether the customFieldId field is set.
-     */
-    @java.lang.Override
-    @java.lang.Deprecated
-    public boolean hasCustomFieldId() {
-      return ((bitField0_ & 0x00000002) != 0);
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: Unique ID of the CustomField.
-     * </pre>
-     *
-     * <code>
-     * optional int64 custom_field_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.CustomField.custom_field_id is deprecated. See
-     *     google/ads/admanager/v1/custom_field_messages.proto;l=44
-     * @return The customFieldId.
-     */
-    @java.lang.Override
-    @java.lang.Deprecated
-    public long getCustomFieldId() {
-      return customFieldId_;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: Unique ID of the CustomField.
-     * </pre>
-     *
-     * <code>
-     * optional int64 custom_field_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.CustomField.custom_field_id is deprecated. See
-     *     google/ads/admanager/v1/custom_field_messages.proto;l=44
-     * @param value The customFieldId to set.
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder setCustomFieldId(long value) {
-
-      customFieldId_ = value;
-      bitField0_ |= 0x00000002;
-      onChanged();
-      return this;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Output only. Deprecated: Unique ID of the CustomField.
-     * </pre>
-     *
-     * <code>
-     * optional int64 custom_field_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-     * </code>
-     *
-     * @deprecated google.ads.admanager.v1.CustomField.custom_field_id is deprecated. See
-     *     google/ads/admanager/v1/custom_field_messages.proto;l=44
-     * @return This builder for chaining.
-     */
-    @java.lang.Deprecated
-    public Builder clearCustomFieldId() {
-      bitField0_ = (bitField0_ & ~0x00000002);
-      customFieldId_ = 0L;
-      onChanged();
-      return this;
-    }
-
     private java.lang.Object displayName_ = "";
 
     /**
@@ -1467,7 +1302,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
      * @return Whether the displayName field is set.
      */
     public boolean hasDisplayName() {
-      return ((bitField0_ & 0x00000004) != 0);
+      return ((bitField0_ & 0x00000002) != 0);
     }
 
     /**
@@ -1533,7 +1368,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       displayName_ = value;
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
@@ -1551,7 +1386,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearDisplayName() {
       displayName_ = getDefaultInstance().getDisplayName();
-      bitField0_ = (bitField0_ & ~0x00000004);
+      bitField0_ = (bitField0_ & ~0x00000002);
       onChanged();
       return this;
     }
@@ -1574,7 +1409,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       displayName_ = value;
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000002;
       onChanged();
       return this;
     }
@@ -1594,7 +1429,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
      * @return Whether the description field is set.
      */
     public boolean hasDescription() {
-      return ((bitField0_ & 0x00000008) != 0);
+      return ((bitField0_ & 0x00000004) != 0);
     }
 
     /**
@@ -1663,7 +1498,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       description_ = value;
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000004;
       onChanged();
       return this;
     }
@@ -1682,7 +1517,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearDescription() {
       description_ = getDefaultInstance().getDescription();
-      bitField0_ = (bitField0_ & ~0x00000008);
+      bitField0_ = (bitField0_ & ~0x00000004);
       onChanged();
       return this;
     }
@@ -1706,7 +1541,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       description_ = value;
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000004;
       onChanged();
       return this;
     }
@@ -1728,7 +1563,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasStatus() {
-      return ((bitField0_ & 0x00000010) != 0);
+      return ((bitField0_ & 0x00000008) != 0);
     }
 
     /**
@@ -1765,7 +1600,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
      */
     public Builder setStatusValue(int value) {
       status_ = value;
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
       onChanged();
       return this;
     }
@@ -1811,7 +1646,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
       if (value == null) {
         throw new NullPointerException();
       }
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000008;
       status_ = value.getNumber();
       onChanged();
       return this;
@@ -1831,7 +1666,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearStatus() {
-      bitField0_ = (bitField0_ & ~0x00000010);
+      bitField0_ = (bitField0_ & ~0x00000008);
       status_ = 0;
       onChanged();
       return this;
@@ -1854,7 +1689,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasEntityType() {
-      return ((bitField0_ & 0x00000020) != 0);
+      return ((bitField0_ & 0x00000010) != 0);
     }
 
     /**
@@ -1891,7 +1726,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
      */
     public Builder setEntityTypeValue(int value) {
       entityType_ = value;
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000010;
       onChanged();
       return this;
     }
@@ -1939,7 +1774,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
       if (value == null) {
         throw new NullPointerException();
       }
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000010;
       entityType_ = value.getNumber();
       onChanged();
       return this;
@@ -1959,7 +1794,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearEntityType() {
-      bitField0_ = (bitField0_ & ~0x00000020);
+      bitField0_ = (bitField0_ & ~0x00000010);
       entityType_ = 0;
       onChanged();
       return this;
@@ -1982,7 +1817,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasDataType() {
-      return ((bitField0_ & 0x00000040) != 0);
+      return ((bitField0_ & 0x00000020) != 0);
     }
 
     /**
@@ -2019,7 +1854,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
      */
     public Builder setDataTypeValue(int value) {
       dataType_ = value;
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000020;
       onChanged();
       return this;
     }
@@ -2066,7 +1901,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
       if (value == null) {
         throw new NullPointerException();
       }
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000020;
       dataType_ = value.getNumber();
       onChanged();
       return this;
@@ -2086,7 +1921,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearDataType() {
-      bitField0_ = (bitField0_ & ~0x00000040);
+      bitField0_ = (bitField0_ & ~0x00000020);
       dataType_ = 0;
       onChanged();
       return this;
@@ -2109,7 +1944,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasVisibility() {
-      return ((bitField0_ & 0x00000080) != 0);
+      return ((bitField0_ & 0x00000040) != 0);
     }
 
     /**
@@ -2146,7 +1981,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
      */
     public Builder setVisibilityValue(int value) {
       visibility_ = value;
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000040;
       onChanged();
       return this;
     }
@@ -2194,7 +2029,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
       if (value == null) {
         throw new NullPointerException();
       }
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000040;
       visibility_ = value.getNumber();
       onChanged();
       return this;
@@ -2214,7 +2049,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearVisibility() {
-      bitField0_ = (bitField0_ & ~0x00000080);
+      bitField0_ = (bitField0_ & ~0x00000040);
       visibility_ = 0;
       onChanged();
       return this;
@@ -2224,9 +2059,9 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
         java.util.Collections.emptyList();
 
     private void ensureOptionsIsMutable() {
-      if (!((bitField0_ & 0x00000100) != 0)) {
+      if (!((bitField0_ & 0x00000080) != 0)) {
         options_ = new java.util.ArrayList<com.google.ads.admanager.v1.CustomFieldOption>(options_);
-        bitField0_ |= 0x00000100;
+        bitField0_ |= 0x00000080;
       }
     }
 
@@ -2496,7 +2331,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
     public Builder clearOptions() {
       if (optionsBuilder_ == null) {
         options_ = java.util.Collections.emptyList();
-        bitField0_ = (bitField0_ & ~0x00000100);
+        bitField0_ = (bitField0_ & ~0x00000080);
         onChanged();
       } else {
         optionsBuilder_.clear();
@@ -2653,7 +2488,7 @@ public final class CustomField extends com.google.protobuf.GeneratedMessage
                 com.google.ads.admanager.v1.CustomFieldOption,
                 com.google.ads.admanager.v1.CustomFieldOption.Builder,
                 com.google.ads.admanager.v1.CustomFieldOptionOrBuilder>(
-                options_, ((bitField0_ & 0x00000100) != 0), getParentForChildren(), isClean());
+                options_, ((bitField0_ & 0x00000080) != 0), getParentForChildren(), isClean());
         options_ = null;
       }
       return optionsBuilder_;

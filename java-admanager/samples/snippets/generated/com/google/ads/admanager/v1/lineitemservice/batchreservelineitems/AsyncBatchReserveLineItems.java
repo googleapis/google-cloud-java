@@ -41,6 +41,7 @@ public class AsyncBatchReserveLineItems {
           BatchReserveLineItemsRequest.newBuilder()
               .setParent(NetworkName.of("[NETWORK_CODE]").toString())
               .addAllNames(new ArrayList<String>())
+              .setAllowOverbook(true)
               .build();
       ApiFuture<BatchReserveLineItemsResponse> future =
           lineItemServiceClient.batchReserveLineItemsCallable().futureCall(request);

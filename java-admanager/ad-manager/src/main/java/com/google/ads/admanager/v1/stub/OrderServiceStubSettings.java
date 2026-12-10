@@ -18,8 +18,6 @@ package com.google.ads.admanager.v1.stub;
 
 import static com.google.ads.admanager.v1.OrderServiceClient.ListOrdersPagedResponse;
 
-import com.google.ads.admanager.v1.BatchApproveAndOverbookOrdersRequest;
-import com.google.ads.admanager.v1.BatchApproveAndOverbookOrdersResponse;
 import com.google.ads.admanager.v1.BatchApproveOrdersRequest;
 import com.google.ads.admanager.v1.BatchApproveOrdersResponse;
 import com.google.ads.admanager.v1.BatchApproveOrdersWithoutReservationRequest;
@@ -36,16 +34,12 @@ import com.google.ads.admanager.v1.BatchDisapproveOrdersWithoutReservationChange
 import com.google.ads.admanager.v1.BatchDisapproveOrdersWithoutReservationChangesResponse;
 import com.google.ads.admanager.v1.BatchPauseOrdersRequest;
 import com.google.ads.admanager.v1.BatchPauseOrdersResponse;
-import com.google.ads.admanager.v1.BatchResumeAndOverbookOrdersRequest;
-import com.google.ads.admanager.v1.BatchResumeAndOverbookOrdersResponse;
 import com.google.ads.admanager.v1.BatchResumeOrdersRequest;
 import com.google.ads.admanager.v1.BatchResumeOrdersResponse;
 import com.google.ads.admanager.v1.BatchRetractOrdersRequest;
 import com.google.ads.admanager.v1.BatchRetractOrdersResponse;
 import com.google.ads.admanager.v1.BatchRetractOrdersWithoutReservationChangesRequest;
 import com.google.ads.admanager.v1.BatchRetractOrdersWithoutReservationChangesResponse;
-import com.google.ads.admanager.v1.BatchSubmitOrdersForApprovalAndOverbookRequest;
-import com.google.ads.admanager.v1.BatchSubmitOrdersForApprovalAndOverbookResponse;
 import com.google.ads.admanager.v1.BatchSubmitOrdersForApprovalRequest;
 import com.google.ads.admanager.v1.BatchSubmitOrdersForApprovalResponse;
 import com.google.ads.admanager.v1.BatchSubmitOrdersForApprovalWithoutReservationChangesRequest;
@@ -107,8 +101,8 @@ import org.jspecify.annotations.Nullable;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getOrder:
  *
  * <pre>{@code
@@ -138,9 +132,8 @@ import org.jspecify.annotations.Nullable;
  * OrderServiceStubSettings orderServiceSettings = orderServiceSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  */
 @NullMarked
 @Generated("by gapic-generator-java")
@@ -163,15 +156,8 @@ public class OrderServiceStubSettings extends StubSettings<OrderServiceStubSetti
   private final UnaryCallSettings<BatchApproveOrdersRequest, BatchApproveOrdersResponse>
       batchApproveOrdersSettings;
   private final UnaryCallSettings<
-          BatchApproveAndOverbookOrdersRequest, BatchApproveAndOverbookOrdersResponse>
-      batchApproveAndOverbookOrdersSettings;
-  private final UnaryCallSettings<
           BatchSubmitOrdersForApprovalRequest, BatchSubmitOrdersForApprovalResponse>
       batchSubmitOrdersForApprovalSettings;
-  private final UnaryCallSettings<
-          BatchSubmitOrdersForApprovalAndOverbookRequest,
-          BatchSubmitOrdersForApprovalAndOverbookResponse>
-      batchSubmitOrdersForApprovalAndOverbookSettings;
   private final UnaryCallSettings<
           BatchSubmitOrdersForApprovalWithoutReservationChangesRequest,
           BatchSubmitOrdersForApprovalWithoutReservationChangesResponse>
@@ -180,9 +166,6 @@ public class OrderServiceStubSettings extends StubSettings<OrderServiceStubSetti
       batchPauseOrdersSettings;
   private final UnaryCallSettings<BatchResumeOrdersRequest, BatchResumeOrdersResponse>
       batchResumeOrdersSettings;
-  private final UnaryCallSettings<
-          BatchResumeAndOverbookOrdersRequest, BatchResumeAndOverbookOrdersResponse>
-      batchResumeAndOverbookOrdersSettings;
   private final UnaryCallSettings<
           BatchApproveOrdersWithoutReservationRequest, BatchApproveOrdersWithoutReservationResponse>
       batchApproveOrdersWithoutReservationSettings;
@@ -285,28 +268,11 @@ public class OrderServiceStubSettings extends StubSettings<OrderServiceStubSetti
     return batchApproveOrdersSettings;
   }
 
-  /** Returns the object with the settings used for calls to batchApproveAndOverbookOrders. */
-  public UnaryCallSettings<
-          BatchApproveAndOverbookOrdersRequest, BatchApproveAndOverbookOrdersResponse>
-      batchApproveAndOverbookOrdersSettings() {
-    return batchApproveAndOverbookOrdersSettings;
-  }
-
   /** Returns the object with the settings used for calls to batchSubmitOrdersForApproval. */
   public UnaryCallSettings<
           BatchSubmitOrdersForApprovalRequest, BatchSubmitOrdersForApprovalResponse>
       batchSubmitOrdersForApprovalSettings() {
     return batchSubmitOrdersForApprovalSettings;
-  }
-
-  /**
-   * Returns the object with the settings used for calls to batchSubmitOrdersForApprovalAndOverbook.
-   */
-  public UnaryCallSettings<
-          BatchSubmitOrdersForApprovalAndOverbookRequest,
-          BatchSubmitOrdersForApprovalAndOverbookResponse>
-      batchSubmitOrdersForApprovalAndOverbookSettings() {
-    return batchSubmitOrdersForApprovalAndOverbookSettings;
   }
 
   /**
@@ -330,13 +296,6 @@ public class OrderServiceStubSettings extends StubSettings<OrderServiceStubSetti
   public UnaryCallSettings<BatchResumeOrdersRequest, BatchResumeOrdersResponse>
       batchResumeOrdersSettings() {
     return batchResumeOrdersSettings;
-  }
-
-  /** Returns the object with the settings used for calls to batchResumeAndOverbookOrders. */
-  public UnaryCallSettings<
-          BatchResumeAndOverbookOrdersRequest, BatchResumeAndOverbookOrdersResponse>
-      batchResumeAndOverbookOrdersSettings() {
-    return batchResumeAndOverbookOrdersSettings;
   }
 
   /**
@@ -487,18 +446,12 @@ public class OrderServiceStubSettings extends StubSettings<OrderServiceStubSetti
     batchCreateOrdersSettings = settingsBuilder.batchCreateOrdersSettings().build();
     batchUpdateOrdersSettings = settingsBuilder.batchUpdateOrdersSettings().build();
     batchApproveOrdersSettings = settingsBuilder.batchApproveOrdersSettings().build();
-    batchApproveAndOverbookOrdersSettings =
-        settingsBuilder.batchApproveAndOverbookOrdersSettings().build();
     batchSubmitOrdersForApprovalSettings =
         settingsBuilder.batchSubmitOrdersForApprovalSettings().build();
-    batchSubmitOrdersForApprovalAndOverbookSettings =
-        settingsBuilder.batchSubmitOrdersForApprovalAndOverbookSettings().build();
     batchSubmitOrdersForApprovalWithoutReservationChangesSettings =
         settingsBuilder.batchSubmitOrdersForApprovalWithoutReservationChangesSettings().build();
     batchPauseOrdersSettings = settingsBuilder.batchPauseOrdersSettings().build();
     batchResumeOrdersSettings = settingsBuilder.batchResumeOrdersSettings().build();
-    batchResumeAndOverbookOrdersSettings =
-        settingsBuilder.batchResumeAndOverbookOrdersSettings().build();
     batchApproveOrdersWithoutReservationSettings =
         settingsBuilder.batchApproveOrdersWithoutReservationSettings().build();
     batchArchiveOrdersSettings = settingsBuilder.batchArchiveOrdersSettings().build();
@@ -535,15 +488,8 @@ public class OrderServiceStubSettings extends StubSettings<OrderServiceStubSetti
     private final UnaryCallSettings.Builder<BatchApproveOrdersRequest, BatchApproveOrdersResponse>
         batchApproveOrdersSettings;
     private final UnaryCallSettings.Builder<
-            BatchApproveAndOverbookOrdersRequest, BatchApproveAndOverbookOrdersResponse>
-        batchApproveAndOverbookOrdersSettings;
-    private final UnaryCallSettings.Builder<
             BatchSubmitOrdersForApprovalRequest, BatchSubmitOrdersForApprovalResponse>
         batchSubmitOrdersForApprovalSettings;
-    private final UnaryCallSettings.Builder<
-            BatchSubmitOrdersForApprovalAndOverbookRequest,
-            BatchSubmitOrdersForApprovalAndOverbookResponse>
-        batchSubmitOrdersForApprovalAndOverbookSettings;
     private final UnaryCallSettings.Builder<
             BatchSubmitOrdersForApprovalWithoutReservationChangesRequest,
             BatchSubmitOrdersForApprovalWithoutReservationChangesResponse>
@@ -552,9 +498,6 @@ public class OrderServiceStubSettings extends StubSettings<OrderServiceStubSetti
         batchPauseOrdersSettings;
     private final UnaryCallSettings.Builder<BatchResumeOrdersRequest, BatchResumeOrdersResponse>
         batchResumeOrdersSettings;
-    private final UnaryCallSettings.Builder<
-            BatchResumeAndOverbookOrdersRequest, BatchResumeAndOverbookOrdersResponse>
-        batchResumeAndOverbookOrdersSettings;
     private final UnaryCallSettings.Builder<
             BatchApproveOrdersWithoutReservationRequest,
             BatchApproveOrdersWithoutReservationResponse>
@@ -622,15 +565,11 @@ public class OrderServiceStubSettings extends StubSettings<OrderServiceStubSetti
       batchCreateOrdersSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       batchUpdateOrdersSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       batchApproveOrdersSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
-      batchApproveAndOverbookOrdersSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       batchSubmitOrdersForApprovalSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
-      batchSubmitOrdersForApprovalAndOverbookSettings =
-          UnaryCallSettings.newUnaryCallSettingsBuilder();
       batchSubmitOrdersForApprovalWithoutReservationChangesSettings =
           UnaryCallSettings.newUnaryCallSettingsBuilder();
       batchPauseOrdersSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       batchResumeOrdersSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
-      batchResumeAndOverbookOrdersSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       batchApproveOrdersWithoutReservationSettings =
           UnaryCallSettings.newUnaryCallSettingsBuilder();
       batchArchiveOrdersSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -650,13 +589,10 @@ public class OrderServiceStubSettings extends StubSettings<OrderServiceStubSetti
               batchCreateOrdersSettings,
               batchUpdateOrdersSettings,
               batchApproveOrdersSettings,
-              batchApproveAndOverbookOrdersSettings,
               batchSubmitOrdersForApprovalSettings,
-              batchSubmitOrdersForApprovalAndOverbookSettings,
               batchSubmitOrdersForApprovalWithoutReservationChangesSettings,
               batchPauseOrdersSettings,
               batchResumeOrdersSettings,
-              batchResumeAndOverbookOrdersSettings,
               batchApproveOrdersWithoutReservationSettings,
               batchArchiveOrdersSettings,
               batchUnarchiveOrdersSettings,
@@ -676,18 +612,12 @@ public class OrderServiceStubSettings extends StubSettings<OrderServiceStubSetti
       batchCreateOrdersSettings = settings.batchCreateOrdersSettings.toBuilder();
       batchUpdateOrdersSettings = settings.batchUpdateOrdersSettings.toBuilder();
       batchApproveOrdersSettings = settings.batchApproveOrdersSettings.toBuilder();
-      batchApproveAndOverbookOrdersSettings =
-          settings.batchApproveAndOverbookOrdersSettings.toBuilder();
       batchSubmitOrdersForApprovalSettings =
           settings.batchSubmitOrdersForApprovalSettings.toBuilder();
-      batchSubmitOrdersForApprovalAndOverbookSettings =
-          settings.batchSubmitOrdersForApprovalAndOverbookSettings.toBuilder();
       batchSubmitOrdersForApprovalWithoutReservationChangesSettings =
           settings.batchSubmitOrdersForApprovalWithoutReservationChangesSettings.toBuilder();
       batchPauseOrdersSettings = settings.batchPauseOrdersSettings.toBuilder();
       batchResumeOrdersSettings = settings.batchResumeOrdersSettings.toBuilder();
-      batchResumeAndOverbookOrdersSettings =
-          settings.batchResumeAndOverbookOrdersSettings.toBuilder();
       batchApproveOrdersWithoutReservationSettings =
           settings.batchApproveOrdersWithoutReservationSettings.toBuilder();
       batchArchiveOrdersSettings = settings.batchArchiveOrdersSettings.toBuilder();
@@ -707,13 +637,10 @@ public class OrderServiceStubSettings extends StubSettings<OrderServiceStubSetti
               batchCreateOrdersSettings,
               batchUpdateOrdersSettings,
               batchApproveOrdersSettings,
-              batchApproveAndOverbookOrdersSettings,
               batchSubmitOrdersForApprovalSettings,
-              batchSubmitOrdersForApprovalAndOverbookSettings,
               batchSubmitOrdersForApprovalWithoutReservationChangesSettings,
               batchPauseOrdersSettings,
               batchResumeOrdersSettings,
-              batchResumeAndOverbookOrdersSettings,
               batchApproveOrdersWithoutReservationSettings,
               batchArchiveOrdersSettings,
               batchUnarchiveOrdersSettings,
@@ -763,17 +690,7 @@ public class OrderServiceStubSettings extends StubSettings<OrderServiceStubSetti
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
 
       builder
-          .batchApproveAndOverbookOrdersSettings()
-          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
-          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
-
-      builder
           .batchSubmitOrdersForApprovalSettings()
-          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
-          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
-
-      builder
-          .batchSubmitOrdersForApprovalAndOverbookSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
 
@@ -789,11 +706,6 @@ public class OrderServiceStubSettings extends StubSettings<OrderServiceStubSetti
 
       builder
           .batchResumeOrdersSettings()
-          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
-          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
-
-      builder
-          .batchResumeAndOverbookOrdersSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
 
@@ -884,29 +796,11 @@ public class OrderServiceStubSettings extends StubSettings<OrderServiceStubSetti
       return batchApproveOrdersSettings;
     }
 
-    /** Returns the builder for the settings used for calls to batchApproveAndOverbookOrders. */
-    public UnaryCallSettings.Builder<
-            BatchApproveAndOverbookOrdersRequest, BatchApproveAndOverbookOrdersResponse>
-        batchApproveAndOverbookOrdersSettings() {
-      return batchApproveAndOverbookOrdersSettings;
-    }
-
     /** Returns the builder for the settings used for calls to batchSubmitOrdersForApproval. */
     public UnaryCallSettings.Builder<
             BatchSubmitOrdersForApprovalRequest, BatchSubmitOrdersForApprovalResponse>
         batchSubmitOrdersForApprovalSettings() {
       return batchSubmitOrdersForApprovalSettings;
-    }
-
-    /**
-     * Returns the builder for the settings used for calls to
-     * batchSubmitOrdersForApprovalAndOverbook.
-     */
-    public UnaryCallSettings.Builder<
-            BatchSubmitOrdersForApprovalAndOverbookRequest,
-            BatchSubmitOrdersForApprovalAndOverbookResponse>
-        batchSubmitOrdersForApprovalAndOverbookSettings() {
-      return batchSubmitOrdersForApprovalAndOverbookSettings;
     }
 
     /**
@@ -930,13 +824,6 @@ public class OrderServiceStubSettings extends StubSettings<OrderServiceStubSetti
     public UnaryCallSettings.Builder<BatchResumeOrdersRequest, BatchResumeOrdersResponse>
         batchResumeOrdersSettings() {
       return batchResumeOrdersSettings;
-    }
-
-    /** Returns the builder for the settings used for calls to batchResumeAndOverbookOrders. */
-    public UnaryCallSettings.Builder<
-            BatchResumeAndOverbookOrdersRequest, BatchResumeAndOverbookOrdersResponse>
-        batchResumeAndOverbookOrdersSettings() {
-      return batchResumeAndOverbookOrdersSettings;
     }
 
     /**

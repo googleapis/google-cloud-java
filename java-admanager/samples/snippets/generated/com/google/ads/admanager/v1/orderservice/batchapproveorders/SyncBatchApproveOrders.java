@@ -41,6 +41,7 @@ public class SyncBatchApproveOrders {
               .setParent(NetworkName.of("[NETWORK_CODE]").toString())
               .addAllNames(new ArrayList<String>())
               .setSkipInventoryCheck(true)
+              .setAllowOverbook(true)
               .build();
       BatchApproveOrdersResponse response = orderServiceClient.batchApproveOrders(request);
     }

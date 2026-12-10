@@ -173,8 +173,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * AdReviewCenterAdServiceSettings to create(). For example:
@@ -375,9 +376,11 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    *           .setPageSize(883849137)
    *           .setPageToken("pageToken873572522")
    *           .addAllAdReviewCenterAdId(new ArrayList<String>())
+   *           .addAllAdReviewCenterAds(new ArrayList<String>())
    *           .setDateTimeRange(Interval.newBuilder().build())
    *           .addAllSearchText(new ArrayList<String>())
    *           .addAllBuyerAccountId(new ArrayList<Long>())
+   *           .addAllProgrammaticBuyers(new ArrayList<String>())
    *           .addAllAdResponseId(new ArrayList<String>())
    *           .addAllAdvertiserDisplayNames(new ArrayList<String>())
    *           .addAllLanguageCodes(new ArrayList<String>())
@@ -423,9 +426,11 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    *           .setPageSize(883849137)
    *           .setPageToken("pageToken873572522")
    *           .addAllAdReviewCenterAdId(new ArrayList<String>())
+   *           .addAllAdReviewCenterAds(new ArrayList<String>())
    *           .setDateTimeRange(Interval.newBuilder().build())
    *           .addAllSearchText(new ArrayList<String>())
    *           .addAllBuyerAccountId(new ArrayList<Long>())
+   *           .addAllProgrammaticBuyers(new ArrayList<String>())
    *           .addAllAdResponseId(new ArrayList<String>())
    *           .addAllAdvertiserDisplayNames(new ArrayList<String>())
    *           .addAllLanguageCodes(new ArrayList<String>())
@@ -470,9 +475,11 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    *           .setPageSize(883849137)
    *           .setPageToken("pageToken873572522")
    *           .addAllAdReviewCenterAdId(new ArrayList<String>())
+   *           .addAllAdReviewCenterAds(new ArrayList<String>())
    *           .setDateTimeRange(Interval.newBuilder().build())
    *           .addAllSearchText(new ArrayList<String>())
    *           .addAllBuyerAccountId(new ArrayList<Long>())
+   *           .addAllProgrammaticBuyers(new ArrayList<String>())
    *           .addAllAdResponseId(new ArrayList<String>())
    *           .addAllAdvertiserDisplayNames(new ArrayList<String>())
    *           .addAllLanguageCodes(new ArrayList<String>())

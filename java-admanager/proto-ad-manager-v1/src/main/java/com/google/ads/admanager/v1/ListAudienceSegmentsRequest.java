@@ -247,6 +247,7 @@ public final class ListAudienceSegmentsRequest extends com.google.protobuf.Gener
    * **Filterable fields:**
    *
    * * `adIdSize`
+   * * `audienceSegmentCategories`
    * * `categoryIds`
    * * `dataProviderDisplayName`
    * * `displayName`
@@ -308,6 +309,7 @@ public final class ListAudienceSegmentsRequest extends com.google.protobuf.Gener
    * **Filterable fields:**
    *
    * * `adIdSize`
+   * * `audienceSegmentCategories`
    * * `categoryIds`
    * * `dataProviderDisplayName`
    * * `displayName`
@@ -1196,6 +1198,7 @@ public final class ListAudienceSegmentsRequest extends com.google.protobuf.Gener
      * **Filterable fields:**
      *
      * * `adIdSize`
+     * * `audienceSegmentCategories`
      * * `categoryIds`
      * * `dataProviderDisplayName`
      * * `displayName`
@@ -1256,6 +1259,7 @@ public final class ListAudienceSegmentsRequest extends com.google.protobuf.Gener
      * **Filterable fields:**
      *
      * * `adIdSize`
+     * * `audienceSegmentCategories`
      * * `categoryIds`
      * * `dataProviderDisplayName`
      * * `displayName`
@@ -1316,6 +1320,7 @@ public final class ListAudienceSegmentsRequest extends com.google.protobuf.Gener
      * **Filterable fields:**
      *
      * * `adIdSize`
+     * * `audienceSegmentCategories`
      * * `categoryIds`
      * * `dataProviderDisplayName`
      * * `displayName`
@@ -1375,6 +1380,7 @@ public final class ListAudienceSegmentsRequest extends com.google.protobuf.Gener
      * **Filterable fields:**
      *
      * * `adIdSize`
+     * * `audienceSegmentCategories`
      * * `categoryIds`
      * * `dataProviderDisplayName`
      * * `displayName`
@@ -1430,6 +1436,7 @@ public final class ListAudienceSegmentsRequest extends com.google.protobuf.Gener
      * **Filterable fields:**
      *
      * * `adIdSize`
+     * * `audienceSegmentCategories`
      * * `categoryIds`
      * * `dataProviderDisplayName`
      * * `displayName`

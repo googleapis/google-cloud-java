@@ -83,9 +83,9 @@ public interface ProposalMarketplaceInfoOrBuilder
    * from Marketplace. If the buyer updates the Proposal while this is open for
    * local editing, Google will set
    * [newVersionFromBuyer][google.ads.admanager.v1.ProposalMarketplaceInfo.new_version_from_buyer]
-   * to `true`. You will then need to call
-   * [ProposalService.BatchDiscardDraftProposals][google.ads.admanager.v1.ProposalService.BatchDiscardDraftProposals]
-   * to revert your edits to get the buyer's latest changes.
+   * to `true`. To revert your local edits and get the buyer's latest changes,
+   * call
+   * [ProposalService.BatchDiscardDraftProposals][google.ads.admanager.v1.ProposalService.BatchDiscardDraftProposals].
    * </pre>
    *
    * <code>optional bool draft_proposal = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -103,9 +103,9 @@ public interface ProposalMarketplaceInfoOrBuilder
    * from Marketplace. If the buyer updates the Proposal while this is open for
    * local editing, Google will set
    * [newVersionFromBuyer][google.ads.admanager.v1.ProposalMarketplaceInfo.new_version_from_buyer]
-   * to `true`. You will then need to call
-   * [ProposalService.BatchDiscardDraftProposals][google.ads.admanager.v1.ProposalService.BatchDiscardDraftProposals]
-   * to revert your edits to get the buyer's latest changes.
+   * to `true`. To revert your local edits and get the buyer's latest changes,
+   * call
+   * [ProposalService.BatchDiscardDraftProposals][google.ads.admanager.v1.ProposalService.BatchDiscardDraftProposals].
    * </pre>
    *
    * <code>optional bool draft_proposal = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -239,28 +239,38 @@ public interface ProposalMarketplaceInfoOrBuilder
    *
    *
    * <pre>
-   * Required. The account ID of the buyer that this Proposal is being
-   * negotiated with.
+   * Optional. Deprecated: The account ID of the buyer that this Proposal is
+   * being negotiated with.
    * </pre>
    *
-   * <code>optional int64 buyer_account_id = 9 [(.google.api.field_behavior) = REQUIRED];</code>
+   * <code>
+   * optional int64 buyer_account_id = 9 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
+   * @deprecated google.ads.admanager.v1.ProposalMarketplaceInfo.buyer_account_id is deprecated. See
+   *     google/ads/admanager/v1/proposal_messages.proto;l=362
    * @return Whether the buyerAccountId field is set.
    */
+  @java.lang.Deprecated
   boolean hasBuyerAccountId();
 
   /**
    *
    *
    * <pre>
-   * Required. The account ID of the buyer that this Proposal is being
-   * negotiated with.
+   * Optional. Deprecated: The account ID of the buyer that this Proposal is
+   * being negotiated with.
    * </pre>
    *
-   * <code>optional int64 buyer_account_id = 9 [(.google.api.field_behavior) = REQUIRED];</code>
+   * <code>
+   * optional int64 buyer_account_id = 9 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
+   * @deprecated google.ads.admanager.v1.ProposalMarketplaceInfo.buyer_account_id is deprecated. See
+   *     google/ads/admanager/v1/proposal_messages.proto;l=362
    * @return The buyerAccountId.
    */
+  @java.lang.Deprecated
   long getBuyerAccountId();
 
   /**
@@ -310,4 +320,58 @@ public interface ProposalMarketplaceInfoOrBuilder
    * @return The bytes for partnerClientId.
    */
   com.google.protobuf.ByteString getPartnerClientIdBytes();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The resource name of the
+   * [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer] that this
+   * Proposal is being negotiated with. Format:
+   * `networks/{network_code}/programmaticBuyers/{buyer_account_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string programmatic_buyer = 12 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return Whether the programmaticBuyer field is set.
+   */
+  boolean hasProgrammaticBuyer();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The resource name of the
+   * [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer] that this
+   * Proposal is being negotiated with. Format:
+   * `networks/{network_code}/programmaticBuyers/{buyer_account_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string programmatic_buyer = 12 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The programmaticBuyer.
+   */
+  java.lang.String getProgrammaticBuyer();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The resource name of the
+   * [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer] that this
+   * Proposal is being negotiated with. Format:
+   * `networks/{network_code}/programmaticBuyers/{buyer_account_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string programmatic_buyer = 12 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The bytes for programmaticBuyer.
+   */
+  com.google.protobuf.ByteString getProgrammaticBuyerBytes();
 }

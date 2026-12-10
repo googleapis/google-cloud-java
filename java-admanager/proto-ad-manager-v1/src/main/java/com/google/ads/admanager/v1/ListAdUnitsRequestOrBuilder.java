@@ -127,6 +127,7 @@ public interface ListAdUnitsRequestOrBuilder
    * **Filterable fields:**
    *
    * * `adUnitCode`
+   * * `ctvApplication`
    * * `displayName`
    * * `effectiveAdsenseEnabled`
    * * `explicitlyTargeted`
@@ -164,6 +165,7 @@ public interface ListAdUnitsRequestOrBuilder
    * **Filterable fields:**
    *
    * * `adUnitCode`
+   * * `ctvApplication`
    * * `displayName`
    * * `effectiveAdsenseEnabled`
    * * `explicitlyTargeted`

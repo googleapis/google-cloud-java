@@ -42,6 +42,7 @@ public class AsyncBatchApproveOrders {
               .setParent(NetworkName.of("[NETWORK_CODE]").toString())
               .addAllNames(new ArrayList<String>())
               .setSkipInventoryCheck(true)
+              .setAllowOverbook(true)
               .build();
       ApiFuture<BatchApproveOrdersResponse> future =
           orderServiceClient.batchApproveOrdersCallable().futureCall(request);

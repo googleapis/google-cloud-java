@@ -41,7 +41,7 @@ public class AsyncBatchRequestBuyerAcceptProposals {
           BatchRequestBuyerAcceptProposalsRequest.newBuilder()
               .setParent(NetworkName.of("[NETWORK_CODE]").toString())
               .addAllNames(new ArrayList<String>())
-              .setOverbookingAllowed(true)
+              .setAllowOverbook(true)
               .build();
       ApiFuture<BatchRequestBuyerAcceptProposalsResponse> future =
           proposalServiceClient.batchRequestBuyerAcceptProposalsCallable().futureCall(request);

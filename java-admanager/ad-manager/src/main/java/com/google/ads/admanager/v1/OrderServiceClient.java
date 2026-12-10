@@ -87,7 +87,6 @@ import org.jspecify.annotations.Nullable;
  *      <td><p> Lists `Order` objects.
  * <p>  Fields used for literal matching in filter string:
  * <ul>
- * <li>  `order_id`
  * <li>  `display_name`
  * <li>  `external_order_id`
  * </ul></td>
@@ -160,25 +159,6 @@ import org.jspecify.annotations.Nullable;
  *       </td>
  *    </tr>
  *    <tr>
- *      <td><p> BatchApproveAndOverbookOrders</td>
- *      <td><p> Approves and overbooks a list of `Order` objects.</td>
- *      <td>
- *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
- *      <ul>
- *           <li><p> batchApproveAndOverbookOrders(BatchApproveAndOverbookOrdersRequest request)
- *      </ul>
- *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
- *      <ul>
- *           <li><p> batchApproveAndOverbookOrders(NetworkName parent, List&lt;String&gt; names)
- *           <li><p> batchApproveAndOverbookOrders(String parent, List&lt;String&gt; names)
- *      </ul>
- *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
- *      <ul>
- *           <li><p> batchApproveAndOverbookOrdersCallable()
- *      </ul>
- *       </td>
- *    </tr>
- *    <tr>
  *      <td><p> BatchSubmitOrdersForApproval</td>
  *      <td><p> Submits a list of `Order` objects for approval.</td>
  *      <td>
@@ -194,25 +174,6 @@ import org.jspecify.annotations.Nullable;
  *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
  *      <ul>
  *           <li><p> batchSubmitOrdersForApprovalCallable()
- *      </ul>
- *       </td>
- *    </tr>
- *    <tr>
- *      <td><p> BatchSubmitOrdersForApprovalAndOverbook</td>
- *      <td><p> Submits and overbooks a list of `Order` objects for approval.</td>
- *      <td>
- *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
- *      <ul>
- *           <li><p> batchSubmitOrdersForApprovalAndOverbook(BatchSubmitOrdersForApprovalAndOverbookRequest request)
- *      </ul>
- *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
- *      <ul>
- *           <li><p> batchSubmitOrdersForApprovalAndOverbook(NetworkName parent, List&lt;String&gt; names)
- *           <li><p> batchSubmitOrdersForApprovalAndOverbook(String parent, List&lt;String&gt; names)
- *      </ul>
- *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
- *      <ul>
- *           <li><p> batchSubmitOrdersForApprovalAndOverbookCallable()
  *      </ul>
  *       </td>
  *    </tr>
@@ -270,25 +231,6 @@ import org.jspecify.annotations.Nullable;
  *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
  *      <ul>
  *           <li><p> batchResumeOrdersCallable()
- *      </ul>
- *       </td>
- *    </tr>
- *    <tr>
- *      <td><p> BatchResumeAndOverbookOrders</td>
- *      <td><p> Resumes and overbooks a list of `Order` objects.</td>
- *      <td>
- *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
- *      <ul>
- *           <li><p> batchResumeAndOverbookOrders(BatchResumeAndOverbookOrdersRequest request)
- *      </ul>
- *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
- *      <ul>
- *           <li><p> batchResumeAndOverbookOrders(NetworkName parent, List&lt;String&gt; names)
- *           <li><p> batchResumeAndOverbookOrders(String parent, List&lt;String&gt; names)
- *      </ul>
- *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
- *      <ul>
- *           <li><p> batchResumeAndOverbookOrdersCallable()
  *      </ul>
  *       </td>
  *    </tr>
@@ -449,8 +391,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of OrderServiceSettings to
  * create(). For example:
@@ -652,7 +595,6 @@ public class OrderServiceClient implements BackgroundResource {
    * <p>Fields used for literal matching in filter string:
    *
    * <ul>
-   *   <li>`order_id`
    *   <li>`display_name`
    *   <li>`external_order_id`
    * </ul>
@@ -690,7 +632,6 @@ public class OrderServiceClient implements BackgroundResource {
    * <p>Fields used for literal matching in filter string:
    *
    * <ul>
-   *   <li>`order_id`
    *   <li>`display_name`
    *   <li>`external_order_id`
    * </ul>
@@ -727,7 +668,6 @@ public class OrderServiceClient implements BackgroundResource {
    * <p>Fields used for literal matching in filter string:
    *
    * <ul>
-   *   <li>`order_id`
    *   <li>`display_name`
    *   <li>`external_order_id`
    * </ul>
@@ -770,7 +710,6 @@ public class OrderServiceClient implements BackgroundResource {
    * <p>Fields used for literal matching in filter string:
    *
    * <ul>
-   *   <li>`order_id`
    *   <li>`display_name`
    *   <li>`external_order_id`
    * </ul>
@@ -812,7 +751,6 @@ public class OrderServiceClient implements BackgroundResource {
    * <p>Fields used for literal matching in filter string:
    *
    * <ul>
-   *   <li>`order_id`
    *   <li>`display_name`
    *   <li>`external_order_id`
    * </ul>
@@ -1190,6 +1128,7 @@ public class OrderServiceClient implements BackgroundResource {
    *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
    *           .addAllNames(new ArrayList<String>())
    *           .setSkipInventoryCheck(true)
+   *           .setAllowOverbook(true)
    *           .build();
    *   BatchApproveOrdersResponse response = orderServiceClient.batchApproveOrders(request);
    * }
@@ -1220,6 +1159,7 @@ public class OrderServiceClient implements BackgroundResource {
    *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
    *           .addAllNames(new ArrayList<String>())
    *           .setSkipInventoryCheck(true)
+   *           .setAllowOverbook(true)
    *           .build();
    *   ApiFuture<BatchApproveOrdersResponse> future =
    *       orderServiceClient.batchApproveOrdersCallable().futureCall(request);
@@ -1231,142 +1171,6 @@ public class OrderServiceClient implements BackgroundResource {
   public final UnaryCallable<BatchApproveOrdersRequest, BatchApproveOrdersResponse>
       batchApproveOrdersCallable() {
     return stub.batchApproveOrdersCallable();
-  }
-
-  // AUTO-GENERATED DOCUMENTATION AND METHOD.
-  /**
-   * Approves and overbooks a list of `Order` objects.
-   *
-   * <p>Sample code:
-   *
-   * <pre>{@code
-   * // This snippet has been automatically generated and should be regarded as a code template only.
-   * // It will require modifications to work:
-   * // - It may require correct/in-range values for request initialization.
-   * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
-   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
-   *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
-   *   List<String> names = new ArrayList<>();
-   *   BatchApproveAndOverbookOrdersResponse response =
-   *       orderServiceClient.batchApproveAndOverbookOrders(parent, names);
-   * }
-   * }</pre>
-   *
-   * @param parent Required. The parent, which owns this collection of Orders. Format:
-   *     `networks/{network_code}`
-   * @param names Required. The resource names of the orders to approve and overbook. Format:
-   *     `networks/{network_code}/orders/{order_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
-   */
-  public final BatchApproveAndOverbookOrdersResponse batchApproveAndOverbookOrders(
-      @Nullable NetworkName parent, List<String> names) {
-    BatchApproveAndOverbookOrdersRequest request =
-        BatchApproveAndOverbookOrdersRequest.newBuilder()
-            .setParent(parent == null ? null : parent.toString())
-            .addAllNames(names)
-            .build();
-    return batchApproveAndOverbookOrders(request);
-  }
-
-  // AUTO-GENERATED DOCUMENTATION AND METHOD.
-  /**
-   * Approves and overbooks a list of `Order` objects.
-   *
-   * <p>Sample code:
-   *
-   * <pre>{@code
-   * // This snippet has been automatically generated and should be regarded as a code template only.
-   * // It will require modifications to work:
-   * // - It may require correct/in-range values for request initialization.
-   * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
-   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
-   *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
-   *   List<String> names = new ArrayList<>();
-   *   BatchApproveAndOverbookOrdersResponse response =
-   *       orderServiceClient.batchApproveAndOverbookOrders(parent, names);
-   * }
-   * }</pre>
-   *
-   * @param parent Required. The parent, which owns this collection of Orders. Format:
-   *     `networks/{network_code}`
-   * @param names Required. The resource names of the orders to approve and overbook. Format:
-   *     `networks/{network_code}/orders/{order_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
-   */
-  public final BatchApproveAndOverbookOrdersResponse batchApproveAndOverbookOrders(
-      String parent, List<String> names) {
-    BatchApproveAndOverbookOrdersRequest request =
-        BatchApproveAndOverbookOrdersRequest.newBuilder()
-            .setParent(parent)
-            .addAllNames(names)
-            .build();
-    return batchApproveAndOverbookOrders(request);
-  }
-
-  // AUTO-GENERATED DOCUMENTATION AND METHOD.
-  /**
-   * Approves and overbooks a list of `Order` objects.
-   *
-   * <p>Sample code:
-   *
-   * <pre>{@code
-   * // This snippet has been automatically generated and should be regarded as a code template only.
-   * // It will require modifications to work:
-   * // - It may require correct/in-range values for request initialization.
-   * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
-   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
-   *   BatchApproveAndOverbookOrdersRequest request =
-   *       BatchApproveAndOverbookOrdersRequest.newBuilder()
-   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
-   *           .addAllNames(new ArrayList<String>())
-   *           .setSkipInventoryCheck(true)
-   *           .build();
-   *   BatchApproveAndOverbookOrdersResponse response =
-   *       orderServiceClient.batchApproveAndOverbookOrders(request);
-   * }
-   * }</pre>
-   *
-   * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
-   */
-  public final BatchApproveAndOverbookOrdersResponse batchApproveAndOverbookOrders(
-      BatchApproveAndOverbookOrdersRequest request) {
-    return batchApproveAndOverbookOrdersCallable().call(request);
-  }
-
-  // AUTO-GENERATED DOCUMENTATION AND METHOD.
-  /**
-   * Approves and overbooks a list of `Order` objects.
-   *
-   * <p>Sample code:
-   *
-   * <pre>{@code
-   * // This snippet has been automatically generated and should be regarded as a code template only.
-   * // It will require modifications to work:
-   * // - It may require correct/in-range values for request initialization.
-   * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
-   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
-   *   BatchApproveAndOverbookOrdersRequest request =
-   *       BatchApproveAndOverbookOrdersRequest.newBuilder()
-   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
-   *           .addAllNames(new ArrayList<String>())
-   *           .setSkipInventoryCheck(true)
-   *           .build();
-   *   ApiFuture<BatchApproveAndOverbookOrdersResponse> future =
-   *       orderServiceClient.batchApproveAndOverbookOrdersCallable().futureCall(request);
-   *   // Do something.
-   *   BatchApproveAndOverbookOrdersResponse response = future.get();
-   * }
-   * }</pre>
-   */
-  public final UnaryCallable<
-          BatchApproveAndOverbookOrdersRequest, BatchApproveAndOverbookOrdersResponse>
-      batchApproveAndOverbookOrdersCallable() {
-    return stub.batchApproveAndOverbookOrdersCallable();
   }
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
@@ -1459,6 +1263,7 @@ public class OrderServiceClient implements BackgroundResource {
    *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
    *           .addAllNames(new ArrayList<String>())
    *           .setSkipInventoryCheck(true)
+   *           .setAllowOverbook(true)
    *           .build();
    *   BatchSubmitOrdersForApprovalResponse response =
    *       orderServiceClient.batchSubmitOrdersForApproval(request);
@@ -1491,6 +1296,7 @@ public class OrderServiceClient implements BackgroundResource {
    *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
    *           .addAllNames(new ArrayList<String>())
    *           .setSkipInventoryCheck(true)
+   *           .setAllowOverbook(true)
    *           .build();
    *   ApiFuture<BatchSubmitOrdersForApprovalResponse> future =
    *       orderServiceClient.batchSubmitOrdersForApprovalCallable().futureCall(request);
@@ -1503,140 +1309,6 @@ public class OrderServiceClient implements BackgroundResource {
           BatchSubmitOrdersForApprovalRequest, BatchSubmitOrdersForApprovalResponse>
       batchSubmitOrdersForApprovalCallable() {
     return stub.batchSubmitOrdersForApprovalCallable();
-  }
-
-  // AUTO-GENERATED DOCUMENTATION AND METHOD.
-  /**
-   * Submits and overbooks a list of `Order` objects for approval.
-   *
-   * <p>Sample code:
-   *
-   * <pre>{@code
-   * // This snippet has been automatically generated and should be regarded as a code template only.
-   * // It will require modifications to work:
-   * // - It may require correct/in-range values for request initialization.
-   * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
-   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
-   *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
-   *   List<String> names = new ArrayList<>();
-   *   BatchSubmitOrdersForApprovalAndOverbookResponse response =
-   *       orderServiceClient.batchSubmitOrdersForApprovalAndOverbook(parent, names);
-   * }
-   * }</pre>
-   *
-   * @param parent Required. Format: `networks/{network_code}`
-   * @param names Required. The resource names of the orders to submit for approval and overbook.
-   *     Format: `networks/{network_code}/orders/{order_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
-   */
-  public final BatchSubmitOrdersForApprovalAndOverbookResponse
-      batchSubmitOrdersForApprovalAndOverbook(@Nullable NetworkName parent, List<String> names) {
-    BatchSubmitOrdersForApprovalAndOverbookRequest request =
-        BatchSubmitOrdersForApprovalAndOverbookRequest.newBuilder()
-            .setParent(parent == null ? null : parent.toString())
-            .addAllNames(names)
-            .build();
-    return batchSubmitOrdersForApprovalAndOverbook(request);
-  }
-
-  // AUTO-GENERATED DOCUMENTATION AND METHOD.
-  /**
-   * Submits and overbooks a list of `Order` objects for approval.
-   *
-   * <p>Sample code:
-   *
-   * <pre>{@code
-   * // This snippet has been automatically generated and should be regarded as a code template only.
-   * // It will require modifications to work:
-   * // - It may require correct/in-range values for request initialization.
-   * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
-   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
-   *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
-   *   List<String> names = new ArrayList<>();
-   *   BatchSubmitOrdersForApprovalAndOverbookResponse response =
-   *       orderServiceClient.batchSubmitOrdersForApprovalAndOverbook(parent, names);
-   * }
-   * }</pre>
-   *
-   * @param parent Required. Format: `networks/{network_code}`
-   * @param names Required. The resource names of the orders to submit for approval and overbook.
-   *     Format: `networks/{network_code}/orders/{order_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
-   */
-  public final BatchSubmitOrdersForApprovalAndOverbookResponse
-      batchSubmitOrdersForApprovalAndOverbook(String parent, List<String> names) {
-    BatchSubmitOrdersForApprovalAndOverbookRequest request =
-        BatchSubmitOrdersForApprovalAndOverbookRequest.newBuilder()
-            .setParent(parent)
-            .addAllNames(names)
-            .build();
-    return batchSubmitOrdersForApprovalAndOverbook(request);
-  }
-
-  // AUTO-GENERATED DOCUMENTATION AND METHOD.
-  /**
-   * Submits and overbooks a list of `Order` objects for approval.
-   *
-   * <p>Sample code:
-   *
-   * <pre>{@code
-   * // This snippet has been automatically generated and should be regarded as a code template only.
-   * // It will require modifications to work:
-   * // - It may require correct/in-range values for request initialization.
-   * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
-   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
-   *   BatchSubmitOrdersForApprovalAndOverbookRequest request =
-   *       BatchSubmitOrdersForApprovalAndOverbookRequest.newBuilder()
-   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
-   *           .addAllNames(new ArrayList<String>())
-   *           .build();
-   *   BatchSubmitOrdersForApprovalAndOverbookResponse response =
-   *       orderServiceClient.batchSubmitOrdersForApprovalAndOverbook(request);
-   * }
-   * }</pre>
-   *
-   * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
-   */
-  public final BatchSubmitOrdersForApprovalAndOverbookResponse
-      batchSubmitOrdersForApprovalAndOverbook(
-          BatchSubmitOrdersForApprovalAndOverbookRequest request) {
-    return batchSubmitOrdersForApprovalAndOverbookCallable().call(request);
-  }
-
-  // AUTO-GENERATED DOCUMENTATION AND METHOD.
-  /**
-   * Submits and overbooks a list of `Order` objects for approval.
-   *
-   * <p>Sample code:
-   *
-   * <pre>{@code
-   * // This snippet has been automatically generated and should be regarded as a code template only.
-   * // It will require modifications to work:
-   * // - It may require correct/in-range values for request initialization.
-   * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
-   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
-   *   BatchSubmitOrdersForApprovalAndOverbookRequest request =
-   *       BatchSubmitOrdersForApprovalAndOverbookRequest.newBuilder()
-   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
-   *           .addAllNames(new ArrayList<String>())
-   *           .build();
-   *   ApiFuture<BatchSubmitOrdersForApprovalAndOverbookResponse> future =
-   *       orderServiceClient.batchSubmitOrdersForApprovalAndOverbookCallable().futureCall(request);
-   *   // Do something.
-   *   BatchSubmitOrdersForApprovalAndOverbookResponse response = future.get();
-   * }
-   * }</pre>
-   */
-  public final UnaryCallable<
-          BatchSubmitOrdersForApprovalAndOverbookRequest,
-          BatchSubmitOrdersForApprovalAndOverbookResponse>
-      batchSubmitOrdersForApprovalAndOverbookCallable() {
-    return stub.batchSubmitOrdersForApprovalAndOverbookCallable();
   }
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
@@ -1987,6 +1659,7 @@ public class OrderServiceClient implements BackgroundResource {
    *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
    *           .addAllNames(new ArrayList<String>())
    *           .setSkipInventoryCheck(true)
+   *           .setAllowOverbook(true)
    *           .build();
    *   BatchResumeOrdersResponse response = orderServiceClient.batchResumeOrders(request);
    * }
@@ -2017,6 +1690,7 @@ public class OrderServiceClient implements BackgroundResource {
    *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
    *           .addAllNames(new ArrayList<String>())
    *           .setSkipInventoryCheck(true)
+   *           .setAllowOverbook(true)
    *           .build();
    *   ApiFuture<BatchResumeOrdersResponse> future =
    *       orderServiceClient.batchResumeOrdersCallable().futureCall(request);
@@ -2028,140 +1702,6 @@ public class OrderServiceClient implements BackgroundResource {
   public final UnaryCallable<BatchResumeOrdersRequest, BatchResumeOrdersResponse>
       batchResumeOrdersCallable() {
     return stub.batchResumeOrdersCallable();
-  }
-
-  // AUTO-GENERATED DOCUMENTATION AND METHOD.
-  /**
-   * Resumes and overbooks a list of `Order` objects.
-   *
-   * <p>Sample code:
-   *
-   * <pre>{@code
-   * // This snippet has been automatically generated and should be regarded as a code template only.
-   * // It will require modifications to work:
-   * // - It may require correct/in-range values for request initialization.
-   * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
-   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
-   *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
-   *   List<String> names = new ArrayList<>();
-   *   BatchResumeAndOverbookOrdersResponse response =
-   *       orderServiceClient.batchResumeAndOverbookOrders(parent, names);
-   * }
-   * }</pre>
-   *
-   * @param parent Required. The parent, which owns this collection of Orders. Format:
-   *     `networks/{network_code}`
-   * @param names Required. The resource names of the orders to resume and overbook. Format:
-   *     `networks/{network_code}/orders/{order_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
-   */
-  public final BatchResumeAndOverbookOrdersResponse batchResumeAndOverbookOrders(
-      @Nullable NetworkName parent, List<String> names) {
-    BatchResumeAndOverbookOrdersRequest request =
-        BatchResumeAndOverbookOrdersRequest.newBuilder()
-            .setParent(parent == null ? null : parent.toString())
-            .addAllNames(names)
-            .build();
-    return batchResumeAndOverbookOrders(request);
-  }
-
-  // AUTO-GENERATED DOCUMENTATION AND METHOD.
-  /**
-   * Resumes and overbooks a list of `Order` objects.
-   *
-   * <p>Sample code:
-   *
-   * <pre>{@code
-   * // This snippet has been automatically generated and should be regarded as a code template only.
-   * // It will require modifications to work:
-   * // - It may require correct/in-range values for request initialization.
-   * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
-   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
-   *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
-   *   List<String> names = new ArrayList<>();
-   *   BatchResumeAndOverbookOrdersResponse response =
-   *       orderServiceClient.batchResumeAndOverbookOrders(parent, names);
-   * }
-   * }</pre>
-   *
-   * @param parent Required. The parent, which owns this collection of Orders. Format:
-   *     `networks/{network_code}`
-   * @param names Required. The resource names of the orders to resume and overbook. Format:
-   *     `networks/{network_code}/orders/{order_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
-   */
-  public final BatchResumeAndOverbookOrdersResponse batchResumeAndOverbookOrders(
-      String parent, List<String> names) {
-    BatchResumeAndOverbookOrdersRequest request =
-        BatchResumeAndOverbookOrdersRequest.newBuilder()
-            .setParent(parent)
-            .addAllNames(names)
-            .build();
-    return batchResumeAndOverbookOrders(request);
-  }
-
-  // AUTO-GENERATED DOCUMENTATION AND METHOD.
-  /**
-   * Resumes and overbooks a list of `Order` objects.
-   *
-   * <p>Sample code:
-   *
-   * <pre>{@code
-   * // This snippet has been automatically generated and should be regarded as a code template only.
-   * // It will require modifications to work:
-   * // - It may require correct/in-range values for request initialization.
-   * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
-   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
-   *   BatchResumeAndOverbookOrdersRequest request =
-   *       BatchResumeAndOverbookOrdersRequest.newBuilder()
-   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
-   *           .addAllNames(new ArrayList<String>())
-   *           .build();
-   *   BatchResumeAndOverbookOrdersResponse response =
-   *       orderServiceClient.batchResumeAndOverbookOrders(request);
-   * }
-   * }</pre>
-   *
-   * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
-   */
-  public final BatchResumeAndOverbookOrdersResponse batchResumeAndOverbookOrders(
-      BatchResumeAndOverbookOrdersRequest request) {
-    return batchResumeAndOverbookOrdersCallable().call(request);
-  }
-
-  // AUTO-GENERATED DOCUMENTATION AND METHOD.
-  /**
-   * Resumes and overbooks a list of `Order` objects.
-   *
-   * <p>Sample code:
-   *
-   * <pre>{@code
-   * // This snippet has been automatically generated and should be regarded as a code template only.
-   * // It will require modifications to work:
-   * // - It may require correct/in-range values for request initialization.
-   * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
-   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
-   *   BatchResumeAndOverbookOrdersRequest request =
-   *       BatchResumeAndOverbookOrdersRequest.newBuilder()
-   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
-   *           .addAllNames(new ArrayList<String>())
-   *           .build();
-   *   ApiFuture<BatchResumeAndOverbookOrdersResponse> future =
-   *       orderServiceClient.batchResumeAndOverbookOrdersCallable().futureCall(request);
-   *   // Do something.
-   *   BatchResumeAndOverbookOrdersResponse response = future.get();
-   * }
-   * }</pre>
-   */
-  public final UnaryCallable<
-          BatchResumeAndOverbookOrdersRequest, BatchResumeAndOverbookOrdersResponse>
-      batchResumeAndOverbookOrdersCallable() {
-    return stub.batchResumeAndOverbookOrdersCallable();
   }
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.

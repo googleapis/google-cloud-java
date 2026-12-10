@@ -60,42 +60,6 @@ public interface CustomTargetingKeyOrBuilder
    *
    *
    * <pre>
-   * Output only. Deprecated: `CustomTargetingKey` ID.
-   * </pre>
-   *
-   * <code>
-   * optional int64 custom_targeting_key_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.CustomTargetingKey.custom_targeting_key_id is deprecated.
-   *     See google/ads/admanager/v1/custom_targeting_key_messages.proto;l=45
-   * @return Whether the customTargetingKeyId field is set.
-   */
-  @java.lang.Deprecated
-  boolean hasCustomTargetingKeyId();
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: `CustomTargetingKey` ID.
-   * </pre>
-   *
-   * <code>
-   * optional int64 custom_targeting_key_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.CustomTargetingKey.custom_targeting_key_id is deprecated.
-   *     See google/ads/admanager/v1/custom_targeting_key_messages.proto;l=45
-   * @return The customTargetingKeyId.
-   */
-  @java.lang.Deprecated
-  long getCustomTargetingKeyId();
-
-  /**
-   *
-   *
-   * <pre>
    * Immutable. Name of the key. Keys can contain up to 10 characters each. You
    * can use alphanumeric characters and symbols other than the following:
    * ", ', =, !, +, #, *, ~, ;, ^, (, ), &lt;, &gt;, [, ], the white space character.

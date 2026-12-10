@@ -42,6 +42,7 @@ public class AsyncBatchSubmitOrdersForApproval {
               .setParent(NetworkName.of("[NETWORK_CODE]").toString())
               .addAllNames(new ArrayList<String>())
               .setSkipInventoryCheck(true)
+              .setAllowOverbook(true)
               .build();
       ApiFuture<BatchSubmitOrdersForApprovalResponse> future =
           orderServiceClient.batchSubmitOrdersForApprovalCallable().futureCall(request);

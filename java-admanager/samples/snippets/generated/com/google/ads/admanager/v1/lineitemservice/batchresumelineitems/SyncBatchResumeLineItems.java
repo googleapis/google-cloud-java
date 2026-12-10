@@ -40,6 +40,7 @@ public class SyncBatchResumeLineItems {
           BatchResumeLineItemsRequest.newBuilder()
               .setParent(NetworkName.of("[NETWORK_CODE]").toString())
               .addAllNames(new ArrayList<String>())
+              .setAllowOverbook(true)
               .build();
       BatchResumeLineItemsResponse response = lineItemServiceClient.batchResumeLineItems(request);
     }

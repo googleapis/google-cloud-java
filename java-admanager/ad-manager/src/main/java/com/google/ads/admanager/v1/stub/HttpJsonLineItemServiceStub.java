@@ -29,12 +29,8 @@ import com.google.ads.admanager.v1.BatchPauseLineItemsRequest;
 import com.google.ads.admanager.v1.BatchPauseLineItemsResponse;
 import com.google.ads.admanager.v1.BatchReleaseLineItemsRequest;
 import com.google.ads.admanager.v1.BatchReleaseLineItemsResponse;
-import com.google.ads.admanager.v1.BatchReserveAndOverbookLineItemsRequest;
-import com.google.ads.admanager.v1.BatchReserveAndOverbookLineItemsResponse;
 import com.google.ads.admanager.v1.BatchReserveLineItemsRequest;
 import com.google.ads.admanager.v1.BatchReserveLineItemsResponse;
-import com.google.ads.admanager.v1.BatchResumeAndOverbookLineItemsRequest;
-import com.google.ads.admanager.v1.BatchResumeAndOverbookLineItemsResponse;
 import com.google.ads.admanager.v1.BatchResumeLineItemsRequest;
 import com.google.ads.admanager.v1.BatchResumeLineItemsResponse;
 import com.google.ads.admanager.v1.BatchUnarchiveLineItemsRequest;
@@ -423,48 +419,6 @@ public class HttpJsonLineItemServiceStub extends LineItemServiceStub {
                       .build())
               .build();
 
-  private static final ApiMethodDescriptor<
-          BatchResumeAndOverbookLineItemsRequest, BatchResumeAndOverbookLineItemsResponse>
-      batchResumeAndOverbookLineItemsMethodDescriptor =
-          ApiMethodDescriptor
-              .<BatchResumeAndOverbookLineItemsRequest, BatchResumeAndOverbookLineItemsResponse>
-                  newBuilder()
-              .setFullMethodName(
-                  "google.ads.admanager.v1.LineItemService/BatchResumeAndOverbookLineItems")
-              .setHttpMethod("POST")
-              .setType(ApiMethodDescriptor.MethodType.UNARY)
-              .setRequestFormatter(
-                  ProtoMessageRequestFormatter.<BatchResumeAndOverbookLineItemsRequest>newBuilder()
-                      .setPath(
-                          "/v1/{parent=networks/*}/lineItems:batchResumeAndOverbook",
-                          request -> {
-                            Map<String, String> fields = new HashMap<>();
-                            ProtoRestSerializer<BatchResumeAndOverbookLineItemsRequest> serializer =
-                                ProtoRestSerializer.create();
-                            serializer.putPathParam(fields, "parent", request.getParent());
-                            return fields;
-                          })
-                      .setQueryParamsExtractor(
-                          request -> {
-                            Map<String, List<String>> fields = new HashMap<>();
-                            ProtoRestSerializer<BatchResumeAndOverbookLineItemsRequest> serializer =
-                                ProtoRestSerializer.create();
-                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
-                            return fields;
-                          })
-                      .setRequestBodyExtractor(
-                          request ->
-                              ProtoRestSerializer.create()
-                                  .toBody("*", request.toBuilder().clearParent().build(), true))
-                      .build())
-              .setResponseParser(
-                  ProtoMessageResponseParser.<BatchResumeAndOverbookLineItemsResponse>newBuilder()
-                      .setDefaultInstance(
-                          BatchResumeAndOverbookLineItemsResponse.getDefaultInstance())
-                      .setDefaultTypeRegistry(typeRegistry)
-                      .build())
-              .build();
-
   private static final ApiMethodDescriptor<BatchDeleteLineItemsRequest, Empty>
       batchDeleteLineItemsMethodDescriptor =
           ApiMethodDescriptor.<BatchDeleteLineItemsRequest, Empty>newBuilder()
@@ -537,48 +491,6 @@ public class HttpJsonLineItemServiceStub extends LineItemServiceStub {
               .setResponseParser(
                   ProtoMessageResponseParser.<BatchReserveLineItemsResponse>newBuilder()
                       .setDefaultInstance(BatchReserveLineItemsResponse.getDefaultInstance())
-                      .setDefaultTypeRegistry(typeRegistry)
-                      .build())
-              .build();
-
-  private static final ApiMethodDescriptor<
-          BatchReserveAndOverbookLineItemsRequest, BatchReserveAndOverbookLineItemsResponse>
-      batchReserveAndOverbookLineItemsMethodDescriptor =
-          ApiMethodDescriptor
-              .<BatchReserveAndOverbookLineItemsRequest, BatchReserveAndOverbookLineItemsResponse>
-                  newBuilder()
-              .setFullMethodName(
-                  "google.ads.admanager.v1.LineItemService/BatchReserveAndOverbookLineItems")
-              .setHttpMethod("POST")
-              .setType(ApiMethodDescriptor.MethodType.UNARY)
-              .setRequestFormatter(
-                  ProtoMessageRequestFormatter.<BatchReserveAndOverbookLineItemsRequest>newBuilder()
-                      .setPath(
-                          "/v1/{parent=networks/*}/lineItems:batchReserveAndOverbook",
-                          request -> {
-                            Map<String, String> fields = new HashMap<>();
-                            ProtoRestSerializer<BatchReserveAndOverbookLineItemsRequest>
-                                serializer = ProtoRestSerializer.create();
-                            serializer.putPathParam(fields, "parent", request.getParent());
-                            return fields;
-                          })
-                      .setQueryParamsExtractor(
-                          request -> {
-                            Map<String, List<String>> fields = new HashMap<>();
-                            ProtoRestSerializer<BatchReserveAndOverbookLineItemsRequest>
-                                serializer = ProtoRestSerializer.create();
-                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
-                            return fields;
-                          })
-                      .setRequestBodyExtractor(
-                          request ->
-                              ProtoRestSerializer.create()
-                                  .toBody("*", request.toBuilder().clearParent().build(), true))
-                      .build())
-              .setResponseParser(
-                  ProtoMessageResponseParser.<BatchReserveAndOverbookLineItemsResponse>newBuilder()
-                      .setDefaultInstance(
-                          BatchReserveAndOverbookLineItemsResponse.getDefaultInstance())
                       .setDefaultTypeRegistry(typeRegistry)
                       .build())
               .build();
@@ -716,15 +628,9 @@ public class HttpJsonLineItemServiceStub extends LineItemServiceStub {
       batchPauseLineItemsCallable;
   private final UnaryCallable<BatchResumeLineItemsRequest, BatchResumeLineItemsResponse>
       batchResumeLineItemsCallable;
-  private final UnaryCallable<
-          BatchResumeAndOverbookLineItemsRequest, BatchResumeAndOverbookLineItemsResponse>
-      batchResumeAndOverbookLineItemsCallable;
   private final UnaryCallable<BatchDeleteLineItemsRequest, Empty> batchDeleteLineItemsCallable;
   private final UnaryCallable<BatchReserveLineItemsRequest, BatchReserveLineItemsResponse>
       batchReserveLineItemsCallable;
-  private final UnaryCallable<
-          BatchReserveAndOverbookLineItemsRequest, BatchReserveAndOverbookLineItemsResponse>
-      batchReserveAndOverbookLineItemsCallable;
   private final UnaryCallable<BatchReleaseLineItemsRequest, BatchReleaseLineItemsResponse>
       batchReleaseLineItemsCallable;
   private final UnaryCallable<BatchArchiveLineItemsRequest, BatchArchiveLineItemsResponse>
@@ -892,22 +798,6 @@ public class HttpJsonLineItemServiceStub extends LineItemServiceStub {
                     })
                 .setResourceNameExtractor(request -> request.getParent())
                 .build();
-    HttpJsonCallSettings<
-            BatchResumeAndOverbookLineItemsRequest, BatchResumeAndOverbookLineItemsResponse>
-        batchResumeAndOverbookLineItemsTransportSettings =
-            HttpJsonCallSettings
-                .<BatchResumeAndOverbookLineItemsRequest, BatchResumeAndOverbookLineItemsResponse>
-                    newBuilder()
-                .setMethodDescriptor(batchResumeAndOverbookLineItemsMethodDescriptor)
-                .setTypeRegistry(typeRegistry)
-                .setParamsExtractor(
-                    request -> {
-                      RequestParamsBuilder builder = RequestParamsBuilder.create();
-                      builder.add("parent", String.valueOf(request.getParent()));
-                      return builder.build();
-                    })
-                .setResourceNameExtractor(request -> request.getParent())
-                .build();
     HttpJsonCallSettings<BatchDeleteLineItemsRequest, Empty> batchDeleteLineItemsTransportSettings =
         HttpJsonCallSettings.<BatchDeleteLineItemsRequest, Empty>newBuilder()
             .setMethodDescriptor(batchDeleteLineItemsMethodDescriptor)
@@ -925,22 +815,6 @@ public class HttpJsonLineItemServiceStub extends LineItemServiceStub {
             HttpJsonCallSettings
                 .<BatchReserveLineItemsRequest, BatchReserveLineItemsResponse>newBuilder()
                 .setMethodDescriptor(batchReserveLineItemsMethodDescriptor)
-                .setTypeRegistry(typeRegistry)
-                .setParamsExtractor(
-                    request -> {
-                      RequestParamsBuilder builder = RequestParamsBuilder.create();
-                      builder.add("parent", String.valueOf(request.getParent()));
-                      return builder.build();
-                    })
-                .setResourceNameExtractor(request -> request.getParent())
-                .build();
-    HttpJsonCallSettings<
-            BatchReserveAndOverbookLineItemsRequest, BatchReserveAndOverbookLineItemsResponse>
-        batchReserveAndOverbookLineItemsTransportSettings =
-            HttpJsonCallSettings
-                .<BatchReserveAndOverbookLineItemsRequest, BatchReserveAndOverbookLineItemsResponse>
-                    newBuilder()
-                .setMethodDescriptor(batchReserveAndOverbookLineItemsMethodDescriptor)
                 .setTypeRegistry(typeRegistry)
                 .setParamsExtractor(
                     request -> {
@@ -1033,11 +907,6 @@ public class HttpJsonLineItemServiceStub extends LineItemServiceStub {
             batchResumeLineItemsTransportSettings,
             settings.batchResumeLineItemsSettings(),
             clientContext);
-    this.batchResumeAndOverbookLineItemsCallable =
-        callableFactory.createUnaryCallable(
-            batchResumeAndOverbookLineItemsTransportSettings,
-            settings.batchResumeAndOverbookLineItemsSettings(),
-            clientContext);
     this.batchDeleteLineItemsCallable =
         callableFactory.createUnaryCallable(
             batchDeleteLineItemsTransportSettings,
@@ -1047,11 +916,6 @@ public class HttpJsonLineItemServiceStub extends LineItemServiceStub {
         callableFactory.createUnaryCallable(
             batchReserveLineItemsTransportSettings,
             settings.batchReserveLineItemsSettings(),
-            clientContext);
-    this.batchReserveAndOverbookLineItemsCallable =
-        callableFactory.createUnaryCallable(
-            batchReserveAndOverbookLineItemsTransportSettings,
-            settings.batchReserveAndOverbookLineItemsSettings(),
             clientContext);
     this.batchReleaseLineItemsCallable =
         callableFactory.createUnaryCallable(
@@ -1085,10 +949,8 @@ public class HttpJsonLineItemServiceStub extends LineItemServiceStub {
     methodDescriptors.add(batchActivateLineItemsMethodDescriptor);
     methodDescriptors.add(batchPauseLineItemsMethodDescriptor);
     methodDescriptors.add(batchResumeLineItemsMethodDescriptor);
-    methodDescriptors.add(batchResumeAndOverbookLineItemsMethodDescriptor);
     methodDescriptors.add(batchDeleteLineItemsMethodDescriptor);
     methodDescriptors.add(batchReserveLineItemsMethodDescriptor);
-    methodDescriptors.add(batchReserveAndOverbookLineItemsMethodDescriptor);
     methodDescriptors.add(batchReleaseLineItemsMethodDescriptor);
     methodDescriptors.add(batchArchiveLineItemsMethodDescriptor);
     methodDescriptors.add(batchUnarchiveLineItemsMethodDescriptor);
@@ -1152,13 +1014,6 @@ public class HttpJsonLineItemServiceStub extends LineItemServiceStub {
   }
 
   @Override
-  public UnaryCallable<
-          BatchResumeAndOverbookLineItemsRequest, BatchResumeAndOverbookLineItemsResponse>
-      batchResumeAndOverbookLineItemsCallable() {
-    return batchResumeAndOverbookLineItemsCallable;
-  }
-
-  @Override
   public UnaryCallable<BatchDeleteLineItemsRequest, Empty> batchDeleteLineItemsCallable() {
     return batchDeleteLineItemsCallable;
   }
@@ -1167,13 +1022,6 @@ public class HttpJsonLineItemServiceStub extends LineItemServiceStub {
   public UnaryCallable<BatchReserveLineItemsRequest, BatchReserveLineItemsResponse>
       batchReserveLineItemsCallable() {
     return batchReserveLineItemsCallable;
-  }
-
-  @Override
-  public UnaryCallable<
-          BatchReserveAndOverbookLineItemsRequest, BatchReserveAndOverbookLineItemsResponse>
-      batchReserveAndOverbookLineItemsCallable() {
-    return batchReserveAndOverbookLineItemsCallable;
   }
 
   @Override

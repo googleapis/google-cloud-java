@@ -142,10 +142,10 @@ public interface DatasetConfigOrBuilder
    *
    *
    * <pre>
-   * Labels as key value pairs
+   * Optional. Labels as key value pairs
    * </pre>
    *
-   * <code>map&lt;string, string&gt; labels = 4;</code>
+   * <code>map&lt;string, string&gt; labels = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
    */
   int getLabelsCount();
 
@@ -153,10 +153,10 @@ public interface DatasetConfigOrBuilder
    *
    *
    * <pre>
-   * Labels as key value pairs
+   * Optional. Labels as key value pairs
    * </pre>
    *
-   * <code>map&lt;string, string&gt; labels = 4;</code>
+   * <code>map&lt;string, string&gt; labels = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
    */
   boolean containsLabels(java.lang.String key);
 
@@ -168,10 +168,10 @@ public interface DatasetConfigOrBuilder
    *
    *
    * <pre>
-   * Labels as key value pairs
+   * Optional. Labels as key value pairs
    * </pre>
    *
-   * <code>map&lt;string, string&gt; labels = 4;</code>
+   * <code>map&lt;string, string&gt; labels = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
    */
   java.util.Map<java.lang.String, java.lang.String> getLabelsMap();
 
@@ -179,10 +179,10 @@ public interface DatasetConfigOrBuilder
    *
    *
    * <pre>
-   * Labels as key value pairs
+   * Optional. Labels as key value pairs
    * </pre>
    *
-   * <code>map&lt;string, string&gt; labels = 4;</code>
+   * <code>map&lt;string, string&gt; labels = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
    */
   /* nullable */
   java.lang.String getLabelsOrDefault(
@@ -194,10 +194,10 @@ public interface DatasetConfigOrBuilder
    *
    *
    * <pre>
-   * Labels as key value pairs
+   * Optional. Labels as key value pairs
    * </pre>
    *
-   * <code>map&lt;string, string&gt; labels = 4;</code>
+   * <code>map&lt;string, string&gt; labels = 4 [(.google.api.field_behavior) = OPTIONAL];</code>
    */
   java.lang.String getLabelsOrThrow(java.lang.String key);
 
@@ -417,6 +417,12 @@ public interface DatasetConfigOrBuilder
   com.google.protobuf.ByteString getCloudStorageObjectPathBytes();
 
   /**
+   *
+   *
+   * <pre>
+   * Cloud Storage locations to include in the dataset.
+   * </pre>
+   *
    * <code>
    * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations include_cloud_storage_locations = 8;
    * </code>
@@ -426,6 +432,12 @@ public interface DatasetConfigOrBuilder
   boolean hasIncludeCloudStorageLocations();
 
   /**
+   *
+   *
+   * <pre>
+   * Cloud Storage locations to include in the dataset.
+   * </pre>
+   *
    * <code>
    * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations include_cloud_storage_locations = 8;
    * </code>
@@ -436,6 +448,12 @@ public interface DatasetConfigOrBuilder
       getIncludeCloudStorageLocations();
 
   /**
+   *
+   *
+   * <pre>
+   * Cloud Storage locations to include in the dataset.
+   * </pre>
+   *
    * <code>
    * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations include_cloud_storage_locations = 8;
    * </code>
@@ -444,6 +462,12 @@ public interface DatasetConfigOrBuilder
       getIncludeCloudStorageLocationsOrBuilder();
 
   /**
+   *
+   *
+   * <pre>
+   * Cloud Storage locations to exclude from the dataset.
+   * </pre>
+   *
    * <code>
    * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations exclude_cloud_storage_locations = 9;
    * </code>
@@ -453,6 +477,12 @@ public interface DatasetConfigOrBuilder
   boolean hasExcludeCloudStorageLocations();
 
   /**
+   *
+   *
+   * <pre>
+   * Cloud Storage locations to exclude from the dataset.
+   * </pre>
+   *
    * <code>
    * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations exclude_cloud_storage_locations = 9;
    * </code>
@@ -463,6 +493,12 @@ public interface DatasetConfigOrBuilder
       getExcludeCloudStorageLocations();
 
   /**
+   *
+   *
+   * <pre>
+   * Cloud Storage locations to exclude from the dataset.
+   * </pre>
+   *
    * <code>
    * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageLocations exclude_cloud_storage_locations = 9;
    * </code>
@@ -471,6 +507,12 @@ public interface DatasetConfigOrBuilder
       getExcludeCloudStorageLocationsOrBuilder();
 
   /**
+   *
+   *
+   * <pre>
+   * Cloud Storage buckets to include in the dataset.
+   * </pre>
+   *
    * <code>
    * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets include_cloud_storage_buckets = 10;
    * </code>
@@ -480,6 +522,12 @@ public interface DatasetConfigOrBuilder
   boolean hasIncludeCloudStorageBuckets();
 
   /**
+   *
+   *
+   * <pre>
+   * Cloud Storage buckets to include in the dataset.
+   * </pre>
+   *
    * <code>
    * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets include_cloud_storage_buckets = 10;
    * </code>
@@ -490,6 +538,12 @@ public interface DatasetConfigOrBuilder
       getIncludeCloudStorageBuckets();
 
   /**
+   *
+   *
+   * <pre>
+   * Cloud Storage buckets to include in the dataset.
+   * </pre>
+   *
    * <code>
    * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets include_cloud_storage_buckets = 10;
    * </code>
@@ -498,6 +552,12 @@ public interface DatasetConfigOrBuilder
       getIncludeCloudStorageBucketsOrBuilder();
 
   /**
+   *
+   *
+   * <pre>
+   * Cloud Storage buckets to exclude from the dataset.
+   * </pre>
+   *
    * <code>
    * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets exclude_cloud_storage_buckets = 11;
    * </code>
@@ -507,6 +567,12 @@ public interface DatasetConfigOrBuilder
   boolean hasExcludeCloudStorageBuckets();
 
   /**
+   *
+   *
+   * <pre>
+   * Cloud Storage buckets to exclude from the dataset.
+   * </pre>
+   *
    * <code>
    * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets exclude_cloud_storage_buckets = 11;
    * </code>
@@ -517,6 +583,12 @@ public interface DatasetConfigOrBuilder
       getExcludeCloudStorageBuckets();
 
   /**
+   *
+   *
+   * <pre>
+   * Cloud Storage buckets to exclude from the dataset.
+   * </pre>
+   *
    * <code>
    * .google.cloud.storageinsights.v1.DatasetConfig.CloudStorageBuckets exclude_cloud_storage_buckets = 11;
    * </code>
@@ -528,11 +600,11 @@ public interface DatasetConfigOrBuilder
    *
    *
    * <pre>
-   * If set to `true`, the request includes all the newly created buckets in the
-   * dataset that meet the inclusion and exclusion rules.
+   * Optional. If set to `true`, the request includes all the newly created
+   * buckets in the dataset that meet the inclusion and exclusion rules.
    * </pre>
    *
-   * <code>bool include_newly_created_buckets = 12;</code>
+   * <code>bool include_newly_created_buckets = 12 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The includeNewlyCreatedBuckets.
    */
@@ -553,7 +625,7 @@ public interface DatasetConfigOrBuilder
    * </code>
    *
    * @deprecated google.cloud.storageinsights.v1.DatasetConfig.skip_verification_and_ingest is
-   *     deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=848
+   *     deprecated. See google/cloud/storageinsights/v1/storageinsights.proto;l=872
    * @return The skipVerificationAndIngest.
    */
   @java.lang.Deprecated
@@ -563,10 +635,10 @@ public interface DatasetConfigOrBuilder
    *
    *
    * <pre>
-   * Number of days of history that must be retained.
+   * Optional. Number of days of history that must be retained.
    * </pre>
    *
-   * <code>int32 retention_period_days = 14;</code>
+   * <code>int32 retention_period_days = 14 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The retentionPeriodDays.
    */
@@ -576,10 +648,46 @@ public interface DatasetConfigOrBuilder
    *
    *
    * <pre>
-   * Details of the linked dataset.
+   * Optional. When set, overrides the retention period for activity data.
+   * Otherwise, the `retention_period_days` value is used for activity data as
+   * well.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.DatasetConfig.Link link = 15;</code>
+   * <code>
+   * optional int32 activity_data_retention_period_days = 27 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the activityDataRetentionPeriodDays field is set.
+   */
+  boolean hasActivityDataRetentionPeriodDays();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. When set, overrides the retention period for activity data.
+   * Otherwise, the `retention_period_days` value is used for activity data as
+   * well.
+   * </pre>
+   *
+   * <code>
+   * optional int32 activity_data_retention_period_days = 27 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The activityDataRetentionPeriodDays.
+   */
+  int getActivityDataRetentionPeriodDays();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Details of the linked dataset.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.storageinsights.v1.DatasetConfig.Link link = 15 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    *
    * @return Whether the link field is set.
    */
@@ -589,10 +697,12 @@ public interface DatasetConfigOrBuilder
    *
    *
    * <pre>
-   * Details of the linked dataset.
+   * Output only. Details of the linked dataset.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.DatasetConfig.Link link = 15;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.DatasetConfig.Link link = 15 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    *
    * @return The link.
    */
@@ -602,10 +712,12 @@ public interface DatasetConfigOrBuilder
    *
    *
    * <pre>
-   * Details of the linked dataset.
+   * Output only. Details of the linked dataset.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.DatasetConfig.Link link = 15;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.DatasetConfig.Link link = 15 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
    */
   com.google.cloud.storageinsights.v1.DatasetConfig.LinkOrBuilder getLinkOrBuilder();
 
@@ -613,10 +725,12 @@ public interface DatasetConfigOrBuilder
    *
    *
    * <pre>
-   * Identity used by this `datasetConfig`.
+   * Optional. Identity used by this `datasetConfig`.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.Identity identity = 16;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.Identity identity = 16 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
    * @return Whether the identity field is set.
    */
@@ -626,10 +740,12 @@ public interface DatasetConfigOrBuilder
    *
    *
    * <pre>
-   * Identity used by this `datasetConfig`.
+   * Optional. Identity used by this `datasetConfig`.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.Identity identity = 16;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.Identity identity = 16 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
    * @return The identity.
    */
@@ -639,10 +755,12 @@ public interface DatasetConfigOrBuilder
    *
    *
    * <pre>
-   * Identity used by this `datasetConfig`.
+   * Optional. Identity used by this `datasetConfig`.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.Identity identity = 16;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.Identity identity = 16 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
    */
   com.google.cloud.storageinsights.v1.IdentityOrBuilder getIdentityOrBuilder();
 
