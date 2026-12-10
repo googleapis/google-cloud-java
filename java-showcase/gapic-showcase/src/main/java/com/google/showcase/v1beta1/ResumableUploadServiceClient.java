@@ -60,7 +60,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ResumableUploadServiceClient resumableUploadServiceClient =
  *     ResumableUploadServiceClient.create()) {
  *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -185,7 +185,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ResumableUploadServiceSettings resumableUploadServiceSettings =
  *     ResumableUploadServiceSettings.newBuilder()
@@ -204,7 +204,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * String myEndpoint = "my-endpoint:443";
  * ResumableUploadServiceSettings resumableUploadServiceSettings =
  *     ResumableUploadServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
@@ -222,7 +222,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ResumableUploadServiceSettings resumableUploadServiceSettings =
  *     ResumableUploadServiceSettings.newHttpJsonBuilder().build();
  * ResumableUploadServiceClient resumableUploadServiceClient =
@@ -322,7 +322,7 @@ public class ResumableUploadServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResumableUploadServiceClient resumableUploadServiceClient =
    *     ResumableUploadServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -356,7 +356,7 @@ public class ResumableUploadServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResumableUploadServiceClient resumableUploadServiceClient =
    *     ResumableUploadServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -391,7 +391,7 @@ public class ResumableUploadServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResumableUploadServiceClient resumableUploadServiceClient =
    *     ResumableUploadServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -432,7 +432,7 @@ public class ResumableUploadServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResumableUploadServiceClient resumableUploadServiceClient =
    *     ResumableUploadServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -458,7 +458,7 @@ public class ResumableUploadServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResumableUploadServiceClient resumableUploadServiceClient =
    *     ResumableUploadServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -486,7 +486,7 @@ public class ResumableUploadServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResumableUploadServiceClient resumableUploadServiceClient =
    *     ResumableUploadServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -519,7 +519,7 @@ public class ResumableUploadServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResumableUploadServiceClient resumableUploadServiceClient =
    *     ResumableUploadServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -551,7 +551,7 @@ public class ResumableUploadServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResumableUploadServiceClient resumableUploadServiceClient =
    *     ResumableUploadServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -582,7 +582,7 @@ public class ResumableUploadServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResumableUploadServiceClient resumableUploadServiceClient =
    *     ResumableUploadServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -617,7 +617,7 @@ public class ResumableUploadServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResumableUploadServiceClient resumableUploadServiceClient =
    *     ResumableUploadServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -653,7 +653,7 @@ public class ResumableUploadServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResumableUploadServiceClient resumableUploadServiceClient =
    *     ResumableUploadServiceClient.create()) {
    *   TestIamPermissionsRequest request =
