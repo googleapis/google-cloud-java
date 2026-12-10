@@ -346,15 +346,11 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
     ExecutorService createdQueryExecutor = null;
     ExecutorService createdMetadataExecutor = null;
     try (BigQueryJdbcMdc.MdcCloseable mdc = BigQueryJdbcMdc.registerInstance(this.connectionId)) {
-      this.connectionUrl = url;
+      // DatabaseMetaData.getURL() exposes only the connection endpoint, never connection
+      // properties, whether the connection came from Driver, DataSource, or the constructor.
+      this.connectionUrl = BigQueryJdbcUrlUtility.sanitizeUrlForDisplay(url);
       if (LOG.isLoggable(Level.CONFIG)) {
-        Properties connectionProps = ds.createProperties();
-        Properties maskedProps = new Properties();
-        for (String name : connectionProps.stringPropertyNames()) {
-          maskedProps.setProperty(
-              sanitizeForLog(name), maskPropertyValue(name, connectionProps.getProperty(name)));
-        }
-        LOG.config("Connection properties: %s", maskedProps.toString());
+        LOG.config("Connection properties: %s", ds.toMaskedLogMap().toString());
       }
       this.openStatements = ConcurrentHashMap.newKeySet();
       this.autoCommit = true;

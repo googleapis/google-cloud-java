@@ -62,6 +62,8 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
     includedFiles_ = com.google.protobuf.LazyStringArrayList.emptyList();
     filter_ = "";
     serviceAccount_ = "";
+    eventType_ = 0;
+    includeBuildLogs_ = 0;
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
@@ -89,6 +91,154 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
         .ensureFieldAccessorsInitialized(
             com.google.cloudbuild.v1.BuildTrigger.class,
             com.google.cloudbuild.v1.BuildTrigger.Builder.class);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * The options of enabling showing build logs on GitHub.
+   * </pre>
+   *
+   * Protobuf enum {@code google.devtools.cloudbuild.v1.BuildTrigger.IncludeBuildLogs}
+   */
+  public enum IncludeBuildLogs implements com.google.protobuf.ProtocolMessageEnum {
+    /**
+     *
+     *
+     * <pre>
+     * Build logs will not be shown on GitHub.
+     * </pre>
+     *
+     * <code>INCLUDE_BUILD_LOGS_UNSPECIFIED = 0;</code>
+     */
+    INCLUDE_BUILD_LOGS_UNSPECIFIED(0),
+    /**
+     *
+     *
+     * <pre>
+     * Build logs will be shown on GitHub.
+     * </pre>
+     *
+     * <code>INCLUDE_BUILD_LOGS_WITH_STATUS = 1;</code>
+     */
+    INCLUDE_BUILD_LOGS_WITH_STATUS(1),
+    UNRECOGNIZED(-1),
+    ;
+
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+          com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+          /* major= */ 4,
+          /* minor= */ 33,
+          /* patch= */ 6,
+          /* suffix= */ "",
+          "IncludeBuildLogs");
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Build logs will not be shown on GitHub.
+     * </pre>
+     *
+     * <code>INCLUDE_BUILD_LOGS_UNSPECIFIED = 0;</code>
+     */
+    public static final int INCLUDE_BUILD_LOGS_UNSPECIFIED_VALUE = 0;
+
+    /**
+     *
+     *
+     * <pre>
+     * Build logs will be shown on GitHub.
+     * </pre>
+     *
+     * <code>INCLUDE_BUILD_LOGS_WITH_STATUS = 1;</code>
+     */
+    public static final int INCLUDE_BUILD_LOGS_WITH_STATUS_VALUE = 1;
+
+    public final int getNumber() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalArgumentException(
+            "Can't get the number of an unknown enum value.");
+      }
+      return value;
+    }
+
+    /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
+     * @deprecated Use {@link #forNumber(int)} instead.
+     */
+    @java.lang.Deprecated
+    public static IncludeBuildLogs valueOf(int value) {
+      return forNumber(value);
+    }
+
+    /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
+     */
+    public static IncludeBuildLogs forNumber(int value) {
+      switch (value) {
+        case 0:
+          return INCLUDE_BUILD_LOGS_UNSPECIFIED;
+        case 1:
+          return INCLUDE_BUILD_LOGS_WITH_STATUS;
+        default:
+          return null;
+      }
+    }
+
+    public static com.google.protobuf.Internal.EnumLiteMap<IncludeBuildLogs> internalGetValueMap() {
+      return internalValueMap;
+    }
+
+    private static final com.google.protobuf.Internal.EnumLiteMap<IncludeBuildLogs>
+        internalValueMap =
+            new com.google.protobuf.Internal.EnumLiteMap<IncludeBuildLogs>() {
+              public IncludeBuildLogs findValueByNumber(int number) {
+                return IncludeBuildLogs.forNumber(number);
+              }
+            };
+
+    public final com.google.protobuf.Descriptors.EnumValueDescriptor getValueDescriptor() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalStateException(
+            "Can't get the descriptor of an unrecognized enum value.");
+      }
+      return getDescriptor().getValues().get(ordinal());
+    }
+
+    public final com.google.protobuf.Descriptors.EnumDescriptor getDescriptorForType() {
+      return getDescriptor();
+    }
+
+    public static com.google.protobuf.Descriptors.EnumDescriptor getDescriptor() {
+      return com.google.cloudbuild.v1.BuildTrigger.getDescriptor().getEnumTypes().get(0);
+    }
+
+    private static final IncludeBuildLogs[] VALUES = values();
+
+    public static IncludeBuildLogs valueOf(
+        com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
+      if (desc.getType() != getDescriptor()) {
+        throw new java.lang.IllegalArgumentException("EnumValueDescriptor is not for this type.");
+      }
+      if (desc.getIndex() == -1) {
+        return UNRECOGNIZED;
+      }
+      return VALUES[desc.getIndex()];
+    }
+
+    private final int value;
+
+    private IncludeBuildLogs(int value) {
+      this.value = value;
+    }
+
+    // @@protoc_insertion_point(enum_scope:google.devtools.cloudbuild.v1.BuildTrigger.IncludeBuildLogs)
   }
 
   private int bitField0_;
@@ -687,6 +837,69 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
         : webhookConfig_;
   }
 
+  public static final int BITBUCKET_SERVER_TRIGGER_CONFIG_FIELD_NUMBER = 32;
+  private com.google.cloudbuild.v1.BitbucketServerTriggerConfig bitbucketServerTriggerConfig_;
+
+  /**
+   *
+   *
+   * <pre>
+   * BitbucketServerTriggerConfig describes the configuration of a trigger that
+   * creates a build whenever a Bitbucket Server event is received.
+   * </pre>
+   *
+   * <code>
+   * .google.devtools.cloudbuild.v1.BitbucketServerTriggerConfig bitbucket_server_trigger_config = 32;
+   * </code>
+   *
+   * @return Whether the bitbucketServerTriggerConfig field is set.
+   */
+  @java.lang.Override
+  public boolean hasBitbucketServerTriggerConfig() {
+    return ((bitField0_ & 0x00000010) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * BitbucketServerTriggerConfig describes the configuration of a trigger that
+   * creates a build whenever a Bitbucket Server event is received.
+   * </pre>
+   *
+   * <code>
+   * .google.devtools.cloudbuild.v1.BitbucketServerTriggerConfig bitbucket_server_trigger_config = 32;
+   * </code>
+   *
+   * @return The bitbucketServerTriggerConfig.
+   */
+  @java.lang.Override
+  public com.google.cloudbuild.v1.BitbucketServerTriggerConfig getBitbucketServerTriggerConfig() {
+    return bitbucketServerTriggerConfig_ == null
+        ? com.google.cloudbuild.v1.BitbucketServerTriggerConfig.getDefaultInstance()
+        : bitbucketServerTriggerConfig_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * BitbucketServerTriggerConfig describes the configuration of a trigger that
+   * creates a build whenever a Bitbucket Server event is received.
+   * </pre>
+   *
+   * <code>
+   * .google.devtools.cloudbuild.v1.BitbucketServerTriggerConfig bitbucket_server_trigger_config = 32;
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloudbuild.v1.BitbucketServerTriggerConfigOrBuilder
+      getBitbucketServerTriggerConfigOrBuilder() {
+    return bitbucketServerTriggerConfig_ == null
+        ? com.google.cloudbuild.v1.BitbucketServerTriggerConfig.getDefaultInstance()
+        : bitbucketServerTriggerConfig_;
+  }
+
   public static final int AUTODETECT_FIELD_NUMBER = 18;
 
   /**
@@ -941,7 +1154,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasCreateTime() {
-    return ((bitField0_ & 0x00000010) != 0);
+    return ((bitField0_ & 0x00000020) != 0);
   }
 
   /**
@@ -1304,59 +1517,6 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
     return includedFiles_.getByteString(index);
   }
 
-  public static final int FILTER_FIELD_NUMBER = 30;
-
-  @SuppressWarnings("serial")
-  private volatile java.lang.Object filter_ = "";
-
-  /**
-   *
-   *
-   * <pre>
-   * Optional. A Common Expression Language string.
-   * </pre>
-   *
-   * <code>string filter = 30 [(.google.api.field_behavior) = OPTIONAL];</code>
-   *
-   * @return The filter.
-   */
-  @java.lang.Override
-  public java.lang.String getFilter() {
-    java.lang.Object ref = filter_;
-    if (ref instanceof java.lang.String) {
-      return (java.lang.String) ref;
-    } else {
-      com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
-      java.lang.String s = bs.toStringUtf8();
-      filter_ = s;
-      return s;
-    }
-  }
-
-  /**
-   *
-   *
-   * <pre>
-   * Optional. A Common Expression Language string.
-   * </pre>
-   *
-   * <code>string filter = 30 [(.google.api.field_behavior) = OPTIONAL];</code>
-   *
-   * @return The bytes for filter.
-   */
-  @java.lang.Override
-  public com.google.protobuf.ByteString getFilterBytes() {
-    java.lang.Object ref = filter_;
-    if (ref instanceof java.lang.String) {
-      com.google.protobuf.ByteString b =
-          com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
-      filter_ = b;
-      return b;
-    } else {
-      return (com.google.protobuf.ByteString) ref;
-    }
-  }
-
   public static final int SOURCE_TO_BUILD_FIELD_NUMBER = 26;
   private com.google.cloudbuild.v1.GitRepoSource sourceToBuild_;
 
@@ -1378,7 +1538,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasSourceToBuild() {
-    return ((bitField0_ & 0x00000020) != 0);
+    return ((bitField0_ & 0x00000040) != 0);
   }
 
   /**
@@ -1442,7 +1602,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasApprovalConfig() {
-    return ((bitField0_ & 0x00000040) != 0);
+    return ((bitField0_ & 0x00000080) != 0);
   }
 
   /**
@@ -1481,6 +1641,59 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
         : approvalConfig_;
   }
 
+  public static final int FILTER_FIELD_NUMBER = 30;
+
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object filter_ = "";
+
+  /**
+   *
+   *
+   * <pre>
+   * A Common Expression Language string.
+   * </pre>
+   *
+   * <code>string filter = 30;</code>
+   *
+   * @return The filter.
+   */
+  @java.lang.Override
+  public java.lang.String getFilter() {
+    java.lang.Object ref = filter_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      filter_ = s;
+      return s;
+    }
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * A Common Expression Language string.
+   * </pre>
+   *
+   * <code>string filter = 30;</code>
+   *
+   * @return The bytes for filter.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString getFilterBytes() {
+    java.lang.Object ref = filter_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b =
+          com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+      filter_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
   public static final int SERVICE_ACCOUNT_FIELD_NUMBER = 33;
 
   @SuppressWarnings("serial")
@@ -1493,7 +1706,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
    * The service account used for all user-controlled operations including
    * UpdateBuildTrigger, RunBuildTrigger, CreateBuild, and CancelBuild.
    * If no service account is set and the legacy Cloud Build service account
-   * (`[PROJECT_NUM]&#64;cloudbuild.gserviceaccount.com`) is the default for the
+   * ([PROJECT_NUM]&#64;cloudbuild.gserviceaccount.com) is the default for the
    * project then it will be used instead.
    * Format: `projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT_ID_OR_EMAIL}`
    * </pre>
@@ -1522,7 +1735,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
    * The service account used for all user-controlled operations including
    * UpdateBuildTrigger, RunBuildTrigger, CreateBuild, and CancelBuild.
    * If no service account is set and the legacy Cloud Build service account
-   * (`[PROJECT_NUM]&#64;cloudbuild.gserviceaccount.com`) is the default for the
+   * ([PROJECT_NUM]&#64;cloudbuild.gserviceaccount.com) is the default for the
    * project then it will be used instead.
    * Format: `projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT_ID_OR_EMAIL}`
    * </pre>
@@ -1544,6 +1757,94 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
     }
   }
 
+  public static final int EVENT_TYPE_FIELD_NUMBER = 37;
+  private int eventType_ = 0;
+
+  /**
+   *
+   *
+   * <pre>
+   * EventType allows the user to explicitly set the type of event
+   * to which this BuildTrigger should respond. This field will be validated
+   * against the rest of the configuration if it is set.
+   * </pre>
+   *
+   * <code>.google.devtools.cloudbuild.v1.EventType event_type = 37;</code>
+   *
+   * @return The enum numeric value on the wire for eventType.
+   */
+  @java.lang.Override
+  public int getEventTypeValue() {
+    return eventType_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * EventType allows the user to explicitly set the type of event
+   * to which this BuildTrigger should respond. This field will be validated
+   * against the rest of the configuration if it is set.
+   * </pre>
+   *
+   * <code>.google.devtools.cloudbuild.v1.EventType event_type = 37;</code>
+   *
+   * @return The eventType.
+   */
+  @java.lang.Override
+  public com.google.cloudbuild.v1.EventType getEventType() {
+    com.google.cloudbuild.v1.EventType result =
+        com.google.cloudbuild.v1.EventType.forNumber(eventType_);
+    return result == null ? com.google.cloudbuild.v1.EventType.UNRECOGNIZED : result;
+  }
+
+  public static final int INCLUDE_BUILD_LOGS_FIELD_NUMBER = 38;
+  private int includeBuildLogs_ = 0;
+
+  /**
+   *
+   *
+   * <pre>
+   * If set to INCLUDE_BUILD_LOGS_WITH_STATUS, log url will be shown on GitHub
+   * page when build status is final. Setting this field to
+   * INCLUDE_BUILD_LOGS_WITH_STATUS for non GitHub triggers results in
+   * INVALID_ARGUMENT error.
+   * </pre>
+   *
+   * <code>.google.devtools.cloudbuild.v1.BuildTrigger.IncludeBuildLogs include_build_logs = 38;
+   * </code>
+   *
+   * @return The enum numeric value on the wire for includeBuildLogs.
+   */
+  @java.lang.Override
+  public int getIncludeBuildLogsValue() {
+    return includeBuildLogs_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * If set to INCLUDE_BUILD_LOGS_WITH_STATUS, log url will be shown on GitHub
+   * page when build status is final. Setting this field to
+   * INCLUDE_BUILD_LOGS_WITH_STATUS for non GitHub triggers results in
+   * INVALID_ARGUMENT error.
+   * </pre>
+   *
+   * <code>.google.devtools.cloudbuild.v1.BuildTrigger.IncludeBuildLogs include_build_logs = 38;
+   * </code>
+   *
+   * @return The includeBuildLogs.
+   */
+  @java.lang.Override
+  public com.google.cloudbuild.v1.BuildTrigger.IncludeBuildLogs getIncludeBuildLogs() {
+    com.google.cloudbuild.v1.BuildTrigger.IncludeBuildLogs result =
+        com.google.cloudbuild.v1.BuildTrigger.IncludeBuildLogs.forNumber(includeBuildLogs_);
+    return result == null
+        ? com.google.cloudbuild.v1.BuildTrigger.IncludeBuildLogs.UNRECOGNIZED
+        : result;
+  }
+
   public static final int REPOSITORY_EVENT_CONFIG_FIELD_NUMBER = 39;
   private com.google.cloudbuild.v1.RepositoryEventConfig repositoryEventConfig_;
 
@@ -1561,7 +1862,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
    */
   @java.lang.Override
   public boolean hasRepositoryEventConfig() {
-    return ((bitField0_ & 0x00000080) != 0);
+    return ((bitField0_ & 0x00000100) != 0);
   }
 
   /**
@@ -1601,6 +1902,69 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
         : repositoryEventConfig_;
   }
 
+  public static final int DEVELOPER_CONNECT_EVENT_CONFIG_FIELD_NUMBER = 40;
+  private com.google.cloudbuild.v1.DeveloperConnectEventConfig developerConnectEventConfig_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The configuration of a trigger that creates a build whenever an
+   * event from the DeveloperConnect API is received.
+   * </pre>
+   *
+   * <code>
+   * .google.devtools.cloudbuild.v1.DeveloperConnectEventConfig developer_connect_event_config = 40 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the developerConnectEventConfig field is set.
+   */
+  @java.lang.Override
+  public boolean hasDeveloperConnectEventConfig() {
+    return ((bitField0_ & 0x00000200) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The configuration of a trigger that creates a build whenever an
+   * event from the DeveloperConnect API is received.
+   * </pre>
+   *
+   * <code>
+   * .google.devtools.cloudbuild.v1.DeveloperConnectEventConfig developer_connect_event_config = 40 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The developerConnectEventConfig.
+   */
+  @java.lang.Override
+  public com.google.cloudbuild.v1.DeveloperConnectEventConfig getDeveloperConnectEventConfig() {
+    return developerConnectEventConfig_ == null
+        ? com.google.cloudbuild.v1.DeveloperConnectEventConfig.getDefaultInstance()
+        : developerConnectEventConfig_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The configuration of a trigger that creates a build whenever an
+   * event from the DeveloperConnect API is received.
+   * </pre>
+   *
+   * <code>
+   * .google.devtools.cloudbuild.v1.DeveloperConnectEventConfig developer_connect_event_config = 40 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloudbuild.v1.DeveloperConnectEventConfigOrBuilder
+      getDeveloperConnectEventConfigOrBuilder() {
+    return developerConnectEventConfig_ == null
+        ? com.google.cloudbuild.v1.DeveloperConnectEventConfig.getDefaultInstance()
+        : developerConnectEventConfig_;
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -1621,7 +1985,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
     if (buildTemplateCase_ == 4) {
       output.writeMessage(4, (com.google.cloudbuild.v1.Build) buildTemplate_);
     }
-    if (((bitField0_ & 0x00000010) != 0)) {
+    if (((bitField0_ & 0x00000020) != 0)) {
       output.writeMessage(5, getCreateTime());
     }
     if (((bitField0_ & 0x00000001) != 0)) {
@@ -1659,10 +2023,10 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
     if (buildTemplateCase_ == 24) {
       output.writeMessage(24, (com.google.cloudbuild.v1.GitFileSource) buildTemplate_);
     }
-    if (((bitField0_ & 0x00000020) != 0)) {
+    if (((bitField0_ & 0x00000040) != 0)) {
       output.writeMessage(26, getSourceToBuild());
     }
-    if (((bitField0_ & 0x00000040) != 0)) {
+    if (((bitField0_ & 0x00000080) != 0)) {
       output.writeMessage(28, getApprovalConfig());
     }
     if (((bitField0_ & 0x00000004) != 0)) {
@@ -1674,14 +2038,28 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
     if (((bitField0_ & 0x00000008) != 0)) {
       output.writeMessage(31, getWebhookConfig());
     }
+    if (((bitField0_ & 0x00000010) != 0)) {
+      output.writeMessage(32, getBitbucketServerTriggerConfig());
+    }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(serviceAccount_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 33, serviceAccount_);
     }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(resourceName_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 34, resourceName_);
     }
-    if (((bitField0_ & 0x00000080) != 0)) {
+    if (eventType_ != com.google.cloudbuild.v1.EventType.EVENT_TYPE_UNSPECIFIED.getNumber()) {
+      output.writeEnum(37, eventType_);
+    }
+    if (includeBuildLogs_
+        != com.google.cloudbuild.v1.BuildTrigger.IncludeBuildLogs.INCLUDE_BUILD_LOGS_UNSPECIFIED
+            .getNumber()) {
+      output.writeEnum(38, includeBuildLogs_);
+    }
+    if (((bitField0_ & 0x00000100) != 0)) {
       output.writeMessage(39, getRepositoryEventConfig());
+    }
+    if (((bitField0_ & 0x00000200) != 0)) {
+      output.writeMessage(40, getDeveloperConnectEventConfig());
     }
     getUnknownFields().writeTo(output);
   }
@@ -1700,7 +2078,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
           com.google.protobuf.CodedOutputStream.computeMessageSize(
               4, (com.google.cloudbuild.v1.Build) buildTemplate_);
     }
-    if (((bitField0_ & 0x00000010) != 0)) {
+    if (((bitField0_ & 0x00000020) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(5, getCreateTime());
     }
     if (((bitField0_ & 0x00000001) != 0)) {
@@ -1765,10 +2143,10 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
           com.google.protobuf.CodedOutputStream.computeMessageSize(
               24, (com.google.cloudbuild.v1.GitFileSource) buildTemplate_);
     }
-    if (((bitField0_ & 0x00000020) != 0)) {
+    if (((bitField0_ & 0x00000040) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(26, getSourceToBuild());
     }
-    if (((bitField0_ & 0x00000040) != 0)) {
+    if (((bitField0_ & 0x00000080) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(28, getApprovalConfig());
     }
     if (((bitField0_ & 0x00000004) != 0)) {
@@ -1780,15 +2158,33 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
     if (((bitField0_ & 0x00000008) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(31, getWebhookConfig());
     }
+    if (((bitField0_ & 0x00000010) != 0)) {
+      size +=
+          com.google.protobuf.CodedOutputStream.computeMessageSize(
+              32, getBitbucketServerTriggerConfig());
+    }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(serviceAccount_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(33, serviceAccount_);
     }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(resourceName_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(34, resourceName_);
     }
-    if (((bitField0_ & 0x00000080) != 0)) {
+    if (eventType_ != com.google.cloudbuild.v1.EventType.EVENT_TYPE_UNSPECIFIED.getNumber()) {
+      size += com.google.protobuf.CodedOutputStream.computeEnumSize(37, eventType_);
+    }
+    if (includeBuildLogs_
+        != com.google.cloudbuild.v1.BuildTrigger.IncludeBuildLogs.INCLUDE_BUILD_LOGS_UNSPECIFIED
+            .getNumber()) {
+      size += com.google.protobuf.CodedOutputStream.computeEnumSize(38, includeBuildLogs_);
+    }
+    if (((bitField0_ & 0x00000100) != 0)) {
       size +=
           com.google.protobuf.CodedOutputStream.computeMessageSize(39, getRepositoryEventConfig());
+    }
+    if (((bitField0_ & 0x00000200) != 0)) {
+      size +=
+          com.google.protobuf.CodedOutputStream.computeMessageSize(
+              40, getDeveloperConnectEventConfig());
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -1826,6 +2222,11 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
     if (hasWebhookConfig()) {
       if (!getWebhookConfig().equals(other.getWebhookConfig())) return false;
     }
+    if (hasBitbucketServerTriggerConfig() != other.hasBitbucketServerTriggerConfig()) return false;
+    if (hasBitbucketServerTriggerConfig()) {
+      if (!getBitbucketServerTriggerConfig().equals(other.getBitbucketServerTriggerConfig()))
+        return false;
+    }
     if (hasCreateTime() != other.hasCreateTime()) return false;
     if (hasCreateTime()) {
       if (!getCreateTime().equals(other.getCreateTime())) return false;
@@ -1834,7 +2235,6 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
     if (!internalGetSubstitutions().equals(other.internalGetSubstitutions())) return false;
     if (!getIgnoredFilesList().equals(other.getIgnoredFilesList())) return false;
     if (!getIncludedFilesList().equals(other.getIncludedFilesList())) return false;
-    if (!getFilter().equals(other.getFilter())) return false;
     if (hasSourceToBuild() != other.hasSourceToBuild()) return false;
     if (hasSourceToBuild()) {
       if (!getSourceToBuild().equals(other.getSourceToBuild())) return false;
@@ -1843,10 +2243,18 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
     if (hasApprovalConfig()) {
       if (!getApprovalConfig().equals(other.getApprovalConfig())) return false;
     }
+    if (!getFilter().equals(other.getFilter())) return false;
     if (!getServiceAccount().equals(other.getServiceAccount())) return false;
+    if (eventType_ != other.eventType_) return false;
+    if (includeBuildLogs_ != other.includeBuildLogs_) return false;
     if (hasRepositoryEventConfig() != other.hasRepositoryEventConfig()) return false;
     if (hasRepositoryEventConfig()) {
       if (!getRepositoryEventConfig().equals(other.getRepositoryEventConfig())) return false;
+    }
+    if (hasDeveloperConnectEventConfig() != other.hasDeveloperConnectEventConfig()) return false;
+    if (hasDeveloperConnectEventConfig()) {
+      if (!getDeveloperConnectEventConfig().equals(other.getDeveloperConnectEventConfig()))
+        return false;
     }
     if (!getBuildTemplateCase().equals(other.getBuildTemplateCase())) return false;
     switch (buildTemplateCase_) {
@@ -1904,6 +2312,10 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
       hash = (37 * hash) + WEBHOOK_CONFIG_FIELD_NUMBER;
       hash = (53 * hash) + getWebhookConfig().hashCode();
     }
+    if (hasBitbucketServerTriggerConfig()) {
+      hash = (37 * hash) + BITBUCKET_SERVER_TRIGGER_CONFIG_FIELD_NUMBER;
+      hash = (53 * hash) + getBitbucketServerTriggerConfig().hashCode();
+    }
     if (hasCreateTime()) {
       hash = (37 * hash) + CREATE_TIME_FIELD_NUMBER;
       hash = (53 * hash) + getCreateTime().hashCode();
@@ -1922,8 +2334,6 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
       hash = (37 * hash) + INCLUDED_FILES_FIELD_NUMBER;
       hash = (53 * hash) + getIncludedFilesList().hashCode();
     }
-    hash = (37 * hash) + FILTER_FIELD_NUMBER;
-    hash = (53 * hash) + getFilter().hashCode();
     if (hasSourceToBuild()) {
       hash = (37 * hash) + SOURCE_TO_BUILD_FIELD_NUMBER;
       hash = (53 * hash) + getSourceToBuild().hashCode();
@@ -1932,11 +2342,21 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
       hash = (37 * hash) + APPROVAL_CONFIG_FIELD_NUMBER;
       hash = (53 * hash) + getApprovalConfig().hashCode();
     }
+    hash = (37 * hash) + FILTER_FIELD_NUMBER;
+    hash = (53 * hash) + getFilter().hashCode();
     hash = (37 * hash) + SERVICE_ACCOUNT_FIELD_NUMBER;
     hash = (53 * hash) + getServiceAccount().hashCode();
+    hash = (37 * hash) + EVENT_TYPE_FIELD_NUMBER;
+    hash = (53 * hash) + eventType_;
+    hash = (37 * hash) + INCLUDE_BUILD_LOGS_FIELD_NUMBER;
+    hash = (53 * hash) + includeBuildLogs_;
     if (hasRepositoryEventConfig()) {
       hash = (37 * hash) + REPOSITORY_EVENT_CONFIG_FIELD_NUMBER;
       hash = (53 * hash) + getRepositoryEventConfig().hashCode();
+    }
+    if (hasDeveloperConnectEventConfig()) {
+      hash = (37 * hash) + DEVELOPER_CONNECT_EVENT_CONFIG_FIELD_NUMBER;
+      hash = (53 * hash) + getDeveloperConnectEventConfig().hashCode();
     }
     switch (buildTemplateCase_) {
       case 18:
@@ -2125,10 +2545,12 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
         internalGetGithubFieldBuilder();
         internalGetPubsubConfigFieldBuilder();
         internalGetWebhookConfigFieldBuilder();
+        internalGetBitbucketServerTriggerConfigFieldBuilder();
         internalGetCreateTimeFieldBuilder();
         internalGetSourceToBuildFieldBuilder();
         internalGetApprovalConfigFieldBuilder();
         internalGetRepositoryEventConfigFieldBuilder();
+        internalGetDeveloperConnectEventConfigFieldBuilder();
       }
     }
 
@@ -2161,6 +2583,11 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
         webhookConfigBuilder_.dispose();
         webhookConfigBuilder_ = null;
       }
+      bitbucketServerTriggerConfig_ = null;
+      if (bitbucketServerTriggerConfigBuilder_ != null) {
+        bitbucketServerTriggerConfigBuilder_.dispose();
+        bitbucketServerTriggerConfigBuilder_ = null;
+      }
       if (buildBuilder_ != null) {
         buildBuilder_.clear();
       }
@@ -2176,7 +2603,6 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
       internalGetMutableSubstitutions().clear();
       ignoredFiles_ = com.google.protobuf.LazyStringArrayList.emptyList();
       includedFiles_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      filter_ = "";
       sourceToBuild_ = null;
       if (sourceToBuildBuilder_ != null) {
         sourceToBuildBuilder_.dispose();
@@ -2187,11 +2613,19 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
         approvalConfigBuilder_.dispose();
         approvalConfigBuilder_ = null;
       }
+      filter_ = "";
       serviceAccount_ = "";
+      eventType_ = 0;
+      includeBuildLogs_ = 0;
       repositoryEventConfig_ = null;
       if (repositoryEventConfigBuilder_ != null) {
         repositoryEventConfigBuilder_.dispose();
         repositoryEventConfigBuilder_ = null;
+      }
+      developerConnectEventConfig_ = null;
+      if (developerConnectEventConfigBuilder_ != null) {
+        developerConnectEventConfigBuilder_.dispose();
+        developerConnectEventConfigBuilder_ = null;
       }
       buildTemplateCase_ = 0;
       buildTemplate_ = null;
@@ -2268,47 +2702,67 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
             webhookConfigBuilder_ == null ? webhookConfig_ : webhookConfigBuilder_.build();
         to_bitField0_ |= 0x00000008;
       }
-      if (((from_bitField0_ & 0x00002000) != 0)) {
-        result.createTime_ = createTimeBuilder_ == null ? createTime_ : createTimeBuilder_.build();
+      if (((from_bitField0_ & 0x00000200) != 0)) {
+        result.bitbucketServerTriggerConfig_ =
+            bitbucketServerTriggerConfigBuilder_ == null
+                ? bitbucketServerTriggerConfig_
+                : bitbucketServerTriggerConfigBuilder_.build();
         to_bitField0_ |= 0x00000010;
       }
       if (((from_bitField0_ & 0x00004000) != 0)) {
-        result.disabled_ = disabled_;
+        result.createTime_ = createTimeBuilder_ == null ? createTime_ : createTimeBuilder_.build();
+        to_bitField0_ |= 0x00000020;
       }
       if (((from_bitField0_ & 0x00008000) != 0)) {
+        result.disabled_ = disabled_;
+      }
+      if (((from_bitField0_ & 0x00010000) != 0)) {
         result.substitutions_ = internalGetSubstitutions();
         result.substitutions_.makeImmutable();
       }
-      if (((from_bitField0_ & 0x00010000) != 0)) {
+      if (((from_bitField0_ & 0x00020000) != 0)) {
         ignoredFiles_.makeImmutable();
         result.ignoredFiles_ = ignoredFiles_;
       }
-      if (((from_bitField0_ & 0x00020000) != 0)) {
+      if (((from_bitField0_ & 0x00040000) != 0)) {
         includedFiles_.makeImmutable();
         result.includedFiles_ = includedFiles_;
-      }
-      if (((from_bitField0_ & 0x00040000) != 0)) {
-        result.filter_ = filter_;
       }
       if (((from_bitField0_ & 0x00080000) != 0)) {
         result.sourceToBuild_ =
             sourceToBuildBuilder_ == null ? sourceToBuild_ : sourceToBuildBuilder_.build();
-        to_bitField0_ |= 0x00000020;
+        to_bitField0_ |= 0x00000040;
       }
       if (((from_bitField0_ & 0x00100000) != 0)) {
         result.approvalConfig_ =
             approvalConfigBuilder_ == null ? approvalConfig_ : approvalConfigBuilder_.build();
-        to_bitField0_ |= 0x00000040;
+        to_bitField0_ |= 0x00000080;
       }
       if (((from_bitField0_ & 0x00200000) != 0)) {
-        result.serviceAccount_ = serviceAccount_;
+        result.filter_ = filter_;
       }
       if (((from_bitField0_ & 0x00400000) != 0)) {
+        result.serviceAccount_ = serviceAccount_;
+      }
+      if (((from_bitField0_ & 0x00800000) != 0)) {
+        result.eventType_ = eventType_;
+      }
+      if (((from_bitField0_ & 0x01000000) != 0)) {
+        result.includeBuildLogs_ = includeBuildLogs_;
+      }
+      if (((from_bitField0_ & 0x02000000) != 0)) {
         result.repositoryEventConfig_ =
             repositoryEventConfigBuilder_ == null
                 ? repositoryEventConfig_
                 : repositoryEventConfigBuilder_.build();
-        to_bitField0_ |= 0x00000080;
+        to_bitField0_ |= 0x00000100;
+      }
+      if (((from_bitField0_ & 0x04000000) != 0)) {
+        result.developerConnectEventConfig_ =
+            developerConnectEventConfigBuilder_ == null
+                ? developerConnectEventConfig_
+                : developerConnectEventConfigBuilder_.build();
+        to_bitField0_ |= 0x00000200;
       }
       result.bitField0_ |= to_bitField0_;
     }
@@ -2378,6 +2832,9 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
       if (other.hasWebhookConfig()) {
         mergeWebhookConfig(other.getWebhookConfig());
       }
+      if (other.hasBitbucketServerTriggerConfig()) {
+        mergeBitbucketServerTriggerConfig(other.getBitbucketServerTriggerConfig());
+      }
       if (other.hasCreateTime()) {
         mergeCreateTime(other.getCreateTime());
       }
@@ -2385,11 +2842,11 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
         setDisabled(other.getDisabled());
       }
       internalGetMutableSubstitutions().mergeFrom(other.internalGetSubstitutions());
-      bitField0_ |= 0x00008000;
+      bitField0_ |= 0x00010000;
       if (!other.ignoredFiles_.isEmpty()) {
         if (ignoredFiles_.isEmpty()) {
           ignoredFiles_ = other.ignoredFiles_;
-          bitField0_ |= 0x00010000;
+          bitField0_ |= 0x00020000;
         } else {
           ensureIgnoredFilesIsMutable();
           ignoredFiles_.addAll(other.ignoredFiles_);
@@ -2399,16 +2856,11 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
       if (!other.includedFiles_.isEmpty()) {
         if (includedFiles_.isEmpty()) {
           includedFiles_ = other.includedFiles_;
-          bitField0_ |= 0x00020000;
+          bitField0_ |= 0x00040000;
         } else {
           ensureIncludedFilesIsMutable();
           includedFiles_.addAll(other.includedFiles_);
         }
-        onChanged();
-      }
-      if (!other.getFilter().isEmpty()) {
-        filter_ = other.filter_;
-        bitField0_ |= 0x00040000;
         onChanged();
       }
       if (other.hasSourceToBuild()) {
@@ -2417,13 +2869,27 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
       if (other.hasApprovalConfig()) {
         mergeApprovalConfig(other.getApprovalConfig());
       }
-      if (!other.getServiceAccount().isEmpty()) {
-        serviceAccount_ = other.serviceAccount_;
+      if (!other.getFilter().isEmpty()) {
+        filter_ = other.filter_;
         bitField0_ |= 0x00200000;
         onChanged();
       }
+      if (!other.getServiceAccount().isEmpty()) {
+        serviceAccount_ = other.serviceAccount_;
+        bitField0_ |= 0x00400000;
+        onChanged();
+      }
+      if (other.eventType_ != 0) {
+        setEventTypeValue(other.getEventTypeValue());
+      }
+      if (other.includeBuildLogs_ != 0) {
+        setIncludeBuildLogsValue(other.getIncludeBuildLogsValue());
+      }
       if (other.hasRepositoryEventConfig()) {
         mergeRepositoryEventConfig(other.getRepositoryEventConfig());
+      }
+      if (other.hasDeveloperConnectEventConfig()) {
+        mergeDeveloperConnectEventConfig(other.getDeveloperConnectEventConfig());
       }
       switch (other.getBuildTemplateCase()) {
         case AUTODETECT:
@@ -2495,7 +2961,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
               {
                 input.readMessage(
                     internalGetCreateTimeFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00002000;
+                bitField0_ |= 0x00004000;
                 break;
               } // case 42
             case 58:
@@ -2515,7 +2981,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
             case 72:
               {
                 disabled_ = input.readBool();
-                bitField0_ |= 0x00004000;
+                bitField0_ |= 0x00008000;
                 break;
               } // case 72
             case 82:
@@ -2533,7 +2999,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
                 internalGetMutableSubstitutions()
                     .getMutableMap()
                     .put(substitutions__.getKey(), substitutions__.getValue());
-                bitField0_ |= 0x00008000;
+                bitField0_ |= 0x00010000;
                 break;
               } // case 90
             case 106:
@@ -2606,7 +3072,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
             case 242:
               {
                 filter_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00040000;
+                bitField0_ |= 0x00200000;
                 break;
               } // case 242
             case 250:
@@ -2616,10 +3082,18 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
                 bitField0_ |= 0x00000100;
                 break;
               } // case 250
+            case 258:
+              {
+                input.readMessage(
+                    internalGetBitbucketServerTriggerConfigFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000200;
+                break;
+              } // case 258
             case 266:
               {
                 serviceAccount_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00200000;
+                bitField0_ |= 0x00400000;
                 break;
               } // case 266
             case 274:
@@ -2628,13 +3102,33 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
                 bitField0_ |= 0x00000001;
                 break;
               } // case 274
+            case 296:
+              {
+                eventType_ = input.readEnum();
+                bitField0_ |= 0x00800000;
+                break;
+              } // case 296
+            case 304:
+              {
+                includeBuildLogs_ = input.readEnum();
+                bitField0_ |= 0x01000000;
+                break;
+              } // case 304
             case 314:
               {
                 input.readMessage(
                     internalGetRepositoryEventConfigFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00400000;
+                bitField0_ |= 0x02000000;
                 break;
               } // case 314
+            case 322:
+              {
+                input.readMessage(
+                    internalGetDeveloperConnectEventConfigFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x04000000;
+                break;
+              } // case 322
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -4206,6 +4700,233 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
       return webhookConfigBuilder_;
     }
 
+    private com.google.cloudbuild.v1.BitbucketServerTriggerConfig bitbucketServerTriggerConfig_;
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloudbuild.v1.BitbucketServerTriggerConfig,
+            com.google.cloudbuild.v1.BitbucketServerTriggerConfig.Builder,
+            com.google.cloudbuild.v1.BitbucketServerTriggerConfigOrBuilder>
+        bitbucketServerTriggerConfigBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * BitbucketServerTriggerConfig describes the configuration of a trigger that
+     * creates a build whenever a Bitbucket Server event is received.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.BitbucketServerTriggerConfig bitbucket_server_trigger_config = 32;
+     * </code>
+     *
+     * @return Whether the bitbucketServerTriggerConfig field is set.
+     */
+    public boolean hasBitbucketServerTriggerConfig() {
+      return ((bitField0_ & 0x00000200) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * BitbucketServerTriggerConfig describes the configuration of a trigger that
+     * creates a build whenever a Bitbucket Server event is received.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.BitbucketServerTriggerConfig bitbucket_server_trigger_config = 32;
+     * </code>
+     *
+     * @return The bitbucketServerTriggerConfig.
+     */
+    public com.google.cloudbuild.v1.BitbucketServerTriggerConfig getBitbucketServerTriggerConfig() {
+      if (bitbucketServerTriggerConfigBuilder_ == null) {
+        return bitbucketServerTriggerConfig_ == null
+            ? com.google.cloudbuild.v1.BitbucketServerTriggerConfig.getDefaultInstance()
+            : bitbucketServerTriggerConfig_;
+      } else {
+        return bitbucketServerTriggerConfigBuilder_.getMessage();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * BitbucketServerTriggerConfig describes the configuration of a trigger that
+     * creates a build whenever a Bitbucket Server event is received.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.BitbucketServerTriggerConfig bitbucket_server_trigger_config = 32;
+     * </code>
+     */
+    public Builder setBitbucketServerTriggerConfig(
+        com.google.cloudbuild.v1.BitbucketServerTriggerConfig value) {
+      if (bitbucketServerTriggerConfigBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitbucketServerTriggerConfig_ = value;
+      } else {
+        bitbucketServerTriggerConfigBuilder_.setMessage(value);
+      }
+      bitField0_ |= 0x00000200;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * BitbucketServerTriggerConfig describes the configuration of a trigger that
+     * creates a build whenever a Bitbucket Server event is received.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.BitbucketServerTriggerConfig bitbucket_server_trigger_config = 32;
+     * </code>
+     */
+    public Builder setBitbucketServerTriggerConfig(
+        com.google.cloudbuild.v1.BitbucketServerTriggerConfig.Builder builderForValue) {
+      if (bitbucketServerTriggerConfigBuilder_ == null) {
+        bitbucketServerTriggerConfig_ = builderForValue.build();
+      } else {
+        bitbucketServerTriggerConfigBuilder_.setMessage(builderForValue.build());
+      }
+      bitField0_ |= 0x00000200;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * BitbucketServerTriggerConfig describes the configuration of a trigger that
+     * creates a build whenever a Bitbucket Server event is received.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.BitbucketServerTriggerConfig bitbucket_server_trigger_config = 32;
+     * </code>
+     */
+    public Builder mergeBitbucketServerTriggerConfig(
+        com.google.cloudbuild.v1.BitbucketServerTriggerConfig value) {
+      if (bitbucketServerTriggerConfigBuilder_ == null) {
+        if (((bitField0_ & 0x00000200) != 0)
+            && bitbucketServerTriggerConfig_ != null
+            && bitbucketServerTriggerConfig_
+                != com.google.cloudbuild.v1.BitbucketServerTriggerConfig.getDefaultInstance()) {
+          getBitbucketServerTriggerConfigBuilder().mergeFrom(value);
+        } else {
+          bitbucketServerTriggerConfig_ = value;
+        }
+      } else {
+        bitbucketServerTriggerConfigBuilder_.mergeFrom(value);
+      }
+      if (bitbucketServerTriggerConfig_ != null) {
+        bitField0_ |= 0x00000200;
+        onChanged();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * BitbucketServerTriggerConfig describes the configuration of a trigger that
+     * creates a build whenever a Bitbucket Server event is received.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.BitbucketServerTriggerConfig bitbucket_server_trigger_config = 32;
+     * </code>
+     */
+    public Builder clearBitbucketServerTriggerConfig() {
+      bitField0_ = (bitField0_ & ~0x00000200);
+      bitbucketServerTriggerConfig_ = null;
+      if (bitbucketServerTriggerConfigBuilder_ != null) {
+        bitbucketServerTriggerConfigBuilder_.dispose();
+        bitbucketServerTriggerConfigBuilder_ = null;
+      }
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * BitbucketServerTriggerConfig describes the configuration of a trigger that
+     * creates a build whenever a Bitbucket Server event is received.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.BitbucketServerTriggerConfig bitbucket_server_trigger_config = 32;
+     * </code>
+     */
+    public com.google.cloudbuild.v1.BitbucketServerTriggerConfig.Builder
+        getBitbucketServerTriggerConfigBuilder() {
+      bitField0_ |= 0x00000200;
+      onChanged();
+      return internalGetBitbucketServerTriggerConfigFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * BitbucketServerTriggerConfig describes the configuration of a trigger that
+     * creates a build whenever a Bitbucket Server event is received.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.BitbucketServerTriggerConfig bitbucket_server_trigger_config = 32;
+     * </code>
+     */
+    public com.google.cloudbuild.v1.BitbucketServerTriggerConfigOrBuilder
+        getBitbucketServerTriggerConfigOrBuilder() {
+      if (bitbucketServerTriggerConfigBuilder_ != null) {
+        return bitbucketServerTriggerConfigBuilder_.getMessageOrBuilder();
+      } else {
+        return bitbucketServerTriggerConfig_ == null
+            ? com.google.cloudbuild.v1.BitbucketServerTriggerConfig.getDefaultInstance()
+            : bitbucketServerTriggerConfig_;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * BitbucketServerTriggerConfig describes the configuration of a trigger that
+     * creates a build whenever a Bitbucket Server event is received.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.BitbucketServerTriggerConfig bitbucket_server_trigger_config = 32;
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloudbuild.v1.BitbucketServerTriggerConfig,
+            com.google.cloudbuild.v1.BitbucketServerTriggerConfig.Builder,
+            com.google.cloudbuild.v1.BitbucketServerTriggerConfigOrBuilder>
+        internalGetBitbucketServerTriggerConfigFieldBuilder() {
+      if (bitbucketServerTriggerConfigBuilder_ == null) {
+        bitbucketServerTriggerConfigBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.cloudbuild.v1.BitbucketServerTriggerConfig,
+                com.google.cloudbuild.v1.BitbucketServerTriggerConfig.Builder,
+                com.google.cloudbuild.v1.BitbucketServerTriggerConfigOrBuilder>(
+                getBitbucketServerTriggerConfig(), getParentForChildren(), isClean());
+        bitbucketServerTriggerConfig_ = null;
+      }
+      return bitbucketServerTriggerConfigBuilder_;
+    }
+
     /**
      *
      *
@@ -4910,7 +5631,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
      * @return Whether the createTime field is set.
      */
     public boolean hasCreateTime() {
-      return ((bitField0_ & 0x00002000) != 0);
+      return ((bitField0_ & 0x00004000) != 0);
     }
 
     /**
@@ -4956,7 +5677,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
       } else {
         createTimeBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00002000;
+      bitField0_ |= 0x00004000;
       onChanged();
       return this;
     }
@@ -4978,7 +5699,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
       } else {
         createTimeBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00002000;
+      bitField0_ |= 0x00004000;
       onChanged();
       return this;
     }
@@ -4996,7 +5717,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
      */
     public Builder mergeCreateTime(com.google.protobuf.Timestamp value) {
       if (createTimeBuilder_ == null) {
-        if (((bitField0_ & 0x00002000) != 0)
+        if (((bitField0_ & 0x00004000) != 0)
             && createTime_ != null
             && createTime_ != com.google.protobuf.Timestamp.getDefaultInstance()) {
           getCreateTimeBuilder().mergeFrom(value);
@@ -5007,7 +5728,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
         createTimeBuilder_.mergeFrom(value);
       }
       if (createTime_ != null) {
-        bitField0_ |= 0x00002000;
+        bitField0_ |= 0x00004000;
         onChanged();
       }
       return this;
@@ -5025,7 +5746,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearCreateTime() {
-      bitField0_ = (bitField0_ & ~0x00002000);
+      bitField0_ = (bitField0_ & ~0x00004000);
       createTime_ = null;
       if (createTimeBuilder_ != null) {
         createTimeBuilder_.dispose();
@@ -5047,7 +5768,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public com.google.protobuf.Timestamp.Builder getCreateTimeBuilder() {
-      bitField0_ |= 0x00002000;
+      bitField0_ |= 0x00004000;
       onChanged();
       return internalGetCreateTimeFieldBuilder().getBuilder();
     }
@@ -5134,7 +5855,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
     public Builder setDisabled(boolean value) {
 
       disabled_ = value;
-      bitField0_ |= 0x00004000;
+      bitField0_ |= 0x00008000;
       onChanged();
       return this;
     }
@@ -5151,7 +5872,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearDisabled() {
-      bitField0_ = (bitField0_ & ~0x00004000);
+      bitField0_ = (bitField0_ & ~0x00008000);
       disabled_ = false;
       onChanged();
       return this;
@@ -5177,7 +5898,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
       if (!substitutions_.isMutable()) {
         substitutions_ = substitutions_.copy();
       }
-      bitField0_ |= 0x00008000;
+      bitField0_ |= 0x00010000;
       onChanged();
       return substitutions_;
     }
@@ -5271,7 +5992,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
     }
 
     public Builder clearSubstitutions() {
-      bitField0_ = (bitField0_ & ~0x00008000);
+      bitField0_ = (bitField0_ & ~0x00010000);
       internalGetMutableSubstitutions().getMutableMap().clear();
       return this;
     }
@@ -5297,7 +6018,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
     /** Use alternate mutation accessors instead. */
     @java.lang.Deprecated
     public java.util.Map<java.lang.String, java.lang.String> getMutableSubstitutions() {
-      bitField0_ |= 0x00008000;
+      bitField0_ |= 0x00010000;
       return internalGetMutableSubstitutions().getMutableMap();
     }
 
@@ -5319,7 +6040,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException("map value");
       }
       internalGetMutableSubstitutions().getMutableMap().put(key, value);
-      bitField0_ |= 0x00008000;
+      bitField0_ |= 0x00010000;
       return this;
     }
 
@@ -5335,7 +6056,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
      */
     public Builder putAllSubstitutions(java.util.Map<java.lang.String, java.lang.String> values) {
       internalGetMutableSubstitutions().getMutableMap().putAll(values);
-      bitField0_ |= 0x00008000;
+      bitField0_ |= 0x00010000;
       return this;
     }
 
@@ -5346,7 +6067,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
       if (!ignoredFiles_.isModifiable()) {
         ignoredFiles_ = new com.google.protobuf.LazyStringArrayList(ignoredFiles_);
       }
-      bitField0_ |= 0x00010000;
+      bitField0_ |= 0x00020000;
     }
 
     /**
@@ -5471,7 +6192,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
       }
       ensureIgnoredFilesIsMutable();
       ignoredFiles_.set(index, value);
-      bitField0_ |= 0x00010000;
+      bitField0_ |= 0x00020000;
       onChanged();
       return this;
     }
@@ -5502,7 +6223,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
       }
       ensureIgnoredFilesIsMutable();
       ignoredFiles_.add(value);
-      bitField0_ |= 0x00010000;
+      bitField0_ |= 0x00020000;
       onChanged();
       return this;
     }
@@ -5530,7 +6251,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
     public Builder addAllIgnoredFiles(java.lang.Iterable<java.lang.String> values) {
       ensureIgnoredFilesIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, ignoredFiles_);
-      bitField0_ |= 0x00010000;
+      bitField0_ |= 0x00020000;
       onChanged();
       return this;
     }
@@ -5556,7 +6277,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearIgnoredFiles() {
       ignoredFiles_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      bitField0_ = (bitField0_ & ~0x00010000);
+      bitField0_ = (bitField0_ & ~0x00020000);
       ;
       onChanged();
       return this;
@@ -5589,7 +6310,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
       checkByteStringIsUtf8(value);
       ensureIgnoredFilesIsMutable();
       ignoredFiles_.add(value);
-      bitField0_ |= 0x00010000;
+      bitField0_ |= 0x00020000;
       onChanged();
       return this;
     }
@@ -5601,7 +6322,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
       if (!includedFiles_.isModifiable()) {
         includedFiles_ = new com.google.protobuf.LazyStringArrayList(includedFiles_);
       }
-      bitField0_ |= 0x00020000;
+      bitField0_ |= 0x00040000;
     }
 
     /**
@@ -5721,7 +6442,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
       }
       ensureIncludedFilesIsMutable();
       includedFiles_.set(index, value);
-      bitField0_ |= 0x00020000;
+      bitField0_ |= 0x00040000;
       onChanged();
       return this;
     }
@@ -5751,7 +6472,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
       }
       ensureIncludedFilesIsMutable();
       includedFiles_.add(value);
-      bitField0_ |= 0x00020000;
+      bitField0_ |= 0x00040000;
       onChanged();
       return this;
     }
@@ -5778,7 +6499,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
     public Builder addAllIncludedFiles(java.lang.Iterable<java.lang.String> values) {
       ensureIncludedFilesIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, includedFiles_);
-      bitField0_ |= 0x00020000;
+      bitField0_ |= 0x00040000;
       onChanged();
       return this;
     }
@@ -5803,7 +6524,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearIncludedFiles() {
       includedFiles_ = com.google.protobuf.LazyStringArrayList.emptyList();
-      bitField0_ = (bitField0_ & ~0x00020000);
+      bitField0_ = (bitField0_ & ~0x00040000);
       ;
       onChanged();
       return this;
@@ -5835,117 +6556,6 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
       checkByteStringIsUtf8(value);
       ensureIncludedFilesIsMutable();
       includedFiles_.add(value);
-      bitField0_ |= 0x00020000;
-      onChanged();
-      return this;
-    }
-
-    private java.lang.Object filter_ = "";
-
-    /**
-     *
-     *
-     * <pre>
-     * Optional. A Common Expression Language string.
-     * </pre>
-     *
-     * <code>string filter = 30 [(.google.api.field_behavior) = OPTIONAL];</code>
-     *
-     * @return The filter.
-     */
-    public java.lang.String getFilter() {
-      java.lang.Object ref = filter_;
-      if (!(ref instanceof java.lang.String)) {
-        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
-        java.lang.String s = bs.toStringUtf8();
-        filter_ = s;
-        return s;
-      } else {
-        return (java.lang.String) ref;
-      }
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Optional. A Common Expression Language string.
-     * </pre>
-     *
-     * <code>string filter = 30 [(.google.api.field_behavior) = OPTIONAL];</code>
-     *
-     * @return The bytes for filter.
-     */
-    public com.google.protobuf.ByteString getFilterBytes() {
-      java.lang.Object ref = filter_;
-      if (ref instanceof String) {
-        com.google.protobuf.ByteString b =
-            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
-        filter_ = b;
-        return b;
-      } else {
-        return (com.google.protobuf.ByteString) ref;
-      }
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Optional. A Common Expression Language string.
-     * </pre>
-     *
-     * <code>string filter = 30 [(.google.api.field_behavior) = OPTIONAL];</code>
-     *
-     * @param value The filter to set.
-     * @return This builder for chaining.
-     */
-    public Builder setFilter(java.lang.String value) {
-      if (value == null) {
-        throw new NullPointerException();
-      }
-      filter_ = value;
-      bitField0_ |= 0x00040000;
-      onChanged();
-      return this;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Optional. A Common Expression Language string.
-     * </pre>
-     *
-     * <code>string filter = 30 [(.google.api.field_behavior) = OPTIONAL];</code>
-     *
-     * @return This builder for chaining.
-     */
-    public Builder clearFilter() {
-      filter_ = getDefaultInstance().getFilter();
-      bitField0_ = (bitField0_ & ~0x00040000);
-      onChanged();
-      return this;
-    }
-
-    /**
-     *
-     *
-     * <pre>
-     * Optional. A Common Expression Language string.
-     * </pre>
-     *
-     * <code>string filter = 30 [(.google.api.field_behavior) = OPTIONAL];</code>
-     *
-     * @param value The bytes for filter to set.
-     * @return This builder for chaining.
-     */
-    public Builder setFilterBytes(com.google.protobuf.ByteString value) {
-      if (value == null) {
-        throw new NullPointerException();
-      }
-      checkByteStringIsUtf8(value);
-      filter_ = value;
       bitField0_ |= 0x00040000;
       onChanged();
       return this;
@@ -6395,6 +7005,117 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
       return approvalConfigBuilder_;
     }
 
+    private java.lang.Object filter_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * A Common Expression Language string.
+     * </pre>
+     *
+     * <code>string filter = 30;</code>
+     *
+     * @return The filter.
+     */
+    public java.lang.String getFilter() {
+      java.lang.Object ref = filter_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        filter_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * A Common Expression Language string.
+     * </pre>
+     *
+     * <code>string filter = 30;</code>
+     *
+     * @return The bytes for filter.
+     */
+    public com.google.protobuf.ByteString getFilterBytes() {
+      java.lang.Object ref = filter_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        filter_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * A Common Expression Language string.
+     * </pre>
+     *
+     * <code>string filter = 30;</code>
+     *
+     * @param value The filter to set.
+     * @return This builder for chaining.
+     */
+    public Builder setFilter(java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      filter_ = value;
+      bitField0_ |= 0x00200000;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * A Common Expression Language string.
+     * </pre>
+     *
+     * <code>string filter = 30;</code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearFilter() {
+      filter_ = getDefaultInstance().getFilter();
+      bitField0_ = (bitField0_ & ~0x00200000);
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * A Common Expression Language string.
+     * </pre>
+     *
+     * <code>string filter = 30;</code>
+     *
+     * @param value The bytes for filter to set.
+     * @return This builder for chaining.
+     */
+    public Builder setFilterBytes(com.google.protobuf.ByteString value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      checkByteStringIsUtf8(value);
+      filter_ = value;
+      bitField0_ |= 0x00200000;
+      onChanged();
+      return this;
+    }
+
     private java.lang.Object serviceAccount_ = "";
 
     /**
@@ -6404,7 +7125,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
      * The service account used for all user-controlled operations including
      * UpdateBuildTrigger, RunBuildTrigger, CreateBuild, and CancelBuild.
      * If no service account is set and the legacy Cloud Build service account
-     * (`[PROJECT_NUM]&#64;cloudbuild.gserviceaccount.com`) is the default for the
+     * ([PROJECT_NUM]&#64;cloudbuild.gserviceaccount.com) is the default for the
      * project then it will be used instead.
      * Format: `projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT_ID_OR_EMAIL}`
      * </pre>
@@ -6432,7 +7153,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
      * The service account used for all user-controlled operations including
      * UpdateBuildTrigger, RunBuildTrigger, CreateBuild, and CancelBuild.
      * If no service account is set and the legacy Cloud Build service account
-     * (`[PROJECT_NUM]&#64;cloudbuild.gserviceaccount.com`) is the default for the
+     * ([PROJECT_NUM]&#64;cloudbuild.gserviceaccount.com) is the default for the
      * project then it will be used instead.
      * Format: `projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT_ID_OR_EMAIL}`
      * </pre>
@@ -6460,7 +7181,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
      * The service account used for all user-controlled operations including
      * UpdateBuildTrigger, RunBuildTrigger, CreateBuild, and CancelBuild.
      * If no service account is set and the legacy Cloud Build service account
-     * (`[PROJECT_NUM]&#64;cloudbuild.gserviceaccount.com`) is the default for the
+     * ([PROJECT_NUM]&#64;cloudbuild.gserviceaccount.com) is the default for the
      * project then it will be used instead.
      * Format: `projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT_ID_OR_EMAIL}`
      * </pre>
@@ -6475,7 +7196,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       serviceAccount_ = value;
-      bitField0_ |= 0x00200000;
+      bitField0_ |= 0x00400000;
       onChanged();
       return this;
     }
@@ -6487,7 +7208,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
      * The service account used for all user-controlled operations including
      * UpdateBuildTrigger, RunBuildTrigger, CreateBuild, and CancelBuild.
      * If no service account is set and the legacy Cloud Build service account
-     * (`[PROJECT_NUM]&#64;cloudbuild.gserviceaccount.com`) is the default for the
+     * ([PROJECT_NUM]&#64;cloudbuild.gserviceaccount.com) is the default for the
      * project then it will be used instead.
      * Format: `projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT_ID_OR_EMAIL}`
      * </pre>
@@ -6498,7 +7219,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearServiceAccount() {
       serviceAccount_ = getDefaultInstance().getServiceAccount();
-      bitField0_ = (bitField0_ & ~0x00200000);
+      bitField0_ = (bitField0_ & ~0x00400000);
       onChanged();
       return this;
     }
@@ -6510,7 +7231,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
      * The service account used for all user-controlled operations including
      * UpdateBuildTrigger, RunBuildTrigger, CreateBuild, and CancelBuild.
      * If no service account is set and the legacy Cloud Build service account
-     * (`[PROJECT_NUM]&#64;cloudbuild.gserviceaccount.com`) is the default for the
+     * ([PROJECT_NUM]&#64;cloudbuild.gserviceaccount.com) is the default for the
      * project then it will be used instead.
      * Format: `projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT_ID_OR_EMAIL}`
      * </pre>
@@ -6526,7 +7247,230 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       serviceAccount_ = value;
-      bitField0_ |= 0x00200000;
+      bitField0_ |= 0x00400000;
+      onChanged();
+      return this;
+    }
+
+    private int eventType_ = 0;
+
+    /**
+     *
+     *
+     * <pre>
+     * EventType allows the user to explicitly set the type of event
+     * to which this BuildTrigger should respond. This field will be validated
+     * against the rest of the configuration if it is set.
+     * </pre>
+     *
+     * <code>.google.devtools.cloudbuild.v1.EventType event_type = 37;</code>
+     *
+     * @return The enum numeric value on the wire for eventType.
+     */
+    @java.lang.Override
+    public int getEventTypeValue() {
+      return eventType_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * EventType allows the user to explicitly set the type of event
+     * to which this BuildTrigger should respond. This field will be validated
+     * against the rest of the configuration if it is set.
+     * </pre>
+     *
+     * <code>.google.devtools.cloudbuild.v1.EventType event_type = 37;</code>
+     *
+     * @param value The enum numeric value on the wire for eventType to set.
+     * @return This builder for chaining.
+     */
+    public Builder setEventTypeValue(int value) {
+      eventType_ = value;
+      bitField0_ |= 0x00800000;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * EventType allows the user to explicitly set the type of event
+     * to which this BuildTrigger should respond. This field will be validated
+     * against the rest of the configuration if it is set.
+     * </pre>
+     *
+     * <code>.google.devtools.cloudbuild.v1.EventType event_type = 37;</code>
+     *
+     * @return The eventType.
+     */
+    @java.lang.Override
+    public com.google.cloudbuild.v1.EventType getEventType() {
+      com.google.cloudbuild.v1.EventType result =
+          com.google.cloudbuild.v1.EventType.forNumber(eventType_);
+      return result == null ? com.google.cloudbuild.v1.EventType.UNRECOGNIZED : result;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * EventType allows the user to explicitly set the type of event
+     * to which this BuildTrigger should respond. This field will be validated
+     * against the rest of the configuration if it is set.
+     * </pre>
+     *
+     * <code>.google.devtools.cloudbuild.v1.EventType event_type = 37;</code>
+     *
+     * @param value The eventType to set.
+     * @return This builder for chaining.
+     */
+    public Builder setEventType(com.google.cloudbuild.v1.EventType value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      bitField0_ |= 0x00800000;
+      eventType_ = value.getNumber();
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * EventType allows the user to explicitly set the type of event
+     * to which this BuildTrigger should respond. This field will be validated
+     * against the rest of the configuration if it is set.
+     * </pre>
+     *
+     * <code>.google.devtools.cloudbuild.v1.EventType event_type = 37;</code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearEventType() {
+      bitField0_ = (bitField0_ & ~0x00800000);
+      eventType_ = 0;
+      onChanged();
+      return this;
+    }
+
+    private int includeBuildLogs_ = 0;
+
+    /**
+     *
+     *
+     * <pre>
+     * If set to INCLUDE_BUILD_LOGS_WITH_STATUS, log url will be shown on GitHub
+     * page when build status is final. Setting this field to
+     * INCLUDE_BUILD_LOGS_WITH_STATUS for non GitHub triggers results in
+     * INVALID_ARGUMENT error.
+     * </pre>
+     *
+     * <code>.google.devtools.cloudbuild.v1.BuildTrigger.IncludeBuildLogs include_build_logs = 38;
+     * </code>
+     *
+     * @return The enum numeric value on the wire for includeBuildLogs.
+     */
+    @java.lang.Override
+    public int getIncludeBuildLogsValue() {
+      return includeBuildLogs_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * If set to INCLUDE_BUILD_LOGS_WITH_STATUS, log url will be shown on GitHub
+     * page when build status is final. Setting this field to
+     * INCLUDE_BUILD_LOGS_WITH_STATUS for non GitHub triggers results in
+     * INVALID_ARGUMENT error.
+     * </pre>
+     *
+     * <code>.google.devtools.cloudbuild.v1.BuildTrigger.IncludeBuildLogs include_build_logs = 38;
+     * </code>
+     *
+     * @param value The enum numeric value on the wire for includeBuildLogs to set.
+     * @return This builder for chaining.
+     */
+    public Builder setIncludeBuildLogsValue(int value) {
+      includeBuildLogs_ = value;
+      bitField0_ |= 0x01000000;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * If set to INCLUDE_BUILD_LOGS_WITH_STATUS, log url will be shown on GitHub
+     * page when build status is final. Setting this field to
+     * INCLUDE_BUILD_LOGS_WITH_STATUS for non GitHub triggers results in
+     * INVALID_ARGUMENT error.
+     * </pre>
+     *
+     * <code>.google.devtools.cloudbuild.v1.BuildTrigger.IncludeBuildLogs include_build_logs = 38;
+     * </code>
+     *
+     * @return The includeBuildLogs.
+     */
+    @java.lang.Override
+    public com.google.cloudbuild.v1.BuildTrigger.IncludeBuildLogs getIncludeBuildLogs() {
+      com.google.cloudbuild.v1.BuildTrigger.IncludeBuildLogs result =
+          com.google.cloudbuild.v1.BuildTrigger.IncludeBuildLogs.forNumber(includeBuildLogs_);
+      return result == null
+          ? com.google.cloudbuild.v1.BuildTrigger.IncludeBuildLogs.UNRECOGNIZED
+          : result;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * If set to INCLUDE_BUILD_LOGS_WITH_STATUS, log url will be shown on GitHub
+     * page when build status is final. Setting this field to
+     * INCLUDE_BUILD_LOGS_WITH_STATUS for non GitHub triggers results in
+     * INVALID_ARGUMENT error.
+     * </pre>
+     *
+     * <code>.google.devtools.cloudbuild.v1.BuildTrigger.IncludeBuildLogs include_build_logs = 38;
+     * </code>
+     *
+     * @param value The includeBuildLogs to set.
+     * @return This builder for chaining.
+     */
+    public Builder setIncludeBuildLogs(
+        com.google.cloudbuild.v1.BuildTrigger.IncludeBuildLogs value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      bitField0_ |= 0x01000000;
+      includeBuildLogs_ = value.getNumber();
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * If set to INCLUDE_BUILD_LOGS_WITH_STATUS, log url will be shown on GitHub
+     * page when build status is final. Setting this field to
+     * INCLUDE_BUILD_LOGS_WITH_STATUS for non GitHub triggers results in
+     * INVALID_ARGUMENT error.
+     * </pre>
+     *
+     * <code>.google.devtools.cloudbuild.v1.BuildTrigger.IncludeBuildLogs include_build_logs = 38;
+     * </code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearIncludeBuildLogs() {
+      bitField0_ = (bitField0_ & ~0x01000000);
+      includeBuildLogs_ = 0;
       onChanged();
       return this;
     }
@@ -6552,7 +7496,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
      * @return Whether the repositoryEventConfig field is set.
      */
     public boolean hasRepositoryEventConfig() {
-      return ((bitField0_ & 0x00400000) != 0);
+      return ((bitField0_ & 0x02000000) != 0);
     }
 
     /**
@@ -6598,7 +7542,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
       } else {
         repositoryEventConfigBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00400000;
+      bitField0_ |= 0x02000000;
       onChanged();
       return this;
     }
@@ -6621,7 +7565,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
       } else {
         repositoryEventConfigBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00400000;
+      bitField0_ |= 0x02000000;
       onChanged();
       return this;
     }
@@ -6640,7 +7584,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
     public Builder mergeRepositoryEventConfig(
         com.google.cloudbuild.v1.RepositoryEventConfig value) {
       if (repositoryEventConfigBuilder_ == null) {
-        if (((bitField0_ & 0x00400000) != 0)
+        if (((bitField0_ & 0x02000000) != 0)
             && repositoryEventConfig_ != null
             && repositoryEventConfig_
                 != com.google.cloudbuild.v1.RepositoryEventConfig.getDefaultInstance()) {
@@ -6652,7 +7596,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
         repositoryEventConfigBuilder_.mergeFrom(value);
       }
       if (repositoryEventConfig_ != null) {
-        bitField0_ |= 0x00400000;
+        bitField0_ |= 0x02000000;
         onChanged();
       }
       return this;
@@ -6670,7 +7614,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
      * </code>
      */
     public Builder clearRepositoryEventConfig() {
-      bitField0_ = (bitField0_ & ~0x00400000);
+      bitField0_ = (bitField0_ & ~0x02000000);
       repositoryEventConfig_ = null;
       if (repositoryEventConfigBuilder_ != null) {
         repositoryEventConfigBuilder_.dispose();
@@ -6693,7 +7637,7 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
      */
     public com.google.cloudbuild.v1.RepositoryEventConfig.Builder
         getRepositoryEventConfigBuilder() {
-      bitField0_ |= 0x00400000;
+      bitField0_ |= 0x02000000;
       onChanged();
       return internalGetRepositoryEventConfigFieldBuilder().getBuilder();
     }
@@ -6746,6 +7690,233 @@ public final class BuildTrigger extends com.google.protobuf.GeneratedMessage
         repositoryEventConfig_ = null;
       }
       return repositoryEventConfigBuilder_;
+    }
+
+    private com.google.cloudbuild.v1.DeveloperConnectEventConfig developerConnectEventConfig_;
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloudbuild.v1.DeveloperConnectEventConfig,
+            com.google.cloudbuild.v1.DeveloperConnectEventConfig.Builder,
+            com.google.cloudbuild.v1.DeveloperConnectEventConfigOrBuilder>
+        developerConnectEventConfigBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The configuration of a trigger that creates a build whenever an
+     * event from the DeveloperConnect API is received.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.DeveloperConnectEventConfig developer_connect_event_config = 40 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the developerConnectEventConfig field is set.
+     */
+    public boolean hasDeveloperConnectEventConfig() {
+      return ((bitField0_ & 0x04000000) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The configuration of a trigger that creates a build whenever an
+     * event from the DeveloperConnect API is received.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.DeveloperConnectEventConfig developer_connect_event_config = 40 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The developerConnectEventConfig.
+     */
+    public com.google.cloudbuild.v1.DeveloperConnectEventConfig getDeveloperConnectEventConfig() {
+      if (developerConnectEventConfigBuilder_ == null) {
+        return developerConnectEventConfig_ == null
+            ? com.google.cloudbuild.v1.DeveloperConnectEventConfig.getDefaultInstance()
+            : developerConnectEventConfig_;
+      } else {
+        return developerConnectEventConfigBuilder_.getMessage();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The configuration of a trigger that creates a build whenever an
+     * event from the DeveloperConnect API is received.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.DeveloperConnectEventConfig developer_connect_event_config = 40 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setDeveloperConnectEventConfig(
+        com.google.cloudbuild.v1.DeveloperConnectEventConfig value) {
+      if (developerConnectEventConfigBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        developerConnectEventConfig_ = value;
+      } else {
+        developerConnectEventConfigBuilder_.setMessage(value);
+      }
+      bitField0_ |= 0x04000000;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The configuration of a trigger that creates a build whenever an
+     * event from the DeveloperConnect API is received.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.DeveloperConnectEventConfig developer_connect_event_config = 40 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setDeveloperConnectEventConfig(
+        com.google.cloudbuild.v1.DeveloperConnectEventConfig.Builder builderForValue) {
+      if (developerConnectEventConfigBuilder_ == null) {
+        developerConnectEventConfig_ = builderForValue.build();
+      } else {
+        developerConnectEventConfigBuilder_.setMessage(builderForValue.build());
+      }
+      bitField0_ |= 0x04000000;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The configuration of a trigger that creates a build whenever an
+     * event from the DeveloperConnect API is received.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.DeveloperConnectEventConfig developer_connect_event_config = 40 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder mergeDeveloperConnectEventConfig(
+        com.google.cloudbuild.v1.DeveloperConnectEventConfig value) {
+      if (developerConnectEventConfigBuilder_ == null) {
+        if (((bitField0_ & 0x04000000) != 0)
+            && developerConnectEventConfig_ != null
+            && developerConnectEventConfig_
+                != com.google.cloudbuild.v1.DeveloperConnectEventConfig.getDefaultInstance()) {
+          getDeveloperConnectEventConfigBuilder().mergeFrom(value);
+        } else {
+          developerConnectEventConfig_ = value;
+        }
+      } else {
+        developerConnectEventConfigBuilder_.mergeFrom(value);
+      }
+      if (developerConnectEventConfig_ != null) {
+        bitField0_ |= 0x04000000;
+        onChanged();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The configuration of a trigger that creates a build whenever an
+     * event from the DeveloperConnect API is received.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.DeveloperConnectEventConfig developer_connect_event_config = 40 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder clearDeveloperConnectEventConfig() {
+      bitField0_ = (bitField0_ & ~0x04000000);
+      developerConnectEventConfig_ = null;
+      if (developerConnectEventConfigBuilder_ != null) {
+        developerConnectEventConfigBuilder_.dispose();
+        developerConnectEventConfigBuilder_ = null;
+      }
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The configuration of a trigger that creates a build whenever an
+     * event from the DeveloperConnect API is received.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.DeveloperConnectEventConfig developer_connect_event_config = 40 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloudbuild.v1.DeveloperConnectEventConfig.Builder
+        getDeveloperConnectEventConfigBuilder() {
+      bitField0_ |= 0x04000000;
+      onChanged();
+      return internalGetDeveloperConnectEventConfigFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The configuration of a trigger that creates a build whenever an
+     * event from the DeveloperConnect API is received.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.DeveloperConnectEventConfig developer_connect_event_config = 40 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloudbuild.v1.DeveloperConnectEventConfigOrBuilder
+        getDeveloperConnectEventConfigOrBuilder() {
+      if (developerConnectEventConfigBuilder_ != null) {
+        return developerConnectEventConfigBuilder_.getMessageOrBuilder();
+      } else {
+        return developerConnectEventConfig_ == null
+            ? com.google.cloudbuild.v1.DeveloperConnectEventConfig.getDefaultInstance()
+            : developerConnectEventConfig_;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The configuration of a trigger that creates a build whenever an
+     * event from the DeveloperConnect API is received.
+     * </pre>
+     *
+     * <code>
+     * .google.devtools.cloudbuild.v1.DeveloperConnectEventConfig developer_connect_event_config = 40 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloudbuild.v1.DeveloperConnectEventConfig,
+            com.google.cloudbuild.v1.DeveloperConnectEventConfig.Builder,
+            com.google.cloudbuild.v1.DeveloperConnectEventConfigOrBuilder>
+        internalGetDeveloperConnectEventConfigFieldBuilder() {
+      if (developerConnectEventConfigBuilder_ == null) {
+        developerConnectEventConfigBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.cloudbuild.v1.DeveloperConnectEventConfig,
+                com.google.cloudbuild.v1.DeveloperConnectEventConfig.Builder,
+                com.google.cloudbuild.v1.DeveloperConnectEventConfigOrBuilder>(
+                getDeveloperConnectEventConfig(), getParentForChildren(), isClean());
+        developerConnectEventConfig_ = null;
+      }
+      return developerConnectEventConfigBuilder_;
     }
 
     // @@protoc_insertion_point(builder_scope:google.devtools.cloudbuild.v1.BuildTrigger)

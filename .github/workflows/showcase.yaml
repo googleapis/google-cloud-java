@@ -17,6 +17,7 @@ jobs:
       pull-requests: read
     outputs:
       library: ${{ steps.filter.outputs.library }}
+      sdk_platform: ${{ steps.filter.outputs.sdk_platform }}
     steps:
     - uses: dorny/paths-filter@fbd0ab8f3e69293af611ebaee6363fc25e6d187d # v4.0.1
       id: filter
@@ -27,7 +28,15 @@ jobs:
             - 'google-auth-library-java/**'
             - 'java-shared-config/**'
             - 'java-showcase/**'
+            - '.kokoro/{build,common}.sh'
             - '.github/workflows/showcase.yaml'
+          sdk_platform:
+            - 'sdk-platform-java/**'
+            - 'google-auth-library-java/**'
+            - 'java-shared-config/**'
+            - 'java-common-protos/**'
+            - 'java-iam/**'
+            - '.kokoro/{build,common}.sh'
 
   showcase-java8:
     needs: filter
@@ -54,10 +63,14 @@ jobs:
         with:
           java-version: 8
           distribution: temurin
+          cache-jdk: true
+          overwrite-settings: false
       - run: java -version
       - name: Parse showcase version
         working-directory: java-showcase/gapic-showcase
-        run: echo "SHOWCASE_VERSION=$(mvn help:evaluate -Dexpression=gapic-showcase.version -q -DforceStdout)" >> "$GITHUB_ENV"
+        run: |
+          SHOWCASE_VERSION=$(python3 -c 'import xml.etree.ElementTree as ET; v = ET.parse("pom.xml").findtext("{http://maven.apache.org/POM/4.0.0}properties/{http://maven.apache.org/POM/4.0.0}gapic-showcase.version"); assert v; print(v.strip())')
+          echo "SHOWCASE_VERSION=${SHOWCASE_VERSION}" >> "$GITHUB_ENV"
       - name: Install showcase server
         run: |
                 sudo mkdir -p /usr/src/showcase
@@ -87,6 +100,7 @@ jobs:
         run: |
               mvn verify \
                 -P enable-integration-tests \
+                -Pquick-build \
                 --batch-mode \
                 --no-transfer-progress
         # The `slf4j1_logback` profile brings logging dependency and compiles logging tests, require env var to be set
@@ -94,6 +108,7 @@ jobs:
         working-directory: java-showcase
         run: |
              mvn clean verify -P '!showcase,enable-integration-tests,loggingTestBase,slf4j1_logback' \
+              -Pquick-build \
               --batch-mode \
               --no-transfer-progress
         # Set the Env Var for this step only
@@ -104,7 +119,8 @@ jobs:
       - name: Showcase integration tests - Logging disabed
         working-directory: java-showcase
         run: |
-          mvn clean verify -P '!showcase,enable-integration-tests,loggingTestBase,disabledLogging'  \
+          mvn clean verify -P '!showcase,enable-integration-tests,loggingTestBase,disabledLogging' \
+            -Pquick-build \
             --batch-mode \
             --no-transfer-progress
       - name: Showcase integration tests - Protobuf gen code 3.25.8
@@ -112,6 +128,7 @@ jobs:
         run: |
           mvn verify \
             -P enable-integration-tests \
+            -Pquick-build \
             --batch-mode \
             --no-transfer-progress
       - name: Showcase integration tests - Protobuf gen code 3.21.0
@@ -119,6 +136,7 @@ jobs:
         run: |
           mvn verify \
             -P enable-integration-tests \
+            -Pquick-build \
             --batch-mode \
             --no-transfer-progress
   showcase:
@@ -127,8 +145,9 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 90
     strategy:
+      fail-fast: false
       matrix:
-        java: [ 11, 17, 21, 25, 26 ]
+        java: [ 11, 17, 21, 25, 27 ]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -159,11 +178,14 @@ jobs:
         with:
           java-version: 17
           distribution: temurin
+          cache-jdk: true
+          overwrite-settings: false
       - name: Showcase golden tests
         working-directory: java-showcase
         run: |
           mvn test \
             -P enable-golden-tests \
+            -Pquick-build \
             --batch-mode \
             --no-transfer-progress
       - name: Restore Matrix Java
@@ -171,9 +193,13 @@ jobs:
         with:
           java-version: ${{ matrix.java }}
           distribution: temurin
+          cache-jdk: true
+          overwrite-settings: false
       - name: Parse showcase version
         working-directory: java-showcase/gapic-showcase
-        run: echo "SHOWCASE_VERSION=$(mvn help:evaluate -Dexpression=gapic-showcase.version -q -DforceStdout)" >> "$GITHUB_ENV"
+        run: |
+          SHOWCASE_VERSION=$(python3 -c 'import xml.etree.ElementTree as ET; v = ET.parse("pom.xml").findtext("{http://maven.apache.org/POM/4.0.0}properties/{http://maven.apache.org/POM/4.0.0}gapic-showcase.version"); assert v; print(v.strip())')
+          echo "SHOWCASE_VERSION=${SHOWCASE_VERSION}" >> "$GITHUB_ENV"
       - name: Install showcase server
         run: |
           sudo mkdir -p /usr/src/showcase
@@ -203,6 +229,7 @@ jobs:
         run: |
           mvn verify \
             -P enable-integration-tests \
+            -Pquick-build \
             --batch-mode \
             --no-transfer-progress
       # The `slf4j2_logback` profile brings logging dependency and compiles logging tests, require env var to be set
@@ -210,6 +237,7 @@ jobs:
         working-directory: java-showcase
         run: |
           mvn clean verify -P '!showcase,enable-integration-tests,loggingTestBase,slf4j2_logback' \
+            -Pquick-build \
             --batch-mode \
             --no-transfer-progress
         # Set the Env Var for this step only
@@ -220,6 +248,7 @@ jobs:
         working-directory: java-showcase
         run: |
           mvn clean verify -P '!showcase,enable-integration-tests,loggingTestBase,slf4j1_logback' \
+            -Pquick-build \
             --batch-mode \
             --no-transfer-progress
         # Set the Env Var for this step only
@@ -230,13 +259,15 @@ jobs:
       - name: Showcase integration tests - Logging disabed
         working-directory: java-showcase
         run: |
-          mvn clean verify -P '!showcase,enable-integration-tests,loggingTestBase,disabledLogging'  \
+          mvn clean verify -P '!showcase,enable-integration-tests,loggingTestBase,disabledLogging' \
+            -Pquick-build \
             --batch-mode \
             --no-transfer-progress
       - name: Showcase integration tests - Protobuf 3 compatibility with third party library Tensorflow
         working-directory: java-showcase
         run: |
-          mvn clean verify -P 'enable-integration-tests,protobuf3,showcase'  \
+          mvn clean verify -P 'enable-integration-tests,protobuf3,showcase' \
+            -Pquick-build \
             --batch-mode \
             --no-transfer-progress
 
@@ -264,15 +295,16 @@ jobs:
           JOB_TYPE: install
       - name: Install showcase to local maven repository
         run: |
-          mvn install -B -ntp -T 1C -DskipTests
-          SHOWCASE_CLIENT_VERSION=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout)
-          echo "SHOWCASE_CLIENT_VERSION=$SHOWCASE_CLIENT_VERSION" >> "$GITHUB_ENV"
+          mvn install -B -ntp -T 1C -Pquick-build -DskipTests
+          SHOWCASE_CLIENT_VERSION=$(python3 -c 'import xml.etree.ElementTree as ET; v = ET.parse("pom.xml").findtext("{http://maven.apache.org/POM/4.0.0}version"); assert v; print(v.strip())')
+          echo "SHOWCASE_CLIENT_VERSION=${SHOWCASE_CLIENT_VERSION}" >> "$GITHUB_ENV"
         working-directory: java-showcase
       - name: Checkout sdk-platform-java @ PR merge commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Install sdk-platform-java @ PR merge commit
+        if: ${{ needs.filter.outputs.sdk_platform == 'true' }}
         shell: bash
         run: .kokoro/build.sh
         env:
@@ -286,7 +318,7 @@ jobs:
           mvn clirr:check -B -ntp -DcomparisonVersion=$SHOWCASE_CLIENT_VERSION
 
   required:
-    needs: [ showcase, showcase-java8 ]
+    needs: [ filter, showcase, showcase-java8, showcase-clirr ]
     name: conditional-required-check
     if: ${{ !cancelled() }} # Run even if any "needs" jobs fail or are skipped, unless cancelled
     runs-on: ubuntu-26.04

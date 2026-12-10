@@ -27,6 +27,8 @@ import com.google.api.client.testing.http.MockLowLevelHttpRequest;
 import com.google.api.client.testing.http.MockLowLevelHttpResponse;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.AfterEach;
@@ -259,5 +261,34 @@ public class ClearcutTransportTest {
     assertEquals("42000", error.getErrorSqlState());
     assertEquals("executeQuery", error.getMethodName());
     assertEquals(1, error.getCount());
+  }
+
+  @Test
+  void testSendDoesNotFollowRedirects() {
+    List<String> requestedUrls = new ArrayList<>();
+    MockHttpTransport mockTransport =
+        new MockHttpTransport() {
+          @Override
+          public LowLevelHttpRequest buildRequest(String method, String url) {
+            requestedUrls.add(url);
+            return new MockLowLevelHttpRequest(url) {
+              @Override
+              public LowLevelHttpResponse execute() {
+                MockLowLevelHttpResponse response = new MockLowLevelHttpResponse();
+                response.setStatusCode(302);
+                response.addHeader("Location", "https://target.example/redirected");
+                return response;
+              }
+            };
+          }
+        };
+
+    TelemetryConfiguration config = TelemetryConfiguration.newBuilder().setEnabled(true).build();
+    ClearcutTransport transport = new ClearcutTransport(mockTransport, config);
+
+    TransportResult result = transport.send(TelemetryPayload.getDefaultInstance());
+    assertFalse(result.isSuccess());
+    assertEquals(1, requestedUrls.size());
+    assertEquals(TelemetryConfiguration.DEFAULT_ENDPOINT_URL, requestedUrls.get(0));
   }
 }

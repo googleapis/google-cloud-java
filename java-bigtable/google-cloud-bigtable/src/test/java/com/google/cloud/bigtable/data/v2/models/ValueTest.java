@@ -41,4 +41,14 @@ public class ValueTest {
     Value value = Value.intValue(1234);
     assertThat(Value.fromProto(value.toProto())).isEqualTo(value);
   }
+
+  @Test
+  public void bytesValue() {
+    ByteString bytes = ByteString.copyFromUtf8("test");
+    Value value = Value.bytesValue(bytes);
+    assertThat(value.getValueType()).isEqualTo(Value.ValueType.Bytes);
+    assertThat(value.toProto())
+        .isEqualTo(com.google.bigtable.v2.Value.newBuilder().setBytesValue(bytes).build());
+    assertThat(Value.fromProto(value.toProto())).isEqualTo(value);
+  }
 }

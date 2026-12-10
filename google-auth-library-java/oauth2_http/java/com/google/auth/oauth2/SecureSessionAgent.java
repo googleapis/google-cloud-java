@@ -151,6 +151,7 @@ public class SecureSessionAgent {
     GenericUrl genericUrl = new GenericUrl(MDS_MTLS_ENDPOINT);
     try {
       request = transportFactory.create().createRequestFactory().buildGetRequest(genericUrl);
+      request.setFollowRedirects(false);
       // Disable automatic logging by google-http-java-client.
       // This is a configuration request to MDS and does not contain sensitive token payloads.
       request.setLoggingEnabled(false);

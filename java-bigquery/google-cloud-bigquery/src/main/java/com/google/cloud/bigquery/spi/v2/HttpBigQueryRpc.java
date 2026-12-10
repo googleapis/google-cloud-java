@@ -73,6 +73,7 @@ import com.google.cloud.bigquery.telemetry.BigQueryTelemetryTracer;
 import com.google.cloud.bigquery.telemetry.HttpTracingRequestInitializer;
 import com.google.cloud.http.HttpTransportOptions;
 import com.google.common.base.Function;
+import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Iterables;
 import io.opentelemetry.api.common.Attributes;
@@ -83,6 +84,8 @@ import io.opentelemetry.api.trace.SpanKind;
 import io.opentelemetry.context.Scope;
 import java.io.IOException;
 import java.math.BigInteger;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.List;
 import java.util.Map;
 
@@ -1989,9 +1992,12 @@ public class HttpBigQueryRpc implements BigQueryRpc {
     HttpRequestFactory requestFactory = bigquery.getRequestFactory();
     HttpRequest httpRequest =
         requestFactory.buildPostRequest(url, new JsonHttpContent(jsonFactory, loadJob));
+    httpRequest.setFollowRedirects(false);
     httpRequest.getHeaders().set("X-Upload-Content-Value", "application/octet-stream");
     HttpResponse response = httpRequest.execute();
-    return response.getHeaders().getLocation();
+    String location = response.getHeaders().getLocation();
+    parseValidatedUploadUrl(location);
+    return location;
   }
 
   @Override
@@ -2018,11 +2024,12 @@ public class HttpBigQueryRpc implements BigQueryRpc {
     if (length == 0) {
       return null;
     }
-    GenericUrl url = new GenericUrl(uploadId);
+    GenericUrl url = parseValidatedUploadUrl(uploadId);
     HttpRequest httpRequest =
         bigquery
             .getRequestFactory()
             .buildPutRequest(url, new ByteArrayContent(null, toWrite, toWriteOffset, length));
+    httpRequest.setFollowRedirects(false);
     httpRequest.setParser(bigquery.getObjectParser());
     long limit = destOffset + length;
     StringBuilder range = new StringBuilder("bytes ");
@@ -2054,6 +2061,52 @@ public class HttpBigQueryRpc implements BigQueryRpc {
       throw new BigQueryException(code, message);
     }
     return last && response != null ? response.parseAs(Job.class) : null;
+  }
+
+  private GenericUrl parseValidatedUploadUrl(String uploadUrl) {
+    if (Strings.isNullOrEmpty(uploadUrl)) {
+      throw new BigQueryException(0, "Resumable upload URI is missing or empty.");
+    }
+    URI expected;
+    try {
+      expected = new URI(options.getResolvedApiaryHost("bigquery"));
+    } catch (URISyntaxException ex) {
+      throw new BigQueryException(0, "Configured BigQuery endpoint URI is malformed.", ex);
+    }
+    URI candidate;
+    try {
+      candidate = new URI(uploadUrl);
+    } catch (URISyntaxException ex) {
+      throw new BigQueryException(0, "Resumable upload URI is malformed.");
+    }
+    if (!isSameHttpOrigin(expected, candidate) || candidate.getRawUserInfo() != null) {
+      throw new BigQueryException(
+          0, "Resumable upload URI does not match the configured BigQuery endpoint.");
+    }
+    return new GenericUrl(candidate);
+  }
+
+  private static boolean isSameHttpOrigin(URI expected, URI candidate) {
+    String scheme = expected.getScheme();
+    if ((!"http".equalsIgnoreCase(scheme) && !"https".equalsIgnoreCase(scheme))
+        || !scheme.equalsIgnoreCase(candidate.getScheme())) {
+      return false;
+    }
+    String expectedHost = expected.getHost();
+    if (expectedHost == null || !expectedHost.equalsIgnoreCase(candidate.getHost())) {
+      return false;
+    }
+    return effectivePort(expected, scheme) == effectivePort(candidate, scheme);
+  }
+
+  private static int effectivePort(URI uri, String scheme) {
+    if (uri.getPort() != -1) {
+      return uri.getPort();
+    }
+    if ("https".equalsIgnoreCase(scheme)) {
+      return 443;
+    }
+    return 80;
   }
 
   @Override

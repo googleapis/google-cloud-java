@@ -50,7 +50,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        java: [11, 17, 21, 25, 26]
+        java: [11, 17, 21, 25, 27]
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
@@ -96,6 +96,8 @@ jobs:
       with:
         java-version: 8
         distribution: temurin
+        # Preserve the GCS Maven Central mirror settings.xml written by .kokoro/build.sh.
+        overwrite-settings: false
     - run: java -version
     - name: Run tests in Java 8 with the source compiled in Java 11
       run: |
@@ -119,7 +121,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        java: [11, 17, 21, 25, 26]
+        java: [11, 17, 21, 25, 27]
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
