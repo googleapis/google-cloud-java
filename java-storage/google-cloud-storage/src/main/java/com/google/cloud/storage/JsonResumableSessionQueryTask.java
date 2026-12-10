@@ -53,6 +53,7 @@ final class JsonResumableSessionQueryTask
               .buildPutRequest(new GenericUrl(uploadId), new EmptyContent())
               .setParser(context.getObjectParser());
       req.setThrowExceptionOnExecuteError(false);
+      req.setFollowRedirects(false);
       HttpHeaders headers = req.getHeaders();
       headers.setContentRange(HttpContentRange.query().getHeaderValue());
       for (Entry<String, String> e : jsonResumableWrite.getExtraHeaders().entrySet()) {
