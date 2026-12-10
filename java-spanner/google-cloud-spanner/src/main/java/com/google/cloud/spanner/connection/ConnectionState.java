@@ -85,13 +85,16 @@ class ConnectionState {
       Supplier<Type> defaultConnectionStateTypeSupplier) {
     this.properties = new HashMap<>(CONNECTION_PROPERTIES.size());
     for (Entry<String, ConnectionProperty<?>> entry : CONNECTION_PROPERTIES.entrySet()) {
+      ConnectionProperty<?> property = entry.getValue();
       this.properties.put(
           entry.getKey(),
-          entry.getValue().createInitialValue(cast(initialValues.get(entry.getKey()))));
+          property.createInitialValue(
+              property.isSensitive() ? null : cast(initialValues.get(entry.getKey()))));
     }
-    // Add any additional non-core values from the options.
+    // Add any additional non-core non-sensitive values from the options.
     for (Entry<String, ConnectionPropertyValue<?>> entry : initialValues.entrySet()) {
-      if (!this.properties.containsKey(entry.getKey())) {
+      if (!entry.getValue().getProperty().isSensitive()
+          && !this.properties.containsKey(entry.getKey())) {
         setValue(
             castProperty(entry.getValue().getProperty()),
             cast(entry.getValue()).getValue(),
@@ -265,6 +268,12 @@ class ConnectionState {
 
   /** Creates an exception for an invalid value for a connection property. */
   static <T> SpannerException invalidParamValueError(ConnectionProperty<T> property, T value) {
+    String stringValue = value == null ? null : String.valueOf(value);
+    if (ConnectionProperty.shouldRedactValue(property, stringValue)) {
+      return SpannerExceptionFactory.newSpannerException(
+          ErrorCode.INVALID_ARGUMENT,
+          String.format("invalid value for configuration property \"%s\"", property));
+    }
     return SpannerExceptionFactory.newSpannerException(
         ErrorCode.INVALID_ARGUMENT,
         String.format("invalid value \"%s\" for configuration property \"%s\"", value, property));

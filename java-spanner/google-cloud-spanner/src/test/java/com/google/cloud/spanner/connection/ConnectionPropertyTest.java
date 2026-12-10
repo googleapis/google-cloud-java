@@ -18,6 +18,7 @@ package com.google.cloud.spanner.connection;
 
 import static com.google.cloud.spanner.connection.ConnectionProperty.create;
 import static com.google.cloud.spanner.connection.ConnectionProperty.createKey;
+import static com.google.cloud.spanner.connection.ConnectionProperty.createSensitive;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
@@ -37,7 +38,10 @@ import com.google.cloud.spanner.connection.ConnectionProperty.Context;
 import com.google.spanner.v1.TransactionOptions.IsolationLevel;
 import com.google.spanner.v1.TransactionOptions.ReadWrite.ReadLockMode;
 import java.time.Duration;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
@@ -105,6 +109,34 @@ public class ConnectionPropertyTest {
                 /* nullAllowed= */ false,
                 StringValueConverter.INSTANCE,
                 Context.USER));
+
+    SpannerException nonAsciiNameException =
+        assertThrows(
+            SpannerException.class,
+            () ->
+                create(
+                    "non_ascii_caf\u00e9",
+                    "Description",
+                    "default",
+                    /* nullAllowed= */ false,
+                    StringValueConverter.INSTANCE,
+                    Context.USER));
+    assertEquals(ErrorCode.INVALID_ARGUMENT, nonAsciiNameException.getErrorCode());
+
+    SpannerException nonAsciiExtensionException =
+        assertThrows(
+            SpannerException.class,
+            () ->
+                new ConnectionProperty<>(
+                    "ext_\u00e9",
+                    "valid_name",
+                    "Description",
+                    "default",
+                    null,
+                    /* nullAllowed= */ false,
+                    StringValueConverter.INSTANCE,
+                    Context.USER));
+    assertEquals(ErrorCode.INVALID_ARGUMENT, nonAsciiExtensionException.getErrorCode());
   }
 
   @Test
@@ -606,5 +638,181 @@ public class ConnectionPropertyTest {
               () -> ConnectionProperties.DEFAULT_SEQUENCE_KIND.convert(invalid));
       assertEquals(ErrorCode.INVALID_ARGUMENT, convertException.getErrorCode());
     }
+  }
+
+  @Test
+  public void testSensitiveProperties() {
+    Set<ConnectionProperty<?>> expectedSensitiveProperties =
+        new HashSet<>(
+            Arrays.asList(
+                ConnectionProperties.PASSWORD,
+                ConnectionProperties.OAUTH_TOKEN,
+                ConnectionProperties.ENCODED_CREDENTIALS));
+
+    for (ConnectionProperty<?> property : expectedSensitiveProperties) {
+      assertTrue("Expected property to be sensitive: " + property.getKey(), property.isSensitive());
+      assertEquals(Context.STARTUP, property.getContext());
+    }
+    for (ConnectionProperty<?> property : ConnectionProperties.VALID_CONNECTION_PROPERTIES) {
+      assertEquals(
+          "Unexpected sensitivity for property: " + property.getKey(),
+          expectedSensitiveProperties.contains(property),
+          property.isSensitive());
+    }
+
+    // Creating a sensitive property in USER context is rejected by construction.
+    SpannerException userContextSensitiveException =
+        assertThrows(
+            SpannerException.class,
+            () ->
+                new ConnectionProperty<>(
+                    "custom",
+                    "secret_property",
+                    "Sensitive user property",
+                    "default",
+                    null,
+                    /* nullAllowed= */ false,
+                    StringValueConverter.INSTANCE,
+                    Context.USER,
+                    /* sensitive= */ true));
+    assertEquals(ErrorCode.INVALID_ARGUMENT, userContextSensitiveException.getErrorCode());
+
+    for (String sensitiveName :
+        new String[] {"password", "PASSWORD", "  oauthToken  ", "encodedCredentials"}) {
+      assertTrue(
+          "Expected sensitive: " + sensitiveName,
+          ConnectionProperties.isSensitiveProperty(sensitiveName, 0, sensitiveName.length()));
+    }
+
+    // File-path properties are non-sensitive so connection URIs remain usable with their configured
+    // credentials and TLS files.
+    for (String nonSensitiveName :
+        new String[] {
+          "credentials",
+          "clientCertificate",
+          "clientKey",
+          "caCertificate",
+          "autocommit",
+          "readonly",
+          "username",
+          "unknownProperty",
+          "passworx",
+          "oauthtokex",
+          "encodedcredentialx",
+          "",
+          "   ",
+        }) {
+      assertFalse(
+          "Expected non-sensitive: " + nonSensitiveName,
+          ConnectionProperties.isSensitiveProperty(nonSensitiveName, 0, nonSensitiveName.length()));
+    }
+
+    // Slice overload matches exact ranges without allocating substrings.
+    String uriSample = "prefix;  OAuthToken\t=secret;autocommit=true";
+    assertTrue(ConnectionProperties.isSensitiveProperty(uriSample, 7, 20));
+    assertFalse(ConnectionProperties.isSensitiveProperty(uriSample, 28, 38));
+    assertFalse(ConnectionProperties.isSensitiveProperty(uriSample, 0, uriSample.length()));
+    assertFalse(ConnectionProperties.isSensitiveProperty(uriSample, 5, 5));
+    assertFalse(ConnectionProperties.isSensitiveProperty(uriSample, 10, 5));
+    assertFalse(ConnectionProperties.isSensitiveProperty(uriSample, -1, 5));
+    assertFalse(ConnectionProperties.isSensitiveProperty(uriSample, 0, uriSample.length() + 1));
+    assertFalse(ConnectionProperties.isSensitiveProperty(null, 0, 0));
+  }
+
+  @Test
+  public void testConvertAndCreateValueSanitizeSensitiveAndDelimitedErrors() {
+    ConnectionProperty<Integer> sensitiveProperty =
+        createSensitive(
+            "secret_count",
+            "Sensitive integer property",
+            1,
+            /* nullAllowed= */ false,
+            NonNegativeIntegerConverter.INSTANCE);
+    assertTrue(sensitiveProperty.isSensitive());
+    assertEquals(Context.STARTUP, sensitiveProperty.getContext());
+
+    SpannerException convertSensitiveException =
+        assertThrows(SpannerException.class, () -> sensitiveProperty.convert("secret-invalid"));
+    assertEquals(ErrorCode.INVALID_ARGUMENT, convertSensitiveException.getErrorCode());
+    assertTrue(convertSensitiveException.getMessage().contains("secret_count"));
+    assertFalse(convertSensitiveException.getMessage().contains("secret-invalid"));
+
+    SpannerException ofSensitiveException =
+        assertThrows(
+            SpannerException.class, () -> ConnectionPropertyValue.of(sensitiveProperty, -42));
+    assertEquals(ErrorCode.INVALID_ARGUMENT, ofSensitiveException.getErrorCode());
+    assertTrue(ofSensitiveException.getMessage().contains("secret_count"));
+    assertFalse(ofSensitiveException.getMessage().contains("-42"));
+
+    // Normal invalid values without query delimiters still report the value for debuggability.
+    SpannerException normalInvalidException =
+        assertThrows(
+            SpannerException.class, () -> ConnectionProperties.AUTOCOMMIT.convert("notabool"));
+    assertEquals(ErrorCode.INVALID_ARGUMENT, normalInvalidException.getErrorCode());
+    assertTrue(normalInvalidException.getMessage().contains("notabool"));
+
+    // Invalid values containing query-like delimiters omit the raw value to avoid leaking
+    // mis-delimited trailing secrets.
+    for (String delimitedValue :
+        new String[] {
+          "false&oauthToken=super-secret-value",
+          "false?password=super-secret-value",
+          "false#clientKey=super-secret-value",
+          "false=super-secret-value",
+          "false;oauthToken=super-secret-value"
+        }) {
+      SpannerException delimitedException =
+          assertThrows(
+              SpannerException.class,
+              () -> ConnectionProperties.AUTOCOMMIT.convert(delimitedValue));
+      assertEquals(ErrorCode.INVALID_ARGUMENT, delimitedException.getErrorCode());
+      assertTrue(delimitedException.getMessage().contains("autocommit"));
+      assertFalse(
+          delimitedException.getMessage(),
+          delimitedException.getMessage().contains("super-secret-value"));
+    }
+
+    SpannerException ofDelimitedException =
+        assertThrows(
+            SpannerException.class,
+            () ->
+                ConnectionPropertyValue.of(
+                    ConnectionProperties.DEFAULT_SEQUENCE_KIND,
+                    "invalid&oauthToken=super-secret-value"));
+    assertEquals(ErrorCode.INVALID_ARGUMENT, ofDelimitedException.getErrorCode());
+    assertTrue(ofDelimitedException.getMessage().contains("defaultsequencekind"));
+    assertFalse(ofDelimitedException.getMessage().contains("super-secret-value"));
+
+    // Non-sensitive string properties fail closed upfront on mis-delimited inline secrets across
+    // both convert() and ConnectionPropertyValue.of(), while sensitive properties and non-secret
+    // delimiter values remain allowed.
+    SpannerException convertStringSecretException =
+        assertThrows(
+            SpannerException.class,
+            () -> ConnectionProperties.USER_AGENT.convert("app&oauthToken=super-secret-value"));
+    assertEquals(ErrorCode.INVALID_ARGUMENT, convertStringSecretException.getErrorCode());
+    assertTrue(convertStringSecretException.getMessage().contains("useragent"));
+    assertFalse(convertStringSecretException.getMessage().contains("super-secret-value"));
+
+    SpannerException ofStringSecretException =
+        assertThrows(
+            SpannerException.class,
+            () ->
+                ConnectionPropertyValue.of(
+                    ConnectionProperties.CA_CERTIFICATE,
+                    "/tmp/ca.crt;oauthToken=super-secret-value"));
+    assertEquals(ErrorCode.INVALID_ARGUMENT, ofStringSecretException.getErrorCode());
+    assertTrue(ofStringSecretException.getMessage().contains("cacertificate"));
+    assertFalse(ofStringSecretException.getMessage().contains("super-secret-value"));
+
+    assertEquals(
+        "secret;password=123",
+        ConnectionPropertyValue.of(ConnectionProperties.PASSWORD, "secret;password=123")
+            .getValue());
+    assertEquals(
+        "/tmp/key;with=semicolons.json",
+        ConnectionPropertyValue.of(
+                ConnectionProperties.CREDENTIALS_URL, "/tmp/key;with=semicolons.json")
+            .getValue());
   }
 }

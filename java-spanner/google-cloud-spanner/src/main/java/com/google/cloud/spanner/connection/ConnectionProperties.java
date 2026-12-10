@@ -314,12 +314,11 @@ public class ConnectionProperties {
           StringValueConverter.INSTANCE,
           Context.STARTUP);
   public static final ConnectionProperty<String> PASSWORD =
-      createNonNull(
+      createSensitiveNonNull(
           ConnectionOptions.PASSWORD_PROPERTY_NAME,
           "The password to use for OPAQUE login.",
           ConnectionOptions.DEFAULT_PASSWORD,
-          StringValueConverter.INSTANCE,
-          Context.STARTUP);
+          StringValueConverter.INSTANCE);
   public static final ConnectionProperty<String> CLIENT_CERTIFICATE =
       createNullable(
           CLIENT_CERTIFICATE_PROPERTY_NAME,
@@ -357,7 +356,7 @@ public class ConnectionProperties {
           StringValueConverter.INSTANCE,
           Context.STARTUP);
   public static final ConnectionProperty<String> ENCODED_CREDENTIALS =
-      createNullable(
+      createSensitiveNullable(
           ENCODED_CREDENTIALS_PROPERTY_NAME,
           "Base64-encoded credentials to use for this connection. If neither this property or a"
               + " credentials location are set, the connection will use the default Google Cloud"
@@ -367,16 +366,14 @@ public class ConnectionProperties {
               + " end-users to supply arbitrary credentials. For more information, see"
               + "https://cloud.google.com/docs/authentication/client-libraries#external-credentials",
           null,
-          StringValueConverter.INSTANCE,
-          Context.STARTUP);
+          StringValueConverter.INSTANCE);
   public static final ConnectionProperty<String> OAUTH_TOKEN =
-      createNullable(
+      createSensitiveNullable(
           OAUTH_TOKEN_PROPERTY_NAME,
           "A valid pre-existing OAuth token to use for authentication for this connection. Setting"
               + " this property will take precedence over any value set for a credentials file.",
           DEFAULT_OAUTH_TOKEN,
-          StringValueConverter.INSTANCE,
-          Context.STARTUP);
+          StringValueConverter.INSTANCE);
   public static final ConnectionProperty<String> CREDENTIALS_PROVIDER =
       createNullable(
           CREDENTIALS_PROVIDER_PROPERTY_NAME,
@@ -948,6 +945,15 @@ public class ConnectionProperties {
   static final ImmutableMap<String, ConnectionProperty<?>> CONNECTION_PROPERTIES =
       CONNECTION_PROPERTIES_BUILDER.build();
 
+  private static final ImmutableList<String> SENSITIVE_PROPERTY_KEYS =
+      CONNECTION_PROPERTIES.values().stream()
+          .filter(ConnectionProperty::isSensitive)
+          .map(ConnectionProperty::getKey)
+          .collect(ImmutableList.toImmutableList());
+
+  private static final int MAX_SENSITIVE_PROPERTY_KEY_LENGTH =
+      SENSITIVE_PROPERTY_KEYS.stream().mapToInt(String::length).max().orElse(0);
+
   /** The list of all supported connection properties. */
   public static ImmutableList<ConnectionProperty<?>> VALID_CONNECTION_PROPERTIES =
       ImmutableList.copyOf(ConnectionProperties.CONNECTION_PROPERTIES.values());
@@ -1016,14 +1022,94 @@ public class ConnectionProperties {
     return property;
   }
 
+  /**
+   * Utility method for creating a sensitive core {@link ConnectionProperty} that allows null
+   * values.
+   */
+  private static <T> ConnectionProperty<T> createSensitiveNullable(
+      String name,
+      String description,
+      T defaultValue,
+      ClientSideStatementValueConverter<T> converter) {
+    return createSensitive(name, description, defaultValue, true, converter);
+  }
+
+  /**
+   * Utility method for creating a sensitive core {@link ConnectionProperty} that does not allow
+   * null values.
+   */
+  private static <T> ConnectionProperty<T> createSensitiveNonNull(
+      String name,
+      String description,
+      T defaultValue,
+      ClientSideStatementValueConverter<T> converter) {
+    return createSensitive(name, description, defaultValue, false, converter);
+  }
+
+  /** Utility method for creating a sensitive core {@link ConnectionProperty}. */
+  private static <T> ConnectionProperty<T> createSensitive(
+      String name,
+      String description,
+      T defaultValue,
+      boolean nullAllowed,
+      ClientSideStatementValueConverter<T> converter) {
+    ConnectionProperty<T> property =
+        ConnectionProperty.createSensitive(name, description, defaultValue, nullAllowed, converter);
+    CONNECTION_PROPERTIES_BUILDER.put(property.getKey(), property);
+    return property;
+  }
+
+  /**
+   * Returns {@code true} if {@code text[startIndex..endIndex)} (ignoring ASCII case and surrounding
+   * whitespace) matches a sensitive {@link ConnectionProperty}, without allocating temporary
+   * strings.
+   */
+  static boolean isSensitiveProperty(@Nullable String text, int startIndex, int endIndex) {
+    if (text == null || startIndex < 0 || endIndex > text.length() || startIndex >= endIndex) {
+      return false;
+    }
+    int trimmedStart = startIndex;
+    int trimmedEnd = endIndex;
+    while (trimmedStart < trimmedEnd && Character.isWhitespace(text.charAt(trimmedStart))) {
+      trimmedStart++;
+    }
+    while (trimmedEnd > trimmedStart && Character.isWhitespace(text.charAt(trimmedEnd - 1))) {
+      trimmedEnd--;
+    }
+    int trimmedLength = trimmedEnd - trimmedStart;
+    if (trimmedLength <= 0 || trimmedLength > MAX_SENSITIVE_PROPERTY_KEY_LENGTH) {
+      return false;
+    }
+    for (int keyIndex = 0; keyIndex < SENSITIVE_PROPERTY_KEYS.size(); keyIndex++) {
+      String key = SENSITIVE_PROPERTY_KEYS.get(keyIndex);
+      if (key.length() == trimmedLength && equalsIgnoreAsciiCase(text, trimmedStart, key)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  private static boolean equalsIgnoreAsciiCase(String text, int startIndex, String lowerAsciiKey) {
+    for (int offset = 0; offset < lowerAsciiKey.length(); offset++) {
+      char textChar = text.charAt(startIndex + offset);
+      if (textChar >= 'A' && textChar <= 'Z') {
+        textChar = (char) (textChar + ('a' - 'A'));
+      }
+      if (textChar != lowerAsciiKey.charAt(offset)) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   /** Parse the connection properties that can be found in the given connection URL. */
   static ImmutableMap<String, ConnectionPropertyValue<?>> parseValues(String url) {
-    return parseValues(ConnectionOptions.parseUriProperties(url));
+    return parseValues(ConnectionUriParser.parseUriProperties(url));
   }
 
   /** Parse and convert the connection properties from an already-parsed URI property map. */
   static ImmutableMap<String, ConnectionPropertyValue<?>> parseValues(
-      ConnectionOptions.ParsedUriProperties parsedUriProperties) {
+      ConnectionUriParser.ParsedUriProperties parsedUriProperties) {
     ImmutableMap.Builder<String, ConnectionPropertyValue<?>> builder = ImmutableMap.builder();
     collectValues(parsedUriProperties, builder);
     return builder.build();
@@ -1033,12 +1119,12 @@ public class ConnectionProperties {
    * Validates the values of known connection properties in an already-parsed URI property map
    * without allocating a result map.
    */
-  static void validateValues(ConnectionOptions.ParsedUriProperties parsedUriProperties) {
+  static void validateValues(ConnectionUriParser.ParsedUriProperties parsedUriProperties) {
     collectValues(parsedUriProperties, null);
   }
 
   private static void collectValues(
-      ConnectionOptions.ParsedUriProperties parsedUriProperties,
+      ConnectionUriParser.ParsedUriProperties parsedUriProperties,
       ImmutableMap.@Nullable Builder<String, ConnectionPropertyValue<?>> builder) {
     for (Map.Entry<String, String> entry : parsedUriProperties.getPropertyValues().entrySet()) {
       ConnectionProperty<?> property = CONNECTION_PROPERTIES.get(entry.getKey());

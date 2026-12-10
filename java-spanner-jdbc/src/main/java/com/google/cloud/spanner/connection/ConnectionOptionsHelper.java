@@ -139,7 +139,7 @@ public class ConnectionOptionsHelper {
         if (!(rawValue instanceof String) || ((String) rawValue).isEmpty()) {
           continue;
         }
-        invalidProperties.add(propertyName);
+        invalidProperties.add(ConnectionOptions.formatInvalidPropertyName(propertyName));
       }
     }
     return invalidProperties;
@@ -326,9 +326,14 @@ public class ConnectionOptionsHelper {
     return options.getOpenTelemetry();
   }
 
-  @Nullable
   @InternalApi
-  public static Object getInitialPropertyValue(ConnectionOptions options, String propertyName) {
+  public static String getJdbcUrlFormatDescription() {
+    return "jdbc:" + ConnectionOptions.CONNECTION_URI_FORMAT_DESCRIPTION;
+  }
+
+  @InternalApi
+  public static @Nullable Object getInitialPropertyValue(
+      ConnectionOptions options, String propertyName) {
     ConnectionPropertyValue<?> value =
         options.getInitialConnectionPropertyValues().get(propertyName.toLowerCase(Locale.ENGLISH));
     return value == null ? null : value.getValue();

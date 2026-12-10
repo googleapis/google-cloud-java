@@ -19,6 +19,7 @@ package com.google.cloud.spanner.connection;
 import static com.google.cloud.spanner.connection.ConnectionProperties.CONNECTION_STATE_TYPE;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assume.assumeTrue;
@@ -30,6 +31,7 @@ import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.Statement;
 import com.google.cloud.spanner.connection.ConnectionState.Type;
 import com.google.cloud.spanner.connection.ITAbstractSpannerTest.ITConnection;
+import java.util.Objects;
 import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Before;
@@ -298,6 +300,33 @@ public class ConnectionStateMockServerTest extends AbstractMockServerTest {
       ConnectionProperty<Integer> unknownLength = ConnectionProperties.UNKNOWN_LENGTH;
       assertEquals(
           unknownLength.getDefaultValue(), connection.getConnectionPropertyValue(unknownLength));
+    }
+  }
+
+  @Test
+  public void testOpenConnectionScrubsInlineSecretsBeforeAndAfterReset() {
+    String testKeyPath =
+        Objects.requireNonNull(ConnectionStateMockServerTest.class.getResource("test-key.json"))
+            .getFile();
+    try (Connection connection =
+        createConnection(";credentials=" + testKeyPath + ";password=non-omni-secret")) {
+      assertEquals(
+          testKeyPath, connection.getConnectionPropertyValue(ConnectionProperties.CREDENTIALS_URL));
+      assertNull(connection.getConnectionPropertyValue(ConnectionProperties.OAUTH_TOKEN));
+      assertNull(connection.getConnectionPropertyValue(ConnectionProperties.ENCODED_CREDENTIALS));
+      assertEquals("", connection.getConnectionPropertyValue(ConnectionProperties.PASSWORD));
+
+      connection.reset();
+
+      assertEquals(
+          testKeyPath, connection.getConnectionPropertyValue(ConnectionProperties.CREDENTIALS_URL));
+      assertEquals("", connection.getConnectionPropertyValue(ConnectionProperties.PASSWORD));
+    }
+
+    try (Connection connection = createConnection(";oauthToken=super-secret-oauth-token")) {
+      assertNull(connection.getConnectionPropertyValue(ConnectionProperties.OAUTH_TOKEN));
+      connection.reset();
+      assertNull(connection.getConnectionPropertyValue(ConnectionProperties.OAUTH_TOKEN));
     }
   }
 }

@@ -19,11 +19,12 @@ package com.google.cloud.spanner.connection;
 import com.google.api.core.InternalApi;
 import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.SpannerExceptionFactory;
+import com.google.common.base.CharMatcher;
 import com.google.common.base.Strings;
 import java.util.Locale;
 import java.util.Objects;
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * {@link ConnectionProperty} is a variable for a connection. The total set of connection properties
@@ -40,6 +41,9 @@ import javax.annotation.Nullable;
  */
 @InternalApi
 public class ConnectionProperty<T> {
+
+  private static final CharMatcher POTENTIAL_QUERY_DELIMITER_MATCHER =
+      CharMatcher.anyOf("=&?#;").precomputed();
 
   /**
    * Context indicates when a {@link ConnectionProperty} may be set. Each higher-ordinal value
@@ -102,6 +106,29 @@ public class ConnectionProperty<T> {
   }
 
   /**
+   * Utility method for creating a sensitive typed {@link ConnectionProperty}. Sensitive properties
+   * always have {@link Context#STARTUP} so they cannot be modified at runtime in user context.
+   */
+  @Nonnull
+  static <T> ConnectionProperty<T> createSensitive(
+      @Nonnull String name,
+      String description,
+      T defaultValue,
+      boolean nullAllowed,
+      ClientSideStatementValueConverter<T> converter) {
+    return new ConnectionProperty<>(
+        null,
+        name,
+        description,
+        defaultValue,
+        null,
+        nullAllowed,
+        converter,
+        Context.STARTUP,
+        /* sensitive= */ true);
+  }
+
+  /**
    * The 'extension' of this property. This is (currently) only used for PostgreSQL-dialect
    * databases.
    */
@@ -123,6 +150,8 @@ public class ConnectionProperty<T> {
 
   private final boolean nullAllowed;
 
+  private final boolean sensitive;
+
   ConnectionProperty(
       String extension,
       @Nonnull String name,
@@ -132,13 +161,41 @@ public class ConnectionProperty<T> {
       boolean nullAllowed,
       ClientSideStatementValueConverter<T> converter,
       Context context) {
+    this(
+        extension,
+        name,
+        description,
+        defaultValue,
+        validValues,
+        nullAllowed,
+        converter,
+        context,
+        /* sensitive= */ false);
+  }
+
+  ConnectionProperty(
+      String extension,
+      @Nonnull String name,
+      @Nonnull String description,
+      T defaultValue,
+      T[] validValues,
+      boolean nullAllowed,
+      ClientSideStatementValueConverter<T> converter,
+      Context context,
+      boolean sensitive) {
     ConnectionPreconditions.checkArgument(
         !Strings.isNullOrEmpty(name), "property name must be a non-empty string");
+    ConnectionPreconditions.checkArgument(
+        CharMatcher.ascii().matchesAllOf(name)
+            && (extension == null || CharMatcher.ascii().matchesAllOf(extension)),
+        "property name and extension must contain only ASCII characters");
     ConnectionPreconditions.checkArgument(
         !Strings.isNullOrEmpty(description), "property description must be a non-empty string");
     ConnectionPreconditions.checkArgument(
         defaultValue != null || nullAllowed,
         "defaultValue cannot be null when null is not allowed");
+    ConnectionPreconditions.checkArgument(
+        !sensitive || context == Context.STARTUP, "sensitive properties must have STARTUP context");
     this.extension = extension == null ? null : extension.toLowerCase(Locale.ENGLISH);
     this.name = name.toLowerCase(Locale.ENGLISH);
     this.description = description;
@@ -148,6 +205,7 @@ public class ConnectionProperty<T> {
     this.context = context;
     this.key = createKey(this.extension, this.name);
     this.nullAllowed = nullAllowed;
+    this.sensitive = sensitive;
   }
 
   @Override
@@ -179,6 +237,11 @@ public class ConnectionProperty<T> {
     if (value == null) {
       return this.nullAllowed;
     }
+    if (!this.sensitive
+        && value instanceof String
+        && ConnectionUriParser.containsMisDelimitedSecret((String) value)) {
+      return false;
+    }
     if (!this.converter.isValid(value)) {
       return false;
     }
@@ -193,17 +256,50 @@ public class ConnectionProperty<T> {
     return true;
   }
 
-  @Nullable
-  ConnectionPropertyValue<T> convert(@Nullable String stringValue) {
+  @Nullable ConnectionPropertyValue<T> convert(@Nullable String stringValue) {
     if (stringValue == null) {
       return null;
+    }
+    if (!this.sensitive && ConnectionUriParser.containsMisDelimitedSecret(stringValue)) {
+      throw SpannerExceptionFactory.newSpannerException(
+          ErrorCode.INVALID_ARGUMENT, formatInvalidValueMessage(this, stringValue));
     }
     T convertedValue = this.converter.convert(stringValue);
     if (convertedValue == null) {
       throw SpannerExceptionFactory.newSpannerException(
-          ErrorCode.INVALID_ARGUMENT, "Invalid value for property " + this + ": " + stringValue);
+          ErrorCode.INVALID_ARGUMENT, formatInvalidValueMessage(this, stringValue));
     }
     return new ConnectionPropertyValue<>(this, convertedValue, convertedValue);
+  }
+
+  /**
+   * Formats an invalid-value error message for {@code property}, omitting {@code value} when the
+   * property is sensitive or when {@code value} contains delimiter characters that could carry
+   * trailing connection parameters (such as {@code autocommit=false&oauthToken=...}).
+   */
+  static String formatInvalidValueMessage(ConnectionProperty<?> property, @Nullable Object value) {
+    String stringValue = value == null ? null : String.valueOf(value);
+    if (shouldRedactValue(property, stringValue)) {
+      return "Invalid value for property " + property;
+    }
+    return "Invalid value for property " + property + ": " + stringValue;
+  }
+
+  /**
+   * Returns {@code true} if {@code stringValue} should be omitted from error messages for {@code
+   * property}, either because the property is sensitive or because the value contains delimiter
+   * characters that could carry trailing connection parameters.
+   */
+  static boolean shouldRedactValue(ConnectionProperty<?> property, @Nullable String stringValue) {
+    return property.isSensitive() || containsPotentialQueryDelimiter(stringValue);
+  }
+
+  /**
+   * Returns {@code true} if {@code value} contains characters that may represent mis-delimited
+   * connection URI parameters or fragments ({@code =}, {@code &}, {@code ?}, {@code #}, {@code ;}).
+   */
+  static boolean containsPotentialQueryDelimiter(@Nullable String value) {
+    return value != null && POTENTIAL_QUERY_DELIMITER_MATCHER.matchesAnyOf(value);
   }
 
   @Nonnull
@@ -244,5 +340,14 @@ public class ConnectionProperty<T> {
   /** Returns {@code true} if {@code null} is a valid value for this property. */
   public boolean isNullAllowed() {
     return this.nullAllowed;
+  }
+
+  /**
+   * Returns {@code true} if this property carries inline secret material (such as tokens,
+   * passwords, or encoded credentials) that must be redacted from connection URIs and excluded from
+   * per-connection state.
+   */
+  boolean isSensitive() {
+    return this.sensitive;
   }
 }

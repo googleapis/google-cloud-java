@@ -844,6 +844,11 @@ class ClientSideStatementValueConverters {
               ConnectionOptions.generateGuardedConnectionPropertyError(
                   systemPropertyName, connectionPropertyName));
         }
+        if (ConnectionProperty.containsPotentialQueryDelimiter(className)) {
+          throw SpannerExceptionFactory.newSpannerException(
+              ErrorCode.INVALID_ARGUMENT,
+              "Unknown or invalid " + targetClass.getSimpleName() + " class name");
+        }
         try {
           ClassLoader classLoader =
               Thread.currentThread().getContextClassLoader() != null

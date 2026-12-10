@@ -91,6 +91,7 @@ import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.SpannerExceptionFactory;
 import com.google.cloud.spanner.SpannerOptions;
 import com.google.cloud.spanner.connection.ConnectionProperty.Context;
+import com.google.cloud.spanner.connection.ConnectionUriParser.ParsedUriProperties;
 import com.google.cloud.spanner.connection.StatementExecutor.StatementExecutorType;
 import com.google.cloud.spanner.omni.SpannerOmniCredentials;
 import com.google.common.annotations.VisibleForTesting;
@@ -108,11 +109,9 @@ import java.io.IOException;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
-import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
@@ -122,7 +121,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Internal connection API for Google Cloud Spanner. This class may introduce breaking changes
@@ -400,6 +399,10 @@ public class ConnectionOptions {
       "auto_batch_dml_update_count_verification";
   public static final String BATCH_DML_UPDATE_COUNT_PROPERTY_NAME = "batch_dml_update_count";
 
+  static final String CONNECTION_URI_FORMAT_DESCRIPTION =
+      "cloudspanner:[//host[:port]]/projects/project-id[/instances/instance-id[/databases/database-name]][\\?property-name=property-value[;property-name=property-value]*]?";
+  private static final String MALFORMED_PROPERTY_PLACEHOLDER = "<malformed property>";
+
   private static final String GUARDED_CONNECTION_PROPERTY_ERROR_MESSAGE =
       "%s can only be used if the system property %s has been set to true. "
           + "Start the application with the JVM command line option -D%s=true";
@@ -607,10 +610,11 @@ public class ConnectionOptions {
         Preconditions.checkArgument(
             isValidUri(uri),
             "The specified URI is not a valid Cloud Spanner connection URI. Please specify a URI in"
-                + " the format"
-                + " \"cloudspanner:[//host[:port]]/projects/project-id[/instances/instance-id[/databases/database-name]][\\?property-name=property-value[;property-name=property-value]*]?\"");
+                + " the format \""
+                + CONNECTION_URI_FORMAT_DESCRIPTION
+                + "\"");
       }
-      ParsedUriProperties parsedProperties = parseUriProperties(uri);
+      ParsedUriProperties parsedProperties = ConnectionUriParser.parseUriProperties(uri);
       checkValidProperties(
           isLenient(parsedProperties), parsedProperties, this.startupPropertyPolicy);
       ConnectionProperties.validateValues(parsedProperties);
@@ -812,10 +816,9 @@ public class ConnectionOptions {
     } else {
       matcher = Builder.SPANNER_URI_PATTERN.matcher(builder.uri);
     }
-    Preconditions.checkArgument(
-        matcher.find(), String.format("Invalid connection URI specified: %s", builder.uri));
+    Preconditions.checkArgument(matcher.find(), "Invalid connection URI specified");
 
-    ParsedUriProperties parsedProperties = parseUriProperties(builder.uri);
+    ParsedUriProperties parsedProperties = ConnectionUriParser.parseUriProperties(builder.uri);
     this.warnings =
         checkValidProperties(
             builder.isLenient(parsedProperties), parsedProperties, builder.startupPropertyPolicy);
@@ -826,7 +829,7 @@ public class ConnectionOptions {
             .putAll(urlPropertyValues)
             .putAll(builder.connectionPropertyValues)
             .buildKeepingLast();
-    this.uri = builder.uri;
+    this.uri = ConnectionUriParser.sanitizeUri(builder.uri);
     this.typeExplicitlySet =
         urlPropertyValues.containsKey(TYPE.getKey())
             || builder.connectionPropertyValues.containsKey(TYPE.getKey());
@@ -839,14 +842,16 @@ public class ConnectionOptions {
     this.configurator = builder.configurator;
     this.ticker = builder.ticker;
 
-    // Create the initial connection state from the parsed properties in the connection URL.
+    // ConnectionState excludes inline-secret properties so ConnectionImpl instances never retain
+    // plaintext secrets (neither in current values nor reset values).
     this.initialConnectionState = new ConnectionState(connectionPropertyValues);
-    // Validate the effective universe domain (explicit property or GOOGLE_CLOUD_UNIVERSE_DOMAIN)
-    // eagerly so malformed values fail closed during construction, even with a custom host.
-    SpannerOptions.resolveUniverseDomain(getUniverseDomain());
+    validateUniverseDomain(getUniverseDomain());
 
+    String credentialsUrl = getCredentialsUrl();
+    String encodedCredentials = getPropertyValue(connectionPropertyValues, ENCODED_CREDENTIALS);
+    String oAuthToken = getPropertyValue(connectionPropertyValues, OAUTH_TOKEN);
     checkGuardedProperty(
-        getInitialConnectionPropertyValue(ENCODED_CREDENTIALS),
+        encodedCredentials,
         ENABLE_ENCODED_CREDENTIALS_SYSTEM_PROPERTY,
         ENCODED_CREDENTIALS_PROPERTY_NAME);
     checkGuardedProperty(
@@ -862,13 +867,13 @@ public class ConnectionOptions {
         ENABLE_GRPC_INTERCEPTOR_PROVIDER_SYSTEM_PROPERTY,
         GRPC_INTERCEPTOR_PROVIDER_PROPERTY_NAME);
     // Check that at most one of credentials location, encoded credentials, credentials provider and
-    // OUAuth token has been specified in the connection URI.
+    // OAuth token has been specified in the connection URI.
     Preconditions.checkArgument(
         Stream.of(
-                    getInitialConnectionPropertyValue(CREDENTIALS_URL),
-                    getInitialConnectionPropertyValue(ENCODED_CREDENTIALS),
+                    credentialsUrl,
+                    encodedCredentials,
                     getInitialConnectionPropertyValue(CREDENTIALS_PROVIDER),
-                    getInitialConnectionPropertyValue(OAUTH_TOKEN))
+                    oAuthToken)
                 .filter(Objects::nonNull)
                 .count()
             <= 1,
@@ -878,17 +883,22 @@ public class ConnectionOptions {
     boolean usePlainText =
         getInitialConnectionPropertyValue(AUTO_CONFIG_EMULATOR)
             || getInitialConnectionPropertyValue(USE_PLAIN_TEXT);
+    String endpoint = getInitialConnectionPropertyValue(ENDPOINT);
+    if (containsUriDelimiterOrAtSign(endpoint)) {
+      throw SpannerExceptionFactory.newSpannerException(
+          ErrorCode.INVALID_ARGUMENT, "Invalid value for property " + ENDPOINT);
+    }
     this.host =
         determineHost(
             matcher,
-            getInitialConnectionPropertyValue(ENDPOINT),
+            endpoint,
             getInitialConnectionPropertyValue(AUTO_CONFIG_EMULATOR),
             usePlainText,
             System.getenv());
     GoogleCredentials defaultSpannerOmniCredentials =
         SpannerOptions.getDefaultSpannerOmniCredentialsFromSysEnv();
     String username = getInitialConnectionPropertyValue(ConnectionProperties.USERNAME);
-    String password = getInitialConnectionPropertyValue(ConnectionProperties.PASSWORD);
+    String password = getPropertyValue(connectionPropertyValues, ConnectionProperties.PASSWORD);
     String credentialsProviderName = getInitialConnectionPropertyValue(CREDENTIALS_PROVIDER);
     if (credentialsProviderName != null) {
       this.credentialsProvider =
@@ -903,35 +913,22 @@ public class ConnectionOptions {
     // any credentials and is using a plain text connection, we should not try to get the
     // credentials from the environment, but default to NoCredentials.
     if (this.fixedCredentials == null
-        && getInitialConnectionPropertyValue(CREDENTIALS_URL) == null
-        && getInitialConnectionPropertyValue(ENCODED_CREDENTIALS) == null
+        && credentialsUrl == null
+        && encodedCredentials == null
         && this.credentialsProvider == null
-        && getInitialConnectionPropertyValue(OAUTH_TOKEN) == null
-        && Strings.isNullOrEmpty(getInitialConnectionPropertyValue(ConnectionProperties.USERNAME))
+        && oAuthToken == null
+        && Strings.isNullOrEmpty(username)
         && usePlainText) {
       this.credentials = NoCredentials.getInstance();
-    } else if (getInitialConnectionPropertyValue(OAUTH_TOKEN) != null) {
-      String oAuthToken = getInitialConnectionPropertyValue(OAUTH_TOKEN);
+    } else if (oAuthToken != null) {
       oAuthTokenHash =
           "oauth:" + Hashing.sha256().hashString(oAuthToken, StandardCharsets.UTF_8).toString();
       this.credentials = new GoogleCredentials(new AccessToken(oAuthToken, null));
-      // Clear the OAuth token from the initial connection state to allow it to be GC'd.
-      this.initialConnectionState.setValue(
-          OAUTH_TOKEN,
-          /* value= */ null,
-          ConnectionProperty.Context.STARTUP,
-          /* inTransaction= */ false);
     } else if (isSpannerOmniPattern || isSpannerOmni()) {
       if (!Strings.isNullOrEmpty(username) && !Strings.isNullOrEmpty(password)) {
         SecretBytes secretBytes =
             SpannerOmniCredentials.convertToSecretBytes(password.toCharArray());
         this.credentials = new SpannerOmniCredentials(username, secretBytes, this.host);
-        // Clear the password from the initial connection state to allow it to be GC'd.
-        this.initialConnectionState.setValue(
-            ConnectionProperties.PASSWORD,
-            DEFAULT_PASSWORD,
-            ConnectionProperty.Context.STARTUP,
-            /* inTransaction= */ false);
       } else if (defaultSpannerOmniCredentials != null) {
         this.credentials = defaultSpannerOmniCredentials;
       } else {
@@ -948,22 +945,13 @@ public class ConnectionOptions {
       }
     } else if (this.fixedCredentials != null) {
       this.credentials = fixedCredentials;
-    } else if (getInitialConnectionPropertyValue(ENCODED_CREDENTIALS) != null) {
-      String encodedCredentials = getInitialConnectionPropertyValue(ENCODED_CREDENTIALS);
+    } else if (encodedCredentials != null) {
       encodedCredentialsHash =
           "encoded:"
               + Hashing.sha256().hashString(encodedCredentials, StandardCharsets.UTF_8).toString();
       this.credentials = getCredentialsService().decodeCredentials(encodedCredentials);
-      // Clear the encoded credentials from the initial connection state to allow it to be GC'd.
-      this.initialConnectionState.setValue(
-          ENCODED_CREDENTIALS,
-          /* value= */ null,
-          ConnectionProperty.Context.STARTUP,
-          /* inTransaction= */ false);
     } else {
-      this.credentials =
-          getCredentialsService()
-              .createCredentials(getInitialConnectionPropertyValue(CREDENTIALS_URL));
+      this.credentials = getCredentialsService().createCredentials(credentialsUrl);
     }
     this.oAuthTokenHash = oAuthTokenHash;
     this.encodedCredentialsHash = encodedCredentialsHash;
@@ -1076,86 +1064,36 @@ public class ConnectionOptions {
     }
   }
 
-  static final class ParsedUriProperties {
-    private static final ParsedUriProperties EMPTY =
-        new ParsedUriProperties(Collections.emptyList(), Collections.emptyMap());
+  private static boolean containsUriDelimiterOrAtSign(@Nullable String value) {
+    return ConnectionProperty.containsPotentialQueryDelimiter(value)
+        || (value != null && value.indexOf('@') >= 0);
+  }
 
-    private final List<Map.Entry<String, String>> tokens;
-    private final Map<String, String> propertyValues;
-
-    private ParsedUriProperties(
-        List<Map.Entry<String, String>> tokens, Map<String, String> propertyValues) {
-      this.tokens = tokens;
-      this.propertyValues = propertyValues;
-    }
-
-    List<Map.Entry<String, String>> getTokens() {
-      return tokens;
-    }
-
-    Map<String, String> getPropertyValues() {
-      return propertyValues;
-    }
-
-    @Nullable
-    String getValue(String property) {
-      return propertyValues.get(property.toLowerCase(Locale.ENGLISH));
+  /**
+   * Validates the effective universe domain (explicit property or {@code
+   * GOOGLE_CLOUD_UNIVERSE_DOMAIN}) eagerly so malformed values fail closed during construction,
+   * even with a custom host.
+   */
+  private static void validateUniverseDomain(@Nullable String configuredUniverseDomain) {
+    try {
+      SpannerOptions.resolveUniverseDomain(configuredUniverseDomain);
+    } catch (IllegalArgumentException exception) {
+      if (containsUriDelimiterOrAtSign(configuredUniverseDomain)) {
+        throw new IllegalArgumentException("Invalid universe domain");
+      }
+      throw exception;
     }
   }
 
-  static ParsedUriProperties parseUriProperties(String uri) {
-    if (Strings.isNullOrEmpty(uri)) {
-      return ParsedUriProperties.EMPTY;
-    }
-    int startIndex = findNextPropertyDelimiterIndex(uri, 0);
-    if (startIndex < 0 || startIndex + 1 >= uri.length()) {
-      return ParsedUriProperties.EMPTY;
-    }
-    List<Map.Entry<String, String>> tokens = new ArrayList<>();
-    Map<String, String> values = new LinkedHashMap<>();
-    int index = startIndex + 1;
-    int length = uri.length();
-    while (index < length) {
-      int end = findNextPropertyDelimiterIndex(uri, index);
-      if (end < 0) {
-        end = length;
-      }
-      if (end > index) {
-        parsePropertyToken(uri.substring(index, end), tokens, values);
-      }
-      index = end + 1;
-    }
-    return new ParsedUriProperties(
-        Collections.unmodifiableList(tokens), Collections.unmodifiableMap(values));
-  }
-
-  private static void parsePropertyToken(
-      String token, List<Map.Entry<String, String>> tokens, Map<String, String> values) {
-    int equalsIndex = token.indexOf('=');
-    if (equalsIndex <= 0) {
-      // Malformed token (no '=' or empty key): surface as an invalid token during validation.
-      tokens.add(new SimpleImmutableEntry<>(token, null));
-      return;
-    }
-    String rawName = token.substring(0, equalsIndex);
-    String rawValue = token.substring(equalsIndex + 1);
-    tokens.add(new SimpleImmutableEntry<>(rawName, rawValue));
-    values.putIfAbsent(rawName.toLowerCase(Locale.ENGLISH), rawValue);
-  }
-
-  private static int findNextPropertyDelimiterIndex(String uri, int fromIndex) {
-    for (int i = fromIndex; i < uri.length(); i++) {
-      char currentChar = uri.charAt(i);
-      if (currentChar == '?' || currentChar == ';') {
-        return i;
-      }
-    }
-    return -1;
+  private static <T> T getPropertyValue(
+      Map<String, ConnectionPropertyValue<?>> values, ConnectionProperty<T> property) {
+    ConnectionPropertyValue<T> value = cast(values.get(property.getKey()));
+    return value == null ? property.getDefaultValue() : value.getValue();
   }
 
   @VisibleForTesting
   static String parseUriProperty(String uri, String property) {
-    return parseUriProperties(uri).getValue(property);
+    return ConnectionUriParser.parseUriProperties(uri).getValue(property);
   }
 
   /** Check that only valid properties have been specified. */
@@ -1166,7 +1104,16 @@ public class ConnectionOptions {
 
   static String checkValidProperties(
       boolean lenient, String uri, StartupPropertyPolicy startupPropertyPolicy) {
-    return checkValidProperties(lenient, parseUriProperties(uri), startupPropertyPolicy);
+    return checkValidProperties(
+        lenient, ConnectionUriParser.parseUriProperties(uri), startupPropertyPolicy);
+  }
+
+  static String formatInvalidPropertyName(String propertyName) {
+    if (ConnectionUriParser.isBlank(propertyName)
+        || ConnectionProperty.containsPotentialQueryDelimiter(propertyName)) {
+      return MALFORMED_PROPERTY_PLACEHOLDER;
+    }
+    return propertyName;
   }
 
   static String checkValidProperties(
@@ -1175,7 +1122,7 @@ public class ConnectionOptions {
       StartupPropertyPolicy startupPropertyPolicy) {
     Set<String> startupPropertiesInUri = null;
     StringBuilder invalidProperties = null;
-    for (Map.Entry<String, String> token : parsedProperties.getTokens()) {
+    for (Map.Entry<String, @Nullable String> token : parsedProperties.getTokens()) {
       String property = token.getKey();
       ConnectionProperty<?> connectionProperty =
           token.getValue() == null
@@ -1188,7 +1135,10 @@ public class ConnectionOptions {
         } else {
           invalidProperties.append(", ");
         }
-        invalidProperties.append(property);
+        invalidProperties.append(
+            token.getValue() == null
+                ? MALFORMED_PROPERTY_PLACEHOLDER
+                : formatInvalidPropertyName(property));
       } else if (startupPropertyPolicy == StartupPropertyPolicy.REJECT
           && connectionProperty.getContext() == Context.STARTUP) {
         if (startupPropertiesInUri == null) {
@@ -1216,9 +1166,10 @@ public class ConnectionOptions {
 
   @VisibleForTesting
   static List<String> parseProperties(String uri) {
-    List<Map.Entry<String, String>> tokens = parseUriProperties(uri).getTokens();
+    List<Map.Entry<String, @Nullable String>> tokens =
+        ConnectionUriParser.parseUriProperties(uri).getTokens();
     List<String> names = new ArrayList<>(tokens.size());
-    for (Map.Entry<String, String> token : tokens) {
+    for (Map.Entry<String, @Nullable String> token : tokens) {
       names.add(token.getKey());
     }
     return names;
@@ -1244,7 +1195,15 @@ public class ConnectionOptions {
     return new ConnectionImpl(this);
   }
 
-  /** The URI of this {@link ConnectionOptions} */
+  /**
+   * The sanitized URI of this {@link ConnectionOptions}, with inline secret parameter values (such
+   * as {@code oauthToken}, {@code encodedCredentials}, and {@code password}) replaced with {@code
+   * REDACTED}, and malformed valueless or blank-key segments omitted. Inline secret keys are
+   * retained with {@code REDACTED} values rather than omitted so that passing the returned URI to
+   * open a new connection fails instead of silently falling back to Application Default Credentials
+   * or other ambient credentials. File-path properties (such as {@code credentials} and TLS
+   * certificate/key paths) are preserved.
+   */
   public String getUri() {
     return uri;
   }
@@ -1264,13 +1223,11 @@ public class ConnectionOptions {
     return getInitialConnectionPropertyValue(CREDENTIALS_URL);
   }
 
-  @Nullable
-  String getEncodedCredentialsHash() {
+  @Nullable String getEncodedCredentialsHash() {
     return this.encodedCredentialsHash;
   }
 
-  @Nullable
-  String getOAuthTokenHash() {
+  @Nullable String getOAuthTokenHash() {
     return this.oAuthTokenHash;
   }
 
@@ -1382,8 +1339,7 @@ public class ConnectionOptions {
    * Returns the configured external channel provider class name, normalizing an empty string to
    * {@code null} so omitted and empty values share one pool key while whitespace remains non-null.
    */
-  @Nullable
-  String getChannelProviderName() {
+  @Nullable String getChannelProviderName() {
     return Strings.emptyToNull(getInitialConnectionPropertyValue(CHANNEL_PROVIDER));
   }
 
@@ -1394,11 +1350,14 @@ public class ConnectionOptions {
       return null;
     }
     try {
-      URL url = new URL(MoreObjects.firstNonNull(host, getDefaultHost()));
       ExternalChannelProvider provider =
           ClientSideStatementValueConverters.ExternalChannelProviderConverter.INSTANCE.convert(
               channelProvider);
-      return provider == null ? null : provider.getChannelProvider(url.getHost(), url.getPort());
+      if (provider == null) {
+        return null;
+      }
+      URL url = new URL(MoreObjects.firstNonNull(host, getDefaultHost()));
+      return provider.getChannelProvider(url.getHost(), url.getPort());
     } catch (SpannerException exception) {
       throw exception;
     } catch (Exception exception) {
@@ -1415,8 +1374,7 @@ public class ConnectionOptions {
    * Returns the configured gRPC interceptor provider class name, normalizing an empty string to
    * {@code null} so omitted and empty values share one pool key while whitespace remains non-null.
    */
-  @Nullable
-  String getGrpcInterceptorProviderName() {
+  @Nullable String getGrpcInterceptorProviderName() {
     return Strings.emptyToNull(getInitialConnectionPropertyValue(GRPC_INTERCEPTOR_PROVIDER));
   }
 
@@ -1548,8 +1506,7 @@ public class ConnectionOptions {
    * Returns the explicitly configured universe domain, normalizing an empty string to {@code null}
    * so omitted and empty values are treated identically across callers and connection pooling.
    */
-  @Nullable
-  String getUniverseDomain() {
+  @Nullable String getUniverseDomain() {
     return Strings.emptyToNull(getInitialConnectionPropertyValue(UNIVERSE_DOMAIN));
   }
 
