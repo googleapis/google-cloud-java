@@ -59,7 +59,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
  *   Sequence sequence = Sequence.newBuilder().build();
  *   Sequence response = sequenceServiceClient.createSequence(sequence);
@@ -272,7 +272,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SequenceServiceSettings sequenceServiceSettings =
  *     SequenceServiceSettings.newBuilder()
@@ -291,7 +291,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * String myEndpoint = "my-endpoint:443";
  * SequenceServiceSettings sequenceServiceSettings =
  *     SequenceServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
@@ -309,7 +309,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SequenceServiceSettings sequenceServiceSettings =
  *     SequenceServiceSettings.newHttpJsonBuilder().build();
  * SequenceServiceClient sequenceServiceClient =
@@ -383,7 +383,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   Sequence sequence = Sequence.newBuilder().build();
    *   Sequence response = sequenceServiceClient.createSequence(sequence);
@@ -410,7 +410,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   CreateSequenceRequest request =
    *       CreateSequenceRequest.newBuilder().setSequence(Sequence.newBuilder().build()).build();
@@ -436,7 +436,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   CreateSequenceRequest request =
    *       CreateSequenceRequest.newBuilder().setSequence(Sequence.newBuilder().build()).build();
@@ -462,7 +462,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   StreamingSequence streamingSequence = StreamingSequence.newBuilder().build();
    *   StreamingSequence response = sequenceServiceClient.createStreamingSequence(streamingSequence);
@@ -489,7 +489,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   CreateStreamingSequenceRequest request =
    *       CreateStreamingSequenceRequest.newBuilder()
@@ -517,7 +517,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   CreateStreamingSequenceRequest request =
    *       CreateStreamingSequenceRequest.newBuilder()
@@ -547,7 +547,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   SequenceReportName name = SequenceReportName.of("[SEQUENCE]");
    *   SequenceReport response = sequenceServiceClient.getSequenceReport(name);
@@ -577,7 +577,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   String name = SequenceReportName.of("[SEQUENCE]").toString();
    *   SequenceReport response = sequenceServiceClient.getSequenceReport(name);
@@ -604,7 +604,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   GetSequenceReportRequest request =
    *       GetSequenceReportRequest.newBuilder()
@@ -633,7 +633,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   GetSequenceReportRequest request =
    *       GetSequenceReportRequest.newBuilder()
@@ -662,7 +662,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   StreamingSequenceReportName name = StreamingSequenceReportName.of("[STREAMING_SEQUENCE]");
    *   StreamingSequenceReport response = sequenceServiceClient.getStreamingSequenceReport(name);
@@ -693,7 +693,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   String name = StreamingSequenceReportName.of("[STREAMING_SEQUENCE]").toString();
    *   StreamingSequenceReport response = sequenceServiceClient.getStreamingSequenceReport(name);
@@ -721,7 +721,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   GetStreamingSequenceReportRequest request =
    *       GetStreamingSequenceReportRequest.newBuilder()
@@ -751,7 +751,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   GetStreamingSequenceReportRequest request =
    *       GetStreamingSequenceReportRequest.newBuilder()
@@ -780,7 +780,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   SequenceName name = SequenceName.of("[SEQUENCE]");
    *   sequenceServiceClient.attemptSequence(name);
@@ -807,7 +807,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   String name = SequenceName.of("[SEQUENCE]").toString();
    *   sequenceServiceClient.attemptSequence(name);
@@ -833,7 +833,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   AttemptSequenceRequest request =
    *       AttemptSequenceRequest.newBuilder()
@@ -861,7 +861,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   AttemptSequenceRequest request =
    *       AttemptSequenceRequest.newBuilder()
@@ -890,7 +890,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   AttemptStreamingSequenceRequest request =
    *       AttemptStreamingSequenceRequest.newBuilder()
@@ -922,7 +922,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -955,7 +955,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -989,7 +989,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1029,7 +1029,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = sequenceServiceClient.getLocation(request);
@@ -1054,7 +1054,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = sequenceServiceClient.getLocationCallable().futureCall(request);
@@ -1080,7 +1080,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1112,7 +1112,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1142,7 +1142,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1172,7 +1172,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1205,7 +1205,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -1239,7 +1239,7 @@ public class SequenceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SequenceServiceClient sequenceServiceClient = SequenceServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

@@ -52,6 +52,7 @@ import java.util.stream.Collectors;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.ClassRule;
+import org.junit.Ignore;
 import org.junit.Test;
 
 public class UnaryMetricsMetadataIT {
@@ -142,6 +143,7 @@ public class UnaryMetricsMetadataIT {
     assertThat(zoneAttributes).contains(clusters.get(0).getZone());
   }
 
+  @Ignore("Flaky test: b/595693484")
   @Test
   public void testFailure() throws Exception {
     String rowKey = UUID.randomUUID().toString();

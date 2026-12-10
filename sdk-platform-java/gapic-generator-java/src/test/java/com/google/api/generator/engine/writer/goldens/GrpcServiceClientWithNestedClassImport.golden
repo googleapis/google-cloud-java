@@ -21,7 +21,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (NestedMessageServiceClient nestedMessageServiceClient =
  *     NestedMessageServiceClient.create()) {
  *   Outer.Middle request = Outer.Middle.newBuilder().setX(120).build();
@@ -73,7 +73,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * NestedMessageServiceSettings nestedMessageServiceSettings =
  *     NestedMessageServiceSettings.newBuilder()
@@ -92,7 +92,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * String myEndpoint = "my-endpoint:443";
  * NestedMessageServiceSettings nestedMessageServiceSettings =
  *     NestedMessageServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
@@ -164,7 +164,7 @@ public class NestedMessageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NestedMessageServiceClient nestedMessageServiceClient =
    *     NestedMessageServiceClient.create()) {
    *   Outer.Middle request = Outer.Middle.newBuilder().setX(120).build();
@@ -188,7 +188,7 @@ public class NestedMessageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NestedMessageServiceClient nestedMessageServiceClient =
    *     NestedMessageServiceClient.create()) {
    *   Outer.Middle request = Outer.Middle.newBuilder().setX(120).build();
