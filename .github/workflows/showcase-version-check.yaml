@@ -65,7 +65,7 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
       # Version of librarian is pulled from librarian.yaml,
       # action is pinned to commit SHA to satisfy blanket security policy.
-      - uses: googleapis/librarian@0bb03333537985487d9908af3c44cbc0df92298c # v0.55.1-0.20261209211059-0bb033335379 # zizmor: ignore[ref-version-mismatch]
+      - uses: googleapis/librarian@385a7ddec4643cc88bb9b2b607af76185f93a253 # v0.56.0
       - name: Extract showcase commit from librarian.yaml
         id: extract_commit
         shell: bash
