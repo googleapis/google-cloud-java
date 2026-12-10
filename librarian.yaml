@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 language: java
-version: v0.55.0
+version: v0.55.1-0.20261209211059-0bb033335379
 repo: googleapis/google-cloud-java
 sources:
   googleapis:
@@ -369,7 +369,6 @@ libraries:
       - proto-google-cloud-asset-v1/src/main/java/com/google/cloud/asset/v1/ProjectName.java
     java:
       api_description_override: provides inventory services based on a time series database. This database keeps a five week history of Google Cloud asset metadata. The Cloud Asset Inventory export service allows you to export all asset metadata at a certain timestamp or export event change history during a timeframe.
-      issue_tracker_override: https://issuetracker.google.com/issues/new?component=187210
       released_version: 3.108.0
       name_pretty_override: Cloud Asset Inventory
       product_documentation_override: https://cloud.google.com/resource-manager/docs/cloud-asset-inventory/overview
@@ -696,7 +695,6 @@ libraries:
       api_description_override: is an API for reading data stored in BigQuery. This API provides direct, high-throughput read access to existing BigQuery tables, supports parallel access with automatic liquid sharding, and allows fine-grained control over what data is returned.
       client_documentation_override: https://cloud.google.com/java/docs/reference/google-cloud-bigquerystorage/latest/history
       codeowner_team: '@googleapis/bigquery-team'
-      issue_tracker_override: https://issuetracker.google.com/savedsearches/559654
       released_version: 3.40.0
       library_type_override: GAPIC_COMBO
       name_pretty_override: BigQuery Storage
@@ -792,7 +790,6 @@ libraries:
       codeowner_team: '@googleapis/bigtable-team'
       excluded_poms:
         - google-cloud-bigtable-bom
-      issue_tracker_override: https://issuetracker.google.com/savedsearches/559777
       released_version: 2.90.0
       library_type_override: GAPIC_COMBO
       name_pretty_override: Cloud Bigtable
@@ -808,7 +805,6 @@ libraries:
       - google-cloud-billing/src/test/java/com/google/cloud/billing/v1/CloudBillingClientHttpJsonTest.java
     java:
       api_description_override: allows developers to manage their billing accounts or browse the catalog of SKUs and pricing.
-      issue_tracker_override: https://issuetracker.google.com/savedsearches/559770
       released_version: 2.104.0
       name_pretty_override: Cloud Billing
       product_documentation_override: https://cloud.google.com/billing/docs
@@ -1224,7 +1220,6 @@ libraries:
     java:
       api_description_override: is an enterprise-grade platform for containerized applications, including stateful and stateless, AI and ML, Linux and Windows, complex and simple web apps, API, and backend services. Leverage industry-first features like four-way auto-scaling and no-stress management. Optimize GPU and TPU provisioning, use integrated developer tools, and get multi-cluster support from SREs.
       codeowner_team: '@googleapis/cloud-sdk-java-team'
-      issue_tracker_override: https://issuetracker.google.com/savedsearches/559777
       released_version: 2.107.0
       name_pretty_override: Kubernetes Engine
       product_documentation_override: https://cloud.google.com/kubernetes-engine/
@@ -1567,7 +1562,6 @@ libraries:
           deprecation_message: 'Please use {@link #ofProjectLocationName()} instead'
     java:
       api_description_override: is an end-to-end, build-once deploy-everywhere development suite for creating conversational interfaces for websites, mobile applications, popular messaging platforms, and IoT devices. You can use it to build interfaces (such as chatbots and conversational IVR) that enable natural and rich interactions between your users and your business. Dialogflow Enterprise Edition users have access to Google Cloud Support and a service level agreement (SLA) for production deployments.
-      issue_tracker_override: https://issuetracker.google.com/savedsearches/5300385
       released_version: 4.110.0
       name_pretty_override: Dialogflow API
       product_documentation_override: https://cloud.google.com/dialogflow-enterprise/
@@ -1663,7 +1657,6 @@ libraries:
           func_name: public static List<String> toStringList(List<@Nullable StoredInfoTypeName> values)
     java:
       api_description_override: provides programmatic access to a powerful detection engine for personally identifiable information and other privacy-sensitive data in unstructured data streams, like text blocks and images.
-      issue_tracker_override: https://issuetracker.google.com/savedsearches/5548083
       released_version: 3.108.0
       name_pretty_override: Cloud Data Loss Prevention
       product_documentation_override: https://cloud.google.com/dlp/docs/
@@ -1690,7 +1683,6 @@ libraries:
             - path: google/cloud/location/locations.proto
     java:
       api_description_override: allows developers to unlock insights from your documents with machine learning.
-      issue_tracker_override: https://issuetracker.google.com/savedsearches/559755
       released_version: 2.108.0
       name_pretty_override: Document AI
       product_documentation_override: https://cloud.google.com/compute/docs/documentai/
@@ -2307,7 +2299,6 @@ libraries:
       - path: google/iam/credentials/v1
     java:
       api_description_override: creates short-lived, limited-privilege credentials for IAM service accounts.
-      issue_tracker_override: https://issuetracker.google.com/issues/new?component=187161
       released_version: 2.104.0
       name_pretty_override: IAM Service Account Credentials API
       product_documentation_override: https://cloud.google.com/iam/credentials/reference/rest/
@@ -2353,7 +2344,6 @@ libraries:
       - path: google/cloud/iot/v1
     java:
       api_description_override: is a complete set of tools to connect, process, store, and analyze data both at the edge and in the cloud. The platform consists of scalable, fully-managed cloud services; an integrated software stack for edge/on-premises computing with machine learning capabilities for all your IoT needs.
-      issue_tracker_override: https://issuetracker.google.com/issues?q=status:open%20componentid:310170
       released_version: 2.104.0
       name_pretty_override: Cloud Internet of Things (IoT) Core
       product_documentation_override: https://cloud.google.com/iot
@@ -4958,7 +4948,6 @@ libraries:
       api_description_override: is designed to provide reliable, many-to-many, asynchronous messaging between applications. Publisher applications can send messages to a topic and other applications can subscribe to that topic to receive the messages. By decoupling senders and receivers, Google Cloud Pub/Sub allows developers to communicate between independently written applications.
       client_documentation_override: https://cloud.google.com/java/docs/reference/google-cloud-pubsub/latest/history
       codeowner_team: '@googleapis/pubsub-team'
-      issue_tracker_override: https://issuetracker.google.com/savedsearches/559741
       released_version: 1.162.0
       library_type_override: GAPIC_COMBO
       name_pretty_override: Cloud Pub/Sub
@@ -5016,7 +5005,6 @@ libraries:
       - path: google/cloud/redis/v1beta1
     java:
       api_description_override: is a fully managed Redis service for the Google Cloud. Applications running on Google Cloud can achieve extreme performance by leveraging the highly scalable, available, secure Redis service without the burden of managing complex Redis deployments.
-      issue_tracker_override: https://issuetracker.google.com/savedsearches/5169231
       released_version: 2.107.0
       name_pretty_override: Cloud Redis
       product_documentation_override: https://cloud.google.com/memorystore/docs/redis/
@@ -5183,7 +5171,6 @@ libraries:
       - proto-google-cloud-securitycenter-v1beta1/src/main/java/com/google/cloud/securitycenter/v1beta1/UntypedSecuritymarksName.java
     java:
       api_description_override: makes it easier for you to prevent, detect, and respond to threats. Identify security misconfigurations in virtual machines, networks, applications, and storage buckets from a centralized dashboard. Take action on them before they can potentially result in business damage or loss. Built-in capabilities can quickly surface suspicious activity in your Stackdriver security logs or indicate compromised virtual machines. Respond to threats by following actionable recommendations or exporting logs to your SIEM for further investigation.
-      issue_tracker_override: https://issuetracker.google.com/savedsearches/559748
       released_version: 2.112.0
       name_pretty_override: Security Command Center
       product_documentation_override: https://cloud.google.com/security-command-center
@@ -5557,7 +5544,6 @@ libraries:
       excluded_poms:
         - google-cloud-spanner-bom
         - google-cloud-spanner
-      issue_tracker_override: https://issuetracker.google.com/issues?q=componentid:190851%2B%20status:open
       released_version: 6.129.0
       library_type_override: GAPIC_COMBO
       name_pretty_override: Cloud Spanner
@@ -5638,7 +5624,6 @@ libraries:
       excluded_poms:
         - google-cloud-storage-bom
         - google-cloud-storage
-      issue_tracker_override: https://issuetracker.google.com/savedsearches/559782
       released_version: 2.80.0
       library_type_override: GAPIC_COMBO
       name_pretty_override: Cloud Storage
