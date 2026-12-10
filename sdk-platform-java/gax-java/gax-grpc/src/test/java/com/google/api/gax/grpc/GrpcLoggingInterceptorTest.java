@@ -30,12 +30,16 @@
 
 package com.google.api.gax.grpc;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeFalse;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.google.api.gax.grpc.testing.FakeMethodDescriptor;
+import com.google.api.gax.logging.LoggingUtils;
 import io.grpc.CallOptions;
 import io.grpc.Channel;
 import io.grpc.ClientCall;
@@ -43,6 +47,8 @@ import io.grpc.ClientInterceptors;
 import io.grpc.Metadata;
 import io.grpc.MethodDescriptor;
 import io.grpc.Status;
+import java.lang.management.ManagementFactory;
+import java.lang.management.ThreadMXBean;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
@@ -100,4 +106,75 @@ class GrpcLoggingInterceptorTest {
     Status status = Status.OK;
     interceptor.currentListener.onClose(status, new Metadata());
   }
+
+  @Test
+  void testInterceptor_loggingDisabled_doesNotCopyRequestHeaders() {
+    assumeFalse(LoggingUtils.isLoggingEnabled(), "GOOGLE_SDK_JAVA_LOGGING is set");
+    Metadata requestHeaders = createHeaders(1000);
+    Channel intercepted = ClientInterceptors.intercept(NOOP_CHANNEL, new GrpcLoggingInterceptor());
+    ClientCall.Listener<Integer> listener = new ClientCall.Listener<Integer>() {};
+
+    long allocated =
+        measureAllocatedBytes(
+            () -> intercepted.newCall(method, CallOptions.DEFAULT).start(listener, requestHeaders));
+
+    // Copying 1000 headers into a map allocates over 100 KB. Skipping it stays well under 64 KB.
+    assertTrue(allocated < 64 * 1024, "Allocated " + allocated + " bytes");
+  }
+
+  @Test
+  void testInterceptor_loggingDisabled_doesNotCopyResponseHeaders() {
+    assumeFalse(LoggingUtils.isLoggingEnabled(), "GOOGLE_SDK_JAVA_LOGGING is set");
+    Metadata responseHeaders = createHeaders(1000);
+    GrpcLoggingInterceptor interceptor = new GrpcLoggingInterceptor();
+    Channel intercepted = ClientInterceptors.intercept(NOOP_CHANNEL, interceptor);
+    intercepted
+        .newCall(method, CallOptions.DEFAULT)
+        .start(new ClientCall.Listener<Integer>() {}, new Metadata());
+
+    long allocated =
+        measureAllocatedBytes(() -> interceptor.currentListener.onHeaders(responseHeaders));
+
+    // Copying 1000 headers into a map allocates over 100 KB. Skipping it stays well under 64 KB.
+    assertTrue(allocated < 64 * 1024, "Allocated " + allocated + " bytes");
+  }
+
+  private static Metadata createHeaders(int count) {
+    Metadata headers = new Metadata();
+    for (int i = 0; i < count; i++) {
+      headers.put(Metadata.Key.of("header-" + i, Metadata.ASCII_STRING_MARSHALLER), "value-" + i);
+    }
+    return headers;
+  }
+
+  private static long measureAllocatedBytes(Runnable action) {
+    ThreadMXBean threadMXBean = ManagementFactory.getThreadMXBean();
+    assumeTrue(threadMXBean instanceof com.sun.management.ThreadMXBean);
+    com.sun.management.ThreadMXBean threadBean = (com.sun.management.ThreadMXBean) threadMXBean;
+    assumeTrue(
+        threadBean.isThreadAllocatedMemorySupported()
+            && threadBean.isThreadAllocatedMemoryEnabled());
+
+    // Run once first so class loading is not counted.
+    action.run();
+
+    long threadId = Thread.currentThread().getId();
+    long before = threadBean.getThreadAllocatedBytes(threadId);
+    action.run();
+    return threadBean.getThreadAllocatedBytes(threadId) - before;
+  }
+
+  private static final Channel NOOP_CHANNEL =
+      new Channel() {
+        @Override
+        public <ReqT, RespT> ClientCall<ReqT, RespT> newCall(
+            MethodDescriptor<ReqT, RespT> methodDescriptor, CallOptions callOptions) {
+          return new MockClientCall<>(null, Status.OK);
+        }
+
+        @Override
+        public String authority() {
+          return "localhost";
+        }
+      };
 }
