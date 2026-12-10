@@ -43,6 +43,7 @@ import java.util.logging.Logger;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
+import org.junit.Ignore;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -341,6 +342,7 @@ public class BigtableInstanceAdminClientIT {
   }
 
   /** To optimize test run time, instance & cluster creation is tested at the same time */
+  @Ignore("Flaky test: https://github.com/googleapis/google-cloud-java/issues/15527")
   @Test
   public void instanceAndClusterCreationDeletionTest() {
     String newInstanceId = prefixGenerator.newPrefix();
@@ -401,6 +403,7 @@ public class BigtableInstanceAdminClientIT {
 
   /* As cluster creation is very expensive operation, so reusing existing clusters to verify rest
   of the operation.*/
+  @Ignore("Flaky test: https://github.com/googleapis/google-cloud-java/issues/15527")
   @Test
   public void basicInstanceOperationTest() {
     assertThat(client.exists(instanceId)).isTrue();

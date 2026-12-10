@@ -35,6 +35,8 @@ public class SyncCreateUseHttpJsonTransport {
     IamCredentialsSettings iamCredentialsSettings =
         IamCredentialsSettings.newHttpJsonBuilder().build();
     IamCredentialsClient iamCredentialsClient = IamCredentialsClient.create(iamCredentialsSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    iamCredentialsClient.close();
   }
 }
 // [END iamcredentials_v1_generated_IAMCredentials_Create_UseHttpJsonTransport_sync]

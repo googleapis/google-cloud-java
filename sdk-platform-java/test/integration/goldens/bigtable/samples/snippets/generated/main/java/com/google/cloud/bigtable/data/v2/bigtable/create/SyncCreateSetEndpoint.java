@@ -19,7 +19,6 @@ package com.google.cloud.bigtable.data.v2.samples;
 // [START bigtable_v2_generated_Bigtable_Create_SetEndpoint_sync]
 import com.google.cloud.bigtable.data.v2.BaseBigtableDataClient;
 import com.google.cloud.bigtable.data.v2.BaseBigtableDataSettings;
-import com.google.cloud.bigtable.data.v2.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -33,10 +32,13 @@ public class SyncCreateSetEndpoint {
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
     // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     BaseBigtableDataSettings baseBigtableDataSettings =
         BaseBigtableDataSettings.newBuilder().setEndpoint(myEndpoint).build();
     BaseBigtableDataClient baseBigtableDataClient =
         BaseBigtableDataClient.create(baseBigtableDataSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    baseBigtableDataClient.close();
   }
 }
 // [END bigtable_v2_generated_Bigtable_Create_SetEndpoint_sync]
