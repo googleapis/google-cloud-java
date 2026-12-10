@@ -36,7 +36,6 @@ import com.google.cloud.firestore.telemetry.TraceUtil;
 import com.google.cloud.firestore.telemetry.TraceUtil.Scope;
 import com.google.cloud.firestore.v1.FirestoreSettings;
 import com.google.common.collect.ImmutableMap;
-import com.google.firestore.v1.RequestOptions;
 import com.google.firestore.v1.RunAggregationQueryRequest;
 import com.google.firestore.v1.RunAggregationQueryResponse;
 import com.google.firestore.v1.RunQueryRequest;
@@ -219,12 +218,10 @@ public class AggregateQuery {
             responseDeliverer.getReadTime(),
             responseDeliverer.getExplainOptions())
             .toBuilder();
-    RequestOptions requestOptions =
-        RequestOptionsHelper.createRequestOptions(
-            query.rpcContext.getFirestore().getOptions(), responseDeliverer.getExecutionOptions());
-    if (!requestOptions.equals(RequestOptions.getDefaultInstance())) {
-      request.setRequestOptions(requestOptions);
-    }
+    RequestOptionsHelper.setRequestOptions(
+        query.rpcContext.getFirestore().getOptions(),
+        responseDeliverer.getExecutionOptions(),
+        request::setRequestOptions);
     AggregateQueryResponseObserver<T> responseObserver =
         new AggregateQueryResponseObserver<T>(responseDeliverer, attempt);
     ServerStreamingCallable<RunAggregationQueryRequest, RunAggregationQueryResponse> callable =

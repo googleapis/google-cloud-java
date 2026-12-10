@@ -33,7 +33,6 @@ import com.google.common.base.Preconditions;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.firestore.v1.CommitRequest;
 import com.google.firestore.v1.CommitResponse;
-import com.google.firestore.v1.RequestOptions;
 import com.google.firestore.v1.Write;
 import com.google.protobuf.ByteString;
 import com.google.protobuf.Timestamp;
@@ -676,11 +675,8 @@ public abstract class UpdateBuilder<T> {
     if (transactionId != null) {
       builder.setTransaction(transactionId);
     }
-    RequestOptions requestOptions =
-        RequestOptionsHelper.createRequestOptions(firestore.getOptions(), executionOptions);
-    if (!requestOptions.equals(RequestOptions.getDefaultInstance())) {
-      builder.setRequestOptions(requestOptions);
-    }
+    RequestOptionsHelper.setRequestOptions(
+        firestore.getOptions(), executionOptions, builder::setRequestOptions);
     return builder.build();
   }
 

@@ -31,7 +31,6 @@ import com.google.cloud.firestore.telemetry.TraceUtil.Scope;
 import com.google.cloud.firestore.v1.FirestoreClient.ListCollectionIdsPagedResponse;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.firestore.v1.ListCollectionIdsRequest;
-import com.google.firestore.v1.RequestOptions;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -796,12 +795,8 @@ public class DocumentReference {
     try (Scope ignored = span.makeCurrent()) {
       ListCollectionIdsRequest.Builder request = ListCollectionIdsRequest.newBuilder();
       request.setParent(path.toString());
-      RequestOptions requestOptions =
-          RequestOptionsHelper.createRequestOptions(
-              rpcContext.getFirestore().getOptions(), executionOptions);
-      if (!requestOptions.equals(RequestOptions.getDefaultInstance())) {
-        request.setRequestOptions(requestOptions);
-      }
+      RequestOptionsHelper.setRequestOptions(
+          rpcContext.getFirestore().getOptions(), executionOptions, request::setRequestOptions);
       final ListCollectionIdsPagedResponse response;
       response =
           ApiExceptions.callAndTranslateApiException(

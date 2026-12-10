@@ -71,14 +71,9 @@ final class ServerSideTransactionRunner<T> {
    * @param userCallback The user provided transaction callback
    * @param transactionOptions The options determining which executor the {@code userCallback} is
    *     run on and whether the transaction is read-write or read-only
+   * @param executionOptions Options, such as request tags, applied to the requests that begin,
+   *     commit and roll back the transaction. May be null.
    */
-  ServerSideTransactionRunner(
-      FirestoreImpl firestore,
-      Transaction.AsyncFunction<T> userCallback,
-      TransactionOptions transactionOptions) {
-    this(firestore, userCallback, transactionOptions, null);
-  }
-
   ServerSideTransactionRunner(
       FirestoreImpl firestore,
       Transaction.AsyncFunction<T> userCallback,

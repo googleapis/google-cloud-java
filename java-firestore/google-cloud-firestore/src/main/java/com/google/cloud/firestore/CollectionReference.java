@@ -36,7 +36,6 @@ import com.google.common.util.concurrent.MoreExecutors;
 import com.google.firestore.v1.Document;
 import com.google.firestore.v1.DocumentMask;
 import com.google.firestore.v1.ListDocumentsRequest;
-import com.google.firestore.v1.RequestOptions;
 import java.util.Iterator;
 import java.util.Map;
 import javax.annotation.Nonnull;
@@ -167,12 +166,8 @@ public class CollectionReference extends Query {
       request.setCollectionId(options.getCollectionId());
       request.setMask(DocumentMask.getDefaultInstance());
       request.setShowMissing(true);
-      RequestOptions requestOptions =
-          RequestOptionsHelper.createRequestOptions(
-              rpcContext.getFirestore().getOptions(), executionOptions);
-      if (!requestOptions.equals(RequestOptions.getDefaultInstance())) {
-        request.setRequestOptions(requestOptions);
-      }
+      RequestOptionsHelper.setRequestOptions(
+          rpcContext.getFirestore().getOptions(), executionOptions, request::setRequestOptions);
       final ListDocumentsPagedResponse response;
       FirestoreRpc client = rpcContext.getClient();
       UnaryCallable<ListDocumentsRequest, ListDocumentsPagedResponse> callable =

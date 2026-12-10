@@ -26,7 +26,6 @@ import com.google.common.base.Preconditions;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.firestore.v1.BeginTransactionRequest;
 import com.google.firestore.v1.BeginTransactionResponse;
-import com.google.firestore.v1.RequestOptions;
 import com.google.firestore.v1.RollbackRequest;
 import com.google.firestore.v1.TransactionOptions.ReadOnly;
 import com.google.protobuf.ByteString;
@@ -70,13 +69,6 @@ final class ServerSideTransaction extends Transaction {
   public static ApiFuture<ServerSideTransaction> begin(
       FirestoreImpl firestore,
       TransactionOptions transactionOptions,
-      @Nullable ServerSideTransaction previousTransaction) {
-    return begin(firestore, transactionOptions, previousTransaction, null);
-  }
-
-  public static ApiFuture<ServerSideTransaction> begin(
-      FirestoreImpl firestore,
-      TransactionOptions transactionOptions,
       @Nullable ServerSideTransaction previousTransaction,
       @Nullable FirestoreExecutionOptions executionOptions) {
     BeginTransactionRequest.Builder beginTransaction = BeginTransactionRequest.newBuilder();
@@ -98,11 +90,8 @@ final class ServerSideTransaction extends Transaction {
       beginTransaction.getOptionsBuilder().setReadOnly(readOnlyBuilder);
     }
 
-    RequestOptions requestOptions =
-        RequestOptionsHelper.createRequestOptions(firestore.getOptions(), executionOptions);
-    if (!requestOptions.equals(RequestOptions.getDefaultInstance())) {
-      beginTransaction.setRequestOptions(requestOptions);
-    }
+    RequestOptionsHelper.setRequestOptions(
+        firestore.getOptions(), executionOptions, beginTransaction::setRequestOptions);
 
     ApiFuture<BeginTransactionResponse> transactionBeginFuture =
         firestore.sendRequest(
@@ -115,21 +104,11 @@ final class ServerSideTransaction extends Transaction {
         MoreExecutors.directExecutor());
   }
 
-  /** Commits a transaction. */
-  ApiFuture<List<WriteResult>> commit() {
-    return commit((FirestoreExecutionOptions) null);
-  }
-
   /** Commits a transaction with execution options. */
   ApiFuture<List<WriteResult>> commit(@Nullable FirestoreExecutionOptions executionOptions) {
     try (TraceUtil.Scope ignored = transactionTraceContext.makeCurrent()) {
       return super.commit(transactionId, executionOptions);
     }
-  }
-
-  /** Rolls a transaction back and releases all read locks. */
-  ApiFuture<Void> rollback() {
-    return rollback((FirestoreExecutionOptions) null);
   }
 
   /** Rolls a transaction back with execution options and releases all read locks. */
@@ -143,11 +122,8 @@ final class ServerSideTransaction extends Transaction {
           RollbackRequest.newBuilder()
               .setTransaction(transactionId)
               .setDatabase(firestore.getDatabaseName());
-      RequestOptions requestOptions =
-          RequestOptionsHelper.createRequestOptions(firestore.getOptions(), executionOptions);
-      if (!requestOptions.equals(RequestOptions.getDefaultInstance())) {
-        req.setRequestOptions(requestOptions);
-      }
+      RequestOptionsHelper.setRequestOptions(
+          firestore.getOptions(), executionOptions, req::setRequestOptions);
 
       ApiFuture<Empty> rollbackFuture =
           firestore.sendRequest(req.build(), firestore.getClient().rollbackCallable());

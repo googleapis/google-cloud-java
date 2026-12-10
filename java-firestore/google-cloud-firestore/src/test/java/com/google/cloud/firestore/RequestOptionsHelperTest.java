@@ -19,7 +19,9 @@ package com.google.cloud.firestore;
 import static com.google.common.truth.Truth.assertThat;
 
 import com.google.cloud.firestore.models.RequestOptions;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
@@ -86,5 +88,29 @@ public class RequestOptionsHelperTest {
     assertThat(requestOptions.getRequestTagsList())
         .containsExactly("req-tag1", "req-tag2", "client-tag1", "client-tag2")
         .inOrder();
+  }
+
+  @Test
+  public void setRequestOptionsPassesMergedOptionsToSetter() {
+    List<com.google.firestore.v1.RequestOptions> captured = new ArrayList<>();
+
+    RequestOptionsHelper.setRequestOptions(
+        OPTIONS_WITH_TAGS, EXECUTION_OPTIONS_WITH_TAGS, captured::add);
+
+    assertThat(captured).hasSize(1);
+    assertThat(captured.get(0).getRequestTagsList())
+        .containsExactly("req-tag1", "req-tag2", "client-tag1", "client-tag2")
+        .inOrder();
+  }
+
+  @Test
+  public void setRequestOptionsDoesNotCallSetterWithoutTags() {
+    List<com.google.firestore.v1.RequestOptions> captured = new ArrayList<>();
+
+    RequestOptionsHelper.setRequestOptions(null, null, captured::add);
+    RequestOptionsHelper.setRequestOptions(
+        OPTIONS_WITHOUT_TAGS, FirestoreExecutionOptions.getDefaultInstance(), captured::add);
+
+    assertThat(captured).isEmpty();
   }
 }

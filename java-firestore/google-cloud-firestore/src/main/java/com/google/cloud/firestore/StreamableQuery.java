@@ -36,7 +36,6 @@ import com.google.cloud.firestore.telemetry.TraceUtil.Scope;
 import com.google.cloud.firestore.v1.FirestoreSettings;
 import com.google.common.collect.ImmutableMap;
 import com.google.firestore.v1.Document;
-import com.google.firestore.v1.RequestOptions;
 import com.google.firestore.v1.RunQueryRequest;
 import com.google.firestore.v1.RunQueryResponse;
 import com.google.protobuf.ByteString;
@@ -78,12 +77,8 @@ public abstract class StreamableQuery<SnapshotType> {
       @Nullable FirestoreExecutionOptions executionOptions) {
     RunQueryRequest.Builder builder =
         toRunQueryRequestBuilder(transactionId, readTime, explainOptions);
-    RequestOptions requestOptions =
-        RequestOptionsHelper.createRequestOptions(
-            rpcContext.getFirestore().getOptions(), executionOptions);
-    if (!requestOptions.equals(RequestOptions.getDefaultInstance())) {
-      builder.setRequestOptions(requestOptions);
-    }
+    RequestOptionsHelper.setRequestOptions(
+        rpcContext.getFirestore().getOptions(), executionOptions, builder::setRequestOptions);
     return builder;
   }
 

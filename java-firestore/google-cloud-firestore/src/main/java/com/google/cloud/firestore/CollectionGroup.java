@@ -33,7 +33,6 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.firestore.v1.Cursor;
 import com.google.firestore.v1.PartitionQueryRequest;
-import com.google.firestore.v1.RequestOptions;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -83,7 +82,7 @@ public class CollectionGroup extends Query {
    *
    * @param desiredPartitionCount The desired maximum number of partition points.
    * @param observer a stream observer that receives the result of the Partition request.
-   * @param executionOptions Options for executing the request.
+   * @param executionOptions Options, such as request tags, to apply to the request. May be null.
    */
   @BetaApi
   public void getPartitions(
@@ -125,7 +124,8 @@ public class CollectionGroup extends Query {
    * Partitions a query by returning partition cursors with execution options.
    *
    * @param desiredPartitionCount The desired maximum number of partition points.
-   * @param executionOptions Options for executing the request.
+   * @param executionOptions Options, such as request tags, to apply to the request. May be null.
+   * @return An ApiFuture that will be resolved with the query partitions.
    */
   @BetaApi
   public ApiFuture<List<QueryPartition>> getPartitions(
@@ -194,12 +194,8 @@ public class CollectionGroup extends Query {
     // Since we are always returning an extra partition (with en empty endBefore cursor), we
     // reduce the desired partition count by one.
     request.setPartitionCount(desiredPartitionCount - 1);
-    RequestOptions requestOptions =
-        RequestOptionsHelper.createRequestOptions(
-            rpcContext.getFirestore().getOptions(), executionOptions);
-    if (!requestOptions.equals(RequestOptions.getDefaultInstance())) {
-      request.setRequestOptions(requestOptions);
-    }
+    RequestOptionsHelper.setRequestOptions(
+        rpcContext.getFirestore().getOptions(), executionOptions, request::setRequestOptions);
     return request.build();
   }
 

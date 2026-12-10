@@ -177,7 +177,9 @@ public interface Firestore extends Service<FirestoreOptions>, AutoCloseable {
    *
    * <p>The request tags in {@code executionOptions} are attached to the requests that begin, commit
    * and roll back the transaction. To tag reads performed within the transaction, pass {@link
-   * FirestoreExecutionOptions} to the individual {@link Transaction} read methods.
+   * FirestoreExecutionOptions} to the individual {@link Transaction} read methods. Read-only
+   * transactions with a read time do not send these requests, so {@code executionOptions} has no
+   * effect on them.
    *
    * @param updateFunction The function to execute within the transaction context.
    * @param executionOptions Options, such as request tags, to apply to the transaction.
@@ -195,7 +197,9 @@ public interface Firestore extends Service<FirestoreOptions>, AutoCloseable {
    *
    * <p>The request tags in {@code executionOptions} are attached to the requests that begin, commit
    * and roll back the transaction. To tag reads performed within the transaction, pass {@link
-   * FirestoreExecutionOptions} to the individual {@link Transaction} read methods.
+   * FirestoreExecutionOptions} to the individual {@link Transaction} read methods. Read-only
+   * transactions with a read time do not send these requests, so {@code executionOptions} has no
+   * effect on them.
    *
    * @param updateFunction The function to execute within the transaction context.
    * @param transactionOptions Transaction specific options.
@@ -215,7 +219,9 @@ public interface Firestore extends Service<FirestoreOptions>, AutoCloseable {
    *
    * <p>The request tags in {@code executionOptions} are attached to the requests that begin, commit
    * and roll back the transaction. To tag reads performed within the transaction, pass {@link
-   * FirestoreExecutionOptions} to the individual {@link Transaction} read methods.
+   * FirestoreExecutionOptions} to the individual {@link Transaction} read methods. Read-only
+   * transactions with a read time do not send these requests, so {@code executionOptions} has no
+   * effect on them.
    *
    * @param updateFunction The function to execute within the transaction context.
    * @param executionOptions Options, such as request tags, to apply to the transaction.
@@ -233,7 +239,9 @@ public interface Firestore extends Service<FirestoreOptions>, AutoCloseable {
    *
    * <p>The request tags in {@code executionOptions} are attached to the requests that begin, commit
    * and roll back the transaction. To tag reads performed within the transaction, pass {@link
-   * FirestoreExecutionOptions} to the individual {@link Transaction} read methods.
+   * FirestoreExecutionOptions} to the individual {@link Transaction} read methods. Read-only
+   * transactions with a read time do not send these requests, so {@code executionOptions} has no
+   * effect on them.
    *
    * @param updateFunction The function to execute within the transaction context.
    * @param transactionOptions Transaction specific options.
@@ -284,7 +292,8 @@ public interface Firestore extends Service<FirestoreOptions>, AutoCloseable {
    * Retrieves multiple documents from Firestore with execution options.
    *
    * @param documentReferences Array with Document References to fetch.
-   * @param executionOptions Options for executing the request.
+   * @param executionOptions Options, such as request tags, to apply to the request.
+   * @return An ApiFuture that will be resolved with the snapshots of the requested documents.
    */
   @BetaApi
   @Nonnull
@@ -298,7 +307,8 @@ public interface Firestore extends Service<FirestoreOptions>, AutoCloseable {
    *
    * @param documentReferences Array with Document References to fetch.
    * @param fieldMask If set, specifies the subset of fields to return.
-   * @param executionOptions Options for executing the request.
+   * @param executionOptions Options, such as request tags, to apply to the request.
+   * @return An ApiFuture that will be resolved with the snapshots of the requested documents.
    */
   @BetaApi
   @Nonnull
@@ -316,7 +326,7 @@ public interface Firestore extends Service<FirestoreOptions>, AutoCloseable {
    * @param fieldMask If not null, specifies the subset of fields to return.
    * @param responseObserver The observer to be notified when {@link DocumentSnapshot} details
    *     arrive.
-   * @param executionOptions Options for executing the request.
+   * @param executionOptions Options, such as request tags, to apply to the request.
    */
   @BetaApi
   void getAll(

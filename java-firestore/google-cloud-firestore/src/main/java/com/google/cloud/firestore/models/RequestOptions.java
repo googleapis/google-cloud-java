@@ -19,6 +19,7 @@ package com.google.cloud.firestore.models;
 import com.google.api.core.BetaApi;
 import com.google.api.core.InternalApi;
 import com.google.common.base.Preconditions;
+import com.google.common.collect.ImmutableList;
 import java.util.List;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
@@ -104,11 +105,15 @@ public final class RequestOptions {
      *
      * @param requestTags the request tags to set
      * @return this builder
+     * @throws NullPointerException if {@code requestTags} or any of its elements is null, in which
+     *     case the previously set tags are left unchanged
      */
     public Builder setRequestTags(List<String> requestTags) {
       Preconditions.checkNotNull(requestTags, "requestTags");
+      // Copy first so that a null element fails before the existing tags are cleared.
+      List<String> tags = ImmutableList.copyOf(requestTags);
       protoBuilder.clearRequestTags();
-      protoBuilder.addAllRequestTags(requestTags);
+      protoBuilder.addAllRequestTags(tags);
       return this;
     }
 

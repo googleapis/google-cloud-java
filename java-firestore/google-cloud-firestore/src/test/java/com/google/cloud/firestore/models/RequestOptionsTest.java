@@ -98,6 +98,16 @@ public class RequestOptionsTest {
   }
 
   @Test
+  public void setRequestTagsWithNullElementKeepsExistingTags() {
+    RequestOptions.Builder builder = RequestOptions.newBuilder().addRequestTag("existing-tag");
+
+    assertThrows(
+        NullPointerException.class, () -> builder.setRequestTags(Arrays.asList("tag1", null)));
+
+    assertThat(builder.build().getRequestTags()).containsExactly("existing-tag");
+  }
+
+  @Test
   public void equalsAndHashCode() {
     RequestOptions options1 =
         RequestOptions.newBuilder().addRequestTag("tag1").addRequestTag("tag2").build();

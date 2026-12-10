@@ -19,6 +19,7 @@ package com.google.cloud.firestore;
 import com.google.firestore.v1.RequestOptions;
 import java.util.Collections;
 import java.util.List;
+import java.util.function.Consumer;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
@@ -53,5 +54,26 @@ final class RequestOptionsHelper {
       return requestLevelOptions;
     }
     return requestLevelOptions.toBuilder().addAllRequestTags(clientTags).build();
+  }
+
+  /**
+   * Merges the request options like {@link #createRequestOptions} and passes them to {@code
+   * setter}, typically the {@code setRequestOptions} method of an outbound request builder.
+   *
+   * <p>If there are no request options to send, {@code setter} is not called, so the {@code
+   * request_options} field of the outbound request stays unset.
+   *
+   * @param firestoreOptions the client options holding client-level request tags, if any
+   * @param executionOptions the per-request options, if any
+   * @param setter receives the merged request options when there are any to send
+   */
+  static void setRequestOptions(
+      @Nullable FirestoreOptions firestoreOptions,
+      @Nullable FirestoreExecutionOptions executionOptions,
+      Consumer<RequestOptions> setter) {
+    RequestOptions requestOptions = createRequestOptions(firestoreOptions, executionOptions);
+    if (!requestOptions.equals(RequestOptions.getDefaultInstance())) {
+      setter.accept(requestOptions);
+    }
   }
 }

@@ -44,7 +44,6 @@ import com.google.common.collect.ImmutableMap;
 import com.google.firestore.v1.BatchGetDocumentsRequest;
 import com.google.firestore.v1.BatchGetDocumentsResponse;
 import com.google.firestore.v1.DatabaseRootName;
-import com.google.firestore.v1.RequestOptions;
 import com.google.protobuf.ByteString;
 import java.security.SecureRandom;
 import java.util.ArrayList;
@@ -263,15 +262,6 @@ class FirestoreImpl implements Firestore, FirestoreRpcContext<FirestoreImpl> {
       @Nullable FieldMask fieldMask,
       @Nullable ByteString transactionId,
       @Nullable com.google.protobuf.Timestamp readTime,
-      final ApiStreamObserver<DocumentSnapshot> apiStreamObserver) {
-    getAll(documentReferences, fieldMask, transactionId, readTime, null, apiStreamObserver);
-  }
-
-  void getAll(
-      final @Nonnull DocumentReference[] documentReferences,
-      @Nullable FieldMask fieldMask,
-      @Nullable ByteString transactionId,
-      @Nullable com.google.protobuf.Timestamp readTime,
       @Nullable FirestoreExecutionOptions executionOptions,
       final ApiStreamObserver<DocumentSnapshot> apiStreamObserver) {
     // To reduce the size of traces, we only register one event for every 100 responses
@@ -400,20 +390,10 @@ class FirestoreImpl implements Firestore, FirestoreRpcContext<FirestoreImpl> {
       request.addDocuments(docRef.getName());
     }
 
-    RequestOptions requestOptions =
-        RequestOptionsHelper.createRequestOptions(getOptions(), executionOptions);
-    if (!requestOptions.equals(RequestOptions.getDefaultInstance())) {
-      request.setRequestOptions(requestOptions);
-    }
+    RequestOptionsHelper.setRequestOptions(
+        getOptions(), executionOptions, request::setRequestOptions);
 
     streamRequest(request.build(), responseObserver, firestoreClient.batchGetDocumentsCallable());
-  }
-
-  final ApiFuture<List<DocumentSnapshot>> getAll(
-      final @Nonnull DocumentReference[] documentReferences,
-      @Nullable FieldMask fieldMask,
-      @Nullable com.google.protobuf.Timestamp readTime) {
-    return getAll(documentReferences, fieldMask, null, readTime, (FirestoreExecutionOptions) null);
   }
 
   final ApiFuture<List<DocumentSnapshot>> getAll(
@@ -422,24 +402,6 @@ class FirestoreImpl implements Firestore, FirestoreRpcContext<FirestoreImpl> {
       @Nullable com.google.protobuf.Timestamp readTime,
       @Nullable FirestoreExecutionOptions executionOptions) {
     return getAll(documentReferences, fieldMask, null, readTime, executionOptions);
-  }
-
-  private ApiFuture<List<DocumentSnapshot>> getAll(
-      final @Nonnull DocumentReference[] documentReferences,
-      @Nullable FieldMask fieldMask,
-      @Nullable ByteString transactionId) {
-    return getAll(
-        documentReferences, fieldMask, transactionId, null, (FirestoreExecutionOptions) null);
-  }
-
-  /** Internal getAll() method that accepts an optional transaction id. */
-  ApiFuture<List<DocumentSnapshot>> getAll(
-      final @Nonnull DocumentReference[] documentReferences,
-      @Nullable FieldMask fieldMask,
-      @Nullable ByteString transactionId,
-      @Nullable com.google.protobuf.Timestamp readTime) {
-    return getAll(
-        documentReferences, fieldMask, transactionId, readTime, (FirestoreExecutionOptions) null);
   }
 
   /** Internal getAll() method that accepts an optional transaction id and execution options. */

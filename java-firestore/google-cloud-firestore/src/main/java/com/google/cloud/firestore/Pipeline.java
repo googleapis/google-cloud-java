@@ -80,7 +80,6 @@ import com.google.common.collect.ImmutableMap;
 import com.google.firestore.v1.Document;
 import com.google.firestore.v1.ExecutePipelineRequest;
 import com.google.firestore.v1.ExecutePipelineResponse;
-import com.google.firestore.v1.RequestOptions;
 import com.google.firestore.v1.StructuredPipeline;
 import com.google.firestore.v1.TransactionOptions;
 import com.google.firestore.v1.Value;
@@ -1650,13 +1649,6 @@ public final class Pipeline {
   ApiFuture<Snapshot> execute(
       @Nonnull PipelineExecuteOptions options,
       @Nullable final ByteString transactionId,
-      @Nullable com.google.protobuf.Timestamp readTime) {
-    return execute(options, transactionId, readTime, null);
-  }
-
-  ApiFuture<Snapshot> execute(
-      @Nonnull PipelineExecuteOptions options,
-      @Nullable final ByteString transactionId,
       @Nullable com.google.protobuf.Timestamp readTime,
       @Nullable FirestoreExecutionOptions executionOptions) {
     if (this.rpcContext == null) {
@@ -1752,12 +1744,10 @@ public final class Pipeline {
       request.setReadTime(readTime);
     }
 
-    RequestOptions requestOptions =
-        RequestOptionsHelper.createRequestOptions(
-            rpcContext != null ? rpcContext.getFirestore().getOptions() : null, executionOptions);
-    if (!requestOptions.equals(RequestOptions.getDefaultInstance())) {
-      request.setRequestOptions(requestOptions);
-    }
+    RequestOptionsHelper.setRequestOptions(
+        rpcContext != null ? rpcContext.getFirestore().getOptions() : null,
+        executionOptions,
+        request::setRequestOptions);
 
     return request.build();
   }
