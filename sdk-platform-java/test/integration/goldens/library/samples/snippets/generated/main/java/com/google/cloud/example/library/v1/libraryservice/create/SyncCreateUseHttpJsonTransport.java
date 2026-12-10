@@ -35,6 +35,8 @@ public class SyncCreateUseHttpJsonTransport {
     LibraryServiceSettings libraryServiceSettings =
         LibraryServiceSettings.newHttpJsonBuilder().build();
     LibraryServiceClient libraryServiceClient = LibraryServiceClient.create(libraryServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    libraryServiceClient.close();
   }
 }
 // [END example_v1_generated_LibraryService_Create_UseHttpJsonTransport_sync]

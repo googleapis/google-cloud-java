@@ -34,6 +34,8 @@ public class SyncCreateUseHttpJsonTransport {
     // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     MessagingSettings messagingSettings = MessagingSettings.newHttpJsonBuilder().build();
     MessagingClient messagingClient = MessagingClient.create(messagingSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    messagingClient.close();
   }
 }
 // [END localhost7469_v1beta1_generated_Messaging_Create_UseHttpJsonTransport_sync]

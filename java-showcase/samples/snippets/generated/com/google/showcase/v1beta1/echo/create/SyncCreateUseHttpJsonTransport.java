@@ -34,6 +34,8 @@ public class SyncCreateUseHttpJsonTransport {
     // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     EchoSettings echoSettings = EchoSettings.newHttpJsonBuilder().build();
     EchoClient echoClient = EchoClient.create(echoSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    echoClient.close();
   }
 }
 // [END localhost7469_v1beta1_generated_Echo_Create_UseHttpJsonTransport_sync]

@@ -36,6 +36,8 @@ public class SyncCreateUseHttpJsonTransport {
         ResumableUploadServiceSettings.newHttpJsonBuilder().build();
     ResumableUploadServiceClient resumableUploadServiceClient =
         ResumableUploadServiceClient.create(resumableUploadServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    resumableUploadServiceClient.close();
   }
 }
 // [END localhost7469_v1beta1_generated_ResumableUploadService_Create_UseHttpJsonTransport_sync]

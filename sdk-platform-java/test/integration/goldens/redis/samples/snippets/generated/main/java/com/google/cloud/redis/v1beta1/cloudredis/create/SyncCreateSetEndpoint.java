@@ -19,7 +19,6 @@ package com.google.cloud.redis.v1beta1.samples;
 // [START redis_v1beta1_generated_CloudRedis_Create_SetEndpoint_sync]
 import com.google.cloud.redis.v1beta1.CloudRedisClient;
 import com.google.cloud.redis.v1beta1.CloudRedisSettings;
-import com.google.cloud.redis.v1beta1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -33,9 +32,12 @@ public class SyncCreateSetEndpoint {
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
     // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     CloudRedisSettings cloudRedisSettings =
         CloudRedisSettings.newBuilder().setEndpoint(myEndpoint).build();
     CloudRedisClient cloudRedisClient = CloudRedisClient.create(cloudRedisSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    cloudRedisClient.close();
   }
 }
 // [END redis_v1beta1_generated_CloudRedis_Create_SetEndpoint_sync]

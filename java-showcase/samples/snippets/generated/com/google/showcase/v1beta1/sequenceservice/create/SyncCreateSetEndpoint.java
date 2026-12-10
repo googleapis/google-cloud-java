@@ -19,7 +19,6 @@ package com.google.showcase.v1beta1.samples;
 // [START localhost7469_v1beta1_generated_SequenceService_Create_SetEndpoint_sync]
 import com.google.showcase.v1beta1.SequenceServiceClient;
 import com.google.showcase.v1beta1.SequenceServiceSettings;
-import com.google.showcase.v1beta1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -33,10 +32,13 @@ public class SyncCreateSetEndpoint {
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
     // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     SequenceServiceSettings sequenceServiceSettings =
         SequenceServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     SequenceServiceClient sequenceServiceClient =
         SequenceServiceClient.create(sequenceServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    sequenceServiceClient.close();
   }
 }
 // [END localhost7469_v1beta1_generated_SequenceService_Create_SetEndpoint_sync]

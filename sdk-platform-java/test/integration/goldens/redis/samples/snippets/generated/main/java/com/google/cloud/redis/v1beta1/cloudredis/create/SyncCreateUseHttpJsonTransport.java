@@ -34,6 +34,8 @@ public class SyncCreateUseHttpJsonTransport {
     // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     CloudRedisSettings cloudRedisSettings = CloudRedisSettings.newHttpJsonBuilder().build();
     CloudRedisClient cloudRedisClient = CloudRedisClient.create(cloudRedisSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    cloudRedisClient.close();
   }
 }
 // [END redis_v1beta1_generated_CloudRedis_Create_UseHttpJsonTransport_sync]
