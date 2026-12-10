@@ -111,12 +111,17 @@ FINE: Selecting JDK with provider SunJSSE version ...
 Channels continue to operate normally with classical TLS, but post-quantum protection will be absent.
 
 ### 2.4 HTTP/JSON Fallback Behavior
-- **Silent Fallback to Standard JDK TLS (`SunJSSE`)**: If Conscrypt native libraries fail to load (or are unavailable on the host platform), `gax-httpjson` catches the linkage error, logs a debug message at `Level.FINE`, and silently defaults to standard JDK TLS (`SunJSSE`):
+- **Silent Fallback to Default JVM TLS**: If Conscrypt is unavailable or disabled, `gax-httpjson` logs a debug message at `Level.FINE` and falls back to the JVM's default TLS provider. For example, when the native library cannot load:
   ```text
   FINE: Conscrypt native library unavailable. Falling back to default JDK TLS.
   ```
+  When disabled via configuration, `gax-httpjson` logs the system property name instead (see [Section 3.2](#32-verifying-httpjson-connections)).
+
+  On a standard JDK, the fallback is the built-in `SunJSSE` provider. If another JSSE provider (such as `BCJSSE`) is configured ahead of `SunJSSE` in the JVM's security provider list, the JVM uses that provider instead.
+
   See [Section 3](#3-how-to-verify-pqc-negotiation) for instructions on enabling internal logging or tracing TLS handshakes to verify whether your application is using PQC.
-- **Common Host Triggers**:
+- **Common Host and Configuration Triggers**:
+  - **Explicit Opt-Out Flag**: Setting `-Dcom.google.api.gax.httpjson.disableConscrypt=true` skips loading Conscrypt globally for HTTP/JSON transports (see [Section 4.2](#42-custom-httpjson-configurations) and [Section 4.3](#43-controlling-the-jvm-security-provider-across-both-transports)).
   - **Alpine Linux (`musl` libc)**: Precompiled Conscrypt binaries require `glibc`. On `musl`-based distributions (e.g., `alpine`), Conscrypt cannot load and falls back to classical TLS. Use a `glibc`-compatible base image (such as Debian, Ubuntu, or Wolfi) for PQC.
   - **Hardened Filesystems (`noexec /tmp`)**: If `/tmp` is mounted with `noexec` or is read-only, Conscrypt cannot load extracted native libraries. To enable PQC, specify an executable directory via `-Dorg.conscrypt.native.workdir=/path/to/executable/dir`.
 
@@ -130,7 +135,7 @@ To confirm whether your application is actively negotiating post-quantum hybrid 
 | :--- | :--- | :--- | :--- |
 | **gRPC** | Shaded Netty BoringSSL (JNI) | `-Dio.grpc.netty.shaded.io.netty.handler.ssl=DEBUG` | Handshake logs showing `HANDSHAKEN: TLS_AES_128_GCM_SHA256` |
 | **HTTP/JSON** | Conscrypt BoringSSL (`SSLContext`) | `-Djavax.net.debug=ssl:handshake` | `ClientHello` offering `X25519MLKEM768` (`0x11ec`), `ServerHello` selecting `X25519MLKEM768` |
-| **HTTP/JSON** | `gax-httpjson` Provider Bridge | `HttpJsonConscryptUtils` (`Level.FINE`) | Absence of fallback log (`FINE: Conscrypt native library unavailable...`) |
+| **HTTP/JSON** | `gax-httpjson` Provider Bridge | `HttpJsonConscryptUtils` (`Level.FINE`) | Absence of any fallback or disabled `FINE` log (`Conscrypt native library unavailable...` or `Conscrypt disabled via...`) |
 
 > [!NOTE]
 > **Why gRPC ignores `-Djavax.net.debug`**:
@@ -171,11 +176,15 @@ import java.util.logging.Logger;
 Logger.getLogger("com.google.api.gax.httpjson.HttpJsonConscryptUtils").setLevel(Level.FINE);
 ```
 
-- **When Conscrypt initializes successfully**: No fallback messages appear in the log.
-- **When fallback occurs**: You will observe:
+- **When Conscrypt initializes successfully**: No fallback or disabled messages appear in the log.
+- **When fallback occurs**: You will observe a `FINE` log entry with the underlying exception stack trace:
   ```text
   FINE: Conscrypt native library unavailable. Falling back to default JDK TLS.
-  FINE: Conscrypt initialization failed with exception: java.lang.UnsatisfiedLinkError: ...
+  java.lang.UnsatisfiedLinkError: ...
+  ```
+- **When Conscrypt is disabled**: You will observe a `FINE` message naming the opt-out system property:
+  ```text
+  FINE: Conscrypt disabled via system property com.google.api.gax.httpjson.disableConscrypt. Using JVM default TLS provider.
   ```
 
 #### Method 2: JVM TLS Handshake Tracing (`-Djavax.net.debug`)
@@ -360,8 +369,8 @@ try (SecretManagerServiceClient client = SecretManagerServiceClient.create(setti
 If your enterprise utilizes an alternative cryptographic provider (such as Bouncy Castle), configure it directly on the `NetHttpTransport.Builder`:
 
 ```java
-// 1. Instantiate or lookup custom security provider
-Provider customProvider = Security.getProvider("BC"); // e.g., BouncyCastleProvider
+// 1. Instantiate or lookup custom JSSE security provider
+Provider customProvider = Security.getProvider("BCJSSE"); // e.g., BouncyCastleJsseProvider
 
 // 2. Configure NetHttpTransport with the custom provider
 NetHttpTransport customTransport =
@@ -389,6 +398,31 @@ try (SecretManagerServiceClient client = SecretManagerServiceClient.create(setti
 }
 ```
 
+#### Option 4: Disabling Conscrypt Globally
+To disable Conscrypt across HTTP/JSON transports created by `gax-httpjson` and `google-cloud-core-http` (including handwritten clients, GAPIC REST channels, and mTLS transports) without changing application code, set the JVM system property before client or transport initialization:
+
+```bash
+java -Dcom.google.api.gax.httpjson.disableConscrypt=true -jar my-application.jar
+```
+
+When set to `true` (case-insensitive, trimmed), `gax-httpjson` skips loading Conscrypt and leaves TLS to the JVM's default configured security provider. Changing the property at runtime does not reconfigure already-constructed clients or cached transports. Older versions of `gax-httpjson` ignore unknown system properties, so confirm the opt-out with `FINE` logging (see [Section 3.2](#32-verifying-httpjson-connections)). Note that `google-cloud-bigquery-jdbc` proxy and custom truststore transports are tracked in a separate follow-up and do not yet honor this opt-out.
+
+---
+
+### 4.3 Controlling the JVM Security Provider Across Both Transports
+
+If you want Google Cloud client TLS connections to use the JVM's configured `java.security` provider instead of bundled BoringSSL engines (for example, to enforce a specific JCA provider or meet compliance requirements such as FIPS), disable native BoringSSL on both transports:
+
+```bash
+java \
+  -Dcom.google.api.gax.httpjson.disableConscrypt=true \
+  -Dio.grpc.netty.shaded.io.netty.handler.ssl.noOpenSsl=true \
+  -jar my-application.jar
+```
+
+- **HTTP/JSON transport**: `-Dcom.google.api.gax.httpjson.disableConscrypt=true` prevents `gax-httpjson` from loading Conscrypt so HTTP/JSON transports use the JVM's default TLS provider (such as `BCJSSE` or `SunJSSE` in RHEL FIPS mode). Note that `google-cloud-bigquery-jdbc` proxy and custom truststore transports are tracked in a separate follow-up and do not yet honor this opt-out.
+- **gRPC transport**: `-Dio.grpc.netty.shaded.io.netty.handler.ssl.noOpenSsl=true` disables Netty's shaded BoringSSL provider so gRPC falls back to the JVM's configured TLS provider.
+
 ---
 
 ## 5. Environment & Runtime Considerations
@@ -399,7 +433,7 @@ Because PQC negotiation relies on native BoringSSL C binaries (bundled in `grpc-
 GraalVM Native Image compilation is supported for applications that include the appropriate reachability metadata and JNI configuration for Netty or Conscrypt native libraries.
 
 ### 5.2 Classpath Isolation & Version Skew Warning
-If your project uses multiple dependencies that transitively pull in different versions of gRPC Netty components or Conscrypt, JNI ABI mismatches can occur during JVM classloading. Always ensure your build tool resolves compatible versions consistently.
+If your project uses multiple dependencies that transitively pull in different versions of gRPC Netty components or Conscrypt, JNI ABI mismatches can occur during JVM classloading. Always ensure your build tool resolves compatible versions consistently. If you hit a Conscrypt JNI mismatch while resolving dependency skew, you can temporarily disable Conscrypt globally via `-Dcom.google.api.gax.httpjson.disableConscrypt=true` (see [Section 4.2](#42-custom-httpjson-configurations) and [Section 4.3](#43-controlling-the-jvm-security-provider-across-both-transports)).
 
 We recommend using Google Cloud's `libraries-bom` (version `26.88.0+`), which centrally manages dependency versions and ensures consistent, compatible runtime dependencies across all Google Cloud client libraries.
 
@@ -409,7 +443,7 @@ We recommend using Google Cloud's `libraries-bom` (version `26.88.0+`), which ce
 
 The OpenJDK community is integrating standardized post-quantum algorithms directly into the Java platform:
 - **[JEP 496](https://openjdk.org/jeps/496) (ML-KEM)**: Introduces native implementations of NIST FIPS 203 (Module-Lattice-Based Key-Encapsulation Mechanism) into OpenJDK's standard security providers (`SunJSSE` and `SunJCE`), targeted for **JDK 27+**.
-- **What this means for Google Cloud Java**: On JDK 27+, applications configuring standard JDK security providers (see **Option 2** in Section 4.1 and Section 4.2) will negotiate post-quantum TLS natively using `SunJSSE`, without requiring Conscrypt or JNI native shared libraries.
+- **What this means for Google Cloud Java**: On JDK 27+, applications configuring standard JDK security providers (see **Option 2** in Section 4.1 and **Option 2** or **Option 4** in Section 4.2) will negotiate post-quantum TLS natively using `SunJSSE`, without requiring Conscrypt or JNI native shared libraries.
 
 ---
 

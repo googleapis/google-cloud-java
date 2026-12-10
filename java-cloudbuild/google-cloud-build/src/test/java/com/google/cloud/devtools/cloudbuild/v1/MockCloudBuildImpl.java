@@ -18,32 +18,52 @@ package com.google.cloud.devtools.cloudbuild.v1;
 
 import com.google.api.core.BetaApi;
 import com.google.cloudbuild.v1.ApproveBuildRequest;
+import com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesRequest;
+import com.google.cloudbuild.v1.BitbucketServerConfig;
 import com.google.cloudbuild.v1.Build;
 import com.google.cloudbuild.v1.BuildTrigger;
 import com.google.cloudbuild.v1.CancelBuildRequest;
 import com.google.cloudbuild.v1.CloudBuildGrpc.CloudBuildImplBase;
+import com.google.cloudbuild.v1.CreateBitbucketServerConfigRequest;
 import com.google.cloudbuild.v1.CreateBuildRequest;
 import com.google.cloudbuild.v1.CreateBuildTriggerRequest;
+import com.google.cloudbuild.v1.CreateGitHubEnterpriseConfigRequest;
 import com.google.cloudbuild.v1.CreateWorkerPoolRequest;
 import com.google.cloudbuild.v1.DefaultServiceAccount;
+import com.google.cloudbuild.v1.DeleteBitbucketServerConfigRequest;
 import com.google.cloudbuild.v1.DeleteBuildTriggerRequest;
+import com.google.cloudbuild.v1.DeleteGitHubEnterpriseConfigRequest;
 import com.google.cloudbuild.v1.DeleteWorkerPoolRequest;
+import com.google.cloudbuild.v1.GetBitbucketServerConfigRequest;
 import com.google.cloudbuild.v1.GetBuildRequest;
 import com.google.cloudbuild.v1.GetBuildTriggerRequest;
 import com.google.cloudbuild.v1.GetDefaultServiceAccountRequest;
+import com.google.cloudbuild.v1.GetGitHubEnterpriseConfigRequest;
 import com.google.cloudbuild.v1.GetWorkerPoolRequest;
+import com.google.cloudbuild.v1.GitHubEnterpriseConfig;
+import com.google.cloudbuild.v1.ListBitbucketServerConfigsRequest;
+import com.google.cloudbuild.v1.ListBitbucketServerConfigsResponse;
+import com.google.cloudbuild.v1.ListBitbucketServerRepositoriesRequest;
+import com.google.cloudbuild.v1.ListBitbucketServerRepositoriesResponse;
 import com.google.cloudbuild.v1.ListBuildTriggersRequest;
 import com.google.cloudbuild.v1.ListBuildTriggersResponse;
 import com.google.cloudbuild.v1.ListBuildsRequest;
 import com.google.cloudbuild.v1.ListBuildsResponse;
+import com.google.cloudbuild.v1.ListGithubEnterpriseConfigsRequest;
+import com.google.cloudbuild.v1.ListGithubEnterpriseConfigsResponse;
 import com.google.cloudbuild.v1.ListWorkerPoolsRequest;
 import com.google.cloudbuild.v1.ListWorkerPoolsResponse;
 import com.google.cloudbuild.v1.ReceiveTriggerWebhookRequest;
 import com.google.cloudbuild.v1.ReceiveTriggerWebhookResponse;
+import com.google.cloudbuild.v1.RegionalWebhookRequest;
+import com.google.cloudbuild.v1.RemoveBitbucketServerConnectedRepositoryRequest;
 import com.google.cloudbuild.v1.RetryBuildRequest;
 import com.google.cloudbuild.v1.RunBuildTriggerRequest;
+import com.google.cloudbuild.v1.UpdateBitbucketServerConfigRequest;
 import com.google.cloudbuild.v1.UpdateBuildTriggerRequest;
+import com.google.cloudbuild.v1.UpdateGitHubEnterpriseConfigRequest;
 import com.google.cloudbuild.v1.UpdateWorkerPoolRequest;
+import com.google.cloudbuild.v1.WebhookRequest;
 import com.google.cloudbuild.v1.WorkerPool;
 import com.google.longrunning.Operation;
 import com.google.protobuf.AbstractMessage;
@@ -337,6 +357,70 @@ public class MockCloudBuildImpl extends CloudBuildImplBase {
   }
 
   @Override
+  public void receiveGitHubDotComWebhook(
+      WebhookRequest request, StreamObserver<Empty> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof Empty) {
+      requests.add(request);
+      responseObserver.onNext(((Empty) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method ReceiveGitHubDotComWebhook, expected %s"
+                      + " or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  Empty.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void receiveRegionalWebhook(
+      RegionalWebhookRequest request, StreamObserver<Empty> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof Empty) {
+      requests.add(request);
+      responseObserver.onNext(((Empty) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method ReceiveRegionalWebhook, expected %s or"
+                      + " %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  Empty.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void receiveWebhook(WebhookRequest request, StreamObserver<Empty> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof Empty) {
+      requests.add(request);
+      responseObserver.onNext(((Empty) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method ReceiveWebhook, expected %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  Empty.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
   public void receiveTriggerWebhook(
       ReceiveTriggerWebhookRequest request,
       StreamObserver<ReceiveTriggerWebhookResponse> responseObserver) {
@@ -355,6 +439,299 @@ public class MockCloudBuildImpl extends CloudBuildImplBase {
                       + " %s",
                   response == null ? "null" : response.getClass().getName(),
                   ReceiveTriggerWebhookResponse.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void createBitbucketServerConfig(
+      CreateBitbucketServerConfigRequest request, StreamObserver<Operation> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof Operation) {
+      requests.add(request);
+      responseObserver.onNext(((Operation) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method CreateBitbucketServerConfig, expected"
+                      + " %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  Operation.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void updateBitbucketServerConfig(
+      UpdateBitbucketServerConfigRequest request, StreamObserver<Operation> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof Operation) {
+      requests.add(request);
+      responseObserver.onNext(((Operation) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method UpdateBitbucketServerConfig, expected"
+                      + " %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  Operation.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void getBitbucketServerConfig(
+      GetBitbucketServerConfigRequest request,
+      StreamObserver<BitbucketServerConfig> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof BitbucketServerConfig) {
+      requests.add(request);
+      responseObserver.onNext(((BitbucketServerConfig) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method GetBitbucketServerConfig, expected %s"
+                      + " or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  BitbucketServerConfig.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void listBitbucketServerConfigs(
+      ListBitbucketServerConfigsRequest request,
+      StreamObserver<ListBitbucketServerConfigsResponse> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof ListBitbucketServerConfigsResponse) {
+      requests.add(request);
+      responseObserver.onNext(((ListBitbucketServerConfigsResponse) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method ListBitbucketServerConfigs, expected %s"
+                      + " or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  ListBitbucketServerConfigsResponse.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void deleteBitbucketServerConfig(
+      DeleteBitbucketServerConfigRequest request, StreamObserver<Operation> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof Operation) {
+      requests.add(request);
+      responseObserver.onNext(((Operation) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method DeleteBitbucketServerConfig, expected"
+                      + " %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  Operation.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void listBitbucketServerRepositories(
+      ListBitbucketServerRepositoriesRequest request,
+      StreamObserver<ListBitbucketServerRepositoriesResponse> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof ListBitbucketServerRepositoriesResponse) {
+      requests.add(request);
+      responseObserver.onNext(((ListBitbucketServerRepositoriesResponse) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method ListBitbucketServerRepositories,"
+                      + " expected %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  ListBitbucketServerRepositoriesResponse.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void removeBitbucketServerConnectedRepository(
+      RemoveBitbucketServerConnectedRepositoryRequest request,
+      StreamObserver<Empty> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof Empty) {
+      requests.add(request);
+      responseObserver.onNext(((Empty) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method"
+                      + " RemoveBitbucketServerConnectedRepository, expected %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  Empty.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void batchCreateBitbucketServerConnectedRepositories(
+      BatchCreateBitbucketServerConnectedRepositoriesRequest request,
+      StreamObserver<Operation> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof Operation) {
+      requests.add(request);
+      responseObserver.onNext(((Operation) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method"
+                      + " BatchCreateBitbucketServerConnectedRepositories, expected %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  Operation.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void createGitHubEnterpriseConfig(
+      CreateGitHubEnterpriseConfigRequest request, StreamObserver<Operation> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof Operation) {
+      requests.add(request);
+      responseObserver.onNext(((Operation) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method CreateGitHubEnterpriseConfig, expected"
+                      + " %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  Operation.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void updateGitHubEnterpriseConfig(
+      UpdateGitHubEnterpriseConfigRequest request, StreamObserver<Operation> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof Operation) {
+      requests.add(request);
+      responseObserver.onNext(((Operation) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method UpdateGitHubEnterpriseConfig, expected"
+                      + " %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  Operation.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void getGitHubEnterpriseConfig(
+      GetGitHubEnterpriseConfigRequest request,
+      StreamObserver<GitHubEnterpriseConfig> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof GitHubEnterpriseConfig) {
+      requests.add(request);
+      responseObserver.onNext(((GitHubEnterpriseConfig) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method GetGitHubEnterpriseConfig, expected %s"
+                      + " or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  GitHubEnterpriseConfig.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void listGitHubEnterpriseConfigs(
+      ListGithubEnterpriseConfigsRequest request,
+      StreamObserver<ListGithubEnterpriseConfigsResponse> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof ListGithubEnterpriseConfigsResponse) {
+      requests.add(request);
+      responseObserver.onNext(((ListGithubEnterpriseConfigsResponse) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method ListGitHubEnterpriseConfigs, expected"
+                      + " %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  ListGithubEnterpriseConfigsResponse.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void deleteGitHubEnterpriseConfig(
+      DeleteGitHubEnterpriseConfigRequest request, StreamObserver<Operation> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof Operation) {
+      requests.add(request);
+      responseObserver.onNext(((Operation) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method DeleteGitHubEnterpriseConfig, expected"
+                      + " %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  Operation.class.getName(),
                   Exception.class.getName())));
     }
   }

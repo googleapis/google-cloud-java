@@ -31,6 +31,8 @@
 package com.google.showcase.v1beta1.it;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.findSingleT3Span;
+import static com.google.showcase.v1beta1.it.util.OtelTestHelper.waitAndCollectSpans;
 
 import com.google.api.gax.tracing.ApiTracerFactory;
 import com.google.api.gax.tracing.CompositeTracerFactory;
@@ -52,12 +54,9 @@ import io.opentelemetry.sdk.testing.exporter.InMemorySpanExporter;
 import io.opentelemetry.sdk.trace.SdkTracerProvider;
 import io.opentelemetry.sdk.trace.data.SpanData;
 import io.opentelemetry.sdk.trace.export.SimpleSpanProcessor;
-import java.time.Duration;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
-import java.util.stream.Collectors;
-import org.awaitility.Awaitility;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -137,13 +136,9 @@ class ITOtelT3MetricsExemplar {
    * duration histogram exemplar references the single T3 span.
    */
   private void assertM3ExemplarMatchesT3Span() {
-    List<SpanData> spans = waitAndCollectSpans(2);
+    List<SpanData> spans = waitAndCollectSpans(spanExporter, 2);
     assertThat(spans).hasSize(2);
-
-    List<SpanData> t3Spans =
-        spans.stream().filter(s -> s.getKind() == SpanKind.INTERNAL).collect(Collectors.toList());
-    assertThat(t3Spans).hasSize(1);
-    SpanData t3Span = t3Spans.get(0);
+    SpanData t3Span = findSingleT3Span(spans);
 
     // Collect metrics once after span completion; repeated collectAllMetrics() calls reset
     // InMemoryMetricReader's ExemplarReservoir.
@@ -174,18 +169,5 @@ class ITOtelT3MetricsExemplar {
     OpenTelemetryTracingFactory tracingFactory = new OpenTelemetryTracingFactory(openTelemetrySdk);
     OpenTelemetryMetricsFactory metricsFactory = new OpenTelemetryMetricsFactory(openTelemetrySdk);
     return new CompositeTracerFactory(Arrays.asList(tracingFactory, metricsFactory));
-  }
-
-  /**
-   * Waits until the in-memory span exporter records at least {@code minSpans} completed spans.
-   *
-   * @param minSpans the minimum number of spans expected
-   * @return the list of completed {@link SpanData} items
-   */
-  private List<SpanData> waitAndCollectSpans(int minSpans) {
-    Awaitility.await()
-        .atMost(Duration.ofSeconds(5))
-        .until(() -> spanExporter.getFinishedSpanItems().size() >= minSpans);
-    return spanExporter.getFinishedSpanItems();
   }
 }

@@ -4,6 +4,1517 @@
     {
       "changes": [
         {
+          "type": "fix",
+          "sha": "eebcf07525aef511db5ea3864c693d8f4a2b087a",
+          "message": "report CLIENT_TIMEOUT and omit synthetic HTTP 504 on client timeouts",
+          "issues": [
+            "15298"
+          ],
+          "scope": "gax"
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:gapic-showcase",
+      "id": "e2e97e8a-6172-4de4-ab70-42eb6a86ae3a",
+      "createTime": "2026-12-04T17:01:58.088Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "docs",
+          "sha": "a902eaf5d58fbeb11f473777c73b66106a87fd72",
+          "message": "fix verified broken and wrong-target DevSite Javadoc links",
+          "issues": [
+            "15352"
+          ]
+        },
+        {
+          "type": "docs",
+          "sha": "cec911747ab31081bb0e7866377e0cf5067086b9",
+          "message": "fix copy-pasted Javadocs in SinkInfo and LogDestinationName",
+          "issues": [
+            "15157"
+          ],
+          "scope": "logging"
+        },
+        {
+          "type": "docs",
+          "sha": "32c5af71e75ca0e3123c67ff0d64dd24a6cc8130",
+          "message": "fix inaccurate return and async throws Javadocs in Logging, Metric, and Sink",
+          "issues": [
+            "15155"
+          ],
+          "scope": "logging"
+        },
+        {
+          "type": "docs",
+          "sha": "36bb13237a5107a6dba5994ef32ec7289767e5fe",
+          "message": "fix property key, copy-pasted Javadocs, and typos in LoggingHandler and LoggingLevel",
+          "issues": [
+            "15156"
+          ],
+          "scope": "logging"
+        },
+        {
+          "type": "fix",
+          "sha": "91e97cecc94709b8a690619b49b1ee36c9fe9743",
+          "message": "propagate universe domain and resolve default endpoint via GAX",
+          "issues": [
+            "15136"
+          ],
+          "scope": "logging"
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-logging",
+      "id": "4290f96c-63e5-4d95-9796-f15ec8b25fd5",
+      "createTime": "2026-12-04T17:01:57.819Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "docs",
+          "sha": "a902eaf5d58fbeb11f473777c73b66106a87fd72",
+          "message": "fix verified broken and wrong-target DevSite Javadoc links",
+          "issues": [
+            "15352"
+          ]
+        },
+        {
+          "type": "docs",
+          "sha": "659372460d3f23c8efa0b5bc23886d9a8cf8e2b3",
+          "message": "fix uncompilable and no-op Javadoc snippets",
+          "issues": [
+            "15154"
+          ],
+          "scope": "bigquerystorage"
+        },
+        {
+          "type": "fix",
+          "sha": "8eb95294a93a56f3bfbf314b80b14854402aac55",
+          "message": "support universe domain and stop pinning default endpoint in StreamWriter",
+          "issues": [
+            "15209"
+          ],
+          "scope": "bigquerystorage"
+        },
+        {
+          "type": "docs",
+          "sha": "68d37084e9b0ba8fd0203f971b64d93ee08174fd",
+          "message": "fix factual and inverted Javadoc claims",
+          "issues": [
+            "15153"
+          ],
+          "scope": "bigquerystorage"
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-bigquerystorage",
+      "id": "d13d9964-b255-4b37-978d-2328d9dfb8fc",
+      "createTime": "2026-12-04T17:01:57.560Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "docs",
+          "sha": "a902eaf5d58fbeb11f473777c73b66106a87fd72",
+          "message": "fix verified broken and wrong-target DevSite Javadoc links",
+          "issues": [
+            "15352"
+          ]
+        },
+        {
+          "type": "docs",
+          "sha": "fa9f34de808626ae010d41189fc384584089f6ca",
+          "message": "fix broken multiline and overload Javadoc links",
+          "issues": [
+            "15350"
+          ],
+          "scope": "bigquery"
+        },
+        {
+          "type": "fix",
+          "sha": "5cd60253fb99e9953e19e329721a40dced8ed183",
+          "message": "forward universe domain to BigQueryReadSettings in ConnectionImpl",
+          "issues": [
+            "15200"
+          ],
+          "scope": "bigquery"
+        },
+        {
+          "type": "docs",
+          "sha": "9e8b3ae18bc3bf30cf2abe0e85e0751646f95a25",
+          "message": "document BigQueryOptions and BigQueryRetryConfig retry and timeout settings",
+          "issues": [
+            "15128"
+          ],
+          "scope": "bigquery"
+        },
+        {
+          "type": "fix",
+          "sha": "5e26ba877328b280dc7b41bef0e2965046601d9f",
+          "message": "validate universe domain on resumable upload RPCs",
+          "issues": [
+            "15133"
+          ],
+          "scope": "bigquery"
+        },
+        {
+          "type": "docs",
+          "sha": "e62879504b96a68b77f3dbb0796001fe2a89d122",
+          "message": "update malformed and legacy documentation URLs",
+          "issues": [
+            "15123"
+          ],
+          "scope": "bigquery"
+        },
+        {
+          "type": "docs",
+          "sha": "62fda1c51b90fb40d2993e6c6e5ca5bbac2ca824",
+          "message": "document BigQuery interface scope, lifecycle, and thread safety",
+          "issues": [
+            "15117"
+          ],
+          "scope": "bigquery"
+        },
+        {
+          "type": "docs",
+          "sha": "7fca6aa100d4ff89a98206852e7789f3d154fbc1",
+          "message": "fix inverted and factually outdated Javadocs",
+          "issues": [
+            "15118"
+          ],
+          "scope": "bigquery"
+        },
+        {
+          "type": "docs",
+          "sha": "4c8b704dc49b7fdb0d61ac141575d46eba34d407",
+          "message": "fix uncompilable Javadoc snippets and copy-paste labels",
+          "issues": [
+            "15122"
+          ],
+          "scope": "bigquery"
+        },
+        {
+          "type": "docs",
+          "sha": "b18cd9ffce12ad93e9aebff6db4acd5e4e77a582",
+          "message": "update archived sample and troubleshooting links in README",
+          "issues": [
+            "15124"
+          ],
+          "scope": "bigquery"
+        },
+        {
+          "type": "docs",
+          "sha": "c4d09b70dba7605d71ec8467c5446ca63e9b1ab1",
+          "message": "document structured error reasons and retryability on BigQueryException",
+          "issues": [
+            "15125"
+          ],
+          "scope": "bigquery"
+        },
+        {
+          "type": "docs",
+          "sha": "962ccd09f607eedb87be9c4c7d5dbef80bfade56",
+          "message": "update package-info.java with API guidance and valid links",
+          "issues": [
+            "15116"
+          ],
+          "scope": "bigquery"
+        },
+        {
+          "type": "docs",
+          "sha": "92962edf73005e41ee7a1f9d2b4203d1ca5e9b52",
+          "message": "replace broken troubleshooting-errors links",
+          "issues": [
+            "15110"
+          ],
+          "scope": "bigquery"
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-bigquery",
+      "id": "9c46f9d1-14a2-483c-a306-a01b81a3402e",
+      "createTime": "2026-12-04T17:01:57.289Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "docs",
+          "sha": "a902eaf5d58fbeb11f473777c73b66106a87fd72",
+          "message": "fix verified broken and wrong-target DevSite Javadoc links",
+          "issues": [
+            "15352"
+          ]
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:grpc-gcp",
+      "id": "ced316b4-30c6-4142-85d1-42d83b14fa35",
+      "createTime": "2026-12-04T17:01:56.974Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "fix",
+          "sha": "f7cdc23e49e4bb057124184483af0d89c3dccc5c",
+          "message": "resolve universe domain host in ResourceManagerOptions and HttpResourceManagerRpc",
+          "issues": [
+            "15360"
+          ],
+          "scope": "resourcemanager"
+        },
+        {
+          "type": "docs",
+          "sha": "a902eaf5d58fbeb11f473777c73b66106a87fd72",
+          "message": "fix verified broken and wrong-target DevSite Javadoc links",
+          "issues": [
+            "15352"
+          ]
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-resourcemanager",
+      "id": "2ce44396-b8fd-48de-93a3-e3ce9e9c52e3",
+      "createTime": "2026-12-04T17:01:56.751Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "fix",
+          "sha": "207f3c6d31a534754ac68a7e692de823f39c1c15",
+          "message": "resolve universe domain host in DnsOptions and HttpDnsRpc",
+          "issues": [
+            "15359"
+          ],
+          "scope": "dns"
+        },
+        {
+          "type": "docs",
+          "sha": "a902eaf5d58fbeb11f473777c73b66106a87fd72",
+          "message": "fix verified broken and wrong-target DevSite Javadoc links",
+          "issues": [
+            "15352"
+          ]
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-dns",
+      "id": "b7d56e37-2c66-4bbb-92cf-fbf41e39fd0d",
+      "createTime": "2026-12-04T17:01:56.517Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "fix",
+          "sha": "903070fd8ebdb3664899f0302b27f311bc593f3a",
+          "message": "resolve universe domain host in TranslateOptions and HttpTranslateRpc",
+          "issues": [
+            "15358"
+          ],
+          "scope": "translate"
+        },
+        {
+          "type": "docs",
+          "sha": "a902eaf5d58fbeb11f473777c73b66106a87fd72",
+          "message": "fix verified broken and wrong-target DevSite Javadoc links",
+          "issues": [
+            "15352"
+          ]
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-translate",
+      "id": "599cebaf-ac74-4ec9-848c-9d97b3fd594c",
+      "createTime": "2026-12-04T17:01:56.330Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "fix",
+          "sha": "6c422c1edf52909f79e6b3384a86f22aecbf6697",
+          "message": "abort DDL batch on buffering failure and wrap runtime exceptions as SQLException",
+          "issues": [
+            "15384"
+          ],
+          "scope": "spanner-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "c86bb3f39643ad60dc065eb86be73074fc00b126",
+          "message": "validate defaultSequenceKind and databaseName before DDL formatting",
+          "issues": [
+            "15280"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "fix",
+          "sha": "f067ab2818ef17328fa7032ca8aaafbaf7fa3485",
+          "message": "honor GOOGLE_CLOUD_UNIVERSE_DOMAIN when universe domain is unset",
+          "issues": [
+            "15142"
+          ],
+          "scope": "spanner"
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-spanner-jdbc",
+      "id": "c323e6be-7f0f-4461-b817-5d0457a8416d",
+      "createTime": "2026-12-04T17:01:56.136Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "57129235c894855b12d94a2ea15539e924ce7ad5",
+          "message": "update API sources and regenerate",
+          "issues": [
+            "15400"
+          ]
+        },
+        {
+          "type": "fix",
+          "sha": "5db6049522179c0a34132fce447ac574652f9919",
+          "message": "clear CallCredentialsProvider under usePlainText and emulator mode",
+          "issues": [
+            "15276"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "fix",
+          "sha": "c86bb3f39643ad60dc065eb86be73074fc00b126",
+          "message": "validate defaultSequenceKind and databaseName before DDL formatting",
+          "issues": [
+            "15280"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "fix",
+          "sha": "0095e08de8c5013cc0024c5c422c04f9f4596b70",
+          "message": "add read timeout and disconnect to GCE metadata probe",
+          "issues": [
+            "15288"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "fix",
+          "sha": "67d14cf0609d81d131d736d531a64d5b47b3a7ce",
+          "message": "preserve per-call CallCredentials on DirectPath-to-CloudPath fallback",
+          "issues": [
+            "15283"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "fix",
+          "sha": "df5427961a209be887d49dcf495cba6cf5f278c1",
+          "message": "dispatch PG SET SPANNER.EXCLUDE_TXN_FROM_CHANGE_STREAMS correctly",
+          "issues": [
+            "15282"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "fix",
+          "sha": "3fd923ec4c91e085a2d659bbbb129f0089bb1a48",
+          "message": "disable default built-in metrics for non-standard endpoints and custom channel providers",
+          "issues": [
+            "15272"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "fix",
+          "sha": "c30ff49b77e6633843bec94f6b337ec0578db2c4",
+          "message": "include channelProvider in SpannerPoolKey for pool isolation",
+          "issues": [
+            "15281"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "fix",
+          "sha": "ebdb08d6e4f58cd557211040ec84674ac764bc06",
+          "message": "avoid writing bound parameter values to SpannerException at FINEST logging",
+          "issues": [
+            "15275"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "feat",
+          "sha": "e902bb01f8034e57fe547725df07897729567136",
+          "message": "support per-client built-in Cloud Monitoring metrics",
+          "issues": [
+            "15261"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "fix",
+          "sha": "2c38865247985a6fa48ad6af90df2e629d26f832",
+          "message": "unify streaming retry delay sanitization and backoff",
+          "issues": [
+            "15271"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "perf",
+          "sha": "1413eeb2a54f19a224423be6234369284ee98256",
+          "message": "make async query execution event-driven",
+          "issues": [
+            "14933"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "fix",
+          "sha": "2c52d5ea1e69b86ca957885f8295fcb6378795d2",
+          "message": "disable built-in Cloud Monitoring metrics for custom non-default hosts without an explicit target",
+          "issues": [
+            "15252"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "fix",
+          "sha": "1c0a358f74be88c913e5ed1cbe59536e284686f3",
+          "message": "skip Cloud Monitoring built-in metrics for unauthenticated clients",
+          "issues": [
+            "15259"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "fix",
+          "sha": "420f49e4b784ec3425f4a5cca84660ae89a7b299",
+          "message": "reject point-at-infinity and non-canonical EC points in OPAQUE",
+          "issues": [
+            "15146"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "fix",
+          "sha": "f067ab2818ef17328fa7032ca8aaafbaf7fa3485",
+          "message": "honor GOOGLE_CLOUD_UNIVERSE_DOMAIN when universe domain is unset",
+          "issues": [
+            "15142"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "feat",
+          "sha": "9f21dd0c201e2acfa9bccdc080c3990522515925",
+          "message": "add BatchWrite timeout configurator, client context support, and retry prerequisites",
+          "issues": [
+            "15194"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "fix",
+          "sha": "17fe76dd22abeace50aff7a75b93446e69546ba8",
+          "message": "resolve default host from universeDomain in ConnectionOptions.getChannelProvider()",
+          "issues": [
+            "15135"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "fix",
+          "sha": "0c8bb8327270660be0dd1af8c83e2354fd14e22b",
+          "message": "recompute default host on toBuilder().setUniverseDomain()",
+          "issues": [
+            "15134"
+          ],
+          "scope": "spanner"
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-spanner",
+      "id": "b6c1f63a-d307-4ce3-8494-95158610afb9",
+      "createTime": "2026-12-04T17:01:55.933Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "57129235c894855b12d94a2ea15539e924ce7ad5",
+          "message": "update API sources and regenerate",
+          "issues": [
+            "15400"
+          ]
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-securesourcemanager",
+      "id": "6e2d0cf6-285d-44fb-8154-a8a3896642bf",
+      "createTime": "2026-12-04T17:01:55.737Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "57129235c894855b12d94a2ea15539e924ce7ad5",
+          "message": "update API sources and regenerate",
+          "issues": [
+            "15400"
+          ]
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-secretmanager",
+      "id": "f656ca6b-6e43-4c07-b952-162c7f9e0122",
+      "createTime": "2026-12-04T17:01:55.553Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "57129235c894855b12d94a2ea15539e924ce7ad5",
+          "message": "update API sources and regenerate",
+          "issues": [
+            "15400"
+          ]
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-oracledatabase",
+      "id": "9aa958c1-7f5a-4b59-8088-cb9174fdd44f",
+      "createTime": "2026-12-04T17:01:55.348Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "57129235c894855b12d94a2ea15539e924ce7ad5",
+          "message": "update API sources and regenerate",
+          "issues": [
+            "15400"
+          ]
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-networkconnectivity",
+      "id": "6063c52a-07e7-46cf-a230-e2dfa82dab83",
+      "createTime": "2026-12-04T17:01:55.160Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "57129235c894855b12d94a2ea15539e924ce7ad5",
+          "message": "update API sources and regenerate",
+          "issues": [
+            "15400"
+          ]
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-health",
+      "id": "9fa8c9f4-b425-4b7b-a440-6b86b543dd7e",
+      "createTime": "2026-12-04T17:01:54.971Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "57129235c894855b12d94a2ea15539e924ce7ad5",
+          "message": "update API sources and regenerate",
+          "issues": [
+            "15400"
+          ]
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-gsuite-addons",
+      "id": "b61e9e27-94d3-4a7f-ab05-7d8efc4b5ab1",
+      "createTime": "2026-12-04T17:01:54.764Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "57129235c894855b12d94a2ea15539e924ce7ad5",
+          "message": "update API sources and regenerate",
+          "issues": [
+            "15400"
+          ]
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-discoveryengine",
+      "id": "2f45fb49-ee6e-43d4-b766-0b8396e5ef84",
+      "createTime": "2026-12-04T17:01:54.488Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "57129235c894855b12d94a2ea15539e924ce7ad5",
+          "message": "update API sources and regenerate",
+          "issues": [
+            "15400"
+          ]
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-dataproc",
+      "id": "f107b1ae-f504-4951-9cbb-00cc2bd8e09e",
+      "createTime": "2026-12-04T17:01:54.180Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "57129235c894855b12d94a2ea15539e924ce7ad5",
+          "message": "update API sources and regenerate",
+          "issues": [
+            "15400"
+          ]
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-dataform",
+      "id": "ccc58bbe-331c-4a38-842e-ea4ac07d560c",
+      "createTime": "2026-12-04T17:01:53.900Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "57129235c894855b12d94a2ea15539e924ce7ad5",
+          "message": "update API sources and regenerate",
+          "issues": [
+            "15400"
+          ]
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-compute",
+      "id": "ae4b78ac-3fd6-4e3e-bce6-1f0accf1d01f",
+      "createTime": "2026-12-04T17:01:53.614Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "57129235c894855b12d94a2ea15539e924ce7ad5",
+          "message": "update API sources and regenerate",
+          "issues": [
+            "15400"
+          ]
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-chronicle",
+      "id": "3e172a26-ddad-42c6-8942-2186b6a4f6a3",
+      "createTime": "2026-12-04T17:01:53.380Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "57129235c894855b12d94a2ea15539e924ce7ad5",
+          "message": "update API sources and regenerate",
+          "issues": [
+            "15400"
+          ]
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-chat",
+      "id": "0052d0fa-703f-4496-a605-566a94c386d5",
+      "createTime": "2026-12-04T17:01:53.113Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "57129235c894855b12d94a2ea15539e924ce7ad5",
+          "message": "update API sources and regenerate",
+          "issues": [
+            "15400"
+          ]
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-batch",
+      "id": "efaf0637-6d00-4f4c-aae4-e1e0707b5e24",
+      "createTime": "2026-12-04T17:01:52.852Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "57129235c894855b12d94a2ea15539e924ce7ad5",
+          "message": "update API sources and regenerate",
+          "issues": [
+            "15400"
+          ]
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-auditmanager",
+      "id": "1e5d6f5c-d2f8-4b6e-a2c3-9a2ee63779bd",
+      "createTime": "2026-12-04T17:01:52.609Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "57129235c894855b12d94a2ea15539e924ce7ad5",
+          "message": "update API sources and regenerate",
+          "issues": [
+            "15400"
+          ]
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-apphub",
+      "id": "c25575f4-b9f1-4cf4-af7f-df81f3961a05",
+      "createTime": "2026-12-04T17:01:52.395Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "57129235c894855b12d94a2ea15539e924ce7ad5",
+          "message": "update API sources and regenerate",
+          "issues": [
+            "15400"
+          ]
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-apihub",
+      "id": "a14821a0-6d65-4206-9978-4145f3adfc32",
+      "createTime": "2026-12-04T17:01:52.172Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "57129235c894855b12d94a2ea15539e924ce7ad5",
+          "message": "update API sources and regenerate",
+          "issues": [
+            "15400"
+          ]
+        },
+        {
+          "type": "docs",
+          "sha": "a902eaf5d58fbeb11f473777c73b66106a87fd72",
+          "message": "fix verified broken and wrong-target DevSite Javadoc links",
+          "issues": [
+            "15352"
+          ]
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-aiplatform",
+      "id": "8438de23-9660-4206-aa6d-78c8f03df078",
+      "createTime": "2026-12-04T17:01:51.962Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "57129235c894855b12d94a2ea15539e924ce7ad5",
+          "message": "update API sources and regenerate",
+          "issues": [
+            "15400"
+          ]
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-agentregistry",
+      "id": "bf79a84f-6c72-4397-b645-908cd81d8ab3",
+      "createTime": "2026-12-04T17:01:51.692Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "57129235c894855b12d94a2ea15539e924ce7ad5",
+          "message": "update API sources and regenerate",
+          "issues": [
+            "15400"
+          ]
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-agentidentity",
+      "id": "80e83e47-ff1c-43d2-a521-5fb45eda475c",
+      "createTime": "2026-12-04T17:01:51.460Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "250fa0d7f3c28388ec490b5c8a34def362833223",
+          "message": "add universalledger",
+          "issues": [
+            "15401"
+          ],
+          "scope": "google/cloud/universalledger/v1"
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-universalledger",
+      "id": "fcc4329e-1ede-4d9e-b2d4-b42137aed267",
+      "createTime": "2026-12-04T17:01:51.210Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "e92bda7570710f0bfe46c840e6351696dd5e5eed",
+          "message": "add agentregistryendpoint",
+          "issues": [
+            "15404"
+          ],
+          "scope": "google/cloud/agentregistryendpoint/v1"
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-agentregistryendpoint",
+      "id": "95b1859d-1de6-4252-a8dc-2b3363e87b91",
+      "createTime": "2026-12-04T17:01:51.001Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "fix",
+          "sha": "668fac95320cc8468f9f7d54a60572a052d5e966",
+          "message": "extract SSL TrustStore helpers and validate ProxyHost",
+          "issues": [
+            "15361"
+          ],
+          "scope": "bigquery-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "ac21060794f7edfd33c4d834c9dd5a7f97341f56",
+          "message": "add single-pass URL parser, remove PARSE_CACHE, and validate property keys",
+          "issues": [
+            "15289"
+          ],
+          "scope": "bigquery-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "312e4aaea9679b4afc2af7fb8833cda33bba535e",
+          "message": "gate log writer lifecycle, mask URL secrets, and short-circuit Gate 1",
+          "issues": [
+            "15255"
+          ],
+          "scope": "bigquery-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "35ae16b859ee995aaaa314dcb5d29a9621e36447",
+          "message": "isolate per-connection log levels, directories, and pre-connect routing",
+          "issues": [
+            "15168"
+          ],
+          "scope": "bigquery-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "718e941d7ff1f1778dc7ee4da42a46f1da59b8e5",
+          "message": "replace String log parameter routing with typed ConnectionLogContext",
+          "issues": [
+            "15254"
+          ],
+          "scope": "bigquery-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "a756d9232b98b221dce4f072482b2cf7c81b45ec",
+          "message": "add 1 GiB log file rotation and truncation fallback",
+          "issues": [
+            "15165"
+          ],
+          "scope": "bigquery-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "5ae95587b55ad356d52828bcfe8bf8b7e59ce583",
+          "message": "add cross-process global log lock fallback and interrupt recovery",
+          "issues": [
+            "15253"
+          ],
+          "scope": "bigquery-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "c4fe8296135882e353b610e5b4a85b53bc75a90a",
+          "message": "harden log file creation with 0600/0700 permissions and symlink checks",
+          "issues": [
+            "15112"
+          ],
+          "scope": "bigquery-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "9b7ef2bb9a78369872a088c825f27f152e4d1ce7",
+          "message": "record adoption features once per object",
+          "issues": [
+            "15044"
+          ],
+          "scope": "bigquery-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "cff532d546f2ab53aa216227df08e5352317d676",
+          "message": "enforce JDBC connection pooling lifecycle, state reset, and physical isolation",
+          "issues": [
+            "15202"
+          ],
+          "scope": "bigquery-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "d61b6d32b69004e3d21dd2c145d449dd8b2c1a87",
+          "message": "use loopback binding, PKCE, and state verification in user account OAuth flow",
+          "issues": [
+            "15241"
+          ],
+          "scope": "bigquery-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "15310aef8e614c6f8c1d499402ee73256420c087",
+          "message": "honor GOOGLE_CLOUD_UNIVERSE_DOMAIN and preserve credential universe_domain",
+          "issues": [
+            "15211"
+          ],
+          "scope": "bigquery-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "25eebb677af4bf4b057fd867c620a0212ad8432c",
+          "message": "bound BigDecimal scale in epoch-decimal timestamp parsing",
+          "issues": [
+            "15218"
+          ],
+          "scope": "bigquery-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "a9482ac51c033e7efc64b1c0bd79b2d3769f9d59",
+          "message": "use iterative SQL LIKE matcher and escape-aware wildcard checks in DatabaseMetaData",
+          "issues": [
+            "15104"
+          ],
+          "scope": "bigquery-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "ef03da268b5d59fe22464292d7ddf3b7739d0b05",
+          "message": "skip Conscrypt socket setup when Conscrypt is unavailable",
+          "issues": [
+            "15140",
+            "15052"
+          ],
+          "scope": "bigquery-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "12edf41e558654e7345441463af9ccf5a7d7c04f",
+          "message": "bind table parameter in DatabaseMetaData.getExportedKeys",
+          "issues": [
+            "15096"
+          ],
+          "scope": "bigquery-jdbc"
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-bigquery-jdbc",
+      "id": "33947168-aa64-45d9-a3b9-1463caaa2b5c",
+      "createTime": "2026-12-04T17:01:50.769Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "fix",
+          "sha": "961764f619e17fadda97da4500f63124e6db426a",
+          "message": "derive default JWT audience from resolved universe domain",
+          "issues": [
+            "15422"
+          ],
+          "scope": "bigtable"
+        },
+        {
+          "type": "fix",
+          "sha": "97b8c78e4476218ba2abffc54bb4760aaa57ff58",
+          "message": "validate universe domain on client initialization",
+          "issues": [
+            "15399"
+          ],
+          "scope": "bigtable"
+        },
+        {
+          "type": "feat",
+          "sha": "57129235c894855b12d94a2ea15539e924ce7ad5",
+          "message": "update API sources and regenerate",
+          "issues": [
+            "15400"
+          ]
+        },
+        {
+          "type": "fix",
+          "sha": "b9d0c2b7fb44943549b0c2e10d948750d5a994ec",
+          "message": "preserve user metrics and tracer factory on sessions path when internal metrics are disabled",
+          "issues": [
+            "15296"
+          ],
+          "scope": "bigtable"
+        },
+        {
+          "type": "fix",
+          "sha": "571a013054c628e3ecc039c0729c1a58490d3bee",
+          "message": "delegate MaterializedView/LogicalView toString() to proto and fix list*ViewsTest",
+          "issues": [
+            "15243"
+          ],
+          "scope": "bigtable"
+        },
+        {
+          "type": "fix",
+          "sha": "2b00c9e9f8f0e557f4ebdeaf0427b1cb322c66a8",
+          "message": "ignore blank client-config-override and enforce IT protocol",
+          "issues": [
+            "15206"
+          ],
+          "scope": "bigtable"
+        },
+        {
+          "type": "fix",
+          "sha": "c39e7da6a4b113b5aea8f23b55e31f2fb9119487",
+          "message": "fix admin client setup and stale instance deletion in StaleResourceCleaner",
+          "issues": [
+            "15162"
+          ],
+          "scope": "bigtable"
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-bigtable",
+      "id": "0a910a50-d16f-451a-90da-2396759fe5a5",
+      "createTime": "2026-12-04T17:01:50.536Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "fix",
+          "sha": "bb5d30c645c6f7ecd8e83af923b58314730cf99f",
+          "message": "omit credentials and quota project on signed URL uploads",
+          "issues": [
+            "15132"
+          ],
+          "scope": "storage"
+        },
+        {
+          "type": "fix",
+          "sha": "40602738437b1204fb0e5602fa0753f0118c261a",
+          "message": "resolve GrpcStorageOptions default host from the configured universe domain",
+          "issues": [
+            "15238"
+          ],
+          "scope": "storage"
+        },
+        {
+          "type": "fix",
+          "sha": "9cfd31bca9c589e6f8f550aa3297c2448e7e4714",
+          "message": "resolve storage universe domain from GOOGLE_CLOUD_UNIVERSE_DOMAIN for HTTP host and URL signingiverse domain",
+          "issues": [
+            "15235"
+          ],
+          "scope": "storage"
+        },
+        {
+          "type": "fix",
+          "sha": "87e715eba1050211c11eb205a02a25da11d169a3",
+          "message": "use client credentials and universe domain for metrics",
+          "issues": [
+            "15193"
+          ],
+          "scope": "storage"
+        },
+        {
+          "type": "fix",
+          "sha": "3eaa313c5385927dc1ef7ce4adfb8963d42f73af",
+          "message": "resolve HttpStorageOptions default host from the universe domain on build()",
+          "issues": [
+            "15222"
+          ],
+          "scope": "storage"
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-storage",
+      "id": "bfd467ab-7c64-4747-8c3f-3ff139ef999d",
+      "createTime": "2026-12-04T17:01:50.302Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "825867da7c709db1e96e8313d2d99e6b787c7ae5",
+          "message": "Added support for window functions in Pipelines",
+          "issues": [
+            "14504"
+          ],
+          "scope": "firestore"
+        },
+        {
+          "type": "fix",
+          "sha": "e82b3dd71c22c34dd2237edf6b8a4e444fa5f048",
+          "message": "propagate universe domain and resolve default endpoint",
+          "issues": [
+            "15174"
+          ],
+          "scope": "firestore"
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-firestore",
+      "id": "c8df0c4f-3f94-4ccf-b34e-0190aa92fee2",
+      "createTime": "2026-12-04T17:01:50.080Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "fix",
+          "sha": "4e7166933dac60faf34661bee05351af811ea23a",
+          "message": "inherit universe domain and fail fast in CAB builders",
+          "issues": [
+            "15172"
+          ],
+          "scope": "auth"
+        },
+        {
+          "type": "docs",
+          "sha": "97cc4e8ed3a59944ab1a51179ec384becbba99be",
+          "message": "fix broken Javadoc snippets in IdToken, Jwt, and Impersonated credentials",
+          "issues": [
+            "15425"
+          ],
+          "scope": "auth"
+        },
+        {
+          "type": "docs",
+          "sha": "bfeca65d253cac56f40fca28cde8d8092ba1f346",
+          "message": "add missing class Javadocs, update fromStream type lists, and fix typos",
+          "issues": [
+            "15314"
+          ],
+          "scope": "auth"
+        },
+        {
+          "type": "docs",
+          "sha": "790e71223bbd2004a8b83c4741bf1e3250ea426a",
+          "message": "fix invalid Javadoc tags, raw backticks, broken links, and dropped comments",
+          "issues": [
+            "15311"
+          ],
+          "scope": "auth"
+        },
+        {
+          "type": "docs",
+          "sha": "a902eaf5d58fbeb11f473777c73b66106a87fd72",
+          "message": "fix verified broken and wrong-target DevSite Javadoc links",
+          "issues": [
+            "15352"
+          ]
+        },
+        {
+          "type": "docs",
+          "sha": "4ae2222ac360f288156b229eec9385096dd6d096",
+          "message": "remove internal shortlink and update dead or legacy URLs",
+          "issues": [
+            "15312"
+          ],
+          "scope": "auth"
+        },
+        {
+          "type": "docs",
+          "sha": "d387cc0466182a2497af2588c5f3a3172ee15e60",
+          "message": "fix README links, BOM license, and repo metadata URLs",
+          "issues": [
+            "15313"
+          ],
+          "scope": "auth"
+        },
+        {
+          "type": "docs",
+          "sha": "fb6941c8321c1eec63d6d9e4f2a8c0c3332936ef",
+          "message": "add DEVELOPMENT.md guide for test certificates",
+          "issues": [
+            "15306",
+            "12581"
+          ],
+          "scope": "auth"
+        },
+        {
+          "type": "fix",
+          "sha": "63e5fc1d98c6f3638300f95d9a709f913d887892",
+          "message": "send IAM Credentials calls over mTLS for certificate-bound agent identity tokens",
+          "issues": [
+            "15027"
+          ],
+          "scope": "auth"
+        },
+        {
+          "type": "fix",
+          "sha": "a46429d871e3a4d0451b55acdba6ce89a178f4f0",
+          "message": "reject non-default universe refreshes for ServiceAccountCredentials and UserCredentials",
+          "issues": [
+            "15245"
+          ],
+          "scope": "auth"
+        },
+        {
+          "type": "fix",
+          "sha": "c33b2d1062e33637e4f865351e6917539f42ad95",
+          "message": "skip universe domain validation for ApiKeyCredentials",
+          "issues": [],
+          "scope": "gax"
+        },
+        {
+          "type": "fix",
+          "sha": "c33b2d1062e33637e4f865351e6917539f42ad95",
+          "message": "skip universe domain validation for ApiKeyCredentials",
+          "issues": [],
+          "scope": "core"
+        },
+        {
+          "type": "fix",
+          "sha": "cadc868d89f67218651a29c76f7c20d884210ad0",
+          "message": "honor universe_domain and iamEndpointOverride in ImpersonatedCredentials",
+          "issues": [
+            "15201"
+          ],
+          "scope": "auth"
+        },
+        {
+          "type": "fix",
+          "sha": "01e8b1faece1c1bd755a572293d421bd8cd2f2d0",
+          "message": "mask access_boundary_session_key in SLF4J logs",
+          "issues": [
+            "15221"
+          ],
+          "scope": "auth"
+        },
+        {
+          "type": "feat",
+          "sha": "0256e16c4d1c37f81440e5cb10962f4a8a6030d6",
+          "message": "support universeDomain in OAuth2CredentialsWithRefresh",
+          "issues": [
+            "15180"
+          ],
+          "scope": "auth"
+        },
+        {
+          "type": "docs",
+          "sha": "f9c5fa26d2a8a3fca096a092b3e03a17652871a7",
+          "message": "document default universe domain on access token constructors",
+          "issues": [
+            "15217"
+          ],
+          "scope": "auth"
+        },
+        {
+          "type": "fix",
+          "sha": "7dff1eab89d018158863c127111ad81b7403c01a",
+          "message": "propagate universeDomain to JwtCredentials from service account credentials",
+          "issues": [
+            "15189"
+          ],
+          "scope": "auth"
+        },
+        {
+          "type": "fix",
+          "sha": "0f1c8abab6f4d2e355d1194abdc8ad76dd64a86a",
+          "message": "preserve serialization compatibility in JwtCredentials",
+          "issues": [
+            "15190"
+          ],
+          "scope": "auth"
+        },
+        {
+          "type": "feat",
+          "sha": "ec8c96a9122e974886bc257474202e57bd64c473",
+          "message": "support universeDomain in JwtCredentials",
+          "issues": [
+            "15176"
+          ],
+          "scope": "auth"
+        },
+        {
+          "type": "fix",
+          "sha": "c7898250a7eea383424dfb0d164fcd82b41dda7d",
+          "message": "delegate getUniverseDomain in IdTokenCredentials",
+          "issues": [
+            "15173"
+          ],
+          "scope": "auth"
+        },
+        {
+          "type": "fix",
+          "sha": "52e0fc86a86ffda3f05654750ebe9cb1b0650f10",
+          "message": "require an explicit revoke URI in UserAuthorizer with a custom token server",
+          "issues": [
+            "15160"
+          ],
+          "scope": "auth"
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.auth:google-auth-library",
+      "id": "f03eceea-c0c2-4f30-8b92-592d46f432fc",
+      "createTime": "2026-12-04T17:01:49.837Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "fix",
+          "sha": "8823d6ba09c0b34c31ba7f2ed539faddf9854d00",
+          "message": "reset auto-generated channelProvider on toBuilder mutations",
+          "issues": [
+            "15415"
+          ],
+          "scope": "datastore"
+        },
+        {
+          "type": "fix",
+          "sha": "43544ea60ff01150442db32bfb44dd99aea10316",
+          "message": "reset transport-default host when switching transport via toBuilder",
+          "issues": [
+            "15414"
+          ],
+          "scope": "datastore"
+        },
+        {
+          "type": "fix",
+          "sha": "b535074fd27760d37fb1a5f85244ca94ff77058b",
+          "message": "avoid DNS lookup for default host in isLocalHost",
+          "issues": [
+            "15413"
+          ],
+          "scope": "datastore"
+        },
+        {
+          "type": "docs",
+          "sha": "a902eaf5d58fbeb11f473777c73b66106a87fd72",
+          "message": "fix verified broken and wrong-target DevSite Javadoc links",
+          "issues": [
+            "15352"
+          ]
+        },
+        {
+          "type": "fix",
+          "sha": "c33b2d1062e33637e4f865351e6917539f42ad95",
+          "message": "skip universe domain validation for ApiKeyCredentials",
+          "issues": [],
+          "scope": "gax"
+        },
+        {
+          "type": "fix",
+          "sha": "c33b2d1062e33637e4f865351e6917539f42ad95",
+          "message": "skip universe domain validation for ApiKeyCredentials",
+          "issues": [],
+          "scope": "core"
+        },
+        {
+          "type": "docs",
+          "sha": "39ba0d41400eda7b1c38735b9f16655f7f5b45a1",
+          "message": "fix broken GitHub links and update legacy documentation URLs",
+          "issues": [
+            "15152"
+          ],
+          "scope": "datastore"
+        },
+        {
+          "type": "docs",
+          "sha": "0b2cb50ef225642f3cdb26647e187a72267d66c5",
+          "message": "replace legacy App Engine query documentation URLs",
+          "issues": [
+            "15151"
+          ],
+          "scope": "datastore"
+        },
+        {
+          "type": "fix",
+          "sha": "5b56362e8cb20fe493e6bd7b45c7d2514dc606f6",
+          "message": "propagate universeDomain to DatastoreCloudMonitoringExporter",
+          "issues": [
+            "15159"
+          ],
+          "scope": "datastore"
+        },
+        {
+          "type": "fix",
+          "sha": "a3288954530acf7d24d662ce7d66f158421d25d9",
+          "message": "propagate universe domain and resolve default endpoint",
+          "issues": [
+            "15137"
+          ],
+          "scope": "datastore"
+        }
+      ],
+      "version": "1.98.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-datastore",
+      "id": "d660842b-039a-4edb-8b1d-77b2441bb53f",
+      "createTime": "2026-12-04T17:01:49.525Z"
+    },
+    {
+      "changes": [
+        {
           "type": "feat",
           "sha": "950b81bb0fd858a61e597be671cf4f16bc199977",
           "message": "adds BigQuery graph integration to DatabaseMetadata methods",
@@ -374455,5 +375966,5 @@
       "createTime": "2026-02-25T17:30:12.355Z"
     }
   ],
-  "updateTime": "2026-11-12T23:34:04.830Z"
+  "updateTime": "2026-12-04T17:01:58.088Z"
 }

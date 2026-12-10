@@ -24,8 +24,9 @@ import java.io.Serializable;
 import java.util.Map;
 
 /**
- * A Google Cloud Datastore query. For usage examples see {@link GqlQuery}, {@link StructuredQuery}
- * and {@link AggregationQuery}.
+ * A Google Cloud Datastore query. For usage examples see {@link com.google.cloud.datastore.GqlQuery
+ * GqlQuery}, {@link StructuredQuery} and {@link com.google.cloud.datastore.AggregationQuery
+ * AggregationQuery}.
  *
  * <p>Note that queries require proper indexing. See <a
  * href="https://docs.cloud.google.com/datastore/docs/tools/indexconfig">Cloud Datastore Index
@@ -173,7 +174,7 @@ public abstract class Query<V> implements Serializable {
   }
 
   /**
-   * Returns a new {@link GqlQuery} builder.
+   * Returns a new {@link com.google.cloud.datastore.GqlQuery GqlQuery} builder.
    *
    * <p>Example of creating and running a GQL query.
    *
@@ -193,7 +194,7 @@ public abstract class Query<V> implements Serializable {
   }
 
   /**
-   * Returns a new {@link GqlQuery} builder.
+   * Returns a new {@link com.google.cloud.datastore.GqlQuery GqlQuery} builder.
    *
    * <p>Example of creating and running a typed GQL query.
    *
@@ -265,9 +266,10 @@ public abstract class Query<V> implements Serializable {
   }
 
   /**
-   * Returns a new {@link AggregationQuery} builder.
+   * Returns a new {@link com.google.cloud.datastore.AggregationQuery AggregationQuery} builder.
    *
-   * <p>Example of creating and running an {@link AggregationQuery}.
+   * <p>Example of creating and running an {@link com.google.cloud.datastore.AggregationQuery
+   * AggregationQuery}.
    *
    * <p>{@link StructuredQuery} example:
    *
@@ -283,7 +285,7 @@ public abstract class Query<V> implements Serializable {
    * // Use aggregationResults
    * }</pre>
    *
-   * <p>{@link GqlQuery} example:
+   * <p>{@link com.google.cloud.datastore.GqlQuery GqlQuery} example:
    *
    * <pre>{@code
    * GqlQuery<?> selectAllGqlQuery = Query.newGqlQueryBuilder(

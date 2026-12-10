@@ -13,7 +13,8 @@
   <parent>
     <groupId>com.google.cloud</groupId>
     <artifactId>google-cloud-shared-config</artifactId>
-    <version>1.17.0</version>
+    <version>1.28.0</version><!-- {x-version-update:google-cloud-shared-config:current} -->
+    <relativePath>../java-shared-config/java-shared-config/pom.xml</relativePath>
   </parent>
 
   <properties>
@@ -35,7 +36,7 @@
       <dependency>
         <groupId>com.google.cloud</groupId>
         <artifactId>google-cloud-shared-dependencies</artifactId>
-        <version>3.73.0</version><!-- {x-version-update:google-cloud-shared-dependencies:current} -->
+        <version>3.74.0</version><!-- {x-version-update:google-cloud-shared-dependencies:current} -->
         <type>pom</type>
         <scope>import</scope>
       </dependency>

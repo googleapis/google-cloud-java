@@ -46,7 +46,6 @@ import com.google.api.client.json.JsonObjectParser;
 import com.google.api.client.util.GenericData;
 import com.google.auth.CredentialTypeForMetrics;
 import com.google.auth.Credentials;
-import com.google.auth.Retryable;
 import com.google.auth.ServiceAccountSigner;
 import com.google.auth.http.HttpTransportFactory;
 import com.google.auth.oauth2.MetricsUtils.RequestType;
@@ -146,7 +145,8 @@ public class ComputeEngineCredentials extends GoogleCredentials
    *
    * <p>{@link GoogleAuthTransport} specifies how to authenticate to Google APIs.
    *
-   * <p>Behavior of setting {@link GoogleAuthTransport} / {@link BindingEnforcement}:
+   * <p>Behavior of setting {@link GoogleAuthTransport} / {@link
+   * ComputeEngineCredentials.BindingEnforcement}:
    *
    * <p>MTLS-bound token where binding enforcement depends on IAM policy: MTLS / IAM_POLICY
    *
@@ -176,7 +176,8 @@ public class ComputeEngineCredentials extends GoogleCredentials
    *
    * <p>{@link BindingEnforcement} specifies how binding info in tokens will be enforced.
    *
-   * <p>Behavior of setting {@link GoogleAuthTransport} / {@link BindingEnforcement}:
+   * <p>Behavior of setting {@link ComputeEngineCredentials.GoogleAuthTransport} / {@link
+   * BindingEnforcement}:
    *
    * <p>MTLS-bound token where binding enforcement depends on IAM policy: MTLS / {}, {} /
    * IAM_POLICY, MTLS / IAM_POLICY
@@ -303,8 +304,8 @@ public class ComputeEngineCredentials extends GoogleCredentials
    * <p>Any above value is cached for the credential lifetime.
    *
    * @throws IOException if a call to GCE metadata service was unsuccessful. Check if exception
-   *     implements the {@link Retryable} and {@code isRetryable()} will return true if the
-   *     operation may be retried.
+   *     implements the {@link com.google.auth.Retryable Retryable} and {@code isRetryable()} will
+   *     return true if the operation may be retried.
    * @return string representing a universe domain in the format some-domain.xyz
    */
   @Override
@@ -495,13 +496,13 @@ public class ComputeEngineCredentials extends GoogleCredentials
    *
    * @param targetAudience the aud: field the IdToken should include
    * @param options list of Credential specific options for the token. For example, an IDToken for a
-   *     ComputeEngineCredential could have the full formatted claims returned if
-   *     IdTokenProvider.Option.FORMAT_FULL) is provided as a list option. Valid option values are:
+   *     {@link ComputeEngineCredentials} could have the full formatted claims returned if {@link
+   *     IdTokenProvider.Option#FORMAT_FULL} is provided as a list option. Valid option values are:
    *     <br>
-   *     IdTokenProvider.Option.FORMAT_FULL<br>
-   *     IdTokenProvider.Option.LICENSES_TRUE<br>
-   *     IdTokenProvider.Option.DISABLE_BOUND_ID_TOKEN (request an ID token that is not bound to the
-   *     agent identity certificate)<br>
+   *     {@link IdTokenProvider.Option#FORMAT_FULL}<br>
+   *     {@link IdTokenProvider.Option#LICENSES_TRUE}<br>
+   *     {@link IdTokenProvider.Option#DISABLE_BOUND_ID_TOKEN} (request an ID token that is not
+   *     bound to the agent identity certificate)<br>
    *     If no options are set, the defaults are "&amp;format=standard&amp;licenses=false"
    * @throws IOException if the attempt to get an IdToken failed
    * @return IdToken object which includes the raw id_token, JsonWebSignature
@@ -570,7 +571,11 @@ public class ComputeEngineCredentials extends GoogleCredentials
   }
 
   private HttpRequest buildMetadataRequest(String url) throws IOException {
-    return transportFactory.create().createRequestFactory().buildGetRequest(new GenericUrl(url));
+    return transportFactory
+        .create()
+        .createRequestFactory()
+        .buildGetRequest(new GenericUrl(url))
+        .setFollowRedirects(false);
   }
 
   private HttpRequest buildBoundTokenRequest(String url, String boundTokenPayload)
@@ -582,7 +587,8 @@ public class ComputeEngineCredentials extends GoogleCredentials
     return transportFactory
         .create()
         .createRequestFactory()
-        .buildPostRequest(new GenericUrl(url), content);
+        .buildPostRequest(new GenericUrl(url), content)
+        .setFollowRedirects(false);
   }
 
   private HttpResponse getMetadataResponse(
@@ -722,7 +728,11 @@ public class ComputeEngineCredentials extends GoogleCredentials
     for (int i = 1; i <= MAX_COMPUTE_PING_TRIES; ++i) {
       try {
         HttpRequest request =
-            transportFactory.create().createRequestFactory().buildGetRequest(tokenUrl);
+            transportFactory
+                .create()
+                .createRequestFactory()
+                .buildGetRequest(tokenUrl)
+                .setFollowRedirects(false);
         // Disable automatic logging by google-http-java-client. This is a ping request
         // and does not need to be logged by LoggingUtils.
         request.setLoggingEnabled(false);
@@ -746,7 +756,7 @@ public class ComputeEngineCredentials extends GoogleCredentials
       } catch (IOException e) {
         if (e instanceof HttpResponseException) {
           int statusCode = ((HttpResponseException) e).getStatusCode();
-          if (statusCode >= 400 && statusCode < 500) {
+          if (HttpStatusCodes.isRedirect(statusCode) || (statusCode >= 400 && statusCode < 500)) {
             return false;
           }
         }

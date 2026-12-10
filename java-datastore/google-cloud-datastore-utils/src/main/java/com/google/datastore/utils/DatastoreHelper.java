@@ -311,6 +311,7 @@ public final class DatastoreHelper {
       GenericUrl projectIdUrl =
           new GenericUrl("http://metadata/computeMetadata/v1/project/project-id");
       HttpRequest request = transport.createRequestFactory().buildGetRequest(projectIdUrl);
+      request.setFollowRedirects(false);
       request.getHeaders().set("Metadata-Flavor", "Google");
       String result = request.execute().parseAsString();
       projectIdFromComputeEngine.set(result);
@@ -387,8 +388,10 @@ public final class DatastoreHelper {
   /**
    * Gets a {@link com.google.datastore.utils.QuerySplitter}.
    *
-   * <p>The returned {@link com.google.datastore.utils.QuerySplitter#getSplits} cannot accept a
-   * query that contains inequality filters, a sort filter, or a missing kind.
+   * <p>The returned {@link
+   * QuerySplitter#getSplits(com.google.datastore.v1.Query,PartitionId,int,Datastore)
+   * QuerySplitter#getSplits} cannot accept a query that contains inequality filters, a sort filter,
+   * or a missing kind.
    */
   public static QuerySplitter getQuerySplitter() {
     return com.google.datastore.utils.QuerySplitterImpl.INSTANCE;

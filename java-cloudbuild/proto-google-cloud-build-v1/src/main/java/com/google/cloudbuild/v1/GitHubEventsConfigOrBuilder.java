@@ -36,7 +36,7 @@ public interface GitHubEventsConfigOrBuilder
    * <code>int64 installation_id = 1 [deprecated = true];</code>
    *
    * @deprecated google.devtools.cloudbuild.v1.GitHubEventsConfig.installation_id is deprecated. See
-   *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=2150
+   *     google/devtools/cloudbuild/v1/cloudbuild.proto;l=2815
    * @return The installationId.
    */
   @java.lang.Deprecated
@@ -173,6 +173,38 @@ public interface GitHubEventsConfigOrBuilder
    * <code>.google.devtools.cloudbuild.v1.PushFilter push = 5;</code>
    */
   com.google.cloudbuild.v1.PushFilterOrBuilder getPushOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
+   * The resource name of the github enterprise config that should be
+   * applied to this installation.
+   * For example:
+   * "projects/{$project_id}/locations/{$location_id}/githubEnterpriseConfigs/{$config_id}"
+   * </pre>
+   *
+   * <code>string enterprise_config_resource_name = 10;</code>
+   *
+   * @return The enterpriseConfigResourceName.
+   */
+  java.lang.String getEnterpriseConfigResourceName();
+
+  /**
+   *
+   *
+   * <pre>
+   * The resource name of the github enterprise config that should be
+   * applied to this installation.
+   * For example:
+   * "projects/{$project_id}/locations/{$location_id}/githubEnterpriseConfigs/{$config_id}"
+   * </pre>
+   *
+   * <code>string enterprise_config_resource_name = 10;</code>
+   *
+   * @return The bytes for enterpriseConfigResourceName.
+   */
+  com.google.protobuf.ByteString getEnterpriseConfigResourceNameBytes();
 
   com.google.cloudbuild.v1.GitHubEventsConfig.EventCase getEventCase();
 }
