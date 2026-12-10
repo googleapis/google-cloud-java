@@ -1277,6 +1277,7 @@ public class HttpStorageRpc implements StorageRpc {
       }
       String location = response.getHeaders().getLocation();
       response.disconnect();
+      ResumableSessionUriValidator.validate(location, this.options.getHost());
       return location;
     } catch (IOException ex) {
       span.setStatus(Status.UNKNOWN.withDescription(ex.getMessage()));
@@ -1313,6 +1314,8 @@ public class HttpStorageRpc implements StorageRpc {
       }
       String location = response.getHeaders().getLocation();
       response.disconnect();
+      ResumableSessionUriValidator.validateForSignedUrl(
+          location, signedURL, this.options.getHost());
       return location;
     } catch (IOException ex) {
       span.setStatus(Status.UNKNOWN.withDescription(ex.getMessage()));
