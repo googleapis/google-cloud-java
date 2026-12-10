@@ -30,7 +30,6 @@
 
 package com.google.api.gax.httpjson;
 
-import static org.junit.jupiter.api.Assumptions.assumeFalse;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
@@ -41,19 +40,16 @@ import static org.mockito.Mockito.when;
 import com.google.api.gax.httpjson.ApiMethodDescriptor.MethodType;
 import com.google.api.gax.logging.LoggingUtils;
 import java.util.Map;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.condition.EnabledIf;
 import org.mockito.ArgumentCaptor;
-import org.mockito.Mock;
 import org.mockito.Mockito;
-import org.mockito.junit.jupiter.MockitoExtension;
 
-@ExtendWith(MockitoExtension.class)
 class HttpJsonLoggingInterceptorTest {
 
-  @Mock private ManagedHttpJsonChannel channel;
-
-  @Mock private HttpJsonClientCall<String, Integer> call;
+  private ManagedHttpJsonChannel channel;
+  private HttpJsonClientCall<String, Integer> call;
 
   @SuppressWarnings("unchecked")
   private static final ApiMethodDescriptor<String, Integer> method =
@@ -68,9 +64,22 @@ class HttpJsonLoggingInterceptorTest {
               mock(HttpResponseParser.class, Mockito.withSettings().withoutAnnotations()))
           .build();
 
+  // Uses withoutAnnotations() because JSpecify @NullMarked fails under Mockito on Java 8.
+  @SuppressWarnings("unchecked")
+  @BeforeEach
+  void setUp() {
+    channel = mock(ManagedHttpJsonChannel.class, Mockito.withSettings().withoutAnnotations());
+    call = mock(HttpJsonClientCall.class, Mockito.withSettings().withoutAnnotations());
+  }
+
+  // Uses EnabledIf instead of JUnit Assumptions to avoid org.opentest4j on Bazel classpath.
+  static boolean isLoggingDisabled() {
+    return !LoggingUtils.isLoggingEnabled();
+  }
+
   @Test
+  @EnabledIf(value = "isLoggingDisabled", disabledReason = "GOOGLE_SDK_JAVA_LOGGING is set")
   void testInterceptor_loggingDisabled_doesNotCopyRequestHeaders() {
-    assumeFalse(LoggingUtils.isLoggingEnabled(), "GOOGLE_SDK_JAVA_LOGGING is set");
     @SuppressWarnings("unchecked")
     Map<String, Object> requestHeadersMap = mock(Map.class);
     HttpJsonMetadata requestHeaders =
@@ -82,8 +91,8 @@ class HttpJsonLoggingInterceptorTest {
   }
 
   @Test
+  @EnabledIf(value = "isLoggingDisabled", disabledReason = "GOOGLE_SDK_JAVA_LOGGING is set")
   void testInterceptor_loggingDisabled_doesNotCopyResponseHeaders() {
-    assumeFalse(LoggingUtils.isLoggingEnabled(), "GOOGLE_SDK_JAVA_LOGGING is set");
     @SuppressWarnings("unchecked")
     Map<String, Object> responseHeadersMap = mock(Map.class);
     HttpJsonMetadata responseHeaders =
@@ -97,11 +106,11 @@ class HttpJsonLoggingInterceptorTest {
   }
 
   @Test
+  @EnabledIf(value = "isLoggingDisabled", disabledReason = "GOOGLE_SDK_JAVA_LOGGING is set")
   void testInterceptor_loggingDisabled_forwardsOnClose() {
-    assumeFalse(LoggingUtils.isLoggingEnabled(), "GOOGLE_SDK_JAVA_LOGGING is set");
     @SuppressWarnings("unchecked")
     HttpJsonClientCall.Listener<Integer> downstreamListener =
-        mock(HttpJsonClientCall.Listener.class);
+        mock(HttpJsonClientCall.Listener.class, Mockito.withSettings().withoutAnnotations());
     HttpJsonMetadata trailers = HttpJsonMetadata.newBuilder().build();
 
     HttpJsonClientCall.Listener<Integer> listener = startInterceptedCall(downstreamListener);
