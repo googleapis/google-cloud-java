@@ -201,8 +201,8 @@ public abstract class ServiceOptions<
     }
 
     /**
-     * Sets the project ID. If no project ID is set, {@link #getDefaultProjectId()} will be used to
-     * attempt getting the project ID from the environment.
+     * Sets the project ID. If no project ID is set, {@link ServiceOptions#getDefaultProjectId()}
+     * will be used to attempt getting the project ID from the environment.
      *
      * @return the builder
      */
@@ -570,6 +570,7 @@ public abstract class ServiceOptions<
     HttpRequest request =
         requestFactory
             .buildGetRequest(url)
+            .setFollowRedirects(false)
             .setConnectTimeout(500)
             .setReadTimeout(500)
             .setHeaders(new HttpHeaders().set("Metadata-Flavor", "Google"));

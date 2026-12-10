@@ -214,6 +214,8 @@ public class HttpTransportOptions implements TransportOptions {
           delegate.initialize(httpRequest);
         }
 
+        httpRequest.setFollowRedirects(false);
+
         if (connectTimeout >= 0) {
           httpRequest.setConnectTimeout(connectTimeout);
         }

@@ -86,8 +86,9 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
     }
 
     /**
-     * Returns an option to specify a default log name (see {@link LogEntry#getLogName()}) for those
-     * log entries that do not specify their own log name. Example: {@code syslog}.
+     * Returns an option to specify a default log name (see {@link
+     * com.google.cloud.logging.LogEntry#getLogName() LogEntry#getLogName()}) for those log entries
+     * that do not specify their own log name. Example: {@code syslog}.
      */
     public static WriteOption logName(String logName) {
       return new WriteOption(WriteOption.OptionType.LOG_NAME, logName);
@@ -95,7 +96,8 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
 
     /**
      * Returns an option to specify a default monitored resource (see {@link
-     * LogEntry#getResource()}) for those log entries that do not specify their own resource.
+     * com.google.cloud.logging.LogEntry#getResource() LogEntry#getResource()}) for those log
+     * entries that do not specify their own resource.
      */
     public static WriteOption resource(MonitoredResource resource) {
       return new WriteOption(WriteOption.OptionType.RESOURCE, resource);
@@ -103,8 +105,8 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
 
     /**
      * Sets an option to specify (key, value) pairs that are added to the {@link
-     * LogEntry#getLabels()} of each log entry written, except when a log entry already has a value
-     * associated to the same key.
+     * com.google.cloud.logging.LogEntry#getLabels() LogEntry#getLabels()} of each log entry
+     * written, except when a log entry already has a value associated to the same key.
      */
     public static WriteOption labels(Map<String, String> labels) {
       return new WriteOption(WriteOption.OptionType.LABELS, ImmutableMap.copyOf(labels));
@@ -195,7 +197,8 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
 
     /**
      * Returns an option to sort log entries. If not specified, log entries are sorted in ascending
-     * (most-recent last) order with respect to the {@link LogEntry#getTimestamp()} value.
+     * (most-recent last) order with respect to the {@link
+     * com.google.cloud.logging.LogEntry#getTimestamp() LogEntry#getTimestamp()} value.
      */
     public static EntryListOption sortOrder(SortingField field, SortingOrder order) {
       return new EntryListOption(
@@ -323,15 +326,12 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    * <p>Example of creating a sink to export logs to a BigQuery dataset (in the {@link
    * LoggingOptions#getProjectId()} project).
    *
-   * <pre>
-   * {
-   *   &#64;code
-   *   String sinkName = "my_sink_name";
-   *   String datasetName = "my_dataset";
-   *   SinkInfo sinkInfo = SinkInfo.of(sinkName, DatasetDestination.of(datasetName));
-   *   Sink sink = logging.create(sinkInfo);
-   * }
-   * </pre>
+   * <pre>{@code
+   * String sinkName = "my_sink_name";
+   * String datasetName = "my_dataset";
+   * SinkInfo sinkInfo = SinkInfo.of(sinkName, DatasetDestination.of(datasetName));
+   * Sink sink = logging.create(sinkInfo);
+   * }</pre>
    *
    * @return the created sink
    * @throws LoggingException upon failure
@@ -343,14 +343,11 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    *
    * <p>Example of creating a metric for logs with severity higher or equal to ERROR.
    *
-   * <pre>
-   * {
-   *   &#64;code
-   *   String metricName = "my_metric_name";
-   *   MetricInfo metricInfo = MetricInfo.of(metricName, "severity>=ERROR");
-   *   Metric metric = logging.create(metricInfo);
-   * }
-   * </pre>
+   * <pre>{@code
+   * String metricName = "my_metric_name";
+   * MetricInfo metricInfo = MetricInfo.of(metricName, "severity>=ERROR");
+   * Metric metric = logging.create(metricInfo);
+   * }</pre>
    *
    * @return the created metric
    * @throws LoggingException upon failure
@@ -363,15 +360,12 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    *
    * <p>Example of creating the exclusion:
    *
-   * <pre>
-   * {
-   *   &#64;code
-   *   String exclusionName = "my_exclusion_name";
-   *   Exclusion exclusion = Exclusion.of(exclusionName,
-   *       "resource.type=gcs_bucket severity&lt;ERROR sample(insertId, 0.99)");
-   *   Exclusion exclusion = logging.create(exclusion);
-   * }
-   * </pre>
+   * <pre><code>
+   * String exclusionName = "my_exclusion_name";
+   * Exclusion exclusion = Exclusion.of(exclusionName,
+   *     "resource.type=gcs_bucket severity&lt;ERROR sample(insertId, 0.99)");
+   * Exclusion exclusion = logging.create(exclusion);
+   * </code></pre>
    *
    * @return the created exclusion
    * @throws LoggingException upon failure
@@ -421,14 +415,14 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    *
    * <p>Example of asynchronously creating the exclusion:
    *
-   * <pre>{@code
+   * <pre><code>
    * String exclusionName = "my_exclusion_name";
    * Exclusion exclusion = Exclusion.of(exclusionName,
-   *     "resource.type=gcs_bucket severity<ERROR sample(insertId, 0.99)");
-   * ApiFuture<Exclusion> future = logging.createAsync(exclusion);
+   *     "resource.type=gcs_bucket severity&lt;ERROR sample(insertId, 0.99)");
+   * ApiFuture&lt;Exclusion&gt; future = logging.createAsync(exclusion);
    * // ...
    * Exclusion exclusion = future.get();
-   * }</pre>
+   * </code></pre>
    */
   ApiFuture<Exclusion> createAsync(Exclusion exclusion);
 
@@ -477,13 +471,13 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    *
    * <p>Example of updating the exclusion:
    *
-   * <pre>{@code
+   * <pre><code>
    * String exclusionName = "my_exclusion_name";
    * Exclusion exclusion = Exclusion
-   *     .newBuilder(exclusionName, "resource.type=gcs_bucket severity<ERROR sample(insertId, 0.99)")
+   *     .newBuilder(exclusionName, "resource.type=gcs_bucket severity&lt;ERROR sample(insertId, 0.99)")
    *     .setDescription("new description").setIsDisabled(false).build();
    * Exclusion exclusion = logging.update(exclusion);
-   * }</pre>
+   * </code></pre>
    *
    * @return the updated exclusion
    * @throws LoggingException upon failure
@@ -542,15 +536,15 @@ public interface Logging extends AutoCloseable, Service<LoggingOptions> {
    *
    * <p>Example of asynchronous exclusion update:
    *
-   * <pre>{@code
+   * <pre><code>
    * String exclusionName = "my_exclusion_name";
    * Exclusion exclusion = Exclusion
-   *     .newBuilder(exclusionName, "resource.type=gcs_bucket severity<ERROR sample(insertId, 0.99)")
+   *     .newBuilder(exclusionName, "resource.type=gcs_bucket severity&lt;ERROR sample(insertId, 0.99)")
    *     .setDescription("new description").setIsDisabled(false).build();
-   * ApiFuture<Exclusion> future = logging.updateAsync(exclusion);
+   * ApiFuture&lt;Exclusion&gt; future = logging.updateAsync(exclusion);
    * // ...
    * Exclusion exclusion = future.get();
-   * }</pre>
+   * </code></pre>
    */
   ApiFuture<Exclusion> updateAsync(Exclusion exclusion);
 

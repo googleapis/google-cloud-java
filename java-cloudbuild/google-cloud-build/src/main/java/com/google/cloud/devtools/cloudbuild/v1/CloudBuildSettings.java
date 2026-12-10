@@ -16,6 +16,8 @@
 
 package com.google.cloud.devtools.cloudbuild.v1;
 
+import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListBitbucketServerConfigsPagedResponse;
+import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListBitbucketServerRepositoriesPagedResponse;
 import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListBuildTriggersPagedResponse;
 import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListBuildsPagedResponse;
 import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListWorkerPoolsPagedResponse;
@@ -35,35 +37,63 @@ import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.api.gax.rpc.UnaryCallSettings;
 import com.google.cloud.devtools.cloudbuild.v1.stub.CloudBuildStubSettings;
 import com.google.cloudbuild.v1.ApproveBuildRequest;
+import com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesRequest;
+import com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesResponse;
+import com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata;
+import com.google.cloudbuild.v1.BitbucketServerConfig;
 import com.google.cloudbuild.v1.Build;
 import com.google.cloudbuild.v1.BuildOperationMetadata;
 import com.google.cloudbuild.v1.BuildTrigger;
 import com.google.cloudbuild.v1.CancelBuildRequest;
+import com.google.cloudbuild.v1.CreateBitbucketServerConfigOperationMetadata;
+import com.google.cloudbuild.v1.CreateBitbucketServerConfigRequest;
 import com.google.cloudbuild.v1.CreateBuildRequest;
 import com.google.cloudbuild.v1.CreateBuildTriggerRequest;
+import com.google.cloudbuild.v1.CreateGitHubEnterpriseConfigOperationMetadata;
+import com.google.cloudbuild.v1.CreateGitHubEnterpriseConfigRequest;
 import com.google.cloudbuild.v1.CreateWorkerPoolOperationMetadata;
 import com.google.cloudbuild.v1.CreateWorkerPoolRequest;
 import com.google.cloudbuild.v1.DefaultServiceAccount;
+import com.google.cloudbuild.v1.DeleteBitbucketServerConfigOperationMetadata;
+import com.google.cloudbuild.v1.DeleteBitbucketServerConfigRequest;
 import com.google.cloudbuild.v1.DeleteBuildTriggerRequest;
+import com.google.cloudbuild.v1.DeleteGitHubEnterpriseConfigOperationMetadata;
+import com.google.cloudbuild.v1.DeleteGitHubEnterpriseConfigRequest;
 import com.google.cloudbuild.v1.DeleteWorkerPoolOperationMetadata;
 import com.google.cloudbuild.v1.DeleteWorkerPoolRequest;
+import com.google.cloudbuild.v1.GetBitbucketServerConfigRequest;
 import com.google.cloudbuild.v1.GetBuildRequest;
 import com.google.cloudbuild.v1.GetBuildTriggerRequest;
 import com.google.cloudbuild.v1.GetDefaultServiceAccountRequest;
+import com.google.cloudbuild.v1.GetGitHubEnterpriseConfigRequest;
 import com.google.cloudbuild.v1.GetWorkerPoolRequest;
+import com.google.cloudbuild.v1.GitHubEnterpriseConfig;
+import com.google.cloudbuild.v1.ListBitbucketServerConfigsRequest;
+import com.google.cloudbuild.v1.ListBitbucketServerConfigsResponse;
+import com.google.cloudbuild.v1.ListBitbucketServerRepositoriesRequest;
+import com.google.cloudbuild.v1.ListBitbucketServerRepositoriesResponse;
 import com.google.cloudbuild.v1.ListBuildTriggersRequest;
 import com.google.cloudbuild.v1.ListBuildTriggersResponse;
 import com.google.cloudbuild.v1.ListBuildsRequest;
 import com.google.cloudbuild.v1.ListBuildsResponse;
+import com.google.cloudbuild.v1.ListGithubEnterpriseConfigsRequest;
+import com.google.cloudbuild.v1.ListGithubEnterpriseConfigsResponse;
 import com.google.cloudbuild.v1.ListWorkerPoolsRequest;
 import com.google.cloudbuild.v1.ListWorkerPoolsResponse;
 import com.google.cloudbuild.v1.ReceiveTriggerWebhookRequest;
 import com.google.cloudbuild.v1.ReceiveTriggerWebhookResponse;
+import com.google.cloudbuild.v1.RegionalWebhookRequest;
+import com.google.cloudbuild.v1.RemoveBitbucketServerConnectedRepositoryRequest;
 import com.google.cloudbuild.v1.RetryBuildRequest;
 import com.google.cloudbuild.v1.RunBuildTriggerRequest;
+import com.google.cloudbuild.v1.UpdateBitbucketServerConfigOperationMetadata;
+import com.google.cloudbuild.v1.UpdateBitbucketServerConfigRequest;
 import com.google.cloudbuild.v1.UpdateBuildTriggerRequest;
+import com.google.cloudbuild.v1.UpdateGitHubEnterpriseConfigOperationMetadata;
+import com.google.cloudbuild.v1.UpdateGitHubEnterpriseConfigRequest;
 import com.google.cloudbuild.v1.UpdateWorkerPoolOperationMetadata;
 import com.google.cloudbuild.v1.UpdateWorkerPoolRequest;
+import com.google.cloudbuild.v1.WebhookRequest;
 import com.google.cloudbuild.v1.WorkerPool;
 import com.google.longrunning.Operation;
 import com.google.protobuf.Empty;
@@ -238,10 +268,186 @@ public class CloudBuildSettings extends ClientSettings<CloudBuildSettings> {
     return ((CloudBuildStubSettings) getStubSettings()).runBuildTriggerOperationSettings();
   }
 
+  /** Returns the object with the settings used for calls to receiveGitHubDotComWebhook. */
+  public UnaryCallSettings<WebhookRequest, Empty> receiveGitHubDotComWebhookSettings() {
+    return ((CloudBuildStubSettings) getStubSettings()).receiveGitHubDotComWebhookSettings();
+  }
+
+  /** Returns the object with the settings used for calls to receiveRegionalWebhook. */
+  public UnaryCallSettings<RegionalWebhookRequest, Empty> receiveRegionalWebhookSettings() {
+    return ((CloudBuildStubSettings) getStubSettings()).receiveRegionalWebhookSettings();
+  }
+
+  /** Returns the object with the settings used for calls to receiveWebhook. */
+  public UnaryCallSettings<WebhookRequest, Empty> receiveWebhookSettings() {
+    return ((CloudBuildStubSettings) getStubSettings()).receiveWebhookSettings();
+  }
+
   /** Returns the object with the settings used for calls to receiveTriggerWebhook. */
   public UnaryCallSettings<ReceiveTriggerWebhookRequest, ReceiveTriggerWebhookResponse>
       receiveTriggerWebhookSettings() {
     return ((CloudBuildStubSettings) getStubSettings()).receiveTriggerWebhookSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createBitbucketServerConfig. */
+  public UnaryCallSettings<CreateBitbucketServerConfigRequest, Operation>
+      createBitbucketServerConfigSettings() {
+    return ((CloudBuildStubSettings) getStubSettings()).createBitbucketServerConfigSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createBitbucketServerConfig. */
+  public OperationCallSettings<
+          CreateBitbucketServerConfigRequest,
+          BitbucketServerConfig,
+          CreateBitbucketServerConfigOperationMetadata>
+      createBitbucketServerConfigOperationSettings() {
+    return ((CloudBuildStubSettings) getStubSettings())
+        .createBitbucketServerConfigOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateBitbucketServerConfig. */
+  public UnaryCallSettings<UpdateBitbucketServerConfigRequest, Operation>
+      updateBitbucketServerConfigSettings() {
+    return ((CloudBuildStubSettings) getStubSettings()).updateBitbucketServerConfigSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateBitbucketServerConfig. */
+  public OperationCallSettings<
+          UpdateBitbucketServerConfigRequest,
+          BitbucketServerConfig,
+          UpdateBitbucketServerConfigOperationMetadata>
+      updateBitbucketServerConfigOperationSettings() {
+    return ((CloudBuildStubSettings) getStubSettings())
+        .updateBitbucketServerConfigOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getBitbucketServerConfig. */
+  public UnaryCallSettings<GetBitbucketServerConfigRequest, BitbucketServerConfig>
+      getBitbucketServerConfigSettings() {
+    return ((CloudBuildStubSettings) getStubSettings()).getBitbucketServerConfigSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listBitbucketServerConfigs. */
+  public PagedCallSettings<
+          ListBitbucketServerConfigsRequest,
+          ListBitbucketServerConfigsResponse,
+          ListBitbucketServerConfigsPagedResponse>
+      listBitbucketServerConfigsSettings() {
+    return ((CloudBuildStubSettings) getStubSettings()).listBitbucketServerConfigsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteBitbucketServerConfig. */
+  public UnaryCallSettings<DeleteBitbucketServerConfigRequest, Operation>
+      deleteBitbucketServerConfigSettings() {
+    return ((CloudBuildStubSettings) getStubSettings()).deleteBitbucketServerConfigSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteBitbucketServerConfig. */
+  public OperationCallSettings<
+          DeleteBitbucketServerConfigRequest, Empty, DeleteBitbucketServerConfigOperationMetadata>
+      deleteBitbucketServerConfigOperationSettings() {
+    return ((CloudBuildStubSettings) getStubSettings())
+        .deleteBitbucketServerConfigOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listBitbucketServerRepositories. */
+  public PagedCallSettings<
+          ListBitbucketServerRepositoriesRequest,
+          ListBitbucketServerRepositoriesResponse,
+          ListBitbucketServerRepositoriesPagedResponse>
+      listBitbucketServerRepositoriesSettings() {
+    return ((CloudBuildStubSettings) getStubSettings()).listBitbucketServerRepositoriesSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * removeBitbucketServerConnectedRepository.
+   */
+  public UnaryCallSettings<RemoveBitbucketServerConnectedRepositoryRequest, Empty>
+      removeBitbucketServerConnectedRepositorySettings() {
+    return ((CloudBuildStubSettings) getStubSettings())
+        .removeBitbucketServerConnectedRepositorySettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * batchCreateBitbucketServerConnectedRepositories.
+   */
+  public UnaryCallSettings<BatchCreateBitbucketServerConnectedRepositoriesRequest, Operation>
+      batchCreateBitbucketServerConnectedRepositoriesSettings() {
+    return ((CloudBuildStubSettings) getStubSettings())
+        .batchCreateBitbucketServerConnectedRepositoriesSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * batchCreateBitbucketServerConnectedRepositories.
+   */
+  public OperationCallSettings<
+          BatchCreateBitbucketServerConnectedRepositoriesRequest,
+          BatchCreateBitbucketServerConnectedRepositoriesResponse,
+          BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata>
+      batchCreateBitbucketServerConnectedRepositoriesOperationSettings() {
+    return ((CloudBuildStubSettings) getStubSettings())
+        .batchCreateBitbucketServerConnectedRepositoriesOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createGitHubEnterpriseConfig. */
+  public UnaryCallSettings<CreateGitHubEnterpriseConfigRequest, Operation>
+      createGitHubEnterpriseConfigSettings() {
+    return ((CloudBuildStubSettings) getStubSettings()).createGitHubEnterpriseConfigSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createGitHubEnterpriseConfig. */
+  public OperationCallSettings<
+          CreateGitHubEnterpriseConfigRequest,
+          GitHubEnterpriseConfig,
+          CreateGitHubEnterpriseConfigOperationMetadata>
+      createGitHubEnterpriseConfigOperationSettings() {
+    return ((CloudBuildStubSettings) getStubSettings())
+        .createGitHubEnterpriseConfigOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateGitHubEnterpriseConfig. */
+  public UnaryCallSettings<UpdateGitHubEnterpriseConfigRequest, Operation>
+      updateGitHubEnterpriseConfigSettings() {
+    return ((CloudBuildStubSettings) getStubSettings()).updateGitHubEnterpriseConfigSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateGitHubEnterpriseConfig. */
+  public OperationCallSettings<
+          UpdateGitHubEnterpriseConfigRequest,
+          GitHubEnterpriseConfig,
+          UpdateGitHubEnterpriseConfigOperationMetadata>
+      updateGitHubEnterpriseConfigOperationSettings() {
+    return ((CloudBuildStubSettings) getStubSettings())
+        .updateGitHubEnterpriseConfigOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getGitHubEnterpriseConfig. */
+  public UnaryCallSettings<GetGitHubEnterpriseConfigRequest, GitHubEnterpriseConfig>
+      getGitHubEnterpriseConfigSettings() {
+    return ((CloudBuildStubSettings) getStubSettings()).getGitHubEnterpriseConfigSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listGitHubEnterpriseConfigs. */
+  public UnaryCallSettings<ListGithubEnterpriseConfigsRequest, ListGithubEnterpriseConfigsResponse>
+      listGitHubEnterpriseConfigsSettings() {
+    return ((CloudBuildStubSettings) getStubSettings()).listGitHubEnterpriseConfigsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteGitHubEnterpriseConfig. */
+  public UnaryCallSettings<DeleteGitHubEnterpriseConfigRequest, Operation>
+      deleteGitHubEnterpriseConfigSettings() {
+    return ((CloudBuildStubSettings) getStubSettings()).deleteGitHubEnterpriseConfigSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteGitHubEnterpriseConfig. */
+  public OperationCallSettings<
+          DeleteGitHubEnterpriseConfigRequest, Empty, DeleteGitHubEnterpriseConfigOperationMetadata>
+      deleteGitHubEnterpriseConfigOperationSettings() {
+    return ((CloudBuildStubSettings) getStubSettings())
+        .deleteGitHubEnterpriseConfigOperationSettings();
   }
 
   /** Returns the object with the settings used for calls to createWorkerPool. */
@@ -499,10 +705,183 @@ public class CloudBuildSettings extends ClientSettings<CloudBuildSettings> {
       return getStubSettingsBuilder().runBuildTriggerOperationSettings();
     }
 
+    /** Returns the builder for the settings used for calls to receiveGitHubDotComWebhook. */
+    public UnaryCallSettings.Builder<WebhookRequest, Empty> receiveGitHubDotComWebhookSettings() {
+      return getStubSettingsBuilder().receiveGitHubDotComWebhookSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to receiveRegionalWebhook. */
+    public UnaryCallSettings.Builder<RegionalWebhookRequest, Empty>
+        receiveRegionalWebhookSettings() {
+      return getStubSettingsBuilder().receiveRegionalWebhookSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to receiveWebhook. */
+    public UnaryCallSettings.Builder<WebhookRequest, Empty> receiveWebhookSettings() {
+      return getStubSettingsBuilder().receiveWebhookSettings();
+    }
+
     /** Returns the builder for the settings used for calls to receiveTriggerWebhook. */
     public UnaryCallSettings.Builder<ReceiveTriggerWebhookRequest, ReceiveTriggerWebhookResponse>
         receiveTriggerWebhookSettings() {
       return getStubSettingsBuilder().receiveTriggerWebhookSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createBitbucketServerConfig. */
+    public UnaryCallSettings.Builder<CreateBitbucketServerConfigRequest, Operation>
+        createBitbucketServerConfigSettings() {
+      return getStubSettingsBuilder().createBitbucketServerConfigSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createBitbucketServerConfig. */
+    public OperationCallSettings.Builder<
+            CreateBitbucketServerConfigRequest,
+            BitbucketServerConfig,
+            CreateBitbucketServerConfigOperationMetadata>
+        createBitbucketServerConfigOperationSettings() {
+      return getStubSettingsBuilder().createBitbucketServerConfigOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateBitbucketServerConfig. */
+    public UnaryCallSettings.Builder<UpdateBitbucketServerConfigRequest, Operation>
+        updateBitbucketServerConfigSettings() {
+      return getStubSettingsBuilder().updateBitbucketServerConfigSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateBitbucketServerConfig. */
+    public OperationCallSettings.Builder<
+            UpdateBitbucketServerConfigRequest,
+            BitbucketServerConfig,
+            UpdateBitbucketServerConfigOperationMetadata>
+        updateBitbucketServerConfigOperationSettings() {
+      return getStubSettingsBuilder().updateBitbucketServerConfigOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getBitbucketServerConfig. */
+    public UnaryCallSettings.Builder<GetBitbucketServerConfigRequest, BitbucketServerConfig>
+        getBitbucketServerConfigSettings() {
+      return getStubSettingsBuilder().getBitbucketServerConfigSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listBitbucketServerConfigs. */
+    public PagedCallSettings.Builder<
+            ListBitbucketServerConfigsRequest,
+            ListBitbucketServerConfigsResponse,
+            ListBitbucketServerConfigsPagedResponse>
+        listBitbucketServerConfigsSettings() {
+      return getStubSettingsBuilder().listBitbucketServerConfigsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteBitbucketServerConfig. */
+    public UnaryCallSettings.Builder<DeleteBitbucketServerConfigRequest, Operation>
+        deleteBitbucketServerConfigSettings() {
+      return getStubSettingsBuilder().deleteBitbucketServerConfigSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteBitbucketServerConfig. */
+    public OperationCallSettings.Builder<
+            DeleteBitbucketServerConfigRequest, Empty, DeleteBitbucketServerConfigOperationMetadata>
+        deleteBitbucketServerConfigOperationSettings() {
+      return getStubSettingsBuilder().deleteBitbucketServerConfigOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listBitbucketServerRepositories. */
+    public PagedCallSettings.Builder<
+            ListBitbucketServerRepositoriesRequest,
+            ListBitbucketServerRepositoriesResponse,
+            ListBitbucketServerRepositoriesPagedResponse>
+        listBitbucketServerRepositoriesSettings() {
+      return getStubSettingsBuilder().listBitbucketServerRepositoriesSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * removeBitbucketServerConnectedRepository.
+     */
+    public UnaryCallSettings.Builder<RemoveBitbucketServerConnectedRepositoryRequest, Empty>
+        removeBitbucketServerConnectedRepositorySettings() {
+      return getStubSettingsBuilder().removeBitbucketServerConnectedRepositorySettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * batchCreateBitbucketServerConnectedRepositories.
+     */
+    public UnaryCallSettings.Builder<
+            BatchCreateBitbucketServerConnectedRepositoriesRequest, Operation>
+        batchCreateBitbucketServerConnectedRepositoriesSettings() {
+      return getStubSettingsBuilder().batchCreateBitbucketServerConnectedRepositoriesSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * batchCreateBitbucketServerConnectedRepositories.
+     */
+    public OperationCallSettings.Builder<
+            BatchCreateBitbucketServerConnectedRepositoriesRequest,
+            BatchCreateBitbucketServerConnectedRepositoriesResponse,
+            BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata>
+        batchCreateBitbucketServerConnectedRepositoriesOperationSettings() {
+      return getStubSettingsBuilder()
+          .batchCreateBitbucketServerConnectedRepositoriesOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createGitHubEnterpriseConfig. */
+    public UnaryCallSettings.Builder<CreateGitHubEnterpriseConfigRequest, Operation>
+        createGitHubEnterpriseConfigSettings() {
+      return getStubSettingsBuilder().createGitHubEnterpriseConfigSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createGitHubEnterpriseConfig. */
+    public OperationCallSettings.Builder<
+            CreateGitHubEnterpriseConfigRequest,
+            GitHubEnterpriseConfig,
+            CreateGitHubEnterpriseConfigOperationMetadata>
+        createGitHubEnterpriseConfigOperationSettings() {
+      return getStubSettingsBuilder().createGitHubEnterpriseConfigOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateGitHubEnterpriseConfig. */
+    public UnaryCallSettings.Builder<UpdateGitHubEnterpriseConfigRequest, Operation>
+        updateGitHubEnterpriseConfigSettings() {
+      return getStubSettingsBuilder().updateGitHubEnterpriseConfigSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateGitHubEnterpriseConfig. */
+    public OperationCallSettings.Builder<
+            UpdateGitHubEnterpriseConfigRequest,
+            GitHubEnterpriseConfig,
+            UpdateGitHubEnterpriseConfigOperationMetadata>
+        updateGitHubEnterpriseConfigOperationSettings() {
+      return getStubSettingsBuilder().updateGitHubEnterpriseConfigOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getGitHubEnterpriseConfig. */
+    public UnaryCallSettings.Builder<GetGitHubEnterpriseConfigRequest, GitHubEnterpriseConfig>
+        getGitHubEnterpriseConfigSettings() {
+      return getStubSettingsBuilder().getGitHubEnterpriseConfigSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listGitHubEnterpriseConfigs. */
+    public UnaryCallSettings.Builder<
+            ListGithubEnterpriseConfigsRequest, ListGithubEnterpriseConfigsResponse>
+        listGitHubEnterpriseConfigsSettings() {
+      return getStubSettingsBuilder().listGitHubEnterpriseConfigsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteGitHubEnterpriseConfig. */
+    public UnaryCallSettings.Builder<DeleteGitHubEnterpriseConfigRequest, Operation>
+        deleteGitHubEnterpriseConfigSettings() {
+      return getStubSettingsBuilder().deleteGitHubEnterpriseConfigSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteGitHubEnterpriseConfig. */
+    public OperationCallSettings.Builder<
+            DeleteGitHubEnterpriseConfigRequest,
+            Empty,
+            DeleteGitHubEnterpriseConfigOperationMetadata>
+        deleteGitHubEnterpriseConfigOperationSettings() {
+      return getStubSettingsBuilder().deleteGitHubEnterpriseConfigOperationSettings();
     }
 
     /** Returns the builder for the settings used for calls to createWorkerPool. */

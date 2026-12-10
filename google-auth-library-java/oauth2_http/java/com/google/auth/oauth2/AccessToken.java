@@ -170,7 +170,7 @@ public class AccessToken implements Serializable {
     }
 
     @CanIgnoreReturnValue
-    public Builder setTokenValue(@Nullable String tokenValue) {
+    public Builder setTokenValue(String tokenValue) {
       this.tokenValue = tokenValue;
       return this;
     }
