@@ -39,6 +39,7 @@ import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.google.auth.oauth2.UserAuthorizer;
 import com.google.auth.oauth2.UserCredentials;
 import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
+import com.google.cloud.bigquery.jdbc.utils.URIBuilder;
 import com.google.gson.JsonObject;
 import java.awt.Desktop;
 import java.awt.GraphicsEnvironment;
@@ -83,6 +84,14 @@ public class BigQueryJdbcOAuthUtilityTest extends BigQueryJdbcBaseTest {
   private static final int USER_AUTH_PORT = 53737;
   private static final URI USER_AUTH_CALLBACK_URI =
       URI.create("http://127.0.0.1:" + USER_AUTH_PORT);
+  private static final String BYOID_AUDIENCE =
+      "//iam.googleapis.com/locations/global/workforcePools/pool/providers/prov";
+  private static final String BYOID_CREDENTIAL_SOURCE = "{\"file\":\"/tmp/token.txt\"}";
+  private static final String BYOID_SUBJECT_TOKEN_TYPE =
+      "urn:ietf:params:oauth:token-type:id_token";
+  private static final String TPC_UNIVERSE_DOMAIN = "s3nsapis.fr";
+  private static final String STS_OVERRIDE_URI = "https://sts-private.example.com/v1/token";
+  private static final String TPC_STS_OVERRIDE_URI = "https://sts-private.s3nsapis.fr/v1/token";
 
   @Test
   public void testParseOAuthPropsWithSpecialChars() {
@@ -1807,6 +1816,189 @@ public class BigQueryJdbcOAuthUtilityTest extends BigQueryJdbcBaseTest {
           "https://sts.googleapis.com/v1/token",
           ((ExternalAccountCredentials) defaultGduCreds).getTokenUrl());
       assertEquals("googleapis.com", defaultGduCreds.getUniverseDomain());
+    }
+  }
+
+  private static URIBuilder baseByoidUri() {
+    return getBaseUri(4, "p")
+        .append("BYOID_AudienceUri", BYOID_AUDIENCE)
+        .append("BYOID_CredentialSource", BYOID_CREDENTIAL_SOURCE);
+  }
+
+  private static String buildExternalAccountJson(String tokenUrl, String universeDomain) {
+    JsonObject credentialSource = new JsonObject();
+    credentialSource.addProperty("file", "/tmp/token.txt");
+    JsonObject json = new JsonObject();
+    json.addProperty("type", "external_account");
+    json.addProperty("audience", BYOID_AUDIENCE);
+    json.addProperty("subject_token_type", BYOID_SUBJECT_TOKEN_TYPE);
+    if (tokenUrl != null) {
+      json.addProperty("token_url", tokenUrl);
+    }
+    if (universeDomain != null) {
+      json.addProperty("universe_domain", universeDomain);
+    }
+    json.add("credential_source", credentialSource);
+    return json.toString();
+  }
+
+  private static ExternalAccountCredentials loadExternalAccountCredentialsFromUrl(String url) {
+    DataSource ds = DataSource.fromUrl(url);
+    Map<String, String> authProps = BigQueryJdbcOAuthUtility.parseOAuthProperties(ds, null);
+    Map<String, String> overrideProps = ds.getOverrideProperties();
+    GoogleCredentials creds =
+        BigQueryJdbcOAuthUtility.getCredentials(authProps, overrideProps, false, null, null);
+    assertThat(creds).isInstanceOf(ExternalAccountCredentials.class);
+    return (ExternalAccountCredentials) creds;
+  }
+
+  private static void assertExternalAccountEndpoints(
+      ExternalAccountCredentials credentials,
+      String expectedTokenUrl,
+      String expectedUniverseDomain) {
+    assertEquals(expectedTokenUrl, credentials.getTokenUrl());
+    assertEquals(expectedUniverseDomain, credentials.getUniverseDomain());
+  }
+
+  @Test
+  public void testByoidInlineCredentialsHonorStsEndpointOverride() {
+    // 1. Default GDU universe with EndpointOverrides=STS=...
+    ExternalAccountCredentials gduCreds =
+        loadExternalAccountCredentialsFromUrl(
+            baseByoidUri().append("EndpointOverrides", "STS=" + STS_OVERRIDE_URI).toString());
+    assertExternalAccountEndpoints(gduCreds, STS_OVERRIDE_URI, "googleapis.com");
+
+    // 2. TPC universeDomain with EndpointOverrides=STS=...
+    ExternalAccountCredentials tpcCreds =
+        loadExternalAccountCredentialsFromUrl(
+            baseByoidUri()
+                .append("universeDomain", TPC_UNIVERSE_DOMAIN)
+                .append("EndpointOverrides", "STS=" + TPC_STS_OVERRIDE_URI)
+                .toString());
+    assertExternalAccountEndpoints(tpcCreds, TPC_STS_OVERRIDE_URI, TPC_UNIVERSE_DOMAIN);
+
+    // 3. PrivateServiceConnectUris alias with STS=...
+    ExternalAccountCredentials pscCreds =
+        loadExternalAccountCredentialsFromUrl(
+            baseByoidUri()
+                .append("PrivateServiceConnectUris", "STS=" + STS_OVERRIDE_URI)
+                .toString());
+    assertExternalAccountEndpoints(pscCreds, STS_OVERRIDE_URI, "googleapis.com");
+
+    // 4. EndpointOverrides=STS takes precedence over explicit BYOID_TokenUri
+    ExternalAccountCredentials overrideWinsCreds =
+        loadExternalAccountCredentialsFromUrl(
+            baseByoidUri()
+                .append("universeDomain", TPC_UNIVERSE_DOMAIN)
+                .append("BYOID_TokenUri", "https://sts-other.example.com/v1/token")
+                .append("EndpointOverrides", "STS=" + TPC_STS_OVERRIDE_URI)
+                .toString());
+    assertExternalAccountEndpoints(overrideWinsCreds, TPC_STS_OVERRIDE_URI, TPC_UNIVERSE_DOMAIN);
+  }
+
+  @Test
+  public void testExternalAccountJsonAndFileCredentialsHonorStsEndpointOverride() throws Exception {
+    String tpcJson =
+        buildExternalAccountJson(
+            "https://sts." + TPC_UNIVERSE_DOMAIN + "/v1/token", TPC_UNIVERSE_DOMAIN);
+
+    // 1. Inline JSON OAuthPvtKey with EndpointOverrides=STS=...
+    ExternalAccountCredentials inlineJsonCreds =
+        loadExternalAccountCredentialsFromUrl(
+            getBaseUri(4, "p")
+                .append("OAuthPvtKey", tpcJson)
+                .append("EndpointOverrides", "STS=" + TPC_STS_OVERRIDE_URI)
+                .toString());
+    assertExternalAccountEndpoints(inlineJsonCreds, TPC_STS_OVERRIDE_URI, TPC_UNIVERSE_DOMAIN);
+
+    // 2. File path via OAuthPvtKeyPath with and without STS override
+    Path tempFile = Files.createTempFile("external-account-sts-", ".json");
+    try {
+      Files.write(tempFile, tpcJson.getBytes(StandardCharsets.UTF_8));
+
+      ExternalAccountCredentials fileDefaultCreds =
+          loadExternalAccountCredentialsFromUrl(
+              getBaseUri(4, "p").append("OAuthPvtKeyPath", tempFile.toString()).toString());
+      assertExternalAccountEndpoints(
+          fileDefaultCreds,
+          "https://sts." + TPC_UNIVERSE_DOMAIN + "/v1/token",
+          TPC_UNIVERSE_DOMAIN);
+
+      ExternalAccountCredentials fileOverrideCreds =
+          loadExternalAccountCredentialsFromUrl(
+              getBaseUri(4, "p")
+                  .append("OAuthPvtKeyPath", tempFile.toString())
+                  .append("EndpointOverrides", "STS=" + TPC_STS_OVERRIDE_URI)
+                  .toString());
+      assertExternalAccountEndpoints(fileOverrideCreds, TPC_STS_OVERRIDE_URI, TPC_UNIVERSE_DOMAIN);
+
+      // 3. File path via OAuthPvtKey with STS override
+      ExternalAccountCredentials keyPathOverrideCreds =
+          loadExternalAccountCredentialsFromUrl(
+              getBaseUri(4, "p")
+                  .append("OAuthPvtKey", tempFile.toString())
+                  .append("PrivateServiceConnectUris", "STS=" + TPC_STS_OVERRIDE_URI)
+                  .toString());
+      assertExternalAccountEndpoints(
+          keyPathOverrideCreds, TPC_STS_OVERRIDE_URI, TPC_UNIVERSE_DOMAIN);
+    } finally {
+      Files.deleteIfExists(tempFile);
+    }
+  }
+
+  @Test
+  public void testExternalAccountStsOverrideEdgeCasesAndValidation() throws Exception {
+    // 1. Null overrideProperties map does not NPE and keeps derived default
+    DataSource ds =
+        DataSource.fromUrl(baseByoidUri().append("universeDomain", TPC_UNIVERSE_DOMAIN).toString());
+    Map<String, String> authProps = BigQueryJdbcOAuthUtility.parseOAuthProperties(ds, null);
+    GoogleCredentials nullOverrideCreds =
+        BigQueryJdbcOAuthUtility.getCredentials(authProps, null, false, null, null);
+    assertExternalAccountEndpoints(
+        (ExternalAccountCredentials) nullOverrideCreds,
+        "https://sts." + TPC_UNIVERSE_DOMAIN + "/v1/token",
+        TPC_UNIVERSE_DOMAIN);
+
+    // 2. Non-HTTPS STS override fails closed
+    assertThrows(
+        BigQueryJdbcRuntimeException.class,
+        () ->
+            loadExternalAccountCredentialsFromUrl(
+                baseByoidUri()
+                    .append("EndpointOverrides", "STS=http://sts-insecure.example.com/v1/token")
+                    .toString()));
+
+    // 3. Blank STS override fails closed instead of falling back to sts.googleapis.com
+    assertThrows(
+        BigQueryJdbcRuntimeException.class,
+        () ->
+            loadExternalAccountCredentialsFromUrl(
+                baseByoidUri().append("EndpointOverrides", "STS=").toString()));
+
+    // 4. Non-object and malformed JSON files fail with BigQueryJdbcRuntimeException when STS is set
+    Path badFile = Files.createTempFile("external-account-bad-", ".json");
+    try {
+      Files.write(badFile, "[]".getBytes(StandardCharsets.UTF_8));
+      assertThrows(
+          BigQueryJdbcRuntimeException.class,
+          () ->
+              loadExternalAccountCredentialsFromUrl(
+                  getBaseUri(4, "p")
+                      .append("OAuthPvtKeyPath", badFile.toString())
+                      .append("EndpointOverrides", "STS=" + STS_OVERRIDE_URI)
+                      .toString()));
+
+      Files.write(badFile, "{not valid json".getBytes(StandardCharsets.UTF_8));
+      assertThrows(
+          BigQueryJdbcRuntimeException.class,
+          () ->
+              loadExternalAccountCredentialsFromUrl(
+                  getBaseUri(4, "p")
+                      .append("OAuthPvtKeyPath", badFile.toString())
+                      .append("EndpointOverrides", "STS=" + STS_OVERRIDE_URI)
+                      .toString()));
+    } finally {
+      Files.deleteIfExists(badFile);
     }
   }
 }

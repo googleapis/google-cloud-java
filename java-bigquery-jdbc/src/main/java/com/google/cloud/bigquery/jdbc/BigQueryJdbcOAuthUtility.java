@@ -34,6 +34,7 @@ import com.google.auth.oauth2.UserCredentials;
 import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import com.google.gson.Strictness;
 import com.google.gson.stream.JsonReader;
@@ -287,7 +288,7 @@ final class BigQueryJdbcOAuthUtility {
       case EXTERNAL_ACCOUNT_AUTH:
         credentials =
             getExternalAccountAuthCredentials(
-                authProperties, httpTransportFactory, callerClassName);
+                authProperties, overrideProperties, httpTransportFactory, callerClassName);
         break;
       default:
         IllegalStateException ex = new IllegalStateException(OAUTH_TYPE_ERROR_MESSAGE);
@@ -677,12 +678,36 @@ final class BigQueryJdbcOAuthUtility {
     }
   }
 
+  private static String resolveStsTokenUriOverride(Map<String, String> overrideProperties) {
+    if (overrideProperties == null) {
+      return null;
+    }
+    String rawStsOverride =
+        overrideProperties.get(BigQueryJdbcUrlUtility.STS_ENDPOINT_OVERRIDE_PROPERTY_NAME);
+    return rawStsOverride != null ? rawStsOverride.trim() : null;
+  }
+
+  private static JsonObject parseExternalAccountJsonFile(String credentialsPath)
+      throws IOException {
+    try (Reader reader =
+        Files.newBufferedReader(Paths.get(credentialsPath), StandardCharsets.UTF_8)) {
+      JsonElement parsed = JsonParser.parseReader(reader);
+      if (parsed == null || !parsed.isJsonObject()) {
+        throw new BigQueryJdbcRuntimeException(
+            "External account credentials file must contain a JSON object.");
+      }
+      return parsed.getAsJsonObject();
+    }
+  }
+
   private static GoogleCredentials getExternalAccountAuthCredentials(
       Map<String, String> authProperties,
+      Map<String, String> overrideProperties,
       HttpTransportFactory httpTransportFactory,
       String callerClassName) {
     LOG.finer("++enter++\t" + callerClassName);
     try {
+      String stsTokenUriOverride = resolveStsTokenUriOverride(overrideProperties);
       JsonObject jsonObject = null;
       String credentialsPath = null;
       if (authProperties.containsKey(BigQueryJdbcUrlUtility.OAUTH_PVT_KEY_PROPERTY_NAME)) {
@@ -698,9 +723,10 @@ final class BigQueryJdbcOAuthUtility {
         credentialsPath =
             authProperties.get(BigQueryJdbcUrlUtility.OAUTH_PVT_KEY_PATH_PROPERTY_NAME);
       } else {
-        // Synthesize an external_account JSON payload. token_url is always present here:
-        // DataSource.getByoidTokenUri() derives https://sts.<universeDomain>/v1/token from an
-        // explicit universeDomain when BYOID_TokenUri is omitted.
+        // Synthesize an external_account JSON payload. token_url is populated from
+        // DataSource.getByoidTokenUri() (deriving https://sts.<universeDomain>/v1/token from an
+        // explicit universeDomain when BYOID_TokenUri is omitted) and may be overridden below by
+        // EndpointOverrides/PrivateServiceConnectUris STS.
         jsonObject = new JsonObject();
         jsonObject.addProperty("type", EXTERNAL_ACCOUNT_TYPE);
         for (String property : BigQueryJdbcUrlUtility.BYOID_PROPERTIES) {
@@ -721,6 +747,16 @@ final class BigQueryJdbcOAuthUtility {
                 authProperties.get(BigQueryJdbcUrlUtility.UNIVERSE_DOMAIN_OVERRIDE_PROPERTY_NAME));
         if (byoidUniverseDomain != null) {
           jsonObject.addProperty("universe_domain", byoidUniverseDomain);
+        }
+      }
+
+      if (stsTokenUriOverride != null) {
+        if (jsonObject == null && credentialsPath != null) {
+          jsonObject = parseExternalAccountJsonFile(credentialsPath);
+          credentialsPath = null;
+        }
+        if (jsonObject != null) {
+          jsonObject.addProperty("token_url", stsTokenUriOverride);
         }
       }
 
@@ -749,6 +785,9 @@ final class BigQueryJdbcOAuthUtility {
     } catch (IOException e) {
       throw new BigQueryJdbcRuntimeException(
           "IOException during getExternalAccountAuthCredentials", e);
+    } catch (JsonParseException e) {
+      throw new BigQueryJdbcRuntimeException(
+          "Failed to parse external account credentials JSON.", e);
     }
   }
 

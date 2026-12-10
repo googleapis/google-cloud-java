@@ -47,6 +47,7 @@ import com.google.api.gax.paging.Page;
 import com.google.api.gax.rpc.HeaderProvider;
 import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.auth.Credentials;
+import com.google.auth.oauth2.ExternalAccountCredentials;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.google.cloud.RetryOption;
@@ -2168,5 +2169,28 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
     assertEquals(
         "*****",
         maskedProperties.get(BigQueryJdbcUrlUtility.BYOID_CREDENTIAL_SOURCE_PROPERTY_NAME));
+  }
+
+  @Test
+  public void testConnectionWiresStsEndpointOverrideIntoExternalAccountCredentials()
+      throws SQLException {
+    String stsOverride = "https://sts-private.s3nsapis.fr/v1/token";
+    String url =
+        getBaseUri(4, "proj-sts")
+            .append("universeDomain", "s3nsapis.fr")
+            .append(
+                "BYOID_AudienceUri",
+                "//iam.googleapis.com/locations/global/workforcePools/pool/providers/prov")
+            .append("BYOID_CredentialSource", "{\"file\":\"/tmp/token.txt\"}")
+            .append("EndpointOverrides", "STS=" + stsOverride)
+            .toString();
+
+    try (BigQueryConnection connection = new BigQueryConnection(url)) {
+      assertTrue(connection.credentials instanceof ExternalAccountCredentials);
+      ExternalAccountCredentials externalCreds =
+          (ExternalAccountCredentials) connection.credentials;
+      assertEquals(stsOverride, externalCreds.getTokenUrl());
+      assertEquals("s3nsapis.fr", externalCreds.getUniverseDomain());
+    }
   }
 }
