@@ -42,6 +42,8 @@ import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.withSettings;
 
 import com.google.auth.oauth2.Slf4jUtils.LoggerFactoryProvider;
+import java.util.Collections;
+import java.util.Map;
 import java.util.logging.Level;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -118,5 +120,16 @@ class Slf4jUtilsTest {
         org.slf4j.event.Level.DEBUG, Slf4jLoggingHelpers.matchUtilLevelToSLF4JLevel(Level.FINE));
     assertEquals(
         org.slf4j.event.Level.TRACE, Slf4jLoggingHelpers.matchUtilLevelToSLF4JLevel(Level.FINER));
+  }
+
+  @Test
+  void parseGenericData_masksLocationHeader() {
+    String redirectTarget = "https://target.example/redirected?token=location-secret";
+    Map<String, Object> masked =
+        Slf4jLoggingHelpers.parseGenericData(Collections.singletonMap("Location", redirectTarget));
+    String loggedValue = String.valueOf(masked.get("Location"));
+    assertNotEquals(redirectTarget, loggedValue);
+    assertFalse(loggedValue.contains("location-secret"));
+    assertEquals(64, loggedValue.length());
   }
 }

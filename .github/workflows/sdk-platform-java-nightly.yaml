@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ macos-15, ubuntu-26.04, windows-2025 ]
-        java: [ 11, 17, 21, 25, 26 ]
+        java: [ 11, 17, 21, 25, 27 ]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
@@ -76,6 +76,8 @@ jobs:
           java-version: 8
           distribution: temurin
           cache: maven
+          # Preserve the GCS Maven Central mirror settings.xml written by .kokoro/build.sh.
+          overwrite-settings: false
       - run: mvn -version
       - name: Test with Java 8
         # Direct goal invocation ("surefire:test") prevents recompiling tests

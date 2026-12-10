@@ -242,6 +242,51 @@ public interface GitFileSourceOrBuilder
    */
   com.google.protobuf.ByteString getGithubEnterpriseConfigBytes();
 
+  /**
+   *
+   *
+   * <pre>
+   * The full resource name of the bitbucket server config.
+   * Format:
+   * `projects/{project}/locations/{location}/bitbucketServerConfigs/{id}`.
+   * </pre>
+   *
+   * <code>string bitbucket_server_config = 6 [(.google.api.resource_reference) = { ... }</code>
+   *
+   * @return Whether the bitbucketServerConfig field is set.
+   */
+  boolean hasBitbucketServerConfig();
+
+  /**
+   *
+   *
+   * <pre>
+   * The full resource name of the bitbucket server config.
+   * Format:
+   * `projects/{project}/locations/{location}/bitbucketServerConfigs/{id}`.
+   * </pre>
+   *
+   * <code>string bitbucket_server_config = 6 [(.google.api.resource_reference) = { ... }</code>
+   *
+   * @return The bitbucketServerConfig.
+   */
+  java.lang.String getBitbucketServerConfig();
+
+  /**
+   *
+   *
+   * <pre>
+   * The full resource name of the bitbucket server config.
+   * Format:
+   * `projects/{project}/locations/{location}/bitbucketServerConfigs/{id}`.
+   * </pre>
+   *
+   * <code>string bitbucket_server_config = 6 [(.google.api.resource_reference) = { ... }</code>
+   *
+   * @return The bytes for bitbucketServerConfig.
+   */
+  com.google.protobuf.ByteString getBitbucketServerConfigBytes();
+
   com.google.cloudbuild.v1.GitFileSource.SourceCase getSourceCase();
 
   com.google.cloudbuild.v1.GitFileSource.EnterpriseConfigCase getEnterpriseConfigCase();

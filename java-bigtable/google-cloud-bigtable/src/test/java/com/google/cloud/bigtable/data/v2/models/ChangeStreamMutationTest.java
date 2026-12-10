@@ -76,7 +76,7 @@ public class ChangeStreamMutationTest {
                 "agg-family",
                 Value.rawValue(ByteString.copyFromUtf8("col2")),
                 Value.rawTimestamp(1000),
-                Value.rawValue(ByteString.copyFrom(Longs.toByteArray(1234L))))
+                Value.bytesValue(ByteString.copyFrom(Longs.toByteArray(1234L))))
             .setToken("fake-token")
             .setEstimatedLowWatermarkTime(FAKE_LOW_WATERMARK)
             .build();
@@ -170,7 +170,7 @@ public class ChangeStreamMutationTest {
                 "agg-family",
                 Value.rawValue(ByteString.copyFromUtf8("qual2")),
                 Value.rawTimestamp(1000),
-                Value.rawValue(ByteString.copyFrom(Longs.toByteArray(1234L))))
+                Value.bytesValue(ByteString.copyFrom(Longs.toByteArray(1234L))))
             .setToken("fake-token")
             .setEstimatedLowWatermarkTime(FAKE_LOW_WATERMARK)
             .build();
@@ -205,7 +205,7 @@ public class ChangeStreamMutationTest {
                 .setFamilyName("agg-family")
                 .setColumnQualifier(Value.rawValue(ByteString.copyFromUtf8("qual2")).toProto())
                 .setTimestamp(Value.rawTimestamp(1000).toProto())
-                .setInput(Value.rawValue(ByteString.copyFrom(Longs.toByteArray(1234L))).toProto())
+                .setInput(Value.bytesValue(ByteString.copyFrom(Longs.toByteArray(1234L))).toProto())
                 .build());
   }
 
@@ -253,7 +253,7 @@ public class ChangeStreamMutationTest {
                 "agg-family",
                 Value.rawValue(ByteString.copyFromUtf8("qual2")),
                 Value.rawTimestamp(1000),
-                Value.rawValue(ByteString.copyFrom(Longs.toByteArray(1234L))))
+                Value.bytesValue(ByteString.copyFrom(Longs.toByteArray(1234L))))
             .setToken("fake-token")
             .setEstimatedLowWatermarkTime(FAKE_LOW_WATERMARK)
             .build();
@@ -285,7 +285,7 @@ public class ChangeStreamMutationTest {
                 .setFamilyName("agg-family")
                 .setColumnQualifier(Value.rawValue(ByteString.copyFromUtf8("qual2")).toProto())
                 .setTimestamp(Value.rawTimestamp(1000).toProto())
-                .setInput(Value.rawValue(ByteString.copyFrom(Longs.toByteArray(1234L))).toProto())
+                .setInput(Value.bytesValue(ByteString.copyFrom(Longs.toByteArray(1234L))).toProto())
                 .build());
   }
 

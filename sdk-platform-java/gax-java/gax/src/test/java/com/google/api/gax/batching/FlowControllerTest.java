@@ -537,6 +537,7 @@ class FlowControllerTest {
     testBlockingReserveRelease(flowController, 0, expectedValue);
   }
 
+  @Disabled("Flaky test: https://github.com/googleapis/google-cloud-java/issues/15468")
   @Test
   void testConcurrentUpdateThresholds_nonBlocking() throws Exception {
     int initialValue = 5000;

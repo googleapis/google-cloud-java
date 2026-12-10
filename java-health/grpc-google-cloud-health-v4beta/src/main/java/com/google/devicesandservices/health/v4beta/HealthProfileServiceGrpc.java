@@ -524,6 +524,8 @@ public final class HealthProfileServiceGrpc {
      *
      * <pre>
      * Updates the user's settings details.
+     * Setting enum fields to `*_UNSPECIFIED` values is not supported and returns
+     * an `INVALID_ARGUMENT` error.
      * </pre>
      */
     default void updateSettings(
@@ -687,6 +689,8 @@ public final class HealthProfileServiceGrpc {
      *
      * <pre>
      * Updates the user's settings details.
+     * Setting enum fields to `*_UNSPECIFIED` values is not supported and returns
+     * an `INVALID_ARGUMENT` error.
      * </pre>
      */
     public void updateSettings(
@@ -838,6 +842,8 @@ public final class HealthProfileServiceGrpc {
      *
      * <pre>
      * Updates the user's settings details.
+     * Setting enum fields to `*_UNSPECIFIED` values is not supported and returns
+     * an `INVALID_ARGUMENT` error.
      * </pre>
      */
     public com.google.devicesandservices.health.v4beta.Settings updateSettings(
@@ -970,6 +976,8 @@ public final class HealthProfileServiceGrpc {
      *
      * <pre>
      * Updates the user's settings details.
+     * Setting enum fields to `*_UNSPECIFIED` values is not supported and returns
+     * an `INVALID_ARGUMENT` error.
      * </pre>
      */
     public com.google.devicesandservices.health.v4beta.Settings updateSettings(
@@ -1100,6 +1108,8 @@ public final class HealthProfileServiceGrpc {
      *
      * <pre>
      * Updates the user's settings details.
+     * Setting enum fields to `*_UNSPECIFIED` values is not supported and returns
+     * an `INVALID_ARGUMENT` error.
      * </pre>
      */
     public com.google.common.util.concurrent.ListenableFuture<

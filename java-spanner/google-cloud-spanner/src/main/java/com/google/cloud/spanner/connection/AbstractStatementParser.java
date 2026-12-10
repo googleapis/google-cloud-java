@@ -571,8 +571,8 @@ public abstract class AbstractStatementParser {
   }
 
   ParsedStatement internalParse(Statement statement, QueryOptions defaultQueryOptions) {
-    String sql = statement.getSql();
-    StatementHintParser statementHintParser = new StatementHintParser(getDialect(), sql);
+    StatementHintParser statementHintParser =
+        new StatementHintParser(getDialect(), statement.getSql());
     ReadQueryUpdateTransactionOption[] optionsFromHints = EMPTY_OPTIONS;
     if (statementHintParser.hasStatementHints()
         && !statementHintParser.getClientSideStatementHints().isEmpty()) {
@@ -580,12 +580,14 @@ public abstract class AbstractStatementParser {
           statement.toBuilder().replace(statementHintParser.getSqlWithoutClientSideHints()).build();
       optionsFromHints = convertHintsToOptions(statementHintParser.getClientSideStatementHints());
     }
-    // Create a supplier that will actually remove all comments and hints from the SQL string to be
-    // backwards compatible with anything that really needs the SQL string without comments.
+    String sql = statement.getSql();
+    // Create a supplier that removes comments from the SQL string while preserving statement hints
+    // to be backwards compatible with anything that really needs the SQL string without comments.
     Supplier<String> sqlWithoutCommentsSupplier =
         Suppliers.memoize(() -> removeCommentsAndTrim(sql));
 
-    // Get rid of any spaces/comments at the start of the string.
+    // Skip leading spaces and comments while preserving comment-style statement hints so
+    // skipHint() can scan them as SQL tokens.
     SimpleParser simpleParser = new SimpleParser(getDialect(), sql);
     simpleParser.skipWhitespaces();
     // Create a wrapper around the SQL string from the point after the first whitespace.
@@ -679,7 +681,7 @@ public abstract class AbstractStatementParser {
     // Skip any query hints at the beginning of the query.
     // We only do this if we actually know that it starts with a hint to prevent unnecessary
     // re-assigning the exact same sql string.
-    if (sql.startsWith("@")) {
+    if (startsWithStatementHint(sql)) {
       sql = removeStatementHint(sql);
     }
     if (sql.startsWith("(")) {
@@ -703,11 +705,17 @@ public abstract class AbstractStatementParser {
   @Deprecated
   public boolean isUpdateStatement(String sql) {
     // Skip any query hints at the beginning of the query.
-    if (sql.startsWith("@")) {
+    if (startsWithStatementHint(sql)) {
       sql = removeStatementHint(sql);
     }
     return statementStartsWith(sql, dmlStatements);
   }
+
+  /**
+   * Returns true if {@code sql} (already stripped of leading comments and whitespace) starts with
+   * this dialect's statement-hint prefix.
+   */
+  abstract boolean startsWithStatementHint(String sql);
 
   private boolean statementStartsWith(String sql, Iterable<String> checkStatements) {
     Preconditions.checkNotNull(sql);
@@ -759,7 +767,13 @@ public abstract class AbstractStatementParser {
   }
 
   /** Removes any statement hints at the beginning of the statement. */
-  abstract String removeStatementHint(String sql);
+  String removeStatementHint(String sql) {
+    SimpleParser parser = new SimpleParser(getDialect(), sql);
+    while (parser.peekStartHint()) {
+      parser.skipHint();
+    }
+    return removeCommentsAndTrim(sql.substring(parser.getPos()));
+  }
 
   private String removeOpeningBrackets(String sql) {
     int index = 0;
@@ -941,6 +955,12 @@ public abstract class AbstractStatementParser {
    */
   abstract boolean supportsLineFeedInQuotedString();
 
+  /**
+   * Returns true for dialects that use comment-style statement hints ({@code /&#42;@ ... &#42;/})
+   * outside of regular block comments and string literals.
+   */
+  abstract boolean supportsCommentStyleHints();
+
   /** Returns the query parameter prefix that should be used for this dialect. */
   abstract String getQueryParameterPrefix();
 
@@ -1028,6 +1048,13 @@ public abstract class AbstractStatementParser {
     } else if (currentChar == SLASH
         && sql.length() > (currentIndex + 1)
         && sql.charAt(currentIndex + 1) == ASTERISK) {
+      if (supportsCommentStyleHints()
+          && sql.startsWith(SimpleParser.COMMENT_STYLE_START_HINT, currentIndex)) {
+        // Treat '/*@' as a hint-start token rather than a block comment so quoted literals inside
+        // hints are scanned by skipQuoted().
+        appendIfNotNull(result, SimpleParser.COMMENT_STYLE_START_HINT);
+        return currentIndex + SimpleParser.COMMENT_STYLE_START_HINT.length();
+      }
       return skipMultiLineComment(sql, currentIndex, result);
     }
 
@@ -1047,7 +1074,7 @@ public abstract class AbstractStatementParser {
       int prefixLength,
       int startIndex,
       @Nullable StringBuilder result) {
-    SimpleParser simpleParser = new SimpleParser(dialect, sql, startIndex, false);
+    SimpleParser simpleParser = new SimpleParser(dialect, sql, startIndex);
     if (simpleParser.skipSingleLineComment(prefixLength)) {
       appendIfNotNull(result, sql.substring(startIndex, simpleParser.getPos()));
     }
@@ -1056,7 +1083,7 @@ public abstract class AbstractStatementParser {
 
   /** Skips a multi-line comment from startIndex and adds it to result if result is not null. */
   int skipMultiLineComment(String sql, int startIndex, @Nullable StringBuilder result) {
-    SimpleParser simpleParser = new SimpleParser(getDialect(), sql, startIndex, false);
+    SimpleParser simpleParser = new SimpleParser(getDialect(), sql, startIndex);
     simpleParser.skipMultiLineComment();
     // Always preserve the comment text even when unterminated so malformed SQL is not truncated
     // before reaching the server.
