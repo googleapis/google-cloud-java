@@ -23,7 +23,12 @@ import com.google.cloud.storage.Conversions.Decoder;
 import com.google.cloud.storage.Retrying.RetrierWithAlg;
 import com.google.storage.v2.RewriteObjectRequest;
 import com.google.storage.v2.RewriteResponse;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
+/**
+ * gRPC {@link CopyWriter}. Records the RewriteObject operation once, when the copy completes or
+ * fails; a writer abandoned before completion records no operation.
+ */
 final class GapicCopyWriter extends CopyWriter {
 
   // needed for #getResult
@@ -32,6 +37,7 @@ final class GapicCopyWriter extends CopyWriter {
   private final RetrierWithAlg retrier;
   private final RewriteObjectRequest originalRequest;
   private final RewriteResponse initialResponse;
+  @Nullable private final StorageMetricsContext metricsContext;
 
   private RewriteResponse mostRecentResponse;
 
@@ -40,19 +46,27 @@ final class GapicCopyWriter extends CopyWriter {
       UnaryCallable<RewriteObjectRequest, RewriteResponse> callable,
       RetrierWithAlg retrier,
       RewriteObjectRequest originalRequest,
-      RewriteResponse initialResponse) {
+      RewriteResponse initialResponse,
+      @Nullable StorageMetricsContext metricsContext) {
     this.storage = storage;
     this.callable = callable;
     this.retrier = retrier;
     this.initialResponse = initialResponse;
     this.mostRecentResponse = initialResponse;
     this.originalRequest = originalRequest;
+    this.metricsContext = metricsContext;
   }
 
   @Override
   public Blob getResult() {
-    while (!isDone()) {
-      copyChunk();
+    try {
+      while (!isDone()) {
+        copyChunk();
+      }
+      recordOperation(null);
+    } catch (Throwable t) {
+      recordOperation(t);
+      throw t;
     }
     BlobInfo info = Conversions.grpc().blobInfo().decode(mostRecentResponse.getResource());
     return info.asBlob(storage);
@@ -76,15 +90,32 @@ final class GapicCopyWriter extends CopyWriter {
   @Override
   public void copyChunk() {
     if (!isDone()) {
-      RewriteObjectRequest req =
-          originalRequest.toBuilder().setRewriteToken(mostRecentResponse.getRewriteToken()).build();
-      GrpcCallContext retryContext = Retrying.newCallContext();
-      mostRecentResponse = retrier.run(() -> callable.call(req, retryContext), Decoder.identity());
+      try {
+        RewriteObjectRequest req =
+            originalRequest.toBuilder()
+                .setRewriteToken(mostRecentResponse.getRewriteToken())
+                .build();
+        GrpcCallContext retryContext = Retrying.newCallContext(metricsContext);
+        mostRecentResponse =
+            retrier.run(() -> callable.call(req, retryContext), Decoder.identity(), metricsContext);
+        if (isDone()) {
+          recordOperation(null);
+        }
+      } catch (Throwable t) {
+        recordOperation(t);
+        throw t;
+      }
     }
   }
 
   @Override
   public RestorableState<CopyWriter> capture() {
     return CrossTransportUtils.throwHttpJsonOnly(CopyWriter.class, "capture");
+  }
+
+  private void recordOperation(@Nullable Throwable error) {
+    if (metricsContext != null) {
+      metricsContext.recordOperation(error);
+    }
   }
 }
