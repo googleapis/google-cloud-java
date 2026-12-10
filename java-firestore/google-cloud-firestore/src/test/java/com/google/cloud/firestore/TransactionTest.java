@@ -1122,4 +1122,57 @@ public class TransactionTest {
         queryRequest.getRequestOptions().getRequestTagsList());
     assertFalse(((CommitRequest) requests.get(3)).hasRequestOptions());
   }
+
+  @Test
+  public void readTimeTransactionGetAllAppliesFieldMask() throws Exception {
+    doAnswer(getAllResponse(SINGLE_FIELD_PROTO))
+        .when(firestoreMock)
+        .streamRequest(
+            requestCapture.capture(), streamObserverCapture.capture(), ArgumentMatchers.any());
+
+    com.google.protobuf.Timestamp readTime =
+        com.google.protobuf.Timestamp.newBuilder().setSeconds(1).setNanos(2).build();
+    FieldMask fieldMask = FieldMask.of(FieldPath.of("foo", "bar"));
+
+    firestoreMock
+        .runTransaction(
+            t -> t.getAll(new DocumentReference[] {documentReference}, fieldMask).get(),
+            TransactionOptions.createReadOnlyOptionsBuilder().setReadTime(readTime).build())
+        .get();
+
+    BatchGetDocumentsRequest request = (BatchGetDocumentsRequest) requestCapture.getValue();
+    assertEquals(DocumentMask.newBuilder().addFieldPaths("foo.bar").build(), request.getMask());
+    assertEquals(readTime, request.getReadTime());
+    assertFalse(request.hasRequestOptions());
+  }
+
+  @Test
+  public void readTimeTransactionGetAllWithFieldMaskAndExecutionOptions() throws Exception {
+    doAnswer(getAllResponse(SINGLE_FIELD_PROTO))
+        .when(firestoreMock)
+        .streamRequest(
+            requestCapture.capture(), streamObserverCapture.capture(), ArgumentMatchers.any());
+
+    com.google.protobuf.Timestamp readTime =
+        com.google.protobuf.Timestamp.newBuilder().setSeconds(1).setNanos(2).build();
+    FieldMask fieldMask = FieldMask.of(FieldPath.of("foo", "bar"));
+
+    firestoreMock
+        .runTransaction(
+            t ->
+                t.getAll(
+                        new DocumentReference[] {documentReference},
+                        fieldMask,
+                        executionOptionsWithTags("read-time-tag"))
+                    .get(),
+            TransactionOptions.createReadOnlyOptionsBuilder().setReadTime(readTime).build())
+        .get();
+
+    BatchGetDocumentsRequest request = (BatchGetDocumentsRequest) requestCapture.getValue();
+    assertEquals(DocumentMask.newBuilder().addFieldPaths("foo.bar").build(), request.getMask());
+    assertEquals(readTime, request.getReadTime());
+    assertEquals(
+        Collections.singletonList("read-time-tag"),
+        request.getRequestOptions().getRequestTagsList());
+  }
 }

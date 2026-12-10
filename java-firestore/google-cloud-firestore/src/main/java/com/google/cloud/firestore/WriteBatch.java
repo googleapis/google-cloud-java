@@ -20,6 +20,7 @@ import com.google.api.core.ApiFuture;
 import com.google.api.core.BetaApi;
 import java.util.List;
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 /**
  * A Firestore WriteBatch that can be used to atomically commit multiple write operations at once.
@@ -45,12 +46,12 @@ public class WriteBatch extends UpdateBuilder<WriteBatch> {
   /**
    * Applies the current WriteBatch with execution options and returns an array with WriteResults.
    *
-   * @param executionOptions Options for executing the request.
+   * @param executionOptions Options, such as request tags, to apply to the request. May be null.
    * @return ApiFuture with a List of WriteResults
    */
   @BetaApi
   @Nonnull
-  public ApiFuture<List<WriteResult>> commit(@Nonnull FirestoreExecutionOptions executionOptions) {
+  public ApiFuture<List<WriteResult>> commit(@Nullable FirestoreExecutionOptions executionOptions) {
     return super.commit(null, executionOptions);
   }
 

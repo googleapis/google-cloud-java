@@ -264,10 +264,7 @@ public class CollectionReference extends Query {
 
     try (Scope ignored = span.makeCurrent()) {
       final DocumentReference documentReference = document();
-      ApiFuture<WriteResult> createFuture =
-          executionOptions != null
-              ? documentReference.create(fields, executionOptions)
-              : documentReference.create(fields);
+      ApiFuture<WriteResult> createFuture = documentReference.create(fields, executionOptions);
       ApiFuture<DocumentReference> result =
           ApiFutures.transform(
               createFuture, writeResult -> documentReference, MoreExecutors.directExecutor());

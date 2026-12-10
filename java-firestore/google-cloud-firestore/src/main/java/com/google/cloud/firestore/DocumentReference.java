@@ -181,10 +181,7 @@ public class DocumentReference {
     try (Scope ignored = span.makeCurrent()) {
       WriteBatch writeBatch = rpcContext.getFirestore().batch();
       ApiFuture<WriteResult> result =
-          extractFirst(
-              executionOptions != null
-                  ? writeBatch.create(this, fields).commit(executionOptions)
-                  : writeBatch.create(this, fields).commit());
+          extractFirst(writeBatch.create(this, fields).commit(executionOptions));
       span.endAtFuture(result);
       metricsContext.recordLatencyAtFuture(MetricType.END_TO_END_LATENCY, result);
       return result;
@@ -225,10 +222,7 @@ public class DocumentReference {
     try (Scope ignored = span.makeCurrent()) {
       WriteBatch writeBatch = rpcContext.getFirestore().batch();
       ApiFuture<WriteResult> result =
-          extractFirst(
-              executionOptions != null
-                  ? writeBatch.create(this, pojo).commit(executionOptions)
-                  : writeBatch.create(this, pojo).commit());
+          extractFirst(writeBatch.create(this, pojo).commit(executionOptions));
       span.endAtFuture(result);
       metricsContext.recordLatencyAtFuture(MetricType.END_TO_END_LATENCY, result);
       return result;
@@ -269,10 +263,7 @@ public class DocumentReference {
     try (Scope ignored = span.makeCurrent()) {
       WriteBatch writeBatch = rpcContext.getFirestore().batch();
       ApiFuture<WriteResult> result =
-          extractFirst(
-              executionOptions != null
-                  ? writeBatch.set(this, fields).commit(executionOptions)
-                  : writeBatch.set(this, fields).commit());
+          extractFirst(writeBatch.set(this, fields).commit(executionOptions));
       span.endAtFuture(result);
       metricsContext.recordLatencyAtFuture(MetricType.END_TO_END_LATENCY, result);
       return result;
@@ -319,10 +310,7 @@ public class DocumentReference {
     try (Scope ignored = span.makeCurrent()) {
       WriteBatch writeBatch = rpcContext.getFirestore().batch();
       ApiFuture<WriteResult> result =
-          extractFirst(
-              executionOptions != null
-                  ? writeBatch.set(this, fields, options).commit(executionOptions)
-                  : writeBatch.set(this, fields, options).commit());
+          extractFirst(writeBatch.set(this, fields, options).commit(executionOptions));
       span.endAtFuture(result);
       metricsContext.recordLatencyAtFuture(MetricType.END_TO_END_LATENCY, result);
       return result;
@@ -363,10 +351,7 @@ public class DocumentReference {
     try (Scope ignored = span.makeCurrent()) {
       WriteBatch writeBatch = rpcContext.getFirestore().batch();
       ApiFuture<WriteResult> result =
-          extractFirst(
-              executionOptions != null
-                  ? writeBatch.set(this, pojo).commit(executionOptions)
-                  : writeBatch.set(this, pojo).commit());
+          extractFirst(writeBatch.set(this, pojo).commit(executionOptions));
       span.endAtFuture(result);
       metricsContext.recordLatencyAtFuture(MetricType.END_TO_END_LATENCY, result);
       return result;
@@ -412,10 +397,7 @@ public class DocumentReference {
     try (Scope ignored = span.makeCurrent()) {
       WriteBatch writeBatch = rpcContext.getFirestore().batch();
       ApiFuture<WriteResult> result =
-          extractFirst(
-              executionOptions != null
-                  ? writeBatch.set(this, pojo, options).commit(executionOptions)
-                  : writeBatch.set(this, pojo, options).commit());
+          extractFirst(writeBatch.set(this, pojo, options).commit(executionOptions));
       span.endAtFuture(result);
       metricsContext.recordLatencyAtFuture(MetricType.END_TO_END_LATENCY, result);
       return result;
@@ -456,10 +438,7 @@ public class DocumentReference {
     try (Scope ignored = span.makeCurrent()) {
       WriteBatch writeBatch = rpcContext.getFirestore().batch();
       ApiFuture<WriteResult> result =
-          extractFirst(
-              executionOptions != null
-                  ? writeBatch.update(this, fields).commit(executionOptions)
-                  : writeBatch.update(this, fields).commit());
+          extractFirst(writeBatch.update(this, fields).commit(executionOptions));
       span.endAtFuture(result);
       metricsContext.recordLatencyAtFuture(MetricType.END_TO_END_LATENCY, result);
       return result;
@@ -504,10 +483,7 @@ public class DocumentReference {
     try (Scope ignored = span.makeCurrent()) {
       WriteBatch writeBatch = rpcContext.getFirestore().batch();
       ApiFuture<WriteResult> result =
-          extractFirst(
-              executionOptions != null
-                  ? writeBatch.update(this, fields, options).commit(executionOptions)
-                  : writeBatch.update(this, fields, options).commit());
+          extractFirst(writeBatch.update(this, fields, options).commit(executionOptions));
       span.endAtFuture(result);
       metricsContext.recordLatencyAtFuture(MetricType.END_TO_END_LATENCY, result);
       return result;
@@ -678,10 +654,7 @@ public class DocumentReference {
     try (Scope ignored = span.makeCurrent()) {
       WriteBatch writeBatch = rpcContext.getFirestore().batch();
       ApiFuture<WriteResult> result =
-          extractFirst(
-              executionOptions != null
-                  ? writeBatch.delete(this, options).commit(executionOptions)
-                  : writeBatch.delete(this, options).commit());
+          extractFirst(writeBatch.delete(this, options).commit(executionOptions));
       span.endAtFuture(result);
       metricsContext.recordLatencyAtFuture(MetricType.END_TO_END_LATENCY, result);
       return result;

@@ -165,7 +165,7 @@ public final class FirestoreOptions extends ServiceOptions<Firestore, FirestoreO
 
   /**
    * Returns the request tags that are attached to every request sent by the Firestore client
-   * created from these options.
+   * created from these options, except for real-time listener streams.
    *
    * @see Builder#setRequestTags(List)
    */
@@ -317,6 +317,9 @@ public final class FirestoreOptions extends ServiceOptions<Firestore, FirestoreO
      * used to break down usage in Firestore Usage Insights. They are sent in addition to any
      * request-level tags passed through {@link FirestoreExecutionOptions}; request-level tags are
      * sent first.
+     *
+     * <p>Request tags are not sent on the streams used by real-time listeners (for example, {@link
+     * DocumentReference#addSnapshotListener}).
      *
      * @param requestTags the request tags to set
      * @return this builder
