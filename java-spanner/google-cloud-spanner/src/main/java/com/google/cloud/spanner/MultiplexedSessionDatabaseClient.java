@@ -28,6 +28,7 @@ import com.google.cloud.spanner.Options.TransactionOption;
 import com.google.cloud.spanner.Options.UpdateOption;
 import com.google.cloud.spanner.SessionClient.SessionConsumer;
 import com.google.cloud.spanner.SpannerException.ResourceNotFoundException;
+import com.google.cloud.spanner.spi.v1.SpannerRpc;
 import com.google.cloud.spanner.spi.v1.SpannerRpc.ChannelPrimeSessionSource;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Preconditions;
@@ -35,6 +36,7 @@ import com.google.common.util.concurrent.Futures;
 import com.google.spanner.v1.BatchWriteResponse;
 import com.google.spanner.v1.TransactionOptions.IsolationLevel;
 import com.google.spanner.v1.TransactionOptions.ReadWrite.ReadLockMode;
+import io.grpc.Context;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -581,15 +583,23 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
   private final AbstractLazyInitializer<DatabaseMetadata> databaseMetadataSupplier =
       new AbstractLazyInitializer<DatabaseMetadata>() {
         @Override
-        protected DatabaseMetadata initialize() {
+        protected DatabaseMetadata initialize() throws Exception {
           Preconditions.checkState(!isClosed, "This client has been closed");
           // Query the session directly, so this internal query is not counted as a user
           // transaction and does not claim a single-use channel hint.
           SessionImpl session =
               new SessionImpl(sessionClient.getSpanner(), getCurrentSessionReference());
-          try (ResultSet resultSet = session.singleUse().executeQuery(DatabaseMetadata.STATEMENT)) {
-            return DatabaseMetadata.fromResultSet(resultSet);
-          }
+          // The application did not ask for this query, so it is marked as an internal request to
+          // keep it out of the traces and the metrics of the application.
+          return Context.current()
+              .withValue(SpannerRpc.INTERNAL_REQUEST_KEY, Boolean.TRUE)
+              .call(
+                  () -> {
+                    try (ResultSet resultSet =
+                        session.singleUse().executeQuery(DatabaseMetadata.STATEMENT)) {
+                      return DatabaseMetadata.fromResultSet(resultSet);
+                    }
+                  });
         }
 
         @Override

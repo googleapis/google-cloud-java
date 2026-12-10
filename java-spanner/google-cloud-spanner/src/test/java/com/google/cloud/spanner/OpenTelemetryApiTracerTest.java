@@ -145,8 +145,6 @@ public class OpenTelemetryApiTracerTest extends AbstractMockServerTest {
             .build()
             .getService();
     client = spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
-    client.getDialect();
-    spanExporter.reset();
   }
 
   @Test
@@ -165,6 +163,20 @@ public class OpenTelemetryApiTracerTest extends AbstractMockServerTest {
         "CloudSpanner.ReadOnlyTransaction", "CloudSpannerOperation.ExecuteStreamingQuery", spans);
     assertParent(
         "CloudSpannerOperation.ExecuteStreamingQuery", "Spanner.ExecuteStreamingSql", spans);
+  }
+
+  @Test
+  public void testDatabaseMetadataQueryCreatesNoSpans() {
+    // The client reads the database metadata with an internal ExecuteStreamingSql request.
+    // getDialect() returns the result of that query, so the query has finished when it returns.
+    assertEquals(Dialect.GOOGLE_STANDARD_SQL, client.getDialect());
+
+    assertEquals(CompletableResultCode.ofSuccess(), spanExporter.flush());
+    for (SpanData span : spanExporter.getFinishedSpanItems()) {
+      assertFalse(
+          "Unexpected span for the database metadata query: " + span.getName(),
+          span.getName().contains("ExecuteStreaming"));
+    }
   }
 
   @Test
@@ -440,8 +452,6 @@ public class OpenTelemetryApiTracerTest extends AbstractMockServerTest {
             .build()
             .getService();
     DatabaseClient client = spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
-    client.getDialect();
-    spanExporter.reset();
 
     try (ResultSet resultSet = client.singleUse().executeQuery(SELECT_RANDOM)) {
       assertTrue(resultSet.next());

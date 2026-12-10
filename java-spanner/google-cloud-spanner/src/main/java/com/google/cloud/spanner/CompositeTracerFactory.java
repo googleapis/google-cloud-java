@@ -21,6 +21,7 @@ import com.google.api.gax.tracing.ApiTracer;
 import com.google.api.gax.tracing.ApiTracerFactory;
 import com.google.api.gax.tracing.BaseApiTracerFactory;
 import com.google.api.gax.tracing.SpanName;
+import com.google.cloud.spanner.spi.v1.SpannerRpc;
 import com.google.common.collect.ImmutableList;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,6 +37,10 @@ public class CompositeTracerFactory extends BaseApiTracerFactory {
 
   @Override
   public ApiTracer newTracer(ApiTracer parent, SpanName spanName, OperationType operationType) {
+    if (SpannerRpc.INTERNAL_REQUEST_KEY.get()) {
+      // Internal requests of the client library create no spans and record no metrics.
+      return super.newTracer(parent, spanName, operationType);
+    }
     List<ApiTracer> children = new ArrayList<>(apiTracerFactories.size());
 
     for (ApiTracerFactory factory : apiTracerFactories) {

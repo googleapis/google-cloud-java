@@ -53,6 +53,7 @@ import io.opentelemetry.sdk.metrics.SdkMeterProvider;
 import io.opentelemetry.sdk.metrics.SdkMeterProviderBuilder;
 import io.opentelemetry.sdk.metrics.data.LongPointData;
 import io.opentelemetry.sdk.metrics.data.MetricData;
+import io.opentelemetry.sdk.metrics.data.PointData;
 import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
 import java.io.IOException;
 import java.net.InetSocketAddress;
@@ -88,7 +89,6 @@ public class OpenTelemetryBuiltInMetricsTracerTest extends AbstractNettyMockServ
   private static final double MIN_LATENCY = 0;
 
   private DatabaseClient client;
-  private Stopwatch stopwatch;
 
   public ApiTracerFactory createMetricsTracerFactory() {
     metricReader = InMemoryMetricReader.create();
@@ -164,15 +164,28 @@ public class OpenTelemetryBuiltInMetricsTracerTest extends AbstractNettyMockServ
             .build()
             .getService();
     client = spanner.getDatabaseClient(DatabaseId.of("test-project", "i", "d"));
-    // The client reads the database metadata with a single-use query in the background when the
-    // multiplexed session is created. Wait for that query so the metrics that it records are
-    // deterministic. The stopwatch is started before it, so it also covers that query.
-    stopwatch = Stopwatch.createStarted();
-    client.getDialect();
+  }
+
+  @Test
+  public void testDatabaseMetadataQueryRecordsNoMetrics() {
+    // The client reads the database metadata with an internal ExecuteStreamingSql request.
+    // getDialect() returns the result of that query, so the query has finished when it returns.
+    assertEquals(Dialect.GOOGLE_STANDARD_SQL, client.getDialect());
+
+    // Creating the multiplexed session is recorded, so wait for those metrics first.
+    assertNotNull(getMetricData(metricReader, BuiltInMetricsConstant.OPERATION_COUNT_NAME));
+    for (MetricData metricData : metricReader.collectAllMetrics()) {
+      for (PointData point : metricData.getData().getPoints()) {
+        assertWithMessage("Unexpected metric for the database metadata query: %s", metricData)
+            .that(point.getAttributes().get(BuiltInMetricsConstant.METHOD_KEY))
+            .isNotEqualTo("Spanner.ExecuteStreamingSql");
+      }
+    }
   }
 
   @Test
   public void testMetricsSingleUseQuery() {
+    Stopwatch stopwatch = Stopwatch.createStarted();
     try (ResultSet resultSet = client.singleUse().executeQuery(SELECT_RANDOM)) {
       assertTrue(resultSet.next());
       assertFalse(resultSet.next());
@@ -198,16 +211,15 @@ public class OpenTelemetryBuiltInMetricsTracerTest extends AbstractNettyMockServ
     double attemptLatencyValue = getAggregatedValue(attemptLatencyMetricData, expectedAttributes);
     assertThat(attemptLatencyValue).isIn(Range.closed(MIN_LATENCY, elapsed));
 
-    // The query in this test and the database metadata query are both ExecuteStreamingSql.
     MetricData operationCountMetricData =
         getMetricData(metricReader, BuiltInMetricsConstant.OPERATION_COUNT_NAME);
     assertNotNull(operationCountMetricData);
-    assertThat(getAggregatedValue(operationCountMetricData, expectedAttributes)).isEqualTo(2);
+    assertThat(getAggregatedValue(operationCountMetricData, expectedAttributes)).isEqualTo(1);
 
     MetricData attemptCountMetricData =
         getMetricData(metricReader, BuiltInMetricsConstant.ATTEMPT_COUNT_NAME);
     assertNotNull(attemptCountMetricData);
-    assertThat(getAggregatedValue(attemptCountMetricData, expectedAttributes)).isEqualTo(2);
+    assertThat(getAggregatedValue(attemptCountMetricData, expectedAttributes)).isEqualTo(1);
 
     assertFalse(
         checkIfMetricExists(metricReader, BuiltInMetricsConstant.GFE_CONNECTIVITY_ERROR_NAME));

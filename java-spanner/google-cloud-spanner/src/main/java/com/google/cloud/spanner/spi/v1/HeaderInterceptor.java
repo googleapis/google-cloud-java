@@ -115,6 +115,9 @@ class HeaderInterceptor implements ClientInterceptor {
     // The same request id that RequestIdInterceptor writes to the request header. Reading it from
     // the call options avoids having to parse the header value back into an object on every RPC.
     XGoogSpannerRequestId parsedRequestId = callOptions.getOption(REQUEST_ID_CALL_OPTIONS_KEY);
+    // Internal requests of the client library are not added to the span and the metrics of the
+    // application. This method is called on the thread that starts the RPC.
+    boolean internalRequest = SpannerRpc.INTERNAL_REQUEST_KEY.get();
     return new SimpleForwardingClientCall<ReqT, RespT>(next.newCall(method, callOptions)) {
       @Override
       public void start(Listener<RespT> responseListener, Metadata headers) {
@@ -164,8 +167,10 @@ class HeaderInterceptor implements ClientInterceptor {
                     // Record Built-in Metrics
                     boolean isDirectPathUsed = AltsContextUtil.check(getAttributes());
                     boolean isAfeEnabled = GapicSpannerRpc.isEnableAFEServerTiming();
-                    recordSpan(span, requestId, gfeLatency, afeLatency);
-                    recordCustomMetrics(tagContext, attributes, isDirectPathUsed, gfeLatency);
+                    if (!internalRequest) {
+                      recordSpan(span, requestId, gfeLatency, afeLatency);
+                      recordCustomMetrics(tagContext, attributes, isDirectPathUsed, gfeLatency);
+                    }
                     Map<String, String> builtInMetricsAttributes = new HashMap<>();
                     try {
                       builtInMetricsAttributes =

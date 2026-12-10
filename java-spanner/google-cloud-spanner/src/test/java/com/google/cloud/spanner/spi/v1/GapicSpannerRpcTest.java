@@ -1950,6 +1950,9 @@ public class GapicSpannerRpcTest {
     try (Spanner spanner = options.getService()) {
       final DatabaseClient databaseClient =
           spanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "[INSTANCE]", "[DATABASE]"));
+      // Wait for the internal database metadata query. It is not traced and therefore has no trace
+      // context header, and must not be the last query that the server sees.
+      databaseClient.getDialect();
 
       try (final ResultSet rs = databaseClient.singleUse().executeQuery(SELECT1AND2)) {
         rs.next();

@@ -20,6 +20,7 @@ import com.google.api.gax.core.GaxProperties;
 import com.google.cloud.spanner.Options.TagOption;
 import com.google.cloud.spanner.Options.TransactionOption;
 import com.google.cloud.spanner.SpannerOptions.TracingFramework;
+import com.google.cloud.spanner.spi.v1.SpannerRpc;
 import com.google.common.base.MoreObjects;
 import io.opencensus.trace.BlankSpan;
 import io.opencensus.trace.Span;
@@ -101,6 +102,10 @@ class TraceWrapper {
   }
 
   ISpan spanBuilderWithExplicitParent(String spanName, ISpan parentSpan, Attributes attributes) {
+    if (SpannerRpc.INTERNAL_REQUEST_KEY.get()) {
+      // Internal requests of the client library must not show up in the traces of the application.
+      return getBlankSpan();
+    }
     if (SpannerOptions.getActiveTracingFramework().equals(TracingFramework.OPEN_TELEMETRY)) {
       OpenTelemetrySpan otParentSpan = (OpenTelemetrySpan) parentSpan;
 

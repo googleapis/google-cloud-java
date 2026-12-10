@@ -59,6 +59,7 @@ import com.google.spanner.admin.instance.v1.InstanceConfig;
 import com.google.spanner.admin.instance.v1.UpdateInstanceConfigMetadata;
 import com.google.spanner.admin.instance.v1.UpdateInstanceMetadata;
 import com.google.spanner.v1.*;
+import io.grpc.Context;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
@@ -113,6 +114,14 @@ public interface SpannerRpc extends ServiceRpc {
       return value;
     }
   }
+
+  /**
+   * Context key that marks the requests that are executed in a {@link Context} as internal requests
+   * of the client library. Internal requests are not initiated by the application and therefore do
+   * not create trace spans and are not recorded in the client metrics.
+   */
+  Context.Key<Boolean> INTERNAL_REQUEST_KEY =
+      Context.keyWithDefault("spanner-internal-request", Boolean.FALSE);
 
   /** Source of a multiplexed session for priming dynamic channel pool channels. */
   interface ChannelPrimeSessionSource {
