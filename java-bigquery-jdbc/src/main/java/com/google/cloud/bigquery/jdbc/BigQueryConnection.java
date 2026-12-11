@@ -52,7 +52,6 @@ import com.google.cloud.bigquery.storage.v1.BigQueryReadSettings;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteClient;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteSettings;
 import com.google.cloud.http.HttpTransportOptions;
-import com.google.cloud.logging.Logging;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSortedSet;
@@ -1602,6 +1601,7 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
             this.sslTrustStoreType,
             this.sslTrustStoreProvider)
         .setHttpTransportFactory(this.httpTransportOptions.getHttpTransportFactory())
+        .setTransportChannelProvider(this.transportChannelProvider)
         .build();
   }
 
@@ -1628,24 +1628,16 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
             transportConfig);
     this.openTelemetry = openTelemetry;
 
-    Logging localLoggingClient = null;
+    GcpLogWriter localLogWriter = null;
     if (this.enableGcpLogExporter && !hasExternalOtel) {
-      localLoggingClient =
-          BigQueryJdbcOpenTelemetry.createLoggingClient(
-              true,
-              null,
-              this.gcpTelemetryCredentials,
-              transportConfig.projectId,
-              this.credentials,
-              this.headerProvider,
-              this.universeDomain);
+      localLogWriter = GcpLogWriter.create(this.headerProvider, transportConfig);
     }
 
     if (this.enableGcpLogExporter || hasExternalOtel) {
       BigQueryJdbcOpenTelemetry.registerConnection(
           this.connectionId,
           openTelemetry,
-          localLoggingClient,
+          localLogWriter,
           this.enableGcpLogExporter && !hasExternalOtel);
     }
 
