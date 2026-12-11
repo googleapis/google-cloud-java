@@ -30,6 +30,7 @@
 
 package com.google.api.gax.httpjson;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
@@ -42,7 +43,6 @@ import com.google.api.gax.logging.LoggingUtils;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.EnabledIf;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mockito;
 
@@ -72,14 +72,9 @@ class HttpJsonLoggingInterceptorTest {
     call = mock(HttpJsonClientCall.class, Mockito.withSettings().withoutAnnotations());
   }
 
-  // Uses EnabledIf instead of JUnit Assumptions to avoid org.opentest4j on Bazel classpath.
-  static boolean isLoggingDisabled() {
-    return !LoggingUtils.isLoggingEnabled();
-  }
-
   @Test
-  @EnabledIf(value = "isLoggingDisabled", disabledReason = "GOOGLE_SDK_JAVA_LOGGING is set")
   void testInterceptor_loggingDisabled_doesNotCopyRequestHeaders() {
+    assertFalse(LoggingUtils.isLoggingEnabled());
     @SuppressWarnings("unchecked")
     Map<String, Object> requestHeadersMap = mock(Map.class);
     HttpJsonMetadata requestHeaders =
@@ -91,8 +86,8 @@ class HttpJsonLoggingInterceptorTest {
   }
 
   @Test
-  @EnabledIf(value = "isLoggingDisabled", disabledReason = "GOOGLE_SDK_JAVA_LOGGING is set")
   void testInterceptor_loggingDisabled_doesNotCopyResponseHeaders() {
+    assertFalse(LoggingUtils.isLoggingEnabled());
     @SuppressWarnings("unchecked")
     Map<String, Object> responseHeadersMap = mock(Map.class);
     HttpJsonMetadata responseHeaders =
@@ -106,8 +101,8 @@ class HttpJsonLoggingInterceptorTest {
   }
 
   @Test
-  @EnabledIf(value = "isLoggingDisabled", disabledReason = "GOOGLE_SDK_JAVA_LOGGING is set")
   void testInterceptor_loggingDisabled_forwardsOnClose() {
+    assertFalse(LoggingUtils.isLoggingEnabled());
     @SuppressWarnings("unchecked")
     HttpJsonClientCall.Listener<Integer> downstreamListener =
         mock(HttpJsonClientCall.Listener.class, Mockito.withSettings().withoutAnnotations());

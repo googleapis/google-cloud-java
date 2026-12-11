@@ -30,6 +30,7 @@
 
 package com.google.api.gax.grpc;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
@@ -46,9 +47,7 @@ import io.grpc.Metadata;
 import io.grpc.MethodDescriptor;
 import io.grpc.Status;
 import java.lang.management.ManagementFactory;
-import java.lang.management.ThreadMXBean;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.EnabledIf;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.Mockito;
@@ -106,23 +105,9 @@ class GrpcLoggingInterceptorTest {
     interceptor.currentListener.onClose(status, new Metadata());
   }
 
-  // Uses EnabledIf instead of JUnit Assumptions to avoid org.opentest4j on Bazel classpath.
-  static boolean isLoggingDisabledAndAllocationSupported() {
-    if (LoggingUtils.isLoggingEnabled()) {
-      return false;
-    }
-    ThreadMXBean threadMXBean = ManagementFactory.getThreadMXBean();
-    if (!(threadMXBean instanceof com.sun.management.ThreadMXBean)) {
-      return false;
-    }
-    com.sun.management.ThreadMXBean threadBean = (com.sun.management.ThreadMXBean) threadMXBean;
-    return threadBean.isThreadAllocatedMemorySupported()
-        && threadBean.isThreadAllocatedMemoryEnabled();
-  }
-
   @Test
-  @EnabledIf("isLoggingDisabledAndAllocationSupported")
   void testInterceptor_loggingDisabled_doesNotCopyRequestHeaders() {
+    assertFalse(LoggingUtils.isLoggingEnabled());
     Metadata requestHeaders = createHeaders(1000);
     Channel intercepted = ClientInterceptors.intercept(NOOP_CHANNEL, new GrpcLoggingInterceptor());
     ClientCall.Listener<Integer> listener = new ClientCall.Listener<Integer>() {};
@@ -136,8 +121,8 @@ class GrpcLoggingInterceptorTest {
   }
 
   @Test
-  @EnabledIf("isLoggingDisabledAndAllocationSupported")
   void testInterceptor_loggingDisabled_doesNotCopyResponseHeaders() {
+    assertFalse(LoggingUtils.isLoggingEnabled());
     Metadata responseHeaders = createHeaders(1000);
     GrpcLoggingInterceptor interceptor = new GrpcLoggingInterceptor();
     Channel intercepted = ClientInterceptors.intercept(NOOP_CHANNEL, interceptor);
