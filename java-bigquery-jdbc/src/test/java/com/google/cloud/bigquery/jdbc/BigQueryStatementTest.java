@@ -20,6 +20,7 @@ import static com.google.cloud.bigquery.jdbc.utils.ArrowUtilities.serializeSchem
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -30,6 +31,7 @@ import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.withSettings;
 
@@ -46,6 +48,7 @@ import com.google.cloud.bigquery.BigQuery.QueryResultsOption;
 import com.google.cloud.bigquery.BigQuery.TableDataListOption;
 import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.BigQueryOptions;
+import com.google.cloud.bigquery.Dataset;
 import com.google.cloud.bigquery.DatasetId;
 import com.google.cloud.bigquery.DatasetInfo;
 import com.google.cloud.bigquery.Field;
@@ -110,6 +113,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.LinkedBlockingDeque;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import org.apache.arrow.memory.RootAllocator;
 import org.apache.arrow.vector.BitVector;
@@ -1965,5 +1969,130 @@ public class BigQueryStatementTest {
   @FunctionalInterface
   private interface SqlRunnable {
     void run() throws SQLException;
+  }
+
+  private static final Pattern GENERATED_TEMP_TABLE_PATTERN =
+      Pattern.compile(
+          "^temp_table_\\d+_[0-9a-f]{8}_[0-9a-f]{4}_[0-9a-f]{4}_[0-9a-f]{4}_[0-9a-f]{12}$");
+  private static final String SCRATCH_DATASET = "scratch_dataset";
+
+  private void configureLargeResults(String datasetName, String tableName) {
+    doReturn(true).when(bigQueryConnection).isAllowLargeResults();
+    doReturn(datasetName).when(bigQueryConnection).getDestinationDataset();
+    doReturn(tableName).when(bigQueryConnection).getDestinationTable();
+    if (datasetName != null) {
+      doReturn(mock(Dataset.class)).when(bigquery).getDataset(eq(DatasetId.of(datasetName)));
+    }
+  }
+
+  private void setupMockLargeResultSelectJob() throws Exception {
+    TableResult tableResultMock = mock(TableResult.class);
+    doReturn(Schema.of()).when(tableResultMock).getSchema();
+    doReturn(StatementType.SELECT).when(tableResultMock).getStatementType();
+    Job selectJob = getJobMock(tableResultMock, null, StatementType.SELECT);
+    doReturn(selectJob)
+        .when(bigquery)
+        .queryWithTimeout(any(QueryJobConfiguration.class), any(), any());
+    doReturn(getJobMock(null, null, StatementType.SELECT))
+        .when(bigquery)
+        .create(any(JobInfo.class));
+  }
+
+  @Test
+  public void testExecuteQuery_withoutDestinationTableLeavesJobIdUnset() throws Exception {
+    setupMockQueryResults(null, StatementType.SELECT, null);
+
+    try (BigQueryStatement statement = new BigQueryStatement(bigQueryConnection);
+        ResultSet rs = statement.executeQuery("SELECT 0")) {
+      assertNotNull(rs);
+    }
+
+    ArgumentCaptor<JobId> jobIdCaptor = ArgumentCaptor.forClass(JobId.class);
+    verify(bigquery)
+        .queryWithTimeout(any(QueryJobConfiguration.class), jobIdCaptor.capture(), any());
+    assertNull(jobIdCaptor.getValue().getJob());
+  }
+
+  @Test
+  public void testLargeResultDataset_usesUuidTempTableAndUnsetJobId() throws Exception {
+    configureLargeResults(SCRATCH_DATASET, null);
+    setupMockLargeResultSelectJob();
+
+    try (BigQueryStatement statement = new BigQueryStatement(bigQueryConnection)) {
+      try (ResultSet rs1 = statement.executeQuery("SELECT 1")) {
+        assertNotNull(rs1);
+      }
+      assertTrue(statement.execute("SELECT 2"));
+      try (ResultSet rs2 = statement.getResultSet()) {
+        assertNotNull(rs2);
+      }
+    }
+
+    ArgumentCaptor<QueryJobConfiguration> configCaptor =
+        ArgumentCaptor.forClass(QueryJobConfiguration.class);
+    ArgumentCaptor<JobId> jobIdCaptor = ArgumentCaptor.forClass(JobId.class);
+    verify(bigquery, times(2))
+        .queryWithTimeout(configCaptor.capture(), jobIdCaptor.capture(), any());
+    List<QueryJobConfiguration> configs = configCaptor.getAllValues();
+    List<JobId> jobIds = jobIdCaptor.getAllValues();
+
+    for (int i = 0; i < configs.size(); i++) {
+      QueryJobConfiguration config = configs.get(i);
+      assertEquals(SCRATCH_DATASET, config.getDestinationTable().getDataset());
+      assertTrue(
+          GENERATED_TEMP_TABLE_PATTERN.matcher(config.getDestinationTable().getTable()).matches());
+      assertEquals(JobInfo.WriteDisposition.WRITE_TRUNCATE, config.getWriteDisposition());
+      assertEquals(JobInfo.CreateDisposition.CREATE_IF_NEEDED, config.getCreateDisposition());
+      assertNull(jobIds.get(i).getJob());
+    }
+    assertNotEquals(
+        configs.get(0).getDestinationTable().getTable(),
+        configs.get(1).getDestinationTable().getTable());
+  }
+
+  @Test
+  public void testLargeResultTable_explicitTableUsesWriteTruncateAndUnsetJobId() throws Exception {
+    configureLargeResults(SCRATCH_DATASET, "explicit_results_table");
+    setupMockLargeResultSelectJob();
+
+    try (BigQueryStatement statement = new BigQueryStatement(bigQueryConnection);
+        ResultSet rs = statement.executeQuery("SELECT 1")) {
+      assertNotNull(rs);
+    }
+
+    ArgumentCaptor<QueryJobConfiguration> captor =
+        ArgumentCaptor.forClass(QueryJobConfiguration.class);
+    ArgumentCaptor<JobId> jobIdCaptor = ArgumentCaptor.forClass(JobId.class);
+    verify(bigquery).queryWithTimeout(captor.capture(), jobIdCaptor.capture(), any());
+    QueryJobConfiguration capturedConfig = captor.getValue();
+    assertEquals(
+        TableId.of(SCRATCH_DATASET, "explicit_results_table"),
+        capturedConfig.getDestinationTable());
+    assertEquals(JobInfo.WriteDisposition.WRITE_TRUNCATE, capturedConfig.getWriteDisposition());
+    assertNull(jobIdCaptor.getValue().getJob());
+  }
+
+  @Test
+  public void testLargeResultTable_legacySqlWithoutDatasetFallsBackToDefaultDataset()
+      throws Exception {
+    doReturn("BIG_QUERY").when(bigQueryConnection).getQueryDialect();
+    configureLargeResults(null, "legacy_explicit_table");
+    doReturn(mock(Dataset.class)).when(bigquery).getDataset(eq(DatasetId.of("_google_jdbc")));
+    setupMockLargeResultSelectJob();
+
+    try (BigQueryStatement statement = new BigQueryStatement(bigQueryConnection);
+        ResultSet rs = statement.executeQuery("SELECT 1")) {
+      assertNotNull(rs);
+    }
+
+    ArgumentCaptor<QueryJobConfiguration> configCaptor =
+        ArgumentCaptor.forClass(QueryJobConfiguration.class);
+    ArgumentCaptor<JobId> jobIdCaptor = ArgumentCaptor.forClass(JobId.class);
+    verify(bigquery).queryWithTimeout(configCaptor.capture(), jobIdCaptor.capture(), any());
+    QueryJobConfiguration capturedConfig = configCaptor.getValue();
+    assertEquals(
+        TableId.of("_google_jdbc", "legacy_explicit_table"), capturedConfig.getDestinationTable());
+    assertEquals(JobInfo.WriteDisposition.WRITE_TRUNCATE, capturedConfig.getWriteDisposition());
+    assertNull(jobIdCaptor.getValue().getJob());
   }
 }
