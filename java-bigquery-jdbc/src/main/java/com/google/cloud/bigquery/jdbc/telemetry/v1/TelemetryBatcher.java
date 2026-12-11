@@ -235,6 +235,18 @@ final class TelemetryBatcher implements AutoCloseable {
         }
         return TransportResult.disabled();
       }
+      if (this.metricsMap.isEmpty()) {
+        return TransportResult.disabled();
+      }
+      Boolean universeAllowed = TelemetryManager.evaluateDeferredUniverseCheck();
+      if (Boolean.FALSE.equals(universeAllowed)) {
+        discardPending = true;
+        this.metricsMap = new ConcurrentHashMap<>();
+        return TransportResult.disabled();
+      }
+      if (universeAllowed == null) {
+        return TransportResult.disabled();
+      }
 
       // Atomic Map Swap: Freeze current counts for flushing and start fresh lock-free maps.
       ConcurrentHashMap<TelemetryKey, TelemetryAccumulator> snapMetrics = this.metricsMap;

@@ -16,6 +16,7 @@
 
 package com.google.cloud.bigquery.jdbc.telemetry.v1;
 
+import com.google.api.core.InternalApi;
 import com.google.api.gax.rpc.ApiException;
 import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.JobStatistics.QueryStatistics;
@@ -24,6 +25,7 @@ import com.google.protobuf.Descriptors.EnumValueDescriptor;
 import java.sql.SQLException;
 import java.util.Properties;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Supplier;
 import java.util.logging.Level;
 
 /**
@@ -39,6 +41,8 @@ public final class TelemetryManager implements AutoCloseable {
 
   private static volatile TelemetryManager instance;
   private static volatile boolean globallyDisabled = false;
+  private static volatile Supplier<Boolean> pendingDeferredUniverseCheck;
+  private static volatile boolean deferredUniverseConfirmed = false;
   private static final AtomicBoolean SHUTDOWN_HOOK_REGISTERED = new AtomicBoolean(false);
 
   private final TelemetryBatcher batcher;
@@ -59,9 +63,46 @@ public final class TelemetryManager implements AutoCloseable {
     if (globallyDisabled) {
       return null;
     }
-
     TelemetryConfiguration preliminaryConfig =
         TelemetryConfiguration.builder().resolveProperties(properties).build();
+    return initializeWithConfig(preliminaryConfig);
+  }
+
+  /**
+   * Initializes or returns the shared {@link TelemetryManager} instance using a typed connection
+   * opt-out flag, or permanently disables diagnostic telemetry for the JVM when disabled.
+   */
+  @InternalApi
+  public static TelemetryManager initializeForConnection(Boolean enabledOverride) {
+    if (globallyDisabled) {
+      return null;
+    }
+    TelemetryConfiguration preliminaryConfig =
+        TelemetryConfiguration.builder().resolveEnabled(enabledOverride).build();
+    return initializeWithConfig(preliminaryConfig);
+  }
+
+  /**
+   * Evaluates effective telemetry enablement ({@code system property > environment variable >
+   * connection override}) and permanently disables diagnostic telemetry for this JVM when disabled.
+   *
+   * @return {@code true} if diagnostic telemetry remains enabled, {@code false} if disabled
+   */
+  @InternalApi
+  public static boolean checkEnabledOrDisable(Boolean enabledOverride) {
+    if (globallyDisabled) {
+      return false;
+    }
+    TelemetryConfiguration preliminaryConfig =
+        TelemetryConfiguration.builder().resolveEnabled(enabledOverride).build();
+    if (!preliminaryConfig.isEnabled()) {
+      disableGlobally("opt-out configuration");
+      return false;
+    }
+    return true;
+  }
+
+  private static TelemetryManager initializeWithConfig(TelemetryConfiguration preliminaryConfig) {
     if (!preliminaryConfig.isEnabled()) {
       disableGlobally("opt-out configuration");
       return null;
@@ -102,12 +143,84 @@ public final class TelemetryManager implements AutoCloseable {
     return active;
   }
 
-  static void disableGlobally(String reason) {
+  /**
+   * Registers a deferred credential-universe check (used for Compute Engine-backed credentials so
+   * connection startup avoids metadata probes) that runs on the telemetry batcher thread before any
+   * Clearcut upload.
+   *
+   * <p>The supplier must return {@link Boolean#TRUE} if the credential belongs to the default
+   * universe, {@link Boolean#FALSE} if it belongs to a non-default universe (triggering permanent
+   * global disable), or {@code null} on transient lookup error (skipping the upload without
+   * latching).
+   */
+  @InternalApi
+  public static void registerDeferredUniverseCheck(Supplier<Boolean> universeAllowedCheck) {
+    if (globallyDisabled || deferredUniverseConfirmed || universeAllowedCheck == null) {
+      return;
+    }
+    synchronized (TelemetryManager.class) {
+      if (!globallyDisabled && !deferredUniverseConfirmed && pendingDeferredUniverseCheck == null) {
+        pendingDeferredUniverseCheck = universeAllowedCheck;
+      }
+    }
+  }
+
+  /**
+   * Evaluates any pending deferred credential-universe check before Clearcut transport dispatch.
+   * Returns {@link Boolean#TRUE} if sending is allowed, {@link Boolean#FALSE} if telemetry was
+   * permanently disabled due to a non-default universe, or {@code null} on transient lookup error.
+   */
+  static Boolean evaluateDeferredUniverseCheck() {
+    Supplier<Boolean> check = pendingDeferredUniverseCheck;
+    if (check == null) {
+      return Boolean.TRUE;
+    }
+    Boolean allowed;
+    try {
+      allowed = check.get();
+    } catch (Throwable t) {
+      logger.log(Level.FINE, "Deferred credential universe check failed", t);
+      return null;
+    }
+    if (Boolean.TRUE.equals(allowed)) {
+      synchronized (TelemetryManager.class) {
+        if (pendingDeferredUniverseCheck == check) {
+          deferredUniverseConfirmed = true;
+          pendingDeferredUniverseCheck = null;
+        }
+      }
+      return Boolean.TRUE;
+    }
+    if (Boolean.FALSE.equals(allowed)) {
+      synchronized (TelemetryManager.class) {
+        if (pendingDeferredUniverseCheck == check) {
+          pendingDeferredUniverseCheck = null;
+        }
+      }
+      disableGlobally("non-default credential universe");
+      return Boolean.FALSE;
+    }
+    return null;
+  }
+
+  /** Returns {@code true} if diagnostic telemetry has been permanently disabled for this JVM. */
+  @InternalApi
+  public static boolean isGloballyDisabled() {
+    return globallyDisabled;
+  }
+
+  /**
+   * Permanently disables diagnostic telemetry for this JVM and closes any active instance without
+   * flushing buffered metrics.
+   */
+  @InternalApi
+  public static void disableGlobally(String reason) {
     TelemetryManager localRef;
     boolean newlyDisabled;
     synchronized (TelemetryManager.class) {
       newlyDisabled = !globallyDisabled;
       globallyDisabled = true;
+      pendingDeferredUniverseCheck = null;
       localRef = instance;
       instance = null;
     }
@@ -202,9 +315,19 @@ public final class TelemetryManager implements AutoCloseable {
     batcher.close();
   }
 
+  // Package-private test helper to flush buffered metrics without closing the active instance
+  static void flushActiveForTest() {
+    TelemetryBatcher batcher = activeBatcher();
+    if (batcher != null) {
+      batcher.flush();
+    }
+  }
+
   // Package-private test helper to reset the global kill switch between test runs
   static synchronized void resetGlobalDisableForTest() {
     globallyDisabled = false;
+    deferredUniverseConfirmed = false;
+    pendingDeferredUniverseCheck = null;
   }
 
   public static StatementType toStatementType(QueryStatistics.StatementType bqStatementType) {

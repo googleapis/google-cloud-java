@@ -40,6 +40,11 @@ public final class TelemetryTestUtils {
     TelemetryManager.init(config, transport);
   }
 
+  /** Flushes buffered metrics synchronously without closing the active instance. */
+  public static void flushWithoutClosing() {
+    TelemetryManager.flushActiveForTest();
+  }
+
   /** Flushes and closes the shared instance so captured payloads are delivered. */
   public static void flush() {
     TelemetryManager.closeInstance();
