@@ -37,10 +37,13 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;
+import java.nio.file.InvalidPathException;
+import java.nio.file.Paths;
 import java.security.GeneralSecurityException;
 import java.security.KeyStore;
 import java.security.Provider;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Pattern;
 import javax.net.ssl.SSLContext;
@@ -195,7 +198,7 @@ final class BigQueryJdbcProxyUtility {
     Map<String, String> proxyProperties = new HashMap<>();
     String proxyHost = ds.getProxyHost();
     if (proxyHost != null) {
-      String trimmedHost = proxyHost.trim();
+      String trimmedHost = normalizeProxyHost(proxyHost);
       if (trimmedHost.isEmpty() || containsWhitespace(trimmedHost)) {
         IllegalArgumentException ex =
             new IllegalArgumentException(
@@ -448,6 +451,40 @@ final class BigQueryJdbcProxyUtility {
         .build();
   }
 
+  static String normalizeProxyHost(String host) {
+    if (host == null) {
+      return null;
+    }
+    return host.trim().toLowerCase(Locale.ROOT);
+  }
+
+  static String normalizeTrustStoreType(String type) {
+    return resolveTrustStoreType(type).toLowerCase(Locale.ROOT);
+  }
+
+  static String normalizeTrustStoreProvider(String provider) {
+    if (provider == null) {
+      return null;
+    }
+    String trimmed = provider.trim();
+    return trimmed.isEmpty() ? null : trimmed;
+  }
+
+  static String normalizeTrustStorePath(String path) {
+    if (path == null) {
+      return null;
+    }
+    String trimmed = path.trim();
+    if (trimmed.isEmpty()) {
+      return null;
+    }
+    try {
+      return Paths.get(trimmed).toRealPath().toString();
+    } catch (IOException | InvalidPathException | SecurityException e) {
+      return trimmed;
+    }
+  }
+
   private static String resolveTrustStoreType(String type) {
     return (type != null && !type.trim().isEmpty()) ? type.trim() : KeyStore.getDefaultType();
   }
@@ -455,8 +492,9 @@ final class BigQueryJdbcProxyUtility {
   private static KeyStore loadKeyStore(String type, String provider)
       throws GeneralSecurityException {
     String resolvedType = resolveTrustStoreType(type);
-    return (provider != null && !provider.trim().isEmpty())
-        ? KeyStore.getInstance(resolvedType, provider.trim())
+    String normalizedProvider = normalizeTrustStoreProvider(provider);
+    return normalizedProvider != null
+        ? KeyStore.getInstance(resolvedType, normalizedProvider)
         : KeyStore.getInstance(resolvedType);
   }
 

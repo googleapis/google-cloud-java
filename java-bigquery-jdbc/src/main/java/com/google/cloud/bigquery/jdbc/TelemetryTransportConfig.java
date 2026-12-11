@@ -25,25 +25,39 @@ import com.google.auth.oauth2.ImpersonatedCredentials;
 import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.common.annotations.VisibleForTesting;
+import java.io.IOException;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 /**
- * Immutable connection-level transport and credential settings shared by OpenTelemetry trace export
- * and direct Cloud Logging export.
+ * Immutable connection-level transport, credential, and universe-domain settings shared by
+ * OpenTelemetry trace export and direct Cloud Logging export.
  */
 final class TelemetryTransportConfig {
 
   static final String CLOUD_PLATFORM_SCOPE = "https://www.googleapis.com/auth/cloud-platform";
+  static final String OTLP_HOST_PREFIX = "telemetry.";
+  private static final int MAX_UNIVERSE_DOMAIN_LENGTH = 253 - OTLP_HOST_PREFIX.length();
+  private static final Pattern VALID_UNIVERSE_DOMAIN_PATTERN =
+      Pattern.compile(
+          "^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?"
+              + "(\\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$");
 
   final String projectId;
   final String telemetryCredentials;
   final Credentials fallbackCredentials;
+  final String universeDomain;
   final Map<String, String> authProperties;
   final Map<String, String> overrideProperties;
   final Map<String, String> proxyProperties;
+  final String sslTrustStorePath;
+  final String sslTrustStorePassword;
+  final String sslTrustStoreType;
+  final String sslTrustStoreProvider;
   final HttpTransportFactory httpTransportFactory;
   final String otlpEndpointOverride;
 
@@ -51,9 +65,14 @@ final class TelemetryTransportConfig {
     this.projectId = normalizeProjectId(builder.projectId);
     this.telemetryCredentials = builder.telemetryCredentials;
     this.fallbackCredentials = builder.fallbackCredentials;
+    this.universeDomain = builder.universeDomain;
     this.authProperties = copyUnmodifiable(builder.authProperties);
     this.overrideProperties = copyUnmodifiable(builder.overrideProperties);
     this.proxyProperties = copyUnmodifiable(builder.proxyProperties);
+    this.sslTrustStorePath = builder.sslTrustStorePath;
+    this.sslTrustStorePassword = builder.sslTrustStorePassword;
+    this.sslTrustStoreType = builder.sslTrustStoreType;
+    this.sslTrustStoreProvider = builder.sslTrustStoreProvider;
     this.httpTransportFactory = builder.httpTransportFactory;
     this.otlpEndpointOverride = builder.otlpEndpointOverride;
   }
@@ -81,14 +100,48 @@ final class TelemetryTransportConfig {
     return BigQueryJdbcProxyUtility.hasProxy(proxyProperties);
   }
 
+  boolean hasProxyAuth() {
+    return BigQueryJdbcProxyUtility.hasProxyAuth(proxyProperties);
+  }
+
+  boolean hasSslTrustStore() {
+    return sslTrustStorePath != null;
+  }
+
+  String targetUniverseDomain() throws BigQueryJdbcException {
+    return resolveTargetUniverseDomain(validateNormalizedUniverseDomain(universeDomain));
+  }
+
   Credentials resolveCredentials(String requiredScope) throws BigQueryJdbcException {
+    String targetUniverseDomain = targetUniverseDomain();
     Credentials credentials =
         telemetryCredentials != null
             ? resolveCredentialsFromString(
                 telemetryCredentials, overrideProperties, httpTransportFactory)
             : fallbackCredentials;
 
+    validateCredentialsUniverseDomain(credentials, targetUniverseDomain);
     return ensureTelemetryScope(credentials, requiredScope);
+  }
+
+  static String validateNormalizedUniverseDomain(String universeDomain)
+      throws BigQueryJdbcException {
+    String normalized = BigQueryJdbcUrlUtility.normalizeUniverseDomain(universeDomain);
+    if (normalized == null) {
+      return null;
+    }
+    String lowercased = normalized.toLowerCase(Locale.ROOT);
+    if (lowercased.length() > MAX_UNIVERSE_DOMAIN_LENGTH
+        || !VALID_UNIVERSE_DOMAIN_PATTERN.matcher(lowercased).matches()) {
+      throw new BigQueryJdbcException("Invalid universeDomain: " + lowercased);
+    }
+    return lowercased;
+  }
+
+  private static String resolveTargetUniverseDomain(String validatedUniverse) {
+    return validatedUniverse != null
+        ? validatedUniverse
+        : BigQueryJdbcUrlUtility.DEFAULT_UNIVERSE_DOMAIN_VALUE;
   }
 
   @VisibleForTesting
@@ -155,13 +208,53 @@ final class TelemetryTransportConfig {
     return credentials;
   }
 
+  static boolean isComputeEngineBacked(Credentials credentials) {
+    Credentials current = credentials;
+    while (current instanceof ImpersonatedCredentials) {
+      current = ((ImpersonatedCredentials) current).getSourceCredentials();
+    }
+    return current instanceof ComputeEngineCredentials;
+  }
+
+  static void validateCredentialsUniverseDomain(
+      Credentials credentials, String targetUniverseDomain) throws BigQueryJdbcException {
+    if (credentials == null || isComputeEngineBacked(credentials)) {
+      return;
+    }
+    String resolvedCredentialUniverse;
+    try {
+      resolvedCredentialUniverse = resolveCredentialUniverseDomain(credentials);
+    } catch (IOException e) {
+      throw new BigQueryJdbcException("Failed to retrieve universe domain from credentials", e);
+    }
+    if (!targetUniverseDomain.equals(resolvedCredentialUniverse)) {
+      throw new BigQueryJdbcException(
+          String.format(
+              "The configured universe domain (%s) does not match the universe domain found in the"
+                  + " credentials (%s).",
+              targetUniverseDomain, resolvedCredentialUniverse));
+    }
+  }
+
+  static String resolveCredentialUniverseDomain(Credentials credentials) throws IOException {
+    String credentialUniverse = credentials.getUniverseDomain();
+    return (credentialUniverse != null && !credentialUniverse.trim().isEmpty())
+        ? credentialUniverse.trim().toLowerCase(Locale.ROOT)
+        : BigQueryJdbcUrlUtility.DEFAULT_UNIVERSE_DOMAIN_VALUE;
+  }
+
   static final class Builder {
     private String projectId;
     private String telemetryCredentials;
     private Credentials fallbackCredentials;
+    private String universeDomain;
     private Map<String, String> authProperties = Collections.emptyMap();
     private Map<String, String> overrideProperties = Collections.emptyMap();
     private Map<String, String> proxyProperties = Collections.emptyMap();
+    private String sslTrustStorePath;
+    private String sslTrustStorePassword;
+    private String sslTrustStoreType;
+    private String sslTrustStoreProvider;
     private HttpTransportFactory httpTransportFactory;
     private String otlpEndpointOverride;
 
@@ -180,6 +273,11 @@ final class TelemetryTransportConfig {
       return this;
     }
 
+    Builder setUniverseDomain(String universeDomain) {
+      this.universeDomain = universeDomain;
+      return this;
+    }
+
     Builder setAuthProperties(Map<String, String> authProperties) {
       this.authProperties = authProperties;
       return this;
@@ -192,6 +290,14 @@ final class TelemetryTransportConfig {
 
     Builder setProxyProperties(Map<String, String> proxyProperties) {
       this.proxyProperties = proxyProperties;
+      return this;
+    }
+
+    Builder setSslTrustStore(String path, String password, String type, String provider) {
+      this.sslTrustStorePath = path;
+      this.sslTrustStorePassword = password;
+      this.sslTrustStoreType = type;
+      this.sslTrustStoreProvider = provider;
       return this;
     }
 

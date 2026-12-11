@@ -23,7 +23,9 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -39,7 +41,14 @@ import com.google.auth.oauth2.ImpersonatedCredentials;
 import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.jdbc.utils.TestUtilities;
-import com.sun.net.httpserver.HttpServer;
+import com.sun.net.httpserver.HttpsConfigurator;
+import com.sun.net.httpserver.HttpsServer;
+import io.grpc.MethodDescriptor;
+import io.grpc.Server;
+import io.grpc.ServerInterceptors;
+import io.grpc.ServerServiceDefinition;
+import io.grpc.netty.shaded.io.grpc.netty.NettyServerBuilder;
+import io.grpc.stub.ServerCalls;
 import io.opentelemetry.api.GlobalOpenTelemetry;
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.trace.Tracer;
@@ -49,6 +58,7 @@ import io.opentelemetry.sdk.OpenTelemetrySdk;
 import io.opentelemetry.sdk.trace.export.SpanExporter;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.net.URI;
@@ -56,15 +66,19 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.attribute.FileTime;
+import java.security.KeyStore;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Handler;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
@@ -77,6 +91,9 @@ import org.junit.jupiter.api.io.TempDir;
 
 public class BigQueryJdbcOpenTelemetryTest {
 
+  private static final String TPC_UNIVERSE = "apis-tpczero.goog";
+  private static final String TRUSTSTORE_PASSWORD = "changeit";
+  private static final String GCE_PROJECT = "tpc-gce-proj";
   private static final String PROTOCOL_SYSPROP = "otel.exporter.otlp.protocol";
   private static final Map<String, String> DEFAULT_AUTH_PROPS =
       Collections.singletonMap(
@@ -131,22 +148,81 @@ public class BigQueryJdbcOpenTelemetryTest {
   }
 
   @Test
-  public void testResolveOtlpProtocol_precedenceAcrossSysPropAndEnv() {
+  public void testValidateNormalizedUniverseDomain_acceptsValidAndRejectsInvalid()
+      throws Exception {
+    assertEquals(
+        TPC_UNIVERSE,
+        TelemetryTransportConfig.validateNormalizedUniverseDomain("  " + TPC_UNIVERSE + "  "));
+    assertEquals(
+        TPC_UNIVERSE,
+        TelemetryTransportConfig.validateNormalizedUniverseDomain("APIS-TPCZERO.GOOG"));
+    assertEquals(
+        "googleapis.com",
+        TelemetryTransportConfig.validateNormalizedUniverseDomain("GoogleAPIs.com"));
+    assertEquals(
+        "googleapis.com", TelemetryTransportConfig.builder().build().targetUniverseDomain());
+
+    // Mixed-case credential universe domain matches lowercased target universe domain.
+    Credentials mixedCaseCreds = mock(Credentials.class, withSettings().withoutAnnotations());
+    when(mixedCaseCreds.getUniverseDomain()).thenReturn("  APIS-TPCZERO.GOOG ");
+    assertEquals(
+        TPC_UNIVERSE, TelemetryTransportConfig.resolveCredentialUniverseDomain(mixedCaseCreds));
+    TelemetryTransportConfig.validateCredentialsUniverseDomain(mixedCaseCreds, TPC_UNIVERSE);
+
+    String[] invalidDomains = {
+      "localhost",
+      "bad:443",
+      "evil.com/path",
+      "evil.com?x=1",
+      "evil.com#frag",
+      "user@evil.com",
+      "-leading.com",
+      "trailing-.com",
+      "a..b.com",
+      repeatLabel('a', 60)
+          + "."
+          + repeatLabel('b', 60)
+          + "."
+          + repeatLabel('c', 60)
+          + "."
+          + repeatLabel('d', 65)
+    };
+    for (String bad : invalidDomains) {
+      assertThrows(
+          BigQueryJdbcException.class,
+          () -> TelemetryTransportConfig.validateNormalizedUniverseDomain(bad),
+          "Expected rejection for universeDomain: " + bad);
+    }
+  }
+
+  private static String repeatLabel(char c, int count) {
+    StringBuilder sb = new StringBuilder(count);
+    for (int i = 0; i < count; i++) {
+      sb.append(c);
+    }
+    return sb.toString();
+  }
+
+  @Test
+  public void testResolveOtlpProtocol_precedenceAcrossProxySysPropAndEnv() {
     assertEquals(
         BigQueryJdbcOpenTelemetry.PROTOCOL_HTTP_PROTOBUF,
-        BigQueryJdbcOpenTelemetry.resolveOtlpProtocol(() -> "http/protobuf", () -> "grpc"));
+        BigQueryJdbcOpenTelemetry.resolveOtlpProtocol(true, () -> "grpc", () -> "grpc"));
+    assertEquals(
+        BigQueryJdbcOpenTelemetry.PROTOCOL_HTTP_PROTOBUF,
+        BigQueryJdbcOpenTelemetry.resolveOtlpProtocol(false, () -> "http/protobuf", () -> "grpc"));
     assertEquals(
         BigQueryJdbcOpenTelemetry.PROTOCOL_GRPC,
-        BigQueryJdbcOpenTelemetry.resolveOtlpProtocol(() -> "grpc", () -> "http/protobuf"));
+        BigQueryJdbcOpenTelemetry.resolveOtlpProtocol(false, () -> "grpc", () -> "http/protobuf"));
     assertEquals(
         BigQueryJdbcOpenTelemetry.PROTOCOL_HTTP_PROTOBUF,
-        BigQueryJdbcOpenTelemetry.resolveOtlpProtocol(() -> null, () -> " http/protobuf "));
+        BigQueryJdbcOpenTelemetry.resolveOtlpProtocol(false, () -> null, () -> " http/protobuf "));
     assertEquals(
         BigQueryJdbcOpenTelemetry.PROTOCOL_HTTP_PROTOBUF,
-        BigQueryJdbcOpenTelemetry.resolveOtlpProtocol(() -> "  ", () -> "http/protobuf"));
+        BigQueryJdbcOpenTelemetry.resolveOtlpProtocol(false, () -> "  ", () -> "http/protobuf"));
     assertEquals(
         BigQueryJdbcOpenTelemetry.PROTOCOL_GRPC,
-        BigQueryJdbcOpenTelemetry.resolveOtlpProtocol(() -> null, () -> null));
+        BigQueryJdbcOpenTelemetry.resolveOtlpProtocol(false, () -> null, () -> null));
 
     Logger rootLogger = BigQueryJdbcRootLogger.getRootLogger();
     Level originalLevel = rootLogger.getLevel();
@@ -173,19 +249,18 @@ public class BigQueryJdbcOpenTelemetryTest {
     try {
       assertEquals(
           BigQueryJdbcOpenTelemetry.PROTOCOL_GRPC,
-          BigQueryJdbcOpenTelemetry.resolveOtlpProtocol(() -> null, () -> null));
+          BigQueryJdbcOpenTelemetry.resolveOtlpProtocol(false, () -> null, () -> null));
       assertEquals(
           BigQueryJdbcOpenTelemetry.PROTOCOL_GRPC,
-          BigQueryJdbcOpenTelemetry.resolveOtlpProtocol(() -> "grpc", () -> null));
+          BigQueryJdbcOpenTelemetry.resolveOtlpProtocol(false, () -> "grpc", () -> null));
       assertThat(capturedWarnings).isEmpty();
 
       assertEquals(
           BigQueryJdbcOpenTelemetry.PROTOCOL_GRPC,
-          BigQueryJdbcOpenTelemetry.resolveOtlpProtocol(() -> "http/json", () -> null));
-      // Repeated calls with an unsupported protocol warn only once to avoid per-connection noise.
+          BigQueryJdbcOpenTelemetry.resolveOtlpProtocol(false, () -> "http/json", () -> null));
       assertEquals(
           BigQueryJdbcOpenTelemetry.PROTOCOL_GRPC,
-          BigQueryJdbcOpenTelemetry.resolveOtlpProtocol(() -> "http/json", () -> null));
+          BigQueryJdbcOpenTelemetry.resolveOtlpProtocol(false, () -> "http/json", () -> null));
       assertThat(capturedWarnings).hasSize(1);
       assertThat(capturedWarnings.get(0).getMessage()).contains("http/json");
     } finally {
@@ -195,27 +270,102 @@ public class BigQueryJdbcOpenTelemetryTest {
   }
 
   @Test
-  public void testBuildSpanExporter_targetsDefaultTelemetryEndpoint() {
+  public void testBuildSpanExporter_targetsValidatedUniverseDomain() {
     SpanExporter grpcExporter =
         BigQueryJdbcOpenTelemetry.buildSpanExporter(
-            BigQueryJdbcOpenTelemetry.PROTOCOL_GRPC, null, "proj-1", null, null);
+            BigQueryJdbcOpenTelemetry.PROTOCOL_GRPC,
+            "apis-tpczero.goog",
+            null,
+            "tpc-proj",
+            null,
+            null,
+            null);
     try {
       assertThat(grpcExporter).isInstanceOf(OtlpGrpcSpanExporter.class);
-      assertThat(grpcExporter.toString()).contains("https://telemetry.googleapis.com:443");
+      assertThat(grpcExporter.toString()).contains("https://telemetry.apis-tpczero.goog:443");
     } finally {
       grpcExporter.shutdown().join(5, TimeUnit.SECONDS);
     }
 
     SpanExporter httpExporter =
         BigQueryJdbcOpenTelemetry.buildSpanExporter(
-            BigQueryJdbcOpenTelemetry.PROTOCOL_HTTP_PROTOBUF, null, "proj-1", null, null);
+            BigQueryJdbcOpenTelemetry.PROTOCOL_HTTP_PROTOBUF,
+            "apis-tpczero.goog",
+            null,
+            "tpc-proj",
+            null,
+            null,
+            null);
     try {
       assertThat(httpExporter).isInstanceOf(OtlpHttpSpanExporter.class);
       assertThat(httpExporter.toString())
-          .contains("https://telemetry.googleapis.com:443/v1/traces");
+          .contains("https://telemetry.apis-tpczero.goog:443/v1/traces");
     } finally {
       httpExporter.shutdown().join(5, TimeUnit.SECONDS);
     }
+  }
+
+  @Test
+  public void testGetOpenTelemetry_rejectsMismatchedOrUnreadableCredentialsUniverseDomain()
+      throws Exception {
+    Credentials mockedCreds = mock(Credentials.class, withSettings().withoutAnnotations());
+    when(mockedCreds.getUniverseDomain()).thenReturn("apis-tpczero.goog");
+
+    BigQueryJdbcException defaultUniverseEx =
+        assertThrows(
+            BigQueryJdbcException.class,
+            () ->
+                BigQueryJdbcOpenTelemetry.getOpenTelemetry(
+                    false, true, false, null, traceConfigBuilder("proj-1", mockedCreds).build()));
+    assertThat(defaultUniverseEx.getMessage()).contains("googleapis.com");
+    assertThat(defaultUniverseEx.getMessage()).contains("apis-tpczero.goog");
+    verify(mockedCreds, never()).getRequestMetadata();
+
+    BigQueryJdbcException customUniverseEx =
+        assertThrows(
+            BigQueryJdbcException.class,
+            () ->
+                BigQueryJdbcOpenTelemetry.getOpenTelemetry(
+                    false,
+                    true,
+                    false,
+                    null,
+                    traceConfigBuilder("proj-1", mockedCreds)
+                        .setUniverseDomain("other-universe.goog")
+                        .build()));
+    assertThat(customUniverseEx.getMessage()).contains("other-universe.goog");
+    assertThat(customUniverseEx.getMessage()).contains("apis-tpczero.goog");
+    verify(mockedCreds, never()).getRequestMetadata();
+
+    Credentials ioFailureCreds = mock(Credentials.class, withSettings().withoutAnnotations());
+    when(ioFailureCreds.getUniverseDomain()).thenThrow(new IOException("metadata unreachable"));
+    BigQueryJdbcException ioEx =
+        assertThrows(
+            BigQueryJdbcException.class,
+            () ->
+                BigQueryJdbcOpenTelemetry.getOpenTelemetry(
+                    false,
+                    true,
+                    false,
+                    null,
+                    traceConfigBuilder("proj-1", ioFailureCreds).build()));
+    assertThat(ioEx.getMessage()).contains("Failed to retrieve universe domain");
+    assertThat(ioEx.getCause()).isInstanceOf(IOException.class);
+  }
+
+  @Test
+  public void testGetOpenTelemetry_invalidTraceTrustStoreThrowsCheckedSqlException() {
+    TelemetryTransportConfig badTrustStore =
+        traceConfigBuilder("proj-bad-ts", TestUtilities.createTokenCredentials("tok"))
+            .setSslTrustStore("/nonexistent/truststore.jks", "pwd", "JKS", null)
+            .build();
+    BigQueryJdbcException ex =
+        assertThrows(
+            BigQueryJdbcException.class,
+            () ->
+                BigQueryJdbcOpenTelemetry.getOpenTelemetry(
+                    false, true, false, null, badTrustStore));
+    assertThat(ex.getMessage()).contains("Failed to configure SSL TrustStore");
   }
 
   private static final class CapturedTraceHeaders {
@@ -231,16 +381,18 @@ public class BigQueryJdbcOpenTelemetryTest {
   }
 
   private static final class CapturingTraceServer implements AutoCloseable {
-    private final HttpServer server;
+    private final HttpsServer server;
     private final BlockingQueue<CapturedTraceHeaders> received = new LinkedBlockingQueue<>();
     private final AtomicInteger hitCount = new AtomicInteger(0);
 
-    CapturingTraceServer() throws IOException {
+    CapturingTraceServer() throws Exception {
       this(null);
     }
 
-    CapturingTraceServer(String extraHeaderName) throws IOException {
-      this.server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+    CapturingTraceServer(String extraHeaderName) throws Exception {
+      this.server = HttpsServer.create(new InetSocketAddress("localhost", 0), 0);
+      this.server.setHttpsConfigurator(
+          new HttpsConfigurator(TestUtilities.createLocalhostServerSslContext()));
       this.server.createContext(
           "/v1/traces",
           exchange -> {
@@ -263,7 +415,7 @@ public class BigQueryJdbcOpenTelemetryTest {
     }
 
     String endpointUrl() {
-      return "http://127.0.0.1:" + server.getAddress().getPort() + "/v1/traces";
+      return "https://localhost:" + server.getAddress().getPort() + "/v1/traces";
     }
 
     int getHitCount() {
@@ -287,34 +439,232 @@ public class BigQueryJdbcOpenTelemetryTest {
     ((OpenTelemetrySdk) sdk).getSdkTracerProvider().forceFlush().join(10, TimeUnit.SECONDS);
   }
 
-  @Test
-  public void testTraceAuthHeaderSupplier_skipsHeadersAndContinuesWhenTokenRefreshThrows()
+  private static TelemetryTransportConfig gceTraceConfig(
+      Credentials credentials, CapturingTraceServer traceServer) throws Exception {
+    return gceTraceConfig(credentials, DEFAULT_AUTH_PROPS, traceServer);
+  }
+
+  private static TelemetryTransportConfig gceTraceConfig(
+      Credentials credentials, Map<String, String> authProperties, CapturingTraceServer traceServer)
       throws Exception {
-    Credentials failingCreds = mock(Credentials.class, withSettings().withoutAnnotations());
-    when(failingCreds.getRequestMetadata()).thenThrow(new IOException("token refresh failed"));
+    String trustStorePath = TestUtilities.getTestResourcePath("localhost-truststore.jks");
+    return TelemetryTransportConfig.builder()
+        .setProjectId(GCE_PROJECT)
+        .setFallbackCredentials(credentials)
+        .setAuthProperties(authProperties)
+        .setUniverseDomain(TPC_UNIVERSE)
+        .setSslTrustStore(trustStorePath, TRUSTSTORE_PASSWORD, "JKS", null)
+        .setOtlpEndpointOverride(traceServer.endpointUrl())
+        .build();
+  }
+
+  @Test
+  public void testComputeEngineCredentials_defersUniverseCheckAndLatchesMismatch()
+      throws Exception {
+    ComputeEngineCredentials mismatchedGce =
+        mock(ComputeEngineCredentials.class, withSettings().withoutAnnotations());
+    when(mismatchedGce.getUniverseDomain()).thenReturn("googleapis.com");
 
     System.setProperty(PROTOCOL_SYSPROP, "http/protobuf");
     try (CapturingTraceServer traceServer = new CapturingTraceServer()) {
-      TelemetryTransportConfig config =
-          traceConfigBuilder("proj-token-fail", failingCreds)
-              .setOtlpEndpointOverride(traceServer.endpointUrl())
-              .build();
+      TelemetryTransportConfig config = gceTraceConfig(mismatchedGce, traceServer);
+
+      // Connect must NOT probe GCE metadata server.
+      OpenTelemetry sdk =
+          BigQueryJdbcOpenTelemetry.getOpenTelemetry(false, true, false, null, config);
+      verify(mismatchedGce, never()).getUniverseDomain();
+
+      try {
+        exportOneSpan(sdk, "gce-mismatch-1");
+        exportOneSpan(sdk, "gce-mismatch-2");
+      } finally {
+        BigQueryJdbcOpenTelemetry.releaseSdk(sdk);
+      }
+
+      assertEquals(
+          0,
+          traceServer.getHitCount(),
+          "Span payloads must not be transmitted on deferred universe mismatch");
+      verify(mismatchedGce, times(1)).getUniverseDomain();
+      verify(mismatchedGce, never()).getRequestMetadata();
+    } finally {
+      System.clearProperty(PROTOCOL_SYSPROP);
+    }
+  }
+
+  @Test
+  public void testComputeEngineCredentials_retriesTransientUniverseIoExceptionAndRecovers()
+      throws Exception {
+    ComputeEngineCredentials flakyGce =
+        mock(ComputeEngineCredentials.class, withSettings().withoutAnnotations());
+    when(flakyGce.getUniverseDomain())
+        .thenThrow(new IOException("transient metadata outage"))
+        .thenReturn(TPC_UNIVERSE);
+    when(flakyGce.getRequestMetadata())
+        .thenReturn(
+            Collections.singletonMap(
+                "Authorization", Collections.singletonList("Bearer gce-recovered-token")));
+
+    System.setProperty(PROTOCOL_SYSPROP, "http/protobuf");
+    try (CapturingTraceServer traceServer = new CapturingTraceServer()) {
+      TelemetryTransportConfig config = gceTraceConfig(flakyGce, traceServer);
+
+      OpenTelemetry sdk =
+          BigQueryJdbcOpenTelemetry.getOpenTelemetry(false, true, false, null, config);
+      verify(flakyGce, never()).getUniverseDomain();
+
+      try {
+        // Batch 1: transient IOException aborts export without sending spans or latching failure.
+        exportOneSpan(sdk, "gce-io-fail");
+        assertEquals(0, traceServer.getHitCount());
+        verify(flakyGce, never()).getRequestMetadata();
+
+        // Batch 2: metadata recovers, latches valid universe, and exports with auth headers.
+        exportOneSpan(sdk, "gce-io-recover");
+        CapturedTraceHeaders second = traceServer.takeRequest();
+        assertEquals("Bearer gce-recovered-token", second.authorization);
+        assertEquals(GCE_PROJECT, second.userProject);
+
+        // Batch 3: reuses latched valid universe without another getUniverseDomain() call.
+        exportOneSpan(sdk, "gce-io-memoized");
+        CapturedTraceHeaders third = traceServer.takeRequest();
+        assertEquals("Bearer gce-recovered-token", third.authorization);
+        assertEquals(GCE_PROJECT, third.userProject);
+      } finally {
+        BigQueryJdbcOpenTelemetry.releaseSdk(sdk);
+      }
+
+      assertEquals(2, traceServer.getHitCount());
+      verify(flakyGce, times(2)).getUniverseDomain();
+      verify(flakyGce, times(2)).getRequestMetadata();
+    } finally {
+      System.clearProperty(PROTOCOL_SYSPROP);
+    }
+  }
+
+  @Test
+  public void testComputeEngineCredentials_matchingUniverseMemoizesAndAttachesHeaders()
+      throws Exception {
+    ComputeEngineCredentials matchingGce =
+        mock(ComputeEngineCredentials.class, withSettings().withoutAnnotations());
+    when(matchingGce.getUniverseDomain()).thenReturn(TPC_UNIVERSE);
+    when(matchingGce.getRequestMetadata())
+        .thenReturn(
+            Collections.singletonMap(
+                "Authorization", Collections.singletonList("Bearer gce-ok-token")));
+
+    System.setProperty(PROTOCOL_SYSPROP, "http/protobuf");
+    try (CapturingTraceServer traceServer = new CapturingTraceServer()) {
+      TelemetryTransportConfig config = gceTraceConfig(matchingGce, traceServer);
+
+      OpenTelemetry sdk =
+          BigQueryJdbcOpenTelemetry.getOpenTelemetry(false, true, false, null, config);
+      verify(matchingGce, never()).getUniverseDomain();
+
+      try {
+        exportOneSpan(sdk, "gce-ok-1");
+        CapturedTraceHeaders first = traceServer.takeRequest();
+        assertEquals("Bearer gce-ok-token", first.authorization);
+        assertEquals(GCE_PROJECT, first.userProject);
+
+        exportOneSpan(sdk, "gce-ok-2");
+        CapturedTraceHeaders second = traceServer.takeRequest();
+        assertEquals("Bearer gce-ok-token", second.authorization);
+        assertEquals(GCE_PROJECT, second.userProject);
+      } finally {
+        BigQueryJdbcOpenTelemetry.releaseSdk(sdk);
+      }
+
+      verify(matchingGce, times(1)).getUniverseDomain();
+      verify(matchingGce, times(2)).getRequestMetadata();
+    } finally {
+      System.clearProperty(PROTOCOL_SYSPROP);
+    }
+  }
+
+  @Test
+  public void testImpersonatedComputeEngineCredentials_defersUniverseCheckToExporter()
+      throws Exception {
+    ImpersonatedCredentials realImpersonatedGce =
+        ImpersonatedCredentials.create(
+            ComputeEngineCredentials.create(),
+            "target@tpc-gce.iam.gserviceaccount.com",
+            null,
+            Collections.singletonList(TelemetryTransportConfig.CLOUD_PLATFORM_SCOPE),
+            3600);
+    assertTrue(TelemetryTransportConfig.isComputeEngineBacked(realImpersonatedGce));
+
+    ComputeEngineCredentials sourceGce =
+        mock(ComputeEngineCredentials.class, withSettings().withoutAnnotations());
+    ImpersonatedCredentials impersonatedGce =
+        mock(ImpersonatedCredentials.class, withSettings().withoutAnnotations());
+    when(impersonatedGce.getSourceCredentials()).thenReturn(sourceGce);
+    when(impersonatedGce.getUniverseDomain()).thenReturn("googleapis.com");
+    when(impersonatedGce.toBuilder())
+        .thenReturn(
+            ImpersonatedCredentials.newBuilder()
+                .setScopes(
+                    Collections.singletonList(TelemetryTransportConfig.CLOUD_PLATFORM_SCOPE)));
+
+    System.setProperty(PROTOCOL_SYSPROP, "http/protobuf");
+    try (CapturingTraceServer traceServer = new CapturingTraceServer()) {
+      TelemetryTransportConfig config = gceTraceConfig(impersonatedGce, traceServer);
+
+      OpenTelemetry sdk =
+          BigQueryJdbcOpenTelemetry.getOpenTelemetry(false, true, false, null, config);
+      verify(impersonatedGce, never()).getUniverseDomain();
+      verify(sourceGce, never()).getUniverseDomain();
+
+      try {
+        exportOneSpan(sdk, "gce-impersonated-span");
+      } finally {
+        BigQueryJdbcOpenTelemetry.releaseSdk(sdk);
+      }
+
+      assertEquals(0, traceServer.getHitCount());
+      verify(impersonatedGce, times(1)).getUniverseDomain();
+      verify(impersonatedGce, never()).getRequestMetadata();
+    } finally {
+      System.clearProperty(PROTOCOL_SYSPROP);
+    }
+  }
+
+  @Test
+  public void testTraceAuthGate_skipsExportOnTokenRefreshFailureOrEmptyMetadataAndRecovers()
+      throws Exception {
+    Credentials flakyCreds = mock(Credentials.class, withSettings().withoutAnnotations());
+    when(flakyCreds.getUniverseDomain()).thenReturn(TPC_UNIVERSE);
+    when(flakyCreds.getRequestMetadata())
+        .thenThrow(new IOException("token refresh failed"))
+        .thenReturn(Collections.emptyMap())
+        .thenReturn(null)
+        .thenReturn(
+            Collections.singletonMap(
+                "Authorization", Collections.singletonList("Bearer recovered-token")));
+
+    System.setProperty(PROTOCOL_SYSPROP, "http/protobuf");
+    try (CapturingTraceServer traceServer = new CapturingTraceServer()) {
+      TelemetryTransportConfig config = gceTraceConfig(flakyCreds, traceServer);
       OpenTelemetry sdk =
           BigQueryJdbcOpenTelemetry.getOpenTelemetry(false, true, false, null, config);
       try {
         exportOneSpan(sdk, "token-fail-1");
-        CapturedTraceHeaders first = traceServer.takeRequest();
-        assertThat(first.authorization).isNull();
-        assertThat(first.userProject).isNull();
+        exportOneSpan(sdk, "empty-metadata-2");
+        exportOneSpan(sdk, "null-metadata-3");
+        assertEquals(
+            0,
+            traceServer.getHitCount(),
+            "Span payloads must not be transmitted when auth header lookup fails or returns empty");
 
-        exportOneSpan(sdk, "token-fail-2");
-        CapturedTraceHeaders second = traceServer.takeRequest();
-        assertThat(second.authorization).isNull();
-        assertThat(second.userProject).isNull();
+        exportOneSpan(sdk, "token-recover-4");
+        CapturedTraceHeaders fourth = traceServer.takeRequest();
+        assertEquals("Bearer recovered-token", fourth.authorization);
+        assertEquals(GCE_PROJECT, fourth.userProject);
       } finally {
         BigQueryJdbcOpenTelemetry.releaseSdk(sdk);
       }
-      verify(failingCreds, times(2)).getRequestMetadata();
+      assertEquals(1, traceServer.getHitCount());
+      verify(flakyCreds, times(4)).getRequestMetadata();
     } finally {
       System.clearProperty(PROTOCOL_SYSPROP);
     }
@@ -379,7 +729,7 @@ public class BigQueryJdbcOpenTelemetryTest {
     ImpersonatedCredentials gceImpersonated =
         ImpersonatedCredentials.create(
             gceCreds,
-            "target@proj.iam.gserviceaccount.com",
+            "target@tpc-proj.iam.gserviceaccount.com",
             null,
             Collections.singletonList("https://www.googleapis.com/auth/bigquery"),
             3600);
@@ -484,7 +834,9 @@ public class BigQueryJdbcOpenTelemetryTest {
   public void testProgrammaticSdk_ignoresAmbientOtelEndpointHeadersAndExporterOverrides()
       throws Exception {
     AtomicInteger ambientServerHits = new AtomicInteger(0);
-    HttpServer ambientServer = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+    HttpsServer ambientServer = HttpsServer.create(new InetSocketAddress("localhost", 0), 0);
+    ambientServer.setHttpsConfigurator(
+        new HttpsConfigurator(TestUtilities.createLocalhostServerSslContext()));
     ambientServer.createContext(
         "/",
         exchange -> {
@@ -494,14 +846,15 @@ public class BigQueryJdbcOpenTelemetryTest {
         });
     ambientServer.start();
 
+    String trustStorePath = TestUtilities.getTestResourcePath("localhost-truststore.jks");
     GoogleCredentials tokenCreds = TestUtilities.createTokenCredentials("google-bearer-secret");
 
     System.setProperty(
         "otel.exporter.otlp.endpoint",
-        "http://127.0.0.1:" + ambientServer.getAddress().getPort() + "/ambient");
+        "https://localhost:" + ambientServer.getAddress().getPort() + "/ambient");
     System.setProperty(
         "otel.exporter.otlp.traces.endpoint",
-        "http://127.0.0.1:" + ambientServer.getAddress().getPort() + "/ambient/v1/traces");
+        "https://localhost:" + ambientServer.getAddress().getPort() + "/ambient/v1/traces");
     System.setProperty("otel.exporter.otlp.headers", "x-vendor-api-key=honeycomb-secret");
     System.setProperty("otel.exporter.otlp.traces.headers", "x-vendor-api-key=honeycomb-secret");
     System.setProperty("otel.traces.exporter", "otlp");
@@ -509,6 +862,7 @@ public class BigQueryJdbcOpenTelemetryTest {
     try (CapturingTraceServer driverServer = new CapturingTraceServer("x-vendor-api-key")) {
       TelemetryTransportConfig traceConfig =
           traceConfigBuilder("proj-ambient", tokenCreds)
+              .setSslTrustStore(trustStorePath, TRUSTSTORE_PASSWORD, "JKS", null)
               .setOtlpEndpointOverride(driverServer.endpointUrl())
               .build();
       OpenTelemetry traceSdk =
@@ -550,7 +904,162 @@ public class BigQueryJdbcOpenTelemetryTest {
   }
 
   @Test
-  public void testCacheKey_isolatesTraceDimensionsAndRejectsEmptyAuthProperties() throws Exception {
+  public void testTraceExport_unauthenticatedProxyForcesHttpAndHonorsTrustStore() throws Exception {
+    String trustStorePath = TestUtilities.getTestResourcePath("localhost-truststore.jks");
+    GoogleCredentials tokenCreds = TestUtilities.createTokenCredentials("proxied-trace-token");
+
+    System.setProperty(PROTOCOL_SYSPROP, "grpc");
+    try (CapturingTraceServer traceServer = new CapturingTraceServer();
+        TestUtilities.LoopbackConnectProxy proxy =
+            new TestUtilities.LoopbackConnectProxy(null, null)) {
+      Map<String, String> proxyProps = new HashMap<>();
+      proxyProps.put(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME, "127.0.0.1");
+      proxyProps.put(
+          BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME, String.valueOf(proxy.getPort()));
+
+      TelemetryTransportConfig noTrustStoreConfig =
+          traceConfigBuilder("proj-proxy", tokenCreds)
+              .setProxyProperties(proxyProps)
+              .setOtlpEndpointOverride(traceServer.endpointUrl())
+              .build();
+      OpenTelemetry untrustedSdk =
+          BigQueryJdbcOpenTelemetry.getOpenTelemetry(false, true, false, null, noTrustStoreConfig);
+      try {
+        exportOneSpan(untrustedSdk, "untrusted");
+      } finally {
+        BigQueryJdbcOpenTelemetry.releaseSdk(untrustedSdk);
+      }
+      assertEquals(0, traceServer.getHitCount(), "untrusted export must not reach the server");
+
+      TelemetryTransportConfig trustedConfig =
+          traceConfigBuilder("proj-proxy", tokenCreds)
+              .setProxyProperties(proxyProps)
+              .setSslTrustStore(trustStorePath, TRUSTSTORE_PASSWORD, "JKS", null)
+              .setOtlpEndpointOverride(traceServer.endpointUrl())
+              .build();
+      OpenTelemetry trustedSdk =
+          BigQueryJdbcOpenTelemetry.getOpenTelemetry(false, true, false, null, trustedConfig);
+      try {
+        exportOneSpan(trustedSdk, "trusted");
+      } finally {
+        BigQueryJdbcOpenTelemetry.releaseSdk(trustedSdk);
+      }
+
+      CapturedTraceHeaders captured = traceServer.takeRequest();
+      assertTrue(proxy.getConnectCount() > 0, "Trace exporter must connect through HTTP proxy");
+      assertEquals("Bearer proxied-trace-token", captured.authorization);
+    } finally {
+      System.clearProperty(PROTOCOL_SYSPROP);
+    }
+  }
+
+  @Test
+  public void testTraceExport_grpcHonorsSslTrustStore() throws Exception {
+    AtomicReference<String> receivedAuth = new AtomicReference<>();
+    CountDownLatch receivedLatch = new CountDownLatch(1);
+
+    MethodDescriptor.Marshaller<byte[]> rawMarshaller =
+        new MethodDescriptor.Marshaller<byte[]>() {
+          @Override
+          public InputStream stream(byte[] value) {
+            return new ByteArrayInputStream(value);
+          }
+
+          @Override
+          public byte[] parse(InputStream stream) {
+            return new byte[0];
+          }
+        };
+
+    MethodDescriptor<byte[], byte[]> exportMethod =
+        MethodDescriptor.<byte[], byte[]>newBuilder()
+            .setType(MethodDescriptor.MethodType.UNARY)
+            .setFullMethodName("opentelemetry.proto.collector.trace.v1.TraceService/Export")
+            .setRequestMarshaller(rawMarshaller)
+            .setResponseMarshaller(rawMarshaller)
+            .build();
+
+    ServerServiceDefinition otlpService =
+        ServerServiceDefinition.builder("opentelemetry.proto.collector.trace.v1.TraceService")
+            .addMethod(
+                exportMethod,
+                ServerCalls.asyncUnaryCall(
+                    (req, resp) -> {
+                      receivedLatch.countDown();
+                      resp.onNext(new byte[0]);
+                      resp.onCompleted();
+                    }))
+            .build();
+
+    Server grpcServer =
+        NettyServerBuilder.forAddress(new InetSocketAddress("localhost", 0))
+            .sslContext(TestUtilities.createLocalhostGrpcServerSslContext())
+            .addService(
+                ServerInterceptors.intercept(
+                    otlpService,
+                    TestUtilities.createAuthorizationCapturingInterceptor(receivedAuth)))
+            .build()
+            .start();
+
+    String trustStorePath = TestUtilities.getTestResourcePath("localhost-truststore.jks");
+    GoogleCredentials tokenCreds = TestUtilities.createTokenCredentials("grpc-trace-token");
+    try {
+      TelemetryTransportConfig grpcConfig =
+          traceConfigBuilder("proj-grpc", tokenCreds)
+              .setSslTrustStore(trustStorePath, TRUSTSTORE_PASSWORD, "JKS", null)
+              .setOtlpEndpointOverride("https://localhost:" + grpcServer.getPort())
+              .build();
+      OpenTelemetry sdk =
+          BigQueryJdbcOpenTelemetry.getOpenTelemetry(false, true, false, null, grpcConfig);
+      try {
+        exportOneSpan(sdk, "grpc-span");
+      } finally {
+        BigQueryJdbcOpenTelemetry.releaseSdk(sdk);
+      }
+
+      assertTrue(receivedLatch.await(10, TimeUnit.SECONDS), "gRPC trace export should succeed");
+      assertEquals("Bearer grpc-trace-token", receivedAuth.get());
+    } finally {
+      grpcServer.shutdownNow();
+      grpcServer.awaitTermination(5, TimeUnit.SECONDS);
+    }
+  }
+
+  @Test
+  public void testAuthenticatedProxy_rejectsTraceExporterButAllowsLogOnly() throws Exception {
+    Map<String, String> authProxyProps = new HashMap<>();
+    authProxyProps.put(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME, "127.0.0.1");
+    authProxyProps.put(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME, "3128");
+    authProxyProps.put(BigQueryJdbcUrlUtility.PROXY_USER_ID_PROPERTY_NAME, "user");
+    authProxyProps.put(BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME, "pass");
+
+    TelemetryTransportConfig config =
+        TelemetryTransportConfig.builder()
+            .setProjectId("proj-1")
+            .setAuthProperties(DEFAULT_AUTH_PROPS)
+            .setProxyProperties(authProxyProps)
+            .build();
+
+    BigQueryJdbcException ex =
+        assertThrows(
+            BigQueryJdbcException.class,
+            () -> BigQueryJdbcOpenTelemetry.getOpenTelemetry(false, true, false, null, config));
+    assertThat(ex.getMessage()).contains("authenticated HTTP proxies");
+    assertThat(ex.getMessage()).contains("useGlobalOpenTelemetry=true");
+    assertThat(ex.getMessage()).contains("setCustomOpenTelemetry");
+
+    OpenTelemetry logOnlySdk =
+        BigQueryJdbcOpenTelemetry.getOpenTelemetry(false, false, true, null, config);
+    try {
+      assertNotNull(logOnlySdk);
+    } finally {
+      BigQueryJdbcOpenTelemetry.releaseSdk(logOnlySdk);
+    }
+  }
+
+  @Test
+  public void testCacheKey_isolatesAllTraceDimensionsAndRejectsEmptyAuthProperties()
+      throws Exception {
     Map<String, String> authA = new HashMap<>();
     authA.put(BigQueryJdbcUrlUtility.OAUTH_TYPE_PROPERTY_NAME, "GOOGLE_SERVICE_ACCOUNT");
     authA.put(
@@ -567,38 +1076,83 @@ public class BigQueryJdbcOpenTelemetryTest {
     proxy2.put(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME, "8080");
 
     TelemetryTransportConfig configA =
-        TelemetryTransportConfig.builder().setProjectId("proj").setAuthProperties(authA).build();
+        TelemetryTransportConfig.builder()
+            .setProjectId("proj")
+            .setUniverseDomain("googleapis.com")
+            .setAuthProperties(authA)
+            .build();
     TelemetryTransportConfig configSameA =
-        TelemetryTransportConfig.builder().setProjectId("proj").setAuthProperties(authA).build();
+        TelemetryTransportConfig.builder()
+            .setProjectId("proj")
+            .setUniverseDomain("googleapis.com")
+            .setAuthProperties(authA)
+            .build();
     TelemetryTransportConfig configB =
-        TelemetryTransportConfig.builder().setProjectId("proj").setAuthProperties(authB).build();
+        TelemetryTransportConfig.builder()
+            .setProjectId("proj")
+            .setUniverseDomain("googleapis.com")
+            .setAuthProperties(authB)
+            .build();
+    TelemetryTransportConfig configOtherUniverse =
+        TelemetryTransportConfig.builder()
+            .setProjectId("proj")
+            .setUniverseDomain("apis-tpczero.goog")
+            .setAuthProperties(authA)
+            .build();
     TelemetryTransportConfig configOauthOverride =
         TelemetryTransportConfig.builder()
             .setProjectId("proj")
+            .setUniverseDomain("googleapis.com")
             .setAuthProperties(authA)
             .setOverrideProperties(Collections.singletonMap("OAUTH2", "https://custom/token"))
             .build();
     TelemetryTransportConfig configProxy1 =
         TelemetryTransportConfig.builder()
             .setProjectId("proj")
+            .setUniverseDomain("googleapis.com")
             .setAuthProperties(authA)
             .setProxyProperties(proxy1)
             .build();
     TelemetryTransportConfig configProxy2 =
         TelemetryTransportConfig.builder()
             .setProjectId("proj")
+            .setUniverseDomain("googleapis.com")
             .setAuthProperties(authA)
             .setProxyProperties(proxy2)
             .build();
+    TelemetryTransportConfig configTrustStore1 =
+        TelemetryTransportConfig.builder()
+            .setProjectId("proj")
+            .setUniverseDomain("googleapis.com")
+            .setAuthProperties(authA)
+            .setSslTrustStore("/nonexistent/store-a.jks", "pwd-1", "JKS", null)
+            .build();
+    TelemetryTransportConfig configTrustStoreWrongPwd =
+        TelemetryTransportConfig.builder()
+            .setProjectId("proj")
+            .setUniverseDomain("googleapis.com")
+            .setAuthProperties(authA)
+            .setSslTrustStore("/nonexistent/store-a.jks", "pwd-2", "JKS", null)
+            .build();
 
-    TelemetrySdkCacheKey keyA = TelemetrySdkCacheKey.forTrace("grpc", configA);
-    TelemetrySdkCacheKey keySameA = TelemetrySdkCacheKey.forTrace("grpc", configSameA);
-    TelemetrySdkCacheKey keyHttp = TelemetrySdkCacheKey.forTrace("http/protobuf", configA);
-    TelemetrySdkCacheKey keyB = TelemetrySdkCacheKey.forTrace("grpc", configB);
+    TelemetrySdkCacheKey keyA = TelemetrySdkCacheKey.forTrace("googleapis.com", "grpc", configA);
+    TelemetrySdkCacheKey keySameA =
+        TelemetrySdkCacheKey.forTrace("googleapis.com", "grpc", configSameA);
+    TelemetrySdkCacheKey keyHttp =
+        TelemetrySdkCacheKey.forTrace("googleapis.com", "http/protobuf", configA);
+    TelemetrySdkCacheKey keyB = TelemetrySdkCacheKey.forTrace("googleapis.com", "grpc", configB);
+    TelemetrySdkCacheKey keyOtherUniverse =
+        TelemetrySdkCacheKey.forTrace("apis-tpczero.goog", "grpc", configOtherUniverse);
     TelemetrySdkCacheKey keyOauthOverride =
-        TelemetrySdkCacheKey.forTrace("grpc", configOauthOverride);
-    TelemetrySdkCacheKey keyProxy1 = TelemetrySdkCacheKey.forTrace("http/protobuf", configProxy1);
-    TelemetrySdkCacheKey keyProxy2 = TelemetrySdkCacheKey.forTrace("http/protobuf", configProxy2);
+        TelemetrySdkCacheKey.forTrace("googleapis.com", "grpc", configOauthOverride);
+    TelemetrySdkCacheKey keyProxy1 =
+        TelemetrySdkCacheKey.forTrace("googleapis.com", "http/protobuf", configProxy1);
+    TelemetrySdkCacheKey keyProxy2 =
+        TelemetrySdkCacheKey.forTrace("googleapis.com", "http/protobuf", configProxy2);
+    TelemetrySdkCacheKey keyTrustStore1 =
+        TelemetrySdkCacheKey.forTrace("googleapis.com", "grpc", configTrustStore1);
+    TelemetrySdkCacheKey keyTrustStoreWrongPwd =
+        TelemetrySdkCacheKey.forTrace("googleapis.com", "grpc", configTrustStoreWrongPwd);
     TelemetrySdkCacheKey logOnly = TelemetrySdkCacheKey.forLogOnly("proj");
     TelemetrySdkCacheKey logOnlyOtherProj = TelemetrySdkCacheKey.forLogOnly("proj-2");
 
@@ -606,19 +1160,56 @@ public class BigQueryJdbcOpenTelemetryTest {
     assertEquals(keyA.hashCode(), keySameA.hashCode());
     assertNotEquals(keyA, keyHttp);
     assertNotEquals(keyA, keyB);
+    assertNotEquals(keyA, keyOtherUniverse);
     assertNotEquals(keyA, keyOauthOverride);
     assertNotEquals(keyProxy1, keyProxy2);
+    assertNotEquals(keyA, keyTrustStore1);
+    assertNotEquals(keyTrustStore1, keyTrustStoreWrongPwd);
     assertNotEquals(keyA, logOnly);
     assertNotEquals(logOnly, logOnlyOtherProj);
+
+    // Normalized proxy host/port casing and TrustStore type/provider produce equal cache keys.
+    Map<String, String> proxyUpper = new HashMap<>();
+    proxyUpper.put(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME, "  PROXY.EXAMPLE.COM ");
+    proxyUpper.put(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME, " 3128 ");
+    Map<String, String> proxyLower = new HashMap<>();
+    proxyLower.put(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME, "proxy.example.com");
+    proxyLower.put(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME, "3128");
+    TelemetrySdkCacheKey keyNormalizedA =
+        TelemetrySdkCacheKey.forTrace(
+            "googleapis.com",
+            "http/protobuf",
+            TelemetryTransportConfig.builder()
+                .setProjectId("proj")
+                .setAuthProperties(authA)
+                .setProxyProperties(proxyUpper)
+                .setSslTrustStore("/nonexistent/store-a.jks", "pwd-1", "   ", " ")
+                .build());
+    TelemetrySdkCacheKey keyNormalizedB =
+        TelemetrySdkCacheKey.forTrace(
+            "googleapis.com",
+            "http/protobuf",
+            TelemetryTransportConfig.builder()
+                .setProjectId("proj")
+                .setAuthProperties(authA)
+                .setProxyProperties(proxyLower)
+                .setSslTrustStore(
+                    "/nonexistent/store-a.jks",
+                    "pwd-1",
+                    KeyStore.getDefaultType().toUpperCase(Locale.ROOT),
+                    null)
+                .build());
+    assertEquals(keyNormalizedA, keyNormalizedB);
 
     TelemetryTransportConfig emptyAuthConfig =
         TelemetryTransportConfig.builder().setProjectId("proj").build();
     assertThrows(
-        BigQueryJdbcException.class, () -> TelemetrySdkCacheKey.forTrace("grpc", emptyAuthConfig));
+        BigQueryJdbcException.class,
+        () -> TelemetrySdkCacheKey.forTrace("googleapis.com", "grpc", emptyAuthConfig));
   }
 
   @Test
-  public void testCacheKey_detectsKeyAndAuthFileRotation() throws Exception {
+  public void testCacheKey_detectsKeyAuthAndTrustStoreFileRotation() throws Exception {
     // 1) Explicit telemetryCredentials file rotation
     Path keyFile = tempDir.resolve("sa-key.json");
     Files.write(keyFile, "initial-key-content".getBytes(StandardCharsets.UTF_8));
@@ -629,11 +1220,11 @@ public class BigQueryJdbcOpenTelemetryTest {
             .setTelemetryCredentials(keyFile.toString())
             .build();
     TelemetrySdkCacheKey beforeExplicitRotate =
-        TelemetrySdkCacheKey.forTrace("grpc", explicitFileConfig);
+        TelemetrySdkCacheKey.forTrace("googleapis.com", "grpc", explicitFileConfig);
     Files.write(keyFile, "rotated-key-content-v2".getBytes(StandardCharsets.UTF_8));
     Files.setLastModifiedTime(keyFile, FileTime.fromMillis(1_700_000_060_000L));
     TelemetrySdkCacheKey afterExplicitRotate =
-        TelemetrySdkCacheKey.forTrace("grpc", explicitFileConfig);
+        TelemetrySdkCacheKey.forTrace("googleapis.com", "grpc", explicitFileConfig);
     assertNotEquals(beforeExplicitRotate, afterExplicitRotate);
 
     // 2) authProperties OAuthPvtKeyPath file rotation
@@ -645,10 +1236,12 @@ public class BigQueryJdbcOpenTelemetryTest {
     saAuth.put(BigQueryJdbcUrlUtility.OAUTH_PVT_KEY_PATH_PROPERTY_NAME, authKeyFile.toString());
     TelemetryTransportConfig authFileConfig =
         TelemetryTransportConfig.builder().setProjectId("proj").setAuthProperties(saAuth).build();
-    TelemetrySdkCacheKey beforeAuthRotate = TelemetrySdkCacheKey.forTrace("grpc", authFileConfig);
+    TelemetrySdkCacheKey beforeAuthRotate =
+        TelemetrySdkCacheKey.forTrace("googleapis.com", "grpc", authFileConfig);
     Files.write(authKeyFile, "auth-v2-longer".getBytes(StandardCharsets.UTF_8));
     Files.setLastModifiedTime(authKeyFile, FileTime.fromMillis(1_700_000_060_000L));
-    TelemetrySdkCacheKey afterAuthRotate = TelemetrySdkCacheKey.forTrace("grpc", authFileConfig);
+    TelemetrySdkCacheKey afterAuthRotate =
+        TelemetrySdkCacheKey.forTrace("googleapis.com", "grpc", authFileConfig);
     assertNotEquals(beforeAuthRotate, afterAuthRotate);
 
     // 3) Symlink resolution deduplicates aliases and detects symlink target rotation
@@ -670,6 +1263,7 @@ public class BigQueryJdbcOpenTelemetryTest {
 
     TelemetrySdkCacheKey directTargetKey =
         TelemetrySdkCacheKey.forTrace(
+            "googleapis.com",
             "grpc",
             TelemetryTransportConfig.builder()
                 .setProjectId("proj")
@@ -677,6 +1271,7 @@ public class BigQueryJdbcOpenTelemetryTest {
                 .build());
     TelemetrySdkCacheKey symlinkKeyV1 =
         TelemetrySdkCacheKey.forTrace(
+            "googleapis.com",
             "grpc",
             TelemetryTransportConfig.builder()
                 .setProjectId("proj")
@@ -688,12 +1283,31 @@ public class BigQueryJdbcOpenTelemetryTest {
     Files.createSymbolicLink(symlink, targetV2);
     TelemetrySdkCacheKey symlinkKeyV2 =
         TelemetrySdkCacheKey.forTrace(
+            "googleapis.com",
             "grpc",
             TelemetryTransportConfig.builder()
                 .setProjectId("proj")
                 .setTelemetryCredentials(symlink.toString())
                 .build());
     assertNotEquals(symlinkKeyV1, symlinkKeyV2);
+
+    // 4) TrustStore file rotation
+    Path trustStoreFile = tempDir.resolve("truststore.jks");
+    Files.write(trustStoreFile, "ts-v1".getBytes(StandardCharsets.UTF_8));
+    Files.setLastModifiedTime(trustStoreFile, FileTime.fromMillis(1_700_000_000_000L));
+    TelemetryTransportConfig tsConfig =
+        TelemetryTransportConfig.builder()
+            .setProjectId("proj")
+            .setAuthProperties(DEFAULT_AUTH_PROPS)
+            .setSslTrustStore(trustStoreFile.toString(), TRUSTSTORE_PASSWORD, "JKS", null)
+            .build();
+    TelemetrySdkCacheKey beforeTsRotate =
+        TelemetrySdkCacheKey.forTrace("googleapis.com", "grpc", tsConfig);
+    Files.write(trustStoreFile, "ts-v2-rotated".getBytes(StandardCharsets.UTF_8));
+    Files.setLastModifiedTime(trustStoreFile, FileTime.fromMillis(1_700_000_060_000L));
+    TelemetrySdkCacheKey afterTsRotate =
+        TelemetrySdkCacheKey.forTrace("googleapis.com", "grpc", tsConfig);
+    assertNotEquals(beforeTsRotate, afterTsRotate);
   }
 
   @Test

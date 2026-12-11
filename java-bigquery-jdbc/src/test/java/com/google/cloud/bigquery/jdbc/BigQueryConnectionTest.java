@@ -70,6 +70,7 @@ import com.google.cloud.bigquery.jdbc.telemetry.v1.FeatureUsage;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryPayload;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryTestUtils;
+import com.google.cloud.bigquery.jdbc.utils.TestUtilities;
 import com.google.cloud.bigquery.jdbc.utils.URIBuilder;
 import com.google.cloud.bigquery.storage.v1.BigQueryReadClient;
 import com.google.cloud.bigquery.storage.v1.BigQueryReadSettings;
@@ -2173,21 +2174,28 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
   @Test
   public void testCreateTelemetryTransportConfig_propagatesConnectionTransportSettings()
       throws Exception {
+    String trustStorePath = TestUtilities.getTestResourcePath("test_truststore_withpass.jks");
     String url =
         getUriOAuthToken()
             .append("ProjectId", "test-project")
+            .append("universeDomain", "apis-tpczero.goog")
             .append("EndpointOverrides", "OAUTH2=https://oauth.custom.test/token")
             .append("ProxyHost", "127.0.0.1")
             .append("ProxyPort", "8080")
             .append("ProxyUid", "puser")
             .append("ProxyPwd", "ppass")
+            .append("SSLTrustStore", trustStorePath)
+            .append("SSLTrustStorePwd", "testpassword")
+            .append("SSLTrustStoreType", "JKS")
             .toString();
 
     try (BigQueryConnection conn = new BigQueryConnection(url)) {
       TelemetryTransportConfig config = conn.createTelemetryTransportConfig();
       assertEquals("test-project", config.projectId);
       assertNotNull(config.fallbackCredentials);
+      assertEquals("apis-tpczero.goog", config.universeDomain);
       assertEquals("https://oauth.custom.test/token", config.overrideProperties.get("OAUTH2"));
+      assertEquals("apis-tpczero.goog", config.overrideProperties.get("universeDomain"));
       assertEquals(
           BigQueryJdbcOAuthUtility.AuthType.PRE_GENERATED_TOKEN.name(),
           config.authProperties.get(BigQueryJdbcUrlUtility.OAUTH_TYPE_PROPERTY_NAME));
@@ -2195,8 +2203,53 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
       assertEquals("8080", config.proxyProperties.get("ProxyPort"));
       assertEquals("puser", config.proxyProperties.get("ProxyUid"));
       assertEquals("ppass", config.proxyProperties.get("ProxyPwd"));
+      assertEquals(trustStorePath, config.sslTrustStorePath);
+      assertEquals("testpassword", config.sslTrustStorePassword);
+      assertEquals("JKS", config.sslTrustStoreType);
       assertNotNull(config.httpTransportFactory);
     }
+  }
+
+  private static DataSource serviceAccountDataSource(
+      String email, String projectId, String universeDomain) throws Exception {
+    String saJson = buildServiceAccountJson(email, projectId, universeDomain).toString();
+    DataSource ds = DataSource.fromUrl(BASE_URL);
+    ds.setOAuthType(0);
+    ds.setOAuthServiceAcctEmail(email);
+    ds.setOAuthPvtKey(saJson);
+    ds.setProjectId(projectId);
+    return ds;
+  }
+
+  @Test
+  public void testConnect_authenticatedProxyWithTraceExporterThrowsCheckedSqlException()
+      throws Exception {
+    DataSource ds =
+        serviceAccountDataSource("sa@test-proj.iam.gserviceaccount.com", "test-proj", null);
+    ds.setProxyHost("127.0.0.1");
+    ds.setProxyPort("8080");
+    ds.setProxyUid("proxy-user");
+    ds.setProxyPwd("proxy-pass");
+    ds.setEnableGcpTraceExporter(true);
+
+    BigQueryJdbcException ex =
+        assertThrows(BigQueryJdbcException.class, () -> new BigQueryConnection(BASE_URL, ds));
+    assertTrue(ex.getMessage().contains("authenticated HTTP proxies"));
+    assertTrue(ex.getMessage().contains("useGlobalOpenTelemetry=true"));
+  }
+
+  @Test
+  public void testConnect_universeDomainMismatchWithTraceExporterThrowsCheckedSqlException()
+      throws Exception {
+    DataSource ds =
+        serviceAccountDataSource(
+            "sa@tpc-proj.iam.gserviceaccount.com", "tpc-proj", "apis-tpczero.goog");
+    ds.setEnableGcpTraceExporter(true);
+
+    BigQueryJdbcException ex =
+        assertThrows(BigQueryJdbcException.class, () -> new BigQueryConnection(BASE_URL, ds));
+    assertTrue(ex.getMessage().contains("googleapis.com"));
+    assertTrue(ex.getMessage().contains("apis-tpczero.goog"));
   }
 
   @Test
