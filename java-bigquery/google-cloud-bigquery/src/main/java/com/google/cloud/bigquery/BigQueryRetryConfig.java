@@ -37,7 +37,8 @@ import com.google.common.collect.ImmutableSet;
  * than structured {@link BigQueryError#getReason()} codes directly. Job creation via {@link
  * BigQuery.JobOption#bigQueryRetryConfig(BigQueryRetryConfig)} applies to all job types, whereas
  * {@link Job#waitFor(BigQueryRetryConfig, com.google.cloud.RetryOption...)} applies this
- * configuration only to query jobs and ignores it for non-query jobs.
+ * configuration only to query jobs and ignores it for non-query jobs. Pass an empty configuration
+ * ({@code BigQueryRetryConfig.newBuilder().build()}) to disable message-based retries.
  *
  * @see BigQueryErrorMessages
  * @see <a href="https://docs.cloud.google.com/bigquery/docs/errors">BigQuery API HTTP status and

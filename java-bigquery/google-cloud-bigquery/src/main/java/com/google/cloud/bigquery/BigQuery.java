@@ -683,12 +683,29 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
           BigQueryRpc.Option.FIELDS, Helper.selector(JobField.REQUIRED_FIELDS, fields));
     }
 
-    /** Returns an option to specify the job's BigQuery retry configuration. */
+    /**
+     * Returns an option that sets the {@link BigQueryRetryConfig} (error-message substrings and
+     * full-string regex patterns that trigger retries) for job creation ({@link
+     * BigQuery#create(JobInfo, JobOption...)} and job-creating {@code query} calls).
+     *
+     * <p>When omitted, job creation defaults to retrying on {@link
+     * BigQueryErrorMessages#RATE_LIMIT_EXCEEDED_MSG}, {@link
+     * BigQueryErrorMessages#JOB_RATE_LIMIT_EXCEEDED_MSG}, and {@link
+     * BigQueryErrorMessages.RetryRegExPatterns#RATE_LIMIT_EXCEEDED_REGEX}. Pass {@code
+     * BigQueryRetryConfig.newBuilder().build()} to disable message-based retries.
+     */
     public static JobOption bigQueryRetryConfig(BigQueryRetryConfig bigQueryRetryConfig) {
       return new JobOption(BigQueryRpc.Option.BIGQUERY_RETRY_CONFIG, bigQueryRetryConfig);
     }
 
-    /** Returns an option to specify the job's retry options. */
+    /**
+     * Returns an option that merges per-call {@link RetryOption} overrides onto {@link
+     * BigQueryOptions#getRetrySettings()} for job creation ({@link BigQuery#create(JobInfo,
+     * JobOption...)} and job-creating {@code query} calls).
+     *
+     * <p>Supports overriding total timeout, initial retry delay, retry delay multiplier, maximum
+     * retry delay, maximum attempts, and jitter.
+     */
     public static JobOption retryOptions(RetryOption... options) {
       return new JobOption(BigQueryRpc.Option.RETRY_OPTIONS, options);
     }
@@ -851,6 +868,17 @@ public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
 
   /**
    * Creates a new job.
+   *
+   * <p>By default, job creation retries according to {@link BigQueryOptions#getRetrySettings()} (up
+   * to 6 attempts or 50 seconds) and matches rate-limit errors ({@link
+   * BigQueryErrorMessages#RATE_LIMIT_EXCEEDED_MSG}, {@link
+   * BigQueryErrorMessages#JOB_RATE_LIMIT_EXCEEDED_MSG}, and {@link
+   * BigQueryErrorMessages.RetryRegExPatterns#RATE_LIMIT_EXCEEDED_REGEX}). When {@code jobInfo}
+   * omits an explicit {@link JobId}, each retry generates a new random {@link JobId}. When an
+   * explicit {@link JobId} is supplied, retries reuse that {@link JobId}. Pass {@link
+   * JobOption#bigQueryRetryConfig(BigQueryRetryConfig)} to customize or disable message-based
+   * retries, and pass {@link JobOption#retryOptions(RetryOption...)} to override retry timing
+   * bounds.
    *
    * <p>Example of loading a newline-delimited-json file with textual fields from GCS to a table.
    *
