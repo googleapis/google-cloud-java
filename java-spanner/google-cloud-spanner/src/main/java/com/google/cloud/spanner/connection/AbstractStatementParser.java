@@ -891,6 +891,37 @@ public abstract class AbstractStatementParser {
     return checkReturningClauseInternal(sql);
   }
 
+  /**
+   * Quotes and escapes the given SQL identifier using the lexical rules of this parser's dialect.
+   *
+   * @param identifier The unquoted identifier to quote and escape. Must not be null, empty, or
+   *     contain a NUL character.
+   * @return The quoted and escaped identifier.
+   * @throws SpannerException if the identifier is null, empty, or contains a NUL character.
+   */
+  @InternalApi
+  public String quoteIdentifier(String identifier) {
+    validateIdentifier(identifier);
+    return quoteIdentifierInternal(identifier);
+  }
+
+  /**
+   * Quotes and escapes a validated (non-null, non-empty, NUL-free) SQL identifier using the lexical
+   * rules of this parser's dialect.
+   */
+  abstract String quoteIdentifierInternal(String identifier);
+
+  private static void validateIdentifier(String identifier) {
+    if (identifier == null || identifier.isEmpty()) {
+      throw SpannerExceptionFactory.newSpannerException(
+          ErrorCode.INVALID_ARGUMENT, "Identifier cannot be null or empty");
+    }
+    if (identifier.indexOf('\0') >= 0) {
+      throw SpannerExceptionFactory.newSpannerException(
+          ErrorCode.INVALID_ARGUMENT, "Identifier cannot contain a NUL character");
+    }
+  }
+
   abstract Dialect getDialect();
 
   /**
