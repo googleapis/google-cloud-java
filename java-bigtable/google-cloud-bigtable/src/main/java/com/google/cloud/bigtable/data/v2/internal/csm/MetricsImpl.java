@@ -34,6 +34,9 @@ import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.exporter.BigtableCloudMonitoringExporter;
 import com.google.cloud.bigtable.data.v2.internal.csm.exporter.BigtableFilteringExporter;
 import com.google.cloud.bigtable.data.v2.internal.csm.exporter.BigtablePeriodicReader;
+import com.google.cloud.bigtable.data.v2.internal.csm.metrics.MetricAttributes;
+import com.google.cloud.bigtable.data.v2.internal.csm.metrics.MetricAttributes.SessionTransportAttributes;
+import com.google.cloud.bigtable.data.v2.internal.csm.metrics.MetricAttributes.TableAttributes;
 import com.google.cloud.bigtable.data.v2.internal.csm.opencensus.MetricsTracerFactory;
 import com.google.cloud.bigtable.data.v2.internal.csm.opencensus.RpcMeasureConstants;
 import com.google.cloud.bigtable.data.v2.internal.csm.tracers.BuiltinMetricsTracerFactory;
@@ -224,15 +227,27 @@ public class MetricsImpl implements Metrics, Closeable {
       spanName = null;
       operationType = null;
     }
+    TableAttributes tableAttrs =
+        MetricAttributes.forTable(poolInfo.getClientInfo(), methodInfo, poolInfo.getName());
+    SessionTransportAttributes transportAttrs =
+        MetricAttributes.forSessionTransport(poolInfo, methodInfo);
     return deadline -> {
       ImmutableList.Builder<VRpcTracer> builder = ImmutableList.builder();
       if (internalRecorder != null) {
         builder.add(
             new VRpcTracerImpl(
-                internalRecorder, poolInfo, methodInfo, deadline, enableCustomMetric));
+                internalRecorder,
+                poolInfo,
+                methodInfo,
+                tableAttrs,
+                transportAttrs,
+                deadline,
+                enableCustomMetric));
       }
       if (userRecorder != null) {
-        builder.add(new VRpcTracerImpl(userRecorder, poolInfo, methodInfo, deadline));
+        builder.add(
+            new VRpcTracerImpl(
+                userRecorder, poolInfo, methodInfo, tableAttrs, transportAttrs, deadline, false));
       }
       if (hasUserTracer) {
         builder.add(

@@ -351,7 +351,7 @@ public interface VRpc<ReqT, RespT> {
           false);
     }
 
-    private static ClusterInformation normalizeClusterInfo(
+    public static ClusterInformation normalizeClusterInfo(
         @Nullable ClusterInformation clusterInfo) {
       if (clusterInfo == null) {
         return UNKNOWN_CLUSTER;
