@@ -164,15 +164,11 @@ jobs:
         env:
           BUILD_SUBDIR: sdk-platform-java
           JOB_TYPE: install
-      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
-        with:
-          go-version: 'stable'
-      - name: Install Librarian and tools
-        run: |
-          V=$(go run github.com/googleapis/librarian/cmd/librarian@latest config get version)
-          echo "Installing librarian version $V"
-          go install github.com/googleapis/librarian/cmd/librarian@$V
-          librarian install
+      # Version of librarian is pulled from librarian.yaml,
+      # action is pinned to commit SHA to satisfy blanket security policy.
+      - uses: googleapis/librarian@c2e4d2820a05bad437741d576139bae9ec547c19 # v0.57.0
+      - name: Install Librarian tools
+        run: librarian install
       - name: Setup Java 17 for Golden Tests
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
