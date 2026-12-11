@@ -5,6 +5,481 @@
       "changes": [
         {
           "type": "fix",
+          "sha": "bc1fb33f6d6bae3eed33b2ce08957c23eed2d983",
+          "message": "update stale version strings and track them in release-please config",
+          "issues": [
+            "15490"
+          ]
+        }
+      ],
+      "version": "1.99.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-shared-config",
+      "id": "d0caa0fd-08a1-4373-bc8b-a985919dd33e",
+      "createTime": "2026-12-11T05:14:07.708Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "fix",
+          "sha": "bc1fb33f6d6bae3eed33b2ce08957c23eed2d983",
+          "message": "update stale version strings and track them in release-please config",
+          "issues": [
+            "15490"
+          ]
+        }
+      ],
+      "version": "1.99.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-logging",
+      "id": "85421684-88ab-43f7-9d5e-1aeb3db28c96",
+      "createTime": "2026-12-11T05:14:07.528Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "fix",
+          "sha": "bc1fb33f6d6bae3eed33b2ce08957c23eed2d983",
+          "message": "update stale version strings and track them in release-please config",
+          "issues": [
+            "15490"
+          ]
+        }
+      ],
+      "version": "1.99.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-logging-logback",
+      "id": "89c9544b-cea9-4a15-9433-9a52929c4ea9",
+      "createTime": "2026-12-11T05:14:07.357Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "cebd82a8443314860c6f3ce4e622b3bcb9c7dfbb",
+          "message": "readSession can send first reads in the open request",
+          "issues": [
+            "14789"
+          ],
+          "scope": "storage"
+        }
+      ],
+      "version": "1.99.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-storage",
+      "id": "73e1a661-a2bb-43d1-bce6-3079c84efc6f",
+      "createTime": "2026-12-11T05:14:07.177Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "fix",
+          "sha": "1dadeca3372c03b7a7e4938b99c8719f047e8094",
+          "message": "validate resumable upload Location URI against configured endpoint",
+          "issues": [
+            "15494"
+          ],
+          "scope": "bigquery"
+        }
+      ],
+      "version": "1.99.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-bigquery",
+      "id": "0d9b9254-6448-435d-8b79-2f94a1aeae90",
+      "createTime": "2026-12-11T05:14:07.002Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "fix",
+          "sha": "f60be813b61c1ed63507cd784b91ea1e12c89061",
+          "message": "disallow automatic HTTP 3xx redirects in standalone client",
+          "issues": [
+            "15495"
+          ],
+          "scope": "datastore"
+        },
+        {
+          "type": "deps",
+          "sha": "5ccf781e904faed382421a298c4f702d28174abf",
+          "message": "upgrade commons-codec to 1.23.0, conscrypt to 2.10.0, and guava to 33.8.0-jre",
+          "issues": [
+            "15320"
+          ]
+        },
+        {
+          "type": "deps",
+          "sha": "17649311a39a99e08892b57785c87ab464c087bf",
+          "message": "bump OpenTelemetry dependencies (semconv 1.45.0, bom 1.68.0, grpc-1.6 2.34.0-alpha, gcp 0.37.0)",
+          "issues": [
+            "15421"
+          ]
+        }
+      ],
+      "version": "1.99.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-datastore",
+      "id": "36819ebf-7539-4fbf-9488-3039797d8ff4",
+      "createTime": "2026-12-11T05:14:06.827Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "fix",
+          "sha": "cccc39085331b2d8aca98209c492f1244f146385",
+          "message": "preserve gRPC client span context in onMessage callbacks",
+          "issues": [
+            "15491"
+          ],
+          "scope": "firestore"
+        },
+        {
+          "type": "fix",
+          "sha": "bc1fb33f6d6bae3eed33b2ce08957c23eed2d983",
+          "message": "update stale version strings and track them in release-please config",
+          "issues": [
+            "15490"
+          ]
+        },
+        {
+          "type": "deps",
+          "sha": "17649311a39a99e08892b57785c87ab464c087bf",
+          "message": "bump OpenTelemetry dependencies (semconv 1.45.0, bom 1.68.0, grpc-1.6 2.34.0-alpha, gcp 0.37.0)",
+          "issues": [
+            "15421"
+          ]
+        }
+      ],
+      "version": "1.99.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-firestore",
+      "id": "f1d0b81b-eaa7-40d9-acce-a9a9fa88ae1b",
+      "createTime": "2026-12-11T05:14:06.656Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "fix",
+          "sha": "234f6a6a52546a0d154dd0c24cb46b07649762a0",
+          "message": "align PostgreSQL and GoogleSQL statement hint lexing",
+          "issues": [
+            "15466"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "feat",
+          "sha": "35eb8b937e905c5e6290f1bd858f35d140372517",
+          "message": "add built-in tracing to Cloud Trace",
+          "issues": [
+            "15064"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "fix",
+          "sha": "24ef0c084004926f051868b8cde3946ddff1e54d",
+          "message": "allow static maintainer and keep-alive core threads to time out",
+          "issues": [
+            "15462",
+            "15148"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "feat",
+          "sha": "53eb060c02b71ecbc6681f16903eddabd2c4f1f7",
+          "message": "support --access_token_file in google-cloud-spanner-executor",
+          "issues": [
+            "14976"
+          ],
+          "scope": "spanner"
+        },
+        {
+          "type": "fix",
+          "sha": "93617a9a9b82862caee390a7c4b77157fe455b5a",
+          "message": "prevent switch fallthrough in SpannerExceptionFactory for RESOURCE_EXHAUSTED and NOT_FOUND",
+          "issues": [
+            "15318"
+          ],
+          "scope": "spanner"
+        }
+      ],
+      "version": "1.99.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-spanner",
+      "id": "f7bba6fb-17c8-401b-8583-bb79dba50340",
+      "createTime": "2026-12-11T05:14:06.484Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "fix",
+          "sha": "107e3f1665f4d5326ec647ef41eed1451cae8f12",
+          "message": "encode MergeToCell input using bytes_value",
+          "issues": [
+            "15508"
+          ],
+          "scope": "bigtable"
+        },
+        {
+          "type": "deps",
+          "sha": "5ccf781e904faed382421a298c4f702d28174abf",
+          "message": "upgrade commons-codec to 1.23.0, conscrypt to 2.10.0, and guava to 33.8.0-jre",
+          "issues": [
+            "15320"
+          ]
+        },
+        {
+          "type": "fix",
+          "sha": "493a2540d7c804ee7670afa49ae52bfb2c4de013",
+          "message": "auto-disable built-in Cloud Monitoring on custom endpoints and unauthenticated clients",
+          "issues": [
+            "15294"
+          ],
+          "scope": "bigtable"
+        }
+      ],
+      "version": "1.99.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-bigtable",
+      "id": "a693aa75-44d4-47f7-ae5a-b47db4410f38",
+      "createTime": "2026-12-11T05:14:06.313Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "feat",
+          "sha": "a631434cf245644269e45d9736d6fb142f5bff06",
+          "message": "honor global Conscrypt opt-out in BigQuery JDBC",
+          "issues": [
+            "15510",
+            "15053"
+          ],
+          "scope": "bigquery-jdbc,gax-httpjson"
+        },
+        {
+          "type": "fix",
+          "sha": "41a7ebe12113f57944890ba8c6b346b038f9003b",
+          "message": "disallow automatic HTTP 3xx redirects in ClearcutTransport",
+          "issues": [
+            "15496"
+          ],
+          "scope": "bigquery-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "bc1fb33f6d6bae3eed33b2ce08957c23eed2d983",
+          "message": "update stale version strings and track them in release-please config",
+          "issues": [
+            "15490"
+          ]
+        },
+        {
+          "type": "fix",
+          "sha": "f1469f092b149e5a956a99086804f44433f92f0e",
+          "message": "limit DatabaseMetaData.getURL to the endpoint, redact getPropertyInfo, and remove legacy URL round-trip helpers",
+          "issues": [
+            "15291"
+          ],
+          "scope": "bigquery-jdbc"
+        },
+        {
+          "type": "fix",
+          "sha": "2a9ea6a40e4cbcb521ee426a906c6817e6af515c",
+          "message": "pass typed DataSource overrides and unify last-wins connect pipeline",
+          "issues": [
+            "15290"
+          ],
+          "scope": "bigquery-jdbc"
+        }
+      ],
+      "version": "1.99.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-bigquery-jdbc",
+      "id": "058cbf95-8e67-4b54-a45b-3f55d44c8646",
+      "createTime": "2026-12-11T05:14:06.142Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "docs",
+          "sha": "4a8ae944f95ec2ca76a83546175c452163aa6776",
+          "message": "update sample doc links and deprecated Duration setters",
+          "issues": [
+            "15522"
+          ],
+          "scope": "bigquerystorage"
+        }
+      ],
+      "version": "1.99.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:google-cloud-bigquerystorage",
+      "id": "f4a8722f-ff3c-4424-aa43-e549cb80c0d4",
+      "createTime": "2026-12-11T05:14:05.956Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "docs",
+          "sha": "7d6566a340be2db0dc218c17283203f3343fee40",
+          "message": "update legacy cloud.google.com setup URL in sample headers",
+          "issues": [
+            "15516"
+          ],
+          "scope": "gapic-generator-java"
+        },
+        {
+          "type": "docs",
+          "sha": "51aef6f617503fa7b747e49d7060ee6cf1f8a28f",
+          "message": "link OperationFuture in ServiceClient method table",
+          "issues": [
+            "15520"
+          ],
+          "scope": "gapic-generator-java"
+        },
+        {
+          "type": "docs",
+          "sha": "3bf73fb7c7ec2a4f75f5e3406194add3156b4463",
+          "message": "fix header customization samples, transport tags, and sample typos",
+          "issues": [
+            "15521"
+          ],
+          "scope": "gapic-generator-java"
+        },
+        {
+          "type": "docs",
+          "sha": "ee7a2e58c0410760ef3f46dbf46890482195b270",
+          "message": "link RetrySettings and OperationTimedPollAlgorithm in LRO Settings Javadoc",
+          "issues": [
+            "15514"
+          ],
+          "scope": "gapic-generator-java"
+        },
+        {
+          "type": "docs",
+          "sha": "420db533942ffbef62bbfd1fc847fd29ce1b3bb3",
+          "message": "replace Markdown retry links in Settings Javadocs",
+          "issues": [
+            "15513"
+          ],
+          "scope": "gapic-generator-java"
+        },
+        {
+          "type": "docs",
+          "sha": "a40bb211a1fda711427d52d51f4ef74ae5dd551c",
+          "message": "fix obsolete resource name docs and spacing in ServiceClient Javadoc",
+          "issues": [
+            "15515"
+          ],
+          "scope": "gapic-generator-java"
+        }
+      ],
+      "version": "1.99.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:gapic-showcase",
+      "id": "73242cd1-d0fd-496b-af44-2f777c70f768",
+      "createTime": "2026-12-11T05:14:05.776Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "deps",
+          "sha": "657e500e8ea5d8486be55da6b9202de2638085a6",
+          "message": "Bump google-java-http-client to v2.2.1",
+          "issues": [
+            "15525"
+          ]
+        },
+        {
+          "type": "deps",
+          "sha": "5ccf781e904faed382421a298c4f702d28174abf",
+          "message": "upgrade commons-codec to 1.23.0, conscrypt to 2.10.0, and guava to 33.8.0-jre",
+          "issues": [
+            "15320"
+          ]
+        }
+      ],
+      "version": "1.99.0",
+      "language": "JAVA",
+      "artifactName": "com.google.cloud:grpc-gcp",
+      "id": "c750fdc5-96e7-43ad-86eb-1803d60dde28",
+      "createTime": "2026-12-11T05:14:05.590Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "deps",
+          "sha": "657e500e8ea5d8486be55da6b9202de2638085a6",
+          "message": "Bump google-java-http-client to v2.2.1",
+          "issues": [
+            "15525"
+          ]
+        },
+        {
+          "type": "fix",
+          "sha": "3eafd70ddba897236769351a51858f36f8de5e8b",
+          "message": "disallow automatic HTTP 3xx redirects by default",
+          "issues": [
+            "15493"
+          ],
+          "scope": "auth"
+        },
+        {
+          "type": "deps",
+          "sha": "5ccf781e904faed382421a298c4f702d28174abf",
+          "message": "upgrade commons-codec to 1.23.0, conscrypt to 2.10.0, and guava to 33.8.0-jre",
+          "issues": [
+            "15320"
+          ]
+        },
+        {
+          "type": "fix",
+          "sha": "750e637928caa2159d189f479aea22496ca2bf0f",
+          "message": "mark GoogleCredentials.createWithQuotaProject parameter @Nullable",
+          "issues": [
+            "15485"
+          ],
+          "scope": "auth"
+        },
+        {
+          "type": "docs",
+          "sha": "08e9c980df4e89e0c8a15f3ff9d5f58b3295576d",
+          "message": "clarify ID token and TokenVerifier Javadocs",
+          "issues": [
+            "15442"
+          ],
+          "scope": "auth"
+        },
+        {
+          "type": "fix",
+          "sha": "c408d10c4a973361dd256187eb21fac0a4fb21c1",
+          "message": "remove @Nullable from AccessToken.Builder.setTokenValue",
+          "issues": [
+            "15477"
+          ],
+          "scope": "auth"
+        },
+        {
+          "type": "fix",
+          "sha": "0696c28e0bff61b6bf8b7ce1fd71ee9d6353113f",
+          "message": "recompute default tokenUrl when universeDomain changes via toBuilder",
+          "issues": [
+            "15150"
+          ],
+          "scope": "auth"
+        }
+      ],
+      "version": "1.99.0",
+      "language": "JAVA",
+      "artifactName": "com.google.auth:google-auth-library",
+      "id": "d6c3c2d8-0a38-4b90-aa13-4b5d4ee6dd9c",
+      "createTime": "2026-12-11T05:14:05.399Z"
+    },
+    {
+      "changes": [
+        {
+          "type": "fix",
           "sha": "eebcf07525aef511db5ea3864c693d8f4a2b087a",
           "message": "report CLIENT_TIMEOUT and omit synthetic HTTP 504 on client timeouts",
           "issues": [
@@ -375966,5 +376441,5 @@
       "createTime": "2026-02-25T17:30:12.355Z"
     }
   ],
-  "updateTime": "2026-12-04T17:01:58.088Z"
+  "updateTime": "2026-12-11T05:14:07.708Z"
 }
