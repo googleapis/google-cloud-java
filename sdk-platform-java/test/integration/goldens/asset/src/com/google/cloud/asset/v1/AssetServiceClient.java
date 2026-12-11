@@ -434,6 +434,10 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>See the individual methods for example code.
  *
+ * <p>For long-running operation polling and timeout configuration, see the <a
+ * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+ * guide</a>.
+ *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
  * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
  * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
@@ -579,6 +583,15 @@ public class AssetServiceClient implements BackgroundResource {
    * exponential retry to poll the export operation result. For regular-size resource parent, the
    * export operation usually finishes within 5 minutes.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and polling timeouts throw {@code CancellationException}. Calling {@code get(timeout, unit)}
+   * stops only local waiting, and {@code cancel(boolean)} stops only local polling without
+   * cancelling the server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -602,7 +615,6 @@ public class AssetServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExportAssetsResponse, ExportAssetsRequest> exportAssetsAsync(
       ExportAssetsRequest request) {
@@ -611,14 +623,24 @@ public class AssetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports assets with time and resource types to a given Cloud Storage location/BigQuery table.
-   * For Cloud Storage location destinations, the output format is newline-delimited JSON. Each line
-   * represents a [google.cloud.asset.v1.Asset][google.cloud.asset.v1.Asset] in the JSON format; for
-   * BigQuery table destinations, the output table stores the fields in asset Protobuf as columns.
-   * This API implements the [google.longrunning.Operation][google.longrunning.Operation] API, which
-   * allows you to keep track of the export. We recommend intervals of at least 2 seconds with
-   * exponential retry to poll the export operation result. For regular-size resource parent, the
-   * export operation usually finishes within 5 minutes.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code exportAssetsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AssetServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Exports assets with time and resource types to a given Cloud Storage location/BigQuery
+   * table. For Cloud Storage location destinations, the output format is newline-delimited JSON.
+   * Each line represents a [google.cloud.asset.v1.Asset][google.cloud.asset.v1.Asset] in the JSON
+   * format; for BigQuery table destinations, the output table stores the fields in asset Protobuf
+   * as columns. This API implements the
+   * [google.longrunning.Operation][google.longrunning.Operation] API, which allows you to keep
+   * track of the export. We recommend intervals of at least 2 seconds with exponential retry to
+   * poll the export operation result. For regular-size resource parent, the export operation
+   * usually finishes within 5 minutes.
    *
    * <p>Sample code:
    *
@@ -1926,6 +1948,15 @@ public class AssetServiceClient implements BackgroundResource {
    * backoff retry to poll the operation result. The metadata contains the metadata for the
    * long-running operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and polling timeouts throw {@code CancellationException}. Calling {@code get(timeout, unit)}
+   * stops only local waiting, and {@code cancel(boolean)} stops only local polling without
+   * cancelling the server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1947,7 +1978,6 @@ public class AssetServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           AnalyzeIamPolicyLongrunningResponse, AnalyzeIamPolicyLongrunningMetadata>
@@ -1957,7 +1987,16 @@ public class AssetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Analyzes IAM policies asynchronously to answer which identities have what accesses on which
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code analyzeIamPolicyLongrunningAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AssetServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Analyzes IAM policies asynchronously to answer which identities have what accesses on which
    * resources, and writes the analysis results to a Google Cloud Storage or a BigQuery destination.
    * For Cloud Storage destination, the output format is the JSON format that represents a
    * [AnalyzeIamPolicyResponse][google.cloud.asset.v1.AnalyzeIamPolicyResponse]. This method

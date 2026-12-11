@@ -317,6 +317,10 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>See the individual methods for example code.
  *
+ * <p>For long-running operation polling and timeout configuration, see the <a
+ * href="https://docs.cloud.google.com/java/docs/long-running-operations">Long-Running Operations
+ * guide</a>.
+ *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
  * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
  * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
@@ -1048,6 +1052,15 @@ public class EchoClient implements BackgroundResource {
    * This method will wait for the requested amount of time and then return. This method showcases
    * how a client handles a request timeout.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and polling timeouts throw {@code CancellationException}. Calling {@code get(timeout, unit)}
+   * stops only local waiting, and {@code cancel(boolean)} stops only local polling without
+   * cancelling the server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1063,7 +1076,6 @@ public class EchoClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WaitResponse, WaitMetadata> waitAsync(WaitRequest request) {
     return waitOperationCallable().futureCall(request);
@@ -1071,8 +1083,17 @@ public class EchoClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This method will wait for the requested amount of time and then return. This method showcases
-   * how a client handles a request timeout.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code waitAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EchoSettings}, and keep this client open until the operation completes.
+   *
+   * <p>This method will wait for the requested amount of time and then return. This method
+   * showcases how a client handles a request timeout.
    *
    * <p>Sample code:
    *
