@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 language: java
-version: v0.55.1-0.20261209211059-0bb033335379
+version: v0.57.0
 repo: googleapis/google-cloud-java
 sources:
   googleapis:
@@ -822,7 +822,9 @@ libraries:
     version: 1.104.0-SNAPSHOT
     apis:
       - path: google/cloud/binaryauthorization/v1
+        mixins: []
       - path: google/cloud/binaryauthorization/v1beta1
+        mixins: []
     java:
       api_id_override: binaryauthorization.googleapis.com
       api_description_override: ' is a service on Google Cloud that provides centralized software supply-chain security for applications that run on Google Kubernetes Engine (GKE) and Anthos clusters on VMware'
@@ -952,6 +954,7 @@ libraries:
             - path: google/cloud/location/locations.proto
             - path: google/iam/v1/iam_policy.proto
       - path: google/devtools/cloudbuild/v1
+        mixins: []
     java:
       api_description_override: lets you build software quickly across all languages. Get complete control over defining custom workflows for building, testing, and deploying across multiple environments such as VMs, serverless, Kubernetes, or Firebase.
       artifact_id: google-cloud-build
@@ -1204,6 +1207,7 @@ libraries:
     version: 2.105.0-SNAPSHOT
     apis:
       - path: google/cloud/contactcenterinsights/v1
+        mixins: []
     java:
       api_description_override: ' helps users detect and visualize patterns in their contact center data.'
       codeowner_team: '@googleapis/api-contact-center-insights'
@@ -1620,6 +1624,7 @@ libraries:
     version: 3.109.0-SNAPSHOT
     apis:
       - path: google/privacy/dlp/v2
+        mixins: []
     keep:
       - proto-google-cloud-dlp-v2/src/main/java/com/google/privacy/dlp/v2/DeidentifyTemplateNames.java
       - proto-google-cloud-dlp-v2/src/main/java/com/google/privacy/dlp/v2/InspectFindingName.java
@@ -1664,6 +1669,7 @@ libraries:
     version: 2.104.0-SNAPSHOT
     apis:
       - path: google/cloud/clouddms/v1
+        mixins: []
     java:
       api_id_override: datamigration.googleapis.com
       api_description_override: makes it easier for you to migrate your data to Google Cloud. This service helps you lift and shift your MySQL and PostgreSQL workloads into Cloud SQL.
@@ -1808,11 +1814,13 @@ libraries:
     version: 1.106.0-SNAPSHOT
     apis:
       - path: google/cloud/filestore/v1
+        mixins: []
         java:
           additional_protos:
             - path: google/cloud/common/operation_metadata.proto
               generate_proto_classes: true
       - path: google/cloud/filestore/v1beta1
+        mixins: []
         java:
           additional_protos:
             - path: google/cloud/common/operation_metadata.proto
@@ -2622,6 +2630,7 @@ libraries:
     version: 0.30.0-SNAPSHOT
     apis:
       - path: google/cloud/locationfinder/v1
+        mixins: []
     java:
       api_id_override: locationfinder.googleapis.com
       api_description_override: Cloud Location Finder is a public API that offers a repository of all Google Cloud and Google Distributed Cloud locations, as well as cloud locations for other cloud providers.
@@ -2798,6 +2807,8 @@ libraries:
     version: 0.45.0-SNAPSHOT
     apis:
       - path: google/cloud/lustre/v1
+        mixins:
+          - google.cloud.location.Locations
         java:
           additional_protos:
             - path: google/cloud/location/locations.proto
@@ -5112,6 +5123,7 @@ libraries:
     version: 2.105.0-SNAPSHOT
     apis:
       - path: google/cloud/secretmanager/v1
+        mixins: []
       - path: google/cloud/secretmanager/v1beta2
         java:
           additional_protos:
@@ -5849,7 +5861,9 @@ libraries:
     version: 2.105.0-SNAPSHOT
     apis:
       - path: google/cloud/translate/v3
+        mixins: []
       - path: google/cloud/translate/v3beta1
+        mixins: []
     java:
       api_id_override: translate.googleapis.com
       api_description_override: can dynamically translate text between thousands of language pairs. Translation lets websites and programs programmatically integrate with the translation service.
