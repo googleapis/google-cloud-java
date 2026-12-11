@@ -22,46 +22,46 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.api.client.http.HttpTransport;
 import com.google.api.gax.core.FixedCredentialsProvider;
-import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
-import com.google.api.gax.paging.Page;
 import com.google.api.gax.rpc.TransportChannelProvider;
+import com.google.auth.http.HttpTransportFactory;
 import com.google.auth.oauth2.GoogleCredentials;
+import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.google.cloud.ServiceOptions;
 import com.google.cloud.bigquery.jdbc.BigQueryConnection;
 import com.google.cloud.bigquery.jdbc.DataSource;
-import com.google.cloud.logging.LogEntry;
-import com.google.cloud.logging.Logging;
-import com.google.cloud.logging.LoggingOptions;
+import com.google.cloud.bigquery.jdbc.ProxyTestHelper;
+import com.google.cloud.logging.v2.LoggingClient;
+import com.google.cloud.logging.v2.LoggingSettings;
 import com.google.cloud.trace.v1.TraceServiceClient;
 import com.google.cloud.trace.v1.TraceServiceSettings;
 import com.google.devtools.cloudtrace.v1.Trace;
 import com.google.devtools.cloudtrace.v1.TraceSpan;
 import com.google.gson.JsonObject;
-import io.grpc.HttpConnectProxiedSocketAddress;
-import io.grpc.ProxiedSocketAddress;
-import io.grpc.ProxyDetector;
+import com.google.logging.v2.ListLogEntriesRequest;
+import com.google.logging.v2.LogEntry;
 import io.opentelemetry.api.trace.Span;
 import io.opentelemetry.api.trace.SpanContext;
 import io.opentelemetry.api.trace.TraceFlags;
 import io.opentelemetry.api.trace.TraceState;
 import io.opentelemetry.context.Scope;
 import io.opentelemetry.sdk.trace.IdGenerator;
+import java.io.ByteArrayInputStream;
 import java.io.File;
-import java.net.InetSocketAddress;
-import java.net.SocketAddress;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.Collections;
 import java.util.List;
-import java.util.Map;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
+import java.util.concurrent.Callable;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
@@ -70,35 +70,8 @@ public class ITOpenTelemetryTest extends ITBase {
 
   private static final String PROJECT_ID = ServiceOptions.getDefaultProjectId();
   private static final String CONNECTION_URL = connectionUrl;
-  private static final String[] PROXY_SYS_PROPS = {
-    "https.proxyHost", "https.proxyPort", "http.proxyHost", "http.proxyPort"
-  };
-  private static final Map<String, String> originalSystemProperties = new HashMap<>();
-
-  @BeforeAll
-  public static void setUpProxyProperties() {
-    DataSource ds = DataSource.fromUrl(CONNECTION_URL);
-    if (ds.getProxyHost() != null && ds.getProxyPort() != null) {
-      for (String prop : PROXY_SYS_PROPS) {
-        originalSystemProperties.put(prop, System.getProperty(prop));
-      }
-      System.setProperty("https.proxyHost", ds.getProxyHost());
-      System.setProperty("https.proxyPort", ds.getProxyPort());
-      System.setProperty("http.proxyHost", ds.getProxyHost());
-      System.setProperty("http.proxyPort", ds.getProxyPort());
-    }
-  }
-
-  @AfterAll
-  public static void tearDownProxyProperties() {
-    for (Map.Entry<String, String> entry : originalSystemProperties.entrySet()) {
-      if (entry.getValue() != null) {
-        System.setProperty(entry.getKey(), entry.getValue());
-      } else {
-        System.clearProperty(entry.getKey());
-      }
-    }
-  }
+  private static final String CLOUD_PLATFORM_SCOPE =
+      "https://www.googleapis.com/auth/cloud-platform";
 
   @Test
   public void testExecute_withOpenTelemetryGcpExporter() throws Exception {
@@ -329,39 +302,92 @@ public class ITOpenTelemetryTest extends ITBase {
     assertNotNull(trace, "Trace must be found");
   }
 
+  private static final class VerificationCredentials implements AutoCloseable {
+    final GoogleCredentials credentials;
+    private final HttpTransport httpTransport;
+
+    private VerificationCredentials(GoogleCredentials credentials, HttpTransport httpTransport) {
+      this.credentials = credentials;
+      this.httpTransport = httpTransport;
+    }
+
+    @Override
+    public void close() throws IOException {
+      if (httpTransport != null) {
+        httpTransport.shutdown();
+      }
+    }
+  }
+
+  private VerificationCredentials getVerificationCredentials(DataSource ds) throws Exception {
+    JsonObject authJson = getAuthJson();
+    ByteArrayInputStream stream =
+        new ByteArrayInputStream(authJson.toString().getBytes(StandardCharsets.UTF_8));
+    HttpTransport httpTransport = ProxyTestHelper.createHttpTransport(ds, getClass().getName());
+    try {
+      GoogleCredentials credentials;
+      if (httpTransport != null) {
+        HttpTransportFactory transportFactory = () -> httpTransport;
+        credentials = ServiceAccountCredentials.fromStream(stream, transportFactory);
+      } else {
+        credentials = ServiceAccountCredentials.fromStream(stream);
+      }
+      if (credentials.createScopedRequired()) {
+        credentials = credentials.createScoped(Collections.singletonList(CLOUD_PLATFORM_SCOPE));
+      }
+      return new VerificationCredentials(credentials, httpTransport);
+    } catch (Exception e) {
+      if (httpTransport != null) {
+        httpTransport.shutdown();
+      }
+      throw e;
+    }
+  }
+
   private String verifyAndFetchLogs(String connectionUuid) throws Exception {
-    GoogleCredentials credentials = getCredentials();
+    DataSource ds = DataSource.fromUrl(CONNECTION_URL);
+    String universeDomain = ds.getUniverseDomain();
 
-    try (Logging logging =
-        LoggingOptions.newBuilder()
-            .setProjectId(PROJECT_ID)
-            .setCredentials(credentials)
-            .build()
-            .getService()) {
-      String filter = "labels.\"jdbc.connection_id\"=\"" + connectionUuid + "\"";
+    try (VerificationCredentials verificationCreds = getVerificationCredentials(ds)) {
+      LoggingSettings.Builder settingsBuilder =
+          LoggingSettings.newBuilder()
+              .setCredentialsProvider(
+                  FixedCredentialsProvider.create(verificationCreds.credentials));
+      if (universeDomain != null) {
+        settingsBuilder.setUniverseDomain(universeDomain);
+      }
+      TransportChannelProvider channelProvider =
+          ProxyTestHelper.createTransportChannelProvider(ds, getClass().getName());
+      if (channelProvider != null) {
+        settingsBuilder.setTransportChannelProvider(channelProvider);
+      }
 
-      List<LogEntry> entries = fetchLogsWithRetry(logging, filter);
-      assertFalse(entries.isEmpty(), "Telemetry logs should be exported to GCP");
+      try (LoggingClient loggingClient = LoggingClient.create(settingsBuilder.build())) {
+        String filter = "labels.\"jdbc.connection_id\"=\"" + connectionUuid + "\"";
 
-      String traceId = null;
-      String hexSpanId = null;
-      for (LogEntry entry : entries) {
-        if (entry.getTrace() != null) {
-          traceId = entry.getTrace();
-          hexSpanId = entry.getSpanId();
-          break;
+        List<LogEntry> entries = fetchLogsWithRetry(loggingClient, filter);
+        assertFalse(entries.isEmpty(), "Telemetry logs should be exported to GCP");
+
+        String traceId = null;
+        String hexSpanId = null;
+        for (LogEntry entry : entries) {
+          if (!entry.getTrace().isEmpty()) {
+            traceId = entry.getTrace();
+            hexSpanId = entry.getSpanId().isEmpty() ? null : entry.getSpanId();
+            break;
+          }
         }
+
+        assertNotNull(traceId, "Log entry must contain TraceId");
+        assertNotNull(hexSpanId, "Log entry must contain SpanId");
+
+        // Verify Connection UUID label correlation on all entries
+        for (LogEntry entry : entries) {
+          assertEquals(connectionUuid, entry.getLabelsMap().get("jdbc.connection_id"));
+        }
+
+        return traceId;
       }
-
-      assertNotNull(traceId, "Log entry must contain TraceId");
-      assertNotNull(hexSpanId, "Log entry must contain SpanId");
-
-      // Verify Connection UUID label correlation on all entries
-      for (LogEntry entry : entries) {
-        assertEquals(connectionUuid, entry.getLabels().get("jdbc.connection_id"));
-      }
-
-      return traceId;
     }
   }
 
@@ -371,45 +397,32 @@ public class ITOpenTelemetryTest extends ITBase {
       hexTraceId = traceId.substring(traceId.lastIndexOf("/traces/") + 8);
     }
 
-    GoogleCredentials credentials = getCredentials();
-
-    TraceServiceSettings.Builder settingsBuilder =
-        TraceServiceSettings.newBuilder()
-            .setCredentialsProvider(FixedCredentialsProvider.create(credentials));
-
     DataSource ds = DataSource.fromUrl(CONNECTION_URL);
-    String proxyHost = ds.getProxyHost();
-    String proxyPortStr = ds.getProxyPort();
-    if (proxyHost != null && proxyPortStr != null) {
-      settingsBuilder.setTransportChannelProvider(
-          createProxyTransportChannelProvider(proxyHost, Integer.parseInt(proxyPortStr)));
-    }
+    String universeDomain = ds.getUniverseDomain();
 
-    try (TraceServiceClient traceClient = TraceServiceClient.create(settingsBuilder.build())) {
-      Trace trace = fetchTraceWithRetry(traceClient, PROJECT_ID, hexTraceId);
-      assertNotNull(trace, "Trace must be found in Cloud Trace API: " + hexTraceId);
-      return trace;
+    try (VerificationCredentials verificationCreds = getVerificationCredentials(ds)) {
+      TraceServiceSettings.Builder settingsBuilder =
+          TraceServiceSettings.newBuilder()
+              .setCredentialsProvider(
+                  FixedCredentialsProvider.create(verificationCreds.credentials));
+      if (universeDomain != null) {
+        settingsBuilder.setUniverseDomain(universeDomain);
+      }
+      TransportChannelProvider channelProvider =
+          ProxyTestHelper.createTransportChannelProvider(ds, getClass().getName());
+      if (channelProvider != null) {
+        settingsBuilder.setTransportChannelProvider(channelProvider);
+      }
+
+      try (TraceServiceClient traceClient = TraceServiceClient.create(settingsBuilder.build())) {
+        Trace trace = fetchTraceWithRetry(traceClient, PROJECT_ID, hexTraceId);
+        assertNotNull(trace, "Trace must be found in Cloud Trace API: " + hexTraceId);
+        return trace;
+      }
     }
   }
 
-  private TransportChannelProvider createProxyTransportChannelProvider(String host, int port) {
-    return InstantiatingGrpcChannelProvider.newBuilder()
-        .setChannelConfigurator(
-            builder ->
-                builder.proxyDetector(
-                    new ProxyDetector() {
-                      @Override
-                      public ProxiedSocketAddress proxyFor(SocketAddress socketAddress) {
-                        return HttpConnectProxiedSocketAddress.newBuilder()
-                            .setProxyAddress(new InetSocketAddress(host, port))
-                            .setTargetAddress((InetSocketAddress) socketAddress)
-                            .build();
-                      }
-                    }))
-        .build();
-  }
-
-  private <T> T pollWithRetry(java.util.concurrent.Callable<T> task) throws InterruptedException {
+  private <T> T pollWithRetry(Callable<T> task) throws InterruptedException {
     int attempts = 0;
     int maxAttempts = 10;
     long delayMs = 10000;
@@ -438,16 +451,21 @@ public class ITOpenTelemetryTest extends ITBase {
     return null;
   }
 
-  private List<LogEntry> fetchLogsWithRetry(Logging logging, String filter)
+  private List<LogEntry> fetchLogsWithRetry(LoggingClient loggingClient, String filter)
       throws InterruptedException {
+    String boundedFilter =
+        filter + " AND timestamp >= \"" + Instant.now().minus(Duration.ofHours(24)) + "\"";
     List<LogEntry> result =
         pollWithRetry(
             () -> {
-              Page<LogEntry> entriesPage =
-                  logging.listLogEntries(
-                      Logging.EntryListOption.filter(filter), Logging.EntryListOption.pageSize(50));
+              ListLogEntriesRequest request =
+                  ListLogEntriesRequest.newBuilder()
+                      .addResourceNames("projects/" + PROJECT_ID)
+                      .setFilter(boundedFilter)
+                      .setPageSize(50)
+                      .build();
               List<LogEntry> entries = new ArrayList<>();
-              entriesPage.iterateAll().forEach(entries::add);
+              loggingClient.listLogEntries(request).iterateAll().forEach(entries::add);
               return entries.isEmpty() ? null : entries;
             });
     return result != null ? result : new ArrayList<>();
