@@ -19,8 +19,8 @@ sources:
     commit: 7d7ee2b7e041e28a3f207fd77180133f0701b9e3
     sha256: 706f33b5b0989b89d15cc86d56a6167f319ca31f1b11a425f0c1f4e2005bb702
   showcase:
-    commit: 5158967e8a41c751b15776142d190428ddb7e99f
-    sha256: a31271ff2cdeb7cce91e93a4d58a66dcaaac574c51cc14bd74577ab1eafd3ccd
+    commit: ca4274f5a80c90b79419296bdd57adbd2e586c6d
+    sha256: cbdaa38f7deb11de153d43ba89628cf76c63ecc57da3a29cba3ffce70407abcc
 tools:
   maven:
     - name: google-java-format
