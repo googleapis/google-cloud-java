@@ -1592,9 +1592,15 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
         .setProjectId(effectiveProjectId)
         .setTelemetryCredentials(this.gcpTelemetryCredentials)
         .setFallbackCredentials(this.credentials)
+        .setUniverseDomain(this.universeDomain)
         .setAuthProperties(this.authProperties)
         .setOverrideProperties(this.overrideProperties)
         .setProxyProperties(this.proxyProperties)
+        .setSslTrustStore(
+            this.sslTrustStorePath,
+            this.sslTrustStorePassword,
+            this.sslTrustStoreType,
+            this.sslTrustStoreProvider)
         .setHttpTransportFactory(this.httpTransportOptions.getHttpTransportFactory())
         .build();
   }
