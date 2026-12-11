@@ -901,12 +901,17 @@ public abstract class AbstractStatementParser {
    */
   @InternalApi
   public String quoteIdentifier(String identifier) {
+    validateIdentifier(identifier);
     return quoteIdentifierInternal(identifier);
   }
 
+  /**
+   * Quotes and escapes a validated (non-null, non-empty, NUL-free) SQL identifier using the lexical
+   * rules of this parser's dialect.
+   */
   abstract String quoteIdentifierInternal(String identifier);
 
-  static void validateIdentifier(String identifier) {
+  private static void validateIdentifier(String identifier) {
     if (identifier == null || identifier.isEmpty()) {
       throw SpannerExceptionFactory.newSpannerException(
           ErrorCode.INVALID_ARGUMENT, "Identifier cannot be null or empty");
@@ -915,10 +920,6 @@ public abstract class AbstractStatementParser {
       throw SpannerExceptionFactory.newSpannerException(
           ErrorCode.INVALID_ARGUMENT, "Identifier cannot contain a NUL character");
     }
-  }
-
-  static boolean isAsciiControlChar(char character) {
-    return character < ' ' || character == 0x7F;
   }
 
   abstract Dialect getDialect();

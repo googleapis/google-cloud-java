@@ -324,7 +324,6 @@ public class PostgreSQLStatementParser extends AbstractStatementParser {
 
   @Override
   String quoteIdentifierInternal(String identifier) {
-    validateIdentifier(identifier);
     int length = identifier.length();
     int firstQuoteIndex = identifier.indexOf(DOUBLE_QUOTE);
     if (firstQuoteIndex == -1) {

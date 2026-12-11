@@ -298,7 +298,6 @@ public class SpannerStatementParser extends AbstractStatementParser {
 
   @Override
   String quoteIdentifierInternal(String identifier) {
-    validateIdentifier(identifier);
     int length = identifier.length();
     int firstEscapeIndex = -1;
     for (int index = 0; index < length; index++) {
@@ -357,5 +356,9 @@ public class SpannerStatementParser extends AbstractStatementParser {
 
   private static boolean needsGoogleSqlIdentifierEscape(char character) {
     return character == BACKSLASH || character == BACKTICK_QUOTE || isAsciiControlChar(character);
+  }
+
+  private static boolean isAsciiControlChar(char character) {
+    return character < ' ' || character == 0x7F;
   }
 }
