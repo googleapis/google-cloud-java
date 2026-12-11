@@ -45,6 +45,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -56,13 +57,18 @@ abstract class BaseObjectReadSessionStreamRead<Projection>
   protected final RangeSpec rangeSpec;
   protected final RetryContext retryContext;
   protected final AtomicLong readOffset;
-  protected boolean closed;
+  protected final AtomicBoolean closed;
   protected boolean tombstoned;
   protected IOAutoCloseable onCloseCallback;
 
   BaseObjectReadSessionStreamRead(
       RangeSpec rangeSpec, RetryContext retryContext, IOAutoCloseable onCloseCallback) {
-    this(rangeSpec, new AtomicLong(rangeSpec.begin()), retryContext, onCloseCallback, false);
+    this(
+        rangeSpec,
+        new AtomicLong(rangeSpec.begin()),
+        retryContext,
+        onCloseCallback,
+        new AtomicBoolean(false));
   }
 
   BaseObjectReadSessionStreamRead(
@@ -70,7 +76,7 @@ abstract class BaseObjectReadSessionStreamRead<Projection>
       AtomicLong readOffset,
       RetryContext retryContext,
       IOAutoCloseable onCloseCallback,
-      boolean closed) {
+      AtomicBoolean closed) {
     this.rangeSpec = rangeSpec;
     this.retryContext = retryContext;
     this.readOffset = readOffset;
@@ -165,7 +171,7 @@ abstract class BaseObjectReadSessionStreamRead<Projection>
         List<ChildRef> childRefs,
         AtomicLong readOffset,
         RetryContext retryContext,
-        boolean closed,
+        AtomicBoolean closed,
         SettableApiFuture<Result> complete,
         IOAutoCloseable onCloseCallback) {
       super(rangeSpec, readOffset, retryContext, onCloseCallback, closed);
@@ -182,7 +188,7 @@ abstract class BaseObjectReadSessionStreamRead<Projection>
 
     @Override
     public boolean acceptingBytes() {
-      return !complete.isDone() && !tombstoned;
+      return !closed.get() && !complete.isDone() && !tombstoned;
     }
 
     @Override
@@ -190,6 +196,9 @@ abstract class BaseObjectReadSessionStreamRead<Projection>
       retryContext.reset();
       int size = childRef.byteString().size();
       childRefs.add(childRef);
+      if (closed.get()) {
+        drainChildRefs();
+      }
       readOffset.addAndGet(size);
     }
 
@@ -213,11 +222,22 @@ abstract class BaseObjectReadSessionStreamRead<Projection>
 
     @Override
     public void internalClose() throws IOException {
-      if (!closed) {
+      if (closed.compareAndSet(false, true)) {
         retryContext.reset();
-        closed = true;
-        GrpcUtils.closeAll(childRefs);
+        drainChildRefs();
       }
+    }
+
+    private void drainChildRefs() throws IOException {
+      List<ChildRef> drained;
+      synchronized (childRefs) {
+        if (childRefs.isEmpty()) {
+          return;
+        }
+        drained = new ArrayList<>(childRefs);
+        childRefs.clear();
+      }
+      GrpcUtils.closeAll(drained);
     }
 
     @Override
@@ -287,7 +307,6 @@ abstract class BaseObjectReadSessionStreamRead<Projection>
           (rangeSpec.begin() == 0)
               ? new CumulativeHasher(hasher, 0, rangeSpec.maxLength())
               : hasher;
-      this.closed = false;
       this.failFuture = SettableApiFuture.create();
       this.queue = new ArrayBlockingQueue<>(2);
       this.complete = false;
@@ -306,7 +325,7 @@ abstract class BaseObjectReadSessionStreamRead<Projection>
 
     @Override
     public boolean acceptingBytes() {
-      return !closed && !tombstoned;
+      return !closed.get() && !tombstoned;
     }
 
     @Override
@@ -328,8 +347,10 @@ abstract class BaseObjectReadSessionStreamRead<Projection>
       try {
         offer(new SmuggledFailure(t));
         failFuture.set(null);
-      } catch (InterruptedIOException e) {
-        Thread.currentThread().interrupt();
+      } catch (IOException e) {
+        if (e instanceof InterruptedIOException) {
+          Thread.currentThread().interrupt();
+        }
         failFuture.setException(e);
       }
       return failFuture;
@@ -348,15 +369,14 @@ abstract class BaseObjectReadSessionStreamRead<Projection>
 
     @Override
     public void internalClose() throws IOException {
-      if (!closed) {
-        closed = true;
+      if (closed.compareAndSet(false, true)) {
         internalCleanup();
       }
     }
 
     @Override
     public boolean isOpen() {
-      return !closed;
+      return !closed.get();
     }
 
     @Override
@@ -376,7 +396,7 @@ abstract class BaseObjectReadSessionStreamRead<Projection>
 
     @Override
     public long read(ByteBuffer[] dsts, int offset, int length) throws IOException {
-      if (closed) {
+      if (closed.get()) {
         throw new ClosedChannelException();
       }
       if (complete) {
@@ -433,9 +453,13 @@ abstract class BaseObjectReadSessionStreamRead<Projection>
       return read;
     }
 
-    private void offer(Closeable offer) throws InterruptedIOException {
+    private void offer(Closeable offer) throws IOException {
       try {
         queue.put(offer);
+        if (closed.get()) {
+          // the reader closed while we waited, nobody will take this anymore
+          drainQueue();
+        }
       } catch (InterruptedException e) {
         Thread.currentThread().interrupt();
         InterruptedIOException ioe = new InterruptedIOException();
@@ -449,7 +473,14 @@ abstract class BaseObjectReadSessionStreamRead<Projection>
       if (leftovers != null) {
         leftovers.ref.close();
       }
-      GrpcUtils.closeAll(queue);
+      drainQueue();
+    }
+
+    /** Remove and close everything in the queue, freeing space for a producer waiting to add. */
+    private void drainQueue() throws IOException {
+      List<Closeable> drained = new ArrayList<>();
+      queue.drainTo(drained);
+      GrpcUtils.closeAll(drained);
     }
 
     /**
@@ -529,7 +560,7 @@ abstract class BaseObjectReadSessionStreamRead<Projection>
         List<ChildRef> childRefs,
         RetryContext retryContext,
         AtomicLong readOffset,
-        boolean closed,
+        AtomicBoolean closed,
         SettableApiFuture<byte[]> complete,
         IOAutoCloseable onCloseCallback) {
       super(
@@ -553,11 +584,18 @@ abstract class BaseObjectReadSessionStreamRead<Projection>
     public void eof() throws IOException {
       retryContext.reset();
       try {
-        ByteString base = ByteString.empty();
-        for (ChildRef ref : childRefs) {
-          base = base.concat(ref.byteString());
+        byte[] bytes;
+        synchronized (childRefs) {
+          if (closed.get()) {
+            return;
+          }
+          ByteString base = ByteString.empty();
+          for (ChildRef ref : childRefs) {
+            base = base.concat(ref.byteString());
+          }
+          bytes = base.toByteArray();
         }
-        complete.set(base.toByteArray());
+        complete.set(bytes);
       } finally {
         close();
       }
@@ -600,7 +638,7 @@ abstract class BaseObjectReadSessionStreamRead<Projection>
         List<ChildRef> childRefs,
         AtomicLong readOffset,
         RetryContext retryContext,
-        boolean closed,
+        AtomicBoolean closed,
         SettableApiFuture<DisposableByteString> complete,
         ByteString byteString,
         IOAutoCloseable onCloseCallback) {
@@ -630,11 +668,16 @@ abstract class BaseObjectReadSessionStreamRead<Projection>
     @Override
     public void eof() throws IOException {
       retryContext.reset();
-      ByteString base = ByteString.empty();
-      for (ChildRef ref : childRefs) {
-        base = base.concat(ref.byteString());
+      synchronized (childRefs) {
+        if (closed.get()) {
+          return;
+        }
+        ByteString base = ByteString.empty();
+        for (ChildRef ref : childRefs) {
+          base = base.concat(ref.byteString());
+        }
+        byteString = base;
       }
-      byteString = base;
       complete.set(this);
     }
 
