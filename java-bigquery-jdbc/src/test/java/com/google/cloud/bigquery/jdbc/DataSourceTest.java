@@ -36,12 +36,15 @@ import io.opentelemetry.api.OpenTelemetry;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.sql.Connection;
+import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.MockedStatic;
 
 public class DataSourceTest {
@@ -398,5 +401,93 @@ public class DataSourceTest {
       BigQueryConnection bigQueryConnection = connection.unwrap(BigQueryConnection.class);
       assertEquals(" (GPN:partner%20name)", bigQueryConnection.getPartnerToken());
     }
+  }
+
+  @ParameterizedTest
+  @ValueSource(longs = {-1L, -3_600_000L})
+  public void testDestinationDatasetExpirationTimeRejectsNegativeValues(long invalidValue) {
+    DataSource ds = new DataSource();
+    BigQueryJdbcRuntimeException setterEx =
+        assertThrows(
+            BigQueryJdbcRuntimeException.class,
+            () -> ds.setDestinationDatasetExpirationTime(invalidValue));
+    assertTrue(
+        setterEx
+            .getMessage()
+            .contains(
+                "Invalid value for LargeResultsDatasetExpirationTime. It must be greater than or"
+                    + " equal to 0."));
+
+    String invalidUrl =
+        BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+            .append("ProjectId", "project")
+            .append("LargeResultsDatasetExpirationTime", invalidValue)
+            .toString();
+    BigQueryJdbcRuntimeException urlEx =
+        assertThrows(BigQueryJdbcRuntimeException.class, () -> DataSource.fromUrl(invalidUrl));
+    assertTrue(
+        urlEx
+            .getMessage()
+            .contains(
+                "Invalid value for LargeResultsDatasetExpirationTime. It must be greater than or"
+                    + " equal to 0."));
+
+    BigQueryJdbcException driverEx =
+        assertThrows(BigQueryJdbcException.class, () -> DriverManager.getConnection(invalidUrl));
+    assertTrue(
+        driverEx
+            .getMessage()
+            .contains(
+                "Invalid value for LargeResultsDatasetExpirationTime. It must be greater than or"
+                    + " equal to 0."));
+  }
+
+  @Test
+  public void testDestinationDatasetExpirationTimeAllowsZeroForCompatibility() {
+    DataSource ds = new DataSource();
+    ds.setDestinationDatasetExpirationTime(0L);
+    assertEquals(0L, ds.getDestinationDatasetExpirationTime());
+
+    String zeroUrl =
+        BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+            .append("ProjectId", "project")
+            .append("LargeResultsDatasetExpirationTime", 0L)
+            .toString();
+    DataSource parsed = DataSource.fromUrl(zeroUrl);
+    assertEquals(0L, parsed.getDestinationDatasetExpirationTime());
+  }
+
+  @ParameterizedTest
+  @ValueSource(longs = {1L, 600_000L, 3_599_999L})
+  public void testDestinationDatasetExpirationTimeClampsSubHourPositiveValuesToMinimum(
+      long subHourValue) {
+    long expectedMin = BigQueryJdbcUrlUtility.MIN_DESTINATION_DATASET_EXPIRATION_TIME_VALUE;
+    DataSource ds = new DataSource();
+    ds.setDestinationDatasetExpirationTime(subHourValue);
+    assertEquals(expectedMin, ds.getDestinationDatasetExpirationTime());
+
+    String url =
+        BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+            .append("ProjectId", "project")
+            .append("LargeResultsDatasetExpirationTime", subHourValue)
+            .toString();
+    DataSource parsed = DataSource.fromUrl(url);
+    assertEquals(expectedMin, parsed.getDestinationDatasetExpirationTime());
+  }
+
+  @ParameterizedTest
+  @ValueSource(longs = {3_600_000L, 7_200_000L})
+  public void testDestinationDatasetExpirationTimePreservesAtLeastMinimumValues(long validValue) {
+    DataSource ds = new DataSource();
+    ds.setDestinationDatasetExpirationTime(validValue);
+    assertEquals(validValue, ds.getDestinationDatasetExpirationTime());
+
+    String url =
+        BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+            .append("ProjectId", "project")
+            .append("LargeResultsDatasetExpirationTime", validValue)
+            .toString();
+    DataSource parsed = DataSource.fromUrl(url);
+    assertEquals(validValue, parsed.getDestinationDatasetExpirationTime());
   }
 }
