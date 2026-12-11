@@ -41,6 +41,7 @@ import static com.google.api.gax.logging.LoggingUtils.recordServiceRpcAndRequest
 import com.google.api.core.InternalApi;
 import com.google.api.gax.logging.LogData;
 import com.google.api.gax.logging.LoggerProvider;
+import com.google.common.annotations.VisibleForTesting;
 import io.grpc.CallOptions;
 import io.grpc.Channel;
 import io.grpc.ClientCall;
@@ -122,7 +123,8 @@ public class GrpcLoggingInterceptor implements ClientInterceptor {
   }
 
   // Helper methods for logging
-  private static Map<String, String> metadataHeadersToMap(Metadata headers) {
+  @VisibleForTesting
+  Map<String, String> metadataHeadersToMap(Metadata headers) {
 
     Map<String, String> headersMap = new HashMap<>();
     executeWithTryCatch(
