@@ -59,6 +59,7 @@ import com.google.cloud.spanner.Type.Code;
 import com.google.cloud.spanner.connection.RandomResultSetGenerator;
 import com.google.common.base.Stopwatch;
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Lists;
 import com.google.common.io.BaseEncoding;
 import com.google.common.util.concurrent.SettableFuture;
@@ -109,7 +110,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Base64;
 import java.util.Collections;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
@@ -144,25 +144,23 @@ public class DatabaseClientImplTest {
       String.format(
           "projects/%s/instances/%s/databases/%s", TEST_PROJECT, TEST_INSTANCE, TEST_DATABASE);
   private static final Set<String> CHECK_METHODS =
-      Collections.unmodifiableSet(
-          new HashSet<>(
-              Arrays.asList(
-                  "google.spanner.v1.Spanner/BatchCreateSessions",
-                  "google.spanner.v1.Spanner/BatchWrite",
-                  "google.spanner.v1.Spanner/BeginTransaction",
-                  "google.spanner.v1.Spanner/Commit",
-                  "google.spanner.v1.Spanner/CreateSession",
-                  "google.spanner.v1.Spanner/DeleteSession",
-                  "google.spanner.v1.Spanner/ExecuteBatchDml",
-                  "google.spanner.v1.Spanner/ExecuteSql",
-                  "google.spanner.v1.Spanner/ExecuteStreamingSql",
-                  "google.spanner.v1.Spanner/GetSession",
-                  "google.spanner.v1.Spanner/ListSessions",
-                  "google.spanner.v1.Spanner/PartitionQuery",
-                  "google.spanner.v1.Spanner/PartitionRead",
-                  "google.spanner.v1.Spanner/Read",
-                  "google.spanner.v1.Spanner/Rollback",
-                  "google.spanner.v1.Spanner/StreamingRead")));
+      ImmutableSet.of(
+          "google.spanner.v1.Spanner/BatchCreateSessions",
+          "google.spanner.v1.Spanner/BatchWrite",
+          "google.spanner.v1.Spanner/BeginTransaction",
+          "google.spanner.v1.Spanner/Commit",
+          "google.spanner.v1.Spanner/CreateSession",
+          "google.spanner.v1.Spanner/DeleteSession",
+          "google.spanner.v1.Spanner/ExecuteBatchDml",
+          "google.spanner.v1.Spanner/ExecuteSql",
+          "google.spanner.v1.Spanner/ExecuteStreamingSql",
+          "google.spanner.v1.Spanner/GetSession",
+          "google.spanner.v1.Spanner/ListSessions",
+          "google.spanner.v1.Spanner/PartitionQuery",
+          "google.spanner.v1.Spanner/PartitionRead",
+          "google.spanner.v1.Spanner/Read",
+          "google.spanner.v1.Spanner/Rollback",
+          "google.spanner.v1.Spanner/StreamingRead");
   private XGoogSpannerRequestIdTest.ServerHeaderEnforcer xGoogReqIdInterceptor;
   private MockSpannerServiceImpl mockSpanner;
   private Server server;
@@ -219,8 +217,13 @@ public class DatabaseClientImplTest {
   }
 
   @AfterClass
-  public static void stopExecutor() {
-    executor.shutdown();
+  public static void stopExecutor() throws InterruptedException {
+    if (executor != null) {
+      executor.shutdown();
+      if (!executor.awaitTermination(5, TimeUnit.SECONDS)) {
+        executor.shutdownNow();
+      }
+    }
   }
 
   @Before
