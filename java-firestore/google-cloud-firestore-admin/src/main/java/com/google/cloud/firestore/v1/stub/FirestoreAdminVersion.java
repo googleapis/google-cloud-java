@@ -23,7 +23,7 @@ final class FirestoreAdminVersion {
   // Keep this file listed in extra-files in release-please-config.json, or release-please
   // will not update the version below.
   // {x-version-update-start:google-cloud-firestore:current}
-  static final String VERSION = "3.55.0";
+  static final String VERSION = "3.56.0-SNAPSHOT";
   // {x-version-update-end}
 
 }
