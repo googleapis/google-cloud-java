@@ -30,6 +30,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -96,6 +97,7 @@ import io.opentelemetry.sdk.trace.data.SpanData;
 import java.io.IOException;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -2094,5 +2096,148 @@ public class BigQueryStatementTest {
         TableId.of("_google_jdbc", "legacy_explicit_table"), capturedConfig.getDestinationTable());
     assertEquals(JobInfo.WriteDisposition.WRITE_TRUNCATE, capturedConfig.getWriteDisposition());
     assertNull(jobIdCaptor.getValue().getJob());
+  }
+
+  private BigQueryConnection createConnectionWithMockedBigQuery(String url) throws SQLException {
+    BigQueryConnection conn = new BigQueryConnection(url);
+    conn.bigQuery = this.bigquery;
+    return conn;
+  }
+
+  private static Stream<Arguments> autoCreatedDatasetExpirationCases() {
+    long defaultMs = BigQueryJdbcUrlUtility.DEFAULT_DESTINATION_DATASET_EXPIRATION_TIME_VALUE;
+    return Stream.of(
+        Arguments.of(
+            "zero_falls_back_to_default_1h",
+            BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+                .append("ProjectId", PROJECT)
+                .append("LargeResultDataset", "auto_zero_dataset")
+                .append("LargeResultsDatasetExpirationTime", "0")
+                .toString(),
+            "auto_zero_dataset",
+            null,
+            defaultMs),
+        Arguments.of(
+            "sub_hour_clamped_to_1h",
+            BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+                .append("ProjectId", PROJECT)
+                .append("LargeResultDataset", "auto_clamped_dataset")
+                .append("LargeResultsDatasetExpirationTime", "600000")
+                .toString(),
+            "auto_clamped_dataset",
+            null,
+            defaultMs),
+        Arguments.of(
+            "positive_over_1h_propagated_with_location",
+            BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+                .append("ProjectId", PROJECT)
+                .append("Location", "EU")
+                .append("LargeResultDataset", "auto_long_ttl_dataset")
+                .append("LargeResultsDatasetExpirationTime", "7200000")
+                .toString(),
+            "auto_long_ttl_dataset",
+            "EU",
+            7_200_000L),
+        Arguments.of(
+            "legacy_sql_default_dataset_propagates_positive_expiration",
+            BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+                .append("ProjectId", PROJECT)
+                .append("QueryDialect", "BIG_QUERY")
+                .append("AllowLargeResults", 1)
+                .append("LargeResultTable", "explicit_legacy_table")
+                .append("LargeResultsDatasetExpirationTime", "7200000")
+                .toString(),
+            "_google_jdbc",
+            null,
+            7_200_000L));
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("autoCreatedDatasetExpirationCases")
+  public void testAutoCreatedDataset_expirationPropagationClampAndLocation(
+      String caseName,
+      String url,
+      String expectedDatasetName,
+      String expectedLocation,
+      long expectedDatasetDefaultLifetimeMs)
+      throws Exception {
+    doReturn(null).when(bigquery).getDataset(eq(DatasetId.of(expectedDatasetName)));
+    setupMockLargeResultSelectJob();
+
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url);
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery("SELECT 1")) {
+      assertNotNull(rs);
+    }
+
+    ArgumentCaptor<DatasetInfo> datasetCaptor = ArgumentCaptor.forClass(DatasetInfo.class);
+    verify(bigquery).create(datasetCaptor.capture());
+    DatasetInfo createdDataset = datasetCaptor.getValue();
+    assertEquals(expectedDatasetName, createdDataset.getDatasetId().getDataset());
+    assertEquals(expectedLocation, createdDataset.getLocation());
+    assertEquals(expectedDatasetDefaultLifetimeMs, createdDataset.getDefaultTableLifetime());
+    assertNull(createdDataset.getAcl());
+  }
+
+  @Test
+  public void testAutoCreatedDataset_conflictRaceProceedsCleanly() throws Exception {
+    String datasetName = "conflict_dataset";
+    String url =
+        BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+            .append("ProjectId", PROJECT)
+            .append("LargeResultDataset", datasetName)
+            .toString();
+    setupMockLargeResultSelectJob();
+    doReturn(null).when(bigquery).getDataset(eq(DatasetId.of(datasetName)));
+    doThrow(new BigQueryException(409, "Already Exists"))
+        .when(bigquery)
+        .create(any(DatasetInfo.class));
+
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url);
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery("SELECT 1")) {
+      assertNotNull(rs);
+    }
+
+    verify(bigquery, times(1)).getDataset(eq(DatasetId.of(datasetName)));
+    verify(bigquery, times(1))
+        .queryWithTimeout(any(QueryJobConfiguration.class), any(JobId.class), any());
+  }
+
+  @Test
+  public void testAutoCreatedDataset_nonConflictCreateErrorThrowsJdbcException() throws Exception {
+    String datasetName = "create_denied_dataset";
+    String url =
+        BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+            .append("ProjectId", PROJECT)
+            .append("LargeResultDataset", datasetName)
+            .toString();
+    doReturn(null).when(bigquery).getDataset(eq(DatasetId.of(datasetName)));
+    doThrow(new BigQueryException(403, "Dataset create denied"))
+        .when(bigquery)
+        .create(any(DatasetInfo.class));
+
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url);
+        Statement stmt = conn.createStatement()) {
+      assertThrows(BigQueryJdbcException.class, () -> stmt.executeQuery("SELECT 1"));
+    }
+  }
+
+  @Test
+  public void testAutoCreatedDataset_getDatasetErrorThrowsJdbcException() throws Exception {
+    String datasetName = "get_denied_dataset";
+    String url =
+        BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+            .append("ProjectId", PROJECT)
+            .append("LargeResultDataset", datasetName)
+            .toString();
+    doThrow(new BigQueryException(403, "Dataset get denied"))
+        .when(bigquery)
+        .getDataset(eq(DatasetId.of(datasetName)));
+
+    try (BigQueryConnection conn = createConnectionWithMockedBigQuery(url);
+        Statement stmt = conn.createStatement()) {
+      assertThrows(BigQueryJdbcException.class, () -> stmt.executeQuery("SELECT 1"));
+    }
   }
 }
