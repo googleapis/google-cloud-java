@@ -23,6 +23,7 @@ import static com.google.cloud.spanner.connection.ConnectionOptions.determineHos
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
@@ -46,6 +47,7 @@ import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.SpannerOptions;
 import com.google.cloud.spanner.connection.ConnectionOptions.StartupPropertyPolicy;
 import com.google.cloud.spanner.connection.SpannerPool.CheckAndCloseSpannersMode;
+import com.google.cloud.spanner.connection.SpannerPool.SpannerPoolKey;
 import com.google.cloud.spanner.omni.SpannerOmniCredentials;
 import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableMap;
@@ -945,6 +947,7 @@ public class ConnectionOptionsTest {
         exception
             .getMessage()
             .contains("Invalid credentials path specified: /some/non/existing/path"));
+    assertNotNull(exception.getCause());
   }
 
   @Test
@@ -954,12 +957,18 @@ public class ConnectionOptionsTest {
         () -> {
           String uri =
               "cloudspanner:/projects/test-project/instances/test-instance/databases/test-database?encodedCredentials=not-a-base64-string/";
-          SpannerException e =
+          SpannerException exception =
               assertThrows(
                   SpannerException.class, () -> ConnectionOptions.newBuilder().setUri(uri).build());
-          assertEquals(ErrorCode.INVALID_ARGUMENT, e.getErrorCode());
-          assertThat(e.getMessage())
-              .contains("The encoded credentials could not be decoded as a base64 string.");
+          assertEquals(ErrorCode.INVALID_ARGUMENT, exception.getErrorCode());
+          assertTrue(
+              exception.getMessage(),
+              exception
+                  .getMessage()
+                  .contains("The encoded credentials could not be decoded as a base64 string."));
+          assertFalse(
+              exception.getMessage(), exception.getMessage().contains("not-a-base64-string/"));
+          assertNull(exception.getCause());
         });
   }
 
@@ -968,19 +977,29 @@ public class ConnectionOptionsTest {
     runWithSystemPropertyEnabled(
         ConnectionOptions.ENABLE_ENCODED_CREDENTIALS_SYSTEM_PROPERTY,
         () -> {
+          String encoded =
+              BaseEncoding.base64Url()
+                  .encode("not-a-credentials-JSON-string".getBytes(StandardCharsets.UTF_8));
           String uri =
               String.format(
                   "cloudspanner:/projects/test-project/instances/test-instance/databases/test-database?encodedCredentials=%s",
-                  BaseEncoding.base64Url()
-                      .encode("not-a-credentials-JSON-string".getBytes(StandardCharsets.UTF_8)));
-          SpannerException e =
+                  encoded);
+          SpannerException exception =
               assertThrows(
                   SpannerException.class, () -> ConnectionOptions.newBuilder().setUri(uri).build());
-          assertEquals(ErrorCode.INVALID_ARGUMENT, e.getErrorCode());
-          assertThat(e.getMessage())
-              .contains(
-                  "The encoded credentials do not contain a valid Google Cloud credentials JSON"
-                      + " string.");
+          assertEquals(ErrorCode.INVALID_ARGUMENT, exception.getErrorCode());
+          assertTrue(
+              exception.getMessage(),
+              exception
+                  .getMessage()
+                  .contains(
+                      "The encoded credentials do not contain a valid Google Cloud credentials JSON"
+                          + " string."));
+          assertFalse(
+              exception.getMessage(),
+              exception.getMessage().contains("not-a-credentials-JSON-string"));
+          assertFalse(exception.getMessage(), exception.getMessage().contains(encoded));
+          assertNull(exception.getCause());
         });
   }
 
@@ -1122,8 +1141,8 @@ public class ConnectionOptionsTest {
     }
   }
 
-  static void runWithSystemPropertyEnabled(String systemPropertyName, ThrowingRunnable runnable)
-      throws Throwable {
+  public static void runWithSystemPropertyEnabled(
+      String systemPropertyName, ThrowingRunnable runnable) throws Throwable {
     String originalValue = System.getProperty(systemPropertyName);
     System.setProperty(systemPropertyName, "true");
     try {
@@ -3674,6 +3693,631 @@ public class ConnectionOptionsTest {
                       .setCredentials(NoCredentials.getInstance())
                       .build());
       assertEquals(ErrorCode.INVALID_ARGUMENT, overrideException.getErrorCode());
+    }
+  }
+
+  @Test
+  public void testInlineSecretsRedactedInUriWhileCredentialsPreserved() throws Throwable {
+    String baseUri =
+        "cloudspanner:/projects/test-project/instances/test-instance/databases/test-db";
+
+    // OAuth token is redacted in getUri()/toString() while credentials keep the real token.
+    ConnectionOptions oauthOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(baseUri + "?autocommit=false;oauthToken=my-secret-oauth-token")
+            .build();
+    assertEquals(baseUri + "?autocommit=false;oauthToken=REDACTED", oauthOptions.getUri());
+    assertEquals(oauthOptions.getUri(), oauthOptions.toString());
+    assertFalse(oauthOptions.getUri().contains("my-secret-oauth-token"));
+    assertEquals(
+        "my-secret-oauth-token",
+        ((GoogleCredentials) oauthOptions.getCredentials()).getAccessToken().getTokenValue());
+    assertNotNull(oauthOptions.getOAuthTokenHash());
+    // Rebuilding from the redacted URI retains oauthToken=REDACTED rather than falling back to ADC.
+    ConnectionOptions rebuiltOAuth =
+        ConnectionOptions.newBuilder().setUri(oauthOptions.getUri()).build();
+    assertFalse(rebuiltOAuth.isAutocommit());
+    assertEquals(
+        "REDACTED",
+        ((GoogleCredentials) rebuiltOAuth.getCredentials()).getAccessToken().getTokenValue());
+
+    // Omni password is redacted in getUri()/toString() while credentials keep the real password.
+    ConnectionOptions omniOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(
+                "cloudspanner://localhost:15000/projects/default/instances/default/databases/db"
+                    + "?usePlainText=true;type=omni;username=omni-user"
+                    + ";password=my-secret-omni-password")
+            .build();
+    assertEquals(
+        "cloudspanner://localhost:15000/projects/default/instances/default/databases/db"
+            + "?usePlainText=true;type=omni;username=omni-user;password=REDACTED",
+        omniOptions.getUri());
+    assertEquals(omniOptions.getUri(), omniOptions.toString());
+    assertFalse(omniOptions.getUri().contains("my-secret-omni-password"));
+    assertEquals(
+        new SpannerOmniCredentials(
+            "omni-user",
+            SpannerOmniCredentials.convertToSecretBytes("my-secret-omni-password".toCharArray()),
+            "http://localhost:15000"),
+        omniOptions.getCredentials());
+    ConnectionOptions rebuiltOmni =
+        ConnectionOptions.newBuilder().setUri(omniOptions.getUri()).build();
+    assertEquals(
+        new SpannerOmniCredentials(
+            "omni-user",
+            SpannerOmniCredentials.convertToSecretBytes("REDACTED".toCharArray()),
+            "http://localhost:15000"),
+        rebuiltOmni.getCredentials());
+    assertNotEquals(omniOptions.getCredentials(), rebuiltOmni.getCredentials());
+
+    // Encoded credentials are redacted to REDACTED, and re-passing the redacted URI fails closed
+    // instead of silently falling back to Application Default Credentials.
+    runWithSystemPropertyEnabled(
+        ConnectionOptions.ENABLE_ENCODED_CREDENTIALS_SYSTEM_PROPERTY,
+        () -> {
+          String encoded =
+              BaseEncoding.base64Url().encode(Files.asByteSource(new File(FILE_TEST_PATH)).read());
+          ConnectionOptions encodedOptions =
+              ConnectionOptions.newBuilder()
+                  .setUri(baseUri + "?encodedCredentials=" + encoded)
+                  .build();
+          assertEquals(baseUri + "?encodedCredentials=REDACTED", encodedOptions.getUri());
+          assertEquals(encodedOptions.getUri(), encodedOptions.toString());
+          assertFalse(encodedOptions.getUri().contains(encoded));
+          assertEquals(
+              new CredentialsService().createCredentials(FILE_TEST_PATH),
+              encodedOptions.getCredentials());
+
+          SpannerException failClosedException =
+              assertThrows(
+                  SpannerException.class,
+                  () -> ConnectionOptions.newBuilder().setUri(encodedOptions.getUri()).build());
+          assertEquals(ErrorCode.INVALID_ARGUMENT, failClosedException.getErrorCode());
+        });
+
+    // Builder reuse preserves both redaction and credentials on repeated builds.
+    ConnectionOptions.Builder reusableBuilder =
+        ConnectionOptions.newBuilder().setUri(baseUri + "?oauthToken=reusable-secret-token");
+    ConnectionOptions firstBuild = reusableBuilder.build();
+    ConnectionOptions secondBuild = reusableBuilder.build();
+    assertEquals(baseUri + "?oauthToken=REDACTED", firstBuild.getUri());
+    assertEquals(baseUri + "?oauthToken=REDACTED", secondBuild.getUri());
+    assertEquals(
+        "reusable-secret-token",
+        ((GoogleCredentials) firstBuild.getCredentials()).getAccessToken().getTokenValue());
+    assertEquals(
+        "reusable-secret-token",
+        ((GoogleCredentials) secondBuild.getCredentials()).getAccessToken().getTokenValue());
+
+    // Newlines inside inline secret values are also redacted cleanly.
+    ConnectionOptions multilineTokenOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(baseUri + "?oauthToken=secret-line-one\nsecret-line-two")
+            .build();
+    assertEquals(baseUri + "?oauthToken=REDACTED", multilineTokenOptions.getUri());
+    assertFalse(multilineTokenOptions.getUri().contains("secret-line-one"));
+    assertFalse(multilineTokenOptions.getUri().contains("secret-line-two"));
+  }
+
+  @Test
+  public void testFilePathPropertiesPreservedInUriAndInitialState() {
+    String baseUri =
+        "cloudspanner:/projects/test-project/instances/test-instance/databases/test-db";
+    String uriWithFilePaths =
+        baseUri
+            + "?autocommit=false;credentials="
+            + FILE_TEST_PATH
+            + ";clientCertificate=/etc/certs/client.crt"
+            + ";clientKey=/etc/certs/client.key"
+            + ";caCertificate=/etc/certs/ca.crt";
+    ConnectionOptions options = ConnectionOptions.newBuilder().setUri(uriWithFilePaths).build();
+    assertEquals(uriWithFilePaths, options.getUri());
+    assertEquals(uriWithFilePaths, options.toString());
+    assertEquals(
+        new CredentialsService().createCredentials(FILE_TEST_PATH), options.getCredentials());
+    assertEquals(FILE_TEST_PATH, options.getCredentialsUrl());
+    assertEquals(
+        FILE_TEST_PATH,
+        options.getInitialConnectionPropertyValue(ConnectionProperties.CREDENTIALS_URL));
+    assertEquals("/etc/certs/client.crt", options.getClientCertificate());
+    assertEquals(
+        "/etc/certs/client.crt",
+        options.getInitialConnectionPropertyValue(ConnectionProperties.CLIENT_CERTIFICATE));
+    assertEquals("/etc/certs/client.key", options.getClientCertificateKey());
+    assertEquals(
+        "/etc/certs/client.key",
+        options.getInitialConnectionPropertyValue(ConnectionProperties.CLIENT_KEY));
+    assertEquals("/etc/certs/ca.crt", options.getCaCertificate());
+    assertEquals(
+        "/etc/certs/ca.crt",
+        options.getInitialConnectionPropertyValue(ConnectionProperties.CA_CERTIFICATE));
+  }
+
+  private static void assertInlineSecretsScrubbed(ConnectionOptions options) {
+    Map<String, ConnectionPropertyValue<?>> initialValues =
+        options.getInitialConnectionPropertyValues();
+    for (ConnectionProperty<?> property :
+        Arrays.asList(ConnectionProperties.OAUTH_TOKEN, ConnectionProperties.ENCODED_CREDENTIALS)) {
+      assertNull(
+          "Expected null initial value for " + property.getKey(),
+          options.getInitialConnectionPropertyValue(property));
+      ConnectionPropertyValue<?> storedValue = initialValues.get(property.getKey());
+      assertNotNull(storedValue);
+      assertNull("Expected null value for " + property.getKey(), storedValue.getValue());
+      assertNull("Expected null resetValue for " + property.getKey(), storedValue.getResetValue());
+    }
+    assertEquals("", options.getInitialConnectionPropertyValue(ConnectionProperties.PASSWORD));
+    ConnectionPropertyValue<?> passwordValue =
+        initialValues.get(ConnectionProperties.PASSWORD.getKey());
+    assertNotNull(passwordValue);
+    assertEquals("", passwordValue.getValue());
+    assertEquals("", passwordValue.getResetValue());
+  }
+
+  @Test
+  public void testSensitivePropertiesExcludedFromInitialConnectionState() throws Throwable {
+    String baseUri =
+        "cloudspanner:/projects/test-project/instances/test-instance/databases/test-db";
+
+    // OAuth token via URI and programmatic setter.
+    assertInlineSecretsScrubbed(
+        ConnectionOptions.newBuilder().setUri(baseUri + "?oauthToken=secret-oauth-uri").build());
+    assertInlineSecretsScrubbed(
+        ConnectionOptions.newBuilder()
+            .setUri(baseUri)
+            .setOAuthToken("secret-oauth-programmatic")
+            .build());
+
+    // Omni username + password, non-Omni password, Omni password without username, and programmatic
+    // password.
+    assertInlineSecretsScrubbed(
+        ConnectionOptions.newBuilder()
+            .setUri(
+                "cloudspanner://localhost:15000/projects/default/instances/default/databases/db"
+                    + "?usePlainText=true;type=omni;username=omni-user;password=secret-omni")
+            .build());
+    assertInlineSecretsScrubbed(
+        ConnectionOptions.newBuilder()
+            .setUri(baseUri + "?credentials=" + FILE_TEST_PATH + ";password=secret-non-omni")
+            .build());
+    assertInlineSecretsScrubbed(
+        ConnectionOptions.newBuilder()
+            .setUri(
+                "cloudspanner://localhost:15000/projects/default/instances/default/databases/db"
+                    + "?usePlainText=true;type=omni;password=secret-omni-no-user")
+            .build());
+    assertInlineSecretsScrubbed(
+        ConnectionOptions.newBuilder()
+            .setUri(baseUri)
+            .setCredentials(NoCredentials.getInstance())
+            .setConnectionPropertyValue(ConnectionProperties.PASSWORD, "secret-programmatic")
+            .build());
+
+    // Encoded credentials (both active and with fixed credentials overriding it).
+    runWithSystemPropertyEnabled(
+        ConnectionOptions.ENABLE_ENCODED_CREDENTIALS_SYSTEM_PROPERTY,
+        () -> {
+          String encoded =
+              BaseEncoding.base64Url().encode(Files.asByteSource(new File(FILE_TEST_PATH)).read());
+          assertInlineSecretsScrubbed(
+              ConnectionOptions.newBuilder()
+                  .setUri(baseUri + "?encodedCredentials=" + encoded)
+                  .build());
+          assertInlineSecretsScrubbed(
+              ConnectionOptions.newBuilder()
+                  .setUri(baseUri + "?encodedCredentials=" + encoded)
+                  .setCredentials(NoCredentials.getInstance())
+                  .build());
+        });
+  }
+
+  @Test
+  public void testInvalidUriAndMalformedPropertiesDoNotLeakSecrets() {
+    String baseUri =
+        "cloudspanner:/projects/test-project/instances/test-instance/databases/test-db";
+
+    // Invalid URI format.
+    IllegalArgumentException invalidUriException =
+        assertThrows(
+            IllegalArgumentException.class,
+            () ->
+                ConnectionOptions.newBuilder()
+                    .setUri("cloudspanner://invalid-uri-without-db?oauthToken=secret-invalid-uri")
+                    .build());
+    assertFalse(
+        invalidUriException.getMessage(),
+        invalidUriException.getMessage().contains("secret-invalid-uri"));
+
+    // Malformed valueless segment (for example a password containing an unescaped ';').
+    IllegalArgumentException malformedSegmentException =
+        assertThrows(
+            IllegalArgumentException.class,
+            () ->
+                ConnectionOptions.newBuilder()
+                    .setUri(baseUri + "?password=ab;secret-tail-without-equals")
+                    .setCredentials(NoCredentials.getInstance())
+                    .build());
+    assertTrue(
+        malformedSegmentException.getMessage(),
+        malformedSegmentException.getMessage().contains("<malformed property>"));
+    assertFalse(
+        malformedSegmentException.getMessage(),
+        malformedSegmentException.getMessage().contains("secret-tail-without-equals"));
+
+    ConnectionOptions lenientMalformedOptions =
+        ConnectionOptions.newBuilder()
+            .setUri(baseUri + "?lenient=true;password=ab;secret-tail-without-equals")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+    assertNotNull(lenientMalformedOptions.getWarnings());
+    assertTrue(
+        lenientMalformedOptions.getWarnings(),
+        lenientMalformedOptions.getWarnings().contains("<malformed property>"));
+    assertFalse(
+        lenientMalformedOptions.getWarnings(),
+        lenientMalformedOptions.getWarnings().contains("secret-tail-without-equals"));
+    assertEquals(baseUri + "?lenient=true;password=REDACTED", lenientMalformedOptions.getUri());
+
+    // Empty-key and Unicode-whitespace-key segments.
+    for (String blankKeySegment :
+        new String[] {"=secret-empty-key-value", "\u2003=secret-unicode-blank-key"}) {
+      IllegalArgumentException blankKeyException =
+          assertThrows(
+              IllegalArgumentException.class,
+              () ->
+                  ConnectionOptions.newBuilder()
+                      .setUri(baseUri + "?" + blankKeySegment)
+                      .setCredentials(NoCredentials.getInstance())
+                      .build());
+      assertTrue(
+          blankKeyException.getMessage(),
+          blankKeyException.getMessage().contains("<malformed property>"));
+      assertFalse(
+          blankKeyException.getMessage(), blankKeyException.getMessage().contains("secret"));
+
+      ConnectionOptions lenientBlankKeyOptions =
+          ConnectionOptions.newBuilder()
+              .setUri(baseUri + "?lenient=true;" + blankKeySegment)
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertNotNull(lenientBlankKeyOptions.getWarnings());
+      assertTrue(
+          lenientBlankKeyOptions.getWarnings(),
+          lenientBlankKeyOptions.getWarnings().contains("<malformed property>"));
+      assertFalse(
+          lenientBlankKeyOptions.getWarnings(),
+          lenientBlankKeyOptions.getWarnings().contains("secret"));
+      assertEquals(baseUri + "?lenient=true", lenientBlankKeyOptions.getUri());
+    }
+
+    // Delimiters inside unknown property keys (such as '#' or '&') are treated as malformed.
+    for (String delimitedKeySegment :
+        new String[] {"foo#secret-hash-key=bar", "foo&oauthToken=secret-amp-key=bar"}) {
+      IllegalArgumentException delimitedKeyException =
+          assertThrows(
+              IllegalArgumentException.class,
+              () ->
+                  ConnectionOptions.newBuilder()
+                      .setUri(baseUri + "?" + delimitedKeySegment)
+                      .setCredentials(NoCredentials.getInstance())
+                      .build());
+      assertTrue(
+          delimitedKeyException.getMessage(),
+          delimitedKeyException.getMessage().contains("<malformed property>"));
+      assertFalse(
+          delimitedKeyException.getMessage(),
+          delimitedKeyException.getMessage().contains("secret-"));
+
+      ConnectionOptions lenientDelimitedKeyOptions =
+          ConnectionOptions.newBuilder()
+              .setUri(baseUri + "?lenient=true;password=ab;" + delimitedKeySegment)
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertNotNull(lenientDelimitedKeyOptions.getWarnings());
+      assertTrue(
+          lenientDelimitedKeyOptions.getWarnings(),
+          lenientDelimitedKeyOptions.getWarnings().contains("<malformed property>"));
+      assertFalse(
+          lenientDelimitedKeyOptions.getWarnings(),
+          lenientDelimitedKeyOptions.getWarnings().contains("secret-"));
+      assertEquals(
+          baseUri + "?lenient=true;password=REDACTED", lenientDelimitedKeyOptions.getUri());
+    }
+  }
+
+  @Test
+  public void testDelimitedTypoPropertiesDoNotLeakSecrets() throws Throwable {
+    String baseUri =
+        "cloudspanner:/projects/test-project/instances/test-instance/databases/test-db";
+
+    // Mis-delimited '&', '#', and '@' typos across typed, free-form, and endpoint properties fail
+    // closed immediately without echoing secrets.
+    String[] delimitedTypoUris =
+        new String[] {
+          baseUri + "?autocommit=false&oauthToken=secret-autocommit",
+          baseUri + "?lenient=true&oauthToken=secret-lenient",
+          baseUri + "?minSessions=10&oauthToken=secret-minsessions",
+          baseUri + "?directed_read={\"invalid\":true}&oauthToken=secret-directed-read",
+          baseUri + "?endpoint=localhost:9010&oauthToken=secret-endpoint;usePlainText=true",
+          baseUri + "?endpoint=user:secret-endpoint-userinfo@localhost:9010;usePlainText=true",
+          baseUri + "?universeDomain=example.com&oauthToken=secret-universe-oauth",
+          baseUri + "?userAgent=my-app&oauthToken=secret-user-agent",
+          baseUri + "?databaseRole=reader&oauthToken=secret-database-role",
+          baseUri + "?tracing_prefix=pref#password=secret-tracing-prefix",
+        };
+    String[] secrets =
+        new String[] {
+          "secret-autocommit",
+          "secret-lenient",
+          "secret-minsessions",
+          "secret-directed-read",
+          "secret-endpoint",
+          "secret-endpoint-userinfo",
+          "secret-universe-oauth",
+          "secret-user-agent",
+          "secret-database-role",
+          "secret-tracing-prefix",
+        };
+    for (int index = 0; index < delimitedTypoUris.length; index++) {
+      String typoUri = delimitedTypoUris[index];
+      String secret = secrets[index];
+      SpannerException exception =
+          assertThrows(
+              SpannerException.class,
+              () ->
+                  ConnectionOptions.newBuilder()
+                      .setUri(typoUri)
+                      .setCredentials(NoCredentials.getInstance())
+                      .build());
+      assertEquals(ErrorCode.INVALID_ARGUMENT, exception.getErrorCode());
+      assertFalse(exception.getMessage(), exception.getMessage().contains(secret));
+      if (exception.getCause() != null && exception.getCause().getMessage() != null) {
+        assertFalse(
+            exception.getCause().getMessage(), exception.getCause().getMessage().contains(secret));
+      }
+    }
+
+    // Programmatically supplied endpoint with a query delimiter is also rejected without echo.
+    SpannerException programmaticEndpointException =
+        assertThrows(
+            SpannerException.class,
+            () ->
+                ConnectionOptions.newBuilder()
+                    .setUri(baseUri)
+                    .setConnectionPropertyValue(
+                        ConnectionProperties.ENDPOINT,
+                        "localhost:9010&oauthToken=secret-prog-endpoint")
+                    .setCredentials(NoCredentials.getInstance())
+                    .build());
+    assertEquals(ErrorCode.INVALID_ARGUMENT, programmaticEndpointException.getErrorCode());
+    assertFalse(
+        programmaticEndpointException.getMessage(),
+        programmaticEndpointException.getMessage().contains("secret-prog-endpoint"));
+
+    // Invalid universeDomain containing non-secret delimiters or '@' omits the raw value.
+    for (String badUniverseDomain :
+        new String[] {"example.com&foo=secret-universe", "user:secret-universe@example.com"}) {
+      IllegalArgumentException universeDomainException =
+          assertThrows(
+              IllegalArgumentException.class,
+              () ->
+                  ConnectionOptions.newBuilder()
+                      .setUri(baseUri + "?universeDomain=" + badUniverseDomain)
+                      .setCredentials(NoCredentials.getInstance())
+                      .build());
+      assertTrue(
+          universeDomainException.getMessage(),
+          universeDomainException.getMessage().contains("Invalid universe domain"));
+      assertFalse(
+          universeDomainException.getMessage(),
+          universeDomainException.getMessage().contains("secret-universe"));
+    }
+
+    // Normal invalid universeDomain without delimiters or '@' still reports the invalid value.
+    IllegalArgumentException plainInvalidUniverseDomainException =
+        assertThrows(
+            IllegalArgumentException.class,
+            () ->
+                ConnectionOptions.newBuilder()
+                    .setUri(baseUri + "?universeDomain=invalid/domain")
+                    .setCredentials(NoCredentials.getInstance())
+                    .build());
+    assertTrue(
+        plainInvalidUniverseDomainException.getMessage(),
+        plainInvalidUniverseDomainException.getMessage().contains("invalid/domain"));
+
+    // StartupPropertyPolicy.REJECT with inline secret must not leak the secret value.
+    SpannerException rejectedSecretException =
+        assertThrows(
+            SpannerException.class,
+            () ->
+                ConnectionOptions.newBuilder()
+                    .setStartupPropertyPolicy(StartupPropertyPolicy.REJECT)
+                    .setUri(baseUri + "?oauthToken=secret-rejected-startup")
+                    .build());
+    assertEquals(ErrorCode.INVALID_ARGUMENT, rejectedSecretException.getErrorCode());
+    assertFalse(
+        rejectedSecretException.getMessage(),
+        rejectedSecretException.getMessage().contains("secret-rejected-startup"));
+
+    // Mis-delimited credentialsProvider class name fails closed without echoing the secret.
+    runWithSystemPropertyEnabled(
+        ConnectionOptions.ENABLE_CREDENTIALS_PROVIDER_SYSTEM_PROPERTY,
+        () -> {
+          SpannerException exception =
+              assertThrows(
+                  SpannerException.class,
+                  () ->
+                      ConnectionOptions.newBuilder()
+                          .setUri(
+                              baseUri
+                                  + "?credentialsProvider=com.example.Fake&oauthToken=secret-creds-provider")
+                          .build());
+          assertEquals(ErrorCode.INVALID_ARGUMENT, exception.getErrorCode());
+          assertFalse(
+              exception.getMessage(), exception.getMessage().contains("secret-creds-provider"));
+          assertNull(exception.getCause());
+        });
+
+    // Mis-delimited channelProvider class name fails closed on setUri for inline secrets and also
+    // omits non-secret delimited class names before URL parsing in getChannelProvider().
+    runWithSystemPropertyEnabled(
+        ConnectionOptions.ENABLE_CHANNEL_PROVIDER_SYSTEM_PROPERTY,
+        () -> {
+          SpannerException secretException =
+              assertThrows(
+                  SpannerException.class,
+                  () ->
+                      ConnectionOptions.newBuilder()
+                          .setUri(
+                              baseUri
+                                  + "?channelProvider=com.example.Fake&oauthToken=secret-channel-provider")
+                          .setCredentials(NoCredentials.getInstance())
+                          .build());
+          assertEquals(ErrorCode.INVALID_ARGUMENT, secretException.getErrorCode());
+          assertFalse(
+              secretException.getMessage(),
+              secretException.getMessage().contains("secret-channel-provider"));
+          assertNull(secretException.getCause());
+
+          ConnectionOptions delimitedOptions =
+              ConnectionOptions.newBuilder()
+                  .setUri(
+                      baseUri
+                          + "?endpoint=localhost:notaport"
+                          + ";channelProvider=com.example.Fake&other=delimited-channel-provider")
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          SpannerException malformedHostException =
+              assertThrows(SpannerException.class, delimitedOptions::getChannelProvider);
+          assertEquals(ErrorCode.INVALID_ARGUMENT, malformedHostException.getErrorCode());
+          assertFalse(
+              malformedHostException.getMessage(),
+              malformedHostException.getMessage().contains("delimited-channel-provider"));
+          assertNull(malformedHostException.getCause());
+        });
+
+    // Mis-delimited grpc_interceptor_provider class name fails closed on setUri for inline secrets
+    // and omits non-secret delimited class names in getGrpcInterceptorProvider().
+    runWithSystemPropertyEnabled(
+        ConnectionOptions.ENABLE_GRPC_INTERCEPTOR_PROVIDER_SYSTEM_PROPERTY,
+        () -> {
+          SpannerException secretException =
+              assertThrows(
+                  SpannerException.class,
+                  () ->
+                      ConnectionOptions.newBuilder()
+                          .setUri(
+                              baseUri
+                                  + "?grpc_interceptor_provider=com.example.Fake"
+                                  + "&oauthToken=secret-interceptor-provider")
+                          .setCredentials(NoCredentials.getInstance())
+                          .build());
+          assertEquals(ErrorCode.INVALID_ARGUMENT, secretException.getErrorCode());
+          assertFalse(
+              secretException.getMessage(),
+              secretException.getMessage().contains("secret-interceptor-provider"));
+          assertNull(secretException.getCause());
+
+          ConnectionOptions delimitedOptions =
+              ConnectionOptions.newBuilder()
+                  .setUri(
+                      baseUri
+                          + "?grpc_interceptor_provider=com.example.Fake"
+                          + "&other=delimited-interceptor-provider")
+                  .setCredentials(NoCredentials.getInstance())
+                  .build();
+          SpannerException exception =
+              assertThrows(SpannerException.class, delimitedOptions::getGrpcInterceptorProvider);
+          assertEquals(ErrorCode.INVALID_ARGUMENT, exception.getErrorCode());
+          assertFalse(
+              exception.getMessage(),
+              exception.getMessage().contains("delimited-interceptor-provider"));
+          assertNull(exception.getCause());
+        });
+  }
+
+  @Test
+  public void testMisDelimitedTlsPathsFailClosedBeforeClientCreation() {
+    String baseUri =
+        "cloudspanner:/projects/test-project/instances/test-instance/databases/test-db";
+
+    // TLS file-path properties carrying mis-delimited inline secrets ('&', '#', '?', ';') fail
+    // closed immediately during option construction without leaking secrets or touching the OS
+    // filesystem.
+    List<ThrowingRunnable> misDelimitedTlsBuilders =
+        Arrays.asList(
+            () ->
+                ConnectionOptions.newBuilder()
+                    .setUri(
+                        baseUri
+                            + "?clientCertificate=/tmp/nonexistent-cert.crt&oauthToken=secret-tls-token"
+                            + ";clientKey=/tmp/nonexistent-key.key")
+                    .setCredentials(NoCredentials.getInstance())
+                    .build(),
+            () ->
+                ConnectionOptions.newBuilder()
+                    .setUri(
+                        baseUri
+                            + "?clientCertificate=/tmp/nonexistent-cert.crt"
+                            + ";clientKey=/tmp/nonexistent-key.key&oauthToken=secret-tls-token")
+                    .setCredentials(NoCredentials.getInstance())
+                    .build(),
+            () ->
+                ConnectionOptions.newBuilder()
+                    .setUri(
+                        baseUri
+                            + "?caCertificate=/tmp/nonexistent-ca.crt&oauthToken=secret-tls-token")
+                    .setCredentials(NoCredentials.getInstance())
+                    .build(),
+            () ->
+                ConnectionOptions.newBuilder()
+                    .setUri(
+                        baseUri
+                            + "?caCertificate=/tmp/nonexistent-ca.crt#password=secret-tls-token")
+                    .setCredentials(NoCredentials.getInstance())
+                    .build(),
+            () ->
+                ConnectionOptions.newBuilder()
+                    .setUri(baseUri)
+                    .setConnectionPropertyValue(
+                        ConnectionProperties.CA_CERTIFICATE,
+                        "/tmp/nonexistent-ca.crt?oauthToken=secret-tls-token")
+                    .setCredentials(NoCredentials.getInstance())
+                    .build(),
+            () ->
+                ConnectionOptions.newBuilder()
+                    .setUri(baseUri)
+                    .setConnectionPropertyValue(
+                        ConnectionProperties.CA_CERTIFICATE,
+                        "/tmp/nonexistent-ca.crt;encodedCredentials=secret-tls-token")
+                    .setCredentials(NoCredentials.getInstance())
+                    .build());
+    for (ThrowingRunnable action : misDelimitedTlsBuilders) {
+      SpannerException exception = assertThrows(SpannerException.class, action);
+      assertEquals(ErrorCode.INVALID_ARGUMENT, exception.getErrorCode());
+      assertNull(exception.getCause());
+      assertFalse(exception.getMessage(), exception.getMessage().contains("secret-tls-token"));
+    }
+
+    // Legitimate TLS file paths (including paths containing '#') remain intact and surface their
+    // underlying I/O cause when the file does not exist.
+    for (String validPath :
+        new String[] {"/tmp/nonexistent-normal-ca.crt", "/tmp/app#2/nonexistent-ca.crt"}) {
+      ConnectionOptions missingCaOptions =
+          ConnectionOptions.newBuilder()
+              .setUri(baseUri + "?caCertificate=" + validPath)
+              .setCredentials(NoCredentials.getInstance())
+              .build();
+      assertEquals(baseUri + "?caCertificate=" + validPath, missingCaOptions.getUri());
+      SpannerException missingCaException =
+          assertThrows(
+              SpannerException.class,
+              () ->
+                  SpannerPool.INSTANCE.createSpanner(
+                      SpannerPoolKey.of(missingCaOptions), missingCaOptions));
+      assertNotNull(missingCaException.getCause());
     }
   }
 }

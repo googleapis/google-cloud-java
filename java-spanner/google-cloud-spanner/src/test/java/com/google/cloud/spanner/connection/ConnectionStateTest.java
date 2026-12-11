@@ -18,17 +18,24 @@ package com.google.cloud.spanner.connection;
 
 import static com.google.cloud.spanner.connection.ConnectionProperties.AUTOCOMMIT_DML_MODE;
 import static com.google.cloud.spanner.connection.ConnectionProperties.CONNECTION_STATE_TYPE;
+import static com.google.cloud.spanner.connection.ConnectionProperties.DEFAULT_SEQUENCE_KIND;
+import static com.google.cloud.spanner.connection.ConnectionProperties.OAUTH_TOKEN;
+import static com.google.cloud.spanner.connection.ConnectionProperties.PASSWORD;
 import static com.google.cloud.spanner.connection.ConnectionProperties.READONLY;
 import static com.google.cloud.spanner.connection.ConnectionProperties.RETRY_ABORTS_INTERNALLY;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
 
 import com.google.cloud.NoCredentials;
 import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.SpannerException;
+import com.google.cloud.spanner.connection.ClientSideStatementValueConverters.StringValueConverter;
 import com.google.cloud.spanner.connection.ConnectionProperty.Context;
 import com.google.cloud.spanner.connection.ConnectionState.Type;
+import com.google.common.collect.ImmutableMap;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
@@ -262,6 +269,56 @@ public class ConnectionStateTest {
 
     // Resetting the property should reset it to the value that was set in the connection URL.
     state.resetValue(RETRY_ABORTS_INTERNALLY, Context.USER, /* inTransaction= */ false);
+    assertEquals(false, state.getValue(RETRY_ABORTS_INTERNALLY).getValue());
+  }
+
+  @Test
+  public void testInvalidParamValueErrorSanitizesSensitiveAndDelimitedValues() {
+    SpannerException sensitiveError =
+        ConnectionState.invalidParamValueError(PASSWORD, "top-secret-password");
+    assertEquals(ErrorCode.INVALID_ARGUMENT, sensitiveError.getErrorCode());
+    assertTrue(sensitiveError.getMessage().contains(PASSWORD.getKey()));
+    assertFalse(sensitiveError.getMessage().contains("top-secret-password"));
+
+    SpannerException delimitedError =
+        ConnectionState.invalidParamValueError(
+            DEFAULT_SEQUENCE_KIND, "bad&oauthToken=top-secret-token");
+    assertEquals(ErrorCode.INVALID_ARGUMENT, delimitedError.getErrorCode());
+    assertTrue(delimitedError.getMessage().contains(DEFAULT_SEQUENCE_KIND.getKey()));
+    assertFalse(delimitedError.getMessage().contains("top-secret-token"));
+
+    SpannerException plainError =
+        ConnectionState.invalidParamValueError(DEFAULT_SEQUENCE_KIND, "invalid-kind");
+    assertEquals(ErrorCode.INVALID_ARGUMENT, plainError.getErrorCode());
+    assertTrue(plainError.getMessage().contains("invalid-kind"));
+  }
+
+  @Test
+  public void testConstructorExcludesSensitiveInitialValues() {
+    ConnectionProperty<String> customSensitiveProperty =
+        ConnectionProperty.createSensitive(
+            "custom_secret",
+            "Custom sensitive property",
+            null,
+            /* nullAllowed= */ true,
+            StringValueConverter.INSTANCE);
+    ConnectionState state =
+        new ConnectionState(
+            ImmutableMap.of(
+                OAUTH_TOKEN.getKey(),
+                ConnectionPropertyValue.of(OAUTH_TOKEN, "secret-oauth-token"),
+                PASSWORD.getKey(),
+                ConnectionPropertyValue.of(PASSWORD, "secret-password"),
+                customSensitiveProperty.getKey(),
+                ConnectionPropertyValue.of(customSensitiveProperty, "custom-secret-value"),
+                RETRY_ABORTS_INTERNALLY.getKey(),
+                ConnectionPropertyValue.of(RETRY_ABORTS_INTERNALLY, false)));
+
+    assertNull(state.getValue(OAUTH_TOKEN).getValue());
+    assertNull(state.getValue(OAUTH_TOKEN).getResetValue());
+    assertEquals(PASSWORD.getDefaultValue(), state.getValue(PASSWORD).getValue());
+    assertEquals(PASSWORD.getDefaultValue(), state.getValue(PASSWORD).getResetValue());
+    assertNull(state.tryGetValue(customSensitiveProperty));
     assertEquals(false, state.getValue(RETRY_ABORTS_INTERNALLY).getValue());
   }
 }

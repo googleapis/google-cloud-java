@@ -77,22 +77,31 @@ public class JdbcDataSource extends AbstractJdbcWrapper implements DataSource {
 
   @Override
   public Connection getConnection() throws SQLException {
-    if (getUrl() == null) {
+    String currentUrl = getUrl();
+    if (currentUrl == null) {
       throw JdbcSqlExceptionFactory.of(
           "There is no URL specified for this data source", Code.FAILED_PRECONDITION);
     }
-    if (cachedConnectionOptions == null) {
+    ConnectionOptions options = cachedConnectionOptions;
+    if (options == null) {
       synchronized (this) {
-        if (cachedConnectionOptions == null) {
-          if (!JdbcDriver.getRegisteredDriver().acceptsURL(getUrl())) {
+        options = cachedConnectionOptions;
+        if (options == null) {
+          currentUrl = getUrl();
+          if (currentUrl == null) {
             throw JdbcSqlExceptionFactory.of(
-                "The URL " + getUrl() + " is not valid for the data source " + getClass().getName(),
+                "There is no URL specified for this data source", Code.FAILED_PRECONDITION);
+          }
+          if (!JdbcDriver.getRegisteredDriver().acceptsURL(currentUrl)) {
+            throw JdbcSqlExceptionFactory.of(
+                "The specified URL is not valid for the data source " + getClass().getName(),
                 Code.FAILED_PRECONDITION);
           }
           Properties properties = createProperties();
           maybeAddUserAgent(properties);
           try {
-            cachedConnectionOptions = buildConnectionOptions(getUrl().substring(5), properties);
+            options = buildConnectionOptions(currentUrl.substring(5), properties);
+            cachedConnectionOptions = options;
           } catch (SpannerException e) {
             throw JdbcSqlExceptionFactory.of(e);
           } catch (IllegalArgumentException e) {
@@ -103,7 +112,7 @@ public class JdbcDataSource extends AbstractJdbcWrapper implements DataSource {
         }
       }
     }
-    return new JdbcConnection(getUrl(), cachedConnectionOptions);
+    return new JdbcConnection("jdbc:" + options.getUri(), options);
   }
 
   @Override

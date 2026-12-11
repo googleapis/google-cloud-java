@@ -356,10 +356,15 @@ public interface CloudSpannerJdbcConnection extends Connection {
   void bufferedWrite(Iterable<Mutation> mutations) throws SQLException;
 
   /**
-   * @return a connection URL that can be used to create a new {@link Connection} that is equal to
-   *     the initial state of this connection. If this connection was initially opened in read-only
-   *     mode, and later changed to read-write, this will not be reflected in the connection URL
-   *     that is returned.
+   * @return the sanitized connection URL for this connection, with inline secret parameter values
+   *     (such as {@code oauthToken}, {@code encodedCredentials}, and {@code password}) replaced
+   *     with {@code REDACTED}, and malformed valueless or blank-key segments omitted. Inline secret
+   *     keys are retained with {@code REDACTED} values rather than omitted so that passing the
+   *     returned URL to open a new connection fails closed instead of silently falling back to
+   *     Application Default Credentials or other ambient credentials. File-path properties (such as
+   *     {@code credentials} and TLS certificate/key paths) are preserved intact. If this connection
+   *     was initially opened in read-only mode, and later changed to read-write, this will not be
+   *     reflected in the connection URL that is returned.
    */
   String getConnectionUrl();
 

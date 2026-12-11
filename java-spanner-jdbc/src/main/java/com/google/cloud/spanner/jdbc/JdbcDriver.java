@@ -240,7 +240,7 @@ public class JdbcDriver implements Driver {
           String extraPropertyWarnings =
               ConnectionOptionsHelper.applyProperties(builder, connectionUri, properties);
           ConnectionOptions options = buildConnectionOptions(builder, connectionUri, properties);
-          JdbcConnection connection = new JdbcConnection(url, options);
+          JdbcConnection connection = new JdbcConnection("jdbc:" + options.getUri(), options);
           if (hasMeaningfulWarning(options.getWarnings())) {
             connection.pushWarning(new SQLWarning(options.getWarnings()));
           }
@@ -256,7 +256,12 @@ public class JdbcDriver implements Driver {
       } catch (Exception e) {
         throw JdbcSqlExceptionFactory.of(e.getMessage(), Code.UNKNOWN, e);
       }
-      throw JdbcSqlExceptionFactory.of("invalid url: " + url, Code.INVALID_ARGUMENT);
+      throw JdbcSqlExceptionFactory.of(
+          "The specified URL is not a valid Cloud Spanner JDBC URL. Please specify a URL in the"
+              + " format \""
+              + ConnectionOptionsHelper.getJdbcUrlFormatDescription()
+              + "\"",
+          Code.INVALID_ARGUMENT);
     }
     return null;
   }
